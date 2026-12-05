@@ -1,33 +1,49 @@
-import React from "react";
-import { ResponsiveContainer, Bar, XAxis, YAxis, ComposedChart, Line } from "recharts";
+import React, { useState } from "react";
+import { ResponsiveContainer, Bar, XAxis, YAxis, ComposedChart, Line, CartesianGrid, Tooltip } from "recharts";
 import { SummaryBox, highlightNumbers } from "./utils";
 import {
   chartAxisTick,
   chartBarRadius,
   chartBarSize,
   chartColors,
-  getChartLabelClassName,
   getChartLabelStyle,
   chartMargins,
   chartSeriesColors,
+  chartTooltipItemStyle,
+  chartTooltipStyle,
 } from "./chartStyles";
 import {
   ReportChartCard,
   ReportChartLegend,
+  ReportKeyMetrics,
   ReportSectionHeader,
+  ReportSubmoduleHeader,
   ReportTableFrame
 } from "../../ReportSections";
 
+const CORE_SPORTS_SITES = new Set(["4", "6+9", "8", "BD+XK", "综合"]);
+
 export const AuditOverviewSportsInterception: React.FC = () => {
+  const [focusCoreSites, setFocusCoreSites] = useState(false);
+
   const renderComboLabel =
     (data: { comboLabel: string }[]) =>
-    ({ x, index }: any) => (
-      <g>
-        <rect x={x - 48} y={6} width="96" height="26" rx="3" fill="#ffffff" stroke="#0f172a" strokeWidth="1.5" />
-        <text x={x} y={23} fill="#0f172a" fontSize={14} fontWeight={700} textAnchor="middle">
-          综合 {data[index].comboLabel}
-        </text>
-      </g>
+    ({ x, y, index }: any) => (
+      <text
+        x={x}
+        y={Math.max(18, (y ?? 30) - 12)}
+        fill={chartColors.ink}
+        fontSize={14}
+        fontWeight={700}
+        fontFamily="var(--font-sans, sans-serif)"
+        stroke="#ffffff"
+        strokeWidth={4}
+        paintOrder="stroke fill"
+        strokeLinejoin="round"
+        textAnchor="middle"
+      >
+        综合 {data[index].comboLabel}
+      </text>
     );
 
   // Chart 1: 各系别体育拦截率趋势
@@ -79,7 +95,6 @@ export const AuditOverviewSportsInterception: React.FC = () => {
           x={x + width / 2}
           y={y - 8}
           textAnchor="middle"
-          className={getChartLabelClassName(numericValue, values)}
           {...getChartLabelStyle(numericValue, values)}
         >
           {numericValue}%
@@ -221,77 +236,94 @@ export const AuditOverviewSportsInterception: React.FC = () => {
   };
 
   return (
-    <div id="section-audit-sports-interception" className="flex flex-col gap-6">
-      {/* 模块标题 - 统一规范 */}
+    <div id="section-audit-sports-interception" className="report-module-stack">
+      {/* 模块标题 */}
       <ReportSectionHeader title="2.4 体育拦截分析" />
 
       {/* 统一总结模块 */}
-      <SummaryBox>
-        <div className="space-y-2.5">
-          <p className="text-sm text-slate-700 font-normal leading-relaxed">
-            {highlightNumbers(
-              "体育打水为[[主要拦截类型]]，批量打水占比达到 [[83.44%]]，其次为打负/租卖号（占比 [[9.56%]]）。站点分布主要以 [[4 站、8 站、6+9 站]] 为主，三站合计约占整体 [[69%]]。"
-            )}
-          </p>
-          <ul className="space-y-2 text-slate-700 pt-1">
-            <li className="flex items-start gap-2.5 text-sm font-normal leading-relaxed">
-              <span className="w-1.5 h-1.5 bg-slate-800 shrink-0 mt-2" />
-              <span>
-                <strong className="text-slate-950 font-bold">套利手段：</strong>
-                {highlightNumbers(
-                  "主要通过[[盘口水位优势]]进行打水及红利套利，同时部分职业玩家集中在[[小联赛]]进行打水。"
-                )}
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5 text-sm font-normal leading-relaxed">
-              <span className="w-1.5 h-1.5 bg-slate-800 shrink-0 mt-2" />
-              <span>
-                <strong className="text-slate-950 font-bold">发现方式：</strong>
-                {highlightNumbers(
-                  "主要通过[[提款审核]]、[[批量团体]]、[[账户关联分析]]、[[提前预警排查]]、[[三方反馈与预警群]]等渠道识别玩家套利行为。"
-                )}
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5 text-sm font-normal leading-relaxed">
-              <span className="w-1.5 h-1.5 bg-slate-800 shrink-0 mt-2" />
-              <span>
-                <strong className="text-slate-950 font-bold">处置措施：</strong>
-                {highlightNumbers(
-                  "针对问题玩家，依据风险程度采取[[降水]]、[[延迟处理]]、[[单笔警告]]、[[扣除本金]]或[[终止合作]]等手段。"
-                )}
-              </span>
-            </li>
-          </ul>
-        </div>
+      <SummaryBox
+        lead="[[体育批量打水为核心拦截类型]]，占比达 83.44%（其次打负/租卖号占 9.56%），主要集中于 4 站、6+9 站、8 站（三站合计占 59.89%）。"
+      >
+        <p className="text-base sm:text-[17px] text-slate-800 font-normal leading-relaxed">
+          {highlightNumbers(
+            "玩家多借助[[盘口水位优势]]或聚焦小联赛打水套利；团队主要通过[[提款审核、批量团体关联分析]]、提前预警排查及三方反馈识别异常，并依风险分级采取降水、延迟处理、单笔警告、扣除本金或终止合作等处置。"
+          )}
+        </p>
       </SummaryBox>
 
+      {/* 帕累托核心指标条 */}
+      <ReportKeyMetrics
+        columns={3}
+        items={[
+          {
+            label: "体育批量打水占比（11,573.25 万）",
+            value: "83.44%",
+            note: "打负/租卖号 9.56%（1,325.90 万）· 其他 5.30%",
+            emphasis: true,
+          },
+          {
+            label: "Top 3 核心站占比（4 / 6+9 / 8 站）",
+            value: "59.89%",
+            note: "合计 8,306.82 万 · 仅 4 站占 37.94%（5,261.67 万）",
+            emphasis: true,
+          },
+          {
+            label: "Q3 综合体育拦截率（Q2 为 6.50%）",
+            value: "6.60%",
+            note: "环比 +0.10pp · 各系与场馆稳定在 5.81%–6.70%",
+          },
+        ]}
+      />
+
       {/* 图表展示区 */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
         {/* 图表 1: 各系别体育拦截率趋势 */}
         <ReportChartCard
           title="各系别体育拦截率趋势"
-          description={highlightNumbers("三季度全盘综合体育拦截率 [[6.60%]]（二季度为 [[6.50%]]），B系（6.69%）、Y系（6.07%）与 BW（6.01%）表现平稳。")}
+          description={highlightNumbers("三季度整体体育拦截率 [[6.60%]]（较二季度 [[6.50%]] +0.10pp），B系（6.69%）、Y系（6.07%）与 BW（6.01%）表现平稳。")}
           legend={
             <ReportChartLegend
               items={[
                 { label: "B系", color: chartSeriesColors.secondary, shape: "rect" },
-                { label: "A系", color: chartSeriesColors.tertiary, shape: "rect" },
-                { label: "K系", color: chartSeriesColors.primary, shape: "rect" },
-                { label: "综合", color: "#0f172a", shape: "circle" },
+                { label: "Y系", color: chartSeriesColors.tertiary, shape: "rect" },
+                { label: "BW", color: chartSeriesColors.primary, shape: "rect" },
+                { label: "综合趋势", color: chartColors.ink, shape: "line" },
               ]}
             />
           }
-          footnote="注：左轴为各系别体育拦截率(%)，右轴为全盘综合拦截率(%)。"
+          footnote="注：纵轴局部放大至 4.5%–7.2% 区间以便辨识细微波动；虚线为综合体育拦截率走势（Q2→Q3 +0.10pp）。"
         >
           <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={siteSlData} margin={{ ...chartMargins.compact, top: 40 }} barSize={chartBarSize.grouped} barGap={14}>
-              <XAxis dataKey="quarter" tick={chartAxisTick} axisLine={{ stroke: chartColors.ink }} tickLine={false} />
-              <YAxis yAxisId="left" domain={[0, 10]} ticks={[0, 2.5, 5, 7.5, 10]} tick={chartAxisTick} axisLine={false} tickLine={false} />
-              <YAxis yAxisId="right" orientation="right" domain={[3.0, 8.0]} ticks={[3.0, 4.0, 5.0, 6.0, 7.0, 8.0]} tick={chartAxisTick} axisLine={false} tickLine={false} />
+            <ComposedChart data={siteSlData} margin={{ ...chartMargins.compact, top: 44 }} barSize={chartBarSize.grouped} barGap={20}>
+              <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
+              <XAxis dataKey="quarter" tick={{ ...chartAxisTick, fontFamily: "var(--font-sans, sans-serif)" }} axisLine={{ stroke: chartColors.line }} tickLine={false} />
+              <YAxis yAxisId="left" domain={[4.5, 7.2]} ticks={[4.5, 5.0, 5.5, 6.0, 6.5, 7.0]} tickFormatter={(v) => `${v}%`} tick={{ ...chartAxisTick, fontFamily: "var(--font-sans, sans-serif)" }} axisLine={false} tickLine={false} width={52} />
+              <Tooltip
+                cursor={{ fill: "rgba(241, 245, 249, 0.7)" }}
+                contentStyle={chartTooltipStyle}
+                itemStyle={chartTooltipItemStyle}
+                labelFormatter={(label) => `${label}`}
+                formatter={(val: any, name: string) => {
+                  const labels: Record<string, string> = { b_sys: "B系", y_sys: "Y系", bw_sys: "BW", comboVal: "综合" };
+                  return [`${Number(val).toFixed(2)}%`, labels[name] ?? name];
+                }}
+              />
               <Bar yAxisId="left" dataKey="b_sys" fill={chartSeriesColors.secondary} radius={chartBarRadius.standard} isAnimationActive={false} label={renderRateBarLabel(siteSlData.map((item) => item.b_sys))} />
               <Bar yAxisId="left" dataKey="y_sys" fill={chartSeriesColors.tertiary} radius={chartBarRadius.standard} isAnimationActive={false} label={renderRateBarLabel(siteSlData.map((item) => item.y_sys))} />
               <Bar yAxisId="left" dataKey="bw_sys" fill={chartSeriesColors.primary} radius={chartBarRadius.standard} isAnimationActive={false} label={renderRateBarLabel(siteSlData.map((item) => item.bw_sys))} />
-              <Line yAxisId="right" type="monotone" dataKey="comboVal" stroke="transparent" strokeWidth={0} legendType="none" isAnimationActive={false} dot={false} activeDot={false} label={renderComboLabel(siteSlData)} />
+              <Line
+                yAxisId="left"
+                type="monotone"
+                dataKey="comboVal"
+                stroke={chartColors.ink}
+                strokeWidth={2}
+                strokeDasharray="4 3"
+                legendType="none"
+                isAnimationActive={false}
+                dot={{ r: 4, fill: "#ffffff", stroke: chartColors.ink, strokeWidth: 2 }}
+                activeDot={{ r: 5 }}
+                label={renderComboLabel(siteSlData)}
+              />
             </ComposedChart>
           </ResponsiveContainer>
         </ReportChartCard>
@@ -299,107 +331,155 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         {/* 图表 2: 各场馆体育拦截率趋势 */}
         <ReportChartCard
           title="各场馆体育拦截率趋势"
-          description={highlightNumbers("各场馆体育拦截率维持在 [[5.81%~6.70%]]，冠名场馆（6.70%）与 IM 场馆（6.13%）盘口防护平稳。")}
+          description={highlightNumbers("各场馆体育拦截率维持在 [[5.81%~6.70%]]，冠名场馆（6.70%，+0.11pp）与熊猫场馆（5.81%，+0.13pp）稳中有升。")}
           legend={
             <ReportChartLegend
               items={[
                 { label: "IM", color: chartSeriesColors.secondary, shape: "rect" },
                 { label: "冠名", color: chartSeriesColors.tertiary, shape: "rect" },
                 { label: "熊猫", color: chartSeriesColors.primary, shape: "rect" },
-                { label: "综合", color: "#0f172a", shape: "circle" },
+                { label: "综合趋势", color: chartColors.ink, shape: "line" },
               ]}
             />
           }
-          footnote="注：左轴为各场馆体育拦截率(%)，右轴为全盘综合拦截率(%)。"
+          footnote="注：纵轴局部放大至 4.5%–7.2% 区间；IM 场馆 6.24%→6.13%（-0.11pp），冠名与熊猫均小幅上行。"
         >
           <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={venueSlData} margin={{ ...chartMargins.compact, top: 40 }} barSize={chartBarSize.grouped} barGap={14}>
-              <XAxis dataKey="quarter" tick={chartAxisTick} axisLine={{ stroke: chartColors.ink }} tickLine={false} />
-              <YAxis yAxisId="left" domain={[0, 10]} ticks={[0, 2.5, 5, 7.5, 10]} tick={chartAxisTick} axisLine={false} tickLine={false} />
-              <YAxis yAxisId="right" orientation="right" domain={[3.0, 8.0]} ticks={[3.0, 4.0, 5.0, 6.0, 7.0, 8.0]} tick={chartAxisTick} axisLine={false} tickLine={false} />
+            <ComposedChart data={venueSlData} margin={{ ...chartMargins.compact, top: 44 }} barSize={chartBarSize.grouped} barGap={20}>
+              <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
+              <XAxis dataKey="quarter" tick={{ ...chartAxisTick, fontFamily: "var(--font-sans, sans-serif)" }} axisLine={{ stroke: chartColors.line }} tickLine={false} />
+              <YAxis yAxisId="left" domain={[4.5, 7.2]} ticks={[4.5, 5.0, 5.5, 6.0, 6.5, 7.0]} tickFormatter={(v) => `${v}%`} tick={{ ...chartAxisTick, fontFamily: "var(--font-sans, sans-serif)" }} axisLine={false} tickLine={false} width={52} />
+              <Tooltip
+                cursor={{ fill: "rgba(241, 245, 249, 0.7)" }}
+                contentStyle={chartTooltipStyle}
+                itemStyle={chartTooltipItemStyle}
+                labelFormatter={(label) => `${label}`}
+                formatter={(val: any, name: string) => {
+                  const labels: Record<string, string> = { im_venue: "IM", title_venue: "冠名", panda_venue: "熊猫", comboVal: "综合" };
+                  return [`${Number(val).toFixed(2)}%`, labels[name] ?? name];
+                }}
+              />
               <Bar yAxisId="left" dataKey="im_venue" fill={chartSeriesColors.secondary} radius={chartBarRadius.standard} isAnimationActive={false} label={renderRateBarLabel(venueSlData.map((item) => item.im_venue))} />
               <Bar yAxisId="left" dataKey="title_venue" fill={chartSeriesColors.tertiary} radius={chartBarRadius.standard} isAnimationActive={false} label={renderRateBarLabel(venueSlData.map((item) => item.title_venue))} />
               <Bar yAxisId="left" dataKey="panda_venue" fill={chartSeriesColors.primary} radius={chartBarRadius.standard} isAnimationActive={false} label={renderRateBarLabel(venueSlData.map((item) => item.panda_venue))} />
-              <Line yAxisId="right" type="monotone" dataKey="comboVal" stroke="transparent" strokeWidth={0} legendType="none" isAnimationActive={false} dot={false} activeDot={false} label={renderComboLabel(venueSlData)} />
+              <Line
+                yAxisId="left"
+                type="monotone"
+                dataKey="comboVal"
+                stroke={chartColors.ink}
+                strokeWidth={2}
+                strokeDasharray="4 3"
+                legendType="none"
+                isAnimationActive={false}
+                dot={{ r: 4, fill: "#ffffff", stroke: chartColors.ink, strokeWidth: 2 }}
+                activeDot={{ r: 5 }}
+                label={renderComboLabel(venueSlData)}
+              />
             </ComposedChart>
           </ResponsiveContainer>
         </ReportChartCard>
       </div>
 
       {/* 体育拦截分类与站点明细大表 */}
-      <ReportTableFrame noScroll>
-        <table className="w-full report-data-table border-collapse whitespace-nowrap text-[10px] sm:text-[10.5px] lg:text-[11.5px]">
+      <div className="report-module-stack">
+        <ReportSubmoduleHeader
+          title="体育拦截分类与站点明细（Q3）"
+          rightContent={
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="tabular-nums">单位：万元 / 占比（%）</span>
+              <button
+                type="button"
+                onClick={() => setFocusCoreSites((prev) => !prev)}
+                className="print:hidden border border-slate-300 bg-white px-2.5 py-1 text-sm font-medium text-slate-800 hover:border-slate-500 hover:text-slate-950 transition-colors cursor-pointer"
+              >
+                {focusCoreSites ? "展开全部 10 站明细" : "聚焦核心 Top 5 站点"}
+              </button>
+            </div>
+          }
+        />
+        <ReportTableFrame>
+          <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px] xl:text-[14.5px]">
           <thead>
-            <tr className="border-b border-slate-300 font-bold text-slate-900 bg-slate-100/90">
-              <th rowSpan={3} className="text-left py-2 px-2 border-r border-slate-300">站点</th>
-              <th rowSpan={3} className="text-right py-2 px-2 border-r border-slate-300 bg-blue-100/60 text-blue-950">合计</th>
-              <th colSpan={6} className="text-center py-1 px-1.5 border-b border-r border-slate-300">体育打水</th>
-              <th colSpan={4} className="text-center py-1 px-1.5 border-b border-r border-slate-300">出货</th>
-              <th colSpan={2} className="text-center py-1 px-1.5 border-b border-r border-slate-300">快咨询</th>
-              <th colSpan={2} className="text-center py-1 px-1.5 border-b border-slate-300">其他</th>
+            <tr className="border-b border-slate-200 font-semibold text-slate-900 bg-slate-50">
+              <th rowSpan={3} className="text-left py-2.5 px-2.5 border-r border-slate-200">站点</th>
+              <th rowSpan={3} className="text-right py-2.5 px-2.5 border-r border-slate-200 bg-slate-100/80 text-slate-950">合计</th>
+              <th colSpan={6} className="text-center py-2 px-1.5 border-b border-r border-slate-200">体育打水</th>
+              <th colSpan={4} className="text-center py-2 px-1.5 border-b border-r border-slate-200">出货</th>
+              <th colSpan={2} className="text-center py-2 px-1.5 border-b border-r border-slate-200">快咨询</th>
+              <th colSpan={2} className="text-center py-2 px-1.5 border-b border-slate-200">其他</th>
             </tr>
-            <tr className="border-b border-slate-300 font-bold text-slate-800 text-[9.5px] sm:text-[10px] lg:text-[11px] bg-slate-50">
-              <th colSpan={2} className="text-center py-0.5 px-1 border-r border-slate-300">批量打水</th>
-              <th colSpan={2} className="text-center py-0.5 px-1 border-r border-slate-300">打负、租卖号</th>
-              <th colSpan={2} className="text-center py-0.5 px-1 border-r border-slate-300">其他打水</th>
-              <th colSpan={2} className="text-center py-0.5 px-1 border-r border-slate-300">野鸡、协议球</th>
-              <th colSpan={2} className="text-center py-0.5 px-1 border-r border-slate-300">其他出货</th>
-              <th colSpan={2} className="text-center py-0.5 px-1 border-r border-slate-300">夹盘、卡进球</th>
-              <th colSpan={2} className="text-center py-0.5 px-1">其他</th>
+            <tr className="border-b border-slate-200 font-semibold text-slate-800 text-[14px] bg-slate-50/70">
+              <th colSpan={2} className="text-center py-1.5 px-1 border-r border-slate-200">批量打水</th>
+              <th colSpan={2} className="text-center py-1.5 px-1 border-r border-slate-200">打负、租卖号</th>
+              <th colSpan={2} className="text-center py-1.5 px-1 border-r border-slate-200">其他打水</th>
+              <th colSpan={2} className="text-center py-1.5 px-1 border-r border-slate-200">野鸡、协议球</th>
+              <th colSpan={2} className="text-center py-1.5 px-1 border-r border-slate-200">其他出货</th>
+              <th colSpan={2} className="text-center py-1.5 px-1 border-r border-slate-200">夹盘、卡进球</th>
+              <th colSpan={2} className="text-center py-1.5 px-1">其他</th>
             </tr>
-            <tr className="border-b border-slate-300 text-slate-700 font-semibold text-[9.5px] sm:text-[10px] lg:text-[10.5px] bg-slate-50/80">
-              {categoryDetailColumns.flatMap((_, index) => [
-                <th key={`${index}-amount`} className="text-right py-1 px-1">金额</th>,
-                <th key={`${index}-pct`} className={`text-center py-1 px-1 ${index < categoryDetailColumns.length - 1 ? "border-r border-slate-300" : ""}`}>占比</th>,
-              ])}
+            <tr className="border-b border-slate-300 text-slate-700 font-medium text-[14px] bg-slate-50/50">
+              {categoryDetailColumns.flatMap((_, index) => {
+                const isLastCol = index === categoryDetailColumns.length - 1;
+                return [
+                  <th key={`${index}-amount`} className="text-right py-2 px-1">金额</th>,
+                  <th key={`${index}-pct`} className={`text-right py-2 pl-1 ${!isLastCol ? "pr-2.5 border-r border-slate-200" : "pr-2"}`}>占比</th>,
+                ];
+              })}
             </tr>
           </thead>
-          <tbody className="bg-white divide-y divide-slate-100 tabular-nums font-mono">
+          <tbody className="bg-white divide-y divide-slate-100 tabular-nums">
             {categoryDetailData.map((row, idx) => {
               const isMain = row.col1_pct && parseFloat(row.col1_pct) > 30;
+              const isHiddenOnFocus = focusCoreSites && !CORE_SPORTS_SITES.has(row.site);
               return (
-                <tr key={idx} className={idx % 2 === 0 ? "bg-white hover:bg-slate-50/70" : "bg-slate-50/40 hover:bg-slate-50/90"}>
-                  <td className="text-left font-bold text-slate-900 py-1.5 px-2 border-r border-slate-200">{row.site}</td>
-                  <td className="text-right tabular-nums font-bold text-blue-900 py-1.5 px-2 border-r border-slate-200 bg-blue-50/20">{getCategoryDetailRowTotal(row)}</td>
+                <tr
+                  key={idx}
+                  className={`${idx % 2 === 0 ? "bg-white" : "bg-slate-50/40"} ${
+                    isHiddenOnFocus ? "hidden print:table-row" : ""
+                  }`}
+                >
+                  <td className="text-left font-semibold text-slate-900 py-2 px-2.5 border-r border-slate-200">{row.site}</td>
+                  <td className="text-right tabular-nums font-semibold text-slate-950 py-2 px-2.5 border-r border-slate-200 bg-slate-50/70">{getCategoryDetailRowTotal(row)}</td>
                   {categoryDetailColumns.flatMap((_, columnIndex) => {
                     const key = `col${columnIndex + 1}`;
                     const isCol1 = columnIndex === 0;
                     const isLastCol = columnIndex === categoryDetailColumns.length - 1;
 
                     return [
-                      <td key={`${row.site}-${key}-amount`} className={`text-right tabular-nums py-1.5 px-1 ${isCol1 && isMain ? "font-bold text-slate-900" : "text-slate-700"}`}>{row[`${key}_amt` as keyof typeof row]}</td>,
-                      <td key={`${row.site}-${key}-pct`} className={`text-center tabular-nums py-1.5 px-1 ${!isLastCol ? "border-r border-slate-200" : ""} ${isCol1 && isMain ? "font-bold text-slate-900" : "text-slate-600"}`}>{row[`${key}_pct` as keyof typeof row]}</td>,
+                      <td key={`${row.site}-${key}-amount`} className={`text-right tabular-nums py-2 px-1 ${isCol1 && isMain ? "font-semibold text-slate-950" : "text-slate-700"}`}>{row[`${key}_amt` as keyof typeof row]}</td>,
+                      <td key={`${row.site}-${key}-pct`} className={`text-right tabular-nums py-2 pl-1 ${!isLastCol ? "pr-2.5 border-r border-slate-200" : "pr-2"} ${isCol1 && isMain ? "font-semibold text-slate-950" : "text-slate-600"}`}>{row[`${key}_pct` as keyof typeof row]}</td>,
                     ];
                   })}
                 </tr>
               );
             })}
           </tbody>
-          <tfoot className="border-t-2 border-slate-300 bg-slate-50 tabular-nums font-mono text-slate-900 font-bold">
+          <tfoot className="border-t border-slate-300 bg-slate-50 tabular-nums text-slate-900 font-semibold">
             <tr className="border-b border-slate-200">
-              <td className="text-left font-bold py-2 px-2 border-r border-slate-200">小计</td>
-              <td className="text-right tabular-nums text-blue-900 font-bold py-2 px-2 border-r border-slate-200 bg-blue-50/30">{categoryDetailSubtotal.total}</td>
+              <td className="text-left font-semibold py-2.5 px-2.5 border-r border-slate-200">小计</td>
+              <td className="text-right tabular-nums text-slate-950 font-semibold py-2.5 px-2.5 border-r border-slate-200 bg-slate-100/70">{categoryDetailSubtotal.total}</td>
               {categoryDetailSubtotal.columns.flatMap((amount, index) => {
                 const isLastCol = index === categoryDetailSubtotal.columns.length - 1;
                 return [
-                  <td key={`subtotal-${index}-amount`} className="text-right tabular-nums text-slate-800 py-2 px-1">{amount}</td>,
-                  <td key={`subtotal-${index}-pct`} className={`text-center tabular-nums text-slate-600 py-2 px-1 ${!isLastCol ? "border-r border-slate-200" : ""}`}>100%</td>,
+                  <td key={`subtotal-${index}-amount`} className="text-right tabular-nums text-slate-800 py-2.5 px-1">{amount}</td>,
+                  <td key={`subtotal-${index}-pct`} className={`text-right tabular-nums text-slate-600 py-2.5 pl-1 ${!isLastCol ? "pr-2.5 border-r border-slate-200" : "pr-2"}`}>100%</td>,
                 ];
               })}
             </tr>
-            <tr className="bg-slate-100/90 font-bold border-t border-slate-300 border-b-2 border-slate-900">
-              <td className="text-left font-bold py-2 px-2 border-r border-slate-200">总计</td>
-              <td className="text-right tabular-nums font-bold text-blue-900 py-2 px-2 border-r border-slate-200 bg-blue-100/40">{categoryDetailTotalPct.total}</td>
+            <tr className="bg-slate-100/80 font-semibold border-t-[1.5px] border-t-slate-400">
+              <td className="text-left font-semibold py-2.5 px-2.5 border-r border-slate-200 text-slate-950">总计</td>
+              <td className="text-right tabular-nums font-bold text-[#1e40af] py-2.5 px-2.5 border-r border-slate-200 bg-slate-200/55">{categoryDetailTotalPct.total}</td>
               {categoryDetailTotalPct.columns.map((pct, index) => {
                 const isLastCol = index === categoryDetailTotalPct.columns.length - 1;
                 return (
-                  <td key={`total-${index}`} colSpan={2} className={`text-center tabular-nums text-slate-800 py-2 px-1 ${!isLastCol ? "border-r border-slate-200" : ""}`}>{pct}</td>
+                  <td key={`total-${index}`} colSpan={2} className={`text-center tabular-nums py-2.5 px-1 ${index === 0 ? "font-bold text-[#1e40af]" : "text-slate-800"} ${!isLastCol ? "border-r border-slate-200" : ""}`}>{pct}</td>
                 );
               })}
             </tr>
           </tfoot>
         </table>
-      </ReportTableFrame>
+        </ReportTableFrame>
+      </div>
     </div>
   );
 };

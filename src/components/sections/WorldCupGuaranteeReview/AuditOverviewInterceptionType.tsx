@@ -1,8 +1,17 @@
-import React from "react";
+import React, { useState } from "react";
 import { SummaryBox, highlightNumbers } from "./utils";
-import { ReportSectionHeader, ReportTableFrame } from "../../ReportSections";
+import {
+  ReportKeyMetrics,
+  ReportSectionHeader,
+  ReportSubmoduleHeader,
+  ReportTableFrame,
+} from "../../ReportSections";
+
+const CORE_SITES_22 = new Set(["4", "8", "6+9", "BD+XK", "综合"]);
 
 export const AuditOverviewInterceptionType: React.FC = () => {
+  const [focusCoreSites, setFocusCoreSites] = useState(false);
+
   const tableData = [
     {
       site: "1",
@@ -157,114 +166,148 @@ export const AuditOverviewInterceptionType: React.FC = () => {
   ];
 
   return (
-    <div id="section-audit-interception-type" className="flex flex-col gap-6">
-      {/* 模块标题 - 统一规范 */}
+    <div id="section-audit-interception-type" className="report-module-stack">
+      {/* 模块标题 */}
       <ReportSectionHeader title="2.2 拦截类型与站点分布" />
 
       {/* 统一总结模块 */}
-      <SummaryBox>
-        <div className="space-y-2 text-sm text-slate-700 font-normal leading-relaxed">
-          <p>
-            <strong className="text-slate-950 font-bold">核心拦截结构：</strong>
-            {highlightNumbers(
-              "体育类为[[主要拦截部分]]，占比达 [[46.6%]]。"
-            )}
-          </p>
-          <p>
-            <strong className="text-slate-950 font-bold">红利拦截明细：</strong>
-            {highlightNumbers(
-              "红利类拦截以[[场馆首存及投注豪礼]]为主，两者总计占红利分类的 [[64%]]。"
-            )}
-          </p>
-          <p>
-            <strong className="text-slate-950 font-bold">其他拦截分布：</strong>
-            {highlightNumbers(
-              "其他类拦截占比 [[21.2%]]，主要以[[电竞与彩票]]等为主。"
-            )}
-          </p>
-        </div>
+      <SummaryBox
+        lead="三季度全平台累计拦截 [[29,765.92 万]]（环比 +9.30%），[[体育类为主导（46.60%）]]，前三大核心站点（4 / 8 / 6+9 站）合计贡献 58.87%。"
+      >
+        <p className="text-base sm:text-[17px] text-slate-800 font-normal leading-relaxed">
+          {highlightNumbers(
+            "细分结构中，其他类（21.25%）以[[电竞与彩票]]为主，代理类占 19.67%，红利类（12.49%）以[[场馆首存及投注豪礼]]为主（两者合计占红利分类 64%）。"
+          )}
+        </p>
       </SummaryBox>
 
+      {/* 帕累托核心指标条 */}
+      <ReportKeyMetrics
+        columns={3}
+        items={[
+          {
+            label: "Q3 全平台总拦截（较 Q2 27,233.47 万）",
+            value: "29,765.92 万",
+            note: "环比 +9.30%（+2,532.45 万）",
+          },
+          {
+            label: "Top 3 核心站集中度（4 / 8 / 6+9 站）",
+            value: "58.87%",
+            note: "合计 17,523.93 万 · 仅 4 站占 34.82%",
+            emphasis: true,
+          },
+          {
+            label: "第一大风险类别（体育类）",
+            value: "46.60%",
+            note: "13,870.01 万 · 其他 21.25% · 代理 19.67%",
+            emphasis: true,
+          },
+        ]}
+      />
+
       {/* 表格数据展示 */}
-      <ReportTableFrame noScroll>
-        <table className="w-full report-data-table border-collapse whitespace-nowrap text-[11px] sm:text-xs">
+      <div className="report-module-stack">
+        <ReportSubmoduleHeader
+          title="各站点拦截类型分布明细（Q2 vs Q3）"
+          rightContent={
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="tabular-nums">单位：万元 / 占比（%）</span>
+              <button
+                type="button"
+                onClick={() => setFocusCoreSites((prev) => !prev)}
+                className="print:hidden border border-slate-300 bg-white px-2.5 py-1 text-sm font-medium text-slate-800 hover:border-slate-500 hover:text-slate-950 transition-colors cursor-pointer"
+              >
+                {focusCoreSites ? "展开全部 10 站明细" : "聚焦核心 Top 5 站点"}
+              </button>
+            </div>
+          }
+        />
+        <ReportTableFrame>
+          <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px] xl:text-[14.5px]">
           <thead>
-            <tr className="border-b border-slate-300 text-slate-900 font-bold">
-              <th rowSpan={2} className="py-2 px-2.5 text-left bg-slate-100/90 border-r border-slate-300">站点</th>
-              <th colSpan={2} className="py-1.5 px-1.5 text-center bg-slate-100/90 border-r border-slate-300">2026第2季度总计</th>
-              <th colSpan={2} className="py-1.5 px-1.5 text-center bg-blue-100/60 text-blue-950 border-r border-slate-300">2026第3季度总计</th>
-              <th colSpan={2} className="py-1.5 px-1.5 text-center bg-slate-100/90 border-r border-slate-300">代理类</th>
-              <th colSpan={2} className="py-1.5 px-1.5 text-center bg-slate-100/90 border-r border-slate-300">体育类</th>
-              <th colSpan={2} className="py-1.5 px-1.5 text-center bg-slate-100/90 border-r border-slate-300">红利类</th>
-              <th colSpan={2} className="py-1.5 px-1.5 text-center bg-slate-100/90">其他</th>
+            <tr className="border-b border-slate-200 text-slate-900 font-semibold bg-slate-50">
+              <th rowSpan={2} className="py-2.5 px-2.5 text-left border-r border-slate-200">站点</th>
+              <th colSpan={2} className="py-2 px-1.5 text-center border-r border-slate-200">2026第2季度总计</th>
+              <th colSpan={2} className="py-2 px-1.5 text-center bg-slate-100/80 text-slate-950 border-r border-slate-200">2026第3季度总计</th>
+              <th colSpan={2} className="py-2 px-1.5 text-center border-r border-slate-200">代理类</th>
+              <th colSpan={2} className="py-2 px-1.5 text-center border-r border-slate-200">体育类</th>
+              <th colSpan={2} className="py-2 px-1.5 text-center border-r border-slate-200">红利类</th>
+              <th colSpan={2} className="py-2 px-1.5 text-center">其他</th>
             </tr>
-            <tr className="border-b border-slate-300 text-slate-700 font-semibold bg-slate-50 text-[10.5px] sm:text-[11px]">
-              <th className="py-1 px-1.5 text-right">金额</th>
-              <th className="py-1 px-1.5 text-center border-r border-slate-300">占比</th>
-              <th className="py-1 px-1.5 text-right">金额</th>
-              <th className="py-1 px-1.5 text-center border-r border-slate-300">占比</th>
-              <th className="py-1 px-1.5 text-right">金额</th>
-              <th className="py-1 px-1.5 text-center border-r border-slate-300">占比</th>
-              <th className="py-1 px-1.5 text-right">金额</th>
-              <th className="py-1 px-1.5 text-center border-r border-slate-300">占比</th>
-              <th className="py-1 px-1.5 text-right">金额</th>
-              <th className="py-1 px-1.5 text-center border-r border-slate-300">占比</th>
-              <th className="py-1 px-1.5 text-right">金额</th>
-              <th className="py-1 px-1.5 text-center">占比</th>
+            <tr className="border-b border-slate-300 text-slate-700 font-medium bg-slate-50/60 text-[14px]">
+              <th className="py-2 px-1.5 text-right">金额</th>
+              <th className="py-2 pl-1.5 pr-2.5 text-right border-r border-slate-200">占比</th>
+              <th className="py-2 px-1.5 text-right bg-slate-100/60 text-slate-950">金额</th>
+              <th className="py-2 pl-1.5 pr-2.5 text-right border-r border-slate-200 bg-slate-100/60 text-slate-950">占比</th>
+              <th className="py-2 px-1.5 text-right">金额</th>
+              <th className="py-2 pl-1.5 pr-2.5 text-right border-r border-slate-200">占比</th>
+              <th className="py-2 px-1.5 text-right">金额</th>
+              <th className="py-2 pl-1.5 pr-2.5 text-right border-r border-slate-200">占比</th>
+              <th className="py-2 px-1.5 text-right">金额</th>
+              <th className="py-2 pl-1.5 pr-2.5 text-right border-r border-slate-200">占比</th>
+              <th className="py-2 px-1.5 text-right">金额</th>
+              <th className="py-2 pl-1.5 pr-2 text-right">占比</th>
             </tr>
           </thead>
-          <tbody className="tabular-nums font-mono">
+          <tbody className="tabular-nums divide-y divide-slate-100">
             {tableData.map((row, idx) => {
               const isMainSports = row.sports_pct && parseFloat(row.sports_pct) > 30;
+              const isHiddenOnFocus = focusCoreSites && !CORE_SITES_22.has(row.site);
               return (
-                <tr key={idx} className={idx % 2 === 0 ? "bg-white hover:bg-slate-50/70" : "bg-slate-50/40 hover:bg-slate-50/90"}>
-                  <td className="py-1.5 px-2.5 text-left font-bold text-slate-900 border-r border-slate-200">{row.site}</td>
-                  <td className="py-1.5 px-1.5 text-right text-slate-700">{row.q2_amt}</td>
-                  <td className="py-1.5 px-1.5 text-center border-r border-slate-200 text-slate-600">{row.q2_pct}</td>
-                  <td className="py-1.5 px-1.5 text-right font-bold text-slate-950 bg-blue-50/20">{row.q3_amt}</td>
-                  <td className="py-1.5 px-1.5 text-center font-bold text-slate-950 border-r border-slate-200 bg-blue-50/20">{row.q3_pct}</td>
-                  <td className="py-1.5 px-1.5 text-right text-slate-700">{row.agent_amt}</td>
-                  <td className="py-1.5 px-1.5 text-center border-r border-slate-200 text-slate-600">{row.agent_pct}</td>
-                  <td className={`py-1.5 px-1.5 text-right ${isMainSports ? "font-bold text-blue-900 bg-blue-50/30" : "text-slate-700"}`}>{row.sports_amt}</td>
-                  <td className={`py-1.5 px-1.5 text-center border-r border-slate-200 ${isMainSports ? "font-bold text-blue-900 bg-blue-50/30" : "text-slate-600"}`}>{row.sports_pct}</td>
-                  <td className="py-1.5 px-1.5 text-right text-slate-700">{row.bonus_amt}</td>
-                  <td className="py-1.5 px-1.5 text-center border-r border-slate-200 text-slate-600">{row.bonus_pct}</td>
-                  <td className="py-1.5 px-1.5 text-right text-slate-700">{row.other_amt}</td>
-                  <td className="py-1.5 px-1.5 text-center text-slate-600">{row.other_pct}</td>
+                <tr
+                  key={idx}
+                  className={`${idx % 2 === 0 ? "bg-white" : "bg-slate-50/40"} ${
+                    isHiddenOnFocus ? "hidden print:table-row" : ""
+                  }`}
+                >
+                  <td className="py-2 px-2.5 text-left font-semibold text-slate-900 border-r border-slate-200">{row.site}</td>
+                  <td className="py-2 px-1.5 text-right text-slate-700">{row.q2_amt}</td>
+                  <td className="py-2 pl-1.5 pr-2.5 text-right border-r border-slate-200 text-slate-600">{row.q2_pct}</td>
+                  <td className="py-2 px-1.5 text-right font-semibold text-slate-950 bg-slate-50/70">{row.q3_amt}</td>
+                  <td className="py-2 pl-1.5 pr-2.5 text-right font-semibold text-slate-900 border-r border-slate-200 bg-slate-50/70">{row.q3_pct}</td>
+                  <td className="py-2 px-1.5 text-right text-slate-700">{row.agent_amt}</td>
+                  <td className="py-2 pl-1.5 pr-2.5 text-right border-r border-slate-200 text-slate-600">{row.agent_pct}</td>
+                  <td className={`py-2 px-1.5 text-right ${isMainSports ? "font-semibold text-slate-950" : "text-slate-700"}`}>{row.sports_amt}</td>
+                  <td className={`py-2 pl-1.5 pr-2.5 text-right border-r border-slate-200 ${isMainSports ? "font-semibold text-slate-950" : "text-slate-600"}`}>{row.sports_pct}</td>
+                  <td className="py-2 px-1.5 text-right text-slate-700">{row.bonus_amt}</td>
+                  <td className="py-2 pl-1.5 pr-2.5 text-right border-r border-slate-200 text-slate-600">{row.bonus_pct}</td>
+                  <td className="py-2 px-1.5 text-right text-slate-700">{row.other_amt}</td>
+                  <td className="py-2 pl-1.5 pr-2 text-right text-slate-600">{row.other_pct}</td>
                 </tr>
               );
             })}
           </tbody>
-          <tfoot className="border-t-2 border-slate-300 bg-slate-50 font-bold font-mono">
+          <tfoot className="border-t border-slate-300 bg-slate-50 font-semibold tabular-nums">
             <tr className="border-b border-slate-200">
-              <td className="py-2 px-2.5 text-left font-bold border-r border-slate-200">小计</td>
-              <td className="py-2 px-1.5 text-right font-mono font-bold text-slate-900">27,233.47</td>
-              <td className="py-2 px-1.5 text-center font-mono border-r border-slate-200 text-slate-600">100%</td>
-              <td className="py-2 px-1.5 text-right font-mono font-bold text-blue-900 bg-blue-50/30">29,765.92</td>
-              <td className="py-2 px-1.5 text-center font-mono font-bold text-blue-900 border-r border-slate-200 bg-blue-50/30">100%</td>
-              <td className="py-2 px-1.5 text-right font-mono text-slate-800">5,854.86</td>
-              <td className="py-2 px-1.5 text-center font-mono border-r border-slate-200 text-slate-600">100%</td>
-              <td className="py-2 px-1.5 text-right font-mono font-bold text-slate-900">13,870.01</td>
-              <td className="py-2 px-1.5 text-center font-mono font-bold border-r border-slate-200 text-slate-600">100%</td>
-              <td className="py-2 px-1.5 text-right font-mono text-slate-800">3,717.27</td>
-              <td className="py-2 px-1.5 text-center font-mono border-r border-slate-200 text-slate-600">100%</td>
-              <td className="py-2 px-1.5 text-right font-mono text-slate-800">6,323.78</td>
-              <td className="py-2 px-1.5 text-center font-mono text-slate-600">100%</td>
+              <td className="py-2.5 px-2.5 text-left font-semibold border-r border-slate-200 text-slate-900">小计</td>
+              <td className="py-2.5 px-1.5 text-right text-slate-800">27,233.47</td>
+              <td className="py-2.5 pl-1.5 pr-2.5 text-right border-r border-slate-200 text-slate-600">100%</td>
+              <td className="py-2.5 px-1.5 text-right font-semibold text-slate-950 bg-slate-100/70">29,765.92</td>
+              <td className="py-2.5 pl-1.5 pr-2.5 text-right font-semibold text-slate-950 border-r border-slate-200 bg-slate-100/70">100%</td>
+              <td className="py-2.5 px-1.5 text-right text-slate-800">5,854.86</td>
+              <td className="py-2.5 pl-1.5 pr-2.5 text-right border-r border-slate-200 text-slate-600">100%</td>
+              <td className="py-2.5 px-1.5 text-right text-slate-900">13,870.01</td>
+              <td className="py-2.5 pl-1.5 pr-2.5 text-right border-r border-slate-200 text-slate-600">100%</td>
+              <td className="py-2.5 px-1.5 text-right text-slate-800">3,717.27</td>
+              <td className="py-2.5 pl-1.5 pr-2.5 text-right border-r border-slate-200 text-slate-600">100%</td>
+              <td className="py-2.5 px-1.5 text-right text-slate-800">6,323.78</td>
+              <td className="py-2.5 pl-1.5 pr-2 text-right text-slate-600">100%</td>
             </tr>
-            <tr className="bg-slate-100/90 font-bold border-t border-slate-300 border-b-2 border-slate-900">
-              <td className="py-2 px-2.5 text-left font-bold border-r border-slate-200">总计</td>
-              <td className="py-2 px-1.5 text-right font-mono font-bold text-slate-900">27,233.47</td>
-              <td className="py-2 px-1.5 text-center font-mono font-bold border-r border-slate-200 text-slate-600">100%</td>
-              <td className="py-2 px-1.5 text-right font-mono font-bold text-blue-900 bg-blue-100/40">29,765.92</td>
-              <td className="py-2 px-1.5 text-center font-mono font-bold text-blue-900 border-r border-slate-200 bg-blue-100/40">100%</td>
-              <td colSpan={2} className="py-2 px-1.5 font-mono text-center border-r border-slate-200 text-slate-800">19.67%</td>
-              <td colSpan={2} className="py-2 px-1.5 font-mono text-center font-bold text-slate-950 border-r border-slate-200">46.60%</td>
-              <td colSpan={2} className="py-2 px-1.5 font-mono text-center border-r border-slate-200 text-slate-800">12.49%</td>
-              <td colSpan={2} className="py-2 px-1.5 font-mono text-center text-slate-800">21.25%</td>
+            <tr className="bg-slate-100/80 font-semibold border-t-[1.5px] border-t-slate-400">
+              <td className="py-2.5 px-2.5 text-left font-semibold border-r border-slate-200 text-slate-950">总计</td>
+              <td className="py-2.5 px-1.5 text-right text-slate-900">27,233.47</td>
+              <td className="py-2.5 pl-1.5 pr-2.5 text-right border-r border-slate-200 text-slate-600">100%</td>
+              <td className="py-2.5 px-1.5 text-right font-bold text-[#1e40af] bg-slate-200/55">29,765.92</td>
+              <td className="py-2.5 pl-1.5 pr-2.5 text-right font-bold text-slate-950 border-r border-slate-200 bg-slate-200/55">100%</td>
+              <td colSpan={2} className="py-2.5 px-1.5 text-center border-r border-slate-200 text-slate-800">19.67%</td>
+              <td colSpan={2} className="py-2.5 px-1.5 text-center font-bold text-[#1e40af] border-r border-slate-200">46.60%</td>
+              <td colSpan={2} className="py-2.5 px-1.5 text-center border-r border-slate-200 text-slate-800">12.49%</td>
+              <td colSpan={2} className="py-2.5 px-1.5 text-center text-slate-800">21.25%</td>
             </tr>
           </tfoot>
         </table>
-      </ReportTableFrame>
+        </ReportTableFrame>
+      </div>
     </div>
   );
 };

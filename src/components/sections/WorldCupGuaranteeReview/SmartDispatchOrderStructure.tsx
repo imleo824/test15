@@ -1,6 +1,6 @@
 import React from "react";
 import {
-  ComposedChart,
+  BarChart,
   Bar,
   XAxis,
   YAxis,
@@ -10,158 +10,58 @@ import {
   Tooltip,
   LabelList,
 } from "recharts";
-import { ReportBadge, ReportChartCard } from "../../ReportSections";
+import { ReportChartCard } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 import {
   chartAxisTick,
   chartColors,
-  chartBarRadius,
   chartTooltipStyle,
 } from "./chartStyles";
 
-// 横坐标为三大角色（外包、总部、系统），每个角色包含 1月至9月（及9.30全量）所有月份的柱子
-export interface RoleMonthlyData {
-  role: string;
-  tag: string;
-  m1: number;
-  m1Label: string;
-  m2: number;
-  m2Label: string;
-  m3: number;
-  m3Label: string;
-  m4: number;
-  m4Label: string;
-  m5: number;
-  m5Label: string;
-  m6: number;
-  m6Label: string;
-  m7: number;
-  m7Label: string;
-  m8: number;
-  m8Label: string;
-  m9: number;
-  m9Label: string;
-  m9_30: number;
-  m9_30Label: string;
+interface MonthlyShareItem {
+  period: string;
+  system: number;
+  hq: number;
+  outsource: number;
+  isMilestone?: boolean;
 }
 
-export const roleGroupedData: RoleMonthlyData[] = [
-  {
-    role: "外包",
-    tag: "1~8月均质检率 1.91%",
-    m1: 9.80,
-    m1Label: "9.80%",
-    m2: 9.04,
-    m2Label: "9.04%",
-    m3: 11.93,
-    m3Label: "11.93%",
-    m4: 11.03,
-    m4Label: "11.03%",
-    m5: 10.39,
-    m5Label: "10.39%",
-    m6: 7.73,
-    m6Label: "7.73%",
-    m7: 9.14,
-    m7Label: "9.14%",
-    m8: 11.92,
-    m8Label: "11.92%",
-    m9: 6.99,
-    m9Label: "6.99%",
-    m9_30: 0.63,
-    m9_30Label: "0.63%",
-  },
-  {
-    role: "总部",
-    tag: "1~8月均质检率 0.84%",
-    m1: 37.55,
-    m1Label: "37.55%",
-    m2: 45.36,
-    m2Label: "45.36%",
-    m3: 37.60,
-    m3Label: "37.60%",
-    m4: 38.64,
-    m4Label: "38.64%",
-    m5: 35.14,
-    m5Label: "35.14%",
-    m6: 44.02,
-    m6Label: "44.02%",
-    m7: 42.85,
-    m7Label: "42.85%",
-    m8: 39.71,
-    m8Label: "39.71%",
-    m9: 37.24,
-    m9Label: "37.24%",
-    m9_30: 34.37,
-    m9_30Label: "34.37%",
-  },
-  {
-    role: "系统",
-    tag: "1~8月均质检率 0.14%",
-    m1: 52.66,
-    m1Label: "52.66%",
-    m2: 45.61,
-    m2Label: "45.61%",
-    m3: 50.47,
-    m3Label: "50.47%",
-    m4: 50.33,
-    m4Label: "50.33%",
-    m5: 54.47,
-    m5Label: "54.47%",
-    m6: 48.25,
-    m6Label: "48.25%",
-    m7: 48.01,
-    m7Label: "48.01%",
-    m8: 48.37,
-    m8Label: "48.37%",
-    m9: 55.77,
-    m9Label: "55.77%",
-    m9_30: 65.00,
-    m9_30Label: "65.00%",
-  },
+const monthlyShareData: MonthlyShareItem[] = [
+  { period: "1月", system: 52.66, hq: 37.55, outsource: 9.80 },
+  { period: "2月", system: 45.61, hq: 45.36, outsource: 9.04 },
+  { period: "3月", system: 50.47, hq: 37.60, outsource: 11.93 },
+  { period: "4月", system: 50.33, hq: 38.64, outsource: 11.03 },
+  { period: "5月", system: 54.47, hq: 35.14, outsource: 10.39 },
+  { period: "6月", system: 48.25, hq: 44.02, outsource: 7.73 },
+  { period: "7月", system: 48.01, hq: 42.85, outsource: 9.14 },
+  { period: "8月", system: 48.37, hq: 39.71, outsource: 11.92 },
+  { period: "9月", system: 55.77, hq: 37.24, outsource: 6.99 },
+  { period: "9.30全量", system: 65.00, hq: 34.37, outsource: 0.63, isMilestone: true },
 ];
 
-// 1月至9月（含9.30全量）月份柱状图配色体系：1月~9月全为灰色系，仅 9.30全量 采用专属科技蓝高亮
-export const monthBarConfigs = [
-  { key: "m1", name: "1月", color: "#e2e8f0", hasBorder: true },
-  { key: "m2", name: "2月", color: "#cbd5e1" },
-  { key: "m3", name: "3月", color: "#cbd5e1" },
-  { key: "m4", name: "4月", color: "#94a3b8" },
-  { key: "m5", name: "5月", color: "#94a3b8" },
-  { key: "m6", name: "6月", color: "#64748b" },
-  { key: "m7", name: "7月", color: "#64748b" },
-  { key: "m8", name: "8月", color: "#475569" },
-  { key: "m9_30", name: "9.30全量", color: "#1d4ed8", isKey: true },
-];
-
-// 自定义 Tooltip：悬浮展示某角色全部月份的对比数据
 const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
-    const roleItem = roleGroupedData.find((d) => d.role === label);
+    const ordered = [...payload].reverse();
     return (
-      <div style={chartTooltipStyle} className="p-3 space-y-2 min-w-[240px]">
-        <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
-          <span className="font-bold text-slate-900 text-sm">{label}审核 · 月度演进明细</span>
-          <span className="text-[11px] text-slate-800 font-mono font-bold">
-            {roleItem?.tag}
-          </span>
+      <div style={chartTooltipStyle} className="p-3 space-y-2 min-w-[210px]">
+        <div className="border-b border-slate-200 pb-1.5 font-semibold text-slate-950 text-sm">
+          {label} · 审单主体结构
         </div>
-        <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
-          {payload.map((item: any) => {
-            const isSpecial = item.dataKey === "m9_30";
-            const valText = typeof item.value === "string" && item.value.endsWith("%") ? item.value : `${item.value}%`;
-            return (
-              <div key={item.dataKey} className={`flex items-center justify-between ${isSpecial ? "font-bold text-blue-900" : ""}`}>
-                <span className="flex items-center gap-1 text-slate-600">
-                  <span
-                    className="w-2 h-2 rounded-xs shrink-0"
-                    style={{ backgroundColor: item.color }}
-                  />
-                  <span className={isSpecial ? "text-blue-950 font-bold" : ""}>{item.name}:</span>
-                </span>
-                <span className={`font-mono font-bold ${isSpecial ? "text-blue-700" : "text-slate-900"}`}>{valText}</span>
-              </div>
-            );
-          })}
+        <div className="space-y-1 text-sm tabular-nums">
+          {ordered.map((item: any) => (
+            <div key={item.dataKey} className="flex items-center justify-between gap-4">
+              <span className="flex items-center gap-1.5 text-slate-700">
+                <span
+                  className="w-2.5 h-2.5 shrink-0"
+                  style={{ backgroundColor: item.color }}
+                />
+                <span>{item.name}</span>
+              </span>
+              <span className={`font-semibold ${item.dataKey === "system" ? "text-[#1e40af]" : "text-slate-900"}`}>
+                {Number(item.value).toFixed(2)}%
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     );
@@ -169,120 +69,98 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   return null;
 };
 
-// 1月基线起点标签渲染
-const renderM1Label = (props: any) => {
-  const { x, y, width, value } = props;
-  if (typeof x !== "number" || typeof y !== "number" || typeof width !== "number" || !value) {
+const renderInnerStackLabel =
+  (minHeight: number, fill: string, showDecimalOnMilestone = false) =>
+  (props: any) => {
+    const { x, y, width, height, value, index } = props;
+    if (
+      typeof x !== "number" ||
+      typeof y !== "number" ||
+      typeof width !== "number" ||
+      typeof height !== "number" ||
+      height < minHeight
+    ) {
+      return null;
+    }
+    const num = Number(value);
+    const isLast = index === monthlyShareData.length - 1;
+    const text = isLast || showDecimalOnMilestone ? `${num.toFixed(2)}%` : `${num.toFixed(1)}%`;
+
+    return (
+      <text
+        x={x + width / 2}
+        y={y + height / 2 + 5}
+        textAnchor="middle"
+        fill={fill}
+        fontSize={isLast ? 14 : 14}
+        fontWeight={isLast ? 700 : 600}
+        fontFamily="var(--font-sans, sans-serif)"
+      >
+        {text}
+      </text>
+    );
+  };
+
+const renderOutsourceTopLabel = (props: any) => {
+  const { x, y, width, height, value, index } = props;
+  if (
+    typeof x !== "number" ||
+    typeof y !== "number" ||
+    typeof width !== "number" ||
+    typeof height !== "number"
+  ) {
     return null;
   }
-  const text = typeof value === "string" ? (value.endsWith("%") ? value : `${value}%`) : `${value}%`;
+  const num = Number(value);
+  const isLast = index === monthlyShareData.length - 1;
   const centerX = x + width / 2;
 
+  if (isLast) {
+    return (
+      <text
+        x={centerX}
+        y={y - 8}
+        textAnchor="middle"
+        fill="#0f172a"
+        fontSize={14}
+        fontWeight={700}
+        fontFamily="var(--font-sans, sans-serif)"
+      >
+        {num.toFixed(2)}%
+      </text>
+    );
+  }
+
+  if (height < 20) return null;
   return (
     <text
       x={centerX}
-      y={y - 6}
+      y={y + height / 2 + 4.5}
       textAnchor="middle"
-      fill="#475569"
-      fontSize={10.5}
-      fontFamily="var(--font-mono, monospace)"
-      fontWeight={750}
-      paintOrder="stroke"
-      stroke="#ffffff"
-      strokeWidth={2.5}
-      strokeLinejoin="round"
+      fill="#334155"
+      fontSize={14}
+      fontWeight={600}
+      fontFamily="var(--font-sans, sans-serif)"
     >
-      {text}
+      {num.toFixed(1)}%
     </text>
   );
 };
 
-// 暂存 3 个 9.30 柱顶坐标（外包 0.63%, 总部 34.37%, 系统 65.00%）
-const anchorCoords: Array<{ x: number; y: number }> = [];
-
-// 9.30 柱顶定位锚点与数值标签渲染，并在第3个节点直接绘制贯穿3点的连线
-const render930AnchorAndLabel = (props: any) => {
-  const { x, y, width, value, index } = props;
-  if (typeof x !== "number" || typeof y !== "number" || typeof width !== "number" || !value) {
-    return null;
-  }
-  const centerX = x + width / 2;
-  anchorCoords[index] = { x: centerX, y };
-  const text = typeof value === "string" ? (value.endsWith("%") ? value : `${value}%`) : `${value}%`;
-
-  const hasThreePoints = index === 2 && anchorCoords[0] && anchorCoords[1];
-
-  return (
-    <g className="m930-bar-anchor" data-idx={index}>
-      {/* 当渲染到第3个节点（系统 9.30）时，直接在 SVG 内部绘制从 外包 ➔ 总部 ➔ 系统 的高精度直连线 */}
-      {hasThreePoints && (
-        <g className="m930-internal-line pointer-events-none">
-          {/* 科技蓝高对比度虚线主轴 */}
-          <path
-            d={`M ${anchorCoords[0].x} ${anchorCoords[0].y} L ${anchorCoords[1].x} ${anchorCoords[1].y} L ${centerX} ${y}`}
-            stroke="#1d4ed8"
-            strokeWidth={2}
-            strokeDasharray="4 3"
-            fill="none"
-          />
-        </g>
-      )}
-
-      {/* 9.30 柱顶的基准定位锚点圆点 */}
-      <circle
-        cx={centerX}
-        cy={y}
-        r={4.5}
-        fill="#1d4ed8"
-        stroke="#ffffff"
-        strokeWidth={1.5}
-      />
-      {/* 9.30 柱顶标签 */}
-      <g transform={`translate(${centerX}, ${y - 14})`}>
-        <rect
-          x={-27}
-          y={-14}
-          width={54}
-          height={18}
-          rx={2}
-          fill="#0f172a"
-          stroke="#ffffff"
-          strokeWidth={1}
-        />
-        <text
-          x={0}
-          y={-1}
-          textAnchor="middle"
-          fill="#ffffff"
-          fontSize={11}
-          fontFamily="var(--font-mono, monospace)"
-          fontWeight={800}
-        >
-          {text}
-        </text>
-      </g>
-    </g>
-  );
-};
-
-// 自定义图例
-const renderLegend = () => (
-  <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 pt-3 text-xs text-slate-800">
-    {monthBarConfigs.map((cfg) => (
-      <div key={cfg.key} className="flex items-center gap-1.5 font-medium">
-        <span
-          className={`h-2.5 w-2.5 rounded-xs shrink-0 ${cfg.hasBorder ? "border border-slate-300" : ""}`}
-          style={{ backgroundColor: cfg.color }}
-        />
-        {cfg.isKey ? (
-          <ReportBadge tone="blue" className="text-xs font-mono">
-            {cfg.name}
-          </ReportBadge>
-        ) : (
-          <span className="text-slate-600">{cfg.name}</span>
-        )}
-      </div>
-    ))}
+const renderStackedLegend = () => (
+  <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-3.5 text-sm sm:text-base text-slate-800">
+    <div className="flex items-center gap-2 font-semibold text-slate-950">
+      <span className="h-3 w-3 bg-[#1e40af] shrink-0" />
+      <span>系统审核（1~8月均值 49.77% ➔ 9.30 65.00%）</span>
+    </div>
+    <div className="flex items-center gap-2 font-medium text-slate-700">
+      <span className="h-3 w-3 bg-[#64748b] shrink-0" />
+      <span>总部审核（1~8月均值 40.11% ➔ 9.30 34.37%）</span>
+    </div>
+    <div className="flex items-center gap-2 font-medium text-slate-700">
+      <span className="h-3 w-3 bg-[#cbd5e1] shrink-0" />
+      <span>外包审核（1~8月均值 10.12% ➔ 9.30 0.63%）</span>
+    </div>
   </div>
 );
 
@@ -290,209 +168,78 @@ export const SmartDispatchOrderStructure: React.FC = () => {
   return (
     <ReportChartCard
       title="出单结构趋势对比"
-      description={
-        <div className="w-full space-y-1.5 text-sm text-slate-700 leading-relaxed">
-          <div className="font-bold text-slate-950">
-            {highlightNumbers("三大审核主体（外包 / 总部 / 系统）出单结构与质量演进：")}
-          </div>
-          <div className="space-y-1 pl-0.5">
-            <div className="flex items-start gap-2">
-              <span className="w-1.5 h-1.5 bg-slate-900 shrink-0 mt-2"></span>
-              <span>
-                <strong className="text-slate-950 font-bold">外包审核：</strong>
-                {highlightNumbers("占比由 1~8月均值 10.12% 深度清退至 9.30全量的 0.63%，实现[[高差错外包全面退场]]；")}
-              </span>
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="w-1.5 h-1.5 bg-slate-900 shrink-0 mt-2"></span>
-              <span>
-                <strong className="text-slate-950 font-bold">总部审核：</strong>
-                {highlightNumbers("占比精简至 34.37%，实现[[专注承接复杂核心单]]；")}
-              </span>
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="w-1.5 h-1.5 bg-slate-900 shrink-0 mt-2"></span>
-              <span>
-                <strong className="text-slate-950 font-bold">系统审核：</strong>
-                {highlightNumbers("由 1~8月均值 49.77% 跃升至 9.30全量的 65.00%，标志着[[系统全量放行成型]]。")}
-              </span>
-            </div>
-          </div>
-        </div>
+      subtitle="100% 堆叠结构演进（1 月 – 9.30 全量） · 单位：占比（%）"
+      badge={
+        <span className="text-sm sm:text-base font-semibold text-[#1e40af] tabular-nums">
+          系统 49.77% ➔ 65.00% · 外包 10.12% ➔ 0.63%
+        </span>
       }
-      bodyHeight="h-[510px]"
-      footnote="注：横坐标为主体角色（外包、总部、系统），每个主体内部展示 1月至8月及 9月30日全量开启节点的所有月份对比柱子，直观展示三大主体月度占比的历史消长。"
+      description={highlightNumbers(
+        "1–8 月至 9.30 全量节点，系统审单占比由 49.77% 升至 [[65.00%]]，外包由 10.12% 压降至 [[0.63%]]，总部精简至 34.37%。"
+      )}
+      bodyHeight="h-auto"
+      footnote="注：100% 堆叠柱状图呈现三类审单主体份额此消彼长，每月合计数对齐 100%。"
     >
       <div className="flex flex-col h-full justify-between">
-        {/* 顶部：三大审核主体数据演进对比看板 (外包基线 vs 总部基线 vs 系统基线 ➔ 系统930全量 ➔ 变化) */}
-        <div className="overflow-x-auto my-1.5">
-          <table className="w-full text-sm sm:text-base text-center border-collapse report-data-table">
-            <thead>
-              <tr className="border-b border-slate-200 text-slate-800">
-                <th className="py-2.5 px-3 text-left font-bold text-slate-500 text-xs sm:text-sm w-28">指标</th>
-                <th className="py-2.5 px-3 font-bold text-slate-700 text-sm sm:text-base">
-                  <div className="flex items-center justify-center gap-1.5">
-                    <span className="w-2 h-2 bg-slate-400 shrink-0"></span>
-                    <span>外包 (1~8月均值)</span>
-                  </div>
-                </th>
-                <th className="py-2.5 px-3 font-bold text-slate-700 text-sm sm:text-base">
-                  <div className="flex items-center justify-center gap-1.5">
-                    <span className="w-2 h-2 bg-slate-600 shrink-0"></span>
-                    <span>总部 (1~8月均值)</span>
-                  </div>
-                </th>
-                <th className="py-2.5 px-3 font-bold text-blue-950 bg-blue-50/60 text-sm sm:text-base">
-                  <div className="flex items-center justify-center gap-1.5">
-                    <span className="w-2 h-2 bg-blue-600 shrink-0"></span>
-                    <span>系统 (1~8月均值)</span>
-                  </div>
-                </th>
-                <th className="w-6 py-2.5 text-slate-400 font-mono"></th>
-                <th className="py-2.5 px-3 font-bold text-blue-950 bg-blue-100/80 text-sm sm:text-base">
-                  <div className="flex items-center justify-center gap-1.5">
-                    <span className="w-2 h-2 bg-blue-800 shrink-0"></span>
-                    <span>系统 (9.30全量)</span>
-                  </div>
-                </th>
-                <th className="py-2.5 px-3 font-bold text-slate-900 text-sm sm:text-base bg-slate-50 border-l border-slate-200/80">
-                  变化
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 tabular-nums">
-              {/* 行 1：出单比例 */}
-              <tr>
-                <td className="py-3 px-3 text-left font-bold text-slate-900 text-sm">
-                  出单比例
-                </td>
-                <td className="py-3 px-3 font-bold text-slate-700 text-sm sm:text-base font-mono">
-                  10.12%
-                </td>
-                <td className="py-3 px-3 font-bold text-slate-900 text-sm sm:text-base font-mono">
-                  40.11%
-                </td>
-                <td className="py-3 px-3 font-bold text-blue-950 bg-blue-50/30 text-sm sm:text-base font-mono">
-                  49.77%
-                </td>
-                <td className="py-3 text-center font-bold text-blue-600 text-base sm:text-lg">
-                  ➔
-                </td>
-                <td className="py-3 px-3 font-bold text-blue-950 bg-blue-100/40 text-sm sm:text-base font-mono">
-                  65.00%
-                </td>
-                <td className="py-3 px-3 text-center font-mono bg-slate-50/60 border-l border-slate-200/80">
-                  <div className="inline-flex items-center justify-center gap-1.5 flex-wrap">
-                    <span className="font-bold text-blue-950 text-sm sm:text-base">+15.23%</span>
-                    <ReportBadge tone="blue" className="text-xs font-mono">
-                      ↑ +30.60%
-                    </ReportBadge>
-                  </div>
-                </td>
-              </tr>
-
-              {/* 行 2：质检率 */}
-              <tr>
-                <td className="py-3 px-3 text-left font-bold text-slate-900 text-sm">
-                  质检率
-                </td>
-                <td className="py-3 px-3 font-bold text-red-700 text-sm sm:text-base font-mono">
-                  1.91%
-                </td>
-                <td className="py-3 px-3 font-bold text-slate-800 text-sm sm:text-base font-mono">
-                  0.84%
-                </td>
-                <td className="py-3 px-3 font-bold text-slate-700 bg-blue-50/30 text-sm sm:text-base font-mono">
-                  0.141%
-                </td>
-                <td className="py-3 text-center font-bold text-emerald-600 text-base sm:text-lg">
-                  ➔
-                </td>
-                <td className="py-3 px-3 font-bold text-emerald-800 bg-slate-100/70 text-sm sm:text-base font-mono">
-                  0.072%
-                </td>
-                <td className="py-3 px-3 text-center font-mono bg-slate-50/60 border-l border-slate-200/80">
-                  <div className="inline-flex items-center justify-center gap-1.5 flex-wrap">
-                    <span className="font-bold text-emerald-800 text-sm sm:text-base">-0.069%</span>
-                    <ReportBadge tone="green" className="text-xs font-mono">
-                      ↓ -48.94%
-                    </ReportBadge>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        {/* 图表展示区：横坐标为 外包 / 总部 / 系统，每个角色包含全部月份柱子 */}
-        <div className="relative h-[340px] pt-3">
+        {/* 图表展示区：100% 堆叠结构图 */}
+        <div className="relative h-[395px] pt-1">
           <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart
-              data={roleGroupedData}
-              barGap={3}
-              barCategoryGap="20%"
-              margin={{ top: 24, right: 20, left: -10, bottom: 6 }}
+            <BarChart
+              data={monthlyShareData}
+              barSize={44}
+              margin={{ top: 28, right: 20, left: 6, bottom: 8 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} />
+              <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
               <XAxis
-                dataKey="role"
-                stroke={chartColors.ink}
-                tick={{ ...chartAxisTick, fontSize: 14, fontWeight: 800 }}
+                dataKey="period"
+                stroke={chartColors.line}
+                tick={{ ...chartAxisTick, fontSize: 14, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
+                tickLine={false}
               />
-              {/* 左 Y 轴：出单比例 (%) */}
               <YAxis
-                yAxisId="left"
-                stroke={chartColors.ink}
-                tick={chartAxisTick}
+                width={52}
+                stroke={chartColors.line}
+                tick={{ ...chartAxisTick, fontFamily: "var(--font-sans, sans-serif)" }}
                 tickFormatter={(val) => `${val}%`}
-                domain={[0, 70]}
-                ticks={[0, 15, 30, 45, 60, 70]}
+                domain={[0, 100]}
+                ticks={[0, 25, 50, 75, 100]}
+                axisLine={false}
+                tickLine={false}
               />
+              <Tooltip cursor={{ fill: "rgba(241, 245, 249, 0.55)" }} content={<CustomTooltip />} />
+              <Legend content={renderStackedLegend} />
 
-              {/* 右 Y 轴：质检率 (%) */}
-              <YAxis
-                yAxisId="right"
-                orientation="right"
-                stroke="#b91c1c"
-                tick={{ ...chartAxisTick, fill: "#b91c1c", fontSize: 12, fontWeight: 700 }}
-                tickFormatter={(val) => `${val}%`}
-                domain={[0, 2.5]}
-                ticks={[0, 0.5, 1.0, 1.5, 2.0, 2.5]}
-              />
-              <Tooltip content={<CustomTooltip />} />
-              <Legend content={renderLegend} />
-
-              {/* 每个角色内部的月份柱子 */}
-              {monthBarConfigs.map((cfg) => (
-                <Bar
-                  key={cfg.key}
-                  yAxisId="left"
-                  dataKey={cfg.key}
-                  name={cfg.name}
-                  fill={cfg.color}
-                  radius={chartBarRadius.standard}
-                  isAnimationActive={false}
-                >
-                  {cfg.key === "m1" && (
-                    <LabelList
-                      dataKey="m1Label"
-                      content={renderM1Label}
-                    />
-                  )}
-                  {cfg.key === "m9_30" && (
-                    <LabelList
-                      dataKey="m9_30Label"
-                      content={render930AnchorAndLabel}
-                    />
-                  )}
-                </Bar>
-              ))}
-            </ComposedChart>
+              <Bar
+                dataKey="system"
+                name="系统审核"
+                stackId="share"
+                fill="#1e40af"
+                isAnimationActive={false}
+              >
+                <LabelList dataKey="system" content={renderInnerStackLabel(28, "#ffffff")} />
+              </Bar>
+              <Bar
+                dataKey="hq"
+                name="总部审核"
+                stackId="share"
+                fill="#64748b"
+                isAnimationActive={false}
+              >
+                <LabelList dataKey="hq" content={renderInnerStackLabel(28, "#ffffff")} />
+              </Bar>
+              <Bar
+                dataKey="outsource"
+                name="外包审核"
+                stackId="share"
+                fill="#cbd5e1"
+                isAnimationActive={false}
+              >
+                <LabelList dataKey="outsource" content={renderOutsourceTopLabel} />
+              </Bar>
+            </BarChart>
           </ResponsiveContainer>
         </div>
       </div>
     </ReportChartCard>
   );
 };
-
-export default SmartDispatchOrderStructure;

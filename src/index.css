@@ -2,176 +2,89 @@
 
 @theme {
   --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Menlo", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace;
   --font-display: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  /* 全局提升字体梯队，彻底改善密集数据与说明卡片的易读性 */
-  --text-2xs: 0.8125rem; /* 13px */
-  --text-xs: 0.875rem;   /* 14px */
-  --text-sm: 0.96875rem; /* 15.5px */
-  --text-base: 0.96875rem;/* 15.5px */
-  --text-lg: 1.1875rem;  /* 19px */
-  --text-xl: 1.375rem;   /* 22px */
-  --text-2xl: 1.625rem;  /* 26px */
-  --text-3xl: 2rem;      /* 32px */
-  --text-4xl: 2.5rem;    /* 40px */
+  /* 投屏级正式报告字号梯队：保证会议室大屏远距离清晰可读，层级分明 */
+  --text-2xs: 0.875rem;   /* 14px - 宽多列数据表次级表头最低字号 */
+  --text-xs: 0.875rem;    /* 14px */
+  --text-sm: 0.9375rem;   /* 15px */
+  --text-base: 1.0625rem; /* 17px */
+  --text-lg: 1.25rem;     /* 20px */
+  --text-xl: 1.4375rem;   /* 23px */
+  --text-2xl: 1.6875rem;  /* 27px */
+  --text-3xl: 2.0625rem;  /* 33px */
+  --text-4xl: 2.5rem;     /* 40px */
 }
 
 @layer base {
   :root {
     --report-ink: #0f172a;
-    --report-muted: #475569;
-    --report-blue: #1e40af;
-    --report-blue-soft: #f1f5f9;
+    --report-ink-deep: #090d16;
+    --report-body: #1e293b;
     --report-line: #e2e8f0;
     --report-line-strong: #cbd5e1;
-    --report-line-subtle: #f8fafc;
-    --report-soft: #f8fafc;
-    --report-danger: #991b1b;
-    --report-danger-soft: #fef2f2;
-    --report-ok: #0f172a;
-    --report-ok-soft: #f8fafc;
-    --report-warn: #b45309;
-    --report-warn-soft: #fffbeb;
-    --report-radius-lg: 4px;
-    --report-radius-md: 3px;
-    --report-radius-sm: 2px;
-    --report-space-1: 6px;
-    --report-space-2: 10px;
-    --report-space-3: 14px;
-    --report-space-4: 18px;
-    --report-space-5: 22px;
-    --report-space-6: 28px;
-    --report-space-7: 36px;
-    --report-space-8: 44px;
-    --report-space-9: 52px;
-    --report-space-10: 64px;
-    --report-font-caption: 14.5px;
-    --report-font-small: 16px;
-    --report-font-body: 17.5px;
-    --report-font-emphasis: 21px;
-    --report-font-panel-title: 25px;
-    --report-font-section-title: 31px;
-    --report-font-chapter-title: 38px;
-    --report-font-cover-title: 48px;
-    --report-weight-regular: 400;
-    --report-weight-medium: 500;
-    --report-weight-semibold: 700;
-    --report-weight-bold: 800;
-    --report-chart-height: 340px;
-    --report-panel-gap: 30px;
-    --report-panel-gap-sm: 20px;
-    --report-panel-gap-lg: 48px;
-    --report-panel-padding-y: 20px;
-    --report-panel-padding-x: 0px;
-    --report-shadow-xs: none;
+    --report-line-subtle: #f1f5f9;
+    --report-font-emphasis: 20px;
+    --report-font-section-title: 25px;
+    --report-font-chapter-title: 32px;
+    --report-font-cover-title: 40px;
+    --report-chart-height: 350px;
   }
 
   @media (max-width: 640px) {
     :root {
-      --report-panel-gap: 22px;
-      --report-panel-gap-sm: 16px;
-      --report-panel-gap-lg: 36px;
+      --report-font-section-title: 22px;
+      --report-font-chapter-title: 27px;
+      --report-font-cover-title: 32px;
     }
   }
 
   html {
     background: #f1f4f8;
     scroll-behavior: auto;
-    font-size: 17px;
+    font-size: 16px;
   }
 
   body {
     background: #f1f4f8;
     color: var(--report-ink);
+    font-family: var(--font-sans);
     font-size: 17px;
-    line-height: 1.82;
+    line-height: 1.75;
     font-variant-numeric: tabular-nums;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display;
-    color: var(--report-ink);
+    font-family: var(--font-display);
+    color: var(--report-ink-deep);
     letter-spacing: -0.015em;
-    line-height: 1.25;
+    line-height: 1.3;
   }
 
   p, li, dd, dt {
     margin: 0;
-    line-height: 1.82;
-  }
-
-  /* ==========================================================================
-     全局弱化线条与边框最佳实践：将粗重线条统一弱化为 1px 极细精巧线条，并采用软灰度配色
-     ========================================================================== */
-  .border-2 {
-    border-width: 1px !important;
-  }
-  .border-t-2 {
-    border-top-width: 1px !important;
-  }
-  .border-b-2 {
-    border-bottom-width: 1px !important;
-  }
-  .border-l-2 {
-    border-left-width: 1px !important;
-  }
-  .border-r-2 {
-    border-right-width: 1px !important;
-  }
-  .border-t-4 {
-    border-top-width: 1.5px !important;
-  }
-  .border-b-4 {
-    border-bottom-width: 1.5px !important;
-  }
-  .border-l-4,
-  [class*="border-l-[3px]"],
-  [class*="border-l-[4px]"] {
-    border-left-width: 1.5px !important;
-  }
-  [class*="border-t-[3px]"],
-  [class*="border-b-[3px]"] {
-    border-width: 1px !important;
-  }
-
-  /* 全局重彩与深重背景边框，柔化为高端哑光浅灰色 #e2e8f0 */
-  .border-slate-900,
-  .border-slate-850,
-  .border-slate-800,
-  .border-slate-700,
-  .border-slate-600,
-  .border-black {
-    border-color: #e2e8f0 !important;
-  }
-
-  /* 极致弱化各类数据表格内部的纵横线段 */
-  table, th, td, tr {
-    border-color: #f1f5f9 !important;
-  }
-  
-  thead tr, 
-  thead th,
-  tr[class*="border-b-2"],
-  tr[class*="border-slate-900"] {
-    border-bottom-width: 1px !important;
-    border-bottom-color: #e2e8f0 !important;
   }
 }
 
 @layer utilities {
-  .font-black {
-    font-weight: 700 !important;
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
 
 @layer components {
+  /* ==========================================================================
+     1. 报告主体框架与排版基线
+     ========================================================================== */
   .report-shell {
-    background: #ffffff;
+    background: #f1f4f8;
     color: var(--report-ink);
     font-family: var(--font-sans);
-    font-size: 17px;
-    line-height: 1.82;
     text-rendering: geometricPrecision;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -183,89 +96,20 @@
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
-  }
-
-  .report-shell .rounded-xl,
-  .report-shell .rounded-2xl,
-  .report-shell .rounded-3xl {
-    border-radius: var(--report-radius-lg) !important;
-  }
-
-  .report-shell .rounded-lg {
-    border-radius: var(--report-radius-md) !important;
-  }
-
-  .report-shell .text-slate-400,
-  .report-shell .text-gray-400 {
-    color: #475569 !important;
-  }
-
-  .report-shell .text-slate-500,
-  .report-shell .text-gray-500 {
-    color: #475569 !important;
-  }
-
-  .report-shell .text-slate-600,
-  .report-shell .text-slate-700,
-  .report-shell .text-slate-800,
-  .report-shell .text-gray-600,
-  .report-shell .text-gray-700,
-  .report-shell .text-gray-800 {
-    color: #334155 !important;
-  }
-
-  .report-shell .text-slate-900,
-  .report-shell .text-slate-950,
-  .report-shell .text-black,
-  .report-shell .text-gray-900 {
-    color: #020617 !important;
-  }
-
-  /* 精确的报告字号与行高层级系统 */
-  .report-shell p,
-  .report-shell li,
-  .report-shell dd,
-  .report-shell dt {
-    line-height: 1.82;
-  }
-
-  .report-shell .report-takeaway-block {
-    font-size: 16px;
-    line-height: 1.8;
-  }
-
-  /* 选中文本与高级排版渲染细节优化 */
-  ::selection {
-    background: #0f172a;
-    color: #ffffff;
-  }
-
-  /* 细腻精简的横向滚动条细节，提升多列数据表格体验 */
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #f1f5f9;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 3px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
-  }
-
-  .report-shell .shadow-xs,
-  .report-shell .shadow-2xs,
-  .report-shell .shadow-sm,
-  .report-shell .shadow-md,
-  .report-shell .shadow-lg,
-  .report-shell .shadow-xl,
-  .report-shell .shadow-2xl,
-  .report-shell .shadow,
-  .report-shell [class*="shadow"] {
     box-shadow: none !important;
+  }
+
+  .report-shell a:focus-visible {
+    outline: 2px solid #1e40af;
+    outline-offset: 2px;
+  }
+
+
+  .report-shell [class*="tabular-nums"],
+  .report-shell .report-number,
+  .report-shell table td,
+  .report-shell table th {
+    font-variant-numeric: tabular-nums;
   }
 
   .report-main {
@@ -274,153 +118,12 @@
   }
 
   .report-shell [id^="section-"] {
-    scroll-margin-top: 48px;
+    scroll-margin-top: 68px;
   }
 
-  .report-heading {
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--report-space-3);
-    color: var(--report-ink);
-    text-align: left;
-  }
-
-  .report-heading-main {
-    min-width: 0;
-    flex: 1 1 auto;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-  }
-
-  .report-heading-main > h2,
-  .report-heading-main > h3,
-  .report-heading-main > h4 {
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    gap: var(--report-space-2);
-    margin: 0;
-    color: inherit;
-    font-weight: var(--report-weight-semibold);
-  }
-
-  .report-heading-main > h2 > svg,
-  .report-heading-main > h3 > svg,
-  .report-heading-main > h4 > svg,
-  .report-heading-main > h2 > span:first-child:has(svg),
-  .report-heading-main > h3 > span:first-child:has(svg),
-  .report-heading-main > h4 > span:first-child:has(svg) {
-    flex: 0 0 auto;
-  }
-
-  .report-heading-main > h2 > span,
-  .report-heading-main > h3 > span,
-  .report-heading-main > h4 > span {
-    min-width: 0;
-  }
-
-  .report-heading--chapter .report-heading-main > h2 {
-    font-size: var(--report-font-chapter-title);
-    line-height: 1.22;
-    font-weight: 800 !important;
-    letter-spacing: -0.02em;
-  }
-
-  .report-heading--section .report-heading-main > h3 {
-    font-size: var(--report-font-section-title);
-    line-height: 1.25;
-    font-weight: 800 !important;
-    letter-spacing: -0.015em;
-  }
-
-  .report-heading--panel .report-heading-main > h3,
-  .report-heading--module .report-heading-main > h4 {
-    font-size: var(--report-font-panel-title);
-    line-height: 1.28;
-    font-weight: 800 !important;
-    letter-spacing: -0.01em;
-  }
-
-  .report-heading--subsection .report-heading-main > h4 {
-    font-size: var(--report-font-emphasis);
-    line-height: 1.32;
-    font-weight: 700 !important;
-    letter-spacing: -0.01em;
-  }
-
-  .report-heading-icon {
-    width: 22px;
-    height: 22px;
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--report-blue);
-  }
-
-  .report-heading-icon svg,
-  .report-heading-main h2 svg,
-  .report-heading-main h3 svg,
-  .report-heading-main h4 svg {
-    width: 19px;
-    height: 19px;
-    color: var(--report-blue) !important;
-    stroke-width: 2.1;
-  }
-
-  .report-heading-aside {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-  }
-
-  .report-surface {
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    background: transparent;
-  }
-
-  .report-surface--default {
-    background: transparent;
-  }
-
-  .report-surface--soft {
-    background: var(--report-soft);
-    border: 1px solid #f1f5f9;
-    border-radius: var(--report-radius-md);
-  }
-
-  .report-surface--padding-none { padding: 0; }
-  .report-surface--padding-sm { padding: 12px 14px; }
-  .report-surface--padding-md { padding: var(--report-panel-padding-y) 0; }
-  .report-surface--padding-lg { padding: 24px 0; }
-
-  .report-badge {
-    min-height: 24px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2px 8px;
-    border: 1px solid !important;
-    border-radius: 2px;
-    font-size: var(--report-font-caption);
-    line-height: 1.25;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  .report-badge--blue { color: #1e40af; background: #eff6ff; border-color: #bfdbfe !important; }
-  .report-badge--slate { color: #334155; background: #f8fafc; border-color: #cbd5e1 !important; }
-  .report-badge--green { color: #065f46; background: #ecfdf5; border-color: #a7f3d0 !important; }
-  .report-badge--amber { color: #92400e; background: #fffbeb; border-color: #fde68a !important; }
-  .report-badge--red { color: #991b1b; background: #fef2f2; border-color: #fecaca !important; }
-  .report-badge--indigo { color: #3730a3; background: #eef2ff; border-color: #c7d2fe !important; }
-
+  /* ==========================================================================
+     2. 五级垂直间距规范 (章间72px -> 节间52px -> 子节间36px -> 章标题与正文28px -> 模块内20px)
+     ========================================================================== */
   .report-section-stack {
     display: flex;
     flex-direction: column;
@@ -436,410 +139,240 @@
   .report-chapter-content {
     display: flex;
     flex-direction: column;
-    gap: 48px;
+    gap: 52px;
   }
 
-  .report-business-section {
+  .report-subsection-stack {
     display: flex;
     flex-direction: column;
-    gap: 44px;
-  }
-
-  .report-business-section > .report-chapter-title {
-    margin-bottom: var(--report-panel-gap) !important;
-    margin-block-end: var(--report-panel-gap) !important;
-  }
-
-  .report-business-section .rounded-xl {
-    border-radius: var(--report-radius-lg) !important;
-  }
-
-  .report-panel-gap,
-  .gap-report-panel {
-    gap: var(--report-panel-gap) !important;
-  }
-
-  .space-y-report-panel > :not([hidden]) ~ :not([hidden]) {
-    --tw-space-y-reverse: 0;
-    margin-top: calc(var(--report-panel-gap) * calc(1 - var(--tw-space-y-reverse))) !important;
-    margin-bottom: calc(var(--report-panel-gap) * var(--tw-space-y-reverse)) !important;
-  }
-
-  .report-panel-stack,
-  .report-module-stack,
-  .report-module-main,
-  .report-module-intro,
-  .report-module-body,
-  .report-module-list,
-  .report-section-cluster {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-
-  .report-panel-stack {
-    gap: var(--report-panel-gap) !important;
-  }
-
-  .report-module-stack {
-    gap: var(--report-panel-gap) !important;
-    justify-content: space-between;
-  }
-
-  .report-module-main {
-    gap: var(--report-panel-gap) !important;
-    flex: 1 1 auto;
-  }
-
-  .report-module-intro {
-    gap: calc(var(--report-panel-gap) * 0.65);
-  }
-
-  .report-module-body {
-    gap: var(--report-panel-gap) !important;
-  }
-
-  .report-module-list {
     gap: 36px;
   }
 
-  .report-section-cluster {
-    gap: 24px;
-  }
-
-  .report-section-kicker {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--report-ink);
-  }
-
-  .report-section-kicker-icon {
-    width: 24px;
-    height: 24px;
-    border-radius: 0;
-    background: transparent;
-    color: var(--report-blue);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-  }
-
-  .report-section-kicker h4 {
-    color: var(--report-ink);
-    font-size: var(--report-font-panel-title);
-    line-height: 1.3;
-    font-weight: 600;
-    margin: 0;
-  }
-
-  .report-module-stack .report-note,
-  .report-panel-stack .report-note,
-  .report-process-block .report-note {
-    margin-bottom: 0 !important;
-    margin-block-end: 0 !important;
-  }
-
-  .report-module-surface {
-    background: #ffffff;
-    border: 1px solid var(--report-line);
-    border-radius: var(--report-radius-lg);
-    padding: 24px 26px;
-    box-shadow: none;
-  }
-
-  .report-module-surface .report-module-surface {
-    background: transparent;
-    border: 0;
-    box-shadow: none;
-    padding: 0;
-  }
-
-  .report-module-subsection {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    padding-top: 0;
-  }
-
-  .report-module-footer {
-    margin-top: auto;
-    padding-top: 2px;
-  }
-
-  .system-tools-effectiveness {
-    background: #ffffff;
-    border: 1px solid var(--report-line);
-    border-radius: var(--report-radius-lg);
-    padding: 26px 28px;
+  .report-module-stack {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    box-shadow: none;
   }
 
-  .report-shell .report-chapter-title + * {
-    margin-top: 0 !important;
-    margin-block-start: 0 !important;
+  @media (max-width: 640px) {
+    .report-section-stack {
+      gap: 48px;
+    }
+    .report-chapter-block {
+      gap: 22px;
+    }
+    .report-chapter-content {
+      gap: 38px;
+    }
+    .report-subsection-stack {
+      gap: 28px;
+    }
+    .report-module-stack {
+      gap: 16px;
+    }
   }
 
+  /* ==========================================================================
+     3. 封面与封底 (Report Cover & End Colophon)
+     ========================================================================== */
+  .report-cover-page {
+    background: #ffffff;
+    padding: 8px 0 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    border-bottom: 1px solid var(--report-line);
+  }
+
+  .report-cover-title-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 18px;
+  }
+
+  .report-cover-title-block h1 {
+    color: var(--report-ink-deep);
+    font-size: var(--report-font-cover-title);
+    line-height: 1.22;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .report-end-page {
+    background: #ffffff;
+    border-top: 1px solid var(--report-line);
+    padding: 44px 24px 24px;
+  }
+
+  .report-end-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .report-end-content h2 {
+    color: var(--report-ink-deep);
+    font-size: 24px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  /* ==========================================================================
+     4. 标题层级体系 (仅主章顶线与主节底线保留，子节靠字号留白区分)
+     ========================================================================== */
   .report-chapter-title {
-    border-top: 1.5px solid var(--report-line-strong);
-    border-bottom: 0;
-    background: transparent;
-    padding: 28px 0 10px;
-    margin-top: 40px;
-    margin-bottom: 0 !important;
-    margin-block-end: 0 !important;
+    border-top: 2px solid var(--report-ink);
+    padding: 28px 0 4px;
+    margin: 0 !important;
   }
 
-  .report-shell [id^="section-"] > .report-chapter-title:first-child,
   .report-shell .report-section-stack > section:first-child .report-chapter-title {
-    margin-top: 0;
     padding-top: 0;
     border-top: none;
   }
 
   .report-chapter-title h2 {
-    color: #090d16;
-    font-size: var(--report-font-chapter-title) !important;
-    font-weight: 800 !important;
+    color: var(--report-ink-deep);
+    font-size: var(--report-font-chapter-title);
+    font-weight: 700;
     letter-spacing: -0.02em;
-    line-height: 1.22 !important;
+    line-height: 1.24;
+    text-wrap: balance;
   }
 
-  .report-card {
-    background: #ffffff;
-    border: 1px solid #eef2f6;
-    border-radius: var(--report-radius-md);
-    box-shadow: none;
+  .report-section-header {
+    border-bottom: 1px solid var(--report-line-strong);
+    padding-bottom: 10px;
+    margin-bottom: 0;
   }
 
-  .report-card,
-  .report-card-soft {
-    overflow: hidden;
+  .report-section-header h3 {
+    color: var(--report-ink-deep);
+    font-size: var(--report-font-section-title);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
   }
 
-  .report-card-soft {
-    background: #f8fafc;
-    border: 1px solid #f1f5f9;
-    border-radius: var(--report-radius-md);
-    box-shadow: none;
+  .report-subsection-header {
+    padding-bottom: 2px;
+    margin-bottom: 0;
   }
 
-  .cross-site-graph-canvas {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    background: #f8fafc;
-    border: 1px solid var(--report-line);
-    border-radius: var(--report-radius-lg);
-    padding: 20px;
-    box-shadow: none;
-  }
-
-  .cross-site-graph-svg {
-    display: block;
-    width: min(100%, 980px);
-    height: auto;
-    margin-inline: auto;
-  }
-
-  .cross-site-link-chip,
-  .cross-site-sync-chip {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    height: 100%;
-    border: 1px solid #cbd9e4;
-    border-radius: var(--report-radius-sm);
-    background: #ffffff;
-    color: var(--report-ink);
-    font-size: var(--report-font-caption);
-    line-height: 1.2;
+  .report-subsection-header h4 {
+    color: var(--report-ink-deep);
+    font-size: var(--report-font-emphasis);
     font-weight: 600;
-    text-align: center;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+
+  .report-submodule-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-bottom: 2px;
+    margin-bottom: 0;
+  }
+
+  .report-submodule-header h5,
+  .report-submodule-header h6 {
+    color: var(--report-ink-deep);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+
+
+  /* ==========================================================================
+     5. 导语摘要带、规范列表与重点数字排版 (左竖线锚定，不加多余横线)
+     ========================================================================== */
+  .report-note {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0;
+    color: var(--report-body);
+    font-size: 16.5px;
+    line-height: 1.75;
+    font-weight: 400;
+    padding: 15px 20px;
+  }
+
+  .report-note--chapter {
+    background: #f4f7fb;
+    border: 1px solid #d5e0f0;
+    padding: 17px 22px;
+    font-size: 17px;
+  }
+
+  .report-note--module {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 15px 20px;
+    font-size: 16.5px;
+  }
+
+
+  .report-note-content,
+  .report-summary-copy {
+    min-width: 0;
+    flex: 1;
+    color: var(--report-body);
+    line-height: 1.75;
+    font-weight: 400;
+  }
+
+  .report-note p,
+  .report-note li {
+    color: var(--report-body);
+    line-height: 1.75;
+    font-size: inherit;
+  }
+
+  .report-note strong,
+  .report-summary-copy strong {
+    font-weight: 600;
+    color: var(--report-ink-deep);
+  }
+
+  .report-shell .report-core-underline,
+  .report-core-underline {
+    color: #1e40af;
+    font-weight: 600;
+    display: inline;
+  }
+
+  .report-shell .report-number {
+    color: var(--report-ink-deep);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    display: inline;
     white-space: nowrap;
   }
 
-  .cross-site-link-chip {
-    background: var(--report-blue-soft);
-  }
-
-  .cross-site-link-icon {
-    color: var(--report-blue);
-    font-weight: 600;
-  }
-
-  .cross-site-sync-chip {
-    min-height: 32px;
-    background: #f7fcf9;
-    border-color: #d4e7dc;
-  }
-
-  .cross-site-sync-chip svg {
-    color: var(--report-ok) !important;
-  }
-
-  .report-table-frame {
-    width: 100%;
-    overflow-x: auto;
-    background: transparent;
-    border-radius: 0;
-    border: none;
-    box-shadow: none;
-    margin: 8px 0;
-  }
-
-  .report-card > .report-table-frame {
-    border: none;
-    border-radius: 0;
-  }
-
-  .report-table-frame .report-dense-table {
-    min-width: 100% !important;
-  }
-
-  .report-table-frame .report-standard-table,
-  .report-table-frame .report-dense-table {
-    width: 100%;
-    min-width: 100% !important;
-    table-layout: fixed;
-  }
-
-  .report-metric-grid {
-    display: grid;
-    align-items: stretch;
-    gap: var(--report-space-4);
-  }
-
-  .report-metric-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .report-metric-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .report-metric-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-
-  .report-metric-card {
-    min-height: 128px;
-    background: #ffffff;
-    border: 1px solid var(--report-line);
-    border-radius: var(--report-radius-md);
-    padding: 18px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    text-align: left;
-    box-shadow: none;
-  }
-
-  .report-metric-card--dark {
-    background: var(--report-ink);
-    border-color: var(--report-ink);
-    color: #ffffff;
-  }
-
-  .report-metric-card-title {
-    color: var(--report-ink);
-    font-size: var(--report-font-small);
-    line-height: 1.35;
-    font-weight: 600;
-  }
-
-  .report-metric-card--dark .report-metric-card-title {
-    color: #ffffff;
-  }
-
-  .report-metric-card-value {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    margin-top: 2px;
-    color: var(--report-ink);
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .report-metric-card-value span {
-    font-size: 30px;
-    line-height: 1;
-    font-weight: 600;
-  }
-
-  .report-metric-card-value small {
-    color: var(--report-ink);
-    font-family: var(--font-sans);
-    font-size: var(--report-font-caption);
-    font-weight: 500;
-  }
-
-  .report-metric-card--dark .report-metric-card-value,
-  .report-metric-card--dark .report-metric-card-value small {
-    color: #ffffff;
-  }
-
-  .report-metric-card-detail {
-    border-top: 1px solid var(--report-line);
-    padding-top: 10px;
-    color: var(--report-ink);
-    font-size: var(--report-font-small);
-    line-height: 1.5;
-    font-weight: 500;
-  }
-
-  .report-metric-card--dark .report-metric-card-detail {
-    border-top-color: rgba(255, 255, 255, 0.18);
-    color: var(--report-line);
-  }
-
-  .report-metric-hero {
-    background: #f4f7f9;
-    border: 1px solid var(--report-line);
-    border-left: 3px solid var(--report-blue);
-    border-radius: var(--report-radius-md);
-    padding: 20px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    text-align: left;
-    box-shadow: none;
-  }
-
-  .report-metric-hero-title {
-    color: #0f172a;
-    font-size: var(--report-font-body);
-    font-weight: 600;
-  }
-
-  .report-metric-hero p {
-    color: #334155;
-    font-size: var(--report-font-small);
-    line-height: 1.55;
-    font-weight: 500;
-    margin: 0;
-  }
-
-  .report-metric-hero-values {
-    display: flex;
-    align-items: baseline;
-    gap: 18px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    font-weight: 600;
-  }
-
+  /* ==========================================================================
+     6. 图表容器 (单顶线锚定，主次清晰)
+     ========================================================================== */
   .report-chart-card {
     background: #ffffff;
-    border: 1px solid var(--report-line);
-    border-radius: var(--report-radius-md);
-    padding: 18px 20px;
+    border-top: 1px solid var(--report-line-strong);
+    padding: 18px 0 8px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     height: 100%;
-    box-shadow: none;
   }
 
   .report-chart-card-head {
@@ -847,3309 +380,149 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
-    padding-bottom: 8px;
+    padding-bottom: 4px;
     margin-bottom: 10px;
-    border-bottom: 1px solid var(--report-line-subtle);
-    min-height: 44px;
-  }
-
-  .report-chart-card-head span {
-    color: var(--report-ink);
-    font-size: var(--report-font-small);
-    line-height: 1.35;
-    font-weight: 600;
-  }
-
-  .report-chart-card-head strong {
-    color: var(--report-ink);
-    font-family: var(--font-mono);
-    font-size: 24px;
-    line-height: 1;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+    min-height: 36px;
   }
 
   .report-chart-card-body {
     height: var(--report-chart-height);
     width: 100%;
-    padding-top: 4px;
     flex: 1 1 auto;
-    min-height: 240px;
+    min-height: 260px;
   }
 
-  .report-step-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-  }
-
-  .report-sequence-badge {
-    width: 22px;
-    height: 22px;
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: #0f172a;
-    color: #ffffff !important;
-    border-radius: var(--report-radius-sm);
-    font-family: var(--font-mono);
-    font-size: var(--report-font-caption);
-    line-height: 1;
-    font-weight: 700 !important;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .report-sequence-badge--risk {
-    background: #0f172a;
-    color: #ffffff !important;
-  }
-
-  .report-step-card {
-    background: #f8fafc;
-    border: 0;
-    border-radius: var(--report-radius-md);
-    padding: 20px;
-    text-align: left;
-    box-shadow: none;
-  }
-
-  .report-step-card-head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-    color: var(--report-ink);
-  }
-
-  .report-step-card-head .report-sequence-badge {
-    margin-top: 0;
-  }
-
-  .report-step-card-icon {
-    width: 24px;
-    height: 24px;
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--report-blue);
-  }
-
-  .report-step-card-head strong {
-    font-size: var(--report-font-small);
-    line-height: 1.35;
-    font-weight: 600;
-  }
-
-  .report-step-card-body {
-    color: var(--report-ink);
-    font-size: var(--report-font-small);
-    line-height: 1.58;
-    font-weight: 500;
-  }
-
-  .report-dimension-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--report-space-4);
-  }
-
-  .report-dimension-card {
-    background: #ffffff;
-    border: 1px solid var(--report-line);
-    border-top: 1px solid var(--report-line);
-    border-radius: var(--report-radius-md);
-    padding: 18px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .report-dimension-card-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--report-line-subtle);
-  }
-
-  .report-dimension-card-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: var(--report-font-body);
-    font-weight: 700;
-    color: var(--report-ink);
-  }
-
-  .report-section-header {
-    margin-bottom: 1.25rem;
-    border-bottom: 1px solid var(--report-line);
-    padding-bottom: 10px;
-  }
-
-  /* 统一规范：当标题置于 flex 容器内部时，由容器 gap 统一控制间距，避免自身 margin 与父级 gap 叠加大造成不一致 */
-  .flex > .report-section-header,
-  .space-y-6 > .report-section-header,
-  .space-y-8 > .report-section-header,
-  .report-chapter-content > .report-section-header {
-    margin-bottom: 0 !important;
-  }
-
-  .report-section-header h3 {
-    font-size: var(--report-font-section-title) !important;
-    font-weight: 800 !important;
-    letter-spacing: -0.015em;
-    line-height: 1.25 !important;
-    color: #0f172a;
-  }
-
-  .report-subsection-header {
-    margin-bottom: 1.25rem !important;
-    border-bottom: 1px solid var(--report-line-subtle);
-    padding-bottom: 8px;
-  }
-
-  .report-subsection-header h4 {
-    font-size: var(--report-font-emphasis) !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.01em;
-    line-height: 1.30 !important;
-    color: #1e293b;
-  }
-
-  .report-panel-header {
-    min-height: 44px;
-  }
-
-  .report-section-kicker-icon svg,
-  .report-step-card-icon svg,
-  .report-small-title svg {
-    color: var(--report-blue) !important;
-    stroke-width: 2.4;
-  }
-
-  .report-panel-description {
-    max-width: 980px;
-    color: var(--report-ink);
-    font-size: var(--report-font-small);
-    line-height: 1.58;
-    font-weight: 500;
-  }
-
-  .report-cover-page {
-    min-height: auto;
-    background: #ffffff;
-    border: 0;
-    border-radius: 0;
-    padding: 32px 0 44px;
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    border-bottom: 1px solid #e2e8f0;
-    margin-bottom: 56px;
-  }
-
-  .report-cover-title-block {
-    min-height: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    text-align: left;
-    gap: 16px;
-  }
-
-  .report-cover-rule {
-    width: 64px;
-    height: 3px;
-    background: var(--report-blue);
-  }
-
-  .report-cover-title-block h1 {
-    max-width: 100%;
-    color: var(--report-ink);
-    font-size: 38px;
-    line-height: 1.25;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-  }
-
-  .report-cover-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px 36px;
-    color: var(--report-muted);
-    border-top: 1px solid var(--report-line);
-    padding-top: 14px;
+  /* ==========================================================================
+     7. 数据表格规范 (书刊级三线表规范: 顶粗线 + 表头细线 + 底线，无左右外框)
+     ========================================================================== */
+  .report-table-frame {
     width: 100%;
-  }
-
-  .report-cover-meta div {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-  }
-
-  .report-cover-meta span {
-    font-size: var(--report-font-small);
-    font-weight: 500;
-    color: var(--report-muted);
-  }
-
-  .report-cover-meta strong {
-    font-size: var(--report-font-body);
-    font-weight: 600;
-    color: var(--report-ink);
-  }
-
-  .report-cover-directory {
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid #e2e8f0;
-    padding-top: 8px;
-  }
-
-  .report-cover-section {
-    display: block;
-    padding: 14px 0;
-    border-top: 1px solid var(--report-line-subtle);
-  }
-
-  .report-cover-section:first-child {
-    border-top: 0;
-    padding-top: 8px;
-  }
-
-  .report-cover-section-title {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    color: var(--report-ink);
-    white-space: nowrap;
-    margin-bottom: 0;
-  }
-
-  .report-cover-section-title span {
-    font-family: var(--font-mono);
-    font-size: 20px;
-    line-height: 1;
-    font-weight: 700;
-    color: var(--report-blue);
-  }
-
-  .report-cover-section-title strong {
-    font-size: 20px;
-    line-height: 1.2;
-    font-weight: 700;
-    color: var(--report-ink);
-  }
-
-  .report-cover-paths {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding-left: 28px;
-  }
-
-  .report-cover-path {
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    align-items: stretch;
-  }
-
-  .report-cover-path-title {
-    color: var(--report-muted);
-    font-size: var(--report-font-body);
-    line-height: 1.4;
-    font-weight: 500;
-    margin-bottom: 0;
-  }
-
-  .report-cover-items {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding-left: 4px;
-  }
-
-  .report-cover-item {
-    color: var(--report-ink);
-    font-size: var(--report-font-small);
-    line-height: 1.45;
-    font-weight: 500;
-    position: relative;
-    padding-left: 14px;
-  }
-
-  .report-cover-item::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.65em;
-    width: 6px;
-    height: 1.5px;
-    background: #94a3b8;
-  }
-
-  .report-end-page {
-    min-height: 240px;
+    overflow-x: auto;
     background: #ffffff;
-    border: 0;
-    border-radius: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 64px 40px;
-  }
-
-  .report-end-content {
-    width: 100%;
-    min-height: 200px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 30px;
-  }
-
-  .report-end-rule {
-    width: 72px;
-    height: 2px;
-    background: var(--report-blue);
-  }
-
-  .report-end-content h2 {
-    color: var(--report-ink);
-    font-size: 52px;
-    line-height: 1.2;
-    font-weight: 600;
-  }
-
-  .report-end-meta {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    color: var(--report-ink);
-    font-size: var(--report-font-small);
-    font-weight: 500;
-  }
-
-  .report-note {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-left: 1.5px solid #cbd5e1;
-    border-radius: 0;
-    color: var(--report-ink);
-    font-size: var(--report-font-small);
-    line-height: 1.65;
-    font-weight: 500;
-    padding: 14px 18px;
-  }
-
-  .report-note strong,
-  .report-summary-copy strong {
-    font-weight: 600 !important;
-    color: #020617 !important;
-    margin: 0 !important;
-  }
-
-  .report-note > .flex {
-    gap: 0;
-  }
-
-  .report-note-content {
-    min-width: 0;
-    flex: 1;
-    color: var(--report-ink);
-    font-size: 14.5px;
-    line-height: 1.68;
-    font-weight: var(--report-weight-medium);
-  }
-
-  .report-note-title {
-    display: flex;
-    align-items: center;
-    gap: var(--report-space-1);
-    min-width: 0;
-    margin-bottom: var(--report-space-2);
-    color: #0f172a;
-    font-size: var(--report-font-small);
-    line-height: 1.35;
-    font-weight: var(--report-weight-semibold);
-  }
-
-  .report-note-title > svg,
-  .report-note-title > span:first-child:has(svg) {
-    flex: 0 0 auto;
-  }
-
-  .report-note-title > span {
-    min-width: 0;
-  }
-
-  .report-note--chapter {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-left: 1.5px solid #cbd5e1;
-    border-radius: 0;
-    padding: 16px 20px;
-  }
-
-  .report-note--module {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-left: 1.5px solid #cbd5e1;
-    border-radius: 0;
-    padding: 14px 18px;
-  }
-
-  .report-note--note {
-    background: #fafcfd;
-    border: 1px solid #e2e8f0;
-    border-left: 3px solid #0f172a;
-    border-radius: 0;
-    padding: 12px 16px;
-  }
-
-  .report-inline-note {
-    margin-top: 12px;
-    padding: 10px 12px;
-    border: 1px solid #e6d7b8;
-    border-radius: var(--report-radius-md);
-    background: var(--report-warn-soft);
-    color: var(--report-ink);
-    font-size: var(--report-font-small);
-    line-height: 1.5;
-    font-weight: var(--report-weight-medium);
-  }
-
-  .report-note p,
-  .report-note li {
-    color: #334155 !important; /* Soft, readable slate-700 color */
-    font-size: 15.5px !important; /* Standardize on the requested 15.5px */
-    line-height: 1.75 !important;
-    font-weight: 400 !important; /* Regular weight so bold highlights pop */
-  }
-
-  .report-core-underline {
-    color: #090d16 !important; /* Deep, sharp slate-950 font for core phrases */
-    font-weight: 700 !important; /* Bold weight for crisp emphasis */
-    background-color: #eff6ff !important; /* Flat subtle brand light blue tint (主色淡蓝) - zero yellow, zero shadow */
-    border: none !important;
-    border-bottom: none !important;
-    box-shadow: none !important;
-    text-shadow: none !important;
-    padding: 1px 5px !important;
-    border-radius: 2px !important;
-    display: inline !important;
-    line-height: inherit !important;
-    margin: 0 !important;
-    font-size: inherit !important;
-  }
-
-  .report-shell .report-number {
-    color: #020617 !important; /* Deep, sharp slate-950 color */
-    font-family: var(--font-sans) !important; /* Use sans-serif for clean editorial numbers */
-    font-variant-numeric: tabular-nums;
-    font-size: 1em;
-    line-height: inherit !important;
-    vertical-align: baseline !important;
-    letter-spacing: -0.01em;
-    font-weight: 700 !important; /* True bold weight for numeric emphasis */
-    background: transparent !important;
-    border: none !important;
-    border-bottom: 0 !important;
-    text-decoration: none !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
-    margin: 0 !important;
-    display: inline !important;
-    white-space: nowrap !important;
-  }
-
-  .report-shell .report-number-risk {
-    color: #b91c1c !important; /* Darker soft red for readability */
-    font-family: var(--font-sans) !important;
-    font-weight: 600 !important;
-    line-height: inherit !important;
-    vertical-align: baseline !important;
-    background: transparent !important;
-    border: none !important;
-    border-bottom: 0 !important;
-    text-decoration: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    display: inline !important;
-    white-space: nowrap !important;
-  }
-
-  .report-shell .report-number-safe {
-    color: #047857 !important; /* Darker soft emerald green */
-    font-family: var(--font-sans) !important;
-    font-weight: 600 !important;
-    line-height: inherit !important;
-    vertical-align: baseline !important;
-    background: transparent !important;
-    border: none !important;
-    border-bottom: 0 !important;
-    text-decoration: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    display: inline !important;
-    white-space: nowrap !important;
-  }
-
-  .report-status-card {
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-  }
-
-  .report-status-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: stretch;
-    gap: 18px;
-  }
-
-  .report-status-segment {
-    min-height: 124px;
-    padding: 18px 20px 20px;
-    background: #ffffff;
-    border: 1px solid var(--report-line);
-    border-radius: var(--report-radius-md);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    height: 100%;
-  }
-
-  .report-status-segment:last-child {
-    border-right: 1px solid var(--report-line);
-  }
-
-  .report-status-heading {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--report-ink);
-    font-size: var(--report-font-emphasis);
-    line-height: 1.2;
-    font-weight: 600;
-  }
-
-  .report-status-heading::before {
-    content: none;
-  }
-
-  .report-status-index {
-    width: 24px;
-    height: 24px;
-    border-radius: 999px;
-    background: #eaf3fb;
-    color: var(--report-blue);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-    font-family: var(--font-mono);
-    font-size: var(--report-font-small);
-    line-height: 1;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .report-status-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    min-height: 0;
-    width: 100%;
-  }
-
-  .report-status-content--center {
-    justify-content: center;
-  }
-
-  .report-status-label {
-    color: var(--report-blue);
-    font-size: var(--report-font-body);
-    font-weight: 600;
-  }
-
-  .report-status-value {
-    color: var(--report-ink);
-    font-size: var(--report-font-body);
-    font-weight: 600;
-    line-height: 1.65;
-    display: block;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    min-height: 0;
-    box-sizing: border-box;
-  }
-
-  .report-status-value-row {
-    min-height: 0;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 12px;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    box-sizing: border-box;
-  }
-
-  .report-status-value-row > span {
-    color: var(--report-ink);
-    font-size: var(--report-font-body);
-    font-weight: 600;
-    white-space: normal;
-    line-height: 1.5;
-  }
-
-  .report-status-metric-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    flex: 1;
-  }
-
-  .report-status-metric-row {
-    min-height: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    box-sizing: border-box;
-  }
-
-  .report-status-metric-row > span {
-    color: var(--report-ink);
-    font-size: var(--report-font-body);
-    font-weight: 600;
-    white-space: normal;
-    line-height: 1.45;
-  }
-
-  .report-status-range {
-    display: flex;
-    align-items: baseline;
-    justify-content: flex-end;
-    gap: 6px;
-    color: var(--report-ink);
-    font-size: var(--report-font-body);
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
-  .report-status-range-label {
-    font-size: var(--report-font-body);
-    font-weight: 600;
-  }
-
-  .report-status-range strong {
-    font-family: var(--font-mono);
-    font-size: 18px;
-    font-weight: 600;
-  }
-
-  .report-status-arrow {
-    color: var(--report-ink);
-    font-weight: 600;
-  }
-
-  .report-status-target {
-    color: var(--report-blue) !important;
-  }
-
-  .report-status-progress-panel {
-    flex: 1;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    min-height: 0;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    box-sizing: border-box;
-    margin-block: 0;
-  }
-
-  .report-status-progress-panel strong {
-    color: var(--report-ink);
-    font-family: var(--font-mono);
-    font-size: 25px;
-    line-height: 1.1;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
-  .report-status-progress-track {
-    flex: 1;
-    width: auto;
-    min-width: 120px;
-    height: 8px;
-    background: var(--report-line);
-    border: 0;
-    overflow: hidden;
-    border-radius: 999px;
-  }
-
-  .report-status-progress-fill {
-    height: 100%;
-    background: var(--report-blue);
-    border-radius: inherit;
-  }
-
-  .report-status-badge {
-    gap: 4px;
-  }
-
-  .manual-flow-status-card {
-    background: #ffffff;
-    border: 0;
-    border-radius: var(--report-radius-md);
-    padding: 12px 14px;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .manual-flow-status-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding-bottom: 7px;
-    border-bottom: 1px solid var(--report-line);
-  }
-
-  .manual-flow-status-top span {
-    color: var(--report-ink);
-    font-size: var(--report-font-body);
-    line-height: 1.2;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .manual-flow-status-top span i {
-    width: 22px;
-    height: 22px;
-    border-radius: var(--report-radius-sm);
-    background: var(--report-blue);
-    color: #ffffff;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-    font-family: var(--font-mono);
-    font-size: var(--report-font-small);
-    line-height: 1;
-    font-style: normal;
-    font-weight: 600;
-  }
-
-  .manual-flow-status-top strong {
-    color: var(--report-blue);
-    font-size: var(--report-font-body);
-    line-height: 1.2;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
-  .manual-flow-status-card h4 {
-    color: var(--report-ink);
-    font-size: var(--report-font-body);
-    line-height: 1.25;
-    font-weight: 600;
+    border-top: 1.5px solid var(--report-ink);
+    border-bottom: 1px solid var(--report-line-strong);
     margin: 0;
   }
 
-  .manual-flow-status-card p {
-    color: var(--report-ink);
-    font-size: var(--report-font-body);
-    line-height: 1.45;
-    font-weight: 500;
-  }
 
-  .manual-flow-status-card-muted {
-    background: #ffffff;
-  }
-
-  .manual-flow-status-card-focus {
-    background: #ffffff;
-    border-color: transparent;
-  }
-
-  .manual-flow-status-card-focus .manual-flow-status-top strong {
-    font-size: var(--report-font-body);
-  }
-
-  .report-module-head {
-    border-bottom: 0;
-    padding-bottom: 0;
-  }
-
-  .report-process-block {
-    background: #fafbfc;
-    border: 0;
-    border-radius: var(--report-radius-lg);
-    padding: 24px 26px;
-    display: flex;
-    flex-direction: column;
-    gap: 26px;
-  }
-
-  .report-process-body {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .report-process-flow,
-  .report-process-detail {
-    min-width: 0;
-    padding: 18px 20px 20px;
-    border: 1px solid var(--report-line-subtle);
-    border-radius: var(--report-radius-md);
-    background: #ffffff;
-  }
-
-  .report-flow-box,
-  .report-info-box {
-    background: transparent;
-    border: 0;
-    border-radius: var(--report-radius-md);
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .report-process-flow .report-flow-box,
-  .report-process-detail .report-info-box {
-    padding: 0;
-    gap: 22px;
-  }
-
-  .report-info-head,
-  .report-rhythm-head {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding-bottom: 0;
-    text-align: left;
-  }
-
-  .report-subsection-head {
-    min-height: 28px;
-  }
-
-  .report-small-title {
-    min-height: 22px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-    color: var(--report-ink);
-    font-size: var(--report-font-body);
-    line-height: 1.35;
-    font-weight: 600;
-  }
-
-  .report-small-title > svg,
-  .report-small-title > span:first-child:has(svg) {
-    flex: 0 0 auto;
-  }
-
-  .report-small-title > span {
-    min-width: 0;
-  }
-
-  .report-info-head p {
-    margin: 0;
-    color: var(--report-ink);
-    font-size: var(--report-font-body);
-    line-height: 1.65;
-    font-weight: 500;
-  }
-
-  .report-process-detail .report-info-head {
-    gap: 16px;
-  }
-
-  .report-process-detail .report-info-head p {
-    max-width: 980px;
-  }
-
-  .report-process-detail .report-info-box > .grid {
-    gap: 12px;
-  }
-
-  .report-flow-step {
-    background: #ffffff;
-    border: 0;
-    border-radius: var(--report-radius-md);
-    padding: 10px;
-    color: var(--report-ink);
-    min-height: 76px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    text-align: center;
-    gap: 4px;
-  }
-
-  .report-flow-step-title {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-width: 0;
-    color: inherit;
-    font-size: var(--report-font-body);
-    line-height: 1.25;
-    font-weight: 600;
-  }
-
-  .report-flow-step-title > svg,
-  .report-flow-step-title > span:first-child {
-    flex: 0 0 auto;
-  }
-
-  .report-flow-step-title > span:last-child {
-    min-width: 0;
-  }
-
-  .report-process-flow .report-flow-step {
-    min-height: 88px;
-    padding: 14px 12px;
-  }
-
-  .report-flow-step-strong {
-    background: var(--report-ink);
-    border-color: var(--report-ink);
-    color: #ffffff;
-  }
-
-  .report-flow-step-strong .report-sequence-badge {
-    background: #ffffff;
-    color: var(--report-ink);
-  }
-
-  .report-info-item {
-    background: #fbfcfe;
-    border: 0;
-    border-radius: var(--report-radius-md);
-    padding: 10px 12px;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-    min-height: 76px;
-    text-align: left;
-  }
-
-  .report-info-grid {
-    display: grid;
-    gap: var(--report-space-2);
-  }
-
-  .report-info-grid--1 { grid-template-columns: 1fr; }
-  .report-info-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .report-info-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .report-info-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-
-  .report-process-detail .report-info-item {
-    align-items: flex-start;
-    min-height: 92px;
-    padding: 14px 16px;
-  }
-
-  .report-process-detail .report-info-item .report-status-badge {
-    white-space: nowrap;
-  }
-
-  .report-process-detail .report-info-item p {
-    margin-top: 6px;
-    line-height: 1.45;
-  }
-
-  .report-info-index {
-    margin-top: 1px;
-  }
-
-  .report-compare {
-    background: #ffffff;
-    border: 0;
-    border-radius: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: 12px;
-    align-items: stretch;
-  }
-
-  .report-compare-side {
-    background: #fbfcfe;
-    border: 0;
-    border-radius: var(--report-radius-md);
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    justify-content: center;
-  }
-
-  .report-compare-after {
-    background: #f8fafc;
-    border-color: transparent;
-  }
-
-  .report-compare-arrow {
-    color: var(--report-blue);
-    font-weight: 600;
-    font-size: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .report-rhythm {
-    background: transparent;
-    border: 0;
-    border-radius: var(--report-radius-lg);
-    padding: 0 !important;
-  }
-
-  .report-rhythm-mark {
-    width: 3px;
-    height: 16px;
-    background: var(--report-blue);
-    flex: 0 0 auto;
-  }
-
-  .report-rhythm-item {
-    background: #ffffff;
-  }
-
-  .agent-dispatch-model {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-    align-items: stretch;
-    background: transparent;
-    border: none;
-    border-radius: var(--report-radius-lg);
-    padding: 0;
-  }
-
-  @media (min-width: 1024px) {
-    .agent-dispatch-model {
-      grid-template-columns: minmax(0, 1fr) 130px minmax(0, 1fr);
-      gap: 24px;
-    }
-  }
-
-  .agent-dispatch-panel {
-    position: relative;
-    background: #ffffff;
-    border: 1px solid var(--report-line);
-    border-radius: var(--report-radius-lg);
-    padding: 18px 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-height: auto;
-  }
-
-  .agent-dispatch-panel:first-child {
-    align-items: flex-start;
-    text-align: left;
-    background: #fbfcfe;
-  }
-
-  .agent-dispatch-panel-strong {
-    background: #f8fafc;
-    border-color: #cbdcf2;
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  @media (min-width: 1024px) {
-    .agent-dispatch-panel:first-child {
-      align-items: flex-end;
-      text-align: right;
-      border-right: 0;
-    }
-    .agent-dispatch-panel-strong {
-      border-left: 0;
-    }
-  }
-
-  .agent-dispatch-panel-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 3px 10px;
-    border-radius: var(--report-radius-sm);
-    background: var(--report-ink);
-    color: #ffffff !important;
-    font-size: var(--report-font-small);
-    line-height: 1.2;
-    font-weight: 600;
-    white-space: nowrap;
-    width: fit-content;
-  }
-
-  .agent-dispatch-panel-strong .agent-dispatch-panel-badge {
-    background: var(--report-blue);
-    color: #ffffff !important;
-  }
-
-  .agent-dispatch-panel-head {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 10px;
-    padding-bottom: 2px;
-    border-bottom: 0;
+  .report-standard-table {
     width: 100%;
-  }
-
-  @media (min-width: 1024px) {
-    .agent-dispatch-panel:first-child .agent-dispatch-panel-head {
-      justify-content: flex-end;
-    }
-    .agent-dispatch-panel-strong .agent-dispatch-panel-head {
-      justify-content: flex-start;
-    }
-  }
-
-  .agent-dispatch-panel-head > span,
-  .agent-warning-rule > span {
-    color: var(--report-blue);
-    font-size: var(--report-font-emphasis);
-    line-height: 1.2;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
-  .agent-dispatch-panel-head strong,
-  .agent-warning-rule strong {
-    color: var(--report-ink);
-    font-size: var(--report-font-emphasis);
-    line-height: 1.25;
-    font-weight: 600;
-    text-align: inherit;
-  }
-
-  .agent-dispatch-list {
-    display: grid;
-    gap: 8px;
-    width: 100%;
-  }
-
-  .agent-dispatch-list-item {
-    display: block;
-    color: var(--report-ink);
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    padding: 6px 0;
-    font-size: var(--report-font-body);
-    line-height: 1.5;
-    font-weight: 600;
-    width: 100%;
-    text-align: left;
-  }
-
-  @media (min-width: 1024px) {
-    .agent-dispatch-panel:first-child .agent-dispatch-list-item {
-      text-align: right;
-    }
-    .agent-dispatch-panel-strong .agent-dispatch-list-item {
-      text-align: left;
-    }
-  }
-
-  .agent-dispatch-list-item span {
-    display: inline;
-    vertical-align: baseline;
-    font-size: inherit;
-    line-height: inherit;
-  }
-
-  .agent-dispatch-relation {
-    margin-top: auto;
-    color: var(--report-ink);
-    border-top: 1px solid var(--report-line);
-    padding-top: 8px;
-    font-size: var(--report-font-body);
-    line-height: 1.4;
-    font-weight: 600;
-    width: 100%;
-    text-align: left;
-  }
-
-  @media (min-width: 1024px) {
-    .agent-dispatch-panel:first-child .agent-dispatch-relation {
-      text-align: right;
-    }
-    .agent-dispatch-panel-strong .agent-dispatch-relation {
-      text-align: left;
-    }
-  }
-
-  .agent-dispatch-core {
-    background: #ffffff;
-    color: var(--report-ink);
-    border: 1px solid var(--report-line);
-    border-radius: var(--report-radius-lg);
-    width: 100%;
-    min-height: auto;
-    padding: 10px 16px;
-    align-self: center;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 12px;
-  }
-
-  @media (min-width: 1024px) {
-    .agent-dispatch-core {
-      width: 130px;
-      min-height: 100%;
-      padding: 18px 12px;
-      flex-direction: column;
-      border-top: 1px solid var(--report-ink);
-      border-bottom: 1px solid var(--report-ink);
-      border-left: 0;
-      border-right: 0;
-      border-radius: 0;
-      gap: 6px;
-    }
-  }
-
-  .agent-dispatch-core span,
-  .agent-dispatch-core i {
-    font-size: var(--report-font-small);
-    line-height: 1.2;
-    font-weight: 600;
-    font-style: normal;
-  }
-
-  .agent-dispatch-core strong {
-    color: var(--report-blue);
-    font-size: var(--report-font-emphasis);
-    line-height: 1.2;
-    font-weight: 600;
-  }
-
-  .agent-warning-demo {
-    background: transparent;
-    border: 0;
-    border-radius: var(--report-radius-lg);
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .agent-warning-rule {
-    background: var(--report-blue-soft);
-    border: 1px solid var(--report-line);
-    border-radius: var(--report-radius-md);
-    padding: 10px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .agent-warning-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .agent-warning-step {
-    min-height: 82px;
-    background: var(--report-soft);
-    border: 0;
-    border-radius: var(--report-radius-md);
-    padding: 10px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .agent-warning-step > span {
-    width: 24px;
-    height: 24px;
-    border-radius: var(--report-radius-sm);
-    background: var(--report-blue);
-    color: #ffffff;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-    font-family: var(--font-mono);
-    font-size: var(--report-font-body);
-    line-height: 1;
-    font-weight: 600;
-  }
-
-  .agent-warning-step p {
-    color: var(--report-ink);
-    font-size: var(--report-font-body);
-    line-height: 1.2;
-    font-weight: 500;
-    margin: 0 0 5px;
-  }
-
-  .agent-warning-step strong {
-    color: var(--report-blue);
-    font-family: var(--font-mono);
-    font-size: 18px;
-    line-height: 1.1;
-    font-weight: 600;
-  }
-
-  .agent-warning-step-risk {
-    background: #fff5f5;
-    border-color: transparent;
-  }
-
-  .agent-warning-step-risk > span {
-    background: #b42318;
-  }
-
-  .agent-warning-step-risk strong {
-    color: #b42318;
-  }
-
-  .dispatch-decision-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    align-items: stretch;
-  }
-
-  .dispatch-decision-card {
-    min-height: 100%;
-    background: #ffffff;
-    border: 1px solid var(--report-line);
-    border-radius: var(--report-radius-md);
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .dispatch-decision-card-head {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding-bottom: 9px;
-    border-bottom: 1px solid var(--report-line);
-    color: var(--report-ink);
-    font-size: var(--report-font-body);
-    line-height: 1.25;
-    font-weight: 600;
-  }
-
-  .dispatch-decision-body {
-    color: var(--report-ink);
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    font-size: var(--report-font-body);
-    line-height: 1.4;
-    font-weight: 500;
-    flex: 1;
-  }
-
-  .dispatch-decision-input {
-    min-height: 64px;
-    padding: 10px 11px;
-    border: 1px solid var(--report-line);
-    border-radius: var(--report-radius-md);
-    background: var(--report-soft);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 4px;
-  }
-
-  .dispatch-decision-input > span {
-    color: var(--report-muted);
-    font-size: var(--report-font-caption);
-    line-height: 1.2;
-    font-weight: 600;
-  }
-
-  .dispatch-decision-input > strong {
-    color: var(--report-ink);
-    font-size: var(--report-font-body);
-    line-height: 1.25;
-    font-weight: 600;
-  }
-
-  .dispatch-decision-chip {
-    width: fit-content;
-    padding: 4px 7px;
-    border: 1px solid var(--report-line);
-    border-radius: var(--report-radius-sm);
-    background: #ffffff;
-  }
-
-  .dispatch-decision-chip--blue {
-    color: var(--report-blue) !important;
-    border-color: #cbdcf2;
-    background: var(--report-blue-soft);
-  }
-
-  .dispatch-decision-chip--slate {
-    color: var(--report-ink) !important;
-    border-color: var(--report-line);
-    background: #eef2f5;
-  }
-
-  .dispatch-decision-chip--risk {
-    color: var(--report-danger) !important;
-    border-color: #e7caca;
-    background: var(--report-danger-soft);
-  }
-
-  .dispatch-decision-arrow {
-    width: 20px;
-    height: 20px;
-    align-self: center;
-    color: var(--report-blue);
-    transform: rotate(90deg);
-    stroke-width: 2.4;
-  }
-
-  .dispatch-decision-result {
-    margin-top: auto;
-    padding: 11px;
-    border: 1px solid #cbdcf2;
-    border-radius: var(--report-radius-md);
-    background: var(--report-blue-soft);
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: 5px 8px;
-  }
-
-  .dispatch-decision-result span {
-    color: var(--report-muted);
-    font-size: var(--report-font-caption);
-    line-height: 1.2;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
-  .dispatch-decision-result strong {
-    color: var(--report-blue);
-    font-size: var(--report-font-body);
-    line-height: 1.2;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  .dispatch-decision-result p {
-    grid-column: 1 / -1;
-    color: var(--report-ink);
-    font-size: var(--report-font-body);
-    line-height: 1.3;
-    font-weight: 500;
-  }
-
-  .personnel-distribution,
-  .personnel-summary-list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .personnel-distribution { gap: var(--report-space-6); }
-  .personnel-summary-list { gap: var(--report-space-2); }
-
-  .personnel-summary-item {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--report-space-2);
-    color: var(--report-ink);
-    font-size: var(--report-font-body);
-    line-height: 1.55;
-    font-weight: var(--report-weight-semibold);
-  }
-
-  .personnel-summary-item .report-sequence-badge { margin-top: 3px; }
-
-  .personnel-structure {
-    position: relative;
-    padding: var(--report-space-7);
-    background: var(--report-soft);
-    border: 1px solid var(--report-line);
-    border-radius: var(--report-radius-lg);
-  }
-
-  .personnel-primary-grid {
-    position: relative;
-    z-index: 1;
-    width: min(100%, 720px);
-    margin-inline: auto;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--report-space-5);
-  }
-
-  .personnel-primary-card,
-  .personnel-role-card {
-    background: #ffffff;
-    border: 1px solid var(--report-line);
-    border-radius: var(--report-radius-md);
-    text-align: center;
-  }
-
-  .personnel-primary-card { padding: var(--report-space-5); }
-  .personnel-card-label { margin-bottom: var(--report-space-2); color: var(--report-ink); font-size: var(--report-font-small); font-weight: var(--report-weight-semibold); }
-  .personnel-primary-value { display: flex; align-items: baseline; justify-content: center; gap: var(--report-space-2); }
-  .personnel-count { color: var(--report-ink); font-family: var(--font-mono); font-size: 34px; line-height: 1; font-weight: var(--report-weight-semibold); font-variant-numeric: tabular-nums; }
-
-  .personnel-change {
-    min-height: 28px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 3px 9px;
-    border: 1px solid transparent;
-    border-radius: var(--report-radius-sm);
-    font-family: var(--font-mono);
-    font-size: var(--report-font-caption);
-    line-height: 1.2;
-    font-weight: var(--report-weight-semibold);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .personnel-change--neutral { color: var(--report-ink); background: #eef2f5; border-color: var(--report-line); }
-  .personnel-change--positive { color: var(--report-ok); background: var(--report-ok-soft); border-color: #c9ded2; }
-  .personnel-change--negative { color: var(--report-danger); background: var(--report-danger-soft); border-color: #eccaca; }
-
-  .personnel-tree-lines { position: relative; margin-block: var(--report-space-5); }
-  .personnel-role-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--report-space-3); }
-  .personnel-role-card { min-height: 138px; padding: var(--report-space-4); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--report-space-2); }
-  .personnel-role-label { min-width: 34px; height: 28px; padding-inline: 7px; border-radius: var(--report-radius-sm); background: #eef2f5; color: var(--report-ink); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: var(--report-font-caption); font-weight: var(--report-weight-semibold); }
-  .personnel-role-count { color: var(--report-ink); font-family: var(--font-mono); font-size: 30px; line-height: 1; font-weight: var(--report-weight-semibold); font-variant-numeric: tabular-nums; }
-
-  .report-standard-table,
-  .report-dense-table {
-    font-size: 15.5px !important;
-    line-height: 1.55 !important;
-    word-break: normal !important;
-    overflow-wrap: normal !important;
-    width: 100%;
-    min-width: 100% !important;
-    border: 0;
     border-collapse: collapse;
     color: var(--report-ink);
-  }
-
-  .report-dense-table {
-    table-layout: auto;
-    width: 100%;
-    min-width: 0 !important;
-    font-size: 11px !important;
-    letter-spacing: -0.015em;
-  }
-
-  .report-dense-table--site-detail th:first-child,
-  .report-dense-table--site-detail td:first-child {
-    width: auto !important;
-    padding-inline: 4px !important;
-    font-size: 11px !important;
-    letter-spacing: -0.015em;
-  }
-
-  .report-dense-table--sports-detail th:first-child,
-  .report-dense-table--sports-detail td:first-child {
-    width: auto !important;
-    padding-inline: 4px !important;
-    font-size: 11px !important;
-    letter-spacing: -0.015em;
-  }
-
-  .report-standard-table th,
-  .report-standard-table td {
-    padding: 10px 12px !important;
-    vertical-align: middle;
-    border-right: 0 !important;
-    border-bottom: 1px solid #e2e8f0;
-    white-space: nowrap !important;
-    word-break: keep-all !important;
-    overflow-wrap: normal !important;
-    overflow: visible;
-  }
-
-  .report-dense-table th {
-    padding: 4px 2px !important;
-    vertical-align: middle;
-    border-bottom: 1px solid #cbd5e1;
-    white-space: nowrap !important;
-    word-break: keep-all !important;
-    overflow-wrap: normal !important;
-    font-size: 11px;
-    font-family: var(--font-sans);
-    line-height: 1.35 !important;
-  }
-
-  .report-dense-table td {
-    padding: 2.5px 2px !important;
-    vertical-align: middle;
-    border-bottom: 1px solid #e2e8f0;
-    white-space: nowrap !important;
-    word-break: keep-all !important;
-    overflow-wrap: normal !important;
-    font-size: 9px;
-    font-family: var(--font-mono, monospace);
-    line-height: 1.25 !important;
-  }
-
-  /* 紧凑型超密表格（用于高等级会员拦截等超多列场景，表头保持清晰可读，内部数字小巧精致） */
-  .report-dense-table--compact thead th {
-    padding: 3px 1.5px !important;
-    font-size: 10.5px !important;
-    line-height: 1.3 !important;
-  }
-
-  .report-dense-table--compact td {
-    padding: 2px 1px !important;
-    font-size: 8.5px !important;
-    line-height: 1.2 !important;
-    letter-spacing: -0.02em;
-  }
-
-  .report-table-frame.no-scroll,
-  .report-table-frame--no-scroll {
-    overflow-x: hidden !important;
-    overflow: hidden !important;
-  }
-
-  /* 允许在数据表格中施加显式的列维度垂直分割线 */
-  .report-dense-table th.border-r,
-  .report-dense-table td.border-r,
-  .report-standard-table th.border-r,
-  .report-standard-table td.border-r,
-  .report-col-divider {
-    border-right: 1.5px solid #cbd5e1 !important;
-  }
-
-  .report-dense-table th.border-r-2,
-  .report-dense-table td.border-r-2,
-  .report-standard-table th.border-r-2,
-  .report-standard-table td.border-r-2,
-  .report-col-divider-strong {
-    border-right: 2px solid #94a3b8 !important;
-  }
-
-  .report-dense-table tr {
-    min-height: 26px;
-  }
-
-  .report-standard-table thead th,
-  .report-dense-table thead th {
-    background: #f8fafc !important;
-    border-bottom: 1px solid #cbd5e1 !important;
-    white-space: nowrap !important;
-    color: var(--report-ink) !important;
-    font-size: 11px;
-    font-weight: 700;
+    font-size: 15.5px;
+    line-height: 1.65;
   }
 
   .report-standard-table thead th {
-    text-align: left !important;
-  }
-
-  .report-dense-table thead th {
-    text-align: center !important;
-  }
-
-  .report-standard-table tbody tr:nth-child(even),
-  .report-dense-table tbody tr:nth-child(even) {
-    background: #f1f5f9 !important;
-  }
-
-  .report-standard-table tbody tr:nth-child(odd),
-  .report-dense-table tbody tr:nth-child(odd) {
-    background: #ffffff !important;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--report-line-strong);
+    color: var(--report-ink-deep);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 14px;
+    vertical-align: middle;
   }
 
   .report-standard-table td {
-    color: var(--report-ink);
-    font-size: 13.5px;
-    font-weight: 500;
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--report-line-subtle);
+    vertical-align: top;
+    color: var(--report-body);
   }
 
-  .report-dense-table td {
-    color: var(--report-ink);
-    font-weight: 500;
+  .report-standard-table--compact {
+    font-size: 14.5px;
+    line-height: 1.55;
   }
 
-  .report-standard-table td {
-    text-align: left !important;
+  .report-standard-table--compact thead th {
+    font-size: 14.5px;
+    padding: 10px 11px;
   }
 
-  .report-standard-table th[class*="text-left"],
-  .report-standard-table td[class*="text-left"] {
-    text-align: left !important;
-  }
-
-  .report-standard-table th[class*="text-center"],
-  .report-standard-table td[class*="text-center"] {
-    text-align: center !important;
-  }
-
-  .report-standard-table th[class*="text-right"],
-  .report-standard-table td[class*="text-right"] {
-    text-align: right !important;
+  .report-standard-table--compact td {
+    padding: 9px 11px;
   }
 
   .report-standard-table tbody tr:last-child td {
     border-bottom: 0;
   }
 
-  .governance-table-block {
-    display: flex;
-    flex-direction: column;
-    gap: var(--report-space-3);
-  }
-
-  .governance-table-block .report-table-frame {
-    border-radius: var(--report-radius-md);
-    overflow: hidden;
-  }
-
-  .governance-table-block .report-standard-table {
-    width: 100% !important;
-    min-width: 100% !important;
-    max-width: 100% !important;
-    table-layout: fixed;
-  }
-
-  .governance-table-block .report-standard-table th:nth-child(1) { width: 40px; }
-  .governance-table-block .report-standard-table th:nth-child(2) { width: 115px; }
-  .governance-table-block .report-standard-table th:nth-child(3) { width: 29%; }
-  .governance-table-block .report-standard-table th:nth-child(4) { width: 68px; }
-  .governance-table-block .report-standard-table th:nth-child(5) { width: 80px; }
-  .governance-table-block .report-standard-table th:nth-child(6) { width: 72px; }
-  .governance-table-block .report-standard-table th:nth-child(7) { width: 38%; }
-
-  .governance-table-block .report-standard-table th,
-  .governance-table-block .report-standard-table td {
-    padding: 9px 8px !important;
-    vertical-align: top;
-    font-size: 15px !important;
-    line-height: 1.45 !important;
-    overflow: visible !important;
-    text-overflow: clip;
-  }
-
-  .governance-table-block .report-standard-table tbody tr.report-table-row--pending {
-    background: var(--report-warn-soft) !important;
-  }
-
-  .governance-check-cell {
-    text-align: center !important;
-    white-space: nowrap !important;
-  }
-  .governance-name-cell {
-    color: var(--report-ink) !important;
-    font-weight: var(--report-weight-semibold) !important;
-    white-space: nowrap;
-  }
-
-  .governance-name-cell {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 14px !important;
-  }
-
-  .governance-flow-index {
-    width: 22px;
-    height: 22px;
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid #cbd9e4;
-    border-radius: var(--report-radius-sm);
-    background: var(--report-blue-soft);
-    color: var(--report-blue);
-    font-family: var(--font-mono);
-    font-size: 13.5px;
-    line-height: 1;
-    font-weight: var(--report-weight-semibold);
+  /* 密数据多级矩阵表（2.2 - 2.6 数据概览大表与对比小表） */
+  .report-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--report-ink);
     font-variant-numeric: tabular-nums;
+    font-size: 14.5px;
+    line-height: 1.5;
   }
 
-  .governance-description-cell,
-  .governance-action-cell {
-    color: var(--report-muted) !important;
-    font-size: 14px !important;
-    line-height: 1.4 !important;
-    white-space: normal !important;
-    word-break: normal !important;
-    overflow-wrap: break-word !important;
-    overflow: visible !important;
-    text-overflow: clip !important;
-  }
-
-  .governance-action-cell {
-    font-size: 14px !important;
-  }
-
-  .governance-table-block .report-standard-table :is(th, td):nth-child(2),
-  .governance-table-block .report-standard-table :is(th, td):nth-child(6) {
-    border-right: 1px solid var(--report-line-subtle) !important;
-  }
-
-  .governance-description-cell,
-  .governance-description-cell * {
-    white-space: nowrap !important;
-    word-break: keep-all !important;
-    overflow-wrap: normal !important;
-  }
-
-  .governance-action-cell *,
-  .governance-description-cell * {
-    max-width: 100% !important;
-  }
-
-  .governance-table-block .report-badge {
-    gap: 5px;
-    min-height: 24px;
-    padding: 2px 7px;
-    font-size: 13px;
-    white-space: nowrap !important;
-  }
-
-  .system-example-result-chip {
-    min-height: 24px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2px 8px;
-    border: 1px solid #e3d0ab;
-    border-radius: var(--report-radius-sm);
-    background: var(--report-warn-soft);
-    color: var(--report-ink) !important;
-    font-size: 13px;
-    line-height: 1.25;
+  .report-data-table thead th {
+    color: var(--report-ink-deep);
     font-weight: 600;
-    white-space: nowrap;
   }
 
+  .report-data-table tbody td {
+    border-bottom: 1px solid var(--report-line-subtle);
+  }
+
+  .report-data-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  /* 安全合规分层防御架构表：全列严格左对齐 */
   .safety-architecture-table th,
   .safety-architecture-table td {
     text-align: left !important;
   }
 
-  .report-dense-table tbody tr:last-child {
-    border-top: 1px solid var(--report-line);
+  /* ==========================================================================
+     8. Recharts 图表字体与网线统一校准 (投屏清晰度优化)
+     ========================================================================== */
+  .report-shell .recharts-cartesian-grid line {
+    stroke: #e2e8f0 !important;
   }
 
-  .report-dense-table td {
-    text-align: center !important;
+  .report-shell .recharts-cartesian-axis-tick-value {
+    fill: #1e293b !important;
+    font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
-    color: var(--report-ink) !important;
-    font-family: var(--font-sans);
-    font-weight: 600;
-    border-bottom: 1px solid var(--report-line);
+    font-size: 14px;
+    font-weight: 500;
   }
 
-  .report-dense-table td.font-mono,
-  .report-dense-table td.tabular-nums {
-    color: var(--report-blue) !important;
-    font-family: var(--font-mono);
-  }
-
-  .report-dense-table td[class*="text-blue"] {
-    color: var(--report-blue) !important;
-  }
-
-  .report-dense-table td[class*="text-rose"] {
-    color: var(--report-danger) !important;
-  }
-
-  .report-dense-table td:first-child,
-  .report-dense-table th:first-child {
-    text-align: center !important;
-    color: var(--report-ink) !important;
-    font-family: var(--font-sans);
-  }
-
-  .report-dense-table th[class*="text-left"],
-  .report-dense-table td.text-left,
-  .report-dense-table td[class*="text-left"],
-  .report-dense-table td[class*="report-metric-meaning"],
-  .report-dense-table td[class*="report-metric-name"] {
-    text-align: left !important;
-    color: var(--report-ink) !important;
-    font-family: var(--font-sans);
-  }
-
-  .report-dense-table th[class*="text-center"],
-  .report-dense-table td[class*="text-center"] {
-    text-align: center !important;
-  }
-
-  .report-dense-table th[class*="text-right"],
-  .report-dense-table td[class*="text-right"] {
-    text-align: right !important;
-  }
-
-  .report-dense-table td[colspan],
-  .report-dense-table th[colspan],
-  .report-dense-table td[rowspan],
-  .report-dense-table th[rowspan] {
-    text-align: center !important;
-  }
-
-  .report-dense-table td[colspan],
-  .report-dense-table td[rowspan] {
-    color: var(--report-ink) !important;
-    font-family: var(--font-sans);
-  }
-
-  .report-dense-table th:last-child,
-  .report-dense-table td:last-child {
-    border-right: 0;
-  }
-
-  .report-dense-table tbody tr:last-child td {
-    border-bottom: 0;
-  }
-
-  .report-dense-table tfoot td {
-    background: #f8fafc !important;
-    border-top: 1px solid #d9e2ec !important;
-    border-bottom: 0 !important;
-    color: var(--report-ink) !important;
-    font-weight: 600 !important;
-  }
-
-  .report-dense-table tfoot tr:first-child td {
-    background: transparent !important;
-  }
-
-  .report-dense-table tfoot tr:last-child td {
-    background: #ffffff !important;
-    border-top: 1px solid #cbd5e1 !important;
-  }
-
-  .report-dense-table tfoot td.font-mono,
-  .report-dense-table tfoot td.tabular-nums,
-  .report-dense-table tfoot td[class*="text-blue"] {
-    color: var(--report-blue) !important;
-    font-family: var(--font-mono);
-  }
-
-  .report-dense-table tfoot td:first-child {
-    color: var(--report-ink) !important;
-    font-family: var(--font-sans);
-    text-align: center !important;
-  }
-
-  .studio-data-table {
-    min-width: 0 !important;
-    width: 100% !important;
-    table-layout: auto !important;
-  }
-
-  .studio-data-table th,
-  .studio-data-table td {
-    padding: 4px 2px !important;
-    text-align: center !important;
-    font-size: 11px !important;
-    white-space: nowrap;
-  }
-
-  .studio-data-table.report-dense-table th:not(:first-child),
-  .studio-data-table.report-dense-table td:not(:first-child) {
-    text-align: center !important;
-  }
-
-  .studio-data-table th {
-    font-family: var(--font-sans) !important;
-  }
-
-  .studio-data-table thead tr:nth-child(2) th {
-    text-align: center !important;
-    font-family: var(--font-mono) !important;
-  }
-
-  .studio-data-table th:first-child,
-  .studio-data-table td:first-child {
-    width: auto !important;
-    text-align: center !important;
-    font-family: var(--font-sans) !important;
-    font-weight: var(--report-weight-semibold) !important;
-    font-size: 11px !important;
-  }
-
-  .studio-data-table thead tr:first-child th {
-    background: #e8eef3 !important;
-    border-bottom-color: #cad5df !important;
-    font-size: 11px !important;
-  }
-
-  .studio-data-table thead tr:nth-child(2) th {
-    background: #f4f7f9 !important;
-    color: var(--report-muted) !important;
-    font-size: 10.5px !important;
-    text-align: center !important;
-  }
-
-  .studio-data-table tbody tr:nth-child(even) {
-    background: var(--report-soft) !important;
-  }
-
-  .studio-data-table tbody td[class*="text-blue"] {
-    color: var(--report-blue) !important;
-    background: var(--report-blue-soft) !important;
-  }
-
-  .studio-data-table tfoot td {
-    text-align: center !important;
-  }
-
-  .studio-data-table tfoot td:first-child {
-    text-align: center !important;
-    font-family: var(--font-sans) !important;
-  }
-
-  .report-metric-conclusion {
-    display: inline-block;
-    padding: 3px 8px;
-    border: 1px solid #c5d7e5;
-    border-radius: var(--report-radius-sm);
-    background: var(--report-blue);
-    color: #ffffff;
+  .report-shell .recharts-legend-item-text {
+    color: #0f172a !important;
     font-size: 14.5px;
-    line-height: 1.2;
-    font-weight: 600;
-    box-shadow: none;
-    white-space: nowrap;
   }
 
-  .report-metric-conclusion--risk {
-    border-color: #e9cfc3;
-    background: #fff7f3;
-    color: var(--report-ink);
-  }
-  /* Keep the metric comparison open and readable: the enclosing summary note
-     already defines the group {
-    padding: 2px 0 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-  }
-
-  @media (min-width: 1024px) {
-    .direct-payout-flow-grid {
-      grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr);
-      gap: 10px;
-    }
-
-  .business-flywheel-shell {
-    background: #ffffff;
-    border-color: var(--report-line);
-  }
-
-  .business-flywheel {
-    color: var(--report-ink);
-  }
-
-  .business-flywheel-head {
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--report-line);
-  }
-
-  .business-flywheel-head h3 {
-    font-size: var(--report-font-panel-title);
-    line-height: 1.2;
-    font-weight: 600;
-    color: var(--report-ink);
-    margin: 0;
-  }
-
-  .business-flywheel-logic-strip {
-    min-height: 34px;
-    padding: 6px 10px !important;
-    border-color: var(--report-line) !important;
-    background: var(--report-soft) !important;
-    color: var(--report-muted) !important;
-    font-size: var(--report-font-caption) !important;
-    font-weight: var(--report-weight-medium) !important;
-  }
-
-  .business-flywheel-logic-strip > span:first-child {
-    background: var(--report-blue) !important;
-    font-weight: var(--report-weight-semibold) !important;
-  }
-
-  .business-flywheel-goal-chain {
-    gap: 14px !important;
-    margin-top: 18px !important;
-    margin-bottom: 22px !important;
-  }
-
-  .business-flywheel-goal-stage {
-    min-height: 224px;
-    padding: 16px 18px !important;
-    border: 1px solid var(--report-line) !important;
-    border-top: 3px solid var(--report-line-strong) !important;
-    border-radius: var(--report-radius-md) !important;
-    background: #ffffff !important;
-  }
-
-  .business-flywheel-goal-stage--business {
-    border-top-color: var(--report-blue) !important;
-    background: #f8fbfd !important;
-  }
-
-  .business-flywheel-goal-stage--management {
-    border-top-color: #7f9fb5 !important;
-    background: #ffffff !important;
-  }
-
-  .business-flywheel-goal-stage > div:first-child {
-    margin-bottom: 14px !important;
-  }
-
-  .business-flywheel-goal-stage p {
-    color: var(--report-muted) !important;
-    font-weight: var(--report-weight-medium) !important;
-  }
-
-  .business-flywheel-goal-stage .report-sequence-badge {
-    width: 22px;
-    height: 22px;
-    font-size: 13px;
-  }
-
-  .business-flywheel-goal-metric {
-    min-height: 84px;
-    padding: 8px 6px !important;
-    border: 0 !important;
-    border-left: 1px solid var(--report-line) !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-
-  .business-flywheel-goal-metric:first-child {
-    border-left: 0 !important;
-  }
-
-  .business-flywheel-goal-metric > span:first-child {
-    color: var(--report-ink) !important;
-    font-weight: var(--report-weight-semibold) !important;
-  }
-
-  .business-flywheel-goal-metric :is(.text-lg, .text-blue-600, .text-blue-700, .text-blue-800) {
-    color: var(--report-blue) !important;
-    font-weight: var(--report-weight-semibold) !important;
-  }
-
-  .business-flywheel-goal-arrow {
-    color: var(--report-blue) !important;
-    opacity: 0.8;
-  }
-
-  .business-flywheel-stage {
-    position: relative;
-    height: 520px;
-    margin-top: 20px;
-  }
-
-  .business-flywheel-svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .business-flywheel-center {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 170px;
-    height: 170px;
-    border-radius: 9999px !important;
-    background: var(--report-ink);
-    color: #ffffff;
-    border: 2px solid #cbd9e4;
-    box-shadow: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 2;
-  }
-
-  .business-flywheel-center-badge {
-    font-size: var(--report-font-small);
-    line-height: 1.2;
-    font-weight: 600;
-    color: #d9e7f0;
-    letter-spacing: 0.05em;
-    margin-bottom: 6px;
-    padding-bottom: 4px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  }
-
-  .business-flywheel-center-goals {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-  }
-
-  .business-flywheel-center-goals strong {
-    color: #ffffff;
-    font-size: var(--report-font-body);
-    line-height: 1.25;
-    font-weight: 600;
-  }
-
-  .business-flywheel-grid {
-    position: absolute;
-    inset: 0;
-  }
-
-  .business-flywheel-card {
-    position: absolute;
-    width: 320px;
-    padding: 12px 14px;
-    background: #ffffff;
-    border: 1px solid var(--report-line);
-    border-radius: var(--report-radius-lg) !important;
-    box-shadow: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    z-index: 3;
-  }
-
-  .business-flywheel-card-highlight {
-    border-color: #cbd9e4;
-    background: #f7fbfd;
-  }
-
-  .business-flywheel-card-one {
-    left: 50%;
-    top: 0px;
-    width: 360px;
-    transform: translateX(-50%);
-  }
-
-  .business-flywheel-card-two {
-    right: 56px;
-    top: 125px;
-  }
-
-  .business-flywheel-card-three {
-    right: 112px;
-    bottom: 18px;
-  }
-
-  .business-flywheel-card-four {
-    left: 112px;
-    bottom: 18px;
-  }
-
-  .business-flywheel-card-five {
-    left: 56px;
-    top: 125px;
-  }
-
-  .business-flywheel-card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    border-bottom: 1px solid var(--report-line);
-    padding-bottom: 6px;
-  }
-
-  .business-flywheel-number {
-    width: 24px;
-    height: 24px;
-    border-radius: var(--report-radius-sm) !important;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: var(--report-font-small);
-    line-height: 1;
-    font-weight: 600;
-    flex-shrink: 0;
-  }
-
-  .business-flywheel-number--highlight {
-    background: var(--report-blue) !important;
-  }
-
-  .business-flywheel-tag {
-    min-height: 24px;
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 8px;
-    border: 1px solid #cbd9e4;
-    border-radius: var(--report-radius-sm);
-    background: var(--report-blue-soft);
-    color: var(--report-ink);
-    font-size: var(--report-font-caption);
-    line-height: 1.2;
-    font-weight: 600;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .business-flywheel-card-body {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-  }
-
-  .business-flywheel-icon {
-    width: 34px;
-    height: 34px;
-    stroke-width: 2.2;
-    color: var(--report-blue);
-    flex: 0 0 auto;
-  }
-
-  .business-flywheel-icon-red {
-    color: var(--report-blue);
-  }
-
-  .business-flywheel-card-copy h4 {
-    margin: 0 0 6px;
-    color: var(--report-ink);
-    font-size: var(--report-font-small);
-    line-height: 1.25;
-    font-weight: 600;
-  }
-
-  .business-flywheel-card-copy p {
-    color: var(--report-muted);
-    font-size: var(--report-font-small);
-    line-height: 1.45;
-    font-weight: 500;
-  }
-  .business-flywheel-conclusion {
-    border: 1px solid var(--report-line);
-    border-radius: var(--report-radius-lg) !important;
-    background: #ffffff;
-  }
-
-  .business-flywheel-conclusion {
-    min-height: 66px;
-    margin-top: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 22px;
-    padding: 14px 28px;
-  }
-
-  .business-flywheel-trophy {
-    width: 42px;
-    height: 42px;
-    color: var(--report-blue);
-    stroke-width: 2.6;
-    flex: 0 0 auto;
-  }
-
-  .business-flywheel-conclusion p {
-    color: var(--report-ink);
-    font-size: 21px;
-    line-height: 1.35;
-    font-weight: 600;
-  }
-
-  .business-flywheel-conclusion p span {
-    color: var(--report-blue);
-  }
-
-  .report-shell .rounded-xl,
-  .report-shell .rounded-2xl,
-  .report-shell .rounded-3xl {
-    border-radius: var(--report-radius-lg) !important;
-  }
-
-  .report-shell .rounded-full {
-    border-radius: var(--report-radius-sm) !important;
-  }
-
-  .report-shell .w-1.rounded-full,
-  .report-shell .w-1\.5.rounded-full,
-  .report-shell .w-2.rounded-full,
-  .report-shell .w-2\.5.rounded-full,
-  .report-shell .h-1.rounded-full,
-  .report-shell .h-1\.5.rounded-full,
-  .report-shell .h-2.rounded-full,
-  .report-shell .h-2\.5.rounded-full {
-    border-radius: 0 !important;
-  }
-
-  .report-shell .text-\[9px\],
-  .report-shell .text-\[10px\],
-  .report-shell .text-\[11px\],
-  .report-shell .text-\[12px\],
-  .report-shell .text-xs {
-    font-size: var(--report-font-caption) !important;
-    line-height: 1.7 !important;
-  }
-
-  .report-shell .text-sm {
-    font-size: var(--report-font-small) !important;
-    line-height: 1.75 !important;
-  }
-
-  .report-shell .text-base {
-    font-size: var(--report-font-body) !important;
-    line-height: 1.75 !important;
-  }
-
-  .report-shell .text-lg {
-    font-size: var(--report-font-emphasis) !important;
-    line-height: 1.65 !important;
-  }
-
-  .report-shell .text-xl {
-    font-size: var(--report-font-panel-title) !important;
-    line-height: 1.45 !important;
-  }
-
-  .report-shell .text-2xl {
-    font-size: var(--report-font-section-title) !important;
-    line-height: 1.35 !important;
-  }
-
-  .report-shell .text-3xl {
-    font-size: var(--report-font-chapter-title) !important;
-    line-height: 1.25 !important;
-  }
-
-  .report-shell .shadow,
-  .report-shell .shadow-sm,
-  .report-shell .shadow-md,
-  .report-shell .shadow-lg,
-  .report-shell .shadow-xl,
-  .report-shell .shadow-2xl,
-  .report-shell .shadow-xs {
-    box-shadow: none !important;
-  }
-
-  .report-shell [class*="uppercase"] {
-    text-transform: none !important;
-  }
-
-  .report-shell [class*="tracking-"] {
-    letter-spacing: 0 !important;
-  }
-
-  .report-shell [class*="text-xs"] {
-    font-size: var(--report-font-caption) !important;
-    line-height: 1.7 !important;
-  }
-
-  .report-shell [class*="text-sm"] {
-    font-size: var(--report-font-small) !important;
-    line-height: 1.75 !important;
-  }
-
-  .report-shell [class*="bg-slate-900"],
-  .report-shell [class*="bg-[#1e293b]"] {
-    background-color: var(--report-ink) !important;
-    color: #ffffff !important;
-  }
-
-  .report-shell [class*="bg-slate-50"],
-  .report-shell [class*="bg-slate-100"],
-  .report-shell [class*="bg-slate-200"],
-  .report-shell [class*="bg-[#f8fafc]"] {
-    background-color: var(--report-soft) !important;
-  }
-
-  .report-shell [class*="border-slate-100"],
-  .report-shell [class*="border-slate-200"],
-  .report-shell [class*="border-slate-300"],
-  .report-shell [class*="divide-slate-100"],
-  .report-shell [class*="divide-slate-200"] {
-    border-color: var(--report-line) !important;
-  }
-
-  .report-shell [class*="text-blue-"],
-  .report-shell [class*="text-sky-"],
-  .report-shell [class*="text-indigo-"],
-  .report-shell [class*="text-purple-"] {
-    color: var(--report-blue) !important;
-  }
-
-  .report-shell [class*="bg-blue-"],
-  .report-shell [class*="bg-sky-"],
-  .report-shell [class*="bg-indigo-"],
-  .report-shell [class*="bg-purple-"] {
-    background-color: var(--report-blue-soft) !important;
-  }
-
-  .report-shell [class*="border-blue-"],
-  .report-shell [class*="border-sky-"],
-  .report-shell [class*="border-indigo-"],
-  .report-shell [class*="border-purple-"] {
-    border-color: #b8c9e6 !important;
-  }
-
-  .report-shell .bg-blue-600,
-  .report-shell .bg-blue-700 {
-    background-color: var(--report-blue) !important;
-    color: #ffffff !important;
-  }
-
-  .report-shell .bg-sky-600,
-  .report-shell .bg-indigo-600,
-  .report-shell .bg-purple-600 {
-    background-color: var(--report-blue) !important;
-    color: #ffffff !important;
-  }
-
-  .report-shell [class*="text-rose-"],
-  .report-shell [class*="text-red-"] {
-    color: var(--report-danger) !important;
-  }
-
-  .report-shell [class*="bg-rose-"],
-  .report-shell [class*="bg-red-"] {
-    background-color: var(--report-danger-soft) !important;
-  }
-
-  .report-shell [class*="border-rose-"],
-  .report-shell [class*="border-red-"] {
-    border-color: #f3c7ce !important;
-  }
-
-  .report-shell .bg-rose-600,
-  .report-shell .bg-red-600,
-  .report-shell .bg-red-500 {
-    background-color: var(--report-danger) !important;
-    color: #ffffff !important;
-  }
-
-  .report-shell [class*="text-emerald-"],
-  .report-shell [class*="text-green-"] {
-    color: #0f172a !important;
-  }
-
-  .report-shell [class*="bg-emerald-"],
-  .report-shell [class*="bg-green-"] {
-    background-color: #f8fafc !important;
-  }
-
-  .report-shell [class*="border-emerald-"],
-  .report-shell [class*="border-green-"] {
-    border-color: #cbd5e1 !important;
-  }
-
-  .report-shell .bg-emerald-600,
-  .report-shell .bg-emerald-700,
-  .report-shell .bg-green-600,
-  .report-shell .bg-green-700 {
-    background-color: #0f172a !important;
-    color: #ffffff !important;
-  }
-
-  .report-shell :is(span, div, p, strong, i, label)[class*="text-rose-"]:not([class*="font-mono"]):not(.report-number-risk),
-  .report-shell :is(span, div, p, strong, i, label)[class*="text-red-"]:not([class*="font-mono"]):not(.report-number-risk),
-  .report-shell :is(span, div, p, strong, i, label)[class*="text-emerald-"]:not([class*="font-mono"]):not(.report-number-safe),
-  .report-shell :is(span, div, p, strong, i, label)[class*="text-green-"]:not([class*="font-mono"]):not(.report-number-safe) {
-    color: var(--report-ink) !important;
-  }
-
-  .report-shell [class*="text-amber-"],
-  .report-shell [class*="text-orange-"],
-  .report-shell [class*="text-yellow-"] {
-    color: var(--report-warn) !important;
-  }
-
-  .report-shell [class*="bg-amber-"],
-  .report-shell [class*="bg-orange-"],
-  .report-shell [class*="bg-yellow-"] {
-    background-color: var(--report-warn-soft) !important;
-  }
-
-  .report-shell [class*="border-amber-"],
-  .report-shell [class*="border-orange-"],
-  .report-shell [class*="border-yellow-"] {
-    border-color: #efd0aa !important;
-  }
-
-  .report-shell [class*="bg-slate-900"] *,
-  .report-shell [class*="bg-[#1e293b]"] *,
-  .report-shell [class*="bg-blue-600"] *,
-  .report-shell [class*="bg-blue-700"] *,
-  .report-shell [class*="bg-emerald-700"] * {
-    color: #ffffff !important;
-  }
-
-  .report-shell [class*="bg-blue-50"],
-  .report-shell [class*="bg-blue-100"] {
-    background-color: #f8fafc !important;
-  }
-
-  .report-shell [class*="bg-slate-50"] {
-    background-color: #fafbfc !important;
-  }
-
-  .report-shell [class*="bg-slate-100"] {
-    background-color: #f3f6f9 !important;
-  }
-
-  .report-shell [class*="border-blue-100"],
-  .report-shell [class*="border-blue-200"],
-  .report-shell [class*="border-slate-100"],
-  .report-shell [class*="border-slate-200"] {
-    border-color: var(--report-line) !important;
-  }
-
-  .report-shell [class*="shadow-"] {
-    box-shadow: none !important;
-  }
-
-  .report-shell [class*="bg-white"][class*="border"][class*="rounded"],
-  .report-shell [class*="bg-slate-50"][class*="border"][class*="rounded"],
-  .report-shell [class*="bg-[#f8fafc]"][class*="border"][class*="rounded"] {
-    border-color: var(--report-line) !important;
-  }
-
-  .report-shell .recharts-text {
-    fill: var(--report-ink) !important;
-    font-family: var(--font-sans);
-    font-weight: 500;
-    font-size: var(--report-font-caption);
-  }
-
-  .report-shell .recharts-cartesian-axis-tick-value,
-  .report-shell .recharts-label,
-  .report-shell .recharts-legend-item-text {
-    color: var(--report-ink) !important;
-    fill: var(--report-ink) !important;
-    font-size: var(--report-font-caption) !important;
-  }
-
-  .report-shell .recharts-wrapper svg text {
-    font-size: var(--report-font-caption) !important;
-  }
-
-  .report-shell .recharts-label-list text,
-  .report-shell .recharts-bar-label,
-  .report-shell .recharts-line text {
-    fill: #334155 !important;
-    color: #334155 !important;
-    font-size: 13.5px !important;
-    font-weight: 650 !important;
-    paint-order: stroke fill !important;
-    stroke: #ffffff !important;
-    stroke-width: 3px !important;
-    stroke-linejoin: round !important;
-    stroke-linecap: round !important;
-  }
-
-  .report-shell .order-structure-bar-label {
-    fill: #334155 !important;
-    color: #334155 !important;
-    font-size: 13.5px !important;
-    font-weight: 650 !important;
-    paint-order: stroke fill !important;
-    stroke: #ffffff !important;
-    stroke-width: 3px !important;
-    stroke-linejoin: round !important;
-    stroke-linecap: round !important;
-  }
-
-  .report-shell .chart-label-normal {
-    fill: var(--report-ink) !important;
-  }
-
-  .report-shell .chart-label-key {
-    fill: var(--report-blue) !important;
-    font-weight: 600 !important;
-  }
-
-  .report-shell .chart-label-risk {
-    fill: var(--report-danger) !important;
-    font-weight: 600 !important;
-  }
-
-  .report-shell .recharts-label-list text[fill="#ffffff"],
-  .report-shell .recharts-line text[fill="#ffffff"] {
-    fill: #ffffff !important;
-    paint-order: normal;
-    stroke: transparent;
-    stroke-width: 0;
-  }
-
-  .report-shell .recharts-cartesian-grid line {
-    stroke: var(--report-line) !important;
-  }
-
-  .report-shell .recharts-wrapper svg {
-    overflow: visible;
-  }
-
-  .report-shell .recharts-default-tooltip {
-    border-radius: var(--report-radius-sm) !important;
-    box-shadow: none !important;
-  }
-
-  /* Final projection-report calibration: make hierarchy legible without turning
-     every explanatory sentence into a visual heading.  These rules sit on the
-     shared report primitives so the same treatment is inherited by each chapter. */
-  /* Unified hierarchy & emphasis for executive report readability */
-  .report-shell :is(p, li, td, .report-panel-description, .report-note-content) {
-    font-size: 15.5px !important;
-    line-height: 1.82 !important;
-    font-weight: 400 !important;
-    color: #334155 !important;
-  }
-
-  .report-shell :is(p, li, td) strong {
-    font-weight: 600 !important;
-    color: #020617 !important;
-    margin: 0 !important;
-  }
-
-  /* Clean, authoritative executive typography for bold phrases */
-  .report-shell :is(p, li, .report-note-content) strong:not([class*="font-mono"]):not([class*="text-2xl"]):not([class*="text-3xl"]):not([class*="text-4xl"]):not([class*="text-5xl"]):not(.report-number):not(.report-sequence-badge):not(.report-badge) {
-    color: #020617 !important;
-    font-weight: 600 !important;
-    background: transparent !important;
-    border-bottom: 0 !important;
-    text-decoration: none !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
-    display: inline;
-    margin: 0 !important;
-  }
-
-  .report-surface {
-    border: none !important;
-    box-shadow: none !important;
-  }
-
-  .report-table-frame {
-    border: none !important;
-    box-shadow: none !important;
-    background: transparent !important;
-  }
-
-  .report-standard-table,
-  .report-dense-table {
-    border-top: 1px solid #e2e8f0 !important;
-    border-bottom: 1px solid #e2e8f0 !important;
-    border-left: none !important;
-    border-right: none !important;
-  }
-
-  .report-standard-table thead th,
-  .report-dense-table thead th {
-    background: #f8fafc !important;
-    border-bottom: 1px solid #cbd5e1 !important;
-    border-top: none !important;
-    border-left: none !important;
-    border-right: none !important;
-    color: #0f172a !important;
-    font-weight: 650 !important;
-  }
-
-  .report-standard-table td,
-  .report-dense-table td {
-    border-bottom: 1px solid #f1f5f9 !important;
-    border-top: none !important;
-    border-left: none !important;
-    border-right: none !important;
-  }
-
-  .report-card,
-  .report-module-surface,
-  .report-chart-card,
-  .report-status-segment,
-  .report-metric-card,
-  .report-dimension-card,
-  .report-rhythm,
-  .agent-dispatch-panel {
-    border-color: #e2e8f0 !important;
-    border-width: 1px !important;
-    box-shadow: none !important;
-  }
-
-  .report-info-box {
-    border: none !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-
-  .report-info-item {
-    border: 1px solid #e2e8f0 !important;
-    background: #ffffff !important;
-    box-shadow: none !important;
-  }
-
-  .report-rhythm-item {
-    border: none !important;
-    background: #f8fafc !important;
-    box-shadow: none !important;
-  }
-
-  /* Unify container border colors across the report */
-  .report-shell :is(.border-slate-200, .border-slate-300, .border-blue-200, .border-rose-200, .border-amber-200, .border-emerald-200) {
-    border-color: #e2e8f0;
-  }
-
-  .report-shell * {
-    box-shadow: none !important;
-  }
-
-  .report-card-soft,
-  .report-surface--soft,
-  .report-step-card {
-    background: #f8fafc;
-  }
-
-  .report-process-block {
-    background: transparent !important;
-    border: none !important;
-    border-top: 1px solid #e2e8f0 !important;
-    padding: 20px 0 !important;
-  }
-
-  .report-process-flow,
-  .report-process-detail {
-    background: transparent !important;
-    border: none !important;
-  }
-
-  .report-module-surface,
-  .report-chart-card {
-    padding: 24px 26px;
-  }
-  @media (min-width: 640px) {
-    .report-module-surface,
-    .report-chart-card {
-      padding: 26px 30px;
-    }
-  }
-
-  .report-note,
-  .report-inline-note {
-    color: var(--report-ink);
-    line-height: 1.7;
-    font-size: 15.5px;
-  }
-
-  .report-note--chapter {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0 !important;
-    border-left: 1.5px solid #cbd5e1 !important;
-    border-radius: 0 !important;
-    padding: 14px 18px !important;
-    font-size: 15.5px !important;
-  }
-
-  .report-note--chapter .report-note-title {
-    color: #0f172a !important;
-    font-size: 15px !important;
-    font-weight: 600 !important;
-    letter-spacing: -0.01em;
-    margin-bottom: 6px;
-  }
-
-  .report-note--module {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0 !important;
-    border-left: 1.5px solid #cbd5e1 !important;
-    border-radius: 0 !important;
-    padding: 14px 18px !important;
-    font-size: 15.5px !important;
-  }
-
-  .report-note--module .report-note-title {
-    color: #0f172a !important;
-    font-size: 14.5px !important;
-    font-weight: 600 !important;
-    margin-bottom: 6px;
-  }
-
-  .report-note--note {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0 !important;
-    border-left: 1.5px solid #cbd5e1 !important;
-    border-radius: 0 !important;
-    padding: 12px 16px !important;
-    font-size: 15px !important;
-  }
-
-  .report-note--note .report-note-title {
-    color: #475569 !important;
-    font-size: 13.5px !important;
-    font-weight: 600 !important;
-    margin-bottom: 4px;
-  }
-
-  .report-summary-copy {
-    font-size: 15.5px !important;
-    line-height: 1.75 !important;
-  }
-
-  .report-summary-copy > p,
-  .report-summary-copy > ul,
-  .report-summary-copy > ol,
-  .report-summary-copy li,
-  .report-summary-copy li > span,
-  .report-summary-copy div {
-    font-size: 15.5px !important;
-    font-weight: 400 !important;
-  }
-
-  /* 强力规范“一句话总结”及重点备注模块的正文文本与高亮加粗词汇 */
-  /* ==========================================================================
-     全局文字与字重系统的极致大一统 (全站全模块强制生效)
-     ========================================================================== */
-
-  /* 1. 全局字族大一统：全站统一采用 PingFang SC / Microsoft YaHei 字系，彻底根除跨模块字体撕裂 */
-  html,
-  body,
-  .report-shell,
-  .report-shell *,
-  .report-shell *::before,
-  .report-shell *::after {
-    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "WenQuanYi Micro Hei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  }
-
-  /* 2. 全局非粗体文字大一统：常规段落、列表、表格单元格、卡片文本、说明描述、一句话总结 */
-  .report-shell p:not(.text-white):not([class*="text-white"]),
-  .report-shell li:not(.text-white):not([class*="text-white"]),
-  .report-shell dd:not(.text-white):not([class*="text-white"]),
-  .report-shell dt:not(.text-white):not([class*="text-white"]),
-  .report-shell td:not(.text-white):not([class*="text-white"]):not(.report-dense-table td):not([class*="report-dense-table"] td):not(.studio-data-table td),
-  .report-shell .report-note,
-  .report-shell .report-note p:not(.text-white):not([class*="text-white"]),
-  .report-shell .report-note div:not(.text-white):not([class*="text-white"]),
-  .report-shell .report-note li:not(.text-white):not([class*="text-white"]),
-  .report-shell .report-note span:not(.report-number):not(.report-core-underline):not(.report-badge):not(.report-status-badge):not(.report-sequence-badge):not(.text-white):not([class*="text-white"]),
-  .report-shell .report-note-content,
-  .report-shell .report-note-content p:not(.text-white):not([class*="text-white"]),
-  .report-shell .report-note-content div:not(.text-white):not([class*="text-white"]),
-  .report-shell .report-note-content li:not(.text-white):not([class*="text-white"]),
-  .report-shell .report-note-content span:not(.report-number):not(.report-core-underline):not(.report-badge):not(.report-status-badge):not(.report-sequence-badge):not(.text-white):not([class*="text-white"]),
-  .report-shell .report-summary-copy,
-  .report-shell .report-summary-copy p:not(.text-white):not([class*="text-white"]),
-  .report-shell .report-summary-copy div:not(.text-white):not([class*="text-white"]),
-  .report-shell .report-summary-copy li:not(.text-white):not([class*="text-white"]),
-  .report-shell .report-summary-copy span:not(.report-number):not(.report-core-underline):not(.report-badge):not(.report-status-badge):not(.report-sequence-badge):not(.text-white):not([class*="text-white"]),
-  .report-shell .report-takeaway-block,
-  .report-shell .report-dimension-card p:not(.text-white):not([class*="text-white"]),
-  .report-shell .report-chart-card p:not(.text-white):not([class*="text-white"]),
-  .report-shell .report-chart-card [class*="bg-slate-50"],
-  .report-shell .report-metric-card-detail:not(.text-white):not([class*="text-white"]),
-  .report-shell .report-step-card-body,
-  .report-shell .report-panel-description,
-  .report-shell .agent-dispatch-list-item,
-  .report-shell .text-slate-600,
-  .report-shell .text-slate-700,
-  .report-shell .text-slate-800,
-  .report-shell .text-gray-600,
-  .report-shell .text-gray-700,
-  .report-shell .text-gray-800 {
-    color: #334155 !important; /* 温和优雅、具有高级感深灰的 #334155 (slate-700) */
-    font-weight: 400 !important; /* 字重大一统：强制 400 (Regular) */
-    line-height: 1.82 !important;
-  }
-
-  /* 非粗体字号大一统：标准对齐到 15.5px (0.96875rem) */
-  .report-shell p,
-  .report-shell li,
-  .report-shell dd,
-  .report-shell dt,
-  .report-shell td:not(.report-dense-table td):not([class*="report-dense-table"] td):not(.studio-data-table td),
-  .report-shell .report-note,
-  .report-shell .report-note p,
-  .report-shell .report-note div,
-  .report-shell .report-note-content,
-  .report-shell .report-note-content p,
-  .report-shell .report-note-content div,
-  .report-shell .report-summary-copy,
-  .report-shell .report-summary-copy p,
-  .report-shell .report-summary-copy div,
-  .report-shell .report-takeaway-block,
-  .report-shell .report-chart-card [class*="bg-slate-50"],
-  .report-shell .agent-dispatch-list-item {
-    font-size: 15.5px !important;
-  }
-
-  /* 3. 全局粗体文字大一统：所有 strong、b 标签及重点数字 */
-  .report-shell strong:not(.text-white):not([class*="text-white"]),
-  .report-shell b:not(.text-white):not([class*="text-white"]),
-  .report-shell .report-number:not(.report-number-risk):not(.report-number-safe):not(.text-white),
-  .report-shell p strong:not(.text-white):not([class*="text-white"]),
-  .report-shell li strong:not(.text-white):not([class*="text-white"]),
-  .report-shell td strong:not(.text-white):not([class*="text-white"]),
-  .report-shell span strong:not(.text-white):not([class*="text-white"]),
-  .report-shell div > strong:not(.text-white):not([class*="text-white"]),
-  .report-shell .report-note strong:not(.text-white):not([class*="text-white"]),
-  .report-shell .report-summary-copy strong:not(.text-white):not([class*="text-white"]) {
-    color: #020617 !important; /* 色值大一统：深邃高阶对比极致黑色 #020617 (slate-950) */
-    font-weight: 700 !important; /* 字重大一统：统一 700 (Bold) 确保中文字体清晰可见 */
-    margin: 0 !important; /* 零间距约束：去除了所有粗体词汇前后的间隙与外边距 */
-    padding: 0 !important;
-    display: inline !important;
-    letter-spacing: -0.01em;
-  }
-
-  /* 统一加粗 class 在正文内容区统合为 700，但严格排除所有反白文字、序号徽章及深色背景 */
-  .report-shell :is(p, li, td, span, div, dd, dt):is(.font-bold, .font-semibold, .font-extrabold, .font-black):not(h1):not(h2):not(h3):not(.report-number-risk):not(.report-number-safe):not([class*="text-emerald"]):not([class*="text-rose"]):not([class*="text-blue"]):not([class*="text-amber"]):not([class*="text-sky"]):not([class*="text-red"]):not(.text-white):not([class*="text-white"]):not(.report-sequence-badge):not([class*="report-sequence"]):not([class*="bg-slate-9"]):not([class*="bg-black"]):not([class*="bg-blue-9"]) {
-    color: #020617 !important;
-    font-weight: 700 !important;
-  }
-
-  /* 强制确保所有序号徽章、深色标签、目录编号及反白文字为纯白 #ffffff，彻底解决黑底黑字看不清问题 */
-  .report-shell .text-white,
-  .report-shell [class*="text-white"],
-  .report-shell .report-sequence-badge,
-  .report-shell .report-sequence-badge--risk,
-  .report-shell [class*="bg-slate-900"] .text-white,
-  .report-shell [class*="bg-slate-950"] .text-white,
-  .report-shell [class*="bg-black"] .text-white,
-  .report-shell .report-cover-page [class*="bg-slate-900"] {
-    color: #ffffff !important;
-  }
-
-  /* 状态徽章高对比度语义配色 (避免被深色文字全局规则或反白规则误伤) */
-  .report-shell .report-badge--slate { color: #1e293b !important; background: #f1f5f9 !important; border-color: #cbd5e1 !important; }
-  .report-shell .report-badge--blue { color: #1e40af !important; background: #eff6ff !important; border-color: #bfdbfe !important; }
-  .report-shell .report-badge--green { color: #065f46 !important; background: #ecfdf5 !important; border-color: #a7f3d0 !important; }
-  .report-shell .report-badge--amber { color: #92400e !important; background: #fffbeb !important; border-color: #fde68a !important; }
-  .report-shell .report-badge--red { color: #991b1b !important; background: #fef2f2 !important; border-color: #fecaca !important; }
-  .report-shell .report-badge--indigo { color: #3730a3 !important; background: #eef2ff !important; border-color: #c7d2fe !important; }
-
-  /* 4. 重点高亮数字的语义配色 (保持 600 字重与零边距) */
-  .report-shell .report-number-risk {
-    color: #b91c1c !important;
-    font-weight: 600 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    display: inline !important;
-    white-space: nowrap !important;
-    line-height: inherit !important;
-    vertical-align: baseline !important;
-  }
-
-  .report-shell .report-number-safe {
-    color: #047857 !important;
-    font-weight: 600 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    display: inline !important;
-    white-space: nowrap !important;
-    line-height: inherit !important;
-    vertical-align: baseline !important;
-  }
-
-  .report-shell .report-number {
-    display: inline !important;
-    white-space: nowrap !important;
-    line-height: inherit !important;
-    vertical-align: baseline !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  /* 5. 纯数字对齐规则 (统一使用 tabular-nums，无字体分裂) */
-  .report-shell [class*="tabular-nums"],
-  .report-shell .report-number,
-  .report-shell table td,
-  .report-shell table th {
-    font-variant-numeric: tabular-nums;
-  }
-
-  .report-metric-card {
-    min-height: 128px;
-    padding: 18px 20px;
-    gap: 10px;
-  }
-
-  .report-metric-card-title,
-  .report-chart-card-head span,
-  .report-small-title {
-    font-weight: var(--report-weight-semibold);
-  }
-
-  .report-metric-card-detail,
-  .report-step-card-body,
-  .report-panel-description {
-    font-weight: var(--report-weight-medium);
-  }
-
-  .report-standard-table th,
-  .report-dense-table th {
-    letter-spacing: 0.01em !important;
-  }
-
-  .report-standard-table tbody tr:nth-child(even),
-  .report-dense-table tbody tr:nth-child(even) {
-    background: #f1f5f9 !important;
-  }
-
-  .report-standard-table tbody tr:nth-child(odd),
-  .report-dense-table tbody tr:nth-child(odd) {
-    background: #ffffff !important;
-  }
-
-  .report-standard-table tbody tr:hover,
-  .report-dense-table tbody tr:hover {
-    background: #e9eef5 !important;
-  }
-
-  .report-shell .recharts-cartesian-grid line {
-    stroke: #e7edf2 !important;
-  }
-
-  .report-shell .recharts-cartesian-axis-tick-value,
-  .report-shell .recharts-legend-item-text {
-    fill: #334155 !important;
-    color: #334155 !important;
-  }
-
-  /* 全局数据表行业最佳对齐实践：多列跨度表头居中，右对齐金额列、居中占比列、左对齐标签列 */
-  .report-data-table:not(.safety-architecture-table) th[colspan]:not([colspan="1"]) {
-    text-align: center !important;
-  }
-  .report-data-table:not(.safety-architecture-table) :is(td, th).text-center {
-    text-align: center !important;
-  }
-  .report-data-table:not(.safety-architecture-table) :is(td, th).text-right {
-    text-align: right !important;
-  }
-  .report-data-table:not(.safety-architecture-table) :is(td, th).text-left {
-    text-align: left !important;
-  }
-  .report-data-table:not(.safety-architecture-table) :is(td, th):first-child:not(.text-center):not(.text-right) {
-    text-align: left !important;
-  }
-
-  /* 安全合规分层防御架构表格：所有列表头及内容均严格左对齐 */
-  .safety-architecture-table,
-  .safety-architecture-table table,
-  .safety-architecture-table thead,
-  .safety-architecture-table tbody,
-  .safety-architecture-table tr,
-  .safety-architecture-table th,
-  .safety-architecture-table td,
-  .safety-architecture-table div,
-  .safety-architecture-table span,
-  .safety-architecture-table ul,
-  .safety-architecture-table li,
-  .safety-architecture-table :is(th, td) {
-    text-align: left !important;
-    justify-content: flex-start !important;
-  }
-
-  /* ==========================================================================
-     强调层级规范：
-     1. 正常文字：细体/常规 (400, #334155)
-     2. 强调层一：粗体 (700, #090d16)
-     3. 强调层二：粗体且高亮 (700, #090d16, 主色淡蓝微底色 #eff6ff, 无阴影立体)
-     ========================================================================== */
-  .report-shell .report-core-underline,
-  .report-core-underline {
-    color: #090d16 !important; /* 字体深色扎实，不使用杂色 */
-    font-weight: 700 !important; /* 粗体 */
-    background-color: #eff6ff !important; /* 主色淡蓝微高亮底色 */
-    border: none !important;
-    border-bottom: none !important;
-    box-shadow: none !important;
-    text-shadow: none !important;
-    padding: 1px 5px !important;
-    border-radius: 2px !important;
-    display: inline !important;
-    line-height: inherit !important;
-    margin: 0 !important;
-    font-size: inherit !important;
-  }
 }
 
-/* Scrollbar styling - Higher contrast */
+/* 滚动条 */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #f1f5f9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #64748b;
-  border-radius: 9999px;
+  background: #cbd5e1;
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #94a3b8;
 }
 
-/* Custom Print optimization */
+/* 打印与 PDF 导出规范 */
 @media print {
   body {
     background: #ffffff !important;
     color: #000000 !important;
-    font-size: 12pt !important;
+    font-size: 10.5pt !important;
   }
-  header, aside, button, .print\:hidden {
+  .print\:hidden {
     display: none !important;
   }
   main {
@@ -4158,18 +531,45 @@
     padding: 0 !important;
     margin: 0 !important;
   }
-  .rounded-xl, .rounded-2xl, .rounded-3xl {
-    border-radius: var(--report-radius-sm) !important;
-    border-color: #d7dee8 !important;
-    box-shadow: none !important;
-    background: #ffffff !important;
+  .report-cover-page {
+    break-after: page;
+    page-break-after: always;
+    border-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .report-chapter-title,
+  .report-section-header,
+  .report-subsection-header,
+  .report-submodule-header,
+  h2, h3, h4, h5 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .report-chart-card,
+  .report-note {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .report-table-frame {
+    overflow-x: visible !important;
+  }
+  .report-data-table {
+    font-size: 9pt !important;
+    min-width: 0 !important;
+  }
+  .report-standard-table {
+    font-size: 9.5pt !important;
+    min-width: 0 !important;
+  }
+  .report-table-frame tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .report-table-frame thead {
+    display: table-header-group;
   }
   .recharts-responsive-container {
     width: 100% !important;
-    height: 350px !important;
-  }
-  .scroll-mt-24 {
-    page-break-after: always !important;
-    page-break-inside: avoid !important;
+    height: 280px !important;
   }
 }

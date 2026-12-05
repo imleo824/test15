@@ -1,48 +1,44 @@
 import React from "react";
+import { ReportTableFrame } from "../../ReportSections";
 import { SummaryBox, highlightNumbers } from "./utils";
-import { ReportBadge } from "../../ReportSections";
-import { Lightbulb, Plus } from "lucide-react";
 
 export const FuturePlansSection: React.FC = () => {
   const plans: {
     index: string;
-    badge: string;
-    badgeTone: "blue" | "slate";
-    status?: string;
-    statusTone?: "blue" | "slate" | "amber" | "green";
+    title: string;
+    status: string;
+    targetClosure: string;
     highlights: { title: string; desc: string }[];
   }[] = [
     {
       index: "01",
-      badge: "优化会员云盾",
-      badgeTone: "blue",
-      status: "持续进化",
-      statusTone: "blue",
+      title: "优化会员云盾",
+      status: "持续优化",
+      targetClosure: "支撑 26 Q4 编制压降至 288 人（较 Q3 456 人净减 168 人）· 系统稳步向 75% 安全边界靠拢",
       highlights: [
         {
           title: "规则按周校准",
-          desc: "结合实战拦截与复盘样本，[[按周动态校准]]特征与规则权重，防止策略衰减。",
+          desc: "结合实战拦截与复盘样本，[[按周动态校准]]特征与规则权重，保持策略有效性。",
         },
         {
-          title: "释放出单潜能",
-          desc: "在保持 25% 人工防线的前提下持续调优阈值，稳步向 75% [[安全物理边界]]靠拢。",
+          title: "稳步提升系统占比",
+          desc: "在保持 25% 人工复核边界的前提下持续调优阈值，稳步向 75% [[安全边界]]靠拢。",
         },
       ],
     },
     {
       index: "02",
-      badge: "落地代理云盾",
-      badgeTone: "slate",
-      status: "持续在解决线上问题中",
-      statusTone: "amber",
+      title: "落地代理云盾",
+      status: "线上问题处理中",
+      targetClosure: "解决代理云盾上线初期线上问题 · 代理审核全面落实动态随机派单防廉洁风险",
       highlights: [
         {
           title: "代理云盾体系",
-          desc: "构建[[专属风控特征集]]，整合**佣金审核**与**质量分数**两大核心模块；当前正[[持续解决上线初期的问题中]]。",
+          desc: "构建[[专属风控特征集]]，整合**佣金审核**与**质量分数**两项模块；当前正处理上线初期的线上问题。",
         },
         {
           title: "动态随机派单",
-          desc: "审核全面落实[[动态随机派单]]，优化审核人与代理的固定审核分配带来的违规风险。",
+          desc: "审核全面落实[[动态随机派单]]，避免审核员与代理固定对接带来的合规风险。",
         },
       ],
     },
@@ -50,81 +46,72 @@ export const FuturePlansSection: React.FC = () => {
 
   return (
     <div id="section-future-plans" className="report-chapter-content">
-      <div className="flex flex-col gap-6">
-        {/* 5.0 章节核心要点 */}
-        <SummaryBox variant="chapter">
-          <div className="space-y-2">
-            <p className="text-sm sm:text-base text-slate-800 font-normal leading-relaxed">
-              {highlightNumbers(
-                "随着在[[会员维度]]系统化审核取得的阶段性成果，下阶段核心将会员维度的成功实践与经验[[全面落地至代理审核]]，构建「会员 + 代理」双轮驱动的智能化风控体系，取得更大的风控收益与人效突破。工作主线围绕 **优化会员云盾** 与 **落地代理云盾** 两大核心展开，持续巩固并扩大智能化治理成果。"
+      <div className="report-module-stack">
+        {/* 6.0 章节核心要点 */}
+        <SummaryBox
+          variant="chapter"
+          lead={highlightNumbers(
+            "下阶段围绕 **优化会员云盾**（按周校准向 [[75%]] 靠拢，承接 26 Q4 编制压降至 [[288 人]]）与 **落地代理云盾**（解决上线初期问题并全面实行[[动态随机派单]]防廉洁风险）两条主线推进；因跨站关联占比较高，策略准确判定高度依赖全量基础数据的覆盖范围、准确性、稳定性与时效性支撑。"
+          )}
+        />
+
+        <ReportTableFrame>
+          <table className="report-standard-table w-full text-left border-collapse min-w-[780px]">
+            <thead>
+              <tr className="border-b border-slate-300 bg-slate-50 text-slate-950 font-semibold text-sm sm:text-base">
+                <th className="py-3.5 px-4 w-[17%]">工作主线</th>
+                <th className="py-3.5 px-4 w-[14%] text-center">当前状态</th>
+                <th className="py-3.5 px-4 w-[16%]">重点举措</th>
+                <th className="py-3.5 px-4 w-[31%]">具体推进内容</th>
+                <th className="py-3.5 px-4 w-[22%]">目标衔接与预期成效</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200 bg-white text-sm sm:text-base tabular-nums">
+              {plans.map((plan) =>
+                plan.highlights.map((item, idx) => (
+                  <tr key={`${plan.index}-${idx}`}>
+                    {idx === 0 && (
+                      <td
+                        rowSpan={plan.highlights.length}
+                        className="py-4 px-4 font-semibold text-slate-950 text-base sm:text-[17px] align-top border-r border-slate-200 bg-slate-50/40"
+                      >
+                        <span className="text-[#1e40af] mr-1.5">{plan.index}</span>
+                        {plan.title}
+                      </td>
+                    )}
+                    {idx === 0 && (
+                      <td
+                        rowSpan={plan.highlights.length}
+                        className={`py-4 px-4 text-center align-top border-r border-slate-200 whitespace-nowrap ${
+                          plan.index === "01"
+                            ? "font-semibold text-[#1e40af]"
+                            : "font-medium text-slate-700"
+                        }`}
+                      >
+                        {plan.status}
+                      </td>
+                    )}
+                    <td className="py-4 px-4 font-semibold text-slate-950 align-top">
+                      {item.title}
+                    </td>
+                    <td className="py-4 px-4 text-slate-700 leading-relaxed align-top">
+                      {highlightNumbers(item.desc)}
+                    </td>
+                    {idx === 0 && (
+                      <td
+                        rowSpan={plan.highlights.length}
+                        className="py-4 px-4 text-slate-800 leading-relaxed align-top border-l border-slate-200 bg-slate-50/30 font-medium"
+                      >
+                        {highlightNumbers(plan.targetClosure)}
+                      </td>
+                    )}
+                  </tr>
+                ))
               )}
-            </p>
-            <div className="flex items-start gap-2 text-xs text-slate-600 font-normal leading-relaxed border-t border-dashed border-slate-200 pt-2.5 mt-2.5">
-              <Lightbulb className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-              <div>
-                {highlightNumbers(
-                  "跨站关联占比极高，这是[[系统策略的智能化与高精度]]的核心，[[依赖于底层大数据的支撑]]（涵盖[[数据多维度、准确性、稳定性、时效性]]等核心维度），以此作为保障系统持续稳定、安全输出成效的技术基石。"
-                )}
-              </div>
-            </div>
-          </div>
-        </SummaryBox>
-
-        {/* 2 列：01 优化会员云盾 + 02 落地代理云盾 (中间嵌入大号 + 标志) */}
-        <div className="relative">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-            {plans.map((plan) => (
-              <div
-                key={plan.index}
-                className="bg-white border border-slate-200 p-6 sm:p-7 flex flex-col justify-between space-y-5 h-full"
-              >
-                <div className="space-y-4">
-                  {/* 卡片标头：01 / 02 后面紧跟分类作为大标题 */}
-                  <div className="flex items-center justify-between border-b border-slate-200 pb-3 gap-2">
-                    <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-xl sm:text-2xl font-bold text-slate-900 shrink-0">
-                        {plan.index}
-                      </span>
-                      <h3 className="text-lg sm:text-xl font-extrabold text-slate-950 tracking-tight">
-                        {plan.badge}
-                      </h3>
-                    </div>
-                    <ReportBadge tone={plan.statusTone || plan.badgeTone} className="text-xs font-mono font-bold">
-                      {plan.status || "重点推进"}
-                    </ReportBadge>
-                  </div>
-
-                  {/* 核心举措要点 */}
-                  <div className="space-y-4 pt-1">
-                    {plan.highlights.map((item, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5">
-                        <span className="w-1.5 h-1.5 bg-slate-800 shrink-0 mt-2"></span>
-                        <div className="space-y-1">
-                          <h4 className="text-sm font-bold text-slate-950 leading-snug">
-                            {item.title}
-                          </h4>
-                          <p className="text-sm text-slate-700 font-normal leading-relaxed">
-                            {highlightNumbers(item.desc)}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>            
-              </div>
-            ))}
-          </div>
-
-          {/* 01 与 02 之间的大号 + 标志 */}
-          <div className="md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 z-10 flex items-center justify-center my-3 md:my-0 pointer-events-none">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 bg-slate-900 text-white border border-slate-300 shadow-xs flex items-center justify-center shrink-0">
-              <Plus className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
-            </div>
-          </div>
-        </div>
+            </tbody>
+          </table>
+        </ReportTableFrame>
       </div>
     </div>
   );
 };
-
-export default FuturePlansSection;

@@ -1,15 +1,15 @@
 import React from "react";
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, ComposedChart, Line } from "recharts";
-import { SummaryBox, highlightNumbers } from "./utils";
-import { ReportChartCard, ReportSectionHeader } from "../../ReportSections";
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, ComposedChart, Line, CartesianGrid, Tooltip } from "recharts";
+import { SummaryBox } from "./utils";
+import { ReportChartCard, ReportChartLegend, ReportSectionHeader } from "../../ReportSections";
 import {
   chartAxisTick,
   chartBarRadius,
-  chartBarSize,
   chartColors,
-  getChartLabelClassName,
   getChartLabelStyle,
   chartSeriesColors,
+  chartTooltipItemStyle,
+  chartTooltipStyle,
 } from "./chartStyles";
 
 export const AuditOverviewAmountAndEffort: React.FC = () => {
@@ -45,7 +45,6 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
           x={x + width / 2}
           y={y - 8}
           textAnchor="middle"
-          className={getChartLabelClassName(numericValue, values, { highlight })}
           {...getChartLabelStyle(numericValue, values, { highlight })}
         >
           {formatter(numericValue, index)}
@@ -54,57 +53,48 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
     };
 
   return (
-    <div id="section-audit-amount-effort" className="flex flex-col gap-6">
+    <div id="section-audit-amount-effort" className="report-module-stack">
       {/* 模块标题 - 统一规范 */}
       <ReportSectionHeader title="2.1 拦截金额与处理时效" />
 
       {/* 文字总结区 */}
-      <SummaryBox>
-        <div className="space-y-2.5">
-          <div className="text-sm text-slate-700 font-normal leading-relaxed">
-            <strong className="text-slate-950 font-bold">整体拦截金额：</strong>
-            {highlightNumbers(
-              "整体总计金额在 [[2.98E]]，其中 8 月最高为 [[1.057E]]，后续呈现持续减少。此部分主要系 8 月部分代理拦截提升原因，金额对比世界杯期间有所上涨，后续 9 月落回，数据正常。"
-            )}
-          </div>
-          <div className="text-sm text-slate-700 font-normal leading-relaxed">
-            <strong className="text-slate-950 font-bold">平均审核时长：</strong>
-            {highlightNumbers(
-              "三季度整体平均人工审核时长为 [[09:15]]，整体处于[[良性审核时间范围]]，后续将持续关注与提升。"
-            )}
-          </div>
-          <div className="text-sm text-slate-700 font-normal leading-relaxed">
-            <strong className="text-slate-950 font-bold">平均审核单量：</strong>
-            {highlightNumbers(
-              "随着世界杯赛事结束以及系统出单比例持续提升，[[有效释放人工审核压力]]与审核单量，后续呈现自然回落，属于正常数据表现。"
-            )}
-          </div>
-        </div>
-      </SummaryBox>
+      <SummaryBox
+        lead="三季度累计防范拦截 [[2.98E]]（8 月代理类拦截推高至 1.057E，9 月回落至常态区间 0.882E）；全季平均人工审核时长 [[09:15]]（保持在 10 分钟内合理区间），随世界杯结束及系统分流逐步分担人工审核工作量。"
+      />
 
-      {/* 图表展示区 - 统一结构规范：标题 + 说明 + 图例 + 图表 + 备注 */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+      {/* 图表展示区 */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
         {/* 左卡片: 26年第三季度总防范金 */}
         <ReportChartCard
           title="总防范金"
-          value="2.98E"
+          subtitle="2026 年 4 月 – 9 月 · 单位：亿元"
+          value={<span className="text-[#1e40af]">2.98E</span>}
+          footnote="注：统计周期为 2026 年 4 月至 9 月（三季度累计防范拦截 2.98E），单位：亿元。"
         >
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={amountData} margin={{ top: 40, right: 20, left: 20, bottom: 10 }}>
+              <BarChart data={amountData} margin={{ top: 44, right: 24, left: 24, bottom: 10 }}>
+                <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
                 <XAxis
                   dataKey="month"
                   interval={0}
-                  padding={{ left: 15, right: 15 }}
-                  tick={chartAxisTick}
-                  axisLine={{ stroke: chartColors.ink }}
+                  padding={{ left: 18, right: 18 }}
+                  tick={{ ...chartAxisTick, fontFamily: "var(--font-sans, sans-serif)" }}
+                  axisLine={{ stroke: chartColors.line }}
                   tickLine={false}
                 />
                 <YAxis hide domain={[0, 1.4]} />
+                <Tooltip
+                  cursor={{ fill: "rgba(241, 245, 249, 0.7)" }}
+                  contentStyle={chartTooltipStyle}
+                  itemStyle={chartTooltipItemStyle}
+                  labelFormatter={(label) => `${label}`}
+                  formatter={(val: any) => [`${Number(val).toFixed(3)} 亿元`, "月度防范金"]}
+                />
                 <Bar
                   dataKey="amount"
                   fill={chartSeriesColors.secondary}
                   radius={chartBarRadius.standard}
-                  barSize={chartBarSize.single}
+                  barSize={40}
                   isAnimationActive={false}
                   label={renderTopLabel(amountValues, (value) => value.toFixed(3))}
                 />
@@ -115,28 +105,49 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
         {/* 右卡片: 26年第三季度平均审核时长 */}
         <ReportChartCard
           title="平均时长"
-          value="09:15"
+          subtitle="2026 年 4 月 – 9 月 · 单位：万单 / 分:秒"
+          value={<span className="text-[#1e40af]">09:15</span>}
+          legend={
+            <ReportChartLegend
+              items={[
+                { label: "人工审核量", color: chartSeriesColors.secondary, shape: "rect" },
+                { label: "平均审核时长", color: chartSeriesColors.trend, shape: "line" },
+              ]}
+            />
+          }
+          footnote="注：柱状为月度人工审核量（万单），折线为平均人工审核时长（分:秒）。"
         >
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={effortData} margin={{ top: 48, right: 20, left: 20, bottom: 10 }}>
+              <ComposedChart data={effortData} margin={{ top: 52, right: 24, left: 24, bottom: 10 }}>
+                <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
                 <XAxis
                   dataKey="month"
                   interval={0}
-                  padding={{ left: 15, right: 15 }}
-                  tick={chartAxisTick}
-                  axisLine={{ stroke: chartColors.ink }}
+                  padding={{ left: 18, right: 18 }}
+                  tick={{ ...chartAxisTick, fontFamily: "var(--font-sans, sans-serif)" }}
+                  axisLine={{ stroke: chartColors.line }}
                   tickLine={false}
                 />
                 {/* 调整单量 Y 轴 Range 使柱状图处于下半区，彻底与折线及文本点分离 */}
-                <YAxis yAxisId="volume" hide domain={[0, 750]} />
-                {/* 调整时效 Y 轴 Range 使折线点拉高至上半区 */}
-                <YAxis yAxisId="duration" hide domain={[0, 12]} />
+                <YAxis yAxisId="volume" hide domain={[0, 760]} />
+                {/* 调整时效 Y 轴 Range 使折线点拉高至上半区并留出顶部标注空间 */}
+                <YAxis yAxisId="duration" hide domain={[0, 13]} />
+                <Tooltip
+                  cursor={{ fill: "rgba(241, 245, 249, 0.7)" }}
+                  contentStyle={chartTooltipStyle}
+                  itemStyle={chartTooltipItemStyle}
+                  labelFormatter={(label) => `${label}`}
+                  formatter={(val: any, name: string, item: any) => {
+                    if (name === "volume") return [`${Number(val).toFixed(2)} 万单`, "人工审核量"];
+                    return [item?.payload?.duration ?? `${val}`, "平均审核时长"];
+                  }}
+                />
                 <Bar
                   yAxisId="volume"
                   dataKey="volume"
                   fill={chartSeriesColors.secondary}
                   radius={chartBarRadius.standard}
-                  barSize={chartBarSize.single}
+                  barSize={38}
                   isAnimationActive={false}
                   label={renderTopLabel(volumeValues, (value) => value.toFixed(2))}
                 />
@@ -153,7 +164,6 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                       x={x}
                       y={y - 12}
                       textAnchor="middle"
-                      className={getChartLabelClassName(effortData[index].durationVal, durationValues, { highlight: "min" })}
                       {...getChartLabelStyle(effortData[index].durationVal, durationValues, { highlight: "min" })}
                     >
                       {effortData[index].duration}

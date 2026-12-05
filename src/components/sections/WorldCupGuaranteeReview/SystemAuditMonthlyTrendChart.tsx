@@ -13,7 +13,7 @@ import {
   Cell,
   ReferenceLine,
 } from "recharts";
-import { ReportBadge, ReportChartCard } from "../../ReportSections";
+import { ReportChartCard } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 import {
   chartAxisTick,
@@ -112,7 +112,7 @@ const totalMonths = monthlyTrendData.length;
 const startRate = monthlyTrendData[0].errorRate; // 0.324
 const endRate = monthlyTrendData[totalMonths - 1].errorRate; // 0.072
 
-export const monthlyTrendDataWithLinear = monthlyTrendData.map((d, i) => ({
+const monthlyTrendDataWithLinear = monthlyTrendData.map((d, i) => ({
   ...d,
   linearErrorRate: Number((startRate + ((endRate - startRate) * i) / (totalMonths - 1)).toFixed(4)),
 }));
@@ -127,14 +127,14 @@ const renderBarLabel = ({ x, y, width, value, index }: any) => {
   return (
     <text
       x={centerX}
-      y={y + 18}
+      y={y + 22}
       textAnchor="middle"
-      fill={isLast ? "#ffffff" : "#1e293b"}
-      fontSize={isLast ? 12 : 11}
-      fontFamily="var(--font-mono, monospace)"
-      fontWeight={800}
-      paintOrder="stroke"
-      stroke={isLast ? "#1d4ed8" : "#ffffff"}
+      fill={isLast ? "#ffffff" : "#0f172a"}
+      fontSize={isLast ? 14.5 : 14}
+      fontFamily="var(--font-sans, sans-serif)"
+      fontWeight={600}
+      paintOrder="stroke fill"
+      stroke={isLast ? "#1e40af" : "#ffffff"}
       strokeWidth={isLast ? 1 : 2.5}
       strokeLinejoin="round"
     >
@@ -150,85 +150,22 @@ const renderLineLabel = ({ x, y, value, index }: any) => {
   const isLast = index === monthlyTrendData.length - 1;
   const isFirst = index === 0;
 
-  if (isLast) {
-    return (
-      <g>
-        {/* 9.30全量质检率标签：0.072% */}
-        <rect
-          x={x - 28}
-          y={y - 25}
-          width={56}
-          height={18}
-          fill="#0f172a"
-          rx={2}
-        />
-        <text
-          x={x}
-          y={y - 12}
-          textAnchor="middle"
-          fill="#ffffff"
-          fontSize={11.5}
-          fontFamily="var(--font-mono, monospace)"
-          fontWeight={800}
-        >
-          {value}
-        </text>
-      </g>
-    );
-  }
-
-  if (isFirst) {
-    return (
-      <g>
-        {/* 1月峰值质检率标签：0.324% */}
-        <rect
-          x={x - 28}
-          y={y - 25}
-          width={56}
-          height={18}
-          fill="#991b1b"
-          rx={2}
-        />
-        <text
-          x={x}
-          y={y - 12}
-          textAnchor="middle"
-          fill="#ffffff"
-          fontSize={11.5}
-          fontFamily="var(--font-mono, monospace)"
-          fontWeight={800}
-        >
-          {value}
-        </text>
-      </g>
-    );
-  }
-
   return (
-    <g>
-      <rect
-        x={x - 23}
-        y={y - 20}
-        width={46}
-        height={16}
-        rx={2}
-        fill="#ffffff"
-        stroke="#cbd5e1"
-        strokeWidth={1}
-        opacity={0.96}
-      />
-      <text
-        x={x}
-        y={y - 8}
-        textAnchor="middle"
-        fill="#b91c1c"
-        fontSize={10.5}
-        fontFamily="var(--font-mono, monospace)"
-        fontWeight={750}
-      >
-        {value}
-      </text>
-    </g>
+    <text
+      x={x}
+      y={y - 13}
+      textAnchor="middle"
+      fill={isLast ? "#0f172a" : "#b91c1c"}
+      fontSize={isFirst || isLast ? 14.5 : 14}
+      fontFamily="var(--font-sans, sans-serif)"
+      fontWeight={600}
+      paintOrder="stroke fill"
+      stroke="#ffffff"
+      strokeWidth={4}
+      strokeLinejoin="round"
+    >
+      {value}
+    </text>
   );
 };
 
@@ -262,18 +199,22 @@ const renderCustomDot = (props: any) => {
 };
 
 const renderCustomLegend = () => (
-  <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-3 text-xs sm:text-sm text-slate-800">
-    <div className="flex items-center gap-2 font-medium text-slate-600">
-      <span className="h-3 w-3 rounded-xs bg-[#cbd5e1]" />
+  <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-3.5 text-sm sm:text-base text-slate-800">
+    <div className="flex items-center gap-2 font-medium text-slate-700">
+      <span className="h-3 w-3 bg-[#cbd5e1]" />
       <span>1~8月 出单比例 (%)</span>
     </div>
-    <div className="flex items-center gap-2 font-bold text-slate-900">
-      <span className="h-3 w-3 rounded-xs bg-[#1d4ed8]" />
+    <div className="flex items-center gap-2 font-semibold text-slate-900">
+      <span className="h-3 w-3 bg-[#1e40af]" />
       <span>9.30全量 出单比例</span>
     </div>
-    <div className="flex items-center gap-2 font-bold text-red-800">
+    <div className="flex items-center gap-2 font-semibold text-red-800">
       <span className="h-0.5 w-4 bg-red-700 inline-block my-auto" />
       <span>实际月度质检率</span>
+    </div>
+    <div className="flex items-center gap-2 font-medium text-slate-600">
+      <span className="w-4 border-t-2 border-dashed border-slate-400 inline-block my-auto" />
+      <span>质检基线（1~8月 0.141% / 9.30 0.072%）</span>
     </div>
   </div>
 );
@@ -282,118 +223,55 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
   return (
     <ReportChartCard
       title="系统出单趋势对比"
+      subtitle="单位：出单比例（%） / 质检率（%） · 2026 年 1 月 – 9.30 全量"
+      badge={
+        <span className="text-sm sm:text-base font-semibold text-[#1e40af] tabular-nums">
+          出单 +30.60%（65.00%） · 质检 -48.94%（0.072%）
+        </span>
+      }
       description={highlightNumbers(
-        "2026年1月至9月，系统出单比例由 1~8月均值 49.77% 提升至 9.30全量的 65.00%；同时系统质检率由 1~8月均值 0.141%（1月峰值 0.324%）稳步压降至 0.072%，实现了[[放量提升同时差错率持续走低]]的实际成效。"
+        "2026 年 1–9 月，系统出单比例由均值 49.77% 升至 9.30 的 [[65.00%]]，质检差错率由 0.141%（1 月峰值 0.324%）压降至 [[0.072%]]。"
       )}
-      bodyHeight="h-[510px]"
-      footnote="注：数据周期为 2026年1月至2026年9月（含 9.30 全量推全节点）。左 Y 轴出单比例展示系统出单放量趋势；右 Y 轴质检率展示质量持续改善与收敛落差。"
+      bodyHeight="h-auto"
+      footnote="注：左 Y 轴为系统出单比例；右 Y 轴为质检率，两条水平虚线分别为 1–8 月均值（0.141%）与 9.30 全量（0.072%）基准。"
     >
       <div className="flex flex-col h-full justify-between">
-        {/* 顶部：系统自身出单与质检率演进对比看板 (聚焦系统本身：1~8月基线 ➔ 9.30全量 ➔ 变化与比例) */}
-        <div className="overflow-x-auto my-1.5">
-          <table className="w-full text-sm sm:text-base text-center border-collapse report-data-table">
-            <thead>
-              <tr className="border-b border-slate-200 text-slate-800">
-                <th className="py-2.5 px-3 text-left font-bold text-slate-500 text-xs sm:text-sm w-32">指标</th>
-                <th className="py-2.5 px-4 font-bold text-slate-700 text-sm sm:text-base">1~8月 (均值基线)</th>
-                <th className="w-6 py-2.5 text-slate-400 font-mono"></th>
-                <th className="py-2.5 px-4 font-bold text-blue-950 bg-blue-100/80 text-sm sm:text-base">
-                  <div className="flex items-center justify-center gap-1.5">
-                    <span className="w-2 h-2 bg-blue-800 shrink-0"></span>
-                    <span>9.30 (全量推全)</span>
-                  </div>
-                </th>
-                <th className="py-2.5 px-4 font-bold text-slate-900 text-sm sm:text-base bg-slate-50 border-l border-slate-200/80">
-                  变化
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 tabular-nums">
-              {/* 行 1：系统出单比例 (出单比例上升) */}
-              <tr>
-                <td className="py-3 px-3 text-left font-bold text-slate-900 text-sm">
-                  出单比例
-                </td>
-                <td className="py-3 px-4 font-bold text-slate-700 text-sm sm:text-base font-mono">
-                  49.77%
-                </td>
-                <td className="py-3 text-center font-bold text-blue-600 text-base sm:text-lg">
-                  ➔
-                </td>
-                <td className="py-3 px-4 font-bold text-blue-950 bg-blue-100/40 text-sm sm:text-base font-mono">
-                  65.00%
-                </td>
-                <td className="py-3 px-4 text-center font-mono bg-slate-50/60 border-l border-slate-200/80">
-                  <div className="inline-flex items-center justify-center gap-1.5 flex-wrap">
-                    <span className="font-bold text-blue-950 text-sm sm:text-base">+15.23%</span>
-                    <ReportBadge tone="blue" className="text-xs font-mono">
-                      ↑ +30.60%
-                    </ReportBadge>
-                  </div>
-                </td>
-              </tr>
-
-              {/* 行 2：系统质检率 (质检率下降) */}
-              <tr>
-                <td className="py-3 px-3 text-left font-bold text-slate-900 text-sm">
-                  质检率
-                </td>
-                <td className="py-3 px-4 font-bold text-slate-700 text-sm sm:text-base font-mono">
-                  0.141% <span className="text-xs text-slate-500 font-normal font-sans">(1月 0.324%)</span>
-                </td>
-                <td className="py-3 text-center font-bold text-emerald-600 text-base sm:text-lg">
-                  ➔
-                </td>
-                <td className="py-3 px-4 font-bold text-emerald-800 bg-slate-100/70 text-sm sm:text-base font-mono">
-                  0.072%
-                </td>
-                <td className="py-3 px-4 text-center font-mono bg-slate-50/60 border-l border-slate-200/80">
-                  <div className="inline-flex items-center justify-center gap-1.5 flex-wrap">
-                    <span className="font-bold text-emerald-800 text-sm sm:text-base">-0.069%</span>
-                    <ReportBadge tone="green" className="text-xs font-mono">
-                      ↓ -48.94%
-                    </ReportBadge>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
         {/* 双轴图表 */}
-        <div className="h-[340px] pt-3">
+        <div className="h-[395px] pt-1">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart
               data={monthlyTrendDataWithLinear}
-              barSize={28}
-              margin={{ top: 34, right: 38, left: 10, bottom: 8 }}
+              barSize={48}
+              margin={{ top: 42, right: 20, left: 10, bottom: 8 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} />
+              <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
               <XAxis
                 dataKey="monthLabel"
-                stroke={chartColors.ink}
-                tick={{ ...chartAxisTick, fontSize: 13 }}
+                stroke={chartColors.line}
+                tick={{ ...chartAxisTick, fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
               />
               
-              {/* 左 Y 轴：系统出单比例 (%) - 采用基准零刻度 [0, 75]，与出单结构趋势对比保持严格一致 */}
+              {/* 左 Y 轴：系统出单比例 (%) - 与右轴同为 5 等分网格 */}
               <YAxis
                 yAxisId="left"
+                width={54}
                 stroke={chartColors.blue}
-                tick={{ ...chartAxisTick, fill: "#1e40af", fontWeight: 700 }}
+                tick={{ ...chartAxisTick, fill: "#1e40af", fontSize: 14, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
                 tickFormatter={(val) => `${val}%`}
                 domain={[0, 75]}
                 ticks={[0, 15, 30, 45, 60, 75]}
               />
 
-              {/* 右 Y 轴：系统质检率 (%) - 采用 [0, 0.40]，彻底避免与出单比例重叠遮挡 */}
+              {/* 右 Y 轴：系统质检率 (%) - 均匀 5 等分刻度 [0, 0.08, ..., 0.40]，与左轴网格线 1:1 对齐 */}
               <YAxis
                 yAxisId="right"
                 orientation="right"
+                width={64}
                 stroke="#b91c1c"
-                tick={{ ...chartAxisTick, fill: "#b91c1c", fontSize: 12, fontWeight: 700 }}
+                tick={{ ...chartAxisTick, fill: "#b91c1c", fontSize: 14, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
                 tickFormatter={(val) => `${Number(val).toFixed(2)}%`}
                 domain={[0, 0.40]}
-                ticks={[0, 0.072, 0.15, 0.25, 0.324, 0.40]}
+                ticks={[0, 0.08, 0.16, 0.24, 0.32, 0.40]}
               />
 
               <Tooltip
@@ -420,17 +298,27 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 {monthlyTrendDataWithLinear.map((entry, index) => (
                   <Cell
                     key={`cell-${index}`}
-                    fill={entry.isSeptember ? "#1d4ed8" : "#cbd5e1"}
+                    fill={entry.isSeptember ? "#1e40af" : "#cbd5e1"}
                   />
                 ))}
                 <LabelList dataKey="autoRateLabel" content={renderBarLabel} />
               </Bar>
 
+              {/* 1~8月系统均值 0.141% 基线参考线 */}
+              <ReferenceLine
+                y={0.141}
+                yAxisId="right"
+                stroke="#94a3b8"
+                strokeDasharray="3 3"
+                strokeWidth={1.5}
+                isFront={true}
+              />
+
               {/* 9月 0.072% 目标基准参考线 */}
               <ReferenceLine
                 y={0.072}
                 yAxisId="right"
-                stroke="#94a3b8"
+                stroke="#64748b"
                 strokeDasharray="4 3"
                 strokeWidth={1.5}
                 isFront={true}
@@ -448,7 +336,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 strokeDasharray="4 3"
                 dot={(props: any) => {
                   const { cx, cy, index } = props;
-                  if (typeof cx !== "number" || typeof cy !== "number") return null;
+                  if (typeof cx !== "number" || typeof cy !== "number") return <g key={`linear-empty-${index}`} />;
                   if (index === 0 || index === monthlyTrendDataWithLinear.length - 1) {
                     return (
                       <circle
@@ -462,7 +350,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                       />
                     );
                   }
-                  return null;
+                  return <g key={`linear-empty-${index}`} />;
                 }}
                 isAnimationActive={false}
               />
