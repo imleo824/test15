@@ -62,13 +62,13 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
   return (
     <div className="w-full">
       {isDualSeries && seriesLabels && (
-        <div className="flex flex-nowrap items-center justify-end gap-x-4 pb-1.5 text-sm font-medium text-slate-700 whitespace-nowrap">
+        <div className="flex flex-nowrap items-center justify-end gap-x-4 pb-1.5 text-sm font-medium text-[#57534e] whitespace-nowrap">
           <span className="inline-flex items-center gap-1.5 shrink-0">
             <span
               className="w-2.5 h-2.5 inline-block shrink-0"
               style={{
                 backgroundColor:
-                  chartType === "barLine" ? "#94a3b8" : chartSeriesColors.tertiary,
+                  chartType === "barLine" ? "#a8a29e" : chartSeriesColors.tertiary,
               }}
             />
             <span>{seriesLabels[0]}</span>
@@ -119,7 +119,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                 width={54}
                 domain={yDomain}
                 tickCount={4}
-                tick={{ fill: "#475569", fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
+                tick={{ fill: "#57534e", fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
                 axisLine={false}
                 tickLine={false}
                 tickFormatter={yTickFormatter}
@@ -130,13 +130,13 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                 width={52}
                 domain={secondaryYDomain}
                 tickCount={4}
-                tick={{ fill: "#1e40af", fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
+                tick={{ fill: "#1b3b82", fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
                 axisLine={false}
                 tickLine={false}
                 tickFormatter={secondaryYTickFormatter}
               />
               <Tooltip
-                cursor={{ fill: "rgba(241, 245, 249, 0.7)" }}
+                cursor={{ fill: "rgba(243, 241, 236, 0.7)" }}
                 contentStyle={chartTooltipStyle}
                 itemStyle={chartTooltipItemStyle}
                 labelFormatter={(label) => `${label}`}
@@ -154,8 +154,8 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
               <Bar
                 yAxisId="left"
                 dataKey="value"
-                fill="#cbd5e1"
-                stroke="#94a3b8"
+                fill="#d6d3cd"
+                stroke="#a8a29e"
                 strokeWidth={1}
                 radius={chartBarRadius.standard}
                 barSize={data.length <= 2 ? 42 : 36}
@@ -170,11 +170,11 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                       x={x + width / 2}
                       y={y - 8}
                       textAnchor="middle"
-                      fill="#334155"
+                      fill="#292524"
                       fontSize={14}
                       fontWeight={700}
                       fontFamily="var(--font-sans, sans-serif)"
-                      stroke="#ffffff"
+                      stroke="#faf9f6"
                       strokeWidth={4}
                       paintOrder="stroke fill"
                       strokeLinejoin="round"
@@ -201,12 +201,12 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                       cy={cy}
                       r={5}
                       fill={chartSeriesColors.secondary}
-                      stroke="#ffffff"
+                      stroke="#faf9f6"
                       strokeWidth={2}
                     />
                   );
                 }}
-                activeDot={{ r: 6, fill: chartSeriesColors.secondary, stroke: "#ffffff", strokeWidth: 2 }}
+                activeDot={{ r: 6, fill: chartSeriesColors.secondary, stroke: "#faf9f6", strokeWidth: 2 }}
                 label={({ x, y, index }: any) => {
                   const point = data[index];
                   if (!point || typeof x !== "number" || typeof y !== "number") {
@@ -217,11 +217,11 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                       x={x}
                       y={y - 13}
                       textAnchor="middle"
-                      fill="#1e40af"
+                      fill="#1b3b82"
                       fontSize={14}
                       fontWeight={700}
                       fontFamily="var(--font-sans, sans-serif)"
-                      stroke="#ffffff"
+                      stroke="#faf9f6"
                       strokeWidth={4}
                       paintOrder="stroke fill"
                       strokeLinejoin="round"
@@ -252,7 +252,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                 width={50}
                 domain={yDomain}
                 tickCount={4}
-                tick={{ fill: "#334155", fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
+                tick={{ fill: "#57534e", fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
                 axisLine={false}
                 tickLine={false}
                 tickFormatter={yTickFormatter}
@@ -264,14 +264,14 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                   width={50}
                   domain={secondaryYDomain}
                   tickCount={4}
-                  tick={{ fill: "#1e40af", fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
+                  tick={{ fill: "#1b3b82", fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
                   axisLine={false}
                   tickLine={false}
                   tickFormatter={secondaryYTickFormatter}
                 />
               )}
               <Tooltip
-                cursor={{ fill: "rgba(241, 245, 249, 0.7)" }}
+                cursor={{ fill: "rgba(243, 241, 236, 0.7)" }}
                 contentStyle={chartTooltipStyle}
                 itemStyle={chartTooltipItemStyle}
                 labelFormatter={(label) => `${label}`}
@@ -303,11 +303,11 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                       x={x + width / 2}
                       y={y - 8}
                       textAnchor="middle"
-                      fill="#334155"
+                      fill="#292524"
                       fontSize={14}
                       fontWeight={700}
                       fontFamily="var(--font-sans, sans-serif)"
-                      stroke="#ffffff"
+                      stroke="#faf9f6"
                       strokeWidth={4}
                       paintOrder="stroke fill"
                       strokeLinejoin="round"
@@ -334,11 +334,11 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                       x={x + width / 2}
                       y={y - 8}
                       textAnchor="middle"
-                      fill="#1e40af"
+                      fill="#1b3b82"
                       fontSize={14}
                       fontWeight={700}
                       fontFamily="var(--font-sans, sans-serif)"
-                      stroke="#ffffff"
+                      stroke="#faf9f6"
                       strokeWidth={4}
                       paintOrder="stroke fill"
                       strokeLinejoin="round"
@@ -367,13 +367,13 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                 width={54}
                 domain={yDomain}
                 tickCount={4}
-                tick={{ fill: "#334155", fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
+                tick={{ fill: "#57534e", fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
                 axisLine={false}
                 tickLine={false}
                 tickFormatter={yTickFormatter}
               />
               <Tooltip
-                cursor={{ fill: "rgba(241, 245, 249, 0.7)" }}
+                cursor={{ fill: "rgba(243, 241, 236, 0.7)" }}
                 contentStyle={chartTooltipStyle}
                 itemStyle={chartTooltipItemStyle}
                 labelFormatter={(label) => `${label}`}
@@ -397,11 +397,11 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                       x={x + width / 2}
                       y={y - 9}
                       textAnchor="middle"
-                      fill="#0f172a"
+                      fill="#141413"
                       fontSize={14}
                       fontWeight={700}
                       fontFamily="var(--font-sans, sans-serif)"
-                      stroke="#ffffff"
+                      stroke="#faf9f6"
                       strokeWidth={4}
                       paintOrder="stroke fill"
                       strokeLinejoin="round"
@@ -437,7 +437,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                 width={54}
                 domain={yDomain}
                 tickCount={4}
-                tick={{ fill: "#334155", fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
+                tick={{ fill: "#57534e", fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
                 axisLine={false}
                 tickLine={false}
                 tickFormatter={yTickFormatter}
@@ -467,12 +467,12 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                       cy={cy}
                       r={5}
                       fill={chartSeriesColors.secondary}
-                      stroke="#ffffff"
+                      stroke="#faf9f6"
                       strokeWidth={2}
                     />
                   );
                 }}
-                activeDot={{ r: 6, fill: chartSeriesColors.secondary, stroke: "#ffffff", strokeWidth: 2 }}
+                activeDot={{ r: 6, fill: chartSeriesColors.secondary, stroke: "#faf9f6", strokeWidth: 2 }}
                 label={({ x, y, index }: any) => {
                   const point = data[index];
                   if (!point || typeof x !== "number" || typeof y !== "number") {
@@ -483,11 +483,11 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                       x={x}
                       y={y - 13}
                       textAnchor="middle"
-                      fill="#0f172a"
+                      fill="#141413"
                       fontSize={14}
                       fontWeight={700}
                       fontFamily="var(--font-sans, sans-serif)"
-                      stroke="#ffffff"
+                      stroke="#faf9f6"
                       strokeWidth={4}
                       paintOrder="stroke fill"
                       strokeLinejoin="round"

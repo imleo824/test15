@@ -1,12 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", "Menlo", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace;
-  --font-display: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
 
-  /* 投屏级正式报告字号梯队：保证会议室大屏远距离清晰可读，层级分明 */
-  --text-2xs: 0.875rem;   /* 14px - 宽多列数据表次级表头最低字号 */
+  /* 报告字号梯队：保证会议室大屏与长文阅读的清晰度与杂志级层级 */
+  --text-2xs: 0.875rem;   /* 14px */
   --text-xs: 0.875rem;    /* 14px */
   --text-sm: 0.9375rem;   /* 15px */
   --text-base: 1.0625rem; /* 17px */
@@ -19,35 +18,42 @@
 
 @layer base {
   :root {
-    --report-ink: #0f172a;
-    --report-ink-deep: #090d16;
-    --report-body: #1e293b;
-    --report-line: #e2e8f0;
-    --report-line-strong: #cbd5e1;
-    --report-line-subtle: #f1f5f9;
+    /* 1 种主色 (#141413) + 1 种强调色 (#1B3B82) + 统一暖中性纸墨色阶 */
+    --report-paper: #faf9f6;
+    --report-surface: #f3f1ec;
+    --report-ink: #141413;
+    --report-ink-deep: #141413;
+    --report-body: #292524;
+    --report-muted: #57534e;
+    --report-subtle: #78716c;
+    --report-accent: #1b3b82;
+    --report-line: #e5e2da;
+    --report-line-strong: #cfcbc2;
+    --report-line-subtle: #edeae2;
+
     --report-font-emphasis: 20px;
-    --report-font-section-title: 25px;
+    --report-font-section-title: 24px;
     --report-font-chapter-title: 32px;
-    --report-font-cover-title: 40px;
+    --report-font-cover-title: 42px;
     --report-chart-height: 350px;
   }
 
   @media (max-width: 640px) {
     :root {
-      --report-font-section-title: 22px;
-      --report-font-chapter-title: 27px;
+      --report-font-section-title: 21px;
+      --report-font-chapter-title: 26px;
       --report-font-cover-title: 32px;
     }
   }
 
   html {
-    background: #f1f4f8;
+    background: var(--report-paper);
     scroll-behavior: auto;
     font-size: 16px;
   }
 
   body {
-    background: #f1f4f8;
+    background: var(--report-paper);
     color: var(--report-ink);
     font-family: var(--font-sans);
     font-size: 17px;
@@ -55,11 +61,18 @@
     font-variant-numeric: tabular-nums;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2 {
     font-family: var(--font-display);
     color: var(--report-ink-deep);
+    letter-spacing: -0.02em;
+    line-height: 1.24;
+  }
+
+  h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    color: var(--report-ink-deep);
     letter-spacing: -0.015em;
-    line-height: 1.3;
+    line-height: 1.32;
   }
 
   p, li, dd, dt {
@@ -79,10 +92,10 @@
 
 @layer components {
   /* ==========================================================================
-     1. 报告主体框架与排版基线
+     1. 编辑式开放版面基线
      ========================================================================== */
   .report-shell {
-    background: #f1f4f8;
+    background: var(--report-paper);
     color: var(--report-ink);
     font-family: var(--font-sans);
     text-rendering: geometricPrecision;
@@ -99,11 +112,11 @@
     box-shadow: none !important;
   }
 
-  .report-shell a:focus-visible {
-    outline: 2px solid #1e40af;
+  .report-shell a:focus-visible,
+  .report-shell button:focus-visible {
+    outline: 2px solid var(--report-accent);
     outline-offset: 2px;
   }
-
 
   .report-shell [class*="tabular-nums"],
   .report-shell .report-number,
@@ -122,30 +135,30 @@
   }
 
   /* ==========================================================================
-     2. 五级垂直间距规范 (章间72px -> 节间52px -> 子节间36px -> 章标题与正文28px -> 模块内20px)
+     2. 垂直节奏留白 (章间88px -> 节间56px -> 子节间38px -> 模块内20px)
      ========================================================================== */
   .report-section-stack {
     display: flex;
     flex-direction: column;
-    gap: 72px;
+    gap: 88px;
   }
 
   .report-chapter-block {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 32px;
   }
 
   .report-chapter-content {
     display: flex;
     flex-direction: column;
-    gap: 52px;
+    gap: 56px;
   }
 
   .report-subsection-stack {
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: 40px;
   }
 
   .report-module-stack {
@@ -156,16 +169,16 @@
 
   @media (max-width: 640px) {
     .report-section-stack {
-      gap: 48px;
+      gap: 56px;
     }
     .report-chapter-block {
-      gap: 22px;
+      gap: 24px;
     }
     .report-chapter-content {
-      gap: 38px;
+      gap: 40px;
     }
     .report-subsection-stack {
-      gap: 28px;
+      gap: 30px;
     }
     .report-module-stack {
       gap: 16px;
@@ -173,73 +186,44 @@
   }
 
   /* ==========================================================================
-     3. 封面与封底 (Report Cover & End Colophon)
+     3. 封面与封底 (非对称编辑排版)
      ========================================================================== */
   .report-cover-page {
-    background: #ffffff;
-    padding: 8px 0 36px;
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    border-bottom: 1px solid var(--report-line);
-  }
-
-  .report-cover-title-block {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-    gap: 18px;
+    padding: 12px 0 48px;
+    border-bottom: 1.5px solid var(--report-ink);
   }
 
   .report-cover-title-block h1 {
+    font-family: var(--font-display);
     color: var(--report-ink-deep);
     font-size: var(--report-font-cover-title);
-    line-height: 1.22;
+    line-height: 1.18;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
   .report-end-page {
-    background: #ffffff;
-    border-top: 1px solid var(--report-line);
-    padding: 44px 24px 24px;
-  }
-
-  .report-end-content {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 12px;
-  }
-
-  .report-end-content h2 {
-    color: var(--report-ink-deep);
-    font-size: 24px;
-    line-height: 1.3;
-    font-weight: 700;
-    letter-spacing: -0.015em;
+    border-top: 2px solid var(--report-ink);
+    padding: 36px 0 16px;
   }
 
   /* ==========================================================================
-     4. 标题层级体系 (仅主章顶线与主节底线保留，子节靠字号留白区分)
+     4. 标题层级体系 (Serif 刊头章名 + 清晰发丝分割)
      ========================================================================== */
   .report-chapter-title {
     border-top: 2px solid var(--report-ink);
-    padding: 28px 0 4px;
+    padding: 32px 0 8px;
     margin: 0 !important;
   }
 
   .report-shell .report-section-stack > section:first-child .report-chapter-title {
-    padding-top: 0;
+    padding-top: 8px;
     border-top: none;
   }
 
   .report-chapter-title h2 {
+    font-family: var(--font-display);
     color: var(--report-ink-deep);
     font-size: var(--report-font-chapter-title);
     font-weight: 700;
@@ -294,35 +278,33 @@
     line-height: 1.35;
   }
 
-
   /* ==========================================================================
-     5. 导语摘要带、规范列表与重点数字排版 (左竖线锚定，不加多余横线)
+     5. 开放式编辑导语 (无方框、无背景块、靠行距与留白建立阅读引导)
      ========================================================================== */
   .report-note {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 0;
+    background: transparent;
+    border: 0;
+    padding: 0;
     color: var(--report-body);
     font-size: 16.5px;
     line-height: 1.75;
     font-weight: 400;
-    padding: 15px 20px;
+    width: 100%;
+    max-width: 78ch;
   }
 
   .report-note--chapter {
-    background: #f4f7fb;
-    border: 1px solid #d5e0f0;
-    padding: 17px 22px;
-    font-size: 17px;
+    font-size: 17.5px;
+    color: var(--report-ink);
+    padding: 2px 0 4px;
+    max-width: 76ch;
   }
 
   .report-note--module {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    padding: 15px 20px;
     font-size: 16.5px;
+    padding: 0;
+    max-width: 78ch;
   }
-
 
   .report-note-content,
   .report-summary-copy {
@@ -348,7 +330,7 @@
 
   .report-shell .report-core-underline,
   .report-core-underline {
-    color: #1e40af;
+    color: var(--report-accent);
     font-weight: 600;
     display: inline;
   }
@@ -357,17 +339,17 @@
     color: var(--report-ink-deep);
     font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
-    font-weight: 700;
+    font-weight: 600;
     display: inline;
     white-space: nowrap;
   }
 
   /* ==========================================================================
-     6. 图表容器 (单顶线锚定，主次清晰)
+     6. 图表容器 (开放式顶线画布，无外框、无底色干扰)
      ========================================================================== */
   .report-chart-card {
-    background: #ffffff;
-    border-top: 1px solid var(--report-line-strong);
+    background: transparent;
+    border-top: 1px solid var(--report-ink);
     padding: 18px 0 8px;
     display: flex;
     flex-direction: column;
@@ -393,17 +375,16 @@
   }
 
   /* ==========================================================================
-     7. 数据表格规范 (书刊级三线表规范: 顶粗线 + 表头细线 + 底线，无左右外框)
+     7. 数据表格规范 (出版级三线表：顶粗墨线 + 表头细线 + 底线，暖石中性色调)
      ========================================================================== */
   .report-table-frame {
     width: 100%;
     overflow-x: auto;
-    background: #ffffff;
+    background: transparent;
     border-top: 1.5px solid var(--report-ink);
     border-bottom: 1px solid var(--report-line-strong);
     margin: 0;
   }
-
 
   .report-standard-table {
     width: 100%;
@@ -414,20 +395,28 @@
   }
 
   .report-standard-table thead th {
-    background: #f8fafc;
+    background: transparent;
     border-bottom: 1px solid var(--report-line-strong);
     color: var(--report-ink-deep);
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 600;
-    padding: 12px 14px;
+    padding: 12px 14px 12px 0;
     vertical-align: middle;
   }
 
+  .report-standard-table thead th:not(:first-child) {
+    padding-left: 14px;
+  }
+
   .report-standard-table td {
-    padding: 13px 14px;
+    padding: 14px 14px 14px 0;
     border-bottom: 1px solid var(--report-line-subtle);
     vertical-align: top;
     color: var(--report-body);
+  }
+
+  .report-standard-table td:not(:first-child) {
+    padding-left: 14px;
   }
 
   .report-standard-table--compact {
@@ -436,19 +425,19 @@
   }
 
   .report-standard-table--compact thead th {
-    font-size: 14.5px;
-    padding: 10px 11px;
+    font-size: 14px;
+    padding: 10px 10px;
   }
 
   .report-standard-table--compact td {
-    padding: 9px 11px;
+    padding: 9px 10px;
   }
 
   .report-standard-table tbody tr:last-child td {
     border-bottom: 0;
   }
 
-  /* 密数据多级矩阵表（2.2 - 2.6 数据概览大表与对比小表） */
+  /* 密数据多级矩阵表（2.2 - 2.6） */
   .report-data-table {
     width: 100%;
     border-collapse: collapse;
@@ -471,21 +460,20 @@
     border-bottom: 0;
   }
 
-  /* 安全合规分层防御架构表：全列严格左对齐 */
   .safety-architecture-table th,
   .safety-architecture-table td {
     text-align: left !important;
   }
 
   /* ==========================================================================
-     8. Recharts 图表字体与网线统一校准 (投屏清晰度优化)
+     8. Recharts 图表字体与网线统一校准
      ========================================================================== */
   .report-shell .recharts-cartesian-grid line {
-    stroke: #e2e8f0 !important;
+    stroke: var(--report-line) !important;
   }
 
   .report-shell .recharts-cartesian-axis-tick-value {
-    fill: #1e293b !important;
+    fill: var(--report-body) !important;
     font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
     font-size: 14px;
@@ -493,10 +481,9 @@
   }
 
   .report-shell .recharts-legend-item-text {
-    color: #0f172a !important;
+    color: var(--report-ink) !important;
     font-size: 14.5px;
   }
-
 }
 
 /* 滚动条 */
@@ -505,14 +492,13 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: var(--report-paper);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 3px;
+  background: var(--report-line-strong);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: var(--report-subtle);
 }
 
 /* 打印与 PDF 导出规范 */

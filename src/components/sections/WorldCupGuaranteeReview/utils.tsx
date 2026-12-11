@@ -1,9 +1,9 @@
 import React from "react";
 
 const summaryNumberClass =
-  "report-number text-slate-950 font-bold tabular-nums";
+  "report-number text-[#141413] font-semibold tabular-nums";
 const summaryCoreClass =
-  "report-core-underline font-semibold text-[#1e40af]";
+  "report-core-underline font-semibold text-[#1b3b82]";
 
 const numericPattern =
   String.raw`[<>≤≥~～]?\s*[+\-]?\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?(?:\s*[-~～]\s*\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?)?`;
@@ -45,7 +45,6 @@ const shouldHighlightBareNumber = (value: string, context: string) => {
   return true;
 };
 
-// 辅助函数：统一高亮核心内容与数字样式（纯静态，不带任何动效，投屏无浮夸色彩）
 export const highlightNumbers = (text: string | any) => {
   if (typeof text !== "string" || !text) return text;
   const result: React.ReactNode[] = [];
@@ -80,7 +79,7 @@ export const highlightNumbers = (text: string | any) => {
       }
     } else if (match[3]) {
       result.push(
-        <strong key={match.index} className="font-bold text-slate-950">
+        <strong key={match.index} className="font-semibold text-[#141413]">
           {match[4]}
         </strong>,
       );
@@ -125,18 +124,14 @@ export const SummaryBox = ({
   variant?: "chapter" | "module";
 }) => {
   return (
-    <div className={`report-note report-note--${variant} my-0 relative ${className}`}>
+    <div className={`report-note report-note--${variant} my-0 ${className}`}>
       <div className="report-note-content report-summary-copy w-full space-y-2">
         {lead && (
-          <div className="text-base sm:text-[17.5px] font-medium text-slate-950 leading-relaxed">
+          <div className="text-base sm:text-[17px] font-medium text-[#141413] leading-relaxed">
             {typeof lead === "string" ? highlightNumbers(lead) : lead}
           </div>
         )}
-        {children && (
-          <div>
-            {children}
-          </div>
-        )}
+        {children && <div>{children}</div>}
       </div>
     </div>
   );

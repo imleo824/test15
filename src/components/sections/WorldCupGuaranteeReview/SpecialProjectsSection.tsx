@@ -1,11 +1,35 @@
 import React from "react";
-import { ReportSectionHeader, ReportSubsectionHeader } from "../../ReportSections";
+import { ReportSectionHeader, ReportSubmoduleHeader, ReportSubsectionHeader, ReportTableFrame } from "../../ReportSections";
 import { PermissionStructureSection } from "./PermissionStructureSection";
 import { SecurityUpgradeSection } from "./SecurityUpgradeSection";
 import { TgGovernanceSection } from "./TgGovernanceSection";
-import { SafetyTierLocationIndicator } from "./SafetyComplianceSection";
 import { SportsSpecialSection } from "./SportsSpecialSection";
 import { SyndicateSpecialSection } from "./SyndicateSpecialSection";
+import { SafetyTopLevelArchitecture } from "./SafetyTopLevelArchitecture";
+
+const safetyDeltaRows = [
+  {
+    id: "01",
+    tier: "L0 源头控制 · 权限模式",
+    before: "一线随时可查敏感信息，离岗换手权限易残留",
+    upgrade: "拆为「长期 / 临时 / 凭单」三档，按工单限时解锁",
+    outcome: "单结权销、到期回收，消除非经办人员越权查询隐患。",
+  },
+  {
+    id: "02",
+    tier: "L1 行为防线 · 敏感操作",
+    before: "敏感字段散落各页，支持批量导出且单人可直改",
+    upgrade: "全掩码收口 + 高频熔断 + 双人复核与提款冷却",
+    outcome: "阻断拖库复制与单点修改，核心改卡改密人工零接触。",
+  },
+  {
+    id: "03",
+    tier: "L2 流转管控 · 工单治理",
+    before: "线下群明文报单（单账号跨年命中 9 条），跨部重复核对",
+    upgrade: "关停多余群 20+ · 11 项高风险流转迁入线上工单",
+    outcome: "源头改掉 15%–30% 无效咨询，100% 线上留痕可追溯。",
+  },
+];
 
 export const SpecialProjectsSection: React.FC = () => {
   return (
@@ -20,30 +44,52 @@ export const SpecialProjectsSection: React.FC = () => {
       <section id="section-5.2" className="scroll-mt-6 report-subsection-stack">
         <ReportSectionHeader title="5.2 安全" />
 
+        <SafetyTopLevelArchitecture />
+
+        <div className="report-module-stack">
+          <ReportSubmoduleHeader title="L0–L2 安全防线变化对照" />
+          <ReportTableFrame>
+            <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[760px]">
+              <thead>
+                <tr>
+                  <th className="w-[21%]">防线层级</th>
+                  <th className="w-[24%]">改造前问题</th>
+                  <th className="w-[27%]">升级举措</th>
+                  <th className="w-[28%]">防护效果</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#e5e2da] tabular-nums">
+                {safetyDeltaRows.map((row) => (
+                  <tr key={row.id}>
+                    <td className="font-semibold text-[#141413]">
+                      <span className="text-[#1b3b82] mr-1.5">{row.id}</span>
+                      {row.tier}
+                    </td>
+                    <td className="text-[#57534e]">{row.before}</td>
+                    <td className="font-semibold text-[#1b3b82]">{row.upgrade}</td>
+                    <td className="text-[#141413]">{row.outcome}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </ReportTableFrame>
+        </div>
+
         {/* L0 源头控制 权限模式升级 */}
         <section id="section-5.2-l0" className="scroll-mt-6 report-module-stack">
-          <ReportSubsectionHeader
-            title="L0 源头控制 · 权限模式升级"
-            rightContent={<SafetyTierLocationIndicator currentLevel="L0" />}
-          />
+          <ReportSubsectionHeader title="L0 源头控制 · 权限模式升级" />
           <PermissionStructureSection />
         </section>
 
         {/* L1 行为防线 敏感操作限制 */}
         <section id="section-5.2-l1" className="scroll-mt-6 report-module-stack">
-          <ReportSubsectionHeader
-            title="L1 行为防线 · 敏感操作限制"
-            rightContent={<SafetyTierLocationIndicator currentLevel="L1" />}
-          />
+          <ReportSubsectionHeader title="L1 行为防线 · 敏感操作限制" />
           <SecurityUpgradeSection />
         </section>
 
         {/* L2 流转管控 风控工单治理 */}
         <section id="section-5.2-l2" className="scroll-mt-6 report-module-stack">
-          <ReportSubsectionHeader
-            title="L2 流转管控 · 风控工单治理"
-            rightContent={<SafetyTierLocationIndicator currentLevel="L2" />}
-          />
+          <ReportSubsectionHeader title="L2 流转管控 · 风控工单治理" />
           <TgGovernanceSection />
         </section>
       </section>

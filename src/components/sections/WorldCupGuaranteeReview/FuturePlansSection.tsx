@@ -1,6 +1,5 @@
 import React from "react";
-import { ReportTableFrame } from "../../ReportSections";
-import { SummaryBox, highlightNumbers } from "./utils";
+import { highlightNumbers } from "./utils";
 
 export const FuturePlansSection: React.FC = () => {
   const plans: {
@@ -14,11 +13,12 @@ export const FuturePlansSection: React.FC = () => {
       index: "01",
       title: "优化会员云盾",
       status: "持续优化",
-      targetClosure: "支撑 26 Q4 编制压降至 288 人（较 Q3 456 人净减 168 人）· 系统稳步向 75% 安全边界靠拢",
+      targetClosure:
+        "外包已清退为 0（当前 356 人），支撑 26 Q4 编制最终压降至 288 人 · 系统稳步向 75% 安全边界靠拢",
       highlights: [
         {
           title: "规则按周校准",
-          desc: "结合实战拦截与复盘样本，[[按周动态校准]]特征与规则权重，保持策略有效性。",
+          desc: "结合实战拦截与抽查案例，[[按周动态校准]]特征与规则权重，保持策略有效性。",
         },
         {
           title: "稳步提升系统占比",
@@ -30,7 +30,8 @@ export const FuturePlansSection: React.FC = () => {
       index: "02",
       title: "落地代理云盾",
       status: "线上问题处理中",
-      targetClosure: "解决代理云盾上线初期线上问题 · 代理审核全面落实动态随机派单防廉洁风险",
+      targetClosure:
+        "解决代理云盾上线初期线上问题 · 代理审核全面落实动态随机派单防廉洁风险",
       highlights: [
         {
           title: "代理云盾体系",
@@ -46,71 +47,50 @@ export const FuturePlansSection: React.FC = () => {
 
   return (
     <div id="section-future-plans" className="report-chapter-content">
-      <div className="report-module-stack">
-        {/* 6.0 章节核心要点 */}
-        <SummaryBox
-          variant="chapter"
-          lead={highlightNumbers(
-            "下阶段围绕 **优化会员云盾**（按周校准向 [[75%]] 靠拢，承接 26 Q4 编制压降至 [[288 人]]）与 **落地代理云盾**（解决上线初期问题并全面实行[[动态随机派单]]防廉洁风险）两条主线推进；因跨站关联占比较高，策略准确判定高度依赖全量基础数据的覆盖范围、准确性、稳定性与时效性支撑。"
-          )}
-        />
+      {/* 非对称 12 列双行编辑规划表 */}
+      <div className="border-t-[2px] border-t-[#141413] border-b border-b-[#cfcbc2] divide-y divide-[#e5e2da]">
+        {plans.map((plan) => (
+          <div
+            key={plan.index}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-y-5 lg:gap-x-10 py-6 items-start"
+          >
+            <div className="lg:col-span-3 space-y-1.5">
+              <h3 className="text-xl sm:text-[22px] font-semibold text-[#141413] tracking-tight tabular-nums">
+                <span className="text-[#1b3b82] mr-2">{plan.index}</span>
+                {plan.title}
+              </h3>
+              <div
+                className={`text-sm ${
+                  plan.index === "01"
+                    ? "font-semibold text-[#1b3b82]"
+                    : "font-medium text-[#57534e]"
+                }`}
+              >
+                {plan.status}
+              </div>
+            </div>
 
-        <ReportTableFrame>
-          <table className="report-standard-table w-full text-left border-collapse min-w-[780px]">
-            <thead>
-              <tr className="border-b border-slate-300 bg-slate-50 text-slate-950 font-semibold text-sm sm:text-base">
-                <th className="py-3.5 px-4 w-[17%]">工作主线</th>
-                <th className="py-3.5 px-4 w-[14%] text-center">当前状态</th>
-                <th className="py-3.5 px-4 w-[16%]">重点举措</th>
-                <th className="py-3.5 px-4 w-[31%]">具体推进内容</th>
-                <th className="py-3.5 px-4 w-[22%]">目标衔接与预期成效</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200 bg-white text-sm sm:text-base tabular-nums">
-              {plans.map((plan) =>
-                plan.highlights.map((item, idx) => (
-                  <tr key={`${plan.index}-${idx}`}>
-                    {idx === 0 && (
-                      <td
-                        rowSpan={plan.highlights.length}
-                        className="py-4 px-4 font-semibold text-slate-950 text-base sm:text-[17px] align-top border-r border-slate-200 bg-slate-50/40"
-                      >
-                        <span className="text-[#1e40af] mr-1.5">{plan.index}</span>
-                        {plan.title}
-                      </td>
-                    )}
-                    {idx === 0 && (
-                      <td
-                        rowSpan={plan.highlights.length}
-                        className={`py-4 px-4 text-center align-top border-r border-slate-200 whitespace-nowrap ${
-                          plan.index === "01"
-                            ? "font-semibold text-[#1e40af]"
-                            : "font-medium text-slate-700"
-                        }`}
-                      >
-                        {plan.status}
-                      </td>
-                    )}
-                    <td className="py-4 px-4 font-semibold text-slate-950 align-top">
-                      {item.title}
-                    </td>
-                    <td className="py-4 px-4 text-slate-700 leading-relaxed align-top">
-                      {highlightNumbers(item.desc)}
-                    </td>
-                    {idx === 0 && (
-                      <td
-                        rowSpan={plan.highlights.length}
-                        className="py-4 px-4 text-slate-800 leading-relaxed align-top border-l border-slate-200 bg-slate-50/30 font-medium"
-                      >
-                        {highlightNumbers(plan.targetClosure)}
-                      </td>
-                    )}
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </ReportTableFrame>
+            <div className="lg:col-span-5 space-y-4">
+              {plan.highlights.map((item) => (
+                <div key={item.title} className="space-y-1">
+                  <div className="text-base font-semibold text-[#141413]">
+                    {item.title}
+                  </div>
+                  <p className="text-sm sm:text-[15.5px] text-[#292524] leading-relaxed">
+                    {highlightNumbers(item.desc)}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="lg:col-span-4 border-t border-[#e5e2da] lg:border-t-0 pt-3 lg:pt-0 space-y-1">
+              <div className="text-sm font-semibold text-[#57534e]">预期结果</div>
+              <p className="text-sm sm:text-[15.5px] text-[#141413] font-medium leading-relaxed tabular-nums">
+                {highlightNumbers(plan.targetClosure)}
+              </p>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import React from "react";
 import { ReportSubmoduleHeader, ReportTableFrame } from "../../ReportSections";
-import { highlightNumbers, SummaryBox } from "./utils";
+import { highlightNumbers } from "./utils";
 
 interface SecurityMatrixRow {
   categoryKey: string;
@@ -82,7 +82,7 @@ const securityMatrixRows: SecurityMatrixRow[] = [
     status: "待支持",
     statusTone: "amber",
     risk: "单人可直接修改核心实名或风控名单状态，缺乏多人审批留痕。",
-    measure: "提交线上审批流走[[双人复核审批]]（姓名结合实名接口核验），全流程留痕审计。",
+    measure: "提交线上审批流走[[双人复核审批]]（姓名结合实名接口核验），全程留痕可查。",
   },
   {
     categoryKey: "modify",
@@ -128,60 +128,38 @@ export const SecurityUpgradeSection: React.FC = () => {
 
   return (
     <div id="section-security-upgrade" className="report-subsection-stack">
-      {/* L1 敏感操作限制 章节核心导语 */}
-      <SummaryBox
-        variant="module"
-        lead={highlightNumbers(
-          "围绕 **敏感信息维护**（防散落）、**敏感异常操作**（按工种）与 **敏感信息修改**（双人复核）三类场景加固[[敏感操作限制]]，阻断数据外泄与单点越权。"
-        )}
-      />
-
-      {/* 1. 稽查案例说明（风险溯源） */}
+      {/* 1. 稽查案例还原（4 步横向时序还原） */}
       <div className="report-module-stack">
-        <ReportSubmoduleHeader
-          title="稽查案例溯源（4 步外泄路径还原）"
-          rightContent={<span>明确“散落可查 + 可复制”的改造切入点</span>}
-        />
+        <ReportSubmoduleHeader title="稽查案例还原（数据如何泄露）" />
 
-        <ReportTableFrame>
-          <table className="report-standard-table w-full text-left border-collapse min-w-[680px]">
-            <thead>
-              <tr className="border-b border-slate-300 bg-slate-50 text-slate-950 font-semibold text-sm sm:text-base">
-                <th className="py-3 px-3.5 w-[10%] text-center">步骤</th>
-                <th className="py-3 px-3.5 w-[22%]">环节名称</th>
-                <th className="py-3 px-3.5 w-[68%]">外泄链路还原</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200 bg-white text-sm sm:text-base tabular-nums">
-              {traceSteps.map((step) => (
-                <tr key={step.id}>
-                  <td className="py-3.5 px-3.5 text-center font-semibold text-[#1e40af] align-top">
-                    {step.id}
-                  </td>
-                  <td className="py-3.5 px-3.5 font-semibold text-slate-950 align-top">
-                    {step.title}
-                  </td>
-                  <td className="py-3.5 px-3.5 text-slate-700 leading-relaxed align-top">
-                    {highlightNumbers(step.desc)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </ReportTableFrame>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5 pt-1">
+          {traceSteps.map((step, idx) => (
+            <div
+              key={step.id}
+              className={`pt-3 border-t space-y-1.5 ${
+                idx === traceSteps.length - 1 ? "border-t-[#1b3b82]" : "border-t-[#cfcbc2]"
+              }`}
+            >
+              <div className="font-semibold text-[#141413] text-base tabular-nums">
+                <span className="text-[#1b3b82] mr-1.5">{step.id}</span>
+                {step.title}
+              </div>
+              <p className="text-sm text-[#292524] leading-relaxed">
+                {highlightNumbers(step.desc)}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* 2. 敏感操作三级管控规范总表 */}
+      {/* 2. 敏感操作三大管控规范 */}
       <div className="report-module-stack">
-        <ReportSubmoduleHeader
-          title="敏感操作三大管控规范"
-          rightContent={<span>维护收口 · 操作按工种 · 修改双人复核</span>}
-        />
+        <ReportSubmoduleHeader title="敏感操作三大管控规范" />
 
         <ReportTableFrame>
           <table className="report-standard-table w-full text-left border-collapse min-w-[740px]">
             <thead>
-              <tr className="border-b border-slate-300 bg-slate-50 text-slate-950 font-semibold text-sm sm:text-base">
+              <tr>
                 <th className="py-3 px-3.5 w-[17%]">管控大类</th>
                 <th className="py-3 px-3.5 w-[17%]">防护场景</th>
                 <th className="py-3 px-3.5 w-[10%] text-center">支持状态</th>
@@ -189,7 +167,7 @@ export const SecurityUpgradeSection: React.FC = () => {
                 <th className="py-3 px-3.5 w-[30%]">升级管控规范</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 bg-white text-sm sm:text-base">
+            <tbody className="divide-y divide-[#e5e2da] text-sm sm:text-base">
               {securityMatrixRows.map((row, idx) => {
                 const isFirstInGroup =
                   idx === 0 || securityMatrixRows[idx - 1].categoryKey !== row.categoryKey;
@@ -198,30 +176,29 @@ export const SecurityUpgradeSection: React.FC = () => {
                     {isFirstInGroup && (
                       <td
                         rowSpan={categorySpans[row.categoryKey]}
-                        className="py-3.5 px-3.5 align-middle bg-slate-50/60 border-r border-slate-200"
+                        className="py-3.5 px-3.5 align-middle border-r border-[#e5e2da] font-semibold text-[#141413]"
                       >
-                        <div className="font-semibold text-slate-950">{row.categoryTitle}</div>
-                        <div className="text-sm text-slate-600 mt-0.5">{row.categoryTag}</div>
+                        {row.categoryTitle}
                       </td>
                     )}
-                    <td className="py-3.5 px-3.5 font-semibold text-slate-950 align-top">
+                    <td className="py-3.5 px-3.5 font-semibold text-[#141413] align-top">
                       {row.name}
                     </td>
                     <td className="py-3.5 px-3.5 text-center align-top whitespace-nowrap">
                       <span
                         className={`text-sm sm:text-base ${
                           row.statusTone === "amber"
-                            ? "text-slate-600 font-medium"
-                            : "text-[#1e40af] font-semibold"
+                            ? "text-[#57534e] font-medium"
+                            : "text-[#1b3b82] font-semibold"
                         }`}
                       >
                         {row.status}
                       </span>
                     </td>
-                    <td className="py-3.5 px-3.5 text-slate-700 leading-relaxed align-top">
+                    <td className="py-3.5 px-3.5 text-[#57534e] leading-relaxed align-top">
                       {highlightNumbers(row.risk)}
                     </td>
-                    <td className="py-3.5 px-3.5 text-slate-800 leading-relaxed align-top">
+                    <td className="py-3.5 px-3.5 text-[#292524] leading-relaxed align-top">
                       {highlightNumbers(row.measure)}
                     </td>
                   </tr>
