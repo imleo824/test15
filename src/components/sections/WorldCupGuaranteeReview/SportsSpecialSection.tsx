@@ -181,27 +181,27 @@ const sportsToolItems = [
     name: "同局关联下注工具",
     mode: "跨站排查",
     capability:
-      "批量查询跨站点设备、IP、虚拟币、手机号、银行卡关联用户在同赛事/同玩法下注记录。",
+      "批量排查跨站点设备、IP、币址、手机、银行卡关联账号在同赛事/同玩法下注记录。",
     scenario:
-      "[[跨站对冲套利]]（关联号分投大/小球套红利或流水）与[[多账号关联集注]]规避限额。",
+      "[[跨站对冲套利]]（关联号分投大/小球套利或流水）与[[关联集注]]规避限额。",
   },
   {
     id: "02",
     name: "优势赔率查询工具",
     mode: "3–5 秒刷新",
     capability:
-      "每 [[3-5 秒]]实时刷新全系统百家赔、平均赔与最高赔（支持十进制欧赔实时比对）。",
+      "每 [[3-5 秒]]刷新全系统百家赔、平均赔与最高赔（支持十进制欧赔实时比对）。",
     scenario:
-      "提前捕捉打水机会，识别职业玩家利用不同平台间赔率差与更新时差的无风险套利。",
+      "捕捉打水机会，识别利用平台间赔率差与更新时差的无风险套利。",
   },
   {
     id: "03",
     name: "卡危险球查询工具",
     mode: "按延迟差",
     capability:
-      "支持设定时间差（如 [[5-10 秒]]），按进球、罚牌、角球事件批量统计匹配投注记录。",
+      "按设定时间差（如 [[5-10 秒]]）围绕进球、罚牌、角球批量匹配投注记录。",
     scenario:
-      "识别利用现场信号与数据源（Betradar、Sportradar）[[3-8 秒]]传输延迟抢投行为。",
+      "识别利用现场信号与数据源（Betradar、Sportradar）[[3-8 秒]]延迟的抢投行为。",
   },
 ];
 
@@ -210,22 +210,22 @@ const sportsDeltaRows = [
     id: "01",
     dimension: "派单与专审分工",
     before: "体育与电竞单随机分派，懂体育人手分散",
-    upgrade: "考核筛选 + 定向派单（TY 一审 20 人 / 二审 10 人）",
-    outcome: "体育与电竞单 100% 由专业小组把关，减少误判与返工。",
+    upgrade: "考核筛选 + 定向派单（TY 一审 20 / 二审 10 人）",
+    outcome: "体育与电竞单 100% 归口专审，减少误判与返工。",
   },
   {
     id: "02",
     dimension: "工具与拦截规则",
-    before: "缺早盘预警，缺跨站/赔差/危险球专用排查工具",
-    upgrade: "上线 3 项专属查询工具 + 13 项异常规则拆分上线",
-    outcome: "赛前预警 + 赛中实时抓打水、危险球与同秒团伙，堵住三大失血口。",
+    before: "缺早盘预警及跨站/赔差/危险球排查工具",
+    upgrade: "上线 3 项查询工具 + 13 项体育规则独立拆分",
+    outcome: "赛前预警 + 赛中直抓打水、危险球与同秒团伙。",
   },
   {
     id: "03",
     dimension: "操盘与日常校准",
-    before: "操盘限额与审核脱节，异常调盘与错漏发现滞后",
-    upgrade: "早盘滚球抽水 8/10、限额分级联动 + 每日误漏复查",
-    outcome: "赛前 5/3/1h 盯盘，误拦漏拦当天反哺规则迭代，兼顾体验与杀率。",
+    before: "操盘限额与审核脱节，异常错漏发现滞后",
+    upgrade: "抽水 8/10、限额分级联动 + 每日误漏复查",
+    outcome: "赛前 5/3/1h 盯盘，误漏当天反哺，兼顾体验与杀率。",
   },
 ];
 
@@ -275,7 +275,7 @@ export const SportsSpecialSection: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowAllRules((prev) => !prev)}
-              className="print:hidden border border-[#cfcbc2] bg-transparent px-2.5 py-1 text-sm font-medium text-[#141413] hover:border-[#141413] transition-colors cursor-pointer"
+              className="print:hidden border border-[#cfcbc2] bg-transparent px-2.5 py-0.5 text-[13px] font-medium text-[#141413] hover:border-[#141413] transition-colors cursor-pointer"
             >
               {showAllRules ? "收起 13 项规则" : "展开 13 项规则"}
             </button>
@@ -286,73 +286,73 @@ export const SportsSpecialSection: React.FC = () => {
           <table className="report-standard-table w-full text-left border-collapse min-w-[720px]">
             <thead>
               <tr>
-                <th className="py-3.5 px-4 w-[18%]">核心环节</th>
-                <th className="py-3.5 px-4 w-[24%]">解决什么问题</th>
-                <th className="py-3.5 px-4 w-[58%]">具体做法与标准</th>
+                <th className="w-[18%]">核心环节</th>
+                <th className="w-[24%]">解决什么问题</th>
+                <th className="w-[58%]">具体做法与标准</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e5e2da] text-sm sm:text-base text-[#292524] leading-relaxed tabular-nums">
+            <tbody className="divide-y divide-[#e5e2da] text-[#292524] leading-relaxed tabular-nums">
               <tr>
-                <td className="py-4 px-4 align-top font-semibold text-[#141413]">
+                <td className="align-top font-semibold text-[#141413]">
                   <span className="text-[#1b3b82] mr-1.5">01</span>操盘监控
                 </td>
-                <td className="py-4 px-4 align-top text-[#292524]">
-                  动态平衡货量与价格合理性，保住正常赔率体验并提升杀率。
+                <td className="align-top text-[#292524]">
+                  动态平衡货量与价格，保住正常赔率体验并提升杀率。
                 </td>
-                <td className="py-4 px-4 align-top space-y-2.5">
+                <td className="align-top space-y-2">
                   <div>
                     <strong className="text-[#141413] font-semibold">让球大小（杀率约 1.x%）：</strong>
                     {highlightNumbers(
-                      "早盘滚球抽水暂定 [[8/10]]；单场出涨额度参照欧洲杯峰值（2,000 万）2 倍暂定 [[4,000 万]]极限值；初早期单注限额 20 万、中后期提至 [[30 万+]]，强弱队对标 IM 上浮 1.1 至 1.2 倍，异常及时反馈 C 端风控。"
+                      "早盘滚球抽水暂定 [[8/10]]；单场出涨参照欧洲杯峰值（2,000 万）2 倍暂定 [[4,000 万]]极限；初早期单注限额 20 万、中后期提至 [[30 万+]]，强弱队对标 IM 上浮 1.1–1.2 倍，异常及时反馈 C 端。"
                     )}
                   </div>
                   <div>
                     <strong className="text-[#141413] font-semibold">高赔引导与平均赔率：</strong>
-                    {highlightNumbers("波胆串关等高赔玩法用[[活动和红利]]引导提升收益；要求 B 端提供主要盘口平均赔率，防范恶意调盘造成水钱流失。")}
+                    {highlightNumbers("波胆串关用[[活动和红利]]引导增收；B 端输出主要盘口平均赔率，防范恶意调盘。")}
                   </div>
                 </td>
               </tr>
 
               <tr>
-                <td className="py-4 px-4 align-top font-semibold text-[#141413]">
+                <td className="align-top font-semibold text-[#141413]">
                   <span className="text-[#1b3b82] mr-1.5">02</span>早盘监控
                 </td>
-                <td className="py-4 px-4 align-top text-[#292524]">
-                  盯紧赛前早盘波动，提前识别初盘异常与风险敞口。
+                <td className="align-top text-[#292524]">
+                  盯紧赛前早盘波动，前置识别初盘异常与风险敞口。
                 </td>
-                <td className="py-4 px-4 align-top space-y-1.5">
+                <td className="align-top space-y-1.5">
                   <div>
                     <strong className="text-[#1b3b82] mr-1.5">01.</strong>
                     {highlightNumbers("紧盯赛前 [[5 小时、3 小时、1 小时]]全玩法注单量、投注额、客损及盈利率。")}
                   </div>
                   <div>
                     <strong className="text-[#1b3b82] mr-1.5">02.</strong>
-                    跟踪流水出涨与平均赔率偏离，发现恶意调盘立即向 B 端预警修正。
+                    跟踪流水出涨与平均赔率偏离，发现恶意调盘立即预警 B 端修正。
                   </div>
                 </td>
               </tr>
 
               <tr>
-                <td className="py-4 px-4 align-top font-semibold text-[#141413]">
+                <td className="align-top font-semibold text-[#141413]">
                   <span className="text-[#1b3b82] mr-1.5">03</span>体育拦截规则
                 </td>
-                <td className="py-4 px-4 align-top text-[#292524]">
-                  独立拆分体育预警通道，全面覆盖 13 类体育套利与异常场景。
+                <td className="align-top text-[#292524]">
+                  独立拆分体育预警通道，覆盖 13 类体育套利场景。
                 </td>
-                <td className="py-4 px-4 align-top">
-                  {highlightNumbers("[[13 项体育异常拦截规则已全部上线]]，独立拆分防止被常规预警淹没，覆盖高盈利、注单密度、同秒团伙、野鸡赛事、危险球及打水（可点击右上角展开清单）。")}
+                <td className="align-top">
+                  {highlightNumbers("[[13 项体育异常拦截规则已全量上线]]，独立防淹没，覆盖高盈利、注单密度、同秒团伙、野鸡赛事、危险球及打水（点右上角展开清单）。")}
                 </td>
               </tr>
 
               <tr>
-                <td className="py-4 px-4 align-top font-semibold text-[#141413]">
+                <td className="align-top font-semibold text-[#141413]">
                   <span className="text-[#1b3b82] mr-1.5">04</span>每日复查纠偏
                 </td>
-                <td className="py-4 px-4 align-top text-[#292524]">
-                  用每日实盘表现校准规则阈值，避免长期误拦或漏拦。
+                <td className="align-top text-[#292524]">
+                  用实盘表现日清校准阈值，避免长期误拦或漏拦。
                 </td>
-                <td className="py-4 px-4 align-top">
-                  每日核对流程、参数与体育杀率达标情况；挑出误拦、漏拦典型单查明根因，当天补进规则。
+                <td className="align-top">
+                  每日核对流程、参数与杀率达标情况；挑出误拦、漏拦典型单查明根因，当天补入规则。
                 </td>
               </tr>
             </tbody>
@@ -369,15 +369,15 @@ export const SportsSpecialSection: React.FC = () => {
             <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[680px] tabular-nums">
               <thead>
                 <tr>
-                  <th className="py-3 px-3.5 w-[10%] text-center">序号</th>
-                  <th className="py-3 px-3.5 w-[28%]">规则名称</th>
-                  <th className="py-3 px-3.5 w-[62%]">规则说明</th>
+                  <th className="w-[10%]">序号</th>
+                  <th className="w-[28%]">规则名称</th>
+                  <th className="w-[62%]">规则说明</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#e5e2da]">
                 {interceptionRules.map((rule) => (
                   <tr key={rule.id}>
-                    <td className="text-center font-semibold text-[#1b3b82]">{rule.id}</td>
+                    <td className="font-semibold text-[#1b3b82]">{rule.id}</td>
                     <td className="font-semibold text-[#141413]">{rule.name}</td>
                     <td className="text-[#292524]">{rule.desc}</td>
                   </tr>
@@ -396,7 +396,7 @@ export const SportsSpecialSection: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowSampleOrders((prev) => !prev)}
-              className="print:hidden border border-[#cfcbc2] bg-transparent px-2.5 py-1 text-sm font-medium text-[#141413] hover:border-[#141413] transition-colors cursor-pointer"
+              className="print:hidden border border-[#cfcbc2] bg-transparent px-2.5 py-0.5 text-[13px] font-medium text-[#141413] hover:border-[#141413] transition-colors cursor-pointer"
             >
               {showSampleOrders ? "收起样例" : "展开样例 (3 组)"}
             </button>
@@ -407,16 +407,16 @@ export const SportsSpecialSection: React.FC = () => {
           {sportsToolItems.map((tool) => (
             <div
               key={tool.id}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-y-2 lg:gap-x-8 py-4 items-baseline"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-y-1.5 lg:gap-x-8 py-3.5 items-baseline"
             >
               <div className="lg:col-span-3 space-y-0.5">
-                <div className="text-base sm:text-[17px] font-semibold text-[#141413] tabular-nums">
+                <div className="text-[15px] sm:text-base font-semibold text-[#141413] tabular-nums">
                   <span className="text-[#1b3b82] mr-2">{tool.id}</span>
                   {tool.name}
                 </div>
-                <div className="text-sm font-medium text-[#1b3b82]">{tool.mode}</div>
+                <div className="text-[13px] font-medium text-[#1b3b82]">{tool.mode}</div>
               </div>
-              <p className="lg:col-span-5 text-sm sm:text-base text-[#292524] leading-relaxed">
+              <p className="lg:col-span-5 text-sm text-[#292524] leading-relaxed">
                 {highlightNumbers(tool.capability)}
               </p>
               <div className="lg:col-span-4 text-sm text-[#57534e] leading-relaxed">
@@ -437,7 +437,7 @@ export const SportsSpecialSection: React.FC = () => {
             <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[1080px] tabular-nums">
               <thead>
                 <tr>
-                  <th className="text-center w-[4%]">ID</th>
+                  <th className="w-[4%]">ID</th>
                   <th className="w-[7%]">站点</th>
                   <th className="w-[10%]">会员账号</th>
                   <th className="w-[7%]">关联</th>
@@ -459,7 +459,7 @@ export const SportsSpecialSection: React.FC = () => {
                       {rIdx === 0 && (
                         <td
                           rowSpan={group.rows.length}
-                          className="text-center font-semibold text-[#57534e] align-middle border-r border-[#e5e2da]"
+                          className="font-semibold text-[#57534e] align-middle border-r border-[#e5e2da]"
                         >
                           {group.groupId}
                         </td>
@@ -493,7 +493,7 @@ export const SportsSpecialSection: React.FC = () => {
             <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[820px] tabular-nums">
               <thead>
                 <tr>
-                  <th className="text-center w-[5%]">ID</th>
+                  <th className="w-[5%]">ID</th>
                   <th className="w-[8%]">站点</th>
                   <th className="w-[10%]">会员账号</th>
                   <th className="w-[9%]">赔率类型</th>
@@ -507,7 +507,7 @@ export const SportsSpecialSection: React.FC = () => {
               <tbody className="divide-y divide-[#e5e2da]">
                 {advantageOddsRows.map((row) => (
                   <tr key={row.id}>
-                    <td className="text-center text-[#57534e]">{row.id}</td>
+                    <td className="text-[#57534e]">{row.id}</td>
                     <td className="text-[#292524]">{row.site}</td>
                     <td className="font-semibold text-[#141413]">{row.account}</td>
                     <td className="text-[#292524]">{row.oddsType}</td>

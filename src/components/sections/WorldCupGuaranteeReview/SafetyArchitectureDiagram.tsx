@@ -16,21 +16,21 @@ const tiers: ArchTier[] = [
     name: "源头控制",
     corePrinciple: "权限模式升级",
     status: "可加强",
-    summary: "拆分为[[长期（少数核心专岗）、临时（限期审批自动回收）、凭单（单结权销）]]三档权限。",
+    summary: "拆分为[[长期（核心专岗）、临时（限期回收）、凭单（单结权销）]]三档权限。",
   },
   {
     level: "L1",
     name: "行为防线",
     corePrinciple: "敏感操作限制",
     status: "可加强",
-    summary: "敏感字段[[全掩码收口]]；按工种控制导出与高频调阅熔断；改卡/改密实行[[双人复核 + 提款冷却]]。",
+    summary: "敏感字段[[全掩码收口]]；按岗限导出与高频熔断；改卡/改密实行[[双人复核 + 提款冷却]]。",
   },
   {
     level: "L2",
     name: "流转管控",
     corePrinciple: "风控工单治理",
     status: "执行中",
-    summary: "关停 20+ 线下非受控群聊，11 项高风险流转全部迁入后台工单并实现[[全程线上留痕]]。",
+    summary: "关停 20+ 线下非受控群聊，11 项高风险流转全部迁入后台工单并[[全程留痕]]。",
   },
   {
     level: "L3",
@@ -59,7 +59,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
               <th className="w-[12%]">运行状态</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#e5e2da] text-sm sm:text-base">
+          <tbody className="divide-y divide-[#e5e2da] text-sm">
             {tiers.map((tier) => {
               const isActive = tier.status === "执行中";
               return (

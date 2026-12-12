@@ -124,10 +124,12 @@ export const SummaryBox = ({
   variant?: "chapter" | "module";
 }) => {
   return (
-    <div className={`report-note report-note--${variant} my-0 ${className}`}>
-      <div className="report-note-content report-summary-copy w-full space-y-2">
+    <div
+      className={`report-note report-note--${variant} w-full bg-[#f3f1ec]/75 px-4 py-2.5 my-0 ${className}`}
+    >
+      <div className="report-note-content report-summary-copy w-full space-y-1.5">
         {lead && (
-          <div className="text-base sm:text-[17px] font-medium text-[#141413] leading-relaxed">
+          <div className="text-[15px] sm:text-[15.5px] font-medium text-[#141413] leading-relaxed">
             {typeof lead === "string" ? highlightNumbers(lead) : lead}
           </div>
         )}

@@ -197,22 +197,22 @@ const renderCustomDot = (props: any) => {
 };
 
 const renderCustomLegend = () => (
-  <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-3.5 text-sm sm:text-base text-[#292524]">
-    <div className="flex items-center gap-2 font-medium text-[#57534e]">
-      <span className="h-3 w-3 bg-[#d6d3cd]" />
+  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[13px] text-[#292524]">
+    <div className="flex items-center gap-1.5 font-medium text-[#57534e]">
+      <span className="h-2.5 w-2.5 bg-[#cfcbc2]" />
       <span>1~8月 出单比例 (%)</span>
     </div>
-    <div className="flex items-center gap-2 font-semibold text-[#141413]">
-      <span className="h-3 w-3 bg-[#1b3b82]" />
+    <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
+      <span className="h-2.5 w-2.5 bg-[#1b3b82]" />
       <span>现在 出单比例</span>
     </div>
-    <div className="flex items-center gap-2 font-semibold text-[#141413]">
+    <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
       <span className="h-0.5 w-4 bg-[#141413] inline-block my-auto" />
       <span>实际月度质检率</span>
     </div>
-    <div className="flex items-center gap-2 font-medium text-[#57534e]">
+    <div className="flex items-center gap-1.5 font-medium text-[#57534e]">
       <span className="w-4 border-t-2 border-dashed border-[#78716c] inline-block my-auto" />
-      <span>质检基线（1~8月 0.141% / 现在 0.072%）</span>
+      <span>质检基线（均值 0.141% / 现在 0.072%）</span>
     </div>
   </div>
 );
@@ -223,13 +223,13 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
       title="系统出单趋势对比"
       subtitle="单位：出单比例（%） / 质检率（%） · 2026 年 1 月 – 现在"
       description={highlightNumbers(
-        "1–8 月至今，系统出单比例由均值 49.77% 升至现在的 [[65.00%]]，质检差错率由 0.141%（1 月峰值 0.324%）压降至 [[0.072%]]。"
+        "系统出单比例由均值 49.77% 升至现在的 [[65.00%]]，质检差错率由 0.141%（1 月峰值 0.324%）压降至 [[0.072%]]。"
       )}
       bodyHeight="h-auto"
-      footnote="注：左 Y 轴为系统出单比例；右 Y 轴为质检率，两条水平虚线分别为 1–8 月均值（0.141%）与现在（0.072%）基准。"
+      footnote="注：左轴系统出单比例，右轴月度质检率；虚线为均值 0.141% 与现在 0.072% 基线。"
     >
       <div className="flex flex-col h-full justify-between">
-        <div className="h-[395px] pt-1">
+        <div className="h-[340px] pt-1">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart
               data={monthlyTrendDataWithLinear}
@@ -287,7 +287,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 {monthlyTrendDataWithLinear.map((entry, index) => (
                   <Cell
                     key={`cell-${index}`}
-                    fill={entry.isSeptember ? "#1b3b82" : "#d6d3cd"}
+                    fill={entry.isSeptember ? "#1b3b82" : "#cfcbc2"}
                   />
                 ))}
                 <LabelList dataKey="autoRateLabel" content={renderBarLabel} />

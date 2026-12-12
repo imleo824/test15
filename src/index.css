@@ -4,15 +4,15 @@
   --font-sans: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
 
-  /* 报告字号梯队：保证会议室大屏与长文阅读的清晰度与杂志级层级 */
-  --text-2xs: 0.875rem;   /* 14px */
-  --text-xs: 0.875rem;    /* 14px */
-  --text-sm: 0.9375rem;   /* 15px */
-  --text-base: 1.0625rem; /* 17px */
-  --text-lg: 1.25rem;     /* 20px */
-  --text-xl: 1.4375rem;   /* 23px */
-  --text-2xl: 1.6875rem;  /* 27px */
-  --text-3xl: 2.0625rem;  /* 33px */
+  /* 报告字号梯队：拉开注释/表头/正文/各级标题之间的对比度 */
+  --text-2xs: 0.75rem;    /* 12px */
+  --text-xs: 0.8125rem;   /* 13px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.1875rem;   /* 19px */
+  --text-xl: 1.375rem;    /* 22px */
+  --text-2xl: 1.625rem;   /* 26px */
+  --text-3xl: 2rem;       /* 32px */
   --text-4xl: 2.5rem;     /* 40px */
 }
 
@@ -31,18 +31,19 @@
     --report-line-strong: #cfcbc2;
     --report-line-subtle: #edeae2;
 
-    --report-font-emphasis: 20px;
-    --report-font-section-title: 24px;
-    --report-font-chapter-title: 32px;
-    --report-font-cover-title: 42px;
-    --report-chart-height: 350px;
+    --report-font-emphasis: 19px;
+    --report-font-section-title: 22px;
+    --report-font-chapter-title: 30px;
+    --report-font-cover-title: 40px;
+    --report-chart-height: 310px;
   }
 
   @media (max-width: 640px) {
     :root {
-      --report-font-section-title: 21px;
-      --report-font-chapter-title: 26px;
-      --report-font-cover-title: 32px;
+      --report-font-section-title: 19px;
+      --report-font-chapter-title: 24px;
+      --report-font-cover-title: 30px;
+      --report-chart-height: 270px;
     }
   }
 
@@ -56,8 +57,8 @@
     background: var(--report-paper);
     color: var(--report-ink);
     font-family: var(--font-sans);
-    font-size: 17px;
-    line-height: 1.75;
+    font-size: 16px;
+    line-height: 1.68;
     font-variant-numeric: tabular-nums;
   }
 
@@ -131,57 +132,57 @@
   }
 
   .report-shell [id^="section-"] {
-    scroll-margin-top: 68px;
+    scroll-margin-top: 60px;
   }
 
   /* ==========================================================================
-     2. 垂直节奏留白 (章间88px -> 节间56px -> 子节间38px -> 模块内20px)
+     2. 垂直节奏留白 (章间68px -> 节间44px -> 子节间32px -> 模块内16px)
      ========================================================================== */
   .report-section-stack {
     display: flex;
     flex-direction: column;
-    gap: 88px;
+    gap: 68px;
   }
 
   .report-chapter-block {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 24px;
   }
 
   .report-chapter-content {
     display: flex;
     flex-direction: column;
-    gap: 56px;
+    gap: 44px;
   }
 
   .report-subsection-stack {
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 32px;
   }
 
   .report-module-stack {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
   }
 
   @media (max-width: 640px) {
     .report-section-stack {
-      gap: 56px;
+      gap: 48px;
     }
     .report-chapter-block {
-      gap: 24px;
+      gap: 18px;
     }
     .report-chapter-content {
-      gap: 40px;
+      gap: 32px;
     }
     .report-subsection-stack {
-      gap: 30px;
+      gap: 24px;
     }
     .report-module-stack {
-      gap: 16px;
+      gap: 14px;
     }
   }
 
@@ -189,7 +190,7 @@
      3. 封面与封底 (非对称编辑排版)
      ========================================================================== */
   .report-cover-page {
-    padding: 12px 0 48px;
+    padding: 8px 0 36px;
     border-bottom: 1.5px solid var(--report-ink);
   }
 
@@ -197,7 +198,7 @@
     font-family: var(--font-display);
     color: var(--report-ink-deep);
     font-size: var(--report-font-cover-title);
-    line-height: 1.18;
+    line-height: 1.16;
     font-weight: 700;
     letter-spacing: -0.025em;
     text-wrap: balance;
@@ -205,7 +206,7 @@
 
   .report-end-page {
     border-top: 2px solid var(--report-ink);
-    padding: 36px 0 16px;
+    padding: 28px 0 12px;
   }
 
   /* ==========================================================================
@@ -213,12 +214,12 @@
      ========================================================================== */
   .report-chapter-title {
     border-top: 2px solid var(--report-ink);
-    padding: 32px 0 8px;
+    padding: 24px 0 4px;
     margin: 0 !important;
   }
 
   .report-shell .report-section-stack > section:first-child .report-chapter-title {
-    padding-top: 8px;
+    padding-top: 4px;
     border-top: none;
   }
 
@@ -234,7 +235,7 @@
 
   .report-section-header {
     border-bottom: 1px solid var(--report-line-strong);
-    padding-bottom: 10px;
+    padding-bottom: 8px;
     margin-bottom: 0;
   }
 
@@ -264,7 +265,7 @@
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 8px 16px;
+    gap: 6px 16px;
     padding-bottom: 2px;
     margin-bottom: 0;
   }
@@ -272,7 +273,7 @@
   .report-submodule-header h5,
   .report-submodule-header h6 {
     color: var(--report-ink-deep);
-    font-size: 18px;
+    font-size: 16.5px;
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 1.35;
@@ -286,24 +287,24 @@
     border: 0;
     padding: 0;
     color: var(--report-body);
-    font-size: 16.5px;
-    line-height: 1.75;
+    font-size: 15.5px;
+    line-height: 1.65;
     font-weight: 400;
     width: 100%;
-    max-width: 78ch;
+    max-width: none;
   }
 
   .report-note--chapter {
-    font-size: 17.5px;
+    font-size: 16px;
     color: var(--report-ink);
-    padding: 2px 0 4px;
-    max-width: 76ch;
+    padding: 2px 0;
+    max-width: none;
   }
 
   .report-note--module {
-    font-size: 16.5px;
+    font-size: 15.5px;
     padding: 0;
-    max-width: 78ch;
+    max-width: none;
   }
 
   .report-note-content,
@@ -311,14 +312,14 @@
     min-width: 0;
     flex: 1;
     color: var(--report-body);
-    line-height: 1.75;
+    line-height: 1.65;
     font-weight: 400;
   }
 
   .report-note p,
   .report-note li {
     color: var(--report-body);
-    line-height: 1.75;
+    line-height: 1.65;
     font-size: inherit;
   }
 
@@ -350,7 +351,7 @@
   .report-chart-card {
     background: transparent;
     border-top: 1px solid var(--report-ink);
-    padding: 18px 0 8px;
+    padding: 14px 0 6px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -362,16 +363,16 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
-    padding-bottom: 4px;
-    margin-bottom: 10px;
-    min-height: 36px;
+    padding-bottom: 2px;
+    margin-bottom: 8px;
+    min-height: 32px;
   }
 
   .report-chart-card-body {
     height: var(--report-chart-height);
     width: 100%;
     flex: 1 1 auto;
-    min-height: 260px;
+    min-height: 240px;
   }
 
   /* ==========================================================================
@@ -390,47 +391,59 @@
     width: 100%;
     border-collapse: collapse;
     color: var(--report-ink);
-    font-size: 15.5px;
-    line-height: 1.65;
+    font-size: 14.5px;
+    line-height: 1.55;
   }
 
   .report-standard-table thead th {
     background: transparent;
     border-bottom: 1px solid var(--report-line-strong);
     color: var(--report-ink-deep);
-    font-size: 14.5px;
+    font-size: 13.5px;
     font-weight: 600;
-    padding: 12px 14px 12px 0;
+    padding: 10px 12px;
     vertical-align: middle;
   }
 
-  .report-standard-table thead th:not(:first-child) {
-    padding-left: 14px;
+  .report-standard-table thead th:first-child,
+  .report-standard-table tbody td:first-child {
+    padding-left: 0;
+  }
+
+  .report-standard-table thead th:last-child,
+  .report-standard-table tbody td:last-child {
+    padding-right: 0;
   }
 
   .report-standard-table td {
-    padding: 14px 14px 14px 0;
+    padding: 11px 12px;
     border-bottom: 1px solid var(--report-line-subtle);
     vertical-align: top;
     color: var(--report-body);
   }
 
-  .report-standard-table td:not(:first-child) {
-    padding-left: 14px;
-  }
-
   .report-standard-table--compact {
-    font-size: 14.5px;
-    line-height: 1.55;
+    font-size: 14px;
+    line-height: 1.48;
   }
 
   .report-standard-table--compact thead th {
-    font-size: 14px;
-    padding: 10px 10px;
+    font-size: 13px;
+    padding: 8px 10px;
   }
 
   .report-standard-table--compact td {
-    padding: 9px 10px;
+    padding: 8px 10px;
+  }
+
+  .report-standard-table--compact thead th:first-child,
+  .report-standard-table--compact tbody td:first-child {
+    padding-left: 0;
+  }
+
+  .report-standard-table--compact thead th:last-child,
+  .report-standard-table--compact tbody td:last-child {
+    padding-right: 0;
   }
 
   .report-standard-table tbody tr:last-child td {
@@ -443,8 +456,8 @@
     border-collapse: collapse;
     color: var(--report-ink);
     font-variant-numeric: tabular-nums;
-    font-size: 14.5px;
-    line-height: 1.5;
+    font-size: 13.5px;
+    line-height: 1.45;
   }
 
   .report-data-table thead th {
@@ -476,13 +489,13 @@
     fill: var(--report-body) !important;
     font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 500;
   }
 
   .report-shell .recharts-legend-item-text {
     color: var(--report-ink) !important;
-    font-size: 14.5px;
+    font-size: 13.5px;
   }
 }
 

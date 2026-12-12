@@ -39,7 +39,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
               y1={labelY + 5}
               x2={x}
               y2={pointY - 5}
-              stroke="#a8a29e"
+              stroke="#78716c"
               strokeWidth={1}
               strokeDasharray="2 2"
             />
@@ -254,7 +254,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       <ReportSectionHeader title="2.4 体育拦截分析" />
 
       <SummaryBox
-        lead="作弊主要利用[[盘口赔率差]]和小联赛打水套利；通过[[提款审核、团伙关联排查]]和预警反馈识别后，按风险轻重采取降水、延迟放款、警告、扣本金或封号处理。"
+        lead="作弊主要利用[[盘口赔率差]]和小联赛打水套利；通过[[提款审核、团伙排查]]与预警拦截后，按风险轻重执行降水、延迟放款、扣盈利或封号。"
       />
 
       <ReportKeyMetrics
@@ -280,10 +280,10 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         ]}
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-1">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-0.5">
         <ReportChartCard
           title="各系别体育拦截率趋势"
-          description={highlightNumbers("三季度整体体育拦截率 [[6.60%]]（较二季度 [[6.50%]] +0.10pp），B系（6.69%）、Y系（6.07%）与 BW（6.01%）表现平稳。")}
+          description={highlightNumbers("Q3 综合拦截率 [[6.60%]]（Q2 为 [[6.50%]]，+0.10pp），B系 6.69%、Y系 6.07%、BW 6.01% 运行平稳。")}
           legend={
             <ReportChartLegend
               items={[
@@ -294,7 +294,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
               ]}
             />
           }
-          footnote="注：纵轴局部放大至 4.5%–7.6% 区间以便辨识细微波动；虚线为综合体育拦截率走势（Q2→Q3 +0.10pp）。"
+          footnote="注：纵轴放大至 4.5%–7.6% 以凸显系别差异；虚线为综合拦截率趋势。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={siteSlData} margin={{ ...chartMargins.compact, top: 44 }} barSize={chartBarSize.grouped} barGap={20}>
@@ -333,7 +333,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
 
         <ReportChartCard
           title="各场馆体育拦截率趋势"
-          description={highlightNumbers("各场馆体育拦截率维持在 [[5.81%~6.70%]]，冠名场馆（6.70%，+0.11pp）与熊猫场馆（5.81%，+0.13pp）稳中有升。")}
+          description={highlightNumbers("各场馆稳定在 [[5.81%~6.70%]]，冠名场馆（6.70%，+0.11pp）与熊猫场馆（5.81%，+0.13pp）稳中有升。")}
           legend={
             <ReportChartLegend
               items={[
@@ -344,7 +344,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
               ]}
             />
           }
-          footnote="注：纵轴局部放大至 4.5%–7.6% 区间；IM 场馆 6.24%→6.13%（-0.11pp），冠名与熊猫均小幅上行。"
+          footnote="注：纵轴放大至 4.5%–7.6%；IM 场馆 6.24%→6.13%（-0.11pp），冠名与熊猫同步小幅上行。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={venueSlData} margin={{ ...chartMargins.compact, top: 44 }} barSize={chartBarSize.grouped} barGap={20}>
@@ -391,7 +391,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setFocusCoreSites((prev) => !prev)}
-                className="print:hidden border border-[#cfcbc2] bg-transparent px-2.5 py-1 text-sm font-medium text-[#141413] hover:border-[#141413] cursor-pointer"
+                className="print:hidden border border-[#cfcbc2] bg-transparent px-2.5 py-1 text-xs sm:text-sm font-medium text-[#141413] hover:border-[#141413] cursor-pointer"
               >
                 {focusCoreSites ? "查看全部 10 站" : "只看 Top 5 重点站"}
               </button>
@@ -399,17 +399,17 @@ export const AuditOverviewSportsInterception: React.FC = () => {
           }
         />
         <ReportTableFrame>
-          <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px] xl:text-[14.5px]">
+          <table className="w-full report-data-table border-collapse whitespace-nowrap text-[13.5px]">
             <thead>
               <tr className="border-b border-[#e5e2da] font-semibold text-[#141413]">
-                <th rowSpan={3} className="text-left py-2.5 px-2.5 border-r border-[#e5e2da]">站点</th>
-                <th rowSpan={3} className="text-right py-2.5 px-2.5 border-r border-[#e5e2da] text-[#141413]">合计</th>
+                <th rowSpan={3} className="py-2 px-2.5 text-left border-r border-[#e5e2da]">站点</th>
+                <th rowSpan={3} className="py-2 px-2.5 text-right border-r border-[#e5e2da] text-[#141413]">合计</th>
                 <th colSpan={6} className="text-center py-2 px-1.5 border-b border-r border-[#e5e2da]">体育打水</th>
                 <th colSpan={4} className="text-center py-2 px-1.5 border-b border-r border-[#e5e2da]">出货</th>
                 <th colSpan={2} className="text-center py-2 px-1.5 border-b border-r border-[#e5e2da]">快咨询</th>
                 <th colSpan={2} className="text-center py-2 px-1.5 border-b border-[#e5e2da]">其他</th>
               </tr>
-              <tr className="border-b border-[#e5e2da] font-semibold text-[#292524] text-[14px]">
+              <tr className="border-b border-[#e5e2da] font-semibold text-[#292524] text-[13px]">
                 <th colSpan={2} className="text-center py-1.5 px-1 border-r border-[#e5e2da]">批量打水</th>
                 <th colSpan={2} className="text-center py-1.5 px-1 border-r border-[#e5e2da]">打负、租卖号</th>
                 <th colSpan={2} className="text-center py-1.5 px-1 border-r border-[#e5e2da]">其他打水</th>
@@ -418,7 +418,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                 <th colSpan={2} className="text-center py-1.5 px-1 border-r border-[#e5e2da]">夹盘、卡进球</th>
                 <th colSpan={2} className="text-center py-1.5 px-1">其他</th>
               </tr>
-              <tr className="border-b border-[#cfcbc2] text-[#57534e] font-medium text-[14px]">
+              <tr className="border-b border-[#cfcbc2] text-[#57534e] font-medium text-[13px]">
                 {categoryDetailColumns.flatMap((_, index) => {
                   const isLastCol = index === categoryDetailColumns.length - 1;
                   return [
@@ -471,7 +471,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                 {categoryDetailTotalPct.columns.map((pct, index) => {
                   const isLastCol = index === categoryDetailTotalPct.columns.length - 1;
                   return (
-                    <td key={`total-${index}`} colSpan={2} className={`text-center tabular-nums py-2.5 px-1 ${index === 0 ? "font-bold text-[#1b3b82]" : "text-[#292524]"} ${!isLastCol ? "border-r border-[#e5e2da]" : ""}`}>{pct}</td>
+                    <td key={`total-${index}`} colSpan={2} className={`text-right tabular-nums py-2.5 pl-1 ${!isLastCol ? "pr-2.5 border-r border-[#e5e2da]" : "pr-2"} ${index === 0 ? "font-bold text-[#1b3b82]" : "text-[#292524]"}`}>{pct}</td>
                   );
                 })}
               </tr>

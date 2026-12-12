@@ -23,7 +23,7 @@ export const TgGovernanceSection: React.FC = () => {
       riskLevel: "低风险",
       status: "已处理",
       method: "已取消",
-      actionDetails: "入款真实性与到账状态由[[支付系统自动校验]]，取消风控人工找财务二次核实。",
+      actionDetails: "入款由[[支付系统自动校验]]，取消风控找财务二次核实。",
     },
     {
       id: "02",
@@ -31,7 +31,7 @@ export const TgGovernanceSection: React.FC = () => {
       riskLevel: "低风险",
       status: "已处理",
       method: "已取消",
-      actionDetails: "代理大额代存真伪改在[[入款前和代理端核验]]，取消风控线下人工核实。",
+      actionDetails: "代存真伪改在[[入款前和代理端核验]]，取消线下核实。",
     },
     {
       id: "03",
@@ -39,7 +39,7 @@ export const TgGovernanceSection: React.FC = () => {
       riskLevel: "低风险",
       status: "已处理",
       method: "已取消",
-      actionDetails: "统一代理额度代存与系统存款判定标准，[[取消人工拉群核实]]冗余环节。",
+      actionDetails: "统一代理与系统存款口径，[[取消拉群核实]]冗余环节。",
     },
     {
       id: "04",
@@ -47,7 +47,7 @@ export const TgGovernanceSection: React.FC = () => {
       riskLevel: "高风险",
       status: "已处理",
       method: "系统替代",
-      actionDetails: "关停线下红利审核，全部迁移至[[后台工单]]，名单与额度采用系统+人工校验。",
+      actionDetails: "关停线下红利核对，全部迁入[[后台工单]]校验。",
     },
     {
       id: "05",
@@ -55,7 +55,7 @@ export const TgGovernanceSection: React.FC = () => {
       riskLevel: "高风险",
       status: "已处理",
       method: "系统替代",
-      actionDetails: "风控判定与扣款动作由[[系统接口自动触发]]，禁止群内人工报单。",
+      actionDetails: "扣款由[[系统接口自动触发]]，禁止群内报单。",
     },
     {
       id: "06",
@@ -63,7 +63,7 @@ export const TgGovernanceSection: React.FC = () => {
       riskLevel: "高风险",
       status: "已处理",
       method: "系统替代",
-      actionDetails: "出款复审全部放进[[后台复审流程]]，群里不再传敏感数据，100% [[留痕可查]]。",
+      actionDetails: "出款复审全部迁入[[后台复审流程]]，100% [[留痕可查]]。",
     },
     {
       id: "07",
@@ -71,7 +71,7 @@ export const TgGovernanceSection: React.FC = () => {
       riskLevel: "高风险",
       status: "已处理",
       method: "系统替代",
-      actionDetails: "会员上下标对接转为[[后台工单审批]]，系统自动同步生效。",
+      actionDetails: "上下标对接转为[[后台工单审批]]，系统自动生效。",
     },
     {
       id: "08",
@@ -79,7 +79,7 @@ export const TgGovernanceSection: React.FC = () => {
       riskLevel: "高风险",
       status: "已处理",
       method: "系统替代",
-      actionDetails: "系统自动识别高风险标签并在界面[[高亮提示]]，减少人工漏看漏判。",
+      actionDetails: "自动识别高风险标签并[[高亮提示]]，防漏看漏判。",
     },
     {
       id: "09",
@@ -87,7 +87,7 @@ export const TgGovernanceSection: React.FC = () => {
       riskLevel: "高风险",
       status: "已处理",
       method: "系统替代",
-      actionDetails: "多个节点[[双人交叉核验]]，实名证件和隐私资料需 2~3 人共同审批。",
+      actionDetails: "多节点[[双人交叉核验]]，实名隐私资料需 2~3 人审批。",
     },
     {
       id: "10",
@@ -95,7 +95,7 @@ export const TgGovernanceSection: React.FC = () => {
       riskLevel: "高风险",
       status: "已处理",
       method: "系统替代",
-      actionDetails: "高风险账号封禁与限制接入[[后台多人审批流]]，防止单人随意封号。",
+      actionDetails: "封号禁用接入[[后台多人审批流]]，防单人随意操作。",
     },
     {
       id: "11",
@@ -103,7 +103,7 @@ export const TgGovernanceSection: React.FC = () => {
       riskLevel: "低风险",
       status: "已处理",
       method: "系统替代",
-      actionDetails: "场馆内嵌游戏输光上线[[系统自动解锁]]，减少风控约 15%~20% 无效咨询。",
+      actionDetails: "内嵌输光上线[[系统自动解锁]]，减掉约 15%~20% 无效咨询。",
     },
   ];
 
@@ -113,32 +113,32 @@ export const TgGovernanceSection: React.FC = () => {
       name: "非必要群聊排查",
       status: "100% 已清零",
       isDone: true,
-      scope: "排查无实际业务支撑、项目已结束、职责重叠或系统可替代的对接群。",
-      measure: "[[关闭多余的线下对接群 20+]]，堵住无记录操作的口子。",
+      scope: "无业务支撑、已完结、职责重叠或系统可替代的对接群。",
+      measure: "[[关停多余线下对接群 20+]]，堵住无痕操作口子。",
     },
     {
       id: "02",
       name: "日常沟通讨论群",
       status: "100% 已收紧",
       isDone: true,
-      scope: "仅保留核心业务对接人，管好进出权限，只做日常沟通，不办风控业务。",
-      measure: "限制进出权限，[[禁止在群里流转风控单据]]，避免无痕操作。",
+      scope: "仅留核心对接人并管控进出，只做沟通、不办业务。",
+      measure: "收紧成员权限，[[禁止群内流转风控单据]]。",
     },
     {
       id: "03",
       name: "高风险审核业务",
       status: "100% 已转入工单",
       isDone: true,
-      scope: "涉及上标、备注、复审、扣款、禁用、红利、资料等高敏感审核操作。",
-      measure: "[[全部迁进后台工单和标准接口]]，全程留痕并走双人复核。",
+      scope: "上标、备注、复审、扣款、禁用、红利、资料等敏感业务。",
+      measure: "[[全部迁入后台工单与接口]]，留痕并走双人复核。",
     },
     {
       id: "04",
       name: "低风险咨询业务",
       status: "待配合切换",
       isDone: false,
-      scope: "不含敏感数据的常规问询、催促与答疑等简单状态核验。",
-      measure: "[[等对接部门工单上线后统一切换]]，切完后把群全注销。",
+      scope: "不含敏数据的常规问询、催单与简单状态核验。",
+      measure: "[[对接部门工单上线后统一切换]]，切完注销原群。",
     },
   ];
 
@@ -153,7 +153,7 @@ export const TgGovernanceSection: React.FC = () => {
             <thead>
               <tr>
                 <th className="w-[24%]">场景案例</th>
-                <th className="w-[10%] text-center">进展</th>
+                <th className="w-[10%]">进展</th>
                 <th className="w-[28%]">原有痛点</th>
                 <th className="w-[38%]">源头改法与减单效果</th>
               </tr>
@@ -163,7 +163,7 @@ export const TgGovernanceSection: React.FC = () => {
                 <td className="font-semibold text-[#141413] align-top">
                   <span className="text-[#1b3b82] mr-1.5">01</span>体育内嵌玩非体育输光解锁
                 </td>
-                <td className="text-center align-top font-semibold text-[#1b3b82] whitespace-nowrap">
+                <td className="align-top font-semibold text-[#1b3b82] whitespace-nowrap">
                   已解决
                 </td>
                 <td className="text-[#57534e] align-top">
@@ -179,7 +179,7 @@ export const TgGovernanceSection: React.FC = () => {
                 <td className="font-semibold text-[#141413] align-top">
                   <span className="text-[#1b3b82] mr-1.5">02</span>提款流水咨询与校准
                 </td>
-                <td className="text-center align-top font-medium text-[#57534e] whitespace-nowrap">
+                <td className="align-top font-medium text-[#57534e] whitespace-nowrap">
                   待解决
                 </td>
                 <td className="text-[#57534e] align-top">
@@ -204,15 +204,15 @@ export const TgGovernanceSection: React.FC = () => {
           {governanceCategories.map((cat) => (
             <div
               key={cat.id}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-y-2 lg:gap-x-8 py-4 items-baseline"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-y-1.5 lg:gap-x-8 py-3 items-baseline"
             >
               <div className="lg:col-span-3 flex items-baseline justify-between lg:block gap-3">
-                <div className="text-base font-semibold text-[#141413] tabular-nums">
+                <div className="text-[15px] font-semibold text-[#141413] tabular-nums">
                   <span className="text-[#1b3b82] mr-2">{cat.id}</span>
                   {cat.name}
                 </div>
                 <div
-                  className={`text-sm mt-0.5 ${
+                  className={`text-[13px] mt-0.5 ${
                     cat.isDone ? "font-semibold text-[#1b3b82]" : "font-medium text-[#57534e]"
                   }`}
                 >
@@ -222,7 +222,7 @@ export const TgGovernanceSection: React.FC = () => {
               <p className="lg:col-span-4 text-sm text-[#57534e] leading-relaxed">
                 {cat.scope}
               </p>
-              <p className="lg:col-span-5 text-sm sm:text-base text-[#292524] leading-relaxed">
+              <p className="lg:col-span-5 text-sm text-[#292524] leading-relaxed">
                 {highlightNumbers(cat.measure)}
               </p>
             </div>
@@ -234,9 +234,9 @@ export const TgGovernanceSection: React.FC = () => {
       <div className="report-module-stack">
         <ReportSubsectionHeader title="L2.3 典型案例：线下群明文裸露对比（asd001 跨群命中 9 条）" />
 
-        {/* 编辑式边线引语摘录 */}
-        <blockquote className="border-l-2 border-[#1b3b82] pl-5 py-1 space-y-1.5 max-w-[82ch]">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+        {/* 开放式上下发丝线引语摘录 */}
+        <blockquote className="border-t border-b border-[#e5e2da] py-3 space-y-1 max-w-[82ch]">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 text-[13px]">
             <span className="font-semibold text-[#141413]">
               群内历史明文摘录（群1 · 6/26 · 464 位成员均可见）
             </span>
@@ -244,7 +244,7 @@ export const TgGovernanceSection: React.FC = () => {
               跨 2025.08–2026.09 在 3 个群累计可检索 9 条
             </span>
           </div>
-          <p className="text-sm sm:text-[15.5px] text-[#292524] leading-relaxed font-display">
+          <p className="text-sm sm:text-[15px] text-[#292524] leading-relaxed font-display">
             “平台：1 ｜ 等级：7 ｜ 帐号：asd001 ｜ 上级：leader_001 ｜ 上标/复审：复审……多次异常游戏被处理后继续同赛事下注多局，可疑继续电竞异常投注，麻烦复审。”
           </p>
         </blockquote>
@@ -263,22 +263,22 @@ export const TgGovernanceSection: React.FC = () => {
               <tr>
                 <td className="font-semibold text-[#141413] align-top">检索与数据隔离</td>
                 <td className="text-[#57534e] align-top leading-relaxed">
-                  通讯工具全局搜任一账号（如 asd001），直接搜出跨度一年多的 9 条历史报单记录，跨群暴露无隔离。
+                  全局搜任一账号（如 asd001），可跨群搜出一年多来 9 条报单，明文外泄无隔离。
                 </td>
                 <td className="text-[#292524] align-top leading-relaxed">
                   {highlightNumbers(
-                    "关停非受控报单群，11 项业务 100% [[迁入风控工单流转]]；限制跨群检索，仅授权角色按需加密调阅。"
+                    "关停非受控群，11 项业务 100% [[迁入风控工单]]；禁止跨群检索，仅授权加密调阅。"
                   )}
                 </td>
               </tr>
               <tr>
                 <td className="font-semibold text-[#141413] align-top">流转与审计留痕</td>
                 <td className="text-[#57534e] align-top leading-relaxed">
-                  群内口头私下催单报单，缺乏标准化流转与权限管控，易产生人情单与操作隐患。
+                  群内口头私下催单，无标准化权限与留痕，易生人情单漏洞。
                 </td>
                 <td className="text-[#292524] align-top leading-relaxed">
                   {highlightNumbers(
-                    "催单、上标与复审嵌入工单流转，实行[[分级权限与不可篡改系统日志审计]]，消除人情单漏洞。"
+                    "催单、上标与复审嵌入工单流转，实行[[分级权限与不可篡改审计日志]]。"
                   )}
                 </td>
               </tr>
@@ -304,42 +304,42 @@ export const TgGovernanceSection: React.FC = () => {
         />
 
         <ReportTableFrame>
-          <table className="w-full text-left border-collapse report-standard-table">
+          <table className="w-full text-left border-collapse report-standard-table report-standard-table--compact">
             <thead>
               <tr>
-                <th className="py-3 px-3.5 w-16 text-center">序号</th>
-                <th className="py-3 px-3.5 w-40">流程</th>
-                <th className="py-3 px-3.5 w-24 text-center">等级</th>
-                <th className="py-3 px-3.5 w-28 text-center">处理方式</th>
-                <th className="py-3 px-3.5">具体做法</th>
+                <th className="w-[10%]">序号</th>
+                <th className="w-[20%]">流程</th>
+                <th className="w-[12%]">等级</th>
+                <th className="w-[14%]">处理方式</th>
+                <th className="w-[44%]">具体做法</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e5e2da] tabular-nums text-sm sm:text-base">
+            <tbody className="divide-y divide-[#e5e2da] tabular-nums">
               {governanceItems.map((item) => (
                 <tr key={item.id}>
-                  <td className="py-3.5 px-3.5 text-center text-sm font-semibold text-[#1b3b82]">
+                  <td className="font-semibold text-[#1b3b82]">
                     {item.id}
                   </td>
-                  <td className="py-3.5 px-3.5 font-semibold text-[#141413] whitespace-nowrap">
+                  <td className="font-semibold text-[#141413] whitespace-nowrap">
                     {item.name}
                   </td>
-                  <td className="py-3.5 px-3.5 text-center whitespace-nowrap">
+                  <td className="whitespace-nowrap">
                     <span
-                      className={`text-sm ${
+                      className={
                         item.riskLevel === "高风险"
                           ? "font-semibold text-[#141413]"
                           : "font-medium text-[#57534e]"
-                      }`}
+                      }
                     >
                       {item.riskLevel}
                     </span>
                   </td>
-                  <td className="py-3.5 px-3.5 text-center whitespace-nowrap">
-                    <span className="text-sm text-[#57534e] font-medium">
+                  <td className="whitespace-nowrap">
+                    <span className="text-[#57534e] font-medium">
                       {item.method}
                     </span>
                   </td>
-                  <td className="py-3.5 px-3.5 text-[#292524] leading-relaxed text-sm sm:text-base font-normal">
+                  <td className="text-[#292524] leading-relaxed font-normal">
                     {highlightNumbers(item.actionDetails)}
                   </td>
                 </tr>

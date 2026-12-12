@@ -170,7 +170,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       <ReportSectionHeader title="2.2 拦截类型与站点分布" />
 
       <SummaryBox
-        lead="除体育类（46.60%）外，其他类（21.25%）以[[电竞与彩票]]为主，代理类占 19.67%，红利类（12.49%）中[[场馆首存与投注豪礼]]合计占 64%。"
+        lead="Q3 全平台拦截结构中，体育类占 46.60%，其他类（21.25%）以[[电竞与彩票]]为主，代理类占 19.67%，红利类（12.49%）中[[场馆首存与投注豪礼]]合计占 64%。"
       />
 
       <ReportKeyMetrics
@@ -205,7 +205,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setFocusCoreSites((prev) => !prev)}
-                className="print:hidden border border-[#cfcbc2] bg-transparent px-2.5 py-1 text-sm font-medium text-[#141413] hover:border-[#141413] cursor-pointer"
+                className="print:hidden border border-[#cfcbc2] bg-transparent px-2.5 py-1 text-xs sm:text-sm font-medium text-[#141413] hover:border-[#141413] cursor-pointer"
               >
                 {focusCoreSites ? "查看全部 10 站" : "只看 Top 5 重点站"}
               </button>
@@ -213,10 +213,10 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           }
         />
         <ReportTableFrame>
-          <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px] xl:text-[14.5px]">
+          <table className="w-full report-data-table border-collapse whitespace-nowrap text-[13.5px]">
             <thead>
               <tr className="border-b border-[#e5e2da] text-[#141413] font-semibold">
-                <th rowSpan={2} className="py-2.5 px-2.5 text-left border-r border-[#e5e2da]">站点</th>
+                <th rowSpan={2} className="py-2 px-2.5 text-left border-r border-[#e5e2da]">站点</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center border-r border-[#e5e2da]">2026第2季度总计</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center text-[#141413] border-r border-[#e5e2da]">2026第3季度总计</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center border-r border-[#e5e2da]">代理类</th>
@@ -224,7 +224,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                 <th colSpan={2} className="py-2 px-1.5 text-center border-r border-[#e5e2da]">红利类</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">其他</th>
               </tr>
-              <tr className="border-b border-[#cfcbc2] text-[#57534e] font-medium text-[14px]">
+              <tr className="border-b border-[#cfcbc2] text-[#57534e] font-medium text-[13px]">
                 <th className="py-2 px-1.5 text-right">金额</th>
                 <th className="py-2 pl-1.5 pr-2.5 text-right border-r border-[#e5e2da]">占比</th>
                 <th className="py-2 px-1.5 text-right text-[#141413]">金额</th>
@@ -287,10 +287,10 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                 <td className="py-2.5 pl-1.5 pr-2.5 text-right border-r border-[#e5e2da] text-[#57534e]">100%</td>
                 <td className="py-2.5 px-1.5 text-right font-semibold text-[#1b3b82]">29,765.92</td>
                 <td className="py-2.5 pl-1.5 pr-2.5 text-right font-semibold text-[#141413] border-r border-[#e5e2da]">100%</td>
-                <td colSpan={2} className="py-2.5 px-1.5 text-center border-r border-[#e5e2da] text-[#292524]">19.67%</td>
-                <td colSpan={2} className="py-2.5 px-1.5 text-center font-bold text-[#1b3b82] border-r border-[#e5e2da]">46.60%</td>
-                <td colSpan={2} className="py-2.5 px-1.5 text-center border-r border-[#e5e2da] text-[#292524]">12.49%</td>
-                <td colSpan={2} className="py-2.5 px-1.5 text-center text-[#292524]">21.25%</td>
+                <td colSpan={2} className="py-2.5 pl-1.5 pr-2.5 text-right border-r border-[#e5e2da] text-[#292524]">19.67%</td>
+                <td colSpan={2} className="py-2.5 pl-1.5 pr-2.5 text-right font-bold text-[#1b3b82] border-r border-[#e5e2da]">46.60%</td>
+                <td colSpan={2} className="py-2.5 pl-1.5 pr-2.5 text-right border-r border-[#e5e2da] text-[#292524]">12.49%</td>
+                <td colSpan={2} className="py-2.5 pl-1.5 pr-2 text-right text-[#292524]">21.25%</td>
               </tr>
             </tfoot>
           </table>

@@ -55,15 +55,15 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <ReportSectionHeader title="2.1 拦截金额与处理时效" />
 
       <SummaryBox
-        lead="三季度累计防范拦截 [[2.98E]]（8 月受代理拦截影响升至 1.057E，9 月回落到 0.882E）；全季人工平均审单耗时 [[09:15]]（控制在 10 分钟以内），世界杯结束加上系统分流后，人工审单量明显下降。"
+        lead="Q3 累计防范拦截 [[2.98E]]（8 月冲至 1.057E，9 月回落至 0.882E）；人工平均审单耗时 [[09:15]]，世界杯结束与系统分流后人工审单量持续下降。"
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-1">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-0.5">
         <ReportChartCard
           title="总防范金"
           subtitle="2026 年 4 月 – 9 月 · 单位：亿元"
           value={<span className="text-[#1b3b82]">2.98E</span>}
-          footnote="注：柱图展示 2026 年 4–9 月走势（单位：亿元），右上角 2.98E 为 Q3（7–9 月）累计。"
+          footnote="注：右上角 2.98E 为 Q3（7–9 月）累计总额。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={amountData} margin={{ top: 44, right: 24, left: 24, bottom: 10 }}>
@@ -108,7 +108,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
               ]}
             />
           }
-          footnote="注：柱状为人工审核量（万单），折线为人工平均时长（分:秒），右上角 09:15 为 Q3 均值。"
+          footnote="注：右上角 09:15 为 Q3 人工审单均值。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={effortData} margin={{ top: 52, right: 24, left: 24, bottom: 10 }}>

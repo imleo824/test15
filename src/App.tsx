@@ -14,29 +14,29 @@ export default function App() {
       <ReportChapterNav />
 
       <div className="flex-1 w-full print:p-0">
-        <main className="report-main w-full max-w-[1360px] mx-auto px-5 sm:px-9 lg:px-14 py-10 sm:py-14 lg:py-16 flex flex-col gap-20 print:px-0 print:py-0 print:gap-12 text-base leading-relaxed">
+        <main className="report-main w-full max-w-[1360px] mx-auto px-5 sm:px-9 lg:px-14 py-8 sm:py-10 lg:py-12 flex flex-col gap-14 print:px-0 print:py-0 print:gap-10 text-base leading-relaxed">
           {/* 封面与目录 */}
-          <div id="cover" className="scroll-mt-16">
+          <div id="cover" className="scroll-mt-14">
             <ReportCover />
           </div>
 
           {/* 报告主体 (0.0 - 6.0) */}
-          <div id="fk-world-cup-review" className="scroll-mt-14">
+          <div id="fk-world-cup-review" className="scroll-mt-12">
             <WorldCupGuaranteeReview />
           </div>
 
           {/* 非对称编辑式封底 */}
-          <footer className="report-end-page print:hidden mt-4">
+          <footer className="report-end-page print:hidden mt-2">
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
               <div>
-                <h2 className="font-display text-2xl font-bold text-[#141413] tracking-tight">
+                <h2 className="font-display text-xl font-bold text-[#141413] tracking-tight">
                   汇报结束 · 感谢审阅
                 </h2>
-                <p className="text-sm text-[#57534e] mt-1">
+                <p className="text-xs sm:text-sm text-[#57534e] mt-1">
                   {FA.reportTitle}
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm sm:text-base text-[#57534e] tabular-nums">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs sm:text-sm text-[#57534e] tabular-nums">
                 <span>
                   数据周期 <strong className="text-[#141413] font-semibold ml-1">{FA.navTitle}</strong>
                 </span>

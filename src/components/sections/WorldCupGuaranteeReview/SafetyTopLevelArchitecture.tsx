@@ -31,25 +31,25 @@ export const SafetyTopLevelArchitecture: React.FC = () => {
         rightContent={<span>系统规则先防 · 流程线上锁死 · 专职人力兜底</span>}
       />
 
-      <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2] pt-5 pb-5 space-y-6">
+      <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2] pt-4 pb-4 space-y-4">
         {/* 第一层：三大系统前置防线 */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-4">
           {systemDefenses.map((def) => (
-            <div key={def.id} className="space-y-2">
+            <div key={def.id} className="space-y-1.5">
               <div
-                className={`border-t pt-2.5 flex items-baseline justify-between gap-2 ${
+                className={`border-t pt-2 flex items-baseline justify-between gap-2 ${
                   def.accent ? "border-t-[#1b3b82]" : "border-t-[#cfcbc2]"
                 }`}
               >
-                <div className="text-base font-semibold text-[#141413] tabular-nums">
+                <div className="text-[15px] font-semibold text-[#141413] tabular-nums">
                   <span className="text-[#1b3b82] mr-1.5">{def.id}</span>
                   {def.title}
                 </div>
-                <span className={`text-sm ${def.accent ? "font-semibold text-[#1b3b82]" : "text-[#57534e]"}`}>
+                <span className={`text-[13px] ${def.accent ? "font-semibold text-[#1b3b82]" : "text-[#57534e]"}`}>
                   {def.tier}
                 </span>
               </div>
-              <div className="space-y-1 text-sm text-[#292524]">
+              <div className="space-y-0.5 text-sm text-[#292524]">
                 {def.lines.map((line) => (
                   <div key={line}>{line}</div>
                 ))}
@@ -59,32 +59,32 @@ export const SafetyTopLevelArchitecture: React.FC = () => {
         </div>
 
         {/* 第二层：专职人力兜底基座 */}
-        <div className="border-t border-[#141413] pt-4 space-y-3">
+        <div className="border-t border-[#141413] pt-3.5 space-y-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div className="text-sm sm:text-base font-semibold text-[#141413]">
+            <div className="text-[15px] font-semibold text-[#141413]">
               <span className="text-[#1b3b82] mr-2">最底层基座 · 人</span>
               专职人力兜底防线
             </div>
-            <span className="text-sm text-[#57534e]">
-              接管系统异常告警 · 主动排雷与追责止损
+            <span className="text-[13px] text-[#57534e]">
+              接管异常告警 · 主动排雷与追责止损
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-3 pt-1">
-            <div className="flex items-baseline justify-between gap-4 border-t border-[#e5e2da] pt-2.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2.5 pt-0.5">
+            <div className="flex items-baseline justify-between gap-4 border-t border-[#e5e2da] pt-2">
               <div>
-                <div className="text-base font-semibold text-[#141413]">敏感组</div>
+                <div className="text-[15px] font-semibold text-[#141413]">敏感组</div>
                 <div className="text-sm text-[#57534e]">明文回显 · 红利 · 改参 · 登录 · 导出日清核查</div>
               </div>
-              <span className="text-sm font-semibold text-[#1b3b82] shrink-0">预警核查 · 日常巡检</span>
+              <span className="text-[13px] font-semibold text-[#1b3b82] shrink-0">预警核查 · 日常巡检</span>
             </div>
 
-            <div className="flex items-baseline justify-between gap-4 border-t border-[#e5e2da] pt-2.5">
+            <div className="flex items-baseline justify-between gap-4 border-t border-[#e5e2da] pt-2">
               <div>
-                <div className="text-base font-semibold text-[#141413]">稽查组</div>
+                <div className="text-[15px] font-semibold text-[#141413]">稽查组</div>
                 <div className="text-sm text-[#57534e]">VM/IM 监控 · 忠诚度测试 · 外部钓鱼排查</div>
               </div>
-              <span className="text-sm font-semibold text-[#1b3b82] shrink-0">主动排雷 · 追责止损</span>
+              <span className="text-[13px] font-semibold text-[#1b3b82] shrink-0">主动排雷 · 追责止损</span>
             </div>
           </div>
         </div>

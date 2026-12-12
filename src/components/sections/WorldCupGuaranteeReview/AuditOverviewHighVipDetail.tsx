@@ -61,19 +61,19 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       <ReportSectionHeader title="2.6 高等级会员拦截" />
 
       {/* 非对称 12 列导读：左 7 列核心分布结论，右 5 列 7天/15天复核机制边注 */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-5 lg:gap-x-12 items-start py-1">
-        <div className="lg:col-span-7 text-base sm:text-[17.5px] font-medium text-[#141413] leading-relaxed max-w-[66ch]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-4 lg:gap-x-10 items-start pt-0.5">
+        <div className="lg:col-span-7 text-[15.5px] sm:text-[16.5px] font-medium text-[#141413] leading-relaxed max-w-[66ch]">
           {highlightNumbers(
-            "高V禁用总计 [[490 人]]（VIP6~VIP10），集中于 V6（254 人）与 V7（173 人）合计占比 87.14%，以[[体育打水与彩金套利]]为主（金额合计占 70%）。"
+            "高V禁用共 [[490 人]]（VIP6–VIP10），集中于 V6（254 人）与 V7（173 人）合计占 87.14%，以[[体育打水与彩金套利]]为主（金额占 70%）。"
           )}
         </div>
-        <div className="lg:col-span-5 border-t border-[#141413] pt-2.5 space-y-1.5">
-          <div className="text-sm font-semibold text-[#141413]">
+        <div className="lg:col-span-5 border-t border-[#141413] pt-2 space-y-1">
+          <div className="text-xs sm:text-sm font-semibold text-[#141413]">
             复核升级机制 · 观察期规则
           </div>
-          <p className="text-sm sm:text-[15px] text-[#57534e] leading-relaxed">
+          <p className="text-sm text-[#57534e] leading-relaxed">
             {highlightNumbers(
-              "对隐蔽作弊手法加强人工排查：高V观察超过 [[7 天]]未见异常交组长审核、超过 [[15 天]]升级主管审核并定期复查，一二审发现异常优先报组长；目前高V禁用人数逐月减少。"
+              "隐蔽作弊加强人工排查：高V观察超 [[7 天]]无异常交组长复核，超 [[15 天]]升级主管定期复查；高V禁用人数已呈逐月下降趋势。"
             )}
           </p>
         </div>
@@ -85,10 +85,10 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           rightContent={<span className="tabular-nums">单位：人 / 万元 / 占比（%）</span>}
         />
         <ReportTableFrame>
-          <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px] xl:text-[14.5px]">
+          <table className="w-full report-data-table border-collapse whitespace-nowrap text-[13.5px]">
             <thead>
               <tr className="border-b border-[#e5e2da] font-semibold text-[#141413]">
-                <th rowSpan={2} className="py-2.5 px-2.5 text-left border-r border-[#e5e2da]">VIP等级</th>
+                <th rowSpan={2} className="py-2 px-2.5 text-left border-r border-[#e5e2da]">VIP等级</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center border-r border-[#e5e2da] text-[#141413]">总人数</th>
                 <th colSpan={3} className="py-2 px-1.5 text-center border-r border-[#e5e2da]">体育</th>
                 <th colSpan={3} className="py-2 px-1.5 text-center border-r border-[#e5e2da]">电竞</th>
@@ -96,7 +96,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                 <th colSpan={3} className="py-2 px-1.5 text-center border-r border-[#e5e2da]">彩金</th>
                 <th colSpan={3} className="py-2 px-1.5 text-center">软件</th>
               </tr>
-              <tr className="border-b border-[#cfcbc2] text-[#57534e] font-medium text-[14px]">
+              <tr className="border-b border-[#cfcbc2] text-[#57534e] font-medium text-[13px]">
                 <th className="px-1.5 py-2 text-right text-[#141413]">人数</th>
                 <th className="pl-1.5 pr-2.5 py-2 text-right border-r border-[#e5e2da] text-[#141413]">占比</th>
 

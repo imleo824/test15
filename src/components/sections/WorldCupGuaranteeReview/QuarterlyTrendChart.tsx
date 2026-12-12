@@ -68,7 +68,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
               className="w-2.5 h-2.5 inline-block shrink-0"
               style={{
                 backgroundColor:
-                  chartType === "barLine" ? "#a8a29e" : chartSeriesColors.tertiary,
+                  chartType === "barLine" ? "#78716c" : chartSeriesColors.tertiary,
               }}
             />
             <span>{seriesLabels[0]}</span>
@@ -154,8 +154,8 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
               <Bar
                 yAxisId="left"
                 dataKey="value"
-                fill="#d6d3cd"
-                stroke="#a8a29e"
+                fill="#cfcbc2"
+                stroke="#78716c"
                 strokeWidth={1}
                 radius={chartBarRadius.standard}
                 barSize={data.length <= 2 ? 42 : 36}

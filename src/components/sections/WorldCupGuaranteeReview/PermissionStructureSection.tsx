@@ -18,26 +18,26 @@ const permissionItems: PermissionItem[] = [
     name: "长期权限",
     status: "已支持",
     isSupported: true,
-    applicableScope: "日常核心工作需要（如风控）",
-    rule: "仅针对少数核心专岗配置日常查询权限；所有操作 100% [[独立留痕并每天巡检]]。",
-    controlMeasure: "全量日志留痕 + 异常预警",
+    applicableScope: "核心专岗日常工作（如风控）",
+    rule: "仅面向少数专岗开放；全量操作 100% [[独立留痕并每日巡检]]。",
+    controlMeasure: "全量留痕 + 异常预警",
   },
   {
     id: 2,
     name: "临时权限",
     status: "待支持",
     isSupported: false,
-    applicableScope: "专项排查、跨部门短期支持",
-    rule: "线上发起限时临时权限申请，明确指定[[有效时间窗口]]（如 2 小时或当日）；到期系统自动回收。",
-    controlMeasure: "到期自动失效、无历史残留",
+    applicableScope: "专项排查、跨部短期支援",
+    rule: "线上申请并指定[[有效窗口]]（如 2 小时或当日），到期自动回收。",
+    controlMeasure: "到期自动失效、无残留",
   },
   {
     id: 3,
     name: "凭单查询",
     status: "待支持",
     isSupported: false,
-    applicableScope: "一线客服、常规审核、业务经办",
-    rule: "平时无主动查询入口；仅系统派单或接单时临时放开该笔单涉及的玩家信息，[[单结权销]]。",
+    applicableScope: "一线客服、常规审核、经办",
+    rule: "平时无查询入口；仅派单时临时放开该笔单关联信息，[[单结权销]]。",
     controlMeasure: "以单定权、单结权销",
   },
 ];
@@ -50,7 +50,7 @@ export const PermissionStructureSection: React.FC = () => {
           <thead>
             <tr>
               <th className="w-[15%]">权限档位</th>
-              <th className="w-[10%] text-center">状态</th>
+              <th className="w-[10%]">状态</th>
               <th className="w-[22%]">适用范围</th>
               <th className="w-[33%]">核心授权规则</th>
               <th className="w-[20%]">收回与管理方式</th>
@@ -63,7 +63,7 @@ export const PermissionStructureSection: React.FC = () => {
                   <span className="text-[#1b3b82] mr-1.5">0{item.id}</span>
                   {item.name}
                 </td>
-                <td className="text-center align-top whitespace-nowrap">
+                <td className="align-top whitespace-nowrap">
                   <span className={item.isSupported ? "font-semibold text-[#1b3b82]" : "font-medium text-[#57534e]"}>
                     {item.status}
                   </span>

@@ -11,23 +11,23 @@ const safetyDeltaRows = [
   {
     id: "01",
     tier: "L0 源头控制 · 权限模式",
-    before: "一线随时可查敏感信息，离岗换手权限易残留",
-    upgrade: "拆为「长期 / 临时 / 凭单」三档，按工单限时解锁",
-    outcome: "单结权销、到期回收，消除非经办人员越权查询隐患。",
+    before: "一线随时可查敏感信息，离岗换手易残留",
+    upgrade: "拆为「长期 / 临时 / 凭单」三档限时解锁",
+    outcome: "单结权销、到期回收，消除越权查询隐患。",
   },
   {
     id: "02",
     tier: "L1 行为防线 · 敏感操作",
-    before: "敏感字段散落各页，支持批量导出且单人可直改",
-    upgrade: "全掩码收口 + 高频熔断 + 双人复核与提款冷却",
-    outcome: "阻断拖库复制与单点修改，核心改卡改密人工零接触。",
+    before: "敏感字段散落各页，可批量导出且单人直改",
+    upgrade: "全掩码收口 + 高频熔断 + 双人复核冷却",
+    outcome: "阻断拖库复制与单点篡改，改卡改密人工零接触。",
   },
   {
     id: "03",
     tier: "L2 流转管控 · 工单治理",
-    before: "线下群明文报单（单账号跨年命中 9 条），跨部重复核对",
-    upgrade: "关停多余群 20+ · 11 项高风险流转迁入线上工单",
-    outcome: "源头改掉 15%–30% 无效咨询，100% 线上留痕可追溯。",
+    before: "线下群明文报单（单号跨年 9 条），跨部核对",
+    upgrade: "关停多余群 20+ · 11 项高风险转线上工单",
+    outcome: "源头减掉 15%–30% 无效咨询，100% 留痕可查。",
   },
 ];
 
@@ -42,9 +42,10 @@ export const SpecialProjectsSection: React.FC = () => {
 
       {/* 5.2 安全 */}
       <section id="section-5.2" className="scroll-mt-6 report-subsection-stack">
-        <ReportSectionHeader title="5.2 安全" />
-
-        <SafetyTopLevelArchitecture />
+        <div className="report-module-stack">
+          <ReportSectionHeader title="5.2 安全" />
+          <SafetyTopLevelArchitecture />
+        </div>
 
         <div className="report-module-stack">
           <ReportSubmoduleHeader title="L0–L2 安全防线变化对照" />

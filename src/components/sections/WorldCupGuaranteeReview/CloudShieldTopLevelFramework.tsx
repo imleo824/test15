@@ -18,7 +18,7 @@ const layer2Strategies = [
   },
   {
     id: "03",
-    name: "分配策略",
+    name: "派单策略",
     item1Label: "派单维度",
     item1Value: "金额×风险×专长×负载",
   },
@@ -62,7 +62,7 @@ const layer3Steps = [
     id: "04",
     title: "迭代反哺",
     line1: "灰度验证策略拦截准确率与审单时效",
-    line2: "同步反哺 01–05 策略形成闭环升级",
+    line2: "同步写回 01–05 策略并持续更新",
     accent: false,
   },
 ];
@@ -71,41 +71,41 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
   return (
     <div className="report-module-stack">
       <ReportSectionHeader
-        title="4.1 云盾框架"
-        rightContent="三层协同闭环：业务流转 × 策略支撑 × 复盘迭代"
+        title="顶层架构：云盾三层框架"
+        rightContent="业务流转 × 策略支撑 × 复盘调优"
       />
 
       <SummaryBox
         variant="module"
-        lead="2026 年累计提出需求 XX 个、上线需求 XX 个，累计配置策略 XX 个、参数 XX 个，全面支撑构建全新的[[云盾审核风控体系]]；于 2026 年 9 月正式试运行，并于 11 月全部推全。"
+        lead="2026 年提出需求 XX 个、上线 XX 个，配置策略 XX 个、参数 XX 个，建成[[云盾审核风控体系]]；9 月试运行，11 月全部推全。"
       />
 
       <div className="w-full">
-        {/* 桌面端 2 列 3 行架构图：三层严格等高（每层 224px，总高 672px）+ 克制三色体系（暖石中性灰 + 策略钴蓝 + 风险暗红） */}
-        <div className="hidden lg:block w-full border border-[#e3dfd6]">
+        {/* 桌面端 2 列 3 行架构图：三层严格等高（每层 224px，总高 672px）+ 统一暖中性纸墨与钴蓝强调色 */}
+        <div className="hidden lg:block w-full border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2]">
           <svg
             viewBox="0 0 1316 672"
             className="w-full h-auto select-none block"
             role="img"
-            aria-label="云盾审核二列三行等高架构：第一层为业务流程（01上标、02提款、风险分数、03初审、复审策略、04复审、通过后经违规策略触发违规预警，以及警告扣款处置）；第二层为策略支持，涵盖自动上标、审核策略、分配策略、复审策略与违规预警五项策略模块并向上支撑对应流程节点；第三层为复盘迭代底座，通过样本回溯、偏差归因、参数校准与迭代反哺四步闭环持续校准上层五项策略与参数"
+            aria-label="云盾审核二列三行等高架构：第一层为业务流程（01上标、02提款、风险分数、03初审、复审策略、04复审、通过后经违规策略触发违规预警，以及警告扣款处置）；第二层为策略支持，涵盖自动上标、审核策略、派单策略、复审策略与违规预警五项策略模块并向上支撑对应流程节点；第三层为复盘迭代层，通过样本回溯、偏差归因、参数校准与迭代写回持续校准上层五项策略与参数"
           >
             {/* ==================== 2 列 3 行等高层级背景（每层固定 224px，统一暖石中性色阶） ==================== */}
             {/* 第一层全行 (y: 0..224) */}
-            <rect x="0" y="0" width="1316" height="224" fill="#fcfbf8" />
+            <rect x="0" y="0" width="1316" height="224" fill="#faf9f6" />
             <rect x="0" y="0" width="88" height="224" fill="#f3f1ec" />
 
             {/* 第二层全行 (y: 224..448) */}
-            <rect x="0" y="224" width="1316" height="224" fill="#f7f6f2" />
-            <rect x="0" y="224" width="88" height="224" fill="#ece9e1" />
+            <rect x="0" y="224" width="1316" height="224" fill="#f3f1ec" fillOpacity="0.65" />
+            <rect x="0" y="224" width="88" height="224" fill="#edeae2" />
 
             {/* 第三层全行 (y: 448..672) */}
             <rect x="0" y="448" width="1316" height="224" fill="#f3f1ec" />
-            <rect x="0" y="448" width="88" height="224" fill="#e5e1d7" />
+            <rect x="0" y="448" width="88" height="224" fill="#e5e2da" />
 
             {/* 网格发丝分割线 */}
-            <line x1="88" y1="0" x2="88" y2="672" stroke="#dcd8ce" strokeWidth="0.75" />
-            <line x1="0" y1="224" x2="1316" y2="224" stroke="#dcd8ce" strokeWidth="0.75" />
-            <line x1="0" y1="448" x2="1316" y2="448" stroke="#dcd8ce" strokeWidth="0.75" />
+            <line x1="88" y1="0" x2="88" y2="672" stroke="#cfcbc2" strokeWidth="0.75" />
+            <line x1="0" y1="224" x2="1316" y2="224" stroke="#cfcbc2" strokeWidth="0.75" />
+            <line x1="0" y1="448" x2="1316" y2="448" stroke="#cfcbc2" strokeWidth="0.75" />
 
             {/* 左列第 1 行标签：第一层 · 审核 (y: 0..224, 居中 y=112) */}
             <g>
@@ -198,7 +198,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                   y="93"
                   width="84"
                   height="42"
-                  fill="#ffffff"
+                  fill="#faf9f6"
                   stroke="#292524"
                   strokeWidth="1.15"
                 />
@@ -226,7 +226,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                   y="93"
                   width="84"
                   height="42"
-                  fill="#ffffff"
+                  fill="#faf9f6"
                   stroke="#292524"
                   strokeWidth="1.15"
                 />
@@ -251,9 +251,9 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <g>
                 <polygon
                   points="324,81 378,114 324,147 270,114"
-                  fill="#f4f7fb"
+                  fill="#f3f1ec"
                   stroke="#1b3b82"
-                  strokeWidth="1.15"
+                  strokeWidth="1.25"
                 />
                 <text
                   x="324"
@@ -275,7 +275,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 x="338"
                 y="19"
                 textAnchor="start"
-                fill="#44403c"
+                fill="#292524"
                 fontSize="12.5"
                 fontWeight="600"
                 fontFamily="var(--font-sans, sans-serif)"
@@ -290,7 +290,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 x="433"
                 y="104"
                 textAnchor="middle"
-                fill="#44403c"
+                fill="#292524"
                 fontSize="12.5"
                 fontWeight="600"
                 fontFamily="var(--font-sans, sans-serif)"
@@ -339,19 +339,19 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 </text>
               </g>
 
-              {/* 暗红流：03 初审(拒绝) -> 拒绝（右侧通道 x=532 避开正中 x=510 分配策略直线） */}
+              {/* 强阻断主墨流：03 初审(拒绝) -> 拒绝（右侧通道 x=532 避开正中 x=510 派单策略直线） */}
               <path
                 d="M 532 152 V 194 H 689 A 7 7 0 0 1 703 194 H 887"
                 fill="none"
-                stroke="#b91c1c"
-                strokeWidth="0.75"
+                stroke="#141413"
+                strokeWidth="1.05"
               />
-              <polygon points="886.5,191.8 892,194 886.5,196.2" fill="#b91c1c" />
+              <polygon points="886.5,191.6 892,194 886.5,196.4" fill="#141413" />
               <text
                 x="542"
                 y="178"
                 textAnchor="start"
-                fill="#b91c1c"
+                fill="#141413"
                 fontSize="12.5"
                 fontWeight="700"
                 fontFamily="var(--font-sans, sans-serif)"
@@ -366,7 +366,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 x="587"
                 y="104"
                 textAnchor="middle"
-                fill="#44403c"
+                fill="#292524"
                 fontSize="12.5"
                 fontWeight="600"
                 fontFamily="var(--font-sans, sans-serif)"
@@ -378,9 +378,9 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <g>
                 <polygon
                   points="696,81 750,114 696,147 642,114"
-                  fill="#f4f7fb"
+                  fill="#f3f1ec"
                   stroke="#1b3b82"
-                  strokeWidth="1.15"
+                  strokeWidth="1.25"
                 />
                 <text
                   x="696"
@@ -402,7 +402,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 x="686"
                 y="67"
                 textAnchor="end"
-                fill="#44403c"
+                fill="#292524"
                 fontSize="12.5"
                 fontWeight="600"
                 fontFamily="var(--font-sans, sans-serif)"
@@ -417,7 +417,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 x="773"
                 y="104"
                 textAnchor="middle"
-                fill="#44403c"
+                fill="#292524"
                 fontSize="11.5"
                 fontWeight="600"
                 fontFamily="var(--font-sans, sans-serif)"
@@ -473,7 +473,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 x="824"
                 y="71"
                 textAnchor="start"
-                fill="#44403c"
+                fill="#292524"
                 fontSize="12"
                 fontWeight="600"
                 fontFamily="var(--font-sans, sans-serif)"
@@ -481,16 +481,16 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 复审通过
               </text>
 
-              {/* 暗红流：复审拒绝 -> 拒绝 */}
-              <path d="M 816 154 V 178 H 887" fill="none" stroke="#b91c1c" strokeWidth="0.75" />
-              <polygon points="886.5,175.8 892,178 886.5,180.2" fill="#b91c1c" />
+              {/* 强阻断主墨流：复审拒绝 -> 拒绝 */}
+              <path d="M 816 154 V 178 H 887" fill="none" stroke="#141413" strokeWidth="1.05" />
+              <polygon points="886.5,175.6 892,178 886.5,180.4" fill="#141413" />
               <text
                 x="854"
                 y="170"
                 textAnchor="middle"
-                fill="#b91c1c"
+                fill="#141413"
                 fontSize="12"
-                fontWeight="600"
+                fontWeight="700"
                 fontFamily="var(--font-sans, sans-serif)"
               >
                 复审拒绝
@@ -503,7 +503,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                   y="18"
                   width="80"
                   height="40"
-                  fill="#ffffff"
+                  fill="#faf9f6"
                   stroke="#292524"
                   strokeWidth="1.25"
                 />
@@ -527,15 +527,15 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                   y="166"
                   width="80"
                   height="40"
-                  fill="#fef2f2"
-                  stroke="#b91c1c"
+                  fill="#141413"
+                  stroke="#141413"
                   strokeWidth="1.25"
                 />
                 <text
                   x="932"
                   y="191.5"
                   textAnchor="middle"
-                  fill="#991b1b"
+                  fill="#faf9f6"
                   fontSize="15.5"
                   fontWeight="700"
                   fontFamily="var(--font-sans, sans-serif)"
@@ -561,9 +561,9 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <g>
                 <polygon
                   points="1052,10 1106,38 1052,66 998,38"
-                  fill="#f4f7fb"
+                  fill="#f3f1ec"
                   stroke="#1b3b82"
-                  strokeWidth="1.15"
+                  strokeWidth="1.25"
                 />
                 <text
                   x="1052"
@@ -620,14 +620,14 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               />
               <polygon points="1126.5,119.8 1132,122 1126.5,124.2" fill="#78716c" />
 
-              {/* 暗红流：拒绝 -> 扣款（跨越 x=1052 直线桥洞） */}
+              {/* 强阻断主墨流：拒绝 -> 扣款（跨越 x=1052 直线桥洞） */}
               <path
                 d="M 972 194 H 1045 A 7 7 0 0 1 1059 194 H 1127"
                 fill="none"
-                stroke="#b91c1c"
-                strokeWidth="0.75"
+                stroke="#141413"
+                strokeWidth="1.05"
               />
-              <polygon points="1126.5,191.8 1132,194 1126.5,196.2" fill="#b91c1c" />
+              <polygon points="1126.5,191.6 1132,194 1126.5,196.4" fill="#141413" />
 
               {/* 通过后置策略监测：违规预警 (x=1132..1216, y=18..58, cy=38) */}
               <g>
@@ -636,9 +636,9 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                   y="18"
                   width="84"
                   height="40"
-                  fill="#f4f7fb"
+                  fill="#f3f1ec"
                   stroke="#1b3b82"
-                  strokeWidth="1.15"
+                  strokeWidth="1.25"
                   strokeDasharray="4 2.5"
                 />
                 <text
@@ -669,7 +669,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                   x="1174"
                   y="119.5"
                   textAnchor="middle"
-                  fill="#44403c"
+                  fill="#292524"
                   fontSize="15"
                   fontWeight="700"
                   fontFamily="var(--font-sans, sans-serif)"
@@ -685,15 +685,15 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                   y="166"
                   width="84"
                   height="40"
-                  fill="#fef2f2"
-                  stroke="#b91c1c"
-                  strokeWidth="1.15"
+                  fill="#141413"
+                  stroke="#141413"
+                  strokeWidth="1.25"
                 />
                 <text
                   x="1174"
                   y="191.5"
                   textAnchor="middle"
-                  fill="#991b1b"
+                  fill="#faf9f6"
                   fontSize="15"
                   fontWeight="700"
                   fontFamily="var(--font-sans, sans-serif)"
@@ -729,7 +729,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               />
               <polygon points="321.7,153.5 326.3,153.5 324,148" fill="#1b3b82" fillOpacity="0.75" />
 
-              {/* 3. 03 分配策略 (cx=510) -> 03 初审 */}
+              {/* 3. 03 派单策略 (cx=510) -> 03 初审 */}
               <line
                 x1="510"
                 y1="268"
@@ -782,8 +782,8 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                       y="268"
                       width={cardW}
                       height="136"
-                      fill="#ffffff"
-                      stroke="#d6d1c6"
+                      fill="#faf9f6"
+                      stroke="#cfcbc2"
                       strokeWidth="0.95"
                     />
 
@@ -807,7 +807,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                       y1="320"
                       x2={innerRight}
                       y2="320"
-                      stroke="#ece9e1"
+                      stroke="#e5e2da"
                       strokeWidth="0.75"
                     />
 
@@ -867,8 +867,8 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                   y="476"
                   width="1204"
                   height="172"
-                  fill="#ffffff"
-                  stroke="#d6d1c6"
+                  fill="#faf9f6"
+                  stroke="#cfcbc2"
                   strokeWidth="0.95"
                 />
 
@@ -882,7 +882,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                   fontWeight="700"
                   fontFamily="var(--font-sans, sans-serif)"
                 >
-                  复盘 · 策略与参数迭代底座
+                  复盘 · 策略与参数迭代
                 </text>
                 <text
                   x="252"
@@ -892,7 +892,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                   fontSize="13"
                   fontFamily="var(--font-sans, sans-serif)"
                 >
-                  基于线上实盘审核结果形成闭环进化，不依赖单次规则配置
+                  基于线上实盘审核结果持续改规则，不依赖单次静态配置
                 </text>
                 <text
                   x="1200"
@@ -906,7 +906,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                   每周 500+ 实盘样本回溯 · 驱动 5 大策略持续调优
                 </text>
 
-                <line x1="12" y1="524" x2="1216" y2="524" stroke="#ece9e1" strokeWidth="0.75" />
+                <line x1="12" y1="524" x2="1216" y2="524" stroke="#e5e2da" strokeWidth="0.75" />
 
                 {/* 底座四阶段明细拆解 (y=524..648，每栏宽 301px) */}
                 {layer3Steps.map((step, idx) => {
@@ -921,11 +921,11 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                             y1="538"
                             x2={colX}
                             y2="634"
-                            stroke="#ece9e1"
+                            stroke="#e5e2da"
                             strokeWidth="0.75"
                           />
                           {/* 阶段流向小箭头 */}
-                          <circle cx={colX} cy="586" r="9" fill="#ffffff" />
+                          <circle cx={colX} cy="586" r="9" fill="#faf9f6" />
                           <polyline
                             points={`${colX - 2.5},582.5 ${colX + 2},586 ${colX - 2.5},589.5`}
                             fill="none"
@@ -953,7 +953,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                         x={textX}
                         y="588"
                         textAnchor="start"
-                        fill="#44403c"
+                        fill="#292524"
                         fontSize="13"
                         fontFamily="var(--font-sans, sans-serif)"
                       >
@@ -977,22 +977,22 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </svg>
         </div>
 
-        {/* 移动端 / 平板端：2 列 3 行架构视图（与桌面端统一克制三色体系） */}
-        <div className="lg:hidden border border-[#e3dfd6] divide-y divide-[#dcd8ce]">
+        {/* 移动端 / 平板端：2 列 3 行架构视图（与桌面端统一暖中性纸墨 + 钴蓝体系） */}
+        <div className="lg:hidden border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2] divide-y divide-[#cfcbc2]">
           {/* 第一行：第一层 · 审核 */}
-          <div className="grid grid-cols-[72px_1fr] bg-[#fcfbf8]">
-            <div className="bg-[#f3f1ec] border-r border-[#dcd8ce] flex flex-col items-center justify-center text-center px-1.5 py-3">
+          <div className="grid grid-cols-[72px_1fr] bg-[#faf9f6]">
+            <div className="bg-[#f3f1ec] border-r border-[#e5e2da] flex flex-col items-center justify-center text-center px-1.5 py-3">
               <span className="text-xs font-semibold text-[#78716c]">第一层</span>
               <span className="text-lg font-bold text-[#141413] mt-0.5 leading-tight">
                 审核
               </span>
             </div>
-            <div className="p-3.5 space-y-3 bg-[#fcfbf8]">
+            <div className="p-3.5 space-y-3 bg-[#faf9f6]">
               <div className="grid grid-cols-2 gap-2.5 text-center">
-                <div className="border border-[#292524] bg-white py-2.5 px-2">
+                <div className="border-t-[1.5px] border-t-[#141413] bg-[#f3f1ec]/70 py-2 px-2">
                   <div className="text-sm font-bold text-[#141413]">01 上标</div>
                 </div>
-                <div className="border border-[#292524] bg-white py-2.5 px-2">
+                <div className="border-t-[1.5px] border-t-[#141413] bg-[#f3f1ec]/70 py-2 px-2">
                   <div className="text-sm font-bold text-[#141413]">02 提款</div>
                 </div>
               </div>
@@ -1001,13 +1001,13 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 <ArrowDown className="w-4 h-4" />
               </div>
 
-              <div className="border border-[#1b3b82] bg-[#f4f7fb] p-3 space-y-2">
+              <div className="border-t-[1.5px] border-t-[#1b3b82] bg-[#f3f1ec] p-3 space-y-2">
                 <div className="text-sm font-bold text-[#1b3b82]">◆ 风险分数</div>
                 <div className="grid grid-cols-2 gap-2 text-sm">
-                  <div className="bg-white border border-[#292524]/70 px-2.5 py-2">
+                  <div className="bg-[#faf9f6] border-t border-t-[#cfcbc2] px-2.5 py-2">
                     <div className="font-bold text-[#141413]">未超线 ➔ 通过</div>
                   </div>
-                  <div className="border border-[#cfcbc2] bg-[#faf9f6] px-2.5 py-2">
+                  <div className="bg-[#faf9f6] border-t border-t-[#cfcbc2] px-2.5 py-2">
                     <div className="font-bold text-[#141413]">转人工 ➔ 03 初审</div>
                   </div>
                 </div>
@@ -1018,7 +1018,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               </div>
 
               {/* 03 初审：UML 用例小人图例 */}
-              <div className="border border-[#cfcbc2] bg-[#f3f1ec]/40 p-3 space-y-2">
+              <div className="border-t-[1.5px] border-t-[#141413] bg-[#f3f1ec]/60 p-3 space-y-2">
                 <div className="flex items-center gap-1.5 text-sm font-bold text-[#141413]">
                   <svg viewBox="0 0 20 22" className="w-4 h-4 shrink-0" aria-hidden="true">
                     <circle cx="10" cy="4.5" r="3" fill="#f3f1ec" stroke="#292524" strokeWidth="1.6" />
@@ -1029,10 +1029,10 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                   <span>03 初审</span>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-sm">
-                  <div className="border border-[#b91c1c]/60 bg-[#fef2f2] px-2.5 py-2">
-                    <div className="font-bold text-[#991b1b]">拒绝 ➔ 拒绝</div>
+                  <div className="bg-[#141413] px-2.5 py-2">
+                    <div className="font-bold text-[#faf9f6]">拒绝 ➔ 拒绝</div>
                   </div>
-                  <div className="border border-[#cfcbc2] bg-white px-2.5 py-2">
+                  <div className="bg-[#faf9f6] border-t border-t-[#cfcbc2] px-2.5 py-2">
                     <div className="font-bold text-[#141413]">通过 ➔ 复审策略</div>
                   </div>
                 </div>
@@ -1042,13 +1042,13 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 <ArrowDown className="w-4 h-4" />
               </div>
 
-              <div className="border border-[#1b3b82] bg-[#f4f7fb] p-3 space-y-2">
+              <div className="border-t-[1.5px] border-t-[#1b3b82] bg-[#f3f1ec] p-3 space-y-2">
                 <div className="text-sm font-bold text-[#1b3b82]">◆ 复审策略</div>
                 <div className="grid grid-cols-2 gap-2 text-sm">
-                  <div className="border border-[#292524]/70 bg-white px-2.5 py-2">
+                  <div className="bg-[#faf9f6] border-t border-t-[#cfcbc2] px-2.5 py-2">
                     <div className="font-bold text-[#141413]">无需复审 ➔ 通过</div>
                   </div>
-                  <div className="bg-[#faf9f6] border border-[#cfcbc2] px-2.5 py-2 flex items-center gap-1.5">
+                  <div className="bg-[#faf9f6] border-t border-t-[#cfcbc2] px-2.5 py-2 flex items-center gap-1.5">
                     <svg viewBox="0 0 20 22" className="w-3.5 h-3.5 shrink-0" aria-hidden="true">
                       <circle cx="10" cy="4.5" r="3" fill="#f3f1ec" stroke="#292524" strokeWidth="1.6" />
                       <line x1="4" y1="10.5" x2="16" y2="10.5" stroke="#292524" strokeWidth="1.6" strokeLinecap="round" />
@@ -1065,28 +1065,28 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
-                <div className="border border-[#d6d1c6] bg-[#faf9f6] p-2.5 space-y-2">
-                  <div className="border-[1.5px] border-[#292524] bg-white py-2 px-2 text-center text-sm font-bold text-[#141413]">
+                <div className="border-t-[1.5px] border-t-[#141413] bg-[#f3f1ec]/60 p-2.5 space-y-2">
+                  <div className="border border-[#292524] bg-[#faf9f6] py-2 px-2 text-center text-sm font-bold text-[#141413]">
                     通过
                   </div>
                   <div className="space-y-1.5 text-center text-xs">
-                    <div className="border border-[#1b3b82]/75 bg-[#f4f7fb] py-1.5 px-1 font-bold text-[#1b3b82]">
+                    <div className="border border-[#1b3b82] bg-[#faf9f6] py-1.5 px-1 font-bold text-[#1b3b82]">
                       ◆ 违规策略 ➔ 违规预警
                     </div>
-                    <div className="border border-[#78716c] bg-[#faf9f6] py-1.5 px-1 font-bold text-[#44403c]">
+                    <div className="border border-[#78716c] bg-[#faf9f6] py-1.5 px-1 font-bold text-[#292524]">
                       警告
                     </div>
                   </div>
                 </div>
-                <div className="border border-[#b91c1c]/45 bg-[#fef2f2]/40 p-2.5 space-y-2">
-                  <div className="border-[1.5px] border-[#b91c1c] bg-[#fef2f2] py-2 px-2 text-center text-sm font-bold text-[#991b1b]">
+                <div className="border-t-[1.5px] border-t-[#141413] bg-[#edeae2]/70 p-2.5 space-y-2">
+                  <div className="bg-[#141413] py-2 px-2 text-center text-sm font-bold text-[#faf9f6]">
                     拒绝
                   </div>
                   <div className="grid grid-cols-2 gap-1.5 text-center text-xs">
-                    <div className="border border-[#78716c] bg-[#faf9f6] py-1.5 px-1 font-bold text-[#44403c]">
+                    <div className="border border-[#78716c] bg-[#faf9f6] py-1.5 px-1 font-bold text-[#292524]">
                       警告
                     </div>
-                    <div className="border border-[#b91c1c] bg-[#fef2f2] py-1.5 px-1 font-bold text-[#991b1b]">
+                    <div className="bg-[#141413] py-1.5 px-1 font-bold text-[#faf9f6]">
                       扣款
                     </div>
                   </div>
@@ -1096,27 +1096,25 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </div>
 
           {/* 第二行：第二层 · 策略 */}
-          <div className="grid grid-cols-[72px_1fr] bg-[#f7f6f2]">
-            <div className="bg-[#ece9e1] border-r border-[#dcd8ce] flex flex-col items-center justify-center text-center px-1.5 py-4">
+          <div className="grid grid-cols-[72px_1fr] bg-[#f3f1ec]/65">
+            <div className="bg-[#edeae2] border-r border-[#cfcbc2] flex flex-col items-center justify-center text-center px-1.5 py-4">
               <span className="text-xs font-semibold text-[#78716c]">第二层</span>
               <span className="text-lg font-bold text-[#141413] mt-0.5 leading-tight">
                 策略
               </span>
             </div>
-            <div className="p-3.5 space-y-2.5 bg-[#f7f6f2]">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="p-3.5 space-y-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {layer2Strategies.map((st, idx) => (
                   <div
                     key={st.id}
-                    className={`border border-[#d6d1c6] bg-white p-3 space-y-2 ${
+                    className={`border-t border-t-[#cfcbc2] bg-[#faf9f6] p-3 space-y-1.5 ${
                       idx === layer2Strategies.length - 1 ? "sm:col-span-2" : ""
                     }`}
                   >
-                    <div className="pb-1.5 border-b border-[#ece9e1]">
-                      <div className="text-sm font-bold text-[#141413] tabular-nums">
-                        <span className="text-[#1b3b82] mr-1">{st.id}</span>
-                        {st.name}
-                      </div>
+                    <div className="text-sm font-bold text-[#141413] tabular-nums">
+                      <span className="text-[#1b3b82] mr-1">{st.id}</span>
+                      {st.name}
                     </div>
                     <div className="text-xs sm:text-sm">
                       <span className="font-medium text-[#78716c] mr-1.5">{st.item1Label}：</span>
@@ -1130,35 +1128,35 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
           {/* 第三行：第三层 · 复盘 */}
           <div className="grid grid-cols-[72px_1fr] bg-[#f3f1ec]">
-            <div className="bg-[#e5e1d7] border-r border-[#dcd8ce] flex flex-col items-center justify-center text-center px-1.5 py-4">
+            <div className="bg-[#e5e2da] border-r border-[#cfcbc2] flex flex-col items-center justify-center text-center px-1.5 py-4">
               <span className="text-xs font-semibold text-[#78716c]">第三层</span>
               <span className="text-lg font-bold text-[#141413] mt-0.5 leading-tight">
                 复盘
               </span>
             </div>
-            <div className="p-3.5 bg-[#f3f1ec]">
-              <div className="border border-[#d6d1c6] bg-white">
-                <div className="px-3.5 py-2.5 border-b border-[#ece9e1] flex flex-wrap items-baseline justify-between gap-1.5">
+            <div className="p-3.5">
+              <div className="bg-[#faf9f6] border-t border-t-[#cfcbc2]">
+                <div className="px-3.5 py-2.5 border-b border-[#e5e2da] flex flex-wrap items-baseline justify-between gap-1.5">
                   <div className="text-sm font-bold text-[#141413]">
-                    复盘 · 策略与参数迭代底座
+                    复盘 · 策略与参数迭代
                   </div>
                   <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">
                     每周 500+ 实盘样本回溯 · 驱动 5 大策略调优
                   </div>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 divide-y divide-[#ece9e1] sm:divide-y-0">
+                <div className="grid grid-cols-1 sm:grid-cols-2 divide-y divide-[#e5e2da] sm:divide-y-0">
                   {layer3Steps.map((step, idx) => (
                     <div
                       key={step.id}
                       className={`p-3 space-y-1 ${
-                        idx % 2 === 1 ? "sm:border-l sm:border-[#ece9e1]" : ""
-                      } ${idx >= 2 ? "sm:border-t sm:border-[#ece9e1]" : ""}`}
+                        idx >= 2 ? "sm:border-t sm:border-[#e5e2da]" : ""
+                      }`}
                     >
                       <div className="text-sm font-bold tabular-nums text-[#141413]">
                         <span className="text-[#1b3b82] mr-1">{step.id}</span>
                         {step.title}
                       </div>
-                      <div className="text-xs text-[#44403c] leading-relaxed">{step.line1}</div>
+                      <div className="text-xs text-[#292524] leading-relaxed">{step.line1}</div>
                       <div className="text-xs text-[#57534e] leading-relaxed">{step.line2}</div>
                     </div>
                   ))}

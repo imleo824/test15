@@ -64,7 +64,7 @@ export const getChartLabelStyle = (
 };
 
 export const chartTooltipStyle = {
-  backgroundColor: "#ffffff",
+  backgroundColor: "#faf9f6",
   color: chartColors.ink,
   borderRadius: "0px",
   border: `1px solid ${chartColors.line}`,

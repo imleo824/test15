@@ -148,18 +148,18 @@ const renderOutsourceTopLabel = (props: any) => {
 };
 
 const renderStackedLegend = () => (
-  <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-3.5 text-sm sm:text-base text-[#292524]">
-    <div className="flex items-center gap-2 font-semibold text-[#141413]">
-      <span className="h-3 w-3 bg-[#1b3b82] shrink-0" />
-      <span>系统审核（1~8月均值 49.77% ➔ 现在 65.00%）</span>
+  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[13px] text-[#292524]">
+    <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
+      <span className="h-2.5 w-2.5 bg-[#1b3b82] shrink-0" />
+      <span>系统审核（均值 49.77% ➔ 现在 65.00%）</span>
     </div>
-    <div className="flex items-center gap-2 font-medium text-[#57534e]">
-      <span className="h-3 w-3 bg-[#78716c] shrink-0" />
-      <span>总部审核（1~8月均值 40.11% ➔ 现在 35.00%）</span>
+    <div className="flex items-center gap-1.5 font-medium text-[#57534e]">
+      <span className="h-2.5 w-2.5 bg-[#78716c] shrink-0" />
+      <span>总部审核（均值 40.11% ➔ 现在 35.00%）</span>
     </div>
-    <div className="flex items-center gap-2 font-medium text-[#57534e]">
-      <span className="h-3 w-3 bg-[#d6d3cd] shrink-0" />
-      <span>外包审核（1~8月均值 10.12% ➔ 现在 0.00% / 0订单）</span>
+    <div className="flex items-center gap-1.5 font-medium text-[#57534e]">
+      <span className="h-2.5 w-2.5 bg-[#cfcbc2] shrink-0" />
+      <span>外包审核（均值 10.12% ➔ 现在 0.00%）</span>
     </div>
   </div>
 );
@@ -170,13 +170,13 @@ export const SmartDispatchOrderStructure: React.FC = () => {
       title="出单结构趋势对比"
       subtitle="审单占比变化（1 月 – 现在） · 单位：占比（%）"
       description={highlightNumbers(
-        "1–8 月至现在，系统审单占比由 49.77% 升至 [[65.00%]]，外包已彻底清零由 10.12% 降至 [[0.00%（0 订单）]]，总部承接剩余 35.00%。"
+        "系统审单占比由 49.77% 升至 [[65.00%]]，外包清零由 10.12% 降至 [[0.00%（0 订单）]]，总部承接剩余 35.00%。"
       )}
       bodyHeight="h-auto"
-      footnote="注：100% 堆叠柱状图呈现三类审单主体份额此消彼长，每月合计数对齐 100%。"
+      footnote="注：100% 堆叠柱展示三类审单主体份额此消彼长。"
     >
       <div className="flex flex-col h-full justify-between">
-        <div className="relative h-[395px] pt-1">
+        <div className="relative h-[340px] pt-1">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={monthlyShareData}
@@ -225,7 +225,7 @@ export const SmartDispatchOrderStructure: React.FC = () => {
                 dataKey="outsource"
                 name="外包审核"
                 stackId="share"
-                fill="#d6d3cd"
+                fill="#cfcbc2"
                 isAnimationActive={false}
               >
                 <LabelList dataKey="outsource" content={renderOutsourceTopLabel} />
