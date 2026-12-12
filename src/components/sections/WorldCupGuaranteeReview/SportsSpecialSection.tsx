@@ -3,22 +3,6 @@ import { ReportSubmoduleHeader, ReportSubsectionHeader, ReportTableFrame } from 
 import { highlightNumbers } from "./utils";
 import { SportsTopLevelArchitecture } from "./SportsTopLevelArchitecture";
 
-const interceptionRules = [
-  { id: "01", name: "单注高盈利", desc: "针对单笔注单超额盈利进行实时预警。" },
-  { id: "02", name: "提前结算高盈利", desc: "监控提前结算功能下的异常盈利行为。" },
-  { id: "03", name: "短时间连续高盈利", desc: "识别短时间内连续获利的高风险模式。" },
-  { id: "04", name: "注单量及覆盖时长", desc: "分析注单密度与覆盖时长，识别机器行为。" },
-  { id: "05", name: "取消注单高占比", desc: "监控取消注单比例，防范异常波动。" },
-  { id: "06", name: "同赛事同秒多人投注", desc: "识别团伙化同秒投注行为。" },
-  { id: "07", name: "野鸡赛事异常", desc: "针对非主流赛事的异常投注进行拦截。" },
-  { id: "08", name: "场馆游戏异常盈利", desc: "监控场馆内游戏的非正常盈利曲线。" },
-  { id: "09", name: "进球点", desc: "精准识别利用延迟差在进球瞬间的投注。" },
-  { id: "10", name: "早盘出货", desc: "分析早盘注单分布，拦截集中出货风险。" },
-  { id: "11", name: "滚球出货", desc: "实时监控滚球高频注单，识别异常行为。" },
-  { id: "12", name: "足球打水", desc: "监控足球赔率差，识别打水套利行为。" },
-  { id: "13", name: "篮球打水", desc: "监控篮球赔率差，识别打水套利行为。" },
-];
-
 const sameMatchOrders = [
   {
     groupId: "1",
@@ -181,27 +165,27 @@ const sportsToolItems = [
     name: "同局关联下注工具",
     mode: "跨站排查",
     capability:
-      "批量排查跨站点设备、IP、币址、手机、银行卡关联账号在同赛事/同玩法下注记录。",
+      "批量排查跨站同设备、IP、币址、手机、银行卡账号的同赛事/同玩法下注。",
     scenario:
-      "[[跨站对冲套利]]（关联号分投大/小球套利或流水）与[[关联集注]]规避限额。",
+      "[[跨站对冲套利]]（分投大小球套利/刷流水）与[[关联集注]]规避限额。",
   },
   {
     id: "02",
     name: "优势赔率查询工具",
     mode: "3–5 秒刷新",
     capability:
-      "每 [[3-5 秒]]刷新全系统百家赔、平均赔与最高赔（支持十进制欧赔实时比对）。",
+      "每 [[3-5 秒]]刷新百家赔、平均赔与最高赔（支持欧赔实时比对）。",
     scenario:
-      "捕捉打水机会，识别利用平台间赔率差与更新时差的无风险套利。",
+      "捕捉打水与利用平台间赔率差、更新时差的无风险套利。",
   },
   {
     id: "03",
     name: "卡危险球查询工具",
     mode: "按延迟差",
     capability:
-      "按设定时间差（如 [[5-10 秒]]）围绕进球、罚牌、角球批量匹配投注记录。",
+      "按设定时间差（如 [[5-10 秒]]）围绕进球、罚牌、角球批量匹配投注。",
     scenario:
-      "识别利用现场信号与数据源（Betradar、Sportradar）[[3-8 秒]]延迟的抢投行为。",
+      "识别利用现场信号与数据源（Betradar、Sportradar）[[3-8 秒]]延迟的抢投。",
   },
 ];
 
@@ -209,28 +193,27 @@ const sportsDeltaRows = [
   {
     id: "01",
     dimension: "派单与专审分工",
-    before: "体育与电竞单随机分派，懂体育人手分散",
+    before: "体育与电竞单随机分派，专才分散",
     upgrade: "考核筛选 + 定向派单（TY 一审 20 / 二审 10 人）",
-    outcome: "体育与电竞单 100% 归口专审，减少误判与返工。",
+    outcome: "体育与电竞单 100% 归口专审，减少误判返工。",
   },
   {
     id: "02",
     dimension: "工具与拦截规则",
-    before: "缺早盘预警及跨站/赔差/危险球排查工具",
-    upgrade: "上线 3 项查询工具 + 13 项体育规则独立拆分",
+    before: "缺早盘预警及跨站/赔差/危险球工具",
+    upgrade: "上线 3 项查询工具 + 拆分 13 项体育规则",
     outcome: "赛前预警 + 赛中直抓打水、危险球与同秒团伙。",
   },
   {
     id: "03",
     dimension: "操盘与日常校准",
-    before: "操盘限额与审核脱节，异常错漏发现滞后",
-    upgrade: "抽水 8/10、限额分级联动 + 每日误漏复查",
-    outcome: "赛前 5/3/1h 盯盘，误漏当天反哺，兼顾体验与杀率。",
+    before: "操盘限额与审核脱节，错漏发现滞后",
+    upgrade: "抽水 8/10、限额分级调整 + 每日误漏复查",
+    outcome: "赛前 5/3/1h 盯盘，错漏当天反哺，兼顾体验与杀率。",
   },
 ];
 
 export const SportsSpecialSection: React.FC = () => {
-  const [showAllRules, setShowAllRules] = useState(false);
   const [showSampleOrders, setShowSampleOrders] = useState(false);
 
   return (
@@ -258,7 +241,7 @@ export const SportsSpecialSection: React.FC = () => {
                     {row.dimension}
                   </td>
                   <td className="text-[#57534e]">{row.before}</td>
-                  <td className="font-semibold text-[#1b3b82]">{row.upgrade}</td>
+                  <td className="font-medium text-[#141413]">{row.upgrade}</td>
                   <td className="text-[#141413]">{row.outcome}</td>
                 </tr>
               ))}
@@ -267,131 +250,10 @@ export const SportsSpecialSection: React.FC = () => {
         </ReportTableFrame>
       </div>
 
-      {/* 5.1.1 关键举措与规则落地 */}
+      {/* 5.1.1 体育审核工具集（非对称 3 行技术规范排表） */}
       <div className="report-module-stack">
         <ReportSubsectionHeader
-          title="5.1.1 关键落地举措与拦截规则"
-          rightContent={
-            <button
-              type="button"
-              onClick={() => setShowAllRules((prev) => !prev)}
-              className="print:hidden border border-[#cfcbc2] bg-transparent px-2.5 py-0.5 text-[13px] font-medium text-[#141413] hover:border-[#141413] transition-colors cursor-pointer"
-            >
-              {showAllRules ? "收起 13 项规则" : "展开 13 项规则"}
-            </button>
-          }
-        />
-
-        <ReportTableFrame>
-          <table className="report-standard-table w-full text-left border-collapse min-w-[720px]">
-            <thead>
-              <tr>
-                <th className="w-[18%]">核心环节</th>
-                <th className="w-[24%]">解决什么问题</th>
-                <th className="w-[58%]">具体做法与标准</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#e5e2da] text-[#292524] leading-relaxed tabular-nums">
-              <tr>
-                <td className="align-top font-semibold text-[#141413]">
-                  <span className="text-[#1b3b82] mr-1.5">01</span>操盘监控
-                </td>
-                <td className="align-top text-[#292524]">
-                  动态平衡货量与价格，保住正常赔率体验并提升杀率。
-                </td>
-                <td className="align-top space-y-2">
-                  <div>
-                    <strong className="text-[#141413] font-semibold">让球大小（杀率约 1.x%）：</strong>
-                    {highlightNumbers(
-                      "早盘滚球抽水暂定 [[8/10]]；单场出涨参照欧洲杯峰值（2,000 万）2 倍暂定 [[4,000 万]]极限；初早期单注限额 20 万、中后期提至 [[30 万+]]，强弱队对标 IM 上浮 1.1–1.2 倍，异常及时反馈 C 端。"
-                    )}
-                  </div>
-                  <div>
-                    <strong className="text-[#141413] font-semibold">高赔引导与平均赔率：</strong>
-                    {highlightNumbers("波胆串关用[[活动和红利]]引导增收；B 端输出主要盘口平均赔率，防范恶意调盘。")}
-                  </div>
-                </td>
-              </tr>
-
-              <tr>
-                <td className="align-top font-semibold text-[#141413]">
-                  <span className="text-[#1b3b82] mr-1.5">02</span>早盘监控
-                </td>
-                <td className="align-top text-[#292524]">
-                  盯紧赛前早盘波动，前置识别初盘异常与风险敞口。
-                </td>
-                <td className="align-top space-y-1.5">
-                  <div>
-                    <strong className="text-[#1b3b82] mr-1.5">01.</strong>
-                    {highlightNumbers("紧盯赛前 [[5 小时、3 小时、1 小时]]全玩法注单量、投注额、客损及盈利率。")}
-                  </div>
-                  <div>
-                    <strong className="text-[#1b3b82] mr-1.5">02.</strong>
-                    跟踪流水出涨与平均赔率偏离，发现恶意调盘立即预警 B 端修正。
-                  </div>
-                </td>
-              </tr>
-
-              <tr>
-                <td className="align-top font-semibold text-[#141413]">
-                  <span className="text-[#1b3b82] mr-1.5">03</span>体育拦截规则
-                </td>
-                <td className="align-top text-[#292524]">
-                  独立拆分体育预警通道，覆盖 13 类体育套利场景。
-                </td>
-                <td className="align-top">
-                  {highlightNumbers("[[13 项体育异常拦截规则已全量上线]]，独立防淹没，覆盖高盈利、注单密度、同秒团伙、野鸡赛事、危险球及打水（点右上角展开清单）。")}
-                </td>
-              </tr>
-
-              <tr>
-                <td className="align-top font-semibold text-[#141413]">
-                  <span className="text-[#1b3b82] mr-1.5">04</span>每日复查纠偏
-                </td>
-                <td className="align-top text-[#292524]">
-                  用实盘表现日清校准阈值，避免长期误拦或漏拦。
-                </td>
-                <td className="align-top">
-                  每日核对流程、参数与杀率达标情况；挑出误拦、漏拦典型单查明根因，当天补入规则。
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </ReportTableFrame>
-
-        <div className={showAllRules ? "report-module-stack" : "hidden print:block report-module-stack"}>
-          <ReportSubmoduleHeader
-            title="体育预警与拦截 13 项规则清单"
-            rightContent={<span className="font-medium text-[#1b3b82]">13 项已全部上线</span>}
-          />
-
-          <ReportTableFrame>
-            <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[680px] tabular-nums">
-              <thead>
-                <tr>
-                  <th className="w-[10%]">序号</th>
-                  <th className="w-[28%]">规则名称</th>
-                  <th className="w-[62%]">规则说明</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#e5e2da]">
-                {interceptionRules.map((rule) => (
-                  <tr key={rule.id}>
-                    <td className="font-semibold text-[#1b3b82]">{rule.id}</td>
-                    <td className="font-semibold text-[#141413]">{rule.name}</td>
-                    <td className="text-[#292524]">{rule.desc}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </ReportTableFrame>
-        </div>
-      </div>
-
-      {/* 5.1.2 体育审核工具集（非对称 3 行技术规范排表） */}
-      <div className="report-module-stack">
-        <ReportSubsectionHeader
-          title="5.1.2 体育审核工具集（已上线）"
+          title="5.1.1 体育审核工具集（已上线）"
           rightContent={
             <button
               type="button"

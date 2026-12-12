@@ -29,5 +29,3 @@ export const AuditOverviewSection: React.FC = () => {
     </div>
   );
 };
-
-export default AuditOverviewSection;

@@ -1,9 +1,9 @@
 import React from "react";
 
 const summaryNumberClass =
-  "report-number text-[#141413] font-semibold tabular-nums";
+  "report-number text-[#141413] font-normal tabular-nums";
 const summaryCoreClass =
-  "report-core-underline font-semibold text-[#1b3b82]";
+  "report-core-underline font-medium text-[#141413]";
 
 const numericPattern =
   String.raw`[<>≤≥~～]?\s*[+\-]?\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?(?:\s*[-~～]\s*\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?)?`;
@@ -116,22 +116,20 @@ export const SummaryBox = ({
   children,
   lead,
   className = "",
-  variant = "module",
 }: {
   children?: React.ReactNode;
   lead?: React.ReactNode;
   className?: string;
-  variant?: "chapter" | "module";
 }) => {
   return (
     <div
-      className={`report-note report-note--${variant} w-full bg-[#f3f1ec]/75 px-4 py-2.5 my-0 ${className}`}
+      className={`report-note w-full max-w-[78ch] my-0 ${className}`}
     >
       <div className="report-note-content report-summary-copy w-full space-y-1.5">
         {lead && (
-          <div className="text-[15px] sm:text-[15.5px] font-medium text-[#141413] leading-relaxed">
+          <p className="text-[15px] sm:text-[15.5px] font-normal text-[#292524] leading-[1.72]">
             {typeof lead === "string" ? highlightNumbers(lead) : lead}
-          </div>
+          </p>
         )}
         {children && <div>{children}</div>}
       </div>

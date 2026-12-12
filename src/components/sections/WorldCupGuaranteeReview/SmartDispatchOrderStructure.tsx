@@ -23,7 +23,6 @@ interface MonthlyShareItem {
   system: number;
   hq: number;
   outsource: number;
-  isMilestone?: boolean;
 }
 
 const monthlyShareData: MonthlyShareItem[] = [
@@ -36,7 +35,7 @@ const monthlyShareData: MonthlyShareItem[] = [
   { period: "7月", system: 48.01, hq: 42.85, outsource: 9.14 },
   { period: "8月", system: 48.37, hq: 39.71, outsource: 11.92 },
   { period: "9月", system: 55.77, hq: 37.24, outsource: 6.99 },
-  { period: "现在", system: 65.00, hq: 35.00, outsource: 0.00, isMilestone: true },
+  { period: "现在", system: 65.00, hq: 35.00, outsource: 0.00 },
 ];
 
 const CustomTooltip = ({ active, payload, label }: any) => {
@@ -70,7 +69,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 };
 
 const renderInnerStackLabel =
-  (minHeight: number, fill: string, showDecimalOnMilestone = false) =>
+  (minHeight: number, fill: string) =>
   (props: any) => {
     const { x, y, width, height, value, index } = props;
     if (
@@ -84,7 +83,7 @@ const renderInnerStackLabel =
     }
     const num = Number(value);
     const isLast = index === monthlyShareData.length - 1;
-    const text = isLast || showDecimalOnMilestone ? `${num.toFixed(2)}%` : `${num.toFixed(1)}%`;
+    const text = isLast ? `${num.toFixed(2)}%` : `${num.toFixed(1)}%`;
 
     return (
       <text
@@ -170,10 +169,10 @@ export const SmartDispatchOrderStructure: React.FC = () => {
       title="出单结构趋势对比"
       subtitle="审单占比变化（1 月 – 现在） · 单位：占比（%）"
       description={highlightNumbers(
-        "系统审单占比由 49.77% 升至 [[65.00%]]，外包清零由 10.12% 降至 [[0.00%（0 订单）]]，总部承接剩余 35.00%。"
+        "系统审单占比由 49.77% 升至 [[65.00%]]，外包由 10.12% 清零至 [[0.00%（0 订单）]]，总部承接 35.00%。"
       )}
       bodyHeight="h-auto"
-      footnote="注：100% 堆叠柱展示三类审单主体份额此消彼长。"
+      footnote="注：100% 堆叠柱反映三类审单主体份额变化。"
     >
       <div className="flex flex-col h-full justify-between">
         <div className="relative h-[340px] pt-1">

@@ -64,16 +64,16 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-4 lg:gap-x-10 items-start pt-0.5">
         <div className="lg:col-span-7 text-[15.5px] sm:text-[16.5px] font-medium text-[#141413] leading-relaxed max-w-[66ch]">
           {highlightNumbers(
-            "高V禁用共 [[490 人]]（VIP6–VIP10），集中于 V6（254 人）与 V7（173 人）合计占 87.14%，以[[体育打水与彩金套利]]为主（金额占 70%）。"
+            "VIP6–VIP10 禁用 [[490 人]]，集中在 V6（254 人）与 V7（173 人），合计占 87.14%，以[[体育打水与彩金套利]]为主（金额占 70%）。"
           )}
         </div>
         <div className="lg:col-span-5 border-t border-[#141413] pt-2 space-y-1">
           <div className="text-xs sm:text-sm font-semibold text-[#141413]">
-            复核升级机制 · 观察期规则
+            高 V 观察与复核升级
           </div>
           <p className="text-sm text-[#57534e] leading-relaxed">
             {highlightNumbers(
-              "隐蔽作弊加强人工排查：高V观察超 [[7 天]]无异常交组长复核，超 [[15 天]]升级主管定期复查；高V禁用人数已呈逐月下降趋势。"
+              "隐蔽作弊加密排查：观察超 [[7 天]]无异常交组长复核，超 [[15 天]]升级主管复查；高 V 禁用人数逐月走低。"
             )}
           </p>
         </div>

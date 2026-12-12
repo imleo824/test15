@@ -39,16 +39,14 @@ export const CloudShieldSystemDetails: React.FC = () => {
         <ReportSubsectionHeader
           title="云盾体系 · 关键优化对比"
           rightContent={
-            <p className="text-sm sm:text-base text-[#57534e] font-normal tabular-nums">
-              <span className="font-semibold text-[#141413]">2025 Q4</span> 规划至{" "}
-              <span className="font-semibold text-[#141413]">2026 Q3</span> 完成优化 · 按五大策略环节分类
-            </p>
+            <span className="text-sm text-[#57534e] tabular-nums">
+              2025 Q4 – 2026 Q3
+            </span>
           }
         />
 
         <SummaryBox
-          variant="module"
-          lead="围绕[[上标、审核、派单、复审、违规]]五大环节重构全链路规则，界定提款前打标、自动放行、人工精审与事后纠偏边界。"
+          lead="围绕[[上标、审核、派单、复审、违规]]五环节重梳规则，划清前置打标、自动放行、人工复核与事后追责边界。"
         />
 
         <ReportTableFrame>
@@ -74,21 +72,21 @@ export const CloudShieldSystemDetails: React.FC = () => {
                       before: "提款触发额度才临时排查",
                       upgrade: "提款前自动扫描打标",
                       scenario:
-                        "围绕账户风险、特殊上分、红利超额与赛前预警特征，在发起提款前自动打上[[高危风控标签]]并挂起重点拦截，无需等提款才被识别。",
+                        "围绕账户风险、特殊上分、红利超额与赛前预警，提款前自动打上[[高危风控标签]]并挂起拦截，无需等提款才识别。",
                     },
                     {
                       dimension: "跨站关联标出",
                       before: "无跨站自动比对能力",
                       upgrade: "跨站设备/账户实时比对",
                       scenario:
-                        "高危拦截单超 70% 涉关联作弊；提款前实时比对跨站设备、手机号、银行卡与虚拟币地址并[[自动标出同伙]]，消除单站孤立漏判。",
+                        "高危单超 70% 涉关联作弊；提款前比对跨站设备、手机、银行卡与虚拟币址并[[自动标出同伙]]，消除单站漏判。",
                     },
                     {
                       dimension: "上下标工单化",
                       before: "线下聊天群报备上标下标",
                       upgrade: "迁入后台工单审批流",
                       scenario:
-                        "原群内手工报备上标、下标全部转为[[后台工单审批]]，审批通过系统自动生效、全程留痕，堵住无痕私下改标漏洞。",
+                        "原群内手工报备全部转为[[后台工单审批]]，审批通过系统自动生效、全程留痕，堵住私下改标漏洞。",
                     },
                   ],
                 },
@@ -102,28 +100,28 @@ export const CloudShieldSystemDetails: React.FC = () => {
                       before: "粗放额度判定（一律转人）",
                       upgrade: "+29 项套利规则",
                       scenario:
-                        "大额盈利不再一律转人工，系统按 50+ 策略 / 100+ 特征[[自动识别全包、对打、打水、关联、快进快出、租卖号]]并直放正常玩家。",
+                        "大额盈利不再一律转人，系统按 50+ 策略 / 100+ 特征[[自动识别全包、对打、打水、关联、快进快出、租卖号]]并直放正常玩家。",
                     },
                     {
                       dimension: "风险评分判定",
                       before: "无评分体系、人工尺度波动",
                       upgrade: "单特征算分 + 组合强转",
                       scenario:
-                        "总风险分 = 规则分 + 标签分，达 [[≥ 60 分门槛]]或命中 VIP 高危组合（每级 30+ 组合）转初审，低风险秒放行，消除个人主观偏差。",
+                        "总风险分 = 规则分 + 标签分，达 [[≥ 60 分门槛]]或命中 VIP 高危组合（每级 30+ 组合）转初审，低风险秒放，消除主观偏差。",
                     },
                     {
                       dimension: "外部数据直连",
                       before: "人工登录三方后台逐笔查单",
                       upgrade: "核心场馆 API 秒级直连",
                       scenario:
-                        "核心场馆[[接口秒级直连]]，自动同步实时注单、赔率偏差（含百家赔 3–5 秒）与危险球窗口数据，替代人工跨系统查单。",
+                        "核心场馆[[接口秒级直连]]，自动同步实时注单、赔率偏差（百家赔 3–5 秒）与危险球窗口数据，替代人工跨系统查单。",
                     },
                     {
                       dimension: "审核辅助图谱",
                       before: "跨系统截图、手工比对",
                       upgrade: "审核页集成一键图谱",
                       scenario:
-                        "初审页面[[一键生成关联图谱]]并高亮标出异常点与高危标签，将风险订单人工核验压缩至 [[10 分钟内]]完结。",
+                        "初审页[[一键生成关联图谱]]并高亮异常点与高危标签，人工核验压缩至 [[10 分钟内]]完结。",
                     },
                   ],
                 },
@@ -137,14 +135,14 @@ export const CloudShieldSystemDetails: React.FC = () => {
                       before: "机械轮询平均分单",
                       upgrade: "四维因子动态匹配",
                       scenario:
-                        "按金额、S/A/B 风险等级、专长（体育单约 [[80%]] 进体育专审组）与历史准确率（99%+ 资深接高危单）及实时队列负载精准派发。",
+                        "按金额、S/A/B 风险等级、专长（体育约 [[80%]] 进体育专审组）、历史准确率（99%+ 资深接高危单）与队列负载精准派发。",
                     },
                     {
                       dimension: "权限隔离与随机派单",
                       before: "外包混审、高低危无隔离",
                       upgrade: "清退外包 + 隔离 + 随机派",
                       scenario:
-                        "彻底清退外包（[[0 人 0 订单]]），严格隔离资深组与普通组权限；敏感审核推行[[动态随机派单]]，防止固定对接带来廉洁隐患。",
+                        "清退外包（[[0 人 0 订单]]），隔离资深与普通组权限；敏感审核推行[[动态随机派单]]，防范固定对接廉洁隐患。",
                     },
                   ],
                 },
@@ -155,24 +153,24 @@ export const CloudShieldSystemDetails: React.FC = () => {
                   items: [
                     {
                       dimension: "规则与抽检双触发",
-                      before: "靠群内口头喊复审或经验抽查",
+                      before: "靠群内喊复审或经验抽查",
                       upgrade: "复审策略网关自动分流",
                       scenario:
-                        "初审通过后必须经过复审策略判定：命中高危规则（大额盈利、高危标签等）或落入策略抽检池自动转 [[04 复审]]，其余直接放行。",
+                        "初审通过后经复审策略判定：命中高危规则（大额盈利、高危标签等）或落入抽检池自动转 [[04 复审]]，其余放行。",
                     },
                     {
                       dimension: "复审流转线上留痕",
                       before: "群内报单复审、难追溯",
                       upgrade: "100% 迁入后台复审工单",
                       scenario:
-                        "出款复审全部通过后台复审流程流转并完整记录初复审意见，[[100% 留痕可查]]，防止初审误放、私放无人兜底。",
+                        "出款复审全部走后台流程并记录初复审意见，[[100% 留痕可查]]，防止误放、私放无人担责。",
                     },
                     {
                       dimension: "抽查回溯补回策略",
-                      before: "单次静态配置、发现错漏滞后",
+                      before: "单次静态配置、发现滞后",
                       upgrade: "每周 500+ 样本 4 ➔ 1 校准",
                       scenario:
-                        "每周抽取 [[500+]] 实盘样本逐笔复查偏差，将新套利手法与漏放特征写回上标及审核规则，把误拦截压在 [[< 0.1%]]。",
+                        "每周抽取 [[500+]] 实盘样本复查偏差，将新套利手法写回上标与审核规则，误拦截压在 [[< 0.1%]]。",
                     },
                   ],
                 },
@@ -186,14 +184,14 @@ export const CloudShieldSystemDetails: React.FC = () => {
                       before: "出款完成即脱离监测",
                       upgrade: "通过后接入违规策略扫描",
                       scenario:
-                        "订单放行后继续经[[违规策略]]复扫异常放行、高危漏放与审核操作偏差，一旦命中即触发[[违规预警]]，第一时间止损并倒查责任。",
+                        "放行后继续经[[违规策略]]复扫异常放行、高危漏放与操作偏差，命中即触发[[违规预警]]，及时挽损并倒查责任。",
                     },
                     {
-                      dimension: "分级处置与拒绝联动",
+                      dimension: "分级处置与拒绝机制",
                       before: "群内口头报单、罚则缺留档",
                       upgrade: "警告记档 + 后台接口扣款",
                       scenario:
-                        "一般操作偏差下发[[警告]]留档纳入考核；确认套利或违规放行则由后台工单接口联动执行[[扣款 / 扣盈利 / 禁用]]，禁止群内私下报单。",
+                        "一般偏差下发[[警告]]留档纳入考核；确认套利或违规放行则由工单接口自动[[扣款 / 扣盈利 / 禁用]]，严禁群内报单。",
                     },
                   ],
                 },
@@ -222,7 +220,7 @@ export const CloudShieldSystemDetails: React.FC = () => {
                         {row.dimension}
                       </td>
                       <td className="text-[#57534e] align-top">{row.before}</td>
-                      <td className="font-semibold text-[#1b3b82] align-top">{row.upgrade}</td>
+                      <td className="font-medium text-[#141413] align-top">{row.upgrade}</td>
                       <td className="text-[#292524] leading-relaxed align-top">
                         {highlightNumbers(row.scenario)}
                       </td>
@@ -238,11 +236,6 @@ export const CloudShieldSystemDetails: React.FC = () => {
       {/* 运行流程 */}
       <div className="report-module-stack">
         <ReportSubsectionHeader title="云盾体系 · 运行流程" />
-
-        <SummaryBox
-          variant="module"
-          lead="按「[[策略扫描 ➔ 风险评分 ➔ 动态派单 ➔ 复查校准]]」循环运转，第 4 步抽查问题每周补回第 1 步策略库（[[4 ➔ 1 补回校准]]）。"
-        />
 
         <ReportStepPipeline
           columns={4}
@@ -295,7 +288,7 @@ export const CloudShieldSystemDetails: React.FC = () => {
                 </div>
                 <p className="text-sm text-[#292524] leading-relaxed">
                   {highlightNumbers(
-                    "总风险分 = 策略规则得分（50+ 项） + 风控标签得分（命中自动累加）。"
+                    "总风险分 = 策略分（50+ 项） + 标签分（命中自动累加）。"
                   )}
                 </p>
               </div>
@@ -311,7 +304,7 @@ export const CloudShieldSystemDetails: React.FC = () => {
                 </div>
                 <p className="text-sm text-[#292524] leading-relaxed">
                   {highlightNumbers(
-                    "即使[[总分未达门槛]]，命中高危组合（如特殊上分 + 快进快出）也按 VIP 等级配置（每级 30+ 组合）直接转人工。"
+                    "即使[[总分未达门槛]]，命中高危组合（如特殊上分 + 快进快出）也按 VIP 等级配置（每级 30+ 组合）直转人工。"
                   )}
                 </p>
               </div>
@@ -321,16 +314,13 @@ export const CloudShieldSystemDetails: React.FC = () => {
               <ReportSubmoduleHeader
                 title="策略与标签扫描释义"
                 rightContent={
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span>50+ 规则 / 100+ 特征 · 示例累计 105 分（&gt; 60 分门槛阻断）</span>
-                    <button
-                      type="button"
-                      onClick={() => setShowAllScanRows((prev) => !prev)}
-                      className="print:hidden border border-[#cfcbc2] bg-transparent px-2.5 py-0.5 text-[13px] font-medium text-[#141413] hover:border-[#141413] transition-colors cursor-pointer"
-                    >
-                      {showAllScanRows ? "只看异常命中 (5 项)" : "展开全部 41 项"}
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowAllScanRows((prev) => !prev)}
+                    className="print:hidden border border-[#cfcbc2] bg-transparent px-2.5 py-0.5 text-[13px] font-medium text-[#141413] hover:border-[#141413] transition-colors cursor-pointer"
+                  >
+                    {showAllScanRows ? "只看异常命中 (5 项)" : "展开全部 41 项"}
+                  </button>
                 }
               />
 
@@ -557,10 +547,7 @@ export const CloudShieldSystemDetails: React.FC = () => {
 
           {/* 阶段 2 */}
           <div className="report-module-stack">
-            <ReportSubmoduleHeader
-              title="阶段二 · 计算风险分数"
-              rightContent={<span>算术累加 + 组合判定 · 示例 105 分触发阻断</span>}
-            />
+            <ReportSubmoduleHeader title="阶段二 · 计算风险分数" />
 
             <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2] py-4">
               <div className="grid grid-cols-1 md:grid-cols-4 gap-y-3 md:gap-x-6 items-start">
@@ -600,10 +587,7 @@ export const CloudShieldSystemDetails: React.FC = () => {
 
           {/* 阶段 3 */}
           <div className="report-module-stack">
-            <ReportSubmoduleHeader
-              title="阶段三 · 派单动态匹配"
-              rightContent={<span>订单特征 × 审核员能力 · 双向匹配</span>}
-            />
+            <ReportSubmoduleHeader title="阶段三 · 派单动态匹配" />
 
             <ReportTableFrame>
               <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[680px]">
@@ -650,10 +634,7 @@ export const CloudShieldSystemDetails: React.FC = () => {
 
           {/* 阶段 4 */}
           <div className="report-module-stack">
-            <ReportSubmoduleHeader
-              title="阶段四 · 复查补回校准"
-              rightContent={<span>每周抽取 500+ 实盘样本复核 · 按周校准权重</span>}
-            />
+            <ReportSubmoduleHeader title="阶段四 · 复查补回校准" />
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-x-8 gap-y-4 pt-0.5">
               <div className="border-t border-[#cfcbc2] pt-2.5 space-y-1">
@@ -687,37 +668,29 @@ export const CloudShieldSystemDetails: React.FC = () => {
 
       {/* 规则保密防护 */}
       <div className="report-module-stack">
-        <ReportSubsectionHeader
-          title="云盾体系 · 规则保密防护"
-          rightContent={<span>严控知晓 · 分段拆解 · 每周调参 · 持续回溯</span>}
-        />
-
-        <SummaryBox
-          variant="module"
-          lead="通过「[[最小知晓、多段拆解、百项周调与样本回溯]]」四重机制，防止风控规则被外面试探摸底。"
-        />
+        <ReportSubsectionHeader title="云盾体系 · 规则保密防护" />
 
         <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2] divide-y divide-[#e5e2da]">
           {[
             {
               id: "01",
               title: "最小知晓与定期归档",
-              desc: "底层规则、参数与权重严格执行[[“最小知晓范围”]]，禁止扩散并定期离线归档。",
+              desc: "规则、参数与权重执行[[“最小知晓范围”]]，禁止扩散并定期离线归档。",
             },
             {
               id: "02",
-              title: "多环节拆开受控",
-              desc: "拆分为特征提取、规则校验、风险评分、动态路由四段独立受控，[[单环节不见全局]]。",
+              title: "多环节分段受控",
+              desc: "拆分为特征提取、规则校验、风险评分、动态路由四段受控，[[单环节不见全局]]。",
             },
             {
               id: "03",
               title: "上百特征每周调参",
-              desc: "覆盖 100+ 特征与核心参数，结合实盘样本[[每周动态校准]]，避免规则固化。",
+              desc: "覆盖 100+ 特征与核心参数，结合实盘样本[[每周动态校准]]，防止规则固化。",
             },
             {
               id: "04",
               title: "定期复查与更新",
-              desc: "针对外部套利手法演进，通过[[样本回溯与命中率周检]]及时更新规则。",
+              desc: "针对新套利手法演进，通过[[样本回溯与命中率周检]]及时更新规则。",
             },
           ].map((item) => (
             <div

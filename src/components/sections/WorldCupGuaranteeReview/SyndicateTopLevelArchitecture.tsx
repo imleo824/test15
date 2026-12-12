@@ -84,32 +84,42 @@ const agentCaseRows = [
 export const SyndicateTopLevelArchitecture: React.FC = () => {
   return (
     <div className="report-module-stack">
-      <ReportSubsectionHeader
-        title="顶层架构：三轨识别架构图与用例深解"
-        rightContent={<span>每项独立一屏视角 · 左图右文深解运行机制与实战用例</span>}
-      />
+      <ReportSubsectionHeader title="顶层架构：三轨识别架构图与用例深解" />
 
       <div className="border-b border-b-[#cfcbc2] pb-6 space-y-6">
         {/* 三个独立方向分屏区块：每块占据完整投影屏空间 */}
         <div>
           {/* 方向 01：有关联团伙 */}
-          <div className="border-t-[2px] border-t-[#141413] py-10 lg:py-14 lg:min-h-[76vh] flex flex-col justify-center gap-7">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-3 border-b border-[#e5e2da]">
-              <div className="space-y-1">
+          <div className="border-t-[2px] border-t-[#141413] py-8 lg:py-10 flex flex-col gap-6">
+            <div className="space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
                 <h5 className="text-lg sm:text-xl font-bold text-[#141413] tabular-nums tracking-tight">
                   <span className="text-[#1b3b82] mr-2">01</span>
                   有关联团伙
                 </h5>
-                <p className="text-sm sm:text-[15px] text-[#57534e]">
-                  共用设备、IP、虚拟币址、银行卡跨站网状直连成团，单点异常触发即瞬时锁定全网同伙
-                </p>
               </div>
-              <span className="text-[13px] font-semibold text-[#57534e] shrink-0">
-                显性直接关联 · 跨站串锁
-              </span>
+
+              <div className="py-3 border-t border-b border-[#e5e2da] divide-y divide-[#e5e2da]">
+                <div className="pb-2.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                  <span className="text-[13px] font-semibold text-[#1b3b82] shrink-0 sm:w-16">
+                    核心价值
+                  </span>
+                  <p className="text-[14.5px] text-[#141413] leading-relaxed">
+                    单点异常秒级穿透串查，同步锁定跨站同伙并拉黑归集卡址，堵住「单站封号、关联号跨站出款」漏洞，同时以行为核验防误伤。
+                  </p>
+                </div>
+                <div className="pt-2.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                  <span className="text-[13px] font-semibold text-[#57534e] shrink-0 sm:w-16">
+                    场景描述
+                  </span>
+                  <p className="text-[14.5px] text-[#292524] leading-relaxed">
+                    团伙共用设备、IP、银行卡或币址跨站网状作弊；单站封号后，关联号仍在他站继续对打、包号或归集出款。
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-x-10 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-x-10 items-start">
               {/* 第一列：大图 01 */}
               <div className="lg:col-span-5 flex items-center justify-center lg:justify-start">
                 <svg
@@ -120,7 +130,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 >
                   <defs>
                     <marker id="syn1-trigger-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-                      <polygon points="0,0.5 7,3.5 0,6.5" fill="#b91c1c" />
+                      <polygon points="0,0.5 7,3.5 0,6.5" fill="#141413" />
                     </marker>
                     <marker id="syn1-lock-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
                       <polygon points="0,0.5 7,3.5 0,6.5" fill="#1b3b82" />
@@ -133,7 +143,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                     y1="78"
                     x2="183"
                     y2="144"
-                    stroke="#b91c1c"
+                    stroke="#141413"
                     strokeWidth="2.25"
                     markerEnd="url(#syn1-trigger-arrow)"
                   />
@@ -168,10 +178,10 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                   />
 
                   {/* 沿硬关联边传导锁定的方向线 */}
-                  <line x1="148" y1="48" x2="174" y2="48" stroke="#b91c1c" strokeWidth="1.6" strokeDasharray="3 3" />
+                  <line x1="148" y1="48" x2="174" y2="48" stroke="#141413" strokeWidth="1.6" strokeDasharray="3 3" />
                   <line x1="266" y1="48" x2="288" y2="48" stroke="#1b3b82" strokeWidth="1.6" markerEnd="url(#syn1-lock-arrow)" />
 
-                  <line x1="80" y1="78" x2="80" y2="164" stroke="#b91c1c" strokeWidth="1.6" strokeDasharray="3 3" />
+                  <line x1="80" y1="78" x2="80" y2="164" stroke="#141413" strokeWidth="1.6" strokeDasharray="3 3" />
                   <line x1="80" y1="194" x2="80" y2="278" stroke="#1b3b82" strokeWidth="1.6" markerEnd="url(#syn1-lock-arrow)" />
 
                   <line x1="148" y1="312" x2="174" y2="312" stroke="#78716c" strokeWidth="1.35" strokeDasharray="3 3" />
@@ -193,10 +203,10 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                   <rect x="314" y="164" width="92" height="30" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1.15" />
                   <text x="360" y="184" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">多层延展</text>
 
-                  {/* 节点 A：首报异常触发点（红色告警 + 外围触发框） */}
+                  {/* 节点 A：首报异常触发点（主墨黑高亮 + 外围虚框） */}
                   <g>
-                    <rect x="8" y="14" width="144" height="68" fill="none" stroke="#b91c1c" strokeWidth="1.35" strokeDasharray="3 2" />
-                    <rect x="12" y="18" width="136" height="60" fill="#b91c1c" />
+                    <rect x="8" y="14" width="144" height="68" fill="none" stroke="#141413" strokeWidth="1.35" strokeDasharray="3 2" />
+                    <rect x="12" y="18" width="136" height="60" fill="#141413" />
                     <text x="80" y="42" textAnchor="middle" fill="#faf9f6" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">站点 A · 账号 1</text>
                     <text x="80" y="63" textAnchor="middle" fill="#faf9f6" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">异常触发点（首报）</text>
                   </g>
@@ -232,25 +242,22 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 </svg>
               </div>
 
-              {/* 第二列：运行机制 + 脱敏用例 + 联防效果 */}
-              <div className="lg:col-span-7 flex flex-col justify-between gap-6">
-                <div className="space-y-1.5">
+              {/* 第二列：详细说明 + 案例 */}
+              <div className="lg:col-span-7 flex flex-col justify-between gap-5">
+                <div className="space-y-1.5 pb-4 border-b border-[#e5e2da]">
                   <div className="text-[14px] font-semibold text-[#1b3b82]">
-                    运行机制 · 跨站网状延展 + 投注行为双验
+                    详细说明 · 跨站网状延展与行为双验
                   </div>
                   <p className="text-[15px] text-[#292524] leading-relaxed">
                     {highlightNumbers(
-                      "以[[强关联（同设备、同卡、同 USDT 址、同手机）]]为主、[[弱关联（同 C 段 IP、轨迹）]]为辅向外延展，将各站点主控、对打、包号与归集号串成网，再叠加对打、全包、移分校验坐实作弊，兼顾防漏与防误伤。"
+                      "以[[强关联（同设备、卡、USDT 址、手机）]]为主干、[[弱关联（同 C 段 IP、操作轨迹）]]为辅向外延展，串起各站主控、对打、包号与归集号；叠加同局对打、全包与移分核验，关系与行为双命中方触发整批封控。"
                     )}
                   </p>
                 </div>
 
-                <div className="space-y-2">
-                  <div className="flex items-baseline justify-between gap-2 text-[14px]">
-                    <span className="font-semibold text-[#141413]">
-                      脱敏用例 01 · 跨站 4 号网状串联与反向对打拦截
-                    </span>
-                    <span className="text-[13px] text-[#57534e]">还原样例</span>
+                <div className="space-y-2.5">
+                  <div className="text-[14px] font-semibold text-[#141413]">
+                    案例 · 跨站 4 号网状串联与反向对打拦截
                   </div>
                   <ReportTableFrame>
                     <table className="report-standard-table w-full text-left border-collapse min-w-[540px] tabular-nums">
@@ -259,7 +266,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                           <th className="w-[22%]">站点 / 账号</th>
                           <th className="w-[21%]">硬关联线索</th>
                           <th className="w-[39%]">作弊行为还原</th>
-                          <th className="w-[18%]">联动判定</th>
+                          <th className="w-[18%]">联合判定</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#e5e2da]">
@@ -278,36 +285,48 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                       </tbody>
                     </table>
                   </ReportTableFrame>
-                </div>
-
-                <div className="bg-[#f3f1ec]/75 px-4 py-3 text-[14.5px] sm:text-[15px] text-[#141413] leading-relaxed">
-                  <span className="font-semibold text-[#1b3b82] mr-2">拦截效果</span>
-                  {highlightNumbers(
-                    "关系与行为双命中后[[整批 4 个跨站账号同步标红拦截]]，扣回盈利并拉黑归集卡址，堵住单站封号后同伙跨站出款漏洞。"
-                  )}
+                  <div className="pt-1 text-[14.5px] sm:text-[15px] text-[#141413] leading-relaxed">
+                    <span className="font-semibold text-[#1b3b82] mr-2">案例结果</span>
+                    {highlightNumbers(
+                      "双命中后[[整批 4 个跨站账号同步标红拦截]]，扣盈利并拉黑归集卡址，阻断跨站转移出款。"
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
           {/* 方向 02：无直接关联团伙 */}
-          <div className="border-t-[2px] border-t-[#1b3b82] py-10 lg:py-14 lg:min-h-[76vh] flex flex-col justify-center gap-7">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-3 border-b border-[#e5e2da]">
-              <div className="space-y-1">
+          <div className="border-t-[2px] border-t-[#1b3b82] py-8 lg:py-10 flex flex-col gap-6">
+            <div className="space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
                 <h5 className="text-lg sm:text-xl font-bold text-[#141413] tabular-nums tracking-tight">
                   <span className="text-[#1b3b82] mr-2">02</span>
                   无直接关联团伙
                 </h5>
-                <p className="text-sm sm:text-[15px] text-[#57534e]">
-                  换机换卡换 IP 做到硬件与资金 0 重合，改用四维同手法行为聚类锁定隐形幕后团伙
-                </p>
               </div>
-              <span className="text-[13px] font-semibold text-[#1b3b82] shrink-0">
-                隐形同手法聚团 · 绕过隔离
-              </span>
+
+              <div className="py-3 border-t border-b border-[#e5e2da] divide-y divide-[#e5e2da]">
+                <div className="pb-2.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                  <span className="text-[13px] font-semibold text-[#1b3b82] shrink-0 sm:w-16">
+                    核心价值
+                  </span>
+                  <p className="text-[14.5px] text-[#141413] leading-relaxed">
+                    识破「改机换卡」伪装，不依赖硬件重合即可将表面零关联跨站号整批聚团拦截，并将高危备用域名实时写回聚类库拦截新号。
+                  </p>
+                </div>
+                <div className="pt-2.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                  <span className="text-[13px] font-semibold text-[#57534e] shrink-0 sm:w-16">
+                    场景描述
+                  </span>
+                  <p className="text-[14.5px] text-[#292524] leading-relaxed">
+                    团伙以「一机一号一卡一 IP」彻底隔离硬件与资金账户，设备、IP、卡、币址 0 重合，绕过传统显性排查。
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-x-10 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-x-10 items-start">
               {/* 第一列：大图 02 */}
               <div className="lg:col-span-5 flex items-center justify-center lg:justify-start">
                 <svg
@@ -399,25 +418,22 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 </svg>
               </div>
 
-              {/* 第二列：运行机制 + 脱敏用例 + 联防效果 */}
-              <div className="lg:col-span-7 flex flex-col justify-between gap-6">
-                <div className="space-y-1.5">
+              {/* 第二列：详细说明 + 案例 */}
+              <div className="lg:col-span-7 flex flex-col justify-between gap-5">
+                <div className="space-y-1.5 pb-4 border-b border-[#e5e2da]">
                   <div className="text-[14px] font-semibold text-[#1b3b82]">
-                    运行机制 · 绕过硬件隔离 · 四维同手法聚团
+                    详细说明 · 四维同手法行为聚类
                   </div>
                   <p className="text-[15px] text-[#292524] leading-relaxed">
                     {highlightNumbers(
-                      "针对“一机一号一卡一 IP”彻底隔离硬件的团伙，改为比对[[注册域名、存款节奏、游戏时段、红利申提]]四维手法聚类；相似度命中并叠加[[同秒集注或移分]]即锁定幕后团伙。"
+                      "绕开单一硬件比对，改追[[注册域名、存款节奏、游戏时段、红利申提]]四维手法；当孤立号在入口域名、存提卡点与冷门玩法高度重合且叠加[[同秒集注或定向移分]]，即聚团锁定幕后操盘方。"
                     )}
                   </p>
                 </div>
 
-                <div className="space-y-2">
-                  <div className="flex items-baseline justify-between gap-2 text-[14px]">
-                    <span className="font-semibold text-[#141413]">
-                      脱敏用例 02 · 硬件 0 重合下 6 个独立号隐形聚团拦截
-                    </span>
-                    <span className="text-[13px] text-[#57534e]">还原样例</span>
+                <div className="space-y-2.5">
+                  <div className="text-[14px] font-semibold text-[#141413]">
+                    案例 · 硬件 0 重合下 6 个独立号隐形聚团拦截
                   </div>
                   <ReportTableFrame>
                     <table className="report-standard-table w-full text-left border-collapse min-w-[540px] tabular-nums">
@@ -426,7 +442,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                           <th className="w-[24%]">账号集群</th>
                           <th className="w-[12%]">硬件关联</th>
                           <th className="w-[31%]">四维同手法命中</th>
-                          <th className="w-[33%]">协同作弊行为还原</th>
+                          <th className="w-[33%]">作弊行为还原</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#e5e2da]">
@@ -443,36 +459,48 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                       </tbody>
                     </table>
                   </ReportTableFrame>
-                </div>
-
-                <div className="bg-[#f3f1ec]/75 px-4 py-3 text-[14.5px] sm:text-[15px] text-[#141413] leading-relaxed">
-                  <span className="font-semibold text-[#1b3b82] mr-2">拦截效果</span>
-                  {highlightNumbers(
-                    "识破“改机换卡”伪装，[[将表面零关联的 6 个跨站号整批聚团拦截]]（单案阻断移分 86,000 元），高危备用域名实时写回聚类库。"
-                  )}
+                  <div className="pt-1 text-[14.5px] sm:text-[15px] text-[#141413] leading-relaxed">
+                    <span className="font-semibold text-[#1b3b82] mr-2">案例结果</span>
+                    {highlightNumbers(
+                      "识破「改机换卡」，[[将零关联的 6 个跨站号整批拦截]]（单案阻断移分 86,000 元），涉案备用域名实时写入聚类库。"
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
           {/* 方向 03：打负盈利代理团伙识别模型 */}
-          <div className="border-t-[2px] border-t-[#1b3b82] py-10 lg:py-14 lg:min-h-[76vh] flex flex-col justify-center gap-7">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-3 border-b border-[#e5e2da]">
-              <div className="space-y-1">
+          <div className="border-t-[2px] border-t-[#1b3b82] py-8 lg:py-10 flex flex-col gap-6">
+            <div className="space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
                 <h5 className="text-lg sm:text-xl font-bold text-[#141413] tabular-nums tracking-tight">
                   <span className="text-[#1b3b82] mr-2">03</span>
                   打负盈利代理团伙识别模型
                 </h5>
-                <p className="text-sm sm:text-[15px] text-[#57534e]">
-                  识别“一线赢钱提现 + 另一线巨亏套取高额负盈利佣金”的跨线双边套佣
-                </p>
               </div>
-              <span className="text-[13px] font-semibold text-[#1b3b82] shrink-0">
-                新增 · 代理套佣识别
-              </span>
+
+              <div className="py-3 border-t border-b border-[#e5e2da] divide-y divide-[#e5e2da]">
+                <div className="pb-2.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                  <span className="text-[13px] font-semibold text-[#1b3b82] shrink-0 sm:w-16">
+                    核心价值
+                  </span>
+                  <p className="text-[14.5px] text-[#141413] leading-relaxed">
+                    月结前阻断「会员套现 + 代理吃佣」双边套利，冻结虚高负盈利佣金并清退关联线；核验下线真实性防误伤，规则纳入「代理云盾」。
+                  </p>
+                </div>
+                <div className="pt-2.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                  <span className="text-[13px] font-semibold text-[#57534e] shrink-0 sm:w-16">
+                    场景描述
+                  </span>
+                  <p className="text-[14.5px] text-[#292524] leading-relaxed">
+                    团伙利用「月度负盈利清零」机制跨两条代理线同局反押——A 线赢钱提现，B 线集中巨亏刷负盈利套取高佣。
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-x-10 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-x-10 items-start">
               {/* 第一列：大图 03 */}
               <div className="lg:col-span-5 flex items-center justify-center lg:justify-start">
                 <svg
@@ -541,25 +569,22 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 </svg>
               </div>
 
-              {/* 第二列：运行机制 + 脱敏用例 + 联防效果 */}
-              <div className="lg:col-span-7 flex flex-col justify-between gap-6">
-                <div className="space-y-1.5">
+              {/* 第二列：详细说明 + 案例 */}
+              <div className="lg:col-span-7 flex flex-col justify-between gap-5">
+                <div className="space-y-1.5 pb-4 border-b border-[#e5e2da]">
                   <div className="text-[14px] font-semibold text-[#1b3b82]">
-                    运行机制 · 三维度拆解“会员套现 + 代理吃佣”
+                    详细说明 · 盈亏极化与跨线对打三层核验
                   </div>
                   <p className="text-[15px] text-[#292524] leading-relaxed">
                     {highlightNumbers(
-                      "利用[[月度负盈利清零不背债]]漏洞，双线同局反向重注实现“A 线赢钱提现 + B 线巨亏吃佣”。模型从[[盈亏极化、跨线同秒对打、资金同址回流]]三层核验并确认下线真实性，防止误伤正常代理。"
+                      "依次筛查[[单线月度盈亏极化、跨线同秒反打、下线同源与回流重合]]三层信号，并核验下线自然留存区分真亏与恶意刷负；坐实后同步冻结佣金与出款。"
                     )}
                   </p>
                 </div>
 
-                <div className="space-y-2">
-                  <div className="flex items-baseline justify-between gap-2 text-[14px]">
-                    <span className="font-semibold text-[#141413]">
-                      脱敏用例 03 · 跨代理线 AB 对冲“打负盈利”套佣阻断
-                    </span>
-                    <span className="text-[13px] text-[#57534e]">还原样例</span>
+                <div className="space-y-2.5">
+                  <div className="text-[14px] font-semibold text-[#141413]">
+                    案例 · 跨代理线 AB 对冲“打负盈利”套佣阻断
                   </div>
                   <ReportTableFrame>
                     <table className="report-standard-table w-full text-left border-collapse min-w-[540px] tabular-nums">
@@ -585,29 +610,23 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                       </tbody>
                     </table>
                   </ReportTableFrame>
-                </div>
-
-                <div className="bg-[#f3f1ec]/75 px-4 py-3 text-[14.5px] sm:text-[15px] text-[#141413] leading-relaxed">
-                  <span className="font-semibold text-[#1b3b82] mr-2">拦截效果</span>
-                  {highlightNumbers(
-                    "结算前精准拦截，[[冻结代理线 B 约 90,000 元虚高负盈利佣金]]，阻断代理线 A +186,000 元套现并清退关联线，规则同步纳入「代理云盾」。"
-                  )}
+                  <div className="pt-1 text-[14.5px] sm:text-[15px] text-[#141413] leading-relaxed">
+                    <span className="font-semibold text-[#1b3b82] mr-2">案例结果</span>
+                    {highlightNumbers(
+                      "结算前及时拦截，[[冻结代理线 B 约 90,000 元虚高佣金]]，阻断代理线 A +186,000 元套现并清退关联线，规则纳入「代理云盾」。"
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* 底部统一判定规则收口 */}
+        {/* 底部统一判定规则 */}
         <div className="pt-5 border-t-[1.5px] border-t-[#141413] space-y-3">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 text-[14px]">
-            <span className="font-semibold text-[#141413]">
-              <span className="text-[#1b3b82] mr-2">判定规则</span>
-              三轨圈定范围 ➔ 叠加投注行为坐实 ➔ 全网整批同步处置
-            </span>
-            <span className="text-[13px] text-[#57534e]">
-              关系、手法与模型必须叠加行为校验，兼顾防漏与防误伤
-            </span>
+          <div className="text-[14px] font-semibold text-[#141413]">
+            <span className="text-[#1b3b82] mr-2">判定规则</span>
+            三轨圈定范围 ➔ 叠加投注行为坐实 ➔ 全网整批同步处置
           </div>
 
           <ReportStepPipeline
@@ -624,13 +643,13 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 index: 2,
                 title: "叠加投注行为坐实",
                 subtitle: "核验同局反向对打、组合全包、定向移分、同秒集注与 AB 线对倒",
-                status: "精准定性防误封",
+                status: "行为复核防误封",
                 statusType: "neutral",
               },
               {
                 index: 3,
                 title: "全网整批同步拦截",
-                subtitle: "团伙账号整批标红、注单止损、出款从严复审及异常佣金冻结",
+                subtitle: "团伙账号整批标红、注单拦截、出款从严复审及异常佣金冻结",
                 status: "整批拦截落地",
                 statusType: "success",
               },

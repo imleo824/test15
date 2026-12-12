@@ -55,7 +55,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <ReportSectionHeader title="2.1 拦截金额与处理时效" />
 
       <SummaryBox
-        lead="Q3 累计防范拦截 [[2.98E]]（8 月冲至 1.057E，9 月回落至 0.882E）；人工平均审单耗时 [[09:15]]，世界杯结束与系统分流后人工审单量持续下降。"
+        lead="Q3 防范金于 8 月冲高至 [[1.057E]]，9 月回落至 0.882E；世界杯后叠加系统分流，人工月审单由 7 月 329.37 万单降至 9 月 201.92 万单。"
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-0.5">

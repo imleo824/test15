@@ -5,7 +5,6 @@ import { highlightNumbers } from "./utils";
 interface SecurityMatrixRow {
   categoryKey: string;
   categoryTitle: string;
-  categoryTag: string;
   name: string;
   status: string;
   statusTone: "blue" | "amber";
@@ -17,82 +16,74 @@ const securityMatrixRows: SecurityMatrixRow[] = [
   {
     categoryKey: "maintenance",
     categoryTitle: "01 敏感信息维护",
-    categoryTag: "防散落遗漏",
     name: "多模块分散维护",
     status: "可优化",
     statusTone: "blue",
-    risk: "手机、银行、邮箱、姓名、微信、支付宝等[[散落旧页面]]，缺统一收口。",
+    risk: "手机、银行、邮箱、姓名等[[散落旧页面]]，缺统一治理。",
     measure: "非必要一律关停，必需字段实施[[全掩码脱敏]]与代号替换。",
   },
   {
     categoryKey: "maintenance",
     categoryTitle: "01 敏感信息维护",
-    categoryTag: "防散落遗漏",
     name: "多子系统更新脱节",
     status: "可优化",
     statusTone: "blue",
-    risk: "各独立子系统版本不同步，脱敏与管控[[未同步生效]]。",
-    measure: "覆盖全平台及独立子后台[[统一同步上线]]，消除版本盲区。",
+    risk: "独立子系统版本不同步，脱敏与管控[[未同步生效]]。",
+    measure: "全平台及独立子后台[[统一同步上线]]，消除版本盲区。",
   },
   {
     categoryKey: "ops",
     categoryTitle: "02 敏感异常操作",
-    categoryTag: "按工种控制",
     name: "报表批量导出",
     status: "可优化",
     statusTone: "blue",
     risk: "一键批量导出名单与流水，基础岗日常无需该权限。",
-    measure: "按工种梳理权限，需保留导出须[[单独申请]]并写明场景。",
+    measure: "按工种收权，保留导出须[[单独申请]]并写明场景。",
   },
   {
     categoryKey: "ops",
     categoryTitle: "02 敏感异常操作",
-    categoryTag: "按工种控制",
     name: "高频与批量查询",
     status: "可优化",
     statusTone: "blue",
-    risk: "短时高频调阅、连续翻页或异常时段查敏，缺乏预警。",
-    measure: "设置调阅预警阈值，触发高频或跨时段即告警并[[中断会话]]。",
+    risk: "短时高频调阅、连续翻页或异常时段查敏无预警。",
+    measure: "设调阅预警阈值，触发高频或跨时段即告警并[[中断会话]]。",
   },
   {
     categoryKey: "ops",
     categoryTitle: "02 敏感异常操作",
-    categoryTag: "按工种控制",
     name: "界面划选与复制",
     status: "待支持",
     statusTone: "amber",
-    risk: "大面积划选与全选批量复制，绕过导出审计。",
+    risk: "大面积划选与全选复制，绕过导出审计。",
     measure: "代码级[[禁用划选与全选]]，高频复制实时预警并全量审计。",
   },
   {
     categoryKey: "modify",
     categoryTitle: "03 敏感信息修改",
-    categoryTag: "防单人作案",
     name: "手机号 · 邮箱 · 提款账户",
     status: "待支持",
     statusTone: "amber",
-    risk: "单人有权限即可直改，缺交叉核验与冷却保护。",
+    risk: "单人可直改，缺交叉核验与冷却保护。",
     measure: "取消单人直改，走工单[[双人复核]]并执行 xx 小时提款冷却。",
   },
   {
     categoryKey: "modify",
     categoryTitle: "03 敏感信息修改",
-    categoryTag: "防单人作案",
     name: "姓名 · 黑白名单",
     status: "待支持",
     statusTone: "amber",
-    risk: "单人可直接改实名或风控名单，缺乏多人留痕。",
+    risk: "单人可直接改实名或风控名单，缺乏留痕。",
     measure: "走线上[[双人复核审批]]（姓名联动实名接口核验），全程留痕。",
   },
   {
     categoryKey: "modify",
     categoryTitle: "03 敏感信息修改",
-    categoryTag: "防单人作案",
     name: "登录 / 资金密码",
     status: "待支持",
     statusTone: "amber",
     risk: "有权限人员可直接重置，存在单点作案隐患。",
-    measure: "禁止人工重置，改走系统自动鉴权或审批流，落实[[人工零接触]]。",
+    measure: "禁止人工重置，改走系统自动鉴权或审批，落实[[人工零接触]]。",
   },
 ];
 
@@ -100,22 +91,22 @@ const traceSteps = [
   {
     id: "01",
     title: "提取关联数据",
-    desc: "筛选高额会员后，在关联查询页把明文数据[[手动复制粘贴至 Excel]]筛选。",
+    desc: "筛选高额会员后，在关联页把明文数据[[手动复制至 Excel]]筛选。",
   },
   {
     id: "02",
     title: "核对敏感信息",
-    desc: "跨模块进入会员管理，批量调阅补全[[姓名、手机、生日、地区、银行卡]]等隐私信息。",
+    desc: "跨模块进入会员管理，批量补全[[姓名、手机、生日、地区、银行卡]]。",
   },
   {
     id: "03",
     title: "传输与清理",
-    desc: "把表格[[截图发给冒充内部人员的私人通讯号]]，随即删除本地原件企图避查。",
+    desc: "将表格[[截图发给冒充内部人员的私人通讯号]]，随即删本地原件避查。",
   },
   {
     id: "04",
     title: "外部非法数据扩散",
-    desc: "外部团伙拿到基础资料后[[补全身份信息]]，对高价值用户实施定向挖角拉拢。",
+    desc: "外部团伙拿到基础资料后[[补全身份]]，定向挖角高价值用户。",
   },
 ];
 

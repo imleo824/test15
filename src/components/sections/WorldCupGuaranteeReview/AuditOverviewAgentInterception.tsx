@@ -191,16 +191,15 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       <ReportSectionHeader title="2.3 代理拦截分析" />
 
       <SummaryBox
-        lead="8 月受 MK 真人代理佣金拦截增加影响冲上年内峰值（2,855.5 万）；其余拦截中代理活动（[[首复存与新增冲刺]]）占 23%、会员首复存占 13%，人头费整体走低仅 7 月因杯赛偏高。"
+        lead="8 月受 MK 真人代理佣金拦截增长影响达年内峰值；其余明细中代理活动（[[首复存与新增冲刺]]）占 23%、会员首复存占 13%，人头费整体走低，仅 7 月因杯赛偏高。"
       />
 
       <ReportKeyMetrics
-        columns={3}
         items={[
           {
             label: "1–9 月代理累计拦截（Q3 占 5,854.86 万）",
             value: "14,494.1 万",
-            note: "月均 1,610.5 万 · 9 月已回落至 1,216.8 万",
+            note: "月均 1,610.5 万 · 9 月回落至 1,216.8 万",
           },
           {
             label: "核心拦截项（基础 + 额外佣金）",
@@ -211,7 +210,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
           {
             label: "年内异常峰值（8 月单月）",
             value: "2,855.5 万",
-            note: "占 1–9 月累计 19.70% · 7 月人头费单月占 53.06%",
+            note: "占 1–9 月 19.70% · 7 月人头费占 53.06%",
             emphasis: true,
           },
         ]}

@@ -236,8 +236,8 @@ const CustomTooltip = ({
       </div>
 
       {item.quarter === "26 Q3" && (
-        <div className="bg-[#f3f1ec] border-l-2 border-l-[#1b3b82] px-2.5 py-1 text-xs font-semibold text-[#1b3b82]">
-          标记：主要是世界杯期间导致
+        <div className="bg-[#f3f1ec] border border-[#e5e2da] px-2.5 py-1 text-xs font-medium text-[#1b3b82]">
+          备注：Q3 含世界杯赛事期
         </div>
       )}
 
@@ -333,7 +333,7 @@ const renderStackedTotalLabel = ({ x, y, width, value, index }: any) => {
             fontWeight={700}
             fontFamily="var(--font-sans, sans-serif)"
           >
-            主要是世界杯期间导致
+            Q3 含世界杯赛事期
           </text>
           <line
             x1={cx}
@@ -517,14 +517,14 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       description={
         scope === "total"
           ? highlightNumbers(
-              "系统错误金额逐季压降（Q1 [[308.99 万]] ➔ Q2 271.71 万 ➔ Q3 185.67 万 ➔ Q4 十月 58.17 万）；Q3 总额冲高至 [[1,338.01 万]]（主要是世界杯期间导致），Q4 回落且全盘总错误率降至 [[0.398%]]（系统 0.217% ➔ [[0.069%]]）。"
+              "系统错误金额逐季下降（Q1 [[308.99 万]] ➔ Q2 271.71 万 ➔ Q3 185.67 万 ➔ Q4 十月 58.17 万）；Q3 总额因世界杯升至 [[1,338.01 万]]，Q4 回落且总错误率降至 [[0.398%]]（系统 0.217% ➔ [[0.069%]]）。"
             )
           : highlightNumbers(
-              "剔除流水类差错后，全盘套利错误率由 Q1 0.229% 降至 Q4 [[0.115%]]（Q3 小幅反弹至 0.155% 主要是世界杯期间导致），系统套利错误率由 0.216% 压降至 [[0.058%]]（-73.1%）。"
+              "剔除流水差错后，全盘套利错误率由 Q1 0.229% 降至 Q4 [[0.115%]]（Q3 因世界杯反弹至 0.155%），系统套利错误率由 0.216% 降至 [[0.058%]]（-73.1%）。"
             )
       }
       bodyHeight="h-auto"
-      footnote="注：左轴堆叠柱为总质检金额（总部错误金额 + 系统错误金额），Q3 金额与错误率阶段性走高主要是世界杯期间导致；Q1–Q3 为整季 3 个月合计，Q4 仅含 10 月实盘数据。"
+      footnote="注：左轴为总质检金额（总部 + 系统）；Q3 走高集中在世界杯赛事期；Q1–Q3 为整季合计，Q4 含 10 月实盘。"
     >
       <div className="flex flex-col h-full justify-between">
         <div className="h-[360px] pt-1">
@@ -595,7 +595,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
                 {chartData.map((entry) => (
                   <Cell
                     key={`hq-cell-${entry.quarter}`}
-                    fill={entry.quarter === "26 Q3" ? "#b8b1a5" : "#cfcbc2"}
+                    fill={entry.quarter === "26 Q3" ? "#78716c" : "#cfcbc2"}
                   />
                 ))}
                 <LabelList dataKey="totalAmountLabel" content={renderStackedTotalLabel} />

@@ -170,19 +170,18 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       <ReportSectionHeader title="2.2 拦截类型与站点分布" />
 
       <SummaryBox
-        lead="Q3 全平台拦截结构中，体育类占 46.60%，其他类（21.25%）以[[电竞与彩票]]为主，代理类占 19.67%，红利类（12.49%）中[[场馆首存与投注豪礼]]合计占 64%。"
+        lead="结构上，「其他类」（21.25%）以[[电竞与彩票]]为主；红利类（12.49%）中[[场馆首存与投注豪礼]]合计占 64%。"
       />
 
       <ReportKeyMetrics
-        columns={3}
         items={[
           {
-            label: "Q3 全平台总拦截（较 Q2 27,233.47 万）",
+            label: "Q3 全平台总拦截（Q2 为 27,233.47 万）",
             value: "29,765.92 万",
             note: "环比 +9.30%（+2,532.45 万）",
           },
           {
-            label: "Top 3 核心站集中度（4 / 8 / 6+9 站）",
+            label: "Top 3 站点集中度（4 / 8 / 6+9 站）",
             value: "58.87%",
             note: "合计 17,523.93 万 · 仅 4 站占 34.82%",
             emphasis: true,

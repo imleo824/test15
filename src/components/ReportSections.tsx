@@ -3,17 +3,11 @@ import { Check } from "lucide-react";
 
 export const ChapterTitle: React.FC<{
   children: React.ReactNode;
-  eyebrow?: string;
   lead?: React.ReactNode;
   className?: string;
-}> = ({ children, eyebrow, lead, className = "" }) => {
+}> = ({ children, lead, className = "" }) => {
   return (
     <div className={`report-chapter-title ${className}`}>
-      {eyebrow && (
-        <div className="text-xs font-semibold text-[#57534e] mb-1">
-          {eyebrow}
-        </div>
-      )}
       <h2>{children}</h2>
       {lead && (
         <div className="mt-2.5 text-[15.5px] sm:text-[16px] text-[#292524] leading-relaxed font-normal w-full">
@@ -93,26 +87,15 @@ export interface KeyMetricItem {
   value: React.ReactNode;
   note?: React.ReactNode;
   emphasis?: boolean;
-  muted?: boolean;
 }
 
 /* 开放式指标条：摒弃边框方盒，依靠顶发丝线、留白与克制字号阶梯呈现关键指标 */
 export const ReportKeyMetrics: React.FC<{
   items: KeyMetricItem[];
-  columns?: 2 | 3 | 4 | 6;
   className?: string;
-}> = ({ items, columns = 3, className = "" }) => {
-  const gridCols =
-    columns === 2
-      ? "grid-cols-1 sm:grid-cols-2"
-      : columns === 3
-      ? "grid-cols-1 md:grid-cols-3"
-      : columns === 4
-      ? "grid-cols-2 lg:grid-cols-4"
-      : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6";
-
+}> = ({ items, className = "" }) => {
   return (
-    <div className={`border-t border-b border-[#e5e2da] py-4 grid ${gridCols} gap-y-4 gap-x-6 items-start ${className}`}>
+    <div className={`border-t border-b border-[#e5e2da] py-4 grid grid-cols-1 md:grid-cols-3 gap-y-4 gap-x-6 items-start ${className}`}>
       {items.map((item, idx) => (
         <div
           key={idx}
@@ -123,11 +106,7 @@ export const ReportKeyMetrics: React.FC<{
           </div>
           <div
             className={`text-2xl sm:text-[26px] font-bold tracking-tight tabular-nums leading-tight ${
-              item.emphasis
-                ? "text-[#1b3b82]"
-                : item.muted
-                ? "text-[#78716c]"
-                : "text-[#141413]"
+              item.emphasis ? "text-[#1b3b82]" : "text-[#141413]"
             }`}
           >
             {item.value}
@@ -146,7 +125,7 @@ export const ReportKeyMetrics: React.FC<{
 export interface ChartLegendItem {
   label: string;
   color: string;
-  shape?: "rect" | "line" | "circle";
+  shape?: "rect" | "line";
 }
 
 export const ReportChartLegend: React.FC<{
@@ -159,10 +138,6 @@ export const ReportChartLegend: React.FC<{
         <span key={idx} className="inline-flex items-center gap-1.5">
           {item.shape === "line" ? (
             <span className="w-4 h-0.5 inline-block shrink-0" style={{ backgroundColor: item.color }} />
-          ) : item.shape === "circle" ? (
-            <svg width="10" height="10" viewBox="0 0 10 10" className="shrink-0" aria-hidden="true">
-              <circle cx="5" cy="5" r="4.5" fill={item.color} />
-            </svg>
           ) : (
             <span className="w-2.5 h-2.5 inline-block shrink-0" style={{ backgroundColor: item.color }} />
           )}
@@ -246,15 +221,13 @@ export interface PipelineStep {
 export const ReportStepPipeline: React.FC<{
   steps: PipelineStep[];
   className?: string;
-  columns?: 3 | 4 | 5 | 6;
+  columns?: 3 | 4 | 6;
 }> = ({ steps, className = "", columns = 6 }) => {
   const colClass =
     columns === 3
       ? "grid-cols-1 sm:grid-cols-3"
       : columns === 4
       ? "grid-cols-2 lg:grid-cols-4"
-      : columns === 5
-      ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
       : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6";
 
   return (

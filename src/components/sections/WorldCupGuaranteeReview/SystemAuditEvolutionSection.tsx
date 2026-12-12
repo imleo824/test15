@@ -146,8 +146,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         <ReportSectionHeader title="4.1 审单模式变化" />
 
         <SummaryBox
-          variant="module"
-          lead="审单模式转向「[[系统自动为主、人工复核为辅]]」，在扩大自动放行同时明确 [[75%]] 为兼顾人效与资损安全的比例上限。"
+          lead="审单转向「[[系统自动为主、人工复核为辅]]」，扩大自动放行并把 [[75%]] 设为兼顾人效与资损安全的上限。"
         />
 
         {/* 统一四块视图：三柱同轴演进（过去 / 现在 / 目标）+ 大括号直连构成拆解 */}
@@ -307,7 +306,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                 </text>
                 <text x="588" y="114" fill="#57534e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
                   当前 15% ➔ 维持 15%，释放 0%
-                  <tspan fill="#78716c">（无优化空间全额兜底）</tspan>
+                  <tspan fill="#78716c">（保留人工复核，暂无压缩空间）</tspan>
                 </text>
 
                 <line x1="498" y1="128" x2="930" y2="128" stroke="#e5e2da" strokeWidth="1" />
@@ -392,7 +391,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                 </div>
                 <div className="text-[#57534e]">
                   <span className="font-bold mr-2">存量风控标签</span>
-                  <span>当前 15% ➔ 维持 15%，释放 0%<span className="text-[#78716c]">（无优化空间全额兜底）</span></span>
+                  <span>当前 15% ➔ 维持 15%，释放 0%<span className="text-[#78716c]">（保留人工复核，暂无压缩空间）</span></span>
                 </div>
               </div>
               <div className="pt-1.5 border-t border-[#e5e2da] flex flex-wrap justify-between gap-2 text-xs">
@@ -404,21 +403,13 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         </div>
       </div>
 
-      {/* 4.2 带来核心收益 */}
+      {/* 4.2 实盘收益 */}
       <div className="report-module-stack">
-        <ReportSectionHeader title="4.2 带来核心收益" />
-
-        <SummaryBox
-          variant="module"
-          lead="系统放量没有牺牲风控质量，在[[成本压降、审单提速与准确率提升]]三项指标上同步改善。"
-        />
+        <ReportSectionHeader title="4.2 实盘收益：降本、提速与准确率" />
 
         {/* 核心收益拆解（降本 · 提速 · 提质）：参照 0.2 年度核心目标完成情况的开放式大字号对照 */}
         <div className="report-module-stack pt-1">
-          <ReportSubmoduleHeader
-            title="核心收益拆解（降本 · 提速 · 提质）"
-            rightContent={<span>三个维度过去与现在对照</span>}
-          />
+          <ReportSubmoduleHeader title="核心收益拆解（降本 · 提速 · 提质）" />
 
           <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2]">
             <div className="hidden lg:grid lg:grid-cols-[128px_128px_360px_minmax(0,1fr)] xl:grid-cols-[144px_140px_400px_minmax(0,1fr)] gap-x-6 xl:gap-x-8 py-2.5 text-[14px] font-semibold text-[#141413] border-b border-[#cfcbc2] whitespace-nowrap">
@@ -500,7 +491,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
           </div>
 
           <p className="text-[13px] text-[#57534e] leading-relaxed tabular-nums">
-            注：加权时效 = 系统放行 0.25 分 + 人工 8.0 分；系统占比由 50.0% 升至 65.0%，均长由 4.13 分降至 2.96 分（+28.2%）。
+            注：加权时效 = 系统 0.25 分 + 人工 8.0 分；系统占比 50.0% ➔ 65.0%，均长 4.13 分 ➔ 2.96 分（+28.2%）。
           </p>
         </div>
 

@@ -41,7 +41,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-3.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
           lead={highlightNumbers(
-            "构建「[[L0 源头控制 - L1 行为防线 - L2 流转管控 - L3 独立监督]]」四道防线：本章聚焦 L3 专职日巡，L0–L2 专项升级见 5.2。"
+            "以权限、操作、流转与日巡筑牢四道防线：本章汇总 L3 日巡结果，L0–L2 改造见 5.2。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">3.0</span>安全合规
@@ -61,7 +61,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-5.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
           lead={highlightNumbers(
-            "围绕[[体育、安全、团伙]]三类高频风险推进专项改造，用系统规则与流程卡控替代零散人工盯防。"
+            "围绕体育套利、内部安全与团伙作弊做专项改造，用系统规则和工单卡控替代人工盯防。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">5.0</span>专项升级
@@ -73,7 +73,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-6.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
           lead={highlightNumbers(
-            "先打通[[全局数据与全线上化流程]]，再深化云盾规则，确保极端突发下业务不断档、守住利润率。"
+            "补齐全局数据与线上流程，持续调优云盾规则，在突发受限时稳住业务与利润率。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">6.0</span>后续计划
@@ -83,4 +83,3 @@ export const WorldCupGuaranteeReview: React.FC = () => {
     </div>
   );
 };
-export default WorldCupGuaranteeReview;

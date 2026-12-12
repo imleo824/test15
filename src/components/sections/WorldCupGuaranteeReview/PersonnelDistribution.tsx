@@ -37,7 +37,7 @@ export const PersonnelDistribution: React.FC = () => {
       accent: true,
       rows: [
         { label: "考核方式", before: "单人考核", after: "按组竞争", emphasis: true },
-        { label: "竞争机制", after: "按组比拼 · 末位淘汰" },
+        { label: "竞争机制", after: "按组排名与末位淘汰" },
         { label: "人均月审单", before: "9,542", after: "17,361 单", note: "+81.9%", emphasis: true },
       ],
     },
@@ -47,9 +47,9 @@ export const PersonnelDistribution: React.FC = () => {
       category: "合规安全",
       accent: false,
       rows: [
-        { label: "职场结构", after: "S / D / F / T 四职场协同" },
+        { label: "职场结构", after: "S / D / F / T 四职场分工" },
         { label: "人力配置", after: "按承载力动态调配" },
-        { label: "属地风险", after: "多点分散 · 降低集中度" },
+        { label: "属地风险", after: "多点分散，降低单点风险" },
       ],
     },
     {
@@ -60,7 +60,7 @@ export const PersonnelDistribution: React.FC = () => {
       rows: [
         { label: "线下群聊", before: "20+ 群", after: "全面关停", emphasis: true },
         { label: "高敏流转", before: "群聊核对", after: "11 项全入工单" },
-        { label: "无效咨询", after: "减少 15%–30%", note: "去重复核对" },
+        { label: "无效咨询", after: "减少 15%–30%", note: "去掉重复核对" },
       ],
     },
   ];
@@ -109,14 +109,14 @@ export const PersonnelDistribution: React.FC = () => {
                       </>
                     )}
                     <span
-                      className={`font-bold ${
+                      className={`font-semibold ${
                         row.emphasis ? "text-[#1b3b82]" : "text-[#141413]"
                       }`}
                     >
                       {row.after}
                     </span>
                     {row.note && (
-                      <span className="text-xs font-semibold text-[#57534e]">
+                      <span className="text-xs font-medium text-[#57534e]">
                         （{row.note}）
                       </span>
                     )}
@@ -132,63 +132,58 @@ export const PersonnelDistribution: React.FC = () => {
       <div className="report-module-stack">
         <ReportSubmoduleHeader
           title="编制趋势"
-          rightContent={<span className="tabular-nums">2025 Q4 ➔ 当前 · 单位：人</span>}
+          rightContent={<span>单位：人</span>}
         />
 
         <ReportTableFrame>
-          <table className="report-standard-table w-full text-left border-collapse min-w-[640px]">
+          <table className="report-standard-table w-full text-left border-collapse min-w-[560px]">
             <thead>
               <tr>
                 <th className="text-left">类型</th>
-                <th className="text-right text-[#57534e] font-medium tabular-nums">25 Q4</th>
                 <th className="text-right text-[#57534e] font-medium tabular-nums">26 Q1</th>
                 <th className="text-right text-[#57534e] font-medium tabular-nums">26 Q2</th>
                 <th className="text-right text-[#57534e] font-medium tabular-nums">26 Q3</th>
                 <th className="text-right text-[#1b3b82] font-semibold tabular-nums">当前</th>
-                <th className="text-right">较 25 Q4 变动</th>
+                <th className="text-right">较 26 Q1 变动</th>
               </tr>
             </thead>
             <tbody className="tabular-nums">
               <tr>
                 <td className="align-middle font-semibold text-[#141413]">外包</td>
-                <td className="align-middle text-right text-[#57534e]">133</td>
                 <td className="align-middle text-right text-[#57534e]">131</td>
                 <td className="align-middle text-right text-[#57534e]">121</td>
                 <td className="align-middle text-right text-[#57534e]">100</td>
                 <td className="align-middle text-right font-bold text-[#1b3b82]">0</td>
-                <td className="align-middle text-right font-semibold text-[#141413]">-100%（-133人）</td>
+                <td className="align-middle text-right font-semibold text-[#141413]">-100%（-131人）</td>
               </tr>
               <tr>
                 <td className="align-middle font-semibold text-[#141413]">远程</td>
-                <td className="align-middle text-right text-[#57534e]">84</td>
                 <td className="align-middle text-right text-[#57534e]">19</td>
                 <td className="align-middle text-right font-semibold text-[#141413]">0</td>
                 <td className="align-middle text-right text-[#57534e]">0</td>
                 <td className="align-middle text-right font-semibold text-[#141413]">0</td>
-                <td className="align-middle text-right font-semibold text-[#141413]">-100%（-84人）</td>
+                <td className="align-middle text-right font-semibold text-[#141413]">-100%（-19人）</td>
               </tr>
               <tr>
                 <td className="align-middle font-semibold text-[#141413]">场地</td>
-                <td className="align-middle text-right text-[#57534e]">307</td>
                 <td className="align-middle text-right text-[#57534e]">365</td>
                 <td className="align-middle text-right text-[#57534e]">366</td>
                 <td className="align-middle text-right text-[#57534e]">356</td>
                 <td className="align-middle text-right font-semibold text-[#141413]">356</td>
                 <td className="align-middle text-right">
-                  <span className="text-[#141413] font-semibold">+16.0%（+49人）</span>
+                  <span className="text-[#141413] font-semibold">-2.5%（-9人）</span>
                 </td>
               </tr>
             </tbody>
             <tfoot className="font-semibold border-t-[1.5px] border-t-[#141413] text-[#141413] tabular-nums">
               <tr>
                 <td className="align-middle font-semibold text-[#141413] text-[15px] py-2.5 pl-0">编制总计</td>
-                <td className="align-middle text-right text-[#141413] text-[15px] py-2.5">524</td>
                 <td className="align-middle text-right text-[#141413] text-[15px] py-2.5">515</td>
                 <td className="align-middle text-right text-[#141413] text-[15px] py-2.5">487</td>
                 <td className="align-middle text-right text-[#141413] text-[15px] py-2.5">456</td>
                 <td className="align-middle font-bold text-right text-[#1b3b82] text-[15px] py-2.5">356</td>
                 <td className="align-middle text-right py-2.5 pr-0">
-                  <span className="text-[#1b3b82] font-bold text-[15px]">-32.1%（-168人）</span>
+                  <span className="text-[#1b3b82] font-bold text-[15px]">-30.9%（-159人）</span>
                 </td>
               </tr>
             </tfoot>
@@ -227,7 +222,7 @@ export const PersonnelDistribution: React.FC = () => {
                   {site.name}
                 </span>
                 <span className="tabular-nums flex items-baseline gap-1.5">
-                  <strong className={`text-lg font-bold ${site.emphasis ? "text-[#1b3b82]" : "text-[#141413]"}`}>
+                  <strong className={`text-lg font-semibold ${site.emphasis ? "text-[#1b3b82]" : "text-[#141413]"}`}>
                     {site.count}
                   </strong>
                   <span className="text-xs text-[#57534e]">人 · {site.share}</span>

@@ -35,23 +35,13 @@ const chartLabelEmphasisStyle = {
   fontWeight: 700,
 };
 
-const chartLabelRiskStyle = {
-  ...chartLabelStyle,
-  fill: "#141413",
-  fontWeight: 700,
-};
-
 export const getChartLabelStyle = (
   value: number,
   values: number[],
-  options: { highlight?: "max" | "min" | "none"; riskBelowZero?: boolean } = {},
+  options: { highlight?: "max" | "min" | "none" } = {},
 ) => {
-  const { highlight = "max", riskBelowZero = true } = options;
+  const { highlight = "max" } = options;
   const finiteValues = values.filter((item) => Number.isFinite(item));
-
-  if (riskBelowZero && value < 0) {
-    return chartLabelRiskStyle;
-  }
 
   if (highlight !== "none" && finiteValues.length > 0) {
     const targetValue = highlight === "min" ? Math.min(...finiteValues) : Math.max(...finiteValues);

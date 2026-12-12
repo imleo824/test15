@@ -254,11 +254,10 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       <ReportSectionHeader title="2.4 体育拦截分析" />
 
       <SummaryBox
-        lead="作弊主要利用[[盘口赔率差]]和小联赛打水套利；通过[[提款审核、团伙排查]]与预警拦截后，按风险轻重执行降水、延迟放款、扣盈利或封号。"
+        lead="作弊聚焦[[盘口赔率差]]与小联赛打水；经提款审核、团伙排查和预警后，按风险轻重做降水、延迟放款、扣盈利或封号处理。"
       />
 
       <ReportKeyMetrics
-        columns={3}
         items={[
           {
             label: "体育批量打水占比（11,573.25 万）",
@@ -267,15 +266,15 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             emphasis: true,
           },
           {
-            label: "Top 3 核心站占比（4 / 6+9 / 8 站）",
+            label: "Top 3 站点占比（4 / 6+9 / 8 站）",
             value: "59.89%",
-            note: "合计 8,306.82 万 · 仅 4 站占 37.94%（5,261.67 万）",
+            note: "合计 8,306.82 万 · 4 站占 37.94%（5,261.67 万）",
             emphasis: true,
           },
           {
             label: "Q3 综合体育拦截率（Q2 为 6.50%）",
             value: "6.60%",
-            note: "环比 +0.10pp · 各系与场馆稳定在 5.81%–6.70%",
+            note: "环比 +0.10pp · 各系/场馆稳于 5.81%–6.70%",
           },
         ]}
       />
@@ -283,7 +282,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-0.5">
         <ReportChartCard
           title="各系别体育拦截率趋势"
-          description={highlightNumbers("Q3 综合拦截率 [[6.60%]]（Q2 为 [[6.50%]]，+0.10pp），B系 6.69%、Y系 6.07%、BW 6.01% 运行平稳。")}
+          description={highlightNumbers("Q3 综合拦截率 [[6.60%]]（Q2 [[6.50%]]，+0.10pp），B系 6.69%、Y系 6.07%、BW 6.01% 运行平稳。")}
           legend={
             <ReportChartLegend
               items={[
@@ -294,7 +293,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
               ]}
             />
           }
-          footnote="注：纵轴放大至 4.5%–7.6% 以凸显系别差异；虚线为综合拦截率趋势。"
+          footnote="注：纵轴截取 4.5%–7.6% 凸显系别差异；虚线为综合拦截率。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={siteSlData} margin={{ ...chartMargins.compact, top: 44 }} barSize={chartBarSize.grouped} barGap={20}>
@@ -344,7 +343,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
               ]}
             />
           }
-          footnote="注：纵轴放大至 4.5%–7.6%；IM 场馆 6.24%→6.13%（-0.11pp），冠名与熊猫同步小幅上行。"
+          footnote="注：纵轴截取 4.5%–7.6%；IM 6.24%→6.13%（-0.11pp），冠名与熊猫小幅上行。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={venueSlData} margin={{ ...chartMargins.compact, top: 44 }} barSize={chartBarSize.grouped} barGap={20}>

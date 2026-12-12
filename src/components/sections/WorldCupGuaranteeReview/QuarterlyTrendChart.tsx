@@ -10,7 +10,6 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Cell,
 } from "recharts";
 import {
   chartAxisTick,
@@ -31,7 +30,7 @@ export interface QuarterlyPoint {
 
 export interface QuarterlyTrendConfig {
   unit: string;
-  chartType: "bar" | "line" | "dualBar" | "barLine";
+  chartType: "bar" | "line" | "barLine";
   seriesLabels?: [string, string];
   data: QuarterlyPoint[];
   yDomain: [number, number];
@@ -56,41 +55,25 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
     secondaryYTickFormatter,
   } = config;
 
-  const hasSecondaryAxis = Boolean(secondaryYDomain);
-  const isDualSeries = chartType === "dualBar" || chartType === "barLine";
-
   return (
     <div className="w-full">
-      {isDualSeries && seriesLabels && (
+      {chartType === "barLine" && seriesLabels && (
         <div className="flex flex-nowrap items-center justify-end gap-x-4 pb-1.5 text-sm font-medium text-[#57534e] whitespace-nowrap">
           <span className="inline-flex items-center gap-1.5 shrink-0">
-            <span
-              className="w-2.5 h-2.5 inline-block shrink-0"
-              style={{
-                backgroundColor:
-                  chartType === "barLine" ? "#78716c" : chartSeriesColors.tertiary,
-              }}
-            />
+            <span className="w-2.5 h-2.5 inline-block shrink-0 bg-[#78716c]" />
             <span>{seriesLabels[0]}</span>
           </span>
           <span className="inline-flex items-center gap-1.5 shrink-0">
-            {chartType === "barLine" ? (
-              <span className="relative inline-flex items-center justify-center w-3.5 h-2.5 shrink-0">
-                <span
-                  className="w-full h-[2px] block"
-                  style={{ backgroundColor: chartSeriesColors.secondary }}
-                />
-                <span
-                  className="absolute w-1.5 h-1.5 block"
-                  style={{ backgroundColor: chartSeriesColors.secondary }}
-                />
-              </span>
-            ) : (
+            <span className="relative inline-flex items-center justify-center w-3.5 h-2.5 shrink-0">
               <span
-                className="w-2.5 h-2.5 inline-block shrink-0"
+                className="w-full h-[2px] block"
                 style={{ backgroundColor: chartSeriesColors.secondary }}
               />
-            )}
+              <span
+                className="absolute w-1.5 h-1.5 block"
+                style={{ backgroundColor: chartSeriesColors.secondary }}
+              />
+            </span>
             <span>{seriesLabels[1]}</span>
           </span>
         </div>
@@ -232,123 +215,6 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                 }}
               />
             </ComposedChart>
-          ) : chartType === "dualBar" ? (
-            <BarChart
-              data={data}
-              margin={{ top: 30, right: hasSecondaryAxis ? 4 : 14, left: 2, bottom: 4 }}
-              barGap={6}
-            >
-              <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
-              <XAxis
-                dataKey="quarter"
-                interval={0}
-                padding={{ left: 14, right: 14 }}
-                tick={{ ...chartAxisTick, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
-                axisLine={{ stroke: chartColors.line }}
-                tickLine={false}
-              />
-              <YAxis
-                yAxisId="left"
-                width={50}
-                domain={yDomain}
-                tickCount={4}
-                tick={{ fill: "#57534e", fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
-                axisLine={false}
-                tickLine={false}
-                tickFormatter={yTickFormatter}
-              />
-              {hasSecondaryAxis && (
-                <YAxis
-                  yAxisId="right"
-                  orientation="right"
-                  width={50}
-                  domain={secondaryYDomain}
-                  tickCount={4}
-                  tick={{ fill: "#1b3b82", fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
-                  axisLine={false}
-                  tickLine={false}
-                  tickFormatter={secondaryYTickFormatter}
-                />
-              )}
-              <Tooltip
-                cursor={{ fill: "rgba(243, 241, 236, 0.7)" }}
-                contentStyle={chartTooltipStyle}
-                itemStyle={chartTooltipItemStyle}
-                labelFormatter={(label) => `${label}`}
-                formatter={(val: any, name: any, item: any) => {
-                  const isSecondary = name === "secondaryValue";
-                  const display = isSecondary
-                    ? item?.payload?.secondaryDisplayValue ?? val
-                    : item?.payload?.displayValue ?? val;
-                  const label = isSecondary
-                    ? seriesLabels?.[1] ?? "指标二"
-                    : seriesLabels?.[0] ?? "指标一";
-                  return [`${display}`, label];
-                }}
-              />
-              <Bar
-                yAxisId="left"
-                dataKey="value"
-                fill={chartSeriesColors.tertiary}
-                radius={chartBarRadius.standard}
-                barSize={22}
-                isAnimationActive={false}
-                label={({ x, y, width, index }: any) => {
-                  const point = data[index];
-                  if (!point || typeof x !== "number" || typeof y !== "number" || typeof width !== "number") {
-                    return null;
-                  }
-                  return (
-                    <text
-                      x={x + width / 2}
-                      y={y - 8}
-                      textAnchor="middle"
-                      fill="#292524"
-                      fontSize={14}
-                      fontWeight={700}
-                      fontFamily="var(--font-sans, sans-serif)"
-                      stroke="#faf9f6"
-                      strokeWidth={4}
-                      paintOrder="stroke fill"
-                      strokeLinejoin="round"
-                    >
-                      {point.displayValue}
-                    </text>
-                  );
-                }}
-              />
-              <Bar
-                yAxisId={hasSecondaryAxis ? "right" : "left"}
-                dataKey="secondaryValue"
-                fill={chartSeriesColors.secondary}
-                radius={chartBarRadius.standard}
-                barSize={22}
-                isAnimationActive={false}
-                label={({ x, y, width, index }: any) => {
-                  const point = data[index];
-                  if (!point || typeof x !== "number" || typeof y !== "number" || typeof width !== "number") {
-                    return null;
-                  }
-                  return (
-                    <text
-                      x={x + width / 2}
-                      y={y - 8}
-                      textAnchor="middle"
-                      fill="#1b3b82"
-                      fontSize={14}
-                      fontWeight={700}
-                      fontFamily="var(--font-sans, sans-serif)"
-                      stroke="#faf9f6"
-                      strokeWidth={4}
-                      paintOrder="stroke fill"
-                      strokeLinejoin="round"
-                    >
-                      {point.secondaryDisplayValue}
-                    </text>
-                  );
-                }}
-              />
-            </BarChart>
           ) : chartType === "bar" ? (
             <BarChart
               data={data}
@@ -384,6 +250,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
               />
               <Bar
                 dataKey="value"
+                fill={chartSeriesColors.secondary}
                 radius={chartBarRadius.standard}
                 barSize={38}
                 isAnimationActive={false}
@@ -410,14 +277,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                     </text>
                   );
                 }}
-              >
-                {data.map((_entry, idx) => (
-                  <Cell
-                    key={`cell-${idx}`}
-                    fill={chartSeriesColors.secondary}
-                  />
-                ))}
-              </Bar>
+              />
             </BarChart>
           ) : (
             <LineChart

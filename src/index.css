@@ -294,19 +294,6 @@
     max-width: none;
   }
 
-  .report-note--chapter {
-    font-size: 16px;
-    color: var(--report-ink);
-    padding: 2px 0;
-    max-width: none;
-  }
-
-  .report-note--module {
-    font-size: 15.5px;
-    padding: 0;
-    max-width: none;
-  }
-
   .report-note-content,
   .report-summary-copy {
     min-width: 0;
@@ -316,8 +303,7 @@
     font-weight: 400;
   }
 
-  .report-note p,
-  .report-note li {
+  .report-note p {
     color: var(--report-body);
     line-height: 1.65;
     font-size: inherit;
@@ -331,16 +317,16 @@
 
   .report-shell .report-core-underline,
   .report-core-underline {
-    color: var(--report-accent);
-    font-weight: 600;
+    color: var(--report-ink-deep);
+    font-weight: 500;
     display: inline;
   }
 
   .report-shell .report-number {
-    color: var(--report-ink-deep);
+    color: inherit;
     font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
-    font-weight: 600;
+    font-weight: inherit;
     display: inline;
     white-space: nowrap;
   }

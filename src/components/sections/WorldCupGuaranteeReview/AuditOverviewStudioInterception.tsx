@@ -118,23 +118,22 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       <ReportSectionHeader title="2.5 工作室拦截明细" />
 
       <ReportKeyMetrics
-        columns={3}
         items={[
           {
             label: "7–9 月工作室拦截总额",
             value: "4,504.27 万",
-            note: "体育（40.39%）、真人（18.13%）、彩票（15.30%）",
+            note: "体育 40.39% · 真人 18.13% · 彩票 15.30%",
           },
           {
             label: "Top 3 站点集中度（Y4 / Y6+Y9 / BD+XK）",
             value: "56.60%",
-            note: "合计 2,549.56 万 · 仅 Y4 站占 35.92%（1,618.01 万）",
+            note: "合计 2,549.56 万 · Y4 占 35.92%（1,618.01 万）",
             emphasis: true,
           },
           {
-            label: "三大核心批量套利占比",
+            label: "三大批量套利占比",
             value: "73.82%",
-            note: "合计 3,324.92 万 · 其余电子/电竞/棋牌合计 26.18%",
+            note: "合计 3,324.92 万 · 电子/电竞/棋牌 26.18%",
             emphasis: true,
           },
         ]}

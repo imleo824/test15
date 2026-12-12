@@ -4,53 +4,45 @@ import { highlightNumbers } from "./utils";
 
 interface FutureStage {
   step: string;
-  tag: string;
   title: string;
   accent?: boolean;
-  points: { k: string; v: string }[];
-  purpose: string;
+  points: { label: string; detail: string }[];
 }
 
 const futureStages: FutureStage[] = [
   {
     step: "01",
-    tag: "先啃苦活 / 脏活 · 补齐基础",
-    title: "全局数据质量 × 流程线上化",
+    title: "数据质量与流程线上化",
     points: [
-      { k: "非标转结构化", v: "把聊天、人工经验拆进标准字段" },
-      { k: "流程全线上化", v: "关掉群对接与手工断层，全程留痕" },
-      { k: "数据齐 · 准 · 快", v: "补齐全局各端数据时效性与丰富度" },
+      { label: "非标转结构化", detail: "把聊天与人工判断经验拆进标准字段" },
+      { label: "流程全线上化", detail: "关掉群对接与手工断层，全程留痕可查" },
+      { label: "数据齐 · 准 · 快", detail: "补齐各端数据时效性与特征密度" },
     ],
-    purpose: "目的：苦活不做，全局系统就是空架子。",
   },
   {
     step: "02",
-    tag: "练出真本事 · 极端也能扛",
-    title: "经营效率 × 高灵活性",
+    title: "经营效率与抗突发灵活性",
     accent: true,
     points: [
-      { k: "不止省工资", v: "不只是平时少几个人头与人力成本" },
-      { k: "扛极端突发", v: "遇政策变动、场地受限、不可抗力能顶住" },
-      { k: "去人力依赖", v: "人手不足时照样转，调规则就能变阵" },
+      { label: "不止省人头", detail: "不止平时少人力成本与工资支出" },
+      { label: "扛极端突发", detail: "政策变动、场地受限或风险冲击能顶住" },
+      { label: "调规则变阵", detail: "弱化对特定人手依赖，策略快速切换" },
     ],
-    purpose: "目的：人不行了或场地受限时，业务不断档。",
   },
   {
     step: "03",
-    tag: "落到账面 · 看最终结果",
-    title: "利润率上升",
+    title: "利润率持续上升",
     accent: true,
     points: [
-      { k: "少漏损", v: "黑产与套利少套走一笔，直接保住毛利" },
-      { k: "少误伤", v: "正常高价值玩家秒放行、不流失" },
-      { k: "低人耗", v: "单量翻倍时人头不用跟着往上涨" },
+      { label: "少漏损保毛利", detail: "黑产套利少走一笔，直接守住毛利" },
+      { label: "好玩家不流失", detail: "正常高价值会员秒放行，保住留存" },
+      { label: "单量翻倍低人耗", detail: "业务放量时审核人力无需同步膨胀" },
     ],
-    purpose: "目的：风控从成本部门变成赚钱保障。",
   },
 ];
 
 export const FuturePlansSection: React.FC = () => {
-  const plans: {
+  const recentPlans: {
     index: string;
     title: string;
     status: string;
@@ -62,15 +54,15 @@ export const FuturePlansSection: React.FC = () => {
       title: "优化会员云盾",
       status: "持续优化",
       targetClosure:
-        "外包已清退为 0（当前 356 人），支撑 26 Q4 编制压降至 288 人 · 系统占比继续向 75% 上限推进",
+        "外包已清零（现 356 人），支撑 26 Q4 编制降至 288 人；系统直出向 75% 上限推进。",
       highlights: [
         {
           title: "规则按周校准",
-          desc: "结合实战拦截与抽查案例，[[按周动态校准]]特征与规则权重，保持策略有效性。",
+          desc: "结合拦截与抽查案例[[按周校准]]特征与权重，保持策略有效。",
         },
         {
           title: "推高系统自动占比",
-          desc: "在守住 25% 人工复核底线的前提下调优阈值，逐步接近 75% [[系统上限]]。",
+          desc: "守住 25% 人工复核底线，调优阈值逼近 75% [[系统上限]]。",
         },
       ],
     },
@@ -79,15 +71,15 @@ export const FuturePlansSection: React.FC = () => {
       title: "落地代理云盾",
       status: "线上问题处理中",
       targetClosure:
-        "解决代理云盾上线初期线上问题 · 代理审核全面落实动态随机派单防廉洁风险",
+        "解决上线初期线上问题，全面推开动态随机派单防范廉洁风险。",
       highlights: [
         {
           title: "代理云盾体系",
-          desc: "梳理[[代理专属特征集]]，把佣金审核与质量分数并入同一套规则；当前正处理上线初期的线上问题。",
+          desc: "梳理[[代理专属特征集]]，将佣金审核与质量分数并入同一规则；正处理上线初期线上问题。",
         },
         {
           title: "动态随机派单",
-          desc: "审核全面落实[[动态随机派单]]，避免审核员与代理固定对接带来的合规风险。",
+          desc: "全面落实[[动态随机派单]]，杜绝审核员与代理固定对接风险。",
         },
       ],
     },
@@ -95,16 +87,218 @@ export const FuturePlansSection: React.FC = () => {
 
   return (
     <div id="section-future-plans" className="report-chapter-content">
-      {/* 6.1 近期重点落地 */}
+      {/* 6.1 长期方向 */}
       <div className="report-module-stack">
-        <ReportSectionHeader
-          title="6.1 近期重点落地"
-          rightContent="会员云盾深化 × 代理云盾推全"
-        />
+        <ReportSectionHeader title="6.1 长期方向：数据打底、抗压与利润率" />
 
-        {/* 非对称 12 列双行编辑规划表 */}
+        {/* 一、大环境与战略选择：增量 vs 存量 */}
+        <div className="report-module-stack">
+          <ReportSubmoduleHeader title="一、战略前提：增量承压，重心转向存量精细化节流" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-5 lg:gap-x-12 items-start">
+            <div className="lg:col-span-5 border-t-[1.5px] border-t-[#cfcbc2] border-b border-b-[#e5e2da] py-4 space-y-2">
+              <div className="text-[15.5px] font-bold text-[#141413]">
+                增量端：空间受限，拉新投入大且不确定
+              </div>
+              <ul className="space-y-1.5 text-[14px] text-[#57534e] leading-relaxed">
+                <li>
+                  · <span className="font-semibold text-[#141413]">渗透见顶、老客洗牌：</span>
+                  多年发展后行业难有大增量，新增多为老客反复洗牌，真新客很少
+                </li>
+                <li>
+                  · <span className="font-semibold text-[#141413]">新地区暂无突破：</span>
+                  新地区暂无增量空间，常规扩新短期受大环境制约
+                </li>
+                <li>
+                  · <span className="font-semibold text-[#141413]">政策叠加收紧：</span>
+                  目标区政策持续高压，拉新边际效应与 ROI 走低
+                </li>
+              </ul>
+            </div>
+
+            <div className="lg:col-span-7 border-t-[2px] border-t-[#1b3b82] border-b border-b-[#cfcbc2] py-4 space-y-2">
+              <div className="text-[15.5px] font-bold text-[#1b3b82]">
+                存量端：核心是节流的精细化方式，收益确定且为增量蓄力
+              </div>
+              <ul className="space-y-1.5 text-[14px] text-[#141413] leading-relaxed">
+                <li>
+                  · <span className="font-semibold text-[#141413]">存量核心在精细化节流：</span>
+                  不依赖外部宽松，靠精细化风控与提效深挖现有盘子利润
+                </li>
+                <li>
+                  · <span className="font-semibold text-[#141413]">确定收益并为增量留窗：</span>
+                  高 ROI 增量路径未现前，节流收益确定，也为重启增量攒足时间与储备
+                </li>
+                <li>
+                  · <span className="font-semibold text-[#1b3b82]">当下核心指向：</span>
+                  {highlightNumbers("把能力留在系统、走通[[数据打底 ➔ 经营效率 ➔ 利润率]]，即存量精细化节流核心")}
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* 二、存量节流原则：把能力留在系统上，不赌在人身上 */}
+        <div className="report-module-stack pt-1">
+          <ReportSubmoduleHeader title="二、存量节流原则：把能力留在系统上，不赌在人身上" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-4 lg:gap-x-10 border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2] py-3.5 items-start">
+            <div className="lg:col-span-5 space-y-1">
+              <div className="text-[15px] font-bold text-[#57534e]">
+                赌在人身上：会波动，也会流失
+              </div>
+              <p className="text-[14px] text-[#57534e] leading-relaxed">
+                人会离职、水平参差，经验随人走清零；且伴随刚性成本与泄密越权隐患，突发受限难补位。
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 space-y-1">
+              <div className="text-[15px] font-bold text-[#1b3b82]">
+                留在系统上：才是公司的硬资产
+              </div>
+              <p className="text-[14px] text-[#141413] leading-relaxed">
+                规则、特征与线上流程留在公司账上，可复用、不离职；样本越跑越准，边际成本随单量摊薄。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* 三、三阶演进路径：宏观因果图（左）+ 实务拆解（右），互不重复 */}
+        <div className="report-module-stack pt-1">
+          <ReportSubmoduleHeader title="三、三阶落地路径：数据质量 ➔ 经营效率 ➔ 利润率" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-6 lg:gap-x-10 items-stretch">
+            {/* 左侧：纯粹的三阶因果骨架图 */}
+            <div className="lg:col-span-5 flex items-center justify-center lg:justify-start">
+              <svg
+                viewBox="0 0 420 326"
+                className="w-full h-auto select-none block"
+                role="img"
+                aria-label="长期演进三阶因果图：01 数据质量与流程线上化，才有 02 经营效率与抗突发灵活性，才有 03 利润率持续上升"
+              >
+                <defs>
+                  <marker id="fp-step-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                    <polygon points="0,0.5 7,3.5 0,6.5" fill="#1b3b82" />
+                  </marker>
+                </defs>
+
+                {/* 01 -> 02 垂直连接 */}
+                <line
+                  x1="210"
+                  y1="86"
+                  x2="210"
+                  y2="115"
+                  stroke="#1b3b82"
+                  strokeWidth="1.65"
+                  markerEnd="url(#fp-step-arrow)"
+                />
+                <text
+                  x="222"
+                  y="107"
+                  fill="#1b3b82"
+                  fontSize="12"
+                  fontWeight="700"
+                  fontFamily="var(--font-sans, sans-serif)"
+                >
+                  才有
+                </text>
+
+                {/* 02 -> 03 垂直连接 */}
+                <line
+                  x1="210"
+                  y1="202"
+                  x2="210"
+                  y2="231"
+                  stroke="#1b3b82"
+                  strokeWidth="1.65"
+                  markerEnd="url(#fp-step-arrow)"
+                />
+                <text
+                  x="222"
+                  y="223"
+                  fill="#1b3b82"
+                  fontSize="12"
+                  fontWeight="700"
+                  fontFamily="var(--font-sans, sans-serif)"
+                >
+                  才有
+                </text>
+
+                {/* 层级 01：开放顶线 */}
+                <g>
+                  <rect x="6" y="6" width="408" height="80" fill="#f3f1ec" />
+                  <line x1="6" y1="6" x2="414" y2="6" stroke="#141413" strokeWidth="2.5" />
+                  <line x1="6" y1="86" x2="414" y2="86" stroke="#cfcbc2" strokeWidth="1" />
+                  <text x="24" y="36" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                    01  数据质量与流程线上化
+                  </text>
+                  <text x="24" y="62" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+                    先把苦活做实，系统才有米下锅
+                  </text>
+                </g>
+
+                {/* 层级 02：开放顶线 */}
+                <g>
+                  <rect x="6" y="122" width="408" height="80" fill="#f3f1ec" />
+                  <line x1="6" y1="122" x2="414" y2="122" stroke="#1b3b82" strokeWidth="2.5" />
+                  <line x1="6" y1="202" x2="414" y2="202" stroke="#cfcbc2" strokeWidth="1" />
+                  <text x="24" y="152" fill="#1b3b82" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                    02  经营效率与抗突发灵活性
+                  </text>
+                  <text x="24" y="178" fill="#141413" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+                    脱离对人海与特定人手的依赖，突发受限照样不断档
+                  </text>
+                </g>
+
+                {/* 层级 03 */}
+                <g>
+                  <rect x="6" y="238" width="408" height="80" fill="#1b3b82" />
+                  <text x="24" y="268" fill="#faf9f6" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                    03  利润率持续上升
+                  </text>
+                  <text x="24" y="294" fill="#e5e2da" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+                    风控从成本部门转化为利润保障
+                  </text>
+                </g>
+              </svg>
+            </div>
+
+            {/* 右侧：与左侧三阶一一对齐的实务落点 */}
+            <div className="lg:col-span-7 border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2] divide-y divide-[#e5e2da] flex flex-col justify-between">
+              {futureStages.map((stage) => (
+                <div key={stage.step} className="py-3.5 flex-1 flex flex-col justify-center space-y-2">
+                  <div className="text-[15.5px] sm:text-[16.5px] font-bold text-[#141413] tabular-nums">
+                    <span className={stage.accent ? "text-[#1b3b82] mr-2" : "text-[#141413] mr-2"}>
+                      {stage.step}
+                    </span>
+                    {stage.title}
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-5 gap-y-2">
+                    {stage.points.map((pt) => (
+                      <div key={pt.label} className="space-y-0.5">
+                        <div className="text-[13.5px] font-semibold text-[#141413]">
+                          {pt.label}
+                        </div>
+                        <div className="text-[13px] text-[#57534e] leading-snug">
+                          {pt.detail}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 6.2 近期重点 */}
+      <div className="report-module-stack">
+        <ReportSectionHeader title="6.2 近期重点：会员深化与代理落地" />
+
         <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2] divide-y divide-[#e5e2da]">
-          {plans.map((plan) => (
+          {recentPlans.map((plan) => (
             <div
               key={plan.index}
               className="grid grid-cols-1 lg:grid-cols-12 gap-y-4 lg:gap-x-8 py-4.5 items-start"
@@ -148,112 +342,9 @@ export const FuturePlansSection: React.FC = () => {
           ))}
         </div>
       </div>
-
-      {/* 6.2 未来持续方向：开放式三阶因果 + 资产对照 */}
-      <div className="report-module-stack">
-        <ReportSectionHeader
-          title="6.2 未来持续方向"
-          rightContent="全局打底 ➔ 人不行时系统顶上 ➔ 最终拉高利润率"
-        />
-
-        {/* 三阶演进因果：无框线顶栏分列 + 清晰因果连接 */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_28px_1fr_28px_1fr] gap-y-5 gap-x-2 items-stretch border-b border-[#cfcbc2] pb-5">
-          {futureStages.map((stage, idx) => (
-            <React.Fragment key={stage.step}>
-              {idx > 0 && (
-                <div className="hidden lg:flex flex-col items-center justify-center pt-5 text-[#1b3b82] select-none">
-                  <span className="text-[11px] font-semibold leading-none mb-1">才有</span>
-                  <span className="text-sm font-bold leading-none">➔</span>
-                </div>
-              )}
-
-              <div
-                className={`border-t-[2px] pt-3 flex flex-col justify-between gap-3 ${
-                  stage.accent ? "border-t-[#1b3b82]" : "border-t-[#141413]"
-                }`}
-              >
-                <div className="space-y-2.5">
-                  <div className="space-y-0.5">
-                    <div
-                      className={`text-[13px] font-semibold tabular-nums ${
-                        stage.accent ? "text-[#1b3b82]" : "text-[#57534e]"
-                      }`}
-                    >
-                      {stage.step} · {stage.tag}
-                    </div>
-                    <h4 className="text-[17px] sm:text-lg font-bold text-[#141413] tracking-tight">
-                      {stage.title}
-                    </h4>
-                  </div>
-
-                  <div className="divide-y divide-[#edeae2] border-t border-[#e5e2da]">
-                    {stage.points.map((pt) => (
-                      <div key={pt.k} className="py-1.5 flex items-baseline gap-2.5 text-sm">
-                        <span className="font-semibold text-[#141413] shrink-0 w-[82px]">
-                          {pt.k}
-                        </span>
-                        <span className="text-[#57534e] leading-snug">{pt.v}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div
-                  className={`pt-2 border-t border-[#e5e2da] text-[13.5px] font-semibold ${
-                    stage.accent ? "text-[#1b3b82]" : "text-[#141413]"
-                  }`}
-                >
-                  {stage.purpose}
-                </div>
-              </div>
-            </React.Fragment>
-          ))}
-        </div>
-
-        {/* 资产属性对照：非对称 5/7 编辑对比 */}
-        <div className="report-module-stack pt-1">
-          <ReportSubmoduleHeader
-            title="核心认知对照：为什么必须把能力沉淀在系统上"
-            rightContent={<span>人会波动与流失 · 系统资产可沉淀复用</span>}
-          />
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-4">
-            <div className="lg:col-span-5 border-t-[1.5px] border-t-[#cfcbc2] pt-2.5 space-y-1">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[15px] font-bold text-[#141413]">
-                  人：是资产，也不是资产
-                </span>
-                <span className="text-[13px] font-medium text-[#57534e] shrink-0">
-                  不稳 · 易成负资产
-                </span>
-              </div>
-              <p className="text-sm text-[#292524] leading-relaxed">
-                {highlightNumbers(
-                  "人说走就走、水平参差不齐，经验装在脑子里离职即清零；同时伴随刚性人力成本与泄密、越权、误判风险——遇政策或场地突发受限，人手更难即时顶上。"
-                )}
-              </p>
-            </div>
-
-            <div className="lg:col-span-7 border-t-[2px] border-t-[#1b3b82] pt-2.5 space-y-1">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[15px] font-bold text-[#141413]">
-                  以系统为核心的自动化：一定是硬资产
-                </span>
-                <span className="text-[13px] font-semibold text-[#1b3b82] shrink-0">
-                  可沉淀 · 可升级
-                </span>
-              </div>
-              <p className="text-sm text-[#292524] leading-relaxed">
-                {highlightNumbers(
-                  "规则、特征、模型与线上流程沉淀在公司账上，不会离职、可复用、可持续升级，越跑越准；啃完[[全局数据与线上化的苦活]]，系统平时省人效、突发时顶上不断档，最终兑现[[利润率上升]]。"
-                )}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   );
 };
+
 
 

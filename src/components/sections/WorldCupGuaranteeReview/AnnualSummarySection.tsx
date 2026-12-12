@@ -60,7 +60,7 @@ const dimensions: DimensionBlock[] = [
       ],
     },
     summaryExplanation:
-      "云盾替代人工审单，远程与外包全面清零（0 人 0 订单），在职人数由 524 人降至当前 356 人、Q4 目标 [[288 人]]（-45.0%），人均月审单量提升 +81.9%。",
+      "云盾替代人工，远程与外包清零（0 人 0 订单），在职人数由 524 人降至当前 356 人，Q4 目标 [[288 人]]（-45.0%），人均月审单提升 +81.9%。",
   },
   {
     index: "02",
@@ -86,7 +86,7 @@ const dimensions: DimensionBlock[] = [
       ],
     },
     summaryExplanation:
-      "系统直出率升至 [[65.00%]]，叠加跨部门流转入线上工单、去掉冗余核对，加权审单均长由 4.13 分降至 [[2.96 分]]（系统 0.25 分 / 人工 8.00 分）。",
+      "系统直出率升至 [[65.00%]]，跨部门流转入单并去重核对，加权审单均长由 4.13 分降至 [[2.96 分]]（系统 0.25 分 / 人工 8.00 分）。",
   },
   {
     index: "03",
@@ -112,7 +112,7 @@ const dimensions: DimensionBlock[] = [
       ],
     },
     summaryExplanation:
-      "低风险单秒放、人工聚焦高危单并按周回溯补强规则库，系统质检差错率由 0.141% 降至 [[0.072%]]（准确率提升 1.96 倍）。",
+      "低风险单秒级直放，人工专审高危单并按周回溯修规，系统质检差错率由 0.141% 降至 [[0.072%]]（准确率提升 1.96 倍）。",
   },
   {
     index: "04",
@@ -138,7 +138,7 @@ const dimensions: DimensionBlock[] = [
       ],
     },
     summaryExplanation:
-      "依托 [[L0–L3 四道防线]]与日常专职巡检、敏感操作全量留痕，内控违规人数由 248 人压降至 [[192 人]]（净减 56 人）。",
+      "建成 [[L0–L3 四道防线]]、专职日巡与敏感操作全留痕，内控违规指标由 248 降至 [[192]]（净减 56）。",
   },
   {
     index: "05",
@@ -175,7 +175,7 @@ const dimensions: DimensionBlock[] = [
       ],
     },
     summaryExplanation:
-      "扭转人工审单**「留不住、不均齐、难管住」**困局，将一线经验沉淀为 50+ 项规则与 100+ 项特征，转化为[[可复用的组织资产]]。",
+      "改变人工「留不住、标准不齐、难管住」局面，将一线经验沉淀为 50+ 规则与 100+ 特征，形成[[可复用风控资产]]。",
   },
 ];
 
@@ -183,27 +183,27 @@ const earlyYearPillars = [
   {
     index: "01",
     title: "组织升级",
-    directive: "优胜劣汰 · 编制重塑",
+    directive: "压缩编制、重塑考核",
     detail:
-      "取消远程与外包至 0 人 0 订单，从单人考核升级为按组竞争，总编制 524 ➔ 356 ➔ 目标 288 人。",
+      "清退远程与外包至 0 人 0 订单，改单人考核为按组竞争，编制 524 ➔ 356 ➔ 目标 288 人。",
     targetChapter: "1.0 组织升级",
     targetHref: "#section-1.0",
   },
   {
     index: "02",
     title: "安全合规",
-    directive: "四道防线 · 内控升级",
+    directive: "管住权限与线下群",
     detail:
-      "按岗拆权、敏感操作受控、关停线下群入工单，配 L3 专职日巡与追责止损。",
+      "按岗拆权、限制敏感操作、关停线下群入工单，配 L3 专职日巡与追责挽损。",
     targetChapter: "3.0 安全合规",
     targetHref: "#section-3.0",
   },
   {
     index: "03",
     title: "云盾审核",
-    directive: "系统主导 · 经验资产化",
+    directive: "系统接管低风险单",
     detail:
-      "低风险单系统秒级直放，高危单交人工专审，经验沉淀为 50+ 规则与 100+ 特征。",
+      "低风险单秒级直放，人工聚焦高危单，经验沉淀为 50+ 规则与 100+ 特征。",
     targetChapter: "4.0 云盾审核",
     targetHref: "#section-4.0",
   },
@@ -214,29 +214,29 @@ const strategicDirections = [
     chapterId: "1.0",
     chapterTitle: "组织升级",
     targets: "人效",
-    direction: "精简编制与调配职场",
-    summary: "清退外包远程并优化职场分布，压降人力同时推升人均月审单量。",
+    direction: "精简编制并调整职场",
+    summary: "清退外包与远程，集中职场分布，压降人力同时拉升人均月审单。",
   },
   {
     chapterId: "3.0",
     chapterTitle: "安全合规",
     targets: "安全 · 时效",
     direction: "四道防线与专职日巡",
-    summary: "敏感操作全量留痕，L3 专岗每日巡检明文、红利与 IM 风险。",
+    summary: "敏感操作全留痕，L3 专岗日巡明文、红利、改参、登录与 IM 风险。",
   },
   {
     chapterId: "4.0",
     chapterTitle: "云盾审核",
     targets: "人效 · 时效 · 质量 · 资产",
-    direction: "云盾三层机制与周度校准",
-    summary: "系统直出 65.00%、差错率降至 0.072%，每周抽查样本修正规则。",
+    direction: "三层分流与周度校准",
+    summary: "系统直出 65.00%、差错率降至 0.072%，每周抽查样本修规。",
   },
   {
     chapterId: "5.0",
     chapterTitle: "专项升级",
     targets: "安全 · 质量",
-    direction: "体育、安全与团伙三大攻坚",
-    summary: "体育先C后B专审；安全凭单拆权入工单；团伙三轨及打负模型落地。",
+    direction: "体育、安全与团伙攻坚",
+    summary: "体育先 C 后 B 专审，安全凭单拆权入单，团伙推三轨识别与打负模型。",
   },
 ];
 
@@ -299,16 +299,13 @@ export const AnnualSummarySection: React.FC = () => {
     <div id="section-annual-summary" className="report-chapter-content">
       {/* 0.1 年初思考：非对称 4/8 编辑分栏 */}
       <div className="report-module-stack">
-        <ReportSectionHeader
-          title="0.1 年初思考：工作思路与重点"
-          rightContent={<span>年初定位与三大推进主线</span>}
-        />
+        <ReportSectionHeader title="0.1 年初思路：五项目标与三条主线" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-5 lg:gap-x-10 items-start pt-1">
           <div className="lg:col-span-4">
             <p className="text-[15.5px] sm:text-[16.5px] font-medium text-[#141413] leading-relaxed">
               {highlightNumbers(
-                "2026 年围绕「[[人效、时效、质量、安全、资产]]」五项目标，将风控重心由单点拦截升级为[[质量效率并重与平台全局安全]]。"
+                "2026 年围绕「[[人效、时效、质量、安全、资产]]」五项目标，风控重心转向[[质量效率并重与平台安全]]。"
               )}
             </p>
           </div>
@@ -345,12 +342,9 @@ export const AnnualSummarySection: React.FC = () => {
         </div>
       </div>
 
-      {/* 0.2 年度核心目标完成情况 */}
+      {/* 0.2 核心目标完成情况 */}
       <div id="section-0.2" className="report-module-stack scroll-mt-6">
-        <ReportSectionHeader
-          title="0.2 年度核心目标完成情况"
-          rightContent={<span>五个目标前后对比与过程演进</span>}
-        />
+        <ReportSectionHeader title="0.2 核心目标完成情况" />
 
         <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2]">
           <div className="hidden lg:grid lg:grid-cols-[84px_490px_minmax(0,1fr)] xl:grid-cols-[96px_556px_minmax(0,1fr)] gap-x-6 xl:gap-x-8 py-2.5 text-sm font-semibold text-[#141413] border-b border-[#cfcbc2] whitespace-nowrap">
@@ -364,12 +358,9 @@ export const AnnualSummarySection: React.FC = () => {
         </div>
       </div>
 
-      {/* 0.3 推进路径：各章主要做法（开放式索引矩阵表，避免卡片复制） */}
+      {/* 0.3 分章落地脉络 */}
       <div className="report-module-stack">
-        <ReportSectionHeader
-          title="0.3 推进路径：各章主要做法"
-          rightContent={<span>对应 1.0 · 3.0 · 4.0 · 5.0 章节</span>}
-        />
+        <ReportSectionHeader title="0.3 分章落地脉络" />
 
         <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2] divide-y divide-[#e5e2da]">
           {strategicDirections.map((item) => (

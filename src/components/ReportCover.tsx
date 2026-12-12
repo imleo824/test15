@@ -9,13 +9,13 @@ interface SectionItem {
 
 export const ReportCover: React.FC = () => {
   const sections: SectionItem[] = [
-    { id: "0.0", title: "年度总结", scope: "年初思路 · 核心目标达成 · 分章行动索引" },
-    { id: "1.0", title: "组织升级", scope: "组织优化 · 编制压降（524 ➔ 356）· 职场分布" },
-    { id: "2.0", title: "数据概览", scope: "拦截规模 · 处理时效 · 代理 / 体育 / 工作室 / 高V明细" },
-    { id: "3.0", title: "安全合规", scope: "L0–L3 四道防线 · L3 敏感巡检与违规稽查" },
-    { id: "4.0", title: "云盾审核", scope: "三层框架与运行流程 · 模式演进 · 核心收益" },
-    { id: "5.0", title: "专项升级", scope: "体育先C后B流 · 安全 L0–L2 落地 · 团伙三轨实战" },
-    { id: "6.0", title: "后续计划", scope: "优化会员云盾 · 落地代理云盾 · 系统资产演进" },
+    { id: "0.0", title: "年度总结", scope: "年初思路、五项目标与各章脉络" },
+    { id: "1.0", title: "组织升级", scope: "清退外包与远程、压降编制（524 ➔ 356）" },
+    { id: "2.0", title: "数据概览", scope: "拦截规模、时效及代理/体育/工作室/高 V 明细" },
+    { id: "3.0", title: "安全合规", scope: "四道安全防线与 L3 日巡稽查" },
+    { id: "4.0", title: "云盾审核", scope: "三层框架、审单占比迁移与实盘收益" },
+    { id: "5.0", title: "专项升级", scope: "体育先 C 后 B、安全 L0–L2 与团伙三轨识别" },
+    { id: "6.0", title: "后续计划", scope: "长期演进、会员云盾深化与代理云盾落地" },
   ];
 
   return (
@@ -29,7 +29,7 @@ export const ReportCover: React.FC = () => {
             </div>
             <h1>{FA.reportTitle}</h1>
             <p className="text-sm sm:text-[15.5px] text-[#57534e] leading-relaxed max-w-[36ch]">
-              以云盾自动审单、四道安全防线与组织提效为主线，复盘年度执行结果与后续演进方向。
+              围绕云盾自动审单、四道安全防线与编制调整，复盘全年成效与后续安排。
             </p>
           </div>
 

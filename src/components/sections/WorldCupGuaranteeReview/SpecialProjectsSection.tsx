@@ -19,7 +19,7 @@ const safetyDeltaRows = [
     id: "02",
     tier: "L1 行为防线 · 敏感操作",
     before: "敏感字段散落各页，可批量导出且单人直改",
-    upgrade: "全掩码收口 + 高频熔断 + 双人复核冷却",
+    upgrade: "全掩码遮蔽 + 高频熔断 + 双人复核冷却",
     outcome: "阻断拖库复制与单点篡改，改卡改密人工零接触。",
   },
   {
@@ -67,7 +67,7 @@ export const SpecialProjectsSection: React.FC = () => {
                       {row.tier}
                     </td>
                     <td className="text-[#57534e]">{row.before}</td>
-                    <td className="font-semibold text-[#1b3b82]">{row.upgrade}</td>
+                    <td className="font-medium text-[#141413]">{row.upgrade}</td>
                     <td className="text-[#141413]">{row.outcome}</td>
                   </tr>
                 ))}
@@ -103,5 +103,3 @@ export const SpecialProjectsSection: React.FC = () => {
     </div>
   );
 };
-
-export default SpecialProjectsSection;

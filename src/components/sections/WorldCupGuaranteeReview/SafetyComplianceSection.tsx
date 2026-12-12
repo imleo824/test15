@@ -17,6 +17,3 @@ export const SafetyComplianceSection: React.FC = () => {
     </div>
   );
 };
-
-export default SafetyComplianceSection;
-

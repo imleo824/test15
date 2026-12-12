@@ -19,7 +19,7 @@ const permissionItems: PermissionItem[] = [
     status: "已支持",
     isSupported: true,
     applicableScope: "核心专岗日常工作（如风控）",
-    rule: "仅面向少数专岗开放；全量操作 100% [[独立留痕并每日巡检]]。",
+    rule: "仅限少数专岗开放；全量操作 100% [[独立留痕、每日巡检]]。",
     controlMeasure: "全量留痕 + 异常预警",
   },
   {
@@ -28,7 +28,7 @@ const permissionItems: PermissionItem[] = [
     status: "待支持",
     isSupported: false,
     applicableScope: "专项排查、跨部短期支援",
-    rule: "线上申请并指定[[有效窗口]]（如 2 小时或当日），到期自动回收。",
+    rule: "线上申请并设定[[有效窗口]]（如 2 小时/当日），到期自动回收。",
     controlMeasure: "到期自动失效、无残留",
   },
   {
@@ -37,7 +37,7 @@ const permissionItems: PermissionItem[] = [
     status: "待支持",
     isSupported: false,
     applicableScope: "一线客服、常规审核、经办",
-    rule: "平时无查询入口；仅派单时临时放开该笔单关联信息，[[单结权销]]。",
+    rule: "平时无查询入口；派单时仅放开该笔单关联信息，[[单结权销]]。",
     controlMeasure: "以单定权、单结权销",
   },
 ];

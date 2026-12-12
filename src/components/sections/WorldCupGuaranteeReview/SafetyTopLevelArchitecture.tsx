@@ -26,10 +26,7 @@ const systemDefenses = [
 export const SafetyTopLevelArchitecture: React.FC = () => {
   return (
     <div className="report-module-stack">
-      <ReportSubsectionHeader
-        title="顶层架构：系统防线 + 专人兜底"
-        rightContent={<span>系统规则先防 · 流程线上锁死 · 专职人力兜底</span>}
-      />
+      <ReportSubsectionHeader title="顶层架构：系统防线 + 专人复核" />
 
       <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2] pt-4 pb-4 space-y-4">
         {/* 第一层：三大系统前置防线 */}
@@ -58,33 +55,22 @@ export const SafetyTopLevelArchitecture: React.FC = () => {
           ))}
         </div>
 
-        {/* 第二层：专职人力兜底基座 */}
+        {/* 第二层：专职人员复核防线 */}
         <div className="border-t border-[#141413] pt-3.5 space-y-2.5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div className="text-[15px] font-semibold text-[#141413]">
-              <span className="text-[#1b3b82] mr-2">最底层基座 · 人</span>
-              专职人力兜底防线
-            </div>
-            <span className="text-[13px] text-[#57534e]">
-              接管异常告警 · 主动排雷与追责止损
-            </span>
+          <div className="text-[15px] font-semibold text-[#141413]">
+            <span className="text-[#1b3b82] mr-2">最后一道防线 · 人</span>
+            专职内控复核
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2.5 pt-0.5">
-            <div className="flex items-baseline justify-between gap-4 border-t border-[#e5e2da] pt-2">
-              <div>
-                <div className="text-[15px] font-semibold text-[#141413]">敏感组</div>
-                <div className="text-sm text-[#57534e]">明文回显 · 红利 · 改参 · 登录 · 导出日清核查</div>
-              </div>
-              <span className="text-[13px] font-semibold text-[#1b3b82] shrink-0">预警核查 · 日常巡检</span>
+            <div className="border-t border-[#e5e2da] pt-2">
+              <div className="text-[15px] font-semibold text-[#141413]">敏感组</div>
+              <div className="text-sm text-[#57534e]">明文回显 · 红利 · 改参 · 登录 · 导出日清核查</div>
             </div>
 
-            <div className="flex items-baseline justify-between gap-4 border-t border-[#e5e2da] pt-2">
-              <div>
-                <div className="text-[15px] font-semibold text-[#141413]">稽查组</div>
-                <div className="text-sm text-[#57534e]">VM/IM 监控 · 忠诚度测试 · 外部钓鱼排查</div>
-              </div>
-              <span className="text-[13px] font-semibold text-[#1b3b82] shrink-0">主动排雷 · 追责止损</span>
+            <div className="border-t border-[#e5e2da] pt-2">
+              <div className="text-[15px] font-semibold text-[#141413]">稽查组</div>
+              <div className="text-sm text-[#57534e]">VM/IM 监控 · 忠诚度测试 · 外部钓鱼排查</div>
             </div>
           </div>
         </div>
