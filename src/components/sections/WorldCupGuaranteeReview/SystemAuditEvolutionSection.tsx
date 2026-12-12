@@ -43,6 +43,128 @@ const abnormalScanItems = [
   { category: "行为", seq: 31, name: "快进快出", score: "+20分" },
 ];
 
+interface CoreBenefitItem {
+  target: string;
+  before: string;
+  after: string;
+  changeLabel: string;
+  change: string;
+  accentChange?: boolean;
+  explanation: string;
+}
+
+interface CoreBenefitDimension {
+  index: string;
+  title: string;
+  subtitle: string;
+  items: CoreBenefitItem[];
+}
+
+const coreBenefitDimensions: CoreBenefitDimension[] = [
+  {
+    index: "01",
+    title: "降低成本",
+    subtitle: "约 250w / 月",
+    items: [
+      {
+        target: "系统出单",
+        before: "50.4%",
+        after: "65.0%",
+        changeLabel: "占比增幅",
+        change: "+29.0%",
+        accentChange: true,
+        explanation: "低风险订单秒级直出，[[占比净增 14.6pp]]（1-8 月均值 49.77%）。",
+      },
+      {
+        target: "外包审单",
+        before: "9.7%",
+        after: "0%",
+        changeLabel: "清退压降",
+        change: "-100%",
+        accentChange: true,
+        explanation: "已全部清退 133 名外包（现 0 人 0 订单），省本近 100w/月 + 减损 50w+/月 = [[150w/月]]。",
+      },
+      {
+        target: "总部人工",
+        before: "40.0%",
+        after: "35.0%",
+        changeLabel: "占比压降",
+        change: "-12.5%",
+        accentChange: false,
+        explanation: "减少 25w 单、释放约 30 人工作量，理论降本[[约 100w/月]]。",
+      },
+    ],
+  },
+  {
+    index: "02",
+    title: "提升时效",
+    subtitle: "单均 -1.17 分",
+    items: [
+      {
+        target: "全盘均长",
+        before: "4.13分",
+        after: "2.96分",
+        changeLabel: "总体提速",
+        change: "+28.2%",
+        accentChange: true,
+        explanation: "500w 单测算加权停留由 4.13 分降至 2.96 分，净省 1.17 分钟。",
+      },
+      {
+        target: "优质客户 (65%)",
+        before: "原约 8 分",
+        after: "系统自动",
+        changeLabel: "放行耗时",
+        change: "15秒内",
+        accentChange: true,
+        explanation: "新增释放 75w 单与存量优质单（共 325w 单）[[秒级放行]]。",
+      },
+      {
+        target: "风险玩家 (35%)",
+        before: "混杂排查",
+        after: "人工复核",
+        changeLabel: "闭环耗时",
+        change: "10分内",
+        accentChange: false,
+        explanation: "系统预审先标出风险点，专人集中复核，10 分钟内处理完结。",
+      },
+    ],
+  },
+  {
+    index: "03",
+    title: "提升质量",
+    subtitle: "差错率 -48.9%",
+    items: [
+      {
+        target: "系统自比",
+        before: "0.141%",
+        after: "0.072%",
+        changeLabel: "质量提升",
+        change: "1.96倍",
+        accentChange: true,
+        explanation: "系统放量同时，自身质检差错率由 0.141% 降至 [[0.072%]]。",
+      },
+      {
+        target: "对比外包",
+        before: "1.910%",
+        after: "0.072%",
+        changeLabel: "质量领先",
+        change: "26.5倍",
+        accentChange: true,
+        explanation: "已全部清退外包审核（0 人 0 订单），消除质量波动与内控隐患。",
+      },
+      {
+        target: "对比总部",
+        before: "0.840%",
+        after: "0.072%",
+        changeLabel: "质量领先",
+        change: "11.6倍",
+        accentChange: true,
+        explanation: "释放总部人手集中处理高危、复杂和大额订单。",
+      },
+    ],
+  },
+];
+
 export const SystemAuditEvolutionSection: React.FC = () => {
   const [showAllScanRows, setShowAllScanRows] = useState(false);
   const [showWeeklyTuningDetail, setShowWeeklyTuningDetail] = useState(false);
@@ -335,132 +457,91 @@ export const SystemAuditEvolutionSection: React.FC = () => {
           lead="系统自动审单放量并非以牺牲风控质量为代价，而是实现[[成本降低、时效提速与质量提升的同步共振]]，而非此消彼长。"
         />
 
-        {/* 统一核心收益拆解表（降本 · 提速 · 提质） */}
+        {/* 核心收益拆解（降本 · 提速 · 提质）：参照 0.2 年度核心目标完成情况的开放式大字号对照 */}
         <div className="report-module-stack pt-1">
           <ReportSubmoduleHeader
             title="核心收益拆解（降本 · 提速 · 提质）"
+            rightContent={<span>三个维度过去与现在指标对照及收益说明</span>}
           />
 
-          <ReportTableFrame>
-            <table className="report-standard-table w-full text-left border-collapse min-w-[740px]">
-              <thead>
-                <tr>
-                  <th className="py-3 px-3.5 w-[16%]">效果分类</th>
-                  <th className="py-3 px-3.5 w-[16%]">评估对象</th>
-                  <th className="py-3 px-3.5 w-[14%] text-right">基线 / 参照</th>
-                  <th className="py-3 px-3.5 w-[13%] text-right">现在</th>
-                  <th className="py-3 px-3.5 w-[12%] text-right">变化幅度</th>
-                  <th className="py-3 px-3.5 w-[29%]">实际效果说明</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#e5e2da] tabular-nums text-sm sm:text-base">
-                {/* 01 降本 */}
-                <tr>
-                  <td rowSpan={3} className="py-3.5 px-3.5 align-middle border-r border-[#e5e2da]">
-                    <div className="font-semibold text-[#141413]">
-                      <span className="text-[#1b3b82] mr-1.5">01</span>降低成本
-                    </div>
-                    <div className="text-sm text-[#57534e] mt-0.5">约 250w / 月</div>
-                  </td>
-                  <td className="py-3 px-3.5 font-semibold text-[#141413] align-top">系统出单</td>
-                  <td className="py-3 px-3.5 text-right text-[#57534e] align-top">50.4%</td>
-                  <td className="py-3 px-3.5 text-right font-semibold text-[#1b3b82] align-top">65.0%</td>
-                  <td className="py-3 px-3.5 text-right font-semibold text-[#1b3b82] align-top">+29.0%</td>
-                  <td className="py-3 px-3.5 text-[#292524] leading-relaxed align-top">
-                    {highlightNumbers("低风险订单秒级直出，[[占比净增 14.6pp]]（1-8 月均值 49.77%）。")}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-3.5 font-semibold text-[#141413] align-top">外包审单</td>
-                  <td className="py-3 px-3.5 text-right text-[#57534e] align-top">9.7%</td>
-                  <td className="py-3 px-3.5 text-right font-semibold text-[#1b3b82] align-top">0%</td>
-                  <td className="py-3 px-3.5 text-right font-semibold text-[#1b3b82] align-top">-100%</td>
-                  <td className="py-3 px-3.5 text-[#292524] leading-relaxed align-top">
-                    {highlightNumbers("已全部清退 133 名外包（现 0 人 0 订单），省本近 100w/月 + 减损 50w+/月 = [[150w/月]]。")}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-3.5 font-semibold text-[#141413] align-top">总部人工</td>
-                  <td className="py-3 px-3.5 text-right text-[#57534e] align-top">40.0%</td>
-                  <td className="py-3 px-3.5 text-right font-semibold text-[#141413] align-top">35.0%</td>
-                  <td className="py-3 px-3.5 text-right font-semibold text-[#141413] align-top">-12.5%</td>
-                  <td className="py-3 px-3.5 text-[#292524] leading-relaxed align-top">
-                    {highlightNumbers("减少 25w 单、释放约 30 人工作量，理论降本[[约 100w/月]]。")}
-                  </td>
-                </tr>
+          <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2]">
+            <div className="hidden lg:grid lg:grid-cols-[128px_128px_360px_minmax(0,1fr)] xl:grid-cols-[144px_140px_400px_minmax(0,1fr)] gap-x-6 xl:gap-x-8 py-3 text-[15px] font-semibold text-[#141413] border-b border-[#cfcbc2] whitespace-nowrap">
+              <div>效果分类</div>
+              <div>评估对象</div>
+              <div>指标变化（过去 ➔ 现在）</div>
+              <div>实际效果说明</div>
+            </div>
 
-                {/* 02 提速 */}
-                <tr>
-                  <td rowSpan={3} className="py-3.5 px-3.5 align-middle border-r border-[#e5e2da]">
-                    <div className="font-semibold text-[#141413]">
-                      <span className="text-[#1b3b82] mr-1.5">02</span>提升时效
+            <div className="divide-y divide-[#e5e2da]">
+              {coreBenefitDimensions.map((dim) => (
+                <div
+                  key={dim.index}
+                  className="py-6 grid grid-cols-1 lg:grid-cols-[128px_minmax(0,1fr)] xl:grid-cols-[144px_minmax(0,1fr)] gap-x-6 xl:gap-x-8 gap-y-4 items-start"
+                >
+                  <div className="space-y-1.5 pt-0.5">
+                    <div className="text-xl xl:text-[22px] font-bold text-[#141413] tracking-tight leading-none whitespace-nowrap">
+                      <span className="text-[#1b3b82] mr-1.5 tabular-nums">{dim.index}</span>
+                      {dim.title}
                     </div>
-                    <div className="text-sm text-[#57534e] mt-0.5">单均 -1.17 分</div>
-                  </td>
-                  <td className="py-3 px-3.5 font-semibold text-[#141413] align-top">全盘均长</td>
-                  <td className="py-3 px-3.5 text-right text-[#57534e] align-top">4.13分</td>
-                  <td className="py-3 px-3.5 text-right font-semibold text-[#1b3b82] align-top">2.96分</td>
-                  <td className="py-3 px-3.5 text-right font-semibold text-[#1b3b82] align-top">+28.2%</td>
-                  <td className="py-3 px-3.5 text-[#292524] leading-relaxed align-top">
-                    500w 单测算加权停留由 4.13 分降至 2.96 分，净省 1.17 分钟。
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-3.5 font-semibold text-[#141413] align-top">优质客户 (65%)</td>
-                  <td className="py-3 px-3.5 text-right text-[#57534e] align-top">原约 8 分</td>
-                  <td className="py-3 px-3.5 text-right font-semibold text-[#141413] align-top">系统自动</td>
-                  <td className="py-3 px-3.5 text-right font-semibold text-[#1b3b82] align-top">15秒内</td>
-                  <td className="py-3 px-3.5 text-[#292524] leading-relaxed align-top">
-                    {highlightNumbers("新增释放 75w 单与存量优质单（共 325w 单）[[秒级放行]]。")}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-3.5 font-semibold text-[#141413] align-top">风险玩家 (35%)</td>
-                  <td className="py-3 px-3.5 text-right text-[#57534e] align-top">混杂排查</td>
-                  <td className="py-3 px-3.5 text-right font-semibold text-[#141413] align-top">人工复核</td>
-                  <td className="py-3 px-3.5 text-right font-semibold text-[#141413] align-top">10分内</td>
-                  <td className="py-3 px-3.5 text-[#292524] leading-relaxed align-top">
-                    系统预审先标出风险点，专人集中复核，10 分钟内处理完结。
-                  </td>
-                </tr>
+                    <div className="text-sm font-semibold text-[#1b3b82] tabular-nums">
+                      {dim.subtitle}
+                    </div>
+                  </div>
 
-                {/* 03 提质 */}
-                <tr>
-                  <td rowSpan={3} className="py-3.5 px-3.5 align-middle border-r border-[#e5e2da]">
-                    <div className="font-semibold text-[#141413]">
-                      <span className="text-[#1b3b82] mr-1.5">03</span>提升质量
-                    </div>
-                    <div className="text-sm text-[#57534e] mt-0.5">差错率 -48.9%</div>
-                  </td>
-                  <td className="py-3 px-3.5 font-semibold text-[#141413] align-top">系统自比</td>
-                  <td className="py-3 px-3.5 text-right text-[#57534e] align-top">0.141%</td>
-                  <td className="py-3 px-3.5 text-right font-semibold text-[#1b3b82] align-top">0.072%</td>
-                  <td className="py-3 px-3.5 text-right font-semibold text-[#1b3b82] align-top">1.96倍</td>
-                  <td className="py-3 px-3.5 text-[#292524] leading-relaxed align-top">
-                    {highlightNumbers("系统放量同时，自身质检差错率由 0.141% 降至 [[0.072%]]。")}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-3.5 font-semibold text-[#141413] align-top">对比外包</td>
-                  <td className="py-3 px-3.5 text-right text-[#57534e] align-top">1.910%</td>
-                  <td className="py-3 px-3.5 text-right font-semibold text-[#1b3b82] align-top">0.072%</td>
-                  <td className="py-3 px-3.5 text-right font-semibold text-[#1b3b82] align-top">26.5倍</td>
-                  <td className="py-3 px-3.5 text-[#292524] leading-relaxed align-top">
-                    已全部清退外包审核（0 人 0 订单），消除质量波动与内控隐患。
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-3.5 font-semibold text-[#141413] align-top">对比总部</td>
-                  <td className="py-3 px-3.5 text-right text-[#57534e] align-top">0.840%</td>
-                  <td className="py-3 px-3.5 text-right font-semibold text-[#1b3b82] align-top">0.072%</td>
-                  <td className="py-3 px-3.5 text-right font-semibold text-[#1b3b82] align-top">11.6倍</td>
-                  <td className="py-3 px-3.5 text-[#292524] leading-relaxed align-top">
-                    释放总部人手集中处理高危、复杂和大额订单。
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </ReportTableFrame>
+                  <div className="divide-y divide-[#edeae2]">
+                    {dim.items.map((item, idx) => (
+                      <div
+                        key={item.target}
+                        className={`grid grid-cols-1 md:grid-cols-[112px_324px_minmax(0,1fr)] lg:grid-cols-[128px_360px_minmax(0,1fr)] xl:grid-cols-[140px_400px_minmax(0,1fr)] gap-x-5 lg:gap-x-6 xl:gap-x-8 gap-y-3 items-start ${
+                          idx === 0
+                            ? "pb-5"
+                            : idx === dim.items.length - 1
+                            ? "pt-5"
+                            : "py-5"
+                        }`}
+                      >
+                        <div className="font-bold text-[#141413] text-base xl:text-[17px] leading-snug pt-0.5">
+                          {item.target}
+                        </div>
+
+                        <div className="grid grid-cols-[minmax(76px,auto)_14px_minmax(76px,auto)_minmax(66px,auto)] md:grid-cols-[88px_14px_88px_88px] lg:grid-cols-[96px_18px_96px_100px] xl:grid-cols-[108px_20px_108px_112px] gap-x-2.5 xl:gap-x-3 gap-y-2 items-baseline">
+                          <div className="text-sm font-medium text-[#57534e] whitespace-nowrap">
+                            过去
+                          </div>
+                          <div />
+                          <div className="text-sm font-medium text-[#57534e] whitespace-nowrap">
+                            现在
+                          </div>
+                          <div className="text-sm font-medium text-[#57534e] whitespace-nowrap">
+                            {item.changeLabel}
+                          </div>
+
+                          <div className="text-[19px] sm:text-[21px] xl:text-[22px] font-semibold text-[#78716c] tabular-nums tracking-tight leading-none whitespace-nowrap">
+                            {item.before}
+                          </div>
+                          <div className="text-center text-sm text-[#a8a29e]">➔</div>
+                          <div className="text-[19px] sm:text-[21px] xl:text-[22px] font-bold text-[#141413] tabular-nums tracking-tight leading-none whitespace-nowrap">
+                            {item.after}
+                          </div>
+                          <div
+                            className={`text-[19px] sm:text-[21px] xl:text-[22px] font-bold tabular-nums tracking-tight leading-none whitespace-nowrap ${
+                              item.accentChange ? "text-[#1b3b82]" : "text-[#141413]"
+                            }`}
+                          >
+                            {item.change}
+                          </div>
+                        </div>
+
+                        <div className="text-sm sm:text-[15.5px] text-[#57534e] leading-relaxed">
+                          {highlightNumbers(item.explanation)}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
 
           <p className="text-sm text-[#57534e] leading-relaxed tabular-nums">
             注：加权时效 = 系统放行 0.25 分 + 人工 8.0 分；系统占比由 50.0% 升至 65.0%，均长由 4.13 分降至 2.96 分（+28.2%）。
