@@ -123,11 +123,11 @@ export const SummaryBox = ({
 }) => {
   return (
     <div
-      className={`report-note w-full max-w-[78ch] my-0 ${className}`}
+      className={`report-note w-full max-w-[76ch] my-0 py-0.5 ${className}`}
     >
-      <div className="report-note-content report-summary-copy w-full space-y-1.5">
+      <div className="report-note-content report-summary-copy w-full space-y-2">
         {lead && (
-          <p className="text-[15px] sm:text-[15.5px] font-normal text-[#292524] leading-[1.72]">
+          <p className="text-[15px] sm:text-[15.5px] font-normal text-[#292524] leading-[1.78]">
             {typeof lead === "string" ? highlightNumbers(lead) : lead}
           </p>
         )}

@@ -1,5 +1,4 @@
 import React from "react";
-import { ReportTableFrame } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 interface PermissionItem {
@@ -45,41 +44,42 @@ const permissionItems: PermissionItem[] = [
 export const PermissionStructureSection: React.FC = () => {
   return (
     <div id="section-permission-structure" className="report-module-stack">
-      <ReportTableFrame>
-        <table className="report-standard-table w-full text-left border-collapse min-w-[760px]">
-          <thead>
-            <tr>
-              <th className="w-[15%]">权限档位</th>
-              <th className="w-[10%]">状态</th>
-              <th className="w-[22%]">适用范围</th>
-              <th className="w-[33%]">核心授权规则</th>
-              <th className="w-[20%]">收回与管理方式</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#e5e2da] tabular-nums">
-            {permissionItems.map((item) => (
-              <tr key={item.id}>
-                <td className="font-semibold text-[#141413] align-top">
-                  <span className="text-[#1b3b82] mr-1.5">0{item.id}</span>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-1">
+        {permissionItems.map((item) => (
+          <div
+            key={item.id}
+            className="bg-[#f3f1ec] p-6 flex flex-col justify-between gap-5"
+          >
+            <div className="space-y-3">
+              <div className="flex items-baseline justify-between gap-2">
+                <div className="text-base font-bold text-[#141413] tabular-nums">
+                  <span className="text-[#78716c] font-medium text-sm mr-1.5">0{item.id}</span>
                   {item.name}
-                </td>
-                <td className="align-top whitespace-nowrap">
-                  <span className={item.isSupported ? "font-semibold text-[#1b3b82]" : "font-medium text-[#57534e]"}>
-                    {item.status}
-                  </span>
-                </td>
-                <td className="text-[#57534e] align-top">{item.applicableScope}</td>
-                <td className="text-[#292524] leading-relaxed align-top">
-                  {highlightNumbers(item.rule)}
-                </td>
-                <td className="font-medium text-[#141413] align-top">
-                  {highlightNumbers(item.controlMeasure)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </ReportTableFrame>
+                </div>
+                <span
+                  className={`text-xs font-semibold shrink-0 ${
+                    item.isSupported ? "text-[#1b3b82]" : "text-[#57534e]"
+                  }`}
+                >
+                  {item.status}
+                </span>
+              </div>
+
+              <div className="text-xs font-medium text-[#57534e]">
+                适用：{item.applicableScope}
+              </div>
+
+              <p className="text-sm text-[#292524] leading-[1.72]">
+                {highlightNumbers(item.rule)}
+              </p>
+            </div>
+
+            <div className="pt-1 text-xs font-semibold text-[#141413]">
+              回收机制：<span className="text-[#57534e] font-medium">{highlightNumbers(item.controlMeasure)}</span>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };

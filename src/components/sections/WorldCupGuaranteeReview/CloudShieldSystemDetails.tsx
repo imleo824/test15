@@ -60,7 +60,7 @@ export const CloudShieldSystemDetails: React.FC = () => {
                 <th className="w-[41%]">详细说明与实际效果</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e5e2da]">
+            <tbody className="tabular-nums">
               {[
                 {
                   categoryId: "01",
@@ -200,15 +200,15 @@ export const CloudShieldSystemDetails: React.FC = () => {
                   {group.items.map((row, itemIdx) => (
                     <tr
                       key={`${group.categoryId}-${row.dimension}`}
-                      className={groupIdx > 0 && itemIdx === 0 ? "border-t border-t-[#cfcbc2]" : ""}
+                      className={groupIdx % 2 === 1 ? "bg-[#f3f1ec]/45" : ""}
                     >
                       {itemIdx === 0 && (
                         <td
                           rowSpan={group.items.length}
-                          className="align-middle border-r border-[#e5e2da] pr-3"
+                          className="align-middle pr-4"
                         >
                           <div className="text-[15px] font-bold text-[#141413] tabular-nums whitespace-nowrap">
-                            <span className="text-[#1b3b82] mr-1">{group.categoryId}</span>
+                            <span className="text-[#78716c] font-medium text-xs mr-1.5">{group.categoryId}</span>
                             {group.categoryName}
                           </div>
                           <div className="text-[12.5px] text-[#57534e] mt-0.5 whitespace-nowrap">
@@ -276,9 +276,9 @@ export const CloudShieldSystemDetails: React.FC = () => {
           <div className="report-module-stack">
             <ReportSubmoduleHeader title="阶段一 · 提款策略扫描" />
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-4 lg:gap-x-10 pt-0.5">
-              <div className="lg:col-span-5 border-t-[1.5px] border-t-[#141413] pt-2.5 space-y-1.5">
-                <div className="flex items-baseline justify-between gap-4">
+            <div className="space-y-4 pt-1 pb-2">
+              <div className="bg-[#f3f1ec] p-5 sm:p-6 space-y-2">
+                <div className="flex flex-wrap items-baseline justify-between gap-4">
                   <span className="font-semibold text-[#141413] text-[15px]">
                     逻辑一 · 风险分值累加
                   </span>
@@ -286,15 +286,15 @@ export const CloudShieldSystemDetails: React.FC = () => {
                     ≥ 60 分转人工
                   </span>
                 </div>
-                <p className="text-sm text-[#292524] leading-relaxed">
+                <p className="text-sm text-[#292524] leading-[1.72] max-w-[74ch]">
                   {highlightNumbers(
                     "总风险分 = 策略分（50+ 项） + 标签分（命中自动累加）。"
                   )}
                 </p>
               </div>
 
-              <div className="lg:col-span-7 border-t-[1.5px] border-t-[#1b3b82] pt-2.5 space-y-1.5">
-                <div className="flex items-baseline justify-between gap-4">
+              <div className="bg-[#f3f1ec] p-5 sm:p-6 space-y-2">
+                <div className="flex flex-wrap items-baseline justify-between gap-4">
                   <span className="font-semibold text-[#141413] text-[15px]">
                     逻辑二 · 特定策略组合强转
                   </span>
@@ -302,7 +302,7 @@ export const CloudShieldSystemDetails: React.FC = () => {
                     命中组合即转人工
                   </span>
                 </div>
-                <p className="text-sm text-[#292524] leading-relaxed">
+                <p className="text-sm text-[#292524] leading-[1.72] max-w-[74ch]">
                   {highlightNumbers(
                     "即使[[总分未达门槛]]，命中高危组合（如特殊上分 + 快进快出）也按 VIP 等级配置（每级 30+ 组合）直转人工。"
                   )}
@@ -317,7 +317,7 @@ export const CloudShieldSystemDetails: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setShowAllScanRows((prev) => !prev)}
-                    className="print:hidden border border-[#cfcbc2] bg-transparent px-2.5 py-0.5 text-[13px] font-medium text-[#141413] hover:border-[#141413] transition-colors cursor-pointer"
+                    className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1 text-[13px] font-medium text-[#141413] transition-colors cursor-pointer"
                   >
                     {showAllScanRows ? "只看异常命中 (5 项)" : "展开全部 41 项"}
                   </button>
@@ -336,10 +336,10 @@ export const CloudShieldSystemDetails: React.FC = () => {
                     </tr>
                   </thead>
                   {!showAllScanRows ? (
-                    <tbody className="divide-y divide-[#edeae2] tabular-nums">
+                    <tbody className="tabular-nums">
                       {abnormalScanItems.map((item) => (
                         <tr key={item.seq}>
-                          <td className="font-semibold text-[#141413] border-r border-[#e5e2da]">
+                          <td className="font-semibold text-[#141413] pr-4">
                             {item.category}
                           </td>
                           <td className="text-[#57534e] font-medium">{item.seq}</td>
@@ -356,8 +356,8 @@ export const CloudShieldSystemDetails: React.FC = () => {
                           </td>
                         </tr>
                       ))}
-                      <tr className="text-[#57534e]">
-                        <td className="font-medium border-r border-[#e5e2da]">其他 9 类</td>
+                      <tr className="text-[#57534e] bg-[#f3f1ec]/55">
+                        <td className="font-medium pr-4">其他 9 类</td>
                         <td>其余</td>
                         <td className="text-left">
                           其余 36 项均正常（0分），点击右上角可展开全部 41 项
@@ -367,7 +367,7 @@ export const CloudShieldSystemDetails: React.FC = () => {
                       </tr>
                     </tbody>
                   ) : (
-                    <tbody className="divide-y divide-[#edeae2] text-sm sm:text-base">
+                    <tbody className="text-sm sm:text-base">
                       {(() => {
                         let globalIndex = 0;
                         return [
@@ -483,7 +483,7 @@ export const CloudShieldSystemDetails: React.FC = () => {
                                   {itemIdx === 0 && (
                                     <td
                                       rowSpan={group.items.length}
-                                      className="font-semibold text-[#141413] align-middle border-r border-[#e5e2da]"
+                                      className="font-semibold text-[#141413] align-middle pr-4"
                                     >
                                       {group.category}
                                     </td>
@@ -545,39 +545,39 @@ export const CloudShieldSystemDetails: React.FC = () => {
             </div>
           </div>
 
-          {/* 阶段 2 */}
+          {/* 阶段 2：无框暖灰算式流 */}
           <div className="report-module-stack">
             <ReportSubmoduleHeader title="阶段二 · 计算风险分数" />
 
-            <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2] py-4">
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-y-3 md:gap-x-6 items-start">
-                <div className="space-y-1">
+            <div className="bg-[#f3f1ec] px-6 sm:px-8 py-6">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-y-6 md:gap-x-8 items-start">
+                <div className="space-y-1.5">
                   <div className="text-sm font-semibold text-[#141413] tabular-nums">
-                    <span className="text-[#1b3b82] mr-1.5">01</span>单特征计分
+                    <span className="text-[#78716c] font-medium mr-1.5">01</span>单特征计分
                   </div>
-                  <div className="text-sm text-[#57534e]">高危标签 +25 / 快进快出 +20 等</div>
+                  <div className="text-sm text-[#57534e] leading-relaxed">高危标签 +25 / 快进快出 +20 等</div>
                 </div>
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   <div className="text-sm font-semibold text-[#141413] tabular-nums">
-                    <span className="text-[#1b3b82] mr-1.5">02</span>分值累加汇总
+                    <span className="text-[#78716c] font-medium mr-1.5">02</span>分值累加汇总
                   </div>
-                  <div className="text-[17px] font-semibold text-[#141413] tabular-nums">
+                  <div className="text-2xl font-bold text-[#141413] tabular-nums leading-none pt-0.5">
                     105 分
                   </div>
                 </div>
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   <div className="text-sm font-semibold text-[#141413] tabular-nums">
-                    <span className="text-[#1b3b82] mr-1.5">03</span>比对安全阈值
+                    <span className="text-[#78716c] font-medium mr-1.5">03</span>比对安全阈值
                   </div>
-                  <div className="text-sm text-[#141413] tabular-nums">
+                  <div className="text-sm text-[#141413] tabular-nums leading-relaxed">
                     105 分 ≥ 60 分放行线 / 命中强转组合
                   </div>
                 </div>
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   <div className="text-sm font-semibold text-[#1b3b82] tabular-nums">
                     <span className="mr-1.5">04</span>判定去向
                   </div>
-                  <div className="text-sm font-semibold text-[#141413]">
+                  <div className="text-sm font-semibold text-[#141413] leading-relaxed">
                     超线或命中组合即转人工，否则秒放行
                   </div>
                 </div>
@@ -599,10 +599,10 @@ export const CloudShieldSystemDetails: React.FC = () => {
                     <th className="w-[28%]">派发规则与效果</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#e5e2da] tabular-nums">
+                <tbody className="tabular-nums">
                   <tr>
                     <td className="font-semibold text-[#141413]">
-                      <span className="text-[#1b3b82] mr-1.5">01</span>业务与专长
+                      <span className="text-[#78716c] font-medium text-xs mr-1.5">01</span>业务与专长
                     </td>
                     <td className="text-[#292524]">场馆及游戏类型（体育 / 真人 / 综合）</td>
                     <td className="text-[#292524]">擅长业务领域（体育组 vs 真人组）</td>
@@ -613,7 +613,7 @@ export const CloudShieldSystemDetails: React.FC = () => {
                   </tr>
                   <tr>
                     <td className="font-semibold text-[#141413]">
-                      <span className="text-[#1b3b82] mr-1.5">02</span>风险与质量
+                      <span className="text-[#78716c] font-medium text-xs mr-1.5">02</span>风险与质量
                     </td>
                     <td className="text-[#292524]">S/A/B 级风险量化分 / 复审单</td>
                     <td className="text-[#292524]">历史审核准确率（99%+ 资深 vs 常规）</td>
@@ -621,7 +621,7 @@ export const CloudShieldSystemDetails: React.FC = () => {
                   </tr>
                   <tr>
                     <td className="font-semibold text-[#141413]">
-                      <span className="text-[#1b3b82] mr-1.5">03</span>金额与负载
+                      <span className="text-[#78716c] font-medium text-xs mr-1.5">03</span>金额与负载
                     </td>
                     <td className="text-[#292524]">提款金额大小与并发笔数</td>
                     <td className="text-[#292524]">权限组隔离（资深组 vs 普通组）与在审队列</td>
@@ -636,28 +636,28 @@ export const CloudShieldSystemDetails: React.FC = () => {
           <div className="report-module-stack">
             <ReportSubmoduleHeader title="阶段四 · 复查补回校准" />
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-x-8 gap-y-4 pt-0.5">
-              <div className="border-t border-[#cfcbc2] pt-2.5 space-y-1">
-                <div className="text-[14.5px] font-semibold text-[#141413] tabular-nums">
-                  <span className="text-[#1b3b82] mr-1.5">01</span>样本回溯 · 500+ 实盘/周
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 pt-1">
+              <div className="bg-[#f3f1ec] p-5 sm:p-6 space-y-1.5">
+                <div className="text-[15px] font-semibold text-[#141413] tabular-nums">
+                  <span className="text-[#78716c] font-medium mr-1.5">01</span>样本回溯 · 500+ 实盘/周
                 </div>
-                <p className="text-sm text-[#57534e] leading-relaxed">
+                <p className="text-sm text-[#57534e] leading-[1.72]">
                   专人每周逐笔复查重点订单，倒查漏网注单并把漏洞补入规则库。
                 </p>
               </div>
-              <div className="border-t border-[#cfcbc2] pt-2.5 space-y-1">
-                <div className="text-[14.5px] font-semibold text-[#141413] tabular-nums">
-                  <span className="text-[#1b3b82] mr-1.5">02</span>阈值微调 · 误拦截 &lt; 0.1%
+              <div className="bg-[#f3f1ec] p-5 sm:p-6 space-y-1.5">
+                <div className="text-[15px] font-semibold text-[#141413] tabular-nums">
+                  <span className="text-[#78716c] font-medium mr-1.5">02</span>阈值微调 · 误拦截 &lt; 0.1%
                 </div>
-                <p className="text-sm text-[#57534e] leading-relaxed">
+                <p className="text-sm text-[#57534e] leading-[1.72]">
                   随场馆与时段波动按周微调权重阈值，保障优质会员秒级出款。
                 </p>
               </div>
-              <div className="border-t border-[#cfcbc2] pt-2.5 space-y-1">
-                <div className="text-[14.5px] font-semibold text-[#141413] tabular-nums">
-                  <span className="text-[#1b3b82] mr-1.5">03</span>手法跟进 · 周度规则迭代
+              <div className="bg-[#f3f1ec] p-5 sm:p-6 space-y-1.5">
+                <div className="text-[15px] font-semibold text-[#141413] tabular-nums">
+                  <span className="text-[#78716c] font-medium mr-1.5">03</span>手法跟进 · 周度规则迭代
                 </div>
-                <p className="text-sm text-[#57534e] leading-relaxed">
+                <p className="text-sm text-[#57534e] leading-[1.72]">
                   紧盯频次伪装、多账户碰撞等新套利手法，按周更新策略。
                 </p>
               </div>
@@ -666,11 +666,11 @@ export const CloudShieldSystemDetails: React.FC = () => {
         </div>
       </div>
 
-      {/* 规则保密防护 */}
+      {/* 规则保密防护：2×2 无框纸面网格 */}
       <div className="report-module-stack">
         <ReportSubsectionHeader title="云盾体系 · 规则保密防护" />
 
-        <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2] divide-y divide-[#e5e2da]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-1">
           {[
             {
               id: "01",
@@ -695,13 +695,13 @@ export const CloudShieldSystemDetails: React.FC = () => {
           ].map((item) => (
             <div
               key={item.id}
-              className="grid grid-cols-1 md:grid-cols-12 gap-y-1 md:gap-x-8 py-3 items-baseline"
+              className="bg-[#f3f1ec] p-6 space-y-1.5"
             >
-              <div className="md:col-span-4 text-[15px] sm:text-base font-semibold text-[#141413] tabular-nums">
-                <span className="text-[#1b3b82] mr-2">{item.id}</span>
+              <div className="text-[15.5px] font-bold text-[#141413] tabular-nums">
+                <span className="text-[#78716c] font-medium text-sm mr-2">{item.id}</span>
                 {item.title}
               </div>
-              <p className="md:col-span-8 text-sm text-[#292524] leading-relaxed">
+              <p className="text-sm text-[#292524] leading-[1.72]">
                 {highlightNumbers(item.desc)}
               </p>
             </div>

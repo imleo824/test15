@@ -1,7 +1,6 @@
 import React from "react";
 import { highlightNumbers } from "./utils";
 import {
-  ReportKeyMetrics,
   ReportSubmoduleHeader,
   ReportSubsectionHeader,
   ReportTableFrame,
@@ -102,7 +101,7 @@ export const InternalControlSection: React.FC = () => {
                 <th className="w-[40%]">核查结论与处置</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e5e2da] tabular-nums text-sm">
+            <tbody className="tabular-nums text-sm">
               {sensitiveMonitorRows.map((row) => (
                 <tr key={row.item}>
                   <td className="align-top font-semibold text-[#141413]">
@@ -128,44 +127,65 @@ export const InternalControlSection: React.FC = () => {
       <div className="report-module-stack">
         <ReportSubsectionHeader title="L3.2 稽查违规监控" />
 
-        <ReportKeyMetrics
-          items={[
-            {
-              label: "稽查处理与挽回总计",
-              value: "192 人 · 63,423 U",
-              note: "专项追责挽损与纪律罚没合计",
-              emphasis: true,
-            },
-            {
-              label: "严重违规追责 · 资产挽损",
-              value: "16 人 · 32,799 U",
-              note: "严重违规清退并追缴挽损",
-            },
-            {
-              label: "纪律惩戒罚款 · 依规罚没",
-              value: "176 人 · 30,624 U",
-              note: "纪律处分与依规罚没执行",
-            },
-          ]}
-        />
+        {/* 上下排布：挽损总计在上，构成比例条与明细在下 */}
+        <div className="bg-[#f3f1ec] px-6 sm:px-8 py-7 space-y-6">
+          <div className="space-y-1.5 tabular-nums">
+            <div className="text-xs font-medium text-[#57534e]">稽查处理与挽回总计</div>
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <strong className="text-3xl sm:text-[34px] font-bold text-[#1b3b82] tracking-tight leading-none">
+                192 人 · 63,423 U
+              </strong>
+              <span className="text-xs sm:text-sm text-[#57534e]">
+                专项追责挽损与纪律罚没合计
+              </span>
+            </div>
+          </div>
 
-        {/* 非对称 5/7 对照：左 5 列安静基线，右 7 列强调本季新增防线 */}
-        <div className="report-module-stack pt-1">
+          <div className="space-y-4">
+            <div className="flex w-full h-2.5 overflow-hidden bg-[#e5e2da]">
+              <div style={{ width: "51.7%" }} className="bg-[#1b3b82]" title="严重违规追责 32,799 U" />
+              <div style={{ width: "48.3%" }} className="bg-[#141413]" title="纪律惩戒罚款 30,624 U" />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-4 tabular-nums">
+              <div>
+                <div className="flex items-center gap-1.5 text-xs text-[#57534e]">
+                  <span className="w-2 h-2 bg-[#1b3b82] shrink-0" />
+                  <span>严重违规追责 · 资产挽损</span>
+                </div>
+                <div className="text-xl font-bold text-[#141413] mt-1">16 人 · 32,799 U</div>
+                <div className="text-xs text-[#57534e] mt-0.5">严重违规清退并追缴挽损（占金额 51.7%）</div>
+              </div>
+
+              <div>
+                <div className="flex items-center gap-1.5 text-xs text-[#57534e]">
+                  <span className="w-2 h-2 bg-[#141413] shrink-0" />
+                  <span>纪律惩戒罚款 · 依规罚没</span>
+                </div>
+                <div className="text-xl font-bold text-[#141413] mt-1">176 人 · 30,624 U</div>
+                <div className="text-xs text-[#57534e] mt-0.5">纪律处分与依规罚没执行（占金额 48.3%）</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 上下排布：上季度已有（3 项）在上，本季度新增（2 项）在下 */}
+        <div className="report-module-stack pt-2">
           <ReportSubmoduleHeader title="日常稽查项目对照" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-5 lg:gap-x-10 items-start pt-0.5">
-            <div className="lg:col-span-5 border-t border-t-[#cfcbc2] pt-3 space-y-2">
+          <div className="space-y-6">
+            <div className="px-6 py-5 bg-[#f3f1ec]/55 space-y-4">
               <div className="flex items-baseline justify-between">
                 <span className="text-[15px] font-semibold text-[#57534e]">上季度已有</span>
                 <span className="text-[13px] text-[#78716c] tabular-nums">3 项</span>
               </div>
-              <div className="divide-y divide-[#edeae2]">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-5">
                 {baselineAuditRows.map((row) => (
-                  <div key={row.title} className="py-2.5 first:pt-1 space-y-0.5">
+                  <div key={row.title} className="space-y-1">
                     <div className="font-semibold text-[#141413] text-[15px]">
                       {row.title}
                     </div>
-                    <p className="text-sm text-[#57534e] leading-relaxed">
+                    <p className="text-sm text-[#57534e] leading-[1.7]">
                       {highlightNumbers(row.content)}
                     </p>
                   </div>
@@ -173,18 +193,18 @@ export const InternalControlSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-7 border-t-[2px] border-t-[#1b3b82] pt-3 space-y-2">
+            <div className="bg-[#f3f1ec] px-6 sm:px-7 py-6 space-y-4">
               <div className="flex items-baseline justify-between">
                 <span className="text-[15px] font-bold text-[#1b3b82]">本季度新增</span>
-                <span className="text-[13px] text-[#1b3b82] font-semibold tabular-nums">2 项</span>
+                <span className="text-[13px] text-[#57534e] font-medium tabular-nums">2 项</span>
               </div>
-              <div className="divide-y divide-[#edeae2]">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5">
                 {newAuditRows.map((row) => (
-                  <div key={row.title} className="py-2.5 first:pt-1 space-y-0.5">
-                    <div className="font-bold text-[#141413] text-[15px]">
+                  <div key={row.title} className="space-y-1">
+                    <div className="font-bold text-[#141413] text-[15.5px]">
                       {row.title}
                     </div>
-                    <p className="text-sm text-[#292524] leading-relaxed">
+                    <p className="text-sm text-[#292524] leading-[1.7]">
                       {highlightNumbers(row.content)}
                     </p>
                   </div>

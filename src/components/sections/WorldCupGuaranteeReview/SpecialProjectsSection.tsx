@@ -59,11 +59,11 @@ export const SpecialProjectsSection: React.FC = () => {
                   <th className="w-[28%]">防护效果</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e5e2da] tabular-nums">
+              <tbody className="tabular-nums">
                 {safetyDeltaRows.map((row) => (
                   <tr key={row.id}>
                     <td className="font-semibold text-[#141413]">
-                      <span className="text-[#1b3b82] mr-1.5">{row.id}</span>
+                      <span className="text-[#78716c] font-medium text-xs mr-1.5">{row.id}</span>
                       {row.tier}
                     </td>
                     <td className="text-[#57534e]">{row.before}</td>

@@ -14,7 +14,7 @@ export default function App() {
       <ReportChapterNav />
 
       <div className="flex-1 w-full print:p-0">
-        <main className="report-main w-full max-w-[1360px] 2xl:max-w-[1500px] mx-auto px-5 sm:px-9 lg:px-14 py-8 sm:py-10 lg:py-12 flex flex-col gap-14 print:px-0 print:py-0 print:gap-10 text-base leading-relaxed">
+        <main className="report-main w-full max-w-[1360px] 2xl:max-w-[1480px] mx-auto px-5 sm:px-10 lg:px-16 py-10 sm:py-14 lg:py-16 flex flex-col gap-20 print:px-0 print:py-0 print:gap-12 text-base leading-relaxed">
           {/* 封面与目录 */}
           <div id="cover" className="scroll-mt-14">
             <ReportCover />
@@ -25,8 +25,8 @@ export default function App() {
             <WorldCupGuaranteeReview />
           </div>
 
-          {/* 非对称编辑式封底 */}
-          <footer className="report-end-page print:hidden mt-2">
+          {/* 极简封底 */}
+          <footer className="report-end-page print:hidden mt-4 px-7 sm:px-9">
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
               <div>
                 <h2 className="font-display text-xl font-bold text-[#141413] tracking-tight">

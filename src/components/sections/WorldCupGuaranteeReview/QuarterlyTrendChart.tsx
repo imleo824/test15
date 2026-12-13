@@ -10,6 +10,7 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
+  Cell,
 } from "recharts";
 import {
   chartAxisTick,
@@ -60,7 +61,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
       {chartType === "barLine" && seriesLabels && (
         <div className="flex flex-nowrap items-center justify-end gap-x-4 pb-1.5 text-sm font-medium text-[#57534e] whitespace-nowrap">
           <span className="inline-flex items-center gap-1.5 shrink-0">
-            <span className="w-2.5 h-2.5 inline-block shrink-0 bg-[#78716c]" />
+            <span className="w-2.5 h-2.5 inline-block shrink-0 bg-[#cfcbc2]" />
             <span>{seriesLabels[0]}</span>
           </span>
           <span className="inline-flex items-center gap-1.5 shrink-0">
@@ -83,15 +84,15 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
           {chartType === "barLine" ? (
             <ComposedChart
               data={data}
-              margin={{ top: 32, right: 6, left: 2, bottom: 4 }}
+              margin={{ top: 32, right: 28, left: 28, bottom: 4 }}
             >
               <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
               <XAxis
                 dataKey="quarter"
                 interval={0}
                 padding={{
-                  left: data.length <= 2 ? 36 : 18,
-                  right: data.length <= 2 ? 36 : 18,
+                  left: data.length <= 2 ? 42 : 20,
+                  right: data.length <= 2 ? 42 : 20,
                 }}
                 tick={{ ...chartAxisTick, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
                 axisLine={{ stroke: chartColors.line }}
@@ -99,24 +100,14 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
               />
               <YAxis
                 yAxisId="left"
-                width={54}
+                hide
                 domain={yDomain}
-                tickCount={4}
-                tick={{ fill: "#57534e", fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
-                axisLine={false}
-                tickLine={false}
-                tickFormatter={yTickFormatter}
               />
               <YAxis
                 yAxisId="right"
                 orientation="right"
-                width={52}
+                hide
                 domain={secondaryYDomain}
-                tickCount={4}
-                tick={{ fill: "#1b3b82", fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
-                axisLine={false}
-                tickLine={false}
-                tickFormatter={secondaryYTickFormatter}
               />
               <Tooltip
                 cursor={{ fill: "rgba(243, 241, 236, 0.7)" }}
@@ -138,8 +129,6 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                 yAxisId="left"
                 dataKey="value"
                 fill="#cfcbc2"
-                stroke="#78716c"
-                strokeWidth={1}
                 radius={chartBarRadius.standard}
                 barSize={data.length <= 2 ? 42 : 36}
                 isAnimationActive={false}
@@ -148,14 +137,15 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                   if (!point || typeof x !== "number" || typeof y !== "number" || typeof width !== "number") {
                     return null;
                   }
+                  const isLast = index === data.length - 1;
                   return (
                     <text
                       x={x + width / 2}
                       y={y - 8}
                       textAnchor="middle"
-                      fill="#292524"
-                      fontSize={14}
-                      fontWeight={700}
+                      fill={isLast ? "#141413" : "#57534e"}
+                      fontSize={13.5}
+                      fontWeight={isLast ? 700 : 600}
                       fontFamily="var(--font-sans, sans-serif)"
                       stroke="#faf9f6"
                       strokeWidth={4}
@@ -218,7 +208,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
           ) : chartType === "bar" ? (
             <BarChart
               data={data}
-              margin={{ top: 30, right: 18, left: 2, bottom: 4 }}
+              margin={{ top: 30, right: 20, left: 20, bottom: 4 }}
             >
               <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
               <XAxis
@@ -230,13 +220,8 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                 tickLine={false}
               />
               <YAxis
-                width={54}
+                hide
                 domain={yDomain}
-                tickCount={4}
-                tick={{ fill: "#57534e", fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
-                axisLine={false}
-                tickLine={false}
-                tickFormatter={yTickFormatter}
               />
               <Tooltip
                 cursor={{ fill: "rgba(243, 241, 236, 0.7)" }}
@@ -250,7 +235,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
               />
               <Bar
                 dataKey="value"
-                fill={chartSeriesColors.secondary}
+                fill="#cfcbc2"
                 radius={chartBarRadius.standard}
                 barSize={38}
                 isAnimationActive={false}
@@ -259,14 +244,15 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                   if (!point || typeof x !== "number" || typeof y !== "number" || typeof width !== "number") {
                     return null;
                   }
+                  const isLast = index === data.length - 1;
                   return (
                     <text
                       x={x + width / 2}
                       y={y - 9}
                       textAnchor="middle"
-                      fill="#141413"
-                      fontSize={14}
-                      fontWeight={700}
+                      fill={isLast ? "#1b3b82" : "#57534e"}
+                      fontSize={13.5}
+                      fontWeight={isLast ? 700 : 600}
                       fontFamily="var(--font-sans, sans-serif)"
                       stroke="#faf9f6"
                       strokeWidth={4}
@@ -277,12 +263,19 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                     </text>
                   );
                 }}
-              />
+              >
+                {data.map((_, idx) => (
+                  <Cell
+                    key={`bar-cell-${idx}`}
+                    fill={idx === data.length - 1 ? chartSeriesColors.secondary : "#cfcbc2"}
+                  />
+                ))}
+              </Bar>
             </BarChart>
           ) : (
             <LineChart
               data={data}
-              margin={{ top: 32, right: 26, left: 4, bottom: 4 }}
+              margin={{ top: 32, right: 32, left: 32, bottom: 4 }}
             >
               <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
               <XAxis
@@ -294,13 +287,8 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                 tickLine={false}
               />
               <YAxis
-                width={54}
+                hide
                 domain={yDomain}
-                tickCount={4}
-                tick={{ fill: "#57534e", fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
-                axisLine={false}
-                tickLine={false}
-                tickFormatter={yTickFormatter}
               />
               <Tooltip
                 contentStyle={chartTooltipStyle}
@@ -320,14 +308,15 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                 dot={(dotProps: any) => {
                   const { cx, cy, index } = dotProps;
                   if (typeof cx !== "number" || typeof cy !== "number") return null;
+                  const isLast = index === data.length - 1;
                   return (
                     <circle
                       key={`dot-${index}`}
                       cx={cx}
                       cy={cy}
-                      r={5}
-                      fill={chartSeriesColors.secondary}
-                      stroke="#faf9f6"
+                      r={isLast ? 5.5 : 4.5}
+                      fill={isLast ? chartSeriesColors.secondary : "#faf9f6"}
+                      stroke={chartSeriesColors.secondary}
                       strokeWidth={2}
                     />
                   );
@@ -338,14 +327,15 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
                   if (!point || typeof x !== "number" || typeof y !== "number") {
                     return null;
                   }
+                  const isLast = index === data.length - 1;
                   return (
                     <text
                       x={x}
                       y={y - 13}
                       textAnchor="middle"
-                      fill="#141413"
-                      fontSize={14}
-                      fontWeight={700}
+                      fill={isLast ? "#1b3b82" : "#292524"}
+                      fontSize={13.5}
+                      fontWeight={isLast ? 700 : 600}
                       fontFamily="var(--font-sans, sans-serif)"
                       stroke="#faf9f6"
                       strokeWidth={4}

@@ -332,6 +332,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
 
         <ReportChartCard
           title="各场馆体育拦截率趋势"
+          bodyHeight="h-[320px]"
           description={highlightNumbers("各场馆稳定在 [[5.81%~6.70%]]，冠名场馆（6.70%，+0.11pp）与熊猫场馆（5.81%，+0.13pp）稳中有升。")}
           legend={
             <ReportChartLegend
@@ -390,7 +391,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setFocusCoreSites((prev) => !prev)}
-                className="print:hidden border border-[#cfcbc2] bg-transparent px-2.5 py-1 text-xs sm:text-sm font-medium text-[#141413] hover:border-[#141413] cursor-pointer"
+                className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1 text-xs sm:text-sm font-medium text-[#141413] cursor-pointer"
               >
                 {focusCoreSites ? "查看全部 10 站" : "只看 Top 5 重点站"}
               </button>
@@ -400,34 +401,34 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         <ReportTableFrame>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[13.5px]">
             <thead>
-              <tr className="border-b border-[#e5e2da] font-semibold text-[#141413]">
-                <th rowSpan={3} className="py-2 px-2.5 text-left border-r border-[#e5e2da]">站点</th>
-                <th rowSpan={3} className="py-2 px-2.5 text-right border-r border-[#e5e2da] text-[#141413]">合计</th>
-                <th colSpan={6} className="text-center py-2 px-1.5 border-b border-r border-[#e5e2da]">体育打水</th>
-                <th colSpan={4} className="text-center py-2 px-1.5 border-b border-r border-[#e5e2da]">出货</th>
-                <th colSpan={2} className="text-center py-2 px-1.5 border-b border-r border-[#e5e2da]">快咨询</th>
-                <th colSpan={2} className="text-center py-2 px-1.5 border-b border-[#e5e2da]">其他</th>
+              <tr className="font-semibold text-[#141413]">
+                <th rowSpan={3} className="py-2.5 px-3 text-left">站点</th>
+                <th rowSpan={3} className="py-2.5 pl-2 pr-4 text-right text-[#141413]">合计</th>
+                <th colSpan={6} className="text-center py-2 px-1.5">体育打水</th>
+                <th colSpan={4} className="text-center py-2 px-1.5">出货</th>
+                <th colSpan={2} className="text-center py-2 px-1.5">快咨询</th>
+                <th colSpan={2} className="text-center py-2 px-1.5">其他</th>
               </tr>
-              <tr className="border-b border-[#e5e2da] font-semibold text-[#292524] text-[13px]">
-                <th colSpan={2} className="text-center py-1.5 px-1 border-r border-[#e5e2da]">批量打水</th>
-                <th colSpan={2} className="text-center py-1.5 px-1 border-r border-[#e5e2da]">打负、租卖号</th>
-                <th colSpan={2} className="text-center py-1.5 px-1 border-r border-[#e5e2da]">其他打水</th>
-                <th colSpan={2} className="text-center py-1.5 px-1 border-r border-[#e5e2da]">野鸡、协议球</th>
-                <th colSpan={2} className="text-center py-1.5 px-1 border-r border-[#e5e2da]">其他出货</th>
-                <th colSpan={2} className="text-center py-1.5 px-1 border-r border-[#e5e2da]">夹盘、卡进球</th>
-                <th colSpan={2} className="text-center py-1.5 px-1">其他</th>
+              <tr className="font-semibold text-[#292524] text-[12.5px]">
+                <th colSpan={2} className="text-center py-1 px-1">批量打水</th>
+                <th colSpan={2} className="text-center py-1 px-1">打负、租卖号</th>
+                <th colSpan={2} className="text-center py-1 px-1">其他打水</th>
+                <th colSpan={2} className="text-center py-1 px-1">野鸡、协议球</th>
+                <th colSpan={2} className="text-center py-1 px-1">其他出货</th>
+                <th colSpan={2} className="text-center py-1 px-1">夹盘、卡进球</th>
+                <th colSpan={2} className="text-center py-1 px-1">其他</th>
               </tr>
-              <tr className="border-b border-[#cfcbc2] text-[#57534e] font-medium text-[13px]">
+              <tr className="text-[#57534e] font-medium text-[12.5px]">
                 {categoryDetailColumns.flatMap((_, index) => {
                   const isLastCol = index === categoryDetailColumns.length - 1;
                   return [
-                    <th key={`${index}-amount`} className="text-right py-2 px-1">金额</th>,
-                    <th key={`${index}-pct`} className={`text-right py-2 pl-1 ${!isLastCol ? "pr-2.5 border-r border-[#e5e2da]" : "pr-2"}`}>占比</th>,
+                    <th key={`${index}-amount`} className="text-right py-1.5 px-1">金额</th>,
+                    <th key={`${index}-pct`} className={`text-right py-1.5 pl-1 ${!isLastCol ? "pr-4" : "pr-3"}`}>占比</th>,
                   ];
                 })}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#edeae2] tabular-nums">
+            <tbody className="tabular-nums">
               {categoryDetailData.map((row, idx) => {
                 const isMain = row.col1_pct && parseFloat(row.col1_pct) > 30;
                 const isHiddenOnFocus = focusCoreSites && !CORE_SPORTS_SITES.has(row.site);
@@ -436,41 +437,41 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                     key={idx}
                     className={`${isHiddenOnFocus ? "hidden print:table-row" : ""}`}
                   >
-                    <td className="text-left font-semibold text-[#141413] py-2 px-2.5 border-r border-[#e5e2da]">{row.site}</td>
-                    <td className="text-right tabular-nums font-semibold text-[#141413] py-2 px-2.5 border-r border-[#e5e2da]">{getCategoryDetailRowTotal(row)}</td>
+                    <td className="text-left font-semibold text-[#141413] py-2.5 px-3">{row.site}</td>
+                    <td className="text-right tabular-nums font-semibold text-[#141413] py-2.5 pl-2 pr-4">{getCategoryDetailRowTotal(row)}</td>
                     {categoryDetailColumns.flatMap((_, columnIndex) => {
                       const key = `col${columnIndex + 1}`;
                       const isCol1 = columnIndex === 0;
                       const isLastCol = columnIndex === categoryDetailColumns.length - 1;
 
                       return [
-                        <td key={`${row.site}-${key}-amount`} className={`text-right tabular-nums py-2 px-1 ${isCol1 && isMain ? "font-semibold text-[#141413]" : "text-[#292524]"}`}>{row[`${key}_amt` as keyof typeof row]}</td>,
-                        <td key={`${row.site}-${key}-pct`} className={`text-right tabular-nums py-2 pl-1 ${!isLastCol ? "pr-2.5 border-r border-[#e5e2da]" : "pr-2"} ${isCol1 && isMain ? "font-semibold text-[#141413]" : "text-[#57534e]"}`}>{row[`${key}_pct` as keyof typeof row]}</td>,
+                        <td key={`${row.site}-${key}-amount`} className={`text-right tabular-nums py-2.5 px-1 ${isCol1 && isMain ? "font-semibold text-[#141413]" : "text-[#292524]"}`}>{row[`${key}_amt` as keyof typeof row]}</td>,
+                        <td key={`${row.site}-${key}-pct`} className={`text-right tabular-nums py-2.5 pl-1 ${!isLastCol ? "pr-4" : "pr-3"} ${isCol1 && isMain ? "font-semibold text-[#141413]" : "text-[#57534e]"}`}>{row[`${key}_pct` as keyof typeof row]}</td>,
                       ];
                     })}
                   </tr>
                 );
               })}
             </tbody>
-            <tfoot className="border-t border-[#cfcbc2] tabular-nums text-[#141413] font-semibold">
-              <tr className="border-b border-[#e5e2da]">
-                <td className="text-left font-semibold py-2.5 px-2.5 border-r border-[#e5e2da]">小计</td>
-                <td className="text-right tabular-nums text-[#141413] font-semibold py-2.5 px-2.5 border-r border-[#e5e2da]">{categoryDetailSubtotal.total}</td>
+            <tfoot className="tabular-nums text-[#141413] font-semibold">
+              <tr className="bg-[#f3f1ec]/65">
+                <td className="text-left font-semibold py-2.5 px-3">小计</td>
+                <td className="text-right tabular-nums text-[#141413] font-semibold py-2.5 pl-2 pr-4">{categoryDetailSubtotal.total}</td>
                 {categoryDetailSubtotal.columns.flatMap((amount, index) => {
                   const isLastCol = index === categoryDetailSubtotal.columns.length - 1;
                   return [
                     <td key={`subtotal-${index}-amount`} className="text-right tabular-nums text-[#292524] py-2.5 px-1">{amount}</td>,
-                    <td key={`subtotal-${index}-pct`} className={`text-right tabular-nums text-[#57534e] py-2.5 pl-1 ${!isLastCol ? "pr-2.5 border-r border-[#e5e2da]" : "pr-2"}`}>100%</td>,
+                    <td key={`subtotal-${index}-pct`} className={`text-right tabular-nums text-[#57534e] py-2.5 pl-1 ${!isLastCol ? "pr-4" : "pr-3"}`}>100%</td>,
                   ];
                 })}
               </tr>
-              <tr className="font-semibold border-t-[1.5px] border-t-[#141413]">
-                <td className="text-left font-semibold py-2.5 px-2.5 border-r border-[#e5e2da] text-[#141413]">总计</td>
-                <td className="text-right tabular-nums font-semibold text-[#1b3b82] py-2.5 px-2.5 border-r border-[#e5e2da]">{categoryDetailTotalPct.total}</td>
+              <tr className="bg-[#f3f1ec] font-semibold">
+                <td className="text-left font-semibold py-2.5 px-3 text-[#141413]">总计</td>
+                <td className="text-right tabular-nums font-semibold text-[#1b3b82] py-2.5 pl-2 pr-4">{categoryDetailTotalPct.total}</td>
                 {categoryDetailTotalPct.columns.map((pct, index) => {
                   const isLastCol = index === categoryDetailTotalPct.columns.length - 1;
                   return (
-                    <td key={`total-${index}`} colSpan={2} className={`text-right tabular-nums py-2.5 pl-1 ${!isLastCol ? "pr-2.5 border-r border-[#e5e2da]" : "pr-2"} ${index === 0 ? "font-bold text-[#1b3b82]" : "text-[#292524]"}`}>{pct}</td>
+                    <td key={`total-${index}`} colSpan={2} className={`text-right tabular-nums py-2.5 pl-1 ${!isLastCol ? "pr-4" : "pr-3"} ${index === 0 ? "font-bold text-[#1b3b82]" : "text-[#292524]"}`}>{pct}</td>
                   );
                 })}
               </tr>

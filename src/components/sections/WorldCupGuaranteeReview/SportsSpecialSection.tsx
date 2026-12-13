@@ -233,11 +233,11 @@ export const SportsSpecialSection: React.FC = () => {
                 <th className="w-[31%]">业务结果</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e5e2da] tabular-nums">
+            <tbody className="tabular-nums">
               {sportsDeltaRows.map((row) => (
                 <tr key={row.id}>
                   <td className="font-semibold text-[#141413]">
-                    <span className="text-[#1b3b82] mr-1.5">{row.id}</span>
+                    <span className="text-[#78716c] font-medium text-xs mr-1.5">{row.id}</span>
                     {row.dimension}
                   </td>
                   <td className="text-[#57534e]">{row.before}</td>
@@ -250,7 +250,7 @@ export const SportsSpecialSection: React.FC = () => {
         </ReportTableFrame>
       </div>
 
-      {/* 5.1.1 体育审核工具集（非对称 3 行技术规范排表） */}
+      {/* 5.1.1 体育审核工具集（上下结构化排表） */}
       <div className="report-module-stack">
         <ReportSubsectionHeader
           title="5.1.1 体育审核工具集（已上线）"
@@ -258,30 +258,30 @@ export const SportsSpecialSection: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowSampleOrders((prev) => !prev)}
-              className="print:hidden border border-[#cfcbc2] bg-transparent px-2.5 py-0.5 text-[13px] font-medium text-[#141413] hover:border-[#141413] transition-colors cursor-pointer"
+              className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1 text-[13px] font-medium text-[#141413] transition-colors cursor-pointer"
             >
               {showSampleOrders ? "收起样例" : "展开样例 (3 组)"}
             </button>
           }
         />
 
-        <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2] divide-y divide-[#e5e2da]">
+        <div className="space-y-4">
           {sportsToolItems.map((tool) => (
             <div
               key={tool.id}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-y-1.5 lg:gap-x-8 py-3.5 items-baseline"
+              className="bg-[#f3f1ec] px-6 py-5 space-y-2.5"
             >
-              <div className="lg:col-span-3 space-y-0.5">
-                <div className="text-[15px] sm:text-base font-semibold text-[#141413] tabular-nums">
-                  <span className="text-[#1b3b82] mr-2">{tool.id}</span>
+              <div className="flex flex-wrap items-baseline justify-between gap-3">
+                <div className="text-[16px] font-semibold text-[#141413] tabular-nums">
+                  <span className="text-[#78716c] font-medium text-sm mr-2">{tool.id}</span>
                   {tool.name}
                 </div>
                 <div className="text-[13px] font-medium text-[#1b3b82]">{tool.mode}</div>
               </div>
-              <p className="lg:col-span-5 text-sm text-[#292524] leading-relaxed">
+              <p className="text-sm text-[#292524] leading-[1.72] max-w-[74ch]">
                 {highlightNumbers(tool.capability)}
               </p>
-              <div className="lg:col-span-4 text-sm text-[#57534e] leading-relaxed">
+              <div className="text-sm text-[#57534e] leading-[1.72] max-w-[74ch]">
                 <span className="font-semibold text-[#141413]">套利识别：</span>
                 {highlightNumbers(tool.scenario)}
               </div>
@@ -290,7 +290,7 @@ export const SportsSpecialSection: React.FC = () => {
         </div>
 
         {/* 可展开的 3 组排查账单样例 */}
-        <div className={showSampleOrders ? "report-module-stack" : "hidden print:block report-module-stack"}>
+        <div className={showSampleOrders ? "report-module-stack pt-4" : "hidden print:block report-module-stack pt-4"}>
           <ReportSubmoduleHeader
             title="样例 01 · 同局关联下注排查账单（member_001 / member_002）"
             rightContent={<span>单位：元</span>}
@@ -314,14 +314,14 @@ export const SportsSpecialSection: React.FC = () => {
                   <th className="text-right w-[12%]">下注时间</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e5e2da]">
+              <tbody>
                 {sameMatchOrders.map((group) =>
                   group.rows.map((row, rIdx) => (
                     <tr key={`${group.groupId}-${rIdx}`}>
                       {rIdx === 0 && (
                         <td
                           rowSpan={group.rows.length}
-                          className="font-semibold text-[#57534e] align-middle border-r border-[#e5e2da]"
+                          className="font-semibold text-[#57534e] align-middle pr-3"
                         >
                           {group.groupId}
                         </td>
@@ -366,7 +366,7 @@ export const SportsSpecialSection: React.FC = () => {
                   <th className="text-right w-[13%]">更新时间</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e5e2da]">
+              <tbody>
                 {advantageOddsRows.map((row) => (
                   <tr key={row.id}>
                     <td className="text-[#57534e]">{row.id}</td>
@@ -398,7 +398,7 @@ export const SportsSpecialSection: React.FC = () => {
                   <th className="text-right w-[12%]">占比</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e5e2da]">
+              <tbody>
                 {dangerBallRows.map((row) => (
                   <tr key={row.account}>
                     <td className="text-[#292524]">{row.site}</td>

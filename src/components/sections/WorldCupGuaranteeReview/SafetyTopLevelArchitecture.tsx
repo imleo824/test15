@@ -28,25 +28,21 @@ export const SafetyTopLevelArchitecture: React.FC = () => {
     <div className="report-module-stack">
       <ReportSubsectionHeader title="顶层架构：系统防线 + 专人复核" />
 
-      <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2] pt-4 pb-4 space-y-4">
+      <div className="space-y-8 pt-1">
         {/* 第一层：三大系统前置防线 */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {systemDefenses.map((def) => (
-            <div key={def.id} className="space-y-1.5">
-              <div
-                className={`border-t pt-2 flex items-baseline justify-between gap-2 ${
-                  def.accent ? "border-t-[#1b3b82]" : "border-t-[#cfcbc2]"
-                }`}
-              >
-                <div className="text-[15px] font-semibold text-[#141413] tabular-nums">
-                  <span className="text-[#1b3b82] mr-1.5">{def.id}</span>
+            <div key={def.id} className="bg-[#f3f1ec] p-5 sm:p-6 space-y-2.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <div className="text-[15.5px] font-semibold text-[#141413] tabular-nums">
+                  <span className="text-[#78716c] font-medium text-sm mr-1.5">{def.id}</span>
                   {def.title}
                 </div>
                 <span className={`text-[13px] ${def.accent ? "font-semibold text-[#1b3b82]" : "text-[#57534e]"}`}>
                   {def.tier}
                 </span>
               </div>
-              <div className="space-y-0.5 text-sm text-[#292524]">
+              <div className="space-y-1 text-sm text-[#292524] leading-relaxed">
                 {def.lines.map((line) => (
                   <div key={line}>{line}</div>
                 ))}
@@ -56,21 +52,21 @@ export const SafetyTopLevelArchitecture: React.FC = () => {
         </div>
 
         {/* 第二层：专职人员复核防线 */}
-        <div className="border-t border-[#141413] pt-3.5 space-y-2.5">
-          <div className="text-[15px] font-semibold text-[#141413]">
+        <div className="bg-[#f3f1ec]/65 p-5 sm:p-6 space-y-4">
+          <div className="text-[15.5px] font-semibold text-[#141413]">
             <span className="text-[#1b3b82] mr-2">最后一道防线 · 人</span>
             专职内控复核
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2.5 pt-0.5">
-            <div className="border-t border-[#e5e2da] pt-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10">
+            <div className="space-y-1">
               <div className="text-[15px] font-semibold text-[#141413]">敏感组</div>
-              <div className="text-sm text-[#57534e]">明文回显 · 红利 · 改参 · 登录 · 导出日清核查</div>
+              <div className="text-sm text-[#57534e] leading-relaxed">明文回显 · 红利 · 改参 · 登录 · 导出日清核查</div>
             </div>
 
-            <div className="border-t border-[#e5e2da] pt-2">
+            <div className="space-y-1">
               <div className="text-[15px] font-semibold text-[#141413]">稽查组</div>
-              <div className="text-sm text-[#57534e]">VM/IM 监控 · 忠诚度测试 · 外部钓鱼排查</div>
+              <div className="text-sm text-[#57534e] leading-relaxed">VM/IM 监控 · 忠诚度测试 · 外部钓鱼排查</div>
             </div>
           </div>
         </div>

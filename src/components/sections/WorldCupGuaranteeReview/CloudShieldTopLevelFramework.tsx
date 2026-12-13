@@ -73,7 +73,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
       <div className="w-full">
         {/* 桌面端 2 列 3 行架构图：1320x790 大画幅铺满投屏视野，极简开放排版消除多余边框与干扰分割线 */}
-        <div className="hidden lg:block w-full border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2]">
+        <div className="hidden lg:block w-full">
           <svg
             viewBox="0 0 1320 790"
             className="w-full h-auto select-none block"
@@ -507,11 +507,11 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </svg>
         </div>
 
-        {/* 移动端 / 平板端：开放式左对齐 3 层编辑式视图（去除卡片嵌套与机械居中） */}
-        <div className="lg:hidden border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2] divide-y divide-[#cfcbc2]">
+        {/* 移动端 / 平板端：无框暖灰纸面与留白分段，消除网格线条感 */}
+        <div className="lg:hidden space-y-6">
           {/* 第一层：审核 */}
-          <div className="py-5 space-y-4">
-            <div className="flex items-baseline justify-between border-b border-[#e5e2da] pb-2">
+          <div className="bg-[#f3f1ec]/55 p-5 space-y-5">
+            <div className="flex items-baseline justify-between gap-3">
               <div className="flex items-baseline gap-2.5">
                 <span className="text-xs font-semibold tracking-wider text-[#78716c]">第一层</span>
                 <span className="text-base font-bold text-[#141413]">审核流程</span>
@@ -519,21 +519,21 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <span className="text-xs text-[#57534e]">前置打标 · 分级裁决</span>
             </div>
 
-            <div className="divide-y divide-[#e5e2da]">
-              <div className="py-2.5 grid grid-cols-2 gap-4">
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4 bg-[#faf9f6] p-3.5">
                 <div>
-                  <span className="text-xs font-semibold text-[#78716c] tabular-nums">01</span>
+                  <span className="text-xs font-medium text-[#78716c] tabular-nums">01</span>
                   <div className="text-sm font-bold text-[#141413] mt-0.5">上标</div>
                 </div>
                 <div>
-                  <span className="text-xs font-semibold text-[#78716c] tabular-nums">02</span>
+                  <span className="text-xs font-medium text-[#78716c] tabular-nums">02</span>
                   <div className="text-sm font-bold text-[#141413] mt-0.5">提款</div>
                 </div>
               </div>
 
-              <div className="py-3 space-y-2">
+              <div className="bg-[#faf9f6] p-3.5 space-y-2.5">
                 <div className="text-sm font-bold text-[#1b3b82]">风险分数</div>
-                <div className="grid grid-cols-2 gap-4 text-xs sm:text-sm pt-1 border-t border-dashed border-[#e5e2da]">
+                <div className="grid grid-cols-2 gap-4 text-xs sm:text-sm">
                   <div>
                     <span className="text-[#57534e]">未超线</span>
                     <div className="font-bold text-[#141413] mt-0.5">➔ 秒级通过</div>
@@ -545,7 +545,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 </div>
               </div>
 
-              <div className="py-3 space-y-2">
+              <div className="bg-[#faf9f6] p-3.5 space-y-2.5">
                 <div className="flex items-center gap-1.5 text-sm font-bold text-[#141413]">
                   <svg viewBox="0 0 20 22" className="w-4 h-4 shrink-0" aria-hidden="true">
                     <circle cx="10" cy="4.5" r="3" fill="#f3f1ec" stroke="#292524" strokeWidth="1.6" />
@@ -555,7 +555,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                   </svg>
                   <span>03 初审</span>
                 </div>
-                <div className="grid grid-cols-2 gap-4 text-xs sm:text-sm pt-1 border-t border-dashed border-[#e5e2da]">
+                <div className="grid grid-cols-2 gap-4 text-xs sm:text-sm">
                   <div>
                     <span className="text-[#57534e]">初审拒绝</span>
                     <div className="font-bold text-[#141413] mt-0.5">➔ 拒绝出款</div>
@@ -567,9 +567,9 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 </div>
               </div>
 
-              <div className="py-3 space-y-2">
+              <div className="bg-[#faf9f6] p-3.5 space-y-2.5">
                 <div className="text-sm font-bold text-[#1b3b82]">复审策略</div>
-                <div className="grid grid-cols-2 gap-4 text-xs sm:text-sm pt-1 border-t border-dashed border-[#e5e2da]">
+                <div className="grid grid-cols-2 gap-4 text-xs sm:text-sm">
                   <div>
                     <span className="text-[#57534e]">无需复审</span>
                     <div className="font-bold text-[#141413] mt-0.5">➔ 通过</div>
@@ -589,13 +589,13 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-3 grid grid-cols-2 gap-4 text-xs sm:text-sm">
-                <div className="border-t-[1.5px] border-t-[#1b3b82] pt-2 space-y-1">
+              <div className="grid grid-cols-2 gap-4 text-xs sm:text-sm">
+                <div className="bg-[#faf9f6] p-3.5 space-y-1">
                   <div className="font-bold text-[#141413]">终局 · 通过</div>
                   <div className="font-semibold text-[#1b3b82]">违规策略 ➔ 违规预警</div>
                   <div className="text-[#57534e]">事后复核：警告</div>
                 </div>
-                <div className="border-t-[1.5px] border-t-[#141413] pt-2 space-y-1">
+                <div className="bg-[#faf9f6] p-3.5 space-y-1">
                   <div className="font-bold text-[#141413]">终局 · 拒绝</div>
                   <div className="font-semibold text-[#141413]">警告 · 扣款</div>
                 </div>
@@ -604,21 +604,21 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </div>
 
           {/* 第二层：策略 */}
-          <div className="py-5 bg-[#f3f1ec] -mx-4 px-4 sm:mx-0 sm:px-5 space-y-4">
-            <div className="flex items-baseline gap-2.5 border-b border-[#cfcbc2] pb-2">
+          <div className="p-5 bg-[#f3f1ec] space-y-4">
+            <div className="flex items-baseline gap-2.5">
               <span className="text-xs font-semibold tracking-wider text-[#78716c]">第二层</span>
               <span className="text-base font-bold text-[#141413]">策略支撑</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {layer2Strategies.map((st, idx) => (
                 <div
                   key={st.id}
-                  className={`border-t-[1.5px] border-t-[#1b3b82] pt-2.5 space-y-1 ${
+                  className={`bg-[#faf9f6] p-3.5 space-y-1 ${
                     idx === layer2Strategies.length - 1 ? "sm:col-span-2" : ""
                   }`}
                 >
                   <div className="text-sm font-bold text-[#141413] tabular-nums">
-                    <span className="text-[#1b3b82] mr-1.5">{st.id}</span>
+                    <span className="text-[#78716c] font-medium mr-1.5">{st.id}</span>
                     {st.name}
                   </div>
                   <div className="text-xs sm:text-sm">
@@ -631,8 +631,8 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </div>
 
           {/* 第三层：复盘 */}
-          <div className="py-5 space-y-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-[1.5px] border-b-[#141413] pb-2">
+          <div className="bg-[#f3f1ec]/55 p-5 space-y-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div className="flex items-baseline gap-2.5">
                 <span className="text-xs font-semibold tracking-wider text-[#78716c]">第三层</span>
                 <span className="text-base font-bold text-[#141413]">复盘 · 策略与参数迭代</span>
@@ -641,16 +641,14 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 每周 500+ 实盘样本回溯 · 驱动 5 大策略调优
               </div>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 divide-y divide-[#e5e2da] sm:divide-y-0">
-              {layer3Steps.map((step, idx) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {layer3Steps.map((step) => (
                 <div
                   key={step.id}
-                  className={`py-2.5 sm:pr-4 space-y-1 ${
-                    idx >= 2 ? "sm:border-t sm:border-[#e5e2da]" : ""
-                  }`}
+                  className="bg-[#faf9f6] p-3.5 space-y-1"
                 >
                   <div className="text-sm font-bold tabular-nums text-[#141413]">
-                    <span className="text-[#1b3b82] mr-1.5">{step.id}</span>
+                    <span className="text-[#78716c] font-medium mr-1.5">{step.id}</span>
                     {step.title}
                   </div>
                   <div className="text-xs text-[#292524] leading-relaxed">{step.line1}</div>

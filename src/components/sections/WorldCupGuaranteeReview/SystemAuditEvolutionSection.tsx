@@ -375,8 +375,8 @@ export const SystemAuditEvolutionSection: React.FC = () => {
               <text x="416" y="264" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">目标（极限）</text>
             </svg>
 
-            <div className="border-t-[2px] border-t-[#1b3b82] border-b border-b-[#cfcbc2] bg-[#f3f1ec]/60 py-3.5 px-2.5 space-y-2.5 tabular-nums">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1.5 border-b border-[#e5e2da]">
+            <div className="bg-[#f3f1ec] p-5 space-y-3 tabular-nums">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="text-sm font-bold text-[#1b3b82]">提升空间 10.0% 构成</span>
                 <span className="text-xs font-semibold text-[#57534e]">当前人工 35% ➔ 释放 10% · 留底 25%</span>
               </div>
@@ -394,7 +394,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                   <span>当前 15% ➔ 维持 15%，释放 0%<span className="text-[#78716c]">（保留人工复核，暂无压缩空间）</span></span>
                 </div>
               </div>
-              <div className="pt-1.5 border-t border-[#e5e2da] flex flex-wrap justify-between gap-2 text-xs">
+              <div className="pt-1 flex flex-wrap justify-between gap-2 text-xs">
                 <span className="font-bold text-[#1b3b82]">可释放提升空间：10.0%（5% + 5%）</span>
                 <span className="font-semibold text-[#57534e]">人工留底：25.0%（5% + 5% + 15%）</span>
               </div>
@@ -411,23 +411,25 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         <div className="report-module-stack pt-1">
           <ReportSubmoduleHeader title="核心收益拆解（降本 · 提速 · 提质）" />
 
-          <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2]">
-            <div className="hidden lg:grid lg:grid-cols-[128px_128px_360px_minmax(0,1fr)] xl:grid-cols-[144px_140px_400px_minmax(0,1fr)] gap-x-6 xl:gap-x-8 py-2.5 text-[14px] font-semibold text-[#141413] border-b border-[#cfcbc2] whitespace-nowrap">
+          <div>
+            <div className="hidden lg:grid lg:grid-cols-[128px_128px_360px_minmax(0,1fr)] xl:grid-cols-[144px_140px_400px_minmax(0,1fr)] gap-x-6 xl:gap-x-8 px-4 sm:px-6 py-2.5 bg-[#f3f1ec] text-[13px] font-semibold text-[#57534e] whitespace-nowrap">
               <div>效果分类</div>
               <div>评估对象</div>
               <div>指标变化（过去 ➔ 现在）</div>
               <div>实际效果说明</div>
             </div>
 
-            <div className="divide-y divide-[#e5e2da]">
-              {coreBenefitDimensions.map((dim) => (
+            <div className="space-y-2 pt-2">
+              {coreBenefitDimensions.map((dim, dimIdx) => (
                 <div
                   key={dim.index}
-                  className="py-4.5 grid grid-cols-1 lg:grid-cols-[128px_minmax(0,1fr)] xl:grid-cols-[144px_minmax(0,1fr)] gap-x-6 xl:gap-x-8 gap-y-3 items-start"
+                  className={`px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-[128px_minmax(0,1fr)] xl:grid-cols-[144px_minmax(0,1fr)] gap-x-8 xl:gap-x-10 gap-y-4 items-start ${
+                    dimIdx % 2 === 1 ? "bg-[#f3f1ec]/65" : ""
+                  }`}
                 >
-                  <div className="space-y-1 pt-0.5">
+                  <div className="space-y-1.5 pt-0.5">
                     <div className="text-[19px] xl:text-[21px] font-bold text-[#141413] tracking-tight leading-none whitespace-nowrap">
-                      <span className="text-[#1b3b82] mr-1.5 tabular-nums">{dim.index}</span>
+                      <span className="text-[#78716c] font-medium text-sm mr-1.5 tabular-nums">{dim.index}</span>
                       {dim.title}
                     </div>
                     <div className="text-[13.5px] font-semibold text-[#1b3b82] tabular-nums">
@@ -435,17 +437,11 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="divide-y divide-[#edeae2]">
-                    {dim.items.map((item, idx) => (
+                  <div className="space-y-5">
+                    {dim.items.map((item) => (
                       <div
                         key={item.target}
-                        className={`grid grid-cols-1 md:grid-cols-[112px_324px_minmax(0,1fr)] lg:grid-cols-[128px_360px_minmax(0,1fr)] xl:grid-cols-[140px_400px_minmax(0,1fr)] gap-x-5 lg:gap-x-6 xl:gap-x-8 gap-y-2.5 items-start ${
-                          idx === 0
-                            ? "pb-3.5"
-                            : idx === dim.items.length - 1
-                            ? "pt-3.5"
-                            : "py-3.5"
-                        }`}
+                        className="grid grid-cols-1 md:grid-cols-[112px_324px_minmax(0,1fr)] lg:grid-cols-[128px_360px_minmax(0,1fr)] xl:grid-cols-[140px_400px_minmax(0,1fr)] gap-x-6 lg:gap-x-8 gap-y-3 items-start"
                       >
                         <div className="font-bold text-[#141413] text-[15px] xl:text-base leading-snug pt-0.5">
                           {item.target}
@@ -496,7 +492,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         </div>
 
         {/* 按季质检质量变化、各角色订单结构演进与系统出单月度趋势图 */}
-        <div className="flex flex-col gap-5 pt-1">
+        <div className="flex flex-col gap-12 pt-4">
           <MonthlyQualityTrendChart />
           <SmartDispatchOrderStructure />
           <SystemAuditMonthlyTrendChart />

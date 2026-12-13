@@ -73,7 +73,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
 
       <div className="w-full">
         {/* 桌面端 2 列 3 行架构流图：1320x790 大画幅铺满投屏视野，极简开放排版消除多余边框与交叉线干扰 */}
-        <div className="hidden lg:block w-full border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2]">
+        <div className="hidden lg:block w-full">
           <svg
             viewBox="0 0 1320 790"
             className="w-full h-auto select-none block"
@@ -437,11 +437,11 @@ export const SportsTopLevelArchitecture: React.FC = () => {
           </svg>
         </div>
 
-        {/* 移动端 / 平板端：开放式左对齐 3 层编辑式视图（去除卡片嵌套与机械居中） */}
-        <div className="lg:hidden border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2] divide-y divide-[#cfcbc2]">
+        {/* 移动端 / 平板端：无框暖灰纸面与留白分段，消除网格线条感 */}
+        <div className="lg:hidden space-y-6">
           {/* 第一层：审核流 */}
-          <div className="py-5 space-y-4">
-            <div className="flex items-baseline justify-between border-b border-[#e5e2da] pb-2">
+          <div className="bg-[#f3f1ec]/55 p-5 space-y-5">
+            <div className="flex items-baseline justify-between gap-3">
               <div className="flex items-baseline gap-2.5">
                 <span className="text-xs font-semibold tracking-wider text-[#78716c]">第一层</span>
                 <span className="text-base font-bold text-[#141413]">审核流</span>
@@ -449,44 +449,44 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               <span className="text-xs text-[#57534e]">C/B 端串联</span>
             </div>
 
-            <div className="divide-y divide-[#e5e2da]">
-              <div className="py-2.5 grid grid-cols-[40px_1fr] gap-3 items-baseline">
-                <span className="text-xs font-semibold text-[#78716c] tabular-nums">00</span>
+            <div className="space-y-3">
+              <div className="bg-[#faf9f6] p-3.5 grid grid-cols-[36px_1fr] gap-3 items-baseline">
+                <span className="text-xs font-medium text-[#78716c] tabular-nums">00</span>
                 <div>
                   <div className="text-sm font-bold text-[#141413]">上标</div>
                   <div className="text-xs text-[#57534e] mt-0.5">预警 · 提款前打标</div>
                 </div>
               </div>
 
-              <div className="py-2.5 grid grid-cols-[40px_1fr] gap-3 items-baseline">
-                <span className="text-xs font-semibold text-[#78716c] tabular-nums">01</span>
+              <div className="bg-[#faf9f6] p-3.5 grid grid-cols-[36px_1fr] gap-3 items-baseline">
+                <span className="text-xs font-medium text-[#78716c] tabular-nums">01</span>
                 <div>
                   <div className="text-sm font-bold text-[#141413]">C 端提款</div>
                   <div className="text-xs text-[#57534e] mt-0.5">发起出款</div>
                 </div>
               </div>
 
-              <div className="py-2.5 grid grid-cols-[40px_1fr] gap-3 items-baseline">
-                <span className="text-xs font-semibold text-[#1b3b82] tabular-nums">02</span>
+              <div className="bg-[#faf9f6] p-3.5 grid grid-cols-[36px_1fr] gap-3 items-baseline">
+                <span className="text-xs font-medium text-[#78716c] tabular-nums">02</span>
                 <div>
                   <div className="text-sm font-bold text-[#1b3b82]">C 端本地策略</div>
                   <div className="text-xs text-[#292524] mt-0.5">13 项体育异常 · 跨站关联</div>
                 </div>
               </div>
 
-              <div className="py-2.5 grid grid-cols-[40px_1fr] gap-3 items-baseline">
-                <span className="text-xs font-semibold text-[#1b3b82] tabular-nums">03</span>
+              <div className="bg-[#faf9f6] p-3.5 grid grid-cols-[36px_1fr] gap-3 items-baseline">
+                <span className="text-xs font-medium text-[#78716c] tabular-nums">03</span>
                 <div>
                   <div className="text-sm font-bold text-[#1b3b82]">B 端 API 直连策略</div>
                   <div className="text-xs text-[#292524] mt-0.5">B 端策略 + 百家赔(3–5s) · 危险球</div>
                 </div>
               </div>
 
-              <div className="py-3 space-y-2.5">
+              <div className="bg-[#faf9f6] p-3.5 space-y-2.5">
                 <div className="text-sm font-bold text-[#141413]">
                   综合判断 <span className="text-xs font-normal text-[#57534e] ml-1.5">C + B 双结果融合封控</span>
                 </div>
-                <div className="grid grid-cols-2 gap-4 pt-1 border-t border-dashed border-[#e5e2da] text-xs sm:text-sm">
+                <div className="grid grid-cols-2 gap-4 text-xs sm:text-sm">
                   <div>
                     <span className="text-[#57534e]">未触发</span>
                     <div className="font-bold text-[#141413] mt-0.5">➔ 直接通过</div>
@@ -498,11 +498,11 @@ export const SportsTopLevelArchitecture: React.FC = () => {
                 </div>
               </div>
 
-              <div className="py-3 space-y-2.5">
+              <div className="bg-[#faf9f6] p-3.5 space-y-2.5">
                 <div className="text-sm font-bold text-[#141413]">
                   派单策略 <span className="text-xs font-normal text-[#57534e] ml-1.5">优先给到体育组</span>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-dashed border-[#e5e2da] text-xs sm:text-sm">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
                   <div>
                     <div className="font-bold text-[#141413]">优先 ➔ 体育专审组</div>
                     <div className="text-[#1b3b82] font-medium mt-0.5 tabular-nums">TY 一审 20 / 二审 10 · 3 项工具</div>
@@ -513,12 +513,12 @@ export const SportsTopLevelArchitecture: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-3 grid grid-cols-2 gap-4 text-xs sm:text-sm">
-                <div className="border-t-[1.5px] border-t-[#1b3b82] pt-2">
+              <div className="grid grid-cols-2 gap-4 text-xs sm:text-sm">
+                <div className="bg-[#faf9f6] p-3.5">
                   <div className="text-xs text-[#57534e]">终局 · 通过</div>
                   <div className="font-bold text-[#1b3b82] mt-0.5">体验放行 · 巡检</div>
                 </div>
-                <div className="border-t-[1.5px] border-t-[#141413] pt-2">
+                <div className="bg-[#faf9f6] p-3.5">
                   <div className="text-xs text-[#57534e]">终局 · 拒绝</div>
                   <div className="font-bold text-[#141413] mt-0.5">降水 / 扣盈利 / 封号</div>
                 </div>
@@ -527,16 +527,16 @@ export const SportsTopLevelArchitecture: React.FC = () => {
           </div>
 
           {/* 第二层：支撑层 */}
-          <div className="py-5 bg-[#f3f1ec] -mx-4 px-4 sm:mx-0 sm:px-5 space-y-4">
-            <div className="flex items-baseline gap-2.5 border-b border-[#cfcbc2] pb-2">
+          <div className="p-5 bg-[#f3f1ec] space-y-4">
+            <div className="flex items-baseline gap-2.5">
               <span className="text-xs font-semibold tracking-wider text-[#78716c]">第二层</span>
               <span className="text-base font-bold text-[#141413]">支撑层</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {supportCards.map((card) => (
-                <div key={card.id} className="border-t-[1.5px] border-t-[#1b3b82] pt-2.5 space-y-1">
+                <div key={card.id} className="bg-[#faf9f6] p-3.5 space-y-1">
                   <div className="text-sm font-bold text-[#141413] tabular-nums">
-                    <span className="text-[#1b3b82] mr-1.5">{card.id}</span>
+                    <span className="text-[#78716c] font-medium mr-1.5">{card.id}</span>
                     {card.name}
                   </div>
                   <div className="text-xs text-[#57534e]">
@@ -548,19 +548,19 @@ export const SportsTopLevelArchitecture: React.FC = () => {
           </div>
 
           {/* 第三层：复盘 */}
-          <div className="py-5 space-y-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-[1.5px] border-b-[#141413] pb-2">
+          <div className="bg-[#f3f1ec]/55 p-5 space-y-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div className="flex items-baseline gap-2.5">
                 <span className="text-xs font-semibold tracking-wider text-[#78716c]">第三层</span>
                 <span className="text-base font-bold text-[#141413]">操盘对接与每日复查调优</span>
               </div>
               <div className="text-xs font-semibold text-[#1b3b82]">兼顾玩家体验与杀率达标</div>
             </div>
-            <div className="divide-y divide-[#e5e2da]">
+            <div className="space-y-3">
               {calibrationSteps.map((step) => (
-                <div key={step.id} className="py-3 space-y-1">
+                <div key={step.id} className="bg-[#faf9f6] p-3.5 space-y-1">
                   <div className="text-sm font-bold text-[#141413] tabular-nums">
-                    <span className="text-[#1b3b82] mr-1.5">{step.id}</span>
+                    <span className="text-[#78716c] font-medium mr-1.5">{step.id}</span>
                     {step.title}
                   </div>
                   <div className="text-xs text-[#292524] leading-relaxed">{step.line1}</div>

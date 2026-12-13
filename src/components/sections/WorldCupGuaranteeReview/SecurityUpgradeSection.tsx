@@ -123,19 +123,17 @@ export const SecurityUpgradeSection: React.FC = () => {
       <div className="report-module-stack">
         <ReportSubmoduleHeader title="稽查案例还原（数据如何泄露）" />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-4 pt-0.5">
-          {traceSteps.map((step, idx) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-1 pb-2">
+          {traceSteps.map((step) => (
             <div
               key={step.id}
-              className={`pt-2.5 border-t space-y-1 ${
-                idx === traceSteps.length - 1 ? "border-t-[#1b3b82]" : "border-t-[#cfcbc2]"
-              }`}
+              className="bg-[#f3f1ec] p-5 space-y-1.5"
             >
               <div className="font-semibold text-[#141413] text-[15px] tabular-nums">
-                <span className="text-[#1b3b82] mr-1.5">{step.id}</span>
+                <span className="text-[#78716c] font-medium text-sm mr-1.5">{step.id}</span>
                 {step.title}
               </div>
-              <p className="text-sm text-[#292524] leading-relaxed">
+              <p className="text-sm text-[#292524] leading-[1.72]">
                 {highlightNumbers(step.desc)}
               </p>
             </div>
@@ -158,7 +156,7 @@ export const SecurityUpgradeSection: React.FC = () => {
                 <th className="w-[30%]">升级管控规范</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e5e2da] text-sm">
+            <tbody className="text-sm">
               {securityMatrixRows.map((row, idx) => {
                 const isFirstInGroup =
                   idx === 0 || securityMatrixRows[idx - 1].categoryKey !== row.categoryKey;
@@ -167,7 +165,7 @@ export const SecurityUpgradeSection: React.FC = () => {
                     {isFirstInGroup && (
                       <td
                         rowSpan={categorySpans[row.categoryKey]}
-                        className="align-middle border-r border-[#e5e2da] font-semibold text-[#141413]"
+                        className="align-middle pr-4 font-semibold text-[#141413]"
                       >
                         {row.categoryTitle}
                       </td>

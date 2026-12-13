@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import {
-  ReportKeyMetrics,
   ReportSectionHeader,
   ReportSubmoduleHeader,
   ReportTableFrame,
@@ -117,27 +116,74 @@ export const AuditOverviewStudioInterception: React.FC = () => {
     <div id="section-audit-studio-interception" className="report-module-stack">
       <ReportSectionHeader title="2.5 工作室拦截明细" />
 
-      <ReportKeyMetrics
-        items={[
-          {
-            label: "7–9 月工作室拦截总额",
-            value: "4,504.27 万",
-            note: "体育 40.39% · 真人 18.13% · 彩票 15.30%",
-          },
-          {
-            label: "Top 3 站点集中度（Y4 / Y6+Y9 / BD+XK）",
-            value: "56.60%",
-            note: "合计 2,549.56 万 · Y4 占 35.92%（1,618.01 万）",
-            emphasis: true,
-          },
-          {
-            label: "三大批量套利占比",
-            value: "73.82%",
-            note: "合计 3,324.92 万 · 电子/电竞/棋牌 26.18%",
-            emphasis: true,
-          },
-        ]}
-      />
+      {/* 7-9月总额 + 重点站点集中度 + 6品类堆叠结构条 */}
+      <div className="bg-[#f3f1ec] px-6 sm:px-8 py-6 space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-5 items-baseline tabular-nums">
+          <div>
+            <div className="text-xs font-medium text-[#57534e]">7–9 月工作室拦截总额</div>
+            <div className="text-3xl sm:text-[32px] font-bold text-[#141413] tracking-tight mt-1 leading-none">
+              4,504.27 万
+            </div>
+            <div className="text-xs text-[#57534e] mt-1.5">三大批量套利（体育/真人/彩票）占 73.82%</div>
+          </div>
+
+          <div>
+            <div className="text-xs font-medium text-[#57534e]">头号高发站点（Y4）</div>
+            <div className="flex items-baseline gap-2.5 mt-1">
+              <strong className="text-2xl font-bold text-[#1b3b82]">35.92%</strong>
+              <span className="text-sm font-semibold text-[#141413]">1,618.01 万</span>
+            </div>
+            <div className="text-xs text-[#57534e] mt-1">Y4 / Y6+Y9 / BD+XK Top 3 占 56.60%</div>
+          </div>
+
+          <div>
+            <div className="text-xs font-medium text-[#57534e]">三大批量套利合计</div>
+            <div className="flex items-baseline gap-2.5 mt-1">
+              <strong className="text-2xl font-bold text-[#141413]">3,324.92 万</strong>
+              <span className="text-sm font-semibold text-[#1b3b82]">73.82%</span>
+            </div>
+            <div className="text-xs text-[#57534e] mt-1">电子 / 电竞 / 棋牌合计占 26.18%</div>
+          </div>
+        </div>
+
+        <div className="space-y-3 pt-1">
+          <div className="flex w-full h-2.5 overflow-hidden bg-[#e5e2da]">
+            <div style={{ width: "40.39%" }} className="bg-[#1b3b82]" title="体育批量 40.39%" />
+            <div style={{ width: "18.13%" }} className="bg-[#141413]" title="真人批量 18.13%" />
+            <div style={{ width: "15.30%" }} className="bg-[#57534e]" title="彩票批量 15.30%" />
+            <div style={{ width: "11.86%" }} className="bg-[#78716c]" title="其他 11.86%" />
+            <div style={{ width: "10.22%" }} className="bg-[#a8a29e]" title="电子批量 10.22%" />
+            <div style={{ width: "4.10%" }} className="bg-[#cfcbc2]" title="电竞批量 4.10%" />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-2 text-xs tabular-nums text-[#57534e]">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 bg-[#1b3b82]" />
+              <strong className="text-[#141413]">体育批量</strong> 40.39%（1,819.29 万）
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 bg-[#141413]" />
+              <strong className="text-[#141413]">真人批量</strong> 18.13%（816.57 万）
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 bg-[#57534e]" />
+              <strong className="text-[#141413]">彩票批量</strong> 15.30%（689.06 万）
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 bg-[#78716c]" />
+              <strong className="text-[#141413]">其他(棋牌/娱乐)</strong> 11.86%（534.22 万）
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 bg-[#a8a29e]" />
+              <strong className="text-[#141413]">电子批量</strong> 10.22%（460.31 万）
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 bg-[#cfcbc2]" />
+              <strong className="text-[#141413]">电竞批量</strong> 4.10%（184.82 万）
+            </span>
+          </div>
+        </div>
+      </div>
 
       <div className="report-module-stack">
         <ReportSubmoduleHeader
@@ -148,7 +194,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setFocusCoreSites((prev) => !prev)}
-                className="print:hidden border border-[#cfcbc2] bg-transparent px-2.5 py-1 text-xs sm:text-sm font-medium text-[#141413] hover:border-[#141413] cursor-pointer"
+                className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1 text-xs sm:text-sm font-medium text-[#141413] cursor-pointer"
               >
                 {focusCoreSites ? "查看全部 10 站" : "只看 Top 5 重点站"}
               </button>
@@ -158,34 +204,34 @@ export const AuditOverviewStudioInterception: React.FC = () => {
         <ReportTableFrame>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[13.5px]">
             <thead>
-              <tr className="border-b border-[#e5e2da] font-semibold text-[#141413]">
-                <th rowSpan={2} className="py-2 px-2.5 text-left border-r border-[#e5e2da]">站点</th>
-                <th colSpan={2} className="py-2 px-1.5 text-center border-r border-[#e5e2da] text-[#141413]">7–9月总计</th>
-                <th colSpan={2} className="py-2 px-1.5 text-center border-r border-[#e5e2da]">体育批量</th>
-                <th colSpan={2} className="py-2 px-1.5 text-center border-r border-[#e5e2da]">彩票批量</th>
-                <th colSpan={2} className="py-2 px-1.5 text-center border-r border-[#e5e2da]">真人批量</th>
-                <th colSpan={2} className="py-2 px-1.5 text-center border-r border-[#e5e2da]">电子批量</th>
-                <th colSpan={2} className="py-2 px-1.5 text-center border-r border-[#e5e2da]">电竞批量</th>
+              <tr className="font-semibold text-[#141413]">
+                <th rowSpan={2} className="py-2.5 px-3 text-left">站点</th>
+                <th colSpan={2} className="py-2 px-1.5 text-center text-[#141413]">7–9月总计</th>
+                <th colSpan={2} className="py-2 px-1.5 text-center">体育批量</th>
+                <th colSpan={2} className="py-2 px-1.5 text-center">彩票批量</th>
+                <th colSpan={2} className="py-2 px-1.5 text-center">真人批量</th>
+                <th colSpan={2} className="py-2 px-1.5 text-center">电子批量</th>
+                <th colSpan={2} className="py-2 px-1.5 text-center">电竞批量</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">其他（棋牌、娱乐）</th>
               </tr>
-              <tr className="border-b border-[#cfcbc2] text-[#57534e] font-medium text-[13px]">
-                <th className="px-1.5 py-2 text-right text-[#141413]">金额</th>
-                <th className="pl-1.5 pr-2.5 py-2 text-right border-r border-[#e5e2da] text-[#141413]">占比</th>
-                <th className="px-1.5 py-2 text-right">金额</th>
-                <th className="pl-1.5 pr-2.5 py-2 text-right border-r border-[#e5e2da]">占比</th>
-                <th className="px-1.5 py-2 text-right">金额</th>
-                <th className="pl-1.5 pr-2.5 py-2 text-right border-r border-[#e5e2da]">占比</th>
-                <th className="px-1.5 py-2 text-right">金额</th>
-                <th className="pl-1.5 pr-2.5 py-2 text-right border-r border-[#e5e2da]">占比</th>
-                <th className="px-1.5 py-2 text-right">金额</th>
-                <th className="pl-1.5 pr-2.5 py-2 text-right border-r border-[#e5e2da]">占比</th>
-                <th className="px-1.5 py-2 text-right">金额</th>
-                <th className="pl-1.5 pr-2.5 py-2 text-right border-r border-[#e5e2da]">占比</th>
-                <th className="px-1.5 py-2 text-right">金额</th>
-                <th className="pl-1.5 pr-2 py-2 text-right">占比</th>
+              <tr className="text-[#57534e] font-medium text-[12.5px]">
+                <th className="px-1.5 py-1.5 text-right text-[#141413]">金额</th>
+                <th className="pl-1.5 pr-4 py-1.5 text-right text-[#141413]">占比</th>
+                <th className="px-1.5 py-1.5 text-right">金额</th>
+                <th className="pl-1.5 pr-4 py-1.5 text-right">占比</th>
+                <th className="px-1.5 py-1.5 text-right">金额</th>
+                <th className="pl-1.5 pr-4 py-1.5 text-right">占比</th>
+                <th className="px-1.5 py-1.5 text-right">金额</th>
+                <th className="pl-1.5 pr-4 py-1.5 text-right">占比</th>
+                <th className="px-1.5 py-1.5 text-right">金额</th>
+                <th className="pl-1.5 pr-4 py-1.5 text-right">占比</th>
+                <th className="px-1.5 py-1.5 text-right">金额</th>
+                <th className="pl-1.5 pr-4 py-1.5 text-right">占比</th>
+                <th className="px-1.5 py-1.5 text-right">金额</th>
+                <th className="pl-1.5 pr-3 py-1.5 text-right">占比</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#edeae2] tabular-nums">
+            <tbody className="tabular-nums">
               {studioData.map((row, idx) => {
                 const isSiteY4 = row.site === "Y4";
                 const isHiddenOnFocus = focusCoreSites && !CORE_STUDIO_SITES.has(row.site);
@@ -194,54 +240,54 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                     key={idx}
                     className={`${isHiddenOnFocus ? "hidden print:table-row" : ""}`}
                   >
-                    <td className="px-2.5 py-2 text-left font-semibold border-r border-[#e5e2da] text-[#141413]">{row.site}</td>
-                    <td className={`px-1.5 py-2 text-right font-semibold ${isSiteY4 ? "text-[#141413]" : "text-[#292524]"}`}>{row.total_amt}</td>
-                    <td className={`pl-1.5 pr-2.5 py-2 text-right border-r border-[#e5e2da] ${isSiteY4 ? "text-[#141413] font-semibold" : "text-[#57534e]"}`}>{row.total_pct}</td>
-                    <td className={`px-1.5 py-2 text-right ${isSiteY4 ? "text-[#141413] font-semibold" : "text-[#292524]"}`}>{row.sports_amt}</td>
-                    <td className={`pl-1.5 pr-2.5 py-2 text-right border-r border-[#e5e2da] ${isSiteY4 ? "text-[#141413] font-semibold" : "text-[#57534e]"}`}>{row.sports_pct}</td>
-                    <td className="px-1.5 py-2 text-right text-[#292524]">{row.lottery_amt}</td>
-                    <td className="pl-1.5 pr-2.5 py-2 text-right border-r border-[#e5e2da] text-[#57534e]">{row.lottery_pct}</td>
-                    <td className="px-1.5 py-2 text-right text-[#292524]">{row.live_amt}</td>
-                    <td className="pl-1.5 pr-2.5 py-2 text-right border-r border-[#e5e2da] text-[#57534e]">{row.live_pct}</td>
-                    <td className="px-1.5 py-2 text-right text-[#292524]">{row.slot_amt}</td>
-                    <td className="pl-1.5 pr-2.5 py-2 text-right border-r border-[#e5e2da] text-[#57534e]">{row.slot_pct}</td>
-                    <td className="px-1.5 py-2 text-right text-[#292524]">{row.esports_amt}</td>
-                    <td className="pl-1.5 pr-2.5 py-2 text-right border-r border-[#e5e2da] text-[#57534e]">{row.esports_pct}</td>
-                    <td className="px-1.5 py-2 text-right text-[#292524]">{row.other_amt}</td>
-                    <td className="pl-1.5 pr-2 py-2 text-right text-[#57534e]">{row.other_pct}</td>
+                    <td className="px-3 py-2.5 text-left font-semibold text-[#141413]">{row.site}</td>
+                    <td className={`px-1.5 py-2.5 text-right font-semibold ${isSiteY4 ? "text-[#141413]" : "text-[#292524]"}`}>{row.total_amt}</td>
+                    <td className={`pl-1.5 pr-4 py-2.5 text-right ${isSiteY4 ? "text-[#141413] font-semibold" : "text-[#57534e]"}`}>{row.total_pct}</td>
+                    <td className={`px-1.5 py-2.5 text-right ${isSiteY4 ? "text-[#141413] font-semibold" : "text-[#292524]"}`}>{row.sports_amt}</td>
+                    <td className={`pl-1.5 pr-4 py-2.5 text-right ${isSiteY4 ? "text-[#141413] font-semibold" : "text-[#57534e]"}`}>{row.sports_pct}</td>
+                    <td className="px-1.5 py-2.5 text-right text-[#292524]">{row.lottery_amt}</td>
+                    <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">{row.lottery_pct}</td>
+                    <td className="px-1.5 py-2.5 text-right text-[#292524]">{row.live_amt}</td>
+                    <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">{row.live_pct}</td>
+                    <td className="px-1.5 py-2.5 text-right text-[#292524]">{row.slot_amt}</td>
+                    <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">{row.slot_pct}</td>
+                    <td className="px-1.5 py-2.5 text-right text-[#292524]">{row.esports_amt}</td>
+                    <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">{row.esports_pct}</td>
+                    <td className="px-1.5 py-2.5 text-right text-[#292524]">{row.other_amt}</td>
+                    <td className="pl-1.5 pr-3 py-2.5 text-right text-[#57534e]">{row.other_pct}</td>
                   </tr>
                 );
               })}
             </tbody>
-            <tfoot className="border-t border-[#cfcbc2] tabular-nums text-[#141413] font-semibold">
-              <tr className="border-b border-[#e5e2da]">
-                <td className="px-2.5 py-2.5 text-left font-semibold border-r border-[#e5e2da]">小计</td>
+            <tfoot className="tabular-nums text-[#141413] font-semibold">
+              <tr className="bg-[#f3f1ec]/65">
+                <td className="px-3 py-2.5 text-left font-semibold">小计</td>
                 <td className="px-1.5 py-2.5 text-right font-semibold text-[#141413]">4,504.27</td>
-                <td className="pl-1.5 pr-2.5 py-2.5 text-right font-semibold text-[#141413] border-r border-[#e5e2da]">100%</td>
+                <td className="pl-1.5 pr-4 py-2.5 text-right font-semibold text-[#141413]">100%</td>
                 <td className="px-1.5 py-2.5 text-right text-[#141413] font-semibold">1,819.29</td>
-                <td className="pl-1.5 pr-2.5 py-2.5 text-right text-[#141413] font-semibold border-r border-[#e5e2da]">100%</td>
+                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#141413] font-semibold">100%</td>
                 <td className="px-1.5 py-2.5 text-right text-[#292524]">689.06</td>
-                <td className="pl-1.5 pr-2.5 py-2.5 text-right text-[#57534e] border-r border-[#e5e2da]">100%</td>
+                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">100%</td>
                 <td className="px-1.5 py-2.5 text-right text-[#292524]">816.57</td>
-                <td className="pl-1.5 pr-2.5 py-2.5 text-right text-[#57534e] border-r border-[#e5e2da]">100%</td>
+                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">100%</td>
                 <td className="px-1.5 py-2.5 text-right text-[#292524]">460.31</td>
-                <td className="pl-1.5 pr-2.5 py-2.5 text-right text-[#57534e] border-r border-[#e5e2da]">100%</td>
+                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">100%</td>
                 <td className="px-1.5 py-2.5 text-right text-[#292524]">184.82</td>
-                <td className="pl-1.5 pr-2.5 py-2.5 text-right text-[#57534e] border-r border-[#e5e2da]">100%</td>
+                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">100%</td>
                 <td className="px-1.5 py-2.5 text-right text-[#292524]">534.22</td>
-                <td className="pl-1.5 pr-2 py-2.5 text-right text-[#57534e]">100%</td>
+                <td className="pl-1.5 pr-3 py-2.5 text-right text-[#57534e]">100%</td>
               </tr>
-              <tr className="font-semibold border-t-[1.5px] border-t-[#141413]">
-                <td className="px-2.5 py-2.5 text-left font-semibold border-r border-[#e5e2da] text-[#141413]">总计</td>
-                <td colSpan={2} className="pl-1.5 pr-2.5 py-2.5 text-right text-[#1b3b82] font-semibold border-r border-[#e5e2da]">
+              <tr className="bg-[#f3f1ec] font-semibold">
+                <td className="px-3 py-2.5 text-left font-semibold text-[#141413]">总计</td>
+                <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#1b3b82] font-semibold">
                   4,504.27
                 </td>
-                <td colSpan={2} className="pl-1.5 pr-2.5 py-2.5 text-right text-[#1b3b82] font-bold border-r border-[#e5e2da]">40.39%</td>
-                <td colSpan={2} className="pl-1.5 pr-2.5 py-2.5 text-right text-[#292524] border-r border-[#e5e2da]">15.30%</td>
-                <td colSpan={2} className="pl-1.5 pr-2.5 py-2.5 text-right text-[#292524] border-r border-[#e5e2da]">18.13%</td>
-                <td colSpan={2} className="pl-1.5 pr-2.5 py-2.5 text-right text-[#292524] border-r border-[#e5e2da]">10.22%</td>
-                <td colSpan={2} className="pl-1.5 pr-2.5 py-2.5 text-right text-[#292524] border-r border-[#e5e2da]">4.10%</td>
-                <td colSpan={2} className="pl-1.5 pr-2 py-2.5 text-right text-[#292524]">11.86%</td>
+                <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#1b3b82] font-bold">40.39%</td>
+                <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#292524]">15.30%</td>
+                <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#292524]">18.13%</td>
+                <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#292524]">10.22%</td>
+                <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#292524]">4.10%</td>
+                <td colSpan={2} className="pl-1.5 pr-3 py-2.5 text-right text-[#292524]">11.86%</td>
               </tr>
             </tfoot>
           </table>

@@ -146,10 +146,10 @@ export const TgGovernanceSection: React.FC = () => {
                 <th className="w-[38%]">源头改法与减单效果</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e5e2da] tabular-nums">
+            <tbody className="tabular-nums">
               <tr>
                 <td className="font-semibold text-[#141413] align-top">
-                  <span className="text-[#1b3b82] mr-1.5">01</span>体育内嵌玩非体育输光解锁
+                  <span className="text-[#78716c] font-medium text-xs mr-1.5">01</span>体育内嵌玩非体育输光解锁
                 </td>
                 <td className="align-top font-semibold text-[#1b3b82] whitespace-nowrap">
                   已解决
@@ -165,7 +165,7 @@ export const TgGovernanceSection: React.FC = () => {
               </tr>
               <tr>
                 <td className="font-semibold text-[#141413] align-top">
-                  <span className="text-[#1b3b82] mr-1.5">02</span>提款流水咨询与校准
+                  <span className="text-[#78716c] font-medium text-xs mr-1.5">02</span>提款流水咨询与校准
                 </td>
                 <td className="align-top font-medium text-[#57534e] whitespace-nowrap">
                   待解决
@@ -184,33 +184,34 @@ export const TgGovernanceSection: React.FC = () => {
         </ReportTableFrame>
       </div>
 
-      {/* L2.2 治理分类：4 行开放式编目清单 */}
+      {/* L2.2 治理分类：上下结构化清单 */}
       <div className="report-module-stack">
         <ReportSubsectionHeader title="L2.2 线下群分类治理" />
 
-        <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2] divide-y divide-[#e5e2da]">
+        <div className="space-y-3.5">
           {governanceCategories.map((cat) => (
             <div
               key={cat.id}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-y-1.5 lg:gap-x-8 py-3 items-baseline"
+              className="bg-[#f3f1ec] px-6 py-5 space-y-2.5"
             >
-              <div className="lg:col-span-3 flex items-baseline justify-between lg:block gap-3">
-                <div className="text-[15px] font-semibold text-[#141413] tabular-nums">
-                  <span className="text-[#1b3b82] mr-2">{cat.id}</span>
+              <div className="flex flex-wrap items-baseline justify-between gap-3">
+                <div className="text-[16px] font-semibold text-[#141413] tabular-nums">
+                  <span className="text-[#78716c] font-medium text-sm mr-2">{cat.id}</span>
                   {cat.name}
                 </div>
                 <div
-                  className={`text-[13px] mt-0.5 ${
+                  className={`text-[13px] ${
                     cat.isDone ? "font-semibold text-[#1b3b82]" : "font-medium text-[#57534e]"
                   }`}
                 >
                   {cat.status}
                 </div>
               </div>
-              <p className="lg:col-span-4 text-sm text-[#57534e] leading-relaxed">
+              <p className="text-sm text-[#57534e] leading-[1.72] max-w-[74ch]">
                 {cat.scope}
               </p>
-              <p className="lg:col-span-5 text-sm text-[#292524] leading-relaxed">
+              <p className="text-sm text-[#292524] leading-[1.72] max-w-[74ch]">
+                <span className="font-semibold text-[#141413]">处置举措：</span>
                 {highlightNumbers(cat.measure)}
               </p>
             </div>
@@ -222,17 +223,17 @@ export const TgGovernanceSection: React.FC = () => {
       <div className="report-module-stack">
         <ReportSubsectionHeader title="L2.3 典型案例：线下群明文裸露对比（asd001 跨群命中 9 条）" />
 
-        {/* 开放式上下发丝线引语摘录 */}
-        <blockquote className="border-t border-b border-[#e5e2da] py-3 space-y-1 max-w-[82ch]">
+        {/* 无框编辑引语摘录 */}
+        <blockquote className="bg-[#f3f1ec] px-7 py-6 space-y-2.5 max-w-[76ch]">
           <div className="flex flex-wrap items-baseline justify-between gap-2 text-[13px]">
-            <span className="font-semibold text-[#141413]">
+            <span className="font-semibold text-[#1b3b82]">
               群内历史明文摘录（群1 · 6/26 · 464 位成员均可见）
             </span>
             <span className="text-[#57534e] tabular-nums">
               跨 2025.08–2026.09 在 3 个群累计可检索 9 条
             </span>
           </div>
-          <p className="text-sm sm:text-[15px] text-[#292524] leading-relaxed font-display">
+          <p className="text-[15px] sm:text-[16px] text-[#141413] leading-[1.82] font-display">
             “平台：1 ｜ 等级：7 ｜ 帐号：asd001 ｜ 上级：leader_001 ｜ 上标/复审：复审……多次异常游戏被处理后继续同赛事下注多局，可疑继续电竞异常投注，麻烦复审。”
           </p>
         </blockquote>
@@ -247,7 +248,7 @@ export const TgGovernanceSection: React.FC = () => {
                 <th className="w-[41%]">治理后（线上工单受控）</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e5e2da]">
+            <tbody>
               <tr>
                 <td className="font-semibold text-[#141413] align-top">检索与数据隔离</td>
                 <td className="text-[#57534e] align-top leading-relaxed">
@@ -302,10 +303,10 @@ export const TgGovernanceSection: React.FC = () => {
                 <th className="w-[44%]">具体做法</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e5e2da] tabular-nums">
+            <tbody className="tabular-nums">
               {governanceItems.map((item) => (
                 <tr key={item.id}>
-                  <td className="font-semibold text-[#1b3b82]">
+                  <td className="font-medium text-[#78716c]">
                     {item.id}
                   </td>
                   <td className="font-semibold text-[#141413] whitespace-nowrap">

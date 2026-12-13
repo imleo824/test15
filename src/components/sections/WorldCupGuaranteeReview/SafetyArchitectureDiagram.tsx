@@ -1,5 +1,5 @@
 import React from "react";
-import { ReportSubmoduleHeader, ReportTableFrame } from "../../ReportSections";
+import { ReportSubmoduleHeader } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 interface ArchTier {
@@ -44,46 +44,47 @@ const tiers: ArchTier[] = [
 export const SafetyArchitectureDiagram: React.FC = () => {
   return (
     <div className="w-full report-module-stack">
-      <ReportSubmoduleHeader title="四道安全防线总览（L0 ➔ L3）" />
+      <ReportSubmoduleHeader
+        title="四道安全防线总览（L0 ➔ L3）"
+        rightContent={<span>L0–L1 持续加固 · L2–L3 已入日常巡检</span>}
+      />
 
-      <ReportTableFrame>
-        <table className="report-standard-table safety-architecture-table w-full text-left border-collapse min-w-[680px]">
-          <thead>
-            <tr>
-              <th className="w-[14%]">防线层级</th>
-              <th className="w-[18%]">核心定位</th>
-              <th className="w-[56%]">防线职责与控制要点</th>
-              <th className="w-[12%]">运行状态</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#e5e2da] text-sm">
-            {tiers.map((tier) => {
-              const isActive = tier.status === "执行中";
-              return (
-                <tr key={tier.level}>
-                  <td className="font-bold text-[#141413] tabular-nums whitespace-nowrap">
-                    <span className={isActive ? "text-[#1b3b82] mr-2" : "text-[#57534e] mr-2"}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-1">
+        {tiers.map((tier, idx) => {
+          const isActive = tier.status === "执行中";
+          return (
+            <div
+              key={tier.level}
+              className="bg-[#f3f1ec] p-5 sm:p-6 flex flex-col justify-between gap-4"
+            >
+              <div className="space-y-2.5">
+                <div className="flex items-baseline justify-between gap-2">
+                  <div className="font-bold text-[#141413] text-base tabular-nums">
+                    <span className="text-[#78716c] font-medium text-xs mr-1.5">
                       {tier.level}
                     </span>
                     {tier.name}
-                  </td>
-                  <td className="font-semibold text-[#141413] whitespace-nowrap">
-                    {tier.corePrinciple}
-                  </td>
-                  <td className="text-[#292524] leading-relaxed">
-                    {highlightNumbers(tier.summary)}
-                  </td>
-                  <td className="whitespace-nowrap">
-                    <span className={isActive ? "text-[#1b3b82] font-semibold" : "text-[#57534e] font-medium"}>
-                      {tier.status}
-                    </span>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </ReportTableFrame>
+                    {idx < tiers.length - 1 && (
+                      <span className="hidden lg:inline text-[#a8a29e] font-normal text-xs ml-2">➔</span>
+                    )}
+                  </div>
+                  <span className={`text-xs font-semibold shrink-0 ${isActive ? "text-[#1b3b82]" : "text-[#78716c]"}`}>
+                    {tier.status}
+                  </span>
+                </div>
+
+                <div className="text-[15px] font-semibold text-[#141413]">
+                  {tier.corePrinciple}
+                </div>
+
+                <p className="text-sm text-[#292524] leading-[1.72]">
+                  {highlightNumbers(tier.summary)}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 };

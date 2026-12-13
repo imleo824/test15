@@ -10,7 +10,7 @@ export const ChapterTitle: React.FC<{
     <div className={`report-chapter-title ${className}`}>
       <h2>{children}</h2>
       {lead && (
-        <div className="mt-2.5 text-[15.5px] sm:text-[16px] text-[#292524] leading-relaxed font-normal w-full">
+        <div className="mt-3 text-[15.5px] sm:text-[16.5px] text-[#292524] leading-[1.75] font-normal max-w-[74ch]">
           {lead}
         </div>
       )}
@@ -25,7 +25,7 @@ export const ReportSectionHeader: React.FC<{
 }> = ({ title, rightContent, className = "" }) => {
   return (
     <div
-      className={`report-section-header flex flex-col lg:flex-row lg:items-baseline justify-between pb-2 border-b border-[#cfcbc2] gap-1.5 ${className}`}
+      className={`report-section-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2.5 ${className}`}
     >
       <h3 className="text-[19px] sm:text-[22px] font-bold text-[#141413] tracking-tight">
         {title}
@@ -75,7 +75,7 @@ export const ReportTableFrame: React.FC<{
 }> = ({ children, className = "" }) => {
   return (
     <div
-      className={`report-table-frame border-t-[1.5px] border-t-[#141413] border-b border-b-[#cfcbc2] overflow-x-auto ${className}`}
+      className={`report-table-frame overflow-x-auto ${className}`}
     >
       {children}
     </div>
@@ -89,17 +89,17 @@ export interface KeyMetricItem {
   emphasis?: boolean;
 }
 
-/* 开放式指标条：摒弃边框方盒，依靠顶发丝线、留白与克制字号阶梯呈现关键指标 */
+/* 静谧色块指标带：无上下横线框死，靠浅暖底色与留白建立信息区隔 */
 export const ReportKeyMetrics: React.FC<{
   items: KeyMetricItem[];
   className?: string;
 }> = ({ items, className = "" }) => {
   return (
-    <div className={`border-t border-b border-[#e5e2da] py-4 grid grid-cols-1 md:grid-cols-3 gap-y-4 gap-x-6 items-start ${className}`}>
+    <div className={`bg-[#f3f1ec] px-6 sm:px-8 py-6 grid grid-cols-1 md:grid-cols-3 gap-y-6 gap-x-10 items-start ${className}`}>
       {items.map((item, idx) => (
         <div
           key={idx}
-          className="flex flex-col justify-between gap-1 min-w-0"
+          className="flex flex-col justify-between gap-1.5 min-w-0"
         >
           <div className="text-xs sm:text-[13px] font-medium text-[#57534e]">
             {item.label}
@@ -174,10 +174,10 @@ export const ReportChartCard: React.FC<{
   return (
     <div className={`report-chart-card flex flex-col justify-between h-full ${className}`}>
       <div className="flex-1 flex flex-col min-h-0">
-        <div className="report-chart-card-head pb-1 mb-2 flex items-baseline justify-between gap-4">
+        <div className="report-chart-card-head pb-1.5 mb-3 flex items-baseline justify-between gap-4">
           <div className="min-w-0">
             <span className="text-[17px] sm:text-[19px] font-bold text-[#141413] block">{title}</span>
-            {subtitle && <p className="text-xs sm:text-sm text-[#57534e] font-normal mt-0.5">{subtitle}</p>}
+            {subtitle && <p className="text-xs sm:text-sm text-[#57534e] font-normal mt-1">{subtitle}</p>}
           </div>
           <div className="flex items-baseline gap-2.5 shrink-0">
             {badge}
@@ -186,13 +186,13 @@ export const ReportChartCard: React.FC<{
         </div>
 
         {description && (
-          <div className="text-sm text-[#292524] font-normal leading-relaxed pb-2 mb-1 block w-full">
+          <div className="text-sm text-[#292524] font-normal leading-relaxed pb-3 mb-1.5 block w-full">
             {description}
           </div>
         )}
 
         {legend && (
-          <div className="flex items-center justify-end pb-1.5 mb-0.5">
+          <div className="flex items-center justify-end pb-2 mb-1">
             {legend}
           </div>
         )}
@@ -201,7 +201,7 @@ export const ReportChartCard: React.FC<{
       </div>
 
       {footnote && (
-        <div className="mt-2.5 pt-2 border-t border-[#edeae2] text-xs sm:text-[13px] text-[#57534e] font-normal leading-relaxed">
+        <div className="mt-4 pt-2 text-xs sm:text-[13px] text-[#57534e] font-normal leading-relaxed">
           <span>{footnote}</span>
         </div>
       )}
@@ -217,7 +217,7 @@ export interface PipelineStep {
   statusType?: "success" | "pending" | "neutral";
 }
 
-/* 开放式左对齐序列：去除外框与机械居中，用顶线与序号阶梯建立流程阅读感 */
+/* 无边框流程模块：取消每列顶部漂浮横线，以暖灰纸块与字重区分节点 */
 export const ReportStepPipeline: React.FC<{
   steps: PipelineStep[];
   className?: string;
@@ -231,22 +231,18 @@ export const ReportStepPipeline: React.FC<{
       : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6";
 
   return (
-    <div className={`grid ${colClass} gap-x-5 gap-y-4 items-stretch ${className}`}>
+    <div className={`grid ${colClass} gap-4 sm:gap-5 items-stretch ${className}`}>
       {steps.map((st, idx) => {
         const isSuccess =
           st.statusType === "success" || st.status === "改造完成";
-        const isNeutral =
-          st.statusType === "neutral" || st.status === "触发源";
 
         return (
           <div
             key={idx}
-            className={`flex flex-col justify-between pt-3 pb-1 border-t-[1.5px] space-y-1 text-left ${
-              isSuccess ? "border-[#1b3b82]" : isNeutral ? "border-[#141413]" : "border-[#cfcbc2]"
-            }`}
+            className="bg-[#f3f1ec] px-5 py-4 flex flex-col justify-between space-y-2 text-left"
           >
             <div className="font-bold text-[#141413] text-[15px] sm:text-base tabular-nums">
-              <span className="text-[#1b3b82] mr-1.5">
+              <span className="text-[#78716c] font-semibold mr-1.5">
                 {typeof st.index === "number" ? String(st.index).padStart(2, "0") : st.index}
               </span>
               {st.title}

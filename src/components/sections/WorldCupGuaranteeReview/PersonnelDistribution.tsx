@@ -73,162 +73,190 @@ export const PersonnelDistribution: React.FC = () => {
   ];
 
   return (
-    <div className="report-subsection-stack">
-      {/* 组织升级四维核心变化：指标 ➔ 量化/定性结果，去除冗余陈述 */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-5 border-b border-b-[#cfcbc2] pb-5">
-        {orgDirections.map((dir) => (
-          <div
-            key={dir.index}
-            className={`border-t-[2px] pt-3 flex flex-col gap-2 ${
-              dir.accent ? "border-t-[#1b3b82]" : "border-t-[#141413]"
-            }`}
-          >
-            <div className="flex items-baseline justify-between gap-2 pb-1">
-              <div className="font-bold text-[#141413] text-base tabular-nums">
-                <span className="text-[#1b3b82] mr-1.5">{dir.index}</span>
-                {dir.title}
+    <div className="report-chapter-content">
+      {/* 幕一：上下排布 —— 上部总览指标条，下部四维变革明细 */}
+      <div className="space-y-10">
+        <div className="bg-[#f3f1ec] p-6 sm:p-8 space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-6 items-start tabular-nums">
+            <div className="space-y-2">
+              <div className="text-xs font-semibold tracking-wider text-[#57534e]">
+                全年编制收缩与效率跃升
               </div>
-              <span
-                className={`text-xs font-semibold shrink-0 ${
-                  dir.accent ? "text-[#1b3b82]" : "text-[#57534e]"
-                }`}
-              >
-                {dir.category}
-              </span>
+              <div className="flex items-baseline gap-2.5">
+                <span className="text-3xl sm:text-[34px] font-bold text-[#78716c]">524</span>
+                <span className="text-lg text-[#78716c]">➔</span>
+                <span className="text-3xl sm:text-[38px] font-bold text-[#1b3b82] tracking-tight leading-none">
+                  356
+                </span>
+                <span className="text-sm font-semibold text-[#141413]">人</span>
+              </div>
             </div>
 
-            <div className="divide-y divide-[#edeae2] border-t border-[#e5e2da]">
-              {dir.rows.map((row) => (
-                <div key={row.label} className="py-2.5 space-y-0.5 tabular-nums">
-                  <div className="text-xs font-medium text-[#57534e]">{row.label}</div>
-                  <div className="flex flex-wrap items-baseline gap-x-1.5 text-[15px] leading-snug">
-                    {row.before && (
-                      <>
-                        <span className="text-[#57534e] font-medium">{row.before}</span>
-                        <span className="text-[#78716c] text-xs">➔</span>
-                      </>
-                    )}
-                    <span
-                      className={`font-semibold ${
-                        row.emphasis ? "text-[#1b3b82]" : "text-[#141413]"
-                      }`}
-                    >
-                      {row.after}
-                    </span>
-                    {row.note && (
-                      <span className="text-xs font-medium text-[#57534e]">
-                        （{row.note}）
+            <div className="space-y-1.5">
+              <div className="text-xs font-medium text-[#57534e]">外包与远程</div>
+              <div className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">0 人</div>
+              <div className="text-xs text-[#57534e] pt-0.5">217 人全面清退</div>
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="text-xs font-medium text-[#57534e]">人均月审单</div>
+              <div className="text-2xl sm:text-[28px] font-bold text-[#1b3b82] leading-none">+81.9%</div>
+              <div className="text-xs text-[#57534e] pt-0.5">9,542 ➔ 17,361 单</div>
+            </div>
+          </div>
+
+          <p className="text-sm text-[#57534e] leading-relaxed max-w-[74ch]">
+            总编制净压降 <strong className="text-[#141413]">-32.1%</strong>（Q4 目标 288 人），在岗架构全面转向精干专职化。
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8">
+          {orgDirections.map((dir) => (
+            <div key={dir.index} className="flex flex-col gap-3.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <div className="font-bold text-[#141413] text-base tabular-nums">
+                  <span className="text-[#78716c] font-medium text-xs mr-2">{dir.index}</span>
+                  {dir.title}
+                </div>
+                <span className="text-xs font-medium text-[#78716c] shrink-0">
+                  {dir.category}
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                {dir.rows.map((row) => (
+                  <div key={row.label} className="space-y-0.5 tabular-nums">
+                    <div className="text-xs font-medium text-[#57534e]">{row.label}</div>
+                    <div className="flex flex-wrap items-baseline gap-x-1.5 text-[14.5px] leading-snug">
+                      {row.before && (
+                        <>
+                          <span className="text-[#57534e] font-medium">{row.before}</span>
+                          <span className="text-[#78716c] text-xs">➔</span>
+                        </>
+                      )}
+                      <span
+                        className={`font-semibold ${
+                          row.emphasis ? "text-[#1b3b82]" : "text-[#141413]"
+                        }`}
+                      >
+                        {row.after}
                       </span>
-                    )}
+                      {row.note && (
+                        <span className="text-xs font-medium text-[#57534e]">
+                          （{row.note}）
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* 幕二：上下通栏排布 —— 编制趋势表在上，当前职场分布在下 */}
+      <div className="report-subsection-stack">
+        <div className="report-module-stack">
+          <ReportSubmoduleHeader
+            title="编制趋势"
+            rightContent={<span>单位：人</span>}
+          />
+
+          <ReportTableFrame>
+            <table className="report-standard-table w-full text-left border-collapse min-w-[500px]">
+              <thead>
+                <tr>
+                  <th className="text-left">类型</th>
+                  <th className="text-right text-[#57534e] font-medium tabular-nums">26 Q1</th>
+                  <th className="text-right text-[#57534e] font-medium tabular-nums">26 Q2</th>
+                  <th className="text-right text-[#57534e] font-medium tabular-nums">26 Q3</th>
+                  <th className="text-right text-[#1b3b82] font-semibold tabular-nums">当前</th>
+                  <th className="text-right">较 26 Q1</th>
+                </tr>
+              </thead>
+              <tbody className="tabular-nums">
+                <tr>
+                  <td className="align-middle font-semibold text-[#141413]">外包</td>
+                  <td className="align-middle text-right text-[#57534e]">131</td>
+                  <td className="align-middle text-right text-[#57534e]">121</td>
+                  <td className="align-middle text-right text-[#57534e]">100</td>
+                  <td className="align-middle text-right font-bold text-[#1b3b82]">0</td>
+                  <td className="align-middle text-right font-semibold text-[#141413]">-100%（-131人）</td>
+                </tr>
+                <tr>
+                  <td className="align-middle font-semibold text-[#141413]">远程</td>
+                  <td className="align-middle text-right text-[#57534e]">19</td>
+                  <td className="align-middle text-right font-semibold text-[#141413]">0</td>
+                  <td className="align-middle text-right text-[#57534e]">0</td>
+                  <td className="align-middle text-right font-semibold text-[#141413]">0</td>
+                  <td className="align-middle text-right font-semibold text-[#141413]">-100%（-19人）</td>
+                </tr>
+                <tr>
+                  <td className="align-middle font-semibold text-[#141413]">场地</td>
+                  <td className="align-middle text-right text-[#57534e]">365</td>
+                  <td className="align-middle text-right text-[#57534e]">366</td>
+                  <td className="align-middle text-right text-[#57534e]">356</td>
+                  <td className="align-middle text-right font-semibold text-[#141413]">356</td>
+                  <td className="align-middle text-right">
+                    <span className="text-[#141413] font-semibold">-2.5%（-9人）</span>
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot className="bg-[#f3f1ec] font-semibold text-[#141413] tabular-nums">
+                <tr>
+                  <td className="align-middle font-semibold text-[#141413] text-[15px] py-3 pl-3">编制总计</td>
+                  <td className="align-middle text-right text-[#141413] text-[15px] py-3">515</td>
+                  <td className="align-middle text-right text-[#141413] text-[15px] py-3">487</td>
+                  <td className="align-middle text-right text-[#141413] text-[15px] py-3">456</td>
+                  <td className="align-middle font-bold text-right text-[#1b3b82] text-[15px] py-3">356</td>
+                  <td className="align-middle text-right py-3 pr-3">
+                    <span className="text-[#1b3b82] font-bold text-[15px]">-30.9%（-159人）</span>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </ReportTableFrame>
+        </div>
+
+        <div className="report-module-stack">
+          <ReportSubmoduleHeader
+            title="当前职场分布"
+            rightContent={
+              <span className="tabular-nums">
+                在岗 <span className="font-semibold text-[#141413]">356 人</span>
+              </span>
+            }
+          />
+
+          <div className="bg-[#f3f1ec] p-6 sm:p-7 space-y-5">
+            <div className="flex w-full h-2.5 overflow-hidden bg-[#e5e2da]">
+              {workplaceBreakdown.map((site) => (
+                <div
+                  key={site.name}
+                  style={{ width: site.width }}
+                  className={site.color}
+                  title={`${site.name} ${site.count} 人 (${site.share})`}
+                />
+              ))}
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-4">
+              {workplaceBreakdown.map((site) => (
+                <div key={site.name} className="space-y-1">
+                  <span className="inline-flex items-center gap-2 text-xs font-medium text-[#57534e]">
+                    <span className={`w-2 h-2 shrink-0 ${site.color}`} />
+                    {site.name}
+                  </span>
+                  <div className="tabular-nums flex items-baseline gap-2">
+                    <strong className={`text-xl font-bold ${site.emphasis ? "text-[#1b3b82]" : "text-[#141413]"}`}>
+                      {site.count}
+                    </strong>
+                    <span className="text-xs text-[#57534e]">人 · {site.share}</span>
                   </div>
                 </div>
               ))}
             </div>
-          </div>
-        ))}
-      </div>
-
-      {/* 编制趋势 */}
-      <div className="report-module-stack">
-        <ReportSubmoduleHeader
-          title="编制趋势"
-          rightContent={<span>单位：人</span>}
-        />
-
-        <ReportTableFrame>
-          <table className="report-standard-table w-full text-left border-collapse min-w-[560px]">
-            <thead>
-              <tr>
-                <th className="text-left">类型</th>
-                <th className="text-right text-[#57534e] font-medium tabular-nums">26 Q1</th>
-                <th className="text-right text-[#57534e] font-medium tabular-nums">26 Q2</th>
-                <th className="text-right text-[#57534e] font-medium tabular-nums">26 Q3</th>
-                <th className="text-right text-[#1b3b82] font-semibold tabular-nums">当前</th>
-                <th className="text-right">较 26 Q1 变动</th>
-              </tr>
-            </thead>
-            <tbody className="tabular-nums">
-              <tr>
-                <td className="align-middle font-semibold text-[#141413]">外包</td>
-                <td className="align-middle text-right text-[#57534e]">131</td>
-                <td className="align-middle text-right text-[#57534e]">121</td>
-                <td className="align-middle text-right text-[#57534e]">100</td>
-                <td className="align-middle text-right font-bold text-[#1b3b82]">0</td>
-                <td className="align-middle text-right font-semibold text-[#141413]">-100%（-131人）</td>
-              </tr>
-              <tr>
-                <td className="align-middle font-semibold text-[#141413]">远程</td>
-                <td className="align-middle text-right text-[#57534e]">19</td>
-                <td className="align-middle text-right font-semibold text-[#141413]">0</td>
-                <td className="align-middle text-right text-[#57534e]">0</td>
-                <td className="align-middle text-right font-semibold text-[#141413]">0</td>
-                <td className="align-middle text-right font-semibold text-[#141413]">-100%（-19人）</td>
-              </tr>
-              <tr>
-                <td className="align-middle font-semibold text-[#141413]">场地</td>
-                <td className="align-middle text-right text-[#57534e]">365</td>
-                <td className="align-middle text-right text-[#57534e]">366</td>
-                <td className="align-middle text-right text-[#57534e]">356</td>
-                <td className="align-middle text-right font-semibold text-[#141413]">356</td>
-                <td className="align-middle text-right">
-                  <span className="text-[#141413] font-semibold">-2.5%（-9人）</span>
-                </td>
-              </tr>
-            </tbody>
-            <tfoot className="font-semibold border-t-[1.5px] border-t-[#141413] text-[#141413] tabular-nums">
-              <tr>
-                <td className="align-middle font-semibold text-[#141413] text-[15px] py-2.5 pl-0">编制总计</td>
-                <td className="align-middle text-right text-[#141413] text-[15px] py-2.5">515</td>
-                <td className="align-middle text-right text-[#141413] text-[15px] py-2.5">487</td>
-                <td className="align-middle text-right text-[#141413] text-[15px] py-2.5">456</td>
-                <td className="align-middle font-bold text-right text-[#1b3b82] text-[15px] py-2.5">356</td>
-                <td className="align-middle text-right py-2.5 pr-0">
-                  <span className="text-[#1b3b82] font-bold text-[15px]">-30.9%（-159人）</span>
-                </td>
-              </tr>
-            </tfoot>
-          </table>
-        </ReportTableFrame>
-      </div>
-
-      {/* 当前职场分布（比例条与人数合并展示，去除重复指标条） */}
-      <div className="report-module-stack">
-        <ReportSubmoduleHeader
-          title="当前职场分布"
-          rightContent={
-            <span className="tabular-nums">
-              在岗合计 <span className="font-semibold text-[#141413]">356 人</span> · 远程 0 · 外包 0
-            </span>
-          }
-        />
-
-        <div className="border-b border-[#cfcbc2] pb-4 space-y-3.5 pt-0.5">
-          <div className="flex w-full h-2 overflow-hidden bg-[#edeae2]">
-            {workplaceBreakdown.map((site) => (
-              <div
-                key={site.name}
-                style={{ width: site.width }}
-                className={site.color}
-                title={`${site.name} ${site.count} 人 (${site.share})`}
-              />
-            ))}
-          </div>
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3 items-baseline">
-            {workplaceBreakdown.map((site) => (
-              <div key={site.name} className="flex items-baseline justify-between gap-2 border-t border-[#edeae2] pt-2.5">
-                <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#141413]">
-                  <span className={`w-2.5 h-2.5 shrink-0 ${site.color}`} />
-                  {site.name}
-                </span>
-                <span className="tabular-nums flex items-baseline gap-1.5">
-                  <strong className={`text-lg font-semibold ${site.emphasis ? "text-[#1b3b82]" : "text-[#141413]"}`}>
-                    {site.count}
-                  </strong>
-                  <span className="text-xs text-[#57534e]">人 · {site.share}</span>
-                </span>
-              </div>
-            ))}
           </div>
         </div>
       </div>
