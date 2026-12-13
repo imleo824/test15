@@ -6,19 +6,19 @@ const summaryCoreClass =
   "report-core-underline font-medium text-[#141413]";
 
 const numericPattern =
-  String.raw`[<>≤≥~～]?\s*[+\-]?\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?(?:\s*[-~～]\s*\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?)?`;
+  String.raw`[<>≤≥~～]?\s*[+\-]?\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|万/月|万单|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?(?:\s*[-–~～]\s*\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|万/月|万单|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?)?`;
 
 const numericOnlyPattern = new RegExp(`^\\s*${numericPattern}\\s*$`);
 const highlightPattern = new RegExp(`(\\[\\[(.*?)\\]\\])|(\\*\\*([^*\\n]+?)\\*\\*)|(${numericPattern})`, "g");
 const versionLikeNumberPattern = /^\d+(?:\.\d+)+(?:-\d+(?:\.\d+)*)?$/;
-const dateLikeNumberPattern = /^\d{1,2}月(?:\d{1,2}日)?$|^\d{4}年$/;
+const dateLikeNumberPattern = /^\d{1,2}[-–~～]\d{1,2}月$|^\d{1,2}月(?:\d{1,2}日)?$|^\d{4}年$/;
 const classificationPhrasePattern =
   /明细|站点|分类|类型|核心分布|体育类|代理类|红利类|游戏分类|站点分布|世界杯期间|赛事期间/;
 const stationPhrasePattern = /^\d+(?:\+\d+)?站/;
 const vipPhrasePattern = /^V\d+(?:及V\d+)?/;
 const monthPhrasePattern = /^\d{1,2}月/;
 const quantifiedOutcomePhrasePattern =
-  /^(?:(?:几十|几百|几千|数十|数百|数千|近|约|大约|超过|不低于|高于|低于)?\s*[+\-]?\d+(?:[.,:：]\d+)*(?:\+)?(?:%|人\/小时|单\/月|\/月|w\/月|W\/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年)|(?:几|几十|几百|几千|数十|数百|数千)(?:倍|分钟|秒|小时|天|月|年))$/;
+  /^(?:(?:几十|几百|几千|数十|数百|数千|近|约|大约|超过|不低于|高于|低于)?\s*[+\-]?\d+(?:[.,:：]\d+)*(?:\+)?(?:%|人\/小时|万\/月|万单|单\/月|\/月|w\/月|W\/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年)|(?:几|几十|几百|几千|数十|数百|数千)(?:倍|分钟|秒|小时|天|月|年))$/;
 
 const getCorePhraseClass = (phrase: string) => {
   const normalizedPhrase = phrase.replace(/\s+/g, "");
@@ -123,7 +123,7 @@ export const SummaryBox = ({
 }) => {
   return (
     <div
-      className={`report-note w-full max-w-[76ch] my-0 py-0.5 ${className}`}
+      className={`report-note w-full my-0 py-0.5 ${className}`}
     >
       <div className="report-note-content report-summary-copy w-full space-y-2">
         {lead && (

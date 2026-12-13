@@ -251,7 +251,10 @@ export const AuditOverviewSportsInterception: React.FC = () => {
 
   return (
     <div id="section-audit-sports-interception" className="report-module-stack">
-      <ReportSectionHeader title="2.4 体育拦截分析" />
+      <ReportSectionHeader
+        title="2.3 体育拦截分析"
+        rightContent={<span className="tabular-nums">占 Q3 全平台 46.60% · 13,870.01 万</span>}
+      />
 
       <SummaryBox
         lead="作弊聚焦[[盘口赔率差]]与小联赛打水；经提款审核、团伙排查和预警后，按风险轻重做降水、延迟放款、扣盈利或封号处理。"
@@ -282,6 +285,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-0.5">
         <ReportChartCard
           title="各系别体育拦截率趋势"
+          bodyHeight="h-[320px]"
           description={highlightNumbers("Q3 综合拦截率 [[6.60%]]（Q2 [[6.50%]]，+0.10pp），B系 6.69%、Y系 6.07%、BW 6.01% 运行平稳。")}
           legend={
             <ReportChartLegend
@@ -333,7 +337,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         <ReportChartCard
           title="各场馆体育拦截率趋势"
           bodyHeight="h-[320px]"
-          description={highlightNumbers("各场馆稳定在 [[5.81%~6.70%]]，冠名场馆（6.70%，+0.11pp）与熊猫场馆（5.81%，+0.13pp）稳中有升。")}
+          description={highlightNumbers("各场馆稳定在 [[5.81%–6.70%]]，冠名场馆（6.70%，+0.11pp）与熊猫场馆（5.81%，+0.13pp）稳中有升。")}
           legend={
             <ReportChartLegend
               items={[

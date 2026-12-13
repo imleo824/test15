@@ -10,7 +10,7 @@ export const ChapterTitle: React.FC<{
     <div className={`report-chapter-title ${className}`}>
       <h2>{children}</h2>
       {lead && (
-        <div className="mt-3 text-[15.5px] sm:text-[16.5px] text-[#292524] leading-[1.75] font-normal max-w-[74ch]">
+        <div className="mt-3 text-[15.5px] sm:text-[16.5px] text-[#292524] leading-[1.75] font-normal">
           {lead}
         </div>
       )}
@@ -27,7 +27,7 @@ export const ReportSectionHeader: React.FC<{
     <div
       className={`report-section-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2.5 ${className}`}
     >
-      <h3 className="text-[19px] sm:text-[22px] font-bold text-[#141413] tracking-tight">
+      <h3 className="text-[19px] sm:text-[22px] font-bold text-[#141413] tracking-tight text-balance">
         {title}
       </h3>
       {rightContent ? (

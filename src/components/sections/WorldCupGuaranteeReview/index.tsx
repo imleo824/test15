@@ -31,7 +31,11 @@ export const WorldCupGuaranteeReview: React.FC = () => {
 
       {/* 2.0 数据概览 */}
       <section id="section-2.0" className="report-chapter-block scroll-mt-6">
-        <ChapterTitle>
+        <ChapterTitle
+          lead={highlightNumbers(
+            "Q3 全平台累计拦截 29,765.92 万（环比 +9.30%），体育（46.60%）与代理（19.67%）合计占三分之二；叠加系统分流，人工月审单于 9 月降至 201.92 万单。"
+          )}
+        >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">2.0</span>数据概览
         </ChapterTitle>
         <AuditOverviewSection />
@@ -41,7 +45,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-3.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
           lead={highlightNumbers(
-            "以权限、操作、流转与日巡筑牢四道防线：本章汇总 L3 日巡结果，L0–L2 改造见 5.2。"
+            "以 L0–L3 四道防线协同守住平台安全底线：本章汇总 L3 日巡监控与稽查挽损结果（192 人 · 63,423 U），L0–L2 系统与工单改造工程见 5.2。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">3.0</span>安全合规
@@ -51,7 +55,11 @@ export const WorldCupGuaranteeReview: React.FC = () => {
 
       {/* 4.0 云盾审核 */}
       <section id="section-4.0" className="report-chapter-block scroll-mt-6">
-        <ChapterTitle>
+        <ChapterTitle
+          lead={highlightNumbers(
+            "以三层分流与周度校准替代粗放人工排查，推动系统直出占比升至 65.0%、差错率降至 0.072%。"
+          )}
+        >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">4.0</span>云盾审核
         </ChapterTitle>
         <SystemAuditEvolutionSection />
@@ -73,7 +81,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-6.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
           lead={highlightNumbers(
-            "补齐全局数据与线上流程，持续调优云盾规则，在突发受限时稳住业务与利润率。"
+            "围绕会员云盾深化与代理云盾落地两条主线，推进系统直出逼近 75% 上限并全面落实动态随机派单。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">6.0</span>后续计划

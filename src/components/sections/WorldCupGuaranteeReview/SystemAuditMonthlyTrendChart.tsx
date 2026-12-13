@@ -200,19 +200,19 @@ const renderCustomLegend = () => (
   <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[13px] text-[#292524]">
     <div className="flex items-center gap-1.5 font-medium text-[#57534e]">
       <span className="h-2.5 w-2.5 bg-[#cfcbc2]" />
-      <span>1~8月 出单比例 (%)</span>
+      <span>1–8 月出单比例 (%)</span>
     </div>
     <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
       <span className="h-2.5 w-2.5 bg-[#1b3b82]" />
-      <span>现在 出单比例</span>
+      <span>现在出单比例</span>
     </div>
     <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
       <span className="h-0.5 w-4 bg-[#141413] inline-block my-auto" />
-      <span>实际月度质检率</span>
+      <span>月度质检差错率</span>
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#57534e]">
       <span className="w-4 border-t-2 border-dashed border-[#78716c] inline-block my-auto" />
-      <span>质检基线（均值 0.141% / 现在 0.072%）</span>
+      <span>差错基线（均值 0.141% / 现在 0.072%）</span>
     </div>
   </div>
 );
@@ -220,13 +220,13 @@ const renderCustomLegend = () => (
 export const SystemAuditMonthlyTrendChart: React.FC = () => {
   return (
     <ReportChartCard
-      title="系统出单趋势对比"
-      subtitle="单位：出单比例（%） / 质检率（%） · 2026 年 1 月 – 现在"
+      title="系统出单占比与月度质检差错率趋势"
+      subtitle="单位：出单比例（%） / 质检差错率（%） · 2026 年 1 月 – 现在"
       description={highlightNumbers(
         "系统出单由均值 49.77% 升至 [[65.00%]]，质检差错率由 0.141%（1 月峰值 0.324%）降至 [[0.072%]]。"
       )}
       bodyHeight="h-auto"
-      footnote="注：左轴系统出单占比，右轴月度质检率；虚线为 0.141% 与 0.072% 基线。"
+      footnote="注：左轴系统出单占比，右轴月度质检差错率；虚线为 0.141% 与 0.072% 基线。"
     >
       <div className="flex flex-col h-full justify-between">
         <div className="h-[340px] pt-1">
@@ -268,8 +268,8 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 contentStyle={chartTooltipStyle}
                 formatter={(val: any, name: string) => {
                   if (name === "系统出单比例") return [`${val}%`, "系统出单比例"];
-                  if (name === "系统质检率" || name === "实际月度质检率") return [`${val}%`, "系统质检率"];
-                  if (name === "0.324% ➔ 0.072% 直线连接") return [`${val}%`, "直线基准"];
+                  if (name === "月度质检差错率") return [`${val}%`, "月度质检差错率"];
+                  if (name === "0.324% ➔ 0.072% 直线连接") return [`${val}%`, "趋势参考线"];
                   return [val, name];
                 }}
                 labelFormatter={(label) => (label === "现在" ? "现在（云盾全量）" : `2026年 ${label}`)}
@@ -345,7 +345,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 yAxisId="right"
                 type="monotone"
                 dataKey="errorRate"
-                name="实际月度质检率"
+                name="月度质检差错率"
                 stroke="#141413"
                 strokeWidth={2.75}
                 dot={renderCustomDot}

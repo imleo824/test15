@@ -166,7 +166,10 @@ export const AuditOverviewInterceptionType: React.FC = () => {
 
   return (
     <div id="section-audit-interception-type" className="report-module-stack">
-      <ReportSectionHeader title="2.2 拦截类型与站点分布" />
+      <ReportSectionHeader
+        title="2.2 拦截类型与站点分布"
+        rightContent={<span className="tabular-nums">Q3 合计 29,765.92 万 · 环比 +9.30%</span>}
+      />
 
       {/* 上下排布：上部总量与集中度，下部四大拦截类别构成 */}
       <div className="bg-[#f3f1ec] px-6 sm:px-8 py-7 space-y-7">
@@ -197,7 +200,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           </div>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-4 border-t border-[#e5e2da] pt-5">
           <div className="flex items-baseline justify-between gap-4">
             <span className="text-xs font-semibold text-[#141413]">Q3 四大拦截类别结构</span>
             <span className="text-xs text-[#57534e] tabular-nums">体育类占 46.60%（13,870.01 万）</span>
@@ -245,7 +248,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
             </div>
           </div>
 
-          <p className="text-sm text-[#292524] leading-[1.72] pt-1 max-w-[74ch]">
+          <p className="text-sm text-[#292524] leading-[1.72] pt-1">
             {highlightNumbers("结构上，「其他类」（21.25%）以[[电竞与彩票]]为主；红利类（12.49%）中[[场馆首存与投注豪礼]]合计占 64%。")}
           </p>
         </div>
@@ -272,12 +275,12 @@ export const AuditOverviewInterceptionType: React.FC = () => {
             <thead>
               <tr className="text-[#141413] font-semibold">
                 <th rowSpan={2} className="py-2.5 px-3 text-left">站点</th>
-                <th colSpan={2} className="py-2 px-2 text-center">2026第2季度总计</th>
-                <th colSpan={2} className="py-2 px-2 text-center text-[#141413]">2026第3季度总计</th>
+                <th colSpan={2} className="py-2 px-2 text-center">26 Q2 总计</th>
+                <th colSpan={2} className="py-2 px-2 text-center text-[#141413]">26 Q3 总计</th>
                 <th colSpan={2} className="py-2 px-2 text-center">代理类</th>
                 <th colSpan={2} className="py-2 px-2 text-center">体育类</th>
                 <th colSpan={2} className="py-2 px-2 text-center">红利类</th>
-                <th colSpan={2} className="py-2 px-2 text-center">其他</th>
+                <th colSpan={2} className="py-2 px-2 text-center">其他类</th>
               </tr>
               <tr className="text-[#57534e] font-medium text-[12.5px]">
                 <th className="py-1.5 px-1.5 text-right">金额</th>

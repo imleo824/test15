@@ -1,6 +1,6 @@
 import React from "react";
-import { ReportStepPipeline, ReportSubsectionHeader, ReportTableFrame } from "../../ReportSections";
-import { highlightNumbers } from "./utils";
+import { ReportStepPipeline, ReportTableFrame } from "../../ReportSections";
+import { highlightNumbers, SummaryBox } from "./utils";
 
 const explicitCaseRows = [
   {
@@ -84,27 +84,64 @@ const agentCaseRows = [
 export const SyndicateTopLevelArchitecture: React.FC = () => {
   return (
     <div className="report-module-stack">
-      <ReportSubsectionHeader title="顶层架构：三轨识别架构图与用例深解" />
+      <SummaryBox
+        lead="从「[[显性硬关联、隐形同手法、代理打负盈利]]」三轨圈定嫌疑池，再叠加同局对打与移分行为二次核验，坐实后全网整批拦截，兼顾精准打击与防误伤。"
+      />
+
+      {/* 顶层总则先行：三步协同判定 */}
+      <div className="space-y-4 pb-2">
+        <div className="text-[14.5px] font-semibold text-[#141413]">
+          <span className="text-[#1b3b82] mr-2">三轨协同判定总则</span>
+          圈定范围 ➔ 叠加投注行为坐实 ➔ 全网整批同步处置
+        </div>
+
+        <ReportStepPipeline
+          columns={3}
+          steps={[
+            {
+              index: 1,
+              title: "三轨圈定团伙边界",
+              subtitle: "显性跨站网状串查 + 隐形同手法聚团 + 代理负盈利模型筛查",
+              status: "圈出嫌疑池",
+              statusType: "neutral",
+            },
+            {
+              index: 2,
+              title: "叠加投注行为坐实",
+              subtitle: "核验同局反向对打、组合全包、定向移分、同秒集注与 AB 线对倒",
+              status: "行为复核防误封",
+              statusType: "neutral",
+            },
+            {
+              index: 3,
+              title: "全网整批同步拦截",
+              subtitle: "团伙账号整批标红、注单拦截、出款从严复审及异常佣金冻结",
+              status: "整批拦截落地",
+              statusType: "success",
+            },
+          ]}
+        />
+      </div>
 
       <div className="space-y-16">
-        {/* 三个独立方向分屏区块：各自采用贴合内容属性的差异化版式，以留白代替分割线 */}
+        {/* 三个独立方向分屏区块：顶部并排场景与价值，主体采用左图右表对称排版 */}
         <div className="space-y-16">
-          {/* 方向 01：有关联团伙（图左表右 · 标准穿透串查版式） */}
-          <div className="flex flex-col gap-8">
-            <div className="space-y-5">
+          {/* 方向 01：有关联团伙 */}
+          <div className="flex flex-col gap-7">
+            <div className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-                <h5 className="text-xl sm:text-[22px] font-bold text-[#141413] tabular-nums tracking-tight">
-                  <span className="text-[#78716c] font-medium text-base mr-2.5">01</span>
+                <h5 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413] tabular-nums tracking-tight">
+                  <span className="text-[#78716c] font-medium text-sm mr-2">01</span>
                   有关联团伙
                 </h5>
               </div>
 
-              <div className="bg-[#f3f1ec] px-6 sm:px-8 py-6 space-y-4">
+              <div className="bg-[#f3f1ec] px-6 sm:px-8 py-5 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                 <div className="space-y-1.5">
                   <div className="text-[12.5px] font-semibold text-[#57534e]">
                     场景描述
                   </div>
-                  <p className="text-[14.5px] text-[#292524] leading-[1.72] max-w-[74ch]">
+                  <p className="text-[14.5px] text-[#292524] leading-[1.72]">
                     团伙共用设备、IP、银行卡或币址跨站网状作弊；单站封号后，关联号仍在他站继续对打、包号或归集出款。
                   </p>
                 </div>
@@ -112,15 +149,15 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                   <div className="text-[12.5px] font-semibold text-[#1b3b82]">
                     核心价值
                   </div>
-                  <p className="text-[14.5px] text-[#141413] leading-[1.72] max-w-[74ch]">
+                  <p className="text-[14.5px] text-[#141413] leading-[1.72]">
                     单点异常秒级穿透串查，同步锁定跨站同伙并拉黑归集卡址，堵住「单站封号、关联号跨站出款」漏洞，同时以行为核验防误伤。
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="space-y-8">
-              {/* 上部：架构图 01 */}
+            <div className="grid grid-cols-1 xl:grid-cols-[410px_minmax(0,1fr)] gap-8 items-start">
+              {/* 左侧：架构图 01 */}
               <div className="flex justify-center bg-[#f3f1ec]/45 py-4 px-4">
                 <svg
                   viewBox="0 0 440 360"
@@ -208,7 +245,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                     <rect x="8" y="14" width="144" height="68" fill="none" stroke="#141413" strokeWidth="1.35" strokeDasharray="3 2" />
                     <rect x="12" y="18" width="136" height="60" fill="#141413" />
                     <text x="80" y="42" textAnchor="middle" fill="#faf9f6" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">站点 A · 账号 1</text>
-                    <text x="80" y="63" textAnchor="middle" fill="#faf9f6" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">异常触发点（首报）</text>
+                    <text x="80" y="63" textAnchor="middle" fill="#faf9f6" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">异常触发点（首报）</text>
                   </g>
 
                   {/* 节点 B：立即锁定 */}
@@ -216,7 +253,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                     <rect x="292" y="18" width="136" height="60" fill="#f3f1ec" stroke="#1b3b82" strokeWidth="1.85" />
                     <path d="M 410 31 v -3.5 a 3.2 3.2 0 0 1 6.4 0 v 3.5 m -8 0 h 9.6 v 7.5 h -9.6 z" fill="none" stroke="#1b3b82" strokeWidth="1.3" />
                     <text x="354" y="42" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">站点 B · 账号 2</text>
-                    <text x="360" y="63" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">立即锁定 · 跨站对打</text>
+                    <text x="360" y="63" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">立即锁定 · 跨站对打</text>
                   </g>
 
                   {/* 节点 C：立即锁定 */}
@@ -224,7 +261,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                     <rect x="12" y="282" width="136" height="60" fill="#f3f1ec" stroke="#1b3b82" strokeWidth="1.85" />
                     <path d="M 130 295 v -3.5 a 3.2 3.2 0 0 1 6.4 0 v 3.5 m -8 0 h 9.6 v 7.5 h -9.6 z" fill="none" stroke="#1b3b82" strokeWidth="1.3" />
                     <text x="74" y="306" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">站点 C · 账号 3</text>
-                    <text x="80" y="327" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">立即锁定 · 配合包号</text>
+                    <text x="80" y="327" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">立即锁定 · 配合包号</text>
                   </g>
 
                   {/* 节点 D：立即锁定 */}
@@ -232,7 +269,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                     <rect x="292" y="282" width="136" height="60" fill="#f3f1ec" stroke="#1b3b82" strokeWidth="1.85" />
                     <path d="M 410 295 v -3.5 a 3.2 3.2 0 0 1 6.4 0 v 3.5 m -8 0 h 9.6 v 7.5 h -9.6 z" fill="none" stroke="#1b3b82" strokeWidth="1.3" />
                     <text x="354" y="306" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">站点 D · 账号 4</text>
-                    <text x="360" y="327" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">立即锁定 · 资金归集</text>
+                    <text x="360" y="327" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">立即锁定 · 资金归集</text>
                   </g>
 
                   {/* 中心枢纽：瞬时穿透 · 秒锁全团 */}
@@ -244,7 +281,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
 
               {/* 下部：详细说明 + 案例 */}
               <div className="space-y-6">
-                <div className="space-y-2 max-w-[76ch]">
+                <div className="space-y-2">
                   <div className="text-[14px] font-semibold text-[#1b3b82]">
                     详细说明 · 跨站网状延展与行为双验
                   </div>
@@ -296,22 +333,22 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
             </div>
           </div>
 
-          {/* 方向 02：无直接关联团伙（对称翻转 · 叙事与聚团案例居左，结构图居右） */}
-          <div className="flex flex-col gap-8">
-            <div className="space-y-5">
+          {/* 方向 02：无直接关联团伙 */}
+          <div className="flex flex-col gap-7 border-t border-[#e5e2da] pt-12">
+            <div className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-                <h5 className="text-xl sm:text-[22px] font-bold text-[#141413] tabular-nums tracking-tight">
-                  <span className="text-[#78716c] font-medium text-base mr-2.5">02</span>
+                <h5 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413] tabular-nums tracking-tight">
+                  <span className="text-[#78716c] font-medium text-sm mr-2">02</span>
                   无直接关联团伙
                 </h5>
               </div>
 
-              <div className="bg-[#f3f1ec] px-6 sm:px-8 py-6 space-y-4">
+              <div className="bg-[#f3f1ec] px-6 sm:px-8 py-5 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                 <div className="space-y-1.5">
                   <div className="text-[12.5px] font-semibold text-[#57534e]">
                     场景描述
                   </div>
-                  <p className="text-[14.5px] text-[#292524] leading-[1.72] max-w-[74ch]">
+                  <p className="text-[14.5px] text-[#292524] leading-[1.72]">
                     团伙以「一机一号一卡一 IP」彻底隔离硬件与资金账户，设备、IP、卡、币址 0 重合，绕过传统显性排查。
                   </p>
                 </div>
@@ -319,15 +356,15 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                   <div className="text-[12.5px] font-semibold text-[#1b3b82]">
                     核心价值
                   </div>
-                  <p className="text-[14.5px] text-[#141413] leading-[1.72] max-w-[74ch]">
+                  <p className="text-[14.5px] text-[#141413] leading-[1.72]">
                     识破「改机换卡」伪装，不依赖硬件重合即可将表面零关联跨站号整批聚团拦截，并将高危备用域名实时写回聚类库拦截新号。
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="space-y-8">
-              {/* 上部：图解 02 */}
+            <div className="grid grid-cols-1 xl:grid-cols-[410px_minmax(0,1fr)] gap-8 items-start">
+              {/* 左侧：图解 02 */}
               <div className="flex justify-center bg-[#f3f1ec]/45 py-4 px-4">
                 <svg
                   viewBox="0 0 440 360"
@@ -338,32 +375,32 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                   <g>
                     <rect x="12" y="20" width="92" height="60" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1.35" />
                     <text x="58" y="45" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 1</text>
-                    <text x="58" y="66" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">一机一号</text>
+                    <text x="58" y="66" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">一机一号</text>
                   </g>
 
                   <g>
                     <rect x="120" y="20" width="92" height="60" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1.35" />
                     <text x="166" y="45" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 2</text>
-                    <text x="166" y="66" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">换卡改 IP</text>
+                    <text x="166" y="66" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">换卡改 IP</text>
                   </g>
 
                   <g>
                     <rect x="228" y="20" width="92" height="60" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1.35" />
                     <text x="274" y="45" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 3</text>
-                    <text x="274" y="66" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">独立收款</text>
+                    <text x="274" y="66" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">独立收款</text>
                   </g>
 
                   <g>
                     <rect x="336" y="20" width="92" height="60" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1.35" />
                     <text x="382" y="45" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 4</text>
-                    <text x="382" y="66" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">跨站潜伏</text>
+                    <text x="382" y="66" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">跨站潜伏</text>
                   </g>
 
                   <text x="112" y="56" textAnchor="middle" fill="#78716c" fontSize="15" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
                   <text x="220" y="56" textAnchor="middle" fill="#78716c" fontSize="15" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
                   <text x="328" y="56" textAnchor="middle" fill="#78716c" fontSize="15" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
 
-                  <text x="220" y="110" textAnchor="middle" fill="#57534e" fontSize="13.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+                  <text x="220" y="110" textAnchor="middle" fill="#57534e" fontSize="14" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
                     硬件与资金 0 重合（设备 / IP / 卡 / 币全隔离）
                   </text>
 
@@ -381,25 +418,25 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                   <g>
                     <rect x="12" y="154" width="92" height="62" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.35" />
                     <text x="58" y="180" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">注册域名</text>
-                    <text x="58" y="201" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">同入口渠道</text>
+                    <text x="58" y="201" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">同入口渠道</text>
                   </g>
 
                   <g>
                     <rect x="120" y="154" width="92" height="62" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.35" />
                     <text x="166" y="180" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">存款模式</text>
-                    <text x="166" y="201" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">同金额节奏</text>
+                    <text x="166" y="201" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">同金额节奏</text>
                   </g>
 
                   <g>
                     <rect x="228" y="154" width="92" height="62" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.35" />
                     <text x="274" y="180" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">游戏模式</text>
-                    <text x="274" y="201" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">同玩法时段</text>
+                    <text x="274" y="201" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">同玩法时段</text>
                   </g>
 
                   <g>
                     <rect x="336" y="154" width="92" height="62" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.35" />
                     <text x="382" y="180" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">红利模式</text>
-                    <text x="382" y="201" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">同卡点申提</text>
+                    <text x="382" y="201" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">同卡点申提</text>
                   </g>
 
                   <path
@@ -413,14 +450,14 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                   <g>
                     <rect x="20" y="276" width="400" height="66" fill="#f3f1ec" stroke="#1b3b82" strokeWidth="1.65" />
                     <text x="220" y="303" textAnchor="middle" fill="#1b3b82" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">同手法 · 隐形团伙聚合</text>
-                    <text x="220" y="326" textAnchor="middle" fill="#292524" fontSize="13.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">综合特征高度相近 ➔ 锁定同一幕后操盘团伙</text>
+                    <text x="220" y="326" textAnchor="middle" fill="#292524" fontSize="14" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">综合特征高度相近 ➔ 锁定同一幕后操盘团伙</text>
                   </g>
                 </svg>
               </div>
 
               {/* 下部：叙事与聚团案例 */}
               <div className="space-y-6">
-                <div className="space-y-2 max-w-[76ch]">
+                <div className="space-y-2">
                   <div className="text-[14px] font-semibold text-[#1b3b82]">
                     详细说明 · 四维同手法行为聚类
                   </div>
@@ -470,22 +507,22 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
             </div>
           </div>
 
-          {/* 方向 03：打负盈利代理团伙识别模型（机理合栏居左 + 对冲表与战果锚块居右） */}
-          <div className="flex flex-col gap-8">
-            <div className="space-y-5">
+          {/* 方向 03：打负盈利代理团伙识别模型 */}
+          <div className="flex flex-col gap-7 border-t border-[#e5e2da] pt-12">
+            <div className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-                <h5 className="text-xl sm:text-[22px] font-bold text-[#141413] tabular-nums tracking-tight">
-                  <span className="text-[#78716c] font-medium text-base mr-2.5">03</span>
+                <h5 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413] tabular-nums tracking-tight">
+                  <span className="text-[#78716c] font-medium text-sm mr-2">03</span>
                   打负盈利代理团伙识别模型
                 </h5>
               </div>
 
-              <div className="bg-[#f3f1ec] px-6 sm:px-8 py-6 space-y-4">
+              <div className="bg-[#f3f1ec] px-6 sm:px-8 py-5 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                 <div className="space-y-1.5">
                   <div className="text-[12.5px] font-semibold text-[#57534e]">
                     场景描述
                   </div>
-                  <p className="text-[14.5px] text-[#292524] leading-[1.72] max-w-[74ch]">
+                  <p className="text-[14.5px] text-[#292524] leading-[1.72]">
                     团伙利用「月度负盈利清零」机制跨两条代理线同局反押——A 线赢钱提现，B 线集中巨亏刷负盈利套取高佣。
                   </p>
                 </div>
@@ -493,17 +530,16 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                   <div className="text-[12.5px] font-semibold text-[#1b3b82]">
                     核心价值
                   </div>
-                  <p className="text-[14.5px] text-[#141413] leading-[1.72] max-w-[74ch]">
+                  <p className="text-[14.5px] text-[#141413] leading-[1.72]">
                     月结前阻断「会员套现 + 代理吃佣」双边套利，冻结虚高负盈利佣金并清退关联线；核验下线真实性防误伤，规则纳入「代理云盾」。
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="space-y-8">
-              {/* 上部：架构图 + 三层信号核验 */}
-              <div className="space-y-6">
-                <div className="flex justify-center bg-[#f3f1ec]/45 py-4 px-4">
+            <div className="grid grid-cols-1 xl:grid-cols-[410px_minmax(0,1fr)] gap-8 items-start">
+              {/* 左侧：架构图 03（与 01 / 02 保持统一左图构图） */}
+              <div className="flex justify-center bg-[#f3f1ec]/45 py-4 px-4">
                 <svg
                   viewBox="0 0 440 360"
                   className="w-full max-w-[460px] h-auto select-none"
@@ -513,18 +549,18 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                   <g>
                     <rect x="12" y="20" width="160" height="64" fill="#faf9f6" stroke="#141413" strokeWidth="1.35" />
                     <text x="92" y="46" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">代理线 A / 外盘号</text>
-                    <text x="92" y="68" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">重注赢钱 ➔ 立即提现</text>
+                    <text x="92" y="68" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">重注赢钱 ➔ 立即提现</text>
                   </g>
 
                   <g>
                     <rect x="268" y="20" width="160" height="64" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.65" />
                     <text x="348" y="46" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">代理线 B（同伙线）</text>
-                    <text x="348" y="68" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">集中巨亏 ➔ 刷高负盈利</text>
+                    <text x="348" y="68" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">集中巨亏 ➔ 刷高负盈利</text>
                   </g>
 
                   <line x1="172" y1="52" x2="268" y2="52" stroke="#1b3b82" strokeWidth="1.6" strokeDasharray="3 3" />
                   <rect x="184" y="38" width="72" height="28" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.15" />
-                  <text x="220" y="57" textAnchor="middle" fill="#1b3b82" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">同局对压</text>
+                  <text x="220" y="57" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">同局对压</text>
 
                   <path
                     d="M 92 84 V 114 M 348 84 V 114 M 92 114 H 348 M 76 114 V 144 M 220 114 V 144 M 364 114 V 144"
@@ -539,19 +575,19 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                   <g>
                     <rect x="12" y="150" width="128" height="64" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1.35" />
                     <text x="76" y="176" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">盈亏极化</text>
-                    <text x="76" y="199" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">单月巨亏月底清零</text>
+                    <text x="76" y="199" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">单月巨亏月底清零</text>
                   </g>
 
                   <g>
                     <rect x="156" y="150" width="128" height="64" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.35" />
                     <text x="220" y="176" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">跨线对打核验</text>
-                    <text x="220" y="199" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">不同线同秒反向单</text>
+                    <text x="220" y="199" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">不同线同秒反向单</text>
                   </g>
 
                   <g>
                     <rect x="300" y="150" width="128" height="64" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1.35" />
                     <text x="364" y="176" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">下线/资金同源</text>
-                    <text x="364" y="199" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">零留存 + 回流重合</text>
+                    <text x="364" y="199" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">零留存 + 回流重合</text>
                   </g>
 
                   <path
@@ -565,24 +601,24 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                   <g>
                     <rect x="20" y="276" width="400" height="66" fill="#f3f1ec" stroke="#1b3b82" strokeWidth="1.65" />
                     <text x="220" y="303" textAnchor="middle" fill="#1b3b82" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">打负盈利代理模型命中</text>
-                    <text x="220" y="326" textAnchor="middle" fill="#292524" fontSize="13.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">冻结异常负盈利佣金 · 拦截套现出款 · 清退关联代理线</text>
+                    <text x="220" y="326" textAnchor="middle" fill="#292524" fontSize="14" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">冻结异常负盈利佣金 · 拦截套现出款 · 清退关联代理线</text>
                   </g>
                 </svg>
-                </div>
-                <div className="space-y-2 max-w-[76ch]">
+              </div>
+
+              {/* 右侧：详细说明 + 对冲案例表 + 战果锚块 */}
+              <div className="space-y-6">
+                <div className="space-y-2">
                   <div className="text-[14px] font-semibold text-[#1b3b82]">
                     详细说明 · 盈亏极化与跨线对打三层核验
                   </div>
-                  <p className="text-[14.5px] text-[#292524] leading-[1.75]">
+                  <p className="text-[15px] text-[#292524] leading-[1.75]">
                     {highlightNumbers(
                       "依次筛查[[单线月度盈亏极化、跨线同秒反打、下线同源与回流重合]]三层信号，并核验下线自然留存区分真亏与恶意刷负；坐实后同步冻结佣金与出款。"
                     )}
                   </p>
                 </div>
-              </div>
 
-              {/* 下部：对冲案例表 + 高对比战果锚块 */}
-              <div className="space-y-6">
                 <div className="space-y-3">
                   <div className="text-[14px] font-semibold text-[#141413]">
                     案例 · 跨代理线 AB 对冲“打负盈利”套佣阻断
@@ -614,7 +650,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 </div>
 
                 {/* 无框暖灰战果锚块 */}
-                <div className="bg-[#f3f1ec] px-6 py-6 space-y-4">
+                <div className="bg-[#f3f1ec] px-6 py-5 space-y-3.5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 tabular-nums">
                     <div>
                       <div className="text-[12px] text-[#57534e]">冻结虚高佣金（代理线 B）</div>
@@ -635,41 +671,6 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* 底部统一判定规则 */}
-        <div className="pt-4 space-y-5">
-          <div className="text-[14.5px] font-semibold text-[#141413]">
-            <span className="text-[#1b3b82] mr-2">判定规则</span>
-            三轨圈定范围 ➔ 叠加投注行为坐实 ➔ 全网整批同步处置
-          </div>
-
-          <ReportStepPipeline
-            columns={3}
-            steps={[
-              {
-                index: 1,
-                title: "三轨圈定团伙边界",
-                subtitle: "显性跨站网状串查 + 隐形同手法聚团 + 代理负盈利模型筛查",
-                status: "圈出嫌疑池",
-                statusType: "neutral",
-              },
-              {
-                index: 2,
-                title: "叠加投注行为坐实",
-                subtitle: "核验同局反向对打、组合全包、定向移分、同秒集注与 AB 线对倒",
-                status: "行为复核防误封",
-                statusType: "neutral",
-              },
-              {
-                index: 3,
-                title: "全网整批同步拦截",
-                subtitle: "团伙账号整批标红、注单拦截、出款从严复审及异常佣金冻结",
-                status: "整批拦截落地",
-                statusType: "success",
-              },
-            ]}
-          />
         </div>
       </div>
     </div>

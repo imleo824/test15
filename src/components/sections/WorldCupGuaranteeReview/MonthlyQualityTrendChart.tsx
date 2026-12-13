@@ -486,7 +486,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
 
   return (
     <ReportChartCard
-      title="季度质检质量趋势对比"
+      title="季度质检金额与差错率趋势"
       subtitle="26 Q1 – 26 Q4（截至 10 月） · 单位：总质检金额（万元） / 错误率（%）"
       badge={
         <div className="inline-flex border border-[#cfcbc2] text-xs font-medium print:hidden">

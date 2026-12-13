@@ -15,11 +15,11 @@ export const AuditOverviewSection: React.FC = () => {
       {/* 2.2 拦截金额与类型占比 */}
       <AuditOverviewInterceptionType />
 
-      {/* 2.3 代理拦截数据 */}
-      <AuditOverviewAgentInterception />
-
-      {/* 2.4 体育拦截数据 */}
+      {/* 2.3 体育拦截数据 */}
       <AuditOverviewSportsInterception />
+
+      {/* 2.4 代理拦截数据 */}
+      <AuditOverviewAgentInterception />
 
       {/* 2.5 工作室拦截明细 */}
       <AuditOverviewStudioInterception />

@@ -10,22 +10,22 @@ const sensitiveMonitorRows = [
   {
     item: "全站点明文回显",
     metric: "9,020 次",
-    trend: "日均降至 0~4 条",
-    detail: "已回收高敏姓名查看权，9 月 16 日起日均降至 [[0~4 条]]并逐笔复核无异常。",
+    trend: "日均降至 0–4 条",
+    detail: "已回收高敏姓名查看权，9 月 16 日起日均降至 [[0–4 条]]并逐笔复核无异常。",
     highlight: true,
   },
   {
     item: "红利类型派错",
     metric: "161 人",
-    trend: "涉及 3.73w（环比 -89.83%）",
-    detail: "日复核退回；涉资 3.73w，较 Q2（36.69w）下降 [[89.83%]]。",
+    trend: "涉及 3.73 万（环比 -89.83%）",
+    detail: "日复核退回；涉资 3.73 万，较 Q2（36.69 万）下降 [[89.83%]]。",
     highlight: false,
   },
   {
     item: "红利流水派错",
     metric: "1,142 人",
-    trend: "涉及 17.13w（环比 +152%）",
-    detail: "日复核修正；涉资 17.13w，较 Q2（6.79w）上升 [[152%]]。",
+    trend: "涉及 17.13 万（环比 +152%）",
+    detail: "日复核修正；涉资 17.13 万，较 Q2（6.79 万）上升 [[152%]]。",
     highlight: false,
   },
   {
@@ -96,8 +96,8 @@ export const InternalControlSection: React.FC = () => {
             <thead>
               <tr>
                 <th className="w-[20%]">监控项目</th>
-                <th className="w-[16%] text-right">本季规模</th>
-                <th className="w-[24%]">环比与近期变化</th>
+                <th className="w-[16%] text-right pr-5">本季规模</th>
+                <th className="w-[24%] pl-5">环比与近期变化</th>
                 <th className="w-[40%]">核查结论与处置</th>
               </tr>
             </thead>
@@ -107,10 +107,10 @@ export const InternalControlSection: React.FC = () => {
                   <td className="align-top font-semibold text-[#141413]">
                     {row.item}
                   </td>
-                  <td className={`text-right font-semibold align-top whitespace-nowrap ${row.highlight ? "text-[#1b3b82]" : "text-[#141413]"}`}>
+                  <td className={`text-right pr-5 font-semibold align-top whitespace-nowrap ${row.highlight ? "text-[#1b3b82]" : "text-[#141413]"}`}>
                     {row.metric}
                   </td>
-                  <td className="text-[#292524] align-top">
+                  <td className="pl-5 text-[#292524] align-top">
                     {row.trend}
                   </td>
                   <td className="text-[#292524] leading-relaxed align-top">
@@ -169,49 +169,40 @@ export const InternalControlSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 上下排布：上季度已有（3 项）在上，本季度新增（2 项）在下 */}
+        {/* 统一对照表：本季度新增（2 项）与上季度已有（3 项）合并单表呈现 */}
         <div className="report-module-stack pt-2">
-          <ReportSubmoduleHeader title="日常稽查项目对照" />
+          <ReportSubmoduleHeader
+            title="日常稽查项目对照"
+            rightContent={<span className="tabular-nums">新增 2 项 · 常规 3 项</span>}
+          />
 
-          <div className="space-y-6">
-            <div className="px-6 py-5 bg-[#f3f1ec]/55 space-y-4">
-              <div className="flex items-baseline justify-between">
-                <span className="text-[15px] font-semibold text-[#57534e]">上季度已有</span>
-                <span className="text-[13px] text-[#78716c] tabular-nums">3 项</span>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-5">
-                {baselineAuditRows.map((row) => (
-                  <div key={row.title} className="space-y-1">
-                    <div className="font-semibold text-[#141413] text-[15px]">
-                      {row.title}
-                    </div>
-                    <p className="text-sm text-[#57534e] leading-[1.7]">
-                      {highlightNumbers(row.content)}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="bg-[#f3f1ec] px-6 sm:px-7 py-6 space-y-4">
-              <div className="flex items-baseline justify-between">
-                <span className="text-[15px] font-bold text-[#1b3b82]">本季度新增</span>
-                <span className="text-[13px] text-[#57534e] font-medium tabular-nums">2 项</span>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5">
+          <ReportTableFrame>
+            <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[660px]">
+              <thead>
+                <tr>
+                  <th className="w-[14%]">状态</th>
+                  <th className="w-[24%]">稽查项目</th>
+                  <th className="w-[62%]">监控范围与作用</th>
+                </tr>
+              </thead>
+              <tbody>
                 {newAuditRows.map((row) => (
-                  <div key={row.title} className="space-y-1">
-                    <div className="font-bold text-[#141413] text-[15.5px]">
-                      {row.title}
-                    </div>
-                    <p className="text-sm text-[#292524] leading-[1.7]">
-                      {highlightNumbers(row.content)}
-                    </p>
-                  </div>
+                  <tr key={row.title} className="bg-[#f3f1ec]/45">
+                    <td className="font-semibold text-[#1b3b82] whitespace-nowrap">本季度新增</td>
+                    <td className="font-semibold text-[#141413]">{row.title}</td>
+                    <td className="text-[#141413] leading-relaxed">{highlightNumbers(row.content)}</td>
+                  </tr>
                 ))}
-              </div>
-            </div>
-          </div>
+                {baselineAuditRows.map((row) => (
+                  <tr key={row.title}>
+                    <td className="font-medium text-[#57534e] whitespace-nowrap">常规巡检</td>
+                    <td className="font-semibold text-[#141413]">{row.title}</td>
+                    <td className="text-[#57534e] leading-relaxed">{highlightNumbers(row.content)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </ReportTableFrame>
         </div>
       </div>
     </div>

@@ -7,7 +7,7 @@ interface SecurityMatrixRow {
   categoryTitle: string;
   name: string;
   status: string;
-  statusTone: "blue" | "amber";
+  statusTone: "ready" | "pending";
   risk: string;
   measure: string;
 }
@@ -18,7 +18,7 @@ const securityMatrixRows: SecurityMatrixRow[] = [
     categoryTitle: "01 敏感信息维护",
     name: "多模块分散维护",
     status: "可优化",
-    statusTone: "blue",
+    statusTone: "ready",
     risk: "手机、银行、邮箱、姓名等[[散落旧页面]]，缺统一治理。",
     measure: "非必要一律关停，必需字段实施[[全掩码脱敏]]与代号替换。",
   },
@@ -27,7 +27,7 @@ const securityMatrixRows: SecurityMatrixRow[] = [
     categoryTitle: "01 敏感信息维护",
     name: "多子系统更新脱节",
     status: "可优化",
-    statusTone: "blue",
+    statusTone: "ready",
     risk: "独立子系统版本不同步，脱敏与管控[[未同步生效]]。",
     measure: "全平台及独立子后台[[统一同步上线]]，消除版本盲区。",
   },
@@ -36,7 +36,7 @@ const securityMatrixRows: SecurityMatrixRow[] = [
     categoryTitle: "02 敏感异常操作",
     name: "报表批量导出",
     status: "可优化",
-    statusTone: "blue",
+    statusTone: "ready",
     risk: "一键批量导出名单与流水，基础岗日常无需该权限。",
     measure: "按工种收权，保留导出须[[单独申请]]并写明场景。",
   },
@@ -45,7 +45,7 @@ const securityMatrixRows: SecurityMatrixRow[] = [
     categoryTitle: "02 敏感异常操作",
     name: "高频与批量查询",
     status: "可优化",
-    statusTone: "blue",
+    statusTone: "ready",
     risk: "短时高频调阅、连续翻页或异常时段查敏无预警。",
     measure: "设调阅预警阈值，触发高频或跨时段即告警并[[中断会话]]。",
   },
@@ -54,7 +54,7 @@ const securityMatrixRows: SecurityMatrixRow[] = [
     categoryTitle: "02 敏感异常操作",
     name: "界面划选与复制",
     status: "待支持",
-    statusTone: "amber",
+    statusTone: "pending",
     risk: "大面积划选与全选复制，绕过导出审计。",
     measure: "代码级[[禁用划选与全选]]，高频复制实时预警并全量审计。",
   },
@@ -63,7 +63,7 @@ const securityMatrixRows: SecurityMatrixRow[] = [
     categoryTitle: "03 敏感信息修改",
     name: "手机号 · 邮箱 · 提款账户",
     status: "待支持",
-    statusTone: "amber",
+    statusTone: "pending",
     risk: "单人可直改，缺交叉核验与冷却保护。",
     measure: "取消单人直改，走工单[[双人复核]]并执行 xx 小时提款冷却。",
   },
@@ -72,7 +72,7 @@ const securityMatrixRows: SecurityMatrixRow[] = [
     categoryTitle: "03 敏感信息修改",
     name: "姓名 · 黑白名单",
     status: "待支持",
-    statusTone: "amber",
+    statusTone: "pending",
     risk: "单人可直接改实名或风控名单，缺乏留痕。",
     measure: "走线上[[双人复核审批]]（姓名联动实名接口核验），全程留痕。",
   },
@@ -81,7 +81,7 @@ const securityMatrixRows: SecurityMatrixRow[] = [
     categoryTitle: "03 敏感信息修改",
     name: "登录 / 资金密码",
     status: "待支持",
-    statusTone: "amber",
+    statusTone: "pending",
     risk: "有权限人员可直接重置，存在单点作案隐患。",
     measure: "禁止人工重置，改走系统自动鉴权或审批，落实[[人工零接触]]。",
   },
@@ -119,29 +119,7 @@ export const SecurityUpgradeSection: React.FC = () => {
 
   return (
     <div id="section-security-upgrade" className="report-subsection-stack">
-      {/* 1. 稽查案例还原（4 步横向时序还原） */}
-      <div className="report-module-stack">
-        <ReportSubmoduleHeader title="稽查案例还原（数据如何泄露）" />
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-1 pb-2">
-          {traceSteps.map((step) => (
-            <div
-              key={step.id}
-              className="bg-[#f3f1ec] p-5 space-y-1.5"
-            >
-              <div className="font-semibold text-[#141413] text-[15px] tabular-nums">
-                <span className="text-[#78716c] font-medium text-sm mr-1.5">{step.id}</span>
-                {step.title}
-              </div>
-              <p className="text-sm text-[#292524] leading-[1.72]">
-                {highlightNumbers(step.desc)}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* 2. 敏感操作三大管控规范 */}
+      {/* 1. 敏感操作三大管控规范（结论与管控矩阵先行） */}
       <div className="report-module-stack">
         <ReportSubmoduleHeader title="敏感操作三大管控规范" />
 
@@ -150,7 +128,7 @@ export const SecurityUpgradeSection: React.FC = () => {
             <thead>
               <tr>
                 <th className="w-[17%]">管控大类</th>
-                <th className="w-[17%]">防护场景</th>
+                <th className="w-[17%] pl-3.5!">防护场景</th>
                 <th className="w-[10%]">支持状态</th>
                 <th className="w-[26%]">存在隐患</th>
                 <th className="w-[30%]">升级管控规范</th>
@@ -161,7 +139,10 @@ export const SecurityUpgradeSection: React.FC = () => {
                 const isFirstInGroup =
                   idx === 0 || securityMatrixRows[idx - 1].categoryKey !== row.categoryKey;
                 return (
-                  <tr key={row.name}>
+                  <tr
+                    key={row.name}
+                    className={row.categoryKey === "ops" ? "bg-[#f3f1ec]/45" : ""}
+                  >
                     {isFirstInGroup && (
                       <td
                         rowSpan={categorySpans[row.categoryKey]}
@@ -170,13 +151,13 @@ export const SecurityUpgradeSection: React.FC = () => {
                         {row.categoryTitle}
                       </td>
                     )}
-                    <td className="font-semibold text-[#141413] align-top">
+                    <td className="pl-3.5! font-semibold text-[#141413] align-top">
                       {row.name}
                     </td>
                     <td className="align-top whitespace-nowrap">
                       <span
                         className={
-                          row.statusTone === "amber"
+                          row.statusTone === "pending"
                             ? "text-[#57534e] font-medium"
                             : "text-[#1b3b82] font-semibold"
                         }
@@ -196,6 +177,38 @@ export const SecurityUpgradeSection: React.FC = () => {
             </tbody>
           </table>
         </ReportTableFrame>
+      </div>
+
+      {/* 2. 实证案例还原（4 步横向时序还原：为何必须限制导出与复制） */}
+      <div className="report-module-stack">
+        <ReportSubmoduleHeader
+          title="实证还原：敏感数据外泄 4 步路径"
+          rightContent={<span>为何必须禁止批量导出与界面划选复制</span>}
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-1 pb-2">
+          {traceSteps.map((step, idx) => (
+            <div
+              key={step.id}
+              className="bg-[#f3f1ec] p-5 space-y-1.5"
+            >
+              <div className="font-semibold text-[#141413] text-[15px] tabular-nums flex items-baseline justify-between gap-2">
+                <span>
+                  <span className="text-[#78716c] font-medium text-sm mr-1.5">{step.id}</span>
+                  {step.title}
+                </span>
+                {idx < traceSteps.length - 1 && (
+                  <span className="hidden lg:inline text-[#78716c] font-normal text-sm" aria-hidden="true">
+                    ➔
+                  </span>
+                )}
+              </div>
+              <p className="text-sm text-[#292524] leading-[1.72]">
+                {highlightNumbers(step.desc)}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

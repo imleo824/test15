@@ -166,8 +166,8 @@ const renderStackedLegend = () => (
 export const SmartDispatchOrderStructure: React.FC = () => {
   return (
     <ReportChartCard
-      title="出单结构趋势对比"
-      subtitle="审单占比变化（1 月 – 现在） · 单位：占比（%）"
+      title="审单主体结构变化（系统 / 总部 / 外包）"
+      subtitle="各月占比迁移（1 月 – 现在） · 单位：占比（%）"
       description={highlightNumbers(
         "系统审单占比由 49.77% 升至 [[65.00%]]，外包由 10.12% 清零至 [[0.00%（0 订单）]]，总部承接 35.00%。"
       )}

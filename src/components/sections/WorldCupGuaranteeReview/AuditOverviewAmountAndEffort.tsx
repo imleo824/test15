@@ -52,18 +52,26 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
 
   return (
     <div id="section-audit-amount-effort" className="report-module-stack">
-      <ReportSectionHeader title="2.1 拦截金额与处理时效" />
-
-      <SummaryBox
-        lead="Q3 防范金于 8 月冲高至 [[1.057E]]，9 月回落至 0.882E；世界杯后叠加系统分流，人工月审单由 7 月 329.37 万单降至 9 月 201.92 万单。"
+      <ReportSectionHeader
+        title="2.1 拦截金额与处理时效"
+        rightContent={<span className="tabular-nums">2026.04–2026.09 · Q3 累计 2.98E / 均时 09:15</span>}
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch pt-2">
+      <SummaryBox
+        lead="Q3 拦截金额（防范金）于 8 月冲高至 [[1.057E]]，9 月回落至 0.882E；世界杯后叠加系统分流，人工月审单由 7 月 329.37 万单降至 9 月 201.92 万单。"
+      />
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-1">
         <ReportChartCard
-          title="总防范金"
+          title="拦截金额（防范金）"
           subtitle="2026 年 4 月 – 9 月 · 单位：亿元"
           value={<span className="text-[#1b3b82]">2.98E</span>}
-          bodyHeight="h-[340px]"
+          bodyHeight="h-[320px]"
+          legend={
+            <ReportChartLegend
+              items={[{ label: "月度拦截金额（亿元）", color: chartSeriesColors.secondary, shape: "rect" }]}
+            />
+          }
           footnote="注：右上角 2.98E 为 Q3（7–9 月）累计总额。"
         >
           <ResponsiveContainer width="100%" height="100%">
@@ -83,7 +91,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 contentStyle={chartTooltipStyle}
                 itemStyle={chartTooltipItemStyle}
                 labelFormatter={(label) => `${label}`}
-                formatter={(val: any) => [`${Number(val).toFixed(3)} 亿元`, "月度防范金"]}
+                formatter={(val: any) => [`${Number(val).toFixed(3)} 亿元`, "月度拦截金额"]}
               />
               <Bar
                 dataKey="amount"
@@ -98,10 +106,10 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
         </ReportChartCard>
 
         <ReportChartCard
-          title="平均时长"
+          title="人工审单量与平均时长"
           subtitle="2026 年 4 月 – 9 月 · 单位：万单 / 分:秒"
           value={<span className="text-[#1b3b82]">09:15</span>}
-          bodyHeight="h-[340px]"
+          bodyHeight="h-[320px]"
           legend={
             <ReportChartLegend
               items={[

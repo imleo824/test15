@@ -63,8 +63,8 @@ export const ReportChapterNav: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-[#faf9f6]/95 print:hidden">
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-9 lg:px-14 h-12 flex items-center justify-between gap-6">
+    <header className="sticky top-0 z-30 bg-[#faf9f6]/95 border-b border-[#e5e2da] print:hidden">
+      <div className="max-w-[1360px] 2xl:max-w-[1480px] mx-auto px-5 sm:px-10 lg:px-16 h-12 flex items-center justify-between gap-6 lg:gap-8">
         <a
           href="#cover"
           onClick={(e) => scrollToTarget(e, "cover", "cover")}
@@ -88,7 +88,7 @@ export const ReportChapterNav: React.FC = () => {
                 className={`text-[13.5px] whitespace-nowrap shrink-0 no-underline ${
                   isActive
                     ? "text-[#1b3b82] font-semibold"
-                    : "text-[#57534e] font-medium hover:text-[#141413]"
+                    : "text-[#57534e] font-medium hover:text-[#141413] hover:underline underline-offset-4"
                 }`}
               >
                 {chapter.label}

@@ -14,7 +14,7 @@ export default function App() {
       <ReportChapterNav />
 
       <div className="flex-1 w-full print:p-0">
-        <main className="report-main w-full max-w-[1360px] 2xl:max-w-[1480px] mx-auto px-5 sm:px-10 lg:px-16 py-10 sm:py-14 lg:py-16 flex flex-col gap-20 print:px-0 print:py-0 print:gap-12 text-base leading-relaxed">
+        <main className="report-main w-full max-w-[1360px] 2xl:max-w-[1480px] mx-auto px-5 sm:px-10 lg:px-16 py-8 sm:py-10 lg:py-10 flex flex-col gap-20 print:px-0 print:py-0 print:gap-12 text-base leading-relaxed">
           {/* 封面与目录 */}
           <div id="cover" className="scroll-mt-14">
             <ReportCover />

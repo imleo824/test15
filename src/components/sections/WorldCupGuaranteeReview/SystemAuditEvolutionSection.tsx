@@ -31,7 +31,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
   {
     index: "01",
     title: "降低成本",
-    subtitle: "约 250w / 月",
+    subtitle: "约 250 万 / 月",
     items: [
       {
         target: "系统出单",
@@ -40,7 +40,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "占比增幅",
         change: "+29.0%",
         accentChange: true,
-        explanation: "低风险秒级直出，[[占比净增 14.6pp]]（1-8 月均值 49.77%）。",
+        explanation: "低风险秒级直出，[[占比净增 14.6pp]]（1–8 月均值 49.77%）。",
       },
       {
         target: "外包审单",
@@ -49,7 +49,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "清退压降",
         change: "-100%",
         accentChange: true,
-        explanation: "清退 133 名外包（0 人 0 订单），省本近 100w + 减损 50w+ = [[150w/月]]。",
+        explanation: "清退 133 名外包（0 人 0 订单），省本近 100 万 + 减损 50 万+ = [[150 万/月]]。",
       },
       {
         target: "总部人工",
@@ -58,7 +58,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "占比压降",
         change: "-12.5%",
         accentChange: false,
-        explanation: "减少 25w 单、释放约 30 人，理论降本[[约 100w/月]]。",
+        explanation: "减少 25 万单、释放约 30 人，理论降本[[约 100 万/月]]。",
       },
     ],
   },
@@ -74,7 +74,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "总体提速",
         change: "+28.2%",
         accentChange: true,
-        explanation: "500w 单加权停留由 4.13 分降至 [[2.96 分]]，净省 [[1.17 分钟]]。",
+        explanation: "500 万单加权停留由 4.13 分降至 [[2.96 分]]，净省 [[1.17 分钟]]。",
       },
       {
         target: "优质客户 (65%)",
@@ -83,7 +83,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "放行耗时",
         change: "15秒内",
         accentChange: true,
-        explanation: "新增释放 75w 与存量优质单（共 325w 单）[[秒级放行]]。",
+        explanation: "新增释放 75 万与存量优质单（共 325 万单）[[秒级放行]]。",
       },
       {
         target: "风险玩家 (35%)",
@@ -141,9 +141,12 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         <CloudShieldSystemDetails />
       </div>
 
-      {/* 4.1 审单模式变化 */}
+      {/* 4.2 审单模式变化 */}
       <div className="report-module-stack">
-        <ReportSectionHeader title="4.1 审单模式变化" />
+        <ReportSectionHeader
+          title="4.2 审单模式变化"
+          rightContent={<span className="tabular-nums">系统自动占比 50.0% ➔ 65.0% ➔ 上限 75.0%</span>}
+        />
 
         <SummaryBox
           lead="审单转向「[[系统自动为主、人工复核为辅]]」，扩大自动放行并把 [[75%]] 设为兼顾人效与资损安全的上限。"
@@ -234,11 +237,11 @@ export const SystemAuditEvolutionSection: React.FC = () => {
               <g>
                 <rect x="336" y="79" width="44" height="22" fill="#1b3b82" />
                 <line x1="336" y1="101" x2="380" y2="101" stroke="#faf9f6" strokeWidth="1" />
-                <text x="358" y="94" textAnchor="middle" fill="#faf9f6" fontSize="10" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <text x="358" y="94.5" textAnchor="middle" fill="#faf9f6" fontSize="11" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   +10%
                 </text>
                 <rect x="336" y="101" width="44" height="143" fill="#292524" />
-                <text x="358" y="177" textAnchor="middle" fill="#faf9f6" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <text x="358" y="177" textAnchor="middle" fill="#faf9f6" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   65.0%
                 </text>
                 <text x="358" y="71" textAnchor="middle" fill="#141413" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
@@ -403,9 +406,12 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         </div>
       </div>
 
-      {/* 4.2 实盘收益 */}
+      {/* 4.3 实盘收益 */}
       <div className="report-module-stack">
-        <ReportSectionHeader title="4.2 实盘收益：降本、提速与准确率" />
+        <ReportSectionHeader
+          title="4.3 实盘收益：降本、提速与准确率"
+          rightContent={<span className="tabular-nums">月省约 250 万 · 单均 -1.17 分 · 差错率 -48.9%</span>}
+        />
 
         {/* 核心收益拆解（降本 · 提速 · 提质）：参照 0.2 年度核心目标完成情况的开放式大字号对照 */}
         <div className="report-module-stack pt-1">
@@ -487,15 +493,15 @@ export const SystemAuditEvolutionSection: React.FC = () => {
           </div>
 
           <p className="text-[13px] text-[#57534e] leading-relaxed tabular-nums">
-            注：加权时效 = 系统 0.25 分 + 人工 8.0 分；系统占比 50.0% ➔ 65.0%，均长 4.13 分 ➔ 2.96 分（+28.2%）。
+            注：全盘均长按系统 0.25 分、人工 8.0 分加权测算；系统占比由 50.0% 升至 65.0%，单均耗时由 4.13 分降至 2.96 分（+28.2%）。
           </p>
         </div>
 
-        {/* 按季质检质量变化、各角色订单结构演进与系统出单月度趋势图 */}
+        {/* 审单主体结构演进、系统出单与月度质检趋势、季度质检金额拆解 */}
         <div className="flex flex-col gap-12 pt-4">
-          <MonthlyQualityTrendChart />
           <SmartDispatchOrderStructure />
           <SystemAuditMonthlyTrendChart />
+          <MonthlyQualityTrendChart />
         </div>
       </div>
     </div>

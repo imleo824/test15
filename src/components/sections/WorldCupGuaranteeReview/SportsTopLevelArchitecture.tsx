@@ -68,7 +68,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
       <ReportSubsectionHeader title="顶层架构：C/B 端联动体育审核流" />
 
       <SummaryBox
-        lead="提款前由[[预警和上标策略]]前置打标；C 端提款后先跑[[C 端本地策略]]、再走[[B 端 API 策略（含百家赔）]]，双结果综合判断后优先派体育组，并由每日复查当天修正。"
+        lead="体育风控占比 [[40%+]]、是整体审核的核心，因此从 [[0 到 1]] 全面重构并打造了全新的体育风控流程：提款前由[[预警和上标策略]]前置打标；C 端提款后先跑[[C 端本地策略]]、再走[[B 端 API 策略（含百家赔）]]，双结果综合判断后优先派体育组，并由每日复查当天修正。"
       />
 
       <div className="w-full">
@@ -78,7 +78,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             viewBox="0 0 1320 790"
             className="w-full h-auto select-none block"
             role="img"
-            aria-label="体育专项全链路审核架构流：第一层业务审核流（赛前预警上标，提款后串联 C 端本地与 B 端 API 直连策略，综合判断后优先派体育专审组并输出通过或降水扣款）；第二层六项支撑模块；第三层操盘对接与每日复查调优"
+            aria-label="体育专项审核架构流：第一层业务审核流（赛前预警上标，提款后串联 C 端本地与 B 端 API 直连策略，综合判断后优先派体育专审组并输出通过或降水扣款）；第二层六项支撑模块；第三层操盘对接与每日复查调优"
           >
             {/* ==================== 三层纯粹纸面色带（去掉多余多层暗块与重格线） ==================== */}
             <rect x="0" y="0" width="1320" height="330" fill="#faf9f6" />

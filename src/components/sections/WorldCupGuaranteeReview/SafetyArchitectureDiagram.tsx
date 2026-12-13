@@ -1,5 +1,5 @@
 import React from "react";
-import { ReportSubmoduleHeader } from "../../ReportSections";
+import { ReportSectionHeader } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 interface ArchTier {
@@ -44,13 +44,23 @@ const tiers: ArchTier[] = [
 export const SafetyArchitectureDiagram: React.FC = () => {
   return (
     <div className="w-full report-module-stack">
-      <ReportSubmoduleHeader
-        title="四道安全防线总览（L0 ➔ L3）"
-        rightContent={<span>L0–L1 持续加固 · L2–L3 已入日常巡检</span>}
+      <ReportSectionHeader
+        title="顶层架构：四道安全防线（L0 ➔ L3）"
+        rightContent={
+          <div className="flex flex-wrap items-center gap-3">
+            <span>L0–L1 持续加固 · L2–L3 已入日常巡检</span>
+            <a
+              href="#section-5.2"
+              className="font-medium text-[#1b3b82] hover:underline underline-offset-4 whitespace-nowrap"
+            >
+              5.2 详见 L0–L2 改造 ↗
+            </a>
+          </div>
+        }
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-1">
-        {tiers.map((tier, idx) => {
+        {tiers.map((tier) => {
           const isActive = tier.status === "执行中";
           return (
             <div
@@ -64,9 +74,6 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                       {tier.level}
                     </span>
                     {tier.name}
-                    {idx < tiers.length - 1 && (
-                      <span className="hidden lg:inline text-[#a8a29e] font-normal text-xs ml-2">➔</span>
-                    )}
                   </div>
                   <span className={`text-xs font-semibold shrink-0 ${isActive ? "text-[#1b3b82]" : "text-[#78716c]"}`}>
                     {tier.status}

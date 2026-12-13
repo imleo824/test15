@@ -42,9 +42,13 @@ export interface QuarterlyTrendConfig {
 
 interface QuarterlyTrendChartProps {
   config: QuarterlyTrendConfig;
+  heightClass?: string;
 }
 
-export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config }) => {
+export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
+  config,
+  heightClass = "h-[180px] sm:h-[195px]",
+}) => {
   const {
     unit,
     chartType,
@@ -59,7 +63,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
   return (
     <div className="w-full">
       {chartType === "barLine" && seriesLabels && (
-        <div className="flex flex-nowrap items-center justify-end gap-x-4 pb-1.5 text-sm font-medium text-[#57534e] whitespace-nowrap">
+        <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 pb-1 text-xs sm:text-sm font-medium text-[#57534e]">
           <span className="inline-flex items-center gap-1.5 shrink-0">
             <span className="w-2.5 h-2.5 inline-block shrink-0 bg-[#cfcbc2]" />
             <span>{seriesLabels[0]}</span>
@@ -79,7 +83,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({ config
           </span>
         </div>
       )}
-      <div className="w-full h-[180px] sm:h-[195px]">
+      <div className={`w-full ${heightClass}`}>
         <ResponsiveContainer width="100%" height="100%">
           {chartType === "barLine" ? (
             <ComposedChart

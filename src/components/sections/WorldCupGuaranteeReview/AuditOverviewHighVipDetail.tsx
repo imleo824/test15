@@ -1,6 +1,45 @@
 import React from "react";
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Cell,
+  LabelList,
+} from "recharts";
 import { highlightNumbers } from "./utils";
-import { ReportSectionHeader, ReportSubmoduleHeader, ReportTableFrame } from "../../ReportSections";
+import {
+  chartAxisTick,
+  chartColors,
+  chartTooltipItemStyle,
+  chartTooltipStyle,
+} from "./chartStyles";
+import {
+  ReportChartCard,
+  ReportChartLegend,
+  ReportSectionHeader,
+  ReportSubmoduleHeader,
+  ReportTableFrame,
+} from "../../ReportSections";
+
+const VIP_CLIFF_SERIES = [
+  { level: "VIP 6", people: 254, pct: "51.84%", highlight: true },
+  { level: "VIP 7", people: 173, pct: "35.31%", highlight: true },
+  { level: "VIP 8", people: 49, pct: "10.00%", highlight: false },
+  { level: "VIP 9", people: 12, pct: "2.45%", highlight: false },
+  { level: "VIP 10", people: 2, pct: "0.41%", highlight: false },
+];
+
+const VIP_CHEAT_CATEGORIES = [
+  { name: "体育", amount: "2,093.12 万", people: 233, share: 53.38, tone: "blue" as const },
+  { name: "彩金", amount: "668.02 万", people: 106, share: 17.04, tone: "blue" as const },
+  { name: "电竞", amount: "652.43 万", people: 85, share: 16.64, tone: "ink" as const },
+  { name: "代理刷子", amount: "399.26 万", people: 46, share: 10.18, tone: "stone" as const },
+  { name: "软件", amount: "108.58 万", people: 20, share: 2.77, tone: "stone" as const },
+];
 
 export const AuditOverviewHighVipDetail: React.FC = () => {
   const vipDetailData = [
@@ -58,35 +97,170 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
 
   return (
     <div id="section-audit-high-vip-detail" className="report-module-stack">
-      <ReportSectionHeader title="2.6 高等级会员拦截" />
+      <ReportSectionHeader
+        title="2.6 高等级会员拦截"
+        rightContent={<span className="tabular-nums">VIP 6–10 共 490 人 · 涉案 3,921.41 万</span>}
+      />
 
-      {/* 上下排布：核心分布在上，7天/15天复核机制说明在下 */}
-      <div className="space-y-6 pt-2 pb-2">
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 tabular-nums">
-            <strong className="text-3xl sm:text-[34px] font-bold text-[#1b3b82] tracking-tight leading-none">
+      {/* 上下排布：三项核心指标横列在上，观察与复核升级机制在下 */}
+      <div className="bg-[#f3f1ec] px-6 sm:px-8 py-7 space-y-6">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-6 tabular-nums">
+          <div className="space-y-1.5">
+            <div className="text-xs font-medium text-[#57534e]">VIP6–VIP10 累计禁用</div>
+            <div className="text-3xl sm:text-[32px] font-bold text-[#1b3b82] tracking-tight leading-none">
               490 人
-            </strong>
-            <span className="text-sm font-semibold text-[#141413]">
-              VIP6–VIP7 合计 427 人（占 87.14%）
-            </span>
+            </div>
+            <div className="text-xs text-[#57534e] pt-0.5">
+              高 V 禁用人数呈逐月走低趋势
+            </div>
           </div>
-          <p className="text-[15.5px] sm:text-[16px] font-normal text-[#292524] leading-[1.78] max-w-[74ch]">
-            {highlightNumbers(
-              "VIP6–VIP10 禁用 [[490 人]]，集中在 V6（254 人）与 V7（173 人），合计占 87.14%，以[[体育打水与彩金套利]]为主（金额占 70%）。"
-            )}
-          </p>
+
+          <div className="space-y-1.5">
+            <div className="text-xs font-medium text-[#57534e]">集中区间（V6 + V7）</div>
+            <div className="flex items-baseline gap-3">
+              <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">87.14%</strong>
+              <span className="text-xs sm:text-sm text-[#57534e]">合计 427 人</span>
+            </div>
+            <div className="text-xs text-[#57534e] pt-0.5">VIP6 254 人 · VIP7 173 人</div>
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="text-xs font-medium text-[#57534e]">核心作弊类型（体育 + 彩金）</div>
+            <div className="flex items-baseline gap-3">
+              <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">70%</strong>
+              <span className="text-xs sm:text-sm text-[#57534e]">涉案金额占比</span>
+            </div>
+            <div className="text-xs text-[#57534e] pt-0.5">体育 2,093.12 万 · 彩金 668.02 万</div>
+          </div>
         </div>
 
-        <div className="bg-[#f3f1ec] px-6 py-5 space-y-1.5">
-          <div className="text-xs sm:text-sm font-semibold text-[#141413]">
-            高 V 观察与复核升级机制
+        <p className="text-sm text-[#292524] leading-[1.75] border-t border-[#e5e2da] pt-4">
+          {highlightNumbers(
+            "对隐蔽作弊实施分级加密复核：观察超 [[7 天]]无异常交组长复核，超 [[15 天]]升级主管复查，兼顾准确识别与正常高 V 体验。"
+          )}
+        </p>
+      </div>
+
+      {/* 可视化分布对照：VIP 级别断崖分布 + 五大作弊类型金额对比 */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="lg:col-span-6 flex flex-col">
+          <ReportChartCard
+            title="VIP 6–VIP 10 禁用人数断崖分布"
+            subtitle="87.14% 集中于 VIP6–VIP7，VIP8 起大幅收窄"
+            bodyHeight="h-[245px]"
+            legend={
+              <ReportChartLegend
+                items={[
+                  { label: "高集中度区间（V6–V7）", color: chartColors.blue },
+                  { label: "长尾极高等级（V8–V10）", color: "#9c968c" },
+                ]}
+              />
+            }
+          >
+            <div className="h-full w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart
+                  data={VIP_CLIFF_SERIES}
+                  margin={{ top: 28, right: 16, left: 4, bottom: 8 }}
+                  barCategoryGap="28%"
+                >
+                  <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={false} />
+                  <XAxis
+                    dataKey="level"
+                    tick={chartAxisTick}
+                    axisLine={{ stroke: chartColors.line }}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    tick={{ ...chartAxisTick, fontSize: 12 }}
+                    axisLine={false}
+                    tickLine={false}
+                    width={40}
+                    domain={[0, 300]}
+                  />
+                  <Tooltip
+                    contentStyle={chartTooltipStyle}
+                    itemStyle={chartTooltipItemStyle}
+                    formatter={(val: any, _name: any, props: any) => [
+                      `${val} 人（占 ${props?.payload?.pct ?? ""}）`,
+                      "禁用人数",
+                    ]}
+                  />
+                  <Bar dataKey="people" name="禁用人数" isAnimationActive={false}>
+                    {VIP_CLIFF_SERIES.map((entry) => (
+                      <Cell
+                        key={entry.level}
+                        fill={entry.highlight ? chartColors.blue : "#9c968c"}
+                      />
+                    ))}
+                    <LabelList
+                      dataKey="people"
+                      position="top"
+                      content={({ x, y, width, index }: any) => {
+                        const row = VIP_CLIFF_SERIES[index];
+                        if (!row) return null;
+                        return (
+                          <text
+                            x={Number(x) + Number(width) / 2}
+                            y={Number(y) - 7}
+                            textAnchor="middle"
+                            fill={row.highlight ? chartColors.blue : chartColors.ink}
+                            fontSize={12.5}
+                            fontWeight={row.highlight ? 700 : 600}
+                            fontFamily="var(--font-sans, sans-serif)"
+                          >
+                            {row.people}人 ({row.pct})
+                          </text>
+                        );
+                      }}
+                    />
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </ReportChartCard>
+        </div>
+
+        <div className="lg:col-span-6 border-t border-b border-[#e5e2da] py-6 px-4 sm:px-5 flex flex-col justify-between bg-[#faf9f6]">
+          <div className="pb-3 border-b border-[#e5e2da] flex items-baseline justify-between gap-2">
+            <h4 className="text-[17px] sm:text-[19px] font-bold text-[#141413]">五大作弊类型涉案金额与人数构成</h4>
+            <span className="text-xs sm:text-sm text-[#78716c] tabular-nums whitespace-nowrap">合计 3,921.41 万 · 490 人</span>
           </div>
-          <p className="text-sm text-[#57534e] leading-[1.75] max-w-[74ch]">
-            {highlightNumbers(
-              "隐蔽作弊加密排查：观察超 [[7 天]]无异常交组长复核，超 [[15 天]]升级主管复查；高 V 禁用人数逐月走低。"
-            )}
-          </p>
+          <div className="py-3 space-y-4 flex-1 flex flex-col justify-center">
+            {VIP_CHEAT_CATEGORIES.map((cat) => {
+              const barColor =
+                cat.tone === "blue"
+                  ? "bg-[#1b3b82]"
+                  : cat.tone === "ink"
+                    ? "bg-[#141413]"
+                    : "bg-[#9c968c]";
+              return (
+                <div key={cat.name} className="space-y-1.5">
+                  <div className="flex items-baseline justify-between gap-3 text-[13px] tabular-nums">
+                    <div className="flex items-baseline gap-2.5">
+                      <span className="font-semibold text-[#141413]">{cat.name}</span>
+                      <span className="text-xs text-[#78716c]">{cat.people} 人</span>
+                    </div>
+                    <span className="font-semibold text-[#141413]">
+                      {cat.amount}{" "}
+                      <span className={cat.tone === "blue" ? "text-[#1b3b82]" : "text-[#57534e]"}>
+                        ({cat.share.toFixed(2)}%)
+                      </span>
+                    </span>
+                  </div>
+                  <div className="h-2 w-full bg-[#e5e2da]/70">
+                    <div
+                      className={`h-full ${barColor}`}
+                      style={{ width: `${Math.max(cat.share, 2)}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="pt-2.5 border-t border-[#f0ede6] text-xs text-[#57534e]">
+            体育（2,093.12 万）与彩金（668.02 万）两项占比超 70%，系高 V 专项治理核心
+          </div>
         </div>
       </div>
 

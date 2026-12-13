@@ -52,20 +52,23 @@ const layer3Steps = [
     id: "03",
     title: "参数校准",
     line1: "调优风险分阈值与派单权重因子",
-    line2: "新特征沉淀至自动上标与预警规则",
+    line2: "新特征纳入自动上标与预警规则",
   },
   {
     id: "04",
-    title: "迭代反哺",
+    title: "更新规则",
     line1: "灰度验证拦截准确率与审单时效",
-    line2: "同步写回 01–05 策略持续更新",
+    line2: "同步更新 01–05 策略持续生效",
   },
 ];
 
 export const CloudShieldTopLevelFramework: React.FC = () => {
   return (
     <div className="report-module-stack">
-      <ReportSectionHeader title="顶层架构：云盾三层框架" />
+      <ReportSectionHeader
+        title="4.1 顶层架构：云盾三层框架"
+        rightContent={<span className="tabular-nums">9 月试运行 · 11 月全量上线</span>}
+      />
 
       <SummaryBox
         lead="2026 年提出需求 XX 个、上线 XX 个，配置策略 XX 个、参数 XX 个，建成[[云盾审核风控体系]]；9 月试运行，11 月全量上线。"
@@ -150,7 +153,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                   </g>
                 ))}
                 <text x="626" y="578" textAnchor="start" fill="#57534e" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                  每周 500+ 样本回溯 · 实时反哺 01–05
+                  每周 500+ 样本回溯 · 同步更新 01–05
                 </text>
               </g>
 

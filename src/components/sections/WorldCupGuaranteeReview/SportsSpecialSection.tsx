@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { ReportSubmoduleHeader, ReportSubsectionHeader, ReportTableFrame } from "../../ReportSections";
-import { highlightNumbers } from "./utils";
+import { highlightNumbers, SummaryBox } from "./utils";
 import { SportsTopLevelArchitecture } from "./SportsTopLevelArchitecture";
 
 const sameMatchOrders = [
@@ -159,57 +159,63 @@ const dangerBallRows = [
   },
 ];
 
-const sportsToolItems = [
+const sportsDetailGroups = [
   {
-    id: "01",
-    name: "同局关联下注工具",
-    mode: "跨站排查",
-    capability:
-      "批量排查跨站同设备、IP、币址、手机、银行卡账号的同赛事/同玩法下注。",
-    scenario:
-      "[[跨站对冲套利]]（分投大小球套利/刷流水）与[[关联集注]]规避限额。",
+    categoryId: "01",
+    categoryName: "派单与专审",
+    archRole: "04 派单 · 05 专审",
+    items: [
+      {
+        name: "派单与专审分工",
+        meta: "定向归口",
+        before: "体育与电竞单随机分派，专才分散，易误判返工",
+        now: "考核筛选 + 定向派单（TY 一审 [[20]] / 二审 [[10]] 人）；体育与电竞单 [[100%]] 归口专审，减少误判返工。",
+      },
+    ],
   },
   {
-    id: "02",
-    name: "优势赔率查询工具",
-    mode: "3–5 秒刷新",
-    capability:
-      "每 [[3-5 秒]]刷新百家赔、平均赔与最高赔（支持欧赔实时比对）。",
-    scenario:
-      "捕捉打水与利用平台间赔率差、更新时差的无风险套利。",
+    categoryId: "02",
+    categoryName: "规则与工具集",
+    archRole: "02 C端 · 03 B端 · 05 工具",
+    items: [
+      {
+        name: "拆分 13 项体育规则",
+        meta: "赛前预警 + 赛中规则",
+        before: "缺少早盘预警，体育异常规则未拆分",
+        now: "拆分 [[13 项]]体育规则并联动早盘预警；赛前预警 + 赛中直抓打水、危险球与同秒团伙。",
+      },
+      {
+        name: "同局关联下注工具",
+        meta: "已上线 · 跨站排查 · 02 C端",
+        before: "没有跨站批量排查工具，难发现关联套利",
+        now: "批量排查跨站同设备、IP、币址、手机、银行卡的同赛事/同玩法下注；直抓[[跨站对冲套利]]（分投大小球/刷流水）与[[关联集注]]规避限额。",
+      },
+      {
+        name: "优势赔率查询工具",
+        meta: "已上线 · 3–5 秒刷新 · 03 B端 API",
+        before: "没有实时百家赔比对工具，难抓赔率差套利",
+        now: "每 [[3–5 秒]]刷新百家赔、平均赔与最高赔（支持欧赔实时比对）；捕捉打水与利用赔率差、更新时差的无风险套利。",
+      },
+      {
+        name: "卡危险球查询工具",
+        meta: "已上线 · 按延迟差 · 03 B端实时",
+        before: "没有危险球延迟匹配工具，难抓信号延迟抢投",
+        now: "按设定时间差（如 [[5–10 秒]]）围绕进球、罚牌、角球批量匹配投注；识别利用现场信号与数据源（Betradar、Sportradar）[[3–8 秒]]延迟的抢投。",
+      },
+    ],
   },
   {
-    id: "03",
-    name: "卡危险球查询工具",
-    mode: "按延迟差",
-    capability:
-      "按设定时间差（如 [[5-10 秒]]）围绕进球、罚牌、角球批量匹配投注。",
-    scenario:
-      "识别利用现场信号与数据源（Betradar、Sportradar）[[3-8 秒]]延迟的抢投。",
-  },
-];
-
-const sportsDeltaRows = [
-  {
-    id: "01",
-    dimension: "派单与专审分工",
-    before: "体育与电竞单随机分派，专才分散",
-    upgrade: "考核筛选 + 定向派单（TY 一审 20 / 二审 10 人）",
-    outcome: "体育与电竞单 100% 归口专审，减少误判返工。",
-  },
-  {
-    id: "02",
-    dimension: "工具与拦截规则",
-    before: "缺早盘预警及跨站/赔差/危险球工具",
-    upgrade: "上线 3 项查询工具 + 拆分 13 项体育规则",
-    outcome: "赛前预警 + 赛中直抓打水、危险球与同秒团伙。",
-  },
-  {
-    id: "03",
-    dimension: "操盘与日常校准",
-    before: "操盘限额与审核脱节，错漏发现滞后",
-    upgrade: "抽水 8/10、限额分级调整 + 每日误漏复查",
-    outcome: "赛前 5/3/1h 盯盘，错漏当天反哺，兼顾体验与杀率。",
+    categoryId: "03",
+    categoryName: "操盘与校准",
+    archRole: "01 预警 · 06 处置 · 复盘",
+    items: [
+      {
+        name: "操盘与日常校准",
+        meta: "盯盘与当天校准",
+        before: "操盘限额与审核脱节，错漏发现滞后",
+        now: "抽水 [[8/10]]、限额分级调整 + 每日误漏复查；赛前 [[5/3/1h]] 盯盘，错漏当天写回规则，兼顾体验与杀率。",
+      },
+    ],
   },
 ];
 
@@ -220,74 +226,83 @@ export const SportsSpecialSection: React.FC = () => {
     <div id="section-sports-special" className="report-subsection-stack">
       <SportsTopLevelArchitecture />
 
-      {/* 改变与收效对照表 */}
-      <div className="report-module-stack">
-        <ReportSubmoduleHeader title="体育专项核心变化与业务收效" />
-        <ReportTableFrame>
-          <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[760px]">
-            <thead>
-              <tr>
-                <th className="w-[18%]">改变维度</th>
-                <th className="w-[24%]">原来做法</th>
-                <th className="w-[27%]">升级举措</th>
-                <th className="w-[31%]">业务结果</th>
-              </tr>
-            </thead>
-            <tbody className="tabular-nums">
-              {sportsDeltaRows.map((row) => (
-                <tr key={row.id}>
-                  <td className="font-semibold text-[#141413]">
-                    <span className="text-[#78716c] font-medium text-xs mr-1.5">{row.id}</span>
-                    {row.dimension}
-                  </td>
-                  <td className="text-[#57534e]">{row.before}</td>
-                  <td className="font-medium text-[#141413]">{row.upgrade}</td>
-                  <td className="text-[#141413]">{row.outcome}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </ReportTableFrame>
-      </div>
-
-      {/* 5.1.1 体育审核工具集（上下结构化排表） */}
+      {/* 顶层架构详细论述：统一呈现核心变化、业务收效与已上线工具集 */}
       <div className="report-module-stack">
         <ReportSubsectionHeader
-          title="5.1.1 体育审核工具集（已上线）"
+          title="顶层架构细则：核心变化、业务收效与已上线工具"
           rightContent={
             <button
               type="button"
               onClick={() => setShowSampleOrders((prev) => !prev)}
               className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1 text-[13px] font-medium text-[#141413] transition-colors cursor-pointer"
             >
-              {showSampleOrders ? "收起样例" : "展开样例 (3 组)"}
+              {showSampleOrders ? "收起排查样例" : "展开排查样例 (3 组)"}
             </button>
           }
         />
 
-        <div className="space-y-4">
-          {sportsToolItems.map((tool) => (
-            <div
-              key={tool.id}
-              className="bg-[#f3f1ec] px-6 py-5 space-y-2.5"
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <div className="text-[16px] font-semibold text-[#141413] tabular-nums">
-                  <span className="text-[#78716c] font-medium text-sm mr-2">{tool.id}</span>
-                  {tool.name}
-                </div>
-                <div className="text-[13px] font-medium text-[#1b3b82]">{tool.mode}</div>
-              </div>
-              <p className="text-sm text-[#292524] leading-[1.72] max-w-[74ch]">
-                {highlightNumbers(tool.capability)}
-              </p>
-              <div className="text-sm text-[#57534e] leading-[1.72] max-w-[74ch]">
-                <span className="font-semibold text-[#141413]">套利识别：</span>
-                {highlightNumbers(tool.scenario)}
-              </div>
-            </div>
-          ))}
-        </div>
+        <SummaryBox
+          lead="对应上方[[C/B 端联动三层架构]]，下表按「[[原来 — 现在]]」对照呈现派单分工、规则工具与操盘复盘的落地方式与业务收效；点击右上角可展开 [[3 组]]实盘排查样例。"
+        />
+
+        <ReportTableFrame>
+          <table className="report-standard-table w-full text-left border-collapse min-w-[780px]">
+            <thead>
+              <tr>
+                <th className="w-[15%]">环节</th>
+                <th className="w-[19%] pl-3.5!">项目 / 工具</th>
+                <th className="w-[24%]">原来（问题 / 缺失）</th>
+                <th className="w-[42%]">现在（解决方式与效果）</th>
+              </tr>
+            </thead>
+            <tbody className="tabular-nums">
+              {sportsDetailGroups.map((group, groupIdx) => (
+                <React.Fragment key={group.categoryId}>
+                  {group.items.map((item, itemIdx) => (
+                    <tr
+                      key={`${group.categoryId}-${item.name}`}
+                      className={groupIdx % 2 === 1 ? "bg-[#f3f1ec]/45" : ""}
+                    >
+                      {itemIdx === 0 && (
+                        <td
+                          rowSpan={group.items.length}
+                          className="align-middle pr-4"
+                        >
+                          <div className="text-[15px] font-bold text-[#141413] whitespace-nowrap">
+                            <span className="text-[#78716c] font-medium text-xs mr-1.5">
+                              {group.categoryId}
+                            </span>
+                            {group.categoryName}
+                          </div>
+                          <div className="text-[12.5px] font-medium text-[#1b3b82] mt-0.5 whitespace-nowrap">
+                            {group.archRole}
+                          </div>
+                        </td>
+                      )}
+
+                      <td className="align-top pl-3.5!">
+                        <div className="font-semibold text-[#141413]">
+                          {item.name}
+                        </div>
+                        <div className="text-[12.5px] text-[#57534e] mt-0.5">
+                          {item.meta}
+                        </div>
+                      </td>
+
+                      <td className="align-top text-[#57534e] leading-relaxed">
+                        {item.before}
+                      </td>
+
+                      <td className="align-top text-[#141413] leading-relaxed">
+                        {highlightNumbers(item.now)}
+                      </td>
+                    </tr>
+                  ))}
+                </React.Fragment>
+              ))}
+            </tbody>
+          </table>
+        </ReportTableFrame>
 
         {/* 可展开的 3 组排查账单样例 */}
         <div className={showSampleOrders ? "report-module-stack pt-4" : "hidden print:block report-module-stack pt-4"}>
@@ -299,19 +314,19 @@ export const SportsSpecialSection: React.FC = () => {
             <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[1080px] tabular-nums">
               <thead>
                 <tr>
-                  <th className="w-[4%]">ID</th>
-                  <th className="w-[7%]">站点</th>
-                  <th className="w-[10%]">会员账号</th>
-                  <th className="w-[7%]">关联</th>
-                  <th className="w-[6%]">游戏</th>
-                  <th className="w-[8%]">局号</th>
-                  <th className="w-[9%]">玩法</th>
-                  <th className="w-[6%]">场馆</th>
-                  <th className="w-[12%]">订单号</th>
-                  <th className="w-[21%]">下注内容</th>
-                  <th className="text-right w-[8%]">金额</th>
-                  <th className="text-right w-[8%]">盈亏</th>
-                  <th className="text-right w-[12%]">下注时间</th>
+                  <th className="w-[3%]">ID</th>
+                  <th className="w-[6%] pl-3!">站点</th>
+                  <th className="w-[9%]">会员账号</th>
+                  <th className="w-[6%]">关联</th>
+                  <th className="w-[5%]">游戏</th>
+                  <th className="w-[7%]">局号</th>
+                  <th className="w-[8%]">玩法</th>
+                  <th className="w-[5%]">场馆</th>
+                  <th className="w-[11%]">订单号</th>
+                  <th className="w-[17%]">下注内容</th>
+                  <th className="text-right w-[7%]">金额</th>
+                  <th className="text-right w-[6%]">盈亏</th>
+                  <th className="text-right w-[10%]">下注时间</th>
                 </tr>
               </thead>
               <tbody>
@@ -326,7 +341,7 @@ export const SportsSpecialSection: React.FC = () => {
                           {group.groupId}
                         </td>
                       )}
-                      <td className="text-[#292524]">{row.site}</td>
+                      <td className="pl-3! text-[#292524]">{row.site}</td>
                       <td className="font-semibold text-[#141413]">{row.account}</td>
                       <td className="text-[#292524]">{row.relation}</td>
                       <td className="text-[#292524]">{row.game}</td>

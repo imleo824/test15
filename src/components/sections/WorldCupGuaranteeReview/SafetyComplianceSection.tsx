@@ -11,7 +11,10 @@ export const SafetyComplianceSection: React.FC = () => {
 
       {/* L3 独立监督 · 专职角色巡检 */}
       <section id="section-3.4" className="scroll-mt-6 report-module-stack">
-        <ReportSectionHeader title="L3 独立监督 · 专职角色巡检" />
+        <ReportSectionHeader
+          title="L3 独立监督 · 专职角色巡检"
+          rightContent={<span className="tabular-nums">L3.1 敏感监控 · L3.2 稽查追责（192 人 · 63,423 U）</span>}
+        />
         <InternalControlSection />
       </section>
     </div>
