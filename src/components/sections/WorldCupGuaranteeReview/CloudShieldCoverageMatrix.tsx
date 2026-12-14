@@ -355,7 +355,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         className={
           isProjected
             ? "fixed inset-0 z-50 bg-[#f3f1ec] p-4 sm:p-6 lg:p-8 flex flex-col gap-4 overflow-auto"
-            : "w-full lg:w-[calc(100vw-48px)] lg:max-w-[1920px] lg:relative lg:left-1/2 lg:-translate-x-1/2 bg-[#f3f1ec] p-5 sm:p-6 lg:p-8 lg:min-h-[calc(100vh-88px)] flex flex-col gap-5 print:w-full print:static print:left-auto print:translate-x-0 print:min-h-0"
+            : "w-full bg-[#f3f1ec] p-5 sm:p-6 lg:p-7 lg:min-h-[calc(100vh-88px)] flex flex-col gap-5 print:min-h-0"
         }
       >
         {/* 顶部标题/图例与投屏开关 */}
@@ -398,23 +398,23 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           </div>
         </div>
 
-        {/* 17 列统一矩阵（纵向撑满容器高度） */}
+        {/* 17 列统一矩阵（宽度与全局版心一致，纵向撑满容器高度） */}
         <div className="flex-1 flex flex-col overflow-x-auto">
-          <div className="flex-1 min-w-[1280px] grid grid-cols-[120px_repeat(16,minmax(0,1fr))] grid-rows-[auto_repeat(7,minmax(64px,1fr))] lg:grid-rows-[auto_repeat(7,minmax(72px,1fr))] gap-2 items-stretch">
+          <div className="flex-1 w-full min-w-[980px] lg:min-w-0 grid grid-cols-[88px_repeat(16,minmax(0,1fr))] xl:grid-cols-[104px_repeat(16,minmax(0,1fr))] grid-rows-[auto_repeat(7,minmax(64px,1fr))] lg:grid-rows-[auto_repeat(7,minmax(72px,1fr))] gap-1.5 xl:gap-2 items-stretch">
             {/* 表头行 */}
-            <div className="col-start-1 row-start-1 bg-[#faf9f6]/80 border-b-2 border-[#141413] px-3 py-3.5 flex items-center justify-center text-sm sm:text-base font-bold text-[#57534e] whitespace-nowrap">
+            <div className="col-start-1 row-start-1 bg-[#faf9f6]/80 border-b-2 border-[#141413] px-2 py-3 flex items-center justify-center text-xs sm:text-sm xl:text-base font-bold text-[#57534e] whitespace-nowrap">
               游戏 ╲ 类别
             </div>
 
             {GAME_TECH_COLS.map((col, cIdx) => (
               <div
                 key={col.key}
-                className={`${COL_START[cIdx + 1]} row-start-1 bg-[#faf9f6] border-b-2 border-[#141413] px-1.5 py-3 text-center flex flex-col justify-between gap-1.5`}
+                className={`${COL_START[cIdx + 1]} row-start-1 bg-[#faf9f6] border-b-2 border-[#141413] px-0.5 py-2.5 text-center flex flex-col justify-between gap-1.5`}
               >
-                <div className="text-xs xl:text-[13px] text-[#78716c] font-semibold tabular-nums leading-none whitespace-nowrap">
+                <div className="text-[11px] xl:text-xs text-[#78716c] font-semibold tabular-nums leading-none whitespace-nowrap">
                   {col.num} · 游戏
                 </div>
-                <div className="text-base sm:text-lg xl:text-[20px] font-bold text-[#141413] leading-tight whitespace-nowrap">
+                <div className="text-sm sm:text-base xl:text-[18px] font-bold text-[#141413] leading-tight whitespace-nowrap">
                   {col.name}
                 </div>
               </div>
@@ -423,16 +423,16 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             {GLOBAL_COLS.map((col, gIdx) => (
               <div
                 key={col.num}
-                className={`${COL_START[gIdx + 10]} row-start-1 bg-[#faf9f6] border-b-2 border-[#141413] px-1.5 py-3 text-center flex flex-col justify-between gap-1.5`}
+                className={`${COL_START[gIdx + 10]} row-start-1 bg-[#faf9f6] border-b-2 border-[#141413] px-0.5 py-2.5 text-center flex flex-col justify-between gap-1.5`}
               >
                 <div
-                  className={`text-xs xl:text-[13px] font-semibold tabular-nums leading-none whitespace-nowrap ${
+                  className={`text-[11px] xl:text-xs font-semibold tabular-nums leading-none whitespace-nowrap ${
                     col.tag === "通用" ? "text-[#1b3b82]" : "text-[#57534e]"
                   }`}
                 >
                   {col.num} · {col.tag}
                 </div>
-                <div className="text-base sm:text-lg xl:text-[20px] font-bold text-[#141413] leading-tight whitespace-nowrap">
+                <div className="text-sm sm:text-base xl:text-[18px] font-bold text-[#141413] leading-tight whitespace-nowrap">
                   {col.name}
                 </div>
               </div>
@@ -442,7 +442,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             {GAME_ROWS.map((row, rIdx) => (
               <React.Fragment key={row.id}>
                 <div
-                  className={`col-start-1 ${ROW_START[rIdx + 1]} bg-[#faf9f6] px-4 flex items-center justify-center text-lg sm:text-xl xl:text-[22px] font-bold text-[#141413] tracking-wide whitespace-nowrap`}
+                  className={`col-start-1 ${ROW_START[rIdx + 1]} bg-[#faf9f6] px-2 flex items-center justify-center text-base sm:text-lg xl:text-[20px] font-bold text-[#141413] tracking-wide whitespace-nowrap`}
                 >
                   {row.name}
                 </div>

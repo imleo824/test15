@@ -65,7 +65,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-4.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
           lead={highlightNumbers(
-            "核心结论：云盾三层框架全量上线，系统直出占比升至 65.0%、质检差错率降至 0.072%（较年初减半），实现月均降本约 250 万与单均提速 28.2%。"
+            "2026 年累计提出需求 [[【待补充】]] 个、上线 [[【待补充】]] 个，配置策略 [[【待补充】]] 个、参数 [[【待补充】]] 个，建成[[云盾审核风控体系]]；9 月试运行，11 月全量上线。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">4.0</span>云盾审核
