@@ -13,7 +13,7 @@ const layer2Strategies = [
     id: "02",
     name: "审核策略",
     item1Label: "规则规模",
-    item1Value: "50+ 策略 / 100+ 参数",
+    item1Value: "50+ 策略 / 100+ 特征",
   },
   {
     id: "03",
@@ -71,7 +71,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
       />
 
       <SummaryBox
-        lead="2026 年提出需求 XX 个、上线 XX 个，配置策略 XX 个、参数 XX 个，建成[[云盾审核风控体系]]；9 月试运行，11 月全量上线。"
+        lead="2026 年累计提出需求 [[【待补充】]] 个、上线 [[【待补充】]] 个，配置策略 [[【待补充】]] 个、参数 [[【待补充】]] 个，建成[[云盾审核风控体系]]；9 月试运行，11 月全量上线。"
       />
 
       <div className="w-full">

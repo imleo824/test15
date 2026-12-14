@@ -171,6 +171,11 @@ export const AuditOverviewInterceptionType: React.FC = () => {
         rightContent={<span className="tabular-nums">Q3 合计 29,765.92 万 · 环比 +9.30%</span>}
       />
 
+      <p className="text-[14.5px] sm:text-[15.5px] leading-[1.72] text-[#292524]">
+        <strong className="font-semibold text-[#141413]">核心结论：</strong>
+        {highlightNumbers("风险呈现极高头部集中度——[[体育类占 46.60%]] 为第一大作弊域，[[Top 3 站点（4 / 8 / 6+9 站）合计贡献 58.87%]]；Q1 及 Q4 分站点对比数据[[【待补充】]]。")}
+      </p>
+
       {/* 上下排布：上部总量与集中度，下部四大拦截类别构成 */}
       <div className="bg-[#f3f1ec] px-6 sm:px-8 py-7 space-y-7">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-5 items-baseline">
@@ -249,7 +254,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           </div>
 
           <p className="text-sm text-[#292524] leading-[1.72] pt-1">
-            {highlightNumbers("结构上，「其他类」（21.25%）以[[电竞与彩票]]为主；红利类（12.49%）中[[场馆首存与投注豪礼]]合计占 64%。")}
+            {highlightNumbers("结构上，「其他类」（21.25%）以[[电竞与彩票]]为主；红利类（12.49%）中[[场馆首存与投注豪礼]]合计占 64%，8 站代理类占该品类 36.31%。")}
           </p>
         </div>
       </div>

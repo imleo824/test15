@@ -1,54 +1,51 @@
 import React from "react";
-import { ReportSectionHeader } from "../../ReportSections";
-import { highlightNumbers } from "./utils";
+import { ReportSectionHeader, ReportTableFrame } from "../../ReportSections";
+import { highlightNumbers, SummaryBox } from "./utils";
+
+interface ActionPlanRow {
+  track: string;
+  task: string;
+  status: string;
+  statusTone: "active" | "pending";
+  action: string;
+  closureTarget: string;
+  milestone: string;
+}
+
+const actionPlanRows: ActionPlanRow[] = [
+  {
+    track: "01 会员云盾深化",
+    task: "规则周度校准与阈值推优",
+    status: "持续优化",
+    statusTone: "active",
+    action: "依托每周 500+ 实盘样本回溯按周校准特征与权重，围绕强关联与误拦边界释放 10.0% 人工空间。",
+    closureTarget: "系统直出由 [[65.0%]] 推向 [[75.0%]] 上限（守住 25% 人工底线），支撑 Q4 编制降至 288 人。",
+    milestone: "每周常态迭代 · Q4 终局实盘【待补充】",
+  },
+  {
+    track: "02 代理云盾落地",
+    task: "线上初期问题修复",
+    status: "整改推进中",
+    statusTone: "pending",
+    action: "梳理代理专属特征集，将佣金审核、打负盈利识别与质量分数并入统一风控引擎。",
+    closureTarget: "彻底解决上线初期规则与数据适配问题；当前未闭环线上问题数 [[【待补充】]]。",
+    milestone: "预计修复清零节点【待补充】",
+  },
+  {
+    track: "02 代理云盾落地",
+    task: "全面推行动态随机派单",
+    status: "待全量推开",
+    statusTone: "pending",
+    action: "切断代理线与审核员之间的固定对接链路，消除固定人情与廉洁摩擦风险。",
+    closureTarget: "代理高敏业务与核心站点全面覆盖动态随机派单机制。",
+    milestone: "全量上线时间节点【待补充】",
+  },
+];
 
 export const FuturePlansSection: React.FC = () => {
-  const recentPlans: {
-    index: string;
-    title: string;
-    status: string;
-    targetClosure: string;
-    highlights: { title: string; desc: string }[];
-  }[] = [
-    {
-      index: "01",
-      title: "优化会员云盾",
-      status: "持续优化",
-      targetClosure:
-        "外包已清零（现 356 人），支撑 26 Q4 编制降至 288 人；系统直出向 75% 上限推进。",
-      highlights: [
-        {
-          title: "规则按周校准",
-          desc: "结合拦截与抽查案例[[按周校准]]特征与权重，保持策略有效。",
-        },
-        {
-          title: "推高系统自动占比",
-          desc: "守住 25% 人工复核底线，调优阈值逼近 75% [[系统上限]]。",
-        },
-      ],
-    },
-    {
-      index: "02",
-      title: "落地代理云盾",
-      status: "线上问题处理中",
-      targetClosure:
-        "解决上线初期线上问题，全面推开动态随机派单防范廉洁风险。",
-      highlights: [
-        {
-          title: "代理云盾体系",
-          desc: "梳理[[代理专属特征集]]，将佣金审核与质量分数并入同一规则；正处理上线初期线上问题。",
-        },
-        {
-          title: "动态随机派单",
-          desc: "全面落实[[动态随机派单]]，杜绝审核员与代理固定对接风险。",
-        },
-      ],
-    },
-  ];
-
   return (
     <div id="section-future-plans" className="report-chapter-content">
-      {/* 6.1 近期重点：双线并排对照 */}
+      {/* 6.1 近期重点：执行收口清单 */}
       <div className="report-module-stack">
         <ReportSectionHeader
           title="6.1 近期重点：会员深化与代理落地"
@@ -62,52 +59,54 @@ export const FuturePlansSection: React.FC = () => {
           }
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-          {recentPlans.map((plan) => (
-            <div
-              key={plan.index}
-              className="bg-[#f3f1ec] px-6 sm:px-7 py-6 flex flex-col justify-between gap-5"
-            >
-              <div className="space-y-5">
-                <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#e5e2da] pb-3">
-                  <h4 className="text-[19px] sm:text-[21px] font-semibold text-[#141413] tracking-tight tabular-nums">
-                    <span className="text-[#78716c] font-medium text-base mr-2">{plan.index}</span>
-                    {plan.title}
-                  </h4>
-                  <div
-                    className={`text-[13.5px] ${
-                      plan.index === "01"
-                        ? "font-semibold text-[#1b3b82]"
-                        : "font-medium text-[#57534e]"
-                    }`}
-                  >
-                    {plan.status}
-                  </div>
-                </div>
+        <SummaryBox
+          lead="下一阶段锁定两条实盘硬任务：会员侧严守 [[25%]] 人工复核底线向 [[75%]] 自动上限推进；代理侧优先清零「代理云盾」线上初期问题并全量落地动态随机派单，具体问题数与验收节点[[【待补充】]]。"
+        />
 
-                <div className="space-y-4">
-                  {plan.highlights.map((item) => (
-                    <div key={item.title} className="space-y-1">
-                      <div className="text-[15px] font-semibold text-[#141413]">
-                        {item.title}
-                      </div>
-                      <p className="text-[14px] sm:text-[14.5px] text-[#292524] leading-[1.72]">
-                        {highlightNumbers(item.desc)}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-3 border-t border-[#e5e2da] space-y-1">
-                <div className="text-[12.5px] font-semibold text-[#57534e]">预期结果</div>
-                <p className="text-[14px] sm:text-[14.5px] text-[#141413] font-medium leading-[1.72] tabular-nums">
-                  {highlightNumbers(plan.targetClosure)}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+        <ReportTableFrame>
+          <table className="report-standard-table w-full text-left border-collapse min-w-[780px]">
+            <thead>
+              <tr>
+                <th className="w-[15%]">主线方向</th>
+                <th className="w-[17%]">核心动作</th>
+                <th className="w-[11%]">当前状态</th>
+                <th className="w-[26%]">实施路径</th>
+                <th className="w-[18%]">收口落点</th>
+                <th className="w-[13%]">节点 / 缺失项</th>
+              </tr>
+            </thead>
+            <tbody className="text-sm tabular-nums">
+              {actionPlanRows.map((row) => (
+                <tr key={row.task}>
+                  <td className="font-semibold text-[#141413] align-top whitespace-nowrap">
+                    {row.track}
+                  </td>
+                  <td className="font-semibold text-[#141413] align-top">
+                    {row.task}
+                  </td>
+                  <td className="align-top whitespace-nowrap">
+                    <span
+                      className={`font-semibold ${
+                        row.statusTone === "active" ? "text-[#1b3b82]" : "text-[#9a3412]"
+                      }`}
+                    >
+                      {row.status}
+                    </span>
+                  </td>
+                  <td className="text-[#292524] leading-relaxed align-top">
+                    {highlightNumbers(row.action)}
+                  </td>
+                  <td className="text-[#141413] leading-relaxed align-top">
+                    {highlightNumbers(row.closureTarget)}
+                  </td>
+                  <td className="text-[#57534e] leading-relaxed align-top">
+                    {highlightNumbers(row.milestone)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </ReportTableFrame>
       </div>
 
       {/* 6.2 Q4 目标收口与全篇闭环 */}
@@ -124,14 +123,14 @@ export const FuturePlansSection: React.FC = () => {
           }
         />
 
-        <div className="border-t border-b border-[#e5e2da] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e5e2da] tabular-nums">
+        <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e5e2da] tabular-nums">
           <div className="py-5 md:pr-6 space-y-1.5">
             <div className="text-[12.5px] font-semibold text-[#57534e]">组织编制收口</div>
             <div className="text-[20px] sm:text-[22px] font-bold text-[#141413] tracking-tight">
               524 ➔ 356 ➔ 288 人
             </div>
             <p className="text-[13.5px] text-[#292524] leading-[1.7]">
-              外包全清零后依托云盾继续净压降，Q4 达成较年初 -45.0% 编制目标，人均月审单稳居高位。
+              {highlightNumbers("外包全清零后依托云盾继续净压降，锚定 Q4 288 人目标（较年初 -45.0%）；Q4 期末实盘人员[[【待补充】]]。")}
             </p>
           </div>
 
@@ -151,7 +150,7 @@ export const FuturePlansSection: React.FC = () => {
               代理云盾 + 随机派单
             </div>
             <p className="text-[13.5px] text-[#292524] leading-[1.7]">
-              优先解决上线初期线上问题，并全面落地动态随机派单，彻底消除固定对接廉洁风险。
+              {highlightNumbers("优先解决上线初期线上问题，并全面落地动态随机派单，消除固定对接廉洁风险；11–12 月收官数据[[【待补充】]]。")}
             </p>
           </div>
         </div>

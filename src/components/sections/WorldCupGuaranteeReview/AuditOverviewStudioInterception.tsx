@@ -1,11 +1,52 @@
 import React, { useState } from "react";
 import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  Cell,
+  LabelList,
+} from "recharts";
+import { SummaryBox } from "./utils";
+import {
+  ReportChartCard,
+  ReportKeyMetrics,
   ReportSectionHeader,
   ReportSubmoduleHeader,
   ReportTableFrame,
 } from "../../ReportSections";
+import {
+  chartAxisTick,
+  chartColors,
+  chartTooltipItemStyle,
+  chartTooltipStyle,
+} from "./chartStyles";
 
 const CORE_STUDIO_SITES = new Set(["Y4", "Y6+Y9", "BD+XK", "Y7", "综合"]);
+
+const STUDIO_RANKED_SITES = [
+  { site: "Y4", amount: 1618.01, pct: "35.92%", highlight: true },
+  { site: "Y6+Y9", amount: 478.59, pct: "10.63%", highlight: true },
+  { site: "BD+XK", amount: 452.96, pct: "10.06%", highlight: true },
+  { site: "Y7", amount: 440.51, pct: "9.78%", highlight: false },
+  { site: "综合", amount: 334.61, pct: "7.43%", highlight: false },
+  { site: "Y2", amount: 331.75, pct: "7.37%", highlight: false },
+  { site: "Y3", amount: 308.90, pct: "6.86%", highlight: false },
+  { site: "Y1", amount: 305.48, pct: "6.78%", highlight: false },
+  { site: "Y8", amount: 209.16, pct: "4.64%", highlight: false },
+  { site: "Y5", amount: 24.31, pct: "0.54%", highlight: false },
+];
+
+const STUDIO_CATEGORY_BARS = [
+  { name: "体育批量", amount: "1,819.29 万", share: 40.39, color: "bg-[#1b3b82]", textBlue: true },
+  { name: "真人批量", amount: "816.57 万", share: 18.13, color: "bg-[#141413]", textBlue: false },
+  { name: "彩票批量", amount: "689.06 万", share: 15.30, color: "bg-[#57534e]", textBlue: false },
+  { name: "其他（棋牌/娱乐）", amount: "534.22 万", share: 11.86, color: "bg-[#78716c]", textBlue: false },
+  { name: "电子批量", amount: "460.31 万", share: 10.22, color: "bg-[#9c968c]", textBlue: false },
+  { name: "电竞批量", amount: "184.82 万", share: 4.10, color: "bg-[#cfcbc2]", textBlue: false },
+];
 
 export const AuditOverviewStudioInterception: React.FC = () => {
   const [focusCoreSites, setFocusCoreSites] = useState(false);
@@ -119,76 +160,123 @@ export const AuditOverviewStudioInterception: React.FC = () => {
         rightContent={<span className="tabular-nums">7–9 月合计 4,504.27 万 · 体育批量占 40.39%</span>}
       />
 
-      {/* 7-9月总额 + 重点站点集中度 + 6品类堆叠结构条 */}
-      <div className="bg-[#f3f1ec] px-6 sm:px-8 py-6 space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-5 items-baseline tabular-nums">
-          <div>
-            <div className="text-xs font-medium text-[#57534e]">7–9 月工作室拦截总额</div>
-            <div className="text-3xl sm:text-[32px] font-bold text-[#141413] tracking-tight mt-1 leading-none">
-              4,504.27 万
-            </div>
-            <div className="text-xs text-[#57534e] mt-1.5">三大批量套利（体育/真人/彩票）占 73.82%</div>
-          </div>
+      <SummaryBox
+        lead="工作室呈「单站高发 + 三类主流套利」特征：[[Y4 站占全网 35.92%（1,618.01 万）]]，[[体育/真人/彩票三大批量套利合计占 73.82%]]；1–6 月及 Q4 工作室分站数据[[【待补充】]]。"
+      />
 
-          <div>
-            <div className="text-xs font-medium text-[#57534e]">头号高发站点（Y4）</div>
-            <div className="flex items-baseline gap-2.5 mt-1">
-              <strong className="text-2xl font-bold text-[#1b3b82]">35.92%</strong>
-              <span className="text-sm font-semibold text-[#141413]">1,618.01 万</span>
-            </div>
-            <div className="text-xs text-[#57534e] mt-1">Y4 / Y6+Y9 / BD+XK Top 3 占 56.60%</div>
-          </div>
+      <ReportKeyMetrics
+        items={[
+          {
+            label: "7–9 月工作室拦截总额",
+            value: "4,504.27 万",
+            note: "1–6 月及 Q4 工作室明细【待补充】",
+            emphasis: true,
+          },
+          {
+            label: "头号高发站点（Y4 站）",
+            value: "35.92%",
+            note: "1,618.01 万 · Top 3（Y4/Y6+Y9/BD+XK）占 56.60%",
+            emphasis: true,
+          },
+          {
+            label: "三大批量套利占比",
+            value: "73.82%",
+            note: "3,324.92 万 · 体育 40.39% / 真人 18.13% / 彩票 15.30%",
+          },
+        ]}
+      />
 
-          <div>
-            <div className="text-xs font-medium text-[#57534e]">三大批量套利合计</div>
-            <div className="flex items-baseline gap-2.5 mt-1">
-              <strong className="text-2xl font-bold text-[#141413]">3,324.92 万</strong>
-              <span className="text-sm font-semibold text-[#1b3b82]">73.82%</span>
-            </div>
-            <div className="text-xs text-[#57534e] mt-1">电子 / 电竞 / 棋牌合计占 26.18%</div>
-          </div>
+      {/* 异构布局：左侧各站拦截金额排行条形图 + 右侧六大品类纵向结构清单 */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch pt-1">
+        <div className="lg:col-span-7 flex flex-col">
+          <ReportChartCard
+            title="7–9 月各站点工作室拦截排行"
+            subtitle="单位：万元 · Y4 单站占全网 35.92%，远超其余各站"
+            bodyHeight="h-[300px]"
+          >
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={STUDIO_RANKED_SITES}
+                layout="vertical"
+                margin={{ top: 6, right: 86, left: 6, bottom: 6 }}
+                barSize={16}
+              >
+                <XAxis type="number" hide domain={[0, 1950]} />
+                <YAxis
+                  type="category"
+                  dataKey="site"
+                  width={56}
+                  tick={{ ...chartAxisTick, fontSize: 12.5, fill: chartColors.ink, fontWeight: 600 }}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <Tooltip
+                  cursor={{ fill: "rgba(243, 241, 236, 0.65)" }}
+                  contentStyle={chartTooltipStyle}
+                  itemStyle={chartTooltipItemStyle}
+                  formatter={(val: any, _n: any, props: any) => [
+                    `${Number(val).toFixed(2)} 万（占 ${props?.payload?.pct ?? ""}）`,
+                    "拦截金额",
+                  ]}
+                />
+                <Bar dataKey="amount" isAnimationActive={false}>
+                  {STUDIO_RANKED_SITES.map((entry) => (
+                    <Cell
+                      key={entry.site}
+                      fill={entry.site === "Y4" ? chartColors.blue : entry.highlight ? chartColors.ink : "#9c968c"}
+                    />
+                  ))}
+                  <LabelList
+                    dataKey="amount"
+                    position="right"
+                    content={({ x, y, width, height, index }: any) => {
+                      const row = STUDIO_RANKED_SITES[index];
+                      if (!row) return null;
+                      return (
+                        <text
+                          x={Number(x) + Number(width) + 8}
+                          y={Number(y) + Number(height) / 2 + 4}
+                          fill={row.site === "Y4" ? chartColors.blue : chartColors.ink}
+                          fontSize={11.5}
+                          fontWeight={row.site === "Y4" ? 700 : 500}
+                          fontFamily="var(--font-sans, sans-serif)"
+                        >
+                          {row.amount.toFixed(2)} ({row.pct})
+                        </text>
+                      );
+                    }}
+                  />
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </ReportChartCard>
         </div>
 
-        <div className="space-y-3 border-t border-[#e5e2da] pt-5">
-          <div className="flex items-baseline justify-between gap-4">
-            <span className="text-xs font-semibold text-[#141413]">7–9 月六大品类结构（按金额降序）</span>
-            <span className="text-xs text-[#57534e] tabular-nums">体育批量占 40.39%（1,819.29 万）</span>
+        <div className="lg:col-span-5 border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] py-5 flex flex-col justify-between">
+          <div className="pb-3 border-b border-[#e5e2da] flex items-baseline justify-between gap-2">
+            <h4 className="text-[16px] sm:text-[18px] font-bold text-[#141413]">六大作弊品类结构（7–9 月）</h4>
+            <span className="text-xs text-[#57534e] tabular-nums">合计 4,504.27 万</span>
           </div>
-
-          <div className="flex w-full h-2.5 overflow-hidden bg-[#faf9f6]">
-            <div style={{ width: "40.39%" }} className="bg-[#1b3b82]" title="体育批量 40.39%" />
-            <div style={{ width: "18.13%" }} className="bg-[#141413]" title="真人批量 18.13%" />
-            <div style={{ width: "15.30%" }} className="bg-[#57534e]" title="彩票批量 15.30%" />
-            <div style={{ width: "11.86%" }} className="bg-[#78716c]" title="其他（棋牌、娱乐） 11.86%" />
-            <div style={{ width: "10.22%" }} className="bg-[#cfcbc2]" title="电子批量 10.22%" />
-            <div style={{ width: "4.10%" }} className="bg-[#e5e2da]" title="电竞批量 4.10%" />
+          <div className="py-4 space-y-4 flex-1 flex flex-col justify-center">
+            {STUDIO_CATEGORY_BARS.map((cat) => (
+              <div key={cat.name} className="space-y-1.5 tabular-nums">
+                <div className="flex items-baseline justify-between gap-2 text-xs">
+                  <span className="font-semibold text-[#141413]">{cat.name}</span>
+                  <span>
+                    <strong className="text-[#141413]">{cat.amount}</strong>{" "}
+                    <span className={cat.textBlue ? "text-[#1b3b82] font-semibold" : "text-[#57534e]"}>
+                      ({cat.share.toFixed(2)}%)
+                    </span>
+                  </span>
+                </div>
+                <div className="h-2 w-full bg-[#e5e2da]/70">
+                  <div className={`h-full ${cat.color}`} style={{ width: `${Math.max(cat.share, 2)}%` }} />
+                </div>
+              </div>
+            ))}
           </div>
-
-          <div className="flex flex-wrap items-center gap-x-7 gap-y-2 text-xs tabular-nums text-[#57534e]">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-2 h-2 bg-[#1b3b82]" />
-              <strong className="text-[#141413]">体育批量</strong> 40.39%（1,819.29 万）
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-2 h-2 bg-[#141413]" />
-              <strong className="text-[#141413]">真人批量</strong> 18.13%（816.57 万）
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-2 h-2 bg-[#57534e]" />
-              <strong className="text-[#141413]">彩票批量</strong> 15.30%（689.06 万）
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-2 h-2 bg-[#78716c]" />
-              <strong className="text-[#141413]">其他（棋牌、娱乐）</strong> 11.86%（534.22 万）
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-2 h-2 bg-[#cfcbc2]" />
-              <strong className="text-[#141413]">电子批量</strong> 10.22%（460.31 万）
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-2 h-2 bg-[#e5e2da] ring-1 ring-inset ring-[#cfcbc2]" />
-              <strong className="text-[#141413]">电竞批量</strong> 4.10%（184.82 万）
-            </span>
+          <div className="pt-3 border-t border-[#e5e2da] text-xs text-[#57534e]">
+            体育（40.39%）、真人（18.13%）、彩票（15.30%）三大批量套利占工作室总拦截 73.82%
           </div>
         </div>
       </div>

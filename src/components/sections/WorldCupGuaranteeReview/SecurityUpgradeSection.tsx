@@ -65,7 +65,7 @@ const securityMatrixRows: SecurityMatrixRow[] = [
     status: "待支持",
     statusTone: "pending",
     risk: "单人可直改，缺交叉核验与冷却保护。",
-    measure: "取消单人直改，走工单[[双人复核]]并执行 xx 小时提款冷却。",
+    measure: "取消单人直改，走工单[[双人复核]]并执行 [[【待补充】]] 小时提款冷却。",
   },
   {
     categoryKey: "modify",
@@ -121,7 +121,10 @@ export const SecurityUpgradeSection: React.FC = () => {
     <div id="section-security-upgrade" className="report-subsection-stack">
       {/* 1. 敏感操作三大管控规范（结论与管控矩阵先行） */}
       <div className="report-module-stack">
-        <ReportSubmoduleHeader title="敏感操作三大管控规范" />
+        <ReportSubmoduleHeader
+          title="敏感操作三大管控规范"
+          rightContent={<span className="tabular-nums">4 项可优化 · 4 项待支持（上线排期【待补充】）</span>}
+        />
 
         <ReportTableFrame>
           <table className="report-standard-table w-full text-left border-collapse min-w-[740px]">
@@ -186,15 +189,15 @@ export const SecurityUpgradeSection: React.FC = () => {
           rightContent={<span>为何必须禁止批量导出与界面划选复制</span>}
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-1 pb-2">
+        <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#e5e2da]">
           {traceSteps.map((step, idx) => (
             <div
               key={step.id}
-              className="bg-[#f3f1ec] p-5 space-y-1.5"
+              className="py-5 sm:px-5 first:sm:pl-0 last:sm:pr-0 space-y-2"
             >
-              <div className="font-semibold text-[#141413] text-[15px] tabular-nums flex items-baseline justify-between gap-2">
+              <div className="font-semibold text-[#141413] text-[15px] tabular-nums flex items-baseline justify-between gap-2 pb-1.5 border-b border-[#e5e2da]">
                 <span>
-                  <span className="text-[#78716c] font-medium text-sm mr-1.5">{step.id}</span>
+                  <span className="text-[#9a3412] font-semibold text-xs mr-1.5">{step.id}</span>
                   {step.title}
                 </span>
                 {idx < traceSteps.length - 1 && (
@@ -203,7 +206,7 @@ export const SecurityUpgradeSection: React.FC = () => {
                   </span>
                 )}
               </div>
-              <p className="text-sm text-[#292524] leading-[1.72]">
+              <p className="text-[13.5px] text-[#292524] leading-[1.72]">
                 {highlightNumbers(step.desc)}
               </p>
             </div>

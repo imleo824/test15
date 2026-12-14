@@ -12,49 +12,49 @@ const sensitiveMonitorRows = [
     metric: "9,020 次",
     trend: "日均降至 0–4 条",
     detail: "已回收高敏姓名查看权，9 月 16 日起日均降至 [[0–4 条]]并逐笔复核无异常。",
-    highlight: true,
+    tone: "good" as const,
   },
   {
     item: "红利类型派错",
     metric: "161 人",
     trend: "涉及 3.73 万（环比 -89.83%）",
     detail: "日复核退回；涉资 3.73 万，较 Q2（36.69 万）下降 [[89.83%]]。",
-    highlight: false,
+    tone: "good" as const,
   },
   {
     item: "红利流水派错",
     metric: "1,142 人",
     trend: "涉及 17.13 万（环比 +152%）",
-    detail: "日复核修正；涉资 17.13 万，较 Q2（6.79 万）上升 [[152%]]。",
-    highlight: false,
+    detail: "日复核修正；涉资 17.13 万，较 Q2（6.79 万）上升 152%，需优先加固人工校验。",
+    tone: "alert" as const,
   },
   {
     item: "平台参数修改",
     metric: "52 条",
     trend: "全量核验无异常",
     detail: "覆盖返水比例、财务费率、代理分红与存提配置变更。",
-    highlight: false,
+    tone: "neutral" as const,
   },
   {
     item: "用户信息修改",
     metric: "15,135 条",
     trend: "错漏 192 条（环比 -22.58%）",
     detail: "核查漏记/错记 192 条，较 Q2（248 条）下降 [[22.58%]]。",
-    highlight: false,
+    tone: "neutral" as const,
   },
   {
     item: "后台登录监测",
     metric: "742+ 常用IP",
     trend: "异常跳跃 179 条",
     detail: "含 8 月 29 日高频切 IP 110 条及 VPN 节点跳跃，异常 IP 均已拉黑。",
-    highlight: false,
+    tone: "neutral" as const,
   },
   {
     item: "数据导出监测",
     metric: "43,087 次",
     trend: "环比 -21.68% · 零泄露",
     detail: "人工与系统双向复核零泄露；较 Q2（55,017 次）下降 [[21.68%]]。",
-    highlight: false,
+    tone: "good" as const,
   },
 ];
 
@@ -89,7 +89,15 @@ export const InternalControlSection: React.FC = () => {
     <div id="section-internal-control" className="report-subsection-stack">
       {/* L3.1 敏感信息监控 */}
       <div className="report-module-stack">
-        <ReportSubsectionHeader title="L3.1 敏感信息监控" />
+        <ReportSubsectionHeader
+          title="L3.1 敏感信息监控"
+          rightContent={<span className="tabular-nums">Q3 实盘监测 · Q4 复核数据【待补充】</span>}
+        />
+
+        <p className="text-[14px] sm:text-[15px] leading-[1.7] text-[#292524]">
+          <strong className="font-semibold text-[#141413]">巡检结论：</strong>
+          {highlightNumbers("明文查看压降至日均 [[0–4 条]]、数据导出下降 [[21.68%]] 且保持零泄露；唯「红利流水派错」涉资 17.13 万（环比 +152%）逆势走高，已列为每日必纠重点。")}
+        </p>
 
         <ReportTableFrame>
           <table className="report-standard-table w-full text-left border-collapse min-w-[700px]">
@@ -103,14 +111,26 @@ export const InternalControlSection: React.FC = () => {
             </thead>
             <tbody className="tabular-nums text-sm">
               {sensitiveMonitorRows.map((row) => (
-                <tr key={row.item}>
+                <tr key={row.item} className={row.tone === "alert" ? "bg-[#f3f1ec]/65" : ""}>
                   <td className="align-top font-semibold text-[#141413]">
                     {row.item}
                   </td>
-                  <td className={`text-right pr-5 font-semibold align-top whitespace-nowrap ${row.highlight ? "text-[#1b3b82]" : "text-[#141413]"}`}>
+                  <td
+                    className={`text-right pr-5 font-semibold align-top whitespace-nowrap ${
+                      row.tone === "good"
+                        ? "text-[#1b3b82]"
+                        : row.tone === "alert"
+                          ? "text-[#9a3412]"
+                          : "text-[#141413]"
+                    }`}
+                  >
                     {row.metric}
                   </td>
-                  <td className="pl-5 text-[#292524] align-top">
+                  <td
+                    className={`pl-5 align-top ${
+                      row.tone === "alert" ? "font-semibold text-[#9a3412]" : "text-[#292524]"
+                    }`}
+                  >
                     {row.trend}
                   </td>
                   <td className="text-[#292524] leading-relaxed align-top">

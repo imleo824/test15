@@ -315,18 +315,9 @@ const renderStackedTotalLabel = ({ x, y, width, value, index }: any) => {
     <g>
       {isPeak && (
         <g>
-          <rect
-            x={cx - 78}
-            y={8}
-            width={156}
-            height={24}
-            fill="#f3f1ec"
-            stroke="#1b3b82"
-            strokeWidth={1.25}
-          />
           <text
             x={cx}
-            y={24}
+            y={22}
             textAnchor="middle"
             fill="#1b3b82"
             fontSize={12}
@@ -337,9 +328,9 @@ const renderStackedTotalLabel = ({ x, y, width, value, index }: any) => {
           </text>
           <line
             x1={cx}
-            y1={32}
+            y1={28}
             x2={cx}
-            y2={50}
+            y2={48}
             stroke="#1b3b82"
             strokeWidth={1.15}
             strokeDasharray="2.5 2.5"
@@ -487,7 +478,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
   return (
     <ReportChartCard
       title="季度质检金额与差错率趋势"
-      subtitle="26 Q1 – 26 Q4（截至 10 月） · 单位：总质检金额（万元） / 错误率（%）"
+      subtitle="26 Q1 – 26 Q4（截至 10 月 · 11–12 月【待补充】） · 单位：总质检金额（万元） / 错误率（%）"
       badge={
         <div className="inline-flex border border-[#cfcbc2] text-xs font-medium print:hidden">
           <button
@@ -524,7 +515,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
             )
       }
       bodyHeight="h-auto"
-      footnote="注：左轴为总质检金额（总部 + 系统）；Q3 走高集中在世界杯赛事期；Q1–Q3 为整季合计，Q4 含 10 月实盘。"
+      footnote="注：左轴为总质检金额（总部 + 系统）；Q3 走高集中在世界杯赛事期；Q1–Q3 为整季合计，Q4 仅含 10 月实盘，11–12 月【待补充】。"
     >
       <div className="flex flex-col h-full justify-between">
         <div className="h-[360px] pt-1">

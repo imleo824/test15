@@ -9,7 +9,7 @@ const numericPattern =
   String.raw`[<>≤≥~～]?\s*[+\-]?\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|万/月|万单|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?(?:\s*[-–~～]\s*\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|万/月|万单|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?)?`;
 
 const numericOnlyPattern = new RegExp(`^\\s*${numericPattern}\\s*$`);
-const highlightPattern = new RegExp(`(\\[\\[(.*?)\\]\\])|(\\*\\*([^*\\n]+?)\\*\\*)|(${numericPattern})`, "g");
+const highlightPattern = new RegExp(`(【待补充[^】]*】)|(\\[\\[(.*?)\\]\\])|(\\*\\*([^*\\n]+?)\\*\\*)|(${numericPattern})`, "g");
 const versionLikeNumberPattern = /^\d+(?:\.\d+)+(?:-\d+(?:\.\d+)*)?$/;
 const dateLikeNumberPattern = /^\d{1,2}[-–~～]\d{1,2}月$|^\d{1,2}月(?:\d{1,2}日)?$|^\d{4}年$/;
 const classificationPhrasePattern =
@@ -58,7 +58,13 @@ export const highlightNumbers = (text: string | any) => {
     }
 
     if (match[1]) {
-      const phrase = match[2];
+      result.push(
+        <span key={match.index} className="report-tbd">
+          {match[1]}
+        </span>,
+      );
+    } else if (match[2]) {
+      const phrase = match[3];
       const isNumber = numericOnlyPattern.test(phrase);
       const isDatePhrase = /^\d{4}年(?:\d{1,2}月)?(?:\d{1,2}日)?$|^\d{1,2}月(?:\d{1,2}日)?$/.test(
         phrase.replace(/\s+/g, ""),
@@ -77,14 +83,14 @@ export const highlightNumbers = (text: string | any) => {
           </span>,
         );
       }
-    } else if (match[3]) {
+    } else if (match[4]) {
       result.push(
         <strong key={match.index} className="font-semibold text-[#141413]">
-          {match[4]}
+          {match[5]}
         </strong>,
       );
-    } else if (match[5]) {
-      const phrase = match[5];
+    } else if (match[6]) {
+      const phrase = match[6];
       const context = text.slice(
         Math.max(0, match.index - 18),
         Math.min(text.length, highlightPattern.lastIndex + 18),

@@ -59,32 +59,36 @@ export const SafetyArchitectureDiagram: React.FC = () => {
         }
       />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-1">
+      <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#e5e2da]">
         {tiers.map((tier) => {
           const isActive = tier.status === "执行中";
           return (
             <div
               key={tier.level}
-              className="bg-[#f3f1ec] p-5 sm:p-6 flex flex-col justify-between gap-4"
+              className="py-5 sm:px-5 first:sm:pl-0 last:sm:pr-0 flex flex-col justify-between gap-3"
             >
               <div className="space-y-2.5">
-                <div className="flex items-baseline justify-between gap-2">
-                  <div className="font-bold text-[#141413] text-base tabular-nums">
-                    <span className="text-[#78716c] font-medium text-xs mr-1.5">
+                <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#e5e2da]">
+                  <div className="font-bold text-[#141413] text-[15.5px] tabular-nums">
+                    <span className="text-[#78716c] font-semibold text-xs mr-1.5">
                       {tier.level}
                     </span>
                     {tier.name}
                   </div>
-                  <span className={`text-xs font-semibold shrink-0 ${isActive ? "text-[#1b3b82]" : "text-[#78716c]"}`}>
+                  <span
+                    className={`text-xs font-semibold shrink-0 ${
+                      isActive ? "text-[#1b3b82]" : "text-[#9a3412]"
+                    }`}
+                  >
                     {tier.status}
                   </span>
                 </div>
 
-                <div className="text-[15px] font-semibold text-[#141413]">
+                <div className="text-[14.5px] font-bold text-[#141413]">
                   {tier.corePrinciple}
                 </div>
 
-                <p className="text-sm text-[#292524] leading-[1.72]">
+                <p className="text-[13.5px] text-[#292524] leading-[1.72]">
                   {highlightNumbers(tier.summary)}
                 </p>
               </div>

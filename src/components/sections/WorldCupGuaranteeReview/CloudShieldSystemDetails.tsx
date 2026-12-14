@@ -276,8 +276,8 @@ export const CloudShieldSystemDetails: React.FC = () => {
           <div className="report-module-stack">
             <ReportSubmoduleHeader title="阶段一 · 提款策略扫描" />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-1 pb-2 items-stretch">
-              <div className="bg-[#f3f1ec] p-5 sm:p-6 space-y-2">
+            <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#e5e2da] mb-2">
+              <div className="py-5 md:pr-6 space-y-2">
                 <div className="flex flex-wrap items-baseline justify-between gap-4">
                   <span className="font-semibold text-[#141413] text-[15px]">
                     逻辑一 · 风险分值累加
@@ -293,7 +293,7 @@ export const CloudShieldSystemDetails: React.FC = () => {
                 </p>
               </div>
 
-              <div className="bg-[#f3f1ec] p-5 sm:p-6 space-y-2">
+              <div className="py-5 md:pl-6 space-y-2">
                 <div className="flex flex-wrap items-baseline justify-between gap-4">
                   <span className="font-semibold text-[#141413] text-[15px]">
                     逻辑二 · 特定策略组合强转
@@ -360,7 +360,7 @@ export const CloudShieldSystemDetails: React.FC = () => {
                         <td className="font-medium pr-4">其他 9 类</td>
                         <td className="pl-3!">其余</td>
                         <td className="text-left">
-                          其余 36 项均正常（0分），点击右上角可展开全部 41 项
+                          其余 36 项常规指标均正常（0 分）
                         </td>
                         <td>正常</td>
                         <td className="text-right font-semibold text-[#141413]">累计 105 分</td>

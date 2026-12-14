@@ -1,20 +1,6 @@
 import React, { useState } from "react";
-import { ResponsiveContainer, Bar, XAxis, YAxis, ComposedChart, Line, CartesianGrid, Tooltip } from "recharts";
 import { SummaryBox, highlightNumbers } from "./utils";
 import {
-  chartAxisTick,
-  chartBarRadius,
-  chartBarSize,
-  chartColors,
-  getChartLabelStyle,
-  chartMargins,
-  chartSeriesColors,
-  chartTooltipItemStyle,
-  chartTooltipStyle,
-} from "./chartStyles";
-import {
-  ReportChartCard,
-  ReportChartLegend,
   ReportKeyMetrics,
   ReportSectionHeader,
   ReportSubmoduleHeader,
@@ -23,99 +9,123 @@ import {
 
 const CORE_SPORTS_SITES = new Set(["4", "6+9", "8", "BD+XK", "综合"]);
 
+interface RateShiftItem {
+  name: string;
+  q2: number;
+  q3: number;
+  deltaLabel: string;
+  positive: boolean;
+}
+
+const SYSTEM_RATE_SHIFTS: RateShiftItem[] = [
+  { name: "B 系", q2: 6.61, q3: 6.69, deltaLabel: "+0.08pp", positive: true },
+  { name: "Y 系", q2: 5.97, q3: 6.07, deltaLabel: "+0.10pp", positive: true },
+  { name: "BW", q2: 5.89, q3: 6.01, deltaLabel: "+0.12pp", positive: true },
+];
+
+const VENUE_RATE_SHIFTS: RateShiftItem[] = [
+  { name: "冠名场馆", q2: 6.59, q3: 6.70, deltaLabel: "+0.11pp", positive: true },
+  { name: "IM 场馆", q2: 6.24, q3: 6.13, deltaLabel: "-0.11pp", positive: false },
+  { name: "熊猫场馆", q2: 5.68, q3: 5.81, deltaLabel: "+0.13pp", positive: true },
+];
+
 export const AuditOverviewSportsInterception: React.FC = () => {
   const [focusCoreSites, setFocusCoreSites] = useState(false);
 
-  const renderComboLabel =
-    (data: { comboLabel: string }[]) =>
-    ({ x, y, index }: any) => {
-      const pointY = Number(y ?? 40);
-      const labelY = 20;
-      return (
-        <g>
-          {pointY > labelY + 12 && (
-            <line
-              x1={x}
-              y1={labelY + 5}
-              x2={x}
-              y2={pointY - 5}
-              stroke="#78716c"
-              strokeWidth={1}
-              strokeDasharray="2 2"
-            />
-          )}
-          <text
-            x={x}
-            y={labelY}
-            fill={chartColors.ink}
-            fontSize={14}
-            fontWeight={700}
-            fontFamily="var(--font-sans, sans-serif)"
-            stroke="#faf9f6"
-            strokeWidth={4}
-            paintOrder="stroke fill"
-            strokeLinejoin="round"
-            textAnchor="middle"
-          >
-            综合 {data[index].comboLabel}
-          </text>
-        </g>
-      );
-    };
+  const scaleMin = 5.4;
+  const scaleMax = 6.9;
+  const toPercent = (value: number) => ((value - scaleMin) / (scaleMax - scaleMin)) * 100;
+  const benchmarkQ3 = toPercent(6.60);
 
-  const siteSlData = [
-    {
-      quarter: "26年二季度",
-      b_sys: 6.61,
-      y_sys: 5.97,
-      bw_sys: 5.89,
-      comboVal: 6.50,
-      comboLabel: "6.50%",
-    },
-    {
-      quarter: "26年三季度",
-      b_sys: 6.69,
-      y_sys: 6.07,
-      bw_sys: 6.01,
-      comboVal: 6.60,
-      comboLabel: "6.60%",
-    },
-  ];
+  const renderRateTrackBlock = (title: string, subtitle: string, items: RateShiftItem[]) => (
+    <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] pt-5 pb-6 space-y-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <div>
+          <h4 className="text-[17px] sm:text-[18px] font-bold text-[#141413]">{title}</h4>
+          <p className="text-xs text-[#57534e] mt-0.5">{subtitle}</p>
+        </div>
+        <div className="flex items-center gap-4 text-[11.5px] text-[#57534e] tabular-nums">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full border-2 border-[#78716c] bg-[#faf9f6]" />
+            <span>Q2</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#1b3b82]" />
+            <span>Q3</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-3 border-t border-dashed border-[#141413]" />
+            <span>Q3 综合 6.60%</span>
+          </span>
+        </div>
+      </div>
 
-  const venueSlData = [
-    {
-      quarter: "26年二季度",
-      im_venue: 6.24,
-      title_venue: 6.59,
-      panda_venue: 5.68,
-      comboVal: 6.50,
-      comboLabel: "6.50%",
-    },
-    {
-      quarter: "26年三季度",
-      im_venue: 6.13,
-      title_venue: 6.70,
-      panda_venue: 5.81,
-      comboVal: 6.60,
-      comboLabel: "6.60%",
-    },
-  ];
+      <div className="space-y-4">
+        {items.map((item) => {
+          const leftPos = toPercent(Math.min(item.q2, item.q3));
+          const widthPos = Math.max(toPercent(Math.max(item.q2, item.q3)) - leftPos, 1.5);
+          const q2Pos = toPercent(item.q2);
+          const q3Pos = toPercent(item.q3);
+          return (
+            <div key={item.name} className="grid grid-cols-12 items-center gap-3 tabular-nums">
+              <div className="col-span-3 sm:col-span-2 text-xs sm:text-[13px] font-semibold text-[#141413]">
+                {item.name}
+              </div>
 
-  const renderRateBarLabel =
-    (values: number[]) =>
-    ({ x, y, width, value }: any) => {
-      const numericValue = Number(value);
-      return (
-        <text
-          x={x + width / 2}
-          y={y - 8}
-          textAnchor="middle"
-          {...getChartLabelStyle(numericValue, values)}
-        >
-          {numericValue}%
-        </text>
-      );
-    };
+              <div className="col-span-6 sm:col-span-7 relative h-7 flex items-center">
+                <div className="w-full h-[1px] bg-[#e5e2da]" />
+                <div
+                  className="absolute top-0.5 bottom-0.5 border-l border-dashed border-[#141413]/45"
+                  style={{ left: `${benchmarkQ3}%` }}
+                  title="Q3 综合基准 6.60%"
+                />
+                <div
+                  className={`absolute h-[2.5px] ${item.positive ? "bg-[#1b3b82]" : "bg-[#9a3412]"}`}
+                  style={{ left: `${leftPos}%`, width: `${widthPos}%` }}
+                />
+                <span
+                  className="absolute w-2.5 h-2.5 rounded-full border-2 border-[#78716c] bg-[#faf9f6] -translate-x-1/2"
+                  style={{ left: `${q2Pos}%` }}
+                  title={`Q2: ${item.q2.toFixed(2)}%`}
+                />
+                <span
+                  className={`absolute w-3 h-3 rounded-full -translate-x-1/2 ${
+                    item.positive ? "bg-[#1b3b82]" : "bg-[#9a3412]"
+                  }`}
+                  style={{ left: `${q3Pos}%` }}
+                  title={`Q3: ${item.q3.toFixed(2)}%`}
+                />
+              </div>
+
+              <div className="col-span-3 text-right text-xs sm:text-[13px] whitespace-nowrap">
+                <span className="text-[#57534e]">{item.q2.toFixed(2)}%</span>
+                <span className="mx-1 text-[#78716c]">→</span>
+                <strong className="font-semibold text-[#141413]">{item.q3.toFixed(2)}%</strong>
+                <span
+                  className={`ml-2 font-semibold ${
+                    item.positive ? "text-[#1b3b82]" : "text-[#9a3412]"
+                  }`}
+                >
+                  {item.deltaLabel}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="grid grid-cols-12 items-center gap-3 text-[11px] text-[#78716c] tabular-nums pt-1">
+        <div className="col-span-3 sm:col-span-2">区间标尺</div>
+        <div className="col-span-6 sm:col-span-7 flex justify-between">
+          <span>5.4%</span>
+          <span>5.9%</span>
+          <span>6.4%</span>
+          <span>6.9%</span>
+        </div>
+        <div className="col-span-3 text-right">Q2 → Q3 环比</div>
+      </div>
+    </div>
+  );
 
   const categoryDetailColumns = [
     { label: "批量打水" },
@@ -257,7 +267,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       />
 
       <SummaryBox
-        lead="作弊聚焦[[盘口赔率差]]与小联赛打水；经提款审核、团伙排查和预警后，按风险轻重做降水、延迟放款、扣盈利或封号处理。"
+        lead="[[批量打水（83.44%）与打负/租卖号（9.56%）合计占体育拦截 93.00%]]，主攻盘口赔率差与小联赛套利；经提款审核、团伙排查与预警分级处置（降水、延迟放款、扣盈利或封号），Q3 各系别/场馆拦截率稳于 5.81%–6.70%。"
       />
 
       <ReportKeyMetrics
@@ -277,113 +287,22 @@ export const AuditOverviewSportsInterception: React.FC = () => {
           {
             label: "Q3 综合体育拦截率（Q2 为 6.50%）",
             value: "6.60%",
-            note: "环比 +0.10pp · 各系/场馆稳于 5.81%–6.70%",
+            note: "环比 +0.10pp · Q1 及 Q4 拦截率【待补充】",
           },
         ]}
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-0.5">
-        <ReportChartCard
-          title="各系别体育拦截率趋势"
-          bodyHeight="h-[320px]"
-          description={highlightNumbers("Q3 综合拦截率 [[6.60%]]（Q2 [[6.50%]]，+0.10pp），B系 6.69%、Y系 6.07%、BW 6.01% 运行平稳。")}
-          legend={
-            <ReportChartLegend
-              items={[
-                { label: "B系", color: chartSeriesColors.secondary, shape: "rect" },
-                { label: "Y系", color: chartSeriesColors.tertiary, shape: "rect" },
-                { label: "BW", color: chartSeriesColors.primary, shape: "rect" },
-                { label: "综合趋势", color: chartColors.ink, shape: "line" },
-              ]}
-            />
-          }
-          footnote="注：纵轴截取 4.5%–7.6% 凸显系别差异；虚线为综合拦截率。"
-        >
-          <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={siteSlData} margin={{ ...chartMargins.compact, top: 44 }} barSize={chartBarSize.grouped} barGap={20}>
-              <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
-              <XAxis dataKey="quarter" tick={{ ...chartAxisTick, fontFamily: "var(--font-sans, sans-serif)" }} axisLine={{ stroke: chartColors.line }} tickLine={false} />
-              <YAxis yAxisId="left" domain={[4.5, 7.6]} ticks={[4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5]} tickFormatter={(v) => `${v}%`} tick={{ ...chartAxisTick, fontFamily: "var(--font-sans, sans-serif)" }} axisLine={false} tickLine={false} width={52} />
-              <Tooltip
-                cursor={{ fill: "rgba(243, 241, 236, 0.7)" }}
-                contentStyle={chartTooltipStyle}
-                itemStyle={chartTooltipItemStyle}
-                labelFormatter={(label) => `${label}`}
-                formatter={(val: any, name: string) => {
-                  const labels: Record<string, string> = { b_sys: "B系", y_sys: "Y系", bw_sys: "BW", comboVal: "综合" };
-                  return [`${Number(val).toFixed(2)}%`, labels[name] ?? name];
-                }}
-              />
-              <Bar yAxisId="left" dataKey="b_sys" fill={chartSeriesColors.secondary} radius={chartBarRadius.standard} isAnimationActive={false} label={renderRateBarLabel(siteSlData.map((item) => item.b_sys))} />
-              <Bar yAxisId="left" dataKey="y_sys" fill={chartSeriesColors.tertiary} radius={chartBarRadius.standard} isAnimationActive={false} label={renderRateBarLabel(siteSlData.map((item) => item.y_sys))} />
-              <Bar yAxisId="left" dataKey="bw_sys" fill={chartSeriesColors.primary} radius={chartBarRadius.standard} isAnimationActive={false} label={renderRateBarLabel(siteSlData.map((item) => item.bw_sys))} />
-              <Line
-                yAxisId="left"
-                type="monotone"
-                dataKey="comboVal"
-                stroke={chartColors.ink}
-                strokeWidth={2}
-                strokeDasharray="4 3"
-                legendType="none"
-                isAnimationActive={false}
-                dot={{ r: 4, fill: "#faf9f6", stroke: chartColors.ink, strokeWidth: 2 }}
-                activeDot={{ r: 5 }}
-                label={renderComboLabel(siteSlData)}
-              />
-            </ComposedChart>
-          </ResponsiveContainer>
-        </ReportChartCard>
-
-        <ReportChartCard
-          title="各场馆体育拦截率趋势"
-          bodyHeight="h-[320px]"
-          description={highlightNumbers("各场馆稳定在 [[5.81%–6.70%]]，冠名场馆（6.70%，+0.11pp）与熊猫场馆（5.81%，+0.13pp）稳中有升。")}
-          legend={
-            <ReportChartLegend
-              items={[
-                { label: "IM", color: chartSeriesColors.secondary, shape: "rect" },
-                { label: "冠名", color: chartSeriesColors.tertiary, shape: "rect" },
-                { label: "熊猫", color: chartSeriesColors.primary, shape: "rect" },
-                { label: "综合趋势", color: chartColors.ink, shape: "line" },
-              ]}
-            />
-          }
-          footnote="注：纵轴截取 4.5%–7.6%；IM 6.24%→6.13%（-0.11pp），冠名与熊猫小幅上行。"
-        >
-          <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={venueSlData} margin={{ ...chartMargins.compact, top: 44 }} barSize={chartBarSize.grouped} barGap={20}>
-              <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
-              <XAxis dataKey="quarter" tick={{ ...chartAxisTick, fontFamily: "var(--font-sans, sans-serif)" }} axisLine={{ stroke: chartColors.line }} tickLine={false} />
-              <YAxis yAxisId="left" domain={[4.5, 7.6]} ticks={[4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5]} tickFormatter={(v) => `${v}%`} tick={{ ...chartAxisTick, fontFamily: "var(--font-sans, sans-serif)" }} axisLine={false} tickLine={false} width={52} />
-              <Tooltip
-                cursor={{ fill: "rgba(243, 241, 236, 0.7)" }}
-                contentStyle={chartTooltipStyle}
-                itemStyle={chartTooltipItemStyle}
-                labelFormatter={(label) => `${label}`}
-                formatter={(val: any, name: string) => {
-                  const labels: Record<string, string> = { im_venue: "IM", title_venue: "冠名", panda_venue: "熊猫", comboVal: "综合" };
-                  return [`${Number(val).toFixed(2)}%`, labels[name] ?? name];
-                }}
-              />
-              <Bar yAxisId="left" dataKey="im_venue" fill={chartSeriesColors.secondary} radius={chartBarRadius.standard} isAnimationActive={false} label={renderRateBarLabel(venueSlData.map((item) => item.im_venue))} />
-              <Bar yAxisId="left" dataKey="title_venue" fill={chartSeriesColors.tertiary} radius={chartBarRadius.standard} isAnimationActive={false} label={renderRateBarLabel(venueSlData.map((item) => item.title_venue))} />
-              <Bar yAxisId="left" dataKey="panda_venue" fill={chartSeriesColors.primary} radius={chartBarRadius.standard} isAnimationActive={false} label={renderRateBarLabel(venueSlData.map((item) => item.panda_venue))} />
-              <Line
-                yAxisId="left"
-                type="monotone"
-                dataKey="comboVal"
-                stroke={chartColors.ink}
-                strokeWidth={2}
-                strokeDasharray="4 3"
-                legendType="none"
-                isAnimationActive={false}
-                dot={{ r: 4, fill: "#faf9f6", stroke: chartColors.ink, strokeWidth: 2 }}
-                activeDot={{ r: 5 }}
-                label={renderComboLabel(venueSlData)}
-              />
-            </ComposedChart>
-          </ResponsiveContainer>
-        </ReportChartCard>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 pt-1">
+        {renderRateTrackBlock(
+          "各系别体育拦截率迁移（Q2 → Q3）",
+          "三大系别全面小幅上行，B 系持续领跑各系别",
+          SYSTEM_RATE_SHIFTS,
+        )}
+        {renderRateTrackBlock(
+          "各场馆体育拦截率迁移（Q2 → Q3）",
+          "冠名场馆维持高位，熊猫场馆增幅最大（+0.13pp），IM 小幅回落",
+          VENUE_RATE_SHIFTS,
+        )}
       </div>
 
       <div className="report-module-stack">

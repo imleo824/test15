@@ -24,7 +24,7 @@ const permissionItems: PermissionItem[] = [
   {
     id: 2,
     name: "临时权限",
-    status: "待支持",
+    status: "待支持（上线排期【待补充】）",
     isSupported: false,
     applicableScope: "专项排查、跨部短期支援",
     rule: "线上申请并设定[[有效窗口]]（如 2 小时/当日），到期自动回收。",
@@ -33,7 +33,7 @@ const permissionItems: PermissionItem[] = [
   {
     id: 3,
     name: "凭单查询",
-    status: "待支持",
+    status: "待支持（上线排期【待补充】）",
     isSupported: false,
     applicableScope: "一线客服、常规审核、经办",
     rule: "平时无查询入口；派单时仅放开该笔单关联信息，[[单结权销]]。",
@@ -44,21 +44,21 @@ const permissionItems: PermissionItem[] = [
 export const PermissionStructureSection: React.FC = () => {
   return (
     <div id="section-permission-structure" className="report-module-stack">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-1">
+      <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e5e2da]">
         {permissionItems.map((item) => (
           <div
             key={item.id}
-            className="bg-[#f3f1ec] p-6 flex flex-col justify-between gap-5"
+            className="py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-4"
           >
-            <div className="space-y-3">
-              <div className="flex items-baseline justify-between gap-2">
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#e5e2da]">
                 <div className="text-base font-bold text-[#141413] tabular-nums">
-                  <span className="text-[#78716c] font-medium text-sm mr-1.5">0{item.id}</span>
+                  <span className="text-[#78716c] font-semibold text-xs mr-1.5">0{item.id}</span>
                   {item.name}
                 </div>
                 <span
                   className={`text-xs font-semibold shrink-0 ${
-                    item.isSupported ? "text-[#1b3b82]" : "text-[#57534e]"
+                    item.isSupported ? "text-[#1b3b82]" : "text-[#9a3412]"
                   }`}
                 >
                   {item.status}
@@ -74,7 +74,7 @@ export const PermissionStructureSection: React.FC = () => {
               </p>
             </div>
 
-            <div className="pt-1 text-xs font-semibold text-[#141413]">
+            <div className="pt-2 border-t border-[#f0ede6] text-xs font-semibold text-[#141413]">
               回收机制：<span className="text-[#57534e] font-medium">{highlightNumbers(item.controlMeasure)}</span>
             </div>
           </div>

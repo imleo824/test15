@@ -122,7 +122,7 @@ export const TgGovernanceSection: React.FC = () => {
     {
       id: "04",
       name: "低风险咨询业务",
-      status: "待配合切换",
+      status: "待配合切换（节点【待补充】）",
       isDone: false,
       scope: "不含敏信息的常规问询、催单与状态核验。",
       measure: "[[对接部门工单上线后统一切换]]，切完注销原群。",
@@ -166,7 +166,7 @@ export const TgGovernanceSection: React.FC = () => {
                 <td className="font-semibold text-[#141413] align-top">
                   <span className="text-[#78716c] font-medium text-xs mr-1.5">02</span>提款流水咨询与校准
                 </td>
-                <td className="align-top font-medium text-[#57534e] whitespace-nowrap">
+                <td className="align-top font-medium text-[#9a3412] whitespace-nowrap">
                   待解决
                 </td>
                 <td className="text-[#57534e] align-top">
@@ -174,7 +174,7 @@ export const TgGovernanceSection: React.FC = () => {
                 </td>
                 <td className="text-[#292524] align-top leading-relaxed">
                   {highlightNumbers(
-                    "[[未新建「流水查询工单」]]，直接校准底层算法并清晰展示，减少约 30% 无效流转。"
+                    "[[未新建「流水查询工单」]]，直接校准底层算法并清晰展示，减少约 30% 无效流转（上线节点[[【待补充】]]）。"
                   )}
                 </td>
               </tr>
@@ -231,9 +231,9 @@ export const TgGovernanceSection: React.FC = () => {
           rightContent={<span className="tabular-nums">源头取消 3 项 · 自动解锁 1 项 · 入单审批 7 项</span>}
         />
 
-        {/* 三路处置结构总览：清晰呈现 11 项分流结果 */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 tabular-nums">
-          <div className="bg-[#f3f1ec]/65 px-5 py-4 space-y-1">
+        {/* 三路处置结构总览：开放式发丝分割条 */}
+        <div className="border-t border-b border-[#e5e2da] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e5e2da] tabular-nums">
+          <div className="py-4 md:pr-6 space-y-1">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-xs font-semibold text-[#57534e]">源头直接取消</span>
               <strong className="text-lg font-bold text-[#141413]">3 项</strong>
@@ -243,7 +243,7 @@ export const TgGovernanceSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-[#f3f1ec]/65 px-5 py-4 space-y-1">
+          <div className="py-4 md:px-6 space-y-1">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-xs font-semibold text-[#57534e]">底层系统自动替代</span>
               <strong className="text-lg font-bold text-[#141413]">1 项</strong>
@@ -253,7 +253,7 @@ export const TgGovernanceSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-[#f3f1ec] px-5 py-4 space-y-1">
+          <div className="py-4 md:pl-6 space-y-1">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-xs font-semibold text-[#1b3b82]">高风险全量入工单</span>
               <strong className="text-lg font-bold text-[#1b3b82]">7 项</strong>

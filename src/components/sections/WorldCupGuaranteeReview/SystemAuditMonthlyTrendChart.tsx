@@ -221,12 +221,12 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
   return (
     <ReportChartCard
       title="系统出单占比与月度质检差错率趋势"
-      subtitle="单位：出单比例（%） / 质检差错率（%） · 2026 年 1 月 – 现在"
+      subtitle="单位：出单比例（%） / 质检差错率（%） · 2026 年 1 月 – 现在（含 9 月全量试运行样本）"
       description={highlightNumbers(
-        "系统出单由均值 49.77% 升至 [[65.00%]]，质检差错率由 0.141%（1 月峰值 0.324%）降至 [[0.072%]]。"
+        "系统出单由 1–8 月均值 49.77% 升至 [[65.00%]]，质检差错率由 0.141%（1 月峰值 0.324%）降至 [[0.072%]]。"
       )}
       bodyHeight="h-auto"
-      footnote="注：左轴系统出单占比，右轴月度质检差错率；虚线为 0.141% 与 0.072% 基线。"
+      footnote="注：左轴系统出单占比，右轴月度质检差错率；虚线为 0.141% 与 0.072% 基线；10–12 月分月趋势【待补充】。"
     >
       <div className="flex flex-col h-full justify-between">
         <div className="h-[340px] pt-1">

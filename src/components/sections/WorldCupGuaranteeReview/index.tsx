@@ -15,7 +15,11 @@ export const WorldCupGuaranteeReview: React.FC = () => {
     <div className="report-section-stack pb-6">
       {/* 0.0 年度总结 */}
       <section id="section-0.0" className="report-chapter-block scroll-mt-6">
-        <ChapterTitle>
+        <ChapterTitle
+          lead={highlightNumbers(
+            "核心结论：把风控考核从“盯拦截金额、堆人力经验”重塑为“紧盯单笔质量、全平台四道内控、数据治理驱动系统规模化”，牵引全年人效、时效、质量与系统资产全面跃迁。"
+          )}
+        >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">0.0</span>年度总结
         </ChapterTitle>
         <AnnualSummarySection />
@@ -23,7 +27,11 @@ export const WorldCupGuaranteeReview: React.FC = () => {
 
       {/* 1.0 组织升级 */}
       <section id="section-1.0" className="report-chapter-block scroll-mt-6">
-        <ChapterTitle>
+        <ChapterTitle
+          lead={highlightNumbers(
+            "核心结论：清退全部外包（133 人）与远程（84 人）并改按组竞争，总编制由年初 524 人净压降 32.1% 至 356 人，人均月审单提升 81.9% 至 17,361 单。"
+          )}
+        >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">1.0</span>组织升级
         </ChapterTitle>
         <PersonnelDistribution />
@@ -33,7 +41,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-2.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
           lead={highlightNumbers(
-            "Q3 全平台累计拦截 29,765.92 万（环比 +9.30%），体育（46.60%）与代理（19.67%）合计占三分之二；叠加系统分流，人工月审单于 9 月降至 201.92 万单。"
+            "核心结论：Q3 全平台拦截 29,765.92 万（+9.30%）高度集中于体育（46.60%）与代理（19.67%）；随系统接管低风险单，9 月人工月审单压降至 201.92 万单。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">2.0</span>数据概览
@@ -45,7 +53,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-3.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
           lead={highlightNumbers(
-            "以 L0–L3 四道防线协同守住平台安全底线：本章汇总 L3 日巡监控与稽查挽损结果（192 人 · 63,423 U），L0–L2 系统与工单改造工程见 5.2。"
+            "核心结论：以 L0–L3 四道防线重构平台安全底线，Q3 明文回显日均压至 0–4 条且导出零泄露，L3 独立稽查累计追责 192 人、挽损罚没 63,423 U。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">3.0</span>安全合规
@@ -57,7 +65,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-4.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
           lead={highlightNumbers(
-            "以三层分流与周度校准替代粗放人工排查，推动系统直出占比升至 65.0%、差错率降至 0.072%。"
+            "核心结论：云盾三层框架全量上线，系统直出占比升至 65.0%、质检差错率降至 0.072%（较年初减半），实现月均降本约 250 万与单均提速 28.2%。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">4.0</span>云盾审核
@@ -69,7 +77,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-5.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
           lead={highlightNumbers(
-            "围绕体育套利、内部安全与团伙作弊做专项改造，用系统规则和工单卡控替代人工盯防。"
+            "核心结论：聚焦体育（占审核 40%+）、内部安全（L0–L2）与团伙作弊三大高危场景完成专项重构，用系统规则、实时直连与工单卡控全面替代人工盯防。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">5.0</span>专项升级
@@ -81,7 +89,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-6.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
           lead={highlightNumbers(
-            "围绕会员云盾深化与代理云盾落地两条主线，推进系统直出逼近 75% 上限并全面落实动态随机派单。"
+            "核心结论：紧盯会员云盾向 75% 系统上限推进（支撑 Q4 编制降至 288 人）与代理云盾修稳落地并推行动态随机派单，实现效率提升与廉洁风险归零。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">6.0</span>后续计划

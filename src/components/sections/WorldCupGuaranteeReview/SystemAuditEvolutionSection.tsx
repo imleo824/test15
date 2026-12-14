@@ -493,7 +493,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
           </div>
 
           <p className="text-[13px] text-[#57534e] leading-relaxed tabular-nums">
-            注：全盘均长按系统 0.25 分、人工 8.0 分加权测算；系统占比由 50.0% 升至 65.0%，单均耗时由 4.13 分降至 2.96 分（+28.2%）。
+            {highlightNumbers("注：全盘均长按系统 0.25 分（65%）、人工 8.0 分（35%）加权测算；系统占比由 50.0% 升至 65.0%，单均耗时由 4.13 分降至 2.96 分（+28.2%）；11–12 月收官实盘数据[[【待补充】]]。")}
           </p>
         </div>
 

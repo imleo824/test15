@@ -1,5 +1,5 @@
 import React from "react";
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, ComposedChart, Line, CartesianGrid, Tooltip } from "recharts";
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, ComposedChart, Line, CartesianGrid, Tooltip, Cell } from "recharts";
 import { SummaryBox } from "./utils";
 import { ReportChartCard, ReportChartLegend, ReportSectionHeader } from "../../ReportSections";
 import {
@@ -14,21 +14,21 @@ import {
 
 export const AuditOverviewAmountAndEffort: React.FC = () => {
   const amountData = [
-    { month: "2026/4", amount: 0.868 },
-    { month: "2026/5", amount: 0.810 },
-    { month: "2026/6", amount: 1.046 },
-    { month: "2026/7", amount: 1.038 },
-    { month: "2026/8", amount: 1.057 },
-    { month: "2026/9", amount: 0.882 },
+    { month: "2026/4", amount: 0.868, isQ3: false },
+    { month: "2026/5", amount: 0.810, isQ3: false },
+    { month: "2026/6", amount: 1.046, isQ3: false },
+    { month: "2026/7", amount: 1.038, isQ3: true },
+    { month: "2026/8", amount: 1.057, isQ3: true },
+    { month: "2026/9", amount: 0.882, isQ3: true },
   ];
 
   const effortData = [
-    { month: "2026/4", volume: 228.76, duration: "09:54", durationVal: 9.90 },
-    { month: "2026/5", volume: 224.03, duration: "08:07", durationVal: 8.12 },
-    { month: "2026/6", volume: 300.77, duration: "08:14", durationVal: 8.23 },
-    { month: "2026/7", volume: 329.37, duration: "09:16", durationVal: 9.27 },
-    { month: "2026/8", volume: 271.85, duration: "08:02", durationVal: 8.03 },
-    { month: "2026/9", volume: 201.92, duration: "10:28", durationVal: 10.47 },
+    { month: "2026/4", volume: 228.76, duration: "09:54", durationVal: 9.90, isQ3: false },
+    { month: "2026/5", volume: 224.03, duration: "08:07", durationVal: 8.12, isQ3: false },
+    { month: "2026/6", volume: 300.77, duration: "08:14", durationVal: 8.23, isQ3: false },
+    { month: "2026/7", volume: 329.37, duration: "09:16", durationVal: 9.27, isQ3: true },
+    { month: "2026/8", volume: 271.85, duration: "08:02", durationVal: 8.03, isQ3: true },
+    { month: "2026/9", volume: 201.92, duration: "10:28", durationVal: 10.47, isQ3: true },
   ];
   const amountValues = amountData.map((item) => item.amount);
   const volumeValues = effortData.map((item) => item.volume);
@@ -58,21 +58,24 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       />
 
       <SummaryBox
-        lead="Q3 拦截金额（防范金）于 8 月冲高至 [[1.057E]]，9 月回落至 0.882E；世界杯后叠加系统分流，人工月审单由 7 月 329.37 万单降至 9 月 201.92 万单。"
+        lead="拦截总量随赛事峰值冲高回落，人工审单量缩减后人均处理耗时上升：[[Q3 拦截总额 2.98E]]（8 月峰值 1.057E），世界杯后经云盾分流，人工月审单由 7 月 329.37 万降至 9 月 201.92 万，疑难单占比抬升使均时拉长至 10:28；Q1（1–3 月）及 Q4（10–12 月）月度明细[[【待补充】]]。"
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-1">
         <ReportChartCard
           title="拦截金额（防范金）"
-          subtitle="2026 年 4 月 – 9 月 · 单位：亿元"
+          subtitle="2026 年 4 月 – 9 月（深蓝高亮为 Q3 周期） · 单位：亿元"
           value={<span className="text-[#1b3b82]">2.98E</span>}
           bodyHeight="h-[320px]"
           legend={
             <ReportChartLegend
-              items={[{ label: "月度拦截金额（亿元）", color: chartSeriesColors.secondary, shape: "rect" }]}
+              items={[
+                { label: "Q2（4–6 月）", color: "#cfcbc2", shape: "rect" },
+                { label: "Q3（7–9 月，合计 2.98E）", color: chartColors.blue, shape: "rect" },
+              ]}
             />
           }
-          footnote="注：右上角 2.98E 为 Q3（7–9 月）累计总额。"
+          footnote="注：右上角 2.98E 为 Q3（7–9 月）累计总额；Q1（1–3 月）及 Q4（10–12 月）分月金额【待补充】。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={amountData} margin={{ top: 44, right: 24, left: 24, bottom: 10 }}>
@@ -95,30 +98,34 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
               />
               <Bar
                 dataKey="amount"
-                fill={chartSeriesColors.secondary}
                 radius={chartBarRadius.standard}
                 barSize={40}
                 isAnimationActive={false}
                 label={renderTopLabel(amountValues, (value) => value.toFixed(3))}
-              />
+              >
+                {amountData.map((entry) => (
+                  <Cell key={entry.month} fill={entry.isQ3 ? chartColors.blue : "#cfcbc2"} />
+                ))}
+              </Bar>
             </BarChart>
           </ResponsiveContainer>
         </ReportChartCard>
 
         <ReportChartCard
           title="人工审单量与平均时长"
-          subtitle="2026 年 4 月 – 9 月 · 单位：万单 / 分:秒"
+          subtitle="2026 年 4 月 – 9 月（深蓝高亮为 Q3 周期） · 单位：万单 / 分:秒"
           value={<span className="text-[#1b3b82]">09:15</span>}
           bodyHeight="h-[320px]"
           legend={
             <ReportChartLegend
               items={[
-                { label: "人工审核量", color: chartSeriesColors.secondary, shape: "rect" },
+                { label: "Q2 审单量", color: "#cfcbc2", shape: "rect" },
+                { label: "Q3 审单量（均值 09:15）", color: chartColors.blue, shape: "rect" },
                 { label: "平均审核时长", color: chartSeriesColors.trend, shape: "line" },
               ]}
             />
           }
-          footnote="注：右上角 09:15 为 Q3 人工审单均值。"
+          footnote="注：右上角 09:15 为 Q3 人工审单均值；简单单据由系统自动拦截后，人工专注复杂疑难单使 9 月单均耗时升至 10:28。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={effortData} margin={{ top: 52, right: 24, left: 24, bottom: 10 }}>
@@ -146,12 +153,15 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
               <Bar
                 yAxisId="volume"
                 dataKey="volume"
-                fill={chartSeriesColors.secondary}
                 radius={chartBarRadius.standard}
                 barSize={38}
                 isAnimationActive={false}
                 label={renderTopLabel(volumeValues, (value) => value.toFixed(2))}
-              />
+              >
+                {effortData.map((entry) => (
+                  <Cell key={entry.month} fill={entry.isQ3 ? chartColors.blue : "#cfcbc2"} />
+                ))}
+              </Bar>
               <Line
                 yAxisId="duration"
                 type="monotone"
