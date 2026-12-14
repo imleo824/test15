@@ -1,0 +1,515 @@
+import React, { useEffect, useRef, useState } from "react";
+import { ReportSubsectionHeader } from "../../ReportSections";
+import { SummaryBox } from "./utils";
+
+type GameTechKey =
+  | "duida"
+  | "yifen"
+  | "cangfen"
+  | "dashui"
+  | "chuhuo"
+  | "xieyi"
+  | "duoqian"
+  | "kuazhan"
+  | "kuaguan";
+
+/**
+ * 覆盖与成熟度状态（4 态颜色区分）：
+ * - "none": 暂不涉及（该场馆不存在此类风险形态）
+ * - "pending": 暂未覆盖（规划待补齐，尚未点亮覆盖）
+ * - 1: 支持待优（已覆盖，准确度仍待优化）
+ * - 2: 稳定可用（已覆盖，准确度较稳定）
+ */
+type CoverageStatus = "none" | "pending" | 1 | 2;
+type CoveredTier = 1 | 2;
+
+interface CellCoverage {
+  status: CoverageStatus;
+  /** 预留准确度数值字段，待填入真实程度数字 */
+  degree?: number;
+}
+
+interface GameRowDef {
+  id: string;
+  name: string;
+  coverage: Record<GameTechKey, CellCoverage>;
+}
+
+interface GlobalColDef {
+  num: string;
+  name: string;
+  tag: string;
+  status: Exclude<CoverageStatus, "none">;
+  degree?: number;
+}
+
+const GAME_TECH_COLS: ReadonlyArray<{ key: GameTechKey; num: string; name: string }> = [
+  { key: "duida", num: "01", name: "对打" },
+  { key: "yifen", num: "02", name: "移分" },
+  { key: "cangfen", num: "03", name: "藏分" },
+  { key: "dashui", num: "04", name: "打水" },
+  { key: "chuhuo", num: "05", name: "出货" },
+  { key: "xieyi", num: "06", name: "协议" },
+  { key: "duoqian", num: "07", name: "多钱" },
+  { key: "kuazhan", num: "08", name: "跨站" },
+  { key: "kuaguan", num: "09", name: "跨馆" },
+];
+
+const GLOBAL_COLS: ReadonlyArray<GlobalColDef> = [
+  { num: "10", name: "机器", tag: "通用", status: 2 },
+  { num: "11", name: "批量", tag: "通用", status: 2 },
+  { num: "12", name: "关联", tag: "通用", status: 2 },
+  { num: "13", name: "租卖", tag: "通用", status: 2 },
+  { num: "14", name: "刷水", tag: "通用", status: 2 },
+  { num: "15", name: "随机", tag: "通用", status: 2 },
+  { num: "16", name: "骗分", tag: "财务", status: 1 },
+];
+
+const GAME_ROWS: GameRowDef[] = [
+  {
+    id: "sports",
+    name: "体育",
+    coverage: {
+      duida: { status: 2 },
+      yifen: { status: "none" },
+      cangfen: { status: "none" },
+      dashui: { status: 2 },
+      chuhuo: { status: 1 },
+      xieyi: { status: 1 },
+      duoqian: { status: "pending" },
+      kuazhan: { status: 2 },
+      kuaguan: { status: 1 },
+    },
+  },
+  {
+    id: "live",
+    name: "真人",
+    coverage: {
+      duida: { status: 2 },
+      yifen: { status: "none" },
+      cangfen: { status: "none" },
+      dashui: { status: "none" },
+      chuhuo: { status: "none" },
+      xieyi: { status: "none" },
+      duoqian: { status: 1 },
+      kuazhan: { status: 1 },
+      kuaguan: { status: 1 },
+    },
+  },
+  {
+    id: "lottery",
+    name: "彩票",
+    coverage: {
+      duida: { status: 2 },
+      yifen: { status: "none" },
+      cangfen: { status: 1 },
+      dashui: { status: "none" },
+      chuhuo: { status: "none" },
+      xieyi: { status: "none" },
+      duoqian: { status: 1 },
+      kuazhan: { status: "pending" },
+      kuaguan: { status: 1 },
+    },
+  },
+  {
+    id: "chess",
+    name: "棋牌",
+    coverage: {
+      duida: { status: 2 },
+      yifen: { status: 1 },
+      cangfen: { status: "none" },
+      dashui: { status: "none" },
+      chuhuo: { status: "none" },
+      xieyi: { status: "pending" },
+      duoqian: { status: 1 },
+      kuazhan: { status: 1 },
+      kuaguan: { status: "pending" },
+    },
+  },
+  {
+    id: "paifang",
+    name: "牌坊",
+    coverage: {
+      duida: { status: "none" },
+      yifen: { status: 2 },
+      cangfen: { status: "none" },
+      dashui: { status: "none" },
+      chuhuo: { status: "none" },
+      xieyi: { status: "none" },
+      duoqian: { status: 1 },
+      kuazhan: { status: 1 },
+      kuaguan: { status: "none" },
+    },
+  },
+  {
+    id: "slots",
+    name: "电子",
+    coverage: {
+      duida: { status: "none" },
+      yifen: { status: "none" },
+      cangfen: { status: 2 },
+      dashui: { status: "none" },
+      chuhuo: { status: "none" },
+      xieyi: { status: "none" },
+      duoqian: { status: 1 },
+      kuazhan: { status: "pending" },
+      kuaguan: { status: 1 },
+    },
+  },
+  {
+    id: "esports",
+    name: "电竞",
+    coverage: {
+      duida: { status: 2 },
+      yifen: { status: "none" },
+      cangfen: { status: "none" },
+      dashui: { status: 2 },
+      chuhuo: { status: "pending" },
+      xieyi: { status: 1 },
+      duoqian: { status: "pending" },
+      kuazhan: { status: 1 },
+      kuaguan: { status: "pending" },
+    },
+  },
+];
+
+const TIER_STYLES: Record<
+  CoveredTier,
+  {
+    label: string;
+    container: string;
+    swatch: string;
+  }
+> = {
+  2: {
+    label: "稳定可用",
+    container: "bg-[#1b3b82] text-[#faf9f6]",
+    swatch: "bg-[#1b3b82]",
+  },
+  1: {
+    label: "支持待优",
+    container: "bg-[#b8c5df] text-[#141413]",
+    swatch: "bg-[#b8c5df]",
+  },
+};
+
+const PENDING_STYLE = {
+  label: "暂未覆盖",
+  container: "bg-[#f6f5f0] border border-dashed border-[#8a9bc0] text-[#4b6294]",
+  swatch: "bg-[#f6f5f0] border border-dashed border-[#8a9bc0]",
+};
+
+const COL_START = [
+  "col-start-1",
+  "col-start-2",
+  "col-start-3",
+  "col-start-4",
+  "col-start-5",
+  "col-start-6",
+  "col-start-7",
+  "col-start-8",
+  "col-start-9",
+  "col-start-10",
+  "col-start-11",
+  "col-start-12",
+  "col-start-13",
+  "col-start-14",
+  "col-start-15",
+  "col-start-16",
+  "col-start-17",
+] as const;
+
+const ROW_START = [
+  "row-start-1",
+  "row-start-2",
+  "row-start-3",
+  "row-start-4",
+  "row-start-5",
+  "row-start-6",
+  "row-start-7",
+  "row-start-8",
+] as const;
+
+const CheckMark: React.FC<{ size?: "sm" | "lg" }> = ({ size = "sm" }) => (
+  <svg
+    viewBox="0 0 16 16"
+    fill="none"
+    className={size === "lg" ? "w-7 h-7 sm:w-8 sm:h-8" : "w-5 h-5 sm:w-6 sm:h-6"}
+    aria-label="已覆盖"
+  >
+    <path
+      d="M3.2 8.4L6.4 11.5L12.8 4.8"
+      stroke="currentColor"
+      strokeWidth={2.2}
+      strokeLinecap="square"
+      strokeLinejoin="miter"
+    />
+  </svg>
+);
+
+const PendingMark: React.FC<{ size?: "sm" | "lg" }> = ({ size = "sm" }) => (
+  <svg
+    viewBox="0 0 16 16"
+    fill="none"
+    className={size === "lg" ? "w-6 h-6 sm:w-7 sm:h-7" : "w-4 h-4 sm:w-5 sm:h-5"}
+    aria-label="暂未覆盖"
+  >
+    <circle
+      cx="8"
+      cy="8"
+      r="4.5"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeDasharray="2.4 1.8"
+    />
+  </svg>
+);
+
+const CoveredMark: React.FC<{
+  degree?: number;
+  size?: "sm" | "lg";
+}> = ({ degree, size = "sm" }) => (
+  <div className="flex items-center justify-center gap-1.5">
+    <CheckMark size={size} />
+    {typeof degree === "number" && (
+      <span className="text-xs sm:text-sm font-bold tabular-nums leading-none">
+        {degree}%
+      </span>
+    )}
+  </div>
+);
+
+export const CloudShieldCoverageMatrix: React.FC = () => {
+  const [isProjected, setIsProjected] = useState(false);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const enteredNativeRef = useRef(false);
+
+  useEffect(() => {
+    if (!isProjected) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsProjected(false);
+        if (document.fullscreenElement) {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+    };
+
+    const onFullscreenChange = () => {
+      if (enteredNativeRef.current && !document.fullscreenElement) {
+        enteredNativeRef.current = false;
+        setIsProjected(false);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("fullscreenchange", onFullscreenChange);
+    };
+  }, [isProjected]);
+
+  const toggleProjection = () => {
+    if (!isProjected) {
+      setIsProjected(true);
+      const target = stageRef.current;
+      if (target?.requestFullscreen) {
+        target
+          .requestFullscreen()
+          .then(() => {
+            enteredNativeRef.current = true;
+          })
+          .catch(() => {
+            enteredNativeRef.current = false;
+          });
+      }
+    } else {
+      setIsProjected(false);
+      enteredNativeRef.current = false;
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+  };
+
+  return (
+    <div id="section-cloud-shield-coverage" className="report-module-stack">
+      <ReportSubsectionHeader
+        title="云盾体系 · 审核能力覆盖范围矩阵"
+        rightContent={
+          <span className="text-xs sm:text-sm text-[#57534e] tabular-nums">
+            7 大游戏 × 01–16 覆盖维度（按颜色区分覆盖状态）
+          </span>
+        }
+      />
+
+      <SummaryBox
+        lead="全量审核能力以 7 大游戏与 01–16 连续维度一图点亮，直接通过色块颜色区分[[稳定可用 / 支持待优 / 暂未覆盖 / 暂不涉及]]四类状态（15 随机主用于组合兜底）；当前分布为样式示样，各方向具体程度数值与覆盖状态[[【待补充】]]。"
+      />
+
+      {/* ===================== 4 色态全屏铺满覆盖矩阵 ===================== */}
+      <div
+        ref={stageRef}
+        className={
+          isProjected
+            ? "fixed inset-0 z-50 bg-[#f3f1ec] p-4 sm:p-6 lg:p-8 flex flex-col gap-4 overflow-auto"
+            : "w-full lg:w-[calc(100vw-48px)] lg:max-w-[1920px] lg:relative lg:left-1/2 lg:-translate-x-1/2 bg-[#f3f1ec] p-5 sm:p-6 lg:p-8 lg:min-h-[calc(100vh-88px)] flex flex-col gap-5 print:w-full print:static print:left-auto print:translate-x-0 print:min-h-0"
+        }
+      >
+        {/* 顶部标题/图例与投屏开关 */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#cfcbc2] pb-3.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm sm:text-[15px] text-[#292524] font-medium">
+            {isProjected && (
+              <span className="font-bold text-base sm:text-lg text-[#141413] pr-2 border-r border-[#cfcbc2]">
+                云盾体系 · 审核能力覆盖范围矩阵
+              </span>
+            )}
+            {([2, 1] as const).map((tier) => (
+              <span key={tier} className="inline-flex items-center gap-2">
+                <span className={`w-4 h-4 inline-block shrink-0 ${TIER_STYLES[tier].swatch}`} />
+                <span>{TIER_STYLES[tier].label}</span>
+              </span>
+            ))}
+            <span className="inline-flex items-center gap-2 text-[#4b6294]">
+              <span className={`w-4 h-4 inline-block shrink-0 ${PENDING_STYLE.swatch}`} />
+              <span>{PENDING_STYLE.label}</span>
+            </span>
+            <span className="inline-flex items-center gap-2 text-[#78716c]">
+              <span className="w-4 h-4 bg-[#faf9f6] border border-[#e5e2da] inline-flex items-center justify-center shrink-0 text-xs">
+                —
+              </span>
+              <span>暂不涉及</span>
+            </span>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <span className="text-xs sm:text-sm text-[#57534e] tabular-nums hidden sm:inline">
+              12 关联涵盖有关联与无关联场景
+            </span>
+            <button
+              type="button"
+              onClick={toggleProjection}
+              className="print:hidden bg-[#faf9f6] hover:bg-[#e7e4dc] border border-[#cfcbc2] px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#141413] cursor-pointer whitespace-nowrap"
+            >
+              {isProjected ? "退出投屏 (ESC)" : "全屏投屏"}
+            </button>
+          </div>
+        </div>
+
+        {/* 17 列统一矩阵（纵向撑满容器高度） */}
+        <div className="flex-1 flex flex-col overflow-x-auto">
+          <div className="flex-1 min-w-[1280px] grid grid-cols-[120px_repeat(16,minmax(0,1fr))] grid-rows-[auto_repeat(7,minmax(64px,1fr))] lg:grid-rows-[auto_repeat(7,minmax(72px,1fr))] gap-2 items-stretch">
+            {/* 表头行 */}
+            <div className="col-start-1 row-start-1 bg-[#faf9f6]/80 border-b-2 border-[#141413] px-3 py-3.5 flex items-center justify-center text-sm sm:text-base font-bold text-[#57534e] whitespace-nowrap">
+              游戏 ╲ 类别
+            </div>
+
+            {GAME_TECH_COLS.map((col, cIdx) => (
+              <div
+                key={col.key}
+                className={`${COL_START[cIdx + 1]} row-start-1 bg-[#faf9f6] border-b-2 border-[#141413] px-1.5 py-3 text-center flex flex-col justify-between gap-1.5`}
+              >
+                <div className="text-xs xl:text-[13px] text-[#78716c] font-semibold tabular-nums leading-none whitespace-nowrap">
+                  {col.num} · 游戏
+                </div>
+                <div className="text-base sm:text-lg xl:text-[20px] font-bold text-[#141413] leading-tight whitespace-nowrap">
+                  {col.name}
+                </div>
+              </div>
+            ))}
+
+            {GLOBAL_COLS.map((col, gIdx) => (
+              <div
+                key={col.num}
+                className={`${COL_START[gIdx + 10]} row-start-1 bg-[#faf9f6] border-b-2 border-[#141413] px-1.5 py-3 text-center flex flex-col justify-between gap-1.5`}
+              >
+                <div
+                  className={`text-xs xl:text-[13px] font-semibold tabular-nums leading-none whitespace-nowrap ${
+                    col.tag === "通用" ? "text-[#1b3b82]" : "text-[#57534e]"
+                  }`}
+                >
+                  {col.num} · {col.tag}
+                </div>
+                <div className="text-base sm:text-lg xl:text-[20px] font-bold text-[#141413] leading-tight whitespace-nowrap">
+                  {col.name}
+                </div>
+              </div>
+            ))}
+
+            {/* 第 2–8 行：7 个游戏 + 01–09 覆盖状态格 */}
+            {GAME_ROWS.map((row, rIdx) => (
+              <React.Fragment key={row.id}>
+                <div
+                  className={`col-start-1 ${ROW_START[rIdx + 1]} bg-[#faf9f6] px-4 flex items-center justify-center text-lg sm:text-xl xl:text-[22px] font-bold text-[#141413] tracking-wide whitespace-nowrap`}
+                >
+                  {row.name}
+                </div>
+
+                {GAME_TECH_COLS.map((col, cIdx) => {
+                  const cell = row.coverage[col.key];
+                  if (cell.status === "none") {
+                    return (
+                      <div
+                        key={`${row.id}-${col.key}`}
+                        className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 1]} bg-[#faf9f6]/60 text-[#cfcbc2] flex items-center justify-center`}
+                      >
+                        <span className="text-base sm:text-lg select-none">—</span>
+                      </div>
+                    );
+                  }
+
+                  if (cell.status === "pending") {
+                    return (
+                      <div
+                        key={`${row.id}-${col.key}`}
+                        className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 1]} flex items-center justify-center ${PENDING_STYLE.container}`}
+                      >
+                        <PendingMark />
+                      </div>
+                    );
+                  }
+
+                  const tierStyle = TIER_STYLES[cell.status];
+                  return (
+                    <div
+                      key={`${row.id}-${col.key}`}
+                      className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 1]} flex items-center justify-center ${tierStyle.container}`}
+                    >
+                      <CoveredMark degree={cell.degree} />
+                    </div>
+                  );
+                })}
+              </React.Fragment>
+            ))}
+
+            {/* 10–16 列：跨全部 7 行游戏的纵向贯通立柱 */}
+            {GLOBAL_COLS.map((col, gIdx) => {
+              if (col.status === "pending") {
+                return (
+                  <div
+                    key={col.num}
+                    className={`${COL_START[gIdx + 10]} row-start-2 row-span-7 flex items-center justify-center ${PENDING_STYLE.container}`}
+                  >
+                    <PendingMark size="lg" />
+                  </div>
+                );
+              }
+
+              const tierStyle = TIER_STYLES[col.status];
+              return (
+                <div
+                  key={col.num}
+                  className={`${COL_START[gIdx + 10]} row-start-2 row-span-7 flex items-center justify-center ${tierStyle.container}`}
+                >
+                  <CoveredMark degree={col.degree} size="lg" />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

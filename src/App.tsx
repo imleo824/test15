@@ -10,7 +10,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="report-shell min-h-screen bg-[#faf9f6] text-[#141413] flex flex-col font-sans selection:bg-[#141413] selection:text-[#faf9f6] antialiased print:bg-white">
+    <div className="report-shell min-h-screen overflow-x-clip bg-[#faf9f6] text-[#141413] flex flex-col font-sans selection:bg-[#141413] selection:text-[#faf9f6] antialiased print:bg-white">
       <ReportChapterNav />
 
       <div className="flex-1 w-full print:p-0">
