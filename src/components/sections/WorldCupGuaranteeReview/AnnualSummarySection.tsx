@@ -372,14 +372,14 @@ const renderDimensionRow = (dim: DimensionBlock, idx: number) => (
 export const AnnualSummarySection: React.FC = () => {
   return (
     <div id="section-annual-summary" className="report-chapter-content">
-      {/* 0.1 年初思路：三大核心理念与对应实施主线（单模块 1 对 1 整合） */}
+      {/* 0.1 年初思路：三大核心理念与三列演进（为什么变化 ➔ 现在 ➔ 实施主线） */}
       <div
         id="section-0.1"
         className="report-module-stack scroll-mt-14"
       >
         <ReportSectionHeader
-          title="0.1 年初思路：三个核心理念与对应实施主线"
-          rightContent={<span>按「原来 ➔ 为什么变化 ➔ 现在」厘清逻辑，每条理念直连一条年度实施主线</span>}
+          title="0.1 年初思路：三个核心理念与年度落地"
+          rightContent={<span>按「为什么变化 ➔ 现在 ➔ 实施主线」三列纵深演进</span>}
         />
 
         <div className="space-y-5 pt-1">
@@ -397,31 +397,26 @@ export const AnnualSummarySection: React.FC = () => {
                 <span className="text-xs text-[#57534e]">{concept.targets}</span>
               </div>
 
-              {/* 三列演进布局：第1列 原来 ➔ 第2列 为什么变化 ➔ 第3列 现在 */}
-              <div className="grid grid-cols-1 lg:grid-cols-[0.78fr_1.38fr_1.04fr] gap-3.5 items-stretch">
-                {/* 第一列：原来 */}
-                <div className="bg-[#faf9f6]/65 p-4 flex flex-col justify-start gap-2">
-                  <div className="flex items-center justify-between text-xs font-medium text-[#78716c]">
-                    <span>原来</span>
-                    <span className="hidden lg:inline text-[#78716c]">➔</span>
-                  </div>
-                  <div className="text-[14.5px] font-bold text-[#57534e] leading-snug">
-                    {concept.beforeTitle}
-                  </div>
-                  <p className="text-[13px] sm:text-[13.5px] text-[#57534e] leading-[1.64]">
-                    {concept.beforeDesc}
-                  </p>
-                </div>
-
-                {/* 第二列：为什么变化 */}
+              {/* 三列演进布局：第1列 为什么变化（整合原来） ➔ 第2列 现在 ➔ 第3列 实施主线 */}
+              <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1.04fr_1.1fr] gap-3.5 items-stretch">
+                {/* 第一列：为什么变化（整合原来痛点与原因分析） */}
                 <div className="bg-[#faf9f6]/90 p-4 flex flex-col justify-start gap-2.5">
                   <div className="flex items-center justify-between text-xs font-semibold text-[#1b3b82]">
                     <span>为什么变化</span>
                     <span className="hidden lg:inline text-[#1b3b82]/60">➔</span>
                   </div>
 
+                  <div className="space-y-2">
+                    <div className="text-[13.5px] font-bold text-[#57534e] leading-snug">
+                      原来：{concept.beforeTitle}
+                    </div>
+                    <p className="text-[13px] text-[#57534e] leading-[1.6]">
+                      {concept.beforeDesc}
+                    </p>
+                  </div>
+
                   {concept.whyFormula ? (
-                    <div className="space-y-3">
+                    <div className="space-y-3 pt-1">
                       <div className="bg-[#f3f1ec] px-3.5 py-2.5 space-y-1.5">
                         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] font-semibold text-[#141413] leading-relaxed">
                           <span>拦截金额 = (提款规模 + 红利规模) ×</span>
@@ -455,7 +450,7 @@ export const AnnualSummarySection: React.FC = () => {
                       </div>
                     </div>
                   ) : (
-                    <div className="space-y-2">
+                    <div className="space-y-2 pt-1">
                       {concept.whyPoints?.map((pt) => (
                         <div
                           key={pt.label}
@@ -471,10 +466,11 @@ export const AnnualSummarySection: React.FC = () => {
                   )}
                 </div>
 
-                {/* 第三列：现在 */}
+                {/* 第二列：现在 */}
                 <div className="bg-[#faf9f6] p-4 flex flex-col justify-start gap-2">
-                  <div className="text-xs font-semibold text-[#1b3b82]">
-                    现在
+                  <div className="flex items-center justify-between text-xs font-semibold text-[#1b3b82]">
+                    <span>现在</span>
+                    <span className="hidden lg:inline text-[#1b3b82]/60">➔</span>
                   </div>
                   <div className="text-[14.5px] font-bold text-[#141413] leading-snug">
                     {concept.nowTitle}
@@ -483,28 +479,31 @@ export const AnnualSummarySection: React.FC = () => {
                     {concept.nowDesc}
                   </p>
                 </div>
-              </div>
 
-              {/* 对应实施主线：直连当前理念的年度抓手 */}
-              <div className="border-t border-[#d8d3c8] pt-3.5 grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)_auto] gap-x-6 gap-y-1.5 items-baseline">
-                <div className="text-[13.5px] tabular-nums">
-                  <span className="text-xs font-semibold text-[#1b3b82] mr-2">
-                    对应实施主线 {concept.index}
-                  </span>
-                  <span className="font-bold text-[#141413]">{concept.pillarTitle}</span>
-                  <span className="text-[#57534e] ml-1.5">· {concept.pillarDirective}</span>
+                {/* 第三列：实施主线 */}
+                <div className="bg-[#faf9f6] p-4 flex flex-col justify-between gap-3">
+                  <div className="space-y-2">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-xs font-semibold text-[#1b3b82]">实施主线</span>
+                      <a
+                        href={concept.pillarHref}
+                        className="text-xs font-semibold text-[#1b3b82] hover:underline underline-offset-4 tabular-nums whitespace-nowrap"
+                      >
+                        {concept.pillarChapter} ↗
+                      </a>
+                    </div>
+                    <div className="text-[14.5px] font-bold text-[#141413] leading-snug">
+                      {concept.pillarTitle} · {concept.pillarDirective}
+                    </div>
+                    <p className="text-[13px] sm:text-[13.5px] text-[#292524] leading-[1.64]">
+                      {highlightNumbers(concept.pillarDetail)}
+                    </p>
+                  </div>
+
+                  <div className="text-[12.5px] text-[#78716c] pt-2 border-t border-[#e5e2da]">
+                    对应范围：<span className="font-semibold text-[#141413]">{concept.targets}</span>
+                  </div>
                 </div>
-
-                <p className="text-[13px] sm:text-[13.5px] text-[#292524] leading-[1.6]">
-                  {highlightNumbers(concept.pillarDetail)}
-                </p>
-
-                <a
-                  href={concept.pillarHref}
-                  className="text-xs font-semibold text-[#1b3b82] hover:underline underline-offset-4 tabular-nums whitespace-nowrap lg:text-right"
-                >
-                  {concept.pillarChapter} ↗
-                </a>
               </div>
             </div>
           ))}
