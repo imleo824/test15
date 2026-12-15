@@ -229,7 +229,7 @@ export const SportsSpecialSection: React.FC = () => {
       {/* 顶层架构详细论述：统一呈现核心变化、业务收效与已上线工具集 */}
       <div className="report-module-stack">
         <ReportSubsectionHeader
-          title="顶层架构细则：核心变化、业务收效与已上线工具"
+          title="体育专项工具集：已上线规则与排查样例"
           rightContent={
             <button
               type="button"

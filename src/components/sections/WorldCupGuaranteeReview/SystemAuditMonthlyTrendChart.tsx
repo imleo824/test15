@@ -106,14 +106,6 @@ const monthlyTrendData = [
   },
 ];
 
-const totalMonths = monthlyTrendData.length;
-const startRate = monthlyTrendData[0].errorRate;
-const endRate = monthlyTrendData[totalMonths - 1].errorRate;
-
-const monthlyTrendDataWithLinear = monthlyTrendData.map((d, i) => ({
-  ...d,
-  linearErrorRate: Number((startRate + ((endRate - startRate) * i) / (totalMonths - 1)).toFixed(4)),
-}));
 
 const renderBarLabel = ({ x, y, width, value, index }: any) => {
   if (typeof x !== "number" || typeof y !== "number" || typeof width !== "number" || value === undefined) {
@@ -232,7 +224,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
         <div className="h-[340px] pt-1">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart
-              data={monthlyTrendDataWithLinear}
+              data={monthlyTrendData}
               barSize={48}
               margin={{ top: 42, right: 20, left: 10, bottom: 8 }}
             >
@@ -269,7 +261,6 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 formatter={(val: any, name: string) => {
                   if (name === "系统出单比例") return [`${val}%`, "系统出单比例"];
                   if (name === "月度质检差错率") return [`${val}%`, "月度质检差错率"];
-                  if (name === "0.324% ➔ 0.072% 直线连接") return [`${val}%`, "趋势参考线"];
                   return [val, name];
                 }}
                 labelFormatter={(label) => (label === "现在" ? "现在（云盾全量）" : `2026年 ${label}`)}
@@ -284,7 +275,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 radius={chartBarRadius.standard}
                 isAnimationActive={false}
               >
-                {monthlyTrendDataWithLinear.map((entry, index) => (
+                {monthlyTrendData.map((entry, index) => (
                   <Cell
                     key={`cell-${index}`}
                     fill={entry.isSeptember ? "#1b3b82" : "#cfcbc2"}
@@ -311,35 +302,6 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 isFront={true}
               />
 
-              <Line
-                yAxisId="right"
-                type="linear"
-                dataKey="linearErrorRate"
-                name="0.324% ➔ 0.072% 直线连接"
-                legendType="none"
-                stroke="#78716c"
-                strokeWidth={1.75}
-                strokeDasharray="4 3"
-                dot={(props: any) => {
-                  const { cx, cy, index } = props;
-                  if (typeof cx !== "number" || typeof cy !== "number") return <g key={`linear-empty-${index}`} />;
-                  if (index === 0 || index === monthlyTrendDataWithLinear.length - 1) {
-                    return (
-                      <circle
-                        key={`linear-dot-${index}`}
-                        cx={cx}
-                        cy={cy}
-                        r={4}
-                        fill="#78716c"
-                        stroke="#faf9f6"
-                        strokeWidth={1.5}
-                      />
-                    );
-                  }
-                  return <g key={`linear-empty-${index}`} />;
-                }}
-                isAnimationActive={false}
-              />
 
               <Line
                 yAxisId="right"

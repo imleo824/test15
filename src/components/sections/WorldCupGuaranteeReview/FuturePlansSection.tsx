@@ -19,7 +19,7 @@ const actionPlanRows: ActionPlanRow[] = [
     status: "持续优化",
     statusTone: "active",
     action: "依托每周 500+ 实盘样本回溯按周校准特征与权重，围绕强关联与误拦边界释放 10.0% 人工空间。",
-    closureTarget: "系统直出由 [[65.0%]] 推向 [[75.0%]] 上限（守住 25% 人工底线），支撑 Q4 编制降至 288 人。",
+    closureTarget: "系统直出由 [[65.0%]] 推向 [[75.0%]] 近期目标（人工压降至 25%），支撑 Q4 编制降至 288 人。",
     milestone: "每周常态迭代 · Q4 终局实盘【待补充】",
   },
   {
@@ -51,16 +51,16 @@ export const FuturePlansSection: React.FC = () => {
           title="6.1 近期重点：会员深化与代理落地"
           rightContent={
             <a
-              href="#section-0.1-concept-3"
+              href="#section-0.1-concept-2"
               className="text-xs sm:text-sm font-medium text-[#1b3b82] hover:underline underline-offset-4 whitespace-nowrap"
             >
-              长期底层理念详见 0.1 理念 03 ↗
+              长期底层理念详见 0.1 理念 02 ↗
             </a>
           }
         />
 
         <SummaryBox
-          lead="下一阶段锁定两条实盘硬任务：会员侧严守 [[25%]] 人工复核底线向 [[75%]] 自动上限推进；代理侧优先清零「代理云盾」线上初期问题并全量落地动态随机派单，具体问题数与验收节点[[【待补充】]]。"
+          lead="下一阶段锁定两条实盘硬任务：会员侧持续向 [[75%]] 近期自动目标推进（人工复核压降至 25%）；代理侧优先清零「代理云盾」线上初期问题并全量落地动态随机派单，具体问题数与验收节点[[【待补充】]]。"
         />
 
         <ReportTableFrame>
@@ -135,12 +135,12 @@ export const FuturePlansSection: React.FC = () => {
           </div>
 
           <div className="py-5 md:px-6 space-y-1.5">
-            <div className="text-[12.5px] font-semibold text-[#1b3b82]">系统直出逼近上限</div>
+            <div className="text-[12.5px] font-semibold text-[#1b3b82]">系统直出梯次递进</div>
             <div className="text-[20px] sm:text-[22px] font-bold text-[#1b3b82] tracking-tight">
-              50.0% ➔ 65.0% ➔ 75.0%
+              50.0% ➔ 65.0% ➔ 75.0%（极限 80%）
             </div>
             <p className="text-[13.5px] text-[#292524] leading-[1.7]">
-              规则按周校准与阈值调优并行，守住 25% 人工复核底线，误拦截率持续控在 &lt; 0.1%。
+              规则按周校准与阈值调优并行，近期人工复核压降至 25%（极限 20%），误拦截率持续控在 &lt; 0.1%。
             </p>
           </div>
 

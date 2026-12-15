@@ -65,7 +65,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-4.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
           lead={highlightNumbers(
-            "2026 年累计提出需求 [[【待补充】]] 个、上线 [[【待补充】]] 个，配置策略 [[【待补充】]] 个、参数 [[【待补充】]] 个，建成[[云盾审核风控体系]]；9 月试运行，11 月全量上线。"
+            "核心结论：建成「云盾」三层审核风控体系（9 月试运行、11 月全量上线），系统直出占比升至 [[65.0%]]、质检差错率降至 [[0.072%]]、月度降本约 [[250 万]]；2026 年累计提出需求 [[【待补充】]] 个、上线 [[【待补充】]] 个，配置策略 [[【待补充】]] 个、参数 [[【待补充】]] 个。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">4.0</span>云盾审核
@@ -89,7 +89,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-6.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
           lead={highlightNumbers(
-            "核心结论：紧盯会员云盾向 75% 系统上限推进（支撑 Q4 编制降至 288 人）与代理云盾修稳落地并推行动态随机派单，实现效率提升与廉洁风险归零。"
+            "核心结论：紧盯会员云盾向 [[75%]] 近期目标（极限 [[80%]]）推进（支撑 Q4 编制降至 [[288 人]]），并完成代理云盾修稳落地与动态随机派单全量推行，实现效率提升与廉洁风险归零。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">6.0</span>后续计划

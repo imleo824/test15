@@ -168,11 +168,16 @@ const dimensions: DimensionBlock[] = [
   },
 ];
 
+interface CoreTargetMetric {
+  label: string;
+  value: string;
+  accent?: boolean;
+}
+
 interface ConceptShiftItem {
   index: string;
   anchorId?: string;
   name: string;
-  targets: string;
   beforeTitle: string;
   beforeDesc: string;
   whyFormula?: boolean;
@@ -185,13 +190,13 @@ interface ConceptShiftItem {
   pillarDetail: string;
   pillarChapter: string;
   pillarHref: string;
+  coreTargets: CoreTargetMetric[];
 }
 
 const coreConcepts: ConceptShiftItem[] = [
   {
     index: "01",
     name: "从拦截金导向转变为质量为核心",
-    targets: "人效 · 时效 · 质量",
     beforeTitle: "拦截金为绝对导向",
     beforeDesc: "以单一结果数字论成败，重结果而轻日常过程质量。",
     whyFormula: true,
@@ -216,11 +221,47 @@ const coreConcepts: ConceptShiftItem[] = [
       "清退远程与外包至 0 人 0 订单，改单人考核为按组竞争，编制 524 ➔ 当前 356 ➔ Q4 目标 288 人。",
     pillarChapter: "1.0 组织升级",
     pillarHref: "#section-1.0",
+    coreTargets: [
+      { label: "01 人效", value: "在职编制 · 人均月审单", accent: true },
+      { label: "02 时效", value: "全盘单均处理时长", accent: true },
+      { label: "03 质量", value: "日常质检差错率", accent: true },
+    ],
   },
   {
     index: "02",
+    anchorId: "section-0.1-concept-2",
+    name: "从依赖人力转变为策略驱动的系统审核",
+    beforeTitle: "高度依赖人手与个人经验",
+    beforeDesc: "把风控能力押在人身上，单量一涨只能同步堆人，效率与稳定性长期受限。",
+    whyPoints: [
+      {
+        label: "01 人为什么是问题",
+        text: "人会波动与流失（尺度参差、离职归零），触敏易生泄密越权，且面对突发场地/政策受限难补位、人力成本刚性膨胀。",
+      },
+      {
+        label: "02 数据治理是前提",
+        text: "解法不在“空谈上系统”，而在先做「数据治理」——补齐标准字段与流程线上化、消除手工断层，系统才有可用原料规模化接管。",
+      },
+    ],
+    nowTitle: "数据打底，系统规模化降本与抗压",
+    nowDesc:
+      "先做好数据治理再沉淀系统规则，风控能力留在公司账上不随人员流动流失：放量无需同步增人，抗住极端突发不断档，稳住毛利与利润率。",
+    pillarTitle: "云盾审核",
+    pillarDirective: "系统接管低风险单",
+    pillarDetail:
+      "低风险单秒级直放，人工聚焦高危单，经验固化为 50+ 规则与 100+ 特征。",
+    pillarChapter: "4.0 云盾审核",
+    pillarHref: "#section-4.0",
+    coreTargets: [
+      { label: "01 人效", value: "在职编制 · 人均月审单", accent: true },
+      { label: "02 时效", value: "全盘单均处理时长", accent: true },
+      { label: "03 质量", value: "日常质检差错率", accent: true },
+      { label: "04 资产", value: "系统规则数 · 特征库", accent: true },
+    ],
+  },
+  {
+    index: "03",
     name: "从风控内部转变为平台信息安全",
-    targets: "全平台底层内控 · 跨环节防泄漏",
     beforeTitle: "仅盯审单环节的局部安全",
     beforeDesc: "视野局限于风控审单内部，缺少前端权限收口与跨部门防线联动。",
     whyPoints: [
@@ -242,33 +283,11 @@ const coreConcepts: ConceptShiftItem[] = [
       "按岗拆权、限制敏感操作、关停线下群入工单，配 L3 专职日巡与追责挽损。",
     pillarChapter: "3.0 / 5.2 安全",
     pillarHref: "#section-3.0",
-  },
-  {
-    index: "03",
-    anchorId: "section-0.1-concept-3",
-    name: "从依赖人力经验转变为数据治理驱动的系统规模化",
-    targets: "数据治理 · 资产沉淀 · 利润率",
-    beforeTitle: "高度依赖人手与个人经验",
-    beforeDesc: "把风控能力押在人身上，单量一涨只能同步堆人，效率与稳定性长期受限。",
-    whyPoints: [
-      {
-        label: "01 人为什么是问题",
-        text: "人会波动与流失（尺度参差、离职归零），触敏易生泄密越权，且面对突发场地/政策受限难补位、人力成本刚性膨胀。",
-      },
-      {
-        label: "02 数据治理是前提",
-        text: "解法不在“空谈上系统”，而在先做「数据治理」——补齐标准字段与流程线上化、消除手工断层，系统才有可用原料规模化接管。",
-      },
+    coreTargets: [
+      { label: "底层内控", value: "按岗拆权 · 敏感熔断" },
+      { label: "流转防泄", value: "线下群清零 · 工单留痕" },
+      { label: "专职稽查", value: "日巡查处 · 追责挽损" },
     ],
-    nowTitle: "数据打底，系统规模化降本与抗压",
-    nowDesc:
-      "以数据治理为底座沉淀系统规则，能力留在公司账上不随人走：放量无需同步增人，抗住极端突发不断档，稳住毛利与利润率。",
-    pillarTitle: "云盾审核",
-    pillarDirective: "系统接管低风险单",
-    pillarDetail:
-      "低风险单秒级直放，人工聚焦高危单，经验固化为 50+ 规则与 100+ 特征。",
-    pillarChapter: "4.0 云盾审核",
-    pillarHref: "#section-4.0",
   },
 ];
 
@@ -313,7 +332,7 @@ const strategicDirections = [
     chapterTitle: "后续计划",
     targets: "会员深化 · 代理落地",
     direction: "会员云盾优化与代理云盾落地",
-    summary: "会员云盾向 75% 系统上限推进（支撑 26 Q4 288 人目标），代理云盾修稳后推行动态随机派单。",
+    summary: "会员云盾向 75% 近期目标（极限 80%）推进（支撑 26 Q4 288 人目标），代理云盾修稳后推行动态随机派单。",
   },
 ];
 
@@ -372,141 +391,315 @@ const renderDimensionRow = (dim: DimensionBlock, idx: number) => (
 export const AnnualSummarySection: React.FC = () => {
   return (
     <div id="section-annual-summary" className="report-chapter-content">
-      {/* 0.1 年初思路：三大核心理念与三列演进（为什么变化 ➔ 现在 ➔ 实施主线） */}
+      {/* 0.1 年初思路与规划：左侧独立维度列 + 右侧三大理念列统一对齐，适配投屏满屏 */}
       <div
         id="section-0.1"
-        className="report-module-stack scroll-mt-14"
+        className="report-module-stack scroll-mt-14 lg:min-h-[calc(100vh-84px)] lg:gap-3.5 flex flex-col justify-between"
       >
         <ReportSectionHeader
-          title="0.1 年初思路：三个核心理念与年度落地"
-          rightContent={<span>按「为什么变化 ➔ 现在 ➔ 实施主线」三列纵深演进</span>}
+          title="0.1 年初思路与规划：三个理念变化"
+          rightContent={<span>三个理念逐维拆解 · 同维度横向对齐</span>}
+          className="shrink-0"
         />
 
-        <div className="space-y-5 pt-1">
-          {coreConcepts.map((concept) => (
-            <div
-              key={concept.index}
-              id={concept.anchorId}
-              className="bg-[#f3f1ec] p-5 sm:p-6 space-y-4 scroll-mt-16"
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <div className="font-display text-[18px] sm:text-[19px] font-bold text-[#141413] tabular-nums">
-                  <span className="text-[#1b3b82] font-sans font-semibold text-xs mr-2">{concept.index}</span>
+        {/* 桌面端：4 列 × 5 行统一对齐矩阵（第 1 列维度列 + 第 2–4 列淡雅区分的三大理念列） */}
+        <div className="hidden lg:grid lg:grid-cols-[112px_repeat(3,minmax(0,1fr))] xl:grid-cols-[124px_repeat(3,minmax(0,1fr))] lg:grid-rows-[auto_1fr_auto_auto_auto] gap-x-4 xl:gap-x-5 gap-y-0 flex-1 items-stretch">
+          {/* Row 1, Col 1: 左上角标 */}
+          <div className="col-start-1 row-start-1 border-t-[2.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413] px-2.5 py-3.5 xl:py-4 flex flex-col justify-between">
+            <span className="text-[14px] xl:text-[15px] font-bold text-[#141413]">维度</span>
+          </div>
+
+          {/* Row 1, Cols 2–4: 三大核心理念标题行（去除冗余指标串，按列区分顶线与底色） */}
+          {coreConcepts.map((concept, idx) => {
+            const colPos = idx === 0 ? "col-start-2" : idx === 1 ? "col-start-3" : "col-start-4";
+            const colTheme =
+              idx === 0
+                ? "bg-[#f4f1ea] border-t-[2.5px] border-t-[#141413]"
+                : idx === 1
+                  ? "bg-[#faf9f6] border-t-[2.5px] border-t-[#57534e] border-x border-x-[#e5e2da]"
+                  : "bg-[#eef2f7]/80 border-t-[2.5px] border-t-[#1b3b82]";
+            const badgeTone =
+              idx === 0 ? "text-[#141413]" : idx === 1 ? "text-[#57534e]" : "text-[#1b3b82]";
+
+            return (
+              <div
+                key={`head-${concept.index}`}
+                id={concept.anchorId}
+                className={`row-start-1 border-b-[1.5px] border-b-[#141413] px-4 py-3.5 xl:px-5 xl:py-4 flex flex-col justify-start gap-1.5 scroll-mt-16 ${colPos} ${colTheme}`}
+              >
+                <span className={`text-[11.5px] font-bold tabular-nums tracking-wider ${badgeTone}`}>
+                  核心理念 {concept.index}
+                </span>
+                <h3 className="font-display text-[16.5px] xl:text-[18px] font-bold text-[#141413] leading-[1.35]">
                   {concept.name}
-                </div>
-                <span className="text-xs text-[#57534e]">{concept.targets}</span>
+                </h3>
               </div>
+            );
+          })}
 
-              {/* 三列演进布局：第1列 为什么变化（整合原来） ➔ 第2列 现在 ➔ 第3列 实施主线 */}
-              <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1.04fr_1.1fr] gap-3.5 items-stretch">
-                {/* 第一列：为什么变化（整合原来痛点与原因分析） */}
-                <div className="bg-[#faf9f6]/90 p-4 flex flex-col justify-start gap-2.5">
-                  <div className="flex items-center justify-between text-xs font-semibold text-[#1b3b82]">
-                    <span>为什么变化</span>
-                    <span className="hidden lg:inline text-[#1b3b82]/60">➔</span>
+          {/* Row 2, Col 1: 维度 01 为什么变 */}
+          <div className="col-start-1 row-start-2 px-2.5 py-3.5 xl:py-4 flex flex-col justify-start">
+            <span className="text-[15px] xl:text-[16px] font-bold text-[#141413] leading-snug">
+              为什么变
+            </span>
+          </div>
+
+          {/* Row 2, Cols 2–4: 各理念的「为什么变」内容（连续列底色 + 横向顶部对齐） */}
+          {coreConcepts.map((concept, idx) => {
+            const colPos = idx === 0 ? "col-start-2" : idx === 1 ? "col-start-3" : "col-start-4";
+            const colTheme =
+              idx === 0
+                ? "bg-[#f4f1ea]"
+                : idx === 1
+                  ? "bg-[#faf9f6] border-x border-x-[#e5e2da]"
+                  : "bg-[#eef2f7]/80";
+
+            return (
+              <div
+                key={`why-${concept.index}`}
+                className={`row-start-2 px-4 py-3.5 xl:px-5 xl:py-4 flex flex-col justify-start gap-2.5 ${colPos} ${colTheme}`}
+              >
+                <div className="space-y-1">
+                  <div className="text-[13px] xl:text-[13.5px] font-bold text-[#44403c] leading-snug">
+                    原来：{concept.beforeTitle}
                   </div>
-
-                  <div className="space-y-2">
-                    <div className="text-[13.5px] font-bold text-[#57534e] leading-snug">
-                      原来：{concept.beforeTitle}
-                    </div>
-                    <p className="text-[13px] text-[#57534e] leading-[1.6]">
-                      {concept.beforeDesc}
-                    </p>
-                  </div>
-
-                  {concept.whyFormula ? (
-                    <div className="space-y-3 pt-1">
-                      <div className="bg-[#f3f1ec] px-3.5 py-2.5 space-y-1.5">
-                        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] font-semibold text-[#141413] leading-relaxed">
-                          <span>拦截金额 = (提款规模 + 红利规模) ×</span>
-                          <span className="inline-flex items-center gap-1 bg-[#faf9f6] px-2 py-0.5 text-[#9a3412] font-bold">
-                            套利规模
-                            <span className="text-[15px] font-extrabold leading-none">↓</span>
-                          </span>
-                          <span>×</span>
-                          <span className="inline-flex items-center gap-1 bg-[#faf9f6] px-2 py-0.5 text-[#1b3b82] font-bold">
-                            风控质量
-                            <span className="text-[15px] font-extrabold leading-none">↑</span>
-                          </span>
-                        </div>
-                        <div className="text-[12.5px] text-[#57534e] leading-relaxed">
-                          {concept.whyFormulaNote}
-                        </div>
-                      </div>
-
-                      <div className="space-y-2">
-                        {concept.whyPoints?.map((pt) => (
-                          <div
-                            key={pt.label}
-                            className="text-[13px] text-[#57534e] leading-[1.65] tabular-nums"
-                          >
-                            <span className="font-semibold text-[#141413] mr-1.5">
-                              {pt.label}：
-                            </span>
-                            {pt.text}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="space-y-2 pt-1">
-                      {concept.whyPoints?.map((pt) => (
-                        <div
-                          key={pt.label}
-                          className="text-[13px] sm:text-[13.5px] text-[#292524] leading-[1.65] tabular-nums"
-                        >
-                          <span className="font-semibold text-[#141413] mr-1.5">
-                            {pt.label}：
-                          </span>
-                          {pt.text}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {/* 第二列：现在 */}
-                <div className="bg-[#faf9f6] p-4 flex flex-col justify-start gap-2">
-                  <div className="flex items-center justify-between text-xs font-semibold text-[#1b3b82]">
-                    <span>现在</span>
-                    <span className="hidden lg:inline text-[#1b3b82]/60">➔</span>
-                  </div>
-                  <div className="text-[14.5px] font-bold text-[#141413] leading-snug">
-                    {concept.nowTitle}
-                  </div>
-                  <p className="text-[13px] sm:text-[13.5px] text-[#292524] leading-[1.64]">
-                    {concept.nowDesc}
+                  <p className="text-[12.5px] xl:text-[13px] text-[#57534e] leading-[1.58]">
+                    {concept.beforeDesc}
                   </p>
                 </div>
 
-                {/* 第三列：实施主线 */}
-                <div className="bg-[#faf9f6] p-4 flex flex-col justify-between gap-3">
-                  <div className="space-y-2">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-xs font-semibold text-[#1b3b82]">实施主线</span>
-                      <a
-                        href={concept.pillarHref}
-                        className="text-xs font-semibold text-[#1b3b82] hover:underline underline-offset-4 tabular-nums whitespace-nowrap"
-                      >
-                        {concept.pillarChapter} ↗
-                      </a>
+                {concept.whyFormula && (
+                  <div className="bg-[#faf9f6] border border-[#ddd9cf] px-3 py-2 space-y-1">
+                    <div className="flex flex-wrap items-center gap-x-1 gap-y-1 text-[12px] xl:text-[12.5px] font-semibold text-[#141413] leading-snug">
+                      <span>拦截金额 = (提款 + 红利) ×</span>
+                      <span className="inline-flex items-center gap-0.5 bg-[#f3f1ec] px-1.5 py-0.5 text-[#9a3412] font-bold">
+                        套利规模<span className="text-[13px] font-extrabold leading-none">↓</span>
+                      </span>
+                      <span>×</span>
+                      <span className="inline-flex items-center gap-0.5 bg-[#f3f1ec] px-1.5 py-0.5 text-[#1b3b82] font-bold">
+                        风控质量<span className="text-[13px] font-extrabold leading-none">↑</span>
+                      </span>
                     </div>
-                    <div className="text-[14.5px] font-bold text-[#141413] leading-snug">
-                      {concept.pillarTitle} · {concept.pillarDirective}
+                    <div className="text-[12px] text-[#57534e] leading-snug">
+                      {concept.whyFormulaNote}
                     </div>
-                    <p className="text-[13px] sm:text-[13.5px] text-[#292524] leading-[1.64]">
-                      {highlightNumbers(concept.pillarDetail)}
-                    </p>
                   </div>
+                )}
 
-                  <div className="text-[12.5px] text-[#78716c] pt-2 border-t border-[#e5e2da]">
-                    对应范围：<span className="font-semibold text-[#141413]">{concept.targets}</span>
-                  </div>
+                <div className="border-t border-dashed border-[#dcd8ce] pt-2.5 space-y-1.5">
+                  {concept.whyPoints?.map((pt) => (
+                    <div
+                      key={pt.label}
+                      className="text-[12.5px] xl:text-[13px] text-[#292524] leading-[1.58] tabular-nums"
+                    >
+                      <span className="font-semibold text-[#141413] mr-1">
+                        {pt.label}：
+                      </span>
+                      {pt.text}
+                    </div>
+                  ))}
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
+
+          {/* Row 3, Col 1: 维度 02 现在做法 */}
+          <div className="col-start-1 row-start-3 border-t border-t-[#e5e2da] px-2.5 py-3.5 xl:py-4 flex flex-col justify-start">
+            <span className="text-[15px] xl:text-[16px] font-bold text-[#141413] leading-snug">
+              现在做法
+            </span>
+          </div>
+
+          {/* Row 3, Cols 2–4: 各理念的「现在做法」内容（横向对齐） */}
+          {coreConcepts.map((concept, idx) => {
+            const colPos = idx === 0 ? "col-start-2" : idx === 1 ? "col-start-3" : "col-start-4";
+            const colTheme =
+              idx === 0
+                ? "bg-[#f4f1ea] border-t border-t-[#e5e2da]"
+                : idx === 1
+                  ? "bg-[#faf9f6] border-t border-t-[#e5e2da] border-x border-x-[#e5e2da]"
+                  : "bg-[#eef2f7]/80 border-t border-t-[#dce2ec]";
+
+            return (
+              <div
+                key={`now-${concept.index}`}
+                className={`row-start-3 px-4 py-3.5 xl:px-5 xl:py-4 flex flex-col justify-start gap-1.5 ${colPos} ${colTheme}`}
+              >
+                <div className="text-[13.5px] xl:text-[14.5px] font-bold text-[#141413] leading-snug">
+                  {concept.nowTitle}
+                </div>
+                <p className="text-[12.5px] xl:text-[13px] text-[#292524] leading-[1.58]">
+                  {concept.nowDesc}
+                </p>
+              </div>
+            );
+          })}
+
+          {/* Row 4, Col 1: 维度 03 实施主线 */}
+          <div className="col-start-1 row-start-4 border-t border-t-[#e5e2da] px-2.5 py-3.5 xl:py-4 flex flex-col justify-start">
+            <span className="text-[15px] xl:text-[16px] font-bold text-[#141413] leading-snug">
+              实施主线
+            </span>
+          </div>
+
+          {/* Row 4, Cols 2–4: 各理念的「实施主线」内容（横向对齐） */}
+          {coreConcepts.map((concept, idx) => {
+            const colPos = idx === 0 ? "col-start-2" : idx === 1 ? "col-start-3" : "col-start-4";
+            const colTheme =
+              idx === 0
+                ? "bg-[#f4f1ea] border-t border-t-[#e5e2da]"
+                : idx === 1
+                  ? "bg-[#faf9f6] border-t border-t-[#e5e2da] border-x border-x-[#e5e2da]"
+                  : "bg-[#eef2f7]/80 border-t border-t-[#dce2ec]";
+
+            return (
+              <div
+                key={`pillar-${concept.index}`}
+                className={`row-start-4 px-4 py-3.5 xl:px-5 xl:py-4 flex flex-col justify-start gap-1.5 ${colPos} ${colTheme}`}
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <div className="text-[13.5px] xl:text-[14.5px] font-bold text-[#141413] leading-snug">
+                    {concept.pillarTitle} · {concept.pillarDirective}
+                  </div>
+                  <a
+                    href={concept.pillarHref}
+                    className="text-xs font-semibold text-[#1b3b82] hover:underline underline-offset-4 tabular-nums whitespace-nowrap shrink-0"
+                  >
+                    {concept.pillarChapter} ↗
+                  </a>
+                </div>
+                <p className="text-[12.5px] xl:text-[13px] text-[#292524] leading-[1.56]">
+                  {highlightNumbers(concept.pillarDetail)}
+                </p>
+              </div>
+            );
+          })}
+
+          {/* Row 5, Col 1: 维度 04 核心目标（仅列规划指标，对应 0.2 看达成） */}
+          <div className="col-start-1 row-start-5 border-t border-t-[#e5e2da] border-b border-b-[#d6d2c8] px-2.5 py-3.5 xl:py-4 flex flex-col justify-start gap-1">
+            <span className="text-[15px] xl:text-[16px] font-bold text-[#141413] leading-snug">
+              核心目标
+            </span>
+            <a
+              href="#section-0.2"
+              className="text-[11.5px] font-semibold text-[#1b3b82] hover:underline underline-offset-4 tabular-nums"
+            >
+              见 0.2 达成 ↓
+            </a>
+          </div>
+
+          {/* Row 5, Cols 2–4: 各理念核心规划指标（仅指标名称，不含完成结果） */}
+          {coreConcepts.map((concept, idx) => {
+            const colPos = idx === 0 ? "col-start-2" : idx === 1 ? "col-start-3" : "col-start-4";
+            const colTheme =
+              idx === 0
+                ? "bg-[#f4f1ea] border-t border-t-[#e5e2da] border-b border-b-[#d6d2c8]"
+                : idx === 1
+                  ? "bg-[#faf9f6] border-t border-t-[#e5e2da] border-b border-b-[#d6d2c8] border-x border-x-[#e5e2da]"
+                  : "bg-[#eef2f7]/80 border-t border-t-[#dce2ec] border-b border-b-[#cbd5e1]";
+
+            return (
+              <div
+                key={`target-${concept.index}`}
+                className={`row-start-5 px-4 py-3.5 xl:px-5 xl:py-4 flex flex-col justify-start gap-1.5 tabular-nums ${colPos} ${colTheme}`}
+              >
+                {concept.coreTargets.map((item) => (
+                  <div
+                    key={item.label}
+                    className="flex items-baseline justify-between gap-3 text-[12.5px] leading-[1.5]"
+                  >
+                    <span
+                      className={`shrink-0 ${
+                        item.accent ? "font-bold text-[#1b3b82]" : "font-semibold text-[#57534e]"
+                      }`}
+                    >
+                      {item.label}
+                    </span>
+                    <span className="text-right font-medium text-[#141413]">{item.value}</span>
+                  </div>
+                ))}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* 移动端 / 平板端：逐理念纵向卡片 */}
+        <div className="lg:hidden space-y-5 pt-1">
+          {coreConcepts.map((concept, idx) => {
+            const cardTheme =
+              idx === 0
+                ? "bg-[#f4f1ea] border-t-[2.5px] border-t-[#141413]"
+                : idx === 1
+                  ? "bg-[#faf9f6] border border-[#e5e2da] border-t-[2.5px] border-t-[#57534e]"
+                  : "bg-[#eef2f7]/80 border-t-[2.5px] border-t-[#1b3b82]";
+
+            return (
+              <div key={`mobile-${concept.index}`} className={`p-5 space-y-4 ${cardTheme}`}>
+                <div className="pb-3 border-b border-[#141413] space-y-1.5">
+                  <div className="text-xs font-bold text-[#1b3b82] tabular-nums">
+                    核心理念 {concept.index}
+                  </div>
+                  <h3 className="font-display text-[17.5px] font-bold text-[#141413] leading-snug">
+                    {concept.name}
+                  </h3>
+                </div>
+
+                <div className="space-y-2">
+                  <div className="text-xs font-bold text-[#1b3b82]">为什么变</div>
+                  <div className="text-[13.5px] font-bold text-[#44403c]">原来：{concept.beforeTitle}</div>
+                  <p className="text-[13px] text-[#57534e] leading-relaxed">{concept.beforeDesc}</p>
+                  <div className="border-t border-dashed border-[#dcd8ce] pt-2 space-y-1.5">
+                    {concept.whyPoints?.map((pt) => (
+                      <div key={pt.label} className="text-[13px] text-[#292524] leading-relaxed">
+                        <span className="font-semibold text-[#141413] mr-1">{pt.label}：</span>
+                        {pt.text}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="border-t border-[#e5e2da] pt-3.5 space-y-1.5">
+                  <div className="text-xs font-bold text-[#1b3b82]">现在做法</div>
+                  <div className="text-[14px] font-bold text-[#141413]">{concept.nowTitle}</div>
+                  <p className="text-[13px] text-[#292524] leading-relaxed">{concept.nowDesc}</p>
+                </div>
+
+                <div className="border-t border-[#e5e2da] pt-3.5 space-y-1.5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-xs font-bold text-[#1b3b82]">实施主线</span>
+                    <a href={concept.pillarHref} className="text-xs font-semibold text-[#1b3b82]">
+                      {concept.pillarChapter} ↗
+                    </a>
+                  </div>
+                  <div className="text-[14px] font-bold text-[#141413]">
+                    {concept.pillarTitle} · {concept.pillarDirective}
+                  </div>
+                  <p className="text-[13px] text-[#292524] leading-relaxed">
+                    {highlightNumbers(concept.pillarDetail)}
+                  </p>
+                </div>
+
+                <div className="border-t border-[#e5e2da] pt-3.5 space-y-1.5 tabular-nums">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-xs font-bold text-[#1b3b82]">核心目标</span>
+                    <a href="#section-0.2" className="text-xs font-semibold text-[#1b3b82]">
+                      见 0.2 达成 ↓
+                    </a>
+                  </div>
+                  {concept.coreTargets.map((item) => (
+                    <div key={item.label} className="flex items-baseline justify-between gap-2 text-[13px]">
+                      <span
+                        className={item.accent ? "font-bold text-[#1b3b82]" : "font-semibold text-[#57534e]"}
+                      >
+                        {item.label}
+                      </span>
+                      <span className="font-medium text-[#141413] text-right">{item.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 

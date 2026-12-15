@@ -1,21 +1,5 @@
 import React from "react";
-import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  LabelList,
-} from "recharts";
-import { ReportChartCard, ReportChartLegend, ReportSubmoduleHeader } from "../../ReportSections";
-import {
-  chartAxisTick,
-  chartColors,
-  chartTooltipItemStyle,
-  chartTooltipStyle,
-} from "./chartStyles";
+import { ReportSubmoduleHeader, ReportTableFrame } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 interface OrgMetricRow {
@@ -33,12 +17,22 @@ interface OrgDirection {
   rows: OrgMetricRow[];
 }
 
-const headcountTrendData = [
+interface HeadcountTrendRow {
+  period: string;
+  site: number;
+  outsource: number;
+  remote: number;
+  total: number;
+  isCurrent?: boolean;
+  isTarget?: boolean;
+}
+
+const headcountTrendData: HeadcountTrendRow[] = [
   { period: "26 Q1", site: 365, outsource: 131, remote: 19, total: 515 },
   { period: "26 Q2", site: 366, outsource: 121, remote: 0, total: 487 },
   { period: "26 Q3", site: 356, outsource: 100, remote: 0, total: 456 },
-  { period: "当前", site: 356, outsource: 0, remote: 0, total: 356 },
-  { period: "26 Q4(目标)", site: 288, outsource: 0, remote: 0, total: 288 },
+  { period: "当前", site: 356, outsource: 0, remote: 0, total: 356, isCurrent: true },
+  { period: "26 Q4(目标)", site: 288, outsource: 0, remote: 0, total: 288, isTarget: true },
 ];
 
 export const PersonnelDistribution: React.FC = () => {
@@ -184,106 +178,85 @@ export const PersonnelDistribution: React.FC = () => {
           ))}
         </div>
 
-        {/* 3. 下部：编制结构演进堆叠图 + 当前四职场分布 */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
-          <div className="lg:col-span-7 flex flex-col">
-            <ReportChartCard
-              title="编制结构季度演进（26 Q1 ➔ Q4 目标）"
-              subtitle="外包与远程全部清零，在岗架构转为全职集中办公 · 单位：人"
-              bodyHeight="h-[250px]"
-              legend={
-                <ReportChartLegend
-                  items={[
-                    { label: "场地全职", color: chartColors.blue },
-                    { label: "外包人员", color: "#9c968c" },
-                    { label: "远程人员", color: chartColors.ink },
-                  ]}
-                />
-              }
-              footnote="注：26 Q4（288 人）为依托云盾提效后的编制收口目标，实际期末编制【待补充】。"
-            >
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={headcountTrendData}
-                  margin={{ top: 28, right: 16, left: 4, bottom: 6 }}
-                  barSize={44}
-                >
-                  <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={false} />
-                  <XAxis
-                    dataKey="period"
-                    tick={chartAxisTick}
-                    axisLine={{ stroke: chartColors.line }}
-                    tickLine={false}
-                  />
-                  <YAxis
-                    tick={{ ...chartAxisTick, fontSize: 12 }}
-                    axisLine={false}
-                    tickLine={false}
-                    width={42}
-                    domain={[0, 600]}
-                    ticks={[0, 150, 300, 450, 600]}
-                  />
-                  <Tooltip
-                    cursor={{ fill: "rgba(243, 241, 236, 0.7)" }}
-                    contentStyle={chartTooltipStyle}
-                    itemStyle={chartTooltipItemStyle}
-                    formatter={(val: any, name: string) => [`${val} 人`, name]}
-                  />
-                  <Bar
-                    dataKey="site"
-                    name="场地全职"
-                    stackId="hc"
-                    fill={chartColors.blue}
-                    isAnimationActive={false}
-                  />
-                  <Bar
-                    dataKey="outsource"
-                    name="外包人员"
-                    stackId="hc"
-                    fill="#9c968c"
-                    isAnimationActive={false}
-                  />
-                  <Bar
-                    dataKey="remote"
-                    name="远程人员"
-                    stackId="hc"
-                    fill={chartColors.ink}
-                    isAnimationActive={false}
-                  >
-                    <LabelList
-                      dataKey="total"
-                      position="top"
-                      content={({ x, y, width, value, index }: any) => {
-                        const isTarget = index === headcountTrendData.length - 1;
-                        return (
-                          <text
-                            x={Number(x) + Number(width) / 2}
-                            y={Number(y) - 8}
-                            textAnchor="middle"
-                            fill={isTarget ? chartColors.blue : chartColors.ink}
-                            fontSize={13}
-                            fontWeight={700}
-                            fontFamily="var(--font-sans, sans-serif)"
-                          >
-                            {value}人
-                          </text>
-                        );
-                      }}
-                    />
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </ReportChartCard>
+        {/* 3. 下部：编制结构季度演进表格 + 当前四职场分布（等宽双栏） */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 items-stretch">
+          <div className="flex flex-col gap-3 min-w-0">
+            <ReportSubmoduleHeader
+              title="人员变化"
+            />
+
+            <div className="flex-1 flex flex-col justify-between gap-3">
+              <ReportTableFrame>
+                <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[420px] tabular-nums">
+                  <thead>
+                    <tr>
+                      <th className="w-[24%]">阶段</th>
+                      <th className="w-[19%] text-right">场地全职</th>
+                      <th className="w-[19%] text-right">外包人员</th>
+                      <th className="w-[19%] text-right">远程人员</th>
+                      <th className="w-[19%] text-right">总编制</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {headcountTrendData.map((row) => (
+                      <tr
+                        key={row.period}
+                        className={row.isCurrent ? "bg-[#f3f1ec]/70" : undefined}
+                      >
+                        <td
+                          className={`font-semibold whitespace-nowrap ${
+                            row.isTarget
+                              ? "text-[#1b3b82]"
+                              : row.isCurrent
+                                ? "text-[#141413]"
+                                : "text-[#292524]"
+                          }`}
+                        >
+                          {row.period}
+                        </td>
+                        <td className="text-right font-medium text-[#141413]">
+                          {row.site}
+                        </td>
+                        <td
+                          className={`text-right ${
+                            row.outsource === 0 ? "text-[#78716c]" : "text-[#292524]"
+                          }`}
+                        >
+                          {row.outsource}
+                        </td>
+                        <td
+                          className={`text-right ${
+                            row.remote === 0 ? "text-[#78716c]" : "text-[#292524]"
+                          }`}
+                        >
+                          {row.remote}
+                        </td>
+                        <td
+                          className={`text-right font-bold ${
+                            row.isTarget
+                              ? "text-[#1b3b82]"
+                              : row.isCurrent
+                                ? "text-[#141413]"
+                                : "text-[#292524]"
+                          }`}
+                        >
+                          {row.total}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </ReportTableFrame>
+
+              <p className="text-xs text-[#57534e] leading-relaxed tabular-nums">
+                注：外包与远程全部清零，在岗架构转为全职集中办公；26 Q4（288 人）为依托云盾提效后的编制收口目标，实际期末编制【待补充】。
+              </p>
+            </div>
           </div>
 
-          <div className="lg:col-span-5 flex flex-col gap-3">
+          <div className="flex flex-col gap-3 min-w-0">
             <ReportSubmoduleHeader
-              title="当前四职场分布"
-              rightContent={
-                <span className="tabular-nums">
-                  在岗全职 <span className="font-semibold text-[#141413]">356 人</span>
-                </span>
-              }
+              title="人员分布"
             />
 
             <div className="flex-1 bg-[#f3f1ec] p-6 flex flex-col justify-between gap-6">

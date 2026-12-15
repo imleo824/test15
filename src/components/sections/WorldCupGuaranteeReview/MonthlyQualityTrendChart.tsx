@@ -312,48 +312,21 @@ const renderStackedTotalLabel = ({ x, y, width, value, index }: any) => {
   const isPeak = index === 2; // Q3 1,338.0万
   const isLast = index === quarterlyQualityData.length - 1;
   return (
-    <g>
-      {isPeak && (
-        <g>
-          <text
-            x={cx}
-            y={22}
-            textAnchor="middle"
-            fill="#1b3b82"
-            fontSize={12}
-            fontWeight={700}
-            fontFamily="var(--font-sans, sans-serif)"
-          >
-            Q3 含世界杯赛事期
-          </text>
-          <line
-            x1={cx}
-            y1={28}
-            x2={cx}
-            y2={48}
-            stroke="#1b3b82"
-            strokeWidth={1.15}
-            strokeDasharray="2.5 2.5"
-            strokeOpacity={0.75}
-          />
-        </g>
-      )}
-      <text
-        x={cx}
-        y={y - 8}
-        textAnchor="middle"
-        fill={isPeak ? "#1b3b82" : "#292524"}
-        fontSize={13.5}
-        fontWeight={isPeak || isLast ? 700 : 600}
-        fontFamily="var(--font-sans, sans-serif)"
-        paintOrder="stroke fill"
-        stroke="#faf9f6"
-        strokeWidth={3.5}
-        strokeLinejoin="round"
-      >
-        {value}
-      </text>
-    </g>
+    <text
+      x={cx}
+      y={y - 8}
+      textAnchor="middle"
+      fill={isPeak ? "#1b3b82" : "#292524"}
+      fontSize={13.5}
+      fontWeight={isPeak || isLast ? 700 : 600}
+      fontFamily="var(--font-sans, sans-serif)"
+      paintOrder="stroke fill"
+      stroke="#faf9f6"
+      strokeWidth={3.5}
+      strokeLinejoin="round"
+    >
+      {value}
+    </text>
   );
 };
 

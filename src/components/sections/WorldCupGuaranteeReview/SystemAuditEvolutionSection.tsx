@@ -9,6 +9,7 @@ import { MonthlyQualityTrendChart } from "./MonthlyQualityTrendChart";
 import { SystemAuditMonthlyTrendChart } from "./SystemAuditMonthlyTrendChart";
 import { CloudShieldTopLevelFramework } from "./CloudShieldTopLevelFramework";
 import { CloudShieldSystemDetails } from "./CloudShieldSystemDetails";
+import { InterceptionScissorValidation } from "./InterceptionScissorValidation";
 
 interface CoreBenefitItem {
   target: string;
@@ -141,252 +142,315 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         <CloudShieldSystemDetails />
       </div>
 
-      {/* 4.2 审单模式变化 */}
+      {/* 4.3 云盾体系：出单结构 */}
       <div className="report-module-stack">
         <ReportSectionHeader
-          title="4.2 审单模式变化"
-          rightContent={<span className="tabular-nums">系统自动占比 50.0% ➔ 65.0% ➔ 上限 75.0%</span>}
+          title="4.3 云盾体系：出单结构"
+          rightContent={<span className="tabular-nums">系统自动占比 50.0% ➔ 65.0% ➔ 近期 75.0% ➔ 极限 80.0%</span>}
         />
 
         <SummaryBox
-          lead="审单转向「[[系统自动为主、人工复核为辅]]」，扩大自动放行并把 [[75%]] 设为兼顾人效与资损安全的上限。"
+          lead="审单转向「[[系统自动为主、人工复核为辅]]」，持续扩大自动放行：近期目标推向 [[75%]]（人工降至 25%），极限目标推向 [[80%]]（人工压降至 20%）。"
         />
 
-        {/* 统一四块视图：三柱同轴演进（过去 / 现在 / 目标）+ 大括号直连构成拆解 */}
+        {/* 统一视图：四阶段同轴演进（过去 / 现在 / 目标（近期） / 目标（极限））+ 顶部折线直连构成拆解 */}
         <div className="report-module-stack">
-          {/* 桌面端（md+）：每阶段拆分为「系统」与「人工」窄柱紧邻并列对比，仅钴蓝提升空间引出开放式拆解 */}
+          {/* 桌面端（md+）：四阶段双柱并列对比 + 目标（近期）+10% 构成拆解 */}
           <div className="hidden md:block">
             <svg
-              viewBox="0 0 960 296"
+              viewBox="0 0 1040 304"
               className="w-full h-auto select-none block"
               role="img"
-              aria-label="审单模式双柱演进图：过去系统 50.0% 与人工 50.0%，现在系统 65.0% 与人工 35.0%，目标系统 75.0%（含 10.0% 钴蓝提升空间）与人工 25.0%，并通过水平直线将提升空间 10.0% 构成与人工底线 25.0% 留存合并拆解"
+              aria-label="审单模式双柱演进图：过去系统 50.0% 与人工 50.0%，现在系统 65.0% 与人工 35.0%，目标（近期）系统 75.0%（含 10.0% 钴蓝提升空间）与人工 25.0%，目标（极限）系统 80.0%（含 15.0% 钴蓝提升空间）与人工 20.0%，并通过顶部折线将近期提升空间 10.0% 构成与近期人工占比 25.0% 拆解展示"
             >
-              {/* 纵轴基准线（0% -> 100%，总高 220px，y=24..244，1% = 2.2px） */}
-              <line x1="44" y1="24" x2="452" y2="24" stroke="#e5e2da" strokeWidth="1" strokeDasharray="3 3" />
-              <line x1="44" y1="134" x2="452" y2="134" stroke="#cfcbc2" strokeWidth="1" strokeDasharray="3 3" />
-              <line x1="44" y1="244" x2="452" y2="244" stroke="#cfcbc2" strokeWidth="1.25" />
+              {/* 纵轴基准线（0% -> 100%，总高 220px，y=30..250，1% = 2.2px） */}
+              <line x1="46" y1="30" x2="516" y2="30" stroke="#e5e2da" strokeWidth="1" strokeDasharray="3 3" />
+              <line x1="46" y1="140" x2="516" y2="140" stroke="#cfcbc2" strokeWidth="1" strokeDasharray="3 3" />
+              <line x1="46" y1="250" x2="516" y2="250" stroke="#cfcbc2" strokeWidth="1.25" />
 
-              <text x="38" y="28" textAnchor="end" fill="#78716c" fontSize="11" fontFamily="var(--font-sans, sans-serif)">
+              <text x="40" y="34" textAnchor="end" fill="#78716c" fontSize="11" fontFamily="var(--font-sans, sans-serif)">
                 100%
               </text>
-              <text x="38" y="138" textAnchor="end" fill="#78716c" fontSize="11" fontFamily="var(--font-sans, sans-serif)">
+              <text x="40" y="144" textAnchor="end" fill="#78716c" fontSize="11" fontFamily="var(--font-sans, sans-serif)">
                 50%
               </text>
-              <text x="38" y="248" textAnchor="end" fill="#78716c" fontSize="11" fontFamily="var(--font-sans, sans-serif)">
+              <text x="40" y="254" textAnchor="end" fill="#78716c" fontSize="11" fontFamily="var(--font-sans, sans-serif)">
                 0%
               </text>
 
               {/* 阶段 1：过去（基线）— 系统 50.0%（深墨灰）+ 人工 50.0%（浅暖灰） */}
               <g>
-                <rect x="60" y="134" width="44" height="110" fill="#292524" />
-                <text x="82" y="126" textAnchor="middle" fill="#141413" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <rect x="58" y="140" width="38" height="110" fill="#292524" />
+                <text x="77" y="132" textAnchor="middle" fill="#141413" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   50.0%
                 </text>
-                <text x="82" y="261" textAnchor="middle" fill="#292524" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <text x="77" y="267" textAnchor="middle" fill="#292524" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   系统
                 </text>
 
-                <rect x="108" y="134" width="44" height="110" fill="#cfcbc2" />
-                <text x="130" y="126" textAnchor="middle" fill="#57534e" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <rect x="100" y="140" width="38" height="110" fill="#cfcbc2" />
+                <text x="119" y="132" textAnchor="middle" fill="#57534e" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   50.0%
                 </text>
-                <text x="130" y="261" textAnchor="middle" fill="#78716c" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <text x="119" y="267" textAnchor="middle" fill="#78716c" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   人工
                 </text>
 
-                <text x="106" y="286" textAnchor="middle" fill="#57534e" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <text x="98" y="292" textAnchor="middle" fill="#57534e" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   过去（基线）
                 </text>
               </g>
 
               {/* 阶段流向箭头 1 -> 2 */}
-              <text x="175" y="286" textAnchor="middle" fill="#78716c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+              <text x="157" y="292" textAnchor="middle" fill="#78716c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 →
               </text>
 
               {/* 阶段 2：现在（全量）— 系统 65.0%（深墨灰）+ 人工 35.0%（浅暖灰） */}
               <g>
-                <rect x="198" y="101" width="44" height="143" fill="#292524" />
-                <text x="220" y="93" textAnchor="middle" fill="#141413" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <rect x="176" y="107" width="38" height="143" fill="#292524" />
+                <text x="195" y="99" textAnchor="middle" fill="#141413" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   65.0%
                 </text>
-                <text x="220" y="261" textAnchor="middle" fill="#292524" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <text x="195" y="267" textAnchor="middle" fill="#292524" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   系统
                 </text>
 
-                <rect x="246" y="167" width="44" height="77" fill="#cfcbc2" />
-                <text x="268" y="159" textAnchor="middle" fill="#57534e" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <rect x="218" y="173" width="38" height="77" fill="#cfcbc2" />
+                <text x="237" y="165" textAnchor="middle" fill="#57534e" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   35.0%
                 </text>
-                <text x="268" y="261" textAnchor="middle" fill="#78716c" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <text x="237" y="267" textAnchor="middle" fill="#78716c" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   人工
                 </text>
 
-                <text x="244" y="286" textAnchor="middle" fill="#57534e" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <text x="216" y="292" textAnchor="middle" fill="#57534e" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   现在（全量）
                 </text>
               </g>
 
               {/* 阶段流向箭头 2 -> 3 */}
-              <text x="313" y="286" textAnchor="middle" fill="#78716c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+              <text x="275" y="292" textAnchor="middle" fill="#78716c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 →
               </text>
 
-              {/* 阶段 3：目标（极限）— 系统 75.0%（65% 深墨灰 + 10% 钴蓝提升空间）+ 人工 25.0%（浅暖灰） */}
+              {/* 阶段 3：目标（近期）— 系统 75.0%（65% 深墨灰 + 10% 钴蓝提升空间）+ 人工 25.0%（浅暖灰） */}
               <g>
-                <rect x="336" y="79" width="44" height="22" fill="#1b3b82" />
-                <line x1="336" y1="101" x2="380" y2="101" stroke="#faf9f6" strokeWidth="1" />
-                <text x="358" y="94.5" textAnchor="middle" fill="#faf9f6" fontSize="11" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <rect x="294" y="85" width="38" height="22" fill="#1b3b82" />
+                <line x1="294" y1="107" x2="332" y2="107" stroke="#faf9f6" strokeWidth="1" />
+                <text x="313" y="100.5" textAnchor="middle" fill="#faf9f6" fontSize="10.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   +10%
                 </text>
-                <rect x="336" y="101" width="44" height="143" fill="#292524" />
-                <text x="358" y="177" textAnchor="middle" fill="#faf9f6" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <rect x="294" y="107" width="38" height="143" fill="#292524" />
+                <text x="313" y="183" textAnchor="middle" fill="#faf9f6" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   65.0%
                 </text>
-                <text x="358" y="71" textAnchor="middle" fill="#141413" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  目标 75.0%
+                <text x="313" y="77" textAnchor="middle" fill="#141413" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                  近期 75.0%
                 </text>
-                <text x="358" y="261" textAnchor="middle" fill="#292524" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <text x="313" y="267" textAnchor="middle" fill="#292524" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   系统
                 </text>
 
-                <rect x="384" y="189" width="44" height="55" fill="#cfcbc2" />
-                <text x="406" y="181" textAnchor="middle" fill="#57534e" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <rect x="336" y="195" width="38" height="55" fill="#cfcbc2" />
+                <text x="355" y="187" textAnchor="middle" fill="#57534e" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   25.0%
                 </text>
-                <text x="406" y="261" textAnchor="middle" fill="#78716c" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <text x="355" y="267" textAnchor="middle" fill="#78716c" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   人工
                 </text>
 
-                <text x="382" y="286" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <text x="334" y="292" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                  目标（近期）
+                </text>
+              </g>
+
+              {/* 阶段流向箭头 3 -> 4 */}
+              <text x="393" y="292" textAnchor="middle" fill="#78716c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+                →
+              </text>
+
+              {/* 阶段 4：目标（极限）— 系统 80.0%（65% 深墨灰 + 15% 钴蓝提升空间）+ 人工 20.0%（浅暖灰） */}
+              <g>
+                <rect x="412" y="74" width="38" height="33" fill="#1b3b82" />
+                <line x1="412" y1="107" x2="450" y2="107" stroke="#faf9f6" strokeWidth="1" />
+                <text x="431" y="94.5" textAnchor="middle" fill="#faf9f6" fontSize="10.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                  +15%
+                </text>
+                <rect x="412" y="107" width="38" height="143" fill="#292524" />
+                <text x="431" y="183" textAnchor="middle" fill="#faf9f6" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                  65.0%
+                </text>
+                <text x="431" y="66" textAnchor="middle" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                  极限 80.0%
+                </text>
+                <text x="431" y="267" textAnchor="middle" fill="#292524" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                  系统
+                </text>
+
+                <rect x="454" y="206" width="38" height="44" fill="#cfcbc2" />
+                <text x="473" y="198" textAnchor="middle" fill="#57534e" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                  20.0%
+                </text>
+                <text x="473" y="267" textAnchor="middle" fill="#78716c" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                  人工
+                </text>
+
+                <text x="452" y="292" textAnchor="middle" fill="#1b3b82" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   目标（极限）
                 </text>
               </g>
 
-              {/* 唯一大括号：由「+10%」(y=80..100, 中点 y=90) 水平直线直连右侧开放式发丝构成表 */}
+              {/* 顶部无交叉折线：由目标（近期）「+10%」(y=86..106, 中点 y=96) 经顶部空白区直连右侧构成表 */}
               <g>
                 <path
-                  d="M 384 80 Q 391 80 391 84 L 391 86 Q 391 90 398 90 Q 391 90 391 94 L 391 96 Q 391 100 384 100"
+                  d="M 335 86 Q 341 86 341 90 L 341 92 Q 341 96 347 96 Q 341 96 341 100 L 341 102 Q 341 106 335 106"
                   fill="none"
                   stroke="#1b3b82"
                   strokeWidth="1.4"
                   strokeLinecap="round"
                 />
-                <line x1="398" y1="90" x2="480" y2="90" stroke="#1b3b82" strokeWidth="1.35" />
-                <circle cx="480" cy="90" r="2.75" fill="#1b3b82" />
+                <polyline
+                  points="347,96 359,96 359,14 576,14 576,26"
+                  fill="none"
+                  stroke="#1b3b82"
+                  strokeWidth="1.35"
+                />
+                <circle cx="576" cy="26" r="2.75" fill="#1b3b82" />
 
-                <rect x="480" y="20" width="468" height="140" fill="#f3f1ec" fillOpacity="0.6" />
-                <line x1="480" y1="20" x2="948" y2="20" stroke="#1b3b82" strokeWidth="2" />
-                <line x1="480" y1="160" x2="948" y2="160" stroke="#cfcbc2" strokeWidth="1" />
+                <rect x="548" y="26" width="480" height="142" fill="#f3f1ec" fillOpacity="0.6" />
+                <line x1="548" y1="26" x2="1028" y2="26" stroke="#1b3b82" strokeWidth="2" />
+                <line x1="548" y1="168" x2="1028" y2="168" stroke="#cfcbc2" strokeWidth="1" />
 
-                <text x="498" y="41" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  提升空间 10.0% 构成
+                <text x="566" y="47" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                  近期提升空间 10.0% 构成
                 </text>
-                <text x="930" y="41" textAnchor="end" fill="#57534e" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                  当前人工 35% ➔ 释放 10% · 留底 25%
+                <text x="1010" y="47" textAnchor="end" fill="#57534e" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                  当前人工 35% ➔ 释放 10% · 降至 25%
                 </text>
-                <line x1="498" y1="50" x2="930" y2="50" stroke="#e5e2da" strokeWidth="1" />
+                <line x1="566" y1="56" x2="1010" y2="56" stroke="#e5e2da" strokeWidth="1" />
 
-                <text x="498" y="70" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <text x="566" y="77" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   强关联多账号
                 </text>
-                <text x="588" y="70" fill="#292524" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+                <text x="658" y="77" fill="#292524" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
                   当前 10% ➔ 降到 5%，<tspan fill="#1b3b82" fontWeight="700">释放 5%</tspan>
-                  <tspan fill="#78716c">（识别边界内极限优化）</tspan>
+                  <tspan fill="#78716c">（识别边界内压缩优化）</tspan>
                 </text>
 
-                <text x="498" y="92" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <text x="566" y="99" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   其他风险订单
                 </text>
-                <text x="588" y="92" fill="#292524" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+                <text x="658" y="99" fill="#292524" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
                   当前 10% ➔ 降到 5%，<tspan fill="#1b3b82" fontWeight="700">释放 5%</tspan>
                   <tspan fill="#78716c">（策略调优降低误拦）</tspan>
                 </text>
 
-                <text x="498" y="114" fill="#57534e" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <text x="566" y="121" fill="#57534e" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   存量风控标签
                 </text>
-                <text x="588" y="114" fill="#57534e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+                <text x="658" y="121" fill="#57534e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
                   当前 15% ➔ 维持 15%，释放 0%
-                  <tspan fill="#78716c">（保留人工复核，暂无压缩空间）</tspan>
+                  <tspan fill="#78716c">（保留人工复核，近期不压缩）</tspan>
                 </text>
 
-                <line x1="498" y1="128" x2="930" y2="128" stroke="#e5e2da" strokeWidth="1" />
-                <text x="498" y="147" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  可释放提升空间：10.0%（5% + 5%）
+                <line x1="566" y1="135" x2="1010" y2="135" stroke="#e5e2da" strokeWidth="1" />
+                <text x="566" y="154" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                  近期可释放空间：10.0%（5% + 5%）
                 </text>
-                <text x="930" y="147" textAnchor="end" fill="#57534e" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                  人工留底：25.0%（5% + 5% + 15%）
+                <text x="1010" y="154" textAnchor="end" fill="#57534e" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                  近期人工占比：25.0%（5% + 5% + 15%）
+                </text>
+
+                <text x="548" y="190" fill="#57534e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+                  注：目标（近期）锚定 75.0% / 25.0%（释放 10%）；
+                  <tspan fill="#1b3b82" fontWeight="700">目标（极限）</tspan>
+                  进一步推向 80.0% / 20.0%（较当前合计释放 15%）。
                 </text>
               </g>
             </svg>
           </div>
 
-          {/* 移动端（< md）：紧凑窄双柱并列对比图 + 开放式提升空间构成条 */}
+          {/* 移动端（< md）：四阶段紧凑双柱并列对比图 + 近期提升空间构成条 */}
           <div className="md:hidden space-y-5">
             <svg
-              viewBox="0 0 540 278"
+              viewBox="0 0 580 282"
               className="w-full h-auto select-none block"
               role="img"
-              aria-label="审单模式双柱演进：过去系统 50.0% 与人工 50.0%，现在系统 65.0% 与人工 35.0%，目标系统 75.0%（钴蓝提升空间 10.0%）与人工 25.0%"
+              aria-label="审单模式双柱演进：过去系统 50.0% 与人工 50.0%，现在系统 65.0% 与人工 35.0%，目标（近期）系统 75.0%（钴蓝提升空间 10.0%）与人工 25.0%，目标（极限）系统 80.0%（钴蓝提升空间 15.0%）与人工 20.0%"
             >
-              <line x1="44" y1="24" x2="496" y2="24" stroke="#e5e2da" strokeWidth="1" strokeDasharray="3 3" />
-              <line x1="44" y1="124" x2="496" y2="124" stroke="#cfcbc2" strokeWidth="1" strokeDasharray="3 3" />
-              <line x1="44" y1="224" x2="496" y2="224" stroke="#cfcbc2" strokeWidth="1.25" />
+              <line x1="44" y1="30" x2="554" y2="30" stroke="#e5e2da" strokeWidth="1" strokeDasharray="3 3" />
+              <line x1="44" y1="130" x2="554" y2="130" stroke="#cfcbc2" strokeWidth="1" strokeDasharray="3 3" />
+              <line x1="44" y1="230" x2="554" y2="230" stroke="#cfcbc2" strokeWidth="1.25" />
 
-              <text x="38" y="28" textAnchor="end" fill="#78716c" fontSize="11" fontFamily="var(--font-sans, sans-serif)">100%</text>
-              <text x="38" y="128" textAnchor="end" fill="#78716c" fontSize="11" fontFamily="var(--font-sans, sans-serif)">50%</text>
-              <text x="38" y="228" textAnchor="end" fill="#78716c" fontSize="11" fontFamily="var(--font-sans, sans-serif)">0%</text>
+              <text x="38" y="34" textAnchor="end" fill="#78716c" fontSize="11" fontFamily="var(--font-sans, sans-serif)">100%</text>
+              <text x="38" y="134" textAnchor="end" fill="#78716c" fontSize="11" fontFamily="var(--font-sans, sans-serif)">50%</text>
+              <text x="38" y="234" textAnchor="end" fill="#78716c" fontSize="11" fontFamily="var(--font-sans, sans-serif)">0%</text>
 
               {/* 过去（基线） */}
-              <rect x="74" y="124" width="44" height="100" fill="#292524" />
-              <text x="96" y="116" textAnchor="middle" fill="#141413" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">50.0%</text>
-              <text x="96" y="241" textAnchor="middle" fill="#292524" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">系统</text>
+              <rect x="64" y="130" width="38" height="100" fill="#292524" />
+              <text x="83" y="122" textAnchor="middle" fill="#141413" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">50.0%</text>
+              <text x="83" y="247" textAnchor="middle" fill="#292524" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">系统</text>
 
-              <rect x="122" y="124" width="44" height="100" fill="#cfcbc2" />
-              <text x="144" y="116" textAnchor="middle" fill="#57534e" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">50.0%</text>
-              <text x="144" y="241" textAnchor="middle" fill="#78716c" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">人工</text>
-              <text x="120" y="264" textAnchor="middle" fill="#57534e" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">过去（基线）</text>
+              <rect x="106" y="130" width="38" height="100" fill="#cfcbc2" />
+              <text x="125" y="122" textAnchor="middle" fill="#57534e" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">50.0%</text>
+              <text x="125" y="247" textAnchor="middle" fill="#78716c" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">人工</text>
+              <text x="104" y="270" textAnchor="middle" fill="#57534e" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">过去（基线）</text>
 
-              <text x="194" y="264" textAnchor="middle" fill="#78716c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">→</text>
+              <text x="166" y="270" textAnchor="middle" fill="#78716c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">→</text>
 
               {/* 现在（全量） */}
-              <rect x="222" y="94" width="44" height="130" fill="#292524" />
-              <text x="244" y="86" textAnchor="middle" fill="#141413" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
-              <text x="244" y="241" textAnchor="middle" fill="#292524" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">系统</text>
+              <rect x="188" y="100" width="38" height="130" fill="#292524" />
+              <text x="207" y="92" textAnchor="middle" fill="#141413" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
+              <text x="207" y="247" textAnchor="middle" fill="#292524" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">系统</text>
 
-              <rect x="270" y="154" width="44" height="70" fill="#cfcbc2" />
-              <text x="292" y="146" textAnchor="middle" fill="#57534e" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">35.0%</text>
-              <text x="292" y="241" textAnchor="middle" fill="#78716c" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">人工</text>
-              <text x="268" y="264" textAnchor="middle" fill="#57534e" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">现在（全量）</text>
+              <rect x="230" y="160" width="38" height="70" fill="#cfcbc2" />
+              <text x="249" y="152" textAnchor="middle" fill="#57534e" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">35.0%</text>
+              <text x="249" y="247" textAnchor="middle" fill="#78716c" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">人工</text>
+              <text x="228" y="270" textAnchor="middle" fill="#57534e" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">现在（全量）</text>
 
-              <text x="342" y="264" textAnchor="middle" fill="#78716c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">→</text>
+              <text x="290" y="270" textAnchor="middle" fill="#78716c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">→</text>
+
+              {/* 目标（近期） */}
+              <rect x="312" y="80" width="38" height="20" fill="#1b3b82" />
+              <line x1="312" y1="100" x2="350" y2="100" stroke="#faf9f6" strokeWidth="1" />
+              <text x="331" y="93.5" textAnchor="middle" fill="#faf9f6" fontSize="10" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">+10%</text>
+              <rect x="312" y="100" width="38" height="130" fill="#292524" />
+              <text x="331" y="168" textAnchor="middle" fill="#faf9f6" fontSize="10.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
+              <text x="331" y="72" textAnchor="middle" fill="#141413" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">近期 75.0%</text>
+              <text x="331" y="247" textAnchor="middle" fill="#292524" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">系统</text>
+
+              <rect x="354" y="180" width="38" height="50" fill="#cfcbc2" />
+              <text x="373" y="172" textAnchor="middle" fill="#57534e" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">25.0%</text>
+              <text x="373" y="247" textAnchor="middle" fill="#78716c" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">人工</text>
+              <text x="352" y="270" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">目标（近期）</text>
+
+              <text x="414" y="270" textAnchor="middle" fill="#78716c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">→</text>
 
               {/* 目标（极限） */}
-              <rect x="370" y="74" width="44" height="20" fill="#1b3b82" />
-              <line x1="370" y1="94" x2="414" y2="94" stroke="#faf9f6" strokeWidth="1" />
-              <text x="392" y="87.5" textAnchor="middle" fill="#faf9f6" fontSize="10" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">+10%</text>
-              <rect x="370" y="94" width="44" height="130" fill="#292524" />
-              <text x="392" y="162" textAnchor="middle" fill="#faf9f6" fontSize="11" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
-              <text x="392" y="66" textAnchor="middle" fill="#141413" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">目标 75.0%</text>
-              <text x="392" y="241" textAnchor="middle" fill="#292524" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">系统</text>
+              <rect x="436" y="70" width="38" height="30" fill="#1b3b82" />
+              <line x1="436" y1="100" x2="474" y2="100" stroke="#faf9f6" strokeWidth="1" />
+              <text x="455" y="88.5" textAnchor="middle" fill="#faf9f6" fontSize="10" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">+15%</text>
+              <rect x="436" y="100" width="38" height="130" fill="#292524" />
+              <text x="455" y="168" textAnchor="middle" fill="#faf9f6" fontSize="10.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
+              <text x="455" y="62" textAnchor="middle" fill="#1b3b82" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">极限 80.0%</text>
+              <text x="455" y="247" textAnchor="middle" fill="#292524" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">系统</text>
 
-              <rect x="418" y="174" width="44" height="50" fill="#cfcbc2" />
-              <text x="440" y="166" textAnchor="middle" fill="#57534e" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">25.0%</text>
-              <text x="440" y="241" textAnchor="middle" fill="#78716c" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">人工</text>
-              <text x="416" y="264" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">目标（极限）</text>
+              <rect x="478" y="190" width="38" height="40" fill="#cfcbc2" />
+              <text x="497" y="182" textAnchor="middle" fill="#57534e" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">20.0%</text>
+              <text x="497" y="247" textAnchor="middle" fill="#78716c" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">人工</text>
+              <text x="476" y="270" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">目标（极限）</text>
             </svg>
 
             <div className="bg-[#f3f1ec] p-5 space-y-3 tabular-nums">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="text-sm font-bold text-[#1b3b82]">提升空间 10.0% 构成</span>
-                <span className="text-xs font-semibold text-[#57534e]">当前人工 35% ➔ 释放 10% · 留底 25%</span>
+                <span className="text-sm font-bold text-[#1b3b82]">近期提升空间 10.0% 构成</span>
+                <span className="text-xs font-semibold text-[#57534e]">当前人工 35% ➔ 释放 10% · 降至 25%</span>
               </div>
               <div className="space-y-1.5 text-xs">
                 <div className="text-[#292524]">
                   <span className="font-bold text-[#141413] mr-2">强关联多账号</span>
-                  <span>当前 10% ➔ 降到 5%，<span className="font-bold text-[#1b3b82]">释放 5%</span><span className="text-[#78716c]">（识别边界内极限优化）</span></span>
+                  <span>当前 10% ➔ 降到 5%，<span className="font-bold text-[#1b3b82]">释放 5%</span><span className="text-[#78716c]">（识别边界内压缩优化）</span></span>
                 </div>
                 <div className="text-[#292524]">
                   <span className="font-bold text-[#141413] mr-2">其他风险订单</span>
@@ -394,22 +458,25 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                 </div>
                 <div className="text-[#57534e]">
                   <span className="font-bold mr-2">存量风控标签</span>
-                  <span>当前 15% ➔ 维持 15%，释放 0%<span className="text-[#78716c]">（保留人工复核，暂无压缩空间）</span></span>
+                  <span>当前 15% ➔ 维持 15%，释放 0%<span className="text-[#78716c]">（保留人工复核，近期不压缩）</span></span>
                 </div>
               </div>
               <div className="pt-1 flex flex-wrap justify-between gap-2 text-xs">
-                <span className="font-bold text-[#1b3b82]">可释放提升空间：10.0%（5% + 5%）</span>
-                <span className="font-semibold text-[#57534e]">人工留底：25.0%（5% + 5% + 15%）</span>
+                <span className="font-bold text-[#1b3b82]">近期可释放空间：10.0%（5% + 5%）</span>
+                <span className="font-semibold text-[#57534e]">近期人工占比：25.0%（5% + 5% + 15%）</span>
+              </div>
+              <div className="pt-2 border-t border-[#e5e2da] text-xs text-[#57534e]">
+                {highlightNumbers("目标（近期）锚定 75.0% / 25.0%（释放 10%）；目标（极限）进一步推向 [[80.0%]] / 20.0%（较当前合计释放 15%）。")}
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* 4.3 实盘收益 */}
+      {/* 4.4 云盾体系：既有收益 */}
       <div className="report-module-stack">
         <ReportSectionHeader
-          title="4.3 实盘收益：降本、提速与准确率"
+          title="4.4 云盾体系：既有收益"
           rightContent={<span className="tabular-nums">月省约 250 万 · 单均 -1.17 分 · 差错率 -48.9%</span>}
         />
 
@@ -497,11 +564,12 @@ export const SystemAuditEvolutionSection: React.FC = () => {
           </p>
         </div>
 
-        {/* 审单主体结构演进、系统出单与月度质检趋势、季度质检金额拆解 */}
+        {/* 审单主体结构演进、系统出单与月度质检趋势、季度质检金额拆解、拦截金额与风控演进论证 */}
         <div className="flex flex-col gap-12 pt-4">
           <SmartDispatchOrderStructure />
           <SystemAuditMonthlyTrendChart />
           <MonthlyQualityTrendChart />
+          <InterceptionScissorValidation />
         </div>
       </div>
     </div>

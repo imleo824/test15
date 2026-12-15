@@ -91,21 +91,26 @@ const traceSteps = [
   {
     id: "01",
     title: "提取关联数据",
+    gap: "缺防线：未禁划选复制",
     desc: "筛选高额会员后，在关联页把明文数据[[手动复制至 Excel]]筛选。",
   },
   {
     id: "02",
     title: "核对敏感信息",
+    gap: "缺防线：跨模块明文透出",
     desc: "跨模块进入会员管理，批量补全[[姓名、手机、生日、地区、银行卡]]。",
   },
   {
     id: "03",
     title: "传输与清理",
+    gap: "缺防线：私聊发图避查",
     desc: "将表格[[截图发给冒充内部人员的私人通讯号]]，随即删本地原件避查。",
   },
   {
     id: "04",
     title: "外部非法数据扩散",
+    gap: "高危后果：资产外流",
+    isFinal: true,
     desc: "外部团伙拿到基础资料后[[补全身份]]，定向挖角高价值用户。",
   },
 ];
@@ -182,35 +187,63 @@ export const SecurityUpgradeSection: React.FC = () => {
         </ReportTableFrame>
       </div>
 
-      {/* 2. 实证案例还原（4 步横向时序还原：为何必须限制导出与复制） */}
+      {/* 2. 实证案例还原（4 步升级链路图：为何必须限制导出与复制） */}
       <div className="report-module-stack">
         <ReportSubmoduleHeader
           title="实证还原：敏感数据外泄 4 步路径"
-          rightContent={<span>为何必须禁止批量导出与界面划选复制</span>}
+          rightContent={<span>每一步均对应 L1 必堵技术盲区</span>}
         />
 
-        <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#e5e2da]">
-          {traceSteps.map((step, idx) => (
-            <div
-              key={step.id}
-              className="py-5 sm:px-5 first:sm:pl-0 last:sm:pr-0 space-y-2"
-            >
-              <div className="font-semibold text-[#141413] text-[15px] tabular-nums flex items-baseline justify-between gap-2 pb-1.5 border-b border-[#e5e2da]">
-                <span>
-                  <span className="text-[#9a3412] font-semibold text-xs mr-1.5">{step.id}</span>
-                  {step.title}
-                </span>
-                {idx < traceSteps.length - 1 && (
-                  <span className="hidden lg:inline text-[#78716c] font-normal text-sm" aria-hidden="true">
-                    ➔
-                  </span>
-                )}
+        <div className="bg-[#f3f1ec]/65 border-y border-[#e5e2da] px-5 sm:px-6 py-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-4 items-stretch">
+            {traceSteps.map((step, idx) => (
+              <div key={step.id} className="relative flex flex-col justify-between gap-3">
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`inline-flex items-center justify-center w-6 h-6 text-xs font-bold tabular-nums shrink-0 ${
+                        step.isFinal
+                          ? "bg-[#9a3412] text-[#faf9f6]"
+                          : "bg-[#141413] text-[#faf9f6]"
+                      }`}
+                    >
+                      {step.id}
+                    </span>
+                    <div className="flex-1 h-[1.5px] bg-[#cfcbc2] hidden lg:block relative">
+                      {idx < traceSteps.length - 1 && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute -right-1.5 -top-[9px] text-xs text-[#78716c]"
+                        >
+                          ▶
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div
+                    className={`bg-[#faf9f6] border p-4 space-y-2 h-full ${
+                      step.isFinal ? "border-[#9a3412]/50" : "border-[#e5e2da]"
+                    }`}
+                  >
+                    <div className="font-bold text-[#141413] text-[15px]">
+                      {step.title}
+                    </div>
+                    <div
+                      className={`text-xs font-semibold ${
+                        step.isFinal ? "text-[#9a3412]" : "text-[#1b3b82]"
+                      }`}
+                    >
+                      {step.gap}
+                    </div>
+                    <p className="text-[13px] text-[#292524] leading-[1.68]">
+                      {highlightNumbers(step.desc)}
+                    </p>
+                  </div>
+                </div>
               </div>
-              <p className="text-[13.5px] text-[#292524] leading-[1.72]">
-                {highlightNumbers(step.desc)}
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </div>

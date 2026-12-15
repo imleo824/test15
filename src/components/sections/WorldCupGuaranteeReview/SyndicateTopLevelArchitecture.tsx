@@ -149,7 +149,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
       </div>
 
       <div className="space-y-16">
-        {/* 三个独立方向分屏区块：采用交错节奏排版打破同构重复 */}
+        {/* 三个独立方向分屏区块：统一采用左图右表构图，便于横向对照 */}
         <div className="space-y-16">
           {/* 方向 01：有关联团伙 */}
           <div className="flex flex-col gap-6">
@@ -338,7 +338,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
             </div>
           </div>
 
-          {/* 方向 02：无直接关联团伙（交错排版：左叙事与案例表 + 右图解，打破连屏同构感） */}
+          {/* 方向 02：无直接关联团伙 */}
           <div className="flex flex-col gap-6 border-t border-[#e5e2da] pt-12">
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-2 border-b border-[#e5e2da]">
               <h5 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413] tabular-nums tracking-tight">
@@ -348,9 +348,9 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
               <span className="text-xs text-[#57534e]">硬件 0 重合下整批聚团 · 备用域名回写拦截</span>
             </div>
 
-            <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_410px] gap-8 items-start">
-              {/* 右侧图解在 xl 端换至右列 */}
-              <div className="xl:order-2 flex justify-center bg-[#f3f1ec]/45 py-4 px-4">
+            <div className="grid grid-cols-1 xl:grid-cols-[410px_minmax(0,1fr)] gap-8 items-start">
+              {/* 左侧：架构图 02 */}
+              <div className="flex justify-center bg-[#f3f1ec]/45 py-4 px-4">
                 <svg
                   viewBox="0 0 440 360"
                   className="w-full max-w-[460px] h-auto select-none"
@@ -440,8 +440,8 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 </svg>
               </div>
 
-              {/* 左侧：叙事与聚团案例 */}
-              <div className="xl:order-1 space-y-6">
+              {/* 右侧：叙事与聚团案例 */}
+              <div className="space-y-6">
                 <div className="space-y-2">
                   <div className="text-[14px] font-semibold text-[#1b3b82]">
                     详细说明 · 四维同手法行为聚类

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ReportSubsectionHeader } from "../../ReportSections";
+import { ReportSectionHeader } from "../../ReportSections";
 import { SummaryBox } from "./utils";
 
 type GameTechKey =
@@ -336,8 +336,8 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
   return (
     <div id="section-cloud-shield-coverage" className="report-module-stack">
-      <ReportSubsectionHeader
-        title="云盾体系 · 审核能力覆盖范围矩阵"
+      <ReportSectionHeader
+        title="4.2 云盾体系：策略矩阵"
         rightContent={
           <span className="text-xs sm:text-sm text-[#57534e] tabular-nums">
             7 大游戏 × 01–16 覆盖维度（按颜色区分覆盖状态）
@@ -363,7 +363,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm sm:text-[15px] text-[#292524] font-medium">
             {isProjected && (
               <span className="font-bold text-base sm:text-lg text-[#141413] pr-2 border-r border-[#cfcbc2]">
-                云盾体系 · 审核能力覆盖范围矩阵
+                4.2 云盾体系：策略矩阵
               </span>
             )}
             {([2, 1] as const).map((tier) => (

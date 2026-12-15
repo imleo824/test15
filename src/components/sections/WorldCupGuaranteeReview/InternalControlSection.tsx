@@ -94,11 +94,6 @@ export const InternalControlSection: React.FC = () => {
           rightContent={<span className="tabular-nums">Q3 实盘监测 · Q4 复核数据【待补充】</span>}
         />
 
-        <p className="text-[14px] sm:text-[15px] leading-[1.7] text-[#292524]">
-          <strong className="font-semibold text-[#141413]">巡检结论：</strong>
-          {highlightNumbers("明文查看压降至日均 [[0–4 条]]、数据导出下降 [[21.68%]] 且保持零泄露；唯「红利流水派错」涉资 17.13 万（环比 +152%）逆势走高，已列为每日必纠重点。")}
-        </p>
-
         <ReportTableFrame>
           <table className="report-standard-table w-full text-left border-collapse min-w-[700px]">
             <thead>
