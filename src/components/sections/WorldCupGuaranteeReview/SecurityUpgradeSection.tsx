@@ -128,7 +128,6 @@ export const SecurityUpgradeSection: React.FC = () => {
       <div className="report-module-stack">
         <ReportSubmoduleHeader
           title="敏感操作三大管控规范"
-          rightContent={<span className="tabular-nums">4 项可优化 · 4 项待支持（上线排期【待补充】）</span>}
         />
 
         <ReportTableFrame>
@@ -185,61 +184,61 @@ export const SecurityUpgradeSection: React.FC = () => {
             </tbody>
           </table>
         </ReportTableFrame>
+        <p className="text-xs text-[#57534e] tabular-nums">
+          注：待支持项上线排期【待补充】。
+        </p>
       </div>
 
       {/* 2. 实证案例还原（4 步升级链路图：为何必须限制导出与复制） */}
       <div className="report-module-stack">
         <ReportSubmoduleHeader
           title="实证还原：敏感数据外泄 4 步路径"
-          rightContent={<span>每一步均对应 L1 必堵技术盲区</span>}
         />
 
         <div className="bg-[#f3f1ec]/65 border-y border-[#e5e2da] px-5 sm:px-6 py-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-4 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-5 items-stretch">
             {traceSteps.map((step, idx) => (
-              <div key={step.id} className="relative flex flex-col justify-between gap-3">
-                <div className="space-y-2.5">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`inline-flex items-center justify-center w-6 h-6 text-xs font-bold tabular-nums shrink-0 ${
-                        step.isFinal
-                          ? "bg-[#9a3412] text-[#faf9f6]"
-                          : "bg-[#141413] text-[#faf9f6]"
-                      }`}
-                    >
-                      {step.id}
-                    </span>
-                    <div className="flex-1 h-[1.5px] bg-[#cfcbc2] hidden lg:block relative">
-                      {idx < traceSteps.length - 1 && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute -right-1.5 -top-[9px] text-xs text-[#78716c]"
-                        >
-                          ▶
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div
-                    className={`bg-[#faf9f6] border p-4 space-y-2 h-full ${
-                      step.isFinal ? "border-[#9a3412]/50" : "border-[#e5e2da]"
+              <div key={step.id} className="flex flex-col gap-3">
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`inline-flex items-center justify-center w-6 h-6 text-xs font-bold tabular-nums shrink-0 ${
+                      step.isFinal
+                        ? "bg-[#9a3412] text-[#faf9f6]"
+                        : "bg-[#141413] text-[#faf9f6]"
                     }`}
                   >
-                    <div className="font-bold text-[#141413] text-[15px]">
-                      {step.title}
-                    </div>
-                    <div
-                      className={`text-xs font-semibold ${
-                        step.isFinal ? "text-[#9a3412]" : "text-[#1b3b82]"
-                      }`}
-                    >
-                      {step.gap}
-                    </div>
-                    <p className="text-[13px] text-[#292524] leading-[1.68]">
-                      {highlightNumbers(step.desc)}
-                    </p>
+                    {step.id}
+                  </span>
+                  <div className="flex-1 h-[1.5px] bg-[#cfcbc2] hidden lg:block relative">
+                    {idx < traceSteps.length - 1 && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute -right-1.5 -top-[9px] text-xs text-[#78716c]"
+                      >
+                        ▶
+                      </span>
+                    )}
                   </div>
+                </div>
+
+                <div
+                  className={`border-t-2 pt-3 space-y-1.5 flex-1 ${
+                    step.isFinal ? "border-[#9a3412]" : "border-[#141413]"
+                  }`}
+                >
+                  <div className="font-bold text-[#141413] text-[15px]">
+                    {step.title}
+                  </div>
+                  <div
+                    className={`text-xs font-semibold ${
+                      step.isFinal ? "text-[#9a3412]" : "text-[#1b3b82]"
+                    }`}
+                  >
+                    {step.gap}
+                  </div>
+                  <p className="text-[13px] text-[#292524] leading-[1.68]">
+                    {highlightNumbers(step.desc)}
+                  </p>
                 </div>
               </div>
             ))}

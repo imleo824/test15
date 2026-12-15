@@ -1,6 +1,6 @@
 import React from "react";
 import { ReportSectionHeader, ReportTableFrame } from "../../ReportSections";
-import { highlightNumbers, SummaryBox } from "./utils";
+import { highlightNumbers } from "./utils";
 
 const coreProcessRows = [
   {
@@ -70,11 +70,6 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
       <div className="flex flex-col gap-3 shrink-0">
         <ReportSectionHeader
           title="4.1 云盾体系：审核流程"
-          rightContent={<span className="tabular-nums">9 月试运行 · 11 月全量上线</span>}
-        />
-
-        <SummaryBox
-          lead="[[结论：用「前置自动打标 ➔ 算分秒放 ➔ 动态随机派审 ➔ 后台复审与周度回溯」取代群内手工报备与外包混审]]；低风险单秒级直出，人工集中复核 35% 风险单，每周抽样 500+ 笔回写规则闭环。"
         />
 
         <ReportTableFrame>
@@ -482,13 +477,8 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
         {/* 备注说明：整体体系规则保密防护机制 */}
         <div className="border-t border-[#e5e2da] pt-2.5 shrink-0 space-y-2">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
-            <span className="font-bold text-[#141413] tracking-tight">
-              备注 · 云盾体系规则保密防护
-            </span>
-            <span className="text-[#57534e]">
-              整体体系保密方式：最小知晓 · 分段受控 · 动态调参 · 周检迭代
-            </span>
+          <div className="text-xs font-bold text-[#141413] tracking-tight">
+            备注 · 云盾体系规则保密防护
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-2">

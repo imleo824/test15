@@ -91,8 +91,14 @@ export const InternalControlSection: React.FC = () => {
       <div className="report-module-stack">
         <ReportSubsectionHeader
           title="L3.1 敏感信息监控"
-          rightContent={<span className="tabular-nums">Q3 实盘监测 · Q4 复核数据【待补充】</span>}
         />
+
+        {/* 核心风控结论：明文与导出防线已生效，红利流水错派为当前唯一回归敞口 */}
+        <div className="report-thesis-rule">
+          {highlightNumbers(
+            "防线评估：姓名明文日均压降至 [[0–4 条]]、数据导出 [[零泄露]]，异常登录均已封堵；唯 [[红利流水派错环比 +152%]]（1,142 人涉资 17.13 万）成为当前唯一回归敞口，需优先加设前置校验。"
+          )}
+        </div>
 
         <ReportTableFrame>
           <table className="report-standard-table w-full text-left border-collapse min-w-[700px]">
@@ -136,6 +142,9 @@ export const InternalControlSection: React.FC = () => {
             </tbody>
           </table>
         </ReportTableFrame>
+        <p className="text-xs text-[#57534e] tabular-nums">
+          注：以上为 Q3 实盘监测，Q4 复核数据【待补充】。
+        </p>
       </div>
 
       {/* L3.2 稽查违规监控 */}
@@ -146,14 +155,9 @@ export const InternalControlSection: React.FC = () => {
         <div className="bg-[#f3f1ec] px-6 sm:px-8 py-7 space-y-6">
           <div className="space-y-1.5 tabular-nums">
             <div className="text-xs font-medium text-[#57534e]">稽查处理与挽回总计</div>
-            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <strong className="text-3xl sm:text-[34px] font-bold text-[#1b3b82] tracking-tight leading-none">
-                192 人 · 63,423 U
-              </strong>
-              <span className="text-xs sm:text-sm text-[#57534e]">
-                专项追责挽损与纪律罚没合计
-              </span>
-            </div>
+            <strong className="block text-3xl sm:text-[34px] font-bold text-[#1b3b82] tracking-tight leading-none">
+              192 人 · 63,423 U
+            </strong>
           </div>
 
           <div className="space-y-4">
@@ -188,7 +192,6 @@ export const InternalControlSection: React.FC = () => {
         <div className="report-module-stack pt-2">
           <ReportSubmoduleHeader
             title="日常稽查项目对照"
-            rightContent={<span className="tabular-nums">新增 2 项 · 常规 3 项</span>}
           />
 
           <ReportTableFrame>

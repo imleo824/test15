@@ -18,7 +18,7 @@
 
 @layer base {
   :root {
-    /* 1 种主色 (#141413) + 1 种强调色 (#1B3B82) + 统一暖中性纸墨色阶 */
+    /* 纸墨主色阶 + 蓝重点色 + 语义松石/陶土色 */
     --report-paper: #faf9f6;
     --report-surface: #f3f1ec;
     --report-ink: #141413;
@@ -27,6 +27,8 @@
     --report-muted: #57534e;
     --report-subtle: #78716c;
     --report-accent: #1b3b82;
+    --report-teal: #0f766e;
+    --report-alert: #9a3412;
     --report-line: #e5e2da;
     --report-line-strong: #cfcbc2;
     --report-line-subtle: #edeae2;
@@ -328,11 +330,19 @@
   }
 
   .report-shell .report-tbd {
-    color: #9a3412;
+    color: var(--report-alert);
     font-weight: 600;
     font-size: 0.92em;
-    border-bottom: 1px dashed #9a3412;
-    padding: 0 1px;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .report-thesis-rule {
+    border-top: 1px solid var(--report-line);
+    padding-top: 12px;
+    color: var(--report-body);
+    font-size: 15px;
+    line-height: 1.72;
   }
 
   /* ==========================================================================

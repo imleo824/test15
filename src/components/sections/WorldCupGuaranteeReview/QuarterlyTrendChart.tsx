@@ -27,6 +27,7 @@ export interface QuarterlyPoint {
   displayValue: string;
   secondaryValue?: number;
   secondaryDisplayValue?: string;
+  isTarget?: boolean;
 }
 
 export interface QuarterlyTrendConfig {
@@ -55,15 +56,14 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
     seriesLabels,
     data,
     yDomain,
-    yTickFormatter,
     secondaryYDomain,
-    secondaryYTickFormatter,
   } = config;
+  const hasTarget = data.some((d) => d.isTarget);
 
   return (
     <div className="w-full">
       {chartType === "barLine" && seriesLabels && (
-        <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 pb-1 text-xs sm:text-sm font-medium text-[#57534e]">
+        <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 pb-1 text-xs sm:text-[13px] font-medium text-[#57534e]">
           <span className="inline-flex items-center gap-1.5 shrink-0">
             <span className="w-2.5 h-2.5 inline-block shrink-0 bg-[#cfcbc2]" />
             <span>{seriesLabels[0]}</span>
@@ -81,6 +81,12 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
             </span>
             <span>{seriesLabels[1]}</span>
           </span>
+          {hasTarget && (
+            <span className="inline-flex items-center gap-1.5 shrink-0 text-[#0f766e]">
+              <span className="w-2.5 h-2.5 inline-block shrink-0 border-[1.5px] border-dashed border-[#0f766e] bg-[#faf9f6]" />
+              <span>虚框为目标口径</span>
+            </span>
+          )}
         </div>
       )}
       <div className={`w-full ${heightClass}`}>
@@ -147,9 +153,9 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                       x={x + width / 2}
                       y={y - 8}
                       textAnchor="middle"
-                      fill={isLast ? "#141413" : "#57534e"}
+                      fill={point.isTarget ? "#0f766e" : isLast ? "#141413" : "#57534e"}
                       fontSize={13.5}
-                      fontWeight={isLast ? 700 : 600}
+                      fontWeight={point.isTarget || isLast ? 700 : 600}
                       fontFamily="var(--font-sans, sans-serif)"
                       stroke="#faf9f6"
                       strokeWidth={4}
@@ -160,7 +166,17 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                     </text>
                   );
                 }}
-              />
+              >
+                {data.map((entry, idx) => (
+                  <Cell
+                    key={`barline-cell-${idx}`}
+                    fill={entry.isTarget ? "#faf9f6" : "#cfcbc2"}
+                    stroke={entry.isTarget ? "#0f766e" : "none"}
+                    strokeWidth={entry.isTarget ? 1.8 : 0}
+                    strokeDasharray={entry.isTarget ? "4 2" : undefined}
+                  />
+                ))}
+              </Bar>
               <Line
                 yAxisId="right"
                 type="monotone"
@@ -169,15 +185,16 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                 strokeWidth={2.5}
                 isAnimationActive={false}
                 dot={(dotProps: any) => {
-                  const { cx, cy, index } = dotProps;
+                  const { cx, cy, index, payload } = dotProps;
                   if (typeof cx !== "number" || typeof cy !== "number") return null;
+                  const isTgt = Boolean(payload?.isTarget);
                   return (
                     <circle
                       key={`dot-${index}`}
                       cx={cx}
                       cy={cy}
                       r={5}
-                      fill={chartSeriesColors.secondary}
+                      fill={isTgt ? "#0f766e" : chartSeriesColors.secondary}
                       stroke="#faf9f6"
                       strokeWidth={2}
                     />
@@ -194,7 +211,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                       x={x}
                       y={y - 13}
                       textAnchor="middle"
-                      fill="#1b3b82"
+                      fill={point.isTarget ? "#0f766e" : "#1b3b82"}
                       fontSize={14}
                       fontWeight={700}
                       fontFamily="var(--font-sans, sans-serif)"

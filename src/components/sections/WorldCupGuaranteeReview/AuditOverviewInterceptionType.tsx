@@ -1,12 +1,42 @@
 import React, { useState } from "react";
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  Cell,
+  LabelList,
+} from "recharts";
 import { highlightNumbers } from "./utils";
 import {
+  ReportChartCard,
   ReportSectionHeader,
   ReportSubmoduleHeader,
   ReportTableFrame,
 } from "../../ReportSections";
+import {
+  chartAxisTick,
+  chartColors,
+  chartTooltipItemStyle,
+  chartTooltipStyle,
+} from "./chartStyles";
 
 const CORE_SITES_22 = new Set(["4", "8", "6+9", "BD+XK", "综合"]);
+
+const SITE_PARETO_Q3 = [
+  { site: "4 站", q3: 10365.44, pct: "34.82%", delta: "+1,375", top3: true },
+  { site: "8 站", q3: 3979.42, pct: "13.37%", delta: "+1,069", top3: true },
+  { site: "6+9 站", q3: 3179.07, pct: "10.68%", delta: "+601", top3: true },
+  { site: "BD+XK", q3: 2590.76, pct: "8.70%", delta: "-63", top3: false },
+  { site: "综合", q3: 2275.93, pct: "7.65%", delta: "-49", top3: false },
+  { site: "7 站", q3: 1957.11, pct: "6.58%", delta: "-405", top3: false },
+  { site: "3 站", q3: 1827.58, pct: "6.14%", delta: "+28", top3: false },
+  { site: "1 站", q3: 1722.59, pct: "5.79%", delta: "-60", top3: false },
+  { site: "2 站", q3: 1629.15, pct: "5.47%", delta: "-50", top3: false },
+  { site: "5 站", q3: 238.87, pct: "0.80%", delta: "+86", top3: false },
+];
 
 export const AuditOverviewInterceptionType: React.FC = () => {
   const [focusCoreSites, setFocusCoreSites] = useState(false);
@@ -168,111 +198,142 @@ export const AuditOverviewInterceptionType: React.FC = () => {
     <div id="section-audit-interception-type" className="report-module-stack">
       <ReportSectionHeader
         title="2.2 拦截类型与站点分布"
-        rightContent={<span className="tabular-nums">Q3 合计 29,765.92 万 · 环比 +9.30%</span>}
       />
 
-      <p className="text-[14.5px] sm:text-[15.5px] leading-[1.72] text-[#292524]">
-        <strong className="font-semibold text-[#141413]">核心结论：</strong>
-        {highlightNumbers("风险呈现极高头部集中度——[[体育类占 46.60%]] 为第一大作弊域，[[Top 3 站点（4 / 8 / 6+9 站）合计贡献 58.87%]]；Q1 及 Q4 分站点对比数据[[【待补充】]]。")}
-      </p>
-
-      {/* 上下排布：上部总量与集中度，下部四大拦截类别构成 */}
-      <div className="bg-[#f3f1ec] px-6 sm:px-8 py-7 space-y-7">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-5 items-baseline">
-          <div className="space-y-1.5">
-            <div className="text-xs font-medium text-[#57534e]">
-              Q3 全平台总拦截（Q2 为 27,233.47 万）
-            </div>
-            <div className="flex flex-wrap items-baseline gap-3 tabular-nums">
-              <strong className="text-3xl sm:text-[34px] font-bold text-[#1b3b82] tracking-tight leading-none">
-                29,765.92 万
-              </strong>
-              <span className="text-sm font-semibold text-[#141413]">环比 +9.30%</span>
-              <span className="text-xs sm:text-sm text-[#57534e]">（净增 +2,532.45 万）</span>
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <div className="text-xs font-medium text-[#57534e]">
-              Top 3 站点集中度（4 / 8 / 6+9 站）
-            </div>
-            <div className="flex flex-wrap items-baseline gap-3 tabular-nums">
-              <strong className="text-2xl sm:text-[26px] font-bold text-[#141413] leading-none">58.87%</strong>
-              <span className="text-xs sm:text-sm text-[#57534e]">
-                合计 17,523.93 万 · 仅 4 站占 34.82%
-              </span>
-            </div>
-          </div>
+      {/* 非对称帕累托拆分：左 7 栏全网 10 站拦截排行 + 右 5 栏四大类别与浓度结论 */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+        <div className="lg:col-span-7">
+          <ReportChartCard
+            title="Q3 各站点拦截金额排行（万元）"
+            bodyHeight="h-[290px]"
+          >
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={SITE_PARETO_Q3}
+                layout="vertical"
+                margin={{ top: 4, right: 112, left: 4, bottom: 4 }}
+                barSize={15}
+              >
+                <XAxis type="number" hide domain={[0, 12500]} />
+                <YAxis
+                  type="category"
+                  dataKey="site"
+                  width={54}
+                  tick={{ ...chartAxisTick, fontSize: 12.5, fill: chartColors.ink, fontWeight: 600 }}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <Tooltip
+                  cursor={{ fill: "rgba(243, 241, 236, 0.7)" }}
+                  contentStyle={chartTooltipStyle}
+                  itemStyle={chartTooltipItemStyle}
+                  formatter={(val: any, _n: any, props: any) => [
+                    `${Number(val).toFixed(2)} 万（占 ${props?.payload?.pct ?? ""} · 环比 ${props?.payload?.delta ?? ""} 万）`,
+                    "Q3 拦截额",
+                  ]}
+                />
+                <Bar dataKey="q3" isAnimationActive={false}>
+                  {SITE_PARETO_Q3.map((entry) => (
+                    <Cell key={entry.site} fill={entry.top3 ? chartColors.blue : "#9c968c"} />
+                  ))}
+                  <LabelList
+                    dataKey="q3"
+                    position="right"
+                    content={({ x, y, width, height, index }: any) => {
+                      const row = SITE_PARETO_Q3[index];
+                      if (!row) return null;
+                      return (
+                        <text
+                          x={Number(x) + Number(width) + 8}
+                          y={Number(y) + Number(height) / 2 + 4}
+                          fill={row.top3 ? chartColors.blue : chartColors.ink}
+                          fontSize={11.5}
+                          fontWeight={row.top3 ? 700 : 500}
+                          fontFamily="var(--font-sans, sans-serif)"
+                        >
+                          {row.q3.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}万 ({row.pct})
+                        </text>
+                      );
+                    }}
+                  />
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </ReportChartCard>
         </div>
 
-        <div className="space-y-4 border-t border-[#e5e2da] pt-5">
-          <div className="flex items-baseline justify-between gap-4">
-            <span className="text-xs font-semibold text-[#141413]">Q3 四大拦截类别结构</span>
-            <span className="text-xs text-[#57534e] tabular-nums">体育类占 46.60%（13,870.01 万）</span>
+        <div className="lg:col-span-5 border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] py-5 flex flex-col justify-between gap-5 tabular-nums">
+          <div className="space-y-4">
+            <div className="pb-3.5 border-b border-[#e5e2da]">
+              <div className="text-xs font-medium text-[#57534e]">Q3 全平台总拦截（Q2 为 27,233.47 万）</div>
+              <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
+                <strong className="text-3xl sm:text-[32px] font-bold text-[#1b3b82] leading-none">
+                  29,765.92 万
+                </strong>
+                <span className="text-sm font-semibold text-[#141413]">+9.30%</span>
+                <span className="text-xs text-[#57534e]">净增 +2,532.45 万</span>
+              </div>
+              <div className="text-xs text-[#57534e] mt-1">
+                Top 3（4 / 8 / 6+9 站）合计 17,523.93 万，集中度达 58.87%
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <div className="text-xs font-semibold text-[#141413]">Q3 四大作弊域结构</div>
+
+              <div className="flex w-full h-3 overflow-hidden bg-[#e5e2da]">
+                <div style={{ width: "46.60%" }} className="bg-[#1b3b82]" title="体育类 46.60%" />
+                <div style={{ width: "21.25%" }} className="bg-[#141413]" title="其他类 21.25%" />
+                <div style={{ width: "19.67%" }} className="bg-[#78716c]" title="代理类 19.67%" />
+                <div style={{ width: "12.49%" }} className="bg-[#cfcbc2]" title="红利类 12.49%" />
+              </div>
+
+              <div className="grid grid-cols-2 gap-x-5 gap-y-2.5 text-xs pt-1">
+                <div className="flex items-baseline justify-between border-b border-[#e5e2da]/70 pb-1.5">
+                  <span className="inline-flex items-center gap-1.5 text-[#292524] font-medium">
+                    <span className="w-2 h-2 bg-[#1b3b82] shrink-0" />体育类
+                  </span>
+                  <span className="font-bold text-[#1b3b82]">46.60% · 13,870万</span>
+                </div>
+                <div className="flex items-baseline justify-between border-b border-[#e5e2da]/70 pb-1.5">
+                  <span className="inline-flex items-center gap-1.5 text-[#292524] font-medium">
+                    <span className="w-2 h-2 bg-[#141413] shrink-0" />其他类
+                  </span>
+                  <span className="font-semibold text-[#141413]">21.25% · 6,324万</span>
+                </div>
+                <div className="flex items-baseline justify-between">
+                  <span className="inline-flex items-center gap-1.5 text-[#292524] font-medium">
+                    <span className="w-2 h-2 bg-[#78716c] shrink-0" />代理类
+                  </span>
+                  <span className="font-semibold text-[#141413]">19.67% · 5,855万</span>
+                </div>
+                <div className="flex items-baseline justify-between">
+                  <span className="inline-flex items-center gap-1.5 text-[#292524] font-medium">
+                    <span className="w-2 h-2 bg-[#cfcbc2] shrink-0" />红利类
+                  </span>
+                  <span className="font-semibold text-[#141413]">12.49% · 3,717万</span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="flex w-full h-3 overflow-hidden bg-[#e5e2da]">
-            <div style={{ width: "46.60%" }} className="bg-[#1b3b82]" title="体育类 46.60%" />
-            <div style={{ width: "21.25%" }} className="bg-[#141413]" title="其他类 21.25%" />
-            <div style={{ width: "19.67%" }} className="bg-[#78716c]" title="代理类 19.67%" />
-            <div style={{ width: "12.49%" }} className="bg-[#cfcbc2]" title="红利类 12.49%" />
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-3 pt-1 tabular-nums">
-            <div>
-              <div className="flex items-center gap-1.5 text-xs text-[#57534e]">
-                <span className="w-2 h-2 bg-[#1b3b82] shrink-0" />
-                <span>体育类</span>
-              </div>
-              <div className="text-base font-bold text-[#1b3b82] mt-0.5">46.60%</div>
-              <div className="text-xs text-[#57534e]">13,870.01 万</div>
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5 text-xs text-[#57534e]">
-                <span className="w-2 h-2 bg-[#141413] shrink-0" />
-                <span>其他类</span>
-              </div>
-              <div className="text-base font-bold text-[#141413] mt-0.5">21.25%</div>
-              <div className="text-xs text-[#57534e]">6,323.78 万</div>
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5 text-xs text-[#57534e]">
-                <span className="w-2 h-2 bg-[#78716c] shrink-0" />
-                <span>代理类</span>
-              </div>
-              <div className="text-base font-bold text-[#141413] mt-0.5">19.67%</div>
-              <div className="text-xs text-[#57534e]">5,854.86 万</div>
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5 text-xs text-[#57534e]">
-                <span className="w-2 h-2 bg-[#cfcbc2] shrink-0" />
-                <span>红利类</span>
-              </div>
-              <div className="text-base font-bold text-[#141413] mt-0.5">12.49%</div>
-              <div className="text-xs text-[#57534e]">3,717.27 万</div>
-            </div>
-          </div>
-
-          <p className="text-sm text-[#292524] leading-[1.72] pt-1">
-            {highlightNumbers("结构上，「其他类」（21.25%）以[[电竞与彩票]]为主；红利类（12.49%）中[[场馆首存与投注豪礼]]合计占 64%，8 站代理类占该品类 36.31%。")}
+          <p className="text-xs text-[#57534e] leading-relaxed">
+            {highlightNumbers("8 站占全网代理拦截 36.31%，红利类以场馆首存与投注豪礼为主（64%）；Q1 及 Q4 分站点对比【待补充】。")}
           </p>
         </div>
       </div>
 
       <div className="report-module-stack">
         <ReportSubmoduleHeader
-          title="各站点拦截类型分布明细（Q2 vs Q3）"
+          title="各站点拦截类型分布明细（Q2 vs Q3 · 万元）"
           rightContent={
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="tabular-nums">单位：万元 / 占比（%）</span>
-              <button
-                type="button"
-                onClick={() => setFocusCoreSites((prev) => !prev)}
-                className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1 text-xs sm:text-sm font-medium text-[#141413] cursor-pointer"
-              >
-                {focusCoreSites ? "查看全部 10 站" : "只看 Top 5 重点站"}
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setFocusCoreSites((prev) => !prev)}
+              className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1 text-xs sm:text-sm font-medium text-[#141413] cursor-pointer"
+            >
+              {focusCoreSites ? "查看全部 10 站" : "只看 Top 5 重点站"}
+            </button>
           }
         />
         <ReportTableFrame>

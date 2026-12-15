@@ -10,7 +10,7 @@ import {
   Cell,
   LabelList,
 } from "recharts";
-import { highlightNumbers, SummaryBox } from "./utils";
+import { highlightNumbers } from "./utils";
 import {
   chartAxisTick,
   chartColors,
@@ -99,41 +99,52 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
     <div id="section-audit-high-vip-detail" className="report-module-stack">
       <ReportSectionHeader
         title="2.6 高等级会员拦截"
-        rightContent={<span className="tabular-nums">VIP 6–10 共 490 人 · 涉案 3,921.41 万（周期【待补充】）</span>}
       />
 
-      <SummaryBox
-        lead="[[结论：高等级风险呈现“V6–V7 断崖收敛（占 87.14%）”与“体育 + 彩金主导（占 70.41%）”两大特征]]；对隐蔽作弊实施分级加密复核（观察超 [[7 天]]交组长、超 [[15 天]]升级主管），兼顾精准打击与高 V 体验；本表统计周期[[【待补充】]]。"
-      />
-
-      {/* 开放式社论三栏指标带（与 2.2 底色块区隔） */}
-      <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] py-5 grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-5 divide-y sm:divide-y-0 sm:divide-x divide-[#e5e2da] tabular-nums">
-        <div className="space-y-1.5 pt-1 sm:pt-0">
-          <div className="text-xs font-medium text-[#57534e]">VIP 6–10 累计禁用（周期【待补充】）</div>
-          <div className="text-3xl sm:text-[32px] font-bold text-[#1b3b82] tracking-tight leading-none">
-            490 人
+      {/* 开放式社论三栏指标带 + 高V 升级裁决红线 */}
+      <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] py-5 space-y-4 tabular-nums">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-5 divide-y sm:divide-y-0 sm:divide-x divide-[#e5e2da]">
+          <div className="space-y-1.5 pt-1 sm:pt-0">
+            <div className="text-xs font-medium text-[#57534e]">VIP 6–10 累计禁用（统计周期【待补充】）</div>
+            <div className="text-3xl sm:text-[32px] font-bold text-[#1b3b82] tracking-tight leading-none">
+              490 人
+            </div>
+            <div className="text-xs text-[#57534e] pt-0.5">
+              总涉案 3,921.41 万 · 人均 8.00 万
+            </div>
           </div>
-          <div className="text-xs text-[#57534e] pt-0.5">
-            总涉案 3,921.41 万 · 人均 8.00 万
+
+          <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-8">
+            <div className="text-xs font-medium text-[#57534e]">断崖集中区间（V6 + V7）</div>
+            <div className="flex items-baseline gap-3">
+              <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">87.14%</strong>
+              <span className="text-xs sm:text-sm text-[#57534e]">合计 427 人</span>
+            </div>
+            <div className="text-xs text-[#57534e] pt-0.5">VIP 6（254 人）· VIP 7（173 人）</div>
+          </div>
+
+          <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-8">
+            <div className="text-xs font-medium text-[#57534e]">主因类型（体育 + 彩金）</div>
+            <div className="flex items-baseline gap-3">
+              <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">70.41%</strong>
+              <span className="text-xs sm:text-sm text-[#57534e]">2,761.14 万</span>
+            </div>
+            <div className="text-xs text-[#57534e] pt-0.5">VIP 8 电竞单类高企 307.47 万</div>
           </div>
         </div>
 
-        <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-8">
-          <div className="text-xs font-medium text-[#57534e]">断崖集中区间（V6 + V7）</div>
-          <div className="flex items-baseline gap-3">
-            <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">87.14%</strong>
-            <span className="text-xs sm:text-sm text-[#57534e]">合计 427 人</span>
+        {/* 高 V 分级复核升级红线 */}
+        <div className="border-t border-[#e5e2da] pt-3.5 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-[13.5px] text-[#292524]">
+          <div className="font-semibold text-[#141413]">高 V 隐蔽作弊升级复核线：</div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5">
+            <span>
+              观察超 <strong className="text-[#1b3b82]">7 天</strong> ➔ 交组长加密复核
+            </span>
+            <span className="text-[#cfcbc2]">|</span>
+            <span>
+              观察超 <strong className="text-[#9a3412]">15 天</strong> ➔ 升级主管最终裁决
+            </span>
           </div>
-          <div className="text-xs text-[#57534e] pt-0.5">VIP 6（254 人）· VIP 7（173 人）</div>
-        </div>
-
-        <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-8">
-          <div className="text-xs font-medium text-[#57534e]">主因类型（体育 + 彩金）</div>
-          <div className="flex items-baseline gap-3">
-            <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">70.41%</strong>
-            <span className="text-xs sm:text-sm text-[#57534e]">2,761.14 万</span>
-          </div>
-          <div className="text-xs text-[#57534e] pt-0.5">仅 VIP 8 电竞单类高企 307.47 万</div>
         </div>
       </div>
 
@@ -142,7 +153,6 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         <div className="xl:col-span-7">
           <ReportChartCard
             title="VIP 6–VIP 10 禁用人数断崖分布"
-            subtitle="87.14% 集中于 VIP 6–7，VIP 8 起人数骤降"
             bodyHeight="h-[250px]"
             legend={
               <ReportChartLegend
@@ -218,11 +228,10 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         </div>
 
         <div className="xl:col-span-5 bg-[#f3f1ec] px-6 py-5 flex flex-col justify-between gap-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e5e2da] pb-3">
+          <div className="border-b border-[#e5e2da] pb-3">
             <h4 className="text-[16px] sm:text-[17px] font-bold text-[#141413]">
               五大作弊类型涉案占比
             </h4>
-            <span className="text-xs text-[#57534e] tabular-nums">均案 8.00 万/人</span>
           </div>
 
           <div className="flex-1 flex flex-col justify-between gap-3.5 py-1">
@@ -263,8 +272,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
 
       <div className="report-module-stack">
         <ReportSubmoduleHeader
-          title="高等级会员禁用与拦截明细（VIP 6 – VIP 10）"
-          rightContent={<span className="tabular-nums">单位：人 / 万元 / 占比（%）</span>}
+          title="高等级会员禁用与拦截明细（VIP 6 – VIP 10 · 人 / 万元）"
         />
         <ReportTableFrame>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[13.5px]">

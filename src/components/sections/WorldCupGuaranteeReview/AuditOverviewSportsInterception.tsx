@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import { SummaryBox, highlightNumbers } from "./utils";
+import { highlightNumbers } from "./utils";
 import {
-  ReportKeyMetrics,
   ReportSectionHeader,
   ReportSubmoduleHeader,
   ReportTableFrame
@@ -37,13 +36,10 @@ export const AuditOverviewSportsInterception: React.FC = () => {
   const toPercent = (value: number) => ((value - scaleMin) / (scaleMax - scaleMin)) * 100;
   const benchmarkQ3 = toPercent(6.60);
 
-  const renderRateTrackBlock = (title: string, subtitle: string, items: RateShiftItem[]) => (
+  const renderRateTrackBlock = (title: string, items: RateShiftItem[]) => (
     <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] pt-5 pb-6 space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <div>
-          <h4 className="text-[17px] sm:text-[18px] font-bold text-[#141413]">{title}</h4>
-          <p className="text-xs text-[#57534e] mt-0.5">{subtitle}</p>
-        </div>
+        <h4 className="text-[17px] sm:text-[18px] font-bold text-[#141413]">{title}</h4>
         <div className="flex items-center gap-4 text-[11.5px] text-[#57534e] tabular-nums">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full border-2 border-[#78716c] bg-[#faf9f6]" />
@@ -263,62 +259,60 @@ export const AuditOverviewSportsInterception: React.FC = () => {
     <div id="section-audit-sports-interception" className="report-module-stack">
       <ReportSectionHeader
         title="2.3 体育拦截分析"
-        rightContent={<span className="tabular-nums">占 Q3 全平台 46.60% · 13,870.01 万</span>}
       />
 
-      <SummaryBox
-        lead="[[批量打水（83.44%）与打负/租卖号（9.56%）合计占体育拦截 93.00%]]，主攻盘口赔率差与小联赛套利；经提款审核、团伙排查与预警分级处置（降水、延迟放款、扣盈利或封号），Q3 各系别/场馆拦截率稳于 5.81%–6.70%。"
-      />
-
-      <ReportKeyMetrics
-        items={[
-          {
-            label: "体育批量打水占比（11,573.25 万）",
-            value: "83.44%",
-            note: "打负/租卖号 9.56%（1,325.90 万）· 其他 5.30%",
-            emphasis: true,
-          },
-          {
-            label: "Top 3 站点占比（4 / 6+9 / 8 站）",
-            value: "59.89%",
-            note: "合计 8,306.82 万 · 4 站占 37.94%（5,261.67 万）",
-            emphasis: true,
-          },
-          {
-            label: "Q3 综合体育拦截率（Q2 为 6.50%）",
-            value: "6.60%",
-            note: "环比 +0.10pp · Q1 及 Q4 拦截率【待补充】",
-          },
-        ]}
-      />
+      {/* 精简指标与判据带：替代重复的 SummaryBox + 3 栏卡片叠层 */}
+      <div className="bg-[#f3f1ec] px-6 sm:px-8 py-5 space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-4 tabular-nums">
+          <div className="space-y-1">
+            <div className="text-xs font-medium text-[#57534e]">批量打水主导占比（11,573.25 万）</div>
+            <div className="flex items-baseline gap-2.5">
+              <strong className="text-2xl sm:text-[28px] font-bold text-[#1b3b82] leading-none">83.44%</strong>
+              <span className="text-xs text-[#57534e]">+ 打负/租卖号 9.56% = 93.00%</span>
+            </div>
+          </div>
+          <div className="space-y-1">
+            <div className="text-xs font-medium text-[#57534e]">Top 3 站点集中度（4 / 6+9 / 8 站）</div>
+            <div className="flex items-baseline gap-2.5">
+              <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">59.89%</strong>
+              <span className="text-xs text-[#57534e]">8,306.82 万 · 仅 4 站 37.94%</span>
+            </div>
+          </div>
+          <div className="space-y-1">
+            <div className="text-xs font-medium text-[#57534e]">Q3 综合体育拦截率（Q2 为 6.50%）</div>
+            <div className="flex items-baseline gap-2.5">
+              <strong className="text-2xl sm:text-[28px] font-bold text-[#1b3b82] leading-none">6.60%</strong>
+              <span className="text-xs text-[#57534e]">环比 +0.10pp</span>
+            </div>
+          </div>
+        </div>
+        <p className="text-[13.5px] text-[#292524] leading-relaxed border-t border-[#e5e2da] pt-3">
+          {highlightNumbers("主攻盘口赔率差与小联赛套利，经团伙排查与分级处置（降水、延迟放款、扣盈利封号）控稳各系别与场馆水位；Q1 及 Q4 拦截率[[【待补充】]]。")}
+        </p>
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 pt-1">
         {renderRateTrackBlock(
           "各系别体育拦截率迁移（Q2 → Q3）",
-          "三大系别全面小幅上行，B 系持续领跑各系别",
           SYSTEM_RATE_SHIFTS,
         )}
         {renderRateTrackBlock(
           "各场馆体育拦截率迁移（Q2 → Q3）",
-          "冠名场馆维持高位，熊猫场馆增幅最大（+0.13pp），IM 小幅回落",
           VENUE_RATE_SHIFTS,
         )}
       </div>
 
       <div className="report-module-stack">
         <ReportSubmoduleHeader
-          title="体育拦截分类与站点明细（Q3）"
+          title="体育拦截分类与站点明细（Q3 · 万元）"
           rightContent={
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="tabular-nums">单位：万元 / 占比（%）</span>
-              <button
-                type="button"
-                onClick={() => setFocusCoreSites((prev) => !prev)}
-                className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1 text-xs sm:text-sm font-medium text-[#141413] cursor-pointer"
-              >
-                {focusCoreSites ? "查看全部 10 站" : "只看 Top 5 重点站"}
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setFocusCoreSites((prev) => !prev)}
+              className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1 text-xs sm:text-sm font-medium text-[#141413] cursor-pointer"
+            >
+              {focusCoreSites ? "查看全部 10 站" : "只看 Top 5 重点站"}
+            </button>
           }
         />
         <ReportTableFrame>

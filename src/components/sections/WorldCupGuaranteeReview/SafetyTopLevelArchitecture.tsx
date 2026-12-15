@@ -35,7 +35,7 @@ const defenseLayers = [
 export const SafetyTopLevelArchitecture: React.FC = () => {
   return (
     <div className="report-module-stack">
-      <ReportSubsectionHeader title="顶层架构：L0–L3 纵深防线与变化总览" />
+      <ReportSubsectionHeader title="顶层架构：L0–L3 分层控制与职责分工" />
 
       <div className="space-y-6 pt-1">
         {/* 第一至三层：L0-L2 系统前置防线改造对照 */}
@@ -89,18 +89,10 @@ export const SafetyTopLevelArchitecture: React.FC = () => {
 
         {/* 第四层：专职人员复核防线（L3） */}
         <div className="bg-[#f3f1ec] px-6 sm:px-7 py-5 sm:py-6 space-y-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div className="text-[15.5px] font-semibold text-[#141413]">
-              <span className="text-[#78716c] font-medium text-xs mr-1.5 tabular-nums">04</span>
-              <span className="text-[#1b3b82] mr-2">L3 专职监督 · 最后一道防线</span>
-              敏感组 & 稽查组日清复核
-            </div>
-            <a
-              href="#section-3.4"
-              className="text-xs sm:text-sm font-medium text-[#1b3b82] hover:underline underline-offset-4 whitespace-nowrap"
-            >
-              详见 3.0 L3 巡检结果 ↗
-            </a>
+          <div className="text-[15.5px] font-semibold text-[#141413]">
+            <span className="text-[#78716c] font-medium text-xs mr-1.5 tabular-nums">04</span>
+            <span className="text-[#1b3b82] mr-2">L3 独立监督</span>
+            敏感组 & 稽查组日清复核
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10">

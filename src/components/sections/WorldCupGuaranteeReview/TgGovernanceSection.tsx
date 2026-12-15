@@ -228,40 +228,12 @@ export const TgGovernanceSection: React.FC = () => {
       <div className="report-module-stack">
         <ReportSubsectionHeader
           title="L2.3 线上工单改造清单（11 项全量落地）"
-          rightContent={<span className="tabular-nums">源头取消 3 项 · 自动解锁 1 项 · 入单审批 7 项</span>}
         />
 
-        {/* 三路处置结构总览：开放式发丝分割条 */}
-        <div className="border-t border-b border-[#e5e2da] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e5e2da] tabular-nums">
-          <div className="py-4 md:pr-6 space-y-1">
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="text-xs font-semibold text-[#57534e]">源头直接取消</span>
-              <strong className="text-lg font-bold text-[#141413]">3 项</strong>
-            </div>
-            <div className="text-[13px] text-[#292524] leading-relaxed">
-              到账核实、大额代存、代存性质改由前端/支付校验，彻底取消人工拉群二次核对。
-            </div>
-          </div>
-
-          <div className="py-4 md:px-6 space-y-1">
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="text-xs font-semibold text-[#57534e]">底层系统自动替代</span>
-              <strong className="text-lg font-bold text-[#141413]">1 项</strong>
-            </div>
-            <div className="text-[13px] text-[#292524] leading-relaxed">
-              场馆输光触发底层自动解锁，源头压降约 15%–20% 无效解锁咨询单。
-            </div>
-          </div>
-
-          <div className="py-4 md:pl-6 space-y-1">
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="text-xs font-semibold text-[#1b3b82]">高风险全量入工单</span>
-              <strong className="text-lg font-bold text-[#1b3b82]">7 项</strong>
-            </div>
-            <div className="text-[13px] text-[#141413] leading-relaxed">
-              红利、扣款、复审、上下标、备注、资料、禁用 100% 迁入工单双人/多级审批，全程留痕。
-            </div>
-          </div>
+        <div className="report-thesis-rule">
+          {highlightNumbers(
+            "11 项线下流程闭环：[[3 项]]由前端支付校验直接取消，[[1 项]]改由底层输光自动解锁（减咨询 15%–20%），其余 [[7 项高敏业务]] 100% 迁入后台工单双人/多级审批留痕。"
+          )}
         </div>
 
         <ReportTableFrame>
@@ -326,13 +298,8 @@ export const TgGovernanceSection: React.FC = () => {
 
         {/* 无框编辑引语摘录 */}
         <blockquote className="bg-[#f3f1ec] px-7 py-6 space-y-2.5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 text-[13px]">
-            <span className="font-semibold text-[#1b3b82]">
-              群内历史明文摘录（群1 · 6/26 · 464 位成员均可见）
-            </span>
-            <span className="text-[#57534e] tabular-nums">
-              跨 2025.08–2026.09 在 3 个群累计可检索 9 条
-            </span>
+          <div className="text-[13px] font-semibold text-[#1b3b82]">
+            群内历史明文摘录（群1 · 6/26 · 464 位成员均可见）
           </div>
           <p className="text-[15px] sm:text-[16px] text-[#141413] leading-[1.82] font-display">
             “平台：1 ｜ 等级：7 ｜ 帐号：asd001 ｜ 上级：leader_001 ｜ 上标/复审：复审……多次异常游戏被处理后继续同赛事下注多局，可疑继续电竞异常投注，麻烦复审。”

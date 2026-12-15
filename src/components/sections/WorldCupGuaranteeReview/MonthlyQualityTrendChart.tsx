@@ -451,7 +451,6 @@ export const MonthlyQualityTrendChart: React.FC = () => {
   return (
     <ReportChartCard
       title="季度质检金额与差错率趋势"
-      subtitle="26 Q1 – 26 Q4（截至 10 月 · 11–12 月【待补充】） · 单位：总质检金额（万元） / 错误率（%）"
       badge={
         <div className="inline-flex border border-[#cfcbc2] text-xs font-medium print:hidden">
           <button
@@ -488,7 +487,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
             )
       }
       bodyHeight="h-auto"
-      footnote="注：左轴为总质检金额（总部 + 系统）；Q3 走高集中在世界杯赛事期；Q1–Q3 为整季合计，Q4 仅含 10 月实盘，11–12 月【待补充】。"
+      footnote="注：Q3 含世界杯期；Q4 仅含 10 月实盘，11–12 月【待补充】。"
     >
       <div className="flex flex-col h-full justify-between">
         <div className="h-[360px] pt-1">

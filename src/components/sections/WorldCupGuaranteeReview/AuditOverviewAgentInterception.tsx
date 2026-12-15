@@ -227,7 +227,6 @@ export const AuditOverviewAgentInterception: React.FC = () => {
     <div id="section-audit-agent-interception" className="report-module-stack">
       <ReportSectionHeader
         title="2.4 代理拦截分析"
-        rightContent={<span className="tabular-nums">1–9 月累计 14,494.1 万 · 佣金占 65.17%</span>}
       />
 
       {/* 结构结论先行 + 三项核心指标 */}
@@ -264,16 +263,16 @@ export const AuditOverviewAgentInterception: React.FC = () => {
           </div>
         </div>
 
-        <p className="text-sm text-[#292524] leading-[1.75] border-t border-[#e5e2da] pt-4">
-          {highlightNumbers("核心结论：代理风险集中于[[佣金与人头费]]——8 月受 MK 真人代理佣金拦截增长推动达全年峰值 2,855.5 万，7 月因杯赛人头费冲高至 530.5 万；其余由代理活动（[[首复存与新增冲刺]]）占 23%、会员首复存占 13%，Q4（10–12 月）分月数据[[【待补充】]]。")}
+        <p className="text-[13.5px] text-[#292524] leading-[1.72] border-t border-[#e5e2da] pt-3.5">
+          {highlightNumbers("异常归因：8 月受 [[MK 真人代理佣金]] 集中清查冲高至 2,855.5 万，7 月因杯赛拉新致 [[人头费拦截升至 530.5 万]]；其余以首复存与新增冲刺为主。")}
         </p>
       </div>
 
       {/* 垂直信息流：全宽月度波动构成 + 七大类横向账本 */}
       <ReportChartCard
-        title="1–9 月代理拦截月度构成趋势"
-        subtitle="单位：万元 · 7 月人头费冲高（530.5 万） / 8 月 MK 佣金峰值（2,483.8 万） · Q4（10–12 月）【待补充】"
+        title="1–9 月代理拦截月度构成趋势（万元）"
         bodyHeight="h-[285px]"
+        footnote="注：Q4（10–12 月）分月数据【待补充】。"
         legend={
           <ReportChartLegend
             items={[
@@ -360,9 +359,8 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       </ReportChartCard>
 
       <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] py-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-[#e5e2da]">
+        <div className="pb-4 border-b border-[#e5e2da]">
           <h4 className="text-[16px] sm:text-[18px] font-bold text-[#141413]">七大类金额结构分布（1–9 月）</h4>
-          <span className="text-xs text-[#57534e] tabular-nums">总计 14,494.1 万 · 佣金类占 65.17%</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-4 pt-4">
           {CATEGORY_STRUCTURE_23.map((cat) => {
@@ -397,18 +395,15 @@ export const AuditOverviewAgentInterception: React.FC = () => {
 
       <div className="report-module-stack">
         <ReportSubmoduleHeader
-          title="代理拦截月度明细（1 月 – 9 月）"
+          title="代理拦截月度明细（1–9 月 · 万元）"
           rightContent={
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="tabular-nums">单位：万元 / 占比（%）</span>
-              <button
-                type="button"
-                onClick={() => setFocusPeakMonths((prev) => !prev)}
-                className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1 text-xs sm:text-sm font-medium text-[#141413] cursor-pointer"
-              >
-                {focusPeakMonths ? "查看全部 1–9 月" : "只看峰值与近期月份"}
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setFocusPeakMonths((prev) => !prev)}
+              className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1 text-xs sm:text-sm font-medium text-[#141413] cursor-pointer"
+            >
+              {focusPeakMonths ? "查看全部 1–9 月" : "只看峰值与近期月份"}
+            </button>
           }
         />
         <ReportTableFrame>

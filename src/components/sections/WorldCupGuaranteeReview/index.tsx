@@ -3,6 +3,7 @@ import { ChapterTitle } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 import { AnnualSummarySection } from "./AnnualSummarySection";
+import { ExecutionTransitionSection } from "./ExecutionTransitionSection";
 import { PersonnelDistribution } from "./PersonnelDistribution";
 import { AuditOverviewSection } from "./AuditOverviewSection";
 import { SafetyComplianceSection } from "./SafetyComplianceSection";
@@ -16,21 +17,20 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 0.0 年度总结 */}
       <section id="section-0.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
-          lead={highlightNumbers(
-            "核心结论：把风控考核从“盯拦截金额、堆人力经验”重塑为“紧盯单笔质量、全平台四道内控、数据治理驱动系统规模化”，牵引全年人效、时效、质量与系统资产全面跃迁。"
-          )}
+          lead="核心判断：年内完成从“盯拦截金额、靠人海追堵”向“质效双控、系统规模化、平台全内控”的三维转型，核心指标全面兑现并推动风控跨越峰值、迈向「良性剪刀差」成熟拐点。"
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">0.0</span>年度总结
         </ChapterTitle>
         <AnnualSummarySection />
       </section>
 
+      {/* 过渡页：由 0.0 总结转向 1.0–5.0 具体举措与效果展开 */}
+      <ExecutionTransitionSection />
+
       {/* 1.0 组织升级 */}
       <section id="section-1.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
-          lead={highlightNumbers(
-            "核心结论：清退全部外包（133 人）与远程（84 人）并改按组竞争，总编制由年初 524 人净压降 32.1% 至 356 人，人均月审单提升 81.9% 至 17,361 单。"
-          )}
+          lead="核心判断：清退全部外包与远程并改按组竞争，依托系统接管常规单，将精简后的场地全职集中于高危疑难单。"
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">1.0</span>组织升级
         </ChapterTitle>
@@ -40,9 +40,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 2.0 数据概览 */}
       <section id="section-2.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
-          lead={highlightNumbers(
-            "核心结论：Q3 全平台拦截 29,765.92 万（+9.30%）高度集中于体育（46.60%）与代理（19.67%）；随系统接管低风险单，9 月人工月审单压降至 201.92 万单。"
-          )}
+          lead="核心判断：全盘风险高度集中于头部站点与体育、代理两大场景；常规单分流后，人工队列呈“减量提难”迁移。"
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">2.0</span>数据概览
         </ChapterTitle>
@@ -52,9 +50,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 3.0 安全合规 */}
       <section id="section-3.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
-          lead={highlightNumbers(
-            "核心结论：以 L0–L3 四道防线重构平台安全底线，Q3 明文回显日均压至 0–4 条且导出零泄露，L3 独立稽查累计追责 192 人、挽损罚没 63,423 U。"
-          )}
+          lead="核心判断：安全防线前移至全平台 L0–L3 四层卡控，核心泄露口子已收口，当前唯一回归敞口为红利流水人工错派。"
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">3.0</span>安全合规
         </ChapterTitle>
@@ -65,7 +61,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-4.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
           lead={highlightNumbers(
-            "核心结论：建成「云盾」三层审核风控体系（9 月试运行、11 月全量上线），系统直出占比升至 [[65.0%]]、质检差错率降至 [[0.072%]]、月度降本约 [[250 万]]；2026 年累计提出需求 [[【待补充】]] 个、上线 [[【待补充】]] 个，配置策略 [[【待补充】]] 个、参数 [[【待补充】]] 个。"
+            "核心判断：9 月试运行、11 月全量上线实现低风险秒放与人工审危分离，放量同时将差错率压降至建库以来最低；全年需求与策略精确盘点数【待补充】。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">4.0</span>云盾审核
@@ -76,9 +72,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 5.0 专项升级 */}
       <section id="section-5.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
-          lead={highlightNumbers(
-            "核心结论：聚焦体育（占审核 40%+）、内部安全（L0–L2）与团伙作弊三大高危场景完成专项重构，用系统规则、实时直连与工单卡控全面替代人工盯防。"
-          )}
+          lead="核心判断：围绕体育盘口、敏感外泄与团伙套利三大高危缺口拆解重构，将排查工具、工单流转与团伙模型固化入系统。"
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">5.0</span>专项升级
         </ChapterTitle>
@@ -88,9 +82,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 6.0 后续计划 */}
       <section id="section-6.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
-          lead={highlightNumbers(
-            "核心结论：紧盯会员云盾向 [[75%]] 近期目标（极限 [[80%]]）推进（支撑 Q4 编制降至 [[288 人]]），并完成代理云盾修稳落地与动态随机派单全量推行，实现效率提升与廉洁风险归零。"
-          )}
+          lead="核心判断：近期主线收口为会员云盾周度校准扩面、代理云盾修稳与全面动态随机派单，支撑 Q4 编制与防线闭环。"
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">6.0</span>后续计划
         </ChapterTitle>

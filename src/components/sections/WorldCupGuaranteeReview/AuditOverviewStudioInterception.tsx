@@ -9,10 +9,9 @@ import {
   Cell,
   LabelList,
 } from "recharts";
-import { SummaryBox } from "./utils";
+import { highlightNumbers } from "./utils";
 import {
   ReportChartCard,
-  ReportKeyMetrics,
   ReportSectionHeader,
   ReportSubmoduleHeader,
   ReportTableFrame,
@@ -157,41 +156,40 @@ export const AuditOverviewStudioInterception: React.FC = () => {
     <div id="section-audit-studio-interception" className="report-module-stack">
       <ReportSectionHeader
         title="2.5 工作室拦截明细"
-        rightContent={<span className="tabular-nums">7–9 月合计 4,504.27 万 · 体育批量占 40.39%</span>}
       />
 
-      <SummaryBox
-        lead="工作室呈「单站高发 + 三类主流套利」特征：[[Y4 站占全网 35.92%（1,618.01 万）]]，[[体育/真人/彩票三大批量套利合计占 73.82%]]；1–6 月及 Q4 工作室分站数据[[【待补充】]]。"
-      />
-
-      <ReportKeyMetrics
-        items={[
-          {
-            label: "7–9 月工作室拦截总额",
-            value: "4,504.27 万",
-            note: "1–6 月及 Q4 工作室明细【待补充】",
-            emphasis: true,
-          },
-          {
-            label: "头号高发站点（Y4 站）",
-            value: "35.92%",
-            note: "1,618.01 万 · Top 3（Y4/Y6+Y9/BD+XK）占 56.60%",
-            emphasis: true,
-          },
-          {
-            label: "三大批量套利占比",
-            value: "73.82%",
-            note: "3,324.92 万 · 体育 40.39% / 真人 18.13% / 彩票 15.30%",
-          },
-        ]}
-      />
+      {/* 开放式顶线三栏判据带（与 2.3/2.4 色块区隔，消除叠层卡片感） */}
+      <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] py-4 grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-4 divide-y sm:divide-y-0 sm:divide-x divide-[#e5e2da] tabular-nums">
+        <div className="space-y-1">
+          <div className="text-xs font-medium text-[#57534e]">7–9 月工作室拦截总额</div>
+          <div className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">4,504.27 万</div>
+          <div className="text-xs text-[#9a3412] font-medium pt-0.5">
+            {highlightNumbers("1–6 月及 Q4 分站明细【待补充】")}
+          </div>
+        </div>
+        <div className="space-y-1 pt-3 sm:pt-0 sm:pl-8">
+          <div className="text-xs font-medium text-[#57534e]">单站极度高发（Y4 站）</div>
+          <div className="flex items-baseline gap-2.5">
+            <strong className="text-2xl sm:text-[28px] font-bold text-[#1b3b82] leading-none">35.92%</strong>
+            <span className="text-xs text-[#57534e]">1,618.01 万</span>
+          </div>
+          <div className="text-xs text-[#57534e] pt-0.5">Top 3（Y4/Y6+Y9/BD+XK）占 56.60%</div>
+        </div>
+        <div className="space-y-1 pt-3 sm:pt-0 sm:pl-8">
+          <div className="text-xs font-medium text-[#57534e]">三大批量套利集中度</div>
+          <div className="flex items-baseline gap-2.5">
+            <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">73.82%</strong>
+            <span className="text-xs text-[#57534e]">3,324.92 万</span>
+          </div>
+          <div className="text-xs text-[#57534e] pt-0.5">体育、真人与彩票批量套利居前三位</div>
+        </div>
+      </div>
 
       {/* 异构布局：左侧各站拦截金额排行条形图 + 右侧六大品类纵向结构清单 */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch pt-1">
         <div className="lg:col-span-7 flex flex-col">
           <ReportChartCard
-            title="7–9 月各站点工作室拦截排行"
-            subtitle="单位：万元 · Y4 单站占全网 35.92%，远超其余各站"
+            title="7–9 月各站点工作室拦截排行（万元）"
             bodyHeight="h-[300px]"
           >
             <ResponsiveContainer width="100%" height="100%">
@@ -253,9 +251,8 @@ export const AuditOverviewStudioInterception: React.FC = () => {
         </div>
 
         <div className="lg:col-span-5 border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] py-5 flex flex-col justify-between">
-          <div className="pb-3 border-b border-[#e5e2da] flex items-baseline justify-between gap-2">
+          <div className="pb-3 border-b border-[#e5e2da]">
             <h4 className="text-[16px] sm:text-[18px] font-bold text-[#141413]">六大作弊品类结构（7–9 月）</h4>
-            <span className="text-xs text-[#57534e] tabular-nums">合计 4,504.27 万</span>
           </div>
           <div className="py-4 space-y-4 flex-1 flex flex-col justify-center">
             {STUDIO_CATEGORY_BARS.map((cat) => (
@@ -275,26 +272,20 @@ export const AuditOverviewStudioInterception: React.FC = () => {
               </div>
             ))}
           </div>
-          <div className="pt-3 border-t border-[#e5e2da] text-xs text-[#57534e]">
-            体育（40.39%）、真人（18.13%）、彩票（15.30%）三大批量套利占工作室总拦截 73.82%
-          </div>
         </div>
       </div>
 
       <div className="report-module-stack">
         <ReportSubmoduleHeader
-          title="工作室拦截站点与分类明细（7–9 月）"
+          title="工作室拦截站点与分类明细（7–9 月 · 万元）"
           rightContent={
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="tabular-nums">单位：万元 / 占比（%）</span>
-              <button
-                type="button"
-                onClick={() => setFocusCoreSites((prev) => !prev)}
-                className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1 text-xs sm:text-sm font-medium text-[#141413] cursor-pointer"
-              >
-                {focusCoreSites ? "查看全部 10 站" : "只看 Top 5 重点站"}
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setFocusCoreSites((prev) => !prev)}
+              className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1 text-xs sm:text-sm font-medium text-[#141413] cursor-pointer"
+            >
+              {focusCoreSites ? "查看全部 10 站" : "只看 Top 5 重点站"}
+            </button>
           }
         />
         <ReportTableFrame>

@@ -167,12 +167,10 @@ export const SmartDispatchOrderStructure: React.FC = () => {
   return (
     <ReportChartCard
       title="审单主体结构变化（系统 / 总部 / 外包）"
-      subtitle="各月占比迁移（1 月 – 现在） · 单位：占比（%）"
       description={highlightNumbers(
-        "系统审单占比由 49.77% 升至 [[65.00%]]，外包由 10.12% 清零至 [[0.00%（0 订单）]]，总部承接 35.00%。"
+        "9 月云盾切入并清退全部外包后，人工审单缩至 [[35.00%]] 且彻底消除高差错外包混审。"
       )}
       bodyHeight="h-auto"
-      footnote="注：100% 堆叠柱反映三类审单主体份额变化。"
     >
       <div className="flex flex-col h-full justify-between">
         <div className="relative h-[340px] pt-1">

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ReportSectionHeader } from "../../ReportSections";
-import { SummaryBox } from "./utils";
+import { highlightNumbers } from "./utils";
 
 type GameTechKey =
   | "duida"
@@ -72,7 +72,7 @@ const GAME_ROWS: GameRowDef[] = [
     coverage: {
       duida: { status: 2 },
       yifen: { status: "none" },
-      cangfen: { status: "none" },
+      cangfen: { status: "pending" },
       dashui: { status: 2 },
       chuhuo: { status: 1 },
       xieyi: { status: 1 },
@@ -338,16 +338,13 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
     <div id="section-cloud-shield-coverage" className="report-module-stack">
       <ReportSectionHeader
         title="4.2 云盾体系：策略矩阵"
-        rightContent={
-          <span className="text-xs sm:text-sm text-[#57534e] tabular-nums">
-            7 大游戏 × 01–16 覆盖维度（按颜色区分覆盖状态）
-          </span>
-        }
       />
 
-      <SummaryBox
-        lead="全量审核能力以 7 大游戏与 01–16 连续维度一图点亮，直接通过色块颜色区分[[稳定可用 / 支持待优 / 暂未覆盖 / 暂不涉及]]四类状态（15 随机主用于组合兜底）；当前分布为样式示样，各方向具体程度数值与覆盖状态[[【待补充】]]。"
-      />
+      <div className="report-thesis-rule">
+        {highlightNumbers(
+          "12 关联含有关/无关联场景，15 随机主用于组合兜底；各维精确命中率与上线时间[[【待补充】]]。"
+        )}
+      </div>
 
       {/* ===================== 4 色态全屏铺满覆盖矩阵 ===================== */}
       <div
@@ -384,18 +381,13 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             </span>
           </div>
 
-          <div className="flex items-center gap-4">
-            <span className="text-xs sm:text-sm text-[#57534e] tabular-nums hidden sm:inline">
-              12 关联涵盖有关联与无关联场景
-            </span>
-            <button
-              type="button"
-              onClick={toggleProjection}
-              className="print:hidden bg-[#faf9f6] hover:bg-[#e7e4dc] border border-[#cfcbc2] px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#141413] cursor-pointer whitespace-nowrap"
-            >
-              {isProjected ? "退出投屏 (ESC)" : "全屏投屏"}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={toggleProjection}
+            className="print:hidden bg-[#faf9f6] hover:bg-[#e7e4dc] border border-[#cfcbc2] px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
+          >
+            {isProjected ? "退出投屏 (ESC)" : "全屏投屏"}
+          </button>
         </div>
 
         {/* 17 列统一矩阵（宽度与全局版心一致，纵向撑满容器高度） */}
@@ -412,7 +404,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                 className={`${COL_START[cIdx + 1]} row-start-1 bg-[#faf9f6] border-b-2 border-[#141413] px-0.5 py-2.5 text-center flex flex-col justify-between gap-1.5`}
               >
                 <div className="text-[11px] xl:text-xs text-[#78716c] font-semibold tabular-nums leading-none whitespace-nowrap">
-                  {col.num} · 游戏
+                  {col.num}
                 </div>
                 <div className="text-sm sm:text-base xl:text-[18px] font-bold text-[#141413] leading-tight whitespace-nowrap">
                   {col.name}

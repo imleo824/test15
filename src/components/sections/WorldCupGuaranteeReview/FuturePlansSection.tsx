@@ -1,6 +1,6 @@
 import React from "react";
 import { ReportSectionHeader, ReportTableFrame } from "../../ReportSections";
-import { highlightNumbers, SummaryBox } from "./utils";
+import { highlightNumbers } from "./utils";
 
 interface ActionPlanRow {
   track: string;
@@ -49,18 +49,6 @@ export const FuturePlansSection: React.FC = () => {
       <div className="report-module-stack">
         <ReportSectionHeader
           title="6.1 近期重点：会员深化与代理落地"
-          rightContent={
-            <a
-              href="#section-0.1-concept-2"
-              className="text-xs sm:text-sm font-medium text-[#1b3b82] hover:underline underline-offset-4 whitespace-nowrap"
-            >
-              长期底层理念详见 0.1 理念 02 ↗
-            </a>
-          }
-        />
-
-        <SummaryBox
-          lead="下一阶段锁定两条实盘硬任务：会员侧持续向 [[75%]] 近期自动目标推进（人工复核压降至 25%）；代理侧优先清零「代理云盾」线上初期问题并全量落地动态随机派单，具体问题数与验收节点[[【待补充】]]。"
         />
 
         <ReportTableFrame>
@@ -109,48 +97,42 @@ export const FuturePlansSection: React.FC = () => {
         </ReportTableFrame>
       </div>
 
-      {/* 6.2 Q4 目标收口与全篇闭环 */}
+      {/* 6.2 目标联动逻辑与待闭环验证清单 */}
       <div className="report-module-stack">
         <ReportSectionHeader
-          title="6.2 Q4 目标收口与全篇闭环"
-          rightContent={
-            <a
-              href="#section-0.2"
-              className="text-xs sm:text-sm font-medium text-[#1b3b82] hover:underline underline-offset-4 whitespace-nowrap"
-            >
-              回扣 0.2 年度核心目标 ↗
-            </a>
-          }
+          title="6.2 目标联动约束与待验证缺口"
         />
 
         <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e5e2da] tabular-nums">
-          <div className="py-5 md:pr-6 space-y-1.5">
-            <div className="text-[12.5px] font-semibold text-[#57534e]">组织编制收口</div>
-            <div className="text-[20px] sm:text-[22px] font-bold text-[#141413] tracking-tight">
-              524 ➔ 356 ➔ 288 人
+          <div className="py-5 md:pr-6 space-y-2">
+            <div className="text-[12.5px] font-semibold text-[#1b3b82]">前提约束 01 · 空间换编制</div>
+            <div className="text-[16px] font-bold text-[#141413] leading-snug">
+              系统直出 75% ➔ 编制收口 288 人
             </div>
             <p className="text-[13.5px] text-[#292524] leading-[1.7]">
-              {highlightNumbers("外包全清零后依托云盾继续净压降，锚定 Q4 288 人目标（较年初 -45.0%）；Q4 期末实盘人员[[【待补充】]]。")}
+              {highlightNumbers("仅当强关联与误拦边界释放出的 10% 人工空间稳定兑现，Q4 编制方可在无损时效下继续收口；当前 Q4 期末实盘人员[[【待补充】]]。")}
             </p>
           </div>
 
-          <div className="py-5 md:px-6 space-y-1.5">
-            <div className="text-[12.5px] font-semibold text-[#1b3b82]">系统直出梯次递进</div>
-            <div className="text-[20px] sm:text-[22px] font-bold text-[#1b3b82] tracking-tight">
-              50.0% ➔ 65.0% ➔ 75.0%（极限 80%）
+          <div className="py-5 md:px-6 space-y-2">
+            <div className="text-[12.5px] font-semibold text-[#9a3412]">前提约束 02 · 体验守底线</div>
+            <div className="text-[16px] font-bold text-[#141413] leading-snug">
+              放量提速不以误拦截为代价
             </div>
             <p className="text-[13.5px] text-[#292524] leading-[1.7]">
-              规则按周校准与阈值调优并行，近期人工复核压降至 25%（极限 20%），误拦截率持续控在 &lt; 0.1%。
+              {highlightNumbers(
+                "周度规则校准须以低差错率与正常玩家秒放率为刚性约束；目前正常玩家误拦截率及 11–12 月收官差错率均[[【待补充】]]，须在复盘池补齐追踪。"
+              )}
             </p>
           </div>
 
-          <div className="py-5 md:pl-6 space-y-1.5">
-            <div className="text-[12.5px] font-semibold text-[#57534e]">代理风控全量闭环</div>
-            <div className="text-[20px] sm:text-[22px] font-bold text-[#141413] tracking-tight">
-              代理云盾 + 随机派单
+          <div className="py-5 md:pl-6 space-y-2">
+            <div className="text-[12.5px] font-semibold text-[#141413]">前提约束 03 · 代理切随机</div>
+            <div className="text-[16px] font-bold text-[#141413] leading-snug">
+              修稳初期异常后再全量随机派单
             </div>
             <p className="text-[13.5px] text-[#292524] leading-[1.7]">
-              {highlightNumbers("优先解决上线初期线上问题，并全面落地动态随机派单，消除固定对接廉洁风险；11–12 月收官数据[[【待补充】]]。")}
+              {highlightNumbers("动态随机派单彻底切断人情对接，但须先压降代理云盾初期线上规则误报；未闭环线上问题数与全量切流节点[[【待补充】]]。")}
             </p>
           </div>
         </div>

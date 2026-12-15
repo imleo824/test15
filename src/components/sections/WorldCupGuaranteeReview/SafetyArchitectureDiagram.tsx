@@ -1,6 +1,5 @@
 import React from "react";
 import { ReportSectionHeader } from "../../ReportSections";
-import { SummaryBox } from "./utils";
 
 interface ArchTier {
   level: string;
@@ -43,28 +42,13 @@ export const SafetyArchitectureDiagram: React.FC = () => {
     <div className="w-full report-module-stack">
       <ReportSectionHeader
         title="顶层架构：四道安全防线（L0 ➔ L3）"
-        rightContent={
-          <div className="flex flex-wrap items-center gap-3">
-            <span>L0–L1 持续加固 · L2–L3 已入日常巡检</span>
-            <a
-              href="#section-5.2"
-              className="font-medium text-[#1b3b82] hover:underline underline-offset-4 whitespace-nowrap"
-            >
-              5.2 详见 L0–L2 改造 ↗
-            </a>
-          </div>
-        }
       />
 
-      <SummaryBox
-        lead="[[结论：将安全治理从单点事后抽查升级为“L0 权限收口 ➔ L1 操作脱敏熔断 ➔ L2 工单流转留痕 ➔ L3 独立日巡稽查”四道纵深防线]]，把风险挡在越靠前的一层；当前 L2–L3 已常态运行，L0–L1 正按图谱持续加固。"
-      />
-
-      {/* 桌面端：四层纵深防御架构图谱 */}
+      {/* 桌面端：四层安全防线架构图谱 */}
       <div className="hidden lg:block bg-[#f3f1ec]/55 border-y border-[#e5e2da] px-5 py-4">
         <div className="flex items-center justify-between gap-4 pb-3 border-b border-[#e5e2da] text-xs">
           <span className="font-bold text-[#141413] text-sm">
-            全平台四道纵深防线拦截逻辑（前置系统闸门 + 底层独立稽查）
+            L0–L3 防线流转
           </span>
           <div className="flex items-center gap-5 text-[#57534e] font-medium">
             <span className="inline-flex items-center gap-1.5">
@@ -222,9 +206,8 @@ export const SafetyArchitectureDiagram: React.FC = () => {
             <text x="58" y="219" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               独立监督 · 专职角色巡检
             </text>
-            <rect x="256" y="203" width="54" height="20" fill="#eef2f7" />
-            <text x="283" y="217" textAnchor="middle" fill="#1b3b82" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              执行中
+            <text x="276" y="219" textAnchor="start" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              · 执行中
             </text>
             <text x="36" y="243" fill="#292524" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
               全量操作日志独立审计：日巡明文回显、红利派错、参数修改、异常登录、导出及 IM 外发风险
