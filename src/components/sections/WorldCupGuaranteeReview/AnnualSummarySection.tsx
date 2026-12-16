@@ -213,25 +213,25 @@ const coreConcepts: ConceptShiftItem[] = [
   {
     index: "01",
     name: "从拦截金导向转变为质量为核心",
-    problemTitle: "单以拦截金额论成败，评价口径失真且诱发逆向激励。",
+    problemTitle: "单看拦截金额考核，指标失真且诱发逆向激励。",
     whyPoints: [
       {
         label: "01 因果拆解",
         hasFormula: true,
-        text: "前两项受外部盘面与黑产活跃度左右，唯有「风控质量」是可控内因；质量越高、套利越无利可图，长期规模必然萎缩。",
+        text: "前两项由盘面与黑产决定，唯有「风控质量」是团队可控内因。",
       },
       {
-        label: "02 指标失真",
-        text: "盘面扩张或套利集中时拦截额被动走高，防线收紧后套利退潮反而走低，结果数字无法真实衡量风控能力。",
+        label: "02 口径失真",
+        text: "拦截额随行情和套利起伏，防线收紧后反降，无法衡量真实水平。",
       },
       {
         label: "03 激励扭曲",
-        text: "强绑定拦截额易诱发「养寇自重」（漏洞不修只抓贼）与「水浑鱼多」（环境越差捞越多），导致重事后拦截、轻事前防堵。",
+        text: "强绑拦截额易诱发「养寇自重」，导致重事后抓贼、轻事前堵漏。",
       },
     ],
-    nowTitle: "以单笔质量为核心，抓“因”带“果”",
+    nowTitle: "改盯「单笔质检差错率」",
     nowDesc:
-      "并非放弃拦截考核，而是把重心前移至每一笔审单的「日常质检差错率」；质效是可控的“因”，防线守稳后，拦截成果与风控收益是自然兑现的“果”。",
+      "将考核前移至日常审单质量与处理时长，防线守稳后拦截成果自然兑现。",
     coreTargets: [
       { label: "01 过程质量", value: "日常质检差错率", accent: true },
       { label: "02 审核效率", value: "全盘单均处理时长", accent: true },
@@ -242,24 +242,24 @@ const coreConcepts: ConceptShiftItem[] = [
     index: "02",
     anchorId: "section-0.1-concept-2",
     name: "从靠人人为主转变为系统策略审核",
-    problemTitle: "高度依赖人手与个人经验，能力无法沉淀且系统性抗压极弱。",
+    problemTitle: "高度依赖人海与经验，尺度波动大且抗压极弱。",
     whyPoints: [
       {
-        label: "01 稳定性与安全短板",
-        text: "人工尺度因人而异，核心经验随人员离职归零；一线高频触敏，人员规模越大，越权与泄密风险敞口越高。",
+        label: "01 波动与泄密敞口",
+        text: "人工判断因人而异，且一线高频触敏，人越多越权泄密风险越高。",
       },
       {
-        label: "02 成本刚性与抗压脆弱",
-        text: "单量上升只能线性堆人，人力成本刚性膨胀；一旦遇场地或政策突发受限，团队极难补位，时效与防线极易断档。",
+        label: "02 堆人与断档风险",
+        text: "单量上升只能线性招人，遇场地或政策突发受限极难补位、易断档。",
       },
       {
-        label: "03 资产逻辑缺失",
-        text: "人不是公司的资产，而是持续支出的刚性成本——仅靠堆人力审单，钱花完只留工时消耗、不留复用能力；唯有将判断沉淀为标准特征与系统规则，风控才能成为可复利、可继承的核心资产。",
+        label: "03 人不是公司资产",
+        text: "人力只是持续支出的工时成本；沉淀为标准特征与系统规则才是可复利资产。",
       },
     ],
-    nowTitle: "数据打底，系统规模化降本与抗压",
+    nowTitle: "数据打底，系统接管常规单",
     nowDesc:
-      "先做好数据治理再沉淀系统规则，风控能力留在公司账上不随人员流动流失：放量无需同步增人，抗住极端突发不断档，稳住毛利与利润率。",
+      "先治理数据再上线策略引擎：低风险秒放、人工专审高危并同步沉淀规则库。",
     coreTargets: [
       { label: "01 人效释放", value: "在职编制 · 人均月审单", accent: true },
       { label: "02 系统接管", value: "系统直出占比", accent: true },
@@ -269,24 +269,24 @@ const coreConcepts: ConceptShiftItem[] = [
   {
     index: "03",
     name: "从审核安全转变为平台信息安全",
-    problemTitle: "安全边界仅局限于审单环节，权限管控与跨部门协同存在系统性漏洞。",
+    problemTitle: "只盯审单动作，防不住内部越权与跨部门流转泄密。",
     whyPoints: [
       {
-        label: "01 单点权限敞口",
-        text: "仅盯审单动作无法约束账号越权、后台明文回显与批量导出拖库，内部单点失守即可直接演变为全局数据外泄。",
+        label: "01 权限与导出敞口",
+        text: "账号越权、明文回显与批量导出未受限，单点失守即致全局外泄。",
       },
       {
-        label: "02 跨端流转黑盒",
-        text: "跨部门长期依赖线下私聊报单与群内传图，沟通无留痕、流转无闭环，既暴露外部渗透面，也使异常事件失去溯源抓手。",
+        label: "02 线下群流转失控",
+        text: "跨部门靠私聊和群内传图办单，无留痕可查且放大外部渗透面。",
       },
       {
-        label: "03 专职稽查缺位",
-        text: "日常缺少独立于业务审核之外的巡检与追责机制，敏感操作异常与错派漏损难以及时纠偏并完成经济挽损。",
+        label: "03 缺少独立稽查",
+        text: "日常缺乏独立于审核之外的巡检追责，违规操作和错漏难及时挽损。",
       },
     ],
-    nowTitle: "前移至全平台的多层内控防线",
+    nowTitle: "L0–L3 全平台多层内控",
     nowDesc:
-      "将防线从审单单点前移至全平台，打通按岗拆权（L0）、敏感熔断（L1）、工单留痕（L2）与专职日巡稽查（L3），形成端到端内控闭环。",
+      "按岗拆权（L0）、敏感熔断（L1）、工单（L2）与独立日巡（L3）闭环。",
     coreTargets: [
       { label: "L0–L1 内控", value: "按岗拆权 · 敏感熔断" },
       { label: "L2 流转防泄", value: "线下群清零 · 工单留痕" },
@@ -507,9 +507,9 @@ export const AnnualSummarySection: React.FC = () => {
                             : "border-t border-dotted border-[#e2ded5] pt-2"
                         }`}
                       >
-                        <span className="font-semibold text-[#141413] mr-1">
-                          {pt.label}：
-                        </span>
+                        <div className="font-semibold text-[#141413] mb-0.5">
+                          {pt.label}
+                        </div>
                         {pt.hasFormula && (
                           <div className="my-1.5 bg-[#faf9f6] border-l-2 border-[#1b3b82] px-2.5 py-1.5 flex flex-wrap items-baseline gap-x-1 gap-y-0.5 text-[12px] font-semibold text-[#141413] leading-snug">
                             <span>拦截金额 = (提款 + 红利) ×</span>
@@ -522,7 +522,7 @@ export const AnnualSummarySection: React.FC = () => {
                             </span>
                           </div>
                         )}
-                        {pt.text}
+                        <div>{pt.text}</div>
                       </div>
                     </div>
                   );
@@ -634,7 +634,7 @@ export const AnnualSummarySection: React.FC = () => {
                   <div className="border-t border-dashed border-[#dcd8ce] pt-2 space-y-2">
                     {concept.whyPoints.map((pt) => (
                       <div key={pt.label} className="text-[13px] text-[#292524] leading-relaxed">
-                        <span className="font-semibold text-[#141413] mr-1">{pt.label}：</span>
+                        <div className="font-semibold text-[#141413] mb-0.5">{pt.label}</div>
                         {pt.hasFormula && (
                           <div className="my-1.5 bg-[#faf9f6] border-l-2 border-[#1b3b82] px-2.5 py-1.5 flex flex-wrap items-baseline gap-x-1 gap-y-0.5 text-[12.5px] font-semibold text-[#141413] leading-snug">
                             <span>拦截金额 = (提款 + 红利) ×</span>
@@ -647,7 +647,7 @@ export const AnnualSummarySection: React.FC = () => {
                             </span>
                           </div>
                         )}
-                        {pt.text}
+                        <div>{pt.text}</div>
                       </div>
                     ))}
                   </div>
