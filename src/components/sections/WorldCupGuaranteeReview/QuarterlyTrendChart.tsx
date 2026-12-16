@@ -140,7 +140,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                 dataKey="value"
                 fill="#cfcbc2"
                 radius={chartBarRadius.standard}
-                barSize={data.length <= 2 ? 42 : 36}
+                barSize={34}
                 isAnimationActive={false}
                 label={({ x, y, width, index }: any) => {
                   const point = data[index];
@@ -258,7 +258,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                 dataKey="value"
                 fill="#cfcbc2"
                 radius={chartBarRadius.standard}
-                barSize={38}
+                barSize={34}
                 isAnimationActive={false}
                 label={({ x, y, width, index }: any) => {
                   const point = data[index];

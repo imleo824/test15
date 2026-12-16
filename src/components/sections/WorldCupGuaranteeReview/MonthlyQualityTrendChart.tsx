@@ -167,8 +167,8 @@ const quarterlyQualityData: QuarterlyQualityItem[] = [
     },
   },
   {
-    quarter: "26 Q4（10月）",
-    periodNote: "10 月单月",
+    quarter: "26 Q4",
+    periodNote: "Q4 单季",
     hqErrorAmount: 2361744,
     systemErrorAmount: 581680,
     hqErrorAmountWan: 236.17,

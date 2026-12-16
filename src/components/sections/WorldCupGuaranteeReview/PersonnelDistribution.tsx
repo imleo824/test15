@@ -42,7 +42,7 @@ const headcountTrendData: HeadcountTrendRow[] = [
   { period: "26 Q2", site: 366, outsource: 121, remote: 0, total: 487 },
   { period: "26 Q3", site: 356, outsource: 100, remote: 0, total: 456 },
   { period: "当前", site: 356, outsource: 0, remote: 0, total: 356, isCurrent: true },
-  { period: "26 Q4(目标)", site: 288, outsource: 0, remote: 0, total: 288, isTarget: true },
+  { period: "26 Q4", site: 288, outsource: 0, remote: 0, total: 288, isTarget: true },
 ];
 
 export const PersonnelDistribution: React.FC = () => {
@@ -208,9 +208,13 @@ export const PersonnelDistribution: React.FC = () => {
                 <div className="text-xs font-medium text-[#57534e]">按月 500 万总单量折算人均月承载</div>
                 <div className="flex flex-wrap items-baseline gap-2 mt-1">
                   <span className="text-base font-semibold text-[#78716c]">9,542 单</span>
-                  <span className="text-xs text-[#78716c]">➔</span>
-                  <strong className="text-xl font-bold text-[#141413]">14,045 单(现)</strong>
-                  <span className="text-xs font-semibold text-[#1b3b82]">+47.2%</span>
+                  <strong className="text-xl font-bold text-[#141413] ml-1">17,361 单</strong>
+                  <span className="text-xs font-semibold text-[#1b3b82] inline-flex items-center gap-1 ml-1">
+                    <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#e6f4f1] text-[#0f766e]">
+                      <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 18C4 12 10 6 18 6M12 6H18V12"/></svg>
+                    </span>
+                    +81.9%
+                  </span>
                 </div>
                 <div className="text-xs text-[#0f766e] font-medium mt-1">
                   若按 Q4 目标 288 人收口，全盘承载达 17,361 单/人（+81.9%）
@@ -249,10 +253,7 @@ export const PersonnelDistribution: React.FC = () => {
                     <div className="text-xs font-medium text-[#57534e]">{row.label}</div>
                     <div className="flex flex-wrap items-baseline gap-x-1.5 text-[14px] leading-snug">
                       {row.before && (
-                        <>
-                          <span className="text-[#57534e] font-medium">{row.before}</span>
-                          <span className="text-[#78716c] text-xs">➔</span>
-                        </>
+                        <span className="text-[#57534e] font-medium mr-1.5">{row.before} ➔</span>
                       )}
                       <span
                         className={`font-semibold ${

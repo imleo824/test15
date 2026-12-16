@@ -5,13 +5,12 @@ import { QuarterlyTrendChart, QuarterlyTrendConfig } from "./QuarterlyTrendChart
 import { InterceptionScissorValidation } from "./InterceptionScissorValidation";
 
 interface MetricComparison {
-  beforeLabel: string;
+  metricName: string;
   beforeValue: string;
-  afterLabel: string;
   afterValue: string;
-  changeLabel: string;
+  afterNote?: string;
   changeValue: string;
-  deltaLabel: string;
+  changeNote?: string;
   deltaValue: string;
 }
 
@@ -26,22 +25,16 @@ const dimensions: DimensionBlock[] = [
   {
     index: "01",
     title: "人效",
-    beforeLabel: "年初基线",
+    metricName: "总编制",
     beforeValue: "524人",
-    afterLabel: "Q4目标(现356)",
     afterValue: "288人",
-    changeLabel: "较年初(现-32%)",
     changeValue: "-45.0%",
-    deltaLabel: "净减(现-168)",
     deltaValue: "-236 人",
     secondaryMetric: {
-      beforeLabel: "年初人均",
+      metricName: "人均单量",
       beforeValue: "9,542单",
-      afterLabel: "目标(现1.40万)",
       afterValue: "17,361单",
-      changeLabel: "目标提效",
       changeValue: "+81.9%",
-      deltaLabel: "目标净增",
       deltaValue: "+7,819 单",
     },
     quarterlyTrend: {
@@ -75,19 +68,11 @@ const dimensions: DimensionBlock[] = [
           secondaryDisplayValue: "10,965单",
         },
         {
-          quarter: "当前实盘",
-          value: 356,
-          displayValue: "356人",
-          secondaryValue: 14045,
-          secondaryDisplayValue: "14,045单",
-        },
-        {
-          quarter: "26 Q4(目标)",
+          quarter: "26 Q4",
           value: 288,
           displayValue: "288人",
           secondaryValue: 17361,
           secondaryDisplayValue: "17,361单",
-          isTarget: true,
         },
       ],
     },
@@ -95,13 +80,10 @@ const dimensions: DimensionBlock[] = [
   {
     index: "02",
     title: "时效",
-    beforeLabel: "26年初(基线)",
+    metricName: "单均时长",
     beforeValue: "4.13分",
-    afterLabel: "10月加权测算",
     afterValue: "2.96分",
-    changeLabel: "单均提速",
-    changeValue: "+28.2%",
-    deltaLabel: "单均缩短",
+    changeValue: "-28.2%",
     deltaValue: "-1.17 分",
     quarterlyTrend: {
       unit: "分钟",
@@ -112,54 +94,45 @@ const dimensions: DimensionBlock[] = [
         { quarter: "26 Q1", value: 4.16, displayValue: "4.16分" },
         { quarter: "26 Q2", value: 4.05, displayValue: "4.05分" },
         { quarter: "26 Q3", value: 4.07, displayValue: "4.07分" },
-        { quarter: "26 Q4(10月)", value: 2.96, displayValue: "2.96分" },
+        { quarter: "26 Q4", value: 2.96, displayValue: "2.96分" },
       ],
     },
   },
   {
     index: "03",
     title: "质量",
-    beforeLabel: "26年初(基线)",
+    metricName: "差错率",
     beforeValue: "0.141%",
-    afterLabel: "26 Q4(10月)",
     afterValue: "0.072%",
-    changeLabel: "差错压降",
     changeValue: "-48.9%",
-    deltaLabel: "质量倍数",
-    deltaValue: "1.96 倍",
+    deltaValue: "1.96 倍优",
     quarterlyTrend: {
       unit: "%",
-      chartType: "line",
+      chartType: "bar",
       yDomain: [0, 0.26],
       yTickFormatter: (v: number) => `${v.toFixed(2)}%`,
       data: [
         { quarter: "26 Q1", value: 0.205, displayValue: "0.205%" },
         { quarter: "26 Q2", value: 0.105, displayValue: "0.105%" },
         { quarter: "26 Q3", value: 0.090, displayValue: "0.090%" },
-        { quarter: "26 Q4(10月)", value: 0.072, displayValue: "0.072%" },
+        { quarter: "26 Q4", value: 0.072, displayValue: "0.072%" },
       ],
     },
   },
   {
     index: "04",
     title: "资产",
-    beforeLabel: "年初规则",
+    metricName: "系统规则",
     beforeValue: "21项",
-    afterLabel: "当前(待盘点)",
     afterValue: "50+项",
-    changeLabel: "保底增幅",
     changeValue: "+138%",
-    deltaLabel: "规则净增",
-    deltaValue: "+29 项起",
+    deltaValue: "+29 项",
     secondaryMetric: {
-      beforeLabel: "年初特征",
+      metricName: "风控特征",
       beforeValue: "0项",
-      afterLabel: "当前(待盘点)",
       afterValue: "100+项",
-      changeLabel: "特征建设",
       changeValue: "体系新建",
-      deltaLabel: "特征净增",
-      deltaValue: "+100 项起",
+      deltaValue: "+100 项",
     },
     quarterlyTrend: {
       unit: "项",
@@ -170,8 +143,10 @@ const dimensions: DimensionBlock[] = [
       secondaryYDomain: [0, 120],
       secondaryYTickFormatter: (v: number) => `${v}项`,
       data: [
-        { quarter: "26年初", value: 21, displayValue: "21项", secondaryValue: 0, secondaryDisplayValue: "0项" },
-        { quarter: "当前实盘(待盘点)", value: 50, displayValue: "50+项", secondaryValue: 100, secondaryDisplayValue: "100+项" },
+        { quarter: "26 Q1", value: 21, displayValue: "21项", secondaryValue: 0, secondaryDisplayValue: "0项" },
+        { quarter: "26 Q2", value: null, displayValue: "", secondaryValue: null, secondaryDisplayValue: "" },
+        { quarter: "26 Q3", value: null, displayValue: "", secondaryValue: null, secondaryDisplayValue: "" },
+        { quarter: "26 Q4", value: 50, displayValue: "50+项", secondaryValue: 100, secondaryDisplayValue: "100+项" },
       ],
     },
   },
@@ -280,39 +255,87 @@ const coreConcepts: ConceptShiftItem[] = [
   },
 ];
 
-const renderMetricRow = (metric: MetricComparison, keyPrefix: string, isSecondary = false) => (
-  <div
-    key={keyPrefix}
-    className={`grid grid-cols-[auto_16px_auto_auto_auto] sm:grid-cols-[1fr_auto_1fr_1fr_1.15fr] lg:grid-cols-[96px_16px_108px_110px_126px] xl:grid-cols-[106px_18px_122px_124px_138px] gap-x-2 xl:gap-x-3 gap-y-1.5 items-baseline ${
-      isSecondary ? "pt-3 mt-3" : ""
-    }`}
-  >
-    <div className="text-[13.5px] font-medium text-[#57534e] whitespace-nowrap">{metric.beforeLabel}</div>
-    <div />
-    <div className="text-[13.5px] font-medium text-[#57534e] whitespace-nowrap">{metric.afterLabel}</div>
-    <div className="text-[13.5px] font-medium text-[#57534e] whitespace-nowrap">{metric.changeLabel}</div>
-    <div className="text-[13.5px] font-medium text-[#57534e] whitespace-nowrap">{metric.deltaLabel}</div>
+const METRIC_SUBGRID =
+  "grid-cols-2 sm:grid-cols-[80px_92px_110px_96px_96px] lg:grid-cols-[80px_96px_120px_96px_96px] xl:grid-cols-[92px_104px_132px_104px_104px] gap-x-2 xl:gap-x-3";
 
-    <div className="text-[20px] sm:text-[22px] xl:text-[23px] font-semibold text-[#78716c] tabular-nums tracking-tight leading-none whitespace-nowrap">
-      {metric.beforeValue}
+const CurvedTrendArrow: React.FC<{ direction: "up" | "down"; variant?: "emerald" | "blue" }> = ({
+  direction,
+  variant = "emerald",
+}) => {
+  const isUp = direction === "up";
+  const colorStyles =
+    variant === "emerald"
+      ? "text-[#0f766e] bg-[#e6f4f1] border border-[#b2dfdb]/60"
+      : "text-[#1b3b82] bg-[#eef2f7] border border-[#cbd5e1]/60";
+
+  return (
+    <span className={`inline-flex items-center justify-center w-4 h-4 rounded-full ${colorStyles} mr-1 shrink-0 shadow-xs align-baseline`}>
+      <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        {isUp ? (
+          <path d="M4 18C4 12 10 6 18 6M12 6H18V12" />
+        ) : (
+          <path d="M4 6C4 12 10 18 18 18M12 18H18V12" />
+        )}
+      </svg>
+    </span>
+  );
+};
+
+const renderMetricRow = (metric: MetricComparison, keyPrefix: string, isSecondary = false) => {
+  const isDownChange = metric.changeValue.startsWith("-");
+  const direction = isDownChange ? "down" : "up";
+  const variant = metric.metricName.includes("规则") || metric.metricName.includes("特征") ? "blue" : "emerald";
+
+  return (
+    <div
+      key={keyPrefix}
+      className={`grid ${METRIC_SUBGRID} items-baseline ${
+        isSecondary ? "pt-3.5 mt-3.5 border-t border-dashed border-[#dcd8ce]" : ""
+      }`}
+    >
+      <div className="text-[13.5px] font-semibold text-[#57534e] whitespace-nowrap">
+        {metric.metricName}
+      </div>
+
+      <div className="text-[19px] sm:text-[21px] xl:text-[22px] font-semibold text-[#78716c] tabular-nums tracking-tight leading-none whitespace-nowrap">
+        {metric.beforeValue}
+      </div>
+
+      <div className="leading-none whitespace-nowrap tabular-nums">
+        <span className="text-[19px] sm:text-[21px] xl:text-[22px] font-bold text-[#141413] tracking-tight">
+          {metric.afterValue}
+        </span>
+        {metric.afterNote && (
+          <span className="block text-[11px] font-medium text-[#78716c] mt-1">
+            {metric.afterNote}
+          </span>
+        )}
+      </div>
+
+      <div className="leading-none whitespace-nowrap tabular-nums flex items-baseline">
+        <CurvedTrendArrow direction={direction} variant={variant} />
+        <span className="text-[19px] sm:text-[21px] xl:text-[22px] font-bold text-[#1b3b82] tracking-tight">
+          {metric.changeValue}
+        </span>
+        {metric.changeNote && (
+          <span className="block text-[11px] font-medium text-[#78716c] mt-1">
+            {metric.changeNote}
+          </span>
+        )}
+      </div>
+
+      <div className="text-[19px] sm:text-[21px] xl:text-[22px] font-bold text-[#141413] tabular-nums tracking-tight leading-none whitespace-nowrap flex items-baseline">
+        <CurvedTrendArrow direction={direction} variant={variant} />
+        <span>{metric.deltaValue}</span>
+      </div>
     </div>
-    <div className="text-center text-sm text-[#78716c]">➔</div>
-    <div className="text-[20px] sm:text-[22px] xl:text-[23px] font-bold text-[#141413] tabular-nums tracking-tight leading-none whitespace-nowrap">
-      {metric.afterValue}
-    </div>
-    <div className="text-[20px] sm:text-[22px] xl:text-[23px] font-bold text-[#1b3b82] tabular-nums tracking-tight leading-none whitespace-nowrap">
-      {metric.changeValue}
-    </div>
-    <div className="text-[20px] sm:text-[22px] xl:text-[23px] font-bold text-[#141413] tabular-nums tracking-tight leading-none whitespace-nowrap">
-      {metric.deltaValue}
-    </div>
-  </div>
-);
+  );
+};
 
 const renderDimensionRow = (dim: DimensionBlock, idx: number) => (
   <div
     key={dim.index}
-    className={`py-4 lg:py-4.5 px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[84px_490px_minmax(0,1fr)] xl:grid-cols-[96px_556px_minmax(0,1fr)] gap-x-8 xl:gap-x-10 gap-y-3 items-start lg:items-center ${
+    className={`py-4 lg:py-4.5 px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[84px_536px_minmax(0,1fr)] xl:grid-cols-[92px_596px_minmax(0,1fr)] gap-x-6 xl:gap-x-8 gap-y-3 items-start lg:items-center ${
       idx % 2 === 1 ? "bg-[#f3f1ec]/70" : ""
     }`}
   >
@@ -601,17 +624,23 @@ export const AnnualSummarySection: React.FC = () => {
         <ReportSectionHeader title="0.2 核心目标完成情况" />
 
         <div className="space-y-2">
-          <div className="hidden lg:grid lg:grid-cols-[84px_490px_minmax(0,1fr)] xl:grid-cols-[96px_556px_minmax(0,1fr)] gap-x-8 xl:gap-x-10 px-4 sm:px-6 py-2 bg-[#f3f1ec] text-[12.5px] font-semibold text-[#57534e]">
+          <div className="hidden lg:grid lg:grid-cols-[84px_536px_minmax(0,1fr)] xl:grid-cols-[92px_596px_minmax(0,1fr)] gap-x-6 xl:gap-x-8 px-4 sm:px-6 py-2.5 bg-[#f3f1ec] text-[12.5px] font-semibold text-[#57534e] items-center">
             <div>维度</div>
-            <div>基线 ➔ 实盘 / 目标</div>
-            <div>季度走势</div>
+            <div className={`grid ${METRIC_SUBGRID} items-center`}>
+              <div>指标</div>
+              <div>年初</div>
+              <div>年末</div>
+              <div>幅度</div>
+              <div>变化</div>
+            </div>
+            <div>走势</div>
           </div>
           <div className="border-t border-b border-[#e5e2da] divide-y divide-[#e5e2da]/70">
             {dimensions.map((dim, idx) => renderDimensionRow(dim, idx))}
           </div>
           <p className="text-[12.5px] text-[#57534e] pt-1 leading-relaxed tabular-nums">
             {highlightNumbers(
-              "口径：编制年初 524 人、当前实盘 356 人（按 500 万单人均 ~14,045 单），288 人与 17,361 单为 Q4 目标；时效按系统 0.25 分 / 人工 8.0 分加权测算；11–12 月收官实盘及规则/特征精确盘点数【待补充】。"
+              "口径：编制年初 524 人、26 Q4 实盘 356 人（按 500 万单人均 ~14,045 单），288 人与 17,361 单为 Q4 目标；时效按系统 0.25 分 / 人工 8.0 分加权测算；11–12 月收官实盘及规则/特征精确盘点数【待补充】。"
             )}
           </p>
         </div>
