@@ -487,7 +487,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
             )
       }
       bodyHeight="h-auto"
-      footnote="注：Q3 含世界杯期；Q4 仅含 10 月实盘，11–12 月【待补充】。"
+      footnote="注：Q3 含世界杯期；Q4 仅含 10 月数据，11–12 月【待补充】。"
     >
       <div className="flex flex-col h-full justify-between">
         <div className="h-[360px] pt-1">

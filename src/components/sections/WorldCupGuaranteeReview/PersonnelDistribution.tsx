@@ -9,7 +9,7 @@ import {
   Tooltip,
   LabelList,
 } from "recharts";
-import { ReportSubmoduleHeader, ReportTableFrame, ReportChartLegend } from "../../ReportSections";
+import { ReportSubmoduleHeader, ReportChartLegend } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 import { chartAxisTick, chartColors, chartTooltipItemStyle, chartTooltipStyle } from "./chartStyles";
 
@@ -29,44 +29,80 @@ const headcountTrendData: HeadcountTrendRow[] = [
   { period: "26 Q4", site: 356, outsource: 0, remote: 0, total: 356, isCurrent: true },
 ];
 
+// 注：26 Q4 为当前实际数据；26 Q1–Q3 分职场历史明细暂缺，按各季场地全职总人数（365/366/356）暂行占位，待补充真实明细后替换
 const workplaceBreakdown = [
   {
     name: "S 职场",
-    count: 211,
+    q1: 216,
+    q2: 217,
+    q3: 211,
+    q4: 211,
     share: "59.3%",
-    width: "59.27%",
-    color: "bg-[#1b3b82]",
-    role: "核心审单主力 · 承担高危初复审（与 D 职场按组竞争）",
     emphasis: true,
   },
   {
     name: "D 职场",
-    count: 115,
+    q1: 119,
+    q2: 119,
+    q3: 115,
+    q4: 115,
     share: "32.3%",
-    width: "32.30%",
-    color: "bg-[#141413]",
-    role: "主力协同 · 与 S 职场分组竞争、按组末位淘汰",
     emphasis: false,
   },
   {
     name: "F 职场",
-    count: 24,
+    q1: 24,
+    q2: 24,
+    q3: 24,
+    q4: 24,
     share: "6.7%",
-    width: "6.74%",
-    color: "bg-[#78716c]",
-    role: "专项支援与突发波峰弹性补位",
     emphasis: false,
   },
   {
     name: "T 职场",
-    count: 6,
+    q1: 6,
+    q2: 6,
+    q3: 6,
+    q4: 6,
     share: "1.7%",
-    width: "1.69%",
-    color: "bg-[#cfcbc2]",
-    role: "异地灾备保底 · 属地风险隔离防断档",
     emphasis: false,
   },
 ];
+
+const QUARTER_COLORS = {
+  q1: "#cfcbc2",
+  q2: "#a8a29e",
+  q3: "#57534e",
+  q4: "#1b3b82",
+};
+
+const CurvedTrendArrow: React.FC<{ direction: "up" | "down" }> = ({ direction }) => {
+  const isUp = direction === "up";
+  return (
+    <svg
+      className="w-4 h-4 shrink-0 text-[#0f766e] ml-1 translate-y-[0.5px]"
+      viewBox="0 0 18 18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {isUp ? (
+        <>
+          <path d="M2.8 13.8Q7.5 6.5 14.6 4.7" />
+          <path d="M10.3 2.5L14.8 4.7L11.9 8.7" />
+        </>
+      ) : (
+        <>
+          <path d="M2.8 4.2Q7.5 11.5 14.6 13.3" />
+          <path d="M10.3 15.5L14.8 13.3L11.9 9.3" />
+        </>
+      )}
+    </svg>
+  );
+};
 
 export const PersonnelDistribution: React.FC = () => {
   const SiteBarShape = (props: any) => {
@@ -84,228 +120,433 @@ export const PersonnelDistribution: React.FC = () => {
   };
 
   return (
-    <div className="report-chapter-content">
-      <div id="section-1.1" className="scroll-mt-14 flex flex-col gap-8">
-        {/* 1. 一句话总结下方：三项核心压降与组织重构口径 */}
-        <div className="grid grid-cols-1 md:grid-cols-3 border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] divide-y md:divide-y-0 md:divide-x divide-[#e5e2da] tabular-nums">
-          {/* 01 用工结构清零与编制压缩 */}
-          <div className="py-5 md:pr-6 flex flex-col justify-between gap-2.5">
-            <div className="space-y-1.5">
-              <div className="text-xs font-medium text-[#57534e]">
-                26 Q4 编制压降（年初峰值 524 人）
-              </div>
-              <div className="flex flex-wrap items-baseline gap-2.5">
-                <strong className="text-[28px] sm:text-[30px] font-bold text-[#1b3b82] leading-none">
-                  356 人
-                </strong>
-                <span className="text-sm font-semibold text-[#141413]">-32.1%</span>
-                <span className="text-xs font-semibold text-[#0f766e]">· 外包/远程 0 人 0 订单</span>
-              </div>
-            </div>
-            <p className="text-xs text-[#292524] leading-relaxed">
-              {highlightNumbers(
-                "用工结构清零：清退外包（[[133 人]]）与远程（[[84 人]]）共 [[217 人]]，统一转为 [[100% 场地全职]]，消除权限与质量波动。"
-              )}
-            </p>
-          </div>
-
-          {/* 02 考核重构与人机分流 */}
-          <div className="py-5 md:px-6 flex flex-col justify-between gap-2.5">
-            <div className="space-y-1.5">
-              <div className="text-xs font-medium text-[#57534e]">
-                人均月承载（按月 500 万总单量折算）与考核队列重构
-              </div>
-              <div className="flex flex-wrap items-baseline gap-2">
-                <span className="text-base font-semibold text-[#78716c]">9,542 单</span>
-                <span className="text-xs text-[#78716c]">➔</span>
-                <strong className="text-2xl font-bold text-[#141413] leading-none">14,045 单</strong>
-                <span className="text-xs font-semibold text-[#1b3b82] inline-flex items-center gap-0.5 ml-0.5">
-                  +47.2%
-                  <svg
-                    className="w-3.5 h-3.5 text-[#0f766e] shrink-0"
-                    viewBox="0 0 18 18"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M2.8 13.8Q7.5 6.5 14.6 4.7" />
-                    <path d="M11.1 3.6L15 4.5L13.1 8" />
-                  </svg>
+    <div className="report-chapter-content flex-1 flex flex-col">
+      <div id="section-1.1" className="scroll-mt-14 flex-1 flex flex-col justify-between gap-6 lg:gap-7">
+        {/* 1. 三项核心组织重构指标（统一「从多少变为多少」对照结构，强化投屏辨识度） */}
+        <div className="grid grid-cols-1 md:grid-cols-3 border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] divide-y md:divide-y-0 md:divide-x divide-[#e5e2da] tabular-nums shrink-0">
+          {/* 01 减少人力 */}
+          <div className="py-4 lg:py-5 md:pr-6 lg:pr-7 flex flex-col justify-between gap-3">
+            <div className="space-y-2.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <div className="text-[14px] font-bold text-[#141413]">
+                  <span className="text-[#78716c] font-semibold mr-1.5">01</span>减少人力
+                </div>
+                <span className="inline-flex items-center text-[13.5px] font-bold text-[#1b3b82]">
+                  -32.1%
+                  <CurvedTrendArrow direction="down" />
+                  <span className="text-[12px] font-medium text-[#57534e] ml-1.5">净减 168 人</span>
                 </span>
               </div>
+
+              <div className="bg-[#f3f1ec] px-4 py-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+                <div className="min-w-0">
+                  <div className="text-[11.5px] font-medium text-[#78716c] mb-0.5">年初峰值</div>
+                  <div className="text-[20px] xl:text-[22px] font-semibold text-[#78716c] leading-none whitespace-nowrap">
+                    524 人
+                  </div>
+                </div>
+                <svg
+                  className="w-5 h-3 text-[#78716c] shrink-0"
+                  viewBox="0 0 24 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 6H22" />
+                  <path d="M17.5 1.5L22 6L17.5 10.5" />
+                </svg>
+                <div className="min-w-0 text-right">
+                  <div className="text-[11.5px] font-semibold text-[#1b3b82] mb-0.5">26 Q4 在职</div>
+                  <div className="text-[24px] xl:text-[28px] font-bold text-[#1b3b82] leading-none tracking-tight whitespace-nowrap">
+                    356 人
+                  </div>
+                </div>
+              </div>
             </div>
-            <p className="text-xs text-[#292524] leading-relaxed">
+
+            <p className="text-[13px] text-[#292524] leading-[1.6]">
               {highlightNumbers(
-                "考核与队列重构：单人考核改为[[按组竞争与末位淘汰]]；系统直出简单单后人工缩量 [[38.7%]]，集中专攻高危疑难单。"
+                "清退外包（[[133 人]]）和远程（[[84 人]]）共 [[217 人]]，全部转为 [[100% 场地全职]]，消除外部泄密口子和审单标准不一。"
               )}
             </p>
           </div>
 
-          {/* 03 多点协同与 Q4 实盘口径 */}
-          <div className="py-5 md:pl-6 flex flex-col justify-between gap-2.5">
-            <div className="space-y-1.5">
-              <div className="text-xs font-medium text-[#57534e]">
-                四职场协同布局与 26 Q4 实盘口径
+          {/* 02 提升人效 */}
+          <div className="py-4 lg:py-5 md:px-6 lg:px-7 flex flex-col justify-between gap-3">
+            <div className="space-y-2.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <div className="text-[14px] font-bold text-[#141413]">
+                  <span className="text-[#78716c] font-semibold mr-1.5">02</span>提升人效
+                </div>
+                <span className="inline-flex items-center text-[13.5px] font-bold text-[#1b3b82]">
+                  +47.2%
+                  <CurvedTrendArrow direction="up" />
+                  <span className="text-[12px] font-medium text-[#57534e] ml-1.5">+4,503 单</span>
+                </span>
               </div>
-              <div className="text-sm font-semibold text-[#9a3412] leading-snug">
-                {highlightNumbers("26 Q4 实际最终编制与人工单效【待补充】")}
+
+              <div className="bg-[#f3f1ec] px-4 py-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+                <div className="min-w-0">
+                  <div className="text-[11.5px] font-medium text-[#78716c] mb-0.5">年初人均</div>
+                  <div className="text-[20px] xl:text-[22px] font-semibold text-[#78716c] leading-none whitespace-nowrap">
+                    9,542 单
+                  </div>
+                </div>
+                <svg
+                  className="w-5 h-3 text-[#78716c] shrink-0"
+                  viewBox="0 0 24 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 6H22" />
+                  <path d="M17.5 1.5L22 6L17.5 10.5" />
+                </svg>
+                <div className="min-w-0 text-right">
+                  <div className="text-[11.5px] font-semibold text-[#1b3b82] mb-0.5">26 Q4 人均</div>
+                  <div className="text-[24px] xl:text-[28px] font-bold text-[#1b3b82] leading-none tracking-tight whitespace-nowrap">
+                    14,045 单
+                  </div>
+                </div>
               </div>
             </div>
-            <p className="text-xs text-[#292524] leading-relaxed">
-              S / D 主力承载、F / T 异地备援，按负荷动态调配并隔离属地风险，避免单职场停摆断档。
+
+            <p className="text-[13px] text-[#292524] leading-[1.6]">
+              {highlightNumbers(
+                "系统接走常规提款后，人工审单量少了 [[38.7%]]，全职专攻高危疑难单（人均承载按月 [[500 万]]总单量折算）。"
+              )}
+            </p>
+          </div>
+
+          {/* 03 绩效改革 */}
+          <div className="py-4 lg:py-5 md:pl-6 lg:pl-7 flex flex-col justify-between gap-3">
+            <div className="space-y-2.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <div className="text-[14px] font-bold text-[#141413]">
+                  <span className="text-[#78716c] font-semibold mr-1.5">03</span>绩效改革
+                </div>
+                <span className="text-[12.5px] font-bold text-[#1b3b82]">
+                  组长负责制 · 末位淘汰
+                </span>
+              </div>
+
+              <div className="bg-[#f3f1ec] px-4 py-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+                <div className="min-w-0">
+                  <div className="text-[11.5px] font-medium text-[#78716c] mb-0.5">原考核模式</div>
+                  <div className="text-[19px] xl:text-[21px] font-semibold text-[#78716c] leading-none whitespace-nowrap">
+                    单人 · 拦截额
+                  </div>
+                </div>
+                <svg
+                  className="w-5 h-3 text-[#78716c] shrink-0"
+                  viewBox="0 0 24 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 6H22" />
+                  <path d="M17.5 1.5L22 6L17.5 10.5" />
+                </svg>
+                <div className="min-w-0 text-right">
+                  <div className="text-[11.5px] font-semibold text-[#1b3b82] mb-0.5">新考核机制</div>
+                  <div className="text-[22px] xl:text-[25px] font-bold text-[#1b3b82] leading-none tracking-tight whitespace-nowrap">
+                    按组 · 竞质效
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p className="text-[13px] text-[#292524] leading-[1.6]">
+              {highlightNumbers(
+                "不再按个人拦截金额考核，改盯[[质检差错率]]和[[审核时效]]，在 S / D 主力职场跨组赛马并执行末位淘汰。"
+              )}
             </p>
           </div>
         </div>
 
-        {/* 2. 左图右表：左侧季度人数柱状图 + 右侧 26 Q4 四职场兵力分布与协同定位 */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
-          {/* 左侧：季度编制收缩柱状图（无多余标题，保留图例） */}
-          <div className="lg:col-span-5 bg-[#f3f1ec] px-5 py-5 sm:px-6 sm:py-6 flex flex-col justify-between gap-4">
-            <div className="flex items-center justify-end">
-              <ReportChartLegend
-                items={[
-                  { label: "场地全职", color: chartColors.ink },
-                  { label: "外包人员", color: "#9c968c" },
-                  { label: "远程人员", color: "#cfcbc2" },
-                ]}
-              />
-            </div>
-
-            <div className="flex-1 min-h-[250px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={headcountTrendData}
-                  margin={{ top: 26, right: 8, left: 4, bottom: 4 }}
-                  barCategoryGap="30%"
-                >
-                  <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
-                  <XAxis
-                    dataKey="period"
-                    tick={{ ...chartAxisTick, fontSize: 12.5 }}
-                    axisLine={{ stroke: chartColors.line }}
-                    tickLine={false}
-                  />
-                  <YAxis hide domain={[0, 610]} />
-                  <Tooltip
-                    cursor={{ fill: "rgba(250, 249, 246, 0.7)" }}
-                    contentStyle={chartTooltipStyle}
-                    itemStyle={chartTooltipItemStyle}
-                    formatter={(val: any, name: any) => [`${val} 人`, name]}
-                  />
-                  <Bar
-                    dataKey="site"
-                    name="场地全职"
-                    stackId="headcount"
-                    shape={<SiteBarShape />}
-                    isAnimationActive={false}
-                  />
-                  <Bar
-                    dataKey="outsource"
-                    name="外包人员"
-                    stackId="headcount"
-                    fill="#9c968c"
-                    isAnimationActive={false}
-                  />
-                  <Bar
-                    dataKey="remote"
-                    name="远程人员"
-                    stackId="headcount"
-                    fill="#cfcbc2"
-                    isAnimationActive={false}
-                  >
-                    <LabelList
-                      dataKey="total"
-                      position="top"
-                      content={({ x, y, width, index }: any) => {
-                        const row = headcountTrendData[index];
-                        if (!row) return null;
-                        return (
-                          <text
-                            x={Number(x) + Number(width) / 2}
-                            y={Number(y) - 7}
-                            textAnchor="middle"
-                            fill={row.isCurrent ? chartColors.blue : chartColors.ink}
-                            fontSize={12.5}
-                            fontWeight={row.isCurrent ? 700 : 600}
-                            fontFamily="var(--font-sans, sans-serif)"
-                          >
-                            {row.total}人
-                          </text>
-                        );
-                      }}
-                    />
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-
-            <p className="text-xs text-[#57534e] leading-relaxed tabular-nums">
-              注：Q1–Q3 已清退外包 133 人（131➔121➔100➔0）与远程 84 人（19➔0）；26 Q4 暂按 356 人列示，Q4 最终真实编制数【待补充】。
-            </p>
-          </div>
-
-          {/* 右侧：26 Q4 四职场兵力分布与协同定位 */}
-          <div className="lg:col-span-7 flex flex-col justify-between gap-4 min-w-0">
+        {/* 2. 左图右表：人数变化 + 人员分布（等宽双栏，顶部标题与底部基线对齐） */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 xl:gap-8 items-stretch flex-1">
+          {/* 左侧：人数变化（季度编制收缩堆叠柱状图） */}
+          <div className="flex flex-col gap-3 min-w-0">
             <ReportSubmoduleHeader
-              title="人员分布"
+              title="人数变化"
+              rightContent={
+                <ReportChartLegend
+                  className="!gap-x-3.5 !text-xs"
+                  items={[
+                    { label: "场地全职", color: chartColors.ink },
+                    { label: "外包", color: "#9c968c" },
+                    { label: "远程", color: "#cfcbc2" },
+                  ]}
+                />
+              }
             />
 
-            <div className="bg-[#f3f1ec]/65 border-t-[1.5px] border-t-[#141413] px-5 pt-4 pb-3 space-y-2.5">
-              <div className="flex w-full h-3.5 overflow-hidden bg-[#e5e2da]">
-                {workplaceBreakdown.map((site) => (
-                  <div
-                    key={site.name}
-                    style={{ width: site.width }}
-                    className={site.color}
-                    title={`${site.name} ${site.count} 人 (${site.share})`}
-                  />
-                ))}
+            <div className="bg-[#f3f1ec] px-5 py-4 sm:px-6 sm:py-5 flex-1 flex flex-col justify-between gap-3">
+              <div className="flex-1 min-h-[260px] lg:min-h-[300px] w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={headcountTrendData}
+                    margin={{ top: 32, right: 8, left: 8, bottom: 4 }}
+                    barCategoryGap="24%"
+                  >
+                    <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
+                    <XAxis
+                      dataKey="period"
+                      tick={{ ...chartAxisTick, fontSize: 13, fontWeight: 600 }}
+                      axisLine={{ stroke: chartColors.line }}
+                      tickLine={false}
+                    />
+                    <YAxis hide domain={[0, 600]} />
+                    <Tooltip
+                      cursor={{ fill: "rgba(250, 249, 246, 0.7)" }}
+                      contentStyle={chartTooltipStyle}
+                      itemStyle={chartTooltipItemStyle}
+                      formatter={(val: any, name: any) => [`${val} 人`, name]}
+                    />
+                    <Bar
+                      dataKey="site"
+                      name="场地全职"
+                      stackId="headcount"
+                      shape={<SiteBarShape />}
+                      isAnimationActive={false}
+                    />
+                    <Bar
+                      dataKey="outsource"
+                      name="外包人员"
+                      stackId="headcount"
+                      fill="#9c968c"
+                      isAnimationActive={false}
+                    />
+                    <Bar
+                      dataKey="remote"
+                      name="远程人员"
+                      stackId="headcount"
+                      fill="#cfcbc2"
+                      isAnimationActive={false}
+                    >
+                      <LabelList
+                        dataKey="total"
+                        position="top"
+                        content={({ x, y, width, index }: any) => {
+                          const row = headcountTrendData[index];
+                          if (!row) return null;
+                          return (
+                            <text
+                              x={Number(x) + Number(width) / 2}
+                              y={Number(y) - 8}
+                              textAnchor="middle"
+                              fill={row.isCurrent ? chartColors.blue : chartColors.ink}
+                              fontSize={13.5}
+                              fontWeight={row.isCurrent ? 700 : 600}
+                              fontFamily="var(--font-sans, sans-serif)"
+                            >
+                              {row.total}人
+                            </text>
+                          );
+                        }}
+                      />
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
               </div>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[#292524] tabular-nums">
-                {workplaceBreakdown.map((site) => (
-                  <span key={site.name} className="inline-flex items-center gap-1.5">
-                    <span className={`w-2.5 h-2.5 shrink-0 ${site.color}`} />
-                    <span className="font-semibold">{site.name}</span>
-                    <span className="text-[#57534e]">{site.share}</span>
-                  </span>
-                ))}
-              </div>
-            </div>
 
-            <ReportTableFrame className="flex-1">
-              <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[480px] tabular-nums">
-                <thead>
-                  <tr>
-                    <th className="w-[18%]">职场</th>
-                    <th className="w-[15%] text-right">26 Q4 在职</th>
-                    <th className="w-[13%] text-right pr-5">占比</th>
-                    <th className="w-[54%]">职能定位与风控协同</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {workplaceBreakdown.map((site) => (
-                    <tr key={site.name} className={site.emphasis ? "bg-[#f3f1ec]/55" : undefined}>
-                      <td className="font-semibold text-[#141413] whitespace-nowrap">
-                        <span className={`inline-block w-2 h-2 mr-2 ${site.color}`} />
-                        {site.name}
-                      </td>
-                      <td
-                        className={`text-right font-semibold ${
-                          site.emphasis ? "text-[#1b3b82]" : "text-[#141413]"
-                        }`}
-                      >
-                        {site.count} 人
-                      </td>
-                      <td className="text-right pr-5 text-[#57534e]">{site.share}</td>
-                      <td className="text-[#292524]">{site.role}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </ReportTableFrame>
+              <p className="text-[12.5px] text-[#57534e] leading-relaxed border-t border-[#e5e2da] pt-2.5 tabular-nums">
+                注：Q1–Q3 清退外包 133 人（131 / 121 / 100 / 0）与远程 84 人（19 / 0）；26 Q4 暂按 356 人列示，最终实际人数【待补充】。
+              </p>
+            </div>
+          </div>
+
+          {/* 右侧：四职场分季度人员分布柱状图（每职场含 Q1–Q4 四柱，与左侧等宽等高） */}
+          <div className="flex flex-col gap-3 min-w-0">
+            <ReportSubmoduleHeader
+              title="人员分布"
+              rightContent={
+                <ReportChartLegend
+                  className="!gap-x-3 !text-xs"
+                  items={[
+                    { label: "26 Q1", color: QUARTER_COLORS.q1 },
+                    { label: "26 Q2", color: QUARTER_COLORS.q2 },
+                    { label: "26 Q3", color: QUARTER_COLORS.q3 },
+                    { label: "26 Q4", color: QUARTER_COLORS.q4 },
+                  ]}
+                />
+              }
+            />
+
+            <div className="bg-[#f3f1ec] px-5 py-4 sm:px-6 sm:py-5 flex-1 flex flex-col justify-between gap-2.5">
+              {/* 当前占比独立单行（置于柱群上方同一水平线，与下方四职场柱群居中严格对齐） */}
+              <div className="px-2 pt-0.5 pb-1 grid grid-cols-4 text-center tabular-nums border-b border-[#e5e2da]">
+                {workplaceBreakdown.map((site) => (
+                  <div key={site.name} className="whitespace-nowrap">
+                    <span className="text-[11px] font-medium text-[#78716c] mr-1">占比</span>
+                    <span
+                      className={`text-[13.5px] font-bold ${
+                        site.emphasis ? "text-[#1b3b82]" : "text-[#141413]"
+                      }`}
+                    >
+                      {site.share}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex-1 min-h-[236px] lg:min-h-[268px] w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={workplaceBreakdown}
+                    margin={{ top: 26, right: 8, left: 8, bottom: 4 }}
+                    barCategoryGap="12%"
+                    barGap={2}
+                  >
+                    <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
+                    <XAxis
+                      dataKey="name"
+                      tick={{ ...chartAxisTick, fontSize: 13, fontWeight: 600 }}
+                      axisLine={{ stroke: chartColors.line }}
+                      tickLine={false}
+                    />
+                    <YAxis hide domain={[0, 250]} />
+                    <Tooltip
+                      cursor={{ fill: "rgba(250, 249, 246, 0.7)" }}
+                      contentStyle={chartTooltipStyle}
+                      itemStyle={chartTooltipItemStyle}
+                      formatter={(val: any, name: any, item: any) => [
+                        name === "26 Q4"
+                          ? `${val} 人（占 ${item?.payload?.share ?? ""}）`
+                          : `${val} 人`,
+                        name,
+                      ]}
+                    />
+                    <Bar
+                      dataKey="q1"
+                      name="26 Q1"
+                      fill={QUARTER_COLORS.q1}
+                      minPointSize={5}
+                      isAnimationActive={false}
+                    >
+                      <LabelList
+                        dataKey="q1"
+                        position="top"
+                        content={({ x, y, width, value }: any) => {
+                          if (typeof x !== "number" || typeof y !== "number" || typeof width !== "number") return null;
+                          return (
+                            <text
+                              x={x + width / 2}
+                              y={y - 6}
+                              textAnchor="middle"
+                              fill="#78716c"
+                              fontSize={11}
+                              fontWeight={500}
+                              fontFamily="var(--font-sans, sans-serif)"
+                            >
+                              {value}
+                            </text>
+                          );
+                        }}
+                      />
+                    </Bar>
+                    <Bar
+                      dataKey="q2"
+                      name="26 Q2"
+                      fill={QUARTER_COLORS.q2}
+                      minPointSize={5}
+                      isAnimationActive={false}
+                    >
+                      <LabelList
+                        dataKey="q2"
+                        position="top"
+                        content={({ x, y, width, value }: any) => {
+                          if (typeof x !== "number" || typeof y !== "number" || typeof width !== "number") return null;
+                          return (
+                            <text
+                              x={x + width / 2}
+                              y={y - 6}
+                              textAnchor="middle"
+                              fill="#57534e"
+                              fontSize={11}
+                              fontWeight={500}
+                              fontFamily="var(--font-sans, sans-serif)"
+                            >
+                              {value}
+                            </text>
+                          );
+                        }}
+                      />
+                    </Bar>
+                    <Bar
+                      dataKey="q3"
+                      name="26 Q3"
+                      fill={QUARTER_COLORS.q3}
+                      minPointSize={5}
+                      isAnimationActive={false}
+                    >
+                      <LabelList
+                        dataKey="q3"
+                        position="top"
+                        content={({ x, y, width, value }: any) => {
+                          if (typeof x !== "number" || typeof y !== "number" || typeof width !== "number") return null;
+                          return (
+                            <text
+                              x={x + width / 2}
+                              y={y - 6}
+                              textAnchor="middle"
+                              fill="#292524"
+                              fontSize={11}
+                              fontWeight={600}
+                              fontFamily="var(--font-sans, sans-serif)"
+                            >
+                              {value}
+                            </text>
+                          );
+                        }}
+                      />
+                    </Bar>
+                    <Bar
+                      dataKey="q4"
+                      name="26 Q4"
+                      fill={QUARTER_COLORS.q4}
+                      minPointSize={5}
+                      isAnimationActive={false}
+                    >
+                      <LabelList
+                        dataKey="q4"
+                        position="top"
+                        content={({ x, y, width, value }: any) => {
+                          if (typeof x !== "number" || typeof y !== "number" || typeof width !== "number") return null;
+                          return (
+                            <text
+                              x={x + width / 2}
+                              y={y - 6}
+                              textAnchor="middle"
+                              fill={chartColors.blue}
+                              fontSize={12}
+                              fontWeight={700}
+                              fontFamily="var(--font-sans, sans-serif)"
+                            >
+                              {value}
+                            </text>
+                          );
+                        }}
+                      />
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+
+              <p className="text-[12.5px] text-[#57534e] leading-relaxed border-t border-[#e5e2da] pt-2.5 tabular-nums">
+                注：26 Q4 合计 356 人（S+D 占 91.6%，F+T 占 8.4%）；26 Q1–Q3 分职场历史明细【待补充】（暂按全职口径 365/366/356 示意占位）。
+              </p>
+            </div>
           </div>
         </div>
       </div>

@@ -7,9 +7,9 @@ const defenseLayers = [
     tier: "L0 源头控制",
     title: "权限模式升级",
     anchor: "#section-5.2-l0",
-    before: "一线随时可查敏感信息，离岗换手易残留",
-    upgrade: "拆为「长期 / 临时 / 凭单」三档限时解锁",
-    outcome: "单结权销、到期回收，消除越权查询隐患",
+    before: "一线随时能查敏感资料，离岗或换手后权限还在",
+    upgrade: "拆成「长期 / 临时 / 凭单」三档限时开放",
+    outcome: "审完即销、到期自动收回，堵住越权查账号",
   },
   {
     id: "02",
@@ -17,18 +17,18 @@ const defenseLayers = [
     title: "敏感操作限制",
     anchor: "#section-5.2-l1",
     accent: true,
-    before: "敏感字段散落各页，可批量导出且单人直改",
-    upgrade: "全掩码遮蔽 + 高频熔断 + 双人复核冷却",
-    outcome: "阻断拖库复制与单点篡改，改卡改密人工零接触",
+    before: "敏感字段散在各个页面，可批量导出、单人直接修改",
+    upgrade: "全打码隐藏 + 高频查敏熔断 + 双人复核冷却",
+    outcome: "拦住批量复制和单人偷改，改卡改密不经人手",
   },
   {
     id: "03",
     tier: "L2 流转管控",
     title: "风控工单治理",
     anchor: "#section-5.2-l2",
-    before: "线下群明文报单（单号跨年 9 条），跨部核对",
-    upgrade: "关停多余群 20+ · 11 项高风险转线上工单",
-    outcome: "源头减掉 15%–30% 无效咨询，100% 留痕可查",
+    before: "线下群明文报单（同一账号跨年搜出 9 条），群内乱核对",
+    upgrade: "关停多余群 20+ · 11 项高风险业务转线上工单",
+    outcome: "源头减掉 15%–30% 无效咨询，全流程留痕可查",
   },
 ];
 
@@ -92,21 +92,21 @@ export const SafetyTopLevelArchitecture: React.FC = () => {
           <div className="text-[15.5px] font-semibold text-[#141413]">
             <span className="text-[#78716c] font-medium text-xs mr-1.5 tabular-nums">04</span>
             <span className="text-[#1b3b82] mr-2">L3 独立监督</span>
-            敏感组 & 稽查组日清复核
+            敏感组 & 稽查组当天核清
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10">
             <div className="space-y-1">
               <div className="text-[14.5px] font-semibold text-[#141413]">敏感组</div>
               <div className="text-sm text-[#57534e] leading-relaxed">
-                明文回显 · 红利 · 改参 · 登录 · 导出日清核查
+                每天核清后台明文查看、红利派发、改参数、异常登录与导出记录
               </div>
             </div>
 
             <div className="space-y-1">
               <div className="text-[14.5px] font-semibold text-[#141413]">稽查组</div>
               <div className="text-sm text-[#57534e] leading-relaxed">
-                VM/IM 监控 · 忠诚度测试 · 外部钓鱼排查
+                VM/IM 聊天监控 · 内部忠诚度测试 · 外部钓鱼排查
               </div>
             </div>
           </div>

@@ -25,7 +25,7 @@ const sensitiveMonitorRows = [
     item: "红利流水派错",
     metric: "1,142 人",
     trend: "涉及 17.13 万（环比 +152%）",
-    detail: "日复核修正；涉资 17.13 万，较 Q2（6.79 万）上升 152%，需优先加固人工校验。",
+    detail: "日复核已修正；涉资 17.13 万，比 Q2（6.79 万）多 152%，需优先补上二次校验。",
     tone: "alert" as const,
   },
   {
@@ -96,7 +96,7 @@ export const InternalControlSection: React.FC = () => {
         {/* 核心风控结论：明文与导出防线已生效，红利流水错派为当前唯一回归敞口 */}
         <div className="report-thesis-rule">
           {highlightNumbers(
-            "防线评估：姓名明文日均压降至 [[0–4 条]]、数据导出 [[零泄露]]，异常登录均已封堵；唯 [[红利流水派错环比 +152%]]（1,142 人涉资 17.13 万）成为当前唯一回归敞口，需优先加设前置校验。"
+            "防线效果：姓名明文查看降到日均 [[0–4 条]]、数据导出 [[零泄露]]，异常登录全部封号；只有 [[红利流水派错环比大涨 152%]]（1,142 人涉资 17.13 万）出现反弹，需要优先补上前置核对。"
           )}
         </div>
 
@@ -143,7 +143,7 @@ export const InternalControlSection: React.FC = () => {
           </table>
         </ReportTableFrame>
         <p className="text-xs text-[#57534e] tabular-nums">
-          注：以上为 Q3 实盘监测，Q4 复核数据【待补充】。
+          注：以上为 Q3 实际监测数据，Q4 复核数据【待补充】。
         </p>
       </div>
 
@@ -173,7 +173,7 @@ export const InternalControlSection: React.FC = () => {
                   <span>严重违规追责 · 资产挽损</span>
                 </div>
                 <div className="text-xl font-bold text-[#141413] mt-1">16 人 · 32,799 U</div>
-                <div className="text-xs text-[#57534e] mt-0.5">严重违规清退并追缴挽损（占金额 51.7%）</div>
+                <div className="text-xs text-[#57534e] mt-0.5">严重违规清退并追回损失（占金额 51.7%）</div>
               </div>
 
               <div>
@@ -182,7 +182,7 @@ export const InternalControlSection: React.FC = () => {
                   <span>纪律惩戒罚款 · 依规罚没</span>
                 </div>
                 <div className="text-xl font-bold text-[#141413] mt-1">176 人 · 30,624 U</div>
-                <div className="text-xs text-[#57534e] mt-0.5">纪律处分与依规罚没执行（占金额 48.3%）</div>
+                <div className="text-xs text-[#57534e] mt-0.5">纪律处分并按规罚款（占金额 48.3%）</div>
               </div>
             </div>
           </div>

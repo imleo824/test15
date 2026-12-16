@@ -214,7 +214,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
     <ReportChartCard
       title="系统出单占比与月度质检差错率趋势"
       description={highlightNumbers(
-        "验证“系统放量 ≠ 质检失控”：系统直出跃升至 [[65.00%]] 的同时，月度差错率不升反降至年内最低 [[0.072%]]。"
+        "系统直出升到 [[65.00%]] 的同时，质检差错率没有反弹，反而降到年内最低的 [[0.072%]]。"
       )}
       bodyHeight="h-auto"
       footnote="注：10–12 月分月趋势【待补充】。"

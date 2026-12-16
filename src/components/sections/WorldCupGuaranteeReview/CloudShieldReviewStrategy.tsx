@@ -1,63 +1,36 @@
 import React from "react";
-import { ReportSubsectionHeader, ReportTableFrame } from "../../ReportSections";
+import { ReportSubsectionHeader } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 interface ReviewTriggerTrack {
   index: string;
   title: string;
+  subtitle: string;
   thresholdNote: string;
-  logic: string;
-  outcome: string;
-}
-
-interface ReviewControlItem {
-  dimension: string;
-  before: string;
-  now: string;
+  basis: string;
+  goal: string;
 }
 
 const triggerTracks: ReviewTriggerTrack[] = [
   {
     index: "01",
-    title: "高危大额必复（刚性强制）",
-    thresholdNote: "大额/高危阈值【待补充】",
-    logic:
-      "初审结论为「通过」，但订单命中高风险等级、大额出款、代理高敏佣金或体育/电竞异常赢利等刚性标签时，网关自动拦截并强制转入 04 复审。",
-    outcome: "流向高阶风控或体育二审组（10 人梯队）进行独立二次核验。",
+    title: "高危风险订单",
+    subtitle: "盯住大额潜在赔付",
+    thresholdNote: "策略组合阈值【待补充】",
+    basis:
+      "按风险等级、大额出款、代理高敏佣金和体育/电竞异常盈利等因子组合动态触发。",
+    goal:
+      "派给高阶风控或体育二审组（[[10 人]]）交叉核验，在钱放出去前直接拦下大额损失。",
   },
   {
     index: "02",
-    title: "特征异动触发（偏差兜底）",
-    thresholdNote: "偏离度参数【待补充】",
-    logic:
-      "初审放行结果与云盾风险评分或历史行为基线明显背离，或出现审单耗时过短、同账号短时连续通过等异常操作特征时，自动截留补审。",
-    outcome: "及时兜住单点误判、疲劳漏放或潜在人情放水。",
-  },
-  {
-    index: "03",
-    title: "动态随机抽检（常态巡检）",
-    thresholdNote: "各档抽检率【待补充】",
-    logic:
-      "对未触发强制规则的常规初审通过单，按班组历史质检差错率、时段流量与新规则灰度状态动态设定抽检池比例，随机抽入复审工单。",
-    outcome: "保持一线全天候敬畏感，同时为每周 500+ 复盘样本提供实盘对照。",
-  },
-];
-
-const reviewControlRows: ReviewControlItem[] = [
-  {
-    dimension: "触发与流转方式",
-    before: "依赖群内人工“喊单复审”或主管临时经验抽查，易遗漏且无统一触发标准。",
-    now: "初审通过必经[[复审策略网关]]自动判定，命中规则或落入抽检池 [[100%]] 自动转入后台 [[04 复审]]工单队列。",
-  },
-  {
-    dimension: "人员回避与权限",
-    before: "同班组内部可私下沟通代审，缺少强隔离限制与独立复核机制。",
-    now: "强制执行[[初审人 ≠ 复审人]]跨人交叉核验（高敏资料及禁用需 2–3 人审批），屏蔽人情通气。",
-  },
-  {
-    dimension: "工单留痕与追责",
-    before: "线下聊天确认意见碎片化，事后发生风险赔付难追溯责任节点与依据。",
-    now: "复审依据、驳回理由与最终结论 [[100%]] 后台工单不可篡改留痕；错放/驳回同步回写质检考核与 [[06 复盘]]迭代池。",
+    title: "潜在初审不规范订单",
+    subtitle: "纠偏误判与草率放行",
+    thresholdNote: "偏离度与抽检率【待补充】",
+    basis:
+      "初审结论明显背离云盾算分、审单过快、短时连过或班组差错波动时，叠加动态抽检触发。",
+    goal:
+      "兜住单点误判、疲劳漏放或人情通气，结果同时记入质检考核与每周 [[500+]] 样本复盘。",
   },
 ];
 
@@ -66,168 +39,214 @@ export const CloudShieldReviewStrategy: React.FC = () => {
     <section id="section-4.2.3" className="scroll-mt-6 report-module-stack">
       <ReportSubsectionHeader
         title="4.2.3 云盾体系：复审策略"
-        rightContent="初审后网关筛滤 · 跨人交叉 · 100% 工单留痕"
+        rightContent="放款前直接止损 · 无固定必复 · 时效可控"
       />
 
       <div className="report-thesis-rule">
         {highlightNumbers(
-          "初审“通过”并非放款终点——所有初审放行单均须经[[复审策略网关]]按「高危必复 + 异动兜底 + 动态抽检」三轨二次筛滤并强制迁入 [[100% 留痕]]后台工单交叉核验，彻底堵死群内喊单复审与单人误放盲区。"
+          "由系统策略自动筛滤——只挑极低比例的[[高危风险]]和[[初审疑似不规范]]订单进复审，用极少额外耗时换取[[放款前直接止损]]。"
         )}
       </div>
 
-      {/* 复审策略网关分流示意（紧凑编辑式决策图） */}
-      <div className="bg-[#f3f1ec]/65 border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] p-5 sm:p-6 space-y-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#e5e2da]">
-          <span className="text-sm font-bold text-[#141413]">
-            初审后复审策略判定与闭环机制
-          </span>
-          <span className="text-xs text-[#57534e] tabular-nums">
-            {highlightNumbers("承接 4.1 流程节点：03 初审通过 ➔ 复审策略网关 ➔ 04 复审 · 挽损拦截率【待补充】")}
+      {/* 01 · 为什么增加复审 */}
+      <div className="space-y-3.5 tabular-nums">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
+          <div className="flex items-baseline gap-2.5">
+            <span className="text-xs font-bold text-[#1b3b82]">01</span>
+            <h4 className="text-[15px] font-bold text-[#141413]">为什么增加复审</h4>
+          </div>
+          <span className="text-xs text-[#57534e]">
+            核心定位升级：事前直接止损，而非事后追责
           </span>
         </div>
 
-        {/* 桌面端紧凑决策示意图 */}
-        <div className="hidden lg:block">
-          <svg
-            viewBox="0 0 1120 156"
-            className="w-full h-auto select-none block"
-            role="img"
-            aria-label="复审策略网关流程图：03 初审通过进入复审策略网关，未命中则无需复审直接放行出款；命中高危大额必复、特征异动或动态随机抽检则转入 04 复审后台工单交叉核验，复审通过放行、复审拒绝拦截，同时驳回与误放结果联动质检考核及 06 复盘校准"
-          >
-            {/* 03 初审通过 */}
-            <rect x="12" y="48" width="142" height="64" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1" />
-            <line x1="12" y1="48" x2="154" y2="48" stroke="#141413" strokeWidth="2" />
-            <text x="83" y="76" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              03 初审通过
-            </text>
-            <text x="83" y="96" textAnchor="middle" fill="#57534e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
-              初审人单边结论
-            </text>
+        <div className="bg-[#f3f1ec]/80 border-t-[2.5px] border-t-[#141413] px-5 py-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div className="lg:col-span-6 space-y-2">
+            <div className="text-xs font-semibold text-[#57534e]">
+              核心防线升级 · 事前直接止损
+            </div>
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
+              <span className="text-[15px] font-medium text-[#78716c] line-through decoration-[#a8a29e]">
+                已损失后定责（事后追责）
+              </span>
+              <span className="text-xs font-bold text-[#1b3b82]">➔</span>
+              <strong className="text-[22px] sm:text-[24px] font-bold text-[#1b3b82] leading-tight tracking-tight">
+                放款前直接降低损失
+              </strong>
+            </div>
+          </div>
 
-            <line x1="154" y1="80" x2="202" y2="80" stroke="#57534e" strokeWidth="1.25" />
-            <polygon points="201,76.8 208,80 201,83.2" fill="#57534e" />
+          <p className="lg:col-span-6 text-[13.5px] text-[#292524] leading-[1.68] lg:pl-5 lg:border-l lg:border-[#e2ded5]">
+            {highlightNumbers(
+              "不再等赔付形成了再事后算账，而是在 [[03 初审]]放行后、资金出款前直接截停问题放行，把事后问责变成放款前真金白银的挽损。"
+            )}
+          </p>
+        </div>
+      </div>
 
-            {/* 复审策略网关钻石 */}
-            <polygon
-              points="286,34 364,80 286,126 208,80"
-              fill="#faf9f6"
-              stroke="#1b3b82"
-              strokeWidth="1.6"
-            />
-            <text x="286" y="76" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              复审策略网关
-            </text>
-            <text x="286" y="95" textAnchor="middle" fill="#57534e" fontSize="11" fontFamily="var(--font-sans, sans-serif)">
-              三轨命中判定
-            </text>
-
-            {/* 上支路：无需复审 -> 直接放行 */}
-            <path d="M 286 34 V 18 H 952" fill="none" stroke="#57534e" strokeWidth="1.2" />
-            <polygon points="951,14.8 958,18 951,21.2" fill="#57534e" />
-            <rect x="310" y="7" width="184" height="20" fill="#f3f1ec" />
-            <text x="316" y="21" textAnchor="start" fill="#292524" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-              未命中强制与抽检 ➔ 无需复审
-            </text>
-
-            {/* 主干：命中三轨 -> 04 复审 */}
-            <line x1="364" y1="80" x2="438" y2="80" stroke="#1b3b82" strokeWidth="1.35" />
-            <polygon points="437,76.8 444,80 437,83.2" fill="#1b3b82" />
-            <text x="401" y="70" textAnchor="middle" fill="#1b3b82" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              转复审
-            </text>
-
-            {/* 04 复审后台工单交叉核验 */}
-            <rect x="444" y="40" width="246" height="80" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.5" />
-            <line x1="444" y1="40" x2="690" y2="40" stroke="#1b3b82" strokeWidth="3" />
-            <text x="567" y="65" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              04 复审 · 后台工单交叉核验
-            </text>
-            <text x="567" y="87" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              初审人 ≠ 复审人（双人背靠背）
-            </text>
-            <text x="567" y="107" textAnchor="middle" fill="#57534e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
-              100% 工单留痕 · 高阶/二审独立定责
-            </text>
-
-            {/* 04 复审分支 -> 通过 / 拒绝 */}
-            <path d="M 690 62 H 752 V 32 H 952" fill="none" stroke="#1b3b82" strokeWidth="1.25" />
-            <polygon points="951,28.8 958,32 951,35.2" fill="#1b3b82" />
-            <text x="772" y="25" textAnchor="start" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              复审确认无误 ➔ 放行出款（进 05 违规巡检）
-            </text>
-
-            <path d="M 690 98 H 752 V 126 H 952" fill="none" stroke="#141413" strokeWidth="1.35" />
-            <polygon points="951,122.8 958,126 951,129.2" fill="#141413" />
-            <text x="772" y="118" textAnchor="start" fill="#141413" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              复审驳回拦截 ➔ 拒绝出款 + 记档质检/复盘
-            </text>
-
-            {/* 右侧终局节点 */}
-            <rect x="958" y="8" width="148" height="44" fill="#faf9f6" stroke="#141413" strokeWidth="1.4" />
-            <text x="1032" y="35" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              通过出款
-            </text>
-
-            <rect x="958" y="102" width="148" height="44" fill="#141413" />
-            <text x="1032" y="129" textAnchor="middle" fill="#faf9f6" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              拦截止损 · 闭环追责
-            </text>
-          </svg>
+      {/* 02 · 哪些订单可能进入复审 */}
+      <div className="space-y-3.5 tabular-nums">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
+          <div className="flex items-baseline gap-2.5">
+            <span className="text-xs font-bold text-[#1b3b82]">02</span>
+            <h4 className="text-[15px] font-bold text-[#141413]">哪些订单被复审</h4>
+          </div>
+          <span className="text-xs font-medium text-[#1b3b82]">
+            双维策略筛滤范围 · 无固定“必复”概念，全部由策略动态控制
+          </span>
         </div>
 
-        {/* 三轨触发机制 */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 tabular-nums">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {triggerTracks.map((track) => (
-            <div key={track.index} className="bg-[#faf9f6] border-t-2 border-t-[#1b3b82] px-4 py-4 flex flex-col justify-between gap-3">
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1.5 border-b border-[#e5e2da]">
-                  <div className="text-[15px] font-bold text-[#141413]">
-                    <span className="text-[#1b3b82] text-xs font-semibold mr-1.5">{track.index}</span>
-                    {track.title}
-                  </div>
+            <div
+              key={track.index}
+              className="bg-[#f3f1ec]/55 border-t-[2px] border-t-[#1b3b82] border-b border-b-[#e5e2da] px-5 py-4 flex flex-col justify-between gap-3.5"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-[#e2ded5]">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-xs font-bold text-[#1b3b82]">{track.index}</span>
+                  <span className="text-[16px] font-bold text-[#141413]">{track.title}</span>
+                  <span className="text-xs text-[#57534e]">· {track.subtitle}</span>
                 </div>
-                <div className="text-xs font-medium text-[#9a3412]">
+                <span className="text-xs font-medium text-[#9a3412]">
                   {track.thresholdNote}
-                </div>
-                <p className="text-[13.5px] text-[#292524] leading-[1.65]">
-                  {highlightNumbers(track.logic)}
-                </p>
+                </span>
               </div>
-              <div className="pt-2 border-t border-[#f0ede6] text-xs font-medium text-[#57534e]">
-                去向：{highlightNumbers(track.outcome)}
+
+              <div className="space-y-2.5 text-[13px] leading-[1.65]">
+                <div className="grid grid-cols-[64px_minmax(0,1fr)] gap-2 items-baseline">
+                  <span className="text-xs font-semibold text-[#78716c]">触发依据</span>
+                  <p className="text-[#292524]">{highlightNumbers(track.basis)}</p>
+                </div>
+                <div className="grid grid-cols-[64px_minmax(0,1fr)] gap-2 items-baseline">
+                  <span className="text-xs font-semibold text-[#1b3b82]">拦截去向</span>
+                  <p className="text-[#141413] font-medium">{highlightNumbers(track.goal)}</p>
+                </div>
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* 复审机制治理对比 */}
-      <ReportTableFrame>
-        <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[700px]">
-          <thead>
-            <tr>
-              <th className="w-[18%]">管控环节</th>
-              <th className="w-[36%]">原来做法</th>
-              <th className="w-[46%]">现在复审策略机制</th>
-            </tr>
-          </thead>
-          <tbody className="tabular-nums text-[13.5px]">
-            {reviewControlRows.map((row) => (
-              <tr key={row.dimension}>
-                <td className="font-bold text-[#141413] align-top whitespace-nowrap">
-                  {row.dimension}
-                </td>
-                <td className="text-[#57534e] align-top leading-snug">
-                  {row.before}
-                </td>
-                <td className="text-[#141413] align-top leading-snug">
-                  {highlightNumbers(row.now)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </ReportTableFrame>
+      {/* 03 · 复审流程 */}
+      <div className="space-y-3.5 tabular-nums">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
+          <div className="flex items-baseline gap-2.5">
+            <span className="text-xs font-bold text-[#1b3b82]">03</span>
+            <h4 className="text-[15px] font-bold text-[#141413]">复审流程</h4>
+          </div>
+          <span className="text-xs text-[#57534e]">
+            {highlightNumbers("承接 03 初审通过 ➔ 复审策略网关 ➔ 双人背靠背核验 · 挽损拦截率与复审占比【待补充】")}
+          </span>
+        </div>
+
+        <div className="bg-[#faf9f6] border border-[#e5e2da] px-4 py-4 sm:px-5">
+          {/* 桌面端极简清晰流程图 */}
+          <div className="hidden lg:block">
+            <svg
+              viewBox="0 0 1120 148"
+              className="w-full h-auto select-none block"
+              role="img"
+              aria-label="复审流程图：03 初审通过进入复审策略网关，未命中策略的绝大多数订单无需复审直接放行出款；极低比例命中策略后进入 04 复审由不同人员交叉核验，确认无误放行出款，驳回则在放款前直接降损并留痕联动质检与复盘"
+            >
+              {/* 03 初审通过 */}
+              <rect x="12" y="46" width="136" height="58" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1" />
+              <line x1="12" y1="46" x2="148" y2="46" stroke="#141413" strokeWidth="2" />
+              <text x="80" y="72" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                03 初审通过
+              </text>
+              <text x="80" y="92" textAnchor="middle" fill="#57534e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+                初审单边放行
+              </text>
+
+              <line x1="148" y1="75" x2="196" y2="75" stroke="#57534e" strokeWidth="1.25" />
+              <polygon points="195,71.8 202,75 195,78.2" fill="#57534e" />
+
+              {/* 复审策略网关钻石 */}
+              <polygon
+                points="280,29 358,75 280,121 202,75"
+                fill="#faf9f6"
+                stroke="#1b3b82"
+                strokeWidth="1.6"
+              />
+              <text x="280" y="71" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                复审策略网关
+              </text>
+              <text x="280" y="90" textAnchor="middle" fill="#57534e" fontSize="11" fontFamily="var(--font-sans, sans-serif)">
+                双维策略动态判
+              </text>
+
+              {/* 上支路：未命中策略 -> 直接放行 */}
+              <path d="M 280 29 V 18 H 952" fill="none" stroke="#78716c" strokeWidth="1.2" />
+              <polygon points="951,14.8 958,18 951,21.2" fill="#78716c" />
+              <rect x="306" y="7" width="236" height="20" fill="#faf9f6" />
+              <text x="312" y="21" textAnchor="start" fill="#292524" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                未命中策略（绝大多数）· 无需复审直放
+              </text>
+
+              {/* 主干：极低比例命中策略 -> 04 复审 */}
+              <line x1="358" y1="75" x2="438" y2="75" stroke="#1b3b82" strokeWidth="1.4" />
+              <polygon points="437,71.8 444,75 437,78.2" fill="#1b3b82" />
+              <text x="398" y="65" textAnchor="middle" fill="#1b3b82" fontSize="11" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                极低比例触发
+              </text>
+
+              {/* 04 复审后台工单交叉核验 */}
+              <rect x="444" y="37" width="246" height="76" fill="#f3f1ec" stroke="#1b3b82" strokeWidth="1.5" />
+              <line x1="444" y1="37" x2="690" y2="37" stroke="#1b3b82" strokeWidth="3" />
+              <text x="567" y="60" textAnchor="middle" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                04 复审 · 后台工单核验
+              </text>
+              <text x="567" y="81" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                初审人 ≠ 复审人
+              </text>
+              <text x="567" y="100" textAnchor="middle" fill="#57534e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+                100% 不可篡改留痕
+              </text>
+
+              {/* 04 复审分支 -> 通过 / 拦截 */}
+              <path d="M 690 58 H 752 V 30 H 952" fill="none" stroke="#1b3b82" strokeWidth="1.25" />
+              <polygon points="951,26.8 958,30 951,33.2" fill="#1b3b82" />
+              <text x="768" y="23" textAnchor="start" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                确认无误 ➔ 放行出款（进 05 巡检）
+              </text>
+
+              <path d="M 690 92 H 752 V 120 H 952" fill="none" stroke="#141413" strokeWidth="1.4" />
+              <polygon points="951,116.8 958,120 951,123.2" fill="#141413" />
+              <text x="768" y="113" textAnchor="start" fill="#141413" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                复审驳回 ➔ 出款前截停 + 联动复盘
+              </text>
+
+              {/* 右侧终局节点 */}
+              <rect x="958" y="10" width="148" height="42" fill="#faf9f6" stroke="#141413" strokeWidth="1.4" />
+              <text x="1032" y="36" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                通过出款
+              </text>
+
+              <rect x="958" y="98" width="148" height="42" fill="#141413" />
+              <text x="1032" y="124" textAnchor="middle" fill="#faf9f6" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                放款前截停 · 降损
+              </text>
+            </svg>
+          </div>
+
+          {/* 移动端极简步骤条 */}
+          <div className="lg:hidden grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div className="bg-[#f3f1ec] p-3 space-y-1">
+              <div className="font-bold text-[#141413]">03 初审通过 ➔ 策略网关</div>
+              <div className="text-[#57534e]">绝大多数无需复审直放；仅极低比例触发 04 复审。</div>
+            </div>
+            <div className="bg-[#f3f1ec] p-3 space-y-1">
+              <div className="font-bold text-[#1b3b82]">04 复审 · 双人背靠背</div>
+              <div className="text-[#57534e]">初审人 ≠ 复审人，后台工单 100% 留痕核验。</div>
+            </div>
+            <div className="bg-[#f3f1ec] p-3 space-y-1">
+              <div className="font-bold text-[#141413]">终局 · 放行或截停降损</div>
+              <div className="text-[#57534e]">确认无误出款；驳回则在放款前直接降损并联动复盘。</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 };

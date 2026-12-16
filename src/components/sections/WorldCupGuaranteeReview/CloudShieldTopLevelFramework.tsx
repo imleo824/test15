@@ -6,61 +6,61 @@ const coreProcessRows = [
   {
     id: "01",
     stage: "上标",
-    before: "提款触发额度才排查，无跨站比对，群内手工报备上下标",
-    now: "提款前自动前置打标并跨站标出同伙，全部迁入后台工单审批留痕",
+    before: "提款到门槛才查，不跨站比对，群里手动报备上下标",
+    now: "提款前自动打标并标出跨站同伙，全部改走后台工单审批",
   },
   {
     id: "02",
     stage: "审核",
-    before: "粗放额度一律转人、无评分，人工跨三方后台逐笔查单",
-    now: "50+ 策略 / 100+ 特征算分并直连场馆，低风险秒放、超线或高危组合转审（10 分钟内完结）",
+    before: "只按粗放金额转人、没有评分，人工跨多个三方后台逐笔查",
+    now: "50+ 策略和 100+ 特征自动算分并直连场馆，低风险秒放，超线或高危转人审（10 分钟内完结）",
   },
   {
     id: "03",
     stage: "派单",
-    before: "机械轮询平均分单，外包混审且高低危权限无隔离",
-    now: "清退外包（0 人 0 订单）并隔离权限，按金额、风险、专长与负载四维动态随机派审",
+    before: "机械轮流分单，外包混审且高低风险权限没分开",
+    now: "取消平均分单和外包混审，按金额、风险、专长、当前负载和历史绩效即时配人",
   },
   {
     id: "04",
     stage: "复审",
-    before: "靠群内喊单复审或经验抽查，审核意见难追溯",
-    now: "命中高危或落入抽检池自动转 04 复审，100% 迁入后台工单留痕核验",
+    before: "靠群里喊人复审或经验抽查，复审意见难追溯",
+    now: "命中高危或落入抽检自动进 04 复审，100% 走后台工单核验留痕",
   },
   {
     id: "05",
     stage: "违规",
-    before: "出款完成即脱离监测，群内口头报单且罚则缺少留档",
-    now: "放行后持续经违规策略扫描预警，分级下发警告记档及后台接口自动扣款追责",
+    before: "出款后就不再监测，群里口头报单、处罚缺记录",
+    now: "放行后继续扫描，发现违规按等级发警告记档或调接口自动扣款",
   },
   {
     id: "06",
     stage: "复盘",
-    before: "单次静态配置规则，漏放与误伤发现滞后、缺少闭环迭代",
-    now: "每周 500+ 实盘样本回溯归因，动态校准阈值与权重并同步更新 01–05 策略",
+    before: "规则配置一次长期不动，漏放和误拦发现慢",
+    now: "每周抽查 500+ 线上订单复盘原因，按结果调整 01–05 的规则和阈值",
   },
 ];
 
 const confidentialityNotes = [
   {
     id: "01",
-    title: "最小知晓与定期归档",
-    desc: "规则、参数与权重执行[[“最小知晓范围”]]，禁止扩散并定期离线归档。",
+    title: "最小范围知晓与归档",
+    desc: "规则、参数和权重执行[[“最小范围知晓”]]，不外传并定期离线归档。",
   },
   {
     id: "02",
-    title: "多环节分段受控",
-    desc: "拆分为特征提取、规则校验、风险评分、动态路由四段受控，[[单环节不见全局]]。",
+    title: "四个环节分开受控",
+    desc: "拆成特征、规则、算分、派单四段权限管理，[[单个人看不到全貌]]。",
   },
   {
     id: "03",
     title: "上百特征每周调参",
-    desc: "覆盖 100+ 特征与核心参数，结合实盘样本[[每周动态校准]]，防止规则固化。",
+    desc: "覆盖 100+ 特征与核心参数，对照线上结果[[每周微调]]，不让规则僵化。",
   },
   {
     id: "04",
-    title: "定期复查与更新",
-    desc: "针对新套利手法演进，通过[[样本回溯与命中率周检]]及时更新规则。",
+    title: "定期回溯更新规则",
+    desc: "紧盯新套利手法，靠[[每周样本回溯和命中率检查]]及时改规则。",
   },
 ];
 
@@ -107,7 +107,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
       <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-[#f3f1ec]/55 border-y border-[#e5e2da] px-4 py-3 sm:px-5 lg:px-6 lg:py-3.5 gap-2.5">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#e5e2da] shrink-0">
           <span className="text-sm font-bold text-[#141413] tracking-tight">
-            云盾全链路审核闭环流程图（01 上标 ➔ 06 复盘）
+            云盾审核流程图（01 上标 ➔ 06 复盘）
           </span>
           <div className="hidden lg:flex items-center gap-5 text-xs text-[#57534e] font-medium">
             <span className="inline-flex items-center gap-1.5">
@@ -132,7 +132,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             className="w-full h-full select-none block"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="云盾全链路审核闭环流程图：01上标前置打标，02审核风险算分（未超线低风险秒放，转人工至03派单与初审），初审通过经复审策略判定（无需复审通过，转复审至04复审），通过或拒绝后衔接05违规策略扫描、预警、警告记档与接口扣款；主流程下方独立设置06复盘迭代节点，每周回溯500+样本校准并同步更新策略"
+            aria-label="云盾审核流程图：01上标前置打标，02审核风险算分（未超线低风险秒放，转人工至03派单与初审），初审通过经复审策略判定（无需复审通过，转复审至04复审），通过或拒绝后衔接05违规策略扫描、预警、警告记档与接口扣款；主流程下方独立设置06复盘迭代节点，每周回溯500+样本校准并同步更新策略"
           >
             {/* 背景微导区：上轨（通过与违规预警）、中轨（审核主干） */}
             <rect x="18" y="22" width="1324" height="94" fill="#faf9f6" fillOpacity="0.65" />
@@ -145,10 +145,10 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 01
               </text>
               <text x="88" y="205" textAnchor="middle" fill="#141413" fontSize="16.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                前置上标
+                预警上标
               </text>
               <text x="88" y="226" textAnchor="middle" fill="#57534e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
-                提款前打标 · 跨站标出
+                提款前预警&打标
               </text>
             </g>
 
@@ -197,7 +197,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <circle cx="432" cy="196" r="6" fill="#f3f1ec" stroke="#141413" strokeWidth="1.3" />
               <path d="M 423 211 C 423 205, 441 205, 441 211" fill="none" stroke="#141413" strokeWidth="1.3" strokeLinecap="round" />
               <text x="492" y="203" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                四维动态派审
+                五维动态派审
               </text>
               <text x="478" y="226" textAnchor="middle" fill="#57534e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
                 随机隔离 · 10 分钟内核验
@@ -389,7 +389,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 ➔ 动态校准风险分阈值、派单权重与新套利特征
               </text>
               <text x="876" y="388" textAnchor="start" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                ➔ 灰度验证并同步更新 01–05 全链路策略
+                ➔ 灰度验证并同步更新 01–05 规则
               </text>
             </g>
           </svg>
@@ -417,7 +417,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </div>
 
           <div className="bg-[#faf9f6] p-3.5 border-t-2 border-[#1b3b82] space-y-2">
-            <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">03 派单 ➔ 初审（四维匹配 · 随机隔离）</div>
+            <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">03 派单 ➔ 初审（五维匹配 · 随机隔离）</div>
             <div className="grid grid-cols-2 gap-3 text-xs sm:text-sm">
               <div>
                 <span className="text-[#57534e]">初审拒绝</span>
@@ -451,9 +451,9 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <div className="text-[#57534e]">确认套利或违规放行：接口扣款</div>
             </div>
             <div className="bg-[#faf9f6] p-3.5 space-y-1 border-t-2 border-[#141413]">
-              <div className="font-bold text-[#141413]">06 复盘迭代闭环</div>
-              <div className="text-[#292524]">每周 500+ 实盘样本回溯校准</div>
-              <div className="text-[#1b3b82] font-semibold">同步回写更新 01–05 策略</div>
+              <div className="font-bold text-[#141413]">06 每周复盘更新</div>
+              <div className="text-[#292524]">每周 500+ 线上样本回溯校准</div>
+              <div className="text-[#1b3b82] font-semibold">同步写回更新 01–05 规则</div>
             </div>
           </div>
         </div>

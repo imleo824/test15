@@ -264,7 +264,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         </div>
 
         <p className="text-[13.5px] text-[#292524] leading-[1.72] border-t border-[#e5e2da] pt-3.5">
-          {highlightNumbers("异常归因：8 月受 [[MK 真人代理佣金]] 集中清查冲高至 2,855.5 万，7 月因杯赛拉新致 [[人头费拦截升至 530.5 万]]；其余以首复存与新增冲刺为主。")}
+          {highlightNumbers("波动原因：8 月因集中清查 [[MK 真人代理佣金]]，单月拦截冲高到 2,855.5 万；7 月因杯赛拉新，[[人头费拦截升至 530.5 万]]；其余月份主要拦首复存和新增冲刺。")}
         </p>
       </div>
 

@@ -88,29 +88,29 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
       <div className="space-y-3 pb-2">
         <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e5e2da]">
           <div className="py-4 md:pr-6 space-y-1.5">
-            <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">01 显性关联 · 硬证据串查</div>
+            <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">01 显性关联 · 跨站串查</div>
             <div className="text-[14px] font-bold text-[#141413]">堵住单站封号、他站出款</div>
             <p className="text-[13px] text-[#57534e] leading-relaxed">
-              以设备、IP、银行卡、币址跨站网状串查，叠加对打/包号复核整批标红并拉黑归集卡址。
+              用设备、IP、银行卡、币址跨站串号，核实对打或包号后整批标红并拉黑收款卡址。
             </p>
           </div>
           <div className="py-4 md:px-6 space-y-1.5">
             <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">02 隐形关联 · 同手法聚团</div>
-            <div className="text-[14px] font-bold text-[#141413]">击穿「一机一号一卡」伪装</div>
+            <div className="text-[14px] font-bold text-[#141413]">识破「一机一号一卡」伪装</div>
             <p className="text-[13px] text-[#57534e] leading-relaxed">
-              硬件 0 重合时，按注册域名、存款节奏、玩法时段、红利卡点四维聚团并将备用域名入库。
+              硬件 0 重合时，按注册域名、存款节奏、玩法时段、红利卡点四维归类并入库备用域名。
             </p>
           </div>
           <div className="py-4 md:pl-6 space-y-1.5">
             <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">03 代理打负 · AB 线对倒</div>
-            <div className="text-[14px] font-bold text-[#141413]">结算前阻断提现与吃佣双损</div>
+            <div className="text-[14px] font-bold text-[#141413]">结算前拦下提现与吃佣</div>
             <p className="text-[13px] text-[#57534e] leading-relaxed">
               识别 A 线赢钱提现、B 线集中刷负盈利套佣的跨线对押，冻结异常佣金并纳入代理云盾。
             </p>
           </div>
         </div>
         <p className="text-xs text-[#57534e] tabular-nums">
-          {highlightNumbers("注：三轨均须「特征圈定 + 投注行为坐实」双命中方触发整批封控；全网团伙拦截累计金额与防误伤统计[[【待补充】]]。")}
+          {highlightNumbers("注：三轨均须「特征命中 + 投注作弊坐实」双确认才整批封控；全网团伙拦截金额与误伤率统计[[【待补充】]]。")}
         </p>
       </div>
 
@@ -122,13 +122,13 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
             <div className="pb-2 border-b border-[#e5e2da]">
               <h5 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413] tabular-nums tracking-tight">
                 <span className="text-[#1b3b82] font-semibold text-sm mr-2">01</span>
-                有关联团伙：硬关联跨站网状串查
+                有关联团伙：硬证据跨站串查
               </h5>
             </div>
 
             <p className="text-[15px] text-[#292524] leading-[1.75]">
               {highlightNumbers(
-                "以[[强关联（同设备、卡、USDT 址、手机）]]为主干、[[弱关联（同 C 段 IP、操作轨迹）]]为辅向外延展，串起各站主控、对打、包号与归集号；叠加同局对打、全包与移分核验，关系与行为双命中方触发整批封控。"
+                "以[[强关联（同设备、卡、USDT 址、手机）]]为主、[[弱关联（同 C 段 IP、操作习惯）]]为辅向外串查，找出各站主控、对打、包号与归集账号；再核对同局对打、全包与移分行为，关系与行为双命中后整批封控。"
               )}
             </p>
 
@@ -309,13 +309,13 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
             <div className="pb-2 border-b border-[#e5e2da]">
               <h5 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413] tabular-nums tracking-tight">
                 <span className="text-[#1b3b82] font-semibold text-sm mr-2">02</span>
-                无直接关联团伙：四维同手法隐形聚类
+                无直接关联团伙：四维同手法归类
               </h5>
             </div>
 
             <p className="text-[15px] text-[#292524] leading-[1.75]">
               {highlightNumbers(
-                "绕开单一硬件比对，改追[[注册域名、存款节奏、游戏时段、红利申提]]四维手法；当孤立号在入口域名、存提卡点与冷门玩法高度重合且叠加[[同秒集注或定向移分]]，即聚团锁定幕后操盘方。"
+                "不依赖硬件比对，改看[[注册域名、存款节奏、游戏时段、红利申提]]四项操作习惯；只要多个孤立号在入口域名、卡点节奏与冷门玩法高度一致，又同时出现[[同秒集注或定向移分]]，就并入同一团伙。"
               )}
             </p>
 
@@ -467,7 +467,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
 
             <p className="text-[15px] text-[#292524] leading-[1.75]">
               {highlightNumbers(
-                "依次筛查[[单线月度盈亏极化、跨线同秒反打、下线同源与回流重合]]三层信号，并核验下线自然留存区分真亏与恶意刷负；坐实后同步冻结佣金与出款。"
+                "按顺序核查[[单线月度大盈大亏、跨线同秒反打、下线同源与收款回流]]三层信号，并结合自然留存区分真实亏损与恶意刷负；查实后同步冻结佣金与出款。"
               )}
             </p>
 

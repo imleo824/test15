@@ -13,36 +13,36 @@ const EXECUTION_BRIDGE_ROWS: ExecutionBridgeRow[] = [
     id: "1.0",
     chapter: "组织升级",
     href: "#section-1.0",
-    actions: "全面清退外包与远程用工，推行「组长负责制 + 末位淘汰」按组竞争，重构四职场职能协同与专审队列。",
-    outcomes: "编制精简而总承载力不降反升，消除低效与泄密隐患，将全职兵力集中至高危疑难单。",
+    actions: "清退全部外包和远程员工，改为「组长负责 + 末位淘汰」按组考核，理顺四个职场的人员分工和专审队列。",
+    outcomes: "人少了但人均承载更高，消除了外包泄密和质量波动，场地全职集中专攻高危疑难单。",
   },
   {
     id: "2.0",
     chapter: "数据概览",
     href: "#section-2.0",
-    actions: "按站点、作弊品类、体育、代理、工作室及高 VIP 六大维度穿透核查，摸清盘面风险集中度与人工负荷结构。",
-    outcomes: "精准锁定头部高危站点与体育/代理主战场，实证系统分流后人工队列正向“减量提难”迁移。",
+    actions: "按站点、作弊类型、体育、代理、工作室、高 VIP 六个维度核查实际数据，摸清风险分布和人工工作量结构。",
+    outcomes: "锁定头部高危站点与体育/代理两大重灾区，验证系统接走常规单后人工单量明显下滑。",
   },
   {
     id: "3.0",
     chapter: "安全合规",
     href: "#section-3.0",
-    actions: "落成「L0 拆权 — L1 熔断 — L2 留痕 — L3 日巡稽查」四道全平台内控防线，并对违规行为执行定量追责。",
-    outcomes: "后台敏感明文回显与导出越权窗口基本收口，实现异常行为日巡定位与经济挽损（红利错派回归待纠偏）。",
+    actions: "搭建「L0 拆权 — L1 熔断 — L2 留痕 — L3 日巡稽查」四道全平台防线，并对违规行为按规追责。",
+    outcomes: "后台明文查看和批量导出权限基本封住，日常违规能当天巡查定位并挽损，正重点修复红利错派漏洞。",
   },
   {
     id: "4.0",
     chapter: "云盾审核",
     href: "#section-4.0",
-    actions: "先治理标准字段与线上流转，再搭建三层规则/模型引擎，上线“系统秒放低危 + 人工专审高危”智能派单。",
-    outcomes: "系统规模化接管常规提款，实现大幅降本、全盘审单显著提速，并将质检差错率压降至历史低位。",
+    actions: "先治理基础字段和线上留痕，再上线云盾规则和策略体系，实现低危秒放、高危转人工并配合复审兜底。",
+    outcomes: "系统接管了大部分常规提款，大幅省人、全盘审核明显提速，审单出错率压到历史新低。",
   },
   {
     id: "5.0",
     chapter: "专项升级",
     href: "#section-5.0",
-    actions: "聚焦体育盘口、敏感外泄工单化、团伙三轨及代理打负模型三大顽疾，开展全流程重构与工具研发。",
-    outcomes: "封堵跨部门线下流转黑盒与原有规则盲区，将一线攻防经验固化为可持续复用的排查工具与识别模型。",
+    actions: "针对体育盘口、敏感外泄和团伙/代理打负三个顽疾做专项整改，开发排查工具并切换为线上工单。",
+    outcomes: "堵住了跨部门微信群传图的泄密口子，把一线排查经验做成系统工具和模型，直接拦下大额套利。",
   },
 ];
 
@@ -50,16 +50,16 @@ export const ExecutionTransitionSection: React.FC = () => {
   return (
     <section
       id="section-transition-execution"
-      aria-label="由总入分：举措落地与实效展开"
+      aria-label="由总入分：各章举措与效果对照"
       className="border-t-[3px] border-t-[#141413] pt-8 sm:pt-12 pb-4 lg:min-h-[calc(100vh-112px)] flex flex-col justify-between gap-8"
     >
       {/* 上部：过渡主旨 */}
       <div className="space-y-3">
         <div className="text-[13px] font-bold tracking-[0.08em] text-[#1b3b82]">
-          第二部分 · 由总入分
+          第二部分 · 分章展开
         </div>
         <h2 className="font-display text-[28px] sm:text-[34px] lg:text-[40px] font-bold text-[#141413] tracking-tight leading-[1.2]">
-          具体做了什么，取得了什么效果，还有哪些需要加强
+          各模块做了什么、效果如何、还差什么
         </h2>
       </div>
 

@@ -212,84 +212,84 @@ interface ConceptShiftItem {
 const coreConcepts: ConceptShiftItem[] = [
   {
     index: "01",
-    name: "从拦截金导向转变为质量为核心",
-    problemTitle: "单看拦截金额考核，指标失真且诱发逆向激励。",
+    name: "从盯拦截金额改为盯审核质量",
+    problemTitle: "只考核拦截金额，既反映不出真实水平，还会把动作带偏。",
     whyPoints: [
       {
-        label: "01 因果拆解",
+        label: "01 公式拆解",
         hasFormula: true,
-        text: "前两项由盘面与黑产决定，唯有「风控质量」是团队可控内因。",
+        text: "提款规模和套利多少由盘面决定，只有「风控质量」是团队自己能管好的。",
       },
       {
         label: "02 口径失真",
-        text: "拦截额随行情和套利起伏，防线收紧后反降，无法衡量真实水平。",
+        text: "防线严了以后套利会减少，拦截金额反而会下降，用金额评好坏不客观。",
       },
       {
-        label: "03 激励扭曲",
-        text: "强绑拦截额易诱发「养寇自重」，导致重事后抓贼、轻事前堵漏。",
+        label: "03 激励跑偏",
+        text: "死盯拦截额容易变成“放进来再抓”，重事后截款、轻事前堵漏。",
       },
     ],
-    nowTitle: "改盯「单笔质检差错率」",
+    nowTitle: "改盯「质检差错率」",
     nowDesc:
-      "将考核前移至日常审单质量与处理时长，防线守稳后拦截成果自然兑现。",
+      "考核日常每一单审得准不准、快不快；把日常防线守住，该拦的自然不会漏。",
     coreTargets: [
-      { label: "01 过程质量", value: "日常质检差错率", accent: true },
-      { label: "02 审核效率", value: "全盘单均处理时长", accent: true },
-      { label: "03 考核纠偏", value: "脱离单一拦截额绑定", accent: true },
+      { label: "01 审单质量", value: "日常质检差错率", accent: true },
+      { label: "02 审核速度", value: "全盘单均处理时长", accent: true },
+      { label: "03 考核纠偏", value: "不再只按拦截金额考核", accent: true },
     ],
   },
   {
     index: "02",
     anchorId: "section-0.1-concept-2",
-    name: "从靠人人为主转变为系统策略审核",
-    problemTitle: "高度依赖人海与经验，尺度波动大且抗压极弱。",
+    name: "从靠人审改为系统策略审核",
+    problemTitle: "全靠人海和老师傅经验，标准不稳、扛不住波动且成本高。",
     whyPoints: [
       {
-        label: "01 波动与泄密敞口",
-        text: "人工判断因人而异，且一线高频触敏，人越多越权泄密风险越高。",
+        label: "01 尺度不稳还易泄密",
+        text: "不同审核员宽严不一；一线人越多，接触敏感信息和越权泄密的风险越大。",
       },
       {
-        label: "02 堆人与断档风险",
-        text: "单量上升只能线性招人，遇场地或政策突发受限极难补位、易断档。",
+        label: "02 扩人慢且容易断档",
+        text: "单量一涨就只能招人，一旦场地或人员受限，马上出现积压断档。",
       },
       {
-        label: "03 人不是公司资产",
-        text: "人力只是持续支出的工时成本；沉淀为标准特征与系统规则才是可复利资产。",
+        label: "03 人走经验跟着走",
+        text: "人员只是工时开销，沉淀下来的特征标签和系统规则才是能反复用的能力。",
       },
     ],
-    nowTitle: "数据打底，系统接管常规单",
+    nowTitle: "数据打底，系统接走常规单",
     nowDesc:
-      "先治理数据再上线策略引擎：低风险秒放、人工专审高危并同步沉淀规则库。",
+      "先治数据再跑云盾规则：低风险自动秒放，人工集中审高危单，并把经验做成规则。",
     coreTargets: [
-      { label: "01 人效释放", value: "在职编制 · 人均月审单", accent: true },
+      { label: "01 人效释放", value: "在职人数 · 人均月审单", accent: true },
       { label: "02 系统接管", value: "系统直出占比", accent: true },
-      { label: "03 资产沉淀", value: "系统规则数 · 特征库", accent: true },
+      { label: "03 规则沉淀", value: "系统规则数 · 特征库", accent: true },
     ],
   },
   {
     index: "03",
-    name: "从审核安全转变为平台信息安全",
-    problemTitle: "只盯审单动作，防不住内部越权与跨部门流转泄密。",
+    name: "从只管审核安全改为全平台信息安全",
+    problemTitle: "只管住审单环节，防不住内部越权查数和线下群外泄。",
     whyPoints: [
       {
-        label: "01 权限与导出敞口",
-        text: "账号越权、明文回显与批量导出未受限，单点失守即致全局外泄。",
+        label: "01 权限和导出有漏洞",
+        text: "过去存在越权查账号、明文看敏感字段和批量导出，一处出事就容易整批外泄。",
       },
       {
-        label: "02 线下群流转失控",
-        text: "跨部门靠私聊和群内传图办单，无留痕可查且放大外部渗透面。",
+        label: "02 线下群传图难追查",
+        text: "跨部门靠微信群或私聊传资料办单，没有工单留痕，外部渗透面大。",
       },
       {
-        label: "03 缺少独立稽查",
-        text: "日常缺乏独立于审核之外的巡检追责，违规操作和错漏难及时挽损。",
+        label: "03 缺少独立日巡",
+        text: "过去没有独立于审核之外的日常稽查，违规操作和错漏很难及时发现并挽损。",
       },
     ],
-    nowTitle: "L0–L3 全平台多层内控",
+    nowTitle: "L0–L3 四层全平台防线",
     nowDesc:
-      "按岗拆权（L0）、敏感熔断（L1）、工单（L2）与独立日巡（L3）闭环。",
+      "按岗拆权（L0）、敏感熔断（L1）、线上工单留痕（L2）加独立日巡追责（L3）。",
     coreTargets: [
-      { label: "L0–L1 内控", value: "按岗拆权 · 敏感熔断" },
-      { label: "L2 流转防泄", value: "线下群清零 · 工单留痕" },
+      { label: "L0–L1 权限控", value: "按岗拆权 · 敏感熔断" },
+      { label: "L2 工单防泄", value: "线下群清零 · 工单留痕" },
       { label: "L3 专职稽查", value: "日巡查处 · 追责挽损" },
     ],
   },
@@ -685,6 +685,14 @@ export const AnnualSummarySection: React.FC = () => {
       >
         <ReportSectionHeader title="0.2 年末：核心目标完成情况" />
 
+        <div className="report-thesis-rule">
+          <p className="text-[14.5px] sm:text-[15.5px] text-[#141413] leading-relaxed font-medium">
+            {highlightNumbers(
+              "「[[精简 ≠ 降标]]、[[人少 ≠ 变慢]]、[[放量 ≠ 放水]]」——用系统规则和特征接管常规审核、挤掉低效人工与冗余排队后，实现了人效提升、审核提速、差错下降与系统资产沉淀的同步兑现。"
+            )}
+          </p>
+        </div>
+
         <div className="space-y-2">
           <div className="hidden lg:grid lg:grid-cols-[84px_536px_minmax(0,1fr)] xl:grid-cols-[92px_596px_minmax(0,1fr)] gap-x-6 xl:gap-x-8 px-4 sm:px-6 py-2.5 bg-[#f3f1ec] text-[12.5px] font-semibold text-[#57534e] items-center">
             <div>维度</div>
@@ -702,7 +710,7 @@ export const AnnualSummarySection: React.FC = () => {
           </div>
           <p className="text-[12.5px] text-[#57534e] pt-1 leading-relaxed tabular-nums">
             {highlightNumbers(
-              "口径：编制年初 524 人、26 Q4 实盘 356 人（按 500 万单人均 ~14,045 单），288 人与 17,361 单为 Q4 目标；时效按系统 0.25 分 / 人工 8.0 分加权测算；质检金额取季度全口径质检金额（Q4 为单季当前实盘），11–12 月收官实盘及规则/特征精确盘点数【待补充】。"
+              "口径说明：年初 524 人，26 Q4 目前 356 人（按月均 500 万单算人均约 14,045 单），288 人与 17,361 单为 Q4 收口目标；单均时长按系统 0.25 分、人工 8.0 分加权测算；质检金额为当季全口径质检总额（Q4 为截至目前数据）；11–12 月完整数据与规则/特征精确盘点数【待补充】。"
             )}
           </p>
         </div>
@@ -713,7 +721,7 @@ export const AnnualSummarySection: React.FC = () => {
         id="section-0.3"
         className="report-module-stack scroll-mt-14"
       >
-        <ReportSectionHeader title="0.3 状态：当前处于阶段状态" />
+        <ReportSectionHeader title="0.3 状态：当前所处风控阶段" />
         <InterceptionScissorValidation />
       </div>
     </div>

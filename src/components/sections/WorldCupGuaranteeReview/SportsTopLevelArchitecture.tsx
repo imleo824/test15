@@ -6,38 +6,38 @@ const sportsProcessRows = [
   {
     id: "01",
     stage: "预警上标",
-    before: "缺少早盘预警与跨站关联自动打标，人工群内零散报备",
-    now: "早盘/滚球抽水 [[8/10]]、限额分级前置调节；赛前 [[5/3/1h]] 盯盘联动早盘预警，提款前自动前置打标",
+    before: "没有赛前预警和跨站自动打标，全靠人工在群里零散报备",
+    now: "早盘/滚球抽水 [[8/10]]、限额提前分级；赛前 [[5/3/1h]] 盯盘预警，提款前自动打标",
   },
   {
     id: "02",
     stage: "C端策略",
-    before: "体育异常规则未细分，缺少跨站批量排查同赛事关联下注工具，难发现关联套利",
-    now: "拆分 [[13 项]]体育规则（赛前预警+赛中直抓）并上线「同局关联下注工具」：按同设备/IP/币址/手机/银行卡批量排查跨站同赛事/同玩法下注，直抓[[跨站对冲套利]]（分投大小球/刷流水，如同设备 2 秒对投 10 万）与[[关联集注]]规避限额",
+    before: "体育规则没细分，缺少跨站查同场关联下注的工具，很难揪出关联套利",
+    now: "拆出 [[13 项]]体育规则并上线「同局关联下注工具」：按同设备/IP/币址/手机/银行卡批量查跨站同场同玩法下注，抓[[跨站对冲]]（如同一设备 2 秒对投 10 万）与[[多号拆单集注]]",
   },
   {
     id: "03",
-    stage: "B端API",
-    before: "缺少实时百家赔比对与危险球延迟匹配工具，赔率差与信号延迟抢投难察觉",
-    now: "直连 B 端策略叠加双工具校验：「优势赔率查询」每 [[3–5 秒]]刷新百家赔/平均赔/最高赔（欧赔实时比对抓打水与时差套利，如 IM 1.98 vs B体育 1.95）；「卡危险球查询」按 [[5–10 秒]]延迟窗匹配进球、罚牌、角球，识别 Betradar/Sportradar [[3–8 秒]]信号差抢投（如进球危险球占比达 [[79.06%]]）",
+    stage: "B端策略",
+    before: "缺实时百家赔比对和危险球延迟工具，赔率差和信号抢投抓不到",
+    now: "直连 B 端接口加双工具核验：「优势赔率」每 [[3–5 秒]]比对百家赔抓打水时差（如 IM 1.98 vs B体育 1.95）；「卡危险球」按 [[5–10 秒]]延迟抓进球、罚牌、角球抢投（进球危险球占 [[79.06%]]）",
   },
   {
     id: "04",
     stage: "派单专审",
-    before: "体育与电竞单随机分派，专才分散导致误判与返工率居高",
-    now: "C+B 融合定分，考核筛选并定向派入体育专审组（[[TY 一审 20 / 二审 10 人]]）；体育与电竞单 [[100%]] 归口专审，大幅减少误判返工",
+    before: "体育和电竞单随机分给普通审核员，专业度不够导致误判和返工高",
+    now: "C+B 合并算分后定向派给体育专审组（[[TY 一审 20 / 二审 10 人]]）；体育与电竞单 [[100%]] 专人审核，大幅减少误判和返工",
   },
   {
     id: "05",
     stage: "分级处置",
-    before: "粗放通过或拒单，缺乏赔率/限额及正常用户体验分层处置",
-    now: "低风险正常单体验直放并巡检赔率；疑难及套利按级触发[[降水、延迟放款]]或[[扣盈利封号]]截断",
+    before: "只会直接通过或拒绝，没区分正常玩家体验和赔率/限额分级",
+    now: "低风险正常单直接放行并定期查赔率；疑难与套利单按轻重[[降水、延迟放款]]或[[扣盈利封号]]",
   },
   {
     id: "06",
-    stage: "操盘复盘",
-    before: "操盘限额与审核脱节，误拦与漏拦发现滞后、规则迭代周期长",
-    now: "每日误漏复查联动操盘调优（兼顾体验与杀率），当天将新特征写回 01–03 预警及 C/B 端策略闭环",
+    stage: "案例复盘",
+    before: "操盘调限额和审核脱节，误拦漏拦发现慢、改规则周期长",
+    now: "每天对照操盘复查误拦和漏拦（兼顾体验和杀率），当天把新特征写回 01–03 的预警和 C/B 端规则",
   },
 ];
 
@@ -204,7 +204,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
     <div className="report-module-stack lg:min-h-[calc(100vh-84px)] lg:gap-3.5 flex flex-col justify-between">
       <div className="flex flex-col gap-3 shrink-0">
         <ReportSectionHeader
-          title="5.1 体育专项：先 C 后 B 全流程重构"
+          title="5.1 体育专项：先 C 后 B 审核流程"
           rightContent={
             <button
               type="button"
@@ -383,7 +383,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
       <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-[#f3f1ec]/55 border-y border-[#e5e2da] px-4 py-3 sm:px-5 lg:px-6 lg:py-3.5 gap-2.5">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#e5e2da] shrink-0">
           <span className="text-sm font-bold text-[#141413] tracking-tight">
-            体育先 C 后 B 全链路审核闭环流程图（01 预警上标 ➔ 06 操盘复盘）
+            体育先 C 后 B 审核流程图（01 预警上标 ➔ 06 操盘复盘）
           </span>
           <div className="hidden lg:flex items-center gap-5 text-xs text-[#57534e] font-medium">
             <span className="inline-flex items-center gap-1.5">
@@ -401,14 +401,14 @@ export const SportsTopLevelArchitecture: React.FC = () => {
           </div>
         </div>
 
-        {/* 桌面端：1360x426 零交叉体育全链路流程图（06 操盘复盘独立置于主流程下方） */}
+        {/* 桌面端：1360x426 零交叉体育流程图（06 操盘复盘独立置于主流程下方） */}
         <div className="hidden lg:flex flex-1 items-center justify-center min-h-0">
           <svg
             viewBox="0 0 1360 426"
             className="w-full h-full select-none block"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="体育先C后B全链路审核闭环流程图：01预警上标前置打标，提款后进入02 C端本地策略与03 B端API直连策略串联校验，经综合判断与派单策略优先分派至04体育专审组，输出通过或拒绝及05分级处置（体验放行巡检、降水延迟放款、扣盈利封号）；主流程下方独立设置06操盘复盘节点，每日复查误漏单并当天写回策略"
+            aria-label="体育先C后B审核流程图：01预警上标前置打标，提款后进入02 C端本地策略与03 B端API直连策略串联校验，经综合判断与派单策略优先分派至04体育专审组，输出通过或拒绝及05分级处置（体验放行巡检、降水延迟放款、扣盈利封号）；主流程下方独立设置06操盘复盘节点，每日复查误漏单并当天写回策略"
           >
             {/* 背景微导区：上轨（体验放行）、中轨（先C后B主干） */}
             <rect x="18" y="22" width="1324" height="86" fill="#faf9f6" fillOpacity="0.65" />
@@ -459,7 +459,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               <rect x="374" y="142" width="168" height="92" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.4" />
               <line x1="374" y1="142" x2="542" y2="142" stroke="#1b3b82" strokeWidth="3" />
               <text x="458" y="172" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                03 B端 API 策略
+                03 B端风控策略
               </text>
               <text x="458" y="196" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 百家赔 · 卡危险球
@@ -698,9 +698,9 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               <div className="text-[#57534e]">拒绝：降水延迟放款 / 扣盈利封号</div>
             </div>
             <div className="bg-[#faf9f6] p-3.5 space-y-1 border-t-2 border-[#141413]">
-              <div className="font-bold text-[#141413]">06 操盘复盘当日闭环</div>
-              <div className="text-[#292524]">早盘抽水 8/10 · 每日复查误漏单</div>
-              <div className="text-[#1b3b82] font-semibold">当天回写更新 01–03 策略</div>
+              <div className="font-bold text-[#141413]">06 当天操盘复盘</div>
+              <div className="text-[#292524]">早盘抽水 8/10 · 每天复查误漏单</div>
+              <div className="text-[#1b3b82] font-semibold">当天写回 01–03 规则</div>
             </div>
           </div>
         </div>

@@ -210,8 +210,8 @@ const TIER_STYLES: Record<
 
 const PENDING_STYLE = {
   label: "暂未覆盖",
-  container: "bg-[#f6f5f0] border border-dashed border-[#8a9bc0] text-[#4b6294]",
-  swatch: "bg-[#f6f5f0] border border-dashed border-[#8a9bc0]",
+  container: "bg-[#f9e7dc] border-[1.5px] border-dashed border-[#c25e2b] text-[#9a3412]",
+  swatch: "bg-[#f9e7dc] border-[1.5px] border-dashed border-[#c25e2b]",
 };
 
 const COL_START = [
@@ -359,7 +359,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
       <div className="report-thesis-rule">
         {highlightNumbers(
-          "已将 [[8 大场馆]] × [[16 维]]攻防规则沉淀为可复用策略资产——局部玩法与全局风控多层交叉兜底，违规用户想全部绕过[[难度极大、成本极高、穿透可能性极低]]。"
+          "已把 [[8 大场馆]] × [[16 维]]作弊特征做成系统规则——玩法特征和通用风控交叉卡控，作弊账号很难全部绕开。"
         )}
       </div>
 
@@ -386,12 +386,12 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                 <span>{TIER_STYLES[tier].label}</span>
               </span>
             ))}
-            <span className="inline-flex items-center gap-2 text-[#4b6294]">
+            <span className="inline-flex items-center gap-2 text-[#9a3412]">
               <span className={`w-4 h-4 inline-block shrink-0 ${PENDING_STYLE.swatch}`} />
               <span>{PENDING_STYLE.label}</span>
             </span>
             <span className="inline-flex items-center gap-2 text-[#78716c]">
-              <span className="w-4 h-4 bg-[#faf9f6] border border-[#e5e2da] inline-flex items-center justify-center shrink-0 text-xs">
+              <span className="w-4 h-4 bg-[#e8e4db]/80 border border-[#d8d3c9] text-[#9c968c] inline-flex items-center justify-center shrink-0 text-[11px]">
                 —
               </span>
               <span>暂不涉及</span>
@@ -462,9 +462,9 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                     return (
                       <div
                         key={`${row.id}-${col.key}`}
-                        className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 1]} bg-[#faf9f6]/60 text-[#cfcbc2] flex items-center justify-center`}
+                        className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 1]} bg-[#e8e4db]/75 border border-[#dfdacf]/70 text-[#a8a29e]/80 flex items-center justify-center`}
                       >
-                        <span className="text-base sm:text-lg select-none">—</span>
+                        <span className="text-sm select-none">—</span>
                       </div>
                     );
                   }

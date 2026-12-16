@@ -20,77 +20,77 @@ export const TgGovernanceSection: React.FC = () => {
       name: "到账核实流程",
       riskLevel: "低风险",
       method: "已取消",
-      actionDetails: "入款由[[支付系统自动校验]]，取消风控找财务二次核实。",
+      actionDetails: "入款由[[支付系统自动核对]]，取消风控找财务二次确认。",
     },
     {
       id: "02",
       name: "大额代存核实",
       riskLevel: "低风险",
       method: "已取消",
-      actionDetails: "代存真伪改在[[入款前和代理端核验]]，取消线下核实。",
+      actionDetails: "代存真伪改在[[入款前与代理端核对]]，取消拉群确认。",
     },
     {
       id: "03",
       name: "代存性质核实",
       riskLevel: "低风险",
       method: "已取消",
-      actionDetails: "统一代理与系统存款口径，[[取消拉群核实]]。",
+      actionDetails: "统一代理端与系统的存款口径，[[不再拉群核实]]。",
     },
     {
       id: "04",
       name: "红利审核流程",
       riskLevel: "高风险",
       method: "系统替代",
-      actionDetails: "关停线下红利核对，全量迁入[[后台工单]]校验。",
+      actionDetails: "停掉线下群核对红利，全部转入[[后台工单]]处理。",
     },
     {
       id: "05",
       name: "审核扣款流程",
       riskLevel: "高风险",
       method: "系统替代",
-      actionDetails: "扣款由[[系统接口自动触发]]，禁止群内报单。",
+      actionDetails: "扣款由[[系统接口自动执行]]，禁止在群里发单扣款。",
     },
     {
       id: "06",
       name: "审核复审流程",
       riskLevel: "高风险",
       method: "系统替代",
-      actionDetails: "出款复审全量迁入[[后台复审流程]]，100% [[留痕可查]]。",
+      actionDetails: "出款复审全部走[[后台复审工单]]，100% [[留档可查]]。",
     },
     {
       id: "07",
       name: "上标下标流程",
       riskLevel: "高风险",
       method: "系统替代",
-      actionDetails: "上下标转为[[后台工单审批]]，系统自动生效。",
+      actionDetails: "上标、下标改走[[后台工单审批]]，通过后系统自动打标。",
     },
     {
       id: "08",
       name: "备注审核流程",
       riskLevel: "高风险",
       method: "系统替代",
-      actionDetails: "自动识别高风险标签并[[高亮提示]]，防漏看漏判。",
+      actionDetails: "自动识别高风险备注并[[标红提醒]]，防止漏看。",
     },
     {
       id: "09",
       name: "资料审核流程",
       riskLevel: "高风险",
       method: "系统替代",
-      actionDetails: "多节点[[双人交叉核验]]，实名隐私资料需 2–3 人审批。",
+      actionDetails: "关键节点[[双人交叉复核]]，涉及实名和隐私资料需 2–3 人审批。",
     },
     {
       id: "10",
       name: "会员禁用流程",
       riskLevel: "高风险",
       method: "系统替代",
-      actionDetails: "封号禁用接入[[后台多人审批流]]，防单人随意操作。",
+      actionDetails: "封号禁用必须走[[后台多人审批]]，防止单人私下操作。",
     },
     {
       id: "11",
       name: "场馆解锁流程",
       riskLevel: "低风险",
       method: "系统替代",
-      actionDetails: "内嵌输光上线[[系统自动解锁]]，减少约 15%–20% 无效咨询。",
+      actionDetails: "内嵌游戏输光后[[系统自动解锁]]，减掉约 15%–20% 无效咨询。",
     },
   ];
 
@@ -100,32 +100,32 @@ export const TgGovernanceSection: React.FC = () => {
       name: "非必要群聊排查",
       status: "100% 已清零",
       isDone: true,
-      scope: "无业务支撑、已完结、职责重叠或系统可替代群。",
-      measure: "[[关停多余线下对接群 20+]]，堵住无痕操作口子。",
+      scope: "没有业务支撑、已完结、职责重复或系统能替代的群。",
+      measure: "[[关停多余对接群 20+ 个]]，堵住私下操作和无痕报单。",
     },
     {
       id: "02",
       name: "日常沟通讨论群",
       status: "100% 已收紧",
       isDone: true,
-      scope: "仅留核心对接人并控进出，只沟通、不办业务。",
-      measure: "收紧成员权限，[[禁止群内流转风控单据]]。",
+      scope: "只留核心对接人并严控进出，只做沟通、不办具体业务。",
+      measure: "收紧进群与发言权限，[[严禁在群里发风控单据]]。",
     },
     {
       id: "03",
       name: "高风险审核业务",
       status: "100% 已转入工单",
       isDone: true,
-      scope: "上标、备注、复审、扣款、禁用、红利、资料等敏感业务。",
-      measure: "[[全量迁入后台工单与接口]]，留痕并双人复核。",
+      scope: "上标、备注、复审、扣款、禁用、红利、资料等高敏业务。",
+      measure: "[[全部转入后台工单和系统接口]]，双人复核、全程留痕。",
     },
     {
       id: "04",
       name: "低风险咨询业务",
       status: "待配合切换（节点【待补充】）",
       isDone: false,
-      scope: "不含敏信息的常规问询、催单与状态核验。",
-      measure: "[[对接部门工单上线后统一切换]]，切完注销原群。",
+      scope: "不含敏感信息的常规问询、催单和进度核对。",
+      measure: "[[等对接部门工单上线后统一切走]]，切完立刻注销原群。",
     },
   ];
 
@@ -133,7 +133,7 @@ export const TgGovernanceSection: React.FC = () => {
     <div id="section-tg-governance" className="report-subsection-stack">
       {/* L2.1 治理准则：源头改法减单台账 */}
       <div className="report-module-stack">
-        <ReportSubsectionHeader title="L2.1 治理准则：能从源头改掉的不硬凑工单" />
+        <ReportSubsectionHeader title="L2.1 治理原则：能从源头修掉的就不建新工单" />
 
         <ReportTableFrame>
           <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[720px]">
@@ -154,11 +154,11 @@ export const TgGovernanceSection: React.FC = () => {
                   已解决
                 </td>
                 <td className="text-[#57534e] align-top">
-                  内嵌游戏输光未自动解锁，引发大量人工解锁申请。
+                  内嵌游戏输光后没自动解锁，导致大量人工申请解锁。
                 </td>
                 <td className="text-[#292524] align-top leading-relaxed">
                   {highlightNumbers(
-                    "[[未新建「场馆解锁工单」]]，改由底层识别输光即时解锁，减少约 15%–20% 无效流转。"
+                    "[[没有新建「解锁工单」]]，直接让系统识别输光后自动解锁，减掉约 15%–20% 无效单。"
                   )}
                 </td>
               </tr>
@@ -170,11 +170,11 @@ export const TgGovernanceSection: React.FC = () => {
                   待解决
                 </td>
                 <td className="text-[#57534e] align-top">
-                  系统流水计算不准引发咨询，客服转提工单逐笔复核。
+                  系统算错流水引来大量咨询，客服只能发工单让人逐笔核对。
                 </td>
                 <td className="text-[#292524] align-top leading-relaxed">
                   {highlightNumbers(
-                    "[[未新建「流水查询工单」]]，直接校准底层算法并清晰展示，减少约 30% 无效流转（上线节点[[【待补充】]]）。"
+                    "[[没有新建「查流水工单」]]，直接修准流水计算口径并在前端写清楚，预计减掉约 30% 无效单（上线时间[[【待补充】]]）。"
                   )}
                 </td>
               </tr>
@@ -227,12 +227,12 @@ export const TgGovernanceSection: React.FC = () => {
       {/* L2.3 高风险审核业务 */}
       <div className="report-module-stack">
         <ReportSubsectionHeader
-          title="L2.3 线上工单改造清单（11 项全量落地）"
+          title="L2.3 线上工单改造清单（11 项全部落地）"
         />
 
         <div className="report-thesis-rule">
           {highlightNumbers(
-            "11 项线下流程闭环：[[3 项]]由前端支付校验直接取消，[[1 项]]改由底层输光自动解锁（减咨询 15%–20%），其余 [[7 项高敏业务]] 100% 迁入后台工单双人/多级审批留痕。"
+            "11 项线下流程全部清理完毕：[[3 项]]由支付核对替代并取消，[[1 项]]改为输光自动解锁（减咨询 15%–20%），其余 [[7 项高敏业务]] 100% 转入后台工单双人/多人审批。"
           )}
         </div>
 
@@ -318,24 +318,24 @@ export const TgGovernanceSection: React.FC = () => {
             </thead>
             <tbody>
               <tr>
-                <td className="font-semibold text-[#141413] align-top">检索与数据隔离</td>
+                <td className="font-semibold text-[#141413] align-top">检索与权限隔离</td>
                 <td className="text-[#57534e] align-top leading-relaxed">
-                  搜任一账号（如 asd001），可跨群搜出一年多 9 条报单，明文外泄。
+                  在群里搜一个账号（如 asd001），能跨群翻出一年多 9 条明文报单。
                 </td>
                 <td className="text-[#292524] align-top leading-relaxed">
                   {highlightNumbers(
-                    "关停非受控群，11 项业务 100% [[迁入风控工单]]；禁跨群检索，仅授权加密调阅。"
+                    "关停多余群聊，11 项业务 100% [[转入风控工单]]；禁止跨群检索，只给有权限的人加密查看。"
                   )}
                 </td>
               </tr>
               <tr>
-                <td className="font-semibold text-[#141413] align-top">流转与审计留痕</td>
+                <td className="font-semibold text-[#141413] align-top">审批与操作日志</td>
                 <td className="text-[#57534e] align-top leading-relaxed">
-                  群内私下催单，无标准化权限与留痕，易生人情单漏洞。
+                  群里私下催单，没有权限限制也没有记录，容易出人情单。
                 </td>
                 <td className="text-[#292524] align-top leading-relaxed">
                   {highlightNumbers(
-                    "催单、上标与复审嵌入工单，实行[[分级权限与不可篡改日志]]。"
+                    "催单、上标和复审全部走工单，[[按权限分级审批，操作日志不能修改]]。"
                   )}
                 </td>
               </tr>

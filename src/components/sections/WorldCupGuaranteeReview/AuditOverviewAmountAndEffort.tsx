@@ -58,7 +58,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
 
       <div className="report-thesis-rule">
         {highlightNumbers(
-          "审单「减量提难」：世界杯后云盾分流常规单，9 月人工审单降至 [[201.92 万单]]（较 7 月 -38.7%），剩余队列向疑难高危集中，推高均时至 [[10:28]]。"
+          "人工审单「量降难升」：世界杯后云盾接走常规单，9 月人工审单量降到 [[201.92 万单]]（比 7 月少 38.7%）；留下的都是硬骨头，单均耗时拉高到 [[10:28]]。"
         )}
       </div>
 
@@ -75,7 +75,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
               ]}
             />
           }
-          footnote="注：2.98E 为 Q3 累计；Q1（1–3 月）及 Q4（10–12 月）分月实盘【待补充】。"
+          footnote="注：2.98E 为 Q3 累计；Q1（1–3 月）及 Q4（10–12 月）分月数据【待补充】。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={amountData} margin={{ top: 44, right: 24, left: 24, bottom: 10 }}>

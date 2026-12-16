@@ -287,7 +287,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
           </div>
         </div>
         <p className="text-[13.5px] text-[#292524] leading-relaxed border-t border-[#e5e2da] pt-3">
-          {highlightNumbers("主攻盘口赔率差与小联赛套利，经团伙排查与分级处置（降水、延迟放款、扣盈利封号）控稳各系别与场馆水位；Q1 及 Q4 拦截率[[【待补充】]]。")}
+          {highlightNumbers("套利主要盯盘口赔率差和小联赛，经团伙排查并采取降水、延迟放款、扣盈利封号后，各系别与场馆拦截率保持平稳；Q1 及 Q4 拦截率[[【待补充】]]。")}
         </p>
       </div>
 

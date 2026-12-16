@@ -16,15 +16,15 @@ const frontlineTiers: ArchTier[] = [
     name: "源头控制",
     corePrinciple: "权限模式升级",
     status: "可加强",
-    line1: "拆分长期（专岗）、临时（限期回收）",
-    line2: "与凭单（单结权销）三档限时权限",
+    line1: "拆为长期（专岗）、临时（到期回收）",
+    line2: "与凭单（审完即销）三档权限",
   },
   {
     level: "L1",
     name: "行为防线",
     corePrinciple: "敏感操作限制",
     status: "可加强",
-    line1: "敏感字段全掩码遮蔽 · 限导出与高频熔断",
+    line1: "敏感字段全掩码 · 限导出与高频熔断",
     line2: "改卡 / 改密走双人复核 + 提款冷却",
   },
   {
@@ -32,8 +32,8 @@ const frontlineTiers: ArchTier[] = [
     name: "流转管控",
     corePrinciple: "风控工单治理",
     status: "执行中",
-    line1: "关停 20+ 非受控群聊，消除线下核对",
-    line2: "11 项高风险流转全量迁入后台工单留痕",
+    line1: "关停 20+ 非受控群聊，取消线下核对",
+    line2: "11 项高风险业务全转后台工单留痕",
   },
 ];
 
@@ -90,7 +90,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
             fontSize="12"
             fontFamily="var(--font-sans, sans-serif)"
           >
-            敏感访问流
+            操作请求入口
           </text>
 
           {/* 入口 -> L0 */}
@@ -173,10 +173,10 @@ export const SafetyArchitectureDiagram: React.FC = () => {
               风控工单治理
             </text>
             <text x="802" y="110" fill="#292524" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
-              关停 20+ 非受控群聊，消除线下核对
+              关停 20+ 非受控群聊，取消线下核对
             </text>
             <text x="802" y="130" fill="#292524" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
-              11 项高风险流转迁入后台工单全程留痕
+              11 项高风险业务全转后台工单留痕
             </text>
           </g>
 
@@ -210,7 +210,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
               · 执行中
             </text>
             <text x="36" y="243" fill="#292524" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-              全量操作日志独立审计：日巡明文回显、红利派错、参数修改、异常登录、导出及 IM 外发风险
+              专人每天审计操作日志：核查明文查看、红利派错、参数修改、异常登录、批量导出及 IM 外发
             </text>
             <text
               x="1084"
@@ -231,7 +231,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
               fontSize="12"
               fontFamily="var(--font-sans, sans-serif)"
             >
-              敏感组 + 稽查组日清闭环
+              敏感组 + 稽查组当天核清
             </text>
           </g>
         </svg>

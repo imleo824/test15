@@ -12,37 +12,37 @@ export const ReportCover: React.FC = () => {
     {
       id: "0.0",
       title: "年度总结",
-      thesis: "回顾年度核心理念转变、关键指标兑现情况与当前阶段定位",
+      thesis: "理念转向质量、系统与全平台防线，人效/时效/差错指标已兑现",
     },
     {
       id: "1.0",
       title: "组织升级",
-      thesis: "阐述团队结构精简、用工模式转型与职场竞赛机制",
+      thesis: "外包与远程清零（217 人），全员场地全职并按组赛马考核",
     },
     {
       id: "2.0",
       title: "数据概览",
-      thesis: "呈现风控业务大盘、风险来源分布与人机审单结构变化",
+      thesis: "风险集中在头部 3 站及体育/代理，系统分流后人工只接高危疑难单",
     },
     {
       id: "3.0",
       title: "安全合规",
-      thesis: "介绍全平台分层安全防线建设与独立监督追责闭环",
+      thesis: "建成 L0–L3 四层内控防线与日巡追责，重点修复红利人工错派漏洞",
     },
     {
       id: "4.0",
       title: "云盾审核",
-      thesis: "拆解云盾三层底层架构、流程策略体系、既有成效与新目标",
+      thesis: "先治数据再跑规则，云盾直出常规提款，派单与复审协同控风险",
     },
     {
       id: "5.0",
       title: "专项升级",
-      thesis: "聚焦体育风控、信息安全与团伙对抗三大高危专项攻坚",
+      thesis: "落地体育盘口工具、敏感信息工单化、团伙三轨及代理打负模型",
     },
     {
       id: "6.0",
       title: "后续计划",
-      thesis: "明确下一阶段会员深化、代理落地与防线收口方向",
+      thesis: "推进会员云盾扩面、代理云盾修稳与全面动态派单，支撑年底收口",
     },
   ];
 
@@ -56,7 +56,7 @@ export const ReportCover: React.FC = () => {
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px] sm:text-[13.5px] text-[#57534e] tabular-nums">
             <span>
-              统计周期 <strong className="font-semibold text-[#141413] ml-1.5">{FA.navTitle}（实盘截至 10 月）</strong>
+              统计周期 <strong className="font-semibold text-[#141413] ml-1.5">{FA.navTitle}（数据截至 10 月）</strong>
             </span>
             <span aria-hidden="true">·</span>
             <span>
@@ -67,7 +67,7 @@ export const ReportCover: React.FC = () => {
 
         <div className="border-t border-[#e5e2da] pt-5">
           <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-[1.8] font-normal">
-            告别“堆人头、盯拦截”的经验风控，全面转向以数据筑基、云盾智能审核与全平台内控为核心的体系化治理。
+            不再靠人海和盯拦截金额做风控，改以数据治理、云盾自动审核和全平台权限管控为主线，减少人力并把风险拦在放款前。
           </p>
         </div>
       </div>
