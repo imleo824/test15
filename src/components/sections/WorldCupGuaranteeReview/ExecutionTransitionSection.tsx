@@ -53,22 +53,14 @@ export const ExecutionTransitionSection: React.FC = () => {
       aria-label="由总入分：举措落地与实效展开"
       className="border-t-[3px] border-t-[#141413] pt-8 sm:pt-12 pb-4 lg:min-h-[calc(100vh-112px)] flex flex-col justify-between gap-8"
     >
-      {/* 上部：过渡主旨与章节导读 */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
-        <div className="lg:col-span-7 space-y-3">
-          <div className="text-[13px] font-bold tracking-[0.08em] text-[#1b3b82]">
-            第二部分 · 由总入分
-          </div>
-          <h2 className="font-display text-[28px] sm:text-[34px] lg:text-[40px] font-bold text-[#141413] tracking-tight leading-[1.2]">
-            具体做了什么，取得了什么效果
-          </h2>
+      {/* 上部：过渡主旨 */}
+      <div className="space-y-3">
+        <div className="text-[13px] font-bold tracking-[0.08em] text-[#1b3b82]">
+          第二部分 · 由总入分
         </div>
-
-        <div className="lg:col-span-5 lg:pb-1">
-          <p className="text-[14.5px] sm:text-[15.5px] text-[#292524] leading-[1.72] border-l-2 border-[#1b3b82] pl-4">
-            前章明确了风控理念转向、核心指标进度与当前所处阶段；以下 <strong className="font-semibold text-[#141413]">1.0 – 5.0</strong> 将沿五大业务战场，逐一展开具体落地举措与实盘验证效果（<strong className="font-semibold text-[#141413]">6.0</strong> 收口后续闭环路径）。
-          </p>
-        </div>
+        <h2 className="font-display text-[28px] sm:text-[34px] lg:text-[40px] font-bold text-[#141413] tracking-tight leading-[1.2]">
+          具体做了什么，取得了什么效果，还有哪些需要加强
+        </h2>
       </div>
 
       {/* 下部：五大板块「动作 ➔ 效果」极简对照总表 */}

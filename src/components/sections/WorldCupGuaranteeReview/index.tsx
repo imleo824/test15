@@ -17,7 +17,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 0.0 年度总结 */}
       <section id="section-0.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
-          lead="核心判断：年内完成从“盯拦截金额、靠人海追堵”向“质效双控、系统规模化、平台全内控”的三维转型，核心指标全面兑现并推动风控跨越峰值、迈向「良性剪刀差」成熟拐点。"
+          lead="年内完成从“盯拦截金额、靠人海追堵”向“质效双控、系统规模化、平台全内控”的三维转型，核心指标全面兑现并推动风控跨越峰值、迈向「良性剪刀差」成熟拐点。"
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">0.0</span>年度总结
         </ChapterTitle>
