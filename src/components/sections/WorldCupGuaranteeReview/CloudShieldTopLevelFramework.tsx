@@ -120,24 +120,22 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             </span>
             <span className="inline-flex items-center gap-1.5 text-[#1b3b82]">
               <span className="w-4 border-t-[1.5px] border-dashed border-[#1b3b82] inline-block" />
-              <span>违规扫描 / 复盘回写</span>
+              <span>违规策略扫描</span>
             </span>
           </div>
         </div>
 
-        {/* 桌面端：1360x432 零交叉全链路闭环流程图 */}
+        {/* 桌面端：1360x426 零交叉全链路流程图（06 复盘独立置于主流程下方） */}
         <div className="hidden lg:flex flex-1 items-center justify-center min-h-0">
           <svg
-            viewBox="0 0 1360 432"
+            viewBox="0 0 1360 426"
             className="w-full h-full select-none block"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="云盾全链路审核闭环流程图：01上标前置打标，02审核风险算分（未超线低风险秒放，转人工至03派单与初审），初审通过经复审策略判定（无需复审通过，转复审至04复审），通过或拒绝后衔接05违规策略扫描、预警、警告记档与接口扣款，最后由06复盘每周500+样本回溯并校准01至05策略"
+            aria-label="云盾全链路审核闭环流程图：01上标前置打标，02审核风险算分（未超线低风险秒放，转人工至03派单与初审），初审通过经复审策略判定（无需复审通过，转复审至04复审），通过或拒绝后衔接05违规策略扫描、预警、警告记档与接口扣款；主流程下方独立设置06复盘迭代节点，每周回溯500+样本校准并同步更新策略"
           >
-            {/* 背景微导区：上轨（通过与违规预警）、中轨（审核主干）、下轨（06复盘闭环） */}
+            {/* 背景微导区：上轨（通过与违规预警）、中轨（审核主干） */}
             <rect x="18" y="22" width="1324" height="94" fill="#faf9f6" fillOpacity="0.65" />
-            <rect x="18" y="352" width="1324" height="66" fill="#faf9f6" />
-            <line x1="18" y1="352" x2="1342" y2="352" stroke="#1b3b82" strokeWidth="1.6" />
 
             {/* ==================== 第一步：01 上标 (x=24..152, cy=194) ==================== */}
             <g>
@@ -377,38 +375,23 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               </text>
             </g>
 
-            {/* ==================== 第六步：06 复盘周度闭环 (底部 y=352..418) ==================== */}
-            {/* 右侧样本采集回落 */}
-            <line x1="1290" y1="324" x2="1290" y2="346" stroke="#1b3b82" strokeWidth="1.25" strokeDasharray="3.5 2.5" />
-            <polygon points="1287,345.5 1293,345.5 1290,352" fill="#1b3b82" />
-            <text x="1276" y="344" textAnchor="end" fill="#1b3b82" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              实盘样本入池
-            </text>
-
-            {/* 06 复盘主内容 */}
-            <text x="38" y="390" textAnchor="start" fill="#1b3b82" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              06 复盘迭代
-            </text>
-            <text x="150" y="390" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-              每周 500+ 通过 / 拒绝 / 预警样本回溯归因
-            </text>
-            <text x="478" y="390" textAnchor="start" fill="#57534e" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
-              ➔ 动态校准风险分阈值、派单权重与新套利特征
-            </text>
-            <text x="868" y="390" textAnchor="start" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              ➔ 灰度验证并同步更新 01–05 全链路策略
-            </text>
-
-            {/* 左侧回写虚线箭头：06 复盘 -> 01 上标 & 02 审核 (无任何交叉) */}
-            <line x1="88" y1="352" x2="88" y2="246" stroke="#1b3b82" strokeWidth="1.3" strokeDasharray="4 3" />
-            <polygon points="85,246.5 91,246.5 88,240" fill="#1b3b82" />
-
-            <line x1="270" y1="352" x2="270" y2="246" stroke="#1b3b82" strokeWidth="1.3" strokeDasharray="4 3" />
-            <polygon points="267,246.5 273,246.5 270,240" fill="#1b3b82" />
-
-            <text x="179" y="339" textAnchor="middle" fill="#1b3b82" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              规则回写闭环
-            </text>
+            {/* ==================== 第六步：06 复盘独立迭代节点 (主流程下方独立节点，无连线穿插) ==================== */}
+            <g>
+              <rect x="24" y="352" width="1312" height="62" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1" />
+              <line x1="24" y1="352" x2="1336" y2="352" stroke="#1b3b82" strokeWidth="2.5" />
+              <text x="46" y="388" textAnchor="start" fill="#1b3b82" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                06 复盘迭代
+              </text>
+              <text x="158" y="388" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                每周 500+ 通过 / 拒绝 / 预警样本回溯归因
+              </text>
+              <text x="486" y="388" textAnchor="start" fill="#57534e" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
+                ➔ 动态校准风险分阈值、派单权重与新套利特征
+              </text>
+              <text x="876" y="388" textAnchor="start" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                ➔ 灰度验证并同步更新 01–05 全链路策略
+              </text>
+            </g>
           </svg>
         </div>
 

@@ -1,56 +1,77 @@
 import React from "react";
 import { highlightNumbers } from "./utils";
 
-const stageEvidenceRows = [
+const dimensionColumns = [
   {
     index: "01",
     dimension: "行业横向对比",
-    verdict: "中上游偏前梯队",
+    verdict: "高复杂生态下 · 居中上游",
+    highlight: "多平台交织 · 8 大场馆多维渗透",
     detail:
-      "已建成「三层云盾 + L0–L3 内控 + 专项工具」完整骨架；差距在实时策略自迭代与代理线补全（行业基线【待补充】）。",
+      "多平台账号关联、多样化红利与跨站/跨馆套利相互交织，客户生态复杂度远高于行业单一业态；在此高难度前提下建成「三层云盾 + L0–L3 内控」，达到当前阶段含金量极高（行业定量基线【待补充】）。",
+    emphasis: true,
   },
   {
     index: "02",
     dimension: "业务规模对比",
-    verdict: "高体量承载已验证",
+    verdict: "更大体量下 · 高承载已验证",
+    highlight: "500 万级月单（Top 3 占 58.87%）",
     detail:
-      "在支撑 [[500 万]] 级月单（Top 3 占 [[58.87%]]）下全职编制逆势压减，打破“单量涨必须堆人”的线性绑定。",
+      "日常审单规模显著高于行业常规单盘，全职编制却由 [[524 人]] 逆势压降至 [[356 人]]（目标 [[288 人]]），在超大体量下打破“单量涨必须线性堆人”的绑定。",
+    emphasis: false,
   },
   {
     index: "03",
     dimension: "纵向自我对比",
-    verdict: "越过峰值实现体系跃迁",
+    verdict: "越过峰值 · 良性剪刀差成型",
+    highlight: "外包/远程清零 · 直出 65.00%",
     detail:
-      "外包（[[133 人]]）与远程（[[84 人]]）清零、系统直出升至 [[65.00%]]，质效同步正向跃迁；防范金 Q2 [[2.724E]] ➔ Q3 [[2.98E]] 达峰后，8 月 [[1.057E]] 回落至 9 月 [[0.882E]]（[[-16.6%]]），双向印证套利空间正被威慑压缩（Q1/Q4【待补充】）。",
+      "外包（[[133 人]]）与远程（[[84 人]]）清零且质效同步跃迁；防范金 Q2 [[2.724E]] ➔ Q3 [[2.98E]] 达峰后，8 月 [[1.057E]] 回落至 9 月 [[0.882E]]（[[-16.6%]]），印证套利空间正被威慑压缩（Q1/Q4【待补充】）。",
+    emphasis: false,
   },
 ];
 
 export const InterceptionScissorValidation: React.FC = () => {
   return (
     <div className="space-y-6">
-      {/* 1. 核心定位结论 + 三维极简对照账本 */}
+      {/* 1. 核心定位结论 + 三维并列对照矩阵（生态复杂度 · 业务规模 · 纵向跃迁，无重复） */}
       <div className="space-y-4">
         <div className="report-thesis-rule">
           <p className="text-[14.5px] sm:text-[15.5px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "阶段定位：综合行业横向、业务规模与自身纵向三维验证——风控已越过「原来阶段」峰值拐点步入「当前阶段（成熟期 · 剪刀差初显）」，处于[[行业中上游梯队]]，正持续向「目标阶段」逼近。"
+              "阶段定位：面对[[多平台客户生态复杂、客户规模体量远超行业常规]]的高难度前提，综合行业横向、业务规模与自身纵向三维验证——风控已越过「原来阶段」峰值拐点步入「当前阶段（成熟期 · 剪刀差初显）」，处于[[行业中上游梯队]]，正持续向「目标阶段」逼近。"
             )}
           </p>
         </div>
 
-        <div className="border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] divide-y divide-[#e5e2da]">
-          {stageEvidenceRows.map((row) => (
+        <div className="grid grid-cols-1 lg:grid-cols-3 border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#faf9f6] divide-y lg:divide-y-0 lg:divide-x divide-[#e5e2da]">
+          {dimensionColumns.map((col) => (
             <div
-              key={row.index}
-              className="py-3 px-1 sm:px-2 grid grid-cols-1 md:grid-cols-[156px_172px_minmax(0,1fr)] gap-x-6 gap-y-1 items-baseline text-[13.5px]"
+              key={col.index}
+              className={`p-4 sm:p-5 space-y-2 tabular-nums ${
+                col.emphasis ? "bg-[#eef2f7]/55" : ""
+              }`}
             >
-              <div className="flex items-baseline gap-2 font-semibold text-[#57534e]">
-                <span className="text-xs font-bold text-[#1b3b82] tabular-nums">{row.index}</span>
-                <span>{row.dimension}</span>
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="inline-flex items-baseline gap-1.5 text-xs font-semibold text-[#57534e]">
+                  <span className="font-bold text-[#1b3b82]">{col.index}</span>
+                  <span>{col.dimension}</span>
+                </span>
+                <span
+                  className={`text-xs font-bold ${
+                    col.emphasis ? "text-[#1b3b82]" : "text-[#0f766e]"
+                  }`}
+                >
+                  {col.verdict}
+                </span>
               </div>
-              <div className="font-bold text-[#141413]">{row.verdict}</div>
-              <p className="text-[#292524] leading-[1.6] tabular-nums">
-                {highlightNumbers(row.detail)}
+
+              <div className="text-[14px] font-bold text-[#141413] pb-2 border-b border-dashed border-[#dcd8ce]">
+                {highlightNumbers(col.highlight)}
+              </div>
+
+              <p className="text-[13px] text-[#292524] leading-[1.62] pt-0.5">
+                {highlightNumbers(col.detail)}
               </p>
             </div>
           ))}

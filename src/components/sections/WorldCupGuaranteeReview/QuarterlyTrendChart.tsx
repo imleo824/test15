@@ -23,10 +23,11 @@ import {
 
 export interface QuarterlyPoint {
   quarter: string;
-  value: number;
+  value: number | null;
   displayValue: string;
-  secondaryValue?: number;
+  secondaryValue?: number | null;
   secondaryDisplayValue?: string;
+  secondaryLabelPos?: "top" | "bottom";
   isTarget?: boolean;
 }
 
@@ -58,37 +59,9 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
     yDomain,
     secondaryYDomain,
   } = config;
-  const hasTarget = data.some((d) => d.isTarget);
 
   return (
     <div className="w-full">
-      {chartType === "barLine" && seriesLabels && (
-        <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 pb-1 text-xs sm:text-[13px] font-medium text-[#57534e]">
-          <span className="inline-flex items-center gap-1.5 shrink-0">
-            <span className="w-2.5 h-2.5 inline-block shrink-0 bg-[#cfcbc2]" />
-            <span>{seriesLabels[0]}</span>
-          </span>
-          <span className="inline-flex items-center gap-1.5 shrink-0">
-            <span className="relative inline-flex items-center justify-center w-3.5 h-2.5 shrink-0">
-              <span
-                className="w-full h-[2px] block"
-                style={{ backgroundColor: chartSeriesColors.secondary }}
-              />
-              <span
-                className="absolute w-1.5 h-1.5 block"
-                style={{ backgroundColor: chartSeriesColors.secondary }}
-              />
-            </span>
-            <span>{seriesLabels[1]}</span>
-          </span>
-          {hasTarget && (
-            <span className="inline-flex items-center gap-1.5 shrink-0 text-[#0f766e]">
-              <span className="w-2.5 h-2.5 inline-block shrink-0 border-[1.5px] border-dashed border-[#0f766e] bg-[#faf9f6]" />
-              <span>虚框为目标口径</span>
-            </span>
-          )}
-        </div>
-      )}
       <div className={`w-full ${heightClass}`}>
         <ResponsiveContainer width="100%" height="100%">
           {chartType === "barLine" ? (
@@ -144,7 +117,14 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                 isAnimationActive={false}
                 label={({ x, y, width, index }: any) => {
                   const point = data[index];
-                  if (!point || typeof x !== "number" || typeof y !== "number" || typeof width !== "number") {
+                  if (
+                    !point ||
+                    point.value === null ||
+                    !point.displayValue ||
+                    typeof x !== "number" ||
+                    typeof y !== "number" ||
+                    typeof width !== "number"
+                  ) {
                     return null;
                   }
                   const isLast = index === data.length - 1;
@@ -183,10 +163,18 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                 dataKey="secondaryValue"
                 stroke={chartSeriesColors.secondary}
                 strokeWidth={2.5}
+                connectNulls
                 isAnimationActive={false}
                 dot={(dotProps: any) => {
                   const { cx, cy, index, payload } = dotProps;
-                  if (typeof cx !== "number" || typeof cy !== "number") return null;
+                  if (
+                    typeof cx !== "number" ||
+                    typeof cy !== "number" ||
+                    payload?.secondaryValue === null ||
+                    payload?.secondaryValue === undefined
+                  ) {
+                    return null;
+                  }
                   const isTgt = Boolean(payload?.isTarget);
                   return (
                     <circle
@@ -203,16 +191,24 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                 activeDot={{ r: 6, fill: chartSeriesColors.secondary, stroke: "#faf9f6", strokeWidth: 2 }}
                 label={({ x, y, index }: any) => {
                   const point = data[index];
-                  if (!point || typeof x !== "number" || typeof y !== "number") {
+                  if (
+                    !point ||
+                    point.secondaryValue === null ||
+                    point.secondaryValue === undefined ||
+                    !point.secondaryDisplayValue ||
+                    typeof x !== "number" ||
+                    typeof y !== "number"
+                  ) {
                     return null;
                   }
+                  const isBottom = point.secondaryLabelPos === "bottom";
                   return (
                     <text
                       x={x}
-                      y={y - 13}
+                      y={isBottom ? y + 18 : y - 12}
                       textAnchor="middle"
                       fill={point.isTarget ? "#0f766e" : "#1b3b82"}
-                      fontSize={14}
+                      fontSize={13.5}
                       fontWeight={700}
                       fontFamily="var(--font-sans, sans-serif)"
                       stroke="#faf9f6"

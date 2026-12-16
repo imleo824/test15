@@ -1,14 +1,12 @@
 import React from "react";
-import {
-  ReportSectionHeader,
-  ReportSubmoduleHeader,
-} from "../../ReportSections";
+import { ReportSectionHeader } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 import { SmartDispatchOrderStructure } from "./SmartDispatchOrderStructure";
 import { MonthlyQualityTrendChart } from "./MonthlyQualityTrendChart";
 import { SystemAuditMonthlyTrendChart } from "./SystemAuditMonthlyTrendChart";
 import { CloudShieldTopLevelFramework } from "./CloudShieldTopLevelFramework";
 import { CloudShieldSystemDetails } from "./CloudShieldSystemDetails";
+import { CloudShieldLogicArchitecture } from "./CloudShieldLogicArchitecture";
 
 interface CoreBenefitItem {
   target: string;
@@ -23,6 +21,7 @@ interface CoreBenefitItem {
 interface CoreBenefitDimension {
   index: string;
   title: string;
+  squeezeTag: string;
   items: CoreBenefitItem[];
 }
 
@@ -30,6 +29,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
   {
     index: "01",
     title: "降低成本",
+    squeezeTag: "剔除低效冗余与外包",
     items: [
       {
         target: "系统出单",
@@ -38,7 +38,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "占比增幅",
         change: "+29.0%",
         accentChange: true,
-        explanation: "低风险秒级直出，[[占比净增 14.6pp]]（1–8 月均值 49.77%）。",
+        explanation: "低风险单秒级直出，[[把低效重复审单持续挤出人工队列]]（占比净增 14.6pp）。",
       },
       {
         target: "外包审单",
@@ -47,7 +47,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "清退压降",
         change: "-100%",
         accentChange: true,
-        explanation: "清退 133 名外包（0 人 0 订单），省本近 100 万 + 减损 50 万+ = [[150 万/月]]。",
+        explanation: "彻底剔除 133 名高差错外包（0 人 0 订单），省本近 100 万 + 减损 50 万+ = [[150 万/月]]。",
       },
       {
         target: "总部人工",
@@ -56,13 +56,14 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "占比压降",
         change: "-12.5%",
         accentChange: false,
-        explanation: "减少 25 万单、释放约 30 人，理论降本[[约 100 万/月]]。",
+        explanation: "挤出 25 万低效手工单与约 30 人冗余产能（理论降本[[约 100 万/月]]），人力聚焦高危复核。",
       },
     ],
   },
   {
     index: "02",
     title: "提升时效",
+    squeezeTag: "剔除混杂排队与等待",
     items: [
       {
         target: "全盘均长",
@@ -71,7 +72,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "总体提速",
         change: "+28.2%",
         accentChange: true,
-        explanation: "500 万单加权停留由 4.13 分降至 [[2.96 分]]，净省 [[1.17 分钟]]。",
+        explanation: "人更精干但效率不降反升：500 万单加权耗时净省 [[1.17 分钟]]。",
       },
       {
         target: "优质客户 (65%)",
@@ -80,7 +81,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "放行耗时",
         change: "15秒内",
         accentChange: true,
-        explanation: "新增释放 75 万与存量优质单（共 325 万单）[[秒级放行]]。",
+        explanation: "剔除正常玩家无谓排队，新增 75 万与存量优质单（共 325 万单）[[秒级直出]]。",
       },
       {
         target: "风险玩家 (35%)",
@@ -89,13 +90,14 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "完结耗时",
         change: "10分内",
         accentChange: false,
-        explanation: "系统预标风险点，[[专人集中复核]]，[[10 分钟内]]完结。",
+        explanation: "剔除低危干扰后系统预标风险点，[[专人集中复核]]，[[10 分钟内]]完结。",
       },
     ],
   },
   {
     index: "03",
     title: "提升质量",
+    squeezeTag: "剔除高错断点与波动",
     items: [
       {
         target: "系统自比",
@@ -104,7 +106,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "质量提升",
         change: "1.96倍",
         accentChange: true,
-        explanation: "放量同时质检差错率由 0.141% 降至 [[0.072%]]。",
+        explanation: "放量承接的同时并非放松标准，质检差错率反降至 [[0.072%]]（近腰斩）。",
       },
       {
         target: "对比外包",
@@ -113,7 +115,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "质量领先",
         change: "26.5倍",
         accentChange: true,
-        explanation: "彻底清退外包（[[0 人 0 订单]]），[[消除质量波动与内控隐患]]。",
+        explanation: "剔除差错率高达 1.910% 的外包链路（[[0 人 0 订单]]），[[堵住最大质量失血点]]。",
       },
       {
         target: "对比总部",
@@ -122,26 +124,176 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "质量领先",
         change: "11.6倍",
         accentChange: true,
-        explanation: "[[释放总部人手]]专攻[[高危、复杂与大额订单]]。",
+        explanation: "以规则稳定性替代人工尺度波动，[[释放骨干人力]]专攻[[高危、复杂与大额订单]]。",
       },
     ],
   },
 ];
 
+const convergenceProofs = [
+  {
+    myth: "01 精简 ≠ 降标",
+    outcome: "成本降 · 人效升",
+    squeezed: "剔除外包（133人）与 25 万低效手工单，系统直出升至 65.0%",
+    tone: "blue",
+  },
+  {
+    myth: "02 人少 ≠ 变慢",
+    outcome: "全盘提速 +28.2%",
+    squeezed: "剔除正常单混杂排队（8分 ➔ 15秒内），加权均长降至 2.96 分",
+    tone: "teal",
+  },
+  {
+    myth: "03 放量 ≠ 放水",
+    outcome: "差错再降 1.96 倍",
+    squeezed: "剔除 1.910% 高错外包与人工波动，质量同步创 0.072% 新低",
+    tone: "blue",
+  },
+] as const;
+
 export const SystemAuditEvolutionSection: React.FC = () => {
   return (
     <div id="section-system-audit-evolution" className="report-chapter-content">
-      {/* 顶层架构：云盾三层框架及体系细则（原 4.3 合并归入顶层架构下） */}
+      {/* 4.0 底层运行架构图：底层数据治理 -> 中间策略制定 -> 顶层审核流程 */}
+      <CloudShieldLogicArchitecture />
+
+      {/* 顶层架构：云盾三层框架及体系细则 */}
       <div id="section-cloud-shield-system" className="report-subsection-stack">
         <CloudShieldTopLevelFramework />
         <CloudShieldSystemDetails />
       </div>
 
-      {/* 4.3 云盾体系：出单结构 */}
-      <div className="report-module-stack">
+      {/* 4.3 云盾体系：既有收益 */}
+      <section id="section-4.3" className="scroll-mt-6 report-module-stack">
         <ReportSectionHeader
-          title="4.3 云盾体系：出单结构"
+          title="4.3 云盾体系：既有收益"
         />
+
+        {/* 破除“减人必降质/降效”误区，持续挤压剔除不合理环节 */}
+        <div className="report-module-stack">
+
+          <div className="report-thesis-rule">
+            {highlightNumbers(
+              "核心印证：并非人少了、质量降了、效率低了，而是三项指标同步正向跃迁——靠云盾把[[外包高错率]]、[[正常单混杂排队]]与[[低效重复手工]]等不合理环节持续挤压剔除。"
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#f3f1ec]/60 divide-y md:divide-y-0 md:divide-x divide-[#e5e2da]">
+            {convergenceProofs.map((proof) => (
+              <div key={proof.myth} className="px-5 py-4 space-y-1.5 tabular-nums">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-xs font-semibold text-[#57534e]">{proof.myth}</span>
+                  <span
+                    className={`text-sm font-bold ${
+                      proof.tone === "teal" ? "text-[#0f766e]" : "text-[#1b3b82]"
+                    }`}
+                  >
+                    {proof.outcome}
+                  </span>
+                </div>
+                <div className="text-[13px] text-[#292524] leading-snug">
+                  {highlightNumbers(proof.squeezed)}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div>
+            <div className="hidden lg:grid lg:grid-cols-[128px_128px_360px_minmax(0,1fr)] xl:grid-cols-[144px_140px_400px_minmax(0,1fr)] gap-x-6 xl:gap-x-8 px-4 sm:px-6 py-2.5 bg-[#f3f1ec] text-[13px] font-semibold text-[#57534e] whitespace-nowrap">
+              <div>效果分类</div>
+              <div>评估对象</div>
+              <div>指标变化（过去 ➔ 现在）</div>
+              <div>挤压剔除与实盘效果</div>
+            </div>
+
+            <div className="space-y-2 pt-2">
+              {coreBenefitDimensions.map((dim, dimIdx) => (
+                <div
+                  key={dim.index}
+                  className={`px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-[128px_minmax(0,1fr)] xl:grid-cols-[144px_minmax(0,1fr)] gap-x-8 xl:gap-x-10 gap-y-4 items-start ${
+                    dimIdx % 2 === 1 ? "bg-[#f3f1ec]/65" : ""
+                  }`}
+                >
+                  <div className="pt-0.5 space-y-1.5">
+                    <div className="text-[19px] xl:text-[21px] font-bold text-[#141413] tracking-tight leading-none whitespace-nowrap">
+                      <span className="text-[#78716c] font-medium text-sm mr-1.5 tabular-nums">{dim.index}</span>
+                      {dim.title}
+                    </div>
+                    <div className="text-xs font-semibold text-[#1b3b82] leading-snug">
+                      {dim.squeezeTag}
+                    </div>
+                  </div>
+
+                  <div className="space-y-5">
+                    {dim.items.map((item) => (
+                      <div
+                        key={item.target}
+                        className="grid grid-cols-1 md:grid-cols-[112px_324px_minmax(0,1fr)] lg:grid-cols-[128px_360px_minmax(0,1fr)] xl:grid-cols-[140px_400px_minmax(0,1fr)] gap-x-6 lg:gap-x-8 gap-y-3 items-start"
+                      >
+                        <div className="font-bold text-[#141413] text-[15px] xl:text-base leading-snug pt-0.5">
+                          {item.target}
+                        </div>
+
+                        <div className="grid grid-cols-[minmax(76px,auto)_14px_minmax(76px,auto)_minmax(66px,auto)] md:grid-cols-[88px_14px_88px_88px] lg:grid-cols-[96px_18px_96px_100px] xl:grid-cols-[108px_20px_108px_112px] gap-x-2.5 xl:gap-x-3 gap-y-1.5 items-baseline">
+                          <div className="text-[13px] font-medium text-[#57534e] whitespace-nowrap">
+                            过去
+                          </div>
+                          <div />
+                          <div className="text-[13px] font-medium text-[#57534e] whitespace-nowrap">
+                            现在
+                          </div>
+                          <div className="text-[13px] font-medium text-[#57534e] whitespace-nowrap">
+                            {item.changeLabel}
+                          </div>
+
+                          <div className="text-[18px] sm:text-[20px] font-semibold text-[#78716c] tabular-nums tracking-tight leading-none whitespace-nowrap">
+                            {item.before}
+                          </div>
+                          <div className="text-center text-sm text-[#78716c]">➔</div>
+                          <div className="text-[18px] sm:text-[20px] font-bold text-[#141413] tabular-nums tracking-tight leading-none whitespace-nowrap">
+                            {item.after}
+                          </div>
+                          <div
+                            className={`text-[18px] sm:text-[20px] font-bold tabular-nums tracking-tight leading-none whitespace-nowrap ${
+                              item.accentChange ? "text-[#1b3b82]" : "text-[#141413]"
+                            }`}
+                          >
+                            {item.change}
+                          </div>
+                        </div>
+
+                        <div className="text-sm text-[#57534e] leading-relaxed">
+                          {highlightNumbers(item.explanation)}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* 审单主体结构演进、系统出单与月度质检趋势、季度质检金额拆解 */}
+        <div className="flex flex-col gap-12 pt-4">
+          <SmartDispatchOrderStructure />
+          <SystemAuditMonthlyTrendChart />
+          <MonthlyQualityTrendChart />
+        </div>
+      </section>
+
+      {/* 4.4 云盾体系：出单结构（体系收官总结与新目标） */}
+      <section id="section-4.4" className="scroll-mt-6 report-module-stack">
+        <ReportSectionHeader
+          title="4.4 云盾体系：出单结构"
+          rightContent="体系收官总结 · 下一阶段新目标"
+        />
+
+        <div className="report-thesis-rule">
+          {highlightNumbers(
+            "依托 4.1–4.3 流程闭环、策略资产与既有质效验证，系统直出已由 [[50.0%]] 跃升至 [[65.0%]]；由此确立下一阶段新目标——冲击 [[75.0%]] 近期与 [[80.0%]] 极限（再释 [[10%–15%]]），但越往深水区推进，每提升 1 个百分点都面临[[难度指数级上升与风险同步放大]]的严峻挑战，须在守住质效底线下审慎调优、让精锐人力聚焦高危复核。"
+          )}
+        </div>
 
         {/* 统一视图：全宽放大四阶段双柱演进图 + 正上方对应位置直接引出 10% 构成说明 */}
         <div className="report-module-stack">
@@ -316,25 +468,44 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                 →
               </text>
 
-              {/* 阶段 4：目标（极限）— 深墨灰 + 钴蓝 + 浅暖灰，barWidth=72 */}
+              {/* 阶段 4：目标（极限）— 系统与人工柱体均采用虚线轮廓展示远期目标态 */}
               <g>
-                <rect x="843" y="204" width="72" height="34.5" fill="#1b3b82" />
-                <line x1="843" y1="238.5" x2="915" y2="238.5" stroke="#faf9f6" strokeWidth="1.25" />
-                <text x="879" y="226" textAnchor="middle" fill="#faf9f6" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <rect x="843.75" y="204.75" width="70.5" height="33.75" fill="rgba(27, 59, 130, 0.14)" />
+                <rect x="843.75" y="238.5" width="70.5" height="148.75" fill="rgba(27, 59, 130, 0.05)" />
+                <line x1="843.75" y1="238.5" x2="914.25" y2="238.5" stroke="#1b3b82" strokeWidth="1.2" strokeDasharray="3.5 3" />
+                <rect
+                  x="843.75"
+                  y="204.75"
+                  width="70.5"
+                  height="182.5"
+                  fill="none"
+                  stroke="#1b3b82"
+                  strokeWidth="1.8"
+                  strokeDasharray="5 3.5"
+                />
+                <text x="879" y="226" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   +15%
                 </text>
-                <rect x="843" y="238.5" width="72" height="149.5" fill="#292524" />
-                <text x="879" y="318" textAnchor="middle" fill="#faf9f6" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <text x="879" y="318" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   65.0%
                 </text>
                 <text x="879" y="192" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   极限 80.0%
                 </text>
-                <text x="879" y="410" textAnchor="middle" fill="#292524" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <text x="879" y="410" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   系统
                 </text>
 
-                <rect x="927" y="342" width="72" height="46" fill="#cfcbc2" />
+                <rect
+                  x="927.75"
+                  y="342.75"
+                  width="70.5"
+                  height="44.5"
+                  fill="rgba(120, 113, 108, 0.1)"
+                  stroke="#78716c"
+                  strokeWidth="1.8"
+                  strokeDasharray="5 3.5"
+                />
                 <text x="963" y="330" textAnchor="middle" fill="#57534e" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   20.0%
                 </text>
@@ -424,122 +595,42 @@ export const SystemAuditEvolutionSection: React.FC = () => {
 
               <text x="414" y="270" textAnchor="middle" fill="#78716c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">→</text>
 
-              {/* 目标（极限） */}
-              <rect x="436" y="70" width="38" height="30" fill="#1b3b82" />
-              <line x1="436" y1="100" x2="474" y2="100" stroke="#faf9f6" strokeWidth="1" />
-              <text x="455" y="88.5" textAnchor="middle" fill="#faf9f6" fontSize="10" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">+15%</text>
-              <rect x="436" y="100" width="38" height="130" fill="#292524" />
-              <text x="455" y="168" textAnchor="middle" fill="#faf9f6" fontSize="10.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
+              {/* 目标（极限）— 系统与人工均采用虚线轮廓 */}
+              <rect x="436.6" y="70.6" width="36.8" height="29.4" fill="rgba(27, 59, 130, 0.14)" />
+              <rect x="436.6" y="100" width="36.8" height="129.4" fill="rgba(27, 59, 130, 0.05)" />
+              <line x1="436.6" y1="100" x2="473.4" y2="100" stroke="#1b3b82" strokeWidth="1" strokeDasharray="3 2.5" />
+              <rect
+                x="436.6"
+                y="70.6"
+                width="36.8"
+                height="158.8"
+                fill="none"
+                stroke="#1b3b82"
+                strokeWidth="1.5"
+                strokeDasharray="4 3"
+              />
+              <text x="455" y="88.5" textAnchor="middle" fill="#1b3b82" fontSize="10" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">+15%</text>
+              <text x="455" y="168" textAnchor="middle" fill="#1b3b82" fontSize="10.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
               <text x="455" y="62" textAnchor="middle" fill="#1b3b82" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">极限 80.0%</text>
-              <text x="455" y="247" textAnchor="middle" fill="#292524" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">系统</text>
+              <text x="455" y="247" textAnchor="middle" fill="#1b3b82" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">系统</text>
 
-              <rect x="478" y="190" width="38" height="40" fill="#cfcbc2" />
+              <rect
+                x="478.6"
+                y="190.6"
+                width="36.8"
+                height="38.8"
+                fill="rgba(120, 113, 108, 0.1)"
+                stroke="#78716c"
+                strokeWidth="1.5"
+                strokeDasharray="4 3"
+              />
               <text x="497" y="182" textAnchor="middle" fill="#57534e" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">20.0%</text>
               <text x="497" y="247" textAnchor="middle" fill="#78716c" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">人工</text>
               <text x="476" y="270" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">目标（极限）</text>
             </svg>
           </div>
-
-          <div className="pt-2 border-t border-[#e5e2da] text-xs text-[#57534e] tabular-nums">
-            注：近期目标释放 10%（75.0% / 25.0%），极限目标合计释放 15%（80.0% / 20.0%）。
-          </div>
         </div>
-      </div>
-
-      {/* 4.4 云盾体系：既有收益 */}
-      <div className="report-module-stack">
-        <ReportSectionHeader
-          title="4.4 云盾体系：既有收益"
-        />
-
-        {/* 核心收益拆解（降本 · 提速 · 提质）：参照 0.2 年度核心目标完成情况的开放式大字号对照 */}
-        <div className="report-module-stack pt-1">
-          <ReportSubmoduleHeader title="核心收益拆解（降本 · 提速 · 提质）" />
-
-          <div>
-            <div className="hidden lg:grid lg:grid-cols-[128px_128px_360px_minmax(0,1fr)] xl:grid-cols-[144px_140px_400px_minmax(0,1fr)] gap-x-6 xl:gap-x-8 px-4 sm:px-6 py-2.5 bg-[#f3f1ec] text-[13px] font-semibold text-[#57534e] whitespace-nowrap">
-              <div>效果分类</div>
-              <div>评估对象</div>
-              <div>指标变化（过去 ➔ 现在）</div>
-              <div>实际效果说明</div>
-            </div>
-
-            <div className="space-y-2 pt-2">
-              {coreBenefitDimensions.map((dim, dimIdx) => (
-                <div
-                  key={dim.index}
-                  className={`px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-[128px_minmax(0,1fr)] xl:grid-cols-[144px_minmax(0,1fr)] gap-x-8 xl:gap-x-10 gap-y-4 items-start ${
-                    dimIdx % 2 === 1 ? "bg-[#f3f1ec]/65" : ""
-                  }`}
-                >
-                  <div className="pt-0.5">
-                    <div className="text-[19px] xl:text-[21px] font-bold text-[#141413] tracking-tight leading-none whitespace-nowrap">
-                      <span className="text-[#78716c] font-medium text-sm mr-1.5 tabular-nums">{dim.index}</span>
-                      {dim.title}
-                    </div>
-                  </div>
-
-                  <div className="space-y-5">
-                    {dim.items.map((item) => (
-                      <div
-                        key={item.target}
-                        className="grid grid-cols-1 md:grid-cols-[112px_324px_minmax(0,1fr)] lg:grid-cols-[128px_360px_minmax(0,1fr)] xl:grid-cols-[140px_400px_minmax(0,1fr)] gap-x-6 lg:gap-x-8 gap-y-3 items-start"
-                      >
-                        <div className="font-bold text-[#141413] text-[15px] xl:text-base leading-snug pt-0.5">
-                          {item.target}
-                        </div>
-
-                        <div className="grid grid-cols-[minmax(76px,auto)_14px_minmax(76px,auto)_minmax(66px,auto)] md:grid-cols-[88px_14px_88px_88px] lg:grid-cols-[96px_18px_96px_100px] xl:grid-cols-[108px_20px_108px_112px] gap-x-2.5 xl:gap-x-3 gap-y-1.5 items-baseline">
-                          <div className="text-[13px] font-medium text-[#57534e] whitespace-nowrap">
-                            过去
-                          </div>
-                          <div />
-                          <div className="text-[13px] font-medium text-[#57534e] whitespace-nowrap">
-                            现在
-                          </div>
-                          <div className="text-[13px] font-medium text-[#57534e] whitespace-nowrap">
-                            {item.changeLabel}
-                          </div>
-
-                          <div className="text-[18px] sm:text-[20px] font-semibold text-[#78716c] tabular-nums tracking-tight leading-none whitespace-nowrap">
-                            {item.before}
-                          </div>
-                          <div className="text-center text-sm text-[#78716c]">➔</div>
-                          <div className="text-[18px] sm:text-[20px] font-bold text-[#141413] tabular-nums tracking-tight leading-none whitespace-nowrap">
-                            {item.after}
-                          </div>
-                          <div
-                            className={`text-[18px] sm:text-[20px] font-bold tabular-nums tracking-tight leading-none whitespace-nowrap ${
-                              item.accentChange ? "text-[#1b3b82]" : "text-[#141413]"
-                            }`}
-                          >
-                            {item.change}
-                          </div>
-                        </div>
-
-                        <div className="text-sm text-[#57534e] leading-relaxed">
-                          {highlightNumbers(item.explanation)}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <p className="text-[13px] text-[#57534e] leading-relaxed tabular-nums">
-            {highlightNumbers("注：全盘均长按系统 0.25 分（65%）、人工 8.0 分（35%）加权测算；11–12 月收官实盘数据[[【待补充】]]。")}
-          </p>
-        </div>
-
-        {/* 审单主体结构演进、系统出单与月度质检趋势、季度质检金额拆解 */}
-        <div className="flex flex-col gap-12 pt-4">
-          <SmartDispatchOrderStructure />
-          <SystemAuditMonthlyTrendChart />
-          <MonthlyQualityTrendChart />
-        </div>
-      </div>
+      </section>
     </div>
   );
 };

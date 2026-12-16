@@ -396,24 +396,22 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             </span>
             <span className="inline-flex items-center gap-1.5 text-[#1b3b82]">
               <span className="w-4 border-t-[1.5px] border-dashed border-[#1b3b82] inline-block" />
-              <span>巡检 / 当天回写</span>
+              <span>体验巡检 / 常规分流</span>
             </span>
           </div>
         </div>
 
-        {/* 桌面端：1360x432 零交叉体育全链路闭环流程图 */}
+        {/* 桌面端：1360x426 零交叉体育全链路流程图（06 操盘复盘独立置于主流程下方） */}
         <div className="hidden lg:flex flex-1 items-center justify-center min-h-0">
           <svg
-            viewBox="0 0 1360 432"
+            viewBox="0 0 1360 426"
             className="w-full h-full select-none block"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="体育先C后B全链路审核闭环流程图：01预警上标前置打标，提款后进入02 C端本地策略与03 B端API直连策略串联校验，经综合判断与派单策略优先分派至04体育专审组，输出通过或拒绝及05分级处置（体验放行巡检、降水延迟放款、扣盈利封号），最后由06操盘复盘每日复查误漏单并当天写回01至03策略"
+            aria-label="体育先C后B全链路审核闭环流程图：01预警上标前置打标，提款后进入02 C端本地策略与03 B端API直连策略串联校验，经综合判断与派单策略优先分派至04体育专审组，输出通过或拒绝及05分级处置（体验放行巡检、降水延迟放款、扣盈利封号）；主流程下方独立设置06操盘复盘节点，每日复查误漏单并当天写回策略"
           >
-            {/* 背景微导区：上轨（体验放行）、中轨（先C后B主干）、下轨（06操盘复盘闭环） */}
+            {/* 背景微导区：上轨（体验放行）、中轨（先C后B主干） */}
             <rect x="18" y="22" width="1324" height="86" fill="#faf9f6" fillOpacity="0.65" />
-            <rect x="18" y="352" width="1324" height="66" fill="#faf9f6" />
-            <line x1="18" y1="352" x2="1342" y2="352" stroke="#1b3b82" strokeWidth="1.6" />
 
             {/* ==================== 第一步：01 预警上标 (x=24..148, cy=188) ==================== */}
             <g>
@@ -642,41 +640,23 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               </text>
             </g>
 
-            {/* ==================== 第六步：06 操盘复盘当日闭环 (底部 y=352..418) ==================== */}
-            {/* 右侧赛后样本采集回落 */}
-            <line x1="1272" y1="322" x2="1272" y2="346" stroke="#1b3b82" strokeWidth="1.25" strokeDasharray="3.5 2.5" />
-            <polygon points="1269,345.5 1275,345.5 1272,352" fill="#1b3b82" />
-            <text x="1260" y="344" textAnchor="end" fill="#1b3b82" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              赛后误漏单入池
-            </text>
-
-            {/* 06 操盘复盘主内容 */}
-            <text x="38" y="390" textAnchor="start" fill="#1b3b82" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              06 操盘复盘
-            </text>
-            <text x="148" y="390" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-              早盘/滚球抽水 8/10 对接 · 每日复查误拦与漏拦体育单
-            </text>
-            <text x="548" y="390" textAnchor="start" fill="#57534e" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
-              ➔ 核验百家赔差与危险球延迟窗口
-            </text>
-            <text x="820" y="390" textAnchor="start" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              ➔ 当天写回 01–03 预警及 C/B 端策略（兼顾体验与杀率）
-            </text>
-
-            {/* 左侧回写虚线箭头：06 复盘 -> 01 预警上标, 02 C端策略, 03 B端API (零交叉) */}
-            <line x1="86" y1="352" x2="86" y2="240" stroke="#1b3b82" strokeWidth="1.3" strokeDasharray="4 3" />
-            <polygon points="83,240.5 89,240.5 86,234" fill="#1b3b82" />
-
-            <line x1="259" y1="352" x2="259" y2="240" stroke="#1b3b82" strokeWidth="1.3" strokeDasharray="4 3" />
-            <polygon points="256,240.5 262,240.5 259,234" fill="#1b3b82" />
-
-            <line x1="458" y1="352" x2="458" y2="240" stroke="#1b3b82" strokeWidth="1.3" strokeDasharray="4 3" />
-            <polygon points="455,240.5 461,240.5 458,234" fill="#1b3b82" />
-
-            <text x="358" y="339" textAnchor="middle" fill="#1b3b82" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              策略当天回写闭环
-            </text>
+            {/* ==================== 第六步：06 操盘复盘独立节点 (主流程下方独立节点，无连线穿插) ==================== */}
+            <g>
+              <rect x="24" y="352" width="1312" height="62" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1" />
+              <line x1="24" y1="352" x2="1336" y2="352" stroke="#1b3b82" strokeWidth="2.5" />
+              <text x="46" y="388" textAnchor="start" fill="#1b3b82" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                06 操盘复盘
+              </text>
+              <text x="156" y="388" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                早盘/滚球抽水 8/10 对接 · 每日复查误拦与漏拦体育单
+              </text>
+              <text x="556" y="388" textAnchor="start" fill="#57534e" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
+                ➔ 核验百家赔差与危险球延迟窗口
+              </text>
+              <text x="828" y="388" textAnchor="start" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                ➔ 当天写回 01–03 预警及 C/B 端策略（兼顾体验与杀率）
+              </text>
+            </g>
           </svg>
         </div>
 

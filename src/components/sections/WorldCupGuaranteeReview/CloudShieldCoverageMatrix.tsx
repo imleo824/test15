@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ReportSectionHeader } from "../../ReportSections";
+import { ReportSubsectionHeader } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 type GameTechKey =
@@ -171,6 +171,21 @@ const GAME_ROWS: GameRowDef[] = [
       kuaguan: { status: "pending" },
     },
   },
+  {
+    id: "hash",
+    name: "哈希",
+    coverage: {
+      duida: { status: 2 },
+      yifen: { status: "none" },
+      cangfen: { status: "none" },
+      dashui: { status: "none" },
+      chuhuo: { status: "none" },
+      xieyi: { status: "none" },
+      duoqian: { status: "none" },
+      kuazhan: { status: "none" },
+      kuaguan: { status: "none" },
+    },
+  },
 ];
 
 const TIER_STYLES: Record<
@@ -228,6 +243,7 @@ const ROW_START = [
   "row-start-6",
   "row-start-7",
   "row-start-8",
+  "row-start-9",
 ] as const;
 
 const CheckMark: React.FC<{ size?: "sm" | "lg" }> = ({ size = "sm" }) => (
@@ -335,14 +351,15 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
   };
 
   return (
-    <div id="section-cloud-shield-coverage" className="report-module-stack">
-      <ReportSectionHeader
-        title="4.2 云盾体系：策略矩阵"
+    <section id="section-4.2.1" className="scroll-mt-6 report-module-stack">
+      <ReportSubsectionHeader
+        title="4.2.1 云盾体系：初审策略"
+        rightContent="8 大场馆 × 16 维风险识别矩阵"
       />
 
       <div className="report-thesis-rule">
         {highlightNumbers(
-          "12 关联含有关/无关联场景，15 随机主用于组合兜底；各维精确命中率与上线时间[[【待补充】]]。"
+          "已将 [[8 大场馆]] × [[16 维]]攻防规则沉淀为可复用策略资产——局部玩法与全局风控多层交叉兜底，违规用户想全部绕过[[难度极大、成本极高、穿透可能性极低]]。"
         )}
       </div>
 
@@ -360,7 +377,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm sm:text-[15px] text-[#292524] font-medium">
             {isProjected && (
               <span className="font-bold text-base sm:text-lg text-[#141413] pr-2 border-r border-[#cfcbc2]">
-                4.2 云盾体系：策略矩阵
+                4.2.1 云盾体系：初审策略
               </span>
             )}
             {([2, 1] as const).map((tier) => (
@@ -392,7 +409,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
         {/* 17 列统一矩阵（宽度与全局版心一致，纵向撑满容器高度） */}
         <div className="flex-1 flex flex-col overflow-x-auto">
-          <div className="flex-1 w-full min-w-[980px] lg:min-w-0 grid grid-cols-[88px_repeat(16,minmax(0,1fr))] xl:grid-cols-[104px_repeat(16,minmax(0,1fr))] grid-rows-[auto_repeat(7,minmax(64px,1fr))] lg:grid-rows-[auto_repeat(7,minmax(72px,1fr))] gap-1.5 xl:gap-2 items-stretch">
+          <div className="flex-1 w-full min-w-[980px] lg:min-w-0 grid grid-cols-[88px_repeat(16,minmax(0,1fr))] xl:grid-cols-[104px_repeat(16,minmax(0,1fr))] grid-rows-[auto_repeat(8,minmax(58px,1fr))] lg:grid-rows-[auto_repeat(8,minmax(64px,1fr))] gap-1.5 xl:gap-2 items-stretch">
             {/* 表头行 */}
             <div className="col-start-1 row-start-1 bg-[#faf9f6]/80 border-b-2 border-[#141413] px-2 py-3 flex items-center justify-center text-xs sm:text-sm xl:text-base font-bold text-[#57534e] whitespace-nowrap">
               游戏 ╲ 类别
@@ -430,7 +447,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
               </div>
             ))}
 
-            {/* 第 2–8 行：7 个游戏 + 01–09 覆盖状态格 */}
+            {/* 第 2–9 行：8 个游戏 + 01–09 覆盖状态格 */}
             {GAME_ROWS.map((row, rIdx) => (
               <React.Fragment key={row.id}>
                 <div
@@ -476,13 +493,13 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
               </React.Fragment>
             ))}
 
-            {/* 10–16 列：跨全部 7 行游戏的纵向贯通立柱 */}
+            {/* 10–16 列：跨全部 8 行游戏的纵向贯通立柱 */}
             {GLOBAL_COLS.map((col, gIdx) => {
               if (col.status === "pending") {
                 return (
                   <div
                     key={col.num}
-                    className={`${COL_START[gIdx + 10]} row-start-2 row-span-7 flex items-center justify-center ${PENDING_STYLE.container}`}
+                    className={`${COL_START[gIdx + 10]} row-start-2 row-span-8 flex items-center justify-center ${PENDING_STYLE.container}`}
                   >
                     <PendingMark size="lg" />
                   </div>
@@ -493,7 +510,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
               return (
                 <div
                   key={col.num}
-                  className={`${COL_START[gIdx + 10]} row-start-2 row-span-7 flex items-center justify-center ${tierStyle.container}`}
+                  className={`${COL_START[gIdx + 10]} row-start-2 row-span-8 flex items-center justify-center ${tierStyle.container}`}
                 >
                   <CoveredMark degree={col.degree} size="lg" />
                 </div>
@@ -502,6 +519,12 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           </div>
         </div>
       </div>
-    </div>
+
+      <p className="text-xs text-[#57534e] leading-relaxed tabular-nums">
+        {highlightNumbers(
+          "注：12 关联含有关/无关联场景，15 随机主用于组合兜底；各维精确命中率与上线时间[[【待补充】]]。"
+        )}
+      </p>
+    </section>
   );
 };

@@ -25,7 +25,7 @@ const dimensions: DimensionBlock[] = [
   {
     index: "01",
     title: "人效",
-    metricName: "总编制",
+    metricName: "在职人数",
     beforeValue: "524人",
     afterValue: "288人",
     changeValue: "-45.0%",
@@ -40,10 +40,10 @@ const dimensions: DimensionBlock[] = [
     quarterlyTrend: {
       unit: "人 / 单",
       chartType: "barLine",
-      seriesLabels: ["总在职人数（左轴）", "人均承载单量（右轴）"],
-      yDomain: [0, 650],
+      seriesLabels: ["总在职人数", "人均承载单量"],
+      yDomain: [0, 1400],
       yTickFormatter: (v: number) => `${v}人`,
-      secondaryYDomain: [0, 22000],
+      secondaryYDomain: [-4500, 18500],
       secondaryYTickFormatter: (v: number) => (v === 0 ? "0" : `${(v / 10000).toFixed(1)}万`),
       data: [
         {
@@ -101,21 +101,55 @@ const dimensions: DimensionBlock[] = [
   {
     index: "03",
     title: "质量",
-    metricName: "差错率",
+    metricName: "错误比例",
     beforeValue: "0.141%",
     afterValue: "0.072%",
     changeValue: "-48.9%",
     deltaValue: "1.96 倍优",
+    secondaryMetric: {
+      metricName: "质检金额",
+      beforeValue: "1,056.7万",
+      afterValue: "294.3万",
+      changeValue: "-72.1%",
+      deltaValue: "-762.4 万",
+    },
     quarterlyTrend: {
-      unit: "%",
-      chartType: "bar",
-      yDomain: [0, 0.26],
-      yTickFormatter: (v: number) => `${v.toFixed(2)}%`,
+      unit: "万元 / %",
+      chartType: "barLine",
+      seriesLabels: ["质检金额", "错误比例"],
+      yDomain: [0, 3400],
+      yTickFormatter: (v: number) => `${v}万`,
+      secondaryYDomain: [-0.17, 0.225],
+      secondaryYTickFormatter: (v: number) => `${v.toFixed(2)}%`,
       data: [
-        { quarter: "26 Q1", value: 0.205, displayValue: "0.205%" },
-        { quarter: "26 Q2", value: 0.105, displayValue: "0.105%" },
-        { quarter: "26 Q3", value: 0.090, displayValue: "0.090%" },
-        { quarter: "26 Q4", value: 0.072, displayValue: "0.072%" },
+        {
+          quarter: "26 Q1",
+          value: 1056.7,
+          displayValue: "1,056.7万",
+          secondaryValue: 0.205,
+          secondaryDisplayValue: "0.205%",
+        },
+        {
+          quarter: "26 Q2",
+          value: 892.8,
+          displayValue: "892.8万",
+          secondaryValue: 0.105,
+          secondaryDisplayValue: "0.105%",
+        },
+        {
+          quarter: "26 Q3",
+          value: 1338.0,
+          displayValue: "1,338.0万",
+          secondaryValue: 0.09,
+          secondaryDisplayValue: "0.090%",
+        },
+        {
+          quarter: "26 Q4",
+          value: 294.3,
+          displayValue: "294.3万",
+          secondaryValue: 0.072,
+          secondaryDisplayValue: "0.072%",
+        },
       ],
     },
   },
@@ -137,10 +171,10 @@ const dimensions: DimensionBlock[] = [
     quarterlyTrend: {
       unit: "项",
       chartType: "barLine",
-      seriesLabels: ["系统规则数（左轴）", "风控特征数（右轴）"],
-      yDomain: [0, 90],
+      seriesLabels: ["系统规则数", "风控特征数"],
+      yDomain: [0, 125],
       yTickFormatter: (v: number) => `${v}项`,
-      secondaryYDomain: [0, 120],
+      secondaryYDomain: [-170, 120],
       secondaryYTickFormatter: (v: number) => `${v}项`,
       data: [
         { quarter: "26 Q1", value: 21, displayValue: "21项", secondaryValue: 0, secondaryDisplayValue: "0项" },
@@ -158,14 +192,18 @@ interface CoreTargetMetric {
   accent?: boolean;
 }
 
+interface ConceptWhyPoint {
+  label: string;
+  text: string;
+  hasFormula?: boolean;
+}
+
 interface ConceptShiftItem {
   index: string;
   anchorId?: string;
   name: string;
   problemTitle: string;
-  whyFormula?: boolean;
-  whyFormulaNote?: string;
-  whyPoints: { label: string; text: string }[];
+  whyPoints: ConceptWhyPoint[];
   nowTitle: string;
   nowDesc: string;
   coreTargets: CoreTargetMetric[];
@@ -176,16 +214,18 @@ const coreConcepts: ConceptShiftItem[] = [
     index: "01",
     name: "从拦截金导向转变为质量为核心",
     problemTitle: "单以拦截金额论成败，评价口径失真且诱发逆向激励。",
-    whyFormula: true,
-    whyFormulaNote:
-      "前两项受外部盘面与黑产活跃度左右，唯有「风控质量」是可控内因；质量越高、套利越无利可图，长期套利规模必然萎缩。",
     whyPoints: [
       {
-        label: "01 指标失真",
+        label: "01 因果拆解",
+        hasFormula: true,
+        text: "前两项受外部盘面与黑产活跃度左右，唯有「风控质量」是可控内因；质量越高、套利越无利可图，长期规模必然萎缩。",
+      },
+      {
+        label: "02 指标失真",
         text: "盘面扩张或套利集中时拦截额被动走高，防线收紧后套利退潮反而走低，结果数字无法真实衡量风控能力。",
       },
       {
-        label: "02 激励扭曲",
+        label: "03 激励扭曲",
         text: "强绑定拦截额易诱发「养寇自重」（漏洞不修只抓贼）与「水浑鱼多」（环境越差捞越多），导致重事后拦截、轻事前防堵。",
       },
     ],
@@ -201,7 +241,7 @@ const coreConcepts: ConceptShiftItem[] = [
   {
     index: "02",
     anchorId: "section-0.1-concept-2",
-    name: "从依赖人力转变为策略驱动的系统审核",
+    name: "从靠人人为主转变为系统策略审核",
     problemTitle: "高度依赖人手与个人经验，能力无法沉淀且系统性抗压极弱。",
     whyPoints: [
       {
@@ -213,8 +253,8 @@ const coreConcepts: ConceptShiftItem[] = [
         text: "单量上升只能线性堆人，人力成本刚性膨胀；一旦遇场地或政策突发受限，团队极难补位，时效与防线极易断档。",
       },
       {
-        label: "03 系统化的前置约束",
-        text: "破局不能“空谈上系统”，必须先完成「数据治理」——拉齐标准字段、打通线上流转并消除手工断层，系统才有可用原料。",
+        label: "03 资产逻辑缺失",
+        text: "人不是公司的资产，而是持续支出的刚性成本——仅靠堆人力审单，钱花完只留工时消耗、不留复用能力；唯有将判断沉淀为标准特征与系统规则，风控才能成为可复利、可继承的核心资产。",
       },
     ],
     nowTitle: "数据打底，系统规模化降本与抗压",
@@ -228,7 +268,7 @@ const coreConcepts: ConceptShiftItem[] = [
   },
   {
     index: "03",
-    name: "从风控内部转变为平台信息安全",
+    name: "从审核安全转变为平台信息安全",
     problemTitle: "安全边界仅局限于审单环节，权限管控与跨部门协同存在系统性漏洞。",
     whyPoints: [
       {
@@ -256,28 +296,38 @@ const coreConcepts: ConceptShiftItem[] = [
 ];
 
 const METRIC_SUBGRID =
-  "grid-cols-2 sm:grid-cols-[80px_92px_110px_96px_96px] lg:grid-cols-[80px_96px_120px_96px_96px] xl:grid-cols-[92px_104px_132px_104px_104px] gap-x-2 xl:gap-x-3";
+  "grid-cols-2 sm:grid-cols-[80px_92px_110px_92px_104px] lg:grid-cols-[80px_96px_120px_92px_104px] xl:grid-cols-[92px_104px_132px_100px_112px] gap-x-2 xl:gap-x-3";
 
-const CurvedTrendArrow: React.FC<{ direction: "up" | "down"; variant?: "emerald" | "blue" }> = ({
+const TrendArrow: React.FC<{ direction: "up" | "down"; variant?: "emerald" | "blue" }> = ({
   direction,
   variant = "emerald",
 }) => {
   const isUp = direction === "up";
-  const colorStyles =
-    variant === "emerald"
-      ? "text-[#0f766e] bg-[#e6f4f1] border border-[#b2dfdb]/60"
-      : "text-[#1b3b82] bg-[#eef2f7] border border-[#cbd5e1]/60";
+  const tone = variant === "blue" ? "text-[#1b3b82]" : "text-[#0f766e]";
 
   return (
-    <span className={`inline-flex items-center justify-center w-4 h-4 rounded-full ${colorStyles} mr-1 shrink-0 shadow-xs align-baseline`}>
-      <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        {isUp ? (
-          <path d="M4 18C4 12 10 6 18 6M12 6H18V12" />
-        ) : (
-          <path d="M4 6C4 12 10 18 18 18M12 18H18V12" />
-        )}
-      </svg>
-    </span>
+    <svg
+      className={`w-4 h-4 shrink-0 ${tone} ml-1.5 translate-y-[0.5px]`}
+      viewBox="0 0 18 18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {isUp ? (
+        <>
+          <path d="M2.8 13.8Q7.5 6.5 14.6 4.7" />
+          <path d="M10.3 2.5L14.8 4.7L11.9 8.7" />
+        </>
+      ) : (
+        <>
+          <path d="M2.8 4.2Q7.5 11.5 14.6 13.3" />
+          <path d="M10.3 15.5L14.8 13.3L11.9 9.3" />
+        </>
+      )}
+    </svg>
   );
 };
 
@@ -285,6 +335,7 @@ const renderMetricRow = (metric: MetricComparison, keyPrefix: string, isSecondar
   const isDownChange = metric.changeValue.startsWith("-");
   const direction = isDownChange ? "down" : "up";
   const variant = metric.metricName.includes("规则") || metric.metricName.includes("特征") ? "blue" : "emerald";
+  const isTextualChange = !metric.changeValue.startsWith("+") && !metric.changeValue.startsWith("-");
 
   return (
     <div
@@ -312,21 +363,26 @@ const renderMetricRow = (metric: MetricComparison, keyPrefix: string, isSecondar
         )}
       </div>
 
-      <div className="leading-none whitespace-nowrap tabular-nums flex items-baseline">
-        <CurvedTrendArrow direction={direction} variant={variant} />
-        <span className="text-[19px] sm:text-[21px] xl:text-[22px] font-bold text-[#1b3b82] tracking-tight">
-          {metric.changeValue}
+      <div className="text-[19px] sm:text-[21px] xl:text-[22px] font-bold text-[#141413] tabular-nums tracking-tight leading-none whitespace-nowrap">
+        {metric.deltaValue}
+      </div>
+
+      <div className="leading-none whitespace-nowrap tabular-nums">
+        <span className="inline-flex items-center">
+          <span
+            className={`text-[18px] sm:text-[20px] xl:text-[21px] font-bold tracking-tight ${
+              isTextualChange ? "text-[#1b3b82] text-[15px] sm:text-[16px]" : "text-[#1b3b82]"
+            }`}
+          >
+            {metric.changeValue}
+          </span>
+          {!isTextualChange && <TrendArrow direction={direction} variant={variant} />}
         </span>
         {metric.changeNote && (
           <span className="block text-[11px] font-medium text-[#78716c] mt-1">
             {metric.changeNote}
           </span>
         )}
-      </div>
-
-      <div className="text-[19px] sm:text-[21px] xl:text-[22px] font-bold text-[#141413] tabular-nums tracking-tight leading-none whitespace-nowrap flex items-baseline">
-        <CurvedTrendArrow direction={direction} variant={variant} />
-        <span>{metric.deltaValue}</span>
       </div>
     </div>
   );
@@ -350,7 +406,10 @@ const renderDimensionRow = (dim: DimensionBlock, idx: number) => (
     </div>
 
     <div className="min-w-0">
-      <QuarterlyTrendChart config={dim.quarterlyTrend} heightClass="h-[144px] sm:h-[150px]" />
+      <QuarterlyTrendChart
+        config={dim.quarterlyTrend}
+        heightClass={dim.quarterlyTrend.chartType === "barLine" ? "h-[164px] sm:h-[172px]" : "h-[144px] sm:h-[150px]"}
+      />
     </div>
   </div>
 );
@@ -364,12 +423,12 @@ export const AnnualSummarySection: React.FC = () => {
         className="report-module-stack scroll-mt-14 lg:min-h-[calc(100vh-84px)] lg:gap-3.5 flex flex-col justify-between"
       >
         <ReportSectionHeader
-          title="0.1 年初思路与规划：三个理念变化"
+          title="0.1 年初：推动三个理念变化"
           className="shrink-0"
         />
 
-        {/* 桌面端：4 列 × 4 行统一对齐矩阵（第 1 列维度列 + 第 2–4 列淡雅区分的三大理念列） */}
-        <div className="hidden lg:grid lg:grid-cols-[112px_repeat(3,minmax(0,1fr))] xl:grid-cols-[124px_repeat(3,minmax(0,1fr))] lg:grid-rows-[auto_1fr_auto_auto] gap-x-4 xl:gap-x-5 gap-y-0 flex-1 items-stretch">
+        {/* 桌面端：4 列 × 7 行统一对齐矩阵（第 1 列维度列 + 第 2–4 列三大理念列，为什么变 01/02/03 严格横向对齐） */}
+        <div className="hidden lg:grid lg:grid-cols-[112px_repeat(3,minmax(0,1fr))] xl:grid-cols-[124px_repeat(3,minmax(0,1fr))] lg:grid-rows-[auto_auto_auto_auto_1fr_auto_auto] gap-x-4 xl:gap-x-5 gap-y-0 flex-1 items-stretch">
           {/* Row 1, Col 1: 左上角标 */}
           <div className="col-start-1 row-start-1 border-t-[2.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413] px-2.5 py-3.5 xl:py-4 flex flex-col justify-between">
             <span className="text-[14px] xl:text-[15px] font-bold text-[#141413]">维度</span>
@@ -403,14 +462,14 @@ export const AnnualSummarySection: React.FC = () => {
             );
           })}
 
-          {/* Row 2, Col 1: 维度 01 为什么变 */}
-          <div className="col-start-1 row-start-2 px-2.5 py-3.5 xl:py-4 flex flex-col justify-start">
+          {/* Row 2–5, Col 1: 维度 01 为什么变（纵向跨导语 + 01/02/03 三点） */}
+          <div className="col-start-1 row-start-2 row-span-4 px-2.5 py-3.5 xl:py-4 flex flex-col justify-start">
             <span className="text-[15px] xl:text-[16px] font-bold text-[#141413] leading-snug">
               为什么变
             </span>
           </div>
 
-          {/* Row 2, Cols 2–4: 各理念的「为什么变」内容（连续列底色 + 横向顶部对齐） */}
+          {/* Row 2–5, Cols 2–4: 各理念导语 + 01/02/03 逐点横向对齐 */}
           {coreConcepts.map((concept, idx) => {
             const colPos = idx === 0 ? "col-start-2" : idx === 1 ? "col-start-3" : "col-start-4";
             const colTheme =
@@ -419,59 +478,67 @@ export const AnnualSummarySection: React.FC = () => {
                 : idx === 1
                   ? "bg-[#faf9f6] border-x border-x-[#e5e2da]"
                   : "bg-[#eef2f7]/80";
+            const pointRowClasses = ["row-start-3", "row-start-4", "row-start-5"] as const;
 
             return (
-              <div
-                key={`why-${concept.index}`}
-                className={`row-start-2 px-4 py-3.5 xl:px-5 xl:py-4 flex flex-col justify-start gap-2.5 ${colPos} ${colTheme}`}
-              >
-                <div className="text-[13.5px] xl:text-[14.5px] font-bold text-[#141413] leading-snug">
-                  {concept.problemTitle}
-                </div>
-
-                {concept.whyFormula && (
-                  <div className="bg-[#faf9f6] border-t border-b border-[#d6d2c8] px-3 py-2.5 space-y-1">
-                    <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1 text-[12px] xl:text-[12.5px] font-semibold text-[#141413] leading-snug">
-                      <span>拦截金额 = (提款 + 红利) ×</span>
-                      <span className="border-b border-[#9a3412] text-[#9a3412] font-bold">
-                        套利规模
-                      </span>
-                      <span>×</span>
-                      <span className="border-b border-[#1b3b82] text-[#1b3b82] font-bold">
-                        风控质量
-                      </span>
-                    </div>
-                    <div className="text-[12px] text-[#57534e] leading-snug">
-                      {concept.whyFormulaNote}
-                    </div>
+              <React.Fragment key={`why-${concept.index}`}>
+                {/* Row 2: 核心问题导语 */}
+                <div className={`row-start-2 px-4 pt-3.5 xl:px-5 xl:pt-4 pb-2.5 flex items-start ${colPos} ${colTheme}`}>
+                  <div className="text-[13.5px] xl:text-[14.5px] font-bold text-[#141413] leading-snug">
+                    {concept.problemTitle}
                   </div>
-                )}
-
-                <div className="border-t border-dashed border-[#dcd8ce] pt-2.5 space-y-2">
-                  {concept.whyPoints.map((pt) => (
-                    <div
-                      key={pt.label}
-                      className="text-[12.5px] xl:text-[13px] text-[#292524] leading-[1.58] tabular-nums"
-                    >
-                      <span className="font-semibold text-[#141413] mr-1">
-                        {pt.label}：
-                      </span>
-                      {pt.text}
-                    </div>
-                  ))}
                 </div>
-              </div>
+
+                {/* Rows 3–5: 01 / 02 / 03 三条理由分别占独立网格行，保证三列严格横向齐平 */}
+                {concept.whyPoints.map((pt, pIdx) => {
+                  const isFirst = pIdx === 0;
+                  const isLast = pIdx === concept.whyPoints.length - 1;
+                  return (
+                    <div
+                      key={`${concept.index}-${pt.label}`}
+                      className={`${pointRowClasses[pIdx]} ${colPos} ${colTheme} px-4 xl:px-5 ${
+                        isLast ? "pb-3.5 xl:pb-4" : "pb-2"
+                      } flex flex-col justify-start`}
+                    >
+                      <div
+                        className={`text-[12.5px] xl:text-[13px] text-[#292524] leading-[1.58] tabular-nums ${
+                          isFirst
+                            ? "border-t border-dashed border-[#dcd8ce] pt-2.5"
+                            : "border-t border-dotted border-[#e2ded5] pt-2"
+                        }`}
+                      >
+                        <span className="font-semibold text-[#141413] mr-1">
+                          {pt.label}：
+                        </span>
+                        {pt.hasFormula && (
+                          <div className="my-1.5 bg-[#faf9f6] border-l-2 border-[#1b3b82] px-2.5 py-1.5 flex flex-wrap items-baseline gap-x-1 gap-y-0.5 text-[12px] font-semibold text-[#141413] leading-snug">
+                            <span>拦截金额 = (提款 + 红利) ×</span>
+                            <span className="border-b border-[#9a3412] text-[#9a3412] font-bold">
+                              套利规模
+                            </span>
+                            <span>×</span>
+                            <span className="border-b border-[#1b3b82] text-[#1b3b82] font-bold">
+                              风控质量
+                            </span>
+                          </div>
+                        )}
+                        {pt.text}
+                      </div>
+                    </div>
+                  );
+                })}
+              </React.Fragment>
             );
           })}
 
-          {/* Row 3, Col 1: 维度 02 现在做法 */}
-          <div className="col-start-1 row-start-3 border-t border-t-[#e5e2da] px-2.5 py-3.5 xl:py-4 flex flex-col justify-start">
+          {/* Row 6, Col 1: 维度 02 现在做法 */}
+          <div className="col-start-1 row-start-6 border-t border-t-[#e5e2da] px-2.5 py-3.5 xl:py-4 flex flex-col justify-start">
             <span className="text-[15px] xl:text-[16px] font-bold text-[#141413] leading-snug">
               现在做法
             </span>
           </div>
 
-          {/* Row 3, Cols 2–4: 各理念的「现在做法」内容（横向对齐） */}
+          {/* Row 6, Cols 2–4: 各理念的「现在做法」内容（横向对齐） */}
           {coreConcepts.map((concept, idx) => {
             const colPos = idx === 0 ? "col-start-2" : idx === 1 ? "col-start-3" : "col-start-4";
             const colTheme =
@@ -484,7 +551,7 @@ export const AnnualSummarySection: React.FC = () => {
             return (
               <div
                 key={`now-${concept.index}`}
-                className={`row-start-3 px-4 py-3.5 xl:px-5 xl:py-4 flex flex-col justify-start gap-1.5 ${colPos} ${colTheme}`}
+                className={`row-start-6 px-4 py-3.5 xl:px-5 xl:py-4 flex flex-col justify-start gap-1.5 ${colPos} ${colTheme}`}
               >
                 <div className="text-[13.5px] xl:text-[14.5px] font-bold text-[#141413] leading-snug">
                   {concept.nowTitle}
@@ -496,14 +563,14 @@ export const AnnualSummarySection: React.FC = () => {
             );
           })}
 
-          {/* Row 4, Col 1: 维度 03 核心目标 */}
-          <div className="col-start-1 row-start-4 border-t border-t-[#e5e2da] border-b border-b-[#d6d2c8] px-2.5 py-3.5 xl:py-4 flex flex-col justify-start">
+          {/* Row 7, Col 1: 维度 03 核心目标 */}
+          <div className="col-start-1 row-start-7 border-t border-t-[#e5e2da] border-b border-b-[#d6d2c8] px-2.5 py-3.5 xl:py-4 flex flex-col justify-start">
             <span className="text-[15px] xl:text-[16px] font-bold text-[#141413] leading-snug">
               核心目标
             </span>
           </div>
 
-          {/* Row 4, Cols 2–4: 各理念核心规划指标（仅指标名称，不含完成结果） */}
+          {/* Row 7, Cols 2–4: 各理念核心规划指标（仅指标名称，不含完成结果） */}
           {coreConcepts.map((concept, idx) => {
             const colPos = idx === 0 ? "col-start-2" : idx === 1 ? "col-start-3" : "col-start-4";
             const colTheme =
@@ -516,7 +583,7 @@ export const AnnualSummarySection: React.FC = () => {
             return (
               <div
                 key={`target-${concept.index}`}
-                className={`row-start-4 px-4 py-3.5 xl:px-5 xl:py-4 flex flex-col justify-start gap-1.5 tabular-nums ${colPos} ${colTheme}`}
+                className={`row-start-7 px-4 py-3.5 xl:px-5 xl:py-4 flex flex-col justify-start gap-1.5 tabular-nums ${colPos} ${colTheme}`}
               >
                 {concept.coreTargets.map((item) => (
                   <div
@@ -564,27 +631,22 @@ export const AnnualSummarySection: React.FC = () => {
                   <div className="text-[14px] font-bold text-[#141413] leading-snug">
                     {concept.problemTitle}
                   </div>
-                  {concept.whyFormula && (
-                    <div className="bg-[#faf9f6] border-t border-b border-[#d6d2c8] px-3 py-2.5 space-y-1">
-                      <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1 text-[12.5px] font-semibold text-[#141413] leading-snug">
-                        <span>拦截金额 = (提款 + 红利) ×</span>
-                        <span className="border-b border-[#9a3412] text-[#9a3412] font-bold">
-                          套利规模
-                        </span>
-                        <span>×</span>
-                        <span className="border-b border-[#1b3b82] text-[#1b3b82] font-bold">
-                          风控质量
-                        </span>
-                      </div>
-                      <div className="text-[12px] text-[#57534e] leading-snug">
-                        {concept.whyFormulaNote}
-                      </div>
-                    </div>
-                  )}
                   <div className="border-t border-dashed border-[#dcd8ce] pt-2 space-y-2">
                     {concept.whyPoints.map((pt) => (
                       <div key={pt.label} className="text-[13px] text-[#292524] leading-relaxed">
                         <span className="font-semibold text-[#141413] mr-1">{pt.label}：</span>
+                        {pt.hasFormula && (
+                          <div className="my-1.5 bg-[#faf9f6] border-l-2 border-[#1b3b82] px-2.5 py-1.5 flex flex-wrap items-baseline gap-x-1 gap-y-0.5 text-[12.5px] font-semibold text-[#141413] leading-snug">
+                            <span>拦截金额 = (提款 + 红利) ×</span>
+                            <span className="border-b border-[#9a3412] text-[#9a3412] font-bold">
+                              套利规模
+                            </span>
+                            <span>×</span>
+                            <span className="border-b border-[#1b3b82] text-[#1b3b82] font-bold">
+                              风控质量
+                            </span>
+                          </div>
+                        )}
                         {pt.text}
                       </div>
                     ))}
@@ -621,7 +683,7 @@ export const AnnualSummarySection: React.FC = () => {
         id="section-0.2"
         className="report-module-stack scroll-mt-14"
       >
-        <ReportSectionHeader title="0.2 核心目标完成情况" />
+        <ReportSectionHeader title="0.2 年末：核心目标完成情况" />
 
         <div className="space-y-2">
           <div className="hidden lg:grid lg:grid-cols-[84px_536px_minmax(0,1fr)] xl:grid-cols-[92px_596px_minmax(0,1fr)] gap-x-6 xl:gap-x-8 px-4 sm:px-6 py-2.5 bg-[#f3f1ec] text-[12.5px] font-semibold text-[#57534e] items-center">
@@ -630,8 +692,8 @@ export const AnnualSummarySection: React.FC = () => {
               <div>指标</div>
               <div>年初</div>
               <div>年末</div>
-              <div>幅度</div>
               <div>变化</div>
+              <div>幅度</div>
             </div>
             <div>走势</div>
           </div>
@@ -640,7 +702,7 @@ export const AnnualSummarySection: React.FC = () => {
           </div>
           <p className="text-[12.5px] text-[#57534e] pt-1 leading-relaxed tabular-nums">
             {highlightNumbers(
-              "口径：编制年初 524 人、26 Q4 实盘 356 人（按 500 万单人均 ~14,045 单），288 人与 17,361 单为 Q4 目标；时效按系统 0.25 分 / 人工 8.0 分加权测算；11–12 月收官实盘及规则/特征精确盘点数【待补充】。"
+              "口径：编制年初 524 人、26 Q4 实盘 356 人（按 500 万单人均 ~14,045 单），288 人与 17,361 单为 Q4 目标；时效按系统 0.25 分 / 人工 8.0 分加权测算；质检金额取季度全口径质检金额（Q4 为单季当前实盘），11–12 月收官实盘及规则/特征精确盘点数【待补充】。"
             )}
           </p>
         </div>
@@ -651,7 +713,7 @@ export const AnnualSummarySection: React.FC = () => {
         id="section-0.3"
         className="report-module-stack scroll-mt-14"
       >
-        <ReportSectionHeader title="0.3 当前风控处于阶段" />
+        <ReportSectionHeader title="0.3 状态：当前处于阶段状态" />
         <InterceptionScissorValidation />
       </div>
     </div>
