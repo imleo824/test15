@@ -28,12 +28,14 @@ const dimensions: DimensionBlock[] = [
     metricName: "在职人数/人",
     beforeValue: "524",
     afterValue: "288",
+    afterNote: "当前 356 · 年底目标",
     changeValue: "-45.0%",
     deltaValue: "-236",
     secondaryMetric: {
       metricName: "人均单量/单",
       beforeValue: "9,542",
       afterValue: "17,361",
+      afterNote: "当前 14,045 · 目标",
       changeValue: "+81.9%",
       deltaValue: "+7,819",
     },
@@ -83,6 +85,7 @@ const dimensions: DimensionBlock[] = [
     metricName: "单均时长/分",
     beforeValue: "4.13",
     afterValue: "2.96",
+    afterNote: "当前已达成",
     changeValue: "-28.2%",
     deltaValue: "-1.17",
     quarterlyTrend: {
@@ -105,12 +108,14 @@ const dimensions: DimensionBlock[] = [
     metricName: "错误比例/%",
     beforeValue: "0.141",
     afterValue: "0.072",
+    afterNote: "当前已达成",
     changeValue: "-48.9%",
     deltaValue: "-0.069",
     secondaryMetric: {
       metricName: "质检金额/万",
       beforeValue: "1,056.7",
       afterValue: "294.3",
+      afterNote: "Q4 截至目前",
       changeValue: "-72.1%",
       deltaValue: "-762.4",
     },
@@ -160,12 +165,14 @@ const dimensions: DimensionBlock[] = [
     metricName: "系统规则/项",
     beforeValue: "21",
     afterValue: "50+",
+    afterNote: "当前已上线",
     changeValue: "+138%",
     deltaValue: "+29",
     secondaryMetric: {
       metricName: "风控特征/项",
       beforeValue: "40",
       afterValue: "100+",
+      afterNote: "当前已上线",
       changeValue: "+150%",
       deltaValue: "+60",
     },
@@ -320,8 +327,11 @@ const renderMetricRow = (metric: MetricComparison, keyPrefix: string, isSecondar
             <div className="text-[16px] font-medium text-[#78716c] leading-none">{metric.beforeValue}</div>
           </div>
           <div>
-            <div className="text-[11px] text-[#78716c] mb-0.5">年末</div>
+            <div className="text-[11px] text-[#78716c] mb-0.5">当前/目标</div>
             <div className="text-[17px] font-bold text-[#141413] leading-none">{metric.afterValue}</div>
+            {metric.afterNote && (
+              <div className="text-[10.5px] font-medium text-[#78716c] mt-1 leading-tight">{metric.afterNote}</div>
+            )}
           </div>
           <div>
             <div className="text-[11px] text-[#78716c] mb-0.5">变化</div>
@@ -672,7 +682,7 @@ export const AnnualSummarySection: React.FC = () => {
               <div className={`grid ${METRIC_SUBGRID} items-center`}>
                 <div>指标</div>
                 <div className="text-right">年初</div>
-                <div className="text-right">年末</div>
+                <div className="text-right">当前 / 目标</div>
                 <div className="text-right">变化</div>
                 <div className="text-right">幅度</div>
               </div>

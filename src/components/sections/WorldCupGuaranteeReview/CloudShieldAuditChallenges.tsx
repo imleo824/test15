@@ -115,8 +115,8 @@ const ChallengeGroup: React.FC<{
 
 export const CloudShieldAuditChallenges: React.FC = () => {
   return (
-    <section id="section-4.1" className="scroll-mt-6 report-module-stack">
-      <ReportSectionHeader title="4.1 当前体系现状：仍存在的问题梳理" />
+    <section id="section-3.1" className="scroll-mt-6 report-module-stack">
+      <ReportSectionHeader title="3.1 当前体系现状：仍存在的问题梳理" />
 
       {/* 一体化左右分栏：左侧图表 · 右侧三段式问题成因梳理 */}
       <div className="report-chart-card">

@@ -351,9 +351,9 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
   };
 
   return (
-    <section id="section-4.3.1" className="scroll-mt-6 report-module-stack">
+    <section id="section-3.3.1" className="scroll-mt-6 report-module-stack">
       <ReportSubsectionHeader
-        title="4.3.1 云盾体系：初审策略"
+        title="3.3.1 云盾体系：初审策略"
         rightContent="8 大场馆 × 16 维风险识别矩阵"
       />
 

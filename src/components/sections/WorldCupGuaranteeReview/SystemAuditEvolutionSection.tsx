@@ -8,6 +8,7 @@ import { CloudShieldTopLevelFramework } from "./CloudShieldTopLevelFramework";
 import { CloudShieldAuditChallenges } from "./CloudShieldAuditChallenges";
 import { CloudShieldSystemDetails } from "./CloudShieldSystemDetails";
 import { CloudShieldLogicArchitecture } from "./CloudShieldLogicArchitecture";
+import { SpecialProjectsSection } from "./SpecialProjectsSection";
 
 interface CoreBenefitItem {
   target: string;
@@ -155,28 +156,31 @@ const convergenceProofs = [
 export const SystemAuditEvolutionSection: React.FC = () => {
   return (
     <div id="section-system-audit-evolution" className="report-chapter-content">
-      {/* 4.0 底层运行架构图：底层数据治理 -> 中间策略制定 -> 顶层审核流程 */}
+      {/* 3.0 底层运行架构图：底层数据治理 -> 中间策略制定 -> 顶层审核流程 */}
       <CloudShieldLogicArchitecture />
 
-      {/* 顶层架构：4.1 问题梳理 -> 4.2 云盾审核流程 -> 4.3 审核策略 */}
+      {/* 3.1 问题梳理 -> 3.2 云盾审核流程 -> 3.3 审核策略 */}
       <div id="section-cloud-shield-system" className="report-subsection-stack">
         <CloudShieldAuditChallenges />
         <CloudShieldTopLevelFramework />
         <CloudShieldSystemDetails />
       </div>
 
-      {/* 4.4 云盾体系：阶段收益 */}
-      <section id="section-4.4" className="scroll-mt-6 report-module-stack">
+      {/* 3.4 云盾体系：专项升级 */}
+      <SpecialProjectsSection />
+
+      {/* 3.5 云盾体系：因果验证与阶段收益 */}
+      <section id="section-3.5" className="scroll-mt-6 report-module-stack">
         <ReportSectionHeader
-          title="4.4 云盾体系：阶段收益"
+          title="3.5 云盾体系：因果验证与阶段收益"
         />
 
-        {/* 破除“减人必降质/降效”误区，持续剥离不合理环节 */}
+        {/* 破除“减人必降质/降效”误区，验证系统放量到 65% 后的真实因果收益 */}
         <div className="report-module-stack">
 
           <div className="report-thesis-rule">
             {highlightNumbers(
-              "运行结果验证：减人的同时，质量与时效反而变好——云盾清掉了[[外包高差错]]，把[[常规单分出人工队列]]，并减掉[[重复手工单]]。"
+              "因果验证（承接 0.2 全盘总账）：当系统直出从 [[50.0%]] 升至 [[65.0%]]、清退外包并分流常规单后，不仅省人提速，全盘差错率反而创下 [[0.072%]] 年内新低，证明「精简不降标、放量不放水」。"
             )}
           </div>
 
@@ -284,10 +288,10 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         </div>
       </section>
 
-      {/* 4.5 云盾体系：出单结构（体系收官总结与新目标） */}
-      <section id="section-4.5" className="scroll-mt-6 report-module-stack">
+      {/* 3.6 云盾体系：出单结构（体系收官总结与新目标） */}
+      <section id="section-3.6" className="scroll-mt-6 report-module-stack">
         <ReportSectionHeader
-          title="4.5 云盾体系：出单结构"
+          title="3.6 云盾体系：出单结构"
           rightContent="当前收口 · 下一阶段目标"
         />
 
