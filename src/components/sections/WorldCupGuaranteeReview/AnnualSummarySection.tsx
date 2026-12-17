@@ -214,7 +214,7 @@ const phasedOutcomeDimensions: UnifiedCoreDimension[] = [
 ];
 
 const longTermCoreDimensions: UnifiedCoreDimension[] = [
-  { title: "资产", desc: "系统规则 · 特征沉淀 · 严谨流程" },
+  { title: "资产", desc: "系统规则 · 风控特征 · 严谨流程" },
   { title: "安全", desc: "L0–L3 全平台防线" },
 ];
 
@@ -258,37 +258,37 @@ const coreConcepts: ConceptShiftItem[] = [
     whyPoints: [
       {
         label: "01 尺度不稳经验易散",
-        text: "人工尺度受主观影响且经验难以沉淀，人员流动即伴随经验流失，一线人数扩张亦放大泄密风险。",
+        text: "人工尺度因人而异，经验难积累，人一走经验就流失；人越多，泄密风险也越大。",
       },
       {
         label: "02 外部风险与停摆成本",
-        text: "政策突变或办公受限时，人员转移成本巨大且审单停摆，直接冲击业务正常运转。",
+        text: "政策变化或办公受限时，大团队转移成本极高、审单容易停摆，直接拖累业务。",
       },
       {
-        label: "03 人非资产反成负资产",
-        text: "人不是资产，阶段性甚至是负资产，是刚性成本与风险根源且不沉淀在公司。",
+        label: "03 人力成本与管理风险",
+        text: "人力属刚性成本且伴随管理与泄密风险，无法积累为公司资产。",
       },
     ],
     nowTitle: "系统审核为核心",
     nowDesc:
-      "以数据治理为前提运行云盾规则：低风险订单自动放行，人工集中复核高危订单，并将经验持续固化为系统规则。",
+      "先把数据理顺再跑云盾规则：低风险单自动放行，高危单交人精审，把人审经验写成系统规则。",
   },
   {
     index: "03",
     name: "从只管审核安全改为全平台信息安全",
-    problemTitle: "仅管控审单单一环节，难以覆盖跨体系分布的敏感信息、线下流转及日常稽查盲区。",
+    problemTitle: "只管住审单还不够，分散在各系统的敏感信息、线下群流转和日常稽查盲区管不到。",
     whyPoints: [
       {
         label: "01 敏感信息跨体系分散",
-        text: "部分信息尤其是敏感字段分散在不同模块页面乃至财务中台等独立体系中，统一管理与收口易遗漏且成本高。",
+        text: "敏感字段分散在各业务页面及财务中台等独立系统里，统一管控容易漏管且维护成本高。",
       },
       {
         label: "02 线下传敏感信息缺乏监管",
-        text: "跨部门通过群聊传递资料与截图协办业务，流转链路脱离线上工单留痕，外部渗透与外泄风险难以追溯。",
+        text: "跨部门靠群聊发资料截图，脱离线上工单留痕，一旦外泄很难查清来源。",
       },
       {
         label: "03 缺少独立日常稽查",
-        text: "未建立独立日常巡检与异常熔断机制，内部越权查询、违规操作及异常差错难以及时发现止损。",
+        text: "缺少独立的日常巡检和异常熔断，越权查数、违规操作难以及时发现止损。",
       },
     ],
     nowTitle: "L0–L3 四层全平台防线",
@@ -527,7 +527,7 @@ export const AnnualSummarySection: React.FC = () => {
 
           <div className="col-start-2 col-span-3 row-start-7 bg-[#f3f1ec]/55 border-t border-t-[#e5e2da] border-l border-l-[#e5e2da] px-5 xl:px-6 py-4.5">
             <div className="text-[13.5px] font-semibold text-[#141413] leading-relaxed">
-              <span className="text-[#1b3b82]">资产沉淀与合规安全</span>是长期核心，阶段性成果体现在
+              <span className="text-[#1b3b82]">规则资产与合规安全</span>是长期核心，阶段性成果体现在
               <span className="text-[#141413] font-bold">人效、时效与质量</span>。
             </div>
 
@@ -615,7 +615,7 @@ export const AnnualSummarySection: React.FC = () => {
             <div>
               <div className="text-xs font-bold text-[#57534e] mb-1">核心目标</div>
               <div className="text-[13.5px] font-semibold text-[#141413] leading-relaxed">
-                <span className="text-[#1b3b82]">资产沉淀与合规安全</span>是长期核心，阶段性成果体现在
+                <span className="text-[#1b3b82]">规则资产与合规安全</span>是长期核心，阶段性成果体现在
                 <span className="font-bold">人效、时效与质量</span>。
               </div>
             </div>
@@ -659,7 +659,7 @@ export const AnnualSummarySection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[14.5px] sm:text-[15.5px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "「[[精简 ≠ 降标]]、[[人少 ≠ 变慢]]、[[放量 ≠ 放水]]」——通过系统规则与特征体系接管常规审核、压降外包及重复性人工工作量，同步实现人效提升、审核提速、差错率下降、系统资产沉淀及全局安全合规框架落地。"
+              "「[[精简 ≠ 降标]]、[[人少 ≠ 变慢]]、[[放量 ≠ 放水]]」——用系统规则接管常规单，清退外包并减掉低效手工单，同步兑现人效提升、审核提速、差错下降、规则资产积累及全平台安全框架落地。"
             )}
           </p>
         </div>
@@ -686,7 +686,7 @@ export const AnnualSummarySection: React.FC = () => {
                   <span>安全</span>
                 </div>
                 <div className="text-[14.5px] sm:text-[15.5px] font-semibold text-[#141413] leading-relaxed">
-                  整体的全局安全合规管理框架已经建立（覆盖 L0–L3 四层防线），需持续优化和完善。
+                  全平台安全合规框架（L0–L3 四层防线）已经搭好，后续继续补全细节。
                 </div>
               </div>
             </div>

@@ -32,7 +32,7 @@ export const ReportCover: React.FC = () => {
     {
       id: "4.0",
       title: "云盾审核",
-      thesis: "先治数据再跑规则，云盾直出常规提款，派单与复审协同控风险",
+      thesis: "先治数据再跑规则，云盾直出常规提款，派单与复审配合控风险",
     },
     {
       id: "5.0",
@@ -67,7 +67,7 @@ export const ReportCover: React.FC = () => {
 
         <div className="border-t border-[#e5e2da] pt-5">
           <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-[1.8] font-normal">
-            风控体系由人工审核与拦截额考核，转向数据治理、自动审核与全平台权限管控并重，在压降人力成本的同时实现风险前置拦截。
+            风控从“人工审单 + 盯拦截额”转向“数据治理 + 系统自动审核 + 全平台权限管控”，在减人降本的同时提前拦下风险。
           </p>
         </div>
       </div>

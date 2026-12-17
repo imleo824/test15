@@ -8,7 +8,7 @@ const dimensionColumns = [
     verdict: "高复杂度下 · 行业 Top 行列",
     highlight: "多平台套利 · 复杂多元红利",
     detail:
-      "跨平台账号关联、跨场馆套利与线上线下、免费及非免费等复杂红利形态交织，风控复杂度显著高于单一平台；在此条件下建成「云盾体系 + L0–L3 内控」，风控体系处于行业 Top 行列（行业定量基线【待补充】）。",
+      "跨平台关联、跨场馆套利与多元红利交织，风控复杂度明显高于单平台；「云盾体系 + L0–L3 内控」已达行业前列（行业定量基线【待补充】）。",
     emphasis: true,
   },
   {
@@ -23,7 +23,7 @@ const dimensionColumns = [
   {
     index: "03",
     dimension: "纵向自我对比",
-    verdict: "越过峰值 · 良性剪刀差成型",
+    verdict: "越过峰值 · 风险持续收敛",
     highlight: "系统审核为主",
     detail:
       "外包（[[133 人]]）与远程（[[84 人]]）全部清零，质量与时效同步改善；防范金 Q2 [[2.724E]] ➔ Q3 [[2.98E]] 达峰后，8 月 [[1.057E]] 回落至 9 月 [[0.882E]]（[[-16.6%]]），反映套利行为呈收敛态势（Q1/Q4【待补充】）。",
@@ -39,7 +39,7 @@ export const InterceptionScissorValidation: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[14.5px] sm:text-[15.5px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "在[[多平台套利交织、线上线下及免费与非免费红利形态复杂多样、业务体量较高]]的运行背景下，风控体系已越过拦截峰值，步入[[「业务高、套利降」的良性收敛阶段]]，整体能力处于[[风控体系 Top 行列]]，并持续向低风险稳态推进。"
+              "在[[多平台套利交织、多元红利并存及大盘高体量]]下，风控已越过拦截峰值，步入[[业务高、套利降]]的良性阶段，整体处于行业前列。"
             )}
           </p>
         </div>
@@ -82,7 +82,7 @@ export const InterceptionScissorValidation: React.FC = () => {
       <div className="flex flex-col gap-4 bg-[#f3f1ec] p-5 sm:p-7">
         <p className="text-[13.5px] sm:text-[14px] text-[#292524] leading-relaxed border-b border-[#e5e2da] pb-3 tabular-nums">
           {highlightNumbers(
-            "判断依据：业务规模持续保持高位，而实际拦截金额开始回落，形成健康的「[[剪刀差]]」——如同安保越严、劫匪越少，这表明风控全面收紧推高了黑产套利成本与风险，致使套利行为主动退场，而非防线松懈。接下来随着会员云盾直出占比稳步提升至 [[75%]]–[[80%]] 并持续夯实代理云盾管控，整体体系将全面步入低风险稳态。"
+            "判断依据：业务保持高位，实际拦截金额开始回落——就像安保越严、作案越少，说明风控收紧推高了套利成本，迫使黑产主动退场，而非防线松懈。随着会员云盾直出升至 [[75%]]–[[80%]]、代理云盾持续完善，体系将稳定运行在低风险区间。"
           )}
         </p>
 
@@ -90,7 +90,7 @@ export const InterceptionScissorValidation: React.FC = () => {
           viewBox="0 0 1000 300"
           className="w-full h-auto select-none block"
           role="img"
-          aria-label="风控演变图谱：从发展期原来阶段跨越套利与拦截峰值进入成熟期当前阶段，并持续向稳定期目标阶段逼近，呈现业务高位平稳与风险收敛的良性剪刀差"
+          aria-label="风控演变图谱：从发展期原来阶段跨越套利与拦截峰值进入成熟期当前阶段，并持续向稳定期目标阶段逼近，呈现业务高位平稳与风险收敛态势"
         >
           <defs>
             <linearGradient id="scissor-blue-wash" x1="0" y1="0" x2="0" y2="1">
@@ -267,7 +267,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             拦截峰值
           </text>
 
-          {/* 良性剪刀差 */}
+          {/* 良性收敛差 */}
           <line x1="904" y1="60" x2="904" y2="200" stroke="#57534e" strokeWidth="1.25" strokeDasharray="4 3" />
           <polygon points="900.5,62 907.5,62 904,54" fill="#57534e" />
           <polygon points="900.5,198 907.5,198 904,206" fill="#57534e" />
@@ -283,7 +283,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             stroke="#f3f1ec"
             strokeWidth="4"
           >
-            剪刀差
+            风险收敛
           </text>
 
           {/* 底部三阶段标题与精炼释义 */}
@@ -299,14 +299,14 @@ export const InterceptionScissorValidation: React.FC = () => {
               成熟期
             </text>
             <text x="564" y="285" textAnchor="middle" fill="#57534e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
-              越过峰值，威慑拉开剪刀差
+              越过峰值，套利持续退场
             </text>
 
             <text x="836" y="266" textAnchor="middle" fill="#0f766e" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               稳定期
             </text>
             <text x="836" y="285" textAnchor="middle" fill="#57534e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
-              持续逼近，低风险稳态运行
+              持续逼近，低风险稳定运行
             </text>
           </g>
         </svg>

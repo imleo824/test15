@@ -47,12 +47,12 @@ const governancePillars = [
   {
     index: "02",
     name: "链路连续与丰富度",
-    detail: "拉通线上不连续断点与线下记录，直连场馆和跨站特征补齐完整依据",
+    detail: "补齐线上断点与线下记录，直连场馆和跨站特征补全依据",
   },
   {
     index: "03",
     name: "数据时效性",
-    detail: "打通提款前实时打标与秒级算分链路，消除跨表、跨系统滞后断点",
+    detail: "接通提款前实时打标与秒级算分，消除跨表跨系统延迟",
   },
   {
     index: "04",
@@ -151,9 +151,9 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
 
               <div className="space-y-2.5">
                 <div className="bg-[#eef2f7]/90 border-l-2 border-[#141413] px-3.5 py-2 text-[12.5px] leading-[1.6] text-[#292524]">
-                  <span className="font-bold text-[#141413] mr-2">治理前痛点</span>
+                  <span className="font-bold text-[#141413] mr-2">治理前问题</span>
                   {highlightNumbers(
-                    "大量[[线下靠人约束的业务流程与特殊规则]]未进系统，核心链路数据存在断层——有的[[非结构化]]、有的仅在[[线下表格/群聊记录]]、有的虽在[[线上但分散不连续]]，治理后全部拉通沉淀进底座。"
+                    "大量[[线下靠人约束的业务流程与特殊规则]]未进系统，核心链路数据存在断层——有的[[非结构化]]、有的仅在[[线下表格/群聊记录]]、有的虽在[[线上但分散不连续]]。"
                   )}
                 </div>
 

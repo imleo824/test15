@@ -17,16 +17,16 @@ const securityMatrixRows: SecurityMatrixRow[] = [
     categoryTitle: "01 跨体系信息收口",
     name: "不同模块页面分散",
     status: "可优化",
-    risk: "部分信息尤其是敏感字段[[分散在不同模块页面]]中，统一管理与收口易遗漏且维护成本高。",
-    measure: "全面盘点字段分布并关停冗余页面，将敏感信息[[纳入统一清单集中收口管理]]。",
+    risk: "敏感字段[[分散在各模块页面]]，统一管容易漏且维护成本高。",
+    measure: "盘清字段分布并关掉多余页面，把敏感信息[[统一收口管理]]。",
   },
   {
     categoryKey: "maintenance",
     categoryTitle: "01 跨体系信息收口",
     name: "独立体系（财务中台等）脱节",
     status: "可优化",
-    risk: "部分敏感字段落在[[财务中台等独立体系]]中，跨体系各自维护导致口径不同步、易出现管理遗漏。",
-    measure: "打通各业务模块与财务中台等独立体系的[[统一管控口径与同步机制]]，降低收口成本。",
+    risk: "部分敏感字段在[[财务中台等独立系统]]，两边各自维护容易口径不一致或漏管。",
+    measure: "统一业务模块与财务中台等独立系统的[[字段口径与同步方式]]，减少漏管。",
   },
   {
     categoryKey: "permission",
@@ -34,15 +34,15 @@ const securityMatrixRows: SecurityMatrixRow[] = [
     name: "非必要岗位查看权回收",
     status: "执行中",
     risk: "业务及非核心岗位持有过多高敏字段查看权限，跨页面与独立体系均可直接调阅。",
-    measure: "回收非必要岗位的[[高敏信息查看权限]]，仅核心专岗按需保留并全量记入审计日志。",
+    measure: "收回非必要岗位的[[高敏查看权限]]，只留给核心专岗并全部记日志。",
   },
   {
     categoryKey: "permission",
     categoryTitle: "02 敏感信息权限收紧",
     name: "跨体系权限口径收敛",
     status: "可优化",
-    risk: "各模块及财务中台等独立体系各自授信、权限粒度不一，存在权限过度开放与回收滞后盲区。",
-    measure: "按[[最小必要原则]]收紧跨体系敏感信息查看范围，同步清理冗余授权与闲置账号。",
+    risk: "各模块与财务中台各自管权限、松紧不一，容易出现权限放太宽或回收不及时。",
+    measure: "按[[最小必要原则]]统一收紧查看范围，同步清掉多余授权和闲置账号。",
   },
 ];
 
@@ -56,7 +56,7 @@ export const SecurityUpgradeSection: React.FC = () => {
     <div id="section-security-upgrade" className="report-module-stack">
       <div className="report-thesis-rule">
         {highlightNumbers(
-          "核心痛点：部分信息尤其是敏感字段[[分散在不同模块页面乃至财务中台等独立体系]]中，统一管理与收口易遗漏且成本高；治理重点在于[[跨体系信息集中收口]]与[[敏感信息权限收紧]]。"
+          "核心问题：敏感字段[[分散在各模块页面和财务中台等独立系统]]中，统一管容易漏且成本高；重点推进[[信息集中收口]]与[[查看权限收紧]]。"
         )}
       </div>
 

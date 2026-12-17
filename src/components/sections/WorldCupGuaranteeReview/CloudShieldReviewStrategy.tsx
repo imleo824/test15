@@ -78,7 +78,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
           <p className="lg:col-span-6 text-[13.5px] text-[#292524] leading-[1.68] lg:pl-5 lg:border-l lg:border-[#e2ded5]">
             {highlightNumbers(
-              "改变风险形成后的事后追责模式，在 [[03 初审]]放行后、资金出款前直接拦截异常放行订单，将风险处置前置为放款前的直接止损。"
+              "把风险处置从「出款后追责」前移到「放款前止损」，在 [[03 初审]]放行后、资金出款前直接拦下异常单。"
             )}
           </p>
         </div>
@@ -92,7 +92,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             <h4 className="text-[15px] font-bold text-[#141413]">哪些订单被复审</h4>
           </div>
           <span className="text-xs font-medium text-[#1b3b82]">
-            双维策略筛滤范围 · 无固定“必复”概念，全部由策略动态控制
+            双维策略筛单 · 没有固定“必复”，全靠策略动态控制
           </span>
         </div>
 
@@ -136,7 +136,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             <h4 className="text-[15px] font-bold text-[#141413]">复审流程</h4>
           </div>
           <span className="text-xs text-[#57534e]">
-            {highlightNumbers("承接 03 初审通过 ➔ 复审策略网关 ➔ 双人背靠背核验 · 挽损拦截率与复审占比【待补充】")}
+            {highlightNumbers("承接 03 初审通过 ➔ 复审策略网关 ➔ 双人交叉核验 · 挽损拦截率与复审占比【待补充】")}
           </span>
         </div>
 

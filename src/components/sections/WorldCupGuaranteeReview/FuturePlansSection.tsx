@@ -18,8 +18,8 @@ const actionPlanRows: ActionPlanRow[] = [
     task: "每周校准规则与阈值",
     status: "持续优化",
     statusTone: "active",
-    action: "每周抽取 500+ 线上样本开展策略复核，收紧强关联与误拦边界，进一步释放 10.0% 人工审核空间。",
-    closureTarget: "将系统直出占比由 [[65.0%]] 提升至 [[75.0%]] 近期目标（人工占比降至 25%），支撑 Q4 编制压降至 288 人。",
+    action: "每周抽取 500+ 线上样本复核，收紧强关联与误拦边界，再释放 10.0% 人工审核空间。",
+    closureTarget: "将系统直出占比由 [[65.0%]] 提升至 [[75.0%]]（人工降至 25%），支撑年底编制压降至 288 人。",
     milestone: "每周固定更新 · Q4 数据【待补充】",
   },
   {
@@ -110,7 +110,7 @@ export const FuturePlansSection: React.FC = () => {
               系统直出 75% ➔ 编制降至 288 人
             </div>
             <p className="text-[13.5px] text-[#292524] leading-[1.7]">
-              {highlightNumbers("唯有压降强关联误拦并释放 10% 人工审核空间，方可在保障审核时效的前提下推进 Q4 编制压降；当前 Q4 期末实际人数[[【待补充】]]。")}
+              {highlightNumbers("先压降强关联误拦并释放 10% 人工空间，再推进编制压降以守住审核时效；期末实际人数[[【待补充】]]。")}
             </p>
           </div>
 
@@ -121,7 +121,7 @@ export const FuturePlansSection: React.FC = () => {
             </div>
             <p className="text-[13.5px] text-[#292524] leading-[1.7]">
               {highlightNumbers(
-                "每周策略校准须以压降差错、保障正常用户秒放率为前提；目前正常用户误拦率与 11–12 月收官差错率均[[【待补充】]]，须在周度复盘中补齐。"
+                "每周调参须守住差错底线与正常用户秒放率；正常用户误拦率与 11–12 月收官差错率均[[【待补充】]]，须在周复盘中补齐。"
               )}
             </p>
           </div>
@@ -132,7 +132,7 @@ export const FuturePlansSection: React.FC = () => {
               完成初期误报整改后，全面切换随机派单
             </div>
             <p className="text-[13.5px] text-[#292524] leading-[1.7]">
-              {highlightNumbers("随机派单可阻断固定对接关系，但须先完成代理云盾上线初期的误报与规则异常整改；待整改问题数与全面切换时间[[【待补充】]]。")}
+              {highlightNumbers("随机派单可阻断固定对接，但须先清零代理云盾初期误报与规则异常；待整改问题数与切换时间[[【待补充】]]。")}
             </p>
           </div>
         </div>

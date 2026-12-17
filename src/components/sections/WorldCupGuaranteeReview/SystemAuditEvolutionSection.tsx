@@ -158,10 +158,10 @@ export const SystemAuditEvolutionSection: React.FC = () => {
       {/* 4.0 底层运行架构图：底层数据治理 -> 中间策略制定 -> 顶层审核流程 */}
       <CloudShieldLogicArchitecture />
 
-      {/* 顶层架构：云盾三层框架及体系细则 */}
+      {/* 顶层架构：4.1 问题梳理 -> 4.2 云盾审核流程 -> 4.3 审核策略 */}
       <div id="section-cloud-shield-system" className="report-subsection-stack">
-        <CloudShieldTopLevelFramework />
         <CloudShieldAuditChallenges />
+        <CloudShieldTopLevelFramework />
         <CloudShieldSystemDetails />
       </div>
 
@@ -176,7 +176,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
 
           <div className="report-thesis-rule">
             {highlightNumbers(
-              "运行结果验证：在职人力压降的同时，审核质量与时效实现同步改善——云盾体系有效剥离了[[外包高差错风险]]、[[常规单人工混杂审理]]及[[重复性手工单]]。"
+              "运行结果验证：减人的同时，质量与时效反而变好——云盾清掉了[[外包高差错]]，把[[常规单分出人工队列]]，并减掉[[重复手工单]]。"
             )}
           </div>
 
@@ -293,7 +293,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
 
         <div className="report-thesis-rule">
           {highlightNumbers(
-            "系统直出占比已由 [[50.0%]] 提升至 [[65.0%]]，后续目标为近期 [[75.0%]] 及极限 [[80.0%]]（对应 [[10%–15%]] 释放空间）。随自动化比例向高水位推进，策略边际复杂度与漏放风险同步上升，须以严守差错率底线为前提渐进调优，确保骨干人力聚焦高危订单。"
+            "系统直出已由 [[50.0%]] 升至 [[65.0%]]，下一步看近期 [[75.0%]]、极限 [[80.0%]]（还有 [[10%–15%]] 空间）。自动化越往高处走，策略越复杂、漏放风险越大，必须在守住差错底线的前提下逐步调优，让骨干集中精力审高危单。"
           )}
         </div>
 

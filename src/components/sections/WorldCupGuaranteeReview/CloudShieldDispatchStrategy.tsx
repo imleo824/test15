@@ -166,7 +166,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           </div>
           <p className="text-[12.5px] text-[#292524] leading-relaxed">
             {highlightNumbers(
-              "一句话说清怎么派：先看清订单的金额、风险和专长要求，再结合审核员当下忙不忙、历史准不准来挑人——高危难单给骨干保质量，常规单给空闲全职保速度，同时在合格池内动态随机防人情。"
+              "派单逻辑：先看订单金额、风险和专长，再看审核员当下负载和历史准确率——高危单派骨干保质量，常规单派空闲全职保速度，并在合格池里随机派防人情。"
             )}
           </p>
         </div>
