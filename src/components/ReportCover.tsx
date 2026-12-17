@@ -12,7 +12,7 @@ export const ReportCover: React.FC = () => {
     {
       id: "0.0",
       title: "年度总结",
-      thesis: "理念转向质量、系统与全平台防线，人效/时效/差错指标已兑现",
+      thesis: "推动考核质效改革、系统接管与全平台防线，人效/时效/差错指标已兑现",
     },
     {
       id: "1.0",
@@ -27,7 +27,7 @@ export const ReportCover: React.FC = () => {
     {
       id: "3.0",
       title: "安全合规",
-      thesis: "建成 L0–L3 四层内控防线与日巡追责，重点修复红利人工错派漏洞",
+      thesis: "建成 L0–L3 四层防线、工单治理与日巡追责，重点修复红利人工错派漏洞",
     },
     {
       id: "4.0",
@@ -37,12 +37,12 @@ export const ReportCover: React.FC = () => {
     {
       id: "5.0",
       title: "专项升级",
-      thesis: "落地体育盘口工具、敏感信息工单化、团伙三轨及代理打负模型",
+      thesis: "落地体育盘口排查工具、团伙三轨识别及代理打负模型",
     },
     {
       id: "6.0",
       title: "后续计划",
-      thesis: "推进会员云盾扩面、代理云盾修稳与全面动态派单，支撑年底收口",
+      thesis: "推进会员云盾扩面、代理云盾优化及全面动态派单，保障年底收口",
     },
   ];
 
@@ -67,7 +67,7 @@ export const ReportCover: React.FC = () => {
 
         <div className="border-t border-[#e5e2da] pt-5">
           <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-[1.8] font-normal">
-            不再靠人海和盯拦截金额做风控，改以数据治理、云盾自动审核和全平台权限管控为主线，减少人力并把风险拦在放款前。
+            风控体系由人工规模扩张与单一拦截额考核，转向数据治理、云盾自动审核与全平台权限管控并重，在压降人力成本的同时实现风险前置拦截。
           </p>
         </div>
       </div>

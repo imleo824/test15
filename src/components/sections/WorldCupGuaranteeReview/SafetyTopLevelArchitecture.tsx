@@ -6,7 +6,7 @@ const defenseLayers = [
     id: "01",
     tier: "L0 源头控制",
     title: "权限模式升级",
-    anchor: "#section-5.2-l0",
+    anchor: "#section-3.1",
     before: "一线随时能查敏感资料，离岗或换手后权限还在",
     upgrade: "拆成「长期 / 临时 / 凭单」三档限时开放",
     outcome: "审完即销、到期自动收回，堵住越权查账号",
@@ -15,7 +15,7 @@ const defenseLayers = [
     id: "02",
     tier: "L1 行为防线",
     title: "敏感操作限制",
-    anchor: "#section-5.2-l1",
+    anchor: "#section-3.2",
     accent: true,
     before: "敏感字段散在各个页面，可批量导出、单人直接修改",
     upgrade: "全打码隐藏 + 高频查敏熔断 + 双人复核冷却",
@@ -25,7 +25,7 @@ const defenseLayers = [
     id: "03",
     tier: "L2 流转管控",
     title: "风控工单治理",
-    anchor: "#section-5.2-l2",
+    anchor: "#section-3.3",
     before: "线下群明文报单（同一账号跨年搜出 9 条），群内乱核对",
     upgrade: "关停多余群 20+ · 11 项高风险业务转线上工单",
     outcome: "源头减掉 15%–30% 无效咨询，全流程留痕可查",
@@ -35,7 +35,7 @@ const defenseLayers = [
 export const SafetyTopLevelArchitecture: React.FC = () => {
   return (
     <div className="report-module-stack">
-      <ReportSubsectionHeader title="顶层架构：L0–L3 分层控制与职责分工" />
+      <ReportSubsectionHeader title="L0–L3 分层控制与改造对照" />
 
       <div className="space-y-6 pt-1">
         {/* 第一至三层：L0-L2 系统前置防线改造对照 */}

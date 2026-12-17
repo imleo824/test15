@@ -13,36 +13,36 @@ const EXECUTION_BRIDGE_ROWS: ExecutionBridgeRow[] = [
     id: "1.0",
     chapter: "组织升级",
     href: "#section-1.0",
-    actions: "清退全部外包和远程员工，改为「组长负责 + 末位淘汰」按组考核，理顺四个职场的人员分工和专审队列。",
-    outcomes: "人少了但人均承载更高，消除了外包泄密和质量波动，场地全职集中专攻高危疑难单。",
+    actions: "清退全部外包及远程人员，推行「组长负责 + 末位淘汰」按组考核机制，明确四个职场人员分工与专审队列。",
+    outcomes: "在职人数压降的同时人均承载量提升，消除外包泄密风险与审核尺度波动，场地全职人员集中处理高危疑难订单。",
   },
   {
     id: "2.0",
     chapter: "数据概览",
     href: "#section-2.0",
-    actions: "按站点、作弊类型、体育、代理、工作室、高 VIP 六个维度核查实际数据，摸清风险分布和人工工作量结构。",
-    outcomes: "锁定头部高危站点与体育/代理两大重灾区，验证系统接走常规单后人工单量明显下滑。",
+    actions: "围绕站点、作弊类型、体育、代理、工作室、高 VIP 六个维度开展数据核查，厘清风险分布特征与人工工作量结构。",
+    outcomes: "定位头部高危站点及体育、代理两类高发风险领域，验证系统策略分流常规订单后人工审核量显著下滑。",
   },
   {
     id: "3.0",
     chapter: "安全合规",
     href: "#section-3.0",
-    actions: "搭建「L0 拆权 — L1 熔断 — L2 留痕 — L3 日巡稽查」四道全平台防线，并对违规行为按规追责。",
-    outcomes: "后台明文查看和批量导出权限基本封住，日常违规能当天巡查定位并挽损，正重点修复红利错派漏洞。",
+    actions: "构建「L0 拆权 — L1 熔断 — L2 线上工单 — L3 日巡稽查」四层全平台防线，关停非必要群聊并建立违规追责机制。",
+    outcomes: "基本封堵后台明文查看、批量导出及线下群传图等泄密通道，11 项高敏业务实现全量工单留痕，重点整改红利错派漏洞。",
   },
   {
     id: "4.0",
     chapter: "云盾审核",
     href: "#section-4.0",
-    actions: "先治理基础字段和线上留痕，再上线云盾规则和策略体系，实现低危秒放、高危转人工并配合复审兜底。",
-    outcomes: "系统接管了大部分常规提款，大幅省人、全盘审核明显提速，审单出错率压到历史新低。",
+    actions: "优先推进基础字段治理与线上留痕，进而部署云盾规则与策略体系，实现低风险自动秒放、高风险人工审核及复审兜底。",
+    outcomes: "系统策略接管多数常规提款审核，显著压降人力配置与全盘单均时长，审单差错率降至阶段低位。",
   },
   {
     id: "5.0",
     chapter: "专项升级",
     href: "#section-5.0",
-    actions: "针对体育盘口、敏感外泄和团伙/代理打负三个顽疾做专项整改，开发排查工具并切换为线上工单。",
-    outcomes: "堵住了跨部门微信群传图的泄密口子，把一线排查经验做成系统工具和模型，直接拦下大额套利。",
+    actions: "针对体育盘口与跨站团伙/代理打负两类高发风险开展专项治理，落地同局关联、百家赔/危险球工具及三轨识别模型。",
+    outcomes: "将一线体育及团伙排查经验固化为系统工具与识别模型，有效拦截跨站对打、无关联聚团及 AB 线代理套佣。",
   },
 ];
 
@@ -59,16 +59,16 @@ export const ExecutionTransitionSection: React.FC = () => {
           第二部分 · 分章展开
         </div>
         <h2 className="font-display text-[28px] sm:text-[34px] lg:text-[40px] font-bold text-[#141413] tracking-tight leading-[1.2]">
-          各模块做了什么、效果如何、还差什么
+          各模块核心举措、阶段成效与待完善事项
         </h2>
       </div>
 
-      {/* 下部：五大板块「动作 ➔ 效果」极简对照总表 */}
+      {/* 下部：五大板块「举措 ➔ 成效」极简对照总表 */}
       <div className="bg-[#f3f1ec] px-5 sm:px-8 py-6 sm:py-7 flex-1 flex flex-col justify-between gap-5">
         <div className="hidden lg:grid lg:grid-cols-[164px_minmax(0,1fr)_minmax(0,1fr)_32px] gap-x-8 pb-2.5 border-b border-[#141413] text-[13px] font-bold text-[#57534e]">
           <div>板块章节</div>
-          <div>具体做了什么</div>
-          <div>取得了什么效果</div>
+          <div>核心举措</div>
+          <div>阶段成效</div>
           <div />
         </div>
 
@@ -90,7 +90,7 @@ export const ExecutionTransitionSection: React.FC = () => {
 
               <div className="space-y-1">
                 <span className="lg:hidden text-xs font-bold text-[#57534e] block">
-                  具体做了什么
+                  核心举措
                 </span>
                 <p className="text-[14px] text-[#292524] leading-[1.65]">
                   {row.actions}
@@ -99,7 +99,7 @@ export const ExecutionTransitionSection: React.FC = () => {
 
               <div className="space-y-1">
                 <span className="lg:hidden text-xs font-bold text-[#1b3b82] block">
-                  取得了什么效果
+                  阶段成效
                 </span>
                 <p className="text-[14px] text-[#141413] font-medium leading-[1.65]">
                   {row.outcomes}

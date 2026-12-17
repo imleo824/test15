@@ -169,7 +169,7 @@ export const PersonnelDistribution: React.FC = () => {
 
             <p className="text-[13px] text-[#292524] leading-[1.6]">
               {highlightNumbers(
-                "清退外包（[[133 人]]）和远程（[[84 人]]）共 [[217 人]]，全部转为 [[100% 场地全职]]，消除外部泄密口子和审单标准不一。"
+                "清退外包（[[133 人]]）与远程（[[84 人]]）共 [[217 人]]，全部转为 [[100% 场地全职]]，消除外部泄密隐患及审核标准偏差。"
               )}
             </p>
           </div>
@@ -219,7 +219,7 @@ export const PersonnelDistribution: React.FC = () => {
 
             <p className="text-[13px] text-[#292524] leading-[1.6]">
               {highlightNumbers(
-                "系统接走常规提款后，人工审单量少了 [[38.7%]]，全职专攻高危疑难单（人均承载按月 [[500 万]]总单量折算）。"
+                "系统策略分流常规提款后，人工审单量下降 [[38.7%]]，场地全职集中处理高危疑难订单（人均承载按月 [[500 万]]总单量折算）。"
               )}
             </p>
           </div>

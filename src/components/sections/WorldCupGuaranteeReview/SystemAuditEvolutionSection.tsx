@@ -29,7 +29,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
   {
     index: "01",
     title: "降低成本",
-    squeezeTag: "挤掉外包与低效手工单",
+    squeezeTag: "剥离外包与低效手工单",
     items: [
       {
         target: "系统出单",
@@ -38,7 +38,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "占比增幅",
         change: "+29.0%",
         accentChange: true,
-        explanation: "低风险单秒级直出，[[把大量重复审单持续挤出人工队列]]（占比净增 14.6pp）。",
+        explanation: "低风险单秒级直出，[[持续替代重复性人工审核队列]]（占比净增 14.6pp）。",
       },
       {
         target: "外包审单",
@@ -47,7 +47,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "清退压降",
         change: "-100%",
         accentChange: true,
-        explanation: "清退 133 名高差错外包（0 人 0 订单），省本近 100 万 + 减损 50 万+ = [[150 万/月]]。",
+        explanation: "清退 133 名高差错外包（0 人 0 订单），月均节约人力成本近 100 万并减少错漏损失 50 万+，合计 [[150 万/月]]。",
       },
       {
         target: "总部人工",
@@ -56,14 +56,14 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "占比压降",
         change: "-12.5%",
         accentChange: false,
-        explanation: "挤出 25 万低效手工单和约 30 人富余人力（理论省本[[约 100 万/月]]），人力专注高危单。",
+        explanation: "剥离 25 万低效手工单及约 30 名富余人力（理论节约成本[[约 100 万/月]]），人力聚焦高危订单。",
       },
     ],
   },
   {
     index: "02",
     title: "提升时效",
-    squeezeTag: "挤掉正常单排队等待",
+    squeezeTag: "消除正常单排队积压",
     items: [
       {
         target: "全盘均长",
@@ -72,7 +72,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "总体提速",
         change: "+28.2%",
         accentChange: true,
-        explanation: "人更少但审得更快：500 万单加权平均时长省出 [[1.17 分钟]]。",
+        explanation: "人力压降与时效提升同步实现：500 万单加权平均审核时长缩短 [[1.17 分钟]]。",
       },
       {
         target: "优质客户 (65%)",
@@ -81,7 +81,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "放行耗时",
         change: "15秒内",
         accentChange: true,
-        explanation: "不再让正常玩家陪着一起排队，新增 75 万和存量优质单（共 325 万单）[[15 秒内直出]]。",
+        explanation: "正常玩家不再随风险单共同排队，新增 75 万及存量优质单（共 325 万单）实现 [[15 秒内直出]]。",
       },
       {
         target: "风险玩家 (35%)",
@@ -90,14 +90,14 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "完结耗时",
         change: "10分内",
         accentChange: false,
-        explanation: "系统先标出疑点、排掉低危单干扰，[[专人集中复核]]，[[10 分钟内]]审完。",
+        explanation: "系统预标记风险疑点并过滤低危干扰，[[专人集中复核]]，[[10 分钟内]]完成审结。",
       },
     ],
   },
   {
     index: "03",
     title: "提升质量",
-    squeezeTag: "挤掉高差错外包与人工波动",
+    squeezeTag: "消除高差错外包与人工波动",
     items: [
       {
         target: "系统自比",
@@ -106,7 +106,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "质量提升",
         change: "1.96倍",
         accentChange: true,
-        explanation: "系统接单量涨到 65% 的同时并没有放松标准，差错率反而降到 [[0.072%]]（近腰斩）。",
+        explanation: "系统直出占比升至 65% 的同时审核标准未放松，差错率降至 [[0.072%]]（降幅近半）。",
       },
       {
         target: "对比外包",
@@ -115,7 +115,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "质量领先",
         change: "26.5倍",
         accentChange: true,
-        explanation: "清退差错率高达 1.910% 的外包（[[0 人 0 订单]]），[[堵住最大的出错源头]]。",
+        explanation: "清退差错率高达 1.910% 的外包人员（[[0 人 0 订单]]），[[消除主要差错来源]]。",
       },
       {
         target: "对比总部",
@@ -124,7 +124,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "质量领先",
         change: "11.6倍",
         accentChange: true,
-        explanation: "用统一规则替代人工手松手紧，[[腾出骨干人力]]专审[[高危、复杂与大额订单]]。",
+        explanation: "以统一规则替代人工尺度波动，[[释放骨干人力]]专审[[高危、复杂与大额订单]]。",
       },
     ],
   },
@@ -134,19 +134,19 @@ const convergenceProofs = [
   {
     myth: "01 精简 ≠ 降标",
     outcome: "成本降 · 人效升",
-    squeezed: "剔除外包（133人）与 25 万低效手工单，系统直出升至 65.0%",
+    squeezed: "清退外包（133人）并剥离 25 万低效手工单，系统直出升至 65.0%",
     tone: "blue",
   },
   {
     myth: "02 人少 ≠ 变慢",
     outcome: "全盘提速 +28.2%",
-    squeezed: "剔除正常单混杂排队（8分 ➔ 15秒内），加权均长降至 2.96 分",
+    squeezed: "消除正常单混杂排队（8分 ➔ 15秒内），加权均长降至 2.96 分",
     tone: "teal",
   },
   {
     myth: "03 放量 ≠ 放水",
     outcome: "差错再降 1.96 倍",
-    squeezed: "剔除 1.910% 高错外包与人工波动，质量同步创 0.072% 新低",
+    squeezed: "消除 1.910% 高差错外包与人工波动，差错率降至 0.072%",
     tone: "blue",
   },
 ] as const;
@@ -169,12 +169,12 @@ export const SystemAuditEvolutionSection: React.FC = () => {
           title="4.3 云盾体系：阶段收益"
         />
 
-        {/* 破除“减人必降质/降效”误区，持续挤压剔除不合理环节 */}
+        {/* 破除“减人必降质/降效”误区，持续剥离不合理环节 */}
         <div className="report-module-stack">
 
           <div className="report-thesis-rule">
             {highlightNumbers(
-              "实际结果证明：人少了，质量和速度反而更好了——因为云盾把[[外包高差错]]、[[正常单陪跑排队]]和[[低效手工单]]挤出去了。"
+              "运行结果验证：在职人力压降的同时，审核质量与时效实现同步改善——云盾体系有效剥离了[[外包高差错风险]]、[[正常单冗余排队]]及[[低效重复手工单]]。"
             )}
           </div>
 
@@ -203,7 +203,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
               <div>效果分类</div>
               <div>评估对象</div>
               <div>指标变化（过去 ➔ 现在）</div>
-              <div>挤掉的冗余与实际效果</div>
+              <div>剥离冗余与实际成效</div>
             </div>
 
             <div className="space-y-2 pt-2">
@@ -291,7 +291,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
 
         <div className="report-thesis-rule">
           {highlightNumbers(
-            "系统直出已从 [[50.0%]] 升到 [[65.0%]]。接下来要冲击 [[75.0%]] 近期目标和 [[80.0%]] 极限目标（再释放 [[10%–15%]]）；越往深水区走，每多放 1 个百分点难度和漏放风险都会放大，必须守住差错底线稳步调优，让骨干专盯高危单。"
+            "系统直出占比已由 [[50.0%]] 提升至 [[65.0%]]，后续目标为近期 [[75.0%]] 及极限 [[80.0%]]（对应 [[10%–15%]] 释放空间）。随自动化比例向高水位推进，策略边际复杂度与漏放风险同步上升，须以严守差错率底线为前提渐进调优，确保骨干人力聚焦高危订单。"
           )}
         </div>
 

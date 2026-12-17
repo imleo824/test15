@@ -78,7 +78,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
           <p className="lg:col-span-6 text-[13.5px] text-[#292524] leading-[1.68] lg:pl-5 lg:border-l lg:border-[#e2ded5]">
             {highlightNumbers(
-              "不再等赔付形成了再事后算账，而是在 [[03 初审]]放行后、资金出款前直接截停问题放行，把事后问责变成放款前真金白银的挽损。"
+              "改变风险形成后的事后追责模式，在 [[03 初审]]放行后、资金出款前直接拦截异常放行订单，将风险处置前置为放款前的直接止损。"
             )}
           </p>
         </div>

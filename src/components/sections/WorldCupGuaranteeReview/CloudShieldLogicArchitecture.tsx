@@ -42,22 +42,22 @@ const governancePillars = [
   {
     index: "01",
     name: "数据结构化",
-    detail: "统一字段口径，不用人工再拼表",
+    detail: "将线下靠人约束的流程、特殊规则与零散备注转为标准字段，不再人工拼表",
   },
   {
     index: "02",
-    name: "数据丰富度",
-    detail: "直连场馆和跨站特征，补齐判断依据",
+    name: "链路连续与丰富度",
+    detail: "拉通线上不连续断点与线下记录，直连场馆和跨站特征补齐完整依据",
   },
   {
     index: "03",
     name: "数据时效性",
-    detail: "提款前打标并秒级算分，响应不滞后",
+    detail: "打通提款前实时打标与秒级算分链路，消除跨表、跨系统滞后断点",
   },
   {
     index: "04",
     name: "数据准确性",
-    detail: "洗掉脏数据和误报，保证算分准确",
+    detail: "清洗口径冲突、脏数据与人工误记，校核特殊规则边界，保证算分准确",
   },
 ];
 
@@ -143,24 +143,33 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
 
           {/* 底层：数据治理 */}
           <div className="w-full bg-[#d8e0eb] border-t-[2.5px] border-t-[#141413] border-x border-b border-[#c2cddb] px-4 sm:px-5 py-3.5">
-            <div className="grid grid-cols-1 lg:grid-cols-[136px_minmax(0,1fr)] gap-3.5 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-[136px_minmax(0,1fr)] gap-3.5 items-start lg:items-center">
               <div className="space-y-0.5">
                 <div className="text-xs font-semibold text-[#292524]">底层 · 数据底座</div>
                 <div className="text-[16px] font-bold text-[#141413]">数据治理</div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 tabular-nums">
-                {governancePillars.map((item) => (
-                  <div key={item.index} className="bg-[#eef2f7] px-3.5 py-2.5 border border-[#c6d1de] space-y-1">
-                    <div className="text-[13px] font-bold text-[#141413] whitespace-nowrap">
-                      <span className="text-[#57534e] font-semibold text-xs mr-1.5">{item.index}</span>
-                      {item.name}
+              <div className="space-y-2.5">
+                <div className="bg-[#eef2f7]/90 border-l-2 border-[#141413] px-3.5 py-2 text-[12.5px] leading-[1.6] text-[#292524]">
+                  <span className="font-bold text-[#141413] mr-2">治理前痛点</span>
+                  {highlightNumbers(
+                    "大量[[线下靠人约束的业务流程与特殊规则]]未进系统，核心链路数据存在断层——有的[[非结构化]]、有的仅在[[线下表格/群聊记录]]、有的虽在[[线上但分散不连续]]，治理后全部拉通沉淀进底座。"
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 tabular-nums">
+                  {governancePillars.map((item) => (
+                    <div key={item.index} className="bg-[#eef2f7] px-3.5 py-2.5 border border-[#c6d1de] space-y-1">
+                      <div className="text-[13px] font-bold text-[#141413] whitespace-nowrap">
+                        <span className="text-[#57534e] font-semibold text-xs mr-1.5">{item.index}</span>
+                        {item.name}
+                      </div>
+                      <p className="text-xs text-[#292524] leading-snug">
+                        {item.detail}
+                      </p>
                     </div>
-                    <p className="text-xs text-[#292524] leading-snug">
-                      {item.detail}
-                    </p>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
           </div>

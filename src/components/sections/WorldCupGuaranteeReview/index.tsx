@@ -17,7 +17,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 0.0 年度总结 */}
       <section id="section-0.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
-          lead="年内做对了三件事：改盯审核质量、用系统接管常规单、把安全管控铺到全平台。人数降了、速度更快、出错更少，整体已越过套利峰值，进入业务高、拦截稳的「剪刀差」阶段。"
+          lead="年内推进三项核心机制改革：考核指标转向全盘质效、常规订单由系统策略接管、安全管控覆盖全平台。期末在职人数、单均审核时长与质检差错率同步下降，风险拦截已越过峰值，形成业务规模增长与套利收敛的「剪刀差」态势。"
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">0.0</span>年度总结
         </ChapterTitle>
@@ -34,7 +34,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       >
         <ChapterTitle
           className="!pt-1 !pb-0 shrink-0"
-          lead="清退全部外包和远程人员并改为按组考核，用系统接走常规提款单，让场地全职集中处理高危疑难单。"
+          lead="清退全部外包及远程人员并推行按组考核，常规提款单由系统策略自动分流，场地全职人员集中处理高危及疑难订单。"
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">1.0</span>组织升级
         </ChapterTitle>
@@ -44,7 +44,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 2.0 数据概览 */}
       <section id="section-2.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
-          lead="风险主要集中在头部 3 个站点和体育、代理两大块；系统接管常规单后，人工审单量明显下降，但剩下的单子更难审。"
+          lead="风险高度集中于头部 3 个站点及体育、代理两类业务；随着系统策略接管常规订单，人工审单总量明显下降，人工队列逐步聚焦于高危及疑难订单。"
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">2.0</span>数据概览
         </ChapterTitle>
@@ -54,7 +54,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 3.0 安全合规 */}
       <section id="section-3.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
-          lead="建成 L0–L3 四层全平台权限与操作防线，明文查看和批量导出等泄密口子已封住，目前主要盯紧红利流水人工错派问题。"
+          lead="围绕「L0 拆权 — L1 熔断 — L2 工单 — L3 巡检」建立四层全平台安全合规防线，已封堵明文查看、批量导出及线下群传图等数据泄密风险，当前重点整改红利流水人工错派环节。"
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">3.0</span>安全合规
         </ChapterTitle>
@@ -65,7 +65,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-4.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
           lead={highlightNumbers(
-            "底层逻辑：[[可见的审核流程]]只是水面上的部分，真正决定审核质量和速度的是水面下的两件事——先把[[数据清洗、字段和时效治理]]做扎实，再靠[[上标、初审、派单、复审与违规策略]]这五个环节跑通，质效才能稳定提升。"
+            "底层逻辑：[[表层审核流程]]的运行质效取决于底层两项基础能力——首先夯实[[线下人控规则线上化、断层链路补齐与字段时效治理]]，其次贯通[[上标、初审、派单、复审与违规策略]]五个策略环节，以保障审核质量与时效稳定提升。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">4.0</span>云盾审核
@@ -76,7 +76,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 5.0 专项升级 */}
       <section id="section-5.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
-          lead="针对体育盘口、敏感外泄和团伙套利三个薄弱点逐个攻坚，把排查工具、线上工单和识别模型直接做进系统。"
+          lead="针对体育盘口及团伙套利两类高危风险场景开展专项治理，将排查工具、三轨识别及代理打负识别模型固化至风控系统。"
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">5.0</span>专项升级
         </ChapterTitle>
@@ -86,7 +86,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 6.0 后续计划 */}
       <section id="section-6.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
-          lead="接下来主抓三件事：会员云盾每周校准并扩大直出比例、把代理云盾修稳、全面切到动态派单，保质完成年底编制和安全收口。"
+          lead="后续重点推进三项工作：持续每周校准会员云盾策略并提升系统直出占比、完善代理云盾稳定性、全面切换至动态派单机制，确保年底编制与安全目标按期收口。"
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">6.0</span>后续计划
         </ChapterTitle>

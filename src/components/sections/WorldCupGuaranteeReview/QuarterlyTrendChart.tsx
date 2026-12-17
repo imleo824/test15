@@ -34,6 +34,7 @@ export interface QuarterlyPoint {
 export interface QuarterlyTrendConfig {
   unit: string;
   chartType: "bar" | "line" | "barLine";
+  seriesLabel?: string;
   seriesLabels?: [string, string];
   data: QuarterlyPoint[];
   yDomain: [number, number];
@@ -54,6 +55,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
   const {
     unit,
     chartType,
+    seriesLabel,
     seriesLabels,
     data,
     yDomain,
@@ -62,20 +64,43 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
 
   return (
     <div className="w-full">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mb-1.5 text-[11.5px] text-[#57534e] leading-none">
+        {chartType === "barLine" && seriesLabels ? (
+          <div className="flex items-center gap-3.5">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 bg-[#cfcbc2] inline-block shrink-0" aria-hidden="true" />
+              <span>{seriesLabels[0]}</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[#1b3b82] font-medium">
+              <span className="w-2.5 h-0.5 bg-[#1b3b82] inline-block shrink-0 relative" aria-hidden="true">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1b3b82] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" />
+              </span>
+              <span>{seriesLabels[1]}</span>
+            </span>
+          </div>
+        ) : (
+          <div className="flex items-center gap-3">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 bg-[#cfcbc2] inline-block shrink-0" aria-hidden="true" />
+              <span>{seriesLabel ?? unit}</span>
+            </span>
+          </div>
+        )}
+      </div>
       <div className={`w-full ${heightClass}`}>
         <ResponsiveContainer width="100%" height="100%">
           {chartType === "barLine" ? (
             <ComposedChart
               data={data}
-              margin={{ top: 32, right: 28, left: 28, bottom: 4 }}
+              margin={{ top: 28, right: 12, left: 6, bottom: 2 }}
             >
               <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
               <XAxis
                 dataKey="quarter"
                 interval={0}
                 padding={{
-                  left: data.length <= 2 ? 42 : 20,
-                  right: data.length <= 2 ? 42 : 20,
+                  left: data.length <= 2 ? 32 : 10,
+                  right: data.length <= 2 ? 32 : 10,
                 }}
                 tick={{ ...chartAxisTick, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
                 axisLine={{ stroke: chartColors.line }}
@@ -225,13 +250,13 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
           ) : chartType === "bar" ? (
             <BarChart
               data={data}
-              margin={{ top: 30, right: 20, left: 20, bottom: 4 }}
+              margin={{ top: 28, right: 12, left: 6, bottom: 2 }}
             >
               <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
               <XAxis
                 dataKey="quarter"
                 interval={0}
-                padding={{ left: 16, right: 16 }}
+                padding={{ left: 10, right: 10 }}
                 tick={{ ...chartAxisTick, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
                 axisLine={{ stroke: chartColors.line }}
                 tickLine={false}
@@ -292,13 +317,13 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
           ) : (
             <LineChart
               data={data}
-              margin={{ top: 32, right: 32, left: 32, bottom: 4 }}
+              margin={{ top: 28, right: 20, left: 16, bottom: 2 }}
             >
               <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
               <XAxis
                 dataKey="quarter"
                 interval={0}
-                padding={{ left: 26, right: 26 }}
+                padding={{ left: 18, right: 18 }}
                 tick={{ ...chartAxisTick, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
                 axisLine={{ stroke: chartColors.line }}
                 tickLine={false}
