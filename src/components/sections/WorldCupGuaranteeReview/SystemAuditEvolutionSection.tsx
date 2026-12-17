@@ -5,6 +5,7 @@ import { SmartDispatchOrderStructure } from "./SmartDispatchOrderStructure";
 import { MonthlyQualityTrendChart } from "./MonthlyQualityTrendChart";
 import { SystemAuditMonthlyTrendChart } from "./SystemAuditMonthlyTrendChart";
 import { CloudShieldTopLevelFramework } from "./CloudShieldTopLevelFramework";
+import { CloudShieldAuditChallenges } from "./CloudShieldAuditChallenges";
 import { CloudShieldSystemDetails } from "./CloudShieldSystemDetails";
 import { CloudShieldLogicArchitecture } from "./CloudShieldLogicArchitecture";
 
@@ -160,13 +161,14 @@ export const SystemAuditEvolutionSection: React.FC = () => {
       {/* 顶层架构：云盾三层框架及体系细则 */}
       <div id="section-cloud-shield-system" className="report-subsection-stack">
         <CloudShieldTopLevelFramework />
+        <CloudShieldAuditChallenges />
         <CloudShieldSystemDetails />
       </div>
 
-      {/* 4.3 云盾体系：既有收益 */}
-      <section id="section-4.3" className="scroll-mt-6 report-module-stack">
+      {/* 4.4 云盾体系：阶段收益 */}
+      <section id="section-4.4" className="scroll-mt-6 report-module-stack">
         <ReportSectionHeader
-          title="4.3 云盾体系：阶段收益"
+          title="4.4 云盾体系：阶段收益"
         />
 
         {/* 破除“减人必降质/降效”误区，持续剥离不合理环节 */}
@@ -282,10 +284,10 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         </div>
       </section>
 
-      {/* 4.4 云盾体系：出单结构（体系收官总结与新目标） */}
-      <section id="section-4.4" className="scroll-mt-6 report-module-stack">
+      {/* 4.5 云盾体系：出单结构（体系收官总结与新目标） */}
+      <section id="section-4.5" className="scroll-mt-6 report-module-stack">
         <ReportSectionHeader
-          title="4.4 云盾体系：出单结构"
+          title="4.5 云盾体系：出单结构"
           rightContent="当前收口 · 下一阶段目标"
         />
 

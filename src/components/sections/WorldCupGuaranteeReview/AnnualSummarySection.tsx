@@ -293,7 +293,7 @@ const coreConcepts: ConceptShiftItem[] = [
     ],
     nowTitle: "L0–L3 四层全平台防线",
     nowDesc:
-      "按岗拆权（L0）、敏感熔断（L1）、线上工单留痕（L2）加独立日巡追责（L3）。",
+      "按岗拆权（L0）、敏感信息治理（L1）、线上工单留痕（L2）加独立日巡追责（L3）。",
   },
 ];
 

@@ -1,280 +1,181 @@
 import React from "react";
 import { ReportSectionHeader } from "../../ReportSections";
+import { highlightNumbers } from "./utils";
 
-interface ArchTier {
+interface DefenseLayerRow {
   level: string;
   name: string;
-  corePrinciple: string;
-  status: "执行中" | "可加强";
-  line1: string;
-  line2: string;
+  focus: string;
+  anchor: string;
+  problem: string;
+  change: string;
+  outcome: string;
+  status: "可加强" | "执行中";
+  statusDetail: string;
+  isFoundation?: boolean;
 }
 
-const frontlineTiers: ArchTier[] = [
+const DEFENSE_LAYERS: DefenseLayerRow[] = [
   {
     level: "L0",
     name: "源头控制",
-    corePrinciple: "权限模式升级",
+    focus: "权限模式升级",
+    anchor: "#section-3.1",
+    problem: "一线及对接角色可跨范围调阅客户资料，未按职责范围与服务对象做权限隔离。",
+    change: "拆分为「长期、绑定关系、凭单」三档授权，对接角色仅查绑定客户、工单审完即销。",
+    outcome: "实现按绑定关系隔离、按单授权与审完即销，从入口严控敏感资料接触面。",
     status: "可加强",
-    line1: "拆为长期（专岗）、临时（到期回收）",
-    line2: "与凭单（审完即销）三档权限",
+    statusDetail: "长期已支持 · 绑定关系/凭单待支持",
   },
   {
     level: "L1",
-    name: "行为防线",
-    corePrinciple: "敏感操作限制",
+    name: "敏感信息治理",
+    focus: "跨体系收口与权限收紧",
+    anchor: "#section-3.2",
+    problem:
+      "部分敏感字段分散在不同模块页面乃至财务中台等独立体系中，统一管理与收口易遗漏且成本高。",
+    change:
+      "盘点分散字段并建立跨体系统一收口口径，同步按最小必要原则回收非必要查看权限。",
+    outcome: "消除跨体系分散带来的遗漏与高维护成本，阻断非核心岗位明文接触。",
     status: "可加强",
-    line1: "敏感字段全掩码 · 限导出与高频熔断",
-    line2: "改卡 / 改密走双人复核 + 提款冷却",
+    statusDetail: "权限回收执行中 · 跨体系待收口",
   },
   {
     level: "L2",
     name: "流转管控",
-    corePrinciple: "风控工单治理",
+    focus: "风控工单治理",
+    anchor: "#section-3.3",
+    problem: "跨部门长期依赖线下群明文报单与核对，流转过程缺乏留痕与权限隔离。",
+    change: "关停冗余对接群、高敏业务全面迁入后台工单，并从源头改造消减无效单。",
+    outcome: "大幅压降无效咨询单量，高敏审核业务全部实现线上留痕可追溯。",
     status: "执行中",
-    line1: "关停 20+ 非受控群聊，取消线下核对",
-    line2: "11 项高风险业务全转后台工单留痕",
+    statusDetail: "高敏已转线上 · 低敏待配合切换",
+  },
+  {
+    level: "L3",
+    name: "独立监督",
+    focus: "专职角色巡检",
+    anchor: "#section-3.4",
+    problem: "缺少独立日常稽查防线，越权查敏、派错及异常操作难以及时发现止损。",
+    change: "设立「敏感组 + 稽查组」双线日巡，每日核清操作日志并开展 IM 与外部钓鱼排查。",
+    outcome: "明文查看显著收敛并形成常态化追责震慑，筑牢全链路兜底防线。",
+    status: "执行中",
+    statusDetail: "敏感组 & 稽查组常态日巡",
+    isFoundation: true,
   },
 ];
 
 export const SafetyArchitectureDiagram: React.FC = () => {
   return (
     <div className="w-full report-module-stack">
-      <ReportSectionHeader
-        title="顶层架构：四道安全防线（L0 ➔ L3）"
-      />
-
-      {/* 桌面端：四层安全防线架构图谱 */}
-      <div className="hidden lg:block bg-[#f3f1ec]/55 border-y border-[#e5e2da] px-5 py-4">
-        <div className="flex items-center justify-between gap-4 pb-3 border-b border-[#e5e2da] text-xs">
-          <span className="font-bold text-[#141413] text-sm">
-            L0–L3 防线流转
+      <div className="flex flex-wrap items-baseline justify-between gap-4">
+        <ReportSectionHeader title="顶层架构：四道安全防线（L0 ➔ L3）" />
+        <div className="flex items-center gap-5 text-xs font-medium text-[#57534e]">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 bg-[#9a3412] inline-block" />
+            <span className="text-[#9a3412] font-semibold">可加强（持续加固）</span>
           </span>
-          <div className="flex items-center gap-5 text-[#57534e] font-medium">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-3 h-[2.5px] bg-[#9a3412] inline-block" />
-              <span className="text-[#9a3412]">可加强（持续加固中）</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-3 h-[2.5px] bg-[#1b3b82] inline-block" />
-              <span className="text-[#1b3b82]">执行中（常态运行）</span>
-            </span>
-          </div>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 bg-[#1b3b82] inline-block" />
+            <span className="text-[#1b3b82] font-semibold">执行中（常态运行）</span>
+          </span>
         </div>
-
-        <svg
-          viewBox="0 0 1120 272"
-          className="w-full h-auto select-none block pt-2"
-          role="img"
-          aria-label="四道安全防线架构图：业务访问与操作请求依次经过 L0 源头控制权限分级、L1 行为防线脱敏熔断、L2 流转管控工单留痕三道前置闸门，全过程同步汇入底部 L3 独立监督专职巡检追责"
-        >
-          {/* 起点：操作请求入口 */}
-          <rect x="16" y="48" width="108" height="82" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1" />
-          <line x1="16" y1="48" x2="124" y2="48" stroke="#57534e" strokeWidth="2.5" />
-          <text
-            x="70"
-            y="84"
-            textAnchor="middle"
-            fill="#141413"
-            fontSize="13.5"
-            fontWeight="700"
-            fontFamily="var(--font-sans, sans-serif)"
-          >
-            业务操作
-          </text>
-          <text
-            x="70"
-            y="105"
-            textAnchor="middle"
-            fill="#57534e"
-            fontSize="12"
-            fontFamily="var(--font-sans, sans-serif)"
-          >
-            操作请求入口
-          </text>
-
-          {/* 入口 -> L0 */}
-          <line x1="124" y1="89" x2="152" y2="89" stroke="#57534e" strokeWidth="1.4" />
-          <polygon points="151,85.5 159,89 151,92.5" fill="#57534e" />
-
-          {/* L0 源头控制 */}
-          <g>
-            <rect x="160" y="22" width="268" height="132" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1" />
-            <line x1="160" y1="22" x2="428" y2="22" stroke="#9a3412" strokeWidth="3" />
-            <text x="178" y="50" fill="#78716c" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              L0
-            </text>
-            <text x="200" y="50" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              源头控制
-            </text>
-            <text x="410" y="50" textAnchor="end" fill="#9a3412" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              可加强
-            </text>
-            <line x1="178" y1="62" x2="410" y2="62" stroke="#e5e2da" strokeWidth="1" />
-            <text x="178" y="85" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              权限模式升级
-            </text>
-            <text x="178" y="110" fill="#292524" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
-              拆分为长期（专岗）、临时（限期回收）
-            </text>
-            <text x="178" y="130" fill="#292524" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
-              与凭单（单结权销）三档权限
-            </text>
-          </g>
-
-          {/* L0 -> L1 */}
-          <line x1="428" y1="89" x2="460" y2="89" stroke="#57534e" strokeWidth="1.4" />
-          <polygon points="459,85.5 467,89 459,92.5" fill="#57534e" />
-
-          {/* L1 行为防线 */}
-          <g>
-            <rect x="468" y="22" width="276" height="132" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1" />
-            <line x1="468" y1="22" x2="744" y2="22" stroke="#9a3412" strokeWidth="3" />
-            <text x="486" y="50" fill="#78716c" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              L1
-            </text>
-            <text x="508" y="50" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              行为防线
-            </text>
-            <text x="726" y="50" textAnchor="end" fill="#9a3412" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              可加强
-            </text>
-            <line x1="486" y1="62" x2="726" y2="62" stroke="#e5e2da" strokeWidth="1" />
-            <text x="486" y="85" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              敏感操作限制
-            </text>
-            <text x="486" y="110" fill="#292524" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
-              敏感字段全掩码 · 限导出与高频熔断
-            </text>
-            <text x="486" y="130" fill="#292524" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
-              改卡 / 改密走双人复核 + 提款冷却
-            </text>
-          </g>
-
-          {/* L1 -> L2 */}
-          <line x1="744" y1="89" x2="776" y2="89" stroke="#57534e" strokeWidth="1.4" />
-          <polygon points="775,85.5 783,89 775,92.5" fill="#57534e" />
-
-          {/* L2 流转管控 */}
-          <g>
-            <rect x="784" y="22" width="320" height="132" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.2" />
-            <line x1="784" y1="22" x2="1104" y2="22" stroke="#1b3b82" strokeWidth="3" />
-            <text x="802" y="50" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              L2
-            </text>
-            <text x="824" y="50" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              流转管控
-            </text>
-            <text x="1086" y="50" textAnchor="end" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              执行中
-            </text>
-            <line x1="802" y1="62" x2="1086" y2="62" stroke="#e5e2da" strokeWidth="1" />
-            <text x="802" y="85" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              风控工单治理
-            </text>
-            <text x="802" y="110" fill="#292524" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
-              关停 20+ 非受控群聊，取消线下核对
-            </text>
-            <text x="802" y="130" fill="#292524" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
-              11 项高风险业务全转后台工单留痕
-            </text>
-          </g>
-
-          {/* L0 / L1 / L2 全程日志注入 L3 独立监督轨 */}
-          {[294, 606, 944].map((cx) => (
-            <g key={cx}>
-              <line
-                x1={cx}
-                y1="154"
-                x2={cx}
-                y2="184"
-                stroke="#1b3b82"
-                strokeWidth="1.2"
-                strokeDasharray="3.5 3"
-              />
-              <polygon points={`${cx - 3.5},183 ${cx + 3.5},183 ${cx},190`} fill="#1b3b82" />
-            </g>
-          ))}
-
-          {/* 底部通栏：L3 独立监督轨 */}
-          <g>
-            <rect x="16" y="191" width="1088" height="68" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.2" />
-            <line x1="16" y1="191" x2="1104" y2="191" stroke="#1b3b82" strokeWidth="2.5" />
-            <text x="36" y="219" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              L3
-            </text>
-            <text x="58" y="219" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              独立监督 · 专职角色巡检
-            </text>
-            <text x="276" y="219" textAnchor="start" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              · 执行中
-            </text>
-            <text x="36" y="243" fill="#292524" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-              专人每天审计操作日志：核查明文查看、红利派错、参数修改、异常登录、批量导出及 IM 外发
-            </text>
-            <text
-              x="1084"
-              y="222"
-              textAnchor="end"
-              fill="#1b3b82"
-              fontSize="16"
-              fontWeight="700"
-              fontFamily="var(--font-sans, sans-serif)"
-            >
-              追责 192 人 · 挽损 63,423 U
-            </text>
-            <text
-              x="1084"
-              y="243"
-              textAnchor="end"
-              fill="#57534e"
-              fontSize="12"
-              fontFamily="var(--font-sans, sans-serif)"
-            >
-              敏感组 + 稽查组当天核清
-            </text>
-          </g>
-        </svg>
       </div>
 
-      {/* 移动端：四道纵深防线纵向递进卡片 */}
-      <div className="lg:hidden space-y-3">
-        {frontlineTiers.map((tier) => {
-          const isActive = tier.status === "执行中";
-          return (
-            <div
-              key={tier.level}
-              className={`bg-[#f3f1ec] p-4 border-t-[2.5px] space-y-1.5 ${
-                isActive ? "border-t-[#1b3b82]" : "border-t-[#9a3412]"
-              }`}
-            >
-              <div className="flex items-baseline justify-between gap-2">
-                <div className="font-bold text-[#141413] text-[15px] tabular-nums">
-                  <span className="text-[#78716c] font-semibold text-xs mr-1.5">{tier.level}</span>
-                  {tier.name} · {tier.corePrinciple}
-                </div>
-                <span className={`text-xs font-semibold ${isActive ? "text-[#1b3b82]" : "text-[#9a3412]"}`}>
-                  {tier.status}
-                </span>
-              </div>
-              <p className="text-[13px] text-[#292524] leading-relaxed">
-                {tier.line1}；{tier.line2}。
-              </p>
-            </div>
-          );
-        })}
+      {/* 自上而下四层结构矩阵 */}
+      <div className="border-t-[2px] border-t-[#141413] border-b border-b-[#cfcbc2] bg-[#faf9f6]">
+        {/* 桌面端列头 */}
+        <div className="hidden lg:grid lg:grid-cols-[196px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_148px] gap-x-6 px-5 py-2.5 bg-[#f3f1ec] border-b border-[#dcd8ce] text-[12.5px] font-bold text-[#57534e]">
+          <div>防线层级 · 定位</div>
+          <div>改造前问题</div>
+          <div>核心变化</div>
+          <div>解决效果</div>
+          <div className="text-right">当前状态</div>
+        </div>
 
-        <div className="bg-[#eef2f7]/80 p-4 border-t-[2.5px] border-t-[#1b3b82] space-y-1.5">
-          <div className="flex items-baseline justify-between gap-2">
-            <div className="font-bold text-[#141413] text-[15px] tabular-nums">
-              <span className="text-[#1b3b82] font-semibold text-xs mr-1.5">L3</span>
-              独立监督 · 专职角色巡检
-            </div>
-            <span className="text-xs font-semibold text-[#1b3b82]">执行中</span>
-          </div>
-          <p className="text-[13px] text-[#292524] leading-relaxed">
-            全量操作日志独立审计，日巡明文、红利、改参、登录及 IM 外发风险，累计追责 192 人 · 挽损罚没 63,423 U。
-          </p>
+        <div className="divide-y divide-[#e5e2da]">
+          {DEFENSE_LAYERS.map((layer) => {
+            const isExecuting = layer.status === "执行中";
+            return (
+              <div
+                key={layer.level}
+                className={`border-l-[3.5px] px-4 sm:px-5 py-4 lg:grid lg:grid-cols-[196px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_148px] gap-x-6 gap-y-3 items-start ${
+                  isExecuting ? "border-l-[#1b3b82]" : "border-l-[#9a3412]"
+                } ${layer.isFoundation ? "bg-[#eef2f7]/55" : ""}`}
+              >
+                {/* 第 1 列：层级定位 + 锚点 */}
+                <div className="flex items-start justify-between gap-3 lg:block">
+                  <a href={layer.anchor} className="group inline-flex flex-col gap-0.5 no-underline">
+                    <div className="flex items-baseline gap-2 tabular-nums">
+                      <span
+                        className={`text-xs font-bold ${
+                          isExecuting ? "text-[#1b3b82]" : "text-[#9a3412]"
+                        }`}
+                      >
+                        {layer.level}
+                      </span>
+                      <span className="font-display text-[16.5px] font-bold text-[#141413] group-hover:text-[#1b3b82] group-hover:underline underline-offset-4">
+                        {layer.name}
+                      </span>
+                    </div>
+                    <div className="text-xs font-semibold text-[#57534e]">
+                      {layer.focus} <span className="text-[#1b3b82]">↘</span>
+                    </div>
+                  </a>
+
+                  {/* 移动端状态 */}
+                  <div className="lg:hidden text-right shrink-0">
+                    <span
+                      className={`text-xs font-bold ${
+                        isExecuting ? "text-[#1b3b82]" : "text-[#9a3412]"
+                      }`}
+                    >
+                      {layer.status}
+                    </span>
+                    <div className="text-[11px] text-[#57534e] mt-0.5">{layer.statusDetail}</div>
+                  </div>
+                </div>
+
+                {/* 第 2 列：改造前问题 */}
+                <div className="space-y-0.5">
+                  <div className="lg:hidden text-[11px] font-bold text-[#78716c]">改造前问题</div>
+                  <p className="text-[13px] text-[#57534e] leading-[1.64]">
+                    {highlightNumbers(layer.problem)}
+                  </p>
+                </div>
+
+                {/* 第 3 列：核心变化 */}
+                <div className="space-y-0.5">
+                  <div className="lg:hidden text-[11px] font-bold text-[#141413]">核心变化</div>
+                  <p className="text-[13px] text-[#141413] font-medium leading-[1.64]">
+                    {highlightNumbers(layer.change)}
+                  </p>
+                </div>
+
+                {/* 第 4 列：解决效果 */}
+                <div className="space-y-0.5">
+                  <div className="lg:hidden text-[11px] font-bold text-[#1b3b82]">解决效果</div>
+                  <p className="text-[13px] text-[#292524] leading-[1.64]">
+                    {highlightNumbers(layer.outcome)}
+                  </p>
+                </div>
+
+                {/* 第 5 列：当前状态 */}
+                <div className="hidden lg:flex flex-col items-end text-right gap-0.5">
+                  <span
+                    className={`text-[13px] font-bold ${
+                      isExecuting ? "text-[#1b3b82]" : "text-[#9a3412]"
+                    }`}
+                  >
+                    {layer.status}
+                  </span>
+                  <span className="text-[11.5px] text-[#57534e] leading-snug">
+                    {layer.statusDetail}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

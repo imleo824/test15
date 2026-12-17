@@ -93,10 +93,10 @@ export const InternalControlSection: React.FC = () => {
           title="L3.1 敏感信息监控"
         />
 
-        {/* 核心风控结论：明文与导出防线已生效，红利流水错派为当前唯一回归敞口 */}
+        {/* 核心风控结论 */}
         <div className="report-thesis-rule">
           {highlightNumbers(
-            "防线效果：姓名明文查看降到日均 [[0–4 条]]、数据导出 [[零泄露]]，异常登录全部封号；只有 [[红利流水派错环比大涨 152%]]（1,142 人涉资 17.13 万）出现反弹，需要优先补上前置核对。"
+            "巡检结论：全站点明文查看已压降至日均 [[0–4 条]]、数据导出保持[[零泄露]]且异常 IP 全部封禁；当前主要反弹项为[[红利流水派错]]，需优先补齐前置二次校验。"
           )}
         </div>
 
@@ -151,22 +151,22 @@ export const InternalControlSection: React.FC = () => {
       <div className="report-module-stack">
         <ReportSubsectionHeader title="L3.2 稽查违规监控" />
 
-        {/* 上下排布：挽损总计在上，构成比例条与明细在下 */}
-        <div className="bg-[#f3f1ec] px-6 sm:px-8 py-7 space-y-6">
-          <div className="space-y-1.5 tabular-nums">
-            <div className="text-xs font-medium text-[#57534e]">稽查处理与挽回总计</div>
-            <strong className="block text-3xl sm:text-[34px] font-bold text-[#1b3b82] tracking-tight leading-none">
+        {/* 挽损总计与构成比例 */}
+        <div className="bg-[#f3f1ec] px-5 sm:px-7 py-5 space-y-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 tabular-nums">
+            <div className="text-xs font-semibold text-[#57534e]">稽查处理与挽回总计</div>
+            <strong className="text-2xl sm:text-[28px] font-bold text-[#1b3b82] tracking-tight leading-none">
               192 人 · 63,423 U
             </strong>
           </div>
 
-          <div className="space-y-4">
-            <div className="flex w-full h-2.5 overflow-hidden bg-[#e5e2da]">
+          <div className="space-y-3">
+            <div className="flex w-full h-2 overflow-hidden bg-[#e5e2da]">
               <div style={{ width: "51.7%" }} className="bg-[#1b3b82]" title="严重违规追责 32,799 U" />
               <div style={{ width: "48.3%" }} className="bg-[#141413]" title="纪律惩戒罚款 30,624 U" />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-4 tabular-nums">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3 tabular-nums">
               <div>
                 <div className="flex items-center gap-1.5 text-xs text-[#57534e]">
                   <span className="w-2 h-2 bg-[#1b3b82] shrink-0" />

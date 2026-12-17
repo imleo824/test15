@@ -1,7 +1,6 @@
 import React from "react";
 import { ReportSectionHeader } from "../../ReportSections";
 import { SafetyArchitectureDiagram } from "./SafetyArchitectureDiagram";
-import { SafetyTopLevelArchitecture } from "./SafetyTopLevelArchitecture";
 import { PermissionStructureSection } from "./PermissionStructureSection";
 import { SecurityUpgradeSection } from "./SecurityUpgradeSection";
 import { TgGovernanceSection } from "./TgGovernanceSection";
@@ -10,11 +9,8 @@ import { InternalControlSection } from "./InternalControlSection";
 export const SafetyComplianceSection: React.FC = () => {
   return (
     <div id="section-safety-compliance" className="report-chapter-content">
-      {/* 3.0 章节开头：安全合规分层防御架构与改造对照 */}
-      <div className="report-subsection-stack">
-        <SafetyArchitectureDiagram />
-        <SafetyTopLevelArchitecture />
-      </div>
+      {/* 3.0 章节开头：四道安全防线顶层架构（L0 ➔ L3） */}
+      <SafetyArchitectureDiagram />
 
       {/* 3.1 L0 源头控制 · 权限模式升级 */}
       <section id="section-3.1" className="scroll-mt-6 report-module-stack">
@@ -22,9 +18,9 @@ export const SafetyComplianceSection: React.FC = () => {
         <PermissionStructureSection />
       </section>
 
-      {/* 3.2 L1 行为防线 · 敏感操作限制 */}
+      {/* 3.2 L1 敏感信息治理 · 跨体系收口与权限收紧 */}
       <section id="section-3.2" className="scroll-mt-6 report-module-stack">
-        <ReportSectionHeader title="3.2 L1 行为防线 · 敏感操作限制" />
+        <ReportSectionHeader title="3.2 L1 敏感信息治理 · 跨体系收口与权限收紧" />
         <SecurityUpgradeSection />
       </section>
 

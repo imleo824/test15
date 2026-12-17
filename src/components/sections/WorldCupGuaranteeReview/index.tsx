@@ -54,7 +54,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 3.0 安全合规 */}
       <section id="section-3.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
-          lead="围绕「L0 拆权 — L1 熔断 — L2 工单 — L3 巡检」建立四层全平台安全合规防线，已封堵明文查看、批量导出及线下群传图等数据泄密风险，当前重点整改红利流水人工错派环节。"
+          lead="围绕「L0 源头控制 — L1 敏感信息治理 — L2 流转管控 — L3 独立监督」建立四层全平台安全合规防线，解决敏感字段分散在各模块页面及财务中台等独立体系中易遗漏、收口成本高的问题，并收紧敏感权限、封堵线下传图风险。"
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">3.0</span>安全合规
         </ChapterTitle>
