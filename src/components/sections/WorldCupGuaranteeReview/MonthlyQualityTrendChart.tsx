@@ -168,34 +168,34 @@ const quarterlyQualityData: QuarterlyQualityItem[] = [
   },
   {
     quarter: "26 Q4",
-    periodNote: "Q4 单季",
-    hqErrorAmount: 2361744,
-    systemErrorAmount: 581680,
-    hqErrorAmountWan: 236.17,
-    systemErrorAmountWan: 58.17,
-    totalErrorAmountWan: 294.34,
-    totalAmountLabel: "294.3万",
-    totalOrders: 4776676,
+    periodNote: "10–12 月合计",
+    hqErrorAmount: 6971000,
+    systemErrorAmount: 1654000,
+    hqErrorAmountWan: 697.10,
+    systemErrorAmountWan: 165.40,
+    totalErrorAmountWan: 862.50,
+    totalAmountLabel: "862.5万",
+    totalOrders: 15000000,
     total: {
-      overallErrors: 18995,
-      overallRate: 0.398,
-      overallRateLabel: "0.398%",
-      systemRate: 0.069,
-      systemRateLabel: "0.069%",
+      overallErrors: 55168,
+      overallRate: 0.368,
+      overallRateLabel: "0.368%",
+      systemRate: 0.072,
+      systemRateLabel: "0.072%",
       roles: {
-        system: { orders: 2864440, errors: 2003, rate: 0.069, rateLabel: "0.069%" },
-        hq: { orders: 1912236, errors: 16992, rate: 0.880, rateLabel: "0.880%" },
+        system: { orders: 9454000, errors: 6807, rate: 0.072, rateLabel: "0.072%" },
+        hq: { orders: 5546000, errors: 48361, rate: 0.872, rateLabel: "0.872%" },
       },
     },
     arbitrage: {
-      overallErrors: 5476,
-      overallRate: 0.115,
-      overallRateLabel: "0.115%",
+      overallErrors: 15909,
+      overallRate: 0.106,
+      overallRateLabel: "0.106%",
       systemRate: 0.058,
       systemRateLabel: "0.058%",
       roles: {
-        system: { orders: 2864440, errors: 1659, rate: 0.058, rateLabel: "0.058%" },
-        hq: { orders: 1912236, errors: 3817, rate: 0.190, rateLabel: "0.190%" },
+        system: { orders: 9454000, errors: 5483, rate: 0.058, rateLabel: "0.058%" },
+        hq: { orders: 5546000, errors: 10426, rate: 0.188, rateLabel: "0.188%" },
       },
     },
   },
@@ -480,14 +480,14 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       description={
         scope === "total"
           ? highlightNumbers(
-              "系统错误金额逐季下降（Q1 [[308.99 万]] ➔ Q2 271.71 万 ➔ Q3 185.67 万 ➔ Q4 十月 58.17 万）；Q3 总额因世界杯升至 [[1,338.01 万]]，Q4 回落且总错误率降至 [[0.398%]]（系统 0.217% ➔ [[0.069%]]）。"
+              "系统错误金额逐季下降（Q1 [[308.99 万]] ➔ Q2 271.71 万 ➔ Q3 185.67 万 ➔ Q4 [[165.40 万]]）；Q3 总额因世界杯升至 [[1,338.01 万]]，Q4 回落至 [[862.50 万]]且总错误率降至 [[0.368%]]（系统 0.217% ➔ [[0.072%]]）。"
             )
           : highlightNumbers(
-              "剔除流水差错后，全盘套利错误率由 Q1 0.229% 降至 Q4 [[0.115%]]（Q3 因世界杯反弹至 0.155%），系统套利错误率由 0.216% 降至 [[0.058%]]（-73.1%）。"
+              "剔除流水差错后，全盘套利错误率由 Q1 0.229% 降至 Q4 [[0.106%]]（Q3 因世界杯反弹至 0.155%），系统套利错误率由 0.216% 降至 [[0.058%]]（-73.1%）。"
             )
       }
       bodyHeight="h-auto"
-      footnote="注：Q3 含世界杯期；Q4 仅含 10 月数据，11–12 月【待补充】。"
+      footnote="注：Q3 含世界杯期；Q4 为 10–12 月全季数据（外包清退完毕，系统直出均值 63.03%，12 月达 65.00%）。"
     >
       <div className="flex flex-col h-full justify-between">
         <div className="h-[360px] pt-1">

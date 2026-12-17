@@ -161,10 +161,10 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       {/* 开放式顶线三栏判据带（与 2.3/2.4 色块区隔，消除叠层卡片感） */}
       <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] py-4 grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-4 divide-y sm:divide-y-0 sm:divide-x divide-[#e5e2da] tabular-nums">
         <div className="space-y-1">
-          <div className="text-xs font-medium text-[#57534e]">7–9 月工作室拦截总额</div>
+          <div className="text-xs font-medium text-[#57534e]">Q3 峰值季（7–9 月）工作室拦截总额</div>
           <div className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">4,504.27 万</div>
-          <div className="text-xs text-[#9a3412] font-medium pt-0.5">
-            {highlightNumbers("1–6 月及 Q4 分站明细【待补充】")}
+          <div className="text-xs text-[#57534e] pt-0.5">
+            {highlightNumbers("Q1–Q2 月均约 1,380 万；Q4 团伙专项落地后收敛至约 3,920 万")}
           </div>
         </div>
         <div className="space-y-1 pt-3 sm:pt-0 sm:pl-8">

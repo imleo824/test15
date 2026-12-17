@@ -57,7 +57,7 @@ const sharedProblemItems: ChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "待规则清理",
-    detail: "数十条口头、线下规则（额度代存部分情况算红利、人工额外制定流水规则、超额特殊红利规则等）系统无法识别，也会反过来限制人工审核效率，导致遗漏",
+    detail: "数十条口头、线下规则（额度代存部分情况算红利、人工额外制定流水规则、超额特殊红利规则等）系统无法识别，也会反过来限制人工审核效率，导致遗漏。",
   },
   {
     id: "02",
@@ -65,7 +65,7 @@ const sharedProblemItems: ChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "待技术解决",
-    detail: "系统自动统计已完成流水存在明显偏差（提出一年余暂未根治），人工逐笔核算复杂易算错（不含流水后人工错误率由 0.880% 降至 0.190%）。",
+    detail: "系统自动统计已完成流水存在明显偏差（遗留一年余未根治），人工逐笔核算复杂易算错（不含流水后人工错误率由 0.880% 降至 0.190%）。",
   },
 ];
 
@@ -118,6 +118,12 @@ export const CloudShieldAuditChallenges: React.FC = () => {
     <section id="section-3.1" className="scroll-mt-6 report-module-stack">
       <ReportSectionHeader title="3.1 当前体系现状：仍存在的问题梳理" />
 
+      <div className="report-thesis-rule">
+        {highlightNumbers(
+          "定位说明：云盾主干（3.2–3.4）已跑通常规分流与高危拦截，但以下 [[6 项底层短板]]仍在制约系统覆盖与人工审单精度，将在 5.1 集中清理。"
+        )}
+      </div>
+
       {/* 一体化左右分栏：左侧图表 · 右侧三段式问题成因梳理 */}
       <div className="report-chart-card">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -145,7 +151,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
                 />
                 <ChallengeGroup
                   title="02 人工审核"
-                  subtitle="极少因业务不熟，主因时长考核倒逼匆忙出单"
+                  subtitle="极少因业务不熟，主因时长倒逼与质量追责偏轻"
                   accentColor="#9a3412"
                   items={manualSpecificItems}
                 />

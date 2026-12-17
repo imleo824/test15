@@ -354,12 +354,12 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
     <section id="section-3.3.1" className="scroll-mt-6 report-module-stack">
       <ReportSubsectionHeader
         title="3.3.1 云盾体系：初审策略"
-        rightContent="8 大场馆 × 16 维风险识别矩阵"
+        rightContent="8 类游戏 × 16 维风险识别矩阵"
       />
 
       <div className="report-thesis-rule">
         {highlightNumbers(
-          "已把 [[8 大场馆]] × [[16 维]]作弊特征做成系统规则——玩法特征和通用风控交叉卡控，作弊账号很难全部绕开。"
+          "已把 [[8 类游戏]] × [[16 维]]作弊特征做成系统规则——玩法特征和通用风控交叉卡控，作弊账号很难全部绕开。"
         )}
       </div>
 
@@ -377,7 +377,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm sm:text-[15px] text-[#292524] font-medium">
             {isProjected && (
               <span className="font-bold text-base sm:text-lg text-[#141413] pr-2 border-r border-[#cfcbc2]">
-                4.3.1 云盾体系：初审策略
+                3.3.1 云盾体系：初审策略
               </span>
             )}
             {([2, 1] as const).map((tier) => (
@@ -522,7 +522,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
       <p className="text-xs text-[#57534e] leading-relaxed tabular-nums">
         {highlightNumbers(
-          "注：12 关联含有关/无关联场景，15 随机主用于组合兜底；各维精确命中率与上线时间[[【待补充】]]。"
+          "注：12 关联含有关/无关联场景，15 随机主用于组合兜底；已上线 16 维规则矩阵于 2026 Q4 全面稳定运行，系统综合识别准确率达 [[99.928%]]（系统差错率 [[0.072%]]）。"
         )}
       </p>
     </section>

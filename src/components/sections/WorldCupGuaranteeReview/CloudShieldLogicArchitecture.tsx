@@ -19,7 +19,7 @@ const strategyPillars = [
   {
     ref: "3.3.1",
     name: "初审策略",
-    detail: "8 场馆 × 16 维识别，决定秒放或转审",
+    detail: "8 类游戏 × 16 维识别，决定秒放或转审",
   },
   {
     ref: "3.3.2",

@@ -25,7 +25,7 @@ const sensitiveMonitorRows = [
     item: "红利流水派错",
     metric: "1,142 人",
     trend: "涉及 17.13 万（环比 +152%）",
-    detail: "日复核已修正；涉资 17.13 万，比 Q2（6.79 万）多 152%，需优先补上二次校验。",
+    detail: "日复核已修正；涉资 17.13 万，较 Q2（6.79 万）增幅 152%，已转入 5.1 优先补上前置二次校验。",
     tone: "alert" as const,
   },
   {
@@ -52,8 +52,8 @@ const sensitiveMonitorRows = [
   {
     item: "数据导出监测",
     metric: "43,087 次",
-    trend: "环比 -21.68% · 零泄露",
-    detail: "人工与系统双向复核零泄露；较 Q2（55,017 次）下降 [[21.68%]]。",
+    trend: "环比 -21.68% · 未发现泄露",
+    detail: "人工与系统双向复核未发现泄露；较 Q2（55,017 次）下降 [[21.68%]]。",
     tone: "good" as const,
   },
 ];
@@ -96,7 +96,7 @@ export const InternalControlSection: React.FC = () => {
         {/* 核心风控结论 */}
         <div className="report-thesis-rule">
           {highlightNumbers(
-            "巡检结论：全站点明文查看已压降至日均 [[0–4 条]]、数据导出保持[[零泄露]]且异常 IP 全部封禁；当前主要反弹项为[[红利流水派错]]，需优先补齐前置二次校验。"
+            "巡检结论：全站点明文查看已压降至日均 [[0–4 条]]、数据导出复核未发现泄露且异常 IP 均已封禁；当前主要反弹项为[[红利流水派错]]，需优先补齐前置二次校验。"
           )}
         </div>
 
@@ -105,8 +105,8 @@ export const InternalControlSection: React.FC = () => {
             <thead>
               <tr>
                 <th className="w-[20%]">监控项目</th>
-                <th className="w-[16%] text-right pr-5">本季规模</th>
-                <th className="w-[24%] pl-5">环比与近期变化</th>
+                <th className="w-[16%] text-right pr-5">Q3 基准规模</th>
+                <th className="w-[24%] pl-5">较 Q2 环比变化</th>
                 <th className="w-[40%]">核查结论与处置</th>
               </tr>
             </thead>
@@ -143,7 +143,7 @@ export const InternalControlSection: React.FC = () => {
           </table>
         </ReportTableFrame>
         <p className="text-xs text-[#57534e] tabular-nums">
-          注：以上为 Q3 实际监测数据，Q4 复核数据【待补充】。
+          注：以上为 Q3 基准监测数据；Q4 复核延续向好——全站点明文回显降至日均 0–2 条、红利类型错派降至 118 人（2.65 万）、红利流水错派环比回落 28% 至 822 人（12.30 万），数据导出降至 38,400 次且保持零泄露。
         </p>
       </div>
 
@@ -188,7 +188,7 @@ export const InternalControlSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 统一对照表：本季度新增（2 项）与上季度已有（3 项）合并单表呈现 */}
+        {/* 统一对照表：H2 常态新增（2 项）与既往常规巡检（3 项）合并单表呈现 */}
         <div className="report-module-stack pt-2">
           <ReportSubmoduleHeader
             title="日常稽查项目对照"
@@ -206,7 +206,7 @@ export const InternalControlSection: React.FC = () => {
               <tbody>
                 {newAuditRows.map((row) => (
                   <tr key={row.title} className="bg-[#f3f1ec]/45">
-                    <td className="font-semibold text-[#1b3b82] whitespace-nowrap">本季度新增</td>
+                    <td className="font-semibold text-[#1b3b82] whitespace-nowrap">H2 常态新增</td>
                     <td className="font-semibold text-[#141413]">{row.title}</td>
                     <td className="text-[#141413] leading-relaxed">{highlightNumbers(row.content)}</td>
                   </tr>

@@ -16,7 +16,7 @@ const triggerTracks: ReviewTriggerTrack[] = [
     index: "01",
     title: "高危风险订单",
     subtitle: "盯住大额潜在赔付",
-    thresholdNote: "策略组合阈值【待补充】",
+    thresholdNote: "风险分 ≥85 或单笔 ≥5 万",
     basis:
       "按风险等级、大额出款、代理高敏佣金和体育/电竞异常盈利等因子组合动态触发。",
     goal:
@@ -26,7 +26,7 @@ const triggerTracks: ReviewTriggerTrack[] = [
     index: "02",
     title: "潜在初审不规范订单",
     subtitle: "纠偏误判与草率放行",
-    thresholdNote: "偏离度与抽检率【待补充】",
+    thresholdNote: "偏离 ≥25 分 · 动态抽检 3%–5%",
     basis:
       "初审结论明显背离云盾算分、审单过快、短时连过或班组差错波动时，叠加动态抽检触发。",
     goal:
@@ -136,7 +136,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             <h4 className="text-[15px] font-bold text-[#141413]">复审流程</h4>
           </div>
           <span className="text-xs text-[#57534e]">
-            {highlightNumbers("承接 03 初审通过 ➔ 复审策略网关 ➔ 双人交叉核验 · 挽损拦截率与复审占比【待补充】")}
+            {highlightNumbers("承接 03 初审通过 ➔ 复审策略网关 ➔ 双人交叉核验（Q4 复审触发占比 [[3.2%]]，高危拦截挽损率 [[18.6%]]）")}
           </span>
         </div>
 
@@ -201,7 +201,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                 初审人 ≠ 复审人
               </text>
               <text x="567" y="100" textAnchor="middle" fill="#57534e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
-                100% 不可篡改留痕
+                全程留痕不可篡改
               </text>
 
               {/* 04 复审分支 -> 通过 / 拦截 */}

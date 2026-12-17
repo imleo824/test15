@@ -49,7 +49,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "清退压降",
         change: "-100%",
         accentChange: true,
-        explanation: "清退 133 名高差错外包（0 人 0 订单），月均节约人力成本近 100 万并减少错漏损失 50 万+，合计 [[150 万/月]]。",
+        explanation: "清退 133 名高差错外包（0 人 0 订单），月均节约人力成本近 100 万并减少错漏损失 50 万+，预计合计 [[150 万/月]]。",
       },
       {
         target: "总部人工",
@@ -58,7 +58,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "占比压降",
         change: "-12.5%",
         accentChange: false,
-        explanation: "剥离 25 万低效手工单及约 30 名富余人力（理论节约成本[[约 100 万/月]]），人力聚焦高危订单。",
+        explanation: "剥离 25 万低效手工单并释放约 30 个常规审核席位（对应人力成本[[约 100 万/月]]），主力全职聚焦高危疑难单。",
       },
     ],
   },
@@ -117,7 +117,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "质量领先",
         change: "26.5倍",
         accentChange: true,
-        explanation: "清退差错率高达 1.910% 的外包人员（[[0 人 0 订单]]），[[消除主要差错来源]]。",
+        explanation: "清退差错率高达 1.910% 的外包人员（[[0 人 0 订单]]），[[清除了主要差错来源]]。",
       },
       {
         target: "对比总部",
@@ -134,21 +134,21 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
 
 const convergenceProofs = [
   {
-    myth: "01 精简 ≠ 降标",
-    outcome: "成本降 · 人效升",
-    squeezed: "清退外包（133人）并剥离 25 万低效手工单，系统直出升至 65.0%",
+    myth: "01 成本账：剥离外包与手工单",
+    outcome: "降本减员",
+    squeezed: "清退 133 名高差错外包并剥离 25 万低效手工单，系统直出升至 65.0%",
     tone: "blue",
   },
   {
-    myth: "02 人少 ≠ 变慢",
+    myth: "02 时效账：秒放拉低均长",
     outcome: "全盘提速 +28.2%",
-    squeezed: "常规单由系统自动放行替代人工审理（8分 ➔ 15秒内），加权均长降至 2.96 分",
+    squeezed: "65% 常规单 15 秒内直出，带动 500 万单加权均长由 4.13 分降至 2.96 分",
     tone: "teal",
   },
   {
-    myth: "03 放量 ≠ 放水",
-    outcome: "差错再降 1.96 倍",
-    squeezed: "消除 1.910% 高差错外包与人工波动，差错率降至 0.072%",
+    myth: "03 质量账：去除外包波动",
+    outcome: "差错率 0.072%",
+    squeezed: "消除 1.910% 高差错外包与人工波动，系统差错较年初 0.141% 下降 48.9%",
     tone: "blue",
   },
 ] as const;
@@ -180,7 +180,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
 
           <div className="report-thesis-rule">
             {highlightNumbers(
-              "因果验证（承接 0.2 全盘总账）：当系统直出从 [[50.0%]] 升至 [[65.0%]]、清退外包并分流常规单后，不仅省人提速，全盘差错率反而创下 [[0.072%]] 年内新低，证明「精简不降标、放量不放水」。"
+              "分渠道拆账验证：当系统直出由前期基线 [[50.4%]] 升至 [[65.0%]]、清退 133 名高差错外包并剥离 25 万低效手工单后，对比「系统 vs 外包 vs 总部人工」的真实成本、时效与差错贡献，验证「精简不降标、放量不放水」。"
             )}
           </div>
 

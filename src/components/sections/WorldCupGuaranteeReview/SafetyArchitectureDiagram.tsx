@@ -80,6 +80,12 @@ export const SafetyArchitectureDiagram: React.FC = () => {
         </div>
       </div>
 
+      <div className="report-thesis-rule">
+        {highlightNumbers(
+          "推进节奏：先通过 [[L2 关群留痕]]与 [[L3 日巡追责]]立即止血见效，再推进 [[L0 分级授权]]与 [[L1 跨体系收口]]的底层改造（未完项与红利校验转入 5.1 收口）。"
+        )}
+      </div>
+
       {/* 自上而下四层结构矩阵 */}
       <div className="border-t-[2px] border-t-[#141413] border-b border-b-[#cfcbc2] bg-[#faf9f6]">
         {/* 桌面端列头 */}

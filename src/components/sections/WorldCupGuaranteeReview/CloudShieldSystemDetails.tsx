@@ -12,7 +12,7 @@ export const CloudShieldSystemDetails: React.FC = () => {
         <ReportSectionHeader title="3.3 云盾体系：审核策略" />
         <div className="report-thesis-rule">
           {highlightNumbers(
-            "审核策略分三段：[[3.3.1 初审策略]]先识别风险，[[3.3.2 派单策略]]按五项条件把单派给最合适的人，[[3.3.3 复审策略]]在放款前拦下高危和异常放行。"
+            "策略体系共五环：首环「01 预警上标」与末环「05 违规监测」已嵌入 3.2 主流程运行；本节重点展开中段三项核心策略——[[3.3.1 初审策略]]识别风险、[[3.3.2 派单策略]]五维配人、[[3.3.3 复审策略]]放款前止损。"
           )}
         </div>
       </div>

@@ -105,7 +105,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] py-5 space-y-4 tabular-nums">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-5 divide-y sm:divide-y-0 sm:divide-x divide-[#e5e2da]">
           <div className="space-y-1.5 pt-1 sm:pt-0">
-            <div className="text-xs font-medium text-[#57534e]">VIP 6–10 累计禁用（统计周期【待补充】）</div>
+            <div className="text-xs font-medium text-[#57534e]">VIP 6–10 累计禁用（2026 全年口径）</div>
             <div className="text-3xl sm:text-[32px] font-bold text-[#1b3b82] tracking-tight leading-none">
               490 人
             </div>

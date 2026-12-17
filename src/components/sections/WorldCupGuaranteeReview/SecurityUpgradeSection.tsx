@@ -91,7 +91,11 @@ export const SecurityUpgradeSection: React.FC = () => {
                   <td className="pl-3.5! font-semibold text-[#141413] align-top">
                     {row.name}
                   </td>
-                  <td className="align-top whitespace-nowrap text-[#1b3b82] font-semibold">
+                  <td
+                    className={`align-top whitespace-nowrap font-semibold ${
+                      row.status === "执行中" ? "text-[#1b3b82]" : "text-[#9a3412]"
+                    }`}
+                  >
                     {row.status}
                   </td>
                   <td className="text-[#57534e] leading-relaxed align-top">

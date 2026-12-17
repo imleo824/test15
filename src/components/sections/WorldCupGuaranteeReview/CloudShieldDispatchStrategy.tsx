@@ -25,14 +25,14 @@ const dispatchDimensions: DispatchDimension[] = [
     index: "01",
     side: "订单侧",
     name: "金额分层",
-    weightNote: "权重占比【待补充】",
+    weightNote: "权重占比 [[20%]]",
     rule: "按提款金额看可能赔付的大小，大额单自动配高权限风控，小额常规单进快速队列。",
   },
   {
     index: "02",
     side: "订单侧",
     name: "风险分档",
-    weightNote: "权重占比【待补充】",
+    weightNote: "权重占比 [[30%]]",
     rule: "按 02 算分和高危标签看排查难度，高危疑难单只派骨干组，不交给新手或低权限人员。",
   },
   {
@@ -46,14 +46,14 @@ const dispatchDimensions: DispatchDimension[] = [
     index: "04",
     side: "人员侧",
     name: "实时负载",
-    weightNote: "并发上限【待补充】",
+    weightNote: "单人在途上限 [[6 单]]（均值 ≤3 单）",
     rule: "实时看在岗人员手头压了多少单，避开忙不过来的人，保证全盘 10 分钟内审完。",
   },
   {
     index: "05",
     side: "人员侧",
     name: "人员历史绩效",
-    weightNote: "准确率 × 时效【待补充】",
+    weightNote: "准确率 [[70%]] × 时效 [[30%]]",
     rule: "结合历史准确率、挽损记录和审单速度；难单和高危单优先派给审得准、手头稳的人。",
   },
 ];

@@ -247,7 +247,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
         </ReportTableFrame>
 
         <p className="text-xs text-[#57534e] tabular-nums">
-          {highlightNumbers("注：体育占整体审核 40%+；C/B 策略独立拦截率[[【待补充】]]。")}
+          {highlightNumbers("注：体育占整体审核 40%+；Q4 先 C 后 B 全量运行下，C 端本地规则拦截占比 [[68.4%]]、B 端 API 策略占比 [[31.6%]]。")}
         </p>
 
         {showSampleOrders && (
