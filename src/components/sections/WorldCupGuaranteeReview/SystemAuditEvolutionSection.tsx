@@ -63,7 +63,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
   {
     index: "02",
     title: "提升时效",
-    squeezeTag: "消除正常单排队积压",
+    squeezeTag: "系统直出替代人工等待",
     items: [
       {
         target: "全盘均长",
@@ -81,7 +81,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "放行耗时",
         change: "15秒内",
         accentChange: true,
-        explanation: "正常玩家不再随风险单共同排队，新增 75 万及存量优质单（共 325 万单）实现 [[15 秒内直出]]。",
+        explanation: "优质订单无需进入人工审核队列，新增 75 万及存量优质单（共 325 万单）实现 [[15 秒内直出]]。",
       },
       {
         target: "风险玩家 (35%)",
@@ -140,7 +140,7 @@ const convergenceProofs = [
   {
     myth: "02 人少 ≠ 变慢",
     outcome: "全盘提速 +28.2%",
-    squeezed: "消除正常单混杂排队（8分 ➔ 15秒内），加权均长降至 2.96 分",
+    squeezed: "常规单由系统自动放行替代人工审理（8分 ➔ 15秒内），加权均长降至 2.96 分",
     tone: "teal",
   },
   {
@@ -174,7 +174,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
 
           <div className="report-thesis-rule">
             {highlightNumbers(
-              "运行结果验证：在职人力压降的同时，审核质量与时效实现同步改善——云盾体系有效剥离了[[外包高差错风险]]、[[正常单冗余排队]]及[[低效重复手工单]]。"
+              "运行结果验证：在职人力压降的同时，审核质量与时效实现同步改善——云盾体系有效剥离了[[外包高差错风险]]、[[常规单人工混杂审理]]及[[重复性手工单]]。"
             )}
           </div>
 

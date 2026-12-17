@@ -67,7 +67,7 @@ export const ReportCover: React.FC = () => {
 
         <div className="border-t border-[#e5e2da] pt-5">
           <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-[1.8] font-normal">
-            风控体系由人工规模扩张与单一拦截额考核，转向数据治理、云盾自动审核与全平台权限管控并重，在压降人力成本的同时实现风险前置拦截。
+            风控体系由人工审核与拦截额考核，转向数据治理、自动审核与全平台权限管控并重，在压降人力成本的同时实现风险前置拦截。
           </p>
         </div>
       </div>

@@ -5,10 +5,10 @@ const dimensionColumns = [
   {
     index: "01",
     dimension: "行业横向对比",
-    verdict: "高复杂度下 · 居中上游",
-    highlight: "多平台套利",
+    verdict: "高复杂度下 · 行业 Top 行列",
+    highlight: "多平台套利 · 复杂多元红利",
     detail:
-      "跨平台账号关联、多活动红利及跨场馆套利交织，风控复杂度显著高于单一平台；在此条件下建成「云盾体系 + L0–L3 内控」，整体风控能力处于行业中上游水平（行业定量基线【待补充】）。",
+      "跨平台账号关联、跨场馆套利与线上线下、免费及非免费等复杂红利形态交织，风控复杂度显著高于单一平台；在此条件下建成「云盾体系 + L0–L3 内控」，风控体系处于行业 Top 行列（行业定量基线【待补充】）。",
     emphasis: true,
   },
   {
@@ -39,7 +39,7 @@ export const InterceptionScissorValidation: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[14.5px] sm:text-[15.5px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "在[[多平台套利交织、业务体量持续走高]]的运行背景下，风控体系已越过拦截峰值，步入[[「业务高、套利降」的良性收敛阶段]]，整体能力处于[[行业中上游]]，并持续向低风险稳态推进。"
+              "在[[多平台套利交织、线上线下及免费与非免费红利形态复杂多样、业务体量较高]]的运行背景下，风控体系已越过拦截峰值，步入[[「业务高、套利降」的良性收敛阶段]]，整体能力处于[[风控体系 Top 行列]]，并持续向低风险稳态推进。"
             )}
           </p>
         </div>

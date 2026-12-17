@@ -17,7 +17,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 0.0 年度总结 */}
       <section id="section-0.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
-          lead="年内推进三项核心机制改革：考核指标转向全盘质效、常规订单由系统策略接管、安全管控覆盖全平台。期末在职人数、单均审核时长与质检差错率同步下降，风险拦截已越过峰值，形成业务规模增长与套利收敛的「剪刀差」态势。"
+          lead="年内推进三项核心机制改革：考核指标转向全盘质效、常规订单由系统策略接管、安全管控覆盖全平台。期末在职人数、单均审核时长与质检差错率同步下降，风险拦截已越过峰值，形成业务保持高位与套利收敛的「剪刀差」态势。"
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">0.0</span>年度总结
         </ChapterTitle>
