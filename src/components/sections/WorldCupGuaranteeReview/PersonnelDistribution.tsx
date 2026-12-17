@@ -32,7 +32,7 @@ const headcountTrendData: HeadcountTrendRow[] = [
 // 注：26 Q4 为当前实际数据；26 Q1–Q3 分职场历史明细暂缺，按各季场地全职总人数（365/366/356）暂行占位，待补充真实明细后替换
 const workplaceBreakdown = [
   {
-    name: "S 职场",
+    name: "S",
     q1: 216,
     q2: 217,
     q3: 211,
@@ -41,7 +41,7 @@ const workplaceBreakdown = [
     emphasis: true,
   },
   {
-    name: "D 职场",
+    name: "D",
     q1: 119,
     q2: 119,
     q3: 115,
@@ -50,7 +50,7 @@ const workplaceBreakdown = [
     emphasis: false,
   },
   {
-    name: "F 职场",
+    name: "F",
     q1: 24,
     q2: 24,
     q3: 24,
@@ -59,7 +59,7 @@ const workplaceBreakdown = [
     emphasis: false,
   },
   {
-    name: "T 职场",
+    name: "T",
     q1: 6,
     q2: 6,
     q3: 6,

@@ -82,7 +82,7 @@ export const InterceptionScissorValidation: React.FC = () => {
       <div className="flex flex-col gap-4 bg-[#f3f1ec] p-5 sm:p-7">
         <p className="text-[13.5px] sm:text-[14px] text-[#292524] leading-relaxed border-b border-[#e5e2da] pb-3 tabular-nums">
           {highlightNumbers(
-            "判断依据：业务规模维持高位的同时，实际拦截金额呈回落趋势，形成「[[剪刀差]]」——表明防线有效威慑套利退场，而非风控尺度放松。后续随会员云盾直出占比提升至 [[75%]]–[[80%]]、代理云盾趋稳及红利错派隐患消除，整体体系将步入低风险稳态运行。"
+            "判断依据：业务规模持续保持高位，而实际拦截金额开始回落，形成健康的「[[剪刀差]]」——如同安保越严、劫匪越少，这表明风控全面收紧推高了黑产套利成本与风险，致使套利行为主动退场，而非防线松懈。接下来随着会员云盾直出占比稳步提升至 [[75%]]–[[80%]] 并持续夯实代理云盾管控，整体体系将全面步入低风险稳态。"
           )}
         </p>
 
