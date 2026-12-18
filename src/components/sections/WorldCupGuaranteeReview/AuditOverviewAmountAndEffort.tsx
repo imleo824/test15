@@ -1,7 +1,7 @@
 import React from "react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, ComposedChart, Line, CartesianGrid, Tooltip, Cell } from "recharts";
-import { highlightNumbers } from "./utils";
-import { ReportChartCard, ReportChartLegend } from "../../ReportSections";
+import { highlightNumbers, AUDIT_OVERVIEW_NODES } from "./utils";
+import { ReportChartCard, ReportChartLegend, SectionTrail } from "../../ReportSections";
 import {
   chartAxisTick,
   chartBarRadius,
@@ -71,13 +71,14 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
 
   return (
     <div id="section-audit-amount-effort" className="report-module-stack scroll-mt-14">
-      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
+      <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
         <div className="flex items-baseline gap-2.5">
           <span className="text-xs font-bold text-[#1b3b82] tabular-nums">01</span>
           <h5 className="text-[16.5px] sm:text-[18px] font-bold text-[#141413] tracking-tight">
             拦截金额与处理时效
           </h5>
         </div>
+        <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={0} />
       </div>
 
       <div className="report-thesis-rule">

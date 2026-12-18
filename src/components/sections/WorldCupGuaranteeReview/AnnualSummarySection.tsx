@@ -1,8 +1,7 @@
 import React from "react";
-import { highlightNumbers } from "./utils";
-import { ReportSectionHeader } from "../../ReportSections";
+import { highlightNumbers, ANNUAL_SUMMARY_NODES } from "./utils";
+import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
 import { QuarterlyTrendChart, QuarterlyTrendConfig } from "./QuarterlyTrendChart";
-import { InterceptionScissorValidation } from "./InterceptionScissorValidation";
 
 interface MetricComparison {
   metricName: string;
@@ -444,11 +443,12 @@ export const AnnualSummarySection: React.FC = () => {
       >
         <ReportSectionHeader
           title="0.1 年初：推动三个理念变化"
+          rightContent={<SectionTrail nodes={ANNUAL_SUMMARY_NODES} currentIndex={0} />}
         />
 
         <div className="report-thesis-rule">
           <p className="text-[14.5px] sm:text-[15.5px] text-[#141413] leading-relaxed font-medium">
-            理念不变，越做越错：若沿用旧有的依赖人工与经验思维，不仅无法破解效率与漏防瓶颈，反而会陷入被动泥潭；必须从底层逻辑打破路径依赖，转向系统策略与全平台安全治理。
+            理念不变，越做越错。
           </p>
         </div>
 
@@ -681,13 +681,14 @@ export const AnnualSummarySection: React.FC = () => {
         id="section-0.2"
         className="report-module-stack scroll-mt-14"
       >
-        <ReportSectionHeader title="0.2 全年：核心指标完成情况" />
+        <ReportSectionHeader
+          title="0.2 全年：核心指标完成情况"
+          rightContent={<SectionTrail nodes={ANNUAL_SUMMARY_NODES} currentIndex={1} />}
+        />
 
         <div className="report-thesis-rule">
           <p className="text-[14.5px] sm:text-[15.5px] text-[#141413] leading-relaxed font-medium">
-            {highlightNumbers(
-              "用系统规则接管常规单、清退外包并剥离低效手工单后，减人与降本并未牺牲质量与时效：至 Q4 末，人均单量、单均时长与质检差错率均明显优于年初，云盾规则与 L0–L3 安全框架等核心资产同步落地。"
-            )}
+            {highlightNumbers("从 0 到 1 建立了一套风控体系「云盾」")}
           </p>
         </div>
 
@@ -711,19 +712,10 @@ export const AnnualSummarySection: React.FC = () => {
           </div>
           <p className="text-[12.5px] text-[#57534e] pt-0.5 leading-relaxed tabular-nums">
             {highlightNumbers(
-              "口径说明：本表为 2026 年度全口径对比；在职人数与人均单量（按月均 500 万单折算）与 1.0 章节一致；单均时长按系统 0.25 分、人工 8.0 分加权测算，人均时长按 2.2.3 人工审核平均时长分季均值折算（Q1 9.43 分 ➔ Q4 9.97 分，高危精审稳控在 10 分钟以内）；质检金额为当季全口径质检总额，错误比例为系统审核差错率。"
+              "口径说明：本表为 2026 年度全口径对比；在职人数与人均单量（按月均 500 万单折算）与 1.0 章节一致；单均时长按系统 0.25 分、人工 8.0 分加权测算，人均时长按 2.4 人工初审平均时长分季均值折算（Q1 9.43 分 ➔ Q4 9.97 分，高危精审稳控在 10 分钟以内）；质检金额为当季全口径质检总额，错误比例为系统审核差错率。"
             )}
           </p>
         </div>
-      </div>
-
-      {/* 0.3 当前风控处于阶段 */}
-      <div
-        id="section-0.3"
-        className="report-module-stack scroll-mt-14"
-      >
-        <ReportSectionHeader title="0.3 状态：当前所处风控阶段" />
-        <InterceptionScissorValidation />
       </div>
     </div>
   );

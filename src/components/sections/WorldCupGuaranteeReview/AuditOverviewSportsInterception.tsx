@@ -1,8 +1,9 @@
 import React, { useState } from "react";
-import { highlightNumbers } from "./utils";
+import { highlightNumbers, AUDIT_OVERVIEW_NODES } from "./utils";
 import {
   ReportSubmoduleHeader,
-  ReportTableFrame
+  ReportTableFrame,
+  SectionTrail,
 } from "../../ReportSections";
 
 const CORE_SPORTS_SITES = new Set(["4", "6+9", "8", "BD+XK", "综合"]);
@@ -256,13 +257,14 @@ export const AuditOverviewSportsInterception: React.FC = () => {
 
   return (
     <div id="section-audit-sports-interception" className="report-module-stack scroll-mt-14">
-      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
+      <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
         <div className="flex items-baseline gap-2.5">
           <span className="text-xs font-bold text-[#1b3b82] tabular-nums">03</span>
           <h5 className="text-[16.5px] sm:text-[18px] font-bold text-[#141413] tracking-tight">
             体育拦截分析
           </h5>
         </div>
+        <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={2} />
       </div>
 
       {/* 精简指标与判据带：替代重复的 SummaryBox + 3 栏卡片叠层 */}

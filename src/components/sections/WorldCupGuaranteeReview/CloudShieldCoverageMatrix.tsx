@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ReportSubsectionHeader } from "../../ReportSections";
-import { highlightNumbers } from "./utils";
+import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
+import { SectionNarrativeTriad } from "./ChapterStructuredIntro";
+import { highlightNumbers, CLOUD_SHIELD_NODES } from "./utils";
 
 type GameTechKey =
   | "duida"
@@ -351,17 +352,38 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
   };
 
   return (
-    <section id="section-2.2.1" className="scroll-mt-6 report-module-stack">
-      <ReportSubsectionHeader
-        title="2.2.1 云盾体系：初审策略"
-        rightContent="8 大场馆 × 16 维风险识别矩阵"
+    <section id="section-2.2" className="scroll-mt-6 report-module-stack">
+      <ReportSectionHeader
+        title="2.2 云盾体系：系统审核"
+        rightContent={<SectionTrail nodes={CLOUD_SHIELD_NODES} currentIndex={1} />}
       />
 
-      <div className="report-thesis-rule">
-        {highlightNumbers(
-          "已把 [[8 大场馆]] × [[16 维]]作弊特征做成系统规则——玩法特征和通用风控交叉卡控，作弊账号很难全部绕开。"
-        )}
-      </div>
+      <SectionNarrativeTriad
+        problems={{
+          tag: "人工漏防与成本高",
+          summary: "过去靠人工经验与数十条线下口头规则识别作弊，覆盖有限且尺度不一。",
+          points: [
+            { label: "隐蔽套利难辨", text: "对打、藏分、打水、协议等跨场馆作弊手法多样，人眼难跨站穿透。" },
+            { label: "常规单占人力", text: "低风险与高危单混由人工查验，规则不进系统导致重复劳动与误拦。" },
+          ],
+        }}
+        strategies={{
+          tag: "8 场馆 × 16 维矩阵",
+          summary: "将 8 大场馆玩法特征与通用风控交叉封装为 16 维规则矩阵，由系统自动拦截与分流。",
+          points: [
+            { label: "玩法+通用交叉", text: "覆盖 [[01–09]] 场馆玩法作弊及 [[10–16]] 高危与通用风控，作弊号难绕开。" },
+            { label: "直出分级放行", text: "常规低风险系统直接秒放，异常与强关联自动拦截或转人工深挖。" },
+          ],
+        }}
+        outcomes={{
+          tag: "65% 直出 · 99.928% 准",
+          summary: "16 维规则矩阵于 26 Q4 稳定运行，系统综合识别准确率与直出占比显著跃升。",
+          points: [
+            { label: "系统准度领跑", text: "Q4 系统综合识别准确率达 [[99.928%]]（差错率仅 [[0.072%]]，优于人工）。" },
+            { label: "大盘大幅分流", text: "系统直出升至 [[65.0%]]（较年初 [[50.0%]] +15pp），后续仍有 10%–15% 空间。" },
+          ],
+        }}
+      />
 
       {/* ===================== 4 色态全屏铺满覆盖矩阵 ===================== */}
       <div
@@ -377,7 +399,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm sm:text-[15px] text-[#292524] font-medium">
             {isProjected && (
               <span className="font-bold text-base sm:text-lg text-[#141413] pr-2 border-r border-[#cfcbc2]">
-                2.2.1 云盾体系：初审策略
+                2.2 云盾体系：系统审核
               </span>
             )}
             {([2, 1] as const).map((tier) => (

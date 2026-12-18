@@ -75,7 +75,7 @@ export const SafetyComplianceChallenges: React.FC = () => {
 
       <div className="report-thesis-rule">
         {highlightNumbers(
-          "定位说明：L2 关群留痕与 L3 日巡追责已跑通见效，但以下 [[6 项底层收口与校验短板]]仍在制约全平台安全闭环，将在 4.1 按排期集中加固。"
+          "定位说明：L2 关群留痕与 L3 日巡追责已跑通见效，但以下 [[6 项底层收口与校验短板]]仍在制约全平台安全闭环，将在 4.2 按排期集中加固。"
         )}
       </div>
 

@@ -115,12 +115,12 @@ const ChallengeGroup: React.FC<{
 
 export const CloudShieldAuditChallenges: React.FC = () => {
   return (
-    <section id="section-2.5" className="scroll-mt-6 report-module-stack">
+    <section id="section-2.0-challenges" className="scroll-mt-6 report-module-stack">
       <ReportSectionHeader title="当前体系现状：仍存在的问题梳理" />
 
       <div className="report-thesis-rule">
         {highlightNumbers(
-          "定位说明：云盾主干（2.1–2.3）已跑通常规分流与高危拦截，但以下 [[6 项底层短板]]仍在制约系统覆盖与人工审单精度，将在 4.1 集中清理。"
+          "定位说明：云盾主干（2.1–2.6）已跑通常规分流与高危拦截，但以下 [[6 项底层短板]]仍在制约系统覆盖与人工审单精度，将在 4.2 集中清理。"
         )}
       </div>
 

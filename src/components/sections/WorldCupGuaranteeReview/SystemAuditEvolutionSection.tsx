@@ -1,20 +1,23 @@
 import React from "react";
-import { ReportSectionHeader } from "../../ReportSections";
-import { highlightNumbers } from "./utils";
+import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
+import { highlightNumbers, CLOUD_SHIELD_NODES } from "./utils";
 import { SmartDispatchOrderStructure } from "./SmartDispatchOrderStructure";
 import { MonthlyQualityTrendChart } from "./MonthlyQualityTrendChart";
 import { SystemAuditMonthlyTrendChart } from "./SystemAuditMonthlyTrendChart";
 import { QuarterlyTrendChart, QuarterlyTrendConfig } from "./QuarterlyTrendChart";
 import { CloudShieldTopLevelFramework } from "./CloudShieldTopLevelFramework";
+import { CloudShieldCoverageMatrix } from "./CloudShieldCoverageMatrix";
+import { CloudShieldDispatchStrategy } from "./CloudShieldDispatchStrategy";
+import { AuditOverviewSection } from "./AuditOverviewSection";
+import { CloudShieldReviewStrategy } from "./CloudShieldReviewStrategy";
 import { CloudShieldAuditChallenges } from "./CloudShieldAuditChallenges";
-import { CloudShieldSystemDetails } from "./CloudShieldSystemDetails";
 import { CloudShieldLogicArchitecture } from "./CloudShieldLogicArchitecture";
 import { SpecialProjectsSection } from "./SpecialProjectsSection";
 import {
   ChapterStructuredIntro,
   ChapterNextFocusSection,
   ConciseStageBlock,
-  DetailLinkItem,
+  SectionNarrativeTriad,
 } from "./ChapterStructuredIntro";
 
 const cloudShieldProblems: ConciseStageBlock = {
@@ -69,14 +72,6 @@ const cloudShieldOutcomes: ConciseStageBlock = {
     },
   ],
 };
-
-const cloudShieldDetailLinks: DetailLinkItem[] = [
-  { label: "三层架构", href: "#section-2.0-arch" },
-  { label: "2.1 审核流程", href: "#section-2.1" },
-  { label: "2.2 审核策略", href: "#section-2.2" },
-  { label: "2.3 专项升级", href: "#section-2.3" },
-  { label: "2.4 出单结构", href: "#section-2.4" },
-];
 
 interface CoreBenefitItem {
   target: string;
@@ -411,34 +406,61 @@ export const SystemAuditEvolutionSection: React.FC = () => {
             </div>
           </section>
         }
-        detailLinks={cloudShieldDetailLinks}
-        detailSummary="以下展开云盾三层运行架构、审核全流程与策略矩阵（含人工审核大盘）、体育及团伙专项方案及出单结构演进。"
+        detailSummary="从 0 到 1 建立了一套风控体系「云盾」"
+        detailChildren={<CloudShieldLogicArchitecture />}
       />
 
-      {/* 2.0 底层运行架构图：底层数据治理 -> 中间策略制定 -> 顶层审核流程 */}
-      <CloudShieldLogicArchitecture />
+      {/* 2.1 云盾体系：审核流程 */}
+      <CloudShieldTopLevelFramework />
 
-      {/* 2.1 云盾审核流程 -> 2.2 审核策略 */}
-      <div id="section-cloud-shield-system" className="report-subsection-stack">
-        <CloudShieldTopLevelFramework />
-        <CloudShieldSystemDetails />
-      </div>
+      {/* 2.2 云盾体系：初审策略 */}
+      <CloudShieldCoverageMatrix />
 
-      {/* 2.3 云盾体系：专项升级 */}
+      {/* 2.3 云盾体系：系统派单 */}
+      <CloudShieldDispatchStrategy />
+
+      {/* 2.4 云盾体系：人工审核 */}
+      <AuditOverviewSection />
+
+      {/* 2.5 云盾体系：复审策略 */}
+      <CloudShieldReviewStrategy />
+
+      {/* 2.6 云盾体系：专项升级 */}
       <SpecialProjectsSection />
 
-      {/* 2.4 云盾体系：出单结构（体系收官总结与新目标） */}
-      <section id="section-2.4" className="scroll-mt-6 report-module-stack">
+      {/* 2.7 云盾体系：待优化点（自动化提升空间与结构收口目标） */}
+      <section id="section-2.7" className="scroll-mt-6 report-module-stack">
         <ReportSectionHeader
-          title="2.4 云盾体系：出单结构"
-          rightContent="当前收口 · 下一阶段目标"
+          title="2.7 云盾体系：待优化点"
+          rightContent={<SectionTrail nodes={CLOUD_SHIELD_NODES} currentIndex={6} />}
         />
 
-        <div className="report-thesis-rule">
-          {highlightNumbers(
-            "系统直出已由 [[50.0%]] 升至 [[65.0%]]，下一步看近期 [[75.0%]]、极限 [[80.0%]]（还有 [[10%–15%]] 空间）。自动化越往高处走，策略越复杂、漏放风险越大，必须在守住差错底线的前提下逐步调优，让骨干集中精力审高危单。"
-          )}
-        </div>
+        <SectionNarrativeTriad
+          problems={{
+            tag: "人机边界与底层短板",
+            summary: "系统直出仍停在 65.0%，剩余 35.0% 人工占比及流水偏差、线下规则等短板制约提效上限。",
+            points: [
+              { label: "误拦占用人力", text: "强关联多账号(10%)与其他风险单(10%)存在识别边界偏宽，挤占 [[10%]] 人工空间。" },
+              { label: "底层规则待清", text: "流水计算偏差、线下口头规则、时长考核重压及代理云盾初期误报仍在影响精度。" },
+            ],
+          }}
+          strategies={{
+            tag: "调参释能 · 清理短板",
+            summary: "一面校准规则压降误拦、释放 10%–15% 人工空间，一面清理流水与线下积弊。",
+            points: [
+              { label: "分两步提直出", text: "压缩强关联边界(10%➔5%)并调优其他风险单(10%➔5%)，稳守底线逐步放量。" },
+              { label: "治本清零积弊", text: "联合技术修准流水计算、清退线下特殊规则、松绑高危时长重压并整改代理误报。" },
+            ],
+          }}
+          outcomes={{
+            tag: "阶段目标与收口路径",
+            summary: "明确「近期 75.0% ➔ 极限 80.0%」人机演进路线，既释放骨干人力又守住漏放风险底线。",
+            points: [
+              { label: "近期直出 75%", text: "先释放 [[10.0%]] 人工空间（人工 [[35.0% ➔ 25.0%]]），保留 [[15%]] 存量风控人工复核。" },
+              { label: "极限冲刺 80%", text: "中长期再释放 [[5.0%]]（人工压至 [[20.0%]]），同步推进下方 6 项短板在 4.2 集中清零。" },
+            ],
+          }}
+        />
 
         {/* 统一视图：全宽放大四阶段双柱演进图 + 正上方对应位置直接引出 10% 构成说明 */}
         <div className="report-module-stack">

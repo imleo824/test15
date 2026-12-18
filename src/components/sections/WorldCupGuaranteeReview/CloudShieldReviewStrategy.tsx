@@ -1,6 +1,7 @@
 import React from "react";
-import { ReportSubsectionHeader } from "../../ReportSections";
-import { highlightNumbers } from "./utils";
+import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
+import { SectionNarrativeTriad } from "./ChapterStructuredIntro";
+import { highlightNumbers, CLOUD_SHIELD_NODES } from "./utils";
 
 interface ReviewTriggerTrack {
   index: string;
@@ -34,17 +35,38 @@ const triggerTracks: ReviewTriggerTrack[] = [
 
 export const CloudShieldReviewStrategy: React.FC = () => {
   return (
-    <section id="section-2.2.4" className="scroll-mt-6 report-module-stack">
-      <ReportSubsectionHeader
-        title="2.2.4 云盾体系：复审策略"
-        rightContent="放款前直接止损 · 无固定必复 · 时效可控"
+    <section id="section-2.5" className="scroll-mt-6 report-module-stack">
+      <ReportSectionHeader
+        title="2.5 云盾体系：人工复审"
+        rightContent={<SectionTrail nodes={CLOUD_SHIELD_NODES} currentIndex={4} />}
       />
 
-      <div className="report-thesis-rule">
-        {highlightNumbers(
-          "由系统策略自动筛滤——只挑极低比例的[[高危风险]]和[[初审疑似不规范]]订单进复审，用极少额外耗时换取[[放款前直接止损]]。"
-        )}
-      </div>
+      <SectionNarrativeTriad
+        problems={{
+          tag: "事后追责滞后",
+          summary: "过往仅靠群内临时喊人或经验抽查，缺乏放款前独立复核，风险往往出款后才暴露。",
+          points: [
+            { label: "损失已造成", text: "仅靠出款后定责无法追回资金，大额高危单缺乏放款前最后一道闸门。" },
+            { label: "复核无留痕", text: "群聊喊审难追溯复审依据，易出现初审草率放行、疲劳漏判或人情通气。" },
+          ],
+        }}
+        strategies={{
+          tag: "双维策略 · 放前止损",
+          summary: "取消固定“必复”，由系统双维策略动态筛单触发独立工单交叉复审，直接放款前止损。",
+          points: [
+            { label: "双轨动态触发", text: "仅针对高危大额赔付单与初审疑似不规范单触发，全靠策略动态控比。" },
+            { label: "背靠背留痕", text: "强制「初审人 ≠ 复审人」，派高阶风控/体育二审组([[10 人]]) [[100%]] 工单核验。" },
+          ],
+        }}
+        outcomes={{
+          tag: "3.2% 触发 · 18.6% 挽损",
+          summary: "以极低额外审单比例守住资金出款前最后防线，实现事前直接止损并反哺质检复盘。",
+          points: [
+            { label: "低扰动高止损", text: "Q4 复审触发占比仅 [[3.2%]]，高危拦截挽损率达 [[18.6%]]，不拖慢大盘时效。" },
+            { label: "闭环纠偏考核", text: "复审驳回直接放款前截停降损，结果同步记入质检考核与每周 [[500+]] 样本复盘。" },
+          ],
+        }}
+      />
 
       {/* 01 · 为什么增加复审 */}
       <div className="space-y-3.5 tabular-nums">

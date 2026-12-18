@@ -1,8 +1,9 @@
 import React from "react";
-import { highlightNumbers } from "./utils";
+import { highlightNumbers, L2_GOVERNANCE_NODES } from "./utils";
 import {
   ReportSubsectionHeader,
   ReportTableFrame,
+  SectionTrail,
 } from "../../ReportSections";
 
 interface GovernanceItem {
@@ -147,8 +148,11 @@ export const TgGovernanceSection: React.FC = () => {
   return (
     <div id="section-tg-governance" className="report-subsection-stack">
       {/* L2.1 群聊分类收口与源头减单 */}
-      <div className="report-module-stack">
-        <ReportSubsectionHeader title="L2.1 线下群分类收口与源头减单" />
+      <div id="section-l2.1" className="report-module-stack scroll-mt-14">
+        <ReportSubsectionHeader
+          title="L2.1 线下群分类收口与源头减单"
+          rightContent={<SectionTrail nodes={L2_GOVERNANCE_NODES} currentIndex={0} />}
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* 左侧：四类群聊处置 */}
@@ -220,8 +224,11 @@ export const TgGovernanceSection: React.FC = () => {
       </div>
 
       {/* L2.2 高频业务线上工单改造清单 */}
-      <div className="report-module-stack">
-        <ReportSubsectionHeader title="L2.2 线上工单改造清单（11 项全部落地）" />
+      <div id="section-l2.2" className="report-module-stack scroll-mt-14">
+        <ReportSubsectionHeader
+          title="L2.2 线上工单改造清单（11 项全部落地）"
+          rightContent={<SectionTrail nodes={L2_GOVERNANCE_NODES} currentIndex={1} />}
+        />
 
         <div className="report-thesis-rule">
           {highlightNumbers(

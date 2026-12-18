@@ -82,7 +82,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
 
       <div className="report-thesis-rule">
         {highlightNumbers(
-          "推进节奏：先通过 [[L2 关群留痕]]与 [[L3 日巡追责]]立即止血见效，再推进 [[L0 分级授权]]与 [[L1 跨体系收口]]的底层改造（未完项与红利校验转入 4.1 收口）。"
+          "推进节奏：先通过 [[L2 关群留痕]]与 [[L3 日巡追责]]立即止血见效，再推进 [[L0 分级授权]]与 [[L1 跨体系收口]]的底层改造（未完项与红利校验转入 4.2 收口）。"
         )}
       </div>
 

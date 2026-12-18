@@ -1,6 +1,7 @@
 import React from "react";
-import { ReportSectionHeader, ReportTableFrame } from "../../ReportSections";
-import { highlightNumbers } from "./utils";
+import { ReportSectionHeader, ReportTableFrame, SectionTrail } from "../../ReportSections";
+import { SectionNarrativeTriad } from "./ChapterStructuredIntro";
+import { highlightNumbers, CLOUD_SHIELD_NODES } from "./utils";
 
 const coreProcessRows = [
   {
@@ -66,11 +67,40 @@ const confidentialityNotes = [
 
 export const CloudShieldTopLevelFramework: React.FC = () => {
   return (
-    <div id="section-2.1" className="scroll-mt-6 report-module-stack lg:min-h-[calc(100vh-84px)] lg:gap-3.5 flex flex-col justify-between">
+    <div id="section-2.1" className="scroll-mt-6 report-module-stack">
+      <ReportSectionHeader
+        title="2.1 云盾体系：审核流程"
+        rightContent={<SectionTrail nodes={CLOUD_SHIELD_NODES} currentIndex={0} />}
+      />
+
+      <SectionNarrativeTriad
+        problems={{
+          tag: "人工串联低效",
+          summary: "过往审核依赖人工跨后台核查与群聊报备，缺乏端到端系统闭环。",
+          points: [
+            { label: "手工串行", text: "提款达门槛才查、不跨站比对，上标复审违规全靠群里喊人。" },
+            { label: "缺评分复盘", text: "仅按金额粗放转人、无自动评分，规则配置后长期不动、纠偏慢。" },
+          ],
+        }}
+        strategies={{
+          tag: "六步线上闭环",
+          summary: "建成「01 上标 ➔ 06 复盘」全链路线上闭环，并以分段授权隔离规则保密。",
+          points: [
+            { label: "全链路线上化", text: "[[50+]] 策略与 [[100+]] 特征算分直连场馆，[[100%]] 走后台工单留痕及出款后巡检。" },
+            { label: "分权周调参", text: "特征、规则、算分、派单四段分权保密，每周回溯 [[500+]] 样本迭代 01–05 规则。" },
+          ],
+        }}
+        outcomes={{
+          tag: "闭环跑通 · 时效受控",
+          summary: "低风险提款自动秒放，高危转审与复盘迭代形成闭环，兼顾体验、安全与时效。",
+          points: [
+            { label: "时效稳控", text: "常规低风险秒放，超线或高危转人审全盘稳控 [[10 分钟]]内完结。" },
+            { label: "规则不泄密", text: "最小范围知晓与四段分权落地，单人无法窥见全貌，周度微调防僵化。" },
+          ],
+        }}
+      />
+
       <div className="flex flex-col gap-3 shrink-0">
-        <ReportSectionHeader
-          title="2.1 云盾体系：审核流程"
-        />
 
         <ReportTableFrame>
           <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[760px]">

@@ -1,6 +1,7 @@
 import React from "react";
-import { ReportSectionHeader, ReportTableFrame } from "../../ReportSections";
-import { highlightNumbers } from "./utils";
+import { ReportSectionHeader, ReportTableFrame, SectionTrail } from "../../ReportSections";
+import { highlightNumbers, FUTURE_PLAN_NODES } from "./utils";
+import { InterceptionScissorValidation } from "./InterceptionScissorValidation";
 
 interface ActionPlanRow {
   track: string;
@@ -72,10 +73,20 @@ const actionPlanRows: ActionPlanRow[] = [
 export const FuturePlansSection: React.FC = () => {
   return (
     <div id="section-future-plans" className="report-chapter-content">
-      {/* 4.1 近期重点：会员/代理云盾、底层短板与安全加固 */}
-      <div className="report-module-stack">
+      {/* 4.1 状态：当前所处风控阶段 */}
+      <div id="section-4.1" className="report-module-stack scroll-mt-14">
         <ReportSectionHeader
-          title="4.1 近期重点：云盾深化、短板清理与安全加固"
+          title="4.1 状态：当前所处风控阶段"
+          rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={0} />}
+        />
+        <InterceptionScissorValidation />
+      </div>
+
+      {/* 4.2 近期重点：会员/代理云盾、底层短板与安全加固 */}
+      <div id="section-4.2" className="report-module-stack scroll-mt-14">
+        <ReportSectionHeader
+          title="4.2 近期重点：云盾深化、短板清理与安全加固"
+          rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={1} />}
         />
 
         <ReportTableFrame>
@@ -124,10 +135,11 @@ export const FuturePlansSection: React.FC = () => {
         </ReportTableFrame>
       </div>
 
-      {/* 4.2 推进前提与管理约束 */}
-      <div className="report-module-stack">
+      {/* 4.3 推进前提与管理约束 */}
+      <div id="section-4.3" className="report-module-stack scroll-mt-14">
         <ReportSectionHeader
-          title="4.2 推进前提与管理约束"
+          title="4.3 推进前提与管理约束"
+          rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={2} />}
         />
 
         <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e5e2da] tabular-nums">

@@ -118,6 +118,66 @@ export const highlightNumbers = (text: string | any) => {
   return result;
 };
 
+export const REPORT_CHAPTER_NODES = [
+  { label: "0.0 年度总结", href: "#section-0.0" },
+  { label: "1.0 组织升级", href: "#section-1.0" },
+  { label: "2.0 云盾审核", href: "#section-2.0" },
+  { label: "3.0 安全合规", href: "#section-3.0" },
+  { label: "4.0 后续计划", href: "#section-4.0" },
+];
+
+export const ANNUAL_SUMMARY_NODES = [
+  { label: "0.1 理念变化", href: "#section-0.1" },
+  { label: "0.2 核心指标", href: "#section-0.2" },
+];
+
+export const CLOUD_SHIELD_NODES = [
+  { label: "2.1 流程", href: "#section-2.1" },
+  { label: "2.2 系统审核", href: "#section-2.2" },
+  { label: "2.3 系统派单", href: "#section-2.3" },
+  { label: "2.4 人工初审", href: "#section-2.4" },
+  { label: "2.5 人工复审", href: "#section-2.5" },
+  { label: "2.6 重点专项", href: "#section-2.6" },
+  { label: "2.7 待优化点", href: "#section-2.7" },
+];
+
+export const AUDIT_OVERVIEW_NODES = [
+  { label: "01 总额与耗时", href: "#section-audit-amount-effort" },
+  { label: "02 站点与类型", href: "#section-audit-interception-type" },
+  { label: "03 体育拦截", href: "#section-audit-sports-interception" },
+  { label: "04 代理拦截", href: "#section-audit-agent-interception" },
+  { label: "05 工作室", href: "#section-audit-studio-interception" },
+  { label: "06 高等会员", href: "#section-audit-high-vip-detail" },
+];
+
+export const SPECIAL_PROJECT_NODES = [
+  { label: "2.6.1 体育专项", href: "#section-2.6.1" },
+  { label: "2.6.2 团伙专项", href: "#section-2.6.2" },
+];
+
+export const SAFETY_COMPLIANCE_NODES = [
+  { label: "3.1 L0 源头控制", href: "#section-3.1" },
+  { label: "3.2 L1 信息治理", href: "#section-3.2" },
+  { label: "3.3 L2 流转管控", href: "#section-3.3" },
+  { label: "3.4 L3 独立监督", href: "#section-3.4" },
+];
+
+export const L2_GOVERNANCE_NODES = [
+  { label: "L2.1 群聊收口", href: "#section-l2.1" },
+  { label: "L2.2 工单改造", href: "#section-l2.2" },
+];
+
+export const L3_CONTROL_NODES = [
+  { label: "L3.1 敏感信息", href: "#section-l3.1" },
+  { label: "L3.2 稽查违规", href: "#section-l3.2" },
+];
+
+export const FUTURE_PLAN_NODES = [
+  { label: "4.1 当前阶段", href: "#section-4.1" },
+  { label: "4.2 近期重点", href: "#section-4.2" },
+  { label: "4.3 推进前提", href: "#section-4.3" },
+];
+
 export const SummaryBox = ({
   children,
   lead,

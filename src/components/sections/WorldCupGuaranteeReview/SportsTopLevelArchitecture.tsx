@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { ReportSubsectionHeader, ReportSubmoduleHeader, ReportTableFrame } from "../../ReportSections";
-import { highlightNumbers } from "./utils";
+import { ReportSubsectionHeader, ReportSubmoduleHeader, ReportTableFrame, SectionTrail } from "../../ReportSections";
+import { highlightNumbers, SPECIAL_PROJECT_NODES } from "./utils";
 
 const sportsProcessRows = [
   {
@@ -204,15 +204,18 @@ export const SportsTopLevelArchitecture: React.FC = () => {
     <div className="report-module-stack lg:min-h-[calc(100vh-84px)] lg:gap-3.5 flex flex-col justify-between">
       <div className="flex flex-col gap-3 shrink-0">
         <ReportSubsectionHeader
-          title="2.3.1 体育专项：先 C 后 B 审核流程"
+          title="2.6.1 体育专项：先 C 后 B 审核流程"
           rightContent={
-            <button
-              type="button"
-              onClick={() => setShowSampleOrders((prev) => !prev)}
-              className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-2.5 py-0.5 text-xs font-medium text-[#141413] transition-colors cursor-pointer"
-            >
-              {showSampleOrders ? "收起排查样例" : "排查样例 (3 组)"}
-            </button>
+            <div className="flex flex-wrap items-center gap-4">
+              <SectionTrail nodes={SPECIAL_PROJECT_NODES} currentIndex={0} />
+              <button
+                type="button"
+                onClick={() => setShowSampleOrders((prev) => !prev)}
+                className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-2.5 py-0.5 text-xs font-medium text-[#141413] transition-colors cursor-pointer"
+              >
+                {showSampleOrders ? "收起排查样例" : "排查样例 (3 组)"}
+              </button>
+            </div>
           }
         />
 

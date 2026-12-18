@@ -32,7 +32,7 @@ export const ReportCover: React.FC = () => {
     {
       id: "4.0",
       title: "后续计划",
-      thesis: "深化会员/代理云盾、清零流水及规则短板，补齐 L0–L1 权限与红利校验",
+      thesis: "立足收敛期现状，深化会员/代理云盾、清零流水短板并补齐 L0–L1 防线",
     },
   ];
 

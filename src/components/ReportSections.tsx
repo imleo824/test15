@@ -4,11 +4,19 @@ import { Check } from "lucide-react";
 export const ChapterTitle: React.FC<{
   children: React.ReactNode;
   lead?: React.ReactNode;
+  rightContent?: React.ReactNode;
   className?: string;
-}> = ({ children, lead, className = "" }) => {
+}> = ({ children, lead, rightContent, className = "" }) => {
   return (
     <div className={`report-chapter-title ${className}`}>
-      <h2>{children}</h2>
+      <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2.5">
+        <h2>{children}</h2>
+        {rightContent ? (
+          <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[13px] sm:text-sm text-[#57534e]">
+            {rightContent}
+          </div>
+        ) : null}
+      </div>
       {lead && (
         <div className="mt-3 text-[15.5px] sm:text-[16.5px] text-[#292524] leading-[1.75] font-normal">
           {lead}
@@ -45,12 +53,76 @@ export const ReportSubsectionHeader: React.FC<{
   className?: string;
 }> = ({ title, rightContent, className = "" }) => {
   return (
-    <div className={`report-subsection-header flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 ${className}`}>
+    <div className={`report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 ${className}`}>
       <h4 className="text-[17px] sm:text-[19px] font-semibold text-[#141413] tracking-tight">
         {title}
       </h4>
-      {rightContent ? <div className="shrink-0 text-[13px] sm:text-sm text-[#57534e]">{rightContent}</div> : null}
+      {rightContent ? (
+        <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[13px] sm:text-sm text-[#57534e]">
+          {rightContent}
+        </div>
+      ) : null}
     </div>
+  );
+};
+
+export interface SectionTrailNode {
+  label: string;
+  href?: string;
+}
+
+export const SectionTrail: React.FC<{
+  nodes: SectionTrailNode[];
+  currentIndex: number;
+  className?: string;
+}> = ({ nodes, currentIndex, className = "" }) => {
+  return (
+    <nav
+      aria-label="章节节点进度"
+      className={`flex flex-wrap items-baseline gap-y-1 text-[12.5px] sm:text-[13px] tabular-nums ${className}`}
+    >
+      {nodes.map((node, idx) => {
+        const isCurrent = idx === currentIndex;
+        const isPast = idx < currentIndex;
+
+        const nodeContent = isCurrent ? (
+          <span
+            aria-current="step"
+            className="font-bold text-[#1b3b82] border-b-[1.5px] border-[#1b3b82] pb-[1px] whitespace-nowrap"
+          >
+            {node.label}
+          </span>
+        ) : node.href ? (
+          <a
+            href={node.href}
+            className={`whitespace-nowrap no-underline hover:text-[#1b3b82] hover:underline underline-offset-4 ${
+              isPast ? "text-[#a8a29e] font-normal" : "text-[#57534e] font-medium"
+            }`}
+          >
+            {node.label}
+          </a>
+        ) : (
+          <span
+            className={`whitespace-nowrap ${
+              isPast ? "text-[#a8a29e] font-normal" : "text-[#57534e] font-medium"
+            }`}
+          >
+            {node.label}
+          </span>
+        );
+
+        return (
+          <React.Fragment key={node.label}>
+            {idx > 0 && (
+              <span className="mx-1.5 text-[#cfcbc2] select-none" aria-hidden="true">
+                ›
+              </span>
+            )}
+            {nodeContent}
+          </React.Fragment>
+        );
+      })}
+    </nav>
   );
 };
 

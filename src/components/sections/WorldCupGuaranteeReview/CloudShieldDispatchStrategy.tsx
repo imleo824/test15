@@ -1,6 +1,7 @@
 import React from "react";
-import { ReportSubsectionHeader, ReportTableFrame } from "../../ReportSections";
-import { highlightNumbers } from "./utils";
+import { ReportSectionHeader, ReportTableFrame, SectionTrail } from "../../ReportSections";
+import { SectionNarrativeTriad } from "./ChapterStructuredIntro";
+import { highlightNumbers, CLOUD_SHIELD_NODES } from "./utils";
 
 interface DispatchDimension {
   index: string;
@@ -105,17 +106,38 @@ const dispatchExampleRows: DispatchExampleRow[] = [
 
 export const CloudShieldDispatchStrategy: React.FC = () => {
   return (
-    <section id="section-2.2.2" className="scroll-mt-6 report-module-stack">
-      <ReportSubsectionHeader
-        title="2.2.2 云盾体系：派单策略"
-        rightContent="即时配单 · 五项条件 · 质量与速度兼顾"
+    <section id="section-2.3" className="scroll-mt-6 report-module-stack">
+      <ReportSectionHeader
+        title="2.3 云盾体系：系统派单"
+        rightContent={<SectionTrail nodes={CLOUD_SHIELD_NODES} currentIndex={2} />}
       />
 
-      <div className="report-thesis-rule">
-        {highlightNumbers(
-          "废除“外包混审 + 轮流平摊”，改为在派单那一刻同时看订单需求与审核员当下状态，通过[[权限隔离 + 五项条件即时匹配]]选出最合适的人来审，[[既保拦截质量，又不耽误处理速度]]。"
-        )}
-      </div>
+      <SectionNarrativeTriad
+        problems={{
+          tag: "平均分单失配",
+          summary: "过去机械轮流平均分单且外包混审，不区分订单难度与审核员专长状态。",
+          points: [
+            { label: "人单错配", text: "新手或无资质人员接高危体育/关联单，易误判放行或反复转单。" },
+            { label: "固定对接隐患", text: "代理或特定线别易形成固定审核对接，存在人情通气与廉洁风险。" },
+          ],
+        }}
+        strategies={{
+          tag: "五维匹配 · 随机隔离",
+          summary: "废除轮流平摊，在派单瞬间按订单侧 3 维与人员侧 2 维即时匹配并在池内随机派发。",
+          points: [
+            { label: "五维即时算配", text: "按金额([[20%]])、风险([[30%]])、专长(体育电竞[[100%]]专审)及负载([[≤6单]])、绩效([[70%]]准×[[30%]]效)配人。" },
+            { label: "防串通隔离", text: "清退 [[133 名]]外包，并在合格审核池内随机派单，自动回避同代理连审。" },
+          ],
+        }}
+        outcomes={{
+          tag: "质量与时效双保",
+          summary: "高危疑难单稳派骨干专审，常规单由空闲全职快速消化，兼顾拦截精度与处理时效。",
+          points: [
+            { label: "高危精准承接", text: "高危与体育电竞 100% 匹配专审骨干，避免外行误放与跨站漏审。" },
+            { label: "负载均衡可控", text: "在途均值稳控 [[≤3 单]]，支撑全盘高危人工审单时效稳在 [[10 分钟]]以内。" },
+          ],
+        }}
+      />
 
       {/* 派单逻辑变化：通栏极简对照 */}
       <div className="bg-[#f3f1ec] border-t-[2px] border-t-[#141413] px-5 py-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center tabular-nums">

@@ -1,9 +1,10 @@
 import React from "react";
-import { highlightNumbers } from "./utils";
+import { highlightNumbers, L3_CONTROL_NODES } from "./utils";
 import {
   ReportSubmoduleHeader,
   ReportSubsectionHeader,
   ReportTableFrame,
+  SectionTrail,
 } from "../../ReportSections";
 
 const sensitiveMonitorRows = [
@@ -88,9 +89,10 @@ export const InternalControlSection: React.FC = () => {
   return (
     <div id="section-internal-control" className="report-subsection-stack">
       {/* L3.1 敏感信息监控 */}
-      <div className="report-module-stack">
+      <div id="section-l3.1" className="report-module-stack scroll-mt-14">
         <ReportSubsectionHeader
           title="L3.1 敏感信息监控"
+          rightContent={<SectionTrail nodes={L3_CONTROL_NODES} currentIndex={0} />}
         />
 
         {/* 核心风控结论 */}
@@ -148,8 +150,11 @@ export const InternalControlSection: React.FC = () => {
       </div>
 
       {/* L3.2 稽查违规监控 */}
-      <div className="report-module-stack">
-        <ReportSubsectionHeader title="L3.2 稽查违规监控" />
+      <div id="section-l3.2" className="report-module-stack scroll-mt-14">
+        <ReportSubsectionHeader
+          title="L3.2 稽查违规监控"
+          rightContent={<SectionTrail nodes={L3_CONTROL_NODES} currentIndex={1} />}
+        />
 
         {/* 挽损总计与构成比例 */}
         <div className="bg-[#f3f1ec] px-5 sm:px-7 py-5 space-y-4">

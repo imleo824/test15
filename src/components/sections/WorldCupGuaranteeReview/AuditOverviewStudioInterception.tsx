@@ -9,11 +9,12 @@ import {
   Cell,
   LabelList,
 } from "recharts";
-import { highlightNumbers } from "./utils";
+import { highlightNumbers, AUDIT_OVERVIEW_NODES } from "./utils";
 import {
   ReportChartCard,
   ReportSubmoduleHeader,
   ReportTableFrame,
+  SectionTrail,
 } from "../../ReportSections";
 import {
   chartAxisTick,
@@ -153,13 +154,14 @@ export const AuditOverviewStudioInterception: React.FC = () => {
 
   return (
     <div id="section-audit-studio-interception" className="report-module-stack scroll-mt-14">
-      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
+      <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
         <div className="flex items-baseline gap-2.5">
           <span className="text-xs font-bold text-[#1b3b82] tabular-nums">05</span>
           <h5 className="text-[16.5px] sm:text-[18px] font-bold text-[#141413] tracking-tight">
             工作室拦截明细
           </h5>
         </div>
+        <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={4} />
       </div>
 
       {/* 开放式顶线三栏判据带（与 2.3/2.4 色块区隔，消除叠层卡片感） */}
