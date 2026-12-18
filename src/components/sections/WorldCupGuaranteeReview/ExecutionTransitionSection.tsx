@@ -20,24 +20,16 @@ const EXECUTION_BRIDGE_ROWS: ExecutionBridgeRow[] = [
   },
   {
     id: "2.0",
-    chapter: "数据概览",
+    chapter: "云盾审核",
     href: "#section-2.0",
-    actions: "按站点、作弊类型、体育、代理、工作室、高 VIP 六个维度核查风险分布与人工工作量。",
-    outcomes: "锁定头部 3 站及体育、代理高发风险；系统分流常规单后，人工审单量明显下降。",
-    gaps: "持续跟踪高发站点（Top 3）及体育、代理域套利转移新手法。",
+    actions: "补齐基础字段与线上留痕，上线初审/派单/复审策略，人工集中承接高危单及站点/体育/代理拦截排查，并落地体育与团伙打负模型。",
+    outcomes: "系统接管多数常规提款（12 月人工单量较峰值降 46.9%），锁定头部 3 站与体育/代理高发风险，单均时长与差错率同步下降。",
+    gaps: "清理流水计算偏差、线下特殊规则、考核追责及代理云盾初期误报，持续盯防高发站点与套利转移。",
   },
   {
     id: "3.0",
-    chapter: "云盾审核",
-    href: "#section-3.0",
-    actions: "补齐基础字段与线上留痕，上线云盾规则与派单/复审策略，并落地体育与团伙/代理打负模型。",
-    outcomes: "系统接管多数常规提款并拦截跨站对打与代理套佣，单均时长与差错率同步下降。",
-    gaps: "清理流水计算偏差、线下特殊规则、考核追责及代理云盾初期误报。",
-  },
-  {
-    id: "4.0",
     chapter: "安全合规",
-    href: "#section-4.0",
+    href: "#section-3.0",
     actions: "建成 L0–L3 四层防线，收紧跨体系查看权限，关停非必要群聊并建立日巡追责。",
     outcomes: "封堵明文查看、批量导出与线下传图泄密，11 项高敏业务全部转工单留痕。",
     gaps: "推进 L0 绑定/凭单权限、L1 财务中台收口及红利流水派错二次校验。",
@@ -124,10 +116,10 @@ export const ExecutionTransitionSection: React.FC = () => {
         <div className="pt-3 border-t border-[#dcd8ce] flex flex-wrap items-center justify-between gap-2 text-[13px] text-[#57534e]">
           <span>上述业务短板与安全加固项，统一在文末收口安排落地计划。</span>
           <a
-            href="#section-5.0"
+            href="#section-4.0"
             className="font-semibold text-[#1b3b82] hover:underline underline-offset-4 no-underline"
           >
-            5.0 后续计划（收口安排）↘
+            4.0 后续计划（收口安排）↘
           </a>
         </div>
       </div>

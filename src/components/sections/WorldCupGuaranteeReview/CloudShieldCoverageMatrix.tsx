@@ -351,9 +351,9 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
   };
 
   return (
-    <section id="section-3.2.1" className="scroll-mt-6 report-module-stack">
+    <section id="section-2.2.1" className="scroll-mt-6 report-module-stack">
       <ReportSubsectionHeader
-        title="3.2.1 云盾体系：初审策略"
+        title="2.2.1 云盾体系：初审策略"
         rightContent="8 大场馆 × 16 维风险识别矩阵"
       />
 
@@ -377,7 +377,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm sm:text-[15px] text-[#292524] font-medium">
             {isProjected && (
               <span className="font-bold text-base sm:text-lg text-[#141413] pr-2 border-r border-[#cfcbc2]">
-                3.2.1 云盾体系：初审策略
+                2.2.1 云盾体系：初审策略
               </span>
             )}
             {([2, 1] as const).map((tier) => (

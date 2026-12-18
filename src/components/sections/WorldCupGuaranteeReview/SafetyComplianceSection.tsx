@@ -325,25 +325,25 @@ const renderSafetyOutcomeMetricRow = (item: SafetyOutcomeItem, keyPrefix: string
 };
 
 const safetyDetailLinks: DetailLinkItem[] = [
-  { label: "四道防线架构", href: "#section-4.0-arch" },
-  { label: "4.1 L0 源头控制", href: "#section-4.1" },
-  { label: "4.2 L1 信息治理", href: "#section-4.2" },
-  { label: "4.3 L2 流转管控", href: "#section-4.3" },
-  { label: "4.4 L3 独立监督", href: "#section-4.4" },
+  { label: "四道防线架构", href: "#section-3.0-arch" },
+  { label: "3.1 L0 源头控制", href: "#section-3.1" },
+  { label: "3.2 L1 信息治理", href: "#section-3.2" },
+  { label: "3.3 L2 流转管控", href: "#section-3.3" },
+  { label: "3.4 L3 独立监督", href: "#section-3.4" },
 ];
 
 export const SafetyComplianceSection: React.FC = () => {
   return (
     <div id="section-safety-compliance" className="report-chapter-content">
-      {/* 4.0 章节开头结构：01 核心问题 ➔ 02 解决策略 ➔ 03 取得成果 ➔ 04 详细说明 */}
+      {/* 3.0 章节开头结构：01 核心问题 ➔ 02 解决策略 ➔ 03 取得成果 ➔ 04 详细说明 */}
       <ChapterStructuredIntro
-        sectionIdPrefix="4.0"
+        sectionIdPrefix="3.0"
         problems={safetyProblems}
         strategies={safetyStrategies}
         outcomes={safetyOutcomes}
         outcomeChildren={
-          <section id="section-4.0-outcomes-proof" className="scroll-mt-6 report-module-stack">
-            {/* 参照 0.2 与 3.0 结构 —— 左数右图对照 */}
+          <section id="section-3.0-outcomes-proof" className="scroll-mt-6 report-module-stack">
+            {/* 参照 0.2 与 2.0 结构 —— 左数右图对照 */}
             <div className="border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#faf9f6]">
               <div
                 className={`hidden lg:grid ${SAFETY_TABLE_OUTER_GRID} px-4 sm:px-6 py-3 bg-[#f3f1ec] border-b border-b-[#d6d2c8] text-[12.5px] font-semibold text-[#57534e] items-center`}
@@ -401,36 +401,36 @@ export const SafetyComplianceSection: React.FC = () => {
         detailSummary="以下展开 L0–L3 四道安全防线顶层架构，以及权限分级、跨体系收口、工单治理与独立巡检各项落地明细。"
       />
 
-      {/* 4.0 顶层架构：四道安全防线（L0 ➔ L3） */}
+      {/* 3.0 顶层架构：四道安全防线（L0 ➔ L3） */}
       <SafetyArchitectureDiagram />
 
-      {/* 4.1 L0 源头控制 · 权限模式升级 */}
-      <section id="section-4.1" className="scroll-mt-6 report-module-stack">
-        <ReportSectionHeader title="4.1 L0 源头控制 · 权限模式升级" />
+      {/* 3.1 L0 源头控制 · 权限模式升级 */}
+      <section id="section-3.1" className="scroll-mt-6 report-module-stack">
+        <ReportSectionHeader title="3.1 L0 源头控制 · 权限模式升级" />
         <PermissionStructureSection />
       </section>
 
-      {/* 4.2 L1 敏感信息治理 · 跨体系收口与权限收紧 */}
-      <section id="section-4.2" className="scroll-mt-6 report-module-stack">
-        <ReportSectionHeader title="4.2 L1 敏感信息治理 · 跨体系收口与权限收紧" />
+      {/* 3.2 L1 敏感信息治理 · 跨体系收口与权限收紧 */}
+      <section id="section-3.2" className="scroll-mt-6 report-module-stack">
+        <ReportSectionHeader title="3.2 L1 敏感信息治理 · 跨体系收口与权限收紧" />
         <SecurityUpgradeSection />
       </section>
 
-      {/* 4.3 L2 流转管控 · 风控工单治理 */}
-      <section id="section-4.3" className="scroll-mt-6 report-module-stack">
-        <ReportSectionHeader title="4.3 L2 流转管控 · 风控工单治理" />
+      {/* 3.3 L2 流转管控 · 风控工单治理 */}
+      <section id="section-3.3" className="scroll-mt-6 report-module-stack">
+        <ReportSectionHeader title="3.3 L2 流转管控 · 风控工单治理" />
         <TgGovernanceSection />
       </section>
 
-      {/* 4.4 L3 独立监督 · 专职角色巡检 */}
-      <section id="section-4.4" className="scroll-mt-6 report-module-stack">
-        <ReportSectionHeader title="4.4 L3 独立监督 · 专职角色巡检" />
+      {/* 3.4 L3 独立监督 · 专职角色巡检 */}
+      <section id="section-3.4" className="scroll-mt-6 report-module-stack">
+        <ReportSectionHeader title="3.4 L3 独立监督 · 专职角色巡检" />
         <InternalControlSection />
       </section>
 
       {/* 05 后续重点（现存问题与下阶段收口重点） */}
       <ChapterNextFocusSection
-        sectionId="section-4.0-next-focus"
+        sectionId="section-3.0-next-focus"
         summary="L0–L3 四道防线框架已建立并实现常态止血，下阶段沿当前框架集中解决 6 项底层收口与校验短板：27 Q1 上线 L0 绑定关系与凭单临时查询、收敛跨体系分散字段与权限口径、完成低敏群切单及红利流水派错前置校验。"
       >
         <SafetyComplianceChallenges />

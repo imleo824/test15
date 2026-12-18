@@ -615,7 +615,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
               <p className="text-[14.5px] text-[#141413] leading-[1.72]">
                 <span className="font-semibold text-[#1b3b82] mr-2">案例结果</span>
                 {highlightNumbers(
-                  "结算前及时拦截，[[冻结代理线 B 约 90,000 元虚高佣金]]，阻断代理线 A +186,000 元套现并清退关联线；该模型作为核心引擎纳入「代理云盾」，在 5.1 持续整改推开。"
+                  "结算前及时拦截，[[冻结代理线 B 约 90,000 元虚高佣金]]，阻断代理线 A +186,000 元套现并清退关联线；该模型作为核心引擎纳入「代理云盾」，在 4.1 持续整改推开。"
                 )}
               </p>
             </div>

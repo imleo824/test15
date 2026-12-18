@@ -20,7 +20,6 @@ import {
 import {
   ReportChartCard,
   ReportChartLegend,
-  ReportSectionHeader,
   ReportSubmoduleHeader,
   ReportTableFrame,
 } from "../../ReportSections";
@@ -96,10 +95,15 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
   ];
 
   return (
-    <div id="section-audit-high-vip-detail" className="report-module-stack">
-      <ReportSectionHeader
-        title="2.6 高等级会员拦截"
-      />
+    <div id="section-audit-high-vip-detail" className="report-module-stack scroll-mt-14">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
+        <div className="flex items-baseline gap-2.5">
+          <span className="text-xs font-bold text-[#1b3b82] tabular-nums">06</span>
+          <h5 className="text-[16.5px] sm:text-[18px] font-bold text-[#141413] tracking-tight">
+            高等级会员拦截
+          </h5>
+        </div>
+      </div>
 
       {/* 开放式社论三栏指标带 + 高V 升级裁决红线 */}
       <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] py-5 space-y-4 tabular-nums">

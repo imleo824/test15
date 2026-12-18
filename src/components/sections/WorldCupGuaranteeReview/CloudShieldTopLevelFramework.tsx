@@ -66,10 +66,10 @@ const confidentialityNotes = [
 
 export const CloudShieldTopLevelFramework: React.FC = () => {
   return (
-    <div id="section-3.1" className="scroll-mt-6 report-module-stack lg:min-h-[calc(100vh-84px)] lg:gap-3.5 flex flex-col justify-between">
+    <div id="section-2.1" className="scroll-mt-6 report-module-stack lg:min-h-[calc(100vh-84px)] lg:gap-3.5 flex flex-col justify-between">
       <div className="flex flex-col gap-3 shrink-0">
         <ReportSectionHeader
-          title="3.1 云盾体系：审核流程"
+          title="2.1 云盾体系：审核流程"
         />
 
         <ReportTableFrame>

@@ -17,17 +17,17 @@ const strategyPillars = [
     detail: "提款前自动打标，跨站标出同伙",
   },
   {
-    ref: "3.2.1",
+    ref: "2.2.1",
     name: "初审策略",
     detail: "8 场馆 × 16 维识别，决定秒放或转审",
   },
   {
-    ref: "3.2.2",
+    ref: "2.2.2",
     name: "派单策略",
     detail: "按订单和人员 5 项条件即时配人",
   },
   {
-    ref: "3.2.3",
+    ref: "2.2.4",
     name: "复审策略",
     detail: "只筛高危和异常初审单，放款前止损",
   },
@@ -63,7 +63,7 @@ const governancePillars = [
 
 export const CloudShieldLogicArchitecture: React.FC = () => {
   return (
-    <div id="section-3.0-arch" className="border-y border-[#e5e2da] bg-[#faf9f6] scroll-mt-14">
+    <div id="section-2.0-arch" className="border-y border-[#e5e2da] bg-[#faf9f6] scroll-mt-14">
       {/* 极简标题栏 */}
       <div className="flex flex-wrap items-baseline justify-between gap-2 px-4 sm:px-5 py-3 bg-[#f3f1ec]/70 border-b border-[#e5e2da]">
         <span className="text-[15px] font-bold text-[#141413] tracking-tight">

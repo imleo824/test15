@@ -12,7 +12,6 @@ import {
 import { highlightNumbers } from "./utils";
 import {
   ReportChartCard,
-  ReportSectionHeader,
   ReportSubmoduleHeader,
   ReportTableFrame,
 } from "../../ReportSections";
@@ -153,10 +152,15 @@ export const AuditOverviewStudioInterception: React.FC = () => {
   ];
 
   return (
-    <div id="section-audit-studio-interception" className="report-module-stack">
-      <ReportSectionHeader
-        title="2.5 工作室拦截明细"
-      />
+    <div id="section-audit-studio-interception" className="report-module-stack scroll-mt-14">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
+        <div className="flex items-baseline gap-2.5">
+          <span className="text-xs font-bold text-[#1b3b82] tabular-nums">05</span>
+          <h5 className="text-[16.5px] sm:text-[18px] font-bold text-[#141413] tracking-tight">
+            工作室拦截明细
+          </h5>
+        </div>
+      </div>
 
       {/* 开放式顶线三栏判据带（与 2.3/2.4 色块区隔，消除叠层卡片感） */}
       <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] py-4 grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-4 divide-y sm:divide-y-0 sm:divide-x divide-[#e5e2da] tabular-nums">

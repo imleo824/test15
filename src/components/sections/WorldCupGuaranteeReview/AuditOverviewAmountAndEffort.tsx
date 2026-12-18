@@ -1,7 +1,7 @@
 import React from "react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, ComposedChart, Line, CartesianGrid, Tooltip, Cell } from "recharts";
 import { highlightNumbers } from "./utils";
-import { ReportChartCard, ReportChartLegend, ReportSectionHeader } from "../../ReportSections";
+import { ReportChartCard, ReportChartLegend } from "../../ReportSections";
 import {
   chartAxisTick,
   chartBarRadius,
@@ -70,10 +70,15 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
     };
 
   return (
-    <div id="section-audit-amount-effort" className="report-module-stack">
-      <ReportSectionHeader
-        title="2.1 拦截金额与处理时效"
-      />
+    <div id="section-audit-amount-effort" className="report-module-stack scroll-mt-14">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
+        <div className="flex items-baseline gap-2.5">
+          <span className="text-xs font-bold text-[#1b3b82] tabular-nums">01</span>
+          <h5 className="text-[16.5px] sm:text-[18px] font-bold text-[#141413] tracking-tight">
+            拦截金额与处理时效
+          </h5>
+        </div>
+      </div>
 
       <div className="report-thesis-rule">
         {highlightNumbers(

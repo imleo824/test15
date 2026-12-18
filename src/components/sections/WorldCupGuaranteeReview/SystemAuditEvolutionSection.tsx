@@ -71,11 +71,11 @@ const cloudShieldOutcomes: ConciseStageBlock = {
 };
 
 const cloudShieldDetailLinks: DetailLinkItem[] = [
-  { label: "三层架构", href: "#section-3.0-arch" },
-  { label: "3.1 审核流程", href: "#section-3.1" },
-  { label: "3.2 审核策略", href: "#section-3.2" },
-  { label: "3.3 专项升级", href: "#section-3.3" },
-  { label: "3.4 出单结构", href: "#section-3.4" },
+  { label: "三层架构", href: "#section-2.0-arch" },
+  { label: "2.1 审核流程", href: "#section-2.1" },
+  { label: "2.2 审核策略", href: "#section-2.2" },
+  { label: "2.3 专项升级", href: "#section-2.3" },
+  { label: "2.4 出单结构", href: "#section-2.4" },
 ];
 
 interface CoreBenefitItem {
@@ -342,14 +342,14 @@ const renderOutcomeMetricRow = (item: CoreBenefitItem, keyPrefix: string, isSeco
 export const SystemAuditEvolutionSection: React.FC = () => {
   return (
     <div id="section-system-audit-evolution" className="report-chapter-content">
-      {/* 3.0 章节开头结构：01 核心问题 ➔ 02 解决策略 ➔ 03 取得成果 ➔ 04 详细说明 */}
+      {/* 2.0 章节开头结构：01 核心问题 ➔ 02 解决策略 ➔ 03 取得成果 ➔ 04 详细说明 */}
       <ChapterStructuredIntro
-        sectionIdPrefix="3.0"
+        sectionIdPrefix="2.0"
         problems={cloudShieldProblems}
         strategies={cloudShieldStrategies}
         outcomes={cloudShieldOutcomes}
         outcomeChildren={
-          <section id="section-3.0-outcomes-proof" className="scroll-mt-6 report-module-stack">
+          <section id="section-2.0-outcomes-proof" className="scroll-mt-6 report-module-stack">
             {/* 参照 0.2 全年：核心指标完成情况结构 —— 左数右图对照 */}
             <div className="border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#faf9f6]">
               <div
@@ -412,25 +412,25 @@ export const SystemAuditEvolutionSection: React.FC = () => {
           </section>
         }
         detailLinks={cloudShieldDetailLinks}
-        detailSummary="以下展开云盾三层运行架构、审核全流程与策略矩阵、体育及团伙专项方案及出单结构演进。"
+        detailSummary="以下展开云盾三层运行架构、审核全流程与策略矩阵（含人工审核大盘）、体育及团伙专项方案及出单结构演进。"
       />
 
-      {/* 3.0 底层运行架构图：底层数据治理 -> 中间策略制定 -> 顶层审核流程 */}
+      {/* 2.0 底层运行架构图：底层数据治理 -> 中间策略制定 -> 顶层审核流程 */}
       <CloudShieldLogicArchitecture />
 
-      {/* 3.1 云盾审核流程 -> 3.2 审核策略 */}
+      {/* 2.1 云盾审核流程 -> 2.2 审核策略 */}
       <div id="section-cloud-shield-system" className="report-subsection-stack">
         <CloudShieldTopLevelFramework />
         <CloudShieldSystemDetails />
       </div>
 
-      {/* 3.3 云盾体系：专项升级 */}
+      {/* 2.3 云盾体系：专项升级 */}
       <SpecialProjectsSection />
 
-      {/* 3.4 云盾体系：出单结构（体系收官总结与新目标） */}
-      <section id="section-3.4" className="scroll-mt-6 report-module-stack">
+      {/* 2.4 云盾体系：出单结构（体系收官总结与新目标） */}
+      <section id="section-2.4" className="scroll-mt-6 report-module-stack">
         <ReportSectionHeader
-          title="3.4 云盾体系：出单结构"
+          title="2.4 云盾体系：出单结构"
           rightContent="当前收口 · 下一阶段目标"
         />
 
@@ -777,9 +777,9 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         </div>
       </section>
 
-      {/* 05 后续重点（下接 3.1 原体系现状：仍存在的问题梳理） */}
+      {/* 05 后续重点（现存问题梳理） */}
       <ChapterNextFocusSection
-        sectionId="section-3.0-next-focus"
+        sectionId="section-2.0-next-focus"
         summary="云盾主干框架已跑通并沉淀为核心资产，下阶段围绕框架内盲区与人机瓶颈集中攻坚：补齐无关联跨平台对打与场馆多钱识别、清理数十条线下口头规则与系统流水偏差，并校准人工时长考核与追责机制。"
       >
         <CloudShieldAuditChallenges />

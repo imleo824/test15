@@ -12,7 +12,6 @@ import {
 import { highlightNumbers } from "./utils";
 import {
   ReportChartCard,
-  ReportSectionHeader,
   ReportSubmoduleHeader,
   ReportTableFrame,
 } from "../../ReportSections";
@@ -195,10 +194,15 @@ export const AuditOverviewInterceptionType: React.FC = () => {
   ];
 
   return (
-    <div id="section-audit-interception-type" className="report-module-stack">
-      <ReportSectionHeader
-        title="2.2 拦截类型与站点分布"
-      />
+    <div id="section-audit-interception-type" className="report-module-stack scroll-mt-14">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
+        <div className="flex items-baseline gap-2.5">
+          <span className="text-xs font-bold text-[#1b3b82] tabular-nums">02</span>
+          <h5 className="text-[16.5px] sm:text-[18px] font-bold text-[#141413] tracking-tight">
+            拦截类型与站点分布
+          </h5>
+        </div>
+      </div>
 
       {/* 非对称帕累托拆分：左 7 栏全网 10 站拦截排行 + 右 5 栏四大类别与浓度结论 */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">

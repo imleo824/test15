@@ -72,10 +72,10 @@ const actionPlanRows: ActionPlanRow[] = [
 export const FuturePlansSection: React.FC = () => {
   return (
     <div id="section-future-plans" className="report-chapter-content">
-      {/* 5.1 近期重点：会员/代理云盾、底层短板与安全加固 */}
+      {/* 4.1 近期重点：会员/代理云盾、底层短板与安全加固 */}
       <div className="report-module-stack">
         <ReportSectionHeader
-          title="5.1 近期重点：云盾深化、短板清理与安全加固"
+          title="4.1 近期重点：云盾深化、短板清理与安全加固"
         />
 
         <ReportTableFrame>
@@ -124,10 +124,10 @@ export const FuturePlansSection: React.FC = () => {
         </ReportTableFrame>
       </div>
 
-      {/* 5.2 推进前提与管理约束 */}
+      {/* 4.2 推进前提与管理约束 */}
       <div className="report-module-stack">
         <ReportSectionHeader
-          title="5.2 推进前提与管理约束"
+          title="4.2 推进前提与管理约束"
         />
 
         <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e5e2da] tabular-nums">

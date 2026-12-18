@@ -20,7 +20,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     level: "L0",
     name: "源头控制",
     focus: "权限模式升级",
-    anchor: "#section-4.1",
+    anchor: "#section-3.1",
     problem: "一线和对接岗位可跨范围查客户资料，未按职责和服务对象做隔离。",
     change: "拆分为「长期、绑定关系、凭单」三档授权，对接角色仅查绑定客户、工单审完即销。",
     outcome: "做到按绑定关系看、按单授权、审完收回，从入口控制敏感资料接触面。",
@@ -31,7 +31,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     level: "L1",
     name: "敏感信息治理",
     focus: "跨体系收口与权限收紧",
-    anchor: "#section-4.2",
+    anchor: "#section-3.2",
     problem: "敏感字段分散在各模块页面和财务中台等独立系统里，统一管理容易漏、成本高。",
     change: "盘清分散字段并统一各系统口径，同时按最小必要原则收回多余查看权。",
     outcome: "减少跨系统漏管和重复维护，不让非核心岗位看明文。",
@@ -42,7 +42,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     level: "L2",
     name: "流转管控",
     focus: "风控工单治理",
-    anchor: "#section-4.3",
+    anchor: "#section-3.3",
     problem: "跨部门长期依赖线下群明文报单与核对，流转过程缺乏留痕与权限隔离。",
     change: "关停冗余对接群、高敏业务全面迁入后台工单，并从源头改造消减无效单。",
     outcome: "明显减掉无效咨询单，高敏审核全部走线上留痕可查。",
@@ -53,7 +53,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     level: "L3",
     name: "独立监督",
     focus: "专职角色巡检",
-    anchor: "#section-4.4",
+    anchor: "#section-3.4",
     problem: "缺少独立日常稽查，越权查数、派错及违规操作难以及时发现。",
     change: "设立「敏感组 + 稽查组」双线日巡，每日核清操作日志并开展 IM 与外部钓鱼排查。",
     outcome: "明文查看大幅减少并形成常态追责，守住最后一道防线。",
@@ -65,7 +65,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
 
 export const SafetyArchitectureDiagram: React.FC = () => {
   return (
-    <div id="section-4.0-arch" className="w-full report-module-stack scroll-mt-14">
+    <div id="section-3.0-arch" className="w-full report-module-stack scroll-mt-14">
       <div className="flex flex-wrap items-baseline justify-between gap-4">
         <ReportSectionHeader title="顶层架构：四道安全防线（L0 ➔ L3）" />
         <div className="flex items-center gap-5 text-xs font-medium text-[#57534e]">
@@ -82,7 +82,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
 
       <div className="report-thesis-rule">
         {highlightNumbers(
-          "推进节奏：先通过 [[L2 关群留痕]]与 [[L3 日巡追责]]立即止血见效，再推进 [[L0 分级授权]]与 [[L1 跨体系收口]]的底层改造（未完项与红利校验转入 5.1 收口）。"
+          "推进节奏：先通过 [[L2 关群留痕]]与 [[L3 日巡追责]]立即止血见效，再推进 [[L0 分级授权]]与 [[L1 跨体系收口]]的底层改造（未完项与红利校验转入 4.1 收口）。"
         )}
       </div>
 

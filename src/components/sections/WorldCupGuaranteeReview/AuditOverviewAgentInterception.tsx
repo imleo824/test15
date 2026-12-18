@@ -19,7 +19,6 @@ import {
 import {
   ReportChartCard,
   ReportChartLegend,
-  ReportSectionHeader,
   ReportSubmoduleHeader,
   ReportTableFrame,
 } from "../../ReportSections";
@@ -275,10 +274,15 @@ export const AuditOverviewAgentInterception: React.FC = () => {
   const maxMonthTotal = Math.max(...processedData.map((item) => item.totalVal));
 
   return (
-    <div id="section-audit-agent-interception" className="report-module-stack">
-      <ReportSectionHeader
-        title="2.4 代理拦截分析"
-      />
+    <div id="section-audit-agent-interception" className="report-module-stack scroll-mt-14">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
+        <div className="flex items-baseline gap-2.5">
+          <span className="text-xs font-bold text-[#1b3b82] tabular-nums">04</span>
+          <h5 className="text-[16.5px] sm:text-[18px] font-bold text-[#141413] tracking-tight">
+            代理拦截分析
+          </h5>
+        </div>
+      </div>
 
       {/* 结构结论先行 + 三项核心指标 */}
       <div className="bg-[#f3f1ec] px-6 sm:px-8 py-7 space-y-6">

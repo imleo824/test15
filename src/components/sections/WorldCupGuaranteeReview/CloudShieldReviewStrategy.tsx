@@ -6,7 +6,7 @@ interface ReviewTriggerTrack {
   index: string;
   title: string;
   subtitle: string;
-  thresholdNote: string;
+  thresholdNote?: string;
   basis: string;
   goal: string;
 }
@@ -16,7 +16,6 @@ const triggerTracks: ReviewTriggerTrack[] = [
     index: "01",
     title: "高危风险订单",
     subtitle: "盯住大额潜在赔付",
-    thresholdNote: "风险分 ≥85 或单笔 ≥5 万",
     basis:
       "按风险等级、大额出款、代理高敏佣金和体育/电竞异常盈利等因子组合动态触发。",
     goal:
@@ -26,7 +25,6 @@ const triggerTracks: ReviewTriggerTrack[] = [
     index: "02",
     title: "潜在初审不规范订单",
     subtitle: "纠偏误判与草率放行",
-    thresholdNote: "偏离 ≥25 分 · 动态抽检 3%–5%",
     basis:
       "初审结论明显背离云盾算分、审单过快、短时连过或班组差错波动时，叠加动态抽检触发。",
     goal:
@@ -36,9 +34,9 @@ const triggerTracks: ReviewTriggerTrack[] = [
 
 export const CloudShieldReviewStrategy: React.FC = () => {
   return (
-    <section id="section-3.2.3" className="scroll-mt-6 report-module-stack">
+    <section id="section-2.2.4" className="scroll-mt-6 report-module-stack">
       <ReportSubsectionHeader
-        title="3.2.3 云盾体系：复审策略"
+        title="2.2.4 云盾体系：复审策略"
         rightContent="放款前直接止损 · 无固定必复 · 时效可控"
       />
 
