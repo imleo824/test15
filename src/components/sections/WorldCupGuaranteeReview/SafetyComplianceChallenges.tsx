@@ -14,11 +14,11 @@ interface SecurityChallengeItem {
 const l0AuthorityGaps: SecurityChallengeItem[] = [
   {
     id: "01",
-    title: "绑定关系权限待支持",
+    title: "绑定关系权限待扩面推广",
     difficulty: "中",
     frequency: "高",
-    status: "待支持（27 Q1）",
-    detail: "仅负责特定客户沟通支持的角色，目前仍缺乏「仅可查看存在绑定关系客户」的强隔离控制。",
+    status: "首个试点已跑通（维护部 WH）· 待 27 Q1 扩面",
+    detail: "维护部门用维鉴权首个试运行已跑通（仅可查绑定 WH 标签玩家）；其余特定客户沟通角色隔离将于 27 Q1 推广落地。",
   },
   {
     id: "02",

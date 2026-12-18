@@ -152,6 +152,7 @@ export const AUDIT_OVERVIEW_NODES = [
 export const SPECIAL_PROJECT_NODES = [
   { label: "2.6.1 体育专项", href: "#section-2.6.1" },
   { label: "2.6.2 团伙专项", href: "#section-2.6.2" },
+  { label: "2.6.3 云盾报告", href: "#section-2.6.3" },
 ];
 
 export const SAFETY_COMPLIANCE_NODES = [

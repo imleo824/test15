@@ -4,6 +4,7 @@ import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
 import { CLOUD_SHIELD_NODES, SPECIAL_PROJECT_NODES } from "./utils";
 import { SportsSpecialSection } from "./SportsSpecialSection";
 import { SyndicateSpecialSection } from "./SyndicateSpecialSection";
+import { CloudShieldReportSection } from "./CloudShieldReportSection";
 
 export const SpecialProjectsSection: React.FC = () => {
   return (
@@ -15,24 +16,24 @@ export const SpecialProjectsSection: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "体育盘口对打与跨站团伙作弊手法专业隐蔽，传统人工与单点规则难快速定性。",
+          summary: "体育盘口对打与跨站团伙隐蔽难判，同时审单时需在多模块反复查表汇总、个人尺度易偏离。",
           points: [
-            { label: "体育盘口难判", text: "滚球异动、跨平台对打等需逐单比对赛程、赔率与盘口逻辑，核查慢。" },
-            { label: "团伙跨站串通", text: "跨站工作室借助硬件关联与换机伪装批量套利，单一账号规则难穿透。" },
+            { label: "体育与团伙难判", text: "滚球异动、跨站套利与换机伪装隐蔽，传统人工与单点规则难快速穿透。" },
+            { label: "跨页查表低效不统一", text: "人工需反复切换多个后台页面汇总信息，耗时长且不同审核员定性标准难完全一致。" },
           ],
         }}
         strategies={{
-          summary: "围绕「体育先 C 后 B」与「团伙双轨识别」升级专项防线并固化进云盾。",
+          summary: "围绕「体育先 C 后 B」「团伙双轨识别」与「单账号云盾报告一屏定性」升级核心能力。",
           points: [
-            { label: "体育排查升级", text: "沉淀先 C 后 B 审核链路与盘口排查工具，固化赔率与异常盈利特征规则。" },
-            { label: "团伙双轨建模", text: "落地显性硬关联跨站串查与隐形同手法聚类双轨模型，实现全网团伙整批拦截。" },
+            { label: "体育与团伙双引擎", text: "固化先 C 后 B 体育排查链路及显性/隐形团伙双轨识别模型，整批拦截套利团伙。" },
+            { label: "云盾报告标准定性", text: "输入账号直出多维风险报告，实现默认看一份报告即可定性，全员共用同一把尺。" },
           ],
         }}
         outcomes={{
-          summary: "成功阻断大额体育套利与跨站团伙作弊，两项高危专项均已沉淀为云盾核心引擎。",
+          summary: "打通大额体育与跨站团伙拦截闭环，并依托云盾报告大幅收敛跨页查表耗时与人为标准偏差。",
           points: [
-            { label: "体育高发控险", text: "体育打水占体育拦截 [[83.44%]]，专项链路显著提升盘口异动识别精度与速度。" },
-            { label: "团伙整批阻断", text: "26 Q4 全网团伙累计拦截约 [[3,920 万]]，隐形同手法典型案例单案阻断移分 [[86,000 元]]。" },
+            { label: "体育与团伙成效", text: "体育打水占体育拦截 [[83.44%]]；26 Q4 全网团伙累计拦截约 [[3,920 万]]，典型单案阻断移分 [[86,000 元]]。" },
+            { label: "审单提效与同标", text: "以单账号「云盾报告」取代多页人工汇总，风险判定仅看客观报告特征、与谁审无关。" },
           ],
         }}
       />
@@ -50,6 +51,15 @@ export const SpecialProjectsSection: React.FC = () => {
             rightContent={<SectionTrail nodes={SPECIAL_PROJECT_NODES} currentIndex={1} />}
           />
           <SyndicateSpecialSection />
+        </section>
+
+        {/* 2.6.3 云盾报告 */}
+        <section id="section-2.6.3" className="scroll-mt-16 report-module-stack">
+          <ReportSubsectionHeader
+            title="2.6.3 云盾报告：单账号一键多维定性"
+            rightContent={<SectionTrail nodes={SPECIAL_PROJECT_NODES} currentIndex={2} />}
+          />
+          <CloudShieldReportSection />
         </section>
       </div>
     </section>

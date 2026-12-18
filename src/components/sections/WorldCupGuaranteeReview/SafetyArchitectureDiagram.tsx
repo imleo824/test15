@@ -24,7 +24,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     change: "拆分为「长期、绑定关系、凭单」三档授权，对接角色仅查绑定客户、工单审完即销。",
     outcome: "实现按绑定查看、按单授权与审完收回，从入口收窄敏感资料接触面。",
     status: "可加强",
-    statusDetail: "长期已支持 · 绑定关系/凭单待支持",
+    statusDetail: "长期已支持 · 绑定试点已跑通(WH) / 凭单待支持",
   },
   {
     level: "L1",
