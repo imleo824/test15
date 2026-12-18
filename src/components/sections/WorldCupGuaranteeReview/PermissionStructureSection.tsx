@@ -25,7 +25,7 @@ const permissionItems: PermissionItem[] = [
     status: "待支持（排期 27 Q1）",
     isSupported: false,
     applicableScope: "仅负责特定客户沟通支持的角色",
-    rule: "虽然具备查询权限，但[[仅可查看存在绑定关系的客户]]，非绑定客户一律不可查。",
+    rule: "保留基础查询权限，但[[仅可查看存在绑定关系的客户]]，非绑定客户一律不可调阅。",
   },
   {
     id: 3,
@@ -45,7 +45,7 @@ export const PermissionStructureSection: React.FC = () => {
           <div key={item.id} className="p-4 sm:p-5 flex flex-col gap-2.5">
             <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#e5e2da]">
               <div className="text-[15.5px] font-bold text-[#141413] tabular-nums">
-                <span className="text-[#78716c] font-semibold text-xs mr-1.5">0{item.id}</span>
+                <span className="text-[#635e59] font-semibold text-xs mr-1.5">0{item.id}</span>
                 {item.name}
               </div>
               <span

@@ -22,7 +22,7 @@ export const ReportCover: React.FC = () => {
     {
       id: "2.0",
       title: "云盾审核",
-      thesis: "先治数据再跑规则，云盾直出常规提款，人工集中接管高危单（含站点与体育/代理拦截大盘），协同专项控风险",
+      thesis: "先治数据再跑规则，云盾直出常规提款，人工集中接管高危单，协同体育与团伙双轨防线控险",
     },
     {
       id: "3.0",
@@ -32,7 +32,7 @@ export const ReportCover: React.FC = () => {
     {
       id: "4.0",
       title: "后续计划",
-      thesis: "立足收敛期现状，深化会员/代理云盾、清零流水短板并补齐 L0–L1 防线",
+      thesis: "立足收敛期，稳步推动系统直出由 65% 向 75%–80% 演进并严控风险，集中清零 6 项短板与补齐 L0–L1 收口",
     },
   ];
 
@@ -69,15 +69,15 @@ export const ReportCover: React.FC = () => {
             <a
               key={section.id}
               href={`#section-${section.id}`}
-              className="group grid grid-cols-[44px_1fr] sm:grid-cols-[52px_132px_1fr] items-baseline gap-x-4 sm:gap-x-6 py-2.5 px-3 -mx-3 hover:bg-[#faf9f6] no-underline"
+              className="group grid grid-cols-[48px_1fr] sm:grid-cols-[56px_136px_1fr] items-baseline gap-x-4 sm:gap-x-6 py-3 px-3 -mx-3 hover:bg-[#faf9f6] no-underline"
             >
-              <span className="text-[13.5px] font-semibold text-[#78716c] group-hover:text-[#1b3b82] tabular-nums">
+              <span className="text-[13.5px] font-semibold text-[#635e59] group-hover:text-[#1b3b82] tabular-nums">
                 {section.id}
               </span>
               <span className="font-display text-[17px] sm:text-[18px] font-bold text-[#141413] group-hover:text-[#1b3b82] tracking-[-0.01em] leading-snug">
                 {section.title}
               </span>
-              <span className="col-start-2 sm:col-start-auto text-[13.5px] sm:text-[14.5px] text-[#292524] leading-[1.58] mt-0.5 sm:mt-0">
+              <span className="col-start-2 sm:col-start-auto text-[13.5px] sm:text-[14.5px] text-[#292524] leading-[1.6] mt-0.5 sm:mt-0">
                 {section.thesis}
               </span>
             </a>

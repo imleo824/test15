@@ -1,6 +1,6 @@
 import React from "react";
 import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
-import { SectionNarrativeTriad } from "./ChapterStructuredIntro";
+import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
 import { CLOUD_SHIELD_NODES } from "./utils";
 import { AuditOverviewAmountAndEffort } from "./AuditOverviewAmountAndEffort";
 import { AuditOverviewInterceptionType } from "./AuditOverviewInterceptionType";
@@ -17,17 +17,15 @@ export const AuditOverviewSection: React.FC = () => {
         rightContent={<SectionTrail nodes={CLOUD_SHIELD_NODES} currentIndex={3} />}
       />
 
-      <SectionNarrativeTriad
+      <SubsectionBriefStrip
         problems={{
-          tag: "量大面广 · 难单混杂",
           summary: "系统分流前人工需承担海量常规提款，且头部站点、体育、代理与工作室风险高度集中。",
           points: [
-            { label: "人力低效消耗", text: "峰值月人工审单达数十万笔，常规单挤压骨干排查隐蔽套利的精力。" },
+            { label: "人力低效消耗", text: "7 月峰值人工审单达 [[329.37 万]]笔，常规单挤压骨干排查隐蔽套利的精力。" },
             { label: "风险头部集中", text: "Q3 头部 [[3 站]]占全网拦截 [[58.87%]]，代理佣金([[65.17%]])与体育打水([[83.44%]])突出。" },
           ],
         }}
         strategies={{
-          tag: "去粗留精 · 分域深审",
           summary: "常规单交由系统直出后，全职团队集中精力承接高危初审并按四大战场精细拆解拦截。",
           points: [
             { label: "剥离常规减负", text: "系统接管后人工不再耗在低风险单，全职聚焦高危疑难单精审。" },
@@ -35,16 +33,15 @@ export const AuditOverviewSection: React.FC = () => {
           ],
         }}
         outcomes={{
-          tag: "量降 46.9% · 专审 <10m",
           summary: "人工初审单量大幅回落，留下高难度订单在单均时长可控的前提下实现精准拦截。",
           points: [
-            { label: "人工负荷骤降", text: "12 月人工审单量较 7 月峰值下降 [[46.9%]]，人均承载能力稳步释放。" },
-            { label: "精审稳控时效", text: "留下的高危疑难单专审均长稳控在 [[09:45]]（Q4 人均均值 [[9.97 分]]）。" },
+            { label: "人工负荷骤降", text: "12 月人工审单量较 7 月峰值下降 [[46.9%]]（[[329.37 万 ➔ 175.00 万]]）。" },
+            { label: "精审稳控时效", text: "留下的高危疑难单专审均长稳控在 [[09:45]]（26 Q4 人均均值 [[9.97 分]]）。" },
           ],
         }}
       />
 
-      {/* 逻辑拆解导航：全局大盘 ➔ 两大主战场 ➔ 两类重点客群 */}
+      {/* 逻辑拆解导航：全局大盘 ➔ 核心高发业务 ➔ 重点高危客群 */}
       <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#f3f1ec]/60 px-5 py-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-[13px] tabular-nums">
         <div className="space-y-1">
           <div className="text-xs font-bold text-[#57534e]">01 全局大盘</div>

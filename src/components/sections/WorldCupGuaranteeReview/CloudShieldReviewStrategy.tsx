@@ -1,6 +1,6 @@
 import React from "react";
 import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
-import { SectionNarrativeTriad } from "./ChapterStructuredIntro";
+import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
 import { highlightNumbers, CLOUD_SHIELD_NODES } from "./utils";
 
 interface ReviewTriggerTrack {
@@ -29,7 +29,7 @@ const triggerTracks: ReviewTriggerTrack[] = [
     basis:
       "初审结论明显背离云盾算分、审单过快、短时连过或班组差错波动时，叠加动态抽检触发。",
     goal:
-      "兜住单点误判、疲劳漏放或人情通气，结果同时记入质检考核与每周 [[500+]] 样本复盘。",
+      "兜住单点误判、疲劳漏放或固定对接徇私，结果同时记入质检考核与每周 [[500+]] 样本复盘。",
   },
 ];
 
@@ -41,17 +41,15 @@ export const CloudShieldReviewStrategy: React.FC = () => {
         rightContent={<SectionTrail nodes={CLOUD_SHIELD_NODES} currentIndex={4} />}
       />
 
-      <SectionNarrativeTriad
+      <SubsectionBriefStrip
         problems={{
-          tag: "事后追责滞后",
           summary: "过往仅靠群内临时喊人或经验抽查，缺乏放款前独立复核，风险往往出款后才暴露。",
           points: [
             { label: "损失已造成", text: "仅靠出款后定责无法追回资金，大额高危单缺乏放款前最后一道闸门。" },
-            { label: "复核无留痕", text: "群聊喊审难追溯复审依据，易出现初审草率放行、疲劳漏判或人情通气。" },
+            { label: "复核无留痕", text: "群聊喊审难追溯复审依据，易出现初审草率放行、疲劳漏判或徇私关联。" },
           ],
         }}
         strategies={{
-          tag: "双维策略 · 放前止损",
           summary: "取消固定“必复”，由系统双维策略动态筛单触发独立工单交叉复审，直接放款前止损。",
           points: [
             { label: "双轨动态触发", text: "仅针对高危大额赔付单与初审疑似不规范单触发，全靠策略动态控比。" },
@@ -59,10 +57,9 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           ],
         }}
         outcomes={{
-          tag: "3.2% 触发 · 18.6% 挽损",
           summary: "以极低额外审单比例守住资金出款前最后防线，实现事前直接止损并反哺质检复盘。",
           points: [
-            { label: "低扰动高止损", text: "Q4 复审触发占比仅 [[3.2%]]，高危拦截挽损率达 [[18.6%]]，不拖慢大盘时效。" },
+            { label: "低扰动高止损", text: "26 Q4 复审触发占比仅 [[3.2%]]，高危拦截挽损率达 [[18.6%]]，不拖慢大盘时效。" },
             { label: "闭环纠偏考核", text: "复审驳回直接放款前截停降损，结果同步记入质检考核与每周 [[500+]] 样本复盘。" },
           ],
         }}
@@ -86,7 +83,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               核心防线升级 · 事前直接止损
             </div>
             <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
-              <span className="text-[15px] font-medium text-[#78716c] line-through decoration-[#a8a29e]">
+              <span className="text-[15px] font-medium text-[#635e59] line-through decoration-[#635e59]/75">
                 已损失后定责（事后追责）
               </span>
               <span className="text-xs font-bold text-[#1b3b82]">➔</span>

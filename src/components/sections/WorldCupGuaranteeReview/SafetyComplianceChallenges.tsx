@@ -1,5 +1,4 @@
 import React from "react";
-import { ReportSectionHeader } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 interface SecurityChallengeItem {
@@ -36,16 +35,16 @@ const l1ConvergenceGaps: SecurityChallengeItem[] = [
     title: "敏感字段跨体系分散",
     difficulty: "大",
     frequency: "高",
-    status: "可优化（待收口）",
-    detail: "部分敏感字段分散在各模块页面及财务中台等独立系统，统一管理容易遗漏且维护成本高。",
+    status: "待收口",
+    detail: "部分敏感字段分散在各模块页面及财务中台等独立系统，统筹管控易遗漏且维护成本高。",
   },
   {
     id: "02",
     title: "跨体系权限口径收敛",
     difficulty: "中",
     frequency: "中",
-    status: "可优化（执行中）",
-    detail: "各业务模块与财务中台各自管权限、松紧不一，需按最小必要原则统一收紧并清理闲置授权。",
+    status: "执行中",
+    detail: "各业务模块与财务中台独立授权、口径松紧不一，需按最小必要原则统一收紧并清理闲置授权。",
   },
 ];
 
@@ -56,7 +55,7 @@ const l2l3ControlGaps: SecurityChallengeItem[] = [
     difficulty: "中",
     frequency: "高",
     status: "待配合（27 年 1 月 / Q1）",
-    detail: "低敏咨询群待对接方工单上线切走销群；提款流水口径修准透传后预计可减约 [[30%]] 无效单。",
+    detail: "低敏咨询群待对接方工单上线迁出并关停；提款流水口径修准透传后预计可压降约 [[30%]] 无效单。",
   },
   {
     id: "02",
@@ -64,22 +63,14 @@ const l2l3ControlGaps: SecurityChallengeItem[] = [
     difficulty: "中",
     frequency: "高",
     status: "待技术开发（重点项）",
-    detail: "红利流水派错为当前主要反弹项（Q3 涉资 [[17.13 万]]，环比 +152%；Q4 回落 28% 至 [[12.30 万]]），需补齐前置二次校验。",
+    detail: "红利流水派错为当前主要反弹项（Q3 涉资 [[17.13 万]]，环比 +152%；Q4 回落 28% 至 [[12.30 万]]），须补齐前置二次校验。",
   },
 ];
 
 export const SafetyComplianceChallenges: React.FC = () => {
   return (
-    <section id="section-3.5" className="scroll-mt-6 report-module-stack">
-      <ReportSectionHeader title="当前体系现状：仍存在的问题梳理" />
-
-      <div className="report-thesis-rule">
-        {highlightNumbers(
-          "定位说明：L2 关群留痕与 L3 日巡追责已跑通见效，但以下 [[6 项底层收口与校验短板]]仍在制约全平台安全闭环，将在 4.2 按排期集中加固。"
-        )}
-      </div>
-
-      {/* 问题成因梳理矩阵卡片（结构与 3.0 问题成因梳理保持严格一致） */}
+    <div id="section-3.5" className="scroll-mt-6 space-y-6">
+      {/* 问题成因梳理矩阵卡片（结构与 2.0 保持严格一致） */}
       <div className="bg-[#faf9f6] border border-[#e5e2da] p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 pb-3 border-b border-[#e5e2da]">
           <h4 className="text-[17px] sm:text-[19px] font-bold text-[#141413] leading-snug">
@@ -127,7 +118,7 @@ export const SafetyComplianceChallenges: React.FC = () => {
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <div className="font-bold text-[#141413] text-[13.5px]">
-                          <span className="text-[#78716c] font-semibold mr-1.5">{row.id}</span>
+                          <span className="text-[#635e59] font-semibold mr-1.5">{row.id}</span>
                           {row.title}
                         </div>
                         <div className="flex items-center gap-1.5 text-xs whitespace-nowrap">
@@ -155,6 +146,6 @@ export const SafetyComplianceChallenges: React.FC = () => {
           ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 };

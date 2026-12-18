@@ -26,7 +26,7 @@ const sensitiveMonitorRows = [
     item: "红利流水派错",
     metric: "1,142 人",
     trend: "涉及 17.13 万（环比 +152%）",
-    detail: "日复核已修正；涉资 17.13 万，比 Q2（6.79 万）多 152%，需优先补上二次校验。",
+    detail: "日复核已修正；涉资 17.13 万，较 Q2（6.79 万）上升 152%，须优先补齐前置二次校验。",
     tone: "alert" as const,
   },
   {

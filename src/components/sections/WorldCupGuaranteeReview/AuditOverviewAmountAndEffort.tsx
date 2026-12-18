@@ -90,18 +90,18 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-1">
         <ReportChartCard
           title="拦截金额（亿元）"
-          value={<span className="text-[#1b3b82]">Q4 2.55E</span>}
+          value={<span className="text-[#1b3b82]">26 Q4 2.55 亿</span>}
           bodyHeight="h-[320px]"
           legend={
             <ReportChartLegend
               items={[
-                { label: "Q1–Q2（2.41E / 2.72E）", color: "#cfcbc2", shape: "rect" },
-                { label: "Q3 峰值（2.98E）", color: "#78716c", shape: "rect" },
-                { label: "Q4 收敛（2.55E）", color: chartColors.blue, shape: "rect" },
+                { label: "Q1–Q2（2.41 亿 / 2.72 亿）", color: "#cfcbc2", shape: "rect" },
+                { label: "Q3 峰值（2.98 亿）", color: "#78716c", shape: "rect" },
+                { label: "Q4 收敛（2.55 亿）", color: chartColors.blue, shape: "rect" },
               ]}
             />
           }
-          footnote="注：Q1（2.41E）➔ Q2（2.724E）➔ Q3（2.98E）达峰后，Q4 随套利成本抬升回落至 2.55E。"
+          footnote="注：26 Q1（2.41 亿）➔ Q2（2.724 亿）➔ Q3（2.98 亿）达峰后，Q4 随套利成本抬升回落至 2.55 亿。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={amountData} margin={{ top: 38, right: 12, left: 12, bottom: 10 }}>

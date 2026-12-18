@@ -64,7 +64,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
 
   return (
     <div className="w-full">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mb-1.5 text-[11.5px] text-[#57534e] leading-none">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mb-1.5 text-xs text-[#57534e] leading-none">
         {chartType === "barLine" && seriesLabels ? (
           <div className="flex items-center gap-3.5">
             <span className="inline-flex items-center gap-1.5">

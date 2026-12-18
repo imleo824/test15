@@ -11,8 +11,12 @@ import { QuarterlyTrendChart, QuarterlyTrendConfig } from "./QuarterlyTrendChart
 import {
   ChapterStructuredIntro,
   ChapterNextFocusSection,
+  SubsectionBriefStrip,
   ConciseStageBlock,
   DetailLinkItem,
+  OutcomeMetricRow,
+  METRIC_SUBGRID_CLASS,
+  METRIC_OUTER_GRID_CLASS,
 } from "./ChapterStructuredIntro";
 
 const safetyProblems: ConciseStageBlock = {
@@ -86,12 +90,6 @@ interface SafetyOutcomeDimension {
   items: SafetyOutcomeItem[];
   quarterlyTrend: QuarterlyTrendConfig;
 }
-
-const SAFETY_METRIC_SUBGRID =
-  "sm:grid-cols-[100px_76px_76px_76px_76px] xl:grid-cols-[108px_84px_84px_84px_84px] gap-x-4 xl:gap-x-5";
-
-const SAFETY_TABLE_OUTER_GRID =
-  "lg:grid-cols-[468px_minmax(0,1fr)] xl:grid-cols-[524px_minmax(0,1fr)] gap-x-6 xl:gap-x-7";
 
 const safetyOutcomeDimensions: SafetyOutcomeDimension[] = [
   {
@@ -234,97 +232,6 @@ const safetyOutcomeDimensions: SafetyOutcomeDimension[] = [
   },
 ];
 
-const renderSafetyOutcomeMetricRow = (item: SafetyOutcomeItem, keyPrefix: string, isSecondary = false) => {
-  const isTextualChange = !item.change.startsWith("+") && !item.change.startsWith("-");
-
-  return (
-    <div
-      key={keyPrefix}
-      className={isSecondary ? "pt-3.5 mt-3.5 border-t border-dashed border-[#dcd8ce]" : ""}
-    >
-      {/* 移动端：带字段标签的 4 列紧凑网格 */}
-      <div className="sm:hidden">
-        <div className="text-[13px] font-semibold text-[#57534e] mb-1.5">{item.target}</div>
-        <div className="grid grid-cols-4 gap-2 tabular-nums">
-          <div>
-            <div className="text-[11px] text-[#78716c] mb-0.5">过去</div>
-            <div className="text-[15px] font-medium text-[#78716c] leading-none">{item.before}</div>
-          </div>
-          <div>
-            <div className="text-[11px] text-[#78716c] mb-0.5">现在</div>
-            <div className="text-[16px] font-bold text-[#141413] leading-none">{item.after}</div>
-            {item.afterNote && (
-              <div className="text-[10.5px] font-medium text-[#78716c] mt-1 leading-tight">{item.afterNote}</div>
-            )}
-          </div>
-          <div>
-            <div className="text-[11px] text-[#78716c] mb-0.5">变化</div>
-            <div className="text-[15px] font-semibold text-[#292524] leading-none">{item.delta}</div>
-          </div>
-          <div>
-            <div className="text-[11px] text-[#78716c] mb-0.5">幅度</div>
-            <div className="leading-none">
-              <span
-                className={`font-bold ${
-                  isTextualChange ? "text-[13px]" : "text-[15.5px]"
-                } ${item.accentChange ? "text-[#1b3b82]" : "text-[#141413]"}`}
-              >
-                {item.change}
-              </span>
-              {item.changeNote && (
-                <div className="text-[10.5px] font-medium text-[#78716c] mt-1 leading-tight">{item.changeNote}</div>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 平板 / 桌面端：左文右数精密对齐（参照 0.2 结构） */}
-      <div className={`hidden sm:grid ${SAFETY_METRIC_SUBGRID} items-baseline`}>
-        <div className="text-[13.5px] font-semibold text-[#57534e] whitespace-nowrap">
-          {item.target}
-        </div>
-
-        <div className="text-right text-[16.5px] xl:text-[17.5px] font-medium text-[#78716c] tabular-nums tracking-tight leading-none whitespace-nowrap">
-          {item.before}
-        </div>
-
-        <div className="text-right leading-none whitespace-nowrap tabular-nums">
-          <span className="text-[17.5px] xl:text-[19px] font-bold text-[#141413] tracking-tight">
-            {item.after}
-          </span>
-          {item.afterNote && (
-            <span className="block text-[11px] font-medium text-[#78716c] mt-1">
-              {item.afterNote}
-            </span>
-          )}
-        </div>
-
-        <div className="text-right text-[16.5px] xl:text-[17.5px] font-semibold text-[#292524] tabular-nums tracking-tight leading-none whitespace-nowrap">
-          {item.delta}
-        </div>
-
-        <div className="text-right leading-none whitespace-nowrap tabular-nums">
-          <span
-            className={`font-bold tracking-tight ${
-              isTextualChange
-                ? "text-[14px] xl:text-[15px]"
-                : "text-[17.5px] xl:text-[18.5px]"
-            } ${item.accentChange ? "text-[#1b3b82]" : "text-[#141413]"}`}
-          >
-            {item.change}
-          </span>
-          {item.changeNote && (
-            <span className="block text-[11px] font-medium text-[#78716c] mt-1">
-              {item.changeNote}
-            </span>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-};
-
 const safetyDetailLinks: DetailLinkItem[] = [
   { label: "四道防线架构", href: "#section-3.0-arch" },
   { label: "3.1 L0 源头控制", href: "#section-3.1" },
@@ -336,7 +243,7 @@ const safetyDetailLinks: DetailLinkItem[] = [
 export const SafetyComplianceSection: React.FC = () => {
   return (
     <div id="section-safety-compliance" className="report-chapter-content">
-      {/* 3.0 章节开头结构：01 核心问题 ➔ 02 解决策略 ➔ 03 取得成果 ➔ 04 详细说明 */}
+      {/* 3.0 章节开头结构：01 面临问题 ➔ 02 解决策略 ➔ 03 阶段成果 ➔ 04 详细说明 */}
       <ChapterStructuredIntro
         sectionIdPrefix="3.0"
         problems={safetyProblems}
@@ -347,9 +254,9 @@ export const SafetyComplianceSection: React.FC = () => {
             {/* 参照 0.2 与 2.0 结构 —— 左数右图对照 */}
             <div className="border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#faf9f6]">
               <div
-                className={`hidden lg:grid ${SAFETY_TABLE_OUTER_GRID} px-4 sm:px-6 py-3 bg-[#f3f1ec] border-b border-b-[#d6d2c8] text-[12.5px] font-semibold text-[#57534e] items-center`}
+                className={`hidden lg:grid ${METRIC_OUTER_GRID_CLASS} px-4 sm:px-6 py-3 bg-[#f3f1ec] border-b border-b-[#d6d2c8] text-[12.5px] font-semibold text-[#57534e] items-center`}
               >
-                <div className={`grid ${SAFETY_METRIC_SUBGRID} items-center`}>
+                <div className={`grid ${METRIC_SUBGRID_CLASS} items-center`}>
                   <div>指标</div>
                   <div className="text-right">过去</div>
                   <div className="text-right">现在</div>
@@ -363,7 +270,7 @@ export const SafetyComplianceSection: React.FC = () => {
                 {safetyOutcomeDimensions.map((dim, idx) => (
                   <div
                     key={dim.index}
-                    className={`py-5 lg:py-5.5 px-4 sm:px-6 grid grid-cols-1 ${SAFETY_TABLE_OUTER_GRID} gap-y-4 items-start ${
+                    className={`py-5 lg:py-5.5 px-4 sm:px-6 grid grid-cols-1 ${METRIC_OUTER_GRID_CLASS} gap-y-4 items-start ${
                       idx % 2 === 1 ? "bg-[#f3f1ec]/55" : ""
                     }`}
                   >
@@ -377,9 +284,13 @@ export const SafetyComplianceSection: React.FC = () => {
                           {dim.squeezeTag}
                         </span>
                       </div>
-                      {dim.items.map((item, itemIdx) =>
-                        renderSafetyOutcomeMetricRow(item, `${dim.index}-${item.target}`, itemIdx > 0)
-                      )}
+                      {dim.items.map((item, itemIdx) => (
+                        <OutcomeMetricRow
+                          key={`${dim.index}-${item.target}`}
+                          item={item}
+                          isSecondary={itemIdx > 0}
+                        />
+                      ))}
                     </div>
 
                     <div className="min-w-0 pt-3.5 border-t border-dashed border-[#dcd8ce] lg:pt-0 lg:border-t-0 lg:border-l lg:border-[#e5e2da] lg:pl-6 xl:pl-7">
@@ -409,6 +320,31 @@ export const SafetyComplianceSection: React.FC = () => {
           title="3.1 L0 源头控制 · 权限模式升级"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={0} />}
         />
+
+        <SubsectionBriefStrip
+          problems={{
+            summary: "过去采用静态长期授权，一线及沟通岗位普遍持有过宽敏感数据查看权，缺乏按单隔离边界。",
+            points: [
+              { label: "静态授权偏宽", text: "客服、常规审核与特定沟通角色长期持有全域查询权，非关联客户亦可调阅。" },
+              { label: "难以精准定责", text: "一旦发生客户资料外泄或异常查询，静态常驻权限覆盖面广、追溯收敛难度大。" },
+            ],
+          }}
+          strategies={{
+            summary: "将静态常驻权限拆分为「长期专岗 / 绑定关系 / 凭单临时查询」三级动态授权架构。",
+            points: [
+              { label: "三层分级控权", text: "长期权限仅留少数专岗；特定沟通限绑定客户；一线与常规审单走凭单临时开放。" },
+              { label: "全量操作留痕", text: "专岗每次查看与操作 [[100%]] 记日志并纳入日巡告警，收窄日常敏感面暴露。" },
+            ],
+          }}
+          outcomes={{
+            summary: "完成 L0 三级权限体系设计与专岗日志闭环，其余两项已锁定 27 Q1 开发排期。",
+            points: [
+              { label: "专岗已跑通", text: "[[01 长期权限]]已支持并运行，专岗每次查看与操作 [[100%]] 记日志并进入日巡告警。" },
+              { label: "防线边界明晰", text: "明确「按需、按绑定、按单」三层隔离规范，[[02/03]] 能力于 [[27 Q1]] 分批上线。" },
+            ],
+          }}
+        />
+
         <PermissionStructureSection />
       </section>
 
@@ -418,6 +354,31 @@ export const SafetyComplianceSection: React.FC = () => {
           title="3.2 L1 敏感信息治理 · 跨体系收口与权限收紧"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={1} />}
         />
+
+        <SubsectionBriefStrip
+          problems={{
+            summary: "敏感字段分散在各模块页面和财务中台等独立系统中，统一管容易漏且查看权限口径松紧不一。",
+            points: [
+              { label: "字段分散难管", text: "敏感字段散落在多模块及财务中台等独立体系，各自维护易口径脱节且维护成本高。" },
+              { label: "非核心权过宽", text: "业务及非核心岗位持有过多高敏字段查看权限，跨页面与独立体系均可直接调阅。" },
+            ],
+          }}
+          strategies={{
+            summary: "沿着「跨体系信息集中收口」与「敏感查看权限按最小必要收紧」两条主线盘清字段并回收授权。",
+            points: [
+              { label: "跨体系集中收口", text: "盘清字段分布并关掉多余页面，统一业务模块与财务中台等独立系统的字段口径与同步方式。" },
+              { label: "按最小必要收紧", text: "收回非必要岗位的高敏查看权只留核心专岗，并清掉多余授权和闲置账号。" },
+            ],
+          }}
+          outcomes={{
+            summary: "全站点高敏明文回显大幅压缩，跨体系多余查看权限与非必要出口持续收紧并纳入日记账监督。",
+            points: [
+              { label: "明文暴露骤降", text: "全站点高敏姓名明文查看压降至日均 [[0–4 条]]（26 Q4 复核延续降至日均 [[0–2 条]]）。" },
+              { label: "核心专岗收口", text: "非必要岗位高敏查看权进入执行回收，保留的核心专岗操作全部记日志接受日巡。" },
+            ],
+          }}
+        />
+
         <SecurityUpgradeSection />
       </section>
 
@@ -427,6 +388,31 @@ export const SafetyComplianceSection: React.FC = () => {
           title="3.3 L2 流转管控 · 风控工单治理"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={2} />}
         />
+
+        <SubsectionBriefStrip
+          problems={{
+            summary: "大量敏感资料修改、封号及红利核查依赖 TG 等线下群聊传图报单，易泄露数据且操作无痕。",
+            points: [
+              { label: "线下群传图泄密", text: "高频审核、加锁解锁、实名与禁用流程在外部聊天群流通，信息外发与私下操作难管控。" },
+              { label: "源头问题转线下", text: "高敏人工加锁、流水口径差错与非必要对接群堆积，造成大量无谓群聊工单。" },
+            ],
+          }}
+          strategies={{
+            summary: "坚持「分类收口群聊 + 从源头修掉问题 + 11 项高频业务线上改造」，把流转全面拉回后台。",
+            points: [
+              { label: "分类清退外部群", text: "非必要群 [[100%]] 清零（关停 [[20+]] 个），高敏与核对群转后台或系统替代，先减单后销群。" },
+              { label: "源头减单+工单化", text: "高敏改系统直推直锁，[[11 项]]线下高频流程通过支付替代([[3 项]])、自动解锁([[1 项]])与后台审批([[7 项]])全部落地。" },
+            ],
+          }}
+          outcomes={{
+            summary: "11 项高敏业务流程全部转入线上后台留痕审批或系统取消，彻底封堵高敏通道线下传图口子。",
+            points: [
+              { label: "高敏流转全留痕", text: "实名、绑卡、红利、禁封等 [[7 项高敏流程]]全面走后台工单分级审批留痕，[[20+]] 个非必要群关停。" },
+              { label: "源头削减无效单", text: "高敏人工加锁切为系统直推、三方自动核对替代人工对账，流水口径修准预计可再减 [[30%]] 无效单。" },
+            ],
+          }}
+        />
+
         <TgGovernanceSection />
       </section>
 
@@ -436,13 +422,38 @@ export const SafetyComplianceSection: React.FC = () => {
           title="3.4 L3 独立监督 · 专职角色巡检"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={3} />}
         />
+
+        <SubsectionBriefStrip
+          problems={{
+            summary: "仅有源头权限与线上流程还不足以防住内部违规、外部钓鱼诱导及高危敏感操作反弹。",
+            points: [
+              { label: "内部操作失察风险", text: "虚拟机日常办公、IM 端外发文件及外部工作室钓鱼渗透，单靠业务自查难以独立穿透。" },
+              { label: "红利与导出波动", text: "红利流水派错（26 Q3 涉 [[1,142 人 / 17.13 万]]，环比 [[+152%]]）与高频数据导出需持续独立日巡盯防。" },
+            ],
+          }}
+          strategies={{
+            summary: "设立独立于审核与开发团队的专职内控与日巡机制，覆盖「敏感数据日巡 + 稽查违规惩戒」双闭环。",
+            points: [
+              { label: "七项敏感日巡追踪", text: "围绕明文回显、红利错派、参数与用户信息修改、异常登录 IP 及数据导出每日复核告警。" },
+              { label: "五项稽查+严厉追责", text: "叠加员工忠诚度测试与 IM 端敏感词/文件实时抓取共 [[5 项]]稽查，实锤违规清退追损并罚没。" },
+            ],
+          }}
+          outcomes={{
+            summary: "敏感操作实现常态日巡兜底、保持数据导出零泄露，同时通过内部稽查刚性追责挽回实质资金损失。",
+            points: [
+              { label: "日巡指标全面向好", text: "26 Q4 明文回显降至日均 [[0–2 条]]、数据导出降至 [[38,400 次]]且零泄露、异常 IP 全部拉黑、红利类型错派降 [[89.83%]]。" },
+              { label: "稽查挽损 6.34 万U", text: "全年累计处分 [[192 人]]、追回与罚没 [[63,423 U]]（严重违规清退追损 [[16 人 / 32,799 U]]，纪律罚款 [[176 人 / 30,624 U]]）。" },
+            ],
+          }}
+        />
+
         <InternalControlSection />
       </section>
 
       {/* 05 后续重点（现存问题与下阶段收口重点） */}
       <ChapterNextFocusSection
         sectionId="section-3.0-next-focus"
-        summary="L0–L3 四道防线框架已建立并实现常态止血，下阶段沿当前框架集中解决 6 项底层收口与校验短板：27 Q1 上线 L0 绑定关系与凭单临时查询、收敛跨体系分散字段与权限口径、完成低敏群切单及红利流水派错前置校验。"
+        summary="L0–L3 四道防线框架已建立并实现常态止血；下阶段按 4.3 排期集中收口 [[6 项]]底层短板——于 27 Q1 补齐 L0 绑定与凭单权限、收敛跨体系字段与口径，并落地低敏群迁出与红利流水前置校验。"
       >
         <SafetyComplianceChallenges />
       </ChapterNextFocusSection>

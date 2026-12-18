@@ -2,6 +2,11 @@ import React from "react";
 import { highlightNumbers, ANNUAL_SUMMARY_NODES } from "./utils";
 import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
 import { QuarterlyTrendChart, QuarterlyTrendConfig } from "./QuarterlyTrendChart";
+import {
+  OutcomeMetricRow,
+  METRIC_SUBGRID_CLASS,
+  METRIC_OUTER_GRID_CLASS,
+} from "./ChapterStructuredIntro";
 
 interface MetricComparison {
   metricName: string;
@@ -246,16 +251,16 @@ const coreConcepts: ConceptShiftItem[] = [
       },
       {
         label: "02 时效看全盘而非压人审",
-        text: "时长是全盘整体指标，疑难复杂单不应硬压人工精审，应靠系统秒出拉低整体时长。",
+        text: "时长是全盘整体指标，疑难复杂单不应硬压人工精审，应依靠系统秒放拉低全盘均长。",
       },
       {
         label: "03 激励动作跑偏",
-        text: "死盯拦截额易变成“放进来再抓”，重事后截款、轻事前堵漏与玩家体验，甚至希望越差越好。",
+        text: "唯拦截额考核易诱发“放行后拦截”，重事后截款而轻事前堵漏与用户体验，甚至产生逆向激励。",
       },
     ],
-    nowTitle: "每个订单质效为核心",
+    nowTitle: "以单笔质效为核心",
     nowDesc:
-      "不再唯拦截额与硬压人工时长，用质检差错率守住审单精度，靠系统秒出拉低全盘时长。",
+      "不再唯拦截额与硬压人工时长，用质检差错率守住审单精度，依靠系统秒放拉低全盘均长。",
   },
   {
     index: "02",
@@ -265,20 +270,20 @@ const coreConcepts: ConceptShiftItem[] = [
     whyPoints: [
       {
         label: "01 尺度不稳经验易散",
-        text: "人工尺度因人而异，经验难积累，人一走经验就流失；人越多，泄密风险也越大。",
+        text: "人工尺度因人而异，经验难沉淀且随人员流动流失；团队规模越大，数据泄密风险越高。",
       },
       {
         label: "02 外部风险与停摆成本",
-        text: "政策变化或办公受限时，大团队转移成本极高、审单容易停摆，直接拖累业务。",
+        text: "监管或环境变化导致办公受限时，大团队迁移成本极高、审单易停摆，直接冲击业务连续性。",
       },
       {
         label: "03 人力成本与管理风险",
-        text: "人力属刚性成本且伴随管理与泄密风险，无法积累为公司资产。",
+        text: "人力属刚性成本且伴随管理与泄密风险，无法沉淀为长期复用的组织资产。",
       },
     ],
-    nowTitle: "系统审核为核心",
+    nowTitle: "以系统策略审核为核心",
     nowDesc:
-      "先把数据理顺再跑云盾规则：低风险单自动放行，高危单交人精审，把人审经验写成系统规则。",
+      "先完成底层数据治理，再运行云盾策略：低风险单秒级直出，高危单交人工精审，将研判经验固化为系统规则。",
   },
   {
     index: "03",
@@ -304,104 +309,21 @@ const coreConcepts: ConceptShiftItem[] = [
   },
 ];
 
-const METRIC_SUBGRID =
-  "sm:grid-cols-[100px_76px_76px_76px_76px] xl:grid-cols-[108px_84px_84px_84px_84px] gap-x-4 xl:gap-x-5";
-
-const TABLE_OUTER_GRID =
-  "lg:grid-cols-[468px_minmax(0,1fr)] xl:grid-cols-[524px_minmax(0,1fr)] gap-x-6 xl:gap-x-7";
-
-const renderMetricRow = (metric: MetricComparison, keyPrefix: string, isSecondary = false) => {
-  const isTextualChange = !metric.changeValue.startsWith("+") && !metric.changeValue.startsWith("-");
-
-  return (
-    <div
-      key={keyPrefix}
-      className={isSecondary ? "pt-3.5 mt-3.5 border-t border-dashed border-[#dcd8ce]" : ""}
-    >
-      {/* 移动端：带字段标签的 4 列紧凑网格 */}
-      <div className="sm:hidden">
-        <div className="text-[13px] font-semibold text-[#57534e] mb-1.5">{metric.metricName}</div>
-        <div className="grid grid-cols-4 gap-2 tabular-nums">
-          <div>
-            <div className="text-[11px] text-[#78716c] mb-0.5">年初</div>
-            <div className="text-[16px] font-medium text-[#78716c] leading-none">{metric.beforeValue}</div>
-          </div>
-          <div>
-            <div className="text-[11px] text-[#78716c] mb-0.5">年末(Q4)</div>
-            <div className="text-[17px] font-bold text-[#141413] leading-none">{metric.afterValue}</div>
-            {metric.afterNote && (
-              <div className="text-[10.5px] font-medium text-[#78716c] mt-1 leading-tight">{metric.afterNote}</div>
-            )}
-          </div>
-          <div>
-            <div className="text-[11px] text-[#78716c] mb-0.5">变化</div>
-            <div className="text-[16px] font-semibold text-[#292524] leading-none">{metric.deltaValue}</div>
-          </div>
-          <div>
-            <div className="text-[11px] text-[#78716c] mb-0.5">幅度</div>
-            <div className="leading-none">
-              <span
-                className={`font-bold ${
-                  isTextualChange ? "text-[#1b3b82] text-[13.5px]" : "text-[#1b3b82] text-[16px]"
-                }`}
-              >
-                {metric.changeValue}
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 平板 / 桌面端：左文右数精密对齐 */}
-      <div className={`hidden sm:grid ${METRIC_SUBGRID} items-baseline`}>
-        <div className="text-[13.5px] font-semibold text-[#57534e] whitespace-nowrap">
-          {metric.metricName}
-        </div>
-
-        <div className="text-right text-[17.5px] xl:text-[18.5px] font-medium text-[#78716c] tabular-nums tracking-tight leading-none whitespace-nowrap">
-          {metric.beforeValue}
-        </div>
-
-        <div className="text-right leading-none whitespace-nowrap tabular-nums">
-          <span className="text-[18.5px] xl:text-[20px] font-bold text-[#141413] tracking-tight">
-            {metric.afterValue}
-          </span>
-          {metric.afterNote && (
-            <span className="block text-[11px] font-medium text-[#78716c] mt-1">
-              {metric.afterNote}
-            </span>
-          )}
-        </div>
-
-        <div className="text-right text-[17.5px] xl:text-[18.5px] font-semibold text-[#292524] tabular-nums tracking-tight leading-none whitespace-nowrap">
-          {metric.deltaValue}
-        </div>
-
-        <div className="text-right leading-none whitespace-nowrap tabular-nums">
-          <span
-            className={`font-bold tracking-tight ${
-              isTextualChange
-                ? "text-[#1b3b82] text-[14.5px] xl:text-[15.5px]"
-                : "text-[#1b3b82] text-[18px] xl:text-[19px]"
-            }`}
-          >
-            {metric.changeValue}
-          </span>
-          {metric.changeNote && (
-            <span className="block text-[11px] font-medium text-[#78716c] mt-1">
-              {metric.changeNote}
-            </span>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-};
+const toOutcomeRow = (metric: MetricComparison) => ({
+  target: metric.metricName,
+  before: metric.beforeValue,
+  after: metric.afterValue,
+  afterNote: metric.afterNote,
+  delta: metric.deltaValue,
+  change: metric.changeValue,
+  changeNote: metric.changeNote,
+  accentChange: true,
+});
 
 const renderDimensionRow = (dim: DimensionBlock, idx: number) => (
   <div
     key={dim.index}
-    className={`py-5 lg:py-5.5 px-4 sm:px-6 grid grid-cols-1 ${TABLE_OUTER_GRID} gap-y-4 items-start ${
+    className={`py-5 lg:py-5.5 px-4 sm:px-6 grid grid-cols-1 ${METRIC_OUTER_GRID_CLASS} gap-y-4 items-start ${
       idx % 2 === 1 ? "bg-[#f3f1ec]/55" : ""
     }`}
   >
@@ -410,10 +332,17 @@ const renderDimensionRow = (dim: DimensionBlock, idx: number) => (
         <span className="text-[#1b3b82] font-bold text-[13.5px] mr-2 tabular-nums">{dim.index}</span>
         <span>{dim.title}</span>
       </div>
-      {renderMetricRow(dim, `${dim.index}-primary`)}
-      {dim.secondaryMetric && renderMetricRow(dim.secondaryMetric, `${dim.index}-secondary`, true)}
+      <OutcomeMetricRow item={toOutcomeRow(dim)} beforeLabel="年初" afterLabel="年末(Q4)" />
+      {dim.secondaryMetric && (
+        <OutcomeMetricRow
+          item={toOutcomeRow(dim.secondaryMetric)}
+          isSecondary
+          beforeLabel="年初"
+          afterLabel="年末(Q4)"
+        />
+      )}
       {dim.index === "04" && (
-        <div className="pt-3.5 mt-3.5 border-t border-dashed border-[#dcd8ce] flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4 xl:gap-5">
+        <div className="pt-3.5 mt-3.5 border-t border-dashed border-[#dcd8ce] flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3.5 xl:gap-4.5">
           <div className="sm:w-[100px] xl:w-[108px] shrink-0 text-[13.5px] font-semibold text-[#57534e] whitespace-nowrap">
             安全框架
           </div>
@@ -553,14 +482,9 @@ export const AnnualSummarySection: React.FC = () => {
           </div>
 
           <div className="col-start-2 col-span-3 row-start-7 bg-[#f3f1ec]/55 border-t border-t-[#e5e2da] border-l border-l-[#e5e2da] px-5 xl:px-6 py-4.5">
-            <div className="text-[13.5px] font-semibold text-[#141413] leading-relaxed">
-              <span className="text-[#1b3b82]">资产沉淀</span>是长期核心（含规则特征、严谨流程与安全机制框架），阶段性成果体现在
-              <span className="text-[#141413] font-bold">人效、时效与质量</span>。
-            </div>
-
-            <div className="mt-3.5 pt-3.5 border-t border-[#dcd8ce] grid grid-cols-5">
+            <div className="grid grid-cols-5">
               <div className="col-span-3 pr-5 border-r border-dashed border-[#d6d2c8]">
-                <div className="text-[11.5px] font-bold tracking-[0.04em] text-[#57534e]">
+                <div className="text-xs font-bold tracking-[0.04em] text-[#57534e]">
                   阶段成果
                 </div>
                 <div className="mt-2 grid grid-cols-3 gap-4">
@@ -578,7 +502,7 @@ export const AnnualSummarySection: React.FC = () => {
               </div>
 
               <div className="col-span-2 pl-5">
-                <div className="text-[11.5px] font-bold tracking-[0.04em] text-[#1b3b82]">
+                <div className="text-xs font-bold tracking-[0.04em] text-[#1b3b82]">
                   长期核心
                 </div>
                 <div className="mt-2 grid grid-cols-1 gap-4">
@@ -639,17 +563,11 @@ export const AnnualSummarySection: React.FC = () => {
 
           {/* 移动端统一核心目标收口 */}
           <div className="bg-[#f3f1ec]/75 border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] p-5 space-y-3.5">
-            <div>
-              <div className="text-xs font-bold text-[#57534e] mb-1">核心目标</div>
-              <div className="text-[13.5px] font-semibold text-[#141413] leading-relaxed">
-                <span className="text-[#1b3b82]">资产沉淀</span>是长期核心（含规则特征、严谨流程与安全机制框架），阶段性成果体现在
-                <span className="font-bold">人效、时效与质量</span>。
-              </div>
-            </div>
+            <div className="text-xs font-bold text-[#57534e]">核心目标</div>
 
             <div className="border-t border-[#dcd8ce] pt-3 grid grid-cols-1 sm:grid-cols-5 gap-4">
               <div className="sm:col-span-3 space-y-2">
-                <div className="text-[11.5px] font-bold text-[#57534e]">阶段性成果体现</div>
+                <div className="text-xs font-bold text-[#57534e]">阶段成果</div>
                 <div className="grid grid-cols-3 gap-3">
                   {phasedOutcomeDimensions.map((dim) => (
                     <div key={`m-out-${dim.title}`}>
@@ -661,7 +579,7 @@ export const AnnualSummarySection: React.FC = () => {
               </div>
 
               <div className="sm:col-span-2 border-t sm:border-t-0 sm:border-l border-dashed border-[#d6d2c8] pt-3 sm:pt-0 sm:pl-4 space-y-2">
-                <div className="text-[11.5px] font-bold text-[#1b3b82]">长期核心</div>
+                <div className="text-xs font-bold text-[#1b3b82]">长期核心</div>
                 <div className="grid grid-cols-1 gap-3">
                   {longTermCoreDimensions.map((dim) => (
                     <div key={`m-core-${dim.title}`}>
@@ -688,16 +606,16 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule">
           <p className="text-[14.5px] sm:text-[15.5px] text-[#141413] leading-relaxed font-medium">
-            {highlightNumbers("从 0 到 1 建立了一套风控体系「云盾」")}
+            {highlightNumbers("从 0 到 1 建成「云盾」风控体系并搭好 L0–L3 安全防线，全年同步兑现人效（[[-32.1%]] 人力）、时效（[[-28.2%]] 均长）与质量（[[-48.9%]] 差错）三项改善。")}
           </p>
         </div>
 
         <div className="space-y-2.5">
           <div className="border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#faf9f6]">
             <div
-              className={`hidden lg:grid ${TABLE_OUTER_GRID} px-4 sm:px-6 py-3 bg-[#f3f1ec] border-b border-b-[#d6d2c8] text-[12.5px] font-semibold text-[#57534e] items-center`}
+              className={`hidden lg:grid ${METRIC_OUTER_GRID_CLASS} px-4 sm:px-6 py-3 bg-[#f3f1ec] border-b border-b-[#d6d2c8] text-[12.5px] font-semibold text-[#57534e] items-center`}
             >
-              <div className={`grid ${METRIC_SUBGRID} items-center`}>
+              <div className={`grid ${METRIC_SUBGRID_CLASS} items-center`}>
                 <div>指标</div>
                 <div className="text-right">年初</div>
                 <div className="text-right">年末（26 Q4）</div>
@@ -712,7 +630,7 @@ export const AnnualSummarySection: React.FC = () => {
           </div>
           <p className="text-[12.5px] text-[#57534e] pt-0.5 leading-relaxed tabular-nums">
             {highlightNumbers(
-              "口径说明：本表为 2026 年度全口径对比；在职人数与人均单量（按月均 500 万单折算）与 1.0 章节一致；单均时长按系统 0.25 分、人工 8.0 分加权测算，人均时长按 2.4 人工初审平均时长分季均值折算（Q1 9.43 分 ➔ Q4 9.97 分，高危精审稳控在 10 分钟以内）；质检金额为当季全口径质检总额，错误比例为系统审核差错率。"
+              "口径说明：本表为 2026 年度全口径对比；在职人数由年初峰值 524 人净减 168 人至 26 Q4 的 356 人（含外包 133 人与远程 84 人滚动清退及场地全职补强），人均单量按月均 500 万单折算，与 1.0 章节一致；单均时长按系统 0.25 分、人工 8.0 分加权测算，人均时长按 2.4 人工初审均值折算（26 Q1 9.43 分 ➔ 26 Q4 9.97 分）；质检金额为当季全口径总额，错误比例为系统审核差错率。"
             )}
           </p>
         </div>

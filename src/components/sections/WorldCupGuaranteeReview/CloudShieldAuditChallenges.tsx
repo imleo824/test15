@@ -1,5 +1,4 @@
 import React from "react";
-import { ReportSectionHeader } from "../../ReportSections";
 import { HumanVsSystemErrorChart } from "./HumanVsSystemErrorChart";
 import { highlightNumbers } from "./utils";
 
@@ -69,63 +68,10 @@ const sharedProblemItems: ChallengeItem[] = [
   },
 ];
 
-const ChallengeGroup: React.FC<{
-  title: string;
-  subtitle: string;
-  accentColor: string;
-  items: ChallengeItem[];
-}> = ({ title, subtitle, accentColor, items }) => (
-  <div className="pt-3 flex flex-col" style={{ borderTop: `2px solid ${accentColor}` }}>
-    <div className="flex items-baseline justify-between gap-2 border-b border-[#e5e2da] pb-2 mb-1">
-      <h5 className="text-[15px] font-bold" style={{ color: accentColor }}>
-        {title}
-      </h5>
-      <span className="text-xs text-[#57534e]">{subtitle}</span>
-    </div>
-
-    <div className="divide-y divide-[#edeae2]">
-      {items.map((row) => (
-        <div key={row.id} className="py-2.5 first:pt-1.5 last:pb-0 space-y-1 text-[12.5px] sm:text-[13px] tabular-nums">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div className="font-bold text-[#141413] text-[13.5px]">
-              <span className="text-[#78716c] font-semibold mr-1.5">{row.id}</span>
-              {row.title}
-            </div>
-            <div className="flex items-center gap-2 text-xs">
-              <span className="text-[#57534e]">
-                难度{" "}
-                <strong className={row.difficulty === "大" ? "text-[#9a3412]" : "text-[#57534e]"}>
-                  {row.difficulty}
-                </strong>{" "}
-                · 频率{" "}
-                <strong className={row.frequency === "高" ? "text-[#9a3412]" : "text-[#57534e]"}>
-                  {row.frequency}
-                </strong>
-              </span>
-              <span className="text-[#cfcbc2]">|</span>
-              <span className="text-[#292524]">{row.status}</span>
-            </div>
-          </div>
-          <p className="text-[#57534e] leading-snug">{highlightNumbers(row.detail)}</p>
-        </div>
-      ))}
-    </div>
-  </div>
-);
-
 export const CloudShieldAuditChallenges: React.FC = () => {
   return (
-    <section id="section-2.0-challenges" className="scroll-mt-6 report-module-stack">
-      <ReportSectionHeader title="当前体系现状：仍存在的问题梳理" />
-
-      <div className="report-thesis-rule">
-        {highlightNumbers(
-          "定位说明：云盾主干（2.1–2.6）已跑通常规分流与高危拦截，但以下 [[6 项底层短板]]仍在制约系统覆盖与人工审单精度，将在 4.2 集中清理。"
-        )}
-      </div>
-
-      <div className="space-y-6">
-        {/* 问题成因梳理矩阵卡片 */}
+    <div id="section-2.0-challenges" className="scroll-mt-6 space-y-6">
+      {/* 问题成因梳理矩阵卡片 */}
         <div className="bg-[#faf9f6] border border-[#e5e2da] p-5 sm:p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 pb-3 border-b border-[#e5e2da]">
             <h4 className="text-[17px] sm:text-[19px] font-bold text-[#141413] leading-snug">
@@ -176,7 +122,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
                           <div className="font-bold text-[#141413] text-[13.5px]">
-                            <span className="text-[#78716c] font-semibold mr-1.5">{row.id}</span>
+                            <span className="text-[#635e59] font-semibold mr-1.5">{row.id}</span>
                             {row.title}
                           </div>
                           <div className="flex items-center gap-1.5 text-xs whitespace-nowrap">
@@ -205,11 +151,10 @@ export const CloudShieldAuditChallenges: React.FC = () => {
           </div>
         </div>
 
-        {/* 下方：质检错误率对比图 */}
-        <div className="report-chart-card">
-          <HumanVsSystemErrorChart />
-        </div>
+      {/* 下方：质检错误率对比图 */}
+      <div className="report-chart-card">
+        <HumanVsSystemErrorChart />
       </div>
-    </section>
+    </div>
   );
 };

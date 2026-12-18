@@ -40,7 +40,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
     <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] pt-5 pb-6 space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h4 className="text-[17px] sm:text-[18px] font-bold text-[#141413]">{title}</h4>
-        <div className="flex items-center gap-4 text-[11.5px] text-[#57534e] tabular-nums">
+        <div className="flex items-center gap-4 text-xs text-[#57534e] tabular-nums">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full border-2 border-[#78716c] bg-[#faf9f6]" />
             <span>Q2</span>
@@ -95,7 +95,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
 
               <div className="col-span-3 text-right text-xs sm:text-[13px] whitespace-nowrap">
                 <span className="text-[#57534e]">{item.q2.toFixed(2)}%</span>
-                <span className="mx-1 text-[#78716c]">→</span>
+                <span className="mx-1 text-[#635e59]">→</span>
                 <strong className="font-semibold text-[#141413]">{item.q3.toFixed(2)}%</strong>
                 <span
                   className={`ml-2 font-semibold ${
@@ -110,7 +110,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         })}
       </div>
 
-      <div className="grid grid-cols-12 items-center gap-3 text-[11px] text-[#78716c] tabular-nums pt-1">
+      <div className="grid grid-cols-12 items-center gap-3 text-xs text-[#635e59] tabular-nums pt-1">
         <div className="col-span-3 sm:col-span-2">区间标尺</div>
         <div className="col-span-6 sm:col-span-7 flex justify-between">
           <span>5.4%</span>

@@ -26,7 +26,7 @@ const dimensionColumns = [
     verdict: "越过峰值 · 风险持续收敛",
     highlight: "系统审核为主",
     detail:
-      "外包（[[133 人]]）与远程（[[84 人]]）全部清零，质量与时效同步改善；防范金由 Q1 [[2.41E]]、Q2 [[2.724E]] 升至 Q3 [[2.98E]] 达峰后，8 月 [[1.057E]] 回落至 9 月 [[0.882E]]，Q4 进一步收敛至 [[2.55E]]（[[-14.5%]]）。",
+      "外包（[[133 人]]）与远程（[[84 人]]）全部清零，质量与时效同步改善；防范金由 26 Q1 [[2.41 亿]]、Q2 [[2.724 亿]]升至 Q3 [[2.98 亿]]达峰后，8 月 [[1.057 亿]]回落至 9 月 [[0.882 亿]]，Q4 进一步收敛至 [[2.55 亿]]（[[-14.5%]]）。",
     emphasis: false,
   },
 ];
@@ -49,7 +49,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             <div
               key={col.index}
               className={`p-4 sm:p-5 space-y-2 tabular-nums ${
-                col.emphasis ? "bg-[#eef2f7]/55" : ""
+                col.emphasis ? "bg-[#f3f1ec]/75" : ""
               }`}
             >
               <div className="flex items-baseline justify-between gap-2">
@@ -82,7 +82,7 @@ export const InterceptionScissorValidation: React.FC = () => {
       <div className="flex flex-col gap-4 bg-[#f3f1ec] p-5 sm:p-7">
         <p className="text-[13.5px] sm:text-[14px] text-[#292524] leading-relaxed border-b border-[#e5e2da] pb-3 tabular-nums">
           {highlightNumbers(
-            "判断依据：业务保持高位而拦截金额回落（8 月 [[1.057E]] ➔ 9 月 [[0.882E]] ➔ Q4 月均 [[0.848E]]），且质检系统差错率同步降至 [[0.072%]]——说明是防线收紧推高了套利成本、投机单减少，而非防线松懈。随着会员云盾直出升至 [[75%]]–[[80%]]、代理云盾完善，风险将进一步收敛。"
+            "判断依据：业务保持高位而拦截金额回落（8 月 [[1.057 亿]] ➔ 9 月 [[0.882 亿]] ➔ Q4 月均 [[0.848 亿]]），且质检系统差错率同步降至 [[0.072%]]——说明是防线收紧推高了套利成本、投机单减少，而非防线松懈。随着系统直出升至 [[75%]]–[[80%]]、代理云盾完善，风险将进一步收敛。"
           )}
         </p>
 
@@ -291,21 +291,21 @@ export const InterceptionScissorValidation: React.FC = () => {
             <text x="228" y="266" textAnchor="middle" fill="#57534e" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               发展期
             </text>
-            <text x="228" y="285" textAnchor="middle" fill="#78716c" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+            <text x="228" y="285" textAnchor="middle" fill="#635e59" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
               人海追堵，存在风险漏斗
             </text>
 
             <text x="564" y="266" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               成熟期
             </text>
-            <text x="564" y="285" textAnchor="middle" fill="#57534e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+            <text x="564" y="285" textAnchor="middle" fill="#57534e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
               越过峰值，套利持续退场
             </text>
 
             <text x="836" y="266" textAnchor="middle" fill="#0f766e" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               稳定期
             </text>
-            <text x="836" y="285" textAnchor="middle" fill="#57534e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+            <text x="836" y="285" textAnchor="middle" fill="#57534e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
               持续逼近，低风险稳定运行
             </text>
           </g>

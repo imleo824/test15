@@ -41,7 +41,7 @@ const governanceCategories = [
     name: "低敏咨询群",
     status: "待配合切换",
     isDone: false,
-    measure: "不含敏感信息的催单核对，[[待对接方工单上线后切走销群]]（排期 27 年 1 月）。",
+    measure: "不含敏感信息的催单核对，[[待对接方工单上线后迁出并关停]]（排期 27 年 1 月）。",
   },
 ];
 
@@ -52,7 +52,7 @@ const sourceFixes = [
     status: "已解决",
     isDone: true,
     problem: "输光后未自动解锁，引发大量人工解锁申请。",
-    fix: "[[未新建解锁工单]]，改由系统识别输光后自动解锁，减掉约 [[15%–20%]] 无效单。",
+    fix: "[[未新建解锁工单]]，改由系统识别输光后自动解锁，压降约 [[15%–20%]] 无效单。",
   },
   {
     id: "02",
@@ -60,7 +60,7 @@ const sourceFixes = [
     status: "待解决",
     isDone: false,
     problem: "流水计算口径偏差引发大量客服咨询与逐笔核对。",
-    fix: "[[未新建查流水工单]]，直接修准流水口径并前端清晰透传，预计减掉约 [[30%]] 无效单（排期 27 Q1）。",
+    fix: "[[未新建查流水工单]]，直接修准流水口径并前端清晰透传，预计压降约 [[30%]] 无效单（排期 27 Q1）。",
   },
 ];
 
@@ -70,7 +70,7 @@ const governanceItems: GovernanceItem[] = [
     name: "到账核实流程",
     riskLevel: "低风险",
     method: "已取消",
-    actionDetails: "入款由[[支付系统自动核对]]，取消风控找财务二次确认。",
+    actionDetails: "入款由[[支付系统自动核对]]，取消风控与财务跨岗二次确认。",
   },
   {
     id: "02",
@@ -167,7 +167,7 @@ export const TgGovernanceSection: React.FC = () => {
                   className="py-2.5 first:pt-0 last:pb-0 grid grid-cols-[96px_84px_1fr] sm:grid-cols-[112px_92px_1fr] gap-3 items-baseline text-[13px]"
                 >
                   <span className="font-semibold text-[#141413] whitespace-nowrap">
-                    <span className="text-[#78716c] font-medium text-xs mr-1.5 tabular-nums">
+                    <span className="text-[#635e59] font-medium text-xs mr-1.5 tabular-nums">
                       {cat.id}
                     </span>
                     {cat.name}
@@ -190,14 +190,14 @@ export const TgGovernanceSection: React.FC = () => {
           {/* 右侧：源头改法减单原则 */}
           <div className="lg:col-span-5 bg-[#f3f1ec] border border-[#e5e2da] border-t-[2px] border-t-[#1b3b82] p-4 sm:p-5 flex flex-col justify-between gap-3">
             <div className="text-[13.5px] font-bold text-[#141413] pb-2 border-b border-[#dcd8ce]">
-              源头修掉问题，不盲目建新工单
+              源头治本减单，杜绝盲目新增工单
             </div>
             <div className="divide-y divide-[#dcd8ce] flex-1 flex flex-col justify-between">
               {sourceFixes.map((item) => (
                 <div key={item.id} className="py-3 first:pt-0 last:pb-0 space-y-1.5">
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="text-[13.5px] font-bold text-[#141413]">
-                      <span className="text-[#78716c] font-medium text-xs mr-1.5 tabular-nums">
+                      <span className="text-[#635e59] font-medium text-xs mr-1.5 tabular-nums">
                         {item.id}
                       </span>
                       {item.title}
@@ -214,7 +214,7 @@ export const TgGovernanceSection: React.FC = () => {
                     问题：{item.problem}
                   </p>
                   <p className="text-[13px] text-[#141413] leading-relaxed tabular-nums">
-                    改法：{highlightNumbers(item.fix)}
+                    方案：{highlightNumbers(item.fix)}
                   </p>
                 </div>
               ))}
@@ -253,7 +253,7 @@ export const TgGovernanceSection: React.FC = () => {
                 const isHighRisk = item.riskLevel === "高风险";
                 return (
                   <tr key={item.id} className={isCancelled ? "bg-[#f3f1ec]/35" : ""}>
-                    <td className="font-medium text-[#78716c]">{item.id}</td>
+                    <td className="font-medium text-[#635e59]">{item.id}</td>
                     <td className="font-semibold text-[#141413] whitespace-nowrap">
                       {item.name}
                     </td>
@@ -272,7 +272,7 @@ export const TgGovernanceSection: React.FC = () => {
                       <span
                         className={
                           isCancelled
-                            ? "text-[#78716c] font-medium"
+                            ? "text-[#635e59] font-medium"
                             : isHighRisk
                               ? "text-[#1b3b82] font-semibold"
                               : "text-[#141413] font-medium"

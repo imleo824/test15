@@ -42,7 +42,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
         <ChapterTitle
           rightContent={<SectionTrail nodes={REPORT_CHAPTER_NODES} currentIndex={2} />}
           lead={highlightNumbers(
-            "审核流程顺畅运行依赖两项基础：先将[[线下规则线上化、补齐链路断层并治理字段时效]]，再跑通[[上标、初审、派单、人工、复审、违规]]策略链路，并接入[[体育盘口与团伙专项]]防线，稳住质量与时效。"
+            "围绕「[[数据治理先行 ➔ 云盾策略接管 ➔ 专项防线联动]]」三步落地，跑通从上标、系统直出、智能派单到人工精审复审的线上闭环，实现规模与质量双升。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">2.0</span>云盾审核
@@ -65,7 +65,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-4.0" className="report-chapter-block scroll-mt-6">
         <ChapterTitle
           rightContent={<SectionTrail nodes={REPORT_CHAPTER_NODES} currentIndex={4} />}
-          lead="当前防线已越过拦截峰值、步入「业务高、套利降」的成熟收敛期；立足当前整体状态，后续围绕会员云盾提直出、代理云盾切随机派单、清零流水与规则考核短板及补齐 L0–L1 安全收口四条主线推进。"
+          lead="当前防线已越过拦截峰值、步入「业务高、套利降」的成熟收敛期；下阶段围绕「稳慎提升系统直出（65% ➔ 75%–80%）、清零 6 项底层短板及补齐 L0–L1 安全收口」稳步推进。"
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">4.0</span>后续计划
         </ChapterTitle>

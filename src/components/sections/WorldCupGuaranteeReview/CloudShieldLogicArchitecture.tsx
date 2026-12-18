@@ -74,12 +74,12 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
         </span>
       </div>
 
-      <div className="py-4 bg-[#faf9f6]">
+      <div className="p-4 sm:p-5 bg-[#faf9f6]">
         {/* 顶层：水面之上（与标题栏左右对齐，无缩进） */}
-        <div className="w-full bg-[#f3f1ec]/55 border-t-[2.5px] border-t-[#1b3b82] border-x border-b border-[#e5e2da] px-4 sm:px-5 py-3.5">
+        <div className="w-full bg-[#faf9f6] border-t-[2.5px] border-t-[#1b3b82] border-x border-b border-[#e5e2da] px-4 sm:px-5 py-3.5">
           <div className="grid grid-cols-1 lg:grid-cols-[136px_minmax(0,1fr)] gap-3.5 items-center">
             <div className="space-y-0.5">
-              <div className="text-xs font-semibold text-[#1b3b82]">顶层 · 看得到的部分</div>
+              <div className="text-xs font-semibold text-[#1b3b82]">顶层 · 表层流转</div>
               <div className="text-[16px] font-bold text-[#141413]">审核流程</div>
             </div>
 
@@ -87,16 +87,16 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
               {processNodes.map((node, idx) => (
                 <div
                   key={node.step}
-                  className="bg-[#faf9f6] px-2.5 py-2 flex items-center justify-between gap-1 border border-[#e5e2da]"
+                  className="bg-[#f3f1ec] px-2.5 py-2 flex items-center justify-between gap-1 border border-[#e5e2da]"
                 >
                   <div className="min-w-0">
-                    <div className="text-[11px] font-semibold text-[#1b3b82] leading-none">{node.step}</div>
+                    <div className="text-xs font-semibold text-[#1b3b82] leading-none">{node.step}</div>
                     <div className="text-[13px] font-bold text-[#141413] mt-1 whitespace-nowrap">
                       {node.name}
                     </div>
                   </div>
                   {idx < processNodes.length - 1 && (
-                    <span className="text-[11px] text-[#78716c] font-semibold shrink-0 hidden sm:inline" aria-hidden="true">
+                    <span className="text-xs text-[#635e59] font-semibold shrink-0 hidden sm:inline" aria-hidden="true">
                       ➔
                     </span>
                   )}
@@ -106,28 +106,28 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           </div>
         </div>
 
-        {/* 红色横向虚线分界线（上下间距严格一致，左右拉齐） */}
+        {/* 陶土红横向虚线分界线（上下间距严格一致，左右拉齐） */}
         <div className="my-4 w-full flex items-center gap-3 text-xs tabular-nums">
-          <div className="flex-1 border-t-2 border-dashed border-[#b91c1c]" />
-          <span className="font-semibold text-[#b91c1c] shrink-0 leading-none">
-            分界线 · 下面的策略和数据决定了上面的质量与速度
+          <div className="flex-1 border-t-2 border-dashed border-[#9a3412]" />
+          <span className="font-semibold text-[#9a3412] shrink-0 leading-none">
+            分界线 · 下层策略与数据底座决定上层质量与时效
           </span>
-          <div className="flex-1 border-t-2 border-dashed border-[#b91c1c]" />
+          <div className="flex-1 border-t-2 border-dashed border-[#9a3412]" />
         </div>
 
-        {/* 水面之下：中间层与底层（与上方边框左右对齐，无缩进） */}
+        {/* 水面之下：中间层与底层（温暖灰度递增，消除冷暖混杂） */}
         <div className="space-y-3">
           {/* 中间层：策略制定 */}
-          <div className="w-full bg-[#e4eaf1] border-t-[2.5px] border-t-[#0f766e] border-x border-b border-[#ced8e4] px-4 sm:px-5 py-3.5">
+          <div className="w-full bg-[#f3f1ec] border-t-[2.5px] border-t-[#0f766e] border-x border-b border-[#dcd8ce] px-4 sm:px-5 py-3.5">
             <div className="grid grid-cols-1 lg:grid-cols-[136px_minmax(0,1fr)] gap-3.5 items-center">
               <div className="space-y-0.5">
-                <div className="text-xs font-semibold text-[#0f766e]">中间 · 规则大脑</div>
+                <div className="text-xs font-semibold text-[#0f766e]">中层 · 规则大脑</div>
                 <div className="text-[16px] font-bold text-[#141413]">策略制定</div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 tabular-nums">
                 {strategyPillars.map((item) => (
-                  <div key={item.ref} className="bg-[#f5f7fa] px-3 py-2.5 border border-[#d3dce6] space-y-1">
+                  <div key={item.ref} className="bg-[#faf9f6] px-3 py-2.5 border border-[#dcd8ce] space-y-1">
                     <div className="text-[13px] font-bold text-[#141413] whitespace-nowrap">
                       <span className="text-[#0f766e] font-semibold text-xs mr-1.5">{item.ref}</span>
                       {item.name}
@@ -142,7 +142,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           </div>
 
           {/* 底层：数据治理 */}
-          <div className="w-full bg-[#d8e0eb] border-t-[2.5px] border-t-[#141413] border-x border-b border-[#c2cddb] px-4 sm:px-5 py-3.5">
+          <div className="w-full bg-[#ebe7df] border-t-[2.5px] border-t-[#141413] border-x border-b border-[#d4cfc4] px-4 sm:px-5 py-3.5">
             <div className="grid grid-cols-1 lg:grid-cols-[136px_minmax(0,1fr)] gap-3.5 items-start lg:items-center">
               <div className="space-y-0.5">
                 <div className="text-xs font-semibold text-[#292524]">底层 · 数据底座</div>
@@ -150,18 +150,18 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
               </div>
 
               <div className="space-y-2.5">
-                <div className="bg-[#eef2f7]/90 border-l-2 border-[#141413] px-3.5 py-2 text-[12.5px] leading-[1.6] text-[#292524]">
-                  <span className="font-bold text-[#141413] mr-2">治理前问题</span>
+                <div className="bg-[#faf9f6] border border-[#d4cfc4] px-3.5 py-2 text-[12.5px] leading-[1.6] text-[#292524]">
+                  <span className="font-bold text-[#141413] mr-2">治理前瓶颈：</span>
                   {highlightNumbers(
-                    "大量[[线下靠人约束的业务流程与特殊规则]]未进系统，核心链路数据存在断层——有的[[非结构化]]、有的仅在[[线下表格/群聊记录]]、有的虽在[[线上但分散不连续]]。"
+                    "大量[[线下靠人约束的业务流程与特殊规则]]未进系统，核心链路数据存在断层——部分[[非结构化]]、部分仅留存[[线下表格/群聊记录]]、部分虽在[[线上但分散不连续]]。"
                   )}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 tabular-nums">
                   {governancePillars.map((item) => (
-                    <div key={item.index} className="bg-[#eef2f7] px-3.5 py-2.5 border border-[#c6d1de] space-y-1">
+                    <div key={item.index} className="bg-[#faf9f6] px-3.5 py-2.5 border border-[#d4cfc4] space-y-1">
                       <div className="text-[13px] font-bold text-[#141413] whitespace-nowrap">
-                        <span className="text-[#57534e] font-semibold text-xs mr-1.5">{item.index}</span>
+                        <span className="text-[#635e59] font-semibold text-xs mr-1.5">{item.index}</span>
                         {item.name}
                       </div>
                       <p className="text-xs text-[#292524] leading-snug">

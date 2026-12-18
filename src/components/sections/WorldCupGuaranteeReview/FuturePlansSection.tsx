@@ -2,6 +2,7 @@ import React from "react";
 import { ReportSectionHeader, ReportTableFrame, SectionTrail } from "../../ReportSections";
 import { highlightNumbers, FUTURE_PLAN_NODES } from "./utils";
 import { InterceptionScissorValidation } from "./InterceptionScissorValidation";
+import { SystemDirectReleaseEvolution } from "./SystemDirectReleaseEvolution";
 
 interface ActionPlanRow {
   track: string;
@@ -28,7 +29,7 @@ const actionPlanRows: ActionPlanRow[] = [
     task: "完成初期线上问题整改",
     status: "整改推进中",
     statusTone: "pending",
-    action: "补齐代理专属特征维度，将佣金审核、打负盈利识别与质量评分统一纳入风控引擎。",
+    action: "补齐代理专属特征维度，将佣金核验、异常刷负与质量评分统一纳入代理风控引擎。",
     closureTarget: "完成上线初期规则误报及字段异常问题整改；当前待整改线上问题数 [[12 项]]。",
     milestone: "27 年 1 月清零",
   },
@@ -47,7 +48,7 @@ const actionPlanRows: ActionPlanRow[] = [
     status: "待技术/规则清理",
     statusTone: "pending",
     action: "联合技术根治系统已完成流水计算错误（遗留一年多的问题），并梳理清退口头/线下特殊规则（代存算红利、额外流水等）。",
-    closureTarget: "消除流水口径偏差导致的无效人工核对与误判（人工不含流水错误率仅 0.190%）。",
+    closureTarget: "消除流水口径偏差导致的无效人工核对与误判（人工不含流水净错误率仅 0.190%，含流水为 0.880%）。",
     milestone: "27 Q1 落地",
   },
   {
@@ -82,11 +83,20 @@ export const FuturePlansSection: React.FC = () => {
         <InterceptionScissorValidation />
       </div>
 
-      {/* 4.2 近期重点：会员/代理云盾、底层短板与安全加固 */}
+      {/* 4.2 提升系统出单 */}
       <div id="section-4.2" className="report-module-stack scroll-mt-14">
         <ReportSectionHeader
-          title="4.2 近期重点：云盾深化、短板清理与安全加固"
+          title="4.2 提升系统出单"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={1} />}
+        />
+        <SystemDirectReleaseEvolution />
+      </div>
+
+      {/* 4.3 近期重点：会员/代理云盾、底层短板与安全加固 */}
+      <div id="section-4.3" className="report-module-stack scroll-mt-14">
+        <ReportSectionHeader
+          title="4.3 近期重点：云盾深化、短板清理与安全加固"
+          rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={2} />}
         />
 
         <ReportTableFrame>
@@ -135,11 +145,11 @@ export const FuturePlansSection: React.FC = () => {
         </ReportTableFrame>
       </div>
 
-      {/* 4.3 推进前提与管理约束 */}
-      <div id="section-4.3" className="report-module-stack scroll-mt-14">
+      {/* 4.4 推进前提与管理约束 */}
+      <div id="section-4.4" className="report-module-stack scroll-mt-14">
         <ReportSectionHeader
-          title="4.3 推进前提与管理约束"
-          rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={2} />}
+          title="4.4 推进前提与管理约束"
+          rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={3} />}
         />
 
         <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e5e2da] tabular-nums">

@@ -57,36 +57,12 @@ const hiddenCaseRows = [
   },
 ];
 
-const agentCaseRows = [
-  {
-    agentLine: "代理线 A · agA_u01",
-    role: "套现端（赢钱）",
-    evidence: "冷门足球全场大 2.5 · 200,000（21:08:11）",
-    impact: "净赢 +186,000 元 · 当月立即提款套现",
-    accent: false,
-  },
-  {
-    agentLine: "代理线 B · agB_u09",
-    role: "吃佣端（刷负）",
-    evidence: "同场次全场小 2.5 · 反向 200,000（21:08:13）",
-    impact: "净亏 -200,000 元 ➔ 虚增 45% 佣金约 90,000 元",
-    accent: true,
-  },
-  {
-    agentLine: "模型交叉比对",
-    role: "同源链路坐实",
-    evidence: "双线下线同备用域名注册 · 出款 USDT 址归集重叠",
-    impact: "团伙零风险双吃 · 平台蒙受提现与佣金双损",
-    accent: true,
-  },
-];
-
 export const SyndicateTopLevelArchitecture: React.FC = () => {
   return (
     <div className="report-module-stack">
-      {/* 三轨协同识别总则：一表看清识别依据、行为双验与突破价值 */}
+      {/* 双轨协同识别总则：一表看清识别依据、行为双验与突破价值 */}
       <div className="space-y-3 pb-2">
-        <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e5e2da]">
+        <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#e5e2da]">
           <div className="py-4 md:pr-6 space-y-1.5">
             <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">01 显性关联 · 跨站串查</div>
             <div className="text-[14px] font-bold text-[#141413]">堵住单站封号、他站出款</div>
@@ -94,23 +70,16 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
               用设备、IP、银行卡、币址跨站串号，核实对打或包号后整批标红并拉黑收款卡址。
             </p>
           </div>
-          <div className="py-4 md:px-6 space-y-1.5">
+          <div className="py-4 md:pl-6 space-y-1.5">
             <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">02 隐形关联 · 同手法聚团</div>
             <div className="text-[14px] font-bold text-[#141413]">识破「一机一号一卡」伪装</div>
             <p className="text-[13px] text-[#57534e] leading-relaxed">
               硬件 0 重合时，按注册域名、存款节奏、玩法时段、红利卡点四维归类并入库备用域名。
             </p>
           </div>
-          <div className="py-4 md:pl-6 space-y-1.5">
-            <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">03 代理打负 · AB 线对倒</div>
-            <div className="text-[14px] font-bold text-[#141413]">结算前拦下提现与吃佣</div>
-            <p className="text-[13px] text-[#57534e] leading-relaxed">
-              识别 A 线赢钱提现、B 线集中刷负盈利套佣的跨线对押，冻结异常佣金并纳入代理云盾。
-            </p>
-          </div>
         </div>
         <p className="text-xs text-[#57534e] tabular-nums">
-          {highlightNumbers("注：三轨均须「特征命中 + 投注作弊坐实」双确认才整批封控；Q4 全网团伙累计拦截约 [[3,920 万]]，综合误伤率压降至 [[0.08%]] 以下。")}
+          {highlightNumbers("注：双轨均须「特征命中 + 投注作弊坐实」双确认才整批封控；Q4 全网团伙累计拦截约 [[3,920 万]]，综合误伤率压降至 [[0.08%]] 以下。")}
         </p>
       </div>
 
@@ -453,171 +422,6 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                   "识破「改机换卡」，[[将零关联的 6 个跨站号整批拦截]]（单案阻断移分 86,000 元），涉案备用域名实时写入聚类库。"
                 )}
               </div>
-            </div>
-          </div>
-
-          {/* 方向 03：打负盈利代理团伙识别模型 */}
-          <div className="flex flex-col gap-5 border-t border-[#e5e2da] pt-12">
-            <div className="pb-2 border-b border-[#e5e2da]">
-              <h5 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413] tabular-nums tracking-tight">
-                <span className="text-[#1b3b82] font-semibold text-sm mr-2">03</span>
-                打负盈利代理团伙识别模型
-              </h5>
-            </div>
-
-            <p className="text-[15px] text-[#292524] leading-[1.75]">
-              {highlightNumbers(
-                "按顺序核查[[单线月度大盈大亏、跨线同秒反打、下线同源与收款回流]]三层信号，并结合自然留存区分真实亏损与恶意刷负；查实后同步冻结佣金与出款。"
-              )}
-            </p>
-
-            {/* 2. 宽幅横版架构图 03 */}
-            <div className="w-full flex justify-center bg-[#f3f1ec]/50 border-y border-[#e5e2da] py-5 px-4 sm:px-6 overflow-x-auto">
-              <svg
-                viewBox="0 0 980 262"
-                className="w-full min-w-[680px] max-w-[980px] h-auto select-none block"
-                role="img"
-                aria-label="打负盈利代理团伙识别模型架构示意图"
-              >
-                {/* 第一层：AB 双线对冲 */}
-                <g>
-                  <rect x="20" y="14" width="350" height="58" fill="#faf9f6" stroke="#141413" strokeWidth="1.45" />
-                  <text x="195" y="39" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                    代理线 A / 外盘号（套现端）
-                  </text>
-                  <text x="195" y="60" textAnchor="middle" fill="#57534e" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
-                    重注赢钱 ➔ 当月立即提现
-                  </text>
-                </g>
-
-                <g>
-                  <rect x="610" y="14" width="350" height="58" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.75" />
-                  <text x="785" y="39" textAnchor="middle" fill="#1b3b82" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                    代理线 B / 同伙线（吃佣端）
-                  </text>
-                  <text x="785" y="60" textAnchor="middle" fill="#57534e" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
-                    集中巨亏 ➔ 虚增高额负盈利佣金
-                  </text>
-                </g>
-
-                <line x1="370" y1="43" x2="610" y2="43" stroke="#1b3b82" strokeWidth="1.65" strokeDasharray="4 3" />
-                <rect x="440" y="28" width="100" height="30" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.2" />
-                <text x="490" y="48" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  同局对压
-                </text>
-
-                {/* 分流至三层核验 */}
-                <path
-                  d="M 195 72 V 94 M 785 72 V 94 M 165 94 H 815 M 165 94 V 114 M 490 94 V 114 M 815 94 V 114"
-                  fill="none"
-                  stroke="#78716c"
-                  strokeWidth="1.4"
-                />
-                <polygon points="160,110 170,110 165,118" fill="#78716c" />
-                <polygon points="485,110 495,110 490,118" fill="#78716c" />
-                <polygon points="810,110 820,110 815,118" fill="#78716c" />
-
-                {/* 第二层：三层信号核验 */}
-                <g>
-                  <rect x="20" y="120" width="290" height="56" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1.35" />
-                  <text x="165" y="144" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                    01 盈亏极化
-                  </text>
-                  <text x="165" y="164" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                    单月集中巨亏月底清零
-                  </text>
-                </g>
-
-                <g>
-                  <rect x="345" y="120" width="290" height="56" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.45" />
-                  <text x="490" y="144" textAnchor="middle" fill="#1b3b82" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                    02 跨线对打核验
-                  </text>
-                  <text x="490" y="164" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                    不同代理线同场同秒反向单
-                  </text>
-                </g>
-
-                <g>
-                  <rect x="670" y="120" width="290" height="56" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1.35" />
-                  <text x="815" y="144" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                    03 下线 / 资金同源
-                  </text>
-                  <text x="815" y="164" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                    零自然留存 + 收款 U 址回流重合
-                  </text>
-                </g>
-
-                {/* 聚拢至处置结果 */}
-                <path
-                  d="M 165 176 V 192 M 490 176 V 192 M 815 176 V 192 M 165 192 H 815 M 490 192 V 206"
-                  fill="none"
-                  stroke="#1b3b82"
-                  strokeWidth="1.4"
-                />
-                <polygon points="485,202 495,202 490,210" fill="#1b3b82" />
-
-                {/* 第三层：模型命中与拦截 */}
-                <g>
-                  <rect x="20" y="210" width="940" height="42" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.75" />
-                  <text x="490" y="236" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                    <tspan fill="#1b3b82" fontWeight="700">打负盈利代理模型命中</tspan>
-                    <tspan dx="16" fill="#57534e">|</tspan>
-                    <tspan dx="16">冻结异常负盈利佣金 · 拦截套现出款 · 清退关联代理线</tspan>
-                  </text>
-                </g>
-              </svg>
-            </div>
-
-            {/* 3. 对冲案例表 */}
-            <div className="space-y-3">
-              <div className="text-[14px] font-semibold text-[#141413]">
-                跨代理线 AB 对冲“打负盈利”套佣阻断实例
-              </div>
-              <ReportTableFrame>
-                <table className="report-standard-table w-full text-left border-collapse min-w-[640px] tabular-nums">
-                  <thead>
-                    <tr>
-                      <th className="w-[21%]">代理线 / 账号</th>
-                      <th className="w-[17%]">团伙分工</th>
-                      <th className="w-[33%]">对冲与同源证据</th>
-                      <th className="w-[29%]">盈亏与佣金影响</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {agentCaseRows.map((row) => (
-                      <tr key={row.agentLine}>
-                        <td className="font-semibold text-[#141413]">{row.agentLine}</td>
-                        <td className="text-[#57534e]">{row.role}</td>
-                        <td className="text-[#292524]">{row.evidence}</td>
-                        <td className={row.accent ? "font-semibold text-[#1b3b82]" : "text-[#141413]"}>
-                          {row.impact}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </ReportTableFrame>
-            </div>
-
-            {/* 4. 无框暖灰战果锚块 */}
-            <div className="bg-[#f3f1ec] px-6 py-5 space-y-3.5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 tabular-nums">
-                <div>
-                  <div className="text-[12px] text-[#57534e]">冻结虚高佣金（代理线 B）</div>
-                  <div className="text-2xl font-bold text-[#1b3b82] tracking-tight">约 90,000 元</div>
-                </div>
-                <div>
-                  <div className="text-[12px] text-[#57534e]">阻断恶意套现（代理线 A）</div>
-                  <div className="text-2xl font-bold text-[#141413] tracking-tight">+186,000 元</div>
-                </div>
-              </div>
-              <p className="text-[14.5px] text-[#141413] leading-[1.72]">
-                <span className="font-semibold text-[#1b3b82] mr-2">案例结果</span>
-                {highlightNumbers(
-                  "结算前及时拦截，[[冻结代理线 B 约 90,000 元虚高佣金]]，阻断代理线 A +186,000 元套现并清退关联线；该模型作为核心引擎纳入「代理云盾」，在 4.2 持续整改推开。"
-                )}
-              </p>
             </div>
           </div>
         </div>

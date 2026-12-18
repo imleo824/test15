@@ -96,7 +96,7 @@ export const SectionTrail: React.FC<{
           <a
             href={node.href}
             className={`whitespace-nowrap no-underline hover:text-[#1b3b82] hover:underline underline-offset-4 ${
-              isPast ? "text-[#a8a29e] font-normal" : "text-[#57534e] font-medium"
+              isPast ? "text-[#635e59] font-normal" : "text-[#57534e] font-medium"
             }`}
           >
             {node.label}
@@ -104,7 +104,7 @@ export const SectionTrail: React.FC<{
         ) : (
           <span
             className={`whitespace-nowrap ${
-              isPast ? "text-[#a8a29e] font-normal" : "text-[#57534e] font-medium"
+              isPast ? "text-[#635e59] font-normal" : "text-[#57534e] font-medium"
             }`}
           >
             {node.label}
@@ -314,7 +314,7 @@ export const ReportStepPipeline: React.FC<{
             className="bg-[#f3f1ec] px-5 py-4 flex flex-col justify-between space-y-2 text-left"
           >
             <div className="font-bold text-[#141413] text-[15px] sm:text-base tabular-nums">
-              <span className="text-[#78716c] font-semibold mr-1.5">
+              <span className="text-[#635e59] font-semibold mr-1.5">
                 {typeof st.index === "number" ? String(st.index).padStart(2, "0") : st.index}
               </span>
               {st.title}

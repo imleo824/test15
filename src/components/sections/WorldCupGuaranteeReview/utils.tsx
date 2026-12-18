@@ -138,7 +138,6 @@ export const CLOUD_SHIELD_NODES = [
   { label: "2.4 人工初审", href: "#section-2.4" },
   { label: "2.5 人工复审", href: "#section-2.5" },
   { label: "2.6 重点专项", href: "#section-2.6" },
-  { label: "2.7 待优化点", href: "#section-2.7" },
 ];
 
 export const AUDIT_OVERVIEW_NODES = [
@@ -174,8 +173,9 @@ export const L3_CONTROL_NODES = [
 
 export const FUTURE_PLAN_NODES = [
   { label: "4.1 当前阶段", href: "#section-4.1" },
-  { label: "4.2 近期重点", href: "#section-4.2" },
-  { label: "4.3 推进前提", href: "#section-4.3" },
+  { label: "4.2 提升系统出单", href: "#section-4.2" },
+  { label: "4.3 近期重点", href: "#section-4.3" },
+  { label: "4.4 推进前提", href: "#section-4.4" },
 ];
 
 export const SummaryBox = ({
