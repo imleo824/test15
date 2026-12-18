@@ -126,24 +126,24 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过往依赖人工跨后台核查与群聊报备，缺乏端到端系统闭环。",
+          summary: "过往依赖[[人工跨后台核查]]与群聊报备，缺乏端到端系统闭环。",
           points: [
-            { label: "手工串行", text: "提款达门槛才查、不跨站比对，上标复审违规全靠群里协同。" },
-            { label: "缺评分复盘", text: "仅按金额粗放转人、无自动评分，规则配置后长期固化、纠偏慢。" },
+            { label: "手工串行", text: "提款达门槛才查、[[不跨站比对]]，上标复审违规全靠群里协同。" },
+            { label: "缺评分复盘", text: "仅按金额粗放转人、[[无自动评分]]，规则配置后长期固化、纠偏慢。" },
           ],
         }}
         strategies={{
-          summary: "建成「01 上标 ➔ 06 复盘」线上闭环，并以四段分权保障规则保密。",
+          summary: "搭好[[「01 上标 ➔ 06 复盘」]]线上闭环，并以[[四段分权]]保障规则保密。",
           points: [
             { label: "全链路线上化", text: "[[52 项]]策略与 [[108 项]]特征算分直连场馆，[[100%]] 走后台工单留痕及放款后巡检。" },
             { label: "分权周调参", text: "特征、规则、算分、派单四段分权保密，每周回溯 [[500+]] 样本迭代 01–05 规则。" },
           ],
         }}
         outcomes={{
-          summary: "低风险提款自动秒放，高危转审与复盘迭代形成闭环，兼顾体验、安全与时效。",
+          summary: "低风险提款[[自动秒放]]，高危转审与复盘迭代形成闭环，兼顾体验、安全与时效。",
           points: [
             { label: "时效稳控", text: "常规低风险秒放，超线或高危转人审全盘稳控 [[10 分钟]]内完结。" },
-            { label: "规则不泄密", text: "最小范围知晓与四段分权落地，单人无法窥见全貌，周度微调防僵化。" },
+            { label: "规则不泄密", text: "[[最小范围知晓]]与[[四段分权]]落地，单人无法窥见全貌，周度微调防僵化。" },
           ],
         }}
       />
@@ -158,11 +158,11 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 <th className="w-[52%]">现在机制</th>
               </tr>
             </thead>
-            <tbody className="tabular-nums text-[13px]">
+            <tbody className="tabular-nums">
               {coreProcessRows.map((row) => (
                 <tr key={row.id}>
                   <td className="align-top font-bold text-[#141413] whitespace-nowrap">
-                    <span className="text-[#1b3b82] font-semibold text-xs mr-1.5">
+                    <span className="text-[#1b3b82] font-semibold text-[13.5px] mr-1.5">
                       {row.id}
                     </span>
                     {row.stage}
@@ -185,15 +185,15 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
         className={
           isProjected
             ? "fixed inset-0 z-50 bg-[#f3f1ec] p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-3 overflow-auto"
-            : "w-full flex-1 flex flex-col justify-between min-h-0 bg-[#f3f1ec]/55 border-y border-[#e5e2da] px-4 py-3 sm:px-5 lg:px-6 lg:py-3.5 gap-2.5"
+            : "w-full flex-1 flex flex-col justify-between min-h-0 bg-[#f3f1ec]/65 px-4 py-4 sm:px-6 lg:px-7 lg:py-5 gap-3"
         }
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#e5e2da] shrink-0">
-          <span className="text-sm font-bold text-[#141413] tracking-tight">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-1 shrink-0">
+          <span className="text-[15.5px] font-bold text-[#141413] tracking-tight">
             云盾审核流程图（01 上标 ➔ 06 复盘）
           </span>
           <div className="flex flex-wrap items-center gap-4 sm:gap-5">
-            <div className="hidden lg:flex items-center gap-5 text-xs text-[#57534e] font-medium">
+            <div className="hidden lg:flex items-center gap-5 text-[13.5px] text-[#57534e] font-medium">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-4 h-[1.5px] bg-[#57534e] inline-block" />
                 <span>业务主流程</span>
@@ -210,7 +210,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             <button
               type="button"
               onClick={toggleProjection}
-              className="hidden lg:inline-block print:hidden bg-[#faf9f6] hover:bg-[#e7e4dc] border border-[#cfcbc2] px-3 py-1 text-xs font-semibold text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
+              className="hidden lg:inline-block print:hidden bg-[#faf9f6] hover:bg-[#e7e4dc] border border-[#dcd8ce] px-3.5 py-1.5 text-[13.5px] font-semibold text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
             >
               {isProjected ? "退出投屏 (ESC)" : "全屏投屏"}
             </button>
@@ -489,14 +489,14 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
         {/* 移动端 / 平板端：01–06 全链路纵向卡片流 */}
         <div className="lg:hidden space-y-3">
-          <div className="bg-[#faf9f6] p-3.5 border-t-2 border-[#1b3b82]">
-            <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">01 前置上标</div>
-            <div className="text-sm font-bold text-[#141413] mt-0.5">提款前自动扫描打标 · 跨站标出同伙</div>
+          <div className="bg-[#faf9f6] p-4">
+            <div className="text-[13.5px] font-semibold text-[#1b3b82] tabular-nums">01 前置上标</div>
+            <div className="text-[15.5px] font-bold text-[#141413] mt-0.5">提款前自动扫描打标 · 跨站标出同伙</div>
           </div>
 
-          <div className="bg-[#faf9f6] p-3.5 border-t-2 border-[#1b3b82] space-y-2">
-            <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">02 审核 · 风险算分（52 项策略 / 场馆直连）</div>
-            <div className="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div className="bg-[#faf9f6] p-4 space-y-2">
+            <div className="text-[13.5px] font-semibold text-[#1b3b82] tabular-nums">02 审核 · 风险算分（52 项策略 / 场馆直连）</div>
+            <div className="grid grid-cols-2 gap-3 text-[14.5px]">
               <div>
                 <span className="text-[#57534e]">未超线</span>
                 <div className="font-bold text-[#1b3b82] mt-0.5">➔ 秒级通过放行</div>
@@ -508,9 +508,9 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-[#faf9f6] p-3.5 border-t-2 border-[#1b3b82] space-y-2">
-            <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">03 派单 ➔ 初审（五维匹配 · 随机隔离）</div>
-            <div className="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div className="bg-[#faf9f6] p-4 space-y-2">
+            <div className="text-[13.5px] font-semibold text-[#1b3b82] tabular-nums">03 派单 ➔ 初审（五维匹配 · 随机隔离）</div>
+            <div className="grid grid-cols-2 gap-3 text-[14.5px]">
               <div>
                 <span className="text-[#57534e]">初审拒绝</span>
                 <div className="font-bold text-[#141413] mt-0.5">➔ 拒绝出款</div>
@@ -522,9 +522,9 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-[#faf9f6] p-3.5 border-t-2 border-[#1b3b82] space-y-2">
-            <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">复审策略 ➔ 04 复审（100% 工单留痕）</div>
-            <div className="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div className="bg-[#faf9f6] p-4 space-y-2">
+            <div className="text-[13.5px] font-semibold text-[#1b3b82] tabular-nums">复审策略 ➔ 04 复审（100% 工单留痕）</div>
+            <div className="grid grid-cols-2 gap-3 text-[14.5px]">
               <div>
                 <span className="text-[#57534e]">无需复审 / 复审通过</span>
                 <div className="font-bold text-[#141413] mt-0.5">➔ 出款通过</div>
@@ -536,13 +536,13 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-            <div className="bg-[#faf9f6] p-3.5 space-y-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[14.5px]">
+            <div className="bg-[#faf9f6] p-4 space-y-1">
               <div className="font-bold text-[#1b3b82]">05 违规监测（放行后）</div>
               <div className="text-[#141413] font-semibold">违规策略 ➔ 违规预警 / 警告记档</div>
               <div className="text-[#57534e]">确认套利或违规放行：接口扣款</div>
             </div>
-            <div className="bg-[#faf9f6] p-3.5 space-y-1 border-t-2 border-[#141413]">
+            <div className="bg-[#faf9f6] p-4 space-y-1">
               <div className="font-bold text-[#141413]">06 每周复盘更新</div>
               <div className="text-[#292524]">每周 500+ 线上样本回溯校准</div>
               <div className="text-[#1b3b82] font-semibold">同步写回更新 01–05 规则</div>
@@ -551,14 +551,14 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
         </div>
 
         {/* 备注说明：整体体系规则保密防护机制 */}
-        <div className="border-t border-[#e5e2da] pt-2.5 shrink-0 space-y-2">
-          <div className="text-xs font-bold text-[#141413] tracking-tight">
+        <div className="pt-2 shrink-0 space-y-2.5">
+          <div className="text-[14.5px] font-bold text-[#141413] tracking-tight">
             备注 · 云盾体系规则保密防护
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2.5">
             {confidentialityNotes.map((item) => (
-              <div key={item.id} className="space-y-0.5 text-xs leading-[1.55]">
+              <div key={item.id} className="space-y-1 text-[14px] leading-[1.68]">
                 <div className="font-bold text-[#141413] tabular-nums">
                   <span className="text-[#1b3b82] font-semibold mr-1.5">{item.id}</span>
                   {item.title}

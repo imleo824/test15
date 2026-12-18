@@ -147,7 +147,7 @@ const renderBarLabel = ({ x, y, width, value, index }: any) => {
       y={y + 20}
       textAnchor="middle"
       fill={isQ4 ? "#faf9f6" : "#141413"}
-      fontSize={12}
+      fontSize={12.5}
       fontFamily="var(--font-sans, sans-serif)"
       fontWeight={600}
       paintOrder="stroke fill"
@@ -173,7 +173,7 @@ const renderLineLabel = ({ x, y, value, index }: any) => {
       y={y - 12}
       textAnchor="middle"
       fill="#141413"
-      fontSize={isFirst || isLast ? 13 : 12}
+      fontSize={isFirst || isLast ? 13.5 : 12.5}
       fontFamily="var(--font-sans, sans-serif)"
       fontWeight={isFirst || isLast ? 700 : 600}
       paintOrder="stroke fill"
@@ -216,7 +216,7 @@ const renderCustomDot = (props: any) => {
 };
 
 const renderCustomLegend = () => (
-  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[13px] text-[#292524]">
+  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14px] text-[#292524]">
     <div className="flex items-center gap-1.5 font-medium text-[#57534e]">
       <span className="h-2.5 w-2.5 bg-[#cfcbc2]" />
       <span>1–9 月出单比例 (%)</span>

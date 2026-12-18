@@ -65,7 +65,7 @@ export const SecurityUpgradeSection: React.FC = () => {
               <th className="w-[27%]">治理措施</th>
             </tr>
           </thead>
-          <tbody className="text-sm">
+          <tbody>
             {securityMatrixRows.map((row, idx) => {
               const isFirstInGroup =
                 idx === 0 || securityMatrixRows[idx - 1].categoryKey !== row.categoryKey;

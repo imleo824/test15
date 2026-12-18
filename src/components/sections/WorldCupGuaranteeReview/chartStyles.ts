@@ -1,8 +1,8 @@
 export const chartColors = {
   ink: "#141413",
   blue: "#1b3b82",
-  line: "#cfcbc2",
-  grid: "#e5e2da",
+  line: "#dcd8ce",
+  grid: "#ebe7df",
 };
 
 export const chartSeriesColors = {
@@ -60,7 +60,7 @@ export const chartTooltipStyle = {
   border: `1px solid ${chartColors.line}`,
   boxShadow: "none",
   fontWeight: 500,
-  fontSize: "14px",
+  fontSize: "14.5px",
 };
 
 export const chartTooltipItemStyle = {

@@ -20,28 +20,28 @@ const governanceCategories = [
     name: "非必要群聊",
     status: "100% 清零",
     isDone: true,
-    measure: "关停无业务支撑或可被系统替代的对接群 20+ 个，减少无痕报单。",
+    measure: "关停无业务支撑或可被系统替代的对接群 [[20+ 个]]，减少无痕报单。",
   },
   {
     id: "02",
     name: "日常讨论群",
     status: "100% 收紧",
     isDone: true,
-    measure: "严控进出并收紧发言权限，仅作沟通、严禁在群内发风控单据。",
+    measure: "严控进出并收紧发言权限，仅作沟通、[[严禁在群内发风控单据]]。",
   },
   {
     id: "03",
     name: "高敏审核群",
     status: "100% 转工单",
     isDone: true,
-    measure: "红利、扣款、复审、上标、禁用等高敏业务全部迁入后台工单。",
+    measure: "红利、扣款、复审、上标、禁用等高敏业务[[全部迁入后台工单]]。",
   },
   {
     id: "04",
     name: "低敏咨询群",
     status: "待配合切换",
     isDone: false,
-    measure: "不含敏感信息的催单核对，待对接方工单上线后迁出并关停（排期 27 年 1 月）。",
+    measure: "不含敏感信息的催单核对，待对接方工单上线后迁出并关停（排期 [[27 年 1 月]]）。",
   },
 ];
 
@@ -156,18 +156,18 @@ export const TgGovernanceSection: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* 左侧：四类群聊处置 */}
-          <div className="lg:col-span-7 bg-[#faf9f6] border border-[#e5e2da] border-t-[2px] border-t-[#141413] p-4 sm:p-5 flex flex-col justify-between gap-3">
-            <div className="text-[13.5px] font-bold text-[#141413] pb-2 border-b border-[#e5e2da]">
+          <div className="lg:col-span-7 bg-[#faf9f6] p-5 sm:p-6 flex flex-col justify-between gap-3.5">
+            <div className="text-[16px] font-bold text-[#141413]">
               线下群分类处置
             </div>
-            <div className="divide-y divide-[#e5e2da] flex-1">
+            <div className="divide-y divide-[#ebe7df] flex-1">
               {governanceCategories.map((cat) => (
                 <div
                   key={cat.id}
-                  className="py-2.5 first:pt-0 last:pb-0 grid grid-cols-[96px_84px_1fr] sm:grid-cols-[112px_92px_1fr] gap-3 items-baseline text-[13px]"
+                  className="py-3 first:pt-0 last:pb-0 grid grid-cols-[106px_92px_1fr] sm:grid-cols-[126px_104px_1fr] gap-3 items-baseline text-[14.5px]"
                 >
                   <span className="font-semibold text-[#141413] whitespace-nowrap">
-                    <span className="text-[#635e59] font-medium text-xs mr-1.5 tabular-nums">
+                    <span className="text-[#635e59] font-medium text-[13.5px] mr-1.5 tabular-nums">
                       {cat.id}
                     </span>
                     {cat.name}
@@ -188,32 +188,32 @@ export const TgGovernanceSection: React.FC = () => {
           </div>
 
           {/* 右侧：源头改法减单原则 */}
-          <div className="lg:col-span-5 bg-[#f3f1ec] border border-[#e5e2da] border-t-[2px] border-t-[#1b3b82] p-4 sm:p-5 flex flex-col justify-between gap-3">
-            <div className="text-[13.5px] font-bold text-[#141413] pb-2 border-b border-[#dcd8ce]">
+          <div className="lg:col-span-5 bg-[#f3f1ec]/75 p-5 sm:p-6 flex flex-col justify-between gap-3.5">
+            <div className="text-[16px] font-bold text-[#141413]">
               源头治本减单，杜绝盲目新增工单
             </div>
-            <div className="divide-y divide-[#dcd8ce] flex-1 flex flex-col justify-between">
+            <div className="divide-y divide-[#ebe7df] flex-1 flex flex-col justify-between">
               {sourceFixes.map((item) => (
-                <div key={item.id} className="py-3 first:pt-0 last:pb-0 space-y-1.5">
+                <div key={item.id} className="py-3.5 first:pt-0 last:pb-0 space-y-1.5">
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-[13.5px] font-bold text-[#141413]">
-                      <span className="text-[#635e59] font-medium text-xs mr-1.5 tabular-nums">
+                    <span className="text-[15.5px] font-bold text-[#141413]">
+                      <span className="text-[#635e59] font-medium text-[13.5px] mr-1.5 tabular-nums">
                         {item.id}
                       </span>
                       {item.title}
                     </span>
                     <span
-                      className={`text-xs font-semibold shrink-0 ${
+                      className={`text-[13.5px] font-semibold shrink-0 ${
                         item.isDone ? "text-[#1b3b82]" : "text-[#9a3412]"
                       }`}
                     >
                       {item.status}
                     </span>
                   </div>
-                  <p className="text-[12.5px] text-[#57534e] leading-relaxed">
+                  <p className="text-[14.5px] text-[#57534e] leading-relaxed">
                     问题：{item.problem}
                   </p>
-                  <p className="text-[13px] text-[#141413] leading-relaxed tabular-nums">
+                  <p className="text-[14.5px] text-[#141413] leading-relaxed tabular-nums">
                     方案：{highlightNumbers(item.fix)}
                   </p>
                 </div>

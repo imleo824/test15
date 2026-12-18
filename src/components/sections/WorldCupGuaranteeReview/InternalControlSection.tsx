@@ -19,42 +19,42 @@ const sensitiveMonitorRows = [
     item: "红利类型派错",
     metric: "161 人",
     trend: "涉及 3.73 万（环比 -89.83%）",
-    detail: "日复核退回；涉资 3.73 万，较 Q2（36.69 万）下降 89.83%。",
+    detail: "日复核退回；涉资 [[3.73 万]]，较 Q2（36.69 万）下降 [[89.83%]]。",
     tone: "good" as const,
   },
   {
     item: "红利流水派错",
     metric: "1,142 人",
     trend: "涉及 17.13 万（环比 +152%）",
-    detail: "日复核已修正；涉资 17.13 万，较 Q2（6.79 万）上升 152%，须优先补齐前置二次校验。",
+    detail: "日复核已修正；涉资 [[17.13 万]]，较 Q2（6.79 万）上升 [[152%]]，须优先补齐[[前置二次校验]]。",
     tone: "alert" as const,
   },
   {
     item: "平台参数修改",
     metric: "52 条",
     trend: "全量核验无异常",
-    detail: "覆盖返水比例、财务费率、代理分红与存提配置变更。",
+    detail: "覆盖返水比例、财务费率、代理分红与存提配置变更，[[全量核验无异常]]。",
     tone: "neutral" as const,
   },
   {
     item: "用户信息修改",
     metric: "15,135 条",
     trend: "错漏 192 条（环比 -22.58%）",
-    detail: "核查漏记/错记 192 条，较 Q2（248 条）下降 22.58%。",
+    detail: "核查漏记/错记 [[192 条]]，较 Q2（248 条）下降 [[22.58%]]。",
     tone: "neutral" as const,
   },
   {
     item: "后台登录监测",
     metric: "742+ 常用IP",
     trend: "异常跳跃 179 条",
-    detail: "含 8 月 29 日高频切 IP 110 条及 VPN 节点跳跃，异常 IP 均已拉黑。",
+    detail: "含 8 月 29 日高频切 IP [[110 条]]及 VPN 节点跳跃，[[异常 IP 均已拉黑]]。",
     tone: "neutral" as const,
   },
   {
     item: "数据导出监测",
     metric: "43,087 次",
     trend: "环比 -21.68% · 未发现泄露",
-    detail: "人工与系统双向复核未发现泄露；较 Q2（55,017 次）下降 21.68%。",
+    detail: "人工与系统双向复核[[未发现泄露]]；较 Q2（55,017 次）下降 [[21.68%]]。",
     tone: "good" as const,
   },
 ];
@@ -112,7 +112,7 @@ export const InternalControlSection: React.FC = () => {
                 <th className="w-[40%]">核查结论与处置</th>
               </tr>
             </thead>
-            <tbody className="tabular-nums text-sm">
+            <tbody className="tabular-nums">
               {sensitiveMonitorRows.map((row) => (
                 <tr key={row.item} className={row.tone === "alert" ? "bg-[#f3f1ec]/65" : ""}>
                   <td className="align-top font-semibold text-[#141413]">
@@ -144,8 +144,10 @@ export const InternalControlSection: React.FC = () => {
             </tbody>
           </table>
         </ReportTableFrame>
-        <p className="text-[12.5px] text-[#57534e] leading-relaxed tabular-nums">
-          注：以上为 Q3 基准监测数据；Q4 复核延续向好——全站点明文回显降至日均 0–2 条、红利类型错派降至 118 人（2.65 万）、红利流水错派环比回落 28% 至 822 人（12.30 万），数据导出降至 38,400 次且保持零泄露。
+        <p className="text-[14px] text-[#57534e] leading-relaxed tabular-nums">
+          {highlightNumbers(
+            "注：以上为 Q3 基准监测数据；Q4 复核延续向好——全站点明文回显降至日均 [[0–2 条]]、红利类型错派降至 118 人（[[2.65 万]]）、红利流水错派环比回落 [[28%]] 至 822 人（12.30 万），数据导出降至 [[38,400 次]]且保持[[零泄露]]。"
+          )}
         </p>
       </div>
 
@@ -157,9 +159,9 @@ export const InternalControlSection: React.FC = () => {
         />
 
         {/* 挽损总计与构成比例 */}
-        <div className="bg-[#f3f1ec] px-5 sm:px-7 py-5 space-y-4">
+        <div className="bg-[#f3f1ec]/75 px-6 sm:px-7 py-5.5 space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-3 tabular-nums">
-            <div className="text-xs font-semibold text-[#57534e]">
+            <div className="text-[14.5px] font-semibold text-[#57534e]">
               2026 全年稽查处理与挽回总计（内控审计 U 计价口径）
             </div>
             <strong className="text-2xl sm:text-[28px] font-bold text-[#1b3b82] tracking-tight leading-none">
@@ -175,21 +177,21 @@ export const InternalControlSection: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3 tabular-nums">
               <div>
-                <div className="flex items-center gap-1.5 text-xs text-[#57534e]">
+                <div className="flex items-center gap-1.5 text-[13.5px] text-[#57534e]">
                   <span className="w-2 h-2 bg-[#1b3b82] shrink-0" />
                   <span>严重违规追责 · 资产挽损</span>
                 </div>
                 <div className="text-xl font-bold text-[#141413] mt-1">16 人 · 32,799 U</div>
-                <div className="text-xs text-[#57534e] mt-0.5">严重违规清退并追回损失（占金额 51.7%）</div>
+                <div className="text-[13.5px] text-[#57534e] mt-0.5">严重违规清退并追回损失（占金额 51.7%）</div>
               </div>
 
               <div>
-                <div className="flex items-center gap-1.5 text-xs text-[#57534e]">
+                <div className="flex items-center gap-1.5 text-[13.5px] text-[#57534e]">
                   <span className="w-2 h-2 bg-[#141413] shrink-0" />
                   <span>纪律惩戒罚款 · 依规罚没</span>
                 </div>
                 <div className="text-xl font-bold text-[#141413] mt-1">176 人 · 30,624 U</div>
-                <div className="text-xs text-[#57534e] mt-0.5">纪律处分并按规罚款（占金额 48.3%）</div>
+                <div className="text-[13.5px] text-[#57534e] mt-0.5">纪律处分并按规罚款（占金额 48.3%）</div>
               </div>
             </div>
           </div>

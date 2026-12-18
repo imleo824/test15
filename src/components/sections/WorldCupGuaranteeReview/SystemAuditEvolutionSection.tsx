@@ -23,37 +23,37 @@ import {
 
 const cloudShieldProblems: ConciseStageBlock = {
   summary:
-    "过往风控审核不成体系、少有机制沉淀，长期停留在单点补漏与事后灭火——高度依赖人工与外包团队，导致标准不一、差错偏高与时效滞后。",
+    "过往风控审核不成体系、少有机制沉淀，长期停留在单点补漏与事后灭火——高度依赖人工与外包团队，导致[[标准不一、差错偏高与时效滞后]]。",
   points: [
     {
       label: "人治与低质混审",
-      text: "常规与高危订单混杂由人工逐笔核查，外包与远程审核差错率高（1.910%）且存在泄密隐患。",
+      text: "常规与高危订单混杂由人工逐笔核查，外包与远程审核差错率高（[[1.910%]]）且存在泄密隐患。",
     },
     {
       label: "单点打补丁、难沉淀",
-      text: "依赖个人经验与数十条线下口头规则、单点应对而非系统沉淀，不同人员与场馆审核尺度波动大。",
+      text: "依赖个人经验与数十条线下口头规则、单点应对而非系统沉淀，[[不同人员与场馆审核尺度波动大]]。",
     },
     {
       label: "事后灭火、缺专项防线",
-      text: "缺少放款前复审及体育、跨站团伙、代理刷负等成体系识别工具，风险往往出险后才被动追责。",
+      text: "缺少放款前复审及体育、跨站团伙、代理刷负等成体系识别工具，[[风险往往出险后才被动追责]]。",
     },
   ],
 };
 
 const cloudShieldStrategies: ConciseStageBlock = {
   summary:
-    "上线「云盾」风控体系，围绕「流程 + 策略」双维度重构，推动系统接管常规审批与高危识别，显著压降人工依赖。",
+    "上线「云盾」风控体系，围绕[[「流程 + 策略」双维度重构]]，推动系统接管常规审批与高危识别，显著压降人工依赖。",
   points: [
     {
       label: "流程重构闭环",
-      text: "先补齐底层数据断点，再打通「上标 → 算分 → 派单 → 复审 → 违规 → 复盘」全线上自动化闭环。",
+      text: "[[先补齐底层数据断点]]，再打通「上标 → 算分 → 派单 → 复审 → 违规 → 复盘」全线上自动化闭环。",
     },
     {
       label: "策略替代经验",
-      text: "上线 8 场馆 × 16 维风险矩阵与五维即时派单，低风险秒级直出，高危与异常单集中复审止损。",
+      text: "上线 [[8 类游戏 × 16 维]]风控矩阵与五维即时派单，[[低风险秒级直出]]，高危与异常单集中复审止损。",
     },
     {
-      label: "专项模型收编",
+      label: "专项模型固化",
       text: "将体育先 C 后 B 与双轨团伙识别模型固化入引擎，每周抽样复盘调优。",
     },
   ],
@@ -61,15 +61,15 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "建成可复用的「云盾」风控体系与安全防线资产，并同步兑现人效、时效与质量三项阶段性改善。",
+    "搭好可复用的「云盾」风控体系并持续补齐短板，同步兑现[[人效、时效与质量]]三项阶段性改善。",
   points: [
     {
       label: "核心资产",
-      text: "沉淀 [[52 项]]系统规则、[[108 项]]风控特征及六步线上闭环，固化放款前复审（Q4 挽损率 18.6%）与体育及全网团伙机制（Q4 拦截约 3,920 万、误伤 <0.08%）。",
+      text: "沉淀 [[52 项]]系统规则、[[108 项]]风控特征及六步线上闭环，固化放款前复审（Q4 挽损率 [[18.6%]]）与体育先 C 后 B、全网团伙双轨模型（Q4 团伙拦截约 [[3,920 万]]、误伤 [[<0.08%]]）。",
     },
     {
       label: "阶段成果",
-      text: "系统直出升至 [[65.0%]] 并清退全部外包后，人力成本、审批时效与差错率同步改善，实现「减人不降质、放量不放水」。",
+      text: "系统直出升至 [[65.0%]] 并清退全部外包后，人力成本、审批时效与差错率同步改善，实现[[「减人不降质、放量不放水」]]。",
     },
   ],
 };
@@ -236,9 +236,9 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         outcomeChildren={
           <section id="section-2.0-outcomes-proof" className="scroll-mt-16 report-module-stack">
             {/* 参照 0.2 全年：核心指标完成情况结构 —— 左数右图对照 */}
-            <div className="border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#faf9f6]">
+            <div className="bg-[#faf9f6]">
               <div
-                className={`hidden lg:grid ${METRIC_OUTER_GRID_CLASS} px-4 sm:px-6 py-3 bg-[#f3f1ec] border-b border-b-[#d6d2c8] text-[12.5px] font-semibold text-[#57534e] items-center`}
+                className={`hidden lg:grid ${METRIC_OUTER_GRID_CLASS} px-4 sm:px-6 py-3.5 bg-[#f3f1ec] border-b border-b-[#ebe7df] text-[14px] font-semibold text-[#57534e] items-center`}
               >
                 <div className={`grid ${METRIC_SUBGRID_CLASS} items-center`}>
                   <div>指标</div>
@@ -247,20 +247,20 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                   <div className="text-right">变化</div>
                   <div className="text-right">幅度</div>
                 </div>
-                <div className="lg:border-l lg:border-[#dcd8ce] lg:pl-6 xl:pl-7">走势</div>
+                <div className="lg:pl-6 xl:pl-7">走势</div>
               </div>
 
-              <div className="divide-y divide-[#e5e2da]">
+              <div className="divide-y divide-[#ebe7df]">
                 {coreBenefitDimensions.map((dim, idx) => (
                   <div
                     key={dim.index}
-                    className={`py-5 lg:py-5.5 px-4 sm:px-6 grid grid-cols-1 ${METRIC_OUTER_GRID_CLASS} gap-y-4 items-start ${
+                    className={`py-5 lg:py-6 px-4 sm:px-6 grid grid-cols-1 ${METRIC_OUTER_GRID_CLASS} gap-y-4 items-start ${
                       idx % 2 === 1 ? "bg-[#f3f1ec]/55" : ""
                     }`}
                   >
                     <div>
-                      <div className="text-[16.5px] xl:text-[18px] font-bold text-[#141413] tracking-tight leading-none mb-4.5 flex items-baseline">
-                        <span className="text-[#1b3b82] font-bold text-[13.5px] mr-2 tabular-nums">
+                      <div className="text-[17.5px] xl:text-[19px] font-bold text-[#141413] tracking-tight leading-none mb-4.5 flex items-baseline">
+                        <span className="text-[#1b3b82] font-bold text-[14px] mr-2 tabular-nums">
                           {dim.index}
                         </span>
                         <span>{dim.title}</span>
@@ -274,7 +274,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                       ))}
                     </div>
 
-                    <div className="min-w-0 pt-3.5 border-t border-dashed border-[#dcd8ce] lg:pt-0 lg:border-t-0 lg:border-l lg:border-[#e5e2da] lg:pl-6 xl:pl-7">
+                    <div className="min-w-0 pt-3.5 lg:pt-0 lg:pl-6 xl:pl-7">
                       <QuarterlyTrendChart
                         config={dim.quarterlyTrend}
                         heightClass="h-[164px] sm:h-[172px]"
@@ -285,9 +285,9 @@ export const SystemAuditEvolutionSection: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-[12.5px] text-[#57534e] leading-relaxed tabular-nums">
+            <p className="text-[14px] text-[#57534e] leading-relaxed tabular-nums">
               {highlightNumbers(
-                "口径说明：人效与成本以 1–8 月均值（50.4% / 9.7% / 40.0%，含 1 位小数舍入）对比 12 月稳态（65.0% / 0% / 35.0%；外包清退 133 人约省 150 万/月，总部人工月减 25 万手单约省 100 万/月）；时效以年初基线对比 26 Q4；质量以系统全年/Q1 基线（0.141%）、外包均值（1.910%）与总部历史均值（0.840%）对比 26 Q4 系统差错率（0.072%）。"
+                "口径说明：人效与成本以 1–8 月均值（50.4% / 9.7% / 40.0%，含 1 位小数舍入）对比 12 月稳态（65.0% / 0% / 35.0%；外包清退 133 人约省 150 万/月，人工手审单量月减约 25 万笔约省 100 万/月）；时效以年初基线对比 26 Q4；质量以系统前期基线（0.141%）、外包均值（1.910%）与总部历史均值（0.840%）对比 26 Q4 系统差错率（0.072%）。"
               )}
             </p>
 
@@ -299,7 +299,15 @@ export const SystemAuditEvolutionSection: React.FC = () => {
             </div>
           </section>
         }
-        detailSummary="建成并跑通「云盾」风控体系：以下展示「审核流转 ➔ 策略规则 ➔ 数据治理底座」三层逻辑全景。"
+        detailSummary="跑通「云盾」风控体系：以下先展示[[「审核流转 ➔ 策略规则 ➔ 数据治理底座」]]三层逻辑全景，再按 2.1–2.6 分节展开细节。"
+        detailLinks={[
+          { label: "2.1 审核流程", href: "#section-2.1" },
+          { label: "2.2 系统审核", href: "#section-2.2" },
+          { label: "2.3 系统派单", href: "#section-2.3" },
+          { label: "2.4 人工初审", href: "#section-2.4" },
+          { label: "2.5 人工复审", href: "#section-2.5" },
+          { label: "2.6 重点专项", href: "#section-2.6" },
+        ]}
         detailChildren={<CloudShieldLogicArchitecture />}
       />
 

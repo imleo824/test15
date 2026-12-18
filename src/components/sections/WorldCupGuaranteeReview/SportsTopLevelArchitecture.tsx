@@ -31,13 +31,13 @@ const sportsProcessRows = [
     id: "05",
     stage: "分级处置",
     before: "只会直接通过或拒绝，没区分正常玩家体验和赔率/限额分级",
-    now: "低风险正常单直接放行并定期查赔率；疑难与套利单按轻重[[降水、延迟放款]]或[[扣盈利封号]]",
+    now: "低风险正常单[[直接放行]]并定期查赔率；疑难与套利单按轻重[[降水、延迟放款]]或[[扣盈利封号]]",
   },
   {
     id: "06",
     stage: "案例复盘",
     before: "操盘调限额和审核脱节，误拦漏拦发现慢、改规则周期长",
-    now: "每天对照操盘复查误拦和漏拦（兼顾体验和杀率），当天把新特征写回 01–03 的预警和 C/B 端规则",
+    now: "每天对照操盘复查误拦和漏拦（[[兼顾体验与杀率]]），当天把新特征写回 01–03 的预警和 C/B 端规则",
   },
 ];
 
@@ -261,7 +261,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowSampleOrders((prev) => !prev)}
-                className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] border border-[#dcd8ce] px-2.5 py-1 text-xs font-medium text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
+                className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1.5 text-[13.5px] font-medium text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
               >
                 {showSampleOrders ? "收起排查样例" : "排查样例 (3 组)"}
               </button>
@@ -278,19 +278,19 @@ export const SportsTopLevelArchitecture: React.FC = () => {
                 <th className="w-[54%]">现在机制（含已上线规则与工具）</th>
               </tr>
             </thead>
-            <tbody className="tabular-nums text-[13px]">
+            <tbody className="tabular-nums text-[14.5px]">
               {sportsProcessRows.map((row) => (
                 <tr key={row.id}>
                   <td className="align-top font-bold text-[#141413] whitespace-nowrap">
-                    <span className="text-[#1b3b82] font-semibold text-xs mr-1.5">
+                    <span className="text-[#1b3b82] font-semibold text-[13.5px] mr-1.5">
                       {row.id}
                     </span>
                     {row.stage}
                   </td>
-                  <td className="text-[#57534e] align-top leading-snug">
+                  <td className="text-[#57534e] align-top leading-relaxed">
                     {row.before}
                   </td>
-                  <td className="text-[#141413] align-top leading-snug">
+                  <td className="text-[#141413] align-top leading-relaxed">
                     {highlightNumbers(row.now)}
                   </td>
                 </tr>
@@ -299,12 +299,12 @@ export const SportsTopLevelArchitecture: React.FC = () => {
           </table>
         </ReportTableFrame>
 
-        <p className="text-[12.5px] text-[#57534e] leading-relaxed tabular-nums">
-          {highlightNumbers("注：体育占整体审核 40%+；Q4 先 C 后 B 全量运行下，C 端本地规则拦截占比 [[68.4%]]、B 端 API 策略占比 [[31.6%]]。")}
+        <p className="text-[14px] text-[#57534e] leading-relaxed tabular-nums">
+          {highlightNumbers("注：体育占整体审核 [[40%+]]；Q4 「先 C 后 B」全量运行下，C 端本地规则拦截占比 [[68.4%]]、B 端 API 策略拦截占比 [[31.6%]]。")}
         </p>
 
         {showSampleOrders && (
-          <div className="report-module-stack pt-2 border-t border-[#e5e2da]">
+          <div className="report-module-stack pt-2">
             <ReportSubmoduleHeader
               title="02 C端策略 · 样例 01 · 同局关联下注排查账单（member_001 / member_002 · 元）"
             />
@@ -438,15 +438,15 @@ export const SportsTopLevelArchitecture: React.FC = () => {
         className={
           isProjected
             ? "fixed inset-0 z-50 bg-[#f3f1ec] p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-3 overflow-auto"
-            : "w-full flex-1 flex flex-col justify-between min-h-0 bg-[#f3f1ec]/55 border-y border-[#e5e2da] px-4 py-3 sm:px-5 lg:px-6 lg:py-3.5 gap-2.5"
+            : "w-full flex-1 flex flex-col justify-between min-h-0 bg-[#f3f1ec]/65 px-4 py-4 sm:px-5 lg:px-6 lg:py-4 gap-3"
         }
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#e5e2da] shrink-0">
-          <span className="text-sm font-bold text-[#141413] tracking-tight">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-1 shrink-0">
+          <span className="text-[15.5px] font-bold text-[#141413] tracking-tight">
             体育先 C 后 B 审核流程图（01 预警上标 ➔ 06 操盘复盘）
           </span>
           <div className="flex flex-wrap items-center gap-4 sm:gap-5">
-            <div className="hidden lg:flex items-center gap-5 text-xs text-[#57534e] font-medium">
+            <div className="hidden lg:flex items-center gap-5 text-[13.5px] text-[#57534e] font-medium">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-4 h-[1.5px] bg-[#57534e] inline-block" />
                 <span>业务主流程</span>
@@ -463,7 +463,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             <button
               type="button"
               onClick={toggleProjection}
-              className="hidden lg:inline-block print:hidden bg-[#faf9f6] hover:bg-[#e7e4dc] border border-[#cfcbc2] px-3 py-1 text-xs font-semibold text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
+              className="hidden lg:inline-block print:hidden bg-[#faf9f6] hover:bg-[#e7e4dc] px-3 py-1.5 text-[13.5px] font-semibold text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
             >
               {isProjected ? "退出投屏 (ESC)" : "全屏投屏"}
             </button>
@@ -731,24 +731,24 @@ export const SportsTopLevelArchitecture: React.FC = () => {
 
         {/* 移动端 / 平板端：01–06 体育先 C 后 B 纵向卡片流 */}
         <div className="lg:hidden space-y-3">
-          <div className="bg-[#faf9f6] p-3.5 border-t-2 border-[#1b3b82]">
-            <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">01 预警上标</div>
-            <div className="text-sm font-bold text-[#141413] mt-0.5">赛前 5/3/1h 盯盘预警 · 提款前自动打标</div>
+          <div className="bg-[#faf9f6] p-4">
+            <div className="text-[13.5px] font-semibold text-[#1b3b82] tabular-nums">01 预警上标</div>
+            <div className="text-[15.5px] font-bold text-[#141413] mt-1">赛前 5/3/1h 盯盘预警 · 提款前自动打标</div>
           </div>
 
-          <div className="bg-[#faf9f6] p-3.5 border-t-2 border-[#1b3b82]">
-            <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">02 C 端本地策略（先 C）</div>
-            <div className="text-sm font-bold text-[#141413] mt-0.5">13 项体育异常规则 · 跨站同局关联排查</div>
+          <div className="bg-[#faf9f6] p-4">
+            <div className="text-[13.5px] font-semibold text-[#1b3b82] tabular-nums">02 C 端本地策略（先 C）</div>
+            <div className="text-[15.5px] font-bold text-[#141413] mt-1">13 项体育异常规则 · 跨站同局关联排查</div>
           </div>
 
-          <div className="bg-[#faf9f6] p-3.5 border-t-2 border-[#1b3b82]">
-            <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">03 B 端 API 策略（后 B）</div>
-            <div className="text-sm font-bold text-[#141413] mt-0.5">B 端直连 + 百家赔 (3–5s) · 卡危险球延迟匹配</div>
+          <div className="bg-[#faf9f6] p-4">
+            <div className="text-[13.5px] font-semibold text-[#1b3b82] tabular-nums">03 B 端 API 策略（后 B）</div>
+            <div className="text-[15.5px] font-bold text-[#141413] mt-1">B 端直连 + 百家赔 (3–5s) · 卡危险球延迟匹配</div>
           </div>
 
-          <div className="bg-[#faf9f6] p-3.5 border-t-2 border-[#1b3b82] space-y-2">
-            <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">综合判断 ➔ 派单策略 ➔ 04 体育专审</div>
-            <div className="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div className="bg-[#faf9f6] p-4 space-y-2">
+            <div className="text-[13.5px] font-semibold text-[#1b3b82] tabular-nums">综合判断 ➔ 派单策略 ➔ 04 体育专审</div>
+            <div className="grid grid-cols-2 gap-3 text-[14.5px]">
               <div>
                 <span className="text-[#57534e]">未触发</span>
                 <div className="font-bold text-[#1b3b82] mt-0.5">➔ 低风险体验直放</div>
@@ -760,13 +760,13 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-            <div className="bg-[#faf9f6] p-3.5 space-y-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[14.5px]">
+            <div className="bg-[#faf9f6] p-4 space-y-1">
               <div className="font-bold text-[#1b3b82]">05 分级处置</div>
               <div className="text-[#141413] font-semibold">通过：体验放行 · 巡检</div>
               <div className="text-[#57534e]">拒绝：降水延迟放款 / 扣盈利封号</div>
             </div>
-            <div className="bg-[#faf9f6] p-3.5 space-y-1 border-t-2 border-[#141413]">
+            <div className="bg-[#faf9f6] p-4 space-y-1">
               <div className="font-bold text-[#141413]">06 当天操盘复盘</div>
               <div className="text-[#292524]">早盘抽水 8/10 · 每天复查误漏单</div>
               <div className="text-[#1b3b82] font-semibold">当天写回 01–03 规则</div>

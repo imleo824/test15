@@ -18,7 +18,7 @@ const l0AuthorityGaps: SecurityChallengeItem[] = [
     difficulty: "中",
     frequency: "高",
     status: "首个试点已跑通（维护部 WH）· 待 27 Q1 扩面",
-    detail: "维护部门用维鉴权首个试运行已跑通（仅可查绑定 WH 标签玩家）；其余特定客户沟通角色隔离将于 27 Q1 推广落地。",
+    detail: "维护部门用户维度鉴权[[首个试运行已跑通]]（仅可查绑定 WH 标签玩家）；其余特定客户沟通角色隔离将于 [[27 Q1]] 推广落地。",
   },
   {
     id: "02",
@@ -26,7 +26,7 @@ const l0AuthorityGaps: SecurityChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "待支持（27 Q1）",
-    detail: "一线客服与常规审单尚缺按工单临时授权机制，待落实「平时无权、受理即开、审完即销」。",
+    detail: "一线客服与常规审单尚缺按工单临时授权机制，待落实[[「平时无权、受理即开、审完即销」]]。",
   },
 ];
 
@@ -37,7 +37,7 @@ const l1ConvergenceGaps: SecurityChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "待收口",
-    detail: "部分敏感字段分散在各模块页面及财务中台等独立系统，统筹管控易遗漏且维护成本高。",
+    detail: "部分敏感字段分散在各模块页面及财务中台等独立系统，[[统筹管控易遗漏]]且维护成本高。",
   },
   {
     id: "02",
@@ -45,7 +45,7 @@ const l1ConvergenceGaps: SecurityChallengeItem[] = [
     difficulty: "中",
     frequency: "中",
     status: "执行中",
-    detail: "各业务模块与财务中台独立授权、口径松紧不一，需按最小必要原则统一收紧并清理闲置授权。",
+    detail: "各业务模块与财务中台独立授权、口径松紧不一，需按[[最小必要原则]]统一收紧并清理闲置授权。",
   },
 ];
 
@@ -64,7 +64,7 @@ const l2l3ControlGaps: SecurityChallengeItem[] = [
     difficulty: "中",
     frequency: "高",
     status: "待技术开发（重点项）",
-    detail: "红利流水派错为当前主要反弹项（Q3 涉资 [[17.13 万]]，环比 +152%；Q4 回落 28% 至 [[12.30 万]]），须补齐前置二次校验。",
+    detail: "红利流水派错为当前主要反弹项（Q3 涉资 [[17.13 万]]，环比 +152%；Q4 回落 28% 至 [[12.30 万]]），须补齐[[前置二次校验]]。",
   },
 ];
 
@@ -80,43 +80,40 @@ export const SafetyComplianceChallenges: React.FC = () => {
         {[
           {
             title: "01 L0 源头控制",
-            borderTopClass: "border-t-[2.5px] border-t-[#1b3b82]",
             titleColorClass: "text-[#1b3b82]",
             items: l0AuthorityGaps,
           },
           {
             title: "02 L1 信息治理",
-            borderTopClass: "border-t-[2.5px] border-t-[#9a3412]",
             titleColorClass: "text-[#9a3412]",
             items: l1ConvergenceGaps,
           },
           {
             title: "03 L2 / L3 流转与校验",
-            borderTopClass: "border-t-[2.5px] border-t-[#0f766e]",
             titleColorClass: "text-[#0f766e]",
             items: l2l3ControlGaps,
           },
         ].map((col) => (
           <div
             key={col.title}
-            className={`flex flex-col bg-[#f3f1ec]/65 border border-[#e5e2da] ${col.borderTopClass}`}
+            className="flex flex-col bg-[#f3f1ec]/65"
           >
-            <div className="px-4 py-3 border-b border-[#e5e2da] bg-[#faf9f6] flex items-baseline justify-between gap-2">
-              <h5 className={`text-[15px] font-bold ${col.titleColorClass}`}>
+            <div className="px-5 pt-4.5 pb-2 flex items-baseline justify-between gap-2">
+              <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>
                 {col.title}
               </h5>
             </div>
 
-            <div className="flex-1 flex flex-col divide-y divide-[#e5e2da]">
+            <div className="flex-1 flex flex-col divide-y divide-[#ebe7df]">
               {col.items.map((row) => (
-                <div key={row.id} className="flex-1 p-4 flex flex-col justify-between space-y-2 tabular-nums">
+                <div key={row.id} className="flex-1 px-5 py-4 flex flex-col justify-between space-y-2 tabular-nums">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <div className="font-bold text-[#141413] text-[13.5px]">
+                      <div className="font-bold text-[#141413] text-[15.5px]">
                         <span className="text-[#635e59] font-semibold mr-1.5">{row.id}</span>
                         {row.title}
                       </div>
-                      <div className="flex items-center gap-1.5 text-xs whitespace-nowrap">
+                      <div className="flex items-center gap-1.5 text-[13.5px] whitespace-nowrap">
                         <span className="text-[#57534e]">
                           难度{" "}
                           <strong className={row.difficulty === "大" ? "text-[#9a3412]" : "text-[#57534e]"}>
@@ -129,9 +126,9 @@ export const SafetyComplianceChallenges: React.FC = () => {
                         </span>
                       </div>
                     </div>
-                    <div className="text-xs text-[#292524] font-medium">{row.status}</div>
+                    <div className="text-[13.5px] text-[#292524] font-medium">{row.status}</div>
                   </div>
-                  <p className="text-[13px] text-[#57534e] leading-relaxed">
+                  <p className="text-[14.5px] text-[#57534e] leading-relaxed">
                     {highlightNumbers(row.detail)}
                   </p>
                 </div>

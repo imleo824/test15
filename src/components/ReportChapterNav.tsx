@@ -61,12 +61,12 @@ export const ReportChapterNav: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-[#faf9f6]/95 border-b border-[#e5e2da] print:hidden">
-      <div className="max-w-[1360px] 2xl:max-w-[1480px] mx-auto px-5 sm:px-10 lg:px-16 h-12 flex items-center justify-between gap-6 lg:gap-8">
+    <header className="sticky top-0 z-30 bg-[#faf9f6]/95 border-b border-[#ebe7df] print:hidden">
+      <div className="max-w-[1360px] 2xl:max-w-[1480px] mx-auto px-5 sm:px-10 lg:px-16 h-13 flex items-center justify-between gap-6 lg:gap-8">
         <a
           href="#cover"
           onClick={(e) => scrollToTarget(e, "cover", "cover")}
-          className="text-sm font-bold text-[#141413] tracking-tight whitespace-nowrap shrink-0 no-underline"
+          className="text-[15px] font-bold text-[#141413] tracking-tight whitespace-nowrap shrink-0 no-underline"
         >
           {FA.reportTitle}
         </a>
@@ -83,10 +83,10 @@ export const ReportChapterNav: React.FC = () => {
                 href={`#${chapter.targetId}`}
                 onClick={(e) => scrollToTarget(e, chapter.targetId, chapter.id)}
                 aria-current={isActive ? "location" : undefined}
-                className={`text-[13.5px] whitespace-nowrap shrink-0 no-underline py-0.5 ${
+                className={`text-[14.5px] whitespace-nowrap shrink-0 no-underline py-0.5 ${
                   isActive
-                    ? "text-[#1b3b82] font-bold border-b-[1.5px] border-[#1b3b82]"
-                    : "text-[#57534e] font-medium hover:text-[#141413] hover:underline underline-offset-4"
+                    ? "text-[#1b3b82] font-bold"
+                    : "text-[#57534e] font-medium hover:text-[#141413]"
                 }`}
               >
                 {chapter.label}
@@ -95,7 +95,7 @@ export const ReportChapterNav: React.FC = () => {
           })}
         </nav>
 
-        <span className="hidden xl:inline text-[13px] text-[#57534e] tabular-nums whitespace-nowrap shrink-0">
+        <span className="hidden xl:inline text-[13.5px] text-[#57534e] tabular-nums whitespace-nowrap shrink-0">
           {FA.reportDate}
         </span>
       </div>

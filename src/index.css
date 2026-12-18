@@ -29,22 +29,23 @@
     --report-accent: #1b3b82;
     --report-teal: #0f766e;
     --report-alert: #9a3412;
-    --report-line: #e5e2da;
-    --report-line-strong: #cfcbc2;
-    --report-line-subtle: #edeae2;
+    --report-line: #ebe7df;
+    --report-line-strong: #d8d3c8;
+    --report-line-subtle: #f2efe9;
 
-    --report-font-emphasis: 19px;
-    --report-font-section-title: 22px;
-    --report-font-chapter-title: 30px;
-    --report-font-cover-title: 48px;
-    --report-chart-height: 310px;
+    --report-font-emphasis: 21px;
+    --report-font-section-title: 24px;
+    --report-font-chapter-title: 32px;
+    --report-font-cover-title: 50px;
+    --report-chart-height: 320px;
   }
 
   @media (max-width: 640px) {
     :root {
-      --report-font-section-title: 19px;
-      --report-font-chapter-title: 24px;
-      --report-font-cover-title: 32px;
+      --report-font-emphasis: 18px;
+      --report-font-section-title: 20px;
+      --report-font-chapter-title: 26px;
+      --report-font-cover-title: 34px;
       --report-chart-height: 270px;
     }
   }
@@ -59,8 +60,8 @@
     background: var(--report-paper);
     color: var(--report-ink);
     font-family: var(--font-sans);
-    font-size: 16px;
-    line-height: 1.68;
+    font-size: 16.5px;
+    line-height: 1.72;
     font-variant-numeric: tabular-nums;
   }
 
@@ -192,7 +193,7 @@
      3. 封面与封底 (开放式无框构图)
      ========================================================================== */
   .report-cover-page {
-    padding: 24px 0 40px;
+    padding: 20px 0 36px;
   }
 
   .report-cover-title-block h1 {
@@ -273,22 +274,22 @@
   .report-submodule-header h5,
   .report-submodule-header h6 {
     color: var(--report-ink-deep);
-    font-size: 16.5px;
+    font-size: 18px;
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 1.35;
   }
 
   /* ==========================================================================
-     5. 开放式编辑导语 (无方框、无背景块、靠行距与留白建立阅读引导)
+     5. 开放式编辑导语 (无方框、无横线堆叠、靠字号与留白建立阅读引导)
      ========================================================================== */
   .report-note {
     background: transparent;
     border: 0;
     padding: 0;
     color: var(--report-body);
-    font-size: 15.5px;
-    line-height: 1.65;
+    font-size: 16px;
+    line-height: 1.74;
     font-weight: 400;
     width: 100%;
     max-width: none;
@@ -299,52 +300,59 @@
     min-width: 0;
     flex: 1;
     color: var(--report-body);
-    line-height: 1.65;
+    line-height: 1.74;
     font-weight: 400;
   }
 
   .report-note p {
     color: var(--report-body);
-    line-height: 1.65;
+    line-height: 1.74;
     font-size: inherit;
   }
 
   .report-note strong,
   .report-summary-copy strong {
-    font-weight: 600;
+    font-weight: 700;
     color: var(--report-ink-deep);
   }
 
   .report-shell .report-core-underline,
   .report-core-underline {
     color: var(--report-ink-deep);
-    font-weight: 500;
+    font-weight: 700;
     display: inline;
+    text-decoration: none;
+  }
+
+  .report-shell p:not(.report-no-underline) .report-core-underline {
+    text-decoration-line: underline;
+    text-decoration-color: rgba(27, 59, 130, 0.42);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
   }
 
   .report-shell .report-number {
-    color: inherit;
+    color: var(--report-ink-deep);
     font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
-    font-weight: inherit;
+    font-weight: 600;
     display: inline;
     white-space: nowrap;
   }
 
   .report-shell .report-tbd {
     color: var(--report-alert);
-    font-weight: 600;
-    font-size: 0.92em;
+    font-weight: 700;
+    font-size: 0.94em;
     letter-spacing: 0.01em;
     white-space: nowrap;
   }
 
   .report-thesis-rule {
-    border-top: 1px solid var(--report-line);
-    padding-top: 12px;
+    padding-top: 2px;
     color: var(--report-body);
-    font-size: 15px;
-    line-height: 1.72;
+    font-size: 16px;
+    line-height: 1.76;
   }
 
   /* ==========================================================================
@@ -383,7 +391,7 @@
   }
 
   /* ==========================================================================
-     7. 数据表格规范 (极简少线表：浅底表头 + 极细行分隔，取消外框上下粗线)
+     7. 数据表格规范 (极简少线表：浅底表头 + 极轻行分隔，取消外框上下粗线)
      ========================================================================== */
   .report-table-frame {
     width: 100%;
@@ -396,16 +404,16 @@
     width: 100%;
     border-collapse: collapse;
     color: var(--report-ink);
-    font-size: 14.5px;
-    line-height: 1.65;
+    font-size: 15px;
+    line-height: 1.68;
   }
 
   .report-standard-table thead th {
     background: var(--report-surface);
     color: var(--report-ink-deep);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
-    padding: 11px 14px;
+    padding: 12px 14px;
     vertical-align: middle;
   }
 
@@ -421,23 +429,23 @@
 
   .report-standard-table td {
     padding: 14px 14px;
-    border-bottom: 1px solid #f0ede6;
+    border-bottom: 1px solid #f4f1ea;
     vertical-align: top;
     color: var(--report-body);
   }
 
   .report-standard-table--compact {
-    font-size: 14px;
-    line-height: 1.54;
+    font-size: 14.5px;
+    line-height: 1.62;
   }
 
   .report-standard-table--compact thead th {
-    font-size: 13px;
+    font-size: 13.5px;
     padding: 10px 12px;
   }
 
   .report-standard-table--compact td {
-    padding: 11px 12px;
+    padding: 12px 12px;
   }
 
   .report-standard-table--compact thead th:first-child,
@@ -451,13 +459,13 @@
   }
 
   .report-standard-table--dense thead th {
-    padding-top: 7px;
-    padding-bottom: 7px;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 
   .report-standard-table--dense td {
-    padding-top: 7px;
-    padding-bottom: 7px;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 
   .report-standard-table tbody tr:last-child td {
@@ -470,8 +478,8 @@
     border-collapse: collapse;
     color: var(--report-ink);
     font-variant-numeric: tabular-nums;
-    font-size: 13.5px;
-    line-height: 1.48;
+    font-size: 14px;
+    line-height: 1.54;
   }
 
   .report-data-table thead {
@@ -484,7 +492,7 @@
   }
 
   .report-data-table tbody td {
-    border-bottom: 1px solid #f0ede6;
+    border-bottom: 1px solid #f4f1ea;
   }
 
   .report-data-table tbody tr:last-child td {
@@ -502,13 +510,13 @@
     fill: var(--report-body) !important;
     font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 500;
   }
 
   .report-shell .recharts-legend-item-text {
     color: var(--report-ink) !important;
-    font-size: 13.5px;
+    font-size: 14px;
   }
 }
 

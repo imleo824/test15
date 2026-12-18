@@ -62,7 +62,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
           y={y - 7}
           textAnchor="middle"
           {...getChartLabelStyle(numericValue, values, { highlight })}
-          fontSize={12}
+          fontSize={12.5}
         >
           {formatter(numericValue, index)}
         </text>
@@ -71,20 +71,20 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
 
   return (
     <div id="section-audit-amount-effort" className="report-module-stack scroll-mt-16">
-      <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
+      <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-1">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-xs font-bold text-[#1b3b82] tabular-nums">01</span>
-          <h4 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413] tracking-tight">
+          <span className="text-[14px] font-bold text-[#1b3b82] tabular-nums">01</span>
+          <h4 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tracking-tight">
             拦截金额与处理时效
           </h4>
-          <span className="text-xs font-medium text-[#57534e]">1–12 月全口径 · 亿元 / 万单</span>
+          <span className="text-[13.5px] font-medium text-[#57534e]">1–12 月全口径 · 亿元 / 万单</span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={0} />
       </div>
 
       <div className="report-thesis-rule">
         {highlightNumbers(
-          "人工审单「量降难升」：世界杯后云盾接走常规单，人工审单量由 7 月 [[329.37 万]]持续降至 12 月 [[175.00 万]]（[[-46.9%]]）；留下的多为高危疑难单，人工单均时长控在 [[10 分钟]]以内。"
+          "人工审单[[「量降难升」]]：世界杯后云盾接走常规单，人工审单量由 7 月 [[329.37 万]]持续降至 12 月 [[175.00 万]]（[[-46.9%]]）；留下的多为高危疑难单，人工单均时长稳控在 [[10 分钟]]以内。"
         )}
       </div>
 
@@ -111,7 +111,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 dataKey="month"
                 interval={0}
                 padding={{ left: 8, right: 8 }}
-                tick={{ ...chartAxisTick, fontSize: 12, fontFamily: "var(--font-sans, sans-serif)" }}
+                tick={{ ...chartAxisTick, fontSize: 13, fontFamily: "var(--font-sans, sans-serif)" }}
                 axisLine={{ stroke: chartColors.line }}
                 tickLine={false}
               />
@@ -161,7 +161,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 dataKey="month"
                 interval={0}
                 padding={{ left: 8, right: 8 }}
-                tick={{ ...chartAxisTick, fontSize: 12, fontFamily: "var(--font-sans, sans-serif)" }}
+                tick={{ ...chartAxisTick, fontSize: 13, fontFamily: "var(--font-sans, sans-serif)" }}
                 axisLine={{ stroke: chartColors.line }}
                 tickLine={false}
               />
@@ -203,7 +203,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                     y={y - 10}
                     textAnchor="middle"
                     {...getChartLabelStyle(effortData[index].durationVal, durationValues, { highlight: "min" })}
-                    fontSize={11.5}
+                    fontSize={12.5}
                   >
                     {effortData[index].duration}
                   </text>

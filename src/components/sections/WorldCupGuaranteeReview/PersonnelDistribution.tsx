@@ -121,25 +121,25 @@ export const PersonnelDistribution: React.FC = () => {
   return (
     <div className="report-chapter-content flex-1 flex flex-col">
       <div id="section-1.1" className="scroll-mt-16 flex-1 flex flex-col justify-between gap-6 lg:gap-7">
-        {/* 1. 三项核心组织重构指标（统一「从多少变为多少」对照结构，强化投屏辨识度） */}
-        <div className="grid grid-cols-1 md:grid-cols-3 border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] divide-y md:divide-y-0 md:divide-x divide-[#e5e2da] tabular-nums shrink-0">
+        {/* 1. 三项核心组织重构指标（去框留白对照结构，强化投屏可读性） */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 tabular-nums shrink-0">
           {/* 01 减少人力 */}
-          <div className="py-4 lg:py-5 md:pr-6 lg:pr-7 flex flex-col justify-between gap-3">
-            <div className="space-y-2.5">
+          <div className="py-2 flex flex-col justify-between gap-3.5">
+            <div className="space-y-3">
               <div className="flex items-baseline justify-between gap-2">
-                <div className="text-[14px] font-bold text-[#141413]">
+                <div className="text-[16px] font-bold text-[#141413]">
                   <span className="text-[#635e59] font-semibold mr-1.5">01</span>减少人力
                 </div>
-                <span className="inline-flex items-center text-[13.5px] font-bold text-[#1b3b82]">
+                <span className="inline-flex items-center text-[14.5px] font-bold text-[#1b3b82]">
                   -32.1%
                   <CurvedTrendArrow direction="down" />
-                  <span className="text-xs font-medium text-[#57534e] ml-1.5">净减 168 人</span>
+                  <span className="text-[13.5px] font-medium text-[#57534e] ml-1.5">净减 168 人</span>
                 </span>
               </div>
 
-              <div className="bg-[#f3f1ec] px-4 py-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+              <div className="bg-[#f3f1ec] px-4 py-3.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
                 <div className="min-w-0">
-                  <div className="text-xs font-medium text-[#635e59] mb-0.5">年初峰值</div>
+                  <div className="text-[13.5px] font-medium text-[#57534e] mb-0.5">年初峰值</div>
                   <div className="text-[20px] xl:text-[22px] font-semibold text-[#635e59] leading-none whitespace-nowrap">
                     524 人
                   </div>
@@ -158,7 +158,7 @@ export const PersonnelDistribution: React.FC = () => {
                   <path d="M17.5 1.5L22 6L17.5 10.5" />
                 </svg>
                 <div className="min-w-0 text-right">
-                  <div className="text-xs font-semibold text-[#1b3b82] mb-0.5">26 Q4 在职</div>
+                  <div className="text-[13.5px] font-semibold text-[#1b3b82] mb-0.5">26 Q4 在职</div>
                   <div className="text-[24px] xl:text-[28px] font-bold text-[#1b3b82] leading-none tracking-tight whitespace-nowrap">
                     356 人
                   </div>
@@ -166,30 +166,30 @@ export const PersonnelDistribution: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-[13px] text-[#292524] leading-[1.6]">
+            <p className="text-[14.5px] text-[#292524] leading-[1.7]">
               {highlightNumbers(
-                "年内累计清退外包（[[133 人]]）与远程（[[84 人]]）共 [[217 人]]，补强场地全职 [[49 人]]（净减 168 人）；现有团队全部为场地全职，消除外部泄密与尺度波动。"
+                "年内累计清退外包（[[133 人]]）与远程（[[84 人]]）共 [[217 人]]，补强场地全职 [[49 人]]（净减 168 人）；现有团队[[全部场地全职]]，消除外部泄密与尺度波动。"
               )}
             </p>
           </div>
 
           {/* 02 提升人效 */}
-          <div className="py-4 lg:py-5 md:px-6 lg:px-7 flex flex-col justify-between gap-3">
-            <div className="space-y-2.5">
+          <div className="py-2 flex flex-col justify-between gap-3.5">
+            <div className="space-y-3">
               <div className="flex items-baseline justify-between gap-2">
-                <div className="text-[14px] font-bold text-[#141413]">
+                <div className="text-[16px] font-bold text-[#141413]">
                   <span className="text-[#635e59] font-semibold mr-1.5">02</span>提升人效
                 </div>
-                <span className="inline-flex items-center text-[13.5px] font-bold text-[#1b3b82]">
+                <span className="inline-flex items-center text-[14.5px] font-bold text-[#1b3b82]">
                   +47.2%
                   <CurvedTrendArrow direction="up" />
-                  <span className="text-xs font-medium text-[#57534e] ml-1.5">+4,503 单</span>
+                  <span className="text-[13.5px] font-medium text-[#57534e] ml-1.5">+4,503 单</span>
                 </span>
               </div>
 
-              <div className="bg-[#f3f1ec] px-4 py-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+              <div className="bg-[#f3f1ec] px-4 py-3.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
                 <div className="min-w-0">
-                  <div className="text-xs font-medium text-[#635e59] mb-0.5">年初人均</div>
+                  <div className="text-[13.5px] font-medium text-[#57534e] mb-0.5">年初人均</div>
                   <div className="text-[20px] xl:text-[22px] font-semibold text-[#635e59] leading-none whitespace-nowrap">
                     9,542 单
                   </div>
@@ -208,7 +208,7 @@ export const PersonnelDistribution: React.FC = () => {
                   <path d="M17.5 1.5L22 6L17.5 10.5" />
                 </svg>
                 <div className="min-w-0 text-right">
-                  <div className="text-xs font-semibold text-[#1b3b82] mb-0.5">26 Q4 人均</div>
+                  <div className="text-[13.5px] font-semibold text-[#1b3b82] mb-0.5">26 Q4 人均</div>
                   <div className="text-[24px] xl:text-[28px] font-bold text-[#1b3b82] leading-none tracking-tight whitespace-nowrap">
                     14,045 单
                   </div>
@@ -216,28 +216,28 @@ export const PersonnelDistribution: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-[13px] text-[#292524] leading-[1.6]">
+            <p className="text-[14.5px] text-[#292524] leading-[1.7]">
               {highlightNumbers(
-                "按组织全盘口径（平台月均 [[500 万]]总单 ÷ 总在职人数）衡量承载效率；云盾接走常规单后，人工队列聚焦剩余 [[35%]] 高危单，审单量较 7 月峰值降 [[46.9%]]（见 2.4）。"
+                "按组织全盘口径（平台月均 [[500 万]]总单 ÷ 总在职人数）衡量承载效率；云盾接走常规单后，人工队列聚焦剩余 [[35%]] 高危单，[[审单量较 7 月峰值降 46.9%]]（见 2.4）。"
               )}
             </p>
           </div>
 
           {/* 03 绩效改革 */}
-          <div className="py-4 lg:py-5 md:pl-6 lg:pl-7 flex flex-col justify-between gap-3">
-            <div className="space-y-2.5">
+          <div className="py-2 flex flex-col justify-between gap-3.5">
+            <div className="space-y-3">
               <div className="flex items-baseline justify-between gap-2">
-                <div className="text-[14px] font-bold text-[#141413]">
+                <div className="text-[16px] font-bold text-[#141413]">
                   <span className="text-[#635e59] font-semibold mr-1.5">03</span>绩效改革
                 </div>
-                <span className="text-[12.5px] font-bold text-[#1b3b82]">
+                <span className="text-[13.5px] font-bold text-[#1b3b82]">
                   组长负责制 · 末位淘汰
                 </span>
               </div>
 
-              <div className="bg-[#f3f1ec] px-4 py-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+              <div className="bg-[#f3f1ec] px-4 py-3.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
                 <div className="min-w-0">
-                  <div className="text-xs font-medium text-[#635e59] mb-0.5">原考核模式</div>
+                  <div className="text-[13.5px] font-medium text-[#57534e] mb-0.5">原考核模式</div>
                   <div className="text-[19px] xl:text-[21px] font-semibold text-[#635e59] leading-none whitespace-nowrap">
                     单人 · 拦截额
                   </div>
@@ -256,7 +256,7 @@ export const PersonnelDistribution: React.FC = () => {
                   <path d="M17.5 1.5L22 6L17.5 10.5" />
                 </svg>
                 <div className="min-w-0 text-right">
-                  <div className="text-xs font-semibold text-[#1b3b82] mb-0.5">新考核机制</div>
+                  <div className="text-[13.5px] font-semibold text-[#1b3b82] mb-0.5">新考核机制</div>
                   <div className="text-[22px] xl:text-[25px] font-bold text-[#1b3b82] leading-none tracking-tight whitespace-nowrap">
                     按组 · 竞质效
                   </div>
@@ -264,9 +264,9 @@ export const PersonnelDistribution: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-[13px] text-[#292524] leading-[1.6]">
+            <p className="text-[14.5px] text-[#292524] leading-[1.7]">
               {highlightNumbers(
-                "不再按个人拦截金额考核，改盯[[质检差错率]]和[[审核时效]]，在 S / D 主力职场跨组赛马并执行末位淘汰。"
+                "不再按个人拦截金额考核，改盯[[质检差错率]]和[[审核时效]]，在 S / D 主力职场[[按组质效比拼]]并执行[[末位淘汰]]。"
               )}
             </p>
           </div>
@@ -290,7 +290,7 @@ export const PersonnelDistribution: React.FC = () => {
               }
             />
 
-            <div className="bg-[#f3f1ec] px-5 py-4 sm:px-6 sm:py-5 flex-1 flex flex-col justify-between gap-3">
+            <div className="bg-[#f3f1ec] px-5 py-5 sm:px-6 sm:py-6 flex-1 flex flex-col justify-between gap-3">
               <div className="flex-1 min-h-[260px] lg:min-h-[300px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
@@ -301,7 +301,7 @@ export const PersonnelDistribution: React.FC = () => {
                     <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
                     <XAxis
                       dataKey="period"
-                      tick={{ ...chartAxisTick, fontSize: 13, fontWeight: 600 }}
+                      tick={{ ...chartAxisTick, fontSize: 14, fontWeight: 600 }}
                       axisLine={{ stroke: chartColors.line }}
                       tickLine={false}
                     />
@@ -345,7 +345,7 @@ export const PersonnelDistribution: React.FC = () => {
                               y={Number(y) - 8}
                               textAnchor="middle"
                               fill={row.isCurrent ? chartColors.blue : chartColors.ink}
-                              fontSize={13.5}
+                              fontSize={14.5}
                               fontWeight={row.isCurrent ? 700 : 600}
                               fontFamily="var(--font-sans, sans-serif)"
                             >
@@ -359,7 +359,7 @@ export const PersonnelDistribution: React.FC = () => {
                 </ResponsiveContainer>
               </div>
 
-              <p className="text-[12.5px] text-[#57534e] leading-relaxed border-t border-[#e5e2da] pt-2.5 tabular-nums">
+              <p className="text-[14px] text-[#57534e] leading-relaxed pt-2 tabular-nums">
                 注：年内累计清退外包 133 人与远程 84 人（共 217 人），同步补强场地全职 49 人，总编制由年初峰值 524 人净减 168 人至 26 Q4 的 356 人（100% 场地全职）。
               </p>
             </div>
@@ -382,14 +382,14 @@ export const PersonnelDistribution: React.FC = () => {
               }
             />
 
-            <div className="bg-[#f3f1ec] px-5 py-4 sm:px-6 sm:py-5 flex-1 flex flex-col justify-between gap-2.5">
-              {/* 当前占比独立单行（置于柱群上方同一水平线，与下方四职场柱群居中严格对齐） */}
-              <div className="px-2 pt-0.5 pb-1 grid grid-cols-4 text-center tabular-nums border-b border-[#e5e2da]">
+            <div className="bg-[#f3f1ec] px-5 py-5 sm:px-6 sm:py-6 flex-1 flex flex-col justify-between gap-2.5">
+              {/* 当前占比独立单行（无底部硬线，微白底条区分） */}
+              <div className="bg-[#faf9f6]/65 px-2 py-1.5 grid grid-cols-4 text-center tabular-nums">
                 {workplaceBreakdown.map((site) => (
                   <div key={site.name} className="whitespace-nowrap">
-                    <span className="text-xs font-medium text-[#635e59] mr-1">占比</span>
+                    <span className="text-[13.5px] font-medium text-[#57534e] mr-1">占比</span>
                     <span
-                      className={`text-[13.5px] font-bold ${
+                      className={`text-[14.5px] font-bold ${
                         site.emphasis ? "text-[#1b3b82]" : "text-[#141413]"
                       }`}
                     >
@@ -410,7 +410,7 @@ export const PersonnelDistribution: React.FC = () => {
                     <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
                     <XAxis
                       dataKey="name"
-                      tick={{ ...chartAxisTick, fontSize: 13, fontWeight: 600 }}
+                      tick={{ ...chartAxisTick, fontSize: 14, fontWeight: 600 }}
                       axisLine={{ stroke: chartColors.line }}
                       tickLine={false}
                     />
@@ -444,7 +444,7 @@ export const PersonnelDistribution: React.FC = () => {
                               y={y - 6}
                               textAnchor="middle"
                               fill="#635e59"
-                              fontSize={11.5}
+                              fontSize={12.5}
                               fontWeight={500}
                               fontFamily="var(--font-sans, sans-serif)"
                             >
@@ -472,7 +472,7 @@ export const PersonnelDistribution: React.FC = () => {
                               y={y - 6}
                               textAnchor="middle"
                               fill="#57534e"
-                              fontSize={11.5}
+                              fontSize={12.5}
                               fontWeight={500}
                               fontFamily="var(--font-sans, sans-serif)"
                             >
@@ -500,7 +500,7 @@ export const PersonnelDistribution: React.FC = () => {
                               y={y - 6}
                               textAnchor="middle"
                               fill="#292524"
-                              fontSize={11.5}
+                              fontSize={12.5}
                               fontWeight={600}
                               fontFamily="var(--font-sans, sans-serif)"
                             >
@@ -528,7 +528,7 @@ export const PersonnelDistribution: React.FC = () => {
                               y={y - 6}
                               textAnchor="middle"
                               fill={chartColors.blue}
-                              fontSize={12}
+                              fontSize={13.5}
                               fontWeight={700}
                               fontFamily="var(--font-sans, sans-serif)"
                             >
@@ -542,7 +542,7 @@ export const PersonnelDistribution: React.FC = () => {
                 </ResponsiveContainer>
               </div>
 
-              <p className="text-[12.5px] text-[#57534e] leading-relaxed border-t border-[#e5e2da] pt-2.5 tabular-nums">
+              <p className="text-[14px] text-[#57534e] leading-relaxed pt-2 tabular-nums">
                 注：26 Q4 合计 356 人（S+D 占 91.6%，F+T 占 8.4%）；Q1–Q3 分职场数按对应季末场地全职口径（365 / 366 / 356）统计。
               </p>
             </div>

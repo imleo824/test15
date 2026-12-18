@@ -44,11 +44,11 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
     const ordered = [...payload].reverse();
     return (
-      <div style={chartTooltipStyle} className="p-3 space-y-2 min-w-[210px]">
-        <div className="border-b border-[#e5e2da] pb-1.5 font-semibold text-[#141413] text-sm">
+      <div style={chartTooltipStyle} className="p-3.5 space-y-2 min-w-[220px]">
+        <div className="border-b border-[#ebe7df] pb-1.5 font-semibold text-[#141413] text-[15px]">
           {label} · 审单主体结构
         </div>
-        <div className="space-y-1 text-sm tabular-nums">
+        <div className="space-y-1 text-[14px] tabular-nums">
           {ordered.map((item: any) => (
             <div key={item.dataKey} className="flex items-center justify-between gap-4">
               <span className="flex items-center gap-1.5 text-[#292524]">
@@ -93,7 +93,7 @@ const renderInnerStackLabel =
         y={y + height / 2 + 5}
         textAnchor="middle"
         fill={fill}
-        fontSize={12}
+        fontSize={12.5}
         fontWeight={isLast ? 700 : 600}
         fontFamily="var(--font-sans, sans-serif)"
       >
@@ -123,7 +123,7 @@ const renderOutsourceTopLabel = (props: any) => {
         y={y - 8}
         textAnchor="middle"
         fill="#141413"
-        fontSize={12.5}
+        fontSize={13}
         fontWeight={700}
         fontFamily="var(--font-sans, sans-serif)"
       >
@@ -139,7 +139,7 @@ const renderOutsourceTopLabel = (props: any) => {
       y={y + height / 2 + 4.5}
       textAnchor="middle"
       fill="#292524"
-      fontSize={12}
+      fontSize={12.5}
       fontWeight={600}
       fontFamily="var(--font-sans, sans-serif)"
     >
@@ -149,7 +149,7 @@ const renderOutsourceTopLabel = (props: any) => {
 };
 
 const renderStackedLegend = () => (
-  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[13px] text-[#292524]">
+  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14px] text-[#292524]">
     <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
       <span className="h-2.5 w-2.5 bg-[#1b3b82] shrink-0" />
       <span>系统审核（1–8 月均值 49.77% ➔ 12 月 65.00%）</span>

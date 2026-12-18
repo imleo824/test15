@@ -71,20 +71,20 @@ export const HumanVsSystemErrorChart: React.FC = () => {
     : null;
 
   return (
-    <div className="h-full flex flex-col justify-between space-y-3">
+    <div className="h-full flex flex-col justify-between space-y-2.5">
       {/* 标题与图例 */}
-      <div className="space-y-2">
-        <div className="space-y-0.5">
-          <h4 className="text-[16px] sm:text-[17.5px] font-bold text-[#141413] leading-snug">
+      <div className="space-y-2.5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h4 className="text-[17.5px] sm:text-[19px] font-bold text-[#141413] leading-snug">
             系统与人工错误率
           </h4>
-          <p className="text-xs text-[#57534e]">
-            以 12 月为例 · 含流水 vs 不含流水（单位：%）
+          <p className="text-[13.5px] text-[#57534e]">
+            以 12 月为例 · 含流水 vs 不含流水（%）
           </p>
         </div>
 
-        {/* 2×2 紧凑图例 */}
-        <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[12px] text-[#292524]">
+        {/* 紧凑单行图例 */}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13.5px] text-[#292524]">
           <div className="flex items-center gap-1.5 font-semibold text-[#1b3b82]">
             <span className="h-2.5 w-2.5 bg-[#1b3b82] shrink-0" />
             <span>系统 · 含流水</span>
@@ -104,11 +104,11 @@ export const HumanVsSystemErrorChart: React.FC = () => {
         </div>
       </div>
 
-      {/* 主图表 */}
-      <div className="relative w-full flex-1 flex items-center">
+      {/* 主图表（限制高度与比例，避免过度拉伸） */}
+      <div className="relative w-full flex items-center">
         <svg
           viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
-          className="w-full h-auto select-none block overflow-visible"
+          className="w-full max-h-[270px] h-auto select-none block overflow-visible"
           role="img"
           aria-label="以 12 月为例的系统与人工质检错误率对比图：系统含流水 0.069%、不含流水 0.058%；人工含流水 0.880%、不含流水 0.190%"
         >
@@ -123,7 +123,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y1={y}
                   x2={RIGHT_X}
                   y2={y}
-                  stroke={isZero ? "#cfcbc2" : "#e5e2da"}
+                  stroke={isZero ? "#dcd8ce" : "#ebe7df"}
                   strokeWidth={1}
                   strokeDasharray={isZero ? undefined : "3 3"}
                 />
@@ -132,7 +132,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y={y + 4}
                   textAnchor="end"
                   fill="#57534e"
-                  fontSize={11.5}
+                  fontSize={13}
                   fontWeight={500}
                   fontFamily="var(--font-sans, sans-serif)"
                 >
@@ -179,7 +179,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y={bar1Y - 9}
                   textAnchor="middle"
                   fill={group.colorTotal}
-                  fontSize={13}
+                  fontSize={14}
                   fontWeight={700}
                   fontFamily="var(--font-sans, sans-serif)"
                   paintOrder="stroke fill"
@@ -194,7 +194,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y={BASE_Y + 18}
                   textAnchor="middle"
                   fill="#57534e"
-                  fontSize={11.5}
+                  fontSize={12.5}
                   fontWeight={500}
                   fontFamily="var(--font-sans, sans-serif)"
                 >
@@ -208,7 +208,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y={bar2Y - 9}
                   textAnchor="middle"
                   fill={group.key === "system" ? "#4a68a0" : "#b85a3a"}
-                  fontSize={13}
+                  fontSize={14}
                   fontWeight={700}
                   fontFamily="var(--font-sans, sans-serif)"
                   paintOrder="stroke fill"
@@ -223,7 +223,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y={BASE_Y + 18}
                   textAnchor="middle"
                   fill="#57534e"
-                  fontSize={11.5}
+                  fontSize={12.5}
                   fontWeight={500}
                   fontFamily="var(--font-sans, sans-serif)"
                 >
@@ -242,10 +242,10 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                 />
                 <text
                   x={groupCenter}
-                  y={BASE_Y + 51}
+                  y={BASE_Y + 52}
                   textAnchor="middle"
                   fill={group.colorTotal}
-                  fontSize={14.5}
+                  fontSize={15.5}
                   fontWeight={700}
                   fontFamily="var(--font-sans, sans-serif)"
                 >
@@ -258,8 +258,8 @@ export const HumanVsSystemErrorChart: React.FC = () => {
 
         {/* 悬浮明细框 */}
         {activeItem && (
-          <div className="hidden md:block absolute top-1 right-1 z-20 bg-[#faf9f6] border border-[#cfcbc2] p-2.5 text-xs tabular-nums min-w-[230px] pointer-events-none">
-            <div className="border-b border-[#e5e2da] pb-1 mb-1.5 font-bold text-[#141413]">
+          <div className="hidden md:block absolute top-1 right-1 z-20 bg-[#faf9f6] border border-[#ebe7df] p-3 text-[13.5px] tabular-nums min-w-[240px] pointer-events-none">
+            <div className="border-b border-[#ebe7df] pb-1.5 mb-1.5 font-bold text-[#141413]">
               {activeItem.label}质检明细（12 月示例）
             </div>
             <div className="space-y-1">

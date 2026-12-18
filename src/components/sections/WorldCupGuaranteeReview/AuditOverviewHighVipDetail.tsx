@@ -98,53 +98,59 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
 
   return (
     <div id="section-audit-high-vip-detail" className="report-module-stack scroll-mt-16">
-      <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
+      <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-1">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-xs font-bold text-[#1b3b82] tabular-nums">06</span>
-          <h4 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413] tracking-tight">
+          <span className="text-[14px] font-bold text-[#1b3b82] tabular-nums">06</span>
+          <h4 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tracking-tight">
             高等级会员拦截
           </h4>
-          <span className="text-xs font-medium text-[#57534e]">
+          <span className="text-[13.5px] font-medium text-[#57534e]">
             2026 全年 VIP 6–10 口径 · 人 / 万元
           </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={5} />
       </div>
 
+      <div className="report-thesis-rule">
+        {highlightNumbers(
+          "[[高 V 套利呈断崖分布]]：全年 VIP 6–10 累计禁用 [[490 人]]（涉案 [[3,921.41 万]]），其中 [[VIP 6+7 占比达 87.14%]]；建立观察超 [[7 天 / 15 天]]升级复核红线，严防久拖放损。"
+        )}
+      </div>
+
       {/* 开放式社论三栏指标带 + 高V 升级裁决红线 */}
-      <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] py-5 space-y-4 tabular-nums">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-5 divide-y sm:divide-y-0 sm:divide-x divide-[#e5e2da]">
-          <div className="space-y-1.5 pt-1 sm:pt-0">
-            <div className="text-xs font-medium text-[#57534e]">VIP 6–10 累计禁用（2026 全年口径）</div>
+      <div className="bg-[#f3f1ec]/65 px-6 sm:px-7 py-5.5 space-y-4 tabular-nums">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-5">
+          <div className="space-y-1.5">
+            <div className="text-[13.5px] font-medium text-[#57534e]">VIP 6–10 累计禁用（2026 全年口径）</div>
             <div className="text-3xl sm:text-[32px] font-bold text-[#1b3b82] tracking-tight leading-none">
               490 人
             </div>
-            <div className="text-xs text-[#57534e] pt-0.5">
+            <div className="text-[13.5px] text-[#57534e] pt-0.5">
               总涉案 3,921.41 万 · 人均 8.00 万
             </div>
           </div>
 
-          <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-8">
-            <div className="text-xs font-medium text-[#57534e]">断崖集中区间（V6 + V7）</div>
+          <div className="space-y-1.5 sm:border-l sm:border-[#ebe7df] sm:pl-7">
+            <div className="text-[13.5px] font-medium text-[#57534e]">断崖集中区间（V6 + V7）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">87.14%</strong>
-              <span className="text-xs sm:text-sm text-[#57534e]">合计 427 人</span>
+              <span className="text-[14px] text-[#57534e]">合计 427 人</span>
             </div>
-            <div className="text-xs text-[#57534e] pt-0.5">VIP 6（254 人）· VIP 7（173 人）</div>
+            <div className="text-[13.5px] text-[#57534e] pt-0.5">VIP 6（254 人）· VIP 7（173 人）</div>
           </div>
 
-          <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-8">
-            <div className="text-xs font-medium text-[#57534e]">主因类型（体育 + 彩金）</div>
+          <div className="space-y-1.5 sm:border-l sm:border-[#ebe7df] sm:pl-7">
+            <div className="text-[13.5px] font-medium text-[#57534e]">主因类型（体育 + 彩金）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">70.41%</strong>
-              <span className="text-xs sm:text-sm text-[#57534e]">2,761.14 万</span>
+              <span className="text-[14px] text-[#57534e]">2,761.14 万</span>
             </div>
-            <div className="text-xs text-[#57534e] pt-0.5">VIP 8 电竞单类高企 307.47 万</div>
+            <div className="text-[13.5px] text-[#57534e] pt-0.5">VIP 8 电竞单类高企 307.47 万</div>
           </div>
         </div>
 
         {/* 高 V 分级复核升级红线 */}
-        <div className="border-t border-[#e5e2da] pt-3.5 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-[13.5px] text-[#292524]">
+        <div className="border-t border-[#ebe7df] pt-3.5 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-[14.5px] text-[#292524]">
           <div className="font-semibold text-[#141413]">高 V 隐蔽作弊升级复核线：</div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5">
             <span>
@@ -188,7 +194,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                     tickLine={false}
                   />
                   <YAxis
-                    tick={{ ...chartAxisTick, fontSize: 12 }}
+                    tick={{ ...chartAxisTick, fontSize: 13 }}
                     axisLine={false}
                     tickLine={false}
                     width={38}
@@ -221,7 +227,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                             y={Number(y) - 7}
                             textAnchor="middle"
                             fill={row.highlight ? chartColors.blue : chartColors.ink}
-                            fontSize={12}
+                            fontSize={13}
                             fontWeight={row.highlight ? 700 : 600}
                             fontFamily="var(--font-sans, sans-serif)"
                           >
@@ -237,9 +243,9 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           </ReportChartCard>
         </div>
 
-        <div className="xl:col-span-5 bg-[#f3f1ec] px-6 py-5 flex flex-col justify-between gap-4">
-          <div className="border-b border-[#e5e2da] pb-3">
-            <h5 className="text-[16px] sm:text-[17px] font-bold text-[#141413]">
+        <div className="xl:col-span-5 bg-[#f3f1ec]/70 px-6 py-5.5 flex flex-col justify-between gap-4">
+          <div className="pb-2">
+            <h5 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413]">
               五大作弊类型涉案占比
             </h5>
           </div>
@@ -254,15 +260,15 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                     : "bg-[#9c968c]";
               return (
                 <div key={cat.name} className="space-y-1.5 tabular-nums">
-                  <div className="flex items-baseline justify-between gap-2 text-[13.5px]">
+                  <div className="flex items-baseline justify-between gap-2 text-[14.5px]">
                     <span className="font-bold text-[#141413]">{cat.name}</span>
-                    <div className="flex items-baseline gap-2.5 text-xs">
+                    <div className="flex items-baseline gap-2.5 text-[13.5px]">
                       <span className="text-[#57534e]">
                         {cat.people} 人 · 均 {cat.perCapita}
                       </span>
                       <span className="font-semibold text-[#141413]">{cat.amount}</span>
                       <span
-                        className={`font-bold w-12 text-right ${
+                        className={`font-bold w-14 text-right ${
                           cat.tone === "blue" ? "text-[#1b3b82]" : "text-[#57534e]"
                         }`}
                       >
@@ -280,14 +286,14 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         </div>
       </div>
 
-      <div className="report-module-stack border-t border-[#e5e2da] pt-3">
+      <div className="report-module-stack pt-2">
         <ReportSubmoduleHeader
           title="高等级会员禁用与拦截明细（VIP 6 – VIP 10 · 人 / 万元）"
           rightContent={
             <button
               type="button"
               onClick={() => setShowDetailTable((prev) => !prev)}
-              className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] border border-[#dcd8ce] px-3 py-1 text-xs font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0"
+              className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1.5 text-[13.5px] font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0"
             >
               {showDetailTable ? "收起明细账本" : "展开明细账本（5 档 · 490 人 / 3,921.41 万）"}
             </button>
@@ -295,7 +301,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         />
         <div className={showDetailTable ? "block" : "hidden print:block"}>
           <ReportTableFrame>
-          <table className="w-full report-data-table border-collapse whitespace-nowrap text-[13.5px]">
+          <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
             <thead>
               <tr className="font-semibold text-[#141413]">
                 <th rowSpan={2} className="py-2.5 px-3 text-left">VIP等级</th>
@@ -306,7 +312,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                 <th colSpan={3} className="py-2 px-1.5 text-center">彩金</th>
                 <th colSpan={3} className="py-2 px-1.5 text-center">软件</th>
               </tr>
-              <tr className="text-[#57534e] font-medium text-[12.5px]">
+              <tr className="text-[#57534e] font-medium text-[13px]">
                 <th className="px-1.5 py-1.5 text-right text-[#141413]">人数</th>
                 <th className="pl-1.5 pr-4 py-1.5 text-right text-[#141413]">占比</th>
 

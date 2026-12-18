@@ -62,46 +62,46 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
     <div className="report-module-stack">
       {/* 双轨协同识别总则：一表看清识别依据、行为双验与突破价值 */}
       <div className="space-y-3 pb-2">
-        <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#e5e2da]">
-          <div className="py-4 md:pr-6 space-y-1.5">
-            <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">01 显性关联 · 跨站串查</div>
-            <div className="text-[14px] font-bold text-[#141413]">堵住单站封号、他站出款</div>
-            <p className="text-[13px] text-[#57534e] leading-relaxed">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
+          <div className="bg-[#f3f1ec]/65 p-5 sm:p-6 space-y-2">
+            <div className="text-[14px] font-semibold text-[#1b3b82] tabular-nums">01 显性关联 · 跨站串查</div>
+            <div className="text-[16.5px] font-bold text-[#141413]">堵住单站封号、他站出款</div>
+            <p className="text-[15px] text-[#292524] leading-[1.7]">
               用设备、IP、银行卡、币址跨站串号，核实对打或包号后整批标红并拉黑收款卡址。
             </p>
           </div>
-          <div className="py-4 md:pl-6 space-y-1.5">
-            <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">02 隐形关联 · 同手法聚团</div>
-            <div className="text-[14px] font-bold text-[#141413]">识破「一机一号一卡」伪装</div>
-            <p className="text-[13px] text-[#57534e] leading-relaxed">
+          <div className="bg-[#f3f1ec]/65 p-5 sm:p-6 space-y-2">
+            <div className="text-[14px] font-semibold text-[#1b3b82] tabular-nums">02 隐形关联 · 同手法聚团</div>
+            <div className="text-[16.5px] font-bold text-[#141413]">识破「一机一号一卡」伪装</div>
+            <p className="text-[15px] text-[#292524] leading-[1.7]">
               硬件 0 重合时，按注册域名、存款节奏、玩法时段、红利卡点四维归类并入库备用域名。
             </p>
           </div>
         </div>
-        <p className="text-[12.5px] text-[#57534e] leading-relaxed tabular-nums">
-          {highlightNumbers("注：双轨均须「特征命中 + 投注作弊坐实」双确认才整批封控；Q4 全网团伙累计拦截约 [[3,920 万]]，综合误伤率压降至 [[0.08%]] 以下。")}
+        <p className="text-[14px] text-[#57534e] leading-relaxed tabular-nums">
+          {highlightNumbers("注：双轨均须「特征命中 + 投注作弊坐实」双确认才整批封控；26 Q4 工作室/全网团伙拦截约 [[3,920 万]]，综合误伤率压降至 [[0.08%]] 以下。")}
         </p>
       </div>
 
       {/* 三个独立方向模块：统一采用上下结构（机制说明 -> 宽幅架构图 -> 案例明细与结果） */}
-      <div className="space-y-16">
+      <div className="space-y-14">
           {/* 方向 01：有关联团伙 */}
           <div className="flex flex-col gap-5">
-            <div className="pb-2 border-b border-[#e5e2da]">
-              <h5 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413] tabular-nums tracking-tight">
-                <span className="text-[#1b3b82] font-semibold text-sm mr-2">01</span>
+            <div>
+              <h5 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tabular-nums tracking-tight">
+                <span className="text-[#1b3b82] font-semibold text-[15px] mr-2">01</span>
                 有关联团伙：硬证据跨站串查
               </h5>
             </div>
 
-            <p className="text-[15px] text-[#292524] leading-[1.75]">
+            <p className="text-[15.5px] text-[#292524] leading-[1.75]">
               {highlightNumbers(
                 "以[[强关联（同设备、卡、USDT 址、手机）]]为主、[[弱关联（同 C 段 IP、操作习惯）]]为辅向外串查，找出各站主控、对打、包号与归集账号；再核对同局对打、全包与移分行为，关系与行为双命中后整批封控。"
               )}
             </p>
 
             {/* 2. 宽幅横版架构图 01 */}
-            <div className="w-full flex justify-center bg-[#f3f1ec]/50 border-y border-[#e5e2da] py-5 px-4 sm:px-6 overflow-x-auto">
+            <div className="w-full flex justify-center bg-[#f3f1ec]/60 py-5 px-4 sm:px-6 overflow-x-auto">
               <svg
                 viewBox="0 0 980 230"
                 className="w-full min-w-[680px] max-w-[980px] h-auto select-none block"
@@ -234,7 +234,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
 
             {/* 3. 案例表与结果 */}
             <div className="space-y-3">
-              <div className="text-[14px] font-semibold text-[#141413]">
+              <div className="text-[15.5px] font-semibold text-[#141413]">
                 跨站 4 号网状串联与反向对打拦截实例
               </div>
               <ReportTableFrame>
@@ -263,7 +263,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                   </tbody>
                 </table>
               </ReportTableFrame>
-              <div className="pt-1 text-[14.5px] sm:text-[15px] text-[#141413] leading-relaxed">
+              <div className="pt-1 text-[15px] sm:text-[15.5px] text-[#141413] leading-relaxed">
                 <span className="font-semibold text-[#1b3b82] mr-2">案例结果</span>
                 {highlightNumbers(
                   "双命中后[[整批 4 个跨站账号同步标红拦截]]，扣盈利并拉黑归集卡址，阻断跨站转移出款。"
@@ -273,22 +273,22 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
           </div>
 
           {/* 方向 02：无直接关联团伙 */}
-          <div className="flex flex-col gap-5 border-t border-[#e5e2da] pt-12">
-            <div className="pb-2 border-b border-[#e5e2da]">
-              <h5 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413] tabular-nums tracking-tight">
-                <span className="text-[#1b3b82] font-semibold text-sm mr-2">02</span>
+          <div className="flex flex-col gap-5">
+            <div>
+              <h5 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tabular-nums tracking-tight">
+                <span className="text-[#1b3b82] font-semibold text-[15px] mr-2">02</span>
                 无直接关联团伙：四维同手法归类
               </h5>
             </div>
 
-            <p className="text-[15px] text-[#292524] leading-[1.75]">
+            <p className="text-[15.5px] text-[#292524] leading-[1.75]">
               {highlightNumbers(
                 "不依赖硬件比对，改看[[注册域名、存款节奏、游戏时段、红利申提]]四项操作习惯；只要多个孤立号在入口域名、卡点节奏与冷门玩法高度一致，又同时出现[[同秒集注或定向移分]]，就并入同一团伙。"
               )}
             </p>
 
             {/* 2. 宽幅横版架构图 02 */}
-            <div className="w-full flex justify-center bg-[#f3f1ec]/50 border-y border-[#e5e2da] py-5 px-4 sm:px-6 overflow-x-auto">
+            <div className="w-full flex justify-center bg-[#f3f1ec]/60 py-5 px-4 sm:px-6 overflow-x-auto">
               <svg
                 viewBox="0 0 980 262"
                 className="w-full min-w-[680px] max-w-[980px] h-auto select-none block"
@@ -388,7 +388,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
 
             {/* 3. 案例表与结果 */}
             <div className="space-y-3">
-              <div className="text-[14px] font-semibold text-[#141413]">
+              <div className="text-[15.5px] font-semibold text-[#141413]">
                 硬件 0 重合下 6 个独立号隐形聚团拦截实例
               </div>
               <ReportTableFrame>
@@ -415,7 +415,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                   </tbody>
                 </table>
               </ReportTableFrame>
-              <div className="pt-1 text-[14.5px] sm:text-[15px] text-[#141413] leading-relaxed">
+              <div className="pt-1 text-[15px] sm:text-[15.5px] text-[#141413] leading-relaxed">
                 <span className="font-semibold text-[#1b3b82] mr-2">案例结果</span>
                 {highlightNumbers(
                   "识破「改机换卡」，[[将零关联的 6 个跨站号整批拦截]]（单案阻断移分 86,000 元），涉案备用域名实时写入聚类库。"

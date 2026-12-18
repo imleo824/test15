@@ -225,24 +225,24 @@ const CustomTooltip = ({
   const { roles } = activeData;
 
   return (
-    <div style={chartTooltipStyle} className="p-3 space-y-2.5 min-w-[285px] tabular-nums">
-      <div className="border-b border-[#e5e2da] pb-1.5 flex items-baseline justify-between gap-4">
-        <span className="font-bold text-[#141413] text-sm">
+    <div style={chartTooltipStyle} className="p-3.5 space-y-2.5 min-w-[300px] tabular-nums">
+      <div className="border-b border-[#ebe7df] pb-1.5 flex items-baseline justify-between gap-4">
+        <span className="font-bold text-[#141413] text-[15px]">
           {item.quarter}（{item.periodNote}）
         </span>
-        <span className="text-xs text-[#57534e]">
+        <span className="text-[13px] text-[#57534e]">
           总单量 {item.totalOrders.toLocaleString()}
         </span>
       </div>
 
       {item.quarter === "26 Q3" && (
-        <div className="bg-[#f3f1ec] border border-[#e5e2da] px-2.5 py-1 text-xs font-medium text-[#1b3b82]">
+        <div className="bg-[#f3f1ec] px-2.5 py-1 text-[13px] font-medium text-[#1b3b82]">
           备注：Q3 含世界杯赛事期
         </div>
       )}
 
       {/* 核心 1：总质检金额 */}
-      <div className="space-y-1 text-xs sm:text-[13px]">
+      <div className="space-y-1 text-[13.5px]">
         <div className="flex items-center justify-between gap-4 font-bold text-[#141413]">
           <span>总质检金额（总部 + 系统）</span>
           <span className="text-[#1b3b82]">{item.totalErrorAmountWan.toFixed(2)} 万</span>
@@ -264,7 +264,7 @@ const CustomTooltip = ({
       </div>
 
       {/* 核心 2：错误率 */}
-      <div className="border-t border-[#e5e2da] pt-2 space-y-1 text-xs sm:text-[13px]">
+      <div className="border-t border-[#ebe7df] pt-2 space-y-1 text-[13.5px]">
         <div className="flex items-center justify-between gap-4 font-bold text-[#141413]">
           <span>{scope === "total" ? "全盘总错误率（带流水）" : "全盘套利错误率（不带流水）"}</span>
           <span>
@@ -340,7 +340,7 @@ const renderQuarterTick = ({ x, y, payload }: any) => {
         dy={15}
         textAnchor="middle"
         fill={isQ3 ? "#1b3b82" : "#292524"}
-        fontSize={14}
+        fontSize={14.5}
         fontWeight={isQ3 ? 700 : 600}
         fontFamily="var(--font-sans, sans-serif)"
       >
@@ -350,10 +350,10 @@ const renderQuarterTick = ({ x, y, payload }: any) => {
         <text
           x={0}
           y={0}
-          dy={31}
+          dy={32}
           textAnchor="middle"
           fill="#1b3b82"
-          fontSize={11.5}
+          fontSize={13}
           fontWeight={600}
           fontFamily="var(--font-sans, sans-serif)"
         >
@@ -413,7 +413,7 @@ const renderSystemLineLabel =
   };
 
 const renderCustomLegend = (scope: ErrorScope) => () => (
-  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[13px] text-[#292524]">
+  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14px] text-[#292524]">
     <div className="flex items-center gap-1.5 font-medium text-[#57534e]">
       <span className="h-2.5 w-2.5 bg-[#cfcbc2] shrink-0" />
       <span>总部错误金额（万元）</span>
@@ -452,11 +452,11 @@ export const MonthlyQualityTrendChart: React.FC = () => {
     <ReportChartCard
       title="季度质检金额与差错率趋势"
       badge={
-        <div className="inline-flex border border-[#cfcbc2] text-xs font-medium print:hidden shrink-0">
+        <div className="inline-flex bg-[#f3f1ec] p-0.5 text-[13.5px] font-medium print:hidden shrink-0">
           <button
             type="button"
             onClick={() => setScope("total")}
-            className={`px-2.5 py-1 cursor-pointer whitespace-nowrap ${
+            className={`px-3 py-1 cursor-pointer whitespace-nowrap ${
               scope === "total"
                 ? "bg-[#141413] text-[#faf9f6] font-semibold"
                 : "bg-transparent text-[#57534e] hover:text-[#141413]"
@@ -467,7 +467,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
           <button
             type="button"
             onClick={() => setScope("arbitrage")}
-            className={`px-2.5 py-1 border-l border-[#cfcbc2] cursor-pointer whitespace-nowrap ${
+            className={`px-3 py-1 cursor-pointer whitespace-nowrap ${
               scope === "arbitrage"
                 ? "bg-[#141413] text-[#faf9f6] font-semibold"
                 : "bg-transparent text-[#57534e] hover:text-[#141413]"

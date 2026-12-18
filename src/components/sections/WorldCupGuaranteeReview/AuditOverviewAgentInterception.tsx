@@ -277,54 +277,60 @@ export const AuditOverviewAgentInterception: React.FC = () => {
 
   return (
     <div id="section-audit-agent-interception" className="report-module-stack scroll-mt-16">
-      <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
+      <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-1">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-xs font-bold text-[#1b3b82] tabular-nums">04</span>
-          <h4 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413] tracking-tight">
+          <span className="text-[14px] font-bold text-[#1b3b82] tabular-nums">04</span>
+          <h4 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tracking-tight">
             代理拦截分析
           </h4>
-          <span className="text-xs font-medium text-[#57534e]">
+          <span className="text-[13.5px] font-medium text-[#57534e]">
             1–12 月全口径 · 万元（Q3 占 5,854.86 万）
           </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={3} />
       </div>
 
+      <div className="report-thesis-rule">
+        {highlightNumbers(
+          "[[佣金套利居首、Q4 明显退潮]]：全年代理累计拦截 [[17,739.2 万]]（[[基础与额外佣金占 66.90%]]）；经 7–8 月清查达峰后，Q4 逐月收敛至 [[1,015.0 万]]。"
+        )}
+      </div>
+
       {/* 结构结论先行 + 三项核心指标 */}
-      <div className="bg-[#f3f1ec] px-6 sm:px-8 py-7 space-y-6">
+      <div className="bg-[#f3f1ec]/70 px-6 sm:px-8 py-6 space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-6 tabular-nums">
           <div className="space-y-1.5">
-            <div className="text-xs font-medium text-[#57534e]">
+            <div className="text-[13.5px] font-medium text-[#57534e]">
               全年代理累计拦截（Q3 占 5,854.86 万 · Q4 3,245.0 万）
             </div>
             <div className="text-3xl sm:text-[32px] font-bold text-[#141413] tracking-tight leading-none">
               17,739.2 万
             </div>
-            <div className="text-xs text-[#57534e] pt-0.5">
+            <div className="text-[13.5px] text-[#57534e] pt-0.5">
               月均 1,478.3 万 · 12 月回落至 1,015.0 万
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <div className="text-xs font-medium text-[#57534e]">核心拦截项（基础 + 额外佣金）</div>
+            <div className="text-[13.5px] font-medium text-[#57534e]">核心拦截项（基础 + 额外佣金）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#1b3b82] leading-none">66.90%</strong>
-              <span className="text-xs sm:text-sm text-[#57534e]">合计 11,868.2 万</span>
+              <span className="text-[14px] text-[#57534e]">合计 11,868.2 万</span>
             </div>
-            <div className="text-xs text-[#57534e] pt-0.5">额外 38.59% · 基础 28.31%</div>
+            <div className="text-[13.5px] text-[#57534e] pt-0.5">额外 38.59% · 基础 28.31%</div>
           </div>
 
           <div className="space-y-1.5">
-            <div className="text-xs font-medium text-[#57534e]">年内异常峰值（8 月单月）</div>
+            <div className="text-[13.5px] font-medium text-[#57534e]">年内异常峰值（8 月单月）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">2,855.5 万</strong>
-              <span className="text-xs sm:text-sm text-[#57534e]">占全年 16.10%</span>
+              <span className="text-[14px] text-[#57534e]">占全年 16.10%</span>
             </div>
-            <div className="text-xs text-[#57534e] pt-0.5">7 月人头费单月占全年 48.01%</div>
+            <div className="text-[13.5px] text-[#57534e] pt-0.5">7 月人头费单月占全年 48.01%</div>
           </div>
         </div>
 
-        <p className="text-[13.5px] text-[#292524] leading-[1.72] border-t border-[#e5e2da] pt-3.5">
+        <p className="text-[14.5px] text-[#292524] leading-[1.72] border-t border-[#ebe7df] pt-3.5">
           {highlightNumbers("波动原因：8 月因集中清查 [[MK 真人代理佣金]]，单月拦截冲高到 2,855.5 万；7 月因杯赛拉新，[[人头费拦截升至 530.5 万]]；Q4 随代理云盾与对倒模型上线，套佣行为逐月收敛至 1,015.0 万。")}
         </p>
       </div>
@@ -359,7 +365,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 tickLine={false}
               />
               <YAxis
-                tick={{ ...chartAxisTick, fontSize: 12 }}
+                tick={{ ...chartAxisTick, fontSize: 13 }}
                 axisLine={false}
                 tickLine={false}
                 width={52}
@@ -404,7 +410,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                         y={Number(y) - 7}
                         textAnchor="middle"
                         fill={isMax ? chartColors.blue : chartColors.ink}
-                        fontSize={12.5}
+                        fontSize={13}
                         fontWeight={isMax ? 700 : 600}
                         fontFamily="var(--font-sans, sans-serif)"
                       >
@@ -419,11 +425,11 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         </div>
       </ReportChartCard>
 
-      <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] py-5">
-        <div className="pb-4 border-b border-[#e5e2da]">
-          <h5 className="text-[16px] sm:text-[18px] font-bold text-[#141413]">七大类金额结构分布（1–12 月）</h5>
+      <div className="bg-[#f3f1ec]/65 p-5 sm:p-6">
+        <div className="pb-3">
+          <h5 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413]">七大类金额结构分布（1–12 月）</h5>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-4 pt-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-4 pt-2">
           {CATEGORY_STRUCTURE_23.map((cat) => {
             const barColor =
               cat.tone === "blue"
@@ -433,7 +439,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                   : "bg-[#9c968c]";
             return (
               <div key={cat.name} className="space-y-1.5 tabular-nums">
-                <div className="flex items-baseline justify-between gap-2 text-xs">
+                <div className="flex items-baseline justify-between gap-2 text-[13.5px]">
                   <span className="font-medium text-[#292524]">{cat.name}</span>
                   <span className="text-[#141413] font-semibold">
                     {cat.amount}{" "}
@@ -454,7 +460,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         </div>
       </div>
 
-      <div className="report-module-stack border-t border-[#e5e2da] pt-3">
+      <div className="report-module-stack pt-2">
         <ReportSubmoduleHeader
           title="代理拦截月度明细（1–12 月 · 万元）"
           rightContent={
@@ -463,7 +469,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setFocusPeakMonths((prev) => !prev)}
-                  className="bg-[#faf9f6] hover:bg-[#e7e4dc] border border-[#dcd8ce] px-3 py-1 text-xs font-medium text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
+                  className="bg-[#faf9f6] hover:bg-[#e7e4dc] px-3 py-1.5 text-[13.5px] font-medium text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
                 >
                   {focusPeakMonths ? "查看全部 1–12 月" : "只看峰值与近期月份"}
                 </button>
@@ -471,7 +477,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowDetailTable((prev) => !prev)}
-                className="bg-[#f3f1ec] hover:bg-[#e7e4dc] border border-[#dcd8ce] px-3 py-1 text-xs font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0"
+                className="bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1.5 text-[13.5px] font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0"
               >
                 {showDetailTable ? "收起明细账本" : "展开明细账本（12 个月 · 17,739.2 万）"}
               </button>
@@ -480,7 +486,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         />
         <div className={showDetailTable ? "block" : "hidden print:block"}>
           <ReportTableFrame>
-          <table className="w-full report-data-table border-collapse whitespace-nowrap text-[13.5px]">
+          <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
             <thead>
               <tr className="font-semibold text-[#141413]">
                 <th rowSpan={2} className="py-2.5 px-3 text-left">时间</th>
@@ -493,7 +499,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 <th colSpan={2} className="py-2 px-1.5 text-center">新增冲刺</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">其他</th>
               </tr>
-              <tr className="text-[#57534e] font-medium text-[12.5px]">
+              <tr className="text-[#57534e] font-medium text-[13px]">
                 <th className="px-1.5 py-1.5 text-right">金额</th>
                 <th className="pl-1.5 pr-4 py-1.5 text-right">占比</th>
                 <th className="px-1.5 py-1.5 text-right">金额</th>

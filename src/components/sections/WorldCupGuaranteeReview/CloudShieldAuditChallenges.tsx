@@ -69,6 +69,30 @@ const sharedProblemItems: ChallengeItem[] = [
   },
 ];
 
+interface CategoryColumn {
+  title: string;
+  titleColorClass: string;
+  items: ChallengeItem[];
+}
+
+const categoryColumns: CategoryColumn[] = [
+  {
+    title: "01 系统审核",
+    titleColorClass: "text-[#1b3b82]",
+    items: systemSpecificItems,
+  },
+  {
+    title: "02 人工审核",
+    titleColorClass: "text-[#9a3412]",
+    items: manualSpecificItems,
+  },
+  {
+    title: "03 共性问题",
+    titleColorClass: "text-[#0f766e]",
+    items: sharedProblemItems,
+  },
+];
+
 export const CloudShieldAuditChallenges: React.FC = () => {
   return (
     <div id="section-2.0-challenges" className="scroll-mt-16 space-y-6">
@@ -78,65 +102,95 @@ export const CloudShieldAuditChallenges: React.FC = () => {
           rightContent="系统 2 项 · 人工 2 项 · 共性 2 项"
         />
 
-        {/* 3 列平铺网格：各列内部行高严格 flex-1 均分对齐 */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
-          {[
-            {
-              title: "01 系统审核",
-              borderTopClass: "border-t-[2.5px] border-t-[#1b3b82]",
-              titleColorClass: "text-[#1b3b82]",
-              items: systemSpecificItems,
-            },
-            {
-              title: "02 人工审核",
-              borderTopClass: "border-t-[2.5px] border-t-[#9a3412]",
-              titleColorClass: "text-[#9a3412]",
-              items: manualSpecificItems,
-            },
-            {
-              title: "03 共性问题",
-              borderTopClass: "border-t-[2.5px] border-t-[#0f766e]",
-              titleColorClass: "text-[#0f766e]",
-              items: sharedProblemItems,
-            },
-          ].map((col) => (
-            <div
-              key={col.title}
-              className={`flex flex-col bg-[#f3f1ec]/65 border border-[#e5e2da] ${col.borderTopClass}`}
-            >
-              {/* 列头 */}
-              <div className="px-4 py-3 border-b border-[#e5e2da] bg-[#faf9f6] flex items-baseline justify-between gap-2">
-                <h5 className={`text-[15px] font-bold ${col.titleColorClass}`}>
-                  {col.title}
-                </h5>
-              </div>
+        {/* 3 列 × 2 行对齐矩阵（去边框与粗顶线，仅以浅暖底与微留白分层） */}
+        <div className="hidden lg:grid lg:grid-cols-3 lg:gap-x-5">
+          {categoryColumns.map((col, colIdx) => {
+            const colStartClass =
+              colIdx === 0 ? "col-start-1" : colIdx === 1 ? "col-start-2" : "col-start-3";
+            return (
+              <React.Fragment key={col.title}>
+                {/* Row 1: 列头 */}
+                <div
+                  className={`${colStartClass} row-start-1 bg-[#f3f1ec] px-5 py-3.5 flex items-baseline justify-between gap-2`}
+                >
+                  <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>
+                    {col.title}
+                  </h5>
+                </div>
 
-              {/* 两行问题项：每项使用 flex-1 填满均分高度，确保各列同序号行绝对齐平 */}
-              <div className="flex-1 flex flex-col divide-y divide-[#e5e2da]">
-                {col.items.map((row) => (
-                  <div key={row.id} className="flex-1 p-4 flex flex-col justify-between space-y-2 tabular-nums">
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <div className="font-bold text-[#141413] text-[13.5px]">
-                          <span className="text-[#635e59] font-semibold mr-1.5">{row.id}</span>
-                          {row.title}
+                {/* Row 2 & 3: 问题明细行 */}
+                {col.items.map((row, rowIdx) => {
+                  const rowStartClass = rowIdx === 0 ? "row-start-2" : "row-start-3";
+                  return (
+                    <div
+                      key={`${col.title}-${row.id}`}
+                      className={`${colStartClass} ${rowStartClass} bg-[#f3f1ec]/55 ${
+                        rowIdx > 0 ? "border-t border-[#faf9f6]" : "border-t border-[#faf9f6]"
+                      } p-5 flex flex-col justify-between gap-3 tabular-nums`}
+                    >
+                      <div className="space-y-1.5">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <div className="font-bold text-[#141413] text-[15.5px]">
+                            <span className="text-[#635e59] font-semibold mr-1.5">{row.id}</span>
+                            {row.title}
+                          </div>
+                          <div className="flex items-center gap-1.5 text-[13.5px] whitespace-nowrap">
+                            <span className="text-[#57534e]">
+                              难度{" "}
+                              <strong className={row.difficulty === "大" ? "text-[#9a3412]" : "text-[#292524]"}>
+                                {row.difficulty}
+                              </strong>{" "}
+                              · 频率{" "}
+                              <strong className={row.frequency === "高" ? "text-[#9a3412]" : "text-[#292524]"}>
+                                {row.frequency}
+                              </strong>
+                            </span>
+                          </div>
                         </div>
-                        <div className="flex items-center gap-1.5 text-xs whitespace-nowrap">
-                          <span className="text-[#57534e]">
-                            难度{" "}
-                            <strong className={row.difficulty === "大" ? "text-[#9a3412]" : "text-[#57534e]"}>
-                              {row.difficulty}
-                            </strong>{" "}
-                            · 频率{" "}
-                            <strong className={row.frequency === "高" ? "text-[#9a3412]" : "text-[#57534e]"}>
-                              {row.frequency}
-                            </strong>
-                          </span>
-                        </div>
+                        <div className="text-[13.5px] text-[#292524] font-semibold">{row.status}</div>
                       </div>
-                      <div className="text-xs text-[#292524] font-medium">{row.status}</div>
+                      <p className="text-[14.5px] text-[#292524] leading-[1.7]">
+                        {highlightNumbers(row.detail)}
+                      </p>
                     </div>
-                    <p className="text-[13px] text-[#57534e] leading-relaxed">
+                  );
+                })}
+              </React.Fragment>
+            );
+          })}
+        </div>
+
+        {/* 移动端 / 平板端堆叠 */}
+        <div className="lg:hidden grid grid-cols-1 gap-4">
+          {categoryColumns.map((col) => (
+            <div
+              key={`m-${col.title}`}
+              className="flex flex-col bg-[#f3f1ec]/55"
+            >
+              <div className="px-5 py-3.5 bg-[#f3f1ec]">
+                <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>{col.title}</h5>
+              </div>
+              <div className="divide-y divide-[#faf9f6]">
+                {col.items.map((row) => (
+                  <div key={row.id} className="p-5 space-y-2 tabular-nums">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <div className="font-bold text-[#141413] text-[15.5px]">
+                        <span className="text-[#635e59] font-semibold mr-1.5">{row.id}</span>
+                        {row.title}
+                      </div>
+                      <div className="text-[13.5px] text-[#57534e] whitespace-nowrap">
+                        难度{" "}
+                        <strong className={row.difficulty === "大" ? "text-[#9a3412]" : "text-[#292524]"}>
+                          {row.difficulty}
+                        </strong>{" "}
+                        · 频率{" "}
+                        <strong className={row.frequency === "高" ? "text-[#9a3412]" : "text-[#292524]"}>
+                          {row.frequency}
+                        </strong>
+                      </div>
+                    </div>
+                    <div className="text-[13.5px] text-[#292524] font-semibold">{row.status}</div>
+                    <p className="text-[14.5px] text-[#292524] leading-[1.7]">
                       {highlightNumbers(row.detail)}
                     </p>
                   </div>
@@ -147,9 +201,35 @@ export const CloudShieldAuditChallenges: React.FC = () => {
         </div>
       </div>
 
-      {/* 下方：质检错误率对比图 */}
-      <div className="report-chart-card">
-        <HumanVsSystemErrorChart />
+      {/* 下方：质检错误率对比图 + 核心解读 */}
+      <div className="bg-[#f3f1ec] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <div className="lg:col-span-7 w-full max-w-[560px] mx-auto lg:mx-0">
+          <HumanVsSystemErrorChart />
+        </div>
+
+        <div className="lg:col-span-5 pt-2 lg:pt-0 lg:pl-4 space-y-4 tabular-nums">
+          <div className="space-y-1.5">
+            <div className="text-[13.5px] font-bold tracking-[0.04em] text-[#1b3b82]">
+              核心归因 · 流水计算占比最大
+            </div>
+            <h5 className="text-[17.5px] sm:text-[19px] font-bold text-[#141413] leading-snug">
+              人工差错中近八成源自流水核算偏差
+            </h5>
+          </div>
+
+          <div className="space-y-3 text-[14.5px] sm:text-[15px] text-[#292524] leading-[1.72]">
+            <p>
+              {highlightNumbers(
+                "以 12 月质检数据为例：人工含流水错误率为 [[0.880%]]（16,992 错 / 191.2 万单），剔除流水计算后骤降至 [[0.190%]]，[[降幅达 4.6 倍]]。"
+              )}
+            </p>
+            <p>
+              {highlightNumbers(
+                "同期云盾系统含流水错误率仅 [[0.069%]]、不含流水低至 [[0.058%]]，两者差错率均不到人工的 [[1/10]]；[[根治系统流水统计]]是当前压降人工错单的最大杠杆。"
+              )}
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );

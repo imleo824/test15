@@ -16,7 +16,7 @@ type GameTechKey =
 
 /**
  * 覆盖与成熟度状态（4 态颜色区分）：
- * - "none": 暂不涉及（该场馆不存在此类风险形态）
+ * - "none": 暂不涉及（该游戏类别不存在此类风险形态）
  * - "pending": 暂未覆盖（规划待补齐，尚未点亮覆盖）
  * - 1: 支持待优（已覆盖，准确度仍待优化）
  * - 2: 稳定可用（已覆盖，准确度较稳定）
@@ -289,7 +289,7 @@ const CoveredMark: React.FC<{
   <div className="flex items-center justify-center gap-1.5">
     <CheckMark size={size} />
     {typeof degree === "number" && (
-      <span className="text-xs sm:text-sm font-bold tabular-nums leading-none">
+      <span className="text-[13.5px] sm:text-sm font-bold tabular-nums leading-none">
         {degree}%
       </span>
     )}
@@ -360,21 +360,21 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去靠人工经验与数十条线下口头规则识别作弊，覆盖有限且尺度不一。",
+          summary: "过去靠人工经验与数十条线下口头规则识别作弊，[[覆盖有限且尺度不一]]。",
           points: [
-            { label: "隐蔽套利难辨", text: "对打、藏分、打水、协议等跨场馆作弊手法多样，人眼难跨站穿透。" },
+            { label: "隐蔽套利难辨", text: "对打、藏分、打水、协议等跨游戏作弊手法多样，[[人眼难跨站穿透]]。" },
             { label: "常规单占人力", text: "低风险与高危单混由人工查验，规则不进系统导致重复劳动与误拦。" },
           ],
         }}
         strategies={{
-          summary: "将 8 大场馆玩法与通用风控封装为 16 维能力矩阵（底层由 52 项策略与 108 项特征支撑），自动拦截分流。",
+          summary: "将 [[8 类游戏玩法]]与通用风控封装为 [[16 维能力矩阵]]（底层由 [[52 项]]策略与 [[108 项]]特征支撑），自动拦截分流。",
           points: [
-            { label: "玩法+通用交叉", text: "覆盖 [[01–09]] 场馆玩法作弊及 [[10–16]] 高危与通用风控，作弊号难绕开。" },
-            { label: "直出分级放行", text: "常规低风险系统直接秒放，异常与强关联自动拦截或转人工深挖。" },
+            { label: "玩法+通用交叉", text: "覆盖 [[01–09]] 游戏玩法作弊及 [[10–16]] 高危与通用风控，[[作弊号难绕开]]。" },
+            { label: "直出分级放行", text: "常规低风险[[系统直接秒放]]，异常与强关联自动拦截或转人工深挖。" },
           ],
         }}
         outcomes={{
-          summary: "16 维规则矩阵于 26 Q4 稳定运行，系统综合识别准确率与直出占比显著跃升。",
+          summary: "[[16 维规则矩阵]]于 26 Q4 稳定运行，系统综合识别准确率与直出占比显著跃升。",
           points: [
             { label: "系统准度领跑", text: "26 Q4 系统综合识别准确率达 [[99.928%]]（差错率仅 [[0.072%]]，显著优于人工）。" },
             { label: "大盘大幅分流", text: "系统直出升至 [[65.0%]]（年初约 [[50.0%]]，+15pp），后续向 [[75%]]–[[80%]] 稳慎演进。" },
@@ -392,10 +392,10 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         }
       >
         {/* 顶部标题/图例与投屏开关 */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#cfcbc2] pb-3.5 shrink-0">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm sm:text-[15px] text-[#292524] font-medium">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14.5px] sm:text-[15.5px] text-[#292524] font-medium">
             {isProjected && (
-              <span className="font-bold text-base sm:text-lg text-[#141413] pr-2 border-r border-[#cfcbc2]">
+              <span className="font-bold text-base sm:text-lg text-[#141413] pr-2 border-r border-[#dcd8ce]">
                 2.2 云盾体系：系统审核
               </span>
             )}
@@ -410,7 +410,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
               <span>{PENDING_STYLE.label}</span>
             </span>
             <span className="inline-flex items-center gap-2 text-[#635e59]">
-              <span className="w-4 h-4 bg-[#e8e4db]/80 border border-[#d8d3c9] text-[#635e59] inline-flex items-center justify-center shrink-0 text-[11px]">
+              <span className="w-4 h-4 bg-[#e8e4db]/80 text-[#635e59] inline-flex items-center justify-center shrink-0 text-[12px]">
                 —
               </span>
               <span>暂不涉及</span>
@@ -420,7 +420,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           <button
             type="button"
             onClick={toggleProjection}
-            className="print:hidden bg-[#faf9f6] hover:bg-[#e7e4dc] border border-[#cfcbc2] px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
+            className="print:hidden bg-[#faf9f6] hover:bg-[#e7e4dc] border border-[#dcd8ce] px-3.5 py-1.5 text-[13.5px] sm:text-sm font-semibold text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
           >
             {isProjected ? "退出投屏 (ESC)" : "全屏投屏"}
           </button>
@@ -430,16 +430,16 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         <div className="flex-1 flex flex-col overflow-x-auto">
           <div className="flex-1 w-full min-w-[980px] lg:min-w-0 grid grid-cols-[88px_repeat(16,minmax(0,1fr))] xl:grid-cols-[104px_repeat(16,minmax(0,1fr))] grid-rows-[auto_repeat(8,minmax(58px,1fr))] lg:grid-rows-[auto_repeat(8,minmax(64px,1fr))] gap-1.5 xl:gap-2 items-stretch">
             {/* 表头行 */}
-            <div className="col-start-1 row-start-1 bg-[#faf9f6]/80 border-b-2 border-[#141413] px-2 py-3 flex items-center justify-center text-xs sm:text-sm xl:text-base font-bold text-[#57534e] whitespace-nowrap">
+            <div className="col-start-1 row-start-1 bg-[#faf9f6]/90 px-2 py-3 flex items-center justify-center text-[13.5px] sm:text-sm xl:text-base font-bold text-[#57534e] whitespace-nowrap">
               游戏 ╲ 类别
             </div>
 
             {GAME_TECH_COLS.map((col, cIdx) => (
               <div
                 key={col.key}
-                className={`${COL_START[cIdx + 1]} row-start-1 bg-[#faf9f6] border-b-2 border-[#141413] px-0.5 py-2.5 text-center flex flex-col justify-between gap-1.5`}
+                className={`${COL_START[cIdx + 1]} row-start-1 bg-[#faf9f6] px-0.5 py-2.5 text-center flex flex-col justify-between gap-1.5`}
               >
-                <div className="text-[11px] xl:text-xs text-[#635e59] font-semibold tabular-nums leading-none whitespace-nowrap">
+                <div className="text-[12.5px] text-[#635e59] font-semibold tabular-nums leading-none whitespace-nowrap">
                   {col.num}
                 </div>
                 <div className="text-sm sm:text-base xl:text-[18px] font-bold text-[#141413] leading-tight whitespace-nowrap">
@@ -451,10 +451,10 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             {GLOBAL_COLS.map((col, gIdx) => (
               <div
                 key={col.num}
-                className={`${COL_START[gIdx + 10]} row-start-1 bg-[#faf9f6] border-b-2 border-[#141413] px-0.5 py-2.5 text-center flex flex-col justify-between gap-1.5`}
+                className={`${COL_START[gIdx + 10]} row-start-1 bg-[#faf9f6] px-0.5 py-2.5 text-center flex flex-col justify-between gap-1.5`}
               >
                 <div
-                  className={`text-[11px] xl:text-xs font-semibold tabular-nums leading-none whitespace-nowrap ${
+                  className={`text-[12.5px] font-semibold tabular-nums leading-none whitespace-nowrap ${
                     col.tag === "通用" ? "text-[#1b3b82]" : "text-[#57534e]"
                   }`}
                 >
@@ -539,9 +539,9 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         </div>
       </div>
 
-      <p className="text-[12.5px] text-[#57534e] leading-relaxed tabular-nums">
+      <p className="text-[14px] text-[#57534e] leading-relaxed tabular-nums">
         {highlightNumbers(
-          "注：12 关联含有关/无关联场景，15 随机主用于组合兜底；矩阵内两类核心盲区（无关联跨平台场馆对打、场馆多钱）已转入 4.3 排期开发。"
+          "注：12 关联含有关/无关联场景，15 随机主用于组合兜底；矩阵内两类核心盲区（[[无关联跨平台场馆对打、场馆多钱]]）已转入 4.3 排期开发。"
         )}
       </p>
     </section>

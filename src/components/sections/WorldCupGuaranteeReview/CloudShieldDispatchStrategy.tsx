@@ -114,17 +114,17 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去机械轮流平均分单且外包混审，不区分订单难度与审核员专长状态。",
+          summary: "过去[[机械轮流平均分单]]且[[外包混审]]，不区分订单难度与审核员专长状态。",
           points: [
             { label: "人单错配", text: "新手或无资质人员接高危体育/关联单，易误判放行或反复转单。" },
-            { label: "固定对接隐患", text: "代理或特定线别易形成固定审核对接，存在徇私关联与廉洁风险。" },
+            { label: "固定对接隐患", text: "代理或特定线别易形成[[固定审核对接]]，存在徇私关联与廉洁风险。" },
           ],
         }}
         strategies={{
-          summary: "废除轮流平摊，在派单瞬间按订单侧 3 维与人员侧 2 维即时匹配并在池内随机派发。",
+          summary: "废除轮流平摊，在派单瞬间按[[订单侧 3 维 × 人员侧 2 维]]即时匹配并在池内随机派发。",
           points: [
             { label: "五维即时算配", text: "按金额([[20%]])、风险([[30%]])、专长(体育电竞[[100%]]专审)及负载([[≤6单]])、绩效([[70%]]准×[[30%]]效)配人。" },
-            { label: "防串通隔离", text: "清退 [[133 名]]外包，并在合格审核池内随机派单，自动回避同代理连审。" },
+            { label: "防串通隔离", text: "清退 [[133 名]]外包，并在合格审核池内[[随机派单]]，自动回避同代理连审。" },
           ],
         }}
         outcomes={{
@@ -137,13 +137,13 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       />
 
       {/* 派单逻辑变化：通栏极简对照 */}
-      <div className="bg-[#f3f1ec] border-t-[2px] border-t-[#141413] px-5 py-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center tabular-nums">
+      <div className="bg-[#f3f1ec] px-5 py-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center tabular-nums">
         <div className="lg:col-span-6 space-y-1.5">
-          <div className="text-xs font-bold tracking-wide text-[#57534e]">
+          <div className="text-[13.5px] font-bold tracking-wide text-[#57534e]">
             派单方式演进 · 从平均摊派到即时人单匹配
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-            <span className="text-[15.5px] sm:text-[16.5px] font-semibold text-[#635e59]">
+            <span className="text-[16px] sm:text-[17px] font-semibold text-[#635e59]">
               机械轮流平均分单
             </span>
             <svg
@@ -165,27 +165,27 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           </div>
         </div>
 
-        <p className="lg:col-span-6 text-[13px] text-[#292524] leading-[1.65] lg:pl-5 lg:border-l lg:border-[#e2ded5]">
+        <p className="lg:col-span-6 text-[14.5px] text-[#292524] leading-[1.7] lg:pl-4">
           {highlightNumbers(
-            "取消平均轮流摊派与 [[133 名]]外包混审，在订单进队瞬间匹配具备对应专长、低负载与高历史准确率的人员，并在合格池内随机派单防范固定对接徇私。"
+            "取消平均轮流摊派与 [[133 名]]外包混审，在订单进队瞬间匹配具备对应专长、低负载与高历史准确率的人员，并在合格池内[[随机派单]]防范固定对接徇私。"
           )}
         </p>
       </div>
 
       {/* 五维动态匹配核心因子（订单侧 3 维 + 人员侧 2 维） */}
-      <div className="bg-[#f3f1ec]/65 border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] p-5 sm:p-6 space-y-4">
-        <div className="space-y-1.5 pb-3 border-b border-[#e5e2da]">
+      <div className="bg-[#f3f1ec]/65 p-5 sm:p-6 space-y-4">
+        <div className="space-y-1.5 pb-1">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="text-sm font-bold text-[#141413]">
+            <span className="text-[16px] font-bold text-[#141413]">
               五维瞬时派单因子（订单侧需求 × 人员侧适配）
             </span>
-            <span className="text-xs text-[#57534e] tabular-nums">
+            <span className="text-[13.5px] text-[#57534e] tabular-nums">
               01–03 看订单要什么人 · 04–05 看谁当下最合适
             </span>
           </div>
-          <p className="text-[12.5px] text-[#292524] leading-relaxed">
+          <p className="text-[14.5px] text-[#292524] leading-[1.7]">
             {highlightNumbers(
-              "派单逻辑：先看订单金额、风险和专长，再看审核员当下负载和历史准确率——高危单派骨干保质量，常规单派空闲全职保速度，并在合格池里随机派防人情。"
+              "派单逻辑：先看订单金额、风险和专长，再看审核员当下负载和历史准确率——[[高危单派骨干保质量，常规单派空闲全职保速度]]，并在合格池里随机派防人情。"
             )}
           </p>
         </div>
@@ -196,29 +196,27 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             return (
               <div
                 key={dim.index}
-                className={`bg-[#faf9f6] border-t-2 px-4 py-3.5 flex flex-col justify-between gap-2.5 ${
-                  isPersonnelSide ? "border-t-[#0f766e]" : "border-t-[#1b3b82]"
-                }`}
+                className="bg-[#faf9f6] px-4 py-4 flex flex-col justify-between gap-3"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`text-xs font-bold tracking-wide ${
+                      className={`text-[13.5px] font-bold tracking-wide ${
                         isPersonnelSide ? "text-[#0f766e]" : "text-[#1b3b82]"
                       }`}
                     >
                       {dim.index} · {dim.side}
                     </span>
                   </div>
-                  <div className="text-[15px] font-bold text-[#141413]">
+                  <div className="text-[16.5px] font-bold text-[#141413]">
                     {dim.name}
                   </div>
-                  <p className="text-[12.5px] text-[#292524] leading-[1.65]">
+                  <p className="text-[14px] text-[#292524] leading-[1.68]">
                     {highlightNumbers(dim.rule)}
                   </p>
                 </div>
 
-                <div className="pt-2 border-t border-[#f0ede6] text-xs text-[#57534e] font-medium">
+                <div className="pt-1 text-[13.5px] text-[#57534e] font-semibold">
                   {highlightNumbers(dim.weightNote)}
                 </div>
               </div>
@@ -228,12 +226,12 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       </div>
 
       {/* 极简派单举例表格：覆盖 5 类典型场景 */}
-      <div className="space-y-2.5">
+      <div className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <span className="text-sm font-bold text-[#141413]">
+          <span className="text-[16px] font-bold text-[#141413]">
             派单场景举例（订单与 2 名候选人现场状态 ➔ 系统派单说明）
           </span>
-          <span className="text-xs text-[#57534e]">
+          <span className="text-[13.5px] text-[#57534e]">
             模拟场景示例 · 数值仅作派单演算演示
           </span>
         </div>
@@ -249,7 +247,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                 <th className="w-[25%]">派单决策说明</th>
               </tr>
             </thead>
-            <tbody className="tabular-nums text-[13px]">
+            <tbody className="tabular-nums">
               {dispatchExampleRows.map((row) => (
                 <tr key={row.scene}>
                   <td

@@ -29,14 +29,14 @@ export default function App() {
           <footer className="report-end-page print:hidden mt-4 px-7 sm:px-9">
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
               <div>
-                <h2 className="font-display text-xl font-bold text-[#141413] tracking-tight">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-[#141413] tracking-tight">
                   汇报结束 · 感谢审阅
                 </h2>
-                <p className="text-xs sm:text-sm text-[#57534e] mt-1">
+                <p className="text-sm sm:text-[15px] text-[#57534e] mt-1">
                   {FA.reportTitle}
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs sm:text-sm text-[#57534e] tabular-nums">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm sm:text-[15px] text-[#57534e] tabular-nums">
                 <span>
                   数据周期 <strong className="text-[#141413] font-semibold ml-1">{FA.navTitle}</strong>
                 </span>

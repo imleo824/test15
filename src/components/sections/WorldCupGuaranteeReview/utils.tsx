@@ -1,9 +1,11 @@
 import React from "react";
 
 const summaryNumberClass =
-  "report-number text-[#141413] font-normal tabular-nums";
+  "report-number text-[#141413] font-semibold tabular-nums";
+const summaryExplicitNumberClass =
+  "font-bold text-[#1b3b82] tabular-nums whitespace-nowrap";
 const summaryCoreClass =
-  "report-core-underline font-medium text-[#141413]";
+  "report-core-underline font-bold text-[#141413]";
 
 const numericPattern =
   String.raw`[<>≤≥~～]?\s*[+\-]?\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|万/月|万单|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?(?:\s*[-–~～]\s*\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|万/月|万单|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?)?`;
@@ -29,7 +31,7 @@ const getCorePhraseClass = (phrase: string) => {
     monthPhrasePattern.test(normalizedPhrase);
 
   if (isClassificationPhrase) return summaryCoreClass;
-  if (quantifiedOutcomePhrasePattern.test(normalizedPhrase)) return summaryNumberClass;
+  if (quantifiedOutcomePhrasePattern.test(normalizedPhrase)) return summaryExplicitNumberClass;
   return summaryCoreClass;
 };
 
@@ -72,7 +74,7 @@ export const highlightNumbers = (text: string | any) => {
 
       if (isNumber && !isDatePhrase) {
         result.push(
-          <span key={match.index} className={summaryNumberClass}>
+          <span key={match.index} className={summaryExplicitNumberClass}>
             {phrase}
           </span>,
         );
@@ -85,7 +87,7 @@ export const highlightNumbers = (text: string | any) => {
       }
     } else if (match[4]) {
       result.push(
-        <strong key={match.index} className="font-semibold text-[#141413]">
+        <strong key={match.index} className="font-bold text-[#141413]">
           {match[5]}
         </strong>,
       );
@@ -194,7 +196,7 @@ export const SummaryBox = ({
     >
       <div className="report-note-content report-summary-copy w-full space-y-2">
         {lead && (
-          <p className="text-[15px] sm:text-[15.5px] font-normal text-[#292524] leading-[1.78]">
+          <p className="text-[15.5px] sm:text-[16.5px] font-normal text-[#292524] leading-[1.78]">
             {typeof lead === "string" ? highlightNumbers(lead) : lead}
           </p>
         )}

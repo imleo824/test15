@@ -155,43 +155,49 @@ export const AuditOverviewStudioInterception: React.FC = () => {
 
   return (
     <div id="section-audit-studio-interception" className="report-module-stack scroll-mt-16">
-      <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
+      <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-1">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-xs font-bold text-[#1b3b82] tabular-nums">05</span>
-          <h4 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413] tracking-tight">
+          <span className="text-[14px] font-bold text-[#1b3b82] tabular-nums">05</span>
+          <h4 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tracking-tight">
             工作室拦截明细
           </h4>
-          <span className="text-xs font-medium text-[#57534e]">
+          <span className="text-[13.5px] font-medium text-[#57534e]">
             7–9 月单季详表 · 万元（Q4 回落至约 3,920 万）
           </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={4} />
       </div>
 
+      <div className="report-thesis-rule">
+        {highlightNumbers(
+          "[[高度集中于头部站与体育批量]]：7–9 月工作室拦截 [[4,504.27 万]]（[[Y4 单站占 35.92%]]，[[体育、真人与彩票占 73.82%]]）；双轨聚团拦截下 Q4 收敛至约 [[3,920 万]]。"
+        )}
+      </div>
+
       {/* 开放式顶线三栏判据带（与 2.3/2.4 色块区隔，消除叠层卡片感） */}
-      <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] py-4 grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-4 divide-y sm:divide-y-0 sm:divide-x divide-[#e5e2da] tabular-nums">
+      <div className="bg-[#f3f1ec]/65 px-6 sm:px-7 py-5 grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-4 tabular-nums">
         <div className="space-y-1">
-          <div className="text-xs font-medium text-[#57534e]">7–9 月工作室拦截总额</div>
+          <div className="text-[13.5px] font-medium text-[#57534e]">7–9 月工作室拦截总额</div>
           <div className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">4,504.27 万</div>
-          <div className="text-xs text-[#57534e] pt-0.5">
+          <div className="text-[13.5px] text-[#57534e] pt-0.5">
             {highlightNumbers("Q1–Q2 月均约 1,380 万；Q4 全季收敛至约 3,920 万（较 Q3 回落 13.0%）")}
           </div>
         </div>
-        <div className="space-y-1 pt-3 sm:pt-0 sm:pl-8">
-          <div className="text-xs font-medium text-[#57534e]">单站极度高发（Y4 站）</div>
+        <div className="space-y-1 sm:border-l sm:border-[#ebe7df] sm:pl-7">
+          <div className="text-[13.5px] font-medium text-[#57534e]">单站极度高发（Y4 站）</div>
           <div className="flex items-baseline gap-2.5">
             <strong className="text-2xl sm:text-[28px] font-bold text-[#1b3b82] leading-none">35.92%</strong>
-            <span className="text-xs text-[#57534e]">1,618.01 万</span>
+            <span className="text-[13.5px] text-[#57534e]">1,618.01 万</span>
           </div>
-          <div className="text-xs text-[#57534e] pt-0.5">Top 3（Y4/Y6+Y9/BD+XK）占 56.60%</div>
+          <div className="text-[13.5px] text-[#57534e] pt-0.5">Top 3（Y4/Y6+Y9/BD+XK）占 56.60%</div>
         </div>
-        <div className="space-y-1 pt-3 sm:pt-0 sm:pl-8">
-          <div className="text-xs font-medium text-[#57534e]">三大批量套利集中度</div>
+        <div className="space-y-1 sm:border-l sm:border-[#ebe7df] sm:pl-7">
+          <div className="text-[13.5px] font-medium text-[#57534e]">三大批量套利集中度</div>
           <div className="flex items-baseline gap-2.5">
             <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">73.82%</strong>
-            <span className="text-xs text-[#57534e]">3,324.92 万</span>
+            <span className="text-[13.5px] text-[#57534e]">3,324.92 万</span>
           </div>
-          <div className="text-xs text-[#57534e] pt-0.5">体育、真人与彩票批量套利居前三位</div>
+          <div className="text-[13.5px] text-[#57534e] pt-0.5">体育、真人与彩票批量套利居前三位</div>
         </div>
       </div>
 
@@ -214,7 +220,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                   type="category"
                   dataKey="site"
                   width={56}
-                  tick={{ ...chartAxisTick, fontSize: 12.5, fill: chartColors.ink, fontWeight: 600 }}
+                  tick={{ ...chartAxisTick, fontSize: 13.5, fill: chartColors.ink, fontWeight: 600 }}
                   axisLine={false}
                   tickLine={false}
                 />
@@ -245,7 +251,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                           x={Number(x) + Number(width) + 8}
                           y={Number(y) + Number(height) / 2 + 4}
                           fill={row.site === "Y4" ? chartColors.blue : chartColors.ink}
-                          fontSize={11.5}
+                          fontSize={13}
                           fontWeight={row.site === "Y4" ? 700 : 500}
                           fontFamily="var(--font-sans, sans-serif)"
                         >
@@ -260,14 +266,14 @@ export const AuditOverviewStudioInterception: React.FC = () => {
           </ReportChartCard>
         </div>
 
-        <div className="lg:col-span-5 border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] py-5 flex flex-col justify-between">
-          <div className="pb-3 border-b border-[#e5e2da]">
-            <h5 className="text-[16px] sm:text-[18px] font-bold text-[#141413]">六大作弊品类结构（7–9 月）</h5>
+        <div className="lg:col-span-5 bg-[#f3f1ec]/65 p-5 sm:p-6 flex flex-col justify-between">
+          <div className="pb-3">
+            <h5 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413]">六大作弊品类结构（7–9 月）</h5>
           </div>
-          <div className="py-4 space-y-4 flex-1 flex flex-col justify-center">
+          <div className="py-3 space-y-4 flex-1 flex flex-col justify-center">
             {STUDIO_CATEGORY_BARS.map((cat) => (
               <div key={cat.name} className="space-y-1.5 tabular-nums">
-                <div className="flex items-baseline justify-between gap-2 text-xs">
+                <div className="flex items-baseline justify-between gap-2 text-[13.5px]">
                   <span className="font-semibold text-[#141413]">{cat.name}</span>
                   <span>
                     <strong className="text-[#141413]">{cat.amount}</strong>{" "}
@@ -285,7 +291,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
         </div>
       </div>
 
-      <div className="report-module-stack border-t border-[#e5e2da] pt-3">
+      <div className="report-module-stack pt-2">
         <ReportSubmoduleHeader
           title="工作室拦截站点与分类明细（7–9 月 · 万元）"
           rightContent={
@@ -294,7 +300,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setFocusCoreSites((prev) => !prev)}
-                  className="bg-[#faf9f6] hover:bg-[#e7e4dc] border border-[#dcd8ce] px-3 py-1 text-xs font-medium text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
+                  className="bg-[#faf9f6] hover:bg-[#e7e4dc] px-3 py-1.5 text-[13.5px] font-medium text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
                 >
                   {focusCoreSites ? "查看全部 10 站" : "只看 Top 5 重点站"}
                 </button>
@@ -302,7 +308,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowDetailTable((prev) => !prev)}
-                className="bg-[#f3f1ec] hover:bg-[#e7e4dc] border border-[#dcd8ce] px-3 py-1 text-xs font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0"
+                className="bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1.5 text-[13.5px] font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0"
               >
                 {showDetailTable ? "收起明细账本" : "展开明细账本（10 站 · 4,504.27 万）"}
               </button>
@@ -311,7 +317,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
         />
         <div className={showDetailTable ? "block" : "hidden print:block"}>
           <ReportTableFrame>
-          <table className="w-full report-data-table border-collapse whitespace-nowrap text-[13.5px]">
+          <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
             <thead>
               <tr className="font-semibold text-[#141413]">
                 <th rowSpan={2} className="py-2.5 px-3 text-left">站点</th>
@@ -323,7 +329,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                 <th colSpan={2} className="py-2 px-1.5 text-center">电竞批量</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">其他（棋牌、娱乐）</th>
               </tr>
-              <tr className="text-[#57534e] font-medium text-[12.5px]">
+              <tr className="text-[#57534e] font-medium text-[13px]">
                 <th className="px-1.5 py-1.5 text-right text-[#141413]">金额</th>
                 <th className="pl-1.5 pr-4 py-1.5 text-right text-[#141413]">占比</th>
                 <th className="px-1.5 py-1.5 text-right">金额</th>
