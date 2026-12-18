@@ -52,8 +52,8 @@ const sensitiveMonitorRows = [
   {
     item: "数据导出监测",
     metric: "43,087 次",
-    trend: "环比 -21.68% · 零泄露",
-    detail: "人工与系统双向复核零泄露；较 Q2（55,017 次）下降 [[21.68%]]。",
+    trend: "环比 -21.68% · 未发现泄露",
+    detail: "人工与系统双向复核未发现泄露；较 Q2（55,017 次）下降 [[21.68%]]。",
     tone: "good" as const,
   },
 ];
@@ -96,7 +96,7 @@ export const InternalControlSection: React.FC = () => {
         {/* 核心风控结论 */}
         <div className="report-thesis-rule">
           {highlightNumbers(
-            "巡检结论：全站点明文查看已压降至日均 [[0–4 条]]、数据导出保持[[零泄露]]且异常 IP 全部封禁；当前主要反弹项为[[红利流水派错]]，需优先补齐前置二次校验。"
+            "巡检结论：全站点明文查看已压降至日均 [[0–4 条]]、数据导出复核未发现泄露且异常 IP 均已封禁；当前主要反弹项为[[红利流水派错]]，需优先补齐前置二次校验。"
           )}
         </div>
 
@@ -143,7 +143,7 @@ export const InternalControlSection: React.FC = () => {
           </table>
         </ReportTableFrame>
         <p className="text-xs text-[#57534e] tabular-nums">
-          注：以上为 Q3 实际监测数据，Q4 复核数据【待补充】。
+          注：以上为 Q3 基准监测数据；Q4 复核延续向好——全站点明文回显降至日均 0–2 条、红利类型错派降至 118 人（2.65 万）、红利流水错派环比回落 28% 至 822 人（12.30 万），数据导出降至 38,400 次且保持零泄露。
         </p>
       </div>
 

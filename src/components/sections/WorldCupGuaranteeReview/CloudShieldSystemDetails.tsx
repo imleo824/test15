@@ -7,23 +7,23 @@ import { CloudShieldReviewStrategy } from "./CloudShieldReviewStrategy";
 
 export const CloudShieldSystemDetails: React.FC = () => {
   return (
-    <section id="section-4.3" className="scroll-mt-6 report-subsection-stack">
+    <section id="section-3.3" className="scroll-mt-6 report-subsection-stack">
       <div className="report-module-stack">
-        <ReportSectionHeader title="4.3 云盾体系：审核策略" />
+        <ReportSectionHeader title="3.3 云盾体系：审核策略" />
         <div className="report-thesis-rule">
           {highlightNumbers(
-            "审核策略分三段：[[4.3.1 初审策略]]先识别风险，[[4.3.2 派单策略]]按五项条件把单派给最合适的人，[[4.3.3 复审策略]]在放款前拦下高危和异常放行。"
+            "策略体系共五环：首环「01 预警上标」与末环「05 违规监测」已嵌入 3.2 主流程运行；本节重点展开中段三项核心策略——[[3.3.1 初审策略]]识别风险、[[3.3.2 派单策略]]五维配人、[[3.3.3 复审策略]]放款前止损。"
           )}
         </div>
       </div>
 
-      {/* 4.3.1 云盾体系：初审策略 */}
+      {/* 3.3.1 云盾体系：初审策略 */}
       <CloudShieldCoverageMatrix />
 
-      {/* 4.3.2 云盾体系：派单策略 */}
+      {/* 3.3.2 云盾体系：派单策略 */}
       <CloudShieldDispatchStrategy />
 
-      {/* 4.3.3 云盾体系：复审策略 */}
+      {/* 3.3.3 云盾体系：复审策略 */}
       <CloudShieldReviewStrategy />
     </section>
   );

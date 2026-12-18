@@ -69,7 +69,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
     <div className="report-module-stack lg:min-h-[calc(100vh-84px)] lg:gap-3.5 flex flex-col justify-between">
       <div className="flex flex-col gap-3 shrink-0">
         <ReportSectionHeader
-          title="4.1 云盾体系：审核流程"
+          title="3.2 云盾体系：审核流程"
         />
 
         <ReportTableFrame>

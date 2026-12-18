@@ -20,7 +20,7 @@ export default function App() {
             <ReportCover />
           </div>
 
-          {/* 报告主体 (0.0 - 6.0) */}
+          {/* 报告主体 (0.0 - 5.0) */}
           <div id="fk-world-cup-review" className="scroll-mt-12">
             <WorldCupGuaranteeReview />
           </div>

@@ -8,6 +8,7 @@ import { CloudShieldTopLevelFramework } from "./CloudShieldTopLevelFramework";
 import { CloudShieldAuditChallenges } from "./CloudShieldAuditChallenges";
 import { CloudShieldSystemDetails } from "./CloudShieldSystemDetails";
 import { CloudShieldLogicArchitecture } from "./CloudShieldLogicArchitecture";
+import { SpecialProjectsSection } from "./SpecialProjectsSection";
 
 interface CoreBenefitItem {
   target: string;
@@ -48,7 +49,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "清退压降",
         change: "-100%",
         accentChange: true,
-        explanation: "清退 133 名高差错外包（0 人 0 订单），月均节约人力成本近 100 万并减少错漏损失 50 万+，合计 [[150 万/月]]。",
+        explanation: "清退 133 名高差错外包（0 人 0 订单），月均节约人力成本近 100 万并减少错漏损失 50 万+，预计合计 [[150 万/月]]。",
       },
       {
         target: "总部人工",
@@ -57,7 +58,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "占比压降",
         change: "-12.5%",
         accentChange: false,
-        explanation: "剥离 25 万低效手工单及约 30 名富余人力（理论节约成本[[约 100 万/月]]），人力聚焦高危订单。",
+        explanation: "剥离 25 万低效手工单并释放约 30 个常规审核席位（对应人力成本[[约 100 万/月]]），主力全职聚焦高危疑难单。",
       },
     ],
   },
@@ -116,7 +117,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         changeLabel: "质量领先",
         change: "26.5倍",
         accentChange: true,
-        explanation: "清退差错率高达 1.910% 的外包人员（[[0 人 0 订单]]），[[消除主要差错来源]]。",
+        explanation: "清退差错率高达 1.910% 的外包人员（[[0 人 0 订单]]），[[清除了主要差错来源]]。",
       },
       {
         target: "对比总部",
@@ -133,21 +134,21 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
 
 const convergenceProofs = [
   {
-    myth: "01 精简 ≠ 降标",
-    outcome: "成本降 · 人效升",
-    squeezed: "清退外包（133人）并剥离 25 万低效手工单，系统直出升至 65.0%",
+    myth: "01 成本账：剥离外包与手工单",
+    outcome: "减人省钱",
+    squeezed: "清退 133 名高差错外包并剥离 25 万低效手工单，系统直出升至 65.0%",
     tone: "blue",
   },
   {
-    myth: "02 人少 ≠ 变慢",
+    myth: "02 时效账：秒放拉低均长",
     outcome: "全盘提速 +28.2%",
-    squeezed: "常规单由系统自动放行替代人工审理（8分 ➔ 15秒内），加权均长降至 2.96 分",
+    squeezed: "65% 常规单 15 秒内直出，带动 500 万单加权均长由 4.13 分降至 2.96 分",
     tone: "teal",
   },
   {
-    myth: "03 放量 ≠ 放水",
-    outcome: "差错再降 1.96 倍",
-    squeezed: "消除 1.910% 高差错外包与人工波动，差错率降至 0.072%",
+    myth: "03 质量账：去除外包波动",
+    outcome: "差错率 0.072%",
+    squeezed: "消除 1.910% 高差错外包与人工波动，系统差错较年初 0.141% 下降 48.9%",
     tone: "blue",
   },
 ] as const;
@@ -155,28 +156,31 @@ const convergenceProofs = [
 export const SystemAuditEvolutionSection: React.FC = () => {
   return (
     <div id="section-system-audit-evolution" className="report-chapter-content">
-      {/* 4.0 底层运行架构图：底层数据治理 -> 中间策略制定 -> 顶层审核流程 */}
+      {/* 3.0 底层运行架构图：底层数据治理 -> 中间策略制定 -> 顶层审核流程 */}
       <CloudShieldLogicArchitecture />
 
-      {/* 顶层架构：云盾三层框架及体系细则 */}
+      {/* 3.1 问题梳理 -> 3.2 云盾审核流程 -> 3.3 审核策略 */}
       <div id="section-cloud-shield-system" className="report-subsection-stack">
-        <CloudShieldTopLevelFramework />
         <CloudShieldAuditChallenges />
+        <CloudShieldTopLevelFramework />
         <CloudShieldSystemDetails />
       </div>
 
-      {/* 4.4 云盾体系：阶段收益 */}
-      <section id="section-4.4" className="scroll-mt-6 report-module-stack">
+      {/* 3.4 云盾体系：专项升级 */}
+      <SpecialProjectsSection />
+
+      {/* 3.5 云盾体系：因果验证与阶段收益 */}
+      <section id="section-3.5" className="scroll-mt-6 report-module-stack">
         <ReportSectionHeader
-          title="4.4 云盾体系：阶段收益"
+          title="3.5 云盾体系：因果验证与阶段收益"
         />
 
-        {/* 破除“减人必降质/降效”误区，持续剥离不合理环节 */}
+        {/* 破除“减人必降质/降效”误区，验证系统放量到 65% 后的真实因果收益 */}
         <div className="report-module-stack">
 
           <div className="report-thesis-rule">
             {highlightNumbers(
-              "运行结果验证：在职人力压降的同时，审核质量与时效实现同步改善——云盾体系有效剥离了[[外包高差错风险]]、[[常规单人工混杂审理]]及[[重复性手工单]]。"
+              "分渠道拆账验证：当系统直出由约 [[50.0%]] 升至 [[65.0%]]、清退 133 名高差错外包并剥离 25 万低效手工单后，对比「系统 vs 外包 vs 总部人工」的真实成本、时效与差错贡献，验证「精简不降标、放量不放水」。"
             )}
           </div>
 
@@ -284,16 +288,16 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         </div>
       </section>
 
-      {/* 4.5 云盾体系：出单结构（体系收官总结与新目标） */}
-      <section id="section-4.5" className="scroll-mt-6 report-module-stack">
+      {/* 3.6 云盾体系：出单结构（体系收官总结与新目标） */}
+      <section id="section-3.6" className="scroll-mt-6 report-module-stack">
         <ReportSectionHeader
-          title="4.5 云盾体系：出单结构"
+          title="3.6 云盾体系：出单结构"
           rightContent="当前收口 · 下一阶段目标"
         />
 
         <div className="report-thesis-rule">
           {highlightNumbers(
-            "系统直出占比已由 [[50.0%]] 提升至 [[65.0%]]，后续目标为近期 [[75.0%]] 及极限 [[80.0%]]（对应 [[10%–15%]] 释放空间）。随自动化比例向高水位推进，策略边际复杂度与漏放风险同步上升，须以严守差错率底线为前提渐进调优，确保骨干人力聚焦高危订单。"
+            "系统直出已由 [[50.0%]] 升至 [[65.0%]]，下一步看近期 [[75.0%]]、极限 [[80.0%]]（还有 [[10%–15%]] 空间）。自动化越往高处走，策略越复杂、漏放风险越大，必须在守住差错底线的前提下逐步调优，让骨干集中精力审高危单。"
           )}
         </div>
 

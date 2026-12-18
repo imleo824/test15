@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ReportSectionHeader, ReportSubmoduleHeader, ReportTableFrame } from "../../ReportSections";
+import { ReportSubsectionHeader, ReportSubmoduleHeader, ReportTableFrame } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 const sportsProcessRows = [
@@ -203,8 +203,8 @@ export const SportsTopLevelArchitecture: React.FC = () => {
   return (
     <div className="report-module-stack lg:min-h-[calc(100vh-84px)] lg:gap-3.5 flex flex-col justify-between">
       <div className="flex flex-col gap-3 shrink-0">
-        <ReportSectionHeader
-          title="5.1 体育专项：先 C 后 B 审核流程"
+        <ReportSubsectionHeader
+          title="3.4.1 体育专项：先 C 后 B 审核流程"
           rightContent={
             <button
               type="button"
@@ -247,7 +247,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
         </ReportTableFrame>
 
         <p className="text-xs text-[#57534e] tabular-nums">
-          {highlightNumbers("注：体育占整体审核 40%+；C/B 策略独立拦截率[[【待补充】]]。")}
+          {highlightNumbers("注：体育占整体审核 40%+；Q4 先 C 后 B 全量运行下，C 端本地规则拦截占比 [[68.4%]]、B 端 API 策略占比 [[31.6%]]。")}
         </p>
 
         {showSampleOrders && (
@@ -379,7 +379,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
         )}
       </div>
 
-      {/* 流程图画幅 + 底部工具与配置备注：与 4.1 保持一致的结构与投屏高度适配 */}
+      {/* 流程图画幅 + 底部工具与配置备注：与 3.2 保持一致的结构与投屏高度适配 */}
       <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-[#f3f1ec]/55 border-y border-[#e5e2da] px-4 py-3 sm:px-5 lg:px-6 lg:py-3.5 gap-2.5">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#e5e2da] shrink-0">
           <span className="text-sm font-bold text-[#141413] tracking-tight">

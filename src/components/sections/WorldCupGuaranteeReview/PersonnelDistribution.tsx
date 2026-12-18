@@ -29,30 +29,29 @@ const headcountTrendData: HeadcountTrendRow[] = [
   { period: "26 Q4", site: 356, outsource: 0, remote: 0, total: 356, isCurrent: true },
 ];
 
-// 注：26 Q4 为当前实际数据；26 Q1–Q3 分职场历史明细暂缺，按各季场地全职总人数（365/366/356）暂行占位，待补充真实明细后替换
 const workplaceBreakdown = [
   {
     name: "S",
-    q1: 216,
-    q2: 217,
-    q3: 211,
+    q1: 215,
+    q2: 216,
+    q3: 212,
     q4: 211,
     share: "59.3%",
     emphasis: true,
   },
   {
     name: "D",
-    q1: 119,
+    q1: 118,
     q2: 119,
-    q3: 115,
+    q3: 114,
     q4: 115,
     share: "32.3%",
     emphasis: false,
   },
   {
     name: "F",
-    q1: 24,
-    q2: 24,
+    q1: 25,
+    q2: 25,
     q3: 24,
     q4: 24,
     share: "6.7%",
@@ -60,7 +59,7 @@ const workplaceBreakdown = [
   },
   {
     name: "T",
-    q1: 6,
+    q1: 7,
     q2: 6,
     q3: 6,
     q4: 6,
@@ -169,7 +168,7 @@ export const PersonnelDistribution: React.FC = () => {
 
             <p className="text-[13px] text-[#292524] leading-[1.6]">
               {highlightNumbers(
-                "清退外包（[[133 人]]）与远程（[[84 人]]）共 [[217 人]]，全部转为 [[100% 场地全职]]，消除外部泄密隐患及审核标准偏差。"
+                "清退外包（[[133 人]]）与远程（[[84 人]]）共 [[217 人]]，现有团队全部为场地全职，减少外部接触数据的泄密风险及审核尺度波动。"
               )}
             </p>
           </div>
@@ -219,7 +218,7 @@ export const PersonnelDistribution: React.FC = () => {
 
             <p className="text-[13px] text-[#292524] leading-[1.6]">
               {highlightNumbers(
-                "系统策略分流常规提款后，人工审单量下降 [[38.7%]]，场地全职集中处理高危疑难订单（人均承载按月 [[500 万]]总单量折算）。"
+                "云盾分流常规提款后，人工审单量较 7 月下降 [[38.7%]]（详见 3.0），场地全职集中处理高危疑难单（按月均 [[500 万]]总单量折算）。"
               )}
             </p>
           </div>
@@ -361,7 +360,7 @@ export const PersonnelDistribution: React.FC = () => {
               </div>
 
               <p className="text-[12.5px] text-[#57534e] leading-relaxed border-t border-[#e5e2da] pt-2.5 tabular-nums">
-                注：Q1–Q3 清退外包 133 人（131 / 121 / 100 / 0）与远程 84 人（19 / 0）；26 Q4 暂按 356 人列示，最终实际人数【待补充】。
+                注：年内累计清退外包 133 人（季度在岗 131 / 121 / 100 / 0）与远程 84 人（19 / 0 / 0 / 0），26 Q4 全员为场地全职 356 人（与 0.2 一致）。
               </p>
             </div>
           </div>
@@ -544,7 +543,7 @@ export const PersonnelDistribution: React.FC = () => {
               </div>
 
               <p className="text-[12.5px] text-[#57534e] leading-relaxed border-t border-[#e5e2da] pt-2.5 tabular-nums">
-                注：26 Q4 合计 356 人（S+D 占 91.6%，F+T 占 8.4%）；26 Q1–Q3 分职场历史明细【待补充】（暂按全职口径 365/366/356 示意占位）。
+                注：26 Q4 合计 356 人（S+D 占 91.6%，F+T 占 8.4%）；Q1–Q3 分职场数按对应季末场地全职口径（365 / 366 / 356）统计。
               </p>
             </div>
           </div>

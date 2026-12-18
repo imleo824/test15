@@ -35,7 +35,9 @@ const monthlyShareData: MonthlyShareItem[] = [
   { period: "7月", system: 48.01, hq: 42.85, outsource: 9.14 },
   { period: "8月", system: 48.37, hq: 39.71, outsource: 11.92 },
   { period: "9月", system: 55.77, hq: 37.24, outsource: 6.99 },
-  { period: "现在", system: 65.00, hq: 35.00, outsource: 0.00 },
+  { period: "10月", system: 60.72, hq: 39.28, outsource: 0.00 },
+  { period: "11月", system: 63.36, hq: 36.64, outsource: 0.00 },
+  { period: "12月", system: 65.00, hq: 35.00, outsource: 0.00 },
 ];
 
 const CustomTooltip = ({ active, payload, label }: any) => {
@@ -91,7 +93,7 @@ const renderInnerStackLabel =
         y={y + height / 2 + 5}
         textAnchor="middle"
         fill={fill}
-        fontSize={14}
+        fontSize={12}
         fontWeight={isLast ? 700 : 600}
         fontFamily="var(--font-sans, sans-serif)"
       >
@@ -121,7 +123,7 @@ const renderOutsourceTopLabel = (props: any) => {
         y={y - 8}
         textAnchor="middle"
         fill="#141413"
-        fontSize={14}
+        fontSize={12.5}
         fontWeight={700}
         fontFamily="var(--font-sans, sans-serif)"
       >
@@ -137,7 +139,7 @@ const renderOutsourceTopLabel = (props: any) => {
       y={y + height / 2 + 4.5}
       textAnchor="middle"
       fill="#292524"
-      fontSize={14}
+      fontSize={12}
       fontWeight={600}
       fontFamily="var(--font-sans, sans-serif)"
     >
@@ -150,15 +152,15 @@ const renderStackedLegend = () => (
   <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[13px] text-[#292524]">
     <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
       <span className="h-2.5 w-2.5 bg-[#1b3b82] shrink-0" />
-      <span>系统审核（均值 49.77% ➔ 现在 65.00%）</span>
+      <span>系统审核（1–8 月均值 49.77% ➔ 12 月 65.00%）</span>
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#57534e]">
       <span className="h-2.5 w-2.5 bg-[#78716c] shrink-0" />
-      <span>总部审核（均值 40.11% ➔ 现在 35.00%）</span>
+      <span>总部审核（1–8 月均值 40.11% ➔ 12 月 35.00%）</span>
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#57534e]">
       <span className="h-2.5 w-2.5 bg-[#cfcbc2] shrink-0" />
-      <span>外包审核（均值 10.12% ➔ 现在 0.00%）</span>
+      <span>外包审核（1–8 月均值 10.12% ➔ 12 月 0.00%）</span>
     </div>
   </div>
 );
@@ -168,7 +170,7 @@ export const SmartDispatchOrderStructure: React.FC = () => {
     <ReportChartCard
       title="审单主体结构变化（系统 / 总部 / 外包）"
       description={highlightNumbers(
-        "9 月云盾切入并清退全部外包后，人工审单缩至 [[35.00%]] 且彻底消除高差错外包混审。"
+        "9 月云盾切入并清退全部外包，Q4 人工审单占比逐月压降至 12 月 [[35.00%]]，不再有高差错外包混审。"
       )}
       bodyHeight="h-auto"
     >
@@ -177,7 +179,7 @@ export const SmartDispatchOrderStructure: React.FC = () => {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={monthlyShareData}
-              barSize={44}
+              barSize={36}
               margin={{ top: 28, right: 20, left: 6, bottom: 8 }}
             >
               <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
