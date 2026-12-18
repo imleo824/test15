@@ -25,14 +25,14 @@ const dispatchDimensions: DispatchDimension[] = [
     index: "01",
     side: "订单侧",
     name: "金额分层",
-    weightNote: "权重占比 [[20%]]",
+    weightNote: "权重占比【待补充】",
     rule: "按提款金额看可能赔付的大小，大额单自动配高权限风控，小额常规单进快速队列。",
   },
   {
     index: "02",
     side: "订单侧",
     name: "风险分档",
-    weightNote: "权重占比 [[30%]]",
+    weightNote: "权重占比【待补充】",
     rule: "按 02 算分和高危标签看排查难度，高危疑难单只派骨干组，不交给新手或低权限人员。",
   },
   {
@@ -46,14 +46,14 @@ const dispatchDimensions: DispatchDimension[] = [
     index: "04",
     side: "人员侧",
     name: "实时负载",
-    weightNote: "单人在途上限 [[6 单]]（均值 ≤3 单）",
+    weightNote: "并发上限【待补充】",
     rule: "实时看在岗人员手头压了多少单，避开忙不过来的人，保证全盘 10 分钟内审完。",
   },
   {
     index: "05",
     side: "人员侧",
     name: "人员历史绩效",
-    weightNote: "准确率 [[70%]] × 时效 [[30%]]",
+    weightNote: "准确率 × 时效【待补充】",
     rule: "结合历史准确率、挽损记录和审单速度；难单和高危单优先派给审得准、手头稳的人。",
   },
 ];
@@ -105,9 +105,9 @@ const dispatchExampleRows: DispatchExampleRow[] = [
 
 export const CloudShieldDispatchStrategy: React.FC = () => {
   return (
-    <section id="section-3.3.2" className="scroll-mt-6 report-module-stack">
+    <section id="section-4.3.2" className="scroll-mt-6 report-module-stack">
       <ReportSubsectionHeader
-        title="3.3.2 云盾体系：派单策略"
+        title="4.3.2 云盾体系：派单策略"
         rightContent="即时配单 · 五项条件 · 质量与速度兼顾"
       />
 
@@ -166,7 +166,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           </div>
           <p className="text-[12.5px] text-[#292524] leading-relaxed">
             {highlightNumbers(
-              "派单逻辑：先看订单金额、风险和专长，再看审核员当下负载和历史准确率——高危单派骨干保质量，常规单派空闲全职保速度，并在合格池里随机派防人情。"
+              "一句话说清怎么派：先看清订单的金额、风险和专长要求，再结合审核员当下忙不忙、历史准不准来挑人——高危难单给骨干保质量，常规单给空闲全职保速度，同时在合格池内动态随机防人情。"
             )}
           </p>
         </div>

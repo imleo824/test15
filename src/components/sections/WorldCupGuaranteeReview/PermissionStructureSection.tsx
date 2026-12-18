@@ -22,7 +22,7 @@ const permissionItems: PermissionItem[] = [
   {
     id: 2,
     name: "绑定关系权限",
-    status: "待支持（排期 27 Q1）",
+    status: "待支持（排期【待补充】）",
     isSupported: false,
     applicableScope: "仅负责特定客户沟通支持的角色",
     rule: "虽然具备查询权限，但[[仅可查看存在绑定关系的客户]]，非绑定客户一律不可查。",
@@ -30,7 +30,7 @@ const permissionItems: PermissionItem[] = [
   {
     id: 3,
     name: "凭单查询",
-    status: "待支持（排期 27 Q1）",
+    status: "待支持（排期【待补充】）",
     isSupported: false,
     applicableScope: "一线客服、常规审核、经办",
     rule: "平时无敏感查看权；仅在受理具体工单时开放关联资料，[[审完即收回]]。",

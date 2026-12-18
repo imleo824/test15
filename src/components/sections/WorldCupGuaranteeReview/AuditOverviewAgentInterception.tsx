@@ -24,16 +24,16 @@ import {
   ReportTableFrame,
 } from "../../ReportSections";
 
-const PEAK_MONTHS_23 = new Set(["1月", "7月", "8月", "9月", "10月", "11月", "12月"]);
+const PEAK_MONTHS_23 = new Set(["1月", "7月", "8月", "9月"]);
 
 const CATEGORY_STRUCTURE_23 = [
-  { name: "额外拦截（佣金）", amount: "6,845.7 万", share: 38.59, tone: "blue" as const },
-  { name: "基础拦截（佣金）", amount: "5,022.5 万", share: 28.31, tone: "blue" as const },
-  { name: "首复存拦截", amount: "2,113.0 万", share: 11.91, tone: "stone" as const },
-  { name: "新增冲刺拦截", amount: "1,772.8 万", share: 9.99, tone: "stone" as const },
-  { name: "人头费拦截", amount: "1,104.9 万", share: 6.23, tone: "ink" as const },
-  { name: "奖励活动1", amount: "862.5 万", share: 4.86, tone: "stone" as const },
-  { name: "其他", amount: "17.8 万", share: 0.10, tone: "stone" as const },
+  { name: "额外拦截（佣金）", amount: "5,472.7 万", share: 37.76, tone: "blue" as const },
+  { name: "基础拦截（佣金）", amount: "3,972.5 万", share: 27.41, tone: "blue" as const },
+  { name: "首复存拦截", amount: "1,875.9 万", share: 12.94, tone: "stone" as const },
+  { name: "新增冲刺拦截", amount: "1,508.8 万", share: 10.41, tone: "stone" as const },
+  { name: "人头费拦截", amount: "999.9 万", share: 6.9, tone: "ink" as const },
+  { name: "奖励活动1", amount: "646.5 万", share: 4.46, tone: "stone" as const },
+  { name: "其他", amount: "17.8 万", share: 0.12, tone: "stone" as const },
 ];
 
 export const AuditOverviewAgentInterception: React.FC = () => {
@@ -42,204 +42,153 @@ export const AuditOverviewAgentInterception: React.FC = () => {
     {
       month: "1月",
       base_amt: "683.0",
-      base_pct: "13.60%",
+      base_pct: "17.19%",
       extra_amt: "740.9",
-      extra_pct: "10.82%",
+      extra_pct: "13.54%",
       head_amt: "61.1",
-      head_pct: "5.53%",
+      head_pct: "6.11%",
       first_dep_amt: "322.4",
-      first_dep_pct: "15.26%",
+      first_dep_pct: "17.19%",
       reward1_amt: "66.4",
-      reward1_pct: "7.70%",
+      reward1_pct: "10.27%",
       sprint_amt: "146.6",
-      sprint_pct: "8.27%",
+      sprint_pct: "9.72%",
       other_amt: "-",
       other_pct: "0.00%",
     },
     {
       month: "2月",
       base_amt: "399.3",
-      base_pct: "7.95%",
+      base_pct: "10.05%",
       extra_amt: "684.0",
-      extra_pct: "9.99%",
+      extra_pct: "12.50%",
       head_amt: "81.3",
-      head_pct: "7.36%",
+      head_pct: "8.13%",
       first_dep_amt: "165.6",
-      first_dep_pct: "7.84%",
+      first_dep_pct: "8.83%",
       reward1_amt: "73.2",
-      reward1_pct: "8.49%",
+      reward1_pct: "11.32%",
       sprint_amt: "202.0",
-      sprint_pct: "11.39%",
+      sprint_pct: "13.39%",
       other_amt: "-",
       other_pct: "0.00%",
     },
     {
       month: "3月",
       base_amt: "159.0",
-      base_pct: "3.17%",
+      base_pct: "4.00%",
       extra_amt: "384.2",
-      extra_pct: "5.61%",
+      extra_pct: "7.02%",
       head_amt: "38.7",
-      head_pct: "3.50%",
+      head_pct: "3.87%",
       first_dep_amt: "202.0",
-      first_dep_pct: "9.56%",
+      first_dep_pct: "10.77%",
       reward1_amt: "50.9",
-      reward1_pct: "5.90%",
+      reward1_pct: "7.87%",
       sprint_amt: "124.8",
-      sprint_pct: "7.04%",
+      sprint_pct: "8.27%",
       other_amt: "17.8",
       other_pct: "100.00%",
     },
     {
       month: "4月",
       base_amt: "304.2",
-      base_pct: "6.06%",
+      base_pct: "7.66%",
       extra_amt: "540.8",
-      extra_pct: "7.90%",
+      extra_pct: "9.88%",
       head_amt: "62.2",
-      head_pct: "5.63%",
+      head_pct: "6.22%",
       first_dep_amt: "276.1",
-      first_dep_pct: "13.07%",
+      first_dep_pct: "14.72%",
       reward1_amt: "64.5",
-      reward1_pct: "7.48%",
+      reward1_pct: "9.98%",
       sprint_amt: "203.4",
-      sprint_pct: "11.47%",
+      sprint_pct: "13.48%",
       other_amt: "-",
       other_pct: "0.00%",
     },
     {
       month: "5月",
       base_amt: "298.4",
-      base_pct: "5.94%",
+      base_pct: "7.51%",
       extra_amt: "588.9",
-      extra_pct: "8.60%",
+      extra_pct: "10.76%",
       head_amt: "66.9",
-      head_pct: "6.05%",
+      head_pct: "6.69%",
       first_dep_amt: "233.2",
-      first_dep_pct: "11.04%",
+      first_dep_pct: "12.43%",
       reward1_amt: "66.8",
-      reward1_pct: "7.74%",
+      reward1_pct: "10.33%",
       sprint_amt: "249.8",
-      sprint_pct: "14.09%",
+      sprint_pct: "16.56%",
       other_amt: "-",
       other_pct: "0.00%",
     },
     {
       month: "6月",
       base_amt: "244.7",
-      base_pct: "4.87%",
+      base_pct: "6.16%",
       extra_amt: "495.8",
-      extra_pct: "7.24%",
+      extra_pct: "9.06%",
       head_amt: "63.9",
-      head_pct: "5.78%",
+      head_pct: "6.39%",
       first_dep_amt: "284.9",
-      first_dep_pct: "13.48%",
+      first_dep_pct: "15.19%",
       reward1_amt: "63.4",
-      reward1_pct: "7.35%",
+      reward1_pct: "9.81%",
       sprint_amt: "136.8",
-      sprint_pct: "7.72%",
+      sprint_pct: "9.07%",
       other_amt: "-",
       other_pct: "0.00%",
     },
     {
       month: "7月",
       base_amt: "272.5",
-      base_pct: "5.43%",
+      base_pct: "6.86%",
       extra_amt: "258.1",
-      extra_pct: "3.77%",
+      extra_pct: "4.72%",
       head_amt: "530.5",
-      head_pct: "48.01%",
+      head_pct: "53.06%",
       first_dep_amt: "229.0",
-      first_dep_pct: "10.84%",
+      first_dep_pct: "12.21%",
       reward1_amt: "80.5",
-      reward1_pct: "9.33%",
+      reward1_pct: "12.45%",
       sprint_amt: "203.4",
-      sprint_pct: "11.47%",
+      sprint_pct: "13.48%",
       other_amt: "-",
       other_pct: "0.00%",
     },
     {
       month: "8月",
       base_amt: "1,216.4",
-      base_pct: "24.22%",
+      base_pct: "30.62%",
       extra_amt: "1,267.4",
-      extra_pct: "18.51%",
+      extra_pct: "23.16%",
       head_amt: "53.8",
-      head_pct: "4.87%",
+      head_pct: "5.38%",
       first_dep_amt: "73.0",
-      first_dep_pct: "3.45%",
+      first_dep_pct: "3.89%",
       reward1_amt: "100.7",
-      reward1_pct: "11.68%",
+      reward1_pct: "15.58%",
       sprint_amt: "144.2",
-      sprint_pct: "8.13%",
+      sprint_pct: "9.56%",
       other_amt: "-",
       other_pct: "0.00%",
     },
     {
       month: "9月",
       base_amt: "395.0",
-      base_pct: "7.86%",
+      base_pct: "9.94%",
       extra_amt: "512.6",
-      extra_pct: "7.49%",
+      extra_pct: "9.37%",
       head_amt: "41.5",
-      head_pct: "3.76%",
+      head_pct: "4.15%",
       first_dep_amt: "89.8",
-      first_dep_pct: "4.25%",
+      first_dep_pct: "4.78%",
       reward1_amt: "80.1",
-      reward1_pct: "9.29%",
+      reward1_pct: "12.39%",
       sprint_amt: "97.8",
-      sprint_pct: "5.52%",
-      other_amt: "-",
-      other_pct: "0.00%",
-    },
-    {
-      month: "10月",
-      base_amt: "372.0",
-      base_pct: "7.41%",
-      extra_amt: "485.0",
-      extra_pct: "7.08%",
-      head_amt: "38.0",
-      head_pct: "3.44%",
-      first_dep_amt: "84.0",
-      first_dep_pct: "3.98%",
-      reward1_amt: "76.0",
-      reward1_pct: "8.81%",
-      sprint_amt: "93.0",
-      sprint_pct: "5.25%",
-      other_amt: "-",
-      other_pct: "0.00%",
-    },
-    {
-      month: "11月",
-      base_amt: "350.0",
-      base_pct: "6.97%",
-      extra_amt: "458.0",
-      extra_pct: "6.69%",
-      head_amt: "35.0",
-      head_pct: "3.17%",
-      first_dep_amt: "79.0",
-      first_dep_pct: "3.74%",
-      reward1_amt: "72.0",
-      reward1_pct: "8.35%",
-      sprint_amt: "88.0",
-      sprint_pct: "4.96%",
-      other_amt: "-",
-      other_pct: "0.00%",
-    },
-    {
-      month: "12月",
-      base_amt: "328.0",
-      base_pct: "6.53%",
-      extra_amt: "430.0",
-      extra_pct: "6.28%",
-      head_amt: "32.0",
-      head_pct: "2.90%",
-      first_dep_amt: "74.0",
-      first_dep_pct: "3.50%",
-      reward1_amt: "68.0",
-      reward1_pct: "7.88%",
-      sprint_amt: "83.0",
-      sprint_pct: "4.68%",
+      sprint_pct: "6.48%",
       other_amt: "-",
       other_pct: "0.00%",
     },
@@ -285,45 +234,45 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-6 tabular-nums">
           <div className="space-y-1.5">
             <div className="text-xs font-medium text-[#57534e]">
-              全年代理累计拦截（Q3 占 5,854.86 万 · Q4 3,245.0 万）
+              1–9 月代理累计拦截（Q3 占 5,854.86 万）
             </div>
             <div className="text-3xl sm:text-[32px] font-bold text-[#141413] tracking-tight leading-none">
-              17,739.2 万
+              14,494.1 万
             </div>
             <div className="text-xs text-[#57534e] pt-0.5">
-              月均 1,478.3 万 · 12 月回落至 1,015.0 万
+              月均 1,610.5 万 · 9 月回落至 1,216.8 万
             </div>
           </div>
 
           <div className="space-y-1.5">
             <div className="text-xs font-medium text-[#57534e]">核心拦截项（基础 + 额外佣金）</div>
             <div className="flex items-baseline gap-3">
-              <strong className="text-2xl sm:text-[28px] font-bold text-[#1b3b82] leading-none">66.90%</strong>
-              <span className="text-xs sm:text-sm text-[#57534e]">合计 11,868.2 万</span>
+              <strong className="text-2xl sm:text-[28px] font-bold text-[#1b3b82] leading-none">65.17%</strong>
+              <span className="text-xs sm:text-sm text-[#57534e]">合计 9,445.2 万</span>
             </div>
-            <div className="text-xs text-[#57534e] pt-0.5">额外 38.59% · 基础 28.31%</div>
+            <div className="text-xs text-[#57534e] pt-0.5">额外 37.76% · 基础 27.41%</div>
           </div>
 
           <div className="space-y-1.5">
             <div className="text-xs font-medium text-[#57534e]">年内异常峰值（8 月单月）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">2,855.5 万</strong>
-              <span className="text-xs sm:text-sm text-[#57534e]">占全年 16.10%</span>
+              <span className="text-xs sm:text-sm text-[#57534e]">占 1–9 月 19.70%</span>
             </div>
-            <div className="text-xs text-[#57534e] pt-0.5">7 月人头费单月占全年 48.01%</div>
+            <div className="text-xs text-[#57534e] pt-0.5">7 月人头费单月占全年 53.06%</div>
           </div>
         </div>
 
         <p className="text-[13.5px] text-[#292524] leading-[1.72] border-t border-[#e5e2da] pt-3.5">
-          {highlightNumbers("波动原因：8 月因集中清查 [[MK 真人代理佣金]]，单月拦截冲高到 2,855.5 万；7 月因杯赛拉新，[[人头费拦截升至 530.5 万]]；Q4 随代理云盾试运行与对倒识别模型接入，套佣行为逐月收敛至 1,015.0 万（初期遗留问题整改见 5.1）。")}
+          {highlightNumbers("波动原因：8 月因集中清查 [[MK 真人代理佣金]]，单月拦截冲高到 2,855.5 万；7 月因杯赛拉新，[[人头费拦截升至 530.5 万]]；其余月份主要拦首复存和新增冲刺。")}
         </p>
       </div>
 
       {/* 垂直信息流：全宽月度波动构成 + 七大类横向账本 */}
       <ReportChartCard
-        title="1–12 月代理拦截月度构成趋势（万元）"
+        title="1–9 月代理拦截月度构成趋势（万元）"
         bodyHeight="h-[285px]"
-        footnote="注：10–12 月代理月度拦截持续收敛（Q4 合计 3,245.0 万，较 Q3 回落 44.6%，对应套利成本抬升与对倒模型试运行拦阻）。"
+        footnote="注：Q4（10–12 月）分月数据【待补充】。"
         legend={
           <ReportChartLegend
             items={[
@@ -411,7 +360,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
 
       <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] py-5">
         <div className="pb-4 border-b border-[#e5e2da]">
-          <h4 className="text-[16px] sm:text-[18px] font-bold text-[#141413]">七大类金额结构分布（1–12 月）</h4>
+          <h4 className="text-[16px] sm:text-[18px] font-bold text-[#141413]">七大类金额结构分布（1–9 月）</h4>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-4 pt-4">
           {CATEGORY_STRUCTURE_23.map((cat) => {
@@ -446,14 +395,14 @@ export const AuditOverviewAgentInterception: React.FC = () => {
 
       <div className="report-module-stack">
         <ReportSubmoduleHeader
-          title="代理拦截月度明细（1–12 月 · 万元）"
+          title="代理拦截月度明细（1–9 月 · 万元）"
           rightContent={
             <button
               type="button"
               onClick={() => setFocusPeakMonths((prev) => !prev)}
               className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1 text-xs sm:text-sm font-medium text-[#141413] cursor-pointer"
             >
-              {focusPeakMonths ? "查看全部 1–12 月" : "只看峰值与近期月份"}
+              {focusPeakMonths ? "查看全部 1–9 月" : "只看峰值与近期月份"}
             </button>
           }
         />
@@ -521,32 +470,32 @@ export const AuditOverviewAgentInterception: React.FC = () => {
             <tfoot className="tabular-nums text-[#141413] font-semibold">
               <tr className="bg-[#f3f1ec]/65">
                 <td className="px-3 py-2.5 text-left font-semibold">小计</td>
-                <td className="pl-2 pr-4 py-2.5 text-right font-semibold text-[#141413]">17,739.2</td>
-                <td className="px-1.5 py-2.5 text-right text-[#292524]">5,022.5</td>
+                <td className="pl-2 pr-4 py-2.5 text-right font-semibold text-[#141413]">14,494.1</td>
+                <td className="px-1.5 py-2.5 text-right text-[#292524]">3,972.5</td>
                 <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">100.00%</td>
-                <td className="px-1.5 py-2.5 text-right text-[#292524]">6,845.7</td>
+                <td className="px-1.5 py-2.5 text-right text-[#292524]">5,472.7</td>
                 <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">100.00%</td>
-                <td className="px-1.5 py-2.5 text-right text-[#292524]">1,104.9</td>
+                <td className="px-1.5 py-2.5 text-right text-[#292524]">999.9</td>
                 <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">100.00%</td>
-                <td className="px-1.5 py-2.5 text-right text-[#292524]">2,113.0</td>
+                <td className="px-1.5 py-2.5 text-right text-[#292524]">1,875.9</td>
                 <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">100.00%</td>
-                <td className="px-1.5 py-2.5 text-right text-[#292524]">862.5</td>
+                <td className="px-1.5 py-2.5 text-right text-[#292524]">646.5</td>
                 <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">100.00%</td>
-                <td className="px-1.5 py-2.5 text-right text-[#292524]">1,772.8</td>
+                <td className="px-1.5 py-2.5 text-right text-[#292524]">1,508.8</td>
                 <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">100.00%</td>
                 <td className="px-1.5 py-2.5 text-right text-[#292524]">17.8</td>
                 <td className="pl-1.5 pr-3 py-2.5 text-right text-[#57534e]">100.00%</td>
               </tr>
               <tr className="bg-[#f3f1ec] font-semibold">
                 <td className="px-3 py-2.5 text-left font-semibold text-[#141413]">总计</td>
-                <td className="pl-2 pr-4 py-2.5 text-right font-semibold text-[#1b3b82]">17,739.2</td>
-                <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">28.31%</td>
-                <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right font-bold text-[#1b3b82]">38.59%</td>
-                <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">6.23%</td>
-                <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">11.91%</td>
-                <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">4.86%</td>
-                <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">9.99%</td>
-                <td colSpan={2} className="pl-1.5 pr-3 py-2.5 text-right text-[#57534e]">0.10%</td>
+                <td className="pl-2 pr-4 py-2.5 text-right font-semibold text-[#1b3b82]">14,494.1</td>
+                <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">27.41%</td>
+                <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right font-bold text-[#1b3b82]">37.76%</td>
+                <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">6.90%</td>
+                <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">12.94%</td>
+                <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">4.46%</td>
+                <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">10.41%</td>
+                <td colSpan={2} className="pl-1.5 pr-3 py-2.5 text-right text-[#57534e]">0.12%</td>
               </tr>
             </tfoot>
           </table>

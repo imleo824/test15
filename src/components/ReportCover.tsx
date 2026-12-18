@@ -12,32 +12,37 @@ export const ReportCover: React.FC = () => {
     {
       id: "0.0",
       title: "年度总结",
-      thesis: "转向数据治理、云盾直出与 L0–L3 防线，守住规则资产与安全底线并兑现人效、时效与质量",
+      thesis: "推动考核质效改革、系统接管与全平台防线，人效/时效/差错指标已兑现",
     },
     {
       id: "1.0",
       title: "组织升级",
-      thesis: "外包与远程清零（217 人），全员场地全职并取消唯拦截额，按组考核质量与全盘 SLA",
+      thesis: "外包与远程清零（217 人），全员场地全职并按组赛马考核",
     },
     {
       id: "2.0",
       title: "数据概览",
-      thesis: "风险集中在头部 3 站及体育/代理，系统分流 65% 后人工专审高危疑难单，拦截收敛系防线收紧",
+      thesis: "风险集中在头部 3 站及体育/代理，系统分流后人工只接高危疑难单",
     },
     {
       id: "3.0",
-      title: "云盾审核",
-      thesis: "先治数据再跑规则，云盾直出常规单，协同体育与团伙专项控风险（6 项短板转入 5.1）",
+      title: "安全合规",
+      thesis: "建成 L0–L3 四层防线、工单治理与日巡追责，重点修复红利人工错派漏洞",
     },
     {
       id: "4.0",
-      title: "安全合规",
-      thesis: "推进 L0–L3 四道防线：L2/L3 常态运行止血，L0 授权、L1 收口与红利二次校验持续补齐",
+      title: "云盾审核",
+      thesis: "先治数据再跑规则，云盾直出常规提款，派单与复审协同控风险",
     },
     {
       id: "5.0",
+      title: "专项升级",
+      thesis: "落地体育盘口排查工具、团伙三轨识别及代理打负模型",
+    },
+    {
+      id: "6.0",
       title: "后续计划",
-      thesis: "清零代理云盾初期 12 项整改并切随机派单，修准流水与规则短板，补齐 L0–L1 安全收口",
+      thesis: "推进会员云盾扩面、代理云盾优化及全面动态派单，保障年底收口",
     },
   ];
 
@@ -51,7 +56,7 @@ export const ReportCover: React.FC = () => {
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px] sm:text-[13.5px] text-[#57534e] tabular-nums">
             <span>
-              统计周期 <strong className="font-semibold text-[#141413] ml-1.5">{FA.navTitle}</strong>
+              统计周期 <strong className="font-semibold text-[#141413] ml-1.5">{FA.navTitle}（数据截至 10 月）</strong>
             </span>
             <span aria-hidden="true">·</span>
             <span>
@@ -62,7 +67,7 @@ export const ReportCover: React.FC = () => {
 
         <div className="border-t border-[#e5e2da] pt-5">
           <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-[1.8] font-normal">
-            风控从“依赖人力与粗放审单”转向“数据治理 + 云盾系统直出 + 全平台 L0–L3 防线”，以规则资产与安全合规为长期核心，在减人降本的同时稳住审核精度与全盘时效。
+            风控体系由人工审核与拦截额考核，转向数据治理、自动审核与全平台权限管控并重，在压降人力成本的同时实现风险前置拦截。
           </p>
         </div>
       </div>

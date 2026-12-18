@@ -318,7 +318,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           </div>
 
           <p className="text-xs text-[#57534e] leading-relaxed">
-            {highlightNumbers("8 站占全网代理拦截 36.31%，红利类以场馆首存与投注豪礼为主（64%）；全年以 Q3（2.98E）为峰值解剖基准，Q4 随防线收紧抬高套利成本收敛至 2.55E（Top 3 集中度稳在 58% 左右）。")}
+            {highlightNumbers("8 站占全网代理拦截 36.31%，红利类以场馆首存与投注豪礼为主（64%）；Q1 及 Q4 分站点对比【待补充】。")}
           </p>
         </div>
       </div>

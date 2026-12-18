@@ -12,9 +12,10 @@ const NAV_CHAPTERS: NavChapter[] = [
   { id: "0.0", targetId: "section-0.0", label: "0.0 年度总结" },
   { id: "1.0", targetId: "section-1.0", label: "1.0 组织升级" },
   { id: "2.0", targetId: "section-2.0", label: "2.0 数据概览" },
-  { id: "3.0", targetId: "section-3.0", label: "3.0 云盾审核" },
-  { id: "4.0", targetId: "section-4.0", label: "4.0 安全合规" },
-  { id: "5.0", targetId: "section-5.0", label: "5.0 后续计划" },
+  { id: "3.0", targetId: "section-3.0", label: "3.0 安全合规" },
+  { id: "4.0", targetId: "section-4.0", label: "4.0 云盾审核" },
+  { id: "5.0", targetId: "section-5.0", label: "5.0 专项升级" },
+  { id: "6.0", targetId: "section-6.0", label: "6.0 后续计划" },
 ];
 
 export const ReportChapterNav: React.FC = () => {

@@ -4,11 +4,11 @@ import { highlightNumbers } from "./utils";
 const dimensionColumns = [
   {
     index: "01",
-    dimension: "能力对比",
-    verdict: "复杂多盘口下 · 框架已成型",
+    dimension: "行业横向对比",
+    verdict: "高复杂度下 · 行业 Top 行列",
     highlight: "多平台套利 · 复杂多元红利",
     detail:
-      "业务同时面临跨平台关联、多场馆对打与多元红利，风控复杂度较高；目前已确立「云盾策略 + L0–L3 内控」主干框架，全口径覆盖 [[8 类游戏]]与 [[16 项主维能力]]。",
+      "跨平台账号关联、跨场馆套利与线上线下、免费及非免费等复杂红利形态交织，风控复杂度显著高于单一平台；在此条件下建成「云盾体系 + L0–L3 内控」，风控体系处于行业 Top 行列（行业定量基线【待补充】）。",
     emphasis: true,
   },
   {
@@ -17,16 +17,16 @@ const dimensionColumns = [
     verdict: "大盘体量下 · 高承载已验证",
     highlight: "月均 500 万单（Top 3 占 58.87%）",
     detail:
-      "在月均 500 万单的高体量运行下，团队人数由 [[524 人]]压降至 [[356 人]]（净减 [[168 人]] / [[-32.1%]]），消除单量增长对人工规模的线性依赖。",
+      "在月均 500 万单的高体量运行下，团队人数由 [[524 人]]压降至 [[356 人]]（年底目标 [[288 人]]），消除单量增长对人工规模的线性依赖。",
     emphasis: false,
   },
   {
     index: "03",
     dimension: "纵向自我对比",
-    verdict: "越过峰值 · 风险持续收敛",
+    verdict: "越过峰值 · 良性剪刀差成型",
     highlight: "系统审核为主",
     detail:
-      "外包（[[133 人]]）与远程（[[84 人]]）全部清零，质量与时效同步改善；拦截金额由 Q1 [[2.41E]]、Q2 [[2.724E]] 升至 Q3 [[2.98E]] 达峰后，8 月 [[1.057E]] 回落至 9 月 [[0.882E]]，Q4 进一步收敛至 [[2.55E]]（[[-14.5%]]）。",
+      "外包（[[133 人]]）与远程（[[84 人]]）全部清零，质量与时效同步改善；防范金 Q2 [[2.724E]] ➔ Q3 [[2.98E]] 达峰后，8 月 [[1.057E]] 回落至 9 月 [[0.882E]]（[[-16.6%]]），反映套利行为呈收敛态势（Q1/Q4【待补充】）。",
     emphasis: false,
   },
 ];
@@ -39,7 +39,7 @@ export const InterceptionScissorValidation: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[14.5px] sm:text-[15.5px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "在[[多平台套利交织、多元红利并存及月均 500 万单体量]]下，系统接管与人工精审框架已基本成型，防线越过拦截峰值，步入[[业务高、套利降]]的收敛期。"
+              "在[[多平台套利交织、线上线下及免费与非免费红利形态复杂多样、业务体量较高]]的运行背景下，风控体系已越过拦截峰值，步入[[「业务高、套利降」的良性收敛阶段]]，整体能力处于[[风控体系 Top 行列]]，并持续向低风险稳态推进。"
             )}
           </p>
         </div>
@@ -82,7 +82,7 @@ export const InterceptionScissorValidation: React.FC = () => {
       <div className="flex flex-col gap-4 bg-[#f3f1ec] p-5 sm:p-7">
         <p className="text-[13.5px] sm:text-[14px] text-[#292524] leading-relaxed border-b border-[#e5e2da] pb-3 tabular-nums">
           {highlightNumbers(
-            "判断依据：业务保持高位而拦截金额回落（8 月 [[1.057E]] ➔ 9 月 [[0.882E]] ➔ Q4 月均 [[0.848E]]），且质检系统差错率同步降至 [[0.072%]]——说明是防线收紧抬高了套利成本、投机单减少，而非防线松懈。后续随会员云盾直出升至 [[75%]]–[[80%]]、代理云盾完成整改并切随机派单，风险将进一步收敛。"
+            "判断依据：业务规模持续保持高位，而实际拦截金额开始回落，形成健康的「[[剪刀差]]」——如同安保越严、劫匪越少，这表明风控全面收紧推高了黑产套利成本与风险，致使套利行为主动退场，而非防线松懈。接下来随着会员云盾直出占比稳步提升至 [[75%]]–[[80%]] 并持续夯实代理云盾管控，整体体系将全面步入低风险稳态。"
           )}
         </p>
 
@@ -90,7 +90,7 @@ export const InterceptionScissorValidation: React.FC = () => {
           viewBox="0 0 1000 300"
           className="w-full h-auto select-none block"
           role="img"
-          aria-label="风控演变图谱：从发展期原来阶段跨越套利与拦截峰值进入成熟期当前阶段，并持续向稳定期目标阶段逼近，呈现业务高位平稳与风险收敛态势"
+          aria-label="风控演变图谱：从发展期原来阶段跨越套利与拦截峰值进入成熟期当前阶段，并持续向稳定期目标阶段逼近，呈现业务高位平稳与风险收敛的良性剪刀差"
         >
           <defs>
             <linearGradient id="scissor-blue-wash" x1="0" y1="0" x2="0" y2="1">
@@ -267,7 +267,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             拦截峰值
           </text>
 
-          {/* 良性收敛差 */}
+          {/* 良性剪刀差 */}
           <line x1="904" y1="60" x2="904" y2="200" stroke="#57534e" strokeWidth="1.25" strokeDasharray="4 3" />
           <polygon points="900.5,62 907.5,62 904,54" fill="#57534e" />
           <polygon points="900.5,198 907.5,198 904,206" fill="#57534e" />
@@ -283,7 +283,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             stroke="#f3f1ec"
             strokeWidth="4"
           >
-            风险收敛
+            剪刀差
           </text>
 
           {/* 底部三阶段标题与精炼释义 */}
@@ -299,14 +299,14 @@ export const InterceptionScissorValidation: React.FC = () => {
               成熟期
             </text>
             <text x="564" y="285" textAnchor="middle" fill="#57534e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
-              越过峰值，套利持续退场
+              越过峰值，威慑拉开剪刀差
             </text>
 
             <text x="836" y="266" textAnchor="middle" fill="#0f766e" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               稳定期
             </text>
             <text x="836" y="285" textAnchor="middle" fill="#57534e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
-              持续逼近，低风险稳定运行
+              持续逼近，低风险稳态运行
             </text>
           </g>
         </svg>
