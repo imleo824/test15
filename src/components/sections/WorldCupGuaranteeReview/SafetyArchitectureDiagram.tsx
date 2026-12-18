@@ -65,7 +65,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
 
 export const SafetyArchitectureDiagram: React.FC = () => {
   return (
-    <div className="w-full report-module-stack">
+    <div id="section-4.0-arch" className="w-full report-module-stack scroll-mt-14">
       <div className="flex flex-wrap items-baseline justify-between gap-4">
         <ReportSectionHeader title="顶层架构：四道安全防线（L0 ➔ L3）" />
         <div className="flex items-center gap-5 text-xs font-medium text-[#57534e]">

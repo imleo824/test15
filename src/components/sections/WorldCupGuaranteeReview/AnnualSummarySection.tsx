@@ -85,17 +85,26 @@ const dimensions: DimensionBlock[] = [
     afterValue: "2.96",
     changeValue: "-28.2%",
     deltaValue: "-1.17",
+    secondaryMetric: {
+      metricName: "人均时长/分",
+      beforeValue: "9.43",
+      afterValue: "9.97",
+      changeValue: "+5.7%",
+      deltaValue: "+0.54",
+    },
     quarterlyTrend: {
       unit: "分钟",
-      chartType: "bar",
-      seriesLabel: "单均时长",
-      yDomain: [0, 5.2],
+      chartType: "barLine",
+      seriesLabels: ["单均时长", "人均时长"],
+      yDomain: [0, 8.8],
       yTickFormatter: (v: number) => `${v.toFixed(1)}`,
+      secondaryYDomain: [4.5, 11.2],
+      secondaryYTickFormatter: (v: number) => `${v.toFixed(1)}分`,
       data: [
-        { quarter: "26 Q1", value: 4.16, displayValue: "4.16分" },
-        { quarter: "26 Q2", value: 4.05, displayValue: "4.05分" },
-        { quarter: "26 Q3", value: 4.07, displayValue: "4.07分" },
-        { quarter: "26 Q4", value: 2.96, displayValue: "2.96分" },
+        { quarter: "26 Q1", value: 4.16, displayValue: "4.16分", secondaryValue: 9.43, secondaryDisplayValue: "9.43分" },
+        { quarter: "26 Q2", value: 4.05, displayValue: "4.05分", secondaryValue: 8.75, secondaryDisplayValue: "8.75分" },
+        { quarter: "26 Q3", value: 4.07, displayValue: "4.07分", secondaryValue: 9.26, secondaryDisplayValue: "9.26分" },
+        { quarter: "26 Q4", value: 2.96, displayValue: "2.96分", secondaryValue: 9.97, secondaryDisplayValue: "9.97分" },
       ],
     },
   },
@@ -160,14 +169,12 @@ const dimensions: DimensionBlock[] = [
     metricName: "系统规则/项",
     beforeValue: "21",
     afterValue: "52",
-    afterNote: "年内累计上线",
     changeValue: "+147.6%",
     deltaValue: "+31",
     secondaryMetric: {
       metricName: "风控特征/项",
       beforeValue: "40",
       afterValue: "108",
-      afterNote: "年内累计上线",
       changeValue: "+170.0%",
       deltaValue: "+68",
     },
@@ -216,8 +223,7 @@ const phasedOutcomeDimensions: UnifiedCoreDimension[] = [
 ];
 
 const longTermCoreDimensions: UnifiedCoreDimension[] = [
-  { title: "资产", desc: "系统规则 · 风控特征 · 严谨流程" },
-  { title: "安全", desc: "L0–L3 全平台防线" },
+  { title: "资产", desc: "系统规则 · 风控特征 · 严谨流程 · 安全机制与防线框架" },
 ];
 
 const coreConcepts: ConceptShiftItem[] = [
@@ -407,6 +413,16 @@ const renderDimensionRow = (dim: DimensionBlock, idx: number) => (
       </div>
       {renderMetricRow(dim, `${dim.index}-primary`)}
       {dim.secondaryMetric && renderMetricRow(dim.secondaryMetric, `${dim.index}-secondary`, true)}
+      {dim.index === "04" && (
+        <div className="pt-3.5 mt-3.5 border-t border-dashed border-[#dcd8ce] flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4 xl:gap-5">
+          <div className="sm:w-[100px] xl:w-[108px] shrink-0 text-[13.5px] font-semibold text-[#57534e] whitespace-nowrap">
+            安全框架
+          </div>
+          <div className="text-[13.5px] font-semibold text-[#141413] leading-relaxed">
+            全平台 L0–L3 四层安全防线已搭好，后续持续补全细节。
+          </div>
+        </div>
+      )}
     </div>
 
     <div className="min-w-0 pt-3.5 border-t border-dashed border-[#dcd8ce] lg:pt-0 lg:border-t-0 lg:border-l lg:border-[#e5e2da] lg:pl-6 xl:pl-7">
@@ -538,14 +554,14 @@ export const AnnualSummarySection: React.FC = () => {
 
           <div className="col-start-2 col-span-3 row-start-7 bg-[#f3f1ec]/55 border-t border-t-[#e5e2da] border-l border-l-[#e5e2da] px-5 xl:px-6 py-4.5">
             <div className="text-[13.5px] font-semibold text-[#141413] leading-relaxed">
-              <span className="text-[#1b3b82]">规则资产与合规安全</span>是长期核心，阶段性成果体现在
+              <span className="text-[#1b3b82]">资产沉淀</span>是长期核心（含规则特征、严谨流程与安全机制框架），阶段性成果体现在
               <span className="text-[#141413] font-bold">人效、时效与质量</span>。
             </div>
 
             <div className="mt-3.5 pt-3.5 border-t border-[#dcd8ce] grid grid-cols-5">
               <div className="col-span-3 pr-5 border-r border-dashed border-[#d6d2c8]">
                 <div className="text-[11.5px] font-bold tracking-[0.04em] text-[#57534e]">
-                  阶段性成果体现
+                  阶段成果
                 </div>
                 <div className="mt-2 grid grid-cols-3 gap-4">
                   {phasedOutcomeDimensions.map((dim) => (
@@ -565,7 +581,7 @@ export const AnnualSummarySection: React.FC = () => {
                 <div className="text-[11.5px] font-bold tracking-[0.04em] text-[#1b3b82]">
                   长期核心
                 </div>
-                <div className="mt-2 grid grid-cols-2 gap-4">
+                <div className="mt-2 grid grid-cols-1 gap-4">
                   {longTermCoreDimensions.map((dim) => (
                     <div key={dim.title} className="min-w-0">
                       <div className="text-[15px] font-bold text-[#1b3b82] leading-snug">
@@ -626,7 +642,7 @@ export const AnnualSummarySection: React.FC = () => {
             <div>
               <div className="text-xs font-bold text-[#57534e] mb-1">核心目标</div>
               <div className="text-[13.5px] font-semibold text-[#141413] leading-relaxed">
-                <span className="text-[#1b3b82]">规则资产与合规安全</span>是长期核心，阶段性成果体现在
+                <span className="text-[#1b3b82]">资产沉淀</span>是长期核心（含规则特征、严谨流程与安全机制框架），阶段性成果体现在
                 <span className="font-bold">人效、时效与质量</span>。
               </div>
             </div>
@@ -646,7 +662,7 @@ export const AnnualSummarySection: React.FC = () => {
 
               <div className="sm:col-span-2 border-t sm:border-t-0 sm:border-l border-dashed border-[#d6d2c8] pt-3 sm:pt-0 sm:pl-4 space-y-2">
                 <div className="text-[11.5px] font-bold text-[#1b3b82]">长期核心</div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3">
                   {longTermCoreDimensions.map((dim) => (
                     <div key={`m-core-${dim.title}`}>
                       <div className="text-[14px] font-bold text-[#1b3b82]">{dim.title}</div>
@@ -670,7 +686,7 @@ export const AnnualSummarySection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[14.5px] sm:text-[15.5px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "用系统规则接管常规单、清退外包并剥离低效手工单后，减人与降本并未牺牲质量与时效：至 Q4 末，人均单量、单均时长与质检差错率均明显优于年初，规则资产与 L0–L3 安全框架同步落地。"
+              "用系统规则接管常规单、清退外包并剥离低效手工单后，减人与降本并未牺牲质量与时效：至 Q4 末，人均单量、单均时长与质检差错率均明显优于年初，云盾规则与 L0–L3 安全框架等核心资产同步落地。"
             )}
           </p>
         </div>
@@ -691,20 +707,11 @@ export const AnnualSummarySection: React.FC = () => {
             </div>
             <div className="divide-y divide-[#e5e2da]">
               {dimensions.map((dim, idx) => renderDimensionRow(dim, idx))}
-              <div className="py-5 lg:py-5.5 px-4 sm:px-6 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4 xl:gap-5">
-                <div className="sm:w-[100px] xl:w-[108px] shrink-0 text-[16.5px] xl:text-[18px] font-bold text-[#141413] tracking-tight leading-none flex items-baseline whitespace-nowrap">
-                  <span className="text-[#1b3b82] font-bold text-[13.5px] mr-2 tabular-nums">05</span>
-                  <span>安全</span>
-                </div>
-                <div className="text-[14.5px] sm:text-[15.5px] font-semibold text-[#141413] leading-relaxed">
-                  全平台安全合规框架（L0–L3 四层防线）已经搭好，后续继续补全细节。
-                </div>
-              </div>
             </div>
           </div>
           <p className="text-[12.5px] text-[#57534e] pt-0.5 leading-relaxed tabular-nums">
             {highlightNumbers(
-              "口径说明：本表为 2026 年度全口径对比；在职人数与人均单量（按月均 500 万单折算）与 1.0 章节一致；单均时长按系统 0.25 分、人工 8.0 分加权测算；质检金额为当季全口径质检总额，错误比例为系统审核差错率。"
+              "口径说明：本表为 2026 年度全口径对比；在职人数与人均单量（按月均 500 万单折算）与 1.0 章节一致；单均时长按系统 0.25 分、人工 8.0 分加权测算，人均时长按 2.1 人工审单平均时长分季均值折算（Q1 9.43 分 ➔ Q4 9.97 分，高危精审稳控在 10 分钟以内）；质检金额为当季全口径质检总额，错误比例为系统审核差错率。"
             )}
           </p>
         </div>

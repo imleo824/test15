@@ -36,9 +36,9 @@ const triggerTracks: ReviewTriggerTrack[] = [
 
 export const CloudShieldReviewStrategy: React.FC = () => {
   return (
-    <section id="section-3.3.3" className="scroll-mt-6 report-module-stack">
+    <section id="section-3.2.3" className="scroll-mt-6 report-module-stack">
       <ReportSubsectionHeader
-        title="3.3.3 云盾体系：复审策略"
+        title="3.2.3 云盾体系：复审策略"
         rightContent="放款前直接止损 · 无固定必复 · 时效可控"
       />
 
