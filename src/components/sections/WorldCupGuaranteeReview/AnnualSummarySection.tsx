@@ -425,6 +425,14 @@ export const AnnualSummarySection: React.FC = () => {
           title="0.1 年初：推动三个理念变化"
         />
 
+        <div className="report-thesis-rule">
+          <p className="text-[14.5px] sm:text-[15.5px] text-[#141413] leading-relaxed font-medium">
+            {highlightNumbers(
+              "[[理念不变，越做越错]]——若沿用单一拦截额与硬压时长考核、人工经验审单及单点安全管控思路，作业规模越大反而越易导致激励失真、差错放大与风险外溢。"
+            )}
+          </p>
+        </div>
+
         {/* 桌面端：无间隙连续网格（左维度列 + 三大理念列，所有横线贯通、无行间拉伸空洞） */}
         <div className="hidden lg:grid lg:grid-cols-[96px_repeat(3,minmax(0,1fr))] xl:grid-cols-[108px_repeat(3,minmax(0,1fr))] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#faf9f6]">
           {/* Row 1: 表头带（暖纸底色通栏） */}
