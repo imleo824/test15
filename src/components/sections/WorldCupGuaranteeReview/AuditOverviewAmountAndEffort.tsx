@@ -72,18 +72,19 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
   return (
     <div id="section-audit-amount-effort" className="report-module-stack scroll-mt-16">
       <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
-        <div className="flex items-baseline gap-2.5">
+        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-xs font-bold text-[#1b3b82] tabular-nums">01</span>
-          <h5 className="text-[16.5px] sm:text-[18px] font-bold text-[#141413] tracking-tight">
+          <h4 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413] tracking-tight">
             拦截金额与处理时效
-          </h5>
+          </h4>
+          <span className="text-xs font-medium text-[#57534e]">1–12 月全口径 · 亿元 / 万单</span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={0} />
       </div>
 
       <div className="report-thesis-rule">
         {highlightNumbers(
-          "人工审单「量降难升」：世界杯后云盾接走常规单，人工审单量由 7 月 [[329.37 万]]持续降至 12 月 [[175.00 万]]（[[-46.9%]]）；留下的多为高危疑难单，人工均长控在 [[10 分钟]]以内。"
+          "人工审单「量降难升」：世界杯后云盾接走常规单，人工审单量由 7 月 [[329.37 万]]持续降至 12 月 [[175.00 万]]（[[-46.9%]]）；留下的多为高危疑难单，人工单均时长控在 [[10 分钟]]以内。"
         )}
       </div>
 
@@ -101,7 +102,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
               ]}
             />
           }
-          footnote="注：26 Q1（2.41 亿）➔ Q2（2.724 亿）➔ Q3（2.98 亿）达峰后，Q4 随套利成本抬升回落至 2.55 亿。"
+          footnote="注：26 Q1（2.41 亿）➔ Q2（2.724 亿）➔ Q3（2.977 亿）达峰后，Q4 随套利成本抬升回落至 2.545 亿（约 2.55 亿）。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={amountData} margin={{ top: 38, right: 12, left: 12, bottom: 10 }}>
@@ -138,7 +139,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
         </ReportChartCard>
 
         <ReportChartCard
-          title="人工审单量与平均时长（万单 / 分:秒）"
+          title="人工审单量与单均时长（万单 / 分:秒）"
           value={<span className="text-[#1b3b82]">12月 09:45</span>}
           bodyHeight="h-[320px]"
           legend={
@@ -147,7 +148,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 { label: "Q1–Q2 审单量", color: "#cfcbc2", shape: "rect" },
                 { label: "Q3 审单量", color: "#635e59", shape: "rect" },
                 { label: "Q4 审单量", color: chartColors.blue, shape: "rect" },
-                { label: "平均审核时长", color: chartSeriesColors.trend, shape: "line" },
+                { label: "人工单均时长", color: chartSeriesColors.trend, shape: "line" },
               ]}
             />
           }
@@ -173,7 +174,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 labelFormatter={(label) => `2026 年 ${label}`}
                 formatter={(val: any, name: string, item: any) => {
                   if (name === "volume") return [`${Number(val).toFixed(2)} 万单`, "人工审核量"];
-                  return [item?.payload?.duration ?? `${val}`, "平均审核时长"];
+                  return [item?.payload?.duration ?? `${val}`, "人工单均时长"];
                 }}
               />
               <Bar

@@ -24,10 +24,10 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 1.0 组织升级 */}
       <section
         id="section-1.0"
-        className="report-chapter-block scroll-mt-16 lg:min-h-[calc(100vh-76px)] lg:flex lg:flex-col lg:justify-between lg:gap-5"
+        className="report-chapter-block scroll-mt-16 lg:min-h-[calc(100vh-76px)] lg:flex lg:flex-col lg:justify-between lg:gap-5 print:min-h-0"
       >
         <ChapterTitle
-          className="!pt-1 !pb-0 shrink-0"
+          className="pt-1 pb-0 shrink-0"
           lead="清退全部外包及远程人员并按组赛马考核，常规提款由系统自动分流，场地全职集中处理高危及疑难订单。"
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">1.0</span>组织升级

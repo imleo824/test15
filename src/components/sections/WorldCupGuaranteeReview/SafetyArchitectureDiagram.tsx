@@ -1,5 +1,4 @@
 import React from "react";
-import { ReportSectionHeader } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 interface DefenseLayerRow {
@@ -65,9 +64,12 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
 
 export const SafetyArchitectureDiagram: React.FC = () => {
   return (
-    <div id="section-3.0-arch" className="w-full report-module-stack scroll-mt-14">
-      <div className="flex flex-wrap items-baseline justify-between gap-4">
-        <ReportSectionHeader title="顶层架构：四道安全防线（L0 ➔ L3）" />
+    <div id="section-3.0-arch" className="border-y border-[#e5e2da] bg-[#faf9f6] scroll-mt-16">
+      {/* 极简标题栏（与 2.0 云盾三层架构保持统一） */}
+      <div className="flex flex-wrap items-baseline justify-between gap-3 px-4 sm:px-5 py-3 bg-[#f3f1ec]/70">
+        <span className="text-[15px] font-bold text-[#141413] tracking-tight">
+          L0–L3 四道安全防线架构
+        </span>
         <div className="flex items-center gap-5 text-xs font-medium text-[#57534e]">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 bg-[#9a3412] inline-block" />
@@ -80,16 +82,10 @@ export const SafetyArchitectureDiagram: React.FC = () => {
         </div>
       </div>
 
-      <div className="report-thesis-rule">
-        {highlightNumbers(
-          "推进节奏：先通过 [[L2 关群留痕]]与 [[L3 日巡追责]]立即止血见效，再推进 [[L0 分级授权]]与 [[L1 跨体系收口]]的底层改造（未完项与红利校验转入 4.3 收口）。"
-        )}
-      </div>
-
       {/* 自上而下四层结构矩阵 */}
-      <div className="border-t-[2px] border-t-[#141413] border-b border-b-[#cfcbc2] bg-[#faf9f6]">
+      <div className="border-t-[1.5px] border-t-[#141413] bg-[#faf9f6]">
         {/* 桌面端列头 */}
-        <div className="hidden lg:grid lg:grid-cols-[196px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_148px] gap-x-6 px-5 py-2.5 bg-[#f3f1ec] border-b border-[#dcd8ce] text-[12.5px] font-bold text-[#57534e]">
+        <div className="hidden lg:grid lg:grid-cols-[196px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_156px] gap-x-6 px-5 py-2.5 bg-[#f3f1ec] border-b border-[#dcd8ce] text-[12.5px] font-bold text-[#57534e]">
           <div>防线层级 · 定位</div>
           <div>改造前问题</div>
           <div>核心变化</div>

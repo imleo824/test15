@@ -19,7 +19,7 @@ const sensitiveMonitorRows = [
     item: "红利类型派错",
     metric: "161 人",
     trend: "涉及 3.73 万（环比 -89.83%）",
-    detail: "日复核退回；涉资 3.73 万，较 Q2（36.69 万）下降 [[89.83%]]。",
+    detail: "日复核退回；涉资 3.73 万，较 Q2（36.69 万）下降 89.83%。",
     tone: "good" as const,
   },
   {
@@ -40,7 +40,7 @@ const sensitiveMonitorRows = [
     item: "用户信息修改",
     metric: "15,135 条",
     trend: "错漏 192 条（环比 -22.58%）",
-    detail: "核查漏记/错记 192 条，较 Q2（248 条）下降 [[22.58%]]。",
+    detail: "核查漏记/错记 192 条，较 Q2（248 条）下降 22.58%。",
     tone: "neutral" as const,
   },
   {
@@ -54,7 +54,7 @@ const sensitiveMonitorRows = [
     item: "数据导出监测",
     metric: "43,087 次",
     trend: "环比 -21.68% · 未发现泄露",
-    detail: "人工与系统双向复核未发现泄露；较 Q2（55,017 次）下降 [[21.68%]]。",
+    detail: "人工与系统双向复核未发现泄露；较 Q2（55,017 次）下降 21.68%。",
     tone: "good" as const,
   },
 ];
@@ -89,7 +89,7 @@ export const InternalControlSection: React.FC = () => {
   return (
     <div id="section-internal-control" className="report-subsection-stack">
       {/* L3.1 敏感信息监控 */}
-      <div id="section-l3.1" className="report-module-stack scroll-mt-14">
+      <div id="section-l3.1" className="report-module-stack scroll-mt-16">
         <ReportSubsectionHeader
           title="L3.1 敏感信息监控"
           rightContent={<SectionTrail nodes={L3_CONTROL_NODES} currentIndex={0} />}
@@ -107,8 +107,8 @@ export const InternalControlSection: React.FC = () => {
             <thead>
               <tr>
                 <th className="w-[20%]">监控项目</th>
-                <th className="w-[16%] text-right pr-5">本季规模</th>
-                <th className="w-[24%] pl-5">环比与近期变化</th>
+                <th className="w-[16%] text-right pr-5">Q3 基准规模</th>
+                <th className="w-[24%] pl-5">Q3 环比（较 Q2）</th>
                 <th className="w-[40%]">核查结论与处置</th>
               </tr>
             </thead>
@@ -144,13 +144,13 @@ export const InternalControlSection: React.FC = () => {
             </tbody>
           </table>
         </ReportTableFrame>
-        <p className="text-xs text-[#57534e] tabular-nums">
+        <p className="text-[12.5px] text-[#57534e] leading-relaxed tabular-nums">
           注：以上为 Q3 基准监测数据；Q4 复核延续向好——全站点明文回显降至日均 0–2 条、红利类型错派降至 118 人（2.65 万）、红利流水错派环比回落 28% 至 822 人（12.30 万），数据导出降至 38,400 次且保持零泄露。
         </p>
       </div>
 
       {/* L3.2 稽查违规监控 */}
-      <div id="section-l3.2" className="report-module-stack scroll-mt-14">
+      <div id="section-l3.2" className="report-module-stack scroll-mt-16">
         <ReportSubsectionHeader
           title="L3.2 稽查违规监控"
           rightContent={<SectionTrail nodes={L3_CONTROL_NODES} currentIndex={1} />}
@@ -159,7 +159,9 @@ export const InternalControlSection: React.FC = () => {
         {/* 挽损总计与构成比例 */}
         <div className="bg-[#f3f1ec] px-5 sm:px-7 py-5 space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-3 tabular-nums">
-            <div className="text-xs font-semibold text-[#57534e]">稽查处理与挽回总计</div>
+            <div className="text-xs font-semibold text-[#57534e]">
+              2026 全年稽查处理与挽回总计（内控审计 U 计价口径）
+            </div>
             <strong className="text-2xl sm:text-[28px] font-bold text-[#1b3b82] tracking-tight leading-none">
               192 人 · 63,423 U
             </strong>
@@ -193,7 +195,7 @@ export const InternalControlSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 统一对照表：本季度新增（2 项）与上季度已有（3 项）合并单表呈现 */}
+        {/* 统一对照表：年内新增（2 项）与常规巡检（3 项）合并单表呈现 */}
         <div className="report-module-stack pt-2">
           <ReportSubmoduleHeader
             title="日常稽查项目对照"
@@ -211,7 +213,7 @@ export const InternalControlSection: React.FC = () => {
               <tbody>
                 {newAuditRows.map((row) => (
                   <tr key={row.title} className="bg-[#f3f1ec]/45">
-                    <td className="font-semibold text-[#1b3b82] whitespace-nowrap">本季度新增</td>
+                    <td className="font-semibold text-[#1b3b82] whitespace-nowrap">年内新增</td>
                     <td className="font-semibold text-[#141413]">{row.title}</td>
                     <td className="text-[#141413] leading-relaxed">{highlightNumbers(row.content)}</td>
                   </tr>

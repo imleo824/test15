@@ -78,14 +78,13 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
             </p>
           </div>
         </div>
-        <p className="text-xs text-[#57534e] tabular-nums">
+        <p className="text-[12.5px] text-[#57534e] leading-relaxed tabular-nums">
           {highlightNumbers("注：双轨均须「特征命中 + 投注作弊坐实」双确认才整批封控；Q4 全网团伙累计拦截约 [[3,920 万]]，综合误伤率压降至 [[0.08%]] 以下。")}
         </p>
       </div>
 
+      {/* 三个独立方向模块：统一采用上下结构（机制说明 -> 宽幅架构图 -> 案例明细与结果） */}
       <div className="space-y-16">
-        {/* 三个独立方向模块：统一采用上下结构（机制说明 -> 宽幅架构图 -> 案例明细与结果） */}
-        <div className="space-y-16">
           {/* 方向 01：有关联团伙 */}
           <div className="flex flex-col gap-5">
             <div className="pb-2 border-b border-[#e5e2da]">
@@ -321,9 +320,9 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                   <text x="857.5" y="57" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">跨站潜伏</text>
                 </g>
 
-                <text x="245" y="47" textAnchor="middle" fill="#78716c" fontSize="16" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
-                <text x="490" y="47" textAnchor="middle" fill="#78716c" fontSize="16" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
-                <text x="735" y="47" textAnchor="middle" fill="#78716c" fontSize="16" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
+                <text x="245" y="47" textAnchor="middle" fill="#635e59" fontSize="16" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
+                <text x="490" y="47" textAnchor="middle" fill="#635e59" fontSize="16" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
+                <text x="735" y="47" textAnchor="middle" fill="#635e59" fontSize="16" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
 
                 <text x="490" y="91" textAnchor="middle" fill="#57534e" fontSize="13.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
                   硬件与资金 0 重合（设备 / IP / 卡 / 币全隔离）
@@ -424,7 +423,6 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
       </div>
     </div>
   );

@@ -71,7 +71,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
     : null;
 
   return (
-    <div className="h-full flex flex-col justify-between bg-[#faf9f6] border border-[#e5e2da] p-4 space-y-3">
+    <div className="h-full flex flex-col justify-between space-y-3">
       {/* 标题与图例 */}
       <div className="space-y-2">
         <div className="space-y-0.5">
@@ -168,8 +168,8 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y={TOP_Y - 14}
                   width={PAIR_W + 24}
                   height={BASE_Y - TOP_Y + 76}
-                  fill={isHovered ? "#f3f1ec" : "transparent"}
-                  fillOpacity={isHovered ? 0.9 : 0}
+                  fill={isHovered ? "#faf9f6" : "transparent"}
+                  fillOpacity={isHovered ? 0.8 : 0}
                 />
 
                 {/* 柱 1：含流水 */}
@@ -183,7 +183,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   fontWeight={700}
                   fontFamily="var(--font-sans, sans-serif)"
                   paintOrder="stroke fill"
-                  stroke="#faf9f6"
+                  stroke="#f3f1ec"
                   strokeWidth={3.5}
                   strokeLinejoin="round"
                 >
@@ -212,7 +212,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   fontWeight={700}
                   fontFamily="var(--font-sans, sans-serif)"
                   paintOrder="stroke fill"
-                  stroke="#faf9f6"
+                  stroke="#f3f1ec"
                   strokeWidth={3.5}
                   strokeLinejoin="round"
                 >

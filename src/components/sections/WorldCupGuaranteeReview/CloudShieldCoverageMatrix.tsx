@@ -367,7 +367,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           ],
         }}
         strategies={{
-          summary: "将 8 大场馆玩法特征与通用风控交叉封装为 16 维规则矩阵，由系统自动拦截与分流。",
+          summary: "将 8 大场馆玩法与通用风控封装为 16 维能力矩阵（底层由 52 项策略与 108 项特征支撑），自动拦截分流。",
           points: [
             { label: "玩法+通用交叉", text: "覆盖 [[01–09]] 场馆玩法作弊及 [[10–16]] 高危与通用风控，作弊号难绕开。" },
             { label: "直出分级放行", text: "常规低风险系统直接秒放，异常与强关联自动拦截或转人工深挖。" },
@@ -377,7 +377,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           summary: "16 维规则矩阵于 26 Q4 稳定运行，系统综合识别准确率与直出占比显著跃升。",
           points: [
             { label: "系统准度领跑", text: "26 Q4 系统综合识别准确率达 [[99.928%]]（差错率仅 [[0.072%]]，显著优于人工）。" },
-            { label: "大盘大幅分流", text: "系统直出升至 [[65.0%]]（较年初 [[50.0%]] +15pp），后续向 [[75%]]–[[80%]] 稳慎演进。" },
+            { label: "大盘大幅分流", text: "系统直出升至 [[65.0%]]（年初约 [[50.0%]]，+15pp），后续向 [[75%]]–[[80%]] 稳慎演进。" },
           ],
         }}
       />
@@ -409,8 +409,8 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
               <span className={`w-4 h-4 inline-block shrink-0 ${PENDING_STYLE.swatch}`} />
               <span>{PENDING_STYLE.label}</span>
             </span>
-            <span className="inline-flex items-center gap-2 text-[#78716c]">
-              <span className="w-4 h-4 bg-[#e8e4db]/80 border border-[#d8d3c9] text-[#9c968c] inline-flex items-center justify-center shrink-0 text-[11px]">
+            <span className="inline-flex items-center gap-2 text-[#635e59]">
+              <span className="w-4 h-4 bg-[#e8e4db]/80 border border-[#d8d3c9] text-[#635e59] inline-flex items-center justify-center shrink-0 text-[11px]">
                 —
               </span>
               <span>暂不涉及</span>
@@ -439,7 +439,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                 key={col.key}
                 className={`${COL_START[cIdx + 1]} row-start-1 bg-[#faf9f6] border-b-2 border-[#141413] px-0.5 py-2.5 text-center flex flex-col justify-between gap-1.5`}
               >
-                <div className="text-[11px] xl:text-xs text-[#78716c] font-semibold tabular-nums leading-none whitespace-nowrap">
+                <div className="text-[11px] xl:text-xs text-[#635e59] font-semibold tabular-nums leading-none whitespace-nowrap">
                   {col.num}
                 </div>
                 <div className="text-sm sm:text-base xl:text-[18px] font-bold text-[#141413] leading-tight whitespace-nowrap">
@@ -539,9 +539,9 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         </div>
       </div>
 
-      <p className="text-xs text-[#57534e] leading-relaxed tabular-nums">
+      <p className="text-[12.5px] text-[#57534e] leading-relaxed tabular-nums">
         {highlightNumbers(
-          "注：12 关联含有关/无关联场景，15 随机主用于组合兜底；已上线 16 维规则矩阵于 26 Q4 全面稳定运行，系统综合识别准确率达 [[99.928%]]（系统差错率 [[0.072%]]）；矩阵内两项待补齐盲区已转入 4.3 排期开发。"
+          "注：12 关联含有关/无关联场景，15 随机主用于组合兜底；矩阵内两类核心盲区（无关联跨平台场馆对打、场馆多钱）已转入 4.3 排期开发。"
         )}
       </p>
     </section>

@@ -37,6 +37,7 @@ const CATEGORY_STRUCTURE_23 = [
 ];
 
 export const AuditOverviewAgentInterception: React.FC = () => {
+  const [showDetailTable, setShowDetailTable] = useState(false);
   const [focusPeakMonths, setFocusPeakMonths] = useState(false);
   const agentTableData = [
     {
@@ -275,13 +276,16 @@ export const AuditOverviewAgentInterception: React.FC = () => {
   const maxMonthTotal = Math.max(...processedData.map((item) => item.totalVal));
 
   return (
-    <div id="section-audit-agent-interception" className="report-module-stack scroll-mt-14">
+    <div id="section-audit-agent-interception" className="report-module-stack scroll-mt-16">
       <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
-        <div className="flex items-baseline gap-2.5">
+        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-xs font-bold text-[#1b3b82] tabular-nums">04</span>
-          <h5 className="text-[16.5px] sm:text-[18px] font-bold text-[#141413] tracking-tight">
+          <h4 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413] tracking-tight">
             代理拦截分析
-          </h5>
+          </h4>
+          <span className="text-xs font-medium text-[#57534e]">
+            1–12 月全口径 · 万元（Q3 占 5,854.86 万）
+          </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={3} />
       </div>
@@ -417,7 +421,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
 
       <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] py-5">
         <div className="pb-4 border-b border-[#e5e2da]">
-          <h4 className="text-[16px] sm:text-[18px] font-bold text-[#141413]">七大类金额结构分布（1–12 月）</h4>
+          <h5 className="text-[16px] sm:text-[18px] font-bold text-[#141413]">七大类金额结构分布（1–12 月）</h5>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-4 pt-4">
           {CATEGORY_STRUCTURE_23.map((cat) => {
@@ -450,20 +454,32 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         </div>
       </div>
 
-      <div className="report-module-stack">
+      <div className="report-module-stack border-t border-[#e5e2da] pt-3">
         <ReportSubmoduleHeader
           title="代理拦截月度明细（1–12 月 · 万元）"
           rightContent={
-            <button
-              type="button"
-              onClick={() => setFocusPeakMonths((prev) => !prev)}
-              className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1 text-xs sm:text-sm font-medium text-[#141413] cursor-pointer"
-            >
-              {focusPeakMonths ? "查看全部 1–12 月" : "只看峰值与近期月份"}
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5 print:hidden">
+              {showDetailTable && (
+                <button
+                  type="button"
+                  onClick={() => setFocusPeakMonths((prev) => !prev)}
+                  className="bg-[#faf9f6] hover:bg-[#e7e4dc] border border-[#dcd8ce] px-3 py-1 text-xs font-medium text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  {focusPeakMonths ? "查看全部 1–12 月" : "只看峰值与近期月份"}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setShowDetailTable((prev) => !prev)}
+                className="bg-[#f3f1ec] hover:bg-[#e7e4dc] border border-[#dcd8ce] px-3 py-1 text-xs font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0"
+              >
+                {showDetailTable ? "收起明细账本" : "展开明细账本（12 个月 · 17,739.2 万）"}
+              </button>
+            </div>
           }
         />
-        <ReportTableFrame>
+        <div className={showDetailTable ? "block" : "hidden print:block"}>
+          <ReportTableFrame>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[13.5px]">
             <thead>
               <tr className="font-semibold text-[#141413]">
@@ -556,7 +572,8 @@ export const AuditOverviewAgentInterception: React.FC = () => {
               </tr>
             </tfoot>
           </table>
-        </ReportTableFrame>
+          </ReportTableFrame>
+        </div>
       </div>
     </div>
   );

@@ -168,7 +168,7 @@ export const PersonnelDistribution: React.FC = () => {
 
             <p className="text-[13px] text-[#292524] leading-[1.6]">
               {highlightNumbers(
-                "清退外包（[[133 人]]）与远程（[[84 人]]）共 [[217 人]]，现有团队全部为场地全职，减少外部接触数据的泄密风险及审核尺度波动。"
+                "年内累计清退外包（[[133 人]]）与远程（[[84 人]]）共 [[217 人]]，补强场地全职 [[49 人]]（净减 168 人）；现有团队全部为场地全职，消除外部泄密与尺度波动。"
               )}
             </p>
           </div>
@@ -218,7 +218,7 @@ export const PersonnelDistribution: React.FC = () => {
 
             <p className="text-[13px] text-[#292524] leading-[1.6]">
               {highlightNumbers(
-                "云盾分流常规提款后，人工审单量较 7 月峰值下降 [[46.9%]]（详见 2.4），场地全职集中处理高危疑难单（按月均 [[500 万]]总单量折算）。"
+                "按组织全盘口径（平台月均 [[500 万]]总单 ÷ 总在职人数）衡量承载效率；云盾接走常规单后，人工队列聚焦剩余 [[35%]] 高危单，审单量较 7 月峰值降 [[46.9%]]（见 2.4）。"
               )}
             </p>
           </div>
@@ -280,7 +280,7 @@ export const PersonnelDistribution: React.FC = () => {
               title="人数变化"
               rightContent={
                 <ReportChartLegend
-                  className="!gap-x-3.5 !text-xs"
+                  compact
                   items={[
                     { label: "场地全职", color: chartColors.ink },
                     { label: "外包", color: "#9c968c" },
@@ -360,7 +360,7 @@ export const PersonnelDistribution: React.FC = () => {
               </div>
 
               <p className="text-[12.5px] text-[#57534e] leading-relaxed border-t border-[#e5e2da] pt-2.5 tabular-nums">
-                注：年内累计清退外包 133 人与远程 84 人（共 217 人，含年初至年中滚动清退及场地全职补强），总编制由年初峰值 524 人净减 168 人至 26 Q4 的 356 人（100% 场地全职，与 0.2 一致）。
+                注：年内累计清退外包 133 人与远程 84 人（共 217 人），同步补强场地全职 49 人，总编制由年初峰值 524 人净减 168 人至 26 Q4 的 356 人（100% 场地全职）。
               </p>
             </div>
           </div>
@@ -371,7 +371,7 @@ export const PersonnelDistribution: React.FC = () => {
               title="人员分布"
               rightContent={
                 <ReportChartLegend
-                  className="!gap-x-3 !text-xs"
+                  compact
                   items={[
                     { label: "26 Q1", color: QUARTER_COLORS.q1 },
                     { label: "26 Q2", color: QUARTER_COLORS.q2 },

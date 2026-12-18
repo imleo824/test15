@@ -20,28 +20,28 @@ const governanceCategories = [
     name: "非必要群聊",
     status: "100% 清零",
     isDone: true,
-    measure: "关停无业务支撑或可被系统替代的对接群 [[20+]] 个，减少无痕报单。",
+    measure: "关停无业务支撑或可被系统替代的对接群 20+ 个，减少无痕报单。",
   },
   {
     id: "02",
     name: "日常讨论群",
     status: "100% 收紧",
     isDone: true,
-    measure: "严控进出并收紧发言权限，仅作沟通、[[严禁在群内发风控单据]]。",
+    measure: "严控进出并收紧发言权限，仅作沟通、严禁在群内发风控单据。",
   },
   {
     id: "03",
     name: "高敏审核群",
     status: "100% 转工单",
     isDone: true,
-    measure: "红利、扣款、复审、上标、禁用等高敏业务[[全部迁入后台工单]]。",
+    measure: "红利、扣款、复审、上标、禁用等高敏业务全部迁入后台工单。",
   },
   {
     id: "04",
     name: "低敏咨询群",
     status: "待配合切换",
     isDone: false,
-    measure: "不含敏感信息的催单核对，[[待对接方工单上线后迁出并关停]]（排期 27 年 1 月）。",
+    measure: "不含敏感信息的催单核对，待对接方工单上线后迁出并关停（排期 27 年 1 月）。",
   },
 ];
 
@@ -52,7 +52,7 @@ const sourceFixes = [
     status: "已解决",
     isDone: true,
     problem: "输光后未自动解锁，引发大量人工解锁申请。",
-    fix: "[[未新建解锁工单]]，改由系统识别输光后自动解锁，压降约 [[15%–20%]] 无效单。",
+    fix: "未新建解锁工单，改由系统识别输光后自动解锁，压降约 [[15%–20%]] 无效单。",
   },
   {
     id: "02",
@@ -60,7 +60,7 @@ const sourceFixes = [
     status: "待解决",
     isDone: false,
     problem: "流水计算口径偏差引发大量客服咨询与逐笔核对。",
-    fix: "[[未新建查流水工单]]，直接修准流水口径并前端清晰透传，预计压降约 [[30%]] 无效单（排期 27 Q1）。",
+    fix: "未新建查流水工单，直接修准流水口径并前端清晰透传，预计压降约 [[30%]] 无效单（排期 27 Q1）。",
   },
 ];
 
@@ -70,77 +70,77 @@ const governanceItems: GovernanceItem[] = [
     name: "到账核实流程",
     riskLevel: "低风险",
     method: "已取消",
-    actionDetails: "入款由[[支付系统自动核对]]，取消风控与财务跨岗二次确认。",
+    actionDetails: "入款由支付系统自动核对，取消风控与财务跨岗二次确认。",
   },
   {
     id: "02",
     name: "大额代存核实",
     riskLevel: "低风险",
     method: "已取消",
-    actionDetails: "代存真伪改在[[入款前与代理端核对]]，取消拉群确认。",
+    actionDetails: "代存真伪改在入款前与代理端核对，取消拉群确认。",
   },
   {
     id: "03",
     name: "代存性质核实",
     riskLevel: "低风险",
     method: "已取消",
-    actionDetails: "统一代理端与系统的存款口径，[[不再拉群核实]]。",
+    actionDetails: "统一代理端与系统的存款口径，不再拉群核实。",
   },
   {
     id: "04",
     name: "场馆解锁流程",
     riskLevel: "低风险",
     method: "系统替代",
-    actionDetails: "内嵌游戏输光后[[系统自动解锁]]，取消线下群申请解锁。",
+    actionDetails: "内嵌游戏输光后系统自动解锁，取消线下群申请解锁。",
   },
   {
     id: "05",
     name: "红利审核流程",
     riskLevel: "高风险",
     method: "系统替代",
-    actionDetails: "停掉线下群核对红利，全部转入[[后台工单]]处理。",
+    actionDetails: "停掉线下群核对红利，全部转入后台工单处理。",
   },
   {
     id: "06",
     name: "审核扣款流程",
     riskLevel: "高风险",
     method: "系统替代",
-    actionDetails: "扣款由[[系统接口自动执行]]，禁止在群里发单扣款。",
+    actionDetails: "扣款由系统接口自动执行，禁止在群里发单扣款。",
   },
   {
     id: "07",
     name: "审核复审流程",
     riskLevel: "高风险",
     method: "系统替代",
-    actionDetails: "出款复审全部走[[后台复审工单]]，[[100% 留档可查]]。",
+    actionDetails: "出款复审全部走后台复审工单，100% 留档可查。",
   },
   {
     id: "08",
     name: "上标下标流程",
     riskLevel: "高风险",
     method: "系统替代",
-    actionDetails: "上标、下标改走[[后台工单审批]]，通过后系统自动打标。",
+    actionDetails: "上标、下标改走后台工单审批，通过后系统自动打标。",
   },
   {
     id: "09",
     name: "备注审核流程",
     riskLevel: "高风险",
     method: "系统替代",
-    actionDetails: "自动识别高风险备注并[[标红提醒]]，防止漏看。",
+    actionDetails: "自动识别高风险备注并标红提醒，防止漏看。",
   },
   {
     id: "10",
     name: "资料审核流程",
     riskLevel: "高风险",
     method: "系统替代",
-    actionDetails: "实名及隐私资料转入[[后台工单分级审批]]，全程留痕。",
+    actionDetails: "实名及隐私资料转入后台工单分级审批，全程留痕。",
   },
   {
     id: "11",
     name: "会员禁用流程",
     riskLevel: "高风险",
     method: "系统替代",
-    actionDetails: "封号禁用必须走[[后台工单审批]]，防止单人私下操作。",
+    actionDetails: "封号禁用必须走后台工单审批，防止单人私下操作。",
   },
 ];
 
@@ -148,7 +148,7 @@ export const TgGovernanceSection: React.FC = () => {
   return (
     <div id="section-tg-governance" className="report-subsection-stack">
       {/* L2.1 群聊分类收口与源头减单 */}
-      <div id="section-l2.1" className="report-module-stack scroll-mt-14">
+      <div id="section-l2.1" className="report-module-stack scroll-mt-16">
         <ReportSubsectionHeader
           title="L2.1 线下群分类收口与源头减单"
           rightContent={<SectionTrail nodes={L2_GOVERNANCE_NODES} currentIndex={0} />}
@@ -224,7 +224,7 @@ export const TgGovernanceSection: React.FC = () => {
       </div>
 
       {/* L2.2 高频业务线上工单改造清单 */}
-      <div id="section-l2.2" className="report-module-stack scroll-mt-14">
+      <div id="section-l2.2" className="report-module-stack scroll-mt-16">
         <ReportSubsectionHeader
           title="L2.2 线上工单改造清单（11 项全部落地）"
           rightContent={<SectionTrail nodes={L2_GOVERNANCE_NODES} currentIndex={1} />}

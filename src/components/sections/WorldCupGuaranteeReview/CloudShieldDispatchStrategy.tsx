@@ -143,11 +143,11 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             派单方式演进 · 从平均摊派到即时人单匹配
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-            <span className="text-[15.5px] sm:text-[16.5px] font-semibold text-[#78716c]">
+            <span className="text-[15.5px] sm:text-[16.5px] font-semibold text-[#635e59]">
               机械轮流平均分单
             </span>
             <svg
-              className="w-5 h-3 text-[#78716c] shrink-0"
+              className="w-5 h-3 text-[#635e59] shrink-0"
               viewBox="0 0 24 12"
               fill="none"
               stroke="currentColor"

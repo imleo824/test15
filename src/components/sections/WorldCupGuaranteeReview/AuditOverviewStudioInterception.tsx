@@ -48,6 +48,7 @@ const STUDIO_CATEGORY_BARS = [
 ];
 
 export const AuditOverviewStudioInterception: React.FC = () => {
+  const [showDetailTable, setShowDetailTable] = useState(false);
   const [focusCoreSites, setFocusCoreSites] = useState(false);
   const studioData = [
     {
@@ -153,13 +154,16 @@ export const AuditOverviewStudioInterception: React.FC = () => {
   ];
 
   return (
-    <div id="section-audit-studio-interception" className="report-module-stack scroll-mt-14">
+    <div id="section-audit-studio-interception" className="report-module-stack scroll-mt-16">
       <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
-        <div className="flex items-baseline gap-2.5">
+        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-xs font-bold text-[#1b3b82] tabular-nums">05</span>
-          <h5 className="text-[16.5px] sm:text-[18px] font-bold text-[#141413] tracking-tight">
+          <h4 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413] tracking-tight">
             工作室拦截明细
-          </h5>
+          </h4>
+          <span className="text-xs font-medium text-[#57534e]">
+            7–9 月单季详表 · 万元（Q4 回落至约 3,920 万）
+          </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={4} />
       </div>
@@ -170,7 +174,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
           <div className="text-xs font-medium text-[#57534e]">7–9 月工作室拦截总额</div>
           <div className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">4,504.27 万</div>
           <div className="text-xs text-[#57534e] pt-0.5">
-            {highlightNumbers("Q1–Q2 月均约 1,380 万；Q4 收敛至约 3,920 万")}
+            {highlightNumbers("Q1–Q2 月均约 1,380 万；Q4 全季收敛至约 3,920 万（较 Q3 回落 13.0%）")}
           </div>
         </div>
         <div className="space-y-1 pt-3 sm:pt-0 sm:pl-8">
@@ -258,7 +262,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
 
         <div className="lg:col-span-5 border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] py-5 flex flex-col justify-between">
           <div className="pb-3 border-b border-[#e5e2da]">
-            <h4 className="text-[16px] sm:text-[18px] font-bold text-[#141413]">六大作弊品类结构（7–9 月）</h4>
+            <h5 className="text-[16px] sm:text-[18px] font-bold text-[#141413]">六大作弊品类结构（7–9 月）</h5>
           </div>
           <div className="py-4 space-y-4 flex-1 flex flex-col justify-center">
             {STUDIO_CATEGORY_BARS.map((cat) => (
@@ -281,20 +285,32 @@ export const AuditOverviewStudioInterception: React.FC = () => {
         </div>
       </div>
 
-      <div className="report-module-stack">
+      <div className="report-module-stack border-t border-[#e5e2da] pt-3">
         <ReportSubmoduleHeader
           title="工作室拦截站点与分类明细（7–9 月 · 万元）"
           rightContent={
-            <button
-              type="button"
-              onClick={() => setFocusCoreSites((prev) => !prev)}
-              className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1 text-xs sm:text-sm font-medium text-[#141413] cursor-pointer"
-            >
-              {focusCoreSites ? "查看全部 10 站" : "只看 Top 5 重点站"}
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5 print:hidden">
+              {showDetailTable && (
+                <button
+                  type="button"
+                  onClick={() => setFocusCoreSites((prev) => !prev)}
+                  className="bg-[#faf9f6] hover:bg-[#e7e4dc] border border-[#dcd8ce] px-3 py-1 text-xs font-medium text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  {focusCoreSites ? "查看全部 10 站" : "只看 Top 5 重点站"}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setShowDetailTable((prev) => !prev)}
+                className="bg-[#f3f1ec] hover:bg-[#e7e4dc] border border-[#dcd8ce] px-3 py-1 text-xs font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0"
+              >
+                {showDetailTable ? "收起明细账本" : "展开明细账本（10 站 · 4,504.27 万）"}
+              </button>
+            </div>
           }
         />
-        <ReportTableFrame>
+        <div className={showDetailTable ? "block" : "hidden print:block"}>
+          <ReportTableFrame>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[13.5px]">
             <thead>
               <tr className="font-semibold text-[#141413]">
@@ -384,7 +400,8 @@ export const AuditOverviewStudioInterception: React.FC = () => {
               </tr>
             </tfoot>
           </table>
-        </ReportTableFrame>
+          </ReportTableFrame>
+        </div>
       </div>
     </div>
   );

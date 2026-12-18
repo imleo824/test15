@@ -59,7 +59,7 @@ export const SecurityUpgradeSection: React.FC = () => {
           <thead>
             <tr>
               <th className="w-[18%]">治理维度</th>
-              <th className="w-[19%] pl-3.5!">具体场景</th>
+              <th className="w-[19%] pl-3.5">具体场景</th>
               <th className="w-[9%]">状态</th>
               <th className="w-[27%]">存在问题</th>
               <th className="w-[27%]">治理措施</th>
@@ -82,10 +82,14 @@ export const SecurityUpgradeSection: React.FC = () => {
                       {row.categoryTitle}
                     </td>
                   )}
-                  <td className="pl-3.5! font-semibold text-[#141413] align-top">
+                  <td className="pl-3.5 font-semibold text-[#141413] align-top">
                     {row.name}
                   </td>
-                  <td className="align-top whitespace-nowrap text-[#1b3b82] font-semibold">
+                  <td
+                    className={`align-top whitespace-nowrap font-semibold ${
+                      row.status === "执行中" ? "text-[#1b3b82]" : "text-[#9a3412]"
+                    }`}
+                  >
                     {row.status}
                   </td>
                   <td className="text-[#57534e] leading-relaxed align-top">

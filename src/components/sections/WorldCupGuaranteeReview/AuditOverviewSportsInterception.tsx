@@ -29,6 +29,7 @@ const VENUE_RATE_SHIFTS: RateShiftItem[] = [
 ];
 
 export const AuditOverviewSportsInterception: React.FC = () => {
+  const [showDetailTable, setShowDetailTable] = useState(false);
   const [focusCoreSites, setFocusCoreSites] = useState(false);
 
   const scaleMin = 5.4;
@@ -39,7 +40,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
   const renderRateTrackBlock = (title: string, items: RateShiftItem[]) => (
     <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] pt-5 pb-6 space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h4 className="text-[17px] sm:text-[18px] font-bold text-[#141413]">{title}</h4>
+        <h5 className="text-[17px] sm:text-[18px] font-bold text-[#141413]">{title}</h5>
         <div className="flex items-center gap-4 text-xs text-[#57534e] tabular-nums">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full border-2 border-[#78716c] bg-[#faf9f6]" />
@@ -256,13 +257,16 @@ export const AuditOverviewSportsInterception: React.FC = () => {
   };
 
   return (
-    <div id="section-audit-sports-interception" className="report-module-stack scroll-mt-14">
+    <div id="section-audit-sports-interception" className="report-module-stack scroll-mt-16">
       <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
-        <div className="flex items-baseline gap-2.5">
+        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-xs font-bold text-[#1b3b82] tabular-nums">03</span>
-          <h5 className="text-[16.5px] sm:text-[18px] font-bold text-[#141413] tracking-tight">
+          <h4 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413] tracking-tight">
             体育拦截分析
-          </h5>
+          </h4>
+          <span className="text-xs font-medium text-[#57534e]">
+            26 Q3 基准明细 · 万元 / %
+          </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={2} />
       </div>
@@ -271,14 +275,14 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       <div className="bg-[#f3f1ec] px-6 sm:px-8 py-5 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-4 tabular-nums">
           <div className="space-y-1">
-            <div className="text-xs font-medium text-[#57534e]">批量打水主导占比（11,573.25 万）</div>
+            <div className="text-xs font-medium text-[#57534e]">Q3 批量打水主导占比（11,573.25 万）</div>
             <div className="flex items-baseline gap-2.5">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#1b3b82] leading-none">83.44%</strong>
               <span className="text-xs text-[#57534e]">+ 打负/租卖号 9.56% = 93.00%</span>
             </div>
           </div>
           <div className="space-y-1">
-            <div className="text-xs font-medium text-[#57534e]">Top 3 站点集中度（4 / 6+9 / 8 站）</div>
+            <div className="text-xs font-medium text-[#57534e]">Q3 Top 3 站点集中度（4 / 6+9 / 8 站）</div>
             <div className="flex items-baseline gap-2.5">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">59.89%</strong>
               <span className="text-xs text-[#57534e]">8,306.82 万 · 仅 4 站 37.94%</span>
@@ -308,20 +312,32 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         )}
       </div>
 
-      <div className="report-module-stack">
+      <div className="report-module-stack border-t border-[#e5e2da] pt-3">
         <ReportSubmoduleHeader
           title="体育拦截分类与站点明细（Q3 · 万元）"
           rightContent={
-            <button
-              type="button"
-              onClick={() => setFocusCoreSites((prev) => !prev)}
-              className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1 text-xs sm:text-sm font-medium text-[#141413] cursor-pointer"
-            >
-              {focusCoreSites ? "查看全部 10 站" : "只看 Top 5 重点站"}
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5 print:hidden">
+              {showDetailTable && (
+                <button
+                  type="button"
+                  onClick={() => setFocusCoreSites((prev) => !prev)}
+                  className="bg-[#faf9f6] hover:bg-[#e7e4dc] border border-[#dcd8ce] px-3 py-1 text-xs font-medium text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  {focusCoreSites ? "查看全部 10 站" : "只看 Top 5 重点站"}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setShowDetailTable((prev) => !prev)}
+                className="bg-[#f3f1ec] hover:bg-[#e7e4dc] border border-[#dcd8ce] px-3 py-1 text-xs font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0"
+              >
+                {showDetailTable ? "收起明细账本" : "展开明细账本（10 站 · 13,870.01 万）"}
+              </button>
+            </div>
           }
         />
-        <ReportTableFrame>
+        <div className={showDetailTable ? "block" : "hidden print:block"}>
+          <ReportTableFrame>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[13.5px]">
             <thead>
               <tr className="font-semibold text-[#141413]">
@@ -400,7 +416,8 @@ export const AuditOverviewSportsInterception: React.FC = () => {
               </tr>
             </tfoot>
           </table>
-        </ReportTableFrame>
+          </ReportTableFrame>
+        </div>
       </div>
     </div>
   );

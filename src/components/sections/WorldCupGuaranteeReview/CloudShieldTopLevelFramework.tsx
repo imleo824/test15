@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ReportSectionHeader, ReportTableFrame, SectionTrail } from "../../ReportSections";
 import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
 import { highlightNumbers, CLOUD_SHIELD_NODES } from "./utils";
@@ -14,7 +14,7 @@ const coreProcessRows = [
     id: "02",
     stage: "审核",
     before: "只按粗放金额转人、没有评分，人工跨多个三方后台逐笔查",
-    now: "50+ 策略和 100+ 特征自动算分并直连场馆，低风险秒放，超线或高危转人审（10 分钟内完结）",
+    now: "52 项策略和 108 项特征自动算分并直连场馆，低风险秒放，超线或高危转人审（10 分钟内完结）",
   },
   {
     id: "03",
@@ -46,7 +46,7 @@ const confidentialityNotes = [
   {
     id: "01",
     title: "最小范围知晓与归档",
-    desc: "规则、参数和权重执行[[“最小范围知晓”]]，不外传并定期离线归档。",
+    desc: "规则、参数和权重执行[[「最小范围知晓」]]，不外传并定期离线归档。",
   },
   {
     id: "02",
@@ -55,8 +55,8 @@ const confidentialityNotes = [
   },
   {
     id: "03",
-    title: "上百特征每周调参",
-    desc: "覆盖 100+ 特征与核心参数，对照线上结果[[每周微调]]，不让规则僵化。",
+    title: "108 项特征每周调参",
+    desc: "覆盖 [[108 项]]特征与核心参数，对照线上结果[[每周微调]]，不让规则僵化。",
   },
   {
     id: "04",
@@ -66,6 +66,57 @@ const confidentialityNotes = [
 ];
 
 export const CloudShieldTopLevelFramework: React.FC = () => {
+  const [isProjected, setIsProjected] = useState(false);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const enteredNativeRef = useRef(false);
+
+  useEffect(() => {
+    if (!isProjected) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsProjected(false);
+        if (document.fullscreenElement) {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+    };
+    const onFullscreenChange = () => {
+      if (enteredNativeRef.current && !document.fullscreenElement) {
+        enteredNativeRef.current = false;
+        setIsProjected(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("fullscreenchange", onFullscreenChange);
+    };
+  }, [isProjected]);
+
+  const toggleProjection = () => {
+    if (!isProjected) {
+      setIsProjected(true);
+      const target = stageRef.current;
+      if (target?.requestFullscreen) {
+        target
+          .requestFullscreen()
+          .then(() => {
+            enteredNativeRef.current = true;
+          })
+          .catch(() => {
+            enteredNativeRef.current = false;
+          });
+      }
+    } else {
+      setIsProjected(false);
+      enteredNativeRef.current = false;
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+  };
+
   return (
     <div id="section-2.1" className="scroll-mt-16 report-module-stack">
       <ReportSectionHeader
@@ -84,7 +135,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
         strategies={{
           summary: "建成「01 上标 ➔ 06 复盘」线上闭环，并以四段分权保障规则保密。",
           points: [
-            { label: "全链路线上化", text: "[[50+]] 策略与 [[100+]] 特征算分直连场馆，[[100%]] 走后台工单留痕及放款后巡检。" },
+            { label: "全链路线上化", text: "[[52 项]]策略与 [[108 项]]特征算分直连场馆，[[100%]] 走后台工单留痕及放款后巡检。" },
             { label: "分权周调参", text: "特征、规则、算分、派单四段分权保密，每周回溯 [[500+]] 样本迭代 01–05 规则。" },
           ],
         }}
@@ -98,30 +149,28 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
       />
 
       <div className="report-module-stack">
-        <div className="flex flex-col gap-3 shrink-0">
-
         <ReportTableFrame>
-          <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[760px]">
+          <table className="report-standard-table report-standard-table--compact report-standard-table--dense w-full text-left border-collapse min-w-[760px]">
             <thead>
               <tr>
-                <th className="w-[14%] py-1.5!">核心流程</th>
-                <th className="w-[34%] py-1.5!">原来做法</th>
-                <th className="w-[52%] py-1.5!">现在机制</th>
+                <th className="w-[14%]">核心流程</th>
+                <th className="w-[34%]">原来做法</th>
+                <th className="w-[52%]">现在机制</th>
               </tr>
             </thead>
             <tbody className="tabular-nums text-[13px]">
               {coreProcessRows.map((row) => (
                 <tr key={row.id}>
-                  <td className="align-top py-1.5! font-bold text-[#141413] whitespace-nowrap">
+                  <td className="align-top font-bold text-[#141413] whitespace-nowrap">
                     <span className="text-[#1b3b82] font-semibold text-xs mr-1.5">
                       {row.id}
                     </span>
                     {row.stage}
                   </td>
-                  <td className="text-[#57534e] align-top py-1.5! leading-snug">
+                  <td className="text-[#57534e] align-top leading-snug">
                     {row.before}
                   </td>
-                  <td className="text-[#141413] align-top py-1.5! leading-snug">
+                  <td className="text-[#141413] align-top leading-snug">
                     {highlightNumbers(row.now)}
                   </td>
                 </tr>
@@ -129,27 +178,42 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             </tbody>
           </table>
         </ReportTableFrame>
-      </div>
 
-      {/* 流程图画幅 + 底部规则保密防护备注：整体适配投屏单屏视野 */}
-      <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-[#f3f1ec]/55 border-y border-[#e5e2da] px-4 py-3 sm:px-5 lg:px-6 lg:py-3.5 gap-2.5">
+      {/* 流程图画幅 + 底部规则保密防护备注：整体适配投屏单屏视野与全屏投屏 */}
+      <div
+        ref={stageRef}
+        className={
+          isProjected
+            ? "fixed inset-0 z-50 bg-[#f3f1ec] p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-3 overflow-auto"
+            : "w-full flex-1 flex flex-col justify-between min-h-0 bg-[#f3f1ec]/55 border-y border-[#e5e2da] px-4 py-3 sm:px-5 lg:px-6 lg:py-3.5 gap-2.5"
+        }
+      >
         <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#e5e2da] shrink-0">
           <span className="text-sm font-bold text-[#141413] tracking-tight">
             云盾审核流程图（01 上标 ➔ 06 复盘）
           </span>
-          <div className="hidden lg:flex items-center gap-5 text-xs text-[#57534e] font-medium">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-4 h-[1.5px] bg-[#57534e] inline-block" />
-              <span>业务主流程</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-[#1b3b82]">
-              <span className="w-3 h-3 border-[1.5px] border-[#1b3b82] bg-[#faf9f6] rotate-45 inline-block scale-75" />
-              <span>策略判定网关</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-[#1b3b82]">
-              <span className="w-4 border-t-[1.5px] border-dashed border-[#1b3b82] inline-block" />
-              <span>违规策略扫描</span>
-            </span>
+          <div className="flex flex-wrap items-center gap-4 sm:gap-5">
+            <div className="hidden lg:flex items-center gap-5 text-xs text-[#57534e] font-medium">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-4 h-[1.5px] bg-[#57534e] inline-block" />
+                <span>业务主流程</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[#1b3b82]">
+                <span className="w-3 h-3 border-[1.5px] border-[#1b3b82] bg-[#faf9f6] rotate-45 inline-block scale-75" />
+                <span>策略判定网关</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[#1b3b82]">
+                <span className="w-4 border-t-[1.5px] border-dashed border-[#1b3b82] inline-block" />
+                <span>违规策略扫描</span>
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={toggleProjection}
+              className="hidden lg:inline-block print:hidden bg-[#faf9f6] hover:bg-[#e7e4dc] border border-[#cfcbc2] px-3 py-1 text-xs font-semibold text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
+            >
+              {isProjected ? "退出投屏 (ESC)" : "全屏投屏"}
+            </button>
           </div>
         </div>
 
@@ -175,7 +239,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <text x="88" y="205" textAnchor="middle" fill="#141413" fontSize="16.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 预警上标
               </text>
-              <text x="88" y="226" textAnchor="middle" fill="#57534e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="88" y="226" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 提款前预警&打标
               </text>
             </g>
@@ -192,9 +256,9 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 02 审核 · 风险算分
               </text>
               <text x="270" y="202" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                50+ 策略 / 场馆直连
+                52 项策略 / 场馆直连
               </text>
-              <text x="270" y="224" textAnchor="middle" fill="#57534e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="270" y="224" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 分值累加 + 高危组合判定
               </text>
             </g>
@@ -227,7 +291,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <text x="492" y="203" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 五维动态派审
               </text>
-              <text x="478" y="226" textAnchor="middle" fill="#57534e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="478" y="226" textAnchor="middle" fill="#57534e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
                 随机隔离 · 10 分钟内核验
               </text>
             </g>
@@ -285,7 +349,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <text x="849" y="203" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 二次核验
               </text>
-              <text x="837" y="226" textAnchor="middle" fill="#57534e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="837" y="226" textAnchor="middle" fill="#57534e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
                 100% 后台工单留痕
               </text>
             </g>
@@ -310,7 +374,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <text x="1012" y="66" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 通过
               </text>
-              <text x="1012" y="88" textAnchor="middle" fill="#57534e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1012" y="88" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 出款放行
               </text>
             </g>
@@ -320,7 +384,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <text x="1012" y="294" textAnchor="middle" fill="#faf9f6" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 拒绝
               </text>
-              <text x="1012" y="316" textAnchor="middle" fill="#cfcbc2" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1012" y="316" textAnchor="middle" fill="#cfcbc2" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 拦截出款
               </text>
             </g>
@@ -349,7 +413,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             {/* 违规策略 -> 违规预警 */}
             <line x1="1212" y1="62" x2="1238" y2="62" stroke="#1b3b82" strokeWidth="1.3" strokeDasharray="4 3" />
             <polygon points="1237.5,59 1244,62 1237.5,65" fill="#1b3b82" />
-            <text x="1228" y="50" textAnchor="middle" fill="#1b3b82" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="1228" y="50" textAnchor="middle" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               命中
             </text>
 
@@ -360,7 +424,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <text x="1290" y="61" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 违规预警
               </text>
-              <text x="1290" y="80" textAnchor="middle" fill="#57534e" fontSize="11" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1290" y="80" textAnchor="middle" fill="#57534e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
                 挽损与倒查
               </text>
             </g>
@@ -370,7 +434,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             <polygon points="1237.5,181.2 1244,184 1237.5,186.8" fill="#78716c" />
             <path d="M 1058 282 H 1078 V 202 H 1238" fill="none" stroke="#78716c" strokeWidth="1.15" />
             <polygon points="1237.5,199.2 1244,202 1237.5,204.8" fill="#78716c" />
-            <text x="1158" y="176" textAnchor="middle" fill="#57534e" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <text x="1158" y="176" textAnchor="middle" fill="#57534e" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               一般操作偏差
             </text>
 
@@ -380,7 +444,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <text x="1290" y="191" textAnchor="middle" fill="#292524" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 警告记档
               </text>
-              <text x="1290" y="210" textAnchor="middle" fill="#57534e" fontSize="11" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1290" y="210" textAnchor="middle" fill="#57534e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
                 纳入质检考核
               </text>
             </g>
@@ -388,7 +452,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             {/* 拒绝 -> 接口扣款 (直连 y=306) */}
             <line x1="1058" y1="306" x2="1238" y2="306" stroke="#141413" strokeWidth="1.35" />
             <polygon points="1237.5,303 1244,306 1237.5,309" fill="#141413" />
-            <text x="1158" y="296" textAnchor="middle" fill="#141413" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="1158" y="296" textAnchor="middle" fill="#141413" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               确认套利 / 违规放行
             </text>
 
@@ -398,7 +462,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <text x="1290" y="294" textAnchor="middle" fill="#faf9f6" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 接口扣款
               </text>
-              <text x="1290" y="313" textAnchor="middle" fill="#cfcbc2" fontSize="11" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1290" y="313" textAnchor="middle" fill="#cfcbc2" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
                 扣盈利 / 禁用
               </text>
             </g>
@@ -431,7 +495,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </div>
 
           <div className="bg-[#faf9f6] p-3.5 border-t-2 border-[#1b3b82] space-y-2">
-            <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">02 审核 · 风险算分（50+ 策略 / 场馆直连）</div>
+            <div className="text-xs font-semibold text-[#1b3b82] tabular-nums">02 审核 · 风险算分（52 项策略 / 场馆直连）</div>
             <div className="grid grid-cols-2 gap-3 text-xs sm:text-sm">
               <div>
                 <span className="text-[#57534e]">未超线</span>

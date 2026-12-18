@@ -19,7 +19,7 @@ const strategyPillars = [
   {
     ref: "2.2",
     name: "系统审核",
-    detail: "8 场馆 × 16 维识别，决定秒放或转审",
+    detail: "8 场馆 × 16 维风控矩阵（52 项策略 + 108 项特征），秒放或转审",
   },
   {
     ref: "2.3",
@@ -63,7 +63,7 @@ const governancePillars = [
 
 export const CloudShieldLogicArchitecture: React.FC = () => {
   return (
-    <div id="section-2.0-arch" className="border-y border-[#e5e2da] bg-[#faf9f6] scroll-mt-14">
+    <div id="section-2.0-arch" className="border-y border-[#e5e2da] bg-[#faf9f6] scroll-mt-16">
       {/* 极简标题栏 */}
       <div className="flex flex-wrap items-baseline justify-between gap-2 px-4 sm:px-5 py-3 bg-[#f3f1ec]/70 border-b border-[#e5e2da]">
         <span className="text-[15px] font-bold text-[#141413] tracking-tight">

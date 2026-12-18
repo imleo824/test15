@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   ResponsiveContainer,
   BarChart,
@@ -42,6 +42,7 @@ const VIP_CHEAT_CATEGORIES = [
 ];
 
 export const AuditOverviewHighVipDetail: React.FC = () => {
+  const [showDetailTable, setShowDetailTable] = useState(false);
   const vipDetailData = [
     {
       vip_level: "VIP 6",
@@ -96,13 +97,16 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
   ];
 
   return (
-    <div id="section-audit-high-vip-detail" className="report-module-stack scroll-mt-14">
+    <div id="section-audit-high-vip-detail" className="report-module-stack scroll-mt-16">
       <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
-        <div className="flex items-baseline gap-2.5">
+        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-xs font-bold text-[#1b3b82] tabular-nums">06</span>
-          <h5 className="text-[16.5px] sm:text-[18px] font-bold text-[#141413] tracking-tight">
+          <h4 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413] tracking-tight">
             高等级会员拦截
-          </h5>
+          </h4>
+          <span className="text-xs font-medium text-[#57534e]">
+            2026 全年 VIP 6–10 口径 · 人 / 万元
+          </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={5} />
       </div>
@@ -235,9 +239,9 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
 
         <div className="xl:col-span-5 bg-[#f3f1ec] px-6 py-5 flex flex-col justify-between gap-4">
           <div className="border-b border-[#e5e2da] pb-3">
-            <h4 className="text-[16px] sm:text-[17px] font-bold text-[#141413]">
+            <h5 className="text-[16px] sm:text-[17px] font-bold text-[#141413]">
               五大作弊类型涉案占比
-            </h4>
+            </h5>
           </div>
 
           <div className="flex-1 flex flex-col justify-between gap-3.5 py-1">
@@ -276,11 +280,21 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         </div>
       </div>
 
-      <div className="report-module-stack">
+      <div className="report-module-stack border-t border-[#e5e2da] pt-3">
         <ReportSubmoduleHeader
           title="高等级会员禁用与拦截明细（VIP 6 – VIP 10 · 人 / 万元）"
+          rightContent={
+            <button
+              type="button"
+              onClick={() => setShowDetailTable((prev) => !prev)}
+              className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] border border-[#dcd8ce] px-3 py-1 text-xs font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0"
+            >
+              {showDetailTable ? "收起明细账本" : "展开明细账本（5 档 · 490 人 / 3,921.41 万）"}
+            </button>
+          }
         />
-        <ReportTableFrame>
+        <div className={showDetailTable ? "block" : "hidden print:block"}>
+          <ReportTableFrame>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[13.5px]">
             <thead>
               <tr className="font-semibold text-[#141413]">
@@ -379,7 +393,8 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
               </tr>
             </tfoot>
           </table>
-        </ReportTableFrame>
+          </ReportTableFrame>
+        </div>
       </div>
     </div>
   );

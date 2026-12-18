@@ -23,19 +23,19 @@ import {
 
 const cloudShieldProblems: ConciseStageBlock = {
   summary:
-    "长期高度依赖人工审核（并存在外包、远程等高危低质群体），导致审核能力参差不齐、执行标准不一，且伴随违规操作、差错偏高与时效滞后风险。",
+    "过往风控审核不成体系、少有机制沉淀，长期停留在单点补漏与事后灭火——高度依赖人工与外包团队，导致标准不一、差错偏高与时效滞后。",
   points: [
     {
       label: "人治与低质混审",
       text: "常规与高危订单混杂由人工逐笔核查，外包与远程审核差错率高（1.910%）且存在泄密隐患。",
     },
     {
-      label: "标准不一、体验割裂",
-      text: "依赖人工经验与数十条线下口头规则，不同人员与场馆审核尺度波动大，误拦与漏放并存。",
+      label: "单点打补丁、难沉淀",
+      text: "依赖个人经验与数十条线下口头规则、单点应对而非系统沉淀，不同人员与场馆审核尺度波动大。",
     },
     {
-      label: "滞后追责、缺专项工具",
-      text: "缺少放款前复审止损及体育、跨站团伙、代理刷负等系统化识别能力，出险后追责被动。",
+      label: "事后灭火、缺专项防线",
+      text: "缺少放款前复审及体育、跨站团伙、代理刷负等成体系识别工具，风险往往出险后才被动追责。",
     },
   ],
 };
@@ -65,7 +65,7 @@ const cloudShieldOutcomes: ConciseStageBlock = {
   points: [
     {
       label: "核心资产",
-      text: "沉淀 [[52 项]]系统规则、[[108 项]]风控特征及六步线上闭环，固化放款前复审（Q4 挽损率 [[18.6%]]）与体育及全网团伙机制（Q4 拦截约 [[3,920 万]]、误伤 [[<0.08%]]）。",
+      text: "沉淀 [[52 项]]系统规则、[[108 项]]风控特征及六步线上闭环，固化放款前复审（Q4 挽损率 18.6%）与体育及全网团伙机制（Q4 拦截约 3,920 万、误伤 <0.08%）。",
     },
     {
       label: "阶段成果",
@@ -78,17 +78,15 @@ interface CoreBenefitItem {
   target: string;
   before: string;
   after: string;
-  afterNote?: string;
   delta: string;
   change: string;
-  changeNote?: string;
   accentChange?: boolean;
+  milestoneMode?: boolean;
 }
 
 interface CoreBenefitDimension {
   index: string;
   title: string;
-  squeezeTag: string;
   items: CoreBenefitItem[];
   quarterlyTrend: QuarterlyTrendConfig;
 }
@@ -97,7 +95,6 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
   {
     index: "01",
     title: "人效与成本",
-    squeezeTag: "剥离外包与低效手工单",
     items: [
       {
         target: "系统出单",
@@ -111,20 +108,16 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         target: "外包审单",
         before: "9.7%",
         after: "0%",
-        afterNote: "清退133人",
         delta: "-9.7pp",
         change: "-100%",
-        changeNote: "约省150万/月",
         accentChange: true,
       },
       {
         target: "总部人工",
         before: "40.0%",
         after: "35.0%",
-        afterNote: "减25万手单",
         delta: "-5.0pp",
         change: "-12.5%",
-        changeNote: "约省100万/月",
         accentChange: false,
       },
     ],
@@ -146,7 +139,6 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
   {
     index: "02",
     title: "审批时效",
-    squeezeTag: "系统直出替代人工等待",
     items: [
       {
         target: "全盘均长",
@@ -157,22 +149,21 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         accentChange: true,
       },
       {
-        target: "优质客户",
-        before: "约8分",
-        after: "15秒内",
-        afterNote: "系统直出",
-        delta: "占比65%",
-        change: "秒级放行",
+        target: "优质单65%",
+        before: "8.00分",
+        after: "0.25分",
+        delta: "-7.75分",
+        change: "-96.9%",
         accentChange: true,
       },
       {
-        target: "风险玩家",
+        target: "风险单35%",
         before: "混杂排查",
         after: "10分内",
-        afterNote: "集中复核",
-        delta: "占比35%",
-        change: "精准审结",
+        delta: "精准审结",
+        change: "专审提质",
         accentChange: false,
+        milestoneMode: true,
       },
     ],
     quarterlyTrend: {
@@ -191,35 +182,29 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
   {
     index: "03",
     title: "审核质量",
-    squeezeTag: "消除高差错外包与人工波动",
     items: [
       {
         target: "系统自比",
         before: "0.141%",
         after: "0.072%",
-        delta: "-0.069",
+        delta: "-0.069pp",
         change: "-48.9%",
-        changeNote: "质量1.96倍",
         accentChange: true,
       },
       {
         target: "对比外包",
         before: "1.910%",
         after: "0.072%",
-        afterNote: "外包清零",
-        delta: "-1.838",
+        delta: "-1.838pp",
         change: "26.5倍",
-        changeNote: "质量领先",
         accentChange: true,
       },
       {
         target: "对比总部",
         before: "0.840%",
         after: "0.072%",
-        afterNote: "Q4系统",
-        delta: "-0.768",
+        delta: "-0.768pp",
         change: "11.6倍",
-        changeNote: "基线对比",
         accentChange: true,
       },
     ],
@@ -279,9 +264,6 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                           {dim.index}
                         </span>
                         <span>{dim.title}</span>
-                        <span className="ml-2.5 text-xs font-medium text-[#57534e]">
-                          {dim.squeezeTag}
-                        </span>
                       </div>
                       {dim.items.map((item, itemIdx) => (
                         <OutcomeMetricRow
@@ -295,17 +277,19 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                     <div className="min-w-0 pt-3.5 border-t border-dashed border-[#dcd8ce] lg:pt-0 lg:border-t-0 lg:border-l lg:border-[#e5e2da] lg:pl-6 xl:pl-7">
                       <QuarterlyTrendChart
                         config={dim.quarterlyTrend}
-                        heightClass={
-                          dim.quarterlyTrend.chartType === "barLine"
-                            ? "h-[164px] sm:h-[172px]"
-                            : "h-[150px] sm:h-[158px]"
-                        }
+                        heightClass="h-[164px] sm:h-[172px]"
                       />
                     </div>
                   </div>
                 ))}
               </div>
             </div>
+
+            <p className="text-[12.5px] text-[#57534e] leading-relaxed tabular-nums">
+              {highlightNumbers(
+                "口径说明：人效与成本以 1–8 月均值（50.4% / 9.7% / 40.0%，含 1 位小数舍入）对比 12 月稳态（65.0% / 0% / 35.0%；外包清退 133 人约省 150 万/月，总部人工月减 25 万手单约省 100 万/月）；时效以年初基线对比 26 Q4；质量以系统全年/Q1 基线（0.141%）、外包均值（1.910%）与总部历史均值（0.840%）对比 26 Q4 系统差错率（0.072%）。"
+              )}
+            </p>
 
             {/* 审单主体结构演进、系统出单与月度质检趋势、季度质检金额拆解 */}
             <div className="flex flex-col gap-12 pt-4">
@@ -340,7 +324,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
       {/* 05 后续重点（现存问题梳理） */}
       <ChapterNextFocusSection
         sectionId="section-2.0-next-focus"
-        summary="针对云盾现存的「系统盲区、人工约束、共性规则」[[6 项]]短板，下阶段将在 4.3 集中清理并联动人机质检走势逐项闭环，持续突破系统覆盖与人工审单精度上限。"
+        summary="针对云盾现存的「系统盲区、人工约束、共性规则」[[6 项]]短板，下阶段在 4.3 集中清零闭环，持续突破系统覆盖与人工审单精度上限。"
       >
         <CloudShieldAuditChallenges />
       </ChapterNextFocusSection>

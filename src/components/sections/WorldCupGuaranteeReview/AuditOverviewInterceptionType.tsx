@@ -39,6 +39,7 @@ const SITE_PARETO_Q3 = [
 ];
 
 export const AuditOverviewInterceptionType: React.FC = () => {
+  const [showDetailTable, setShowDetailTable] = useState(false);
   const [focusCoreSites, setFocusCoreSites] = useState(false);
 
   const tableData = [
@@ -195,13 +196,16 @@ export const AuditOverviewInterceptionType: React.FC = () => {
   ];
 
   return (
-    <div id="section-audit-interception-type" className="report-module-stack scroll-mt-14">
+    <div id="section-audit-interception-type" className="report-module-stack scroll-mt-16">
       <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
-        <div className="flex items-baseline gap-2.5">
+        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-xs font-bold text-[#1b3b82] tabular-nums">02</span>
-          <h5 className="text-[16.5px] sm:text-[18px] font-bold text-[#141413] tracking-tight">
+          <h4 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413] tracking-tight">
             拦截类型与站点分布
-          </h5>
+          </h4>
+          <span className="text-xs font-medium text-[#57534e]">
+            26 Q2 vs Q3 对比 · 万元（29,765.92 万 ≈ 2.98 亿）
+          </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={1} />
       </div>
@@ -323,26 +327,38 @@ export const AuditOverviewInterceptionType: React.FC = () => {
             </div>
           </div>
 
-          <p className="text-xs text-[#57534e] leading-relaxed">
-            {highlightNumbers("8 站占全网代理拦截 36.31%，红利类以场馆首存与投注豪礼为主（64%）；全年 26 Q1 拦截 2.41 亿、Q3 达峰 2.98 亿后，Q4 随头部站点管控收紧回落至约 2.55 亿（Top 3 集中度稳定在 58% 左右）。")}
+          <p className="text-[12.5px] text-[#57534e] leading-relaxed">
+            {highlightNumbers("8 站占 Q3 全网代理拦截 36.31%，红利类以场馆首存与投注豪礼为主（64%）；全年 26 Q1 拦截 2.41 亿、Q3 达峰 2.98 亿后，Q4 随头部站点管控收紧回落至约 2.55 亿（Top 3 集中度稳定在 58% 左右）。")}
           </p>
         </div>
       </div>
 
-      <div className="report-module-stack">
+      <div className="report-module-stack border-t border-[#e5e2da] pt-3">
         <ReportSubmoduleHeader
           title="各站点拦截类型分布明细（Q2 vs Q3 · 万元）"
           rightContent={
-            <button
-              type="button"
-              onClick={() => setFocusCoreSites((prev) => !prev)}
-              className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1 text-xs sm:text-sm font-medium text-[#141413] cursor-pointer"
-            >
-              {focusCoreSites ? "查看全部 10 站" : "只看 Top 5 重点站"}
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5 print:hidden">
+              {showDetailTable && (
+                <button
+                  type="button"
+                  onClick={() => setFocusCoreSites((prev) => !prev)}
+                  className="bg-[#faf9f6] hover:bg-[#e7e4dc] border border-[#dcd8ce] px-3 py-1 text-xs font-medium text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  {focusCoreSites ? "查看全部 10 站" : "只看 Top 5 重点站"}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setShowDetailTable((prev) => !prev)}
+                className="bg-[#f3f1ec] hover:bg-[#e7e4dc] border border-[#dcd8ce] px-3 py-1 text-xs font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0"
+              >
+                {showDetailTable ? "收起明细账本" : "展开明细账本（10 站 · 29,765.92 万）"}
+              </button>
+            </div>
           }
         />
-        <ReportTableFrame>
+        <div className={showDetailTable ? "block" : "hidden print:block"}>
+          <ReportTableFrame>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[13.5px]">
             <thead>
               <tr className="text-[#141413] font-semibold">
@@ -424,7 +440,8 @@ export const AuditOverviewInterceptionType: React.FC = () => {
               </tr>
             </tfoot>
           </table>
-        </ReportTableFrame>
+          </ReportTableFrame>
+        </div>
       </div>
     </div>
   );

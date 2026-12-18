@@ -202,10 +202,15 @@ export interface ChartLegendItem {
 
 export const ReportChartLegend: React.FC<{
   items: ChartLegendItem[];
+  compact?: boolean;
   className?: string;
-}> = ({ items, className = "" }) => {
+}> = ({ items, compact = false, className = "" }) => {
   return (
-    <div className={`flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm text-[#292524] font-medium ${className}`}>
+    <div
+      className={`flex flex-wrap items-center ${
+        compact ? "gap-x-3.5 gap-y-1 text-xs" : "gap-x-5 gap-y-1 text-xs sm:text-sm"
+      } text-[#292524] font-medium ${className}`}
+    >
       {items.map((item, idx) => (
         <span key={idx} className="inline-flex items-center gap-1.5">
           {item.shape === "line" ? (
@@ -246,7 +251,7 @@ export const ReportChartCard: React.FC<{
   return (
     <div className={`report-chart-card flex flex-col justify-between h-full ${className}`}>
       <div className="flex-1 flex flex-col min-h-0">
-        <div className="report-chart-card-head pb-1.5 mb-3 flex items-baseline justify-between gap-4">
+        <div className="report-chart-card-head flex items-baseline justify-between gap-4">
           <div className="min-w-0">
             <span className="text-[17px] sm:text-[19px] font-bold text-[#141413] block">{title}</span>
             {subtitle && <p className="text-xs sm:text-sm text-[#57534e] font-normal mt-1">{subtitle}</p>}

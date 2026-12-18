@@ -1,5 +1,6 @@
 import React from "react";
 import { HumanVsSystemErrorChart } from "./HumanVsSystemErrorChart";
+import { ReportSubsectionHeader } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 interface ChallengeItem {
@@ -71,85 +72,80 @@ const sharedProblemItems: ChallengeItem[] = [
 export const CloudShieldAuditChallenges: React.FC = () => {
   return (
     <div id="section-2.0-challenges" className="scroll-mt-16 space-y-6">
-      {/* 问题成因梳理矩阵卡片 */}
-        <div className="bg-[#faf9f6] border border-[#e5e2da] p-5 sm:p-6 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 pb-3 border-b border-[#e5e2da]">
-            <h4 className="text-[17px] sm:text-[19px] font-bold text-[#141413] leading-snug">
-              问题成因梳理
-            </h4>
-            <span className="text-xs text-[#57534e]">系统 2 项 · 人工 2 项 · 共性 2 项</span>
-          </div>
+      <div className="space-y-4">
+        <ReportSubsectionHeader
+          title="问题成因梳理"
+          rightContent="系统 2 项 · 人工 2 项 · 共性 2 项"
+        />
 
-          {/* 3 列平铺网格：各列内部行高严格 flex-1 均分对齐 */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
-            {[
-              {
-                title: "01 系统审核",
-                subtitle: "系统侧独有拦截盲区",
-                accentColor: "#1b3b82",
-                items: systemSpecificItems,
-              },
-              {
-                title: "02 人工审核",
-                subtitle: "主因时长倒逼与追责偏轻",
-                accentColor: "#9a3412",
-                items: manualSpecificItems,
-              },
-              {
-                title: "03 共性问题",
-                subtitle: "制约系统与人工的瓶颈",
-                accentColor: "#0f766e",
-                items: sharedProblemItems,
-              },
-            ].map((col) => (
-              <div
-                key={col.title}
-                className="flex flex-col bg-[#f3f1ec]/65 border border-[#e5e2da]"
-                style={{ borderTop: `2.5px solid ${col.accentColor}` }}
-              >
-                {/* 列头 */}
-                <div className="px-4 py-3 border-b border-[#e5e2da] bg-[#faf9f6] flex items-baseline justify-between gap-2">
-                  <h5 className="text-[15px] font-bold" style={{ color: col.accentColor }}>
-                    {col.title}
-                  </h5>
-                  <span className="text-xs text-[#57534e]">{col.subtitle}</span>
-                </div>
-
-                {/* 两行问题项：每项使用 flex-1 填满均分高度，确保各列同序号行绝对齐平 */}
-                <div className="flex-1 flex flex-col divide-y divide-[#e5e2da]">
-                  {col.items.map((row) => (
-                    <div key={row.id} className="flex-1 p-4 flex flex-col justify-between space-y-2 tabular-nums">
-                      <div className="space-y-1">
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <div className="font-bold text-[#141413] text-[13.5px]">
-                            <span className="text-[#635e59] font-semibold mr-1.5">{row.id}</span>
-                            {row.title}
-                          </div>
-                          <div className="flex items-center gap-1.5 text-xs whitespace-nowrap">
-                            <span className="text-[#57534e]">
-                              难度{" "}
-                              <strong className={row.difficulty === "大" ? "text-[#9a3412]" : "text-[#57534e]"}>
-                                {row.difficulty}
-                              </strong>{" "}
-                              · 频率{" "}
-                              <strong className={row.frequency === "高" ? "text-[#9a3412]" : "text-[#57534e]"}>
-                                {row.frequency}
-                              </strong>
-                            </span>
-                          </div>
-                        </div>
-                        <div className="text-xs text-[#292524] font-medium">{row.status}</div>
-                      </div>
-                      <p className="text-[13px] text-[#57534e] leading-relaxed">
-                        {highlightNumbers(row.detail)}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+        {/* 3 列平铺网格：各列内部行高严格 flex-1 均分对齐 */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+          {[
+            {
+              title: "01 系统审核",
+              borderTopClass: "border-t-[2.5px] border-t-[#1b3b82]",
+              titleColorClass: "text-[#1b3b82]",
+              items: systemSpecificItems,
+            },
+            {
+              title: "02 人工审核",
+              borderTopClass: "border-t-[2.5px] border-t-[#9a3412]",
+              titleColorClass: "text-[#9a3412]",
+              items: manualSpecificItems,
+            },
+            {
+              title: "03 共性问题",
+              borderTopClass: "border-t-[2.5px] border-t-[#0f766e]",
+              titleColorClass: "text-[#0f766e]",
+              items: sharedProblemItems,
+            },
+          ].map((col) => (
+            <div
+              key={col.title}
+              className={`flex flex-col bg-[#f3f1ec]/65 border border-[#e5e2da] ${col.borderTopClass}`}
+            >
+              {/* 列头 */}
+              <div className="px-4 py-3 border-b border-[#e5e2da] bg-[#faf9f6] flex items-baseline justify-between gap-2">
+                <h5 className={`text-[15px] font-bold ${col.titleColorClass}`}>
+                  {col.title}
+                </h5>
               </div>
-            ))}
-          </div>
+
+              {/* 两行问题项：每项使用 flex-1 填满均分高度，确保各列同序号行绝对齐平 */}
+              <div className="flex-1 flex flex-col divide-y divide-[#e5e2da]">
+                {col.items.map((row) => (
+                  <div key={row.id} className="flex-1 p-4 flex flex-col justify-between space-y-2 tabular-nums">
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <div className="font-bold text-[#141413] text-[13.5px]">
+                          <span className="text-[#635e59] font-semibold mr-1.5">{row.id}</span>
+                          {row.title}
+                        </div>
+                        <div className="flex items-center gap-1.5 text-xs whitespace-nowrap">
+                          <span className="text-[#57534e]">
+                            难度{" "}
+                            <strong className={row.difficulty === "大" ? "text-[#9a3412]" : "text-[#57534e]"}>
+                              {row.difficulty}
+                            </strong>{" "}
+                            · 频率{" "}
+                            <strong className={row.frequency === "高" ? "text-[#9a3412]" : "text-[#57534e]"}>
+                              {row.frequency}
+                            </strong>
+                          </span>
+                        </div>
+                      </div>
+                      <div className="text-xs text-[#292524] font-medium">{row.status}</div>
+                    </div>
+                    <p className="text-[13px] text-[#57534e] leading-relaxed">
+                      {highlightNumbers(row.detail)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
+      </div>
 
       {/* 下方：质检错误率对比图 */}
       <div className="report-chart-card">

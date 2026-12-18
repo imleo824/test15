@@ -1,6 +1,6 @@
 import React from "react";
 import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
-import { SAFETY_COMPLIANCE_NODES } from "./utils";
+import { highlightNumbers, SAFETY_COMPLIANCE_NODES } from "./utils";
 import { SafetyArchitectureDiagram } from "./SafetyArchitectureDiagram";
 import { PermissionStructureSection } from "./PermissionStructureSection";
 import { SecurityUpgradeSection } from "./SecurityUpgradeSection";
@@ -13,7 +13,6 @@ import {
   ChapterNextFocusSection,
   SubsectionBriefStrip,
   ConciseStageBlock,
-  DetailLinkItem,
   OutcomeMetricRow,
   METRIC_SUBGRID_CLASS,
   METRIC_OUTER_GRID_CLASS,
@@ -21,19 +20,19 @@ import {
 
 const safetyProblems: ConciseStageBlock = {
   summary:
-    "过往仅盯单一审核安全、缺乏全平台防线，存在权限管控粗放、敏感信息分散、线下明文流转及常态巡检缺失等系统性隐患。",
+    "只管审单还不够，过去安全不成体系、少沉淀，多为单点事后灭火，存在全平台盲区。",
   points: [
     {
-      label: "权限边界过宽",
-      text: "一线与对接岗位可跨范围查数，未按职责分工、客户绑定关系与工单场景实施隔离。",
-    },
-    {
       label: "敏感信息跨体系分散",
-      text: "敏感字段散落在各业务页面及财务中台等独立系统，统一收口难、易漏管且治理成本高。",
+      text: "敏感字段分散在各业务页面及财务中台等独立系统，各点分散维护、缺统一收口与沉淀，易漏管。",
     },
     {
-      label: "线下流转与巡检缺失",
-      text: "高敏风控业务长期依赖线下群明文报单传图，缺少留痕管控及专职日常稽查与刚性追责。",
+      label: "线下传敏感信息失管",
+      text: "跨部门靠群聊发资料截图，脱离线上工单与机制沉淀，一旦外泄多靠事后追查、难定来源。",
+    },
+    {
+      label: "缺少独立日常稽查",
+      text: "缺少独立日常巡检与异常熔断，越权查数与违规操作常沦为出险后灭火，难以及时止损。",
     },
   ],
 };
@@ -76,17 +75,15 @@ interface SafetyOutcomeItem {
   target: string;
   before: string;
   after: string;
-  afterNote?: string;
   delta: string;
   change: string;
-  changeNote?: string;
   accentChange?: boolean;
+  milestoneMode?: boolean;
 }
 
 interface SafetyOutcomeDimension {
   index: string;
   title: string;
-  squeezeTag: string;
   items: SafetyOutcomeItem[];
   quarterlyTrend: QuarterlyTrendConfig;
 }
@@ -95,32 +92,28 @@ const safetyOutcomeDimensions: SafetyOutcomeDimension[] = [
   {
     index: "01",
     title: "信息防护",
-    squeezeTag: "明文收敛与数据导出压降",
     items: [
       {
         target: "明文回显",
         before: "9,020次",
         after: "0–2条/日",
-        afterNote: "Q3已降0–4条",
-        delta: "近乎清零",
+        delta: "99.9%+",
         change: "100%复核",
         accentChange: true,
+        milestoneMode: true,
       },
       {
         target: "数据导出",
         before: "55,017次",
         after: "38,400次",
-        afterNote: "Q3 43,087次",
         delta: "-16,617",
         change: "-30.2%",
-        changeNote: "保持零泄露",
         accentChange: true,
       },
       {
         target: "信息错漏",
         before: "248条",
         after: "192条",
-        afterNote: "Q2➔Q3统计",
         delta: "-56条",
         change: "-22.6%",
         accentChange: false,
@@ -141,13 +134,11 @@ const safetyOutcomeDimensions: SafetyOutcomeDimension[] = [
   {
     index: "02",
     title: "操作纠偏",
-    squeezeTag: "红利错派收敛与工单留痕",
     items: [
       {
         target: "红利类型错",
         before: "36.69万",
         after: "2.65万",
-        afterNote: "Q4 118人",
         delta: "-34.04万",
         change: "-92.8%",
         accentChange: true,
@@ -156,20 +147,18 @@ const safetyOutcomeDimensions: SafetyOutcomeDimension[] = [
         target: "红利流水错",
         before: "17.13万",
         after: "12.30万",
-        afterNote: "Q3峰值回落",
         delta: "-4.83万",
         change: "-28.2%",
-        changeNote: "待加二次校验",
         accentChange: false,
       },
       {
         target: "高敏转工单",
         before: "线下群",
         after: "11项线上",
-        afterNote: "关20+非必要群",
         delta: "全部迁入",
         change: "100%留痕",
         accentChange: true,
+        milestoneMode: true,
       },
     ],
     quarterlyTrend: {
@@ -188,34 +177,33 @@ const safetyOutcomeDimensions: SafetyOutcomeDimension[] = [
   {
     index: "03",
     title: "独立稽查",
-    squeezeTag: "双线日巡与违规追责挽损",
     items: [
       {
         target: "稽查总计",
-        before: "缺日巡",
+        before: "全年192人",
         after: "63,423 U",
-        afterNote: "处理192人",
-        delta: "+63,423 U",
+        delta: "100%",
         change: "常态止损",
         accentChange: true,
+        milestoneMode: true,
       },
       {
         target: "严重违规",
-        before: "滞后查",
+        before: "追损16人",
         after: "32,799 U",
-        afterNote: "清退16人",
         delta: "占51.7%",
-        change: "追回资产",
+        change: "清退追回",
         accentChange: true,
+        milestoneMode: true,
       },
       {
         target: "纪律惩戒",
-        before: "缺刚性",
+        before: "罚没176人",
         after: "30,624 U",
-        afterNote: "处分176人",
         delta: "占48.3%",
         change: "依规罚没",
         accentChange: false,
+        milestoneMode: true,
       },
     ],
     quarterlyTrend: {
@@ -230,14 +218,6 @@ const safetyOutcomeDimensions: SafetyOutcomeDimension[] = [
       ],
     },
   },
-];
-
-const safetyDetailLinks: DetailLinkItem[] = [
-  { label: "四道防线架构", href: "#section-3.0-arch" },
-  { label: "3.1 L0 源头控制", href: "#section-3.1" },
-  { label: "3.2 L1 信息治理", href: "#section-3.2" },
-  { label: "3.3 L2 流转管控", href: "#section-3.3" },
-  { label: "3.4 L3 独立监督", href: "#section-3.4" },
 ];
 
 export const SafetyComplianceSection: React.FC = () => {
@@ -280,9 +260,6 @@ export const SafetyComplianceSection: React.FC = () => {
                           {dim.index}
                         </span>
                         <span>{dim.title}</span>
-                        <span className="ml-2.5 text-xs font-medium text-[#57534e]">
-                          {dim.squeezeTag}
-                        </span>
                       </div>
                       {dim.items.map((item, itemIdx) => (
                         <OutcomeMetricRow
@@ -296,21 +273,22 @@ export const SafetyComplianceSection: React.FC = () => {
                     <div className="min-w-0 pt-3.5 border-t border-dashed border-[#dcd8ce] lg:pt-0 lg:border-t-0 lg:border-l lg:border-[#e5e2da] lg:pl-6 xl:pl-7">
                       <QuarterlyTrendChart
                         config={dim.quarterlyTrend}
-                        heightClass={
-                          dim.quarterlyTrend.chartType === "barLine"
-                            ? "h-[164px] sm:h-[172px]"
-                            : "h-[150px] sm:h-[158px]"
-                        }
+                        heightClass="h-[164px] sm:h-[172px]"
                       />
                     </div>
                   </div>
                 ))}
               </div>
             </div>
+
+            <p className="text-[12.5px] text-[#57534e] leading-relaxed tabular-nums">
+              {highlightNumbers(
+                "口径说明：信息防护中明文回显以 26 Q3 基准（9,020 次）对比 26 Q4（日均 0–2 条），数据导出以 26 Q2（55,017 次）对比 26 Q4（38,400 次），信息错漏为 Q2（248 条）对比 Q3 复核（192 条）；操作纠偏中红利类型错派以 Q2（36.69 万）对比 Q4（2.65 万），红利流水错派以 Q3 反弹峰值（17.13 万）对比 Q4（12.30 万）；独立稽查为 2026 全年累计挽损与罚没构成（192 人 / 63,423 U，按平台内控审计 U 计价口径，独立于业务 RMB 拦截金额）。"
+              )}
+            </p>
           </section>
         }
-        detailLinks={safetyDetailLinks}
-        detailSummary="以下展开 L0–L3 四道安全防线顶层架构，以及权限分级、跨体系收口、工单治理与独立巡检各项落地明细。"
+        detailSummary="建成「L0–L3」全平台安全防线，先靠 L2/L3 止血再推进 L0/L1 收口；以下展示「源头控制 ➔ 信息治理 ➔ 流转管控 ➔ 独立监督」四层架构与落地明细。"
         detailChildren={<SafetyArchitectureDiagram />}
       />
 
@@ -333,14 +311,14 @@ export const SafetyComplianceSection: React.FC = () => {
             summary: "将静态常驻权限拆分为「长期专岗 / 绑定关系 / 凭单临时查询」三级动态授权架构。",
             points: [
               { label: "三层分级控权", text: "长期权限仅留少数专岗；特定沟通限绑定客户；一线与常规审单走凭单临时开放。" },
-              { label: "全量操作留痕", text: "专岗每次查看与操作 [[100%]] 记日志并纳入日巡告警，收窄日常敏感面暴露。" },
+              { label: "全量操作留痕", text: "专岗每次查看与操作 100% 记日志并纳入日巡告警，收窄日常敏感面暴露。" },
             ],
           }}
           outcomes={{
             summary: "完成 L0 三级权限体系设计与专岗日志闭环，其余两项已锁定 27 Q1 开发排期。",
             points: [
-              { label: "专岗已跑通", text: "[[01 长期权限]]已支持并运行，专岗每次查看与操作 [[100%]] 记日志并进入日巡告警。" },
-              { label: "防线边界明晰", text: "明确「按需、按绑定、按单」三层隔离规范，[[02/03]] 能力于 [[27 Q1]] 分批上线。" },
+              { label: "专岗已跑通", text: "[[01 长期权限]]已支持并运行，专岗查看与操作 100% 记日志并进入日巡告警。" },
+              { label: "防线边界明晰", text: "明确「按需、按绑定、按单」三层隔离规范，02/03 能力于 27 Q1 分批上线。" },
             ],
           }}
         />
@@ -373,7 +351,7 @@ export const SafetyComplianceSection: React.FC = () => {
           outcomes={{
             summary: "全站点高敏明文回显大幅压缩，跨体系多余查看权限与非必要出口持续收紧并纳入日记账监督。",
             points: [
-              { label: "明文暴露骤降", text: "全站点高敏姓名明文查看压降至日均 [[0–4 条]]（26 Q4 复核延续降至日均 [[0–2 条]]）。" },
+              { label: "明文暴露骤降", text: "全站点高敏姓名明文查看压降至日均 0–4 条（26 Q4 复核延续降至日均 [[0–2 条]]）。" },
               { label: "核心专岗收口", text: "非必要岗位高敏查看权进入执行回收，保留的核心专岗操作全部记日志接受日巡。" },
             ],
           }}
@@ -400,14 +378,14 @@ export const SafetyComplianceSection: React.FC = () => {
           strategies={{
             summary: "坚持「分类收口群聊 + 从源头修掉问题 + 11 项高频业务线上改造」，把流转全面拉回后台。",
             points: [
-              { label: "分类清退外部群", text: "非必要群 [[100%]] 清零（关停 [[20+]] 个），高敏与核对群转后台或系统替代，先减单后销群。" },
-              { label: "源头减单+工单化", text: "高敏改系统直推直锁，[[11 项]]线下高频流程通过支付替代([[3 项]])、自动解锁([[1 项]])与后台审批([[7 项]])全部落地。" },
+              { label: "分类清退外部群", text: "非必要群 100% 清零（关停 [[20+]] 个），高敏与核对群转后台或系统替代，先减单后销群。" },
+              { label: "源头减单+工单化", text: "高敏改系统直推直锁，[[11 项]]线下流程通过支付替代(3 项)、自动解锁(1 项)与后台审批(7 项)落地。" },
             ],
           }}
           outcomes={{
             summary: "11 项高敏业务流程全部转入线上后台留痕审批或由系统替代，严密封堵线下传图渠道。",
             points: [
-              { label: "高敏流转全留痕", text: "实名、绑卡、红利、禁封等 [[7 项高敏流程]]全部迁入后台工单留痕审批，[[20+]] 个非必要群关停。" },
+              { label: "高敏流转全留痕", text: "实名、绑卡、红利、禁封等 [[7 项高敏流程]]全部迁入后台工单留痕审批，20+ 个非必要群关停。" },
               { label: "源头削减无效单", text: "高敏人工加锁切为系统直推、三方自动核对替代人工对账，流水口径修准预计可再减 [[30%]] 无效单。" },
             ],
           }}
@@ -428,21 +406,21 @@ export const SafetyComplianceSection: React.FC = () => {
             summary: "仅有源头权限与线上流程还不足以防住内部违规、外部钓鱼诱导及高危敏感操作反弹。",
             points: [
               { label: "内部操作失察风险", text: "虚拟机日常办公、IM 端外发文件及外部工作室钓鱼渗透，单靠业务自查难以独立穿透。" },
-              { label: "红利与导出波动", text: "红利流水派错（26 Q3 涉 [[1,142 人 / 17.13 万]]，环比 [[+152%]]）与高频数据导出需持续独立日巡盯防。" },
+              { label: "红利与导出波动", text: "红利流水派错（26 Q3 涉 1,142 人 / [[17.13 万]]，环比 +152%）与高频数据导出需持续独立日巡盯防。" },
             ],
           }}
           strategies={{
             summary: "设立独立于审核与开发团队的专职内控与日巡机制，覆盖「敏感数据日巡 + 稽查违规惩戒」双闭环。",
             points: [
               { label: "七项敏感日巡追踪", text: "围绕明文回显、红利错派、参数与用户信息修改、异常登录 IP 及数据导出每日复核告警。" },
-              { label: "五项稽查+严厉追责", text: "叠加员工忠诚度测试与 IM 端敏感词/文件实时抓取共 [[5 项]]稽查，查实违规即清退追损并罚没。" },
+              { label: "五项稽查+严厉追责", text: "叠加员工忠诚度测试与 IM 端敏感词/文件实时抓取共 5 项稽查，查实违规即清退追损并罚没。" },
             ],
           }}
           outcomes={{
             summary: "敏感操作实现常态日巡兜底、保持数据导出零泄露，同时通过内部稽查刚性追责挽回实质资金损失。",
             points: [
-              { label: "日巡指标全面向好", text: "26 Q4 明文回显降至日均 [[0–2 条]]、数据导出降至 [[38,400 次]]且零泄露、异常 IP 全部拉黑、Q4 红利类型错派较 Q2 降 [[92.8%]]（Q3 降 [[89.83%]]）。" },
-              { label: "稽查挽损 6.34 万U", text: "全年累计处分 [[192 人]]、追回与罚没 [[63,423 U]]（严重违规清退追损 [[16 人 / 32,799 U]]，纪律罚款 [[176 人 / 30,624 U]]）。" },
+              { label: "日巡指标全面向好", text: "26 Q4 明文回显降至日均 [[0–2 条]]、数据导出降至 38,400 次且零泄露、异常 IP 全部拉黑、Q4 红利类型错派较 Q2 降 [[92.8%]]。" },
+              { label: "稽查挽损 6.34 万U", text: "全年累计处分 192 人、追回与罚没 [[63,423 U]]（严重违规清退追损 16 人 / 32,799 U，纪律罚款 176 人 / 30,624 U）。" },
             ],
           }}
         />
@@ -453,7 +431,7 @@ export const SafetyComplianceSection: React.FC = () => {
       {/* 05 后续重点（现存问题与下阶段收口重点） */}
       <ChapterNextFocusSection
         sectionId="section-3.0-next-focus"
-        summary="L0–L3 四道防线框架已建立并实现常态止血；下阶段按 4.3 排期集中收口 [[6 项]]底层短板——于 27 Q1 补齐 L0 绑定与凭单权限、收敛跨体系字段与口径，并落地低敏群迁出与红利流水前置校验。"
+        summary="L0–L3 防线已实现常态止血，现存「L0 源头、L1 跨体系与 L2/L3 校验」[[6 项]]底层短板于下表梳理，排期统一并入 4.3 收口落地。"
       >
         <SafetyComplianceChallenges />
       </ChapterNextFocusSection>

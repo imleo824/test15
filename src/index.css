@@ -215,7 +215,7 @@
      ========================================================================== */
   .report-chapter-title {
     padding: 16px 0 4px;
-    margin: 0 !important;
+    margin: 0;
   }
 
   .report-shell .report-section-stack > section:first-child .report-chapter-title {
@@ -450,6 +450,16 @@
     padding-right: 10px;
   }
 
+  .report-standard-table--dense thead th {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .report-standard-table--dense td {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
   .report-standard-table tbody tr:last-child td {
     border-bottom: 0;
   }
@@ -479,11 +489,6 @@
 
   .report-data-table tbody tr:last-child td {
     border-bottom: 0;
-  }
-
-  .safety-architecture-table th,
-  .safety-architecture-table td {
-    text-align: left !important;
   }
 
   /* ==========================================================================

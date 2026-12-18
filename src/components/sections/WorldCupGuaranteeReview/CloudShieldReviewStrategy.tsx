@@ -7,7 +7,6 @@ interface ReviewTriggerTrack {
   index: string;
   title: string;
   subtitle: string;
-  thresholdNote?: string;
   basis: string;
   goal: string;
 }
@@ -50,7 +49,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           ],
         }}
         strategies={{
-          summary: "取消固定“必复”，由系统双维策略动态筛单触发独立工单交叉复审，直接放款前止损。",
+          summary: "取消固定「必复」，由系统双维策略动态筛单触发独立工单交叉复审，直接放款前止损。",
           points: [
             { label: "双轨动态触发", text: "仅针对高危大额赔付单与初审疑似不规范单触发，全靠策略动态控比。" },
             { label: "背靠背留痕", text: "强制「初审人 ≠ 复审人」，派高阶风控/体育二审组([[10 人]]) [[100%]] 工单核验。" },
@@ -70,7 +69,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
           <div className="flex items-baseline gap-2.5">
             <span className="text-xs font-bold text-[#1b3b82]">01</span>
-            <h4 className="text-[15px] font-bold text-[#141413]">为什么增加复审</h4>
+            <h4 className="text-[16px] sm:text-[17px] font-bold text-[#141413]">为什么增加复审</h4>
           </div>
           <span className="text-xs text-[#57534e]">
             核心定位升级：事前直接止损，而非事后追责
@@ -106,10 +105,10 @@ export const CloudShieldReviewStrategy: React.FC = () => {
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
           <div className="flex items-baseline gap-2.5">
             <span className="text-xs font-bold text-[#1b3b82]">02</span>
-            <h4 className="text-[15px] font-bold text-[#141413]">哪些订单被复审</h4>
+            <h4 className="text-[16px] sm:text-[17px] font-bold text-[#141413]">哪些订单被复审</h4>
           </div>
           <span className="text-xs font-medium text-[#1b3b82]">
-            双维策略筛单 · 没有固定“必复”，全靠策略动态控制
+            双维策略筛单 · 没有固定「必复」，全靠策略动态控制
           </span>
         </div>
 
@@ -119,20 +118,15 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               key={track.index}
               className="bg-[#f3f1ec]/55 border-t-[2px] border-t-[#1b3b82] border-b border-b-[#e5e2da] px-5 py-4 flex flex-col justify-between gap-3.5"
             >
-              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-[#e2ded5]">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-xs font-bold text-[#1b3b82]">{track.index}</span>
-                  <span className="text-[16px] font-bold text-[#141413]">{track.title}</span>
-                  <span className="text-xs text-[#57534e]">· {track.subtitle}</span>
-                </div>
-                <span className="text-xs font-medium text-[#9a3412]">
-                  {track.thresholdNote}
-                </span>
+              <div className="flex flex-wrap items-baseline gap-2 pb-2.5 border-b border-[#e2ded5]">
+                <span className="text-xs font-bold text-[#1b3b82]">{track.index}</span>
+                <span className="text-[16px] font-bold text-[#141413]">{track.title}</span>
+                <span className="text-xs text-[#57534e]">· {track.subtitle}</span>
               </div>
 
               <div className="space-y-2.5 text-[13px] leading-[1.65]">
                 <div className="grid grid-cols-[64px_minmax(0,1fr)] gap-2 items-baseline">
-                  <span className="text-xs font-semibold text-[#78716c]">触发依据</span>
+                  <span className="text-xs font-semibold text-[#635e59]">触发依据</span>
                   <p className="text-[#292524]">{highlightNumbers(track.basis)}</p>
                 </div>
                 <div className="grid grid-cols-[64px_minmax(0,1fr)] gap-2 items-baseline">
@@ -150,14 +144,14 @@ export const CloudShieldReviewStrategy: React.FC = () => {
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
           <div className="flex items-baseline gap-2.5">
             <span className="text-xs font-bold text-[#1b3b82]">03</span>
-            <h4 className="text-[15px] font-bold text-[#141413]">复审流程</h4>
+            <h4 className="text-[16px] sm:text-[17px] font-bold text-[#141413]">复审流程</h4>
           </div>
           <span className="text-xs text-[#57534e]">
             {highlightNumbers("承接 03 初审通过 ➔ 复审策略网关 ➔ 双人交叉核验（Q4 复审触发占比 [[3.2%]]，高危拦截挽损率 [[18.6%]]）")}
           </span>
         </div>
 
-        <div className="bg-[#faf9f6] border border-[#e5e2da] px-4 py-4 sm:px-5">
+        <div className="bg-[#f3f1ec]/45 border-y border-[#e5e2da] px-4 py-4 sm:px-5">
           {/* 桌面端极简清晰流程图 */}
           <div className="hidden lg:block">
             <svg
@@ -194,8 +188,8 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               </text>
 
               {/* 上支路：未命中策略 -> 直接放行 */}
-              <path d="M 280 29 V 18 H 952" fill="none" stroke="#78716c" strokeWidth="1.2" />
-              <polygon points="951,14.8 958,18 951,21.2" fill="#78716c" />
+              <path d="M 280 29 V 18 H 952" fill="none" stroke="#635e59" strokeWidth="1.2" />
+              <polygon points="951,14.8 958,18 951,21.2" fill="#635e59" />
               <rect x="306" y="7" width="236" height="20" fill="#faf9f6" />
               <text x="312" y="21" textAnchor="start" fill="#292524" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 未命中策略（绝大多数）· 无需复审直放

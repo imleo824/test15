@@ -1,5 +1,5 @@
 import React from "react";
-import { SectionTrail, SectionTrailNode } from "../../ReportSections";
+import { ReportSectionHeader, SectionTrail, SectionTrailNode } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 const getChapterStageNodes = (prefix: string): SectionTrailNode[] => [
@@ -44,66 +44,80 @@ const StageBlock: React.FC<{
   block: ConciseStageBlock;
   trailNodes: SectionTrailNode[];
   currentIndex: number;
-}> = ({ id, index, title, tone, block, trailNodes, currentIndex }) => {
+  children?: React.ReactNode;
+}> = ({ id, index, title, tone, block, trailNodes, currentIndex, children }) => {
   const isOutcome = tone === "outcome";
   const isProblem = tone === "problem";
 
   return (
-    <div
-      id={id}
-      className={`scroll-mt-16 border-t-[2px] border-b ${
-        isOutcome
-          ? "border-t-[#1b3b82] border-b-[#d6d2c8] bg-[#f3f1ec]/65"
-          : "border-t-[#141413] border-b-[#e5e2da] bg-[#faf9f6]"
-      }`}
-    >
-      {/* 标题行 */}
-      <div className="bg-[#f3f1ec] border-b border-b-[#dcd8ce] px-4 sm:px-5 py-2.5 flex flex-col lg:flex-row lg:items-baseline justify-between gap-2">
-        <h3
-          className={`text-[16px] sm:text-[17.5px] font-bold tracking-tight ${
-            isProblem
-              ? "text-[#9a3412]"
-              : isOutcome
-                ? "text-[#1b3b82]"
-                : "text-[#141413]"
-          }`}
-        >
-          <span className="mr-1.5 tabular-nums">{index}</span>
-          {title}
-        </h3>
-        <SectionTrail nodes={trailNodes} currentIndex={currentIndex} />
-      </div>
+    <section id={id} className="scroll-mt-16 report-module-stack tabular-nums">
+      {/* 独立醒目标题行（置于容器外部，与全篇 0.1 / 0.2 / 2.x / 3.x / 4.x 统一） */}
+      <ReportSectionHeader
+        title={
+          <span className="inline-flex items-baseline gap-2.5 tabular-nums">
+            <span
+              className={
+                isProblem
+                  ? "text-[#9a3412]"
+                  : isOutcome
+                    ? "text-[#1b3b82]"
+                    : "text-[#141413]"
+              }
+            >
+              {index}
+            </span>
+            <span>{title}</span>
+          </span>
+        }
+        rightContent={<SectionTrail nodes={trailNodes} currentIndex={currentIndex} />}
+      />
 
-      {/* 主旨句 + 精简三点 */}
-      <div className="px-4 sm:px-5 py-3.5 space-y-3">
-        <p className="text-[14.5px] sm:text-[15px] font-semibold text-[#141413] leading-relaxed">
+      {/* 导语主旨句 */}
+      <div className="report-thesis-rule">
+        <p className="text-[14.5px] sm:text-[15.5px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(block.summary)}
         </p>
+      </div>
 
-        <div className="border-t border-dashed border-[#dcd8ce] pt-2.5 space-y-1.5">
+      {/* 精简分点（横排多栏结构，留白清晰） */}
+      {block.points.length > 0 && (
+        <div
+          className={`border-t-[1.5px] ${
+            isProblem
+              ? "border-t-[#9a3412] bg-[#faf9f6]"
+              : isOutcome
+                ? "border-t-[#1b3b82] bg-[#f3f1ec]/65"
+                : "border-t-[#141413] bg-[#faf9f6]"
+          } border-b border-b-[#e5e2da] grid grid-cols-1 ${
+            block.points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+          } divide-y md:divide-y-0 md:divide-x divide-[#e5e2da]`}
+        >
           {block.points.map((pt, idx) => (
-            <div
-              key={pt.label}
-              className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2.5 text-[13.5px] leading-relaxed"
-            >
-              <span
-                className={`font-bold shrink-0 whitespace-nowrap ${
-                  isOutcome ? "text-[#1b3b82]" : "text-[#141413]"
+            <div key={pt.label} className="p-4 sm:p-5 space-y-1.5">
+              <div
+                className={`text-[14px] font-bold leading-snug ${
+                  isProblem
+                    ? "text-[#9a3412]"
+                    : isOutcome
+                      ? "text-[#1b3b82]"
+                      : "text-[#141413]"
                 }`}
               >
                 <span className="text-[#635e59] font-semibold text-xs mr-1.5 tabular-nums">
                   0{idx + 1}
                 </span>
-                {pt.label}：
-              </span>
-              <span className={isProblem ? "text-[#57534e]" : "text-[#292524]"}>
+                {pt.label}
+              </div>
+              <p className="text-[13.5px] text-[#292524] leading-[1.66]">
                 {highlightNumbers(pt.text)}
-              </span>
+              </p>
             </div>
           ))}
         </div>
-      </div>
-    </div>
+      )}
+
+      {children ? <div className="report-module-stack">{children}</div> : null}
+    </section>
   );
 };
 
@@ -120,7 +134,7 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
   const stageTrailNodes = getChapterStageNodes(sectionIdPrefix);
 
   return (
-    <div id={`section-${sectionIdPrefix}-overview`} className="report-module-stack tabular-nums">
+    <div id={`section-${sectionIdPrefix}-overview`} className="report-subsection-stack tabular-nums">
       {/* 01 面临问题 */}
       <StageBlock
         id={`section-${sectionIdPrefix}-problems`}
@@ -152,70 +166,51 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
         block={outcomes}
         trailNodes={stageTrailNodes}
         currentIndex={2}
-      />
+      >
+        {outcomeChildren}
+      </StageBlock>
 
-      {outcomeChildren && (
-        <div className="report-module-stack pb-2">
-          {outcomeChildren}
-        </div>
-      )}
+      {/* 04 详细说明 */}
+      <section
+        id={`section-${sectionIdPrefix}-details`}
+        className="scroll-mt-16 report-module-stack"
+      >
+        <ReportSectionHeader
+          title={
+            <span className="inline-flex items-baseline gap-2.5 tabular-nums">
+              <span className="text-[#141413]">04</span>
+              <span>详细说明</span>
+            </span>
+          }
+          rightContent={<SectionTrail nodes={stageTrailNodes} currentIndex={3} />}
+        />
 
-      {/* 04 详细说明（与 01 / 02 / 03 完全并列的层级与视觉样式，下接本章已有核心内容） */}
-      <div className="space-y-5">
-        <div
-          id={`section-${sectionIdPrefix}-details`}
-          className="scroll-mt-16 border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#faf9f6]"
-        >
-          <div
-            className={`bg-[#f3f1ec] px-4 sm:px-5 py-2.5 flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 ${
-              detailSummary || (detailLinks && detailLinks.length > 0)
-                ? "border-b border-b-[#dcd8ce]"
-                : ""
-            }`}
-          >
-            <h3 className="text-[16px] sm:text-[17.5px] font-bold tracking-tight text-[#141413]">
-              <span className="mr-1.5 tabular-nums">04</span>
-              详细说明
-            </h3>
-            <SectionTrail nodes={stageTrailNodes} currentIndex={3} />
+        {(detailSummary || (detailLinks && detailLinks.length > 0)) && (
+          <div className="report-thesis-rule space-y-2.5">
+            {detailSummary && (
+              <p className="text-[14.5px] sm:text-[15.5px] text-[#141413] leading-relaxed font-medium">
+                {highlightNumbers(detailSummary)}
+              </p>
+            )}
+
+            {detailLinks && detailLinks.length > 0 && (
+              <nav aria-label="本章详细说明导航" className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13.5px] font-medium">
+                {detailLinks.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    className="text-[#1b3b82] hover:underline underline-offset-4 no-underline whitespace-nowrap"
+                  >
+                    {link.label} ↘
+                  </a>
+                ))}
+              </nav>
+            )}
           </div>
-
-          {(detailSummary || (detailLinks && detailLinks.length > 0)) && (
-            <div className="px-4 sm:px-5 py-3.5 space-y-3">
-              {detailSummary && (
-                <p className="text-[14.5px] sm:text-[15px] font-semibold text-[#141413] leading-relaxed">
-                  {highlightNumbers(detailSummary)}
-                </p>
-              )}
-
-              {detailLinks && detailLinks.length > 0 && (
-                <div
-                  className={`${
-                    detailSummary ? "border-t border-dashed border-[#dcd8ce] pt-2.5 " : ""
-                  }flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3 text-[13.5px] leading-relaxed`}
-                >
-                  <span className="font-bold text-[#141413] shrink-0 whitespace-nowrap">
-                    目录索引：
-                  </span>
-                  <nav aria-label="本章详细说明导航" className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-medium">
-                    {detailLinks.map((link) => (
-                      <a
-                        key={link.href}
-                        href={link.href}
-                        className="text-[#1b3b82] hover:underline underline-offset-4 no-underline whitespace-nowrap"
-                      >
-                        {link.label} ↘
-                      </a>
-                    ))}
-                  </nav>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
+        )}
 
         {detailChildren && <div>{detailChildren}</div>}
-      </div>
+      </section>
     </div>
   );
 };
@@ -238,41 +233,44 @@ export const ChapterNextFocusSection: React.FC<ChapterNextFocusSectionProps> = (
 
   return (
     <section id={sectionId} className="scroll-mt-16 report-module-stack tabular-nums">
-      {/* 05 后续重点（与 01 / 02 / 03 / 04 完全并列的层级与视觉样式） */}
-      <div className="border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#faf9f6]">
-        <div className="bg-[#f3f1ec] border-b border-b-[#dcd8ce] px-4 sm:px-5 py-2.5 flex flex-col lg:flex-row lg:items-baseline justify-between gap-2">
-          <h3 className="text-[16px] sm:text-[17.5px] font-bold tracking-tight text-[#9a3412]">
-            <span className="mr-1.5 tabular-nums">05</span>
-            后续重点
-          </h3>
-          <SectionTrail nodes={stageTrailNodes} currentIndex={4} />
-        </div>
+      {/* 05 后续重点 */}
+      <ReportSectionHeader
+        title={
+          <span className="inline-flex items-baseline gap-2.5 tabular-nums">
+            <span className="text-[#9a3412]">05</span>
+            <span>后续重点</span>
+          </span>
+        }
+        rightContent={<SectionTrail nodes={stageTrailNodes} currentIndex={4} />}
+      />
 
-        <div className="px-4 sm:px-5 py-3.5 space-y-3">
-          <p className="text-[14.5px] sm:text-[15px] font-semibold text-[#141413] leading-relaxed">
-            {highlightNumbers(summary)}
-          </p>
-
-          {points && points.length > 0 && (
-            <div className="border-t border-dashed border-[#dcd8ce] pt-2.5 space-y-1.5">
-              {points.map((pt, idx) => (
-                <div
-                  key={pt.label}
-                  className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2.5 text-[13.5px] leading-relaxed"
-                >
-                  <span className="font-bold shrink-0 whitespace-nowrap text-[#141413]">
-                    <span className="text-[#635e59] font-semibold text-xs mr-1.5 tabular-nums">
-                      0{idx + 1}
-                    </span>
-                    {pt.label}：
-                  </span>
-                  <span className="text-[#57534e]">{highlightNumbers(pt.text)}</span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+      <div className="report-thesis-rule">
+        <p className="text-[14.5px] sm:text-[15.5px] text-[#141413] leading-relaxed font-medium">
+          {highlightNumbers(summary)}
+        </p>
       </div>
+
+      {points && points.length > 0 && (
+        <div
+          className={`border-t-[1.5px] border-t-[#9a3412] border-b border-b-[#e5e2da] bg-[#faf9f6] grid grid-cols-1 ${
+            points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+          } divide-y md:divide-y-0 md:divide-x divide-[#e5e2da]`}
+        >
+          {points.map((pt, idx) => (
+            <div key={pt.label} className="p-4 sm:p-5 space-y-1.5">
+              <div className="text-[14px] font-bold text-[#9a3412] leading-snug">
+                <span className="text-[#635e59] font-semibold text-xs mr-1.5 tabular-nums">
+                  0{idx + 1}
+                </span>
+                {pt.label}
+              </div>
+              <p className="text-[13.5px] text-[#292524] leading-[1.66]">
+                {highlightNumbers(pt.text)}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* 下接本章仍存在问题与待加固项明细（如有） */}
       {children ? <div className="report-module-stack">{children}</div> : null}
@@ -318,18 +316,18 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
   return (
     <div className="border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#faf9f6] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#e5e2da] tabular-nums">
       {columns.map((col) => (
-        <div key={col.index} className={`p-4 sm:p-5 space-y-2.5 flex flex-col justify-between ${col.bgClass}`}>
-          <div className="space-y-2">
+        <div key={col.index} className={`p-4 sm:p-5 flex flex-col gap-3 ${col.bgClass}`}>
+          <div className="space-y-1.5">
             <div className={`text-xs font-bold tracking-wide ${col.accentColor}`}>
               <span className="mr-1.5">{col.index}</span>
               {col.title}
             </div>
-            <p className="text-[13.5px] sm:text-[14px] font-bold text-[#141413] leading-snug">
+            <p className="text-[13.5px] sm:text-[14px] font-bold text-[#141413] leading-[1.5]">
               {highlightNumbers(col.block.summary)}
             </p>
           </div>
 
-          <div className="border-t border-dashed border-[#dcd8ce] pt-2.5 space-y-1.5 text-[13px] leading-relaxed">
+          <div className="border-t border-dashed border-[#dcd8ce] pt-2.5 space-y-1.5 text-[13px] leading-[1.62]">
             {col.block.points.map((pt) => (
               <div key={pt.label} className="text-[#57534e]">
                 <span className="font-semibold text-[#141413] mr-1">{pt.label}：</span>
@@ -347,11 +345,11 @@ export interface OutcomeMetricRowData {
   target: string;
   before: string;
   after: string;
-  afterNote?: string;
   delta: string;
   change: string;
-  changeNote?: string;
   accentChange?: boolean;
+  /** True when the row represents a structural/composition milestone rather than a before-after numeric diff */
+  milestoneMode?: boolean;
 }
 
 export const METRIC_SUBGRID_CLASS =
@@ -372,41 +370,54 @@ export const OutcomeMetricRow: React.FC<{
     <div
       className={isSecondary ? "pt-3.5 mt-3.5 border-t border-dashed border-[#dcd8ce]" : ""}
     >
-      {/* 移动端：4 列紧凑对齐 */}
+      {/* 移动端：diff 模式 4 列 / milestone 模式 3 列 */}
       <div className="sm:hidden">
         <div className="text-[13px] font-semibold text-[#57534e] mb-1.5">{item.target}</div>
-        <div className="grid grid-cols-4 gap-2 tabular-nums">
-          <div>
-            <div className="text-[12px] text-[#635e59] mb-0.5">{beforeLabel}</div>
-            <div className="text-[15.5px] font-medium text-[#635e59] leading-none">{item.before}</div>
-          </div>
-          <div>
-            <div className="text-[12px] text-[#635e59] mb-0.5">{afterLabel}</div>
-            <div className="text-[16.5px] font-bold text-[#141413] leading-none">{item.after}</div>
-            {item.afterNote && (
-              <div className="text-[12px] font-medium text-[#635e59] mt-1 leading-tight">{item.afterNote}</div>
-            )}
-          </div>
-          <div>
-            <div className="text-[12px] text-[#635e59] mb-0.5">变化</div>
-            <div className="text-[15.5px] font-semibold text-[#292524] leading-none">{item.delta}</div>
-          </div>
-          <div>
-            <div className="text-[12px] text-[#635e59] mb-0.5">幅度</div>
-            <div className="leading-none">
-              <span
-                className={`font-bold ${
-                  isTextualChange ? "text-[13px]" : "text-[16px]"
-                } ${item.accentChange !== false ? "text-[#1b3b82]" : "text-[#141413]"}`}
-              >
-                {item.change}
-              </span>
-              {item.changeNote && (
-                <div className="text-[12px] font-medium text-[#635e59] mt-1 leading-tight">{item.changeNote}</div>
-              )}
+        {item.milestoneMode ? (
+          <div className="grid grid-cols-3 gap-2 tabular-nums">
+            <div>
+              <div className="text-[12px] text-[#635e59] mb-0.5">{beforeLabel}</div>
+              <div className="text-[14.5px] font-medium text-[#635e59] leading-none">{item.before}</div>
+            </div>
+            <div>
+              <div className="text-[12px] text-[#635e59] mb-0.5">{afterLabel}</div>
+              <div className="text-[15.5px] font-bold text-[#141413] leading-none">{item.after}</div>
+            </div>
+            <div>
+              <div className="text-[12px] text-[#635e59] mb-0.5">状态 / 构成</div>
+              <div className={`text-[13px] font-bold leading-tight ${item.accentChange !== false ? "text-[#1b3b82]" : "text-[#141413]"}`}>
+                {item.delta ? `${item.delta} · ${item.change}` : item.change}
+              </div>
             </div>
           </div>
-        </div>
+        ) : (
+          <div className="grid grid-cols-4 gap-2 tabular-nums">
+            <div>
+              <div className="text-[12px] text-[#635e59] mb-0.5">{beforeLabel}</div>
+              <div className="text-[15.5px] font-medium text-[#635e59] leading-none">{item.before}</div>
+            </div>
+            <div>
+              <div className="text-[12px] text-[#635e59] mb-0.5">{afterLabel}</div>
+              <div className="text-[16.5px] font-bold text-[#141413] leading-none">{item.after}</div>
+            </div>
+            <div>
+              <div className="text-[12px] text-[#635e59] mb-0.5">变化</div>
+              <div className="text-[15.5px] font-semibold text-[#292524] leading-none">{item.delta}</div>
+            </div>
+            <div>
+              <div className="text-[12px] text-[#635e59] mb-0.5">幅度</div>
+              <div className="leading-none">
+                <span
+                  className={`font-bold ${
+                    isTextualChange ? "text-[13px]" : "text-[16px]"
+                  } ${item.accentChange !== false ? "text-[#1b3b82]" : "text-[#141413]"}`}
+                >
+                  {item.change}
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* 平板 / 桌面端：左文右数精密对齐（0.2 / 2.0 / 3.0 全篇统一） */}
@@ -415,41 +426,60 @@ export const OutcomeMetricRow: React.FC<{
           {item.target}
         </div>
 
-        <div className="text-right text-[17px] xl:text-[18px] font-medium text-[#635e59] tabular-nums tracking-tight leading-none whitespace-nowrap">
+        <div
+          className={`text-right tabular-nums tracking-tight leading-none whitespace-nowrap ${
+            item.milestoneMode
+              ? "text-[14.5px] xl:text-[15.5px] font-medium text-[#635e59]"
+              : "text-[17px] xl:text-[18px] font-medium text-[#635e59]"
+          }`}
+        >
           {item.before}
         </div>
 
         <div className="text-right leading-none whitespace-nowrap tabular-nums">
-          <span className="text-[18px] xl:text-[19.5px] font-bold text-[#141413] tracking-tight">
+          <span
+            className={`font-bold text-[#141413] tracking-tight ${
+              item.milestoneMode ? "text-[16px] xl:text-[17.5px]" : "text-[18px] xl:text-[19.5px]"
+            }`}
+          >
             {item.after}
           </span>
-          {item.afterNote && (
-            <span className="block text-[12px] font-medium text-[#635e59] mt-1">
-              {item.afterNote}
-            </span>
-          )}
         </div>
 
-        <div className="text-right text-[17px] xl:text-[18px] font-semibold text-[#292524] tabular-nums tracking-tight leading-none whitespace-nowrap">
-          {item.delta}
-        </div>
-
-        <div className="text-right leading-none whitespace-nowrap tabular-nums">
-          <span
-            className={`font-bold tracking-tight ${
-              isTextualChange
-                ? "text-[14px] xl:text-[15px]"
-                : "text-[17.5px] xl:text-[18.5px]"
-            } ${item.accentChange !== false ? "text-[#1b3b82]" : "text-[#141413]"}`}
-          >
-            {item.change}
-          </span>
-          {item.changeNote && (
-            <span className="block text-[12px] font-medium text-[#635e59] mt-1">
-              {item.changeNote}
+        {item.milestoneMode ? (
+          <div className="col-span-2 text-right leading-none whitespace-nowrap tabular-nums">
+            {item.delta && (
+              <span className="text-[13px] xl:text-[13.5px] font-medium text-[#57534e] mr-2">
+                {item.delta}
+              </span>
+            )}
+            <span
+              className={`text-[13.5px] xl:text-[14px] font-bold ${
+                item.accentChange !== false ? "text-[#1b3b82]" : "text-[#141413]"
+              }`}
+            >
+              {item.change}
             </span>
-          )}
-        </div>
+          </div>
+        ) : (
+          <>
+            <div className="text-right text-[17px] xl:text-[18px] font-semibold text-[#292524] tabular-nums tracking-tight leading-none whitespace-nowrap">
+              {item.delta}
+            </div>
+
+            <div className="text-right leading-none whitespace-nowrap tabular-nums">
+              <span
+                className={`font-bold tracking-tight ${
+                  isTextualChange
+                    ? "text-[14px] xl:text-[15px]"
+                    : "text-[17.5px] xl:text-[18.5px]"
+                } ${item.accentChange !== false ? "text-[#1b3b82]" : "text-[#141413]"}`}
+              >
+                {item.change}
+              </span>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import React from "react";
+import { ReportSubsectionHeader } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 interface SecurityChallengeItem {
@@ -69,82 +70,75 @@ const l2l3ControlGaps: SecurityChallengeItem[] = [
 
 export const SafetyComplianceChallenges: React.FC = () => {
   return (
-    <div id="section-3.5" className="scroll-mt-16 space-y-6">
-      {/* 问题成因梳理矩阵卡片（结构与 2.0 保持严格一致） */}
-      <div className="bg-[#faf9f6] border border-[#e5e2da] p-5 sm:p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 pb-3 border-b border-[#e5e2da]">
-          <h4 className="text-[17px] sm:text-[19px] font-bold text-[#141413] leading-snug">
-            待收口与加固清单
-          </h4>
-          <span className="text-xs text-[#57534e]">L0 源头 2 项 · L1 收口 2 项 · L2/L3 校验 2 项</span>
-        </div>
+    <div id="section-3.0-challenges" className="scroll-mt-16 space-y-4">
+      <ReportSubsectionHeader
+        title="待收口与加固清单"
+        rightContent="L0 源头 2 项 · L1 收口 2 项 · L2/L3 校验 2 项"
+      />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
-          {[
-            {
-              title: "01 L0 源头控制",
-              subtitle: "入口权限分级隔离待补齐",
-              accentColor: "#1b3b82",
-              items: l0AuthorityGaps,
-            },
-            {
-              title: "02 L1 信息治理",
-              subtitle: "跨模块与独立体系字段收口",
-              accentColor: "#9a3412",
-              items: l1ConvergenceGaps,
-            },
-            {
-              title: "03 L2 / L3 流转与校验",
-              subtitle: "低敏销群、流水口径与红利校验",
-              accentColor: "#0f766e",
-              items: l2l3ControlGaps,
-            },
-          ].map((col) => (
-            <div
-              key={col.title}
-              className="flex flex-col bg-[#f3f1ec]/65 border border-[#e5e2da]"
-              style={{ borderTop: `2.5px solid ${col.accentColor}` }}
-            >
-              <div className="px-4 py-3 border-b border-[#e5e2da] bg-[#faf9f6] flex items-baseline justify-between gap-2">
-                <h5 className="text-[15px] font-bold" style={{ color: col.accentColor }}>
-                  {col.title}
-                </h5>
-                <span className="text-xs text-[#57534e]">{col.subtitle}</span>
-              </div>
-
-              <div className="flex-1 flex flex-col divide-y divide-[#e5e2da]">
-                {col.items.map((row) => (
-                  <div key={row.id} className="flex-1 p-4 flex flex-col justify-between space-y-2 tabular-nums">
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <div className="font-bold text-[#141413] text-[13.5px]">
-                          <span className="text-[#635e59] font-semibold mr-1.5">{row.id}</span>
-                          {row.title}
-                        </div>
-                        <div className="flex items-center gap-1.5 text-xs whitespace-nowrap">
-                          <span className="text-[#57534e]">
-                            难度{" "}
-                            <strong className={row.difficulty === "大" ? "text-[#9a3412]" : "text-[#57534e]"}>
-                              {row.difficulty}
-                            </strong>{" "}
-                            · 频率{" "}
-                            <strong className={row.frequency === "高" ? "text-[#9a3412]" : "text-[#57534e]"}>
-                              {row.frequency}
-                            </strong>
-                          </span>
-                        </div>
-                      </div>
-                      <div className="text-xs text-[#292524] font-medium">{row.status}</div>
-                    </div>
-                    <p className="text-[13px] text-[#57534e] leading-relaxed">
-                      {highlightNumbers(row.detail)}
-                    </p>
-                  </div>
-                ))}
-              </div>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+        {[
+          {
+            title: "01 L0 源头控制",
+            borderTopClass: "border-t-[2.5px] border-t-[#1b3b82]",
+            titleColorClass: "text-[#1b3b82]",
+            items: l0AuthorityGaps,
+          },
+          {
+            title: "02 L1 信息治理",
+            borderTopClass: "border-t-[2.5px] border-t-[#9a3412]",
+            titleColorClass: "text-[#9a3412]",
+            items: l1ConvergenceGaps,
+          },
+          {
+            title: "03 L2 / L3 流转与校验",
+            borderTopClass: "border-t-[2.5px] border-t-[#0f766e]",
+            titleColorClass: "text-[#0f766e]",
+            items: l2l3ControlGaps,
+          },
+        ].map((col) => (
+          <div
+            key={col.title}
+            className={`flex flex-col bg-[#f3f1ec]/65 border border-[#e5e2da] ${col.borderTopClass}`}
+          >
+            <div className="px-4 py-3 border-b border-[#e5e2da] bg-[#faf9f6] flex items-baseline justify-between gap-2">
+              <h5 className={`text-[15px] font-bold ${col.titleColorClass}`}>
+                {col.title}
+              </h5>
             </div>
-          ))}
-        </div>
+
+            <div className="flex-1 flex flex-col divide-y divide-[#e5e2da]">
+              {col.items.map((row) => (
+                <div key={row.id} className="flex-1 p-4 flex flex-col justify-between space-y-2 tabular-nums">
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <div className="font-bold text-[#141413] text-[13.5px]">
+                        <span className="text-[#635e59] font-semibold mr-1.5">{row.id}</span>
+                        {row.title}
+                      </div>
+                      <div className="flex items-center gap-1.5 text-xs whitespace-nowrap">
+                        <span className="text-[#57534e]">
+                          难度{" "}
+                          <strong className={row.difficulty === "大" ? "text-[#9a3412]" : "text-[#57534e]"}>
+                            {row.difficulty}
+                          </strong>{" "}
+                          · 频率{" "}
+                          <strong className={row.frequency === "高" ? "text-[#9a3412]" : "text-[#57534e]"}>
+                            {row.frequency}
+                          </strong>
+                        </span>
+                      </div>
+                    </div>
+                    <div className="text-xs text-[#292524] font-medium">{row.status}</div>
+                  </div>
+                  <p className="text-[13px] text-[#57534e] leading-relaxed">
+                    {highlightNumbers(row.detail)}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

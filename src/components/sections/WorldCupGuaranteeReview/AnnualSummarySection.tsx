@@ -12,9 +12,7 @@ interface MetricComparison {
   metricName: string;
   beforeValue: string;
   afterValue: string;
-  afterNote?: string;
   changeValue: string;
-  changeNote?: string;
   deltaValue: string;
 }
 
@@ -90,7 +88,7 @@ const dimensions: DimensionBlock[] = [
     changeValue: "-28.2%",
     deltaValue: "-1.17",
     secondaryMetric: {
-      metricName: "人均时长/分",
+      metricName: "人工均长/分",
       beforeValue: "9.43",
       afterValue: "9.97",
       changeValue: "+5.7%",
@@ -99,7 +97,7 @@ const dimensions: DimensionBlock[] = [
     quarterlyTrend: {
       unit: "分钟",
       chartType: "barLine",
-      seriesLabels: ["单均时长", "人均时长"],
+      seriesLabels: ["单均时长", "人工均长"],
       yDomain: [0, 8.8],
       yTickFormatter: (v: number) => `${v.toFixed(1)}`,
       secondaryYDomain: [4.5, 11.2],
@@ -201,13 +199,14 @@ const dimensions: DimensionBlock[] = [
 ];
 
 interface ConceptWhyPoint {
+  num: string;
   label: string;
   text: React.ReactNode;
 }
 
 interface ConceptShiftItem {
   index: string;
-  anchorId?: string;
+  anchorId: string;
   name: string;
   problemTitle: string;
   whyPoints: ConceptWhyPoint[];
@@ -233,11 +232,13 @@ const longTermCoreDimensions: UnifiedCoreDimension[] = [
 const coreConcepts: ConceptShiftItem[] = [
   {
     index: "01",
+    anchorId: "section-0.1-concept-1",
     name: "从唯拦截及时长改为盯全盘质效",
-    problemTitle: "只考核拦截金额或硬压人工时长，既失真又会把动作带偏。",
+    problemTitle: "只考核拦截金额或硬压人工时长，口径失真且容易把动作带偏。",
     whyPoints: [
       {
-        label: "01 拦截额口径失真",
+        num: "01",
+        label: "拦截额口径失真",
         text: (
           <>
             <strong className="font-bold text-[#141413]">
@@ -250,12 +251,14 @@ const coreConcepts: ConceptShiftItem[] = [
         ),
       },
       {
-        label: "02 时效看全盘而非压人审",
-        text: "时长是全盘整体指标，疑难复杂单不应硬压人工精审，应依靠系统秒放拉低全盘均长。",
+        num: "02",
+        label: "时效看全盘而非压人审",
+        text: "时长是全盘整体指标；疑难复杂单不应硬压人工精审，而应靠系统秒放拉低全盘均长。",
       },
       {
-        label: "03 激励动作跑偏",
-        text: "唯拦截额考核易诱发“放行后拦截”，重事后截款而轻事前堵漏与用户体验，甚至产生逆向激励。",
+        num: "03",
+        label: "激励动作跑偏",
+        text: "唯拦截额考核易诱发「放行后拦截」，重事后截款、轻事前堵漏与体验，甚至产生逆向激励。",
       },
     ],
     nowTitle: "以单笔质效为核心",
@@ -266,46 +269,53 @@ const coreConcepts: ConceptShiftItem[] = [
     index: "02",
     anchorId: "section-0.1-concept-2",
     name: "从靠人审改为系统策略审核",
-    problemTitle: "高度依赖人力规模与个人经验，导致审核标准波动、抗风险能力弱且成本高企。",
+    problemTitle: "高度依赖人力规模与个人经验，审核标准波动、抗风险弱且成本高企。",
     whyPoints: [
       {
-        label: "01 尺度不稳经验易散",
-        text: "人工尺度因人而异，经验难沉淀且随人员流动流失；团队规模越大，数据泄密风险越高。",
+        num: "01",
+        label: "尺度不稳经验易散",
+        text: "人工尺度因人而异，经验难沉淀且随流动流失；团队越大，数据泄密风险越高。",
       },
       {
-        label: "02 外部风险与停摆成本",
-        text: "监管或环境变化导致办公受限时，大团队迁移成本极高、审单易停摆，直接冲击业务连续性。",
+        num: "02",
+        label: "外部风险与停摆成本",
+        text: "监管或环境变化导致办公受限时，大团队迁移成本极高、审单易停摆，冲击业务连续性。",
       },
       {
-        label: "03 人力成本与管理风险",
+        num: "03",
+        label: "人力成本与管理风险",
         text: "人力属刚性成本且伴随管理与泄密风险，无法沉淀为长期复用的组织资产。",
       },
     ],
     nowTitle: "以系统策略审核为核心",
     nowDesc:
-      "先完成底层数据治理，再运行云盾策略：低风险单秒级直出，高危单交人工精审，将研判经验固化为系统规则。",
+      "先治理底层数据，再运行云盾策略：低风险单秒级直出，高危单交人工精审，把研判经验沉淀为系统规则。",
   },
   {
     index: "03",
+    anchorId: "section-0.1-concept-3",
     name: "从只管审核安全改为全平台信息安全",
-    problemTitle: "只管住审单还不够，分散在各系统的敏感信息、线下群流转和日常稽查盲区管不到。",
+    problemTitle: "只管审单还不够，过去安全不成体系、少沉淀，多为单点事后灭火，存在全平台盲区。",
     whyPoints: [
       {
-        label: "01 敏感信息跨体系分散",
-        text: "敏感字段分散在各业务页面及财务中台等独立系统里，统一管控容易漏管且维护成本高。",
+        num: "01",
+        label: "敏感信息跨体系分散",
+        text: "敏感字段分散在各业务页面及财务中台等独立系统，各点分散维护、缺统一收口与沉淀，易漏管。",
       },
       {
-        label: "02 线下传敏感信息缺乏监管",
-        text: "跨部门靠群聊发资料截图，脱离线上工单留痕，一旦外泄很难查清来源。",
+        num: "02",
+        label: "线下传敏感信息失管",
+        text: "跨部门靠群聊发资料截图，脱离线上工单与机制沉淀，一旦外泄多靠事后追查、难定来源。",
       },
       {
-        label: "03 缺少独立日常稽查",
-        text: "缺少独立的日常巡检和异常熔断，越权查数、违规操作难以及时发现止损。",
+        num: "03",
+        label: "缺少独立日常稽查",
+        text: "缺少独立日常巡检与异常熔断，越权查数与违规操作常沦为出险后灭火，难以及时止损。",
       },
     ],
     nowTitle: "L0–L3 四层全平台防线",
     nowDesc:
-      "按岗拆权（L0）、敏感信息治理（L1）、线上工单留痕（L2）加独立日巡追责（L3）。",
+      "源头分权（L0）、信息治理（L1）、流转留痕（L2）与独立监督（L3）。",
   },
 ];
 
@@ -313,10 +323,8 @@ const toOutcomeRow = (metric: MetricComparison) => ({
   target: metric.metricName,
   before: metric.beforeValue,
   after: metric.afterValue,
-  afterNote: metric.afterNote,
   delta: metric.deltaValue,
   change: metric.changeValue,
-  changeNote: metric.changeNote,
   accentChange: true,
 });
 
@@ -347,7 +355,7 @@ const renderDimensionRow = (dim: DimensionBlock, idx: number) => (
             安全框架
           </div>
           <div className="text-[13.5px] font-semibold text-[#141413] leading-relaxed">
-            全平台 L0–L3 四层安全防线已搭好，后续持续补全细节。
+            全平台 L0–L3 四层安全防线已搭好，持续补齐细节收口。
           </div>
         </div>
       )}
@@ -399,9 +407,9 @@ export const AnnualSummarySection: React.FC = () => {
                 <span className="text-[12px] font-bold tracking-[0.06em] text-[#1b3b82] tabular-nums">
                   理念 {concept.index}
                 </span>
-                <h3 className="font-display text-[17px] xl:text-[18px] font-bold text-[#141413] leading-[1.35] mt-1">
+                <h4 className="font-display text-[17px] xl:text-[18px] font-bold text-[#141413] leading-[1.35] mt-1">
                   {concept.name}
-                </h3>
+                </h4>
               </div>
             );
           })}
@@ -440,6 +448,7 @@ export const AnnualSummarySection: React.FC = () => {
                       } ${isLast ? "pb-5" : "pb-3"} px-5 xl:px-6 flex flex-col justify-start text-[13px] leading-[1.62] tabular-nums`}
                     >
                       <div className="font-semibold text-[#141413] mb-0.5">
+                        <span className="text-[#635e59] mr-1.5 tabular-nums">{pt.num}</span>
                         {pt.label}
                       </div>
                       <div className="text-[#57534e]">{pt.text}</div>
@@ -533,9 +542,9 @@ export const AnnualSummarySection: React.FC = () => {
                 <span className="text-xs font-bold tracking-[0.06em] text-[#1b3b82] tabular-nums block">
                   理念 {concept.index}
                 </span>
-                <h3 className="font-display text-[17.5px] font-bold text-[#141413] leading-snug mt-0.5">
+                <h4 className="font-display text-[17.5px] font-bold text-[#141413] leading-snug mt-0.5">
                   {concept.name}
-                </h3>
+                </h4>
               </div>
 
               <div className="space-y-2.5">
@@ -546,7 +555,10 @@ export const AnnualSummarySection: React.FC = () => {
                 <div className="border-t border-dashed border-[#dcd8ce] pt-2.5 space-y-2.5">
                   {concept.whyPoints.map((pt) => (
                     <div key={pt.label} className="text-[13px] text-[#292524] leading-relaxed">
-                      <div className="font-semibold text-[#141413] mb-0.5">{pt.label}</div>
+                      <div className="font-semibold text-[#141413] mb-0.5">
+                        <span className="text-[#635e59] mr-1.5 tabular-nums">{pt.num}</span>
+                        {pt.label}
+                      </div>
                       <div className="text-[#57534e]">{pt.text}</div>
                     </div>
                   ))}
@@ -606,7 +618,7 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule">
           <p className="text-[14.5px] sm:text-[15.5px] text-[#141413] leading-relaxed font-medium">
-            {highlightNumbers("建成「云盾」风控体系与 L0–L3 安全防线，全年同步兑现人效（[[-32.1%]] 人力）、时效（[[-28.2%]] 均长）与质量（[[-48.9%]] 差错）三项改善。")}
+            {highlightNumbers("沉淀[[52 项]]系统规则、[[108 项]]风控特征与 L0–L3 安全防线，全年同步兑现人效（[[-32.1%]] 人力）、时效（[[-28.2%]] 均长）与质量（[[-48.9%]] 差错）三项改善。")}
           </p>
         </div>
 
@@ -630,7 +642,7 @@ export const AnnualSummarySection: React.FC = () => {
           </div>
           <p className="text-[12.5px] text-[#57534e] pt-0.5 leading-relaxed tabular-nums">
             {highlightNumbers(
-              "口径说明：2026 年度全口径对比；在职人数由 524 人净减至 356 人（清退外包 133 人与远程 84 人，含场地全职补强），人均单量按月均 500 万单折算（详见 1.0）；单均时长按系统 0.25 分、人工 8.0 分加权测算，人均时长按 2.4 人工初审均值折算（26 Q1 9.43 分 ➔ 26 Q4 9.97 分）；质检金额为当季总额，错误比例为系统审核差错率。"
+              "口径说明：2026 年度全口径对比；在职人数由 524 人净减至 356 人（清退外包 133 人与远程 84 人共 217 人，并补强场地全职 49 人）；人均单量按组织全盘口径（平台月均 500 万总单 ÷ 总在职人数）折算，人工队列专审云盾分流后的 35% 高危疑难单（详见 1.0）；单均时长按系统 0.25 分、人工 8.0 分加权测算，人工均长取 2.4 人工初审单均时长（26 Q1 9.43 分 ➔ 26 Q4 9.97 分）；质检金额为当季总额，错误比例为系统审核差错率。"
             )}
           </p>
         </div>

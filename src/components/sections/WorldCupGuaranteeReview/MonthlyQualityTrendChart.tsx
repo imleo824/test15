@@ -452,11 +452,11 @@ export const MonthlyQualityTrendChart: React.FC = () => {
     <ReportChartCard
       title="季度质检金额与差错率趋势"
       badge={
-        <div className="inline-flex border border-[#cfcbc2] text-xs font-medium print:hidden">
+        <div className="inline-flex border border-[#cfcbc2] text-xs font-medium print:hidden shrink-0">
           <button
             type="button"
             onClick={() => setScope("total")}
-            className={`px-2.5 py-1 transition-colors cursor-pointer ${
+            className={`px-2.5 py-1 cursor-pointer whitespace-nowrap ${
               scope === "total"
                 ? "bg-[#141413] text-[#faf9f6] font-semibold"
                 : "bg-transparent text-[#57534e] hover:text-[#141413]"
@@ -467,7 +467,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
           <button
             type="button"
             onClick={() => setScope("arbitrage")}
-            className={`px-2.5 py-1 border-l border-[#cfcbc2] transition-colors cursor-pointer ${
+            className={`px-2.5 py-1 border-l border-[#cfcbc2] cursor-pointer whitespace-nowrap ${
               scope === "arbitrage"
                 ? "bg-[#141413] text-[#faf9f6] font-semibold"
                 : "bg-transparent text-[#57534e] hover:text-[#141413]"

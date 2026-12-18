@@ -16,12 +16,12 @@ export default function App() {
       <div className="flex-1 w-full print:p-0">
         <main className="report-main w-full max-w-[1360px] 2xl:max-w-[1480px] mx-auto px-5 sm:px-10 lg:px-16 py-8 sm:py-10 lg:py-10 flex flex-col gap-20 print:px-0 print:py-0 print:gap-12 text-base leading-relaxed">
           {/* 封面与目录 */}
-          <div id="cover" className="scroll-mt-14">
+          <div id="cover" className="scroll-mt-16">
             <ReportCover />
           </div>
 
           {/* 报告主体 (0.0 - 4.0) */}
-          <div id="fk-world-cup-review" className="scroll-mt-12">
+          <div id="fk-world-cup-review" className="scroll-mt-16">
             <WorldCupGuaranteeReview />
           </div>
 

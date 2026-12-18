@@ -33,7 +33,7 @@ export const ReportChapterNav: React.FC = () => {
         return;
       }
 
-      const offset = 120;
+      const offset = 96;
       let current = "cover";
       for (const item of NAV_CHAPTERS) {
         const el = document.getElementById(item.targetId);
@@ -83,9 +83,9 @@ export const ReportChapterNav: React.FC = () => {
                 href={`#${chapter.targetId}`}
                 onClick={(e) => scrollToTarget(e, chapter.targetId, chapter.id)}
                 aria-current={isActive ? "location" : undefined}
-                className={`text-[13.5px] whitespace-nowrap shrink-0 no-underline ${
+                className={`text-[13.5px] whitespace-nowrap shrink-0 no-underline py-0.5 ${
                   isActive
-                    ? "text-[#1b3b82] font-semibold"
+                    ? "text-[#1b3b82] font-bold border-b-[1.5px] border-[#1b3b82]"
                     : "text-[#57534e] font-medium hover:text-[#141413] hover:underline underline-offset-4"
                 }`}
               >

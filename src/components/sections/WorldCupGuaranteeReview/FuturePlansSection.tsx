@@ -21,7 +21,7 @@ const actionPlanRows: ActionPlanRow[] = [
     status: "持续优化",
     statusTone: "active",
     action: "每周抽取 500+ 线上样本校准，收紧强关联误拦，同步推进无关联跨平台对打与场馆多钱规则上线。",
-    closureTarget: "将系统直出占比由 [[65.0%]] 提升至 [[75.0%]]（人工降至 25%），持续降低重复人工依赖。",
+    closureTarget: "近期将系统直出由 [[65.0%]] 稳步提至 [[75.0%]]（远期向 [[80.0%]] 演进），持续降低重复人工依赖。",
     milestone: "每周固定校准 · 持续推进",
   },
   {
@@ -62,12 +62,12 @@ const actionPlanRows: ActionPlanRow[] = [
   },
   {
     track: "04 安全合规加固",
-    task: "补齐 L0/L1 权限收口与红利校验",
+    task: "补齐 L0/L1 收口、关停低敏群与红利校验",
     status: "待开发落地",
     statusTone: "pending",
-    action: "推动 L0「绑定关系权限」与「凭单查询」上线、统一 L1 财务中台等跨体系字段口径，并针对红利流水派错反弹上线前置二次校验。",
-    closureTarget: "落实「按单授权、审完即销」并减少跨系统漏管，遏制红利流水错派（Q3 环比 +152%、Q4 已回落 28%）。",
-    milestone: "27 Q1 分批上线",
+    action: "推动 L0「绑定关系权限」与「凭单查询」上线、统一 L1 财务中台等跨体系字段口径、落地低敏群迁出关停，并针对红利流水派错反弹上线前置二次校验。",
+    closureTarget: "落实「按单授权、审完即销」与线下群彻底清零，减少跨系统漏管并遏制红利流水错派（Q3 环比 +152%、Q4 已回落 28%）。",
+    milestone: "27 年 1 月至 Q1 分批落地",
   },
 ];
 
@@ -112,34 +112,48 @@ export const FuturePlansSection: React.FC = () => {
               </tr>
             </thead>
             <tbody className="text-sm tabular-nums">
-              {actionPlanRows.map((row) => (
-                <tr key={row.task}>
-                  <td className="font-semibold text-[#141413] align-top whitespace-nowrap">
-                    {row.track}
-                  </td>
-                  <td className="font-semibold text-[#141413] align-top">
-                    {row.task}
-                  </td>
-                  <td className="align-top whitespace-nowrap">
-                    <span
-                      className={`font-semibold ${
-                        row.statusTone === "active" ? "text-[#1b3b82]" : "text-[#9a3412]"
-                      }`}
-                    >
-                      {row.status}
-                    </span>
-                  </td>
-                  <td className="text-[#292524] leading-relaxed align-top">
-                    {highlightNumbers(row.action)}
-                  </td>
-                  <td className="text-[#141413] leading-relaxed align-top">
-                    {highlightNumbers(row.closureTarget)}
-                  </td>
-                  <td className="text-[#57534e] leading-relaxed align-top">
-                    {highlightNumbers(row.milestone)}
-                  </td>
-                </tr>
-              ))}
+              {actionPlanRows.map((row, idx) => {
+                const isFirstInTrack = idx === 0 || actionPlanRows[idx - 1].track !== row.track;
+                let trackSpan = 1;
+                if (isFirstInTrack) {
+                  for (let j = idx + 1; j < actionPlanRows.length && actionPlanRows[j].track === row.track; j++) {
+                    trackSpan += 1;
+                  }
+                }
+                return (
+                  <tr key={row.task}>
+                    {isFirstInTrack && (
+                      <td
+                        rowSpan={trackSpan}
+                        className="font-semibold text-[#141413] align-middle pr-3 whitespace-nowrap"
+                      >
+                        {row.track}
+                      </td>
+                    )}
+                    <td className="font-semibold text-[#141413] align-top">
+                      {row.task}
+                    </td>
+                    <td className="align-top whitespace-nowrap">
+                      <span
+                        className={`font-semibold ${
+                          row.statusTone === "active" ? "text-[#1b3b82]" : "text-[#9a3412]"
+                        }`}
+                      >
+                        {row.status}
+                      </span>
+                    </td>
+                    <td className="text-[#292524] leading-relaxed align-top">
+                      {highlightNumbers(row.action)}
+                    </td>
+                    <td className="text-[#141413] leading-relaxed align-top">
+                      {highlightNumbers(row.closureTarget)}
+                    </td>
+                    <td className="text-[#57534e] leading-relaxed align-top">
+                      {highlightNumbers(row.milestone)}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </ReportTableFrame>
@@ -152,8 +166,8 @@ export const FuturePlansSection: React.FC = () => {
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={3} />}
         />
 
-        <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e5e2da] tabular-nums">
-          <div className="py-5 md:pr-6 space-y-2">
+        <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#e5e2da] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-[1px] tabular-nums">
+          <div className="bg-[#faf9f6] py-5 px-4 md:px-5 space-y-2">
             <div className="text-[12.5px] font-semibold text-[#1b3b82]">前提 01 · 先释放空间，再调编制</div>
             <div className="text-[16px] font-bold text-[#141413] leading-snug">
               系统直出升至 75% 后，再同步精简人工队列
@@ -163,7 +177,7 @@ export const FuturePlansSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="py-5 md:px-6 space-y-2">
+          <div className="bg-[#faf9f6] py-5 px-4 md:px-5 space-y-2">
             <div className="text-[12.5px] font-semibold text-[#9a3412]">前提 02 · 质量追责与不误伤并重</div>
             <div className="text-[16px] font-bold text-[#141413] leading-snug">
               修准流水 + 严格质量追责 + 守住正常户体验
@@ -175,13 +189,25 @@ export const FuturePlansSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="py-5 md:pl-6 space-y-2">
+          <div className="bg-[#faf9f6] py-5 px-4 md:px-5 space-y-2">
             <div className="text-[12.5px] font-semibold text-[#141413]">前提 03 · 代理云盾先稳后推</div>
             <div className="text-[16px] font-bold text-[#141413] leading-snug">
               完成初期误报整改后，全面切换随机派单
             </div>
             <p className="text-[13.5px] text-[#292524] leading-[1.7]">
               {highlightNumbers("随机派单可阻断固定对接，但须先清零代理云盾初期误报与规则异常，防止影响正常代理结算体验。")}
+            </p>
+          </div>
+
+          <div className="bg-[#faf9f6] py-5 px-4 md:px-5 space-y-2">
+            <div className="text-[12.5px] font-semibold text-[#0f766e]">前提 04 · 跨部门协同与资源拍板</div>
+            <div className="text-[16px] font-bold text-[#141413] leading-snug">
+              财务中台收口字段 + 发文废止口头规则 + 优先排期
+            </div>
+            <p className="text-[13.5px] text-[#292524] leading-[1.7]">
+              {highlightNumbers(
+                "协调业务线正式发文废止线下口头规则、推动财务中台等独立体系统一敏感字段收口，并将流水修复、红利前置校验与低敏工单切换列为 [[27 Q1]] 技术高优排期。"
+              )}
             </p>
           </div>
         </div>

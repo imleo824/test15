@@ -8,22 +8,22 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[14.5px] sm:text-[15.5px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "系统直出已从 [[50.0%]] 提至 [[65.0%]]，常规低风险单基本实现秒放；但越向高水位推进，[[后续每提升 1 个百分点，都会面对极大的策略校准难度与漏放风险]]，必须紧盯底线稳步放量。"
+              "系统直出已从 [[50.0%]] 提至 [[65.0%]]，常规低风险单基本秒放；但向高水位推进时，[[每提升 1 个百分点，策略校准难度与漏放风险均陡增]]，必须紧盯底线稳步放量。"
             )}
           </p>
         </div>
 
         <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#faf9f6] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e5e2da] tabular-nums">
           <div className="p-4 space-y-1">
-            <div className="text-xs font-bold text-[#0f766e]">近期目标 75.0%（+10%）</div>
+            <div className="text-xs font-bold text-[#0f766e]">近期目标 75.0%（+10.0pp）</div>
             <p className="text-[13px] text-[#292524] leading-relaxed">
-              {highlightNumbers("收紧强关联与其他风险单误拦各释 [[5%]]，同时保留 [[15%]] 高危存量走人工复核。")}
+              {highlightNumbers("收紧强关联与其他风险单误拦各释 [[5pp]]，同时保留 [[15%]] 高危存量走人工复核。")}
             </p>
           </div>
           <div className="p-4 space-y-1">
-            <div className="text-xs font-bold text-[#1b3b82]">极限目标 80.0%（+15%）</div>
+            <div className="text-xs font-bold text-[#1b3b82]">极限目标 80.0%（+15.0pp）</div>
             <p className="text-[13px] text-[#292524] leading-relaxed">
-              {highlightNumbers("叠加 4.3 底层短板清零后再释 [[5%]]，全盘仍保留 [[20%]] 人工兜底高危对抗。")}
+              {highlightNumbers("叠加 4.3 底层短板清零后再释 [[5pp]]，全盘仍保留 [[20%]] 人工兜底高危对抗。")}
             </p>
           </div>
           <div className="p-4 space-y-1 bg-[#9a3412]/[0.03]">
