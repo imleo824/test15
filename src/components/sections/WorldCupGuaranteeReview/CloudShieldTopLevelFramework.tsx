@@ -67,7 +67,7 @@ const confidentialityNotes = [
 
 export const CloudShieldTopLevelFramework: React.FC = () => {
   return (
-    <div id="section-2.1" className="scroll-mt-6 report-module-stack">
+    <div id="section-2.1" className="scroll-mt-16 report-module-stack">
       <ReportSectionHeader
         title="2.1 云盾体系：审核流程"
         rightContent={<SectionTrail nodes={CLOUD_SHIELD_NODES} currentIndex={0} />}

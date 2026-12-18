@@ -59,15 +59,15 @@ const safetyStrategies: ConciseStageBlock = {
 
 const safetyOutcomes: ConciseStageBlock = {
   summary:
-    "建成可长期复用的「L0–L3 四道安全防线」制度与流程资产，并阶段性兑现明文收敛、操作纠偏与独立稽查止损。",
+    "建成可复用的「L0–L3 四道安全防线」制度资产，阶段性兑现明文收敛、操作纠偏与独立稽查止损。",
   points: [
     {
       label: "核心资产",
-      text: "建成覆盖源头授权（L0）、信息收口（L1）、工单流转（L2）与独立监督（L3）的全平台安全防线框架，并将 [[11 项]]高敏业务线上留痕流程、常态日巡与刚性追责机制一并固化为长期制度与流程资产；后续围绕该框架持续补齐收口即可。",
+      text: "建成覆盖源头授权（L0）、信息收口（L1）、工单流转（L2）与独立监督（L3）的全平台安全防线，固化 [[11 项]]高敏线上留痕流程与常态日巡追责机制。",
     },
     {
       label: "阶段成果",
-      text: "围绕信息防护、操作纠偏与独立稽查三方面，通过收回高敏查看权、关停 [[20+]] 个非必要群并运行双线日巡，实现全站明文近乎清零、数据导出持续下降且零泄露（对照见下表）。",
+      text: "收回高敏查看权、关停 [[20+]] 个非必要群并运行双线日巡后，全站明文近乎清零、数据导出持续压降且保持零泄露。",
     },
   ],
 };
@@ -250,7 +250,7 @@ export const SafetyComplianceSection: React.FC = () => {
         strategies={safetyStrategies}
         outcomes={safetyOutcomes}
         outcomeChildren={
-          <section id="section-3.0-outcomes-proof" className="scroll-mt-6 report-module-stack">
+          <section id="section-3.0-outcomes-proof" className="scroll-mt-16 report-module-stack">
             {/* 参照 0.2 与 2.0 结构 —— 左数右图对照 */}
             <div className="border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#faf9f6]">
               <div
@@ -315,7 +315,7 @@ export const SafetyComplianceSection: React.FC = () => {
       />
 
       {/* 3.1 L0 源头控制 · 权限模式升级 */}
-      <section id="section-3.1" className="scroll-mt-6 report-module-stack">
+      <section id="section-3.1" className="scroll-mt-16 report-module-stack">
         <ReportSectionHeader
           title="3.1 L0 源头控制 · 权限模式升级"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={0} />}
@@ -349,7 +349,7 @@ export const SafetyComplianceSection: React.FC = () => {
       </section>
 
       {/* 3.2 L1 敏感信息治理 · 跨体系收口与权限收紧 */}
-      <section id="section-3.2" className="scroll-mt-6 report-module-stack">
+      <section id="section-3.2" className="scroll-mt-16 report-module-stack">
         <ReportSectionHeader
           title="3.2 L1 敏感信息治理 · 跨体系收口与权限收紧"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={1} />}
@@ -383,7 +383,7 @@ export const SafetyComplianceSection: React.FC = () => {
       </section>
 
       {/* 3.3 L2 流转管控 · 风控工单治理 */}
-      <section id="section-3.3" className="scroll-mt-6 report-module-stack">
+      <section id="section-3.3" className="scroll-mt-16 report-module-stack">
         <ReportSectionHeader
           title="3.3 L2 流转管控 · 风控工单治理"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={2} />}
@@ -405,9 +405,9 @@ export const SafetyComplianceSection: React.FC = () => {
             ],
           }}
           outcomes={{
-            summary: "11 项高敏业务流程全部转入线上后台留痕审批或系统取消，彻底封堵高敏通道线下传图口子。",
+            summary: "11 项高敏业务流程全部转入线上后台留痕审批或由系统替代，严密封堵线下传图渠道。",
             points: [
-              { label: "高敏流转全留痕", text: "实名、绑卡、红利、禁封等 [[7 项高敏流程]]全面走后台工单分级审批留痕，[[20+]] 个非必要群关停。" },
+              { label: "高敏流转全留痕", text: "实名、绑卡、红利、禁封等 [[7 项高敏流程]]全部迁入后台工单留痕审批，[[20+]] 个非必要群关停。" },
               { label: "源头削减无效单", text: "高敏人工加锁切为系统直推、三方自动核对替代人工对账，流水口径修准预计可再减 [[30%]] 无效单。" },
             ],
           }}
@@ -417,7 +417,7 @@ export const SafetyComplianceSection: React.FC = () => {
       </section>
 
       {/* 3.4 L3 独立监督 · 专职角色巡检 */}
-      <section id="section-3.4" className="scroll-mt-6 report-module-stack">
+      <section id="section-3.4" className="scroll-mt-16 report-module-stack">
         <ReportSectionHeader
           title="3.4 L3 独立监督 · 专职角色巡检"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={3} />}
@@ -435,13 +435,13 @@ export const SafetyComplianceSection: React.FC = () => {
             summary: "设立独立于审核与开发团队的专职内控与日巡机制，覆盖「敏感数据日巡 + 稽查违规惩戒」双闭环。",
             points: [
               { label: "七项敏感日巡追踪", text: "围绕明文回显、红利错派、参数与用户信息修改、异常登录 IP 及数据导出每日复核告警。" },
-              { label: "五项稽查+严厉追责", text: "叠加员工忠诚度测试与 IM 端敏感词/文件实时抓取共 [[5 项]]稽查，实锤违规清退追损并罚没。" },
+              { label: "五项稽查+严厉追责", text: "叠加员工忠诚度测试与 IM 端敏感词/文件实时抓取共 [[5 项]]稽查，查实违规即清退追损并罚没。" },
             ],
           }}
           outcomes={{
             summary: "敏感操作实现常态日巡兜底、保持数据导出零泄露，同时通过内部稽查刚性追责挽回实质资金损失。",
             points: [
-              { label: "日巡指标全面向好", text: "26 Q4 明文回显降至日均 [[0–2 条]]、数据导出降至 [[38,400 次]]且零泄露、异常 IP 全部拉黑、红利类型错派降 [[89.83%]]。" },
+              { label: "日巡指标全面向好", text: "26 Q4 明文回显降至日均 [[0–2 条]]、数据导出降至 [[38,400 次]]且零泄露、异常 IP 全部拉黑、Q4 红利类型错派较 Q2 降 [[92.8%]]（Q3 降 [[89.83%]]）。" },
               { label: "稽查挽损 6.34 万U", text: "全年累计处分 [[192 人]]、追回与罚没 [[63,423 U]]（严重违规清退追损 [[16 人 / 32,799 U]]，纪律罚款 [[176 人 / 30,624 U]]）。" },
             ],
           }}

@@ -48,7 +48,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
 
   const getQuarterFill = (quarter: string) => {
     if (quarter === "q4") return chartColors.blue;
-    if (quarter === "q3") return "#78716c";
+    if (quarter === "q3") return "#635e59";
     return "#cfcbc2";
   };
 
@@ -62,7 +62,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
           y={y - 7}
           textAnchor="middle"
           {...getChartLabelStyle(numericValue, values, { highlight })}
-          fontSize={11}
+          fontSize={12}
         >
           {formatter(numericValue, index)}
         </text>
@@ -70,7 +70,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
     };
 
   return (
-    <div id="section-audit-amount-effort" className="report-module-stack scroll-mt-14">
+    <div id="section-audit-amount-effort" className="report-module-stack scroll-mt-16">
       <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-2 border-b-[1.5px] border-[#141413]">
         <div className="flex items-baseline gap-2.5">
           <span className="text-xs font-bold text-[#1b3b82] tabular-nums">01</span>
@@ -96,7 +96,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
             <ReportChartLegend
               items={[
                 { label: "Q1–Q2（2.41 亿 / 2.72 亿）", color: "#cfcbc2", shape: "rect" },
-                { label: "Q3 峰值（2.98 亿）", color: "#78716c", shape: "rect" },
+                { label: "Q3 峰值（2.98 亿）", color: "#635e59", shape: "rect" },
                 { label: "Q4 收敛（2.55 亿）", color: chartColors.blue, shape: "rect" },
               ]}
             />
@@ -145,7 +145,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
             <ReportChartLegend
               items={[
                 { label: "Q1–Q2 审单量", color: "#cfcbc2", shape: "rect" },
-                { label: "Q3 审单量", color: "#78716c", shape: "rect" },
+                { label: "Q3 审单量", color: "#635e59", shape: "rect" },
                 { label: "Q4 审单量", color: chartColors.blue, shape: "rect" },
                 { label: "平均审核时长", color: chartSeriesColors.trend, shape: "line" },
               ]}
@@ -202,7 +202,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                     y={y - 10}
                     textAnchor="middle"
                     {...getChartLabelStyle(effortData[index].durationVal, durationValues, { highlight: "min" })}
-                    fontSize={10.5}
+                    fontSize={11.5}
                   >
                     {effortData[index].duration}
                   </text>

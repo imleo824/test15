@@ -42,7 +42,7 @@ const cloudShieldProblems: ConciseStageBlock = {
 
 const cloudShieldStrategies: ConciseStageBlock = {
   summary:
-    "启用先进的风控框架「云盾」，围绕「流程 + 策略」双维度全面重构，推动系统接管常规审批与高危识别，实现系统取代人工。",
+    "上线「云盾」风控体系，围绕「流程 + 策略」双维度重构，推动系统接管常规审批与高危识别，显著压降人工依赖。",
   points: [
     {
       label: "流程重构闭环",
@@ -61,15 +61,15 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "建成可长期复用的「云盾体系」及安全风控机制核心资产，并阶段性兑现人效、时效与质量改善。",
+    "建成可复用的「云盾」风控体系与安全防线资产，并同步兑现人效、时效与质量三项阶段性改善。",
   points: [
     {
       label: "核心资产",
-      text: "建成可长期复用的「云盾体系与安全机制」：完成底层数据治理、[[52 项]]系统规则、[[108 项]]风控特征及「初审 + 派单 + 复审 + 违规 + 复盘」全线上闭环，并将「违规预警」、放款前「复审环节」（Q4 挽损率 [[18.6%]]）与体育及全网团伙拦截机制（约 [[3,920 万]]、误伤 [[<0.08%]]）一并固化为体系与安全资产；后续围绕该体系持续调优完善即可。",
+      text: "沉淀 [[52 项]]系统规则、[[108 项]]风控特征及六步线上闭环，固化放款前复审（Q4 挽损率 [[18.6%]]）与体育及全网团伙机制（Q4 拦截约 [[3,920 万]]、误伤 [[<0.08%]]）。",
     },
     {
       label: "阶段成果",
-      text: "围绕人效、时效与质量三方面，按「系统 vs 外包 vs 总部人工」分渠道拆账，验证系统直出放量至 [[65.0%]] 并清退外包后，人力成本、审批时效与审核质量同步改善，实现「减人不降质、放量不放水」的真实收益（对照见下表）。",
+      text: "系统直出升至 [[65.0%]] 并清退全部外包后，人力成本、审批时效与差错率同步改善，实现「减人不降质、放量不放水」。",
     },
   ],
 };
@@ -249,7 +249,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         strategies={cloudShieldStrategies}
         outcomes={cloudShieldOutcomes}
         outcomeChildren={
-          <section id="section-2.0-outcomes-proof" className="scroll-mt-6 report-module-stack">
+          <section id="section-2.0-outcomes-proof" className="scroll-mt-16 report-module-stack">
             {/* 参照 0.2 全年：核心指标完成情况结构 —— 左数右图对照 */}
             <div className="border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#faf9f6]">
               <div
@@ -315,7 +315,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
             </div>
           </section>
         }
-        detailSummary="从 0 到 1 建成「云盾」风控体系：以下展示「审核流转 ➔ 策略规则 ➔ 数据治理底座」三层逻辑全景。"
+        detailSummary="建成并跑通「云盾」风控体系：以下展示「审核流转 ➔ 策略规则 ➔ 数据治理底座」三层逻辑全景。"
         detailChildren={<CloudShieldLogicArchitecture />}
       />
 

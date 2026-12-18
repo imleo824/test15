@@ -106,7 +106,7 @@ const dispatchExampleRows: DispatchExampleRow[] = [
 
 export const CloudShieldDispatchStrategy: React.FC = () => {
   return (
-    <section id="section-2.3" className="scroll-mt-6 report-module-stack">
+    <section id="section-2.3" className="scroll-mt-16 report-module-stack">
       <ReportSectionHeader
         title="2.3 云盾体系：系统派单"
         rightContent={<SectionTrail nodes={CLOUD_SHIELD_NODES} currentIndex={2} />}

@@ -51,7 +51,7 @@ const StageBlock: React.FC<{
   return (
     <div
       id={id}
-      className={`scroll-mt-14 border-t-[2px] border-b ${
+      className={`scroll-mt-16 border-t-[2px] border-b ${
         isOutcome
           ? "border-t-[#1b3b82] border-b-[#d6d2c8] bg-[#f3f1ec]/65"
           : "border-t-[#141413] border-b-[#e5e2da] bg-[#faf9f6]"
@@ -164,7 +164,7 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
       <div className="space-y-5">
         <div
           id={`section-${sectionIdPrefix}-details`}
-          className="scroll-mt-14 border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#faf9f6]"
+          className="scroll-mt-16 border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#faf9f6]"
         >
           <div
             className={`bg-[#f3f1ec] px-4 sm:px-5 py-2.5 flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 ${
@@ -237,7 +237,7 @@ export const ChapterNextFocusSection: React.FC<ChapterNextFocusSectionProps> = (
   const stageTrailNodes = getChapterStageNodes(prefix);
 
   return (
-    <section id={sectionId} className="scroll-mt-14 report-module-stack tabular-nums">
+    <section id={sectionId} className="scroll-mt-16 report-module-stack tabular-nums">
       {/* 05 后续重点（与 01 / 02 / 03 / 04 完全并列的层级与视觉样式） */}
       <div className="border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#faf9f6]">
         <div className="bg-[#f3f1ec] border-b border-b-[#dcd8ce] px-4 sm:px-5 py-2.5 flex flex-col lg:flex-row lg:items-baseline justify-between gap-2">

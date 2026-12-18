@@ -155,7 +155,7 @@ const renderStackedLegend = () => (
       <span>系统审核（1–8 月均值 49.77% ➔ 12 月 65.00%）</span>
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#57534e]">
-      <span className="h-2.5 w-2.5 bg-[#78716c] shrink-0" />
+      <span className="h-2.5 w-2.5 bg-[#635e59] shrink-0" />
       <span>总部审核（1–8 月均值 40.11% ➔ 12 月 35.00%）</span>
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#57534e]">
@@ -215,7 +215,7 @@ export const SmartDispatchOrderStructure: React.FC = () => {
                 dataKey="hq"
                 name="总部审核"
                 stackId="share"
-                fill="#78716c"
+                fill="#635e59"
                 isAnimationActive={false}
               >
                 <LabelList dataKey="hq" content={renderInnerStackLabel(28, "#faf9f6")} />

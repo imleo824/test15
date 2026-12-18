@@ -230,7 +230,7 @@ const renderCustomLegend = () => (
       <span>月度质检差错率</span>
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#57534e]">
-      <span className="w-4 border-t-2 border-dashed border-[#78716c] inline-block my-auto" />
+      <span className="w-4 border-t-2 border-dashed border-[#635e59] inline-block my-auto" />
       <span>差错基线（前期均值 0.141% / Q4 均值 0.072%）</span>
     </div>
   </div>
@@ -322,7 +322,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               <ReferenceLine
                 y={0.072}
                 yAxisId="right"
-                stroke="#78716c"
+                stroke="#635e59"
                 strokeDasharray="4 3"
                 strokeWidth={1.5}
                 isFront={true}

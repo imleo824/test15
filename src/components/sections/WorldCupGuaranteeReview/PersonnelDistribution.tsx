@@ -120,7 +120,7 @@ export const PersonnelDistribution: React.FC = () => {
 
   return (
     <div className="report-chapter-content flex-1 flex flex-col">
-      <div id="section-1.1" className="scroll-mt-14 flex-1 flex flex-col justify-between gap-6 lg:gap-7">
+      <div id="section-1.1" className="scroll-mt-16 flex-1 flex flex-col justify-between gap-6 lg:gap-7">
         {/* 1. 三项核心组织重构指标（统一「从多少变为多少」对照结构，强化投屏辨识度） */}
         <div className="grid grid-cols-1 md:grid-cols-3 border-t-[2px] border-t-[#141413] border-b border-b-[#e5e2da] divide-y md:divide-y-0 md:divide-x divide-[#e5e2da] tabular-nums shrink-0">
           {/* 01 减少人力 */}
@@ -443,8 +443,8 @@ export const PersonnelDistribution: React.FC = () => {
                               x={x + width / 2}
                               y={y - 6}
                               textAnchor="middle"
-                              fill="#78716c"
-                              fontSize={11}
+                              fill="#635e59"
+                              fontSize={11.5}
                               fontWeight={500}
                               fontFamily="var(--font-sans, sans-serif)"
                             >
@@ -472,7 +472,7 @@ export const PersonnelDistribution: React.FC = () => {
                               y={y - 6}
                               textAnchor="middle"
                               fill="#57534e"
-                              fontSize={11}
+                              fontSize={11.5}
                               fontWeight={500}
                               fontFamily="var(--font-sans, sans-serif)"
                             >
@@ -500,7 +500,7 @@ export const PersonnelDistribution: React.FC = () => {
                               y={y - 6}
                               textAnchor="middle"
                               fill="#292524"
-                              fontSize={11}
+                              fontSize={11.5}
                               fontWeight={600}
                               fontFamily="var(--font-sans, sans-serif)"
                             >

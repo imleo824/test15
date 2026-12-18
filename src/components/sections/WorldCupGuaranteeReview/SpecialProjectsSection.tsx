@@ -7,7 +7,7 @@ import { SyndicateSpecialSection } from "./SyndicateSpecialSection";
 
 export const SpecialProjectsSection: React.FC = () => {
   return (
-    <section id="section-2.6" className="scroll-mt-6 report-subsection-stack">
+    <section id="section-2.6" className="scroll-mt-16 report-subsection-stack">
       <ReportSectionHeader
         title="2.6 云盾体系：重点专项"
         rightContent={<SectionTrail nodes={CLOUD_SHIELD_NODES} currentIndex={5} />}
@@ -39,12 +39,12 @@ export const SpecialProjectsSection: React.FC = () => {
 
       <div className="report-subsection-stack">
         {/* 2.6.1 体育 */}
-        <section id="section-2.6.1" className="scroll-mt-6 report-subsection-stack">
+        <section id="section-2.6.1" className="scroll-mt-16 report-subsection-stack">
           <SportsSpecialSection />
         </section>
 
         {/* 2.6.2 团伙 */}
-        <section id="section-2.6.2" className="scroll-mt-6 report-module-stack">
+        <section id="section-2.6.2" className="scroll-mt-16 report-module-stack">
           <ReportSubsectionHeader
             title="2.6.2 团伙专项：显性与隐形双轨识别"
             rightContent={<SectionTrail nodes={SPECIAL_PROJECT_NODES} currentIndex={1} />}

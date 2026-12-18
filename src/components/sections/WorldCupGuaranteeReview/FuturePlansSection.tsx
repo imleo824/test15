@@ -47,7 +47,7 @@ const actionPlanRows: ActionPlanRow[] = [
     task: "修准流水并清理线下规则",
     status: "待技术/规则清理",
     statusTone: "pending",
-    action: "联合技术根治系统已完成流水计算错误（遗留一年多的问题），并梳理清退口头/线下特殊规则（代存算红利、额外流水等）。",
+    action: "联合技术根治系统已完成流水计算错误（历史遗留口径问题），并梳理清退口头/线下特殊规则（代存算红利、额外流水等）。",
     closureTarget: "消除流水口径偏差导致的无效人工核对与误判（人工不含流水净错误率仅 0.190%，含流水为 0.880%）。",
     milestone: "27 Q1 落地",
   },
@@ -56,7 +56,7 @@ const actionPlanRows: ActionPlanRow[] = [
     task: "调整人工考核与追责",
     status: "待制度落地",
     statusTone: "pending",
-    action: "松绑高危单审核时长重压、改为重点盯质量准确率，同时落地质检差错额外处罚与淘汰开除机制。",
+    action: "取消高危单硬性时长压迫、改为重点盯质量准确率，同时落地质检差错额外处罚与淘汰开除机制。",
     closureTarget: "避免时长倒逼匆忙出单，建立刚性质量追责约束。",
     milestone: "27 年 1 月施行",
   },
@@ -75,7 +75,7 @@ export const FuturePlansSection: React.FC = () => {
   return (
     <div id="section-future-plans" className="report-chapter-content">
       {/* 4.1 状态：当前所处风控阶段 */}
-      <div id="section-4.1" className="report-module-stack scroll-mt-14">
+      <div id="section-4.1" className="report-module-stack scroll-mt-16">
         <ReportSectionHeader
           title="4.1 状态：当前所处风控阶段"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={0} />}
@@ -84,7 +84,7 @@ export const FuturePlansSection: React.FC = () => {
       </div>
 
       {/* 4.2 提升系统出单 */}
-      <div id="section-4.2" className="report-module-stack scroll-mt-14">
+      <div id="section-4.2" className="report-module-stack scroll-mt-16">
         <ReportSectionHeader
           title="4.2 提升系统出单"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={1} />}
@@ -93,7 +93,7 @@ export const FuturePlansSection: React.FC = () => {
       </div>
 
       {/* 4.3 近期重点：会员/代理云盾、底层短板与安全加固 */}
-      <div id="section-4.3" className="report-module-stack scroll-mt-14">
+      <div id="section-4.3" className="report-module-stack scroll-mt-16">
         <ReportSectionHeader
           title="4.3 近期重点：云盾深化、短板清理与安全加固"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={2} />}
@@ -146,7 +146,7 @@ export const FuturePlansSection: React.FC = () => {
       </div>
 
       {/* 4.4 推进前提与管理约束 */}
-      <div id="section-4.4" className="report-module-stack scroll-mt-14">
+      <div id="section-4.4" className="report-module-stack scroll-mt-16">
         <ReportSectionHeader
           title="4.4 推进前提与管理约束"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={3} />}

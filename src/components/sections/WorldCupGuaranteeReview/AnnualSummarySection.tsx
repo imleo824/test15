@@ -368,7 +368,7 @@ export const AnnualSummarySection: React.FC = () => {
       {/* 0.1 年初思路与规划：无断缝四栏对比矩阵，连续横线与统一色阶保证对齐与呼吸感 */}
       <div
         id="section-0.1"
-        className="report-module-stack scroll-mt-14"
+        className="report-module-stack scroll-mt-16"
       >
         <ReportSectionHeader
           title="0.1 年初：推动三个理念变化"
@@ -597,7 +597,7 @@ export const AnnualSummarySection: React.FC = () => {
       {/* 0.2 核心目标完成情况 */}
       <div
         id="section-0.2"
-        className="report-module-stack scroll-mt-14"
+        className="report-module-stack scroll-mt-16"
       >
         <ReportSectionHeader
           title="0.2 全年：核心指标完成情况"
@@ -606,7 +606,7 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule">
           <p className="text-[14.5px] sm:text-[15.5px] text-[#141413] leading-relaxed font-medium">
-            {highlightNumbers("从 0 到 1 建成「云盾」风控体系并搭好 L0–L3 安全防线，全年同步兑现人效（[[-32.1%]] 人力）、时效（[[-28.2%]] 均长）与质量（[[-48.9%]] 差错）三项改善。")}
+            {highlightNumbers("建成「云盾」风控体系与 L0–L3 安全防线，全年同步兑现人效（[[-32.1%]] 人力）、时效（[[-28.2%]] 均长）与质量（[[-48.9%]] 差错）三项改善。")}
           </p>
         </div>
 
@@ -630,7 +630,7 @@ export const AnnualSummarySection: React.FC = () => {
           </div>
           <p className="text-[12.5px] text-[#57534e] pt-0.5 leading-relaxed tabular-nums">
             {highlightNumbers(
-              "口径说明：本表为 2026 年度全口径对比；在职人数由年初峰值 524 人净减 168 人至 26 Q4 的 356 人（含外包 133 人与远程 84 人滚动清退及场地全职补强），人均单量按月均 500 万单折算，与 1.0 章节一致；单均时长按系统 0.25 分、人工 8.0 分加权测算，人均时长按 2.4 人工初审均值折算（26 Q1 9.43 分 ➔ 26 Q4 9.97 分）；质检金额为当季全口径总额，错误比例为系统审核差错率。"
+              "口径说明：2026 年度全口径对比；在职人数由 524 人净减至 356 人（清退外包 133 人与远程 84 人，含场地全职补强），人均单量按月均 500 万单折算（详见 1.0）；单均时长按系统 0.25 分、人工 8.0 分加权测算，人均时长按 2.4 人工初审均值折算（26 Q1 9.43 分 ➔ 26 Q4 9.97 分）；质检金额为当季总额，错误比例为系统审核差错率。"
             )}
           </p>
         </div>

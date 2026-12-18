@@ -16,7 +16,7 @@ const l0AuthorityGaps: SecurityChallengeItem[] = [
     title: "绑定关系权限待支持",
     difficulty: "中",
     frequency: "高",
-    status: "待支持（排期 27 Q1）",
+    status: "待支持（27 Q1）",
     detail: "仅负责特定客户沟通支持的角色，目前仍缺乏「仅可查看存在绑定关系客户」的强隔离控制。",
   },
   {
@@ -24,7 +24,7 @@ const l0AuthorityGaps: SecurityChallengeItem[] = [
     title: "凭单临时查询待上线",
     difficulty: "大",
     frequency: "高",
-    status: "待支持（排期 27 Q1）",
+    status: "待支持（27 Q1）",
     detail: "一线客服与常规审单尚缺按工单临时授权机制，待落实「平时无权、受理即开、审完即销」。",
   },
 ];
@@ -54,7 +54,7 @@ const l2l3ControlGaps: SecurityChallengeItem[] = [
     title: "低敏群切换与流水口径校准",
     difficulty: "中",
     frequency: "高",
-    status: "待配合（27 年 1 月 / Q1）",
+    status: "待配合（27 年 1 月起）",
     detail: "低敏咨询群待对接方工单上线迁出并关停；提款流水口径修准透传后预计可压降约 [[30%]] 无效单。",
   },
   {
@@ -69,7 +69,7 @@ const l2l3ControlGaps: SecurityChallengeItem[] = [
 
 export const SafetyComplianceChallenges: React.FC = () => {
   return (
-    <div id="section-3.5" className="scroll-mt-6 space-y-6">
+    <div id="section-3.5" className="scroll-mt-16 space-y-6">
       {/* 问题成因梳理矩阵卡片（结构与 2.0 保持严格一致） */}
       <div className="bg-[#faf9f6] border border-[#e5e2da] p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 pb-3 border-b border-[#e5e2da]">

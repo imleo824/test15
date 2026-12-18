@@ -56,7 +56,7 @@ const sharedProblemItems: ChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "待规则清理",
-    detail: "数十条口头、线下规则（额度代存部分情况算红利、人工额外制定流水规则、超额特殊红利规则等）系统无法识别，也会反过来限制人工审核效率，导致遗漏",
+    detail: "数十条口头及线下规则（代存算红利、额外流水、特殊超额红利等）系统无法识别，同时拖慢人工判单并增加漏判风险。",
   },
   {
     id: "02",
@@ -70,7 +70,7 @@ const sharedProblemItems: ChallengeItem[] = [
 
 export const CloudShieldAuditChallenges: React.FC = () => {
   return (
-    <div id="section-2.0-challenges" className="scroll-mt-6 space-y-6">
+    <div id="section-2.0-challenges" className="scroll-mt-16 space-y-6">
       {/* 问题成因梳理矩阵卡片 */}
         <div className="bg-[#faf9f6] border border-[#e5e2da] p-5 sm:p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 pb-3 border-b border-[#e5e2da]">

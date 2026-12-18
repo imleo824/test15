@@ -26,7 +26,7 @@ const dimensionColumns = [
     verdict: "越过峰值 · 风险持续收敛",
     highlight: "系统审核为主",
     detail:
-      "外包（[[133 人]]）与远程（[[84 人]]）全部清零，质量与时效同步改善；防范金由 26 Q1 [[2.41 亿]]、Q2 [[2.724 亿]]升至 Q3 [[2.98 亿]]达峰后，8 月 [[1.057 亿]]回落至 9 月 [[0.882 亿]]，Q4 进一步收敛至 [[2.55 亿]]（[[-14.5%]]）。",
+      "外包（[[133 人]]）与远程（[[84 人]]）全部清零，质量与时效同步改善；拦截金额由 26 Q1 [[2.41 亿]]、Q2 [[2.724 亿]]升至 Q3 [[2.98 亿]]达峰后，8 月 [[1.057 亿]]回落至 9 月 [[0.882 亿]]，Q4 收敛至 [[2.55 亿]]（[[-14.5%]]）。",
     emphasis: false,
   },
 ];
@@ -82,7 +82,7 @@ export const InterceptionScissorValidation: React.FC = () => {
       <div className="flex flex-col gap-4 bg-[#f3f1ec] p-5 sm:p-7">
         <p className="text-[13.5px] sm:text-[14px] text-[#292524] leading-relaxed border-b border-[#e5e2da] pb-3 tabular-nums">
           {highlightNumbers(
-            "判断依据：业务保持高位而拦截金额回落（8 月 [[1.057 亿]] ➔ 9 月 [[0.882 亿]] ➔ Q4 月均 [[0.848 亿]]），且质检系统差错率同步降至 [[0.072%]]——说明是防线收紧推高了套利成本、投机单减少，而非防线松懈。随着系统直出升至 [[75%]]–[[80%]]、代理云盾完善，风险将进一步收敛。"
+            "判断依据：业务保持高位而拦截金额回落（8 月 [[1.057 亿]] ➔ 9 月 [[0.882 亿]] ➔ Q4 月均 [[0.848 亿]]），且系统质检差错率同步降至 [[0.072%]]——说明防线收紧推高了套利成本、投机单减少，而非防线松懈。随着系统直出升至 [[75%]]–[[80%]]、代理云盾完善，风险将进一步收敛。"
           )}
         </p>
 
@@ -156,7 +156,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             y="186"
             textAnchor="middle"
             fill="#57534e"
-            fontSize="11.5"
+            fontSize="12"
             fontWeight="700"
             fontFamily="var(--font-sans, sans-serif)"
           >
@@ -176,7 +176,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             y="231"
             textAnchor="middle"
             fill="#9a3412"
-            fontSize="11.5"
+            fontSize="12"
             fontWeight="700"
             fontFamily="var(--font-sans, sans-serif)"
           >
@@ -240,7 +240,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             y="94"
             textAnchor="middle"
             fill="#57534e"
-            fontSize="11.5"
+            fontSize="12"
             fontWeight="700"
             fontFamily="var(--font-sans, sans-serif)"
             paintOrder="stroke fill"
@@ -257,7 +257,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             y="172"
             textAnchor="middle"
             fill="#9a3412"
-            fontSize="11.5"
+            fontSize="12"
             fontWeight="700"
             fontFamily="var(--font-sans, sans-serif)"
             paintOrder="stroke fill"

@@ -8,7 +8,7 @@ export const chartColors = {
 export const chartSeriesColors = {
   primary: "#141413",
   secondary: "#1b3b82",
-  tertiary: "#78716c",
+  tertiary: "#635e59",
   trend: "#141413",
 };
 
