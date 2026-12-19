@@ -2,7 +2,9 @@ import React from "react";
 import {
   ResponsiveContainer,
   BarChart,
+  ComposedChart,
   Bar,
+  Line,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -168,7 +170,7 @@ export const PersonnelDistribution: React.FC = () => {
 
             <p className="text-[15px] text-[#292524] leading-[1.72]">
               {highlightNumbers(
-                "年内清退外包（[[133 人]]）与远程（[[84 人]]）共 [[217 人]]，补强全职 [[49 人]]（净减 168 人），全面切为场地全职以消除泄密与尺度波动。"
+                "年内清退外包（[[133 人]]）与远程（[[84 人]]）共 [[217 人]]，补强全职 [[49 人]]（净减 168 人），全面切为场地全职以优化泄密与尺度波动。"
               )}
             </p>
           </div>
@@ -293,9 +295,9 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="bg-[#efece4] px-5 py-5 sm:px-6 sm:py-6 flex-1 flex flex-col justify-between gap-3">
               <div className="flex-1 min-h-[260px] lg:min-h-[300px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart
+                  <ComposedChart
                     data={headcountTrendData}
-                    margin={{ top: 32, right: 8, left: 8, bottom: 4 }}
+                    margin={{ top: 56, right: 12, left: 12, bottom: 4 }}
                     barCategoryGap="24%"
                   >
                     <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
@@ -305,7 +307,7 @@ export const PersonnelDistribution: React.FC = () => {
                       axisLine={{ stroke: chartColors.line }}
                       tickLine={false}
                     />
-                    <YAxis hide domain={[0, 600]} />
+                    <YAxis hide domain={[0, 620]} />
                     <Tooltip
                       cursor={{ fill: "rgba(250, 249, 246, 0.7)" }}
                       contentStyle={chartTooltipStyle}
@@ -332,35 +334,111 @@ export const PersonnelDistribution: React.FC = () => {
                       stackId="headcount"
                       fill="#bfb7a8"
                       isAnimationActive={false}
-                    >
-                      <LabelList
-                        dataKey="total"
-                        position="top"
-                        content={({ x, y, width, index }: any) => {
-                          const row = headcountTrendData[index];
-                          if (!row) return null;
-                          return (
-                            <text
-                              x={Number(x) + Number(width) / 2}
-                              y={Number(y) - 8}
-                              textAnchor="middle"
-                              fill={row.isCurrent ? chartColors.blue : chartColors.ink}
-                              fontSize={14.5}
-                              fontWeight={row.isCurrent ? 700 : 600}
-                              fontFamily="var(--font-sans, sans-serif)"
-                            >
-                              {row.total}人
-                            </text>
-                          );
-                        }}
-                      />
-                    </Bar>
-                  </BarChart>
+                    />
+                    <Line
+                      dataKey="total"
+                      name="总人数"
+                      stroke="none"
+                      dot={false}
+                      activeDot={false}
+                      legendType="none"
+                      tooltipType="none"
+                      isAnimationActive={false}
+                      shape={(shapeProps: any) => {
+                        const pts = (shapeProps?.points ?? []).filter(
+                          (pt: any) =>
+                            pt &&
+                            typeof pt.x === "number" &&
+                            typeof pt.y === "number" &&
+                            !Number.isNaN(pt.x) &&
+                            !Number.isNaN(pt.y)
+                        );
+                        if (pts.length === 0) return null;
+
+                        const first = pts[0];
+                        const last = pts[pts.length - 1];
+                        const minY = Math.min(...pts.map((p: any) => p.y));
+                        const railY = Math.max(18, minY - 46);
+                        const midX = (first.x + last.x) / 2;
+                        const delta = (last.payload?.total ?? 0) - (first.payload?.total ?? 0);
+                        const pct = first.payload?.total
+                          ? ((delta / first.payload.total) * 100).toFixed(1)
+                          : "0.0";
+                        const diffLabel = `Q1 ➔ Q4：${delta} 人（${pct}%）`;
+
+                        return (
+                          <g className="pointer-events-none select-none">
+                            {/* Q1 -> Q4 变化连线及差值标注 */}
+                            {pts.length >= 2 && (
+                              <g>
+                                <path
+                                  d={`M ${first.x} ${first.y - 28} L ${first.x} ${railY} L ${last.x} ${railY} L ${last.x} ${last.y - 33}`}
+                                  fill="none"
+                                  stroke={chartColors.blue}
+                                  strokeWidth={1.6}
+                                  strokeDasharray="4 3"
+                                />
+                                <circle cx={first.x} cy={first.y - 28} r={2.5} fill={chartColors.blue} />
+                                <polygon
+                                  points={`${last.x - 4},${last.y - 37} ${last.x + 4},${last.y - 37} ${last.x},${last.y - 29}`}
+                                  fill={chartColors.blue}
+                                />
+                                <rect
+                                  x={midX - 88}
+                                  y={railY - 12}
+                                  width={176}
+                                  height={24}
+                                  fill="#faf9f6"
+                                  stroke="#d9d2c5"
+                                  strokeWidth={1}
+                                />
+                                <text
+                                  x={midX}
+                                  y={railY + 4.5}
+                                  textAnchor="middle"
+                                  fill={chartColors.blue}
+                                  fontSize={13}
+                                  fontWeight={700}
+                                  fontFamily="var(--font-sans, sans-serif)"
+                                >
+                                  {diffLabel}
+                                </text>
+                              </g>
+                            )}
+
+                            {/* 每个季度柱顶总人数 */}
+                            {pts.map((pt: any, idx: number) => {
+                              const row = pt.payload as HeadcountTrendRow | undefined;
+                              if (!row) return null;
+                              return (
+                                <text
+                                  key={`total-label-${row.period}-${idx}`}
+                                  x={pt.x}
+                                  y={pt.y - 9}
+                                  textAnchor="middle"
+                                  fill={row.isCurrent ? chartColors.blue : chartColors.ink}
+                                  fontSize={row.isCurrent ? 15 : 14.5}
+                                  fontWeight={row.isCurrent ? 700 : 600}
+                                  fontFamily="var(--font-sans, sans-serif)"
+                                  stroke="#efece4"
+                                  strokeWidth={4}
+                                  paintOrder="stroke fill"
+                                  strokeLinejoin="round"
+                                >
+                                  {row.total}人
+                                </text>
+                              );
+                            })}
+                          </g>
+                        );
+                      }}
+                    />
+                  </ComposedChart>
                 </ResponsiveContainer>
               </div>
 
               <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed pt-2 tabular-nums">
-                注：年内累计清退外包 133 人与远程 84 人（共 217 人），同步补强场地全职 49 人，总编制由年初峰值 524 人净减 168 人至 26 Q4 的 356 人（100% 场地全职）。
+                注：年内累计清退外包 133 人与远程 84 人（共 217 人），同步补强场地全职 49 人，总编制由年初峰值 524 人净减 168 人至 26 Q4 的 356 人（100% 场地全职）；柱图 Q1 ➔ Q4 净减 159 人（-30.9%）。
               </p>
             </div>
           </div>

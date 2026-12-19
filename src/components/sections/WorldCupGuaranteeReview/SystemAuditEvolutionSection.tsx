@@ -42,7 +42,7 @@ const cloudShieldProblems: ConciseStageBlock = {
 
 const cloudShieldStrategies: ConciseStageBlock = {
   summary:
-    "上线「云盾」风控体系，围绕[[「流程 + 策略」双维度重构]]，推动系统接管常规审批与高危识别，显著压降人工依赖。",
+    "围绕[[「流程 + 策略」双维度重构]]，推动系统接管常规审批与高危识别，显著压降人工依赖。",
   points: [
     {
       label: "流程线上串联",
