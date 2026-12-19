@@ -5,28 +5,28 @@ const dimensionColumns = [
   {
     index: "01",
     dimension: "能力对比",
-    verdict: "复杂多盘口下 · 框架已成型",
-    highlight: "多平台套利 · 复杂多元红利",
+    verdict: "规则表和防线已搭好",
+    highlight: "多平台套利 · 多种红利叠加",
     detail:
-      "面临跨平台对打与多元红利高复杂度；目前已搭好[[「云盾 + L0–L3」主干]]，沉淀 [[8×16]] 矩阵（[[52]] 规则、[[108]] 特征，含体育 [[13]] 项）。",
+      "面对跨平台对打和复杂红利，目前已经搭好[[「云盾 + L0–L3」框架]]，上线 [[8×16]] 规则表（[[52]] 条规则、[[108]] 项特征，含体育 [[13]] 项）。",
     emphasis: true,
   },
   {
     index: "02",
     dimension: "业务规模对比",
-    verdict: "大盘体量下 · 高承载已验证",
+    verdict: "大单量下扛得住",
     highlight: "月均 500 万单（Top 3 占 58.87%）",
     detail:
-      "在[[月均 500 万单]]高体量运行下，团队由 [[524 人]]压降至 [[356 人]]（净减 [[168 人]] / [[-32.1%]]），人均月载升至 [[14,045 单]]。",
+      "在[[月均 500 万单]]的业务量下，团队从 [[524 人]]减到 [[356 人]]（净减 [[168 人]] / [[-32.1%]]），人均月单量升到 [[14,045 单]]。",
     emphasis: false,
   },
   {
     index: "03",
-    dimension: "纵向自我对比",
-    verdict: "越过峰值 · 风险持续收敛",
+    dimension: "前后自我对比",
+    verdict: "过了峰值，开始回落",
     highlight: "系统审核为主",
     detail:
-      "外包（[[133 人]]）与远程（[[84 人]]）全清零，质量时效同步改善；拦截额由 Q3 [[2.98 亿]]达峰后，Q4 收敛至 [[2.55 亿]]（[[-14.5%]]）。",
+      "外包（[[133 人]]）和远程（[[84 人]]）全部清退，质量和速度同时变好；拦截额从 Q3 峰值 [[2.98 亿]]回落到 Q4 [[2.55 亿]]（[[-14.5%]]）。",
     emphasis: false,
   },
 ];
@@ -39,7 +39,7 @@ export const InterceptionScissorValidation: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "在[[多平台套利交织、多元红利并存及月均 500 万单体量]]下，系统接管与人工精审框架已基本成型，防线越过拦截峰值，步入[[业务高、套利降]]的收敛期。"
+              "在[[月均 500 万单、多种套利和红利并存]]的情况下，「系统先审、人工盯高危」已经跑通，拦截金额过了峰值，进入[[业务在高位、套利在减少]]的阶段。"
             )}
           </p>
         </div>
@@ -81,7 +81,7 @@ export const InterceptionScissorValidation: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-6">
           <p className="text-[15px] sm:text-[15.5px] text-[#292524] leading-relaxed tabular-nums">
             {highlightNumbers(
-              "判断依据：业务保持高位而拦截金额回落（8 月 [[1.057 亿]] ➔ 9 月 [[0.882 亿]] ➔ Q4 月均 [[0.848 亿]]），且系统质检差错率同步降至 [[0.072%]]——说明防线收紧推高了套利成本、投机单减少，而非防线松懈。随着系统直出升至 [[75%]]–[[80%]]、代理云盾完善，风险将进一步收敛。"
+              "判断依据：业务量没掉，但拦截额在往下走（8 月 [[1.057 亿]] ➔ 9 月 [[0.882 亿]] ➔ Q4 月均 [[0.848 亿]]），同时系统质检差错率降到 [[0.072%]]——说明是规则变严让套利更难赚、来薅羊毛的人变少了，不是查得松了。后续系统直出提到 [[75%]]–[[80%]]、代理云盾补齐后，风险还会继续往下走。"
             )}
           </p>
           <span className="shrink-0 text-[13px] font-medium text-[#4f4a45] whitespace-nowrap sm:pt-1">

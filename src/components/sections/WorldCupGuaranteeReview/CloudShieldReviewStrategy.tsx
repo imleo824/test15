@@ -15,20 +15,20 @@ const triggerTracks: ReviewTriggerTrack[] = [
   {
     index: "01",
     title: "高危风险订单",
-    subtitle: "盯住大额潜在赔付",
+    subtitle: "盯住大额赔付",
     basis:
-      "按风险等级、大额出款、代理高敏佣金和体育/电竞异常盈利等因子组合动态触发。",
+      "按风险等级、大额出款、代理高敏佣金和体育/电竞异常盈利等条件自动挑出来。",
     goal:
-      "派给高阶风控或体育二审组（[[10 人]]）交叉核验，在钱放出去前直接拦下大额损失。",
+      "派给高阶风控或体育二审组（[[10 人]]）再核一遍，在钱放出去前直接拦下来。",
   },
   {
     index: "02",
-    title: "潜在初审不规范订单",
-    subtitle: "纠偏误判与草率放行",
+    title: "初审可能不规范的单",
+    subtitle: "纠偏误判和草率放行",
     basis:
-      "初审结论明显背离云盾算分、审单过快、短时连过或班组差错波动时，叠加动态抽检触发。",
+      "初审结论和系统算分差太多、审得太快、短时间连过，或班组差错波动时，叠加抽检挑出来。",
     goal:
-      "兜住单点误判、疲劳漏放或固定对接徇私，结果同时记入质检考核与每周 [[500+]] 样本复盘。",
+      "防住误判、疲劳漏放或固定对接徇私，结果同时记入质检考核和每周 [[500+]] 样本复盘。",
   },
 ];
 
@@ -42,24 +42,24 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过往仅靠群内临时人工协同或经验抽查，缺乏放款前独立复核，[[风险往往出款后才暴露]]。",
+          summary: "以前只在群里临时找人帮忙看，没有放款前的独立复核，[[问题往往钱放出去了才发现]]。",
           points: [
-            { label: "损失已造成", text: "仅靠出款后定责无法追回资金，大额高危单缺乏放款前最后一道闸门。" },
-            { label: "复核无留痕", text: "群内临时发起复核难追溯依据，易出现初审草率放行、疲劳漏判或固定对接风险。" },
+            { label: "钱出去难追", text: "出款后再追责很难把钱追回，大额高危单放款前少了一道把关。" },
+            { label: "过程没留痕", text: "群里临时喊人看单不好查依据，容易草率放行、看漏或出现固定对接。" },
           ],
         }}
         strategies={{
-          summary: "取消固定「必复」，由系统双维策略动态筛单触发[[独立工单交叉复审]]，[[放款前直接止损]]。",
+          summary: "取消固定「必复」，改由系统按两类条件挑单，走[[独立工单换人复审]]，[[放款前直接拦下]]。",
           points: [
-            { label: "双轨动态触发", text: "仅针对高危大额赔付单与初审疑似不规范单触发，全靠策略动态控比。" },
-            { label: "背靠背留痕", text: "强制「初审人 ≠ 复审人」，派高阶风控/体育二审组([[10 人]]) [[100%]] 工单核验。" },
+            { label: "两类条件挑单", text: "只挑高危大额单和初审疑似不规范单，比例由策略动态控制。" },
+            { label: "换人核验留痕", text: "强制「初审人 ≠ 复审人」，由高阶风控/体育二审组([[10 人]]) [[100%]] 走工单核验。" },
           ],
         }}
         outcomes={{
-          summary: "以仅 [[3.2%]] 的复审触发比例守住资金出款前最后防线，实现事前直接止损并反哺质检复盘。",
+          summary: "只挑了 [[3.2%]] 的单进复审，就把放款前最后一关守住了，同时把结果拿去复盘改进。",
           points: [
-            { label: "低扰动高止损", text: "26 Q4 复审触发占比仅 [[3.2%]]，高危拦截挽损率达 [[18.6%]]，不拖慢大盘时效。" },
-            { label: "复审纠偏与考核", text: "复审驳回直接放款前截停降损，结果同步记入质检考核与每周 [[500+]] 样本复盘。" },
+            { label: "少抽单也能拦住", text: "26 Q4 复审占比只有 [[3.2%]]，高危拦截挽损率 [[18.6%]]，不拖慢整体出款。" },
+            { label: "结果记入考核", text: "复审驳回直接在放款前截住，结果同步进质检考核和每周 [[500+]] 样本复盘。" },
           ],
         }}
       />
@@ -72,29 +72,29 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">为什么增加复审</h4>
           </div>
           <span className="text-[14px] text-[#423e3a]">
-            核心定位升级：事前直接止损，而非事后追责
+            核心变化：放款前直接拦下，而不是放完再追责
           </span>
         </div>
 
         <div className="bg-[#efece4]/80 px-5 py-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div className="lg:col-span-6 space-y-2">
             <div className="text-[13.5px] font-semibold text-[#423e3a]">
-              核心防线升级 · 事前直接止损
+              风控动作提前 · 放款前拦下
             </div>
             <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
               <span className="text-[15.5px] font-medium text-[#4f4a45] line-through decoration-[#4f4a45]/75">
-                已损失后定责（事后追责）
+                钱出去了再追责
               </span>
               <span className="text-[14px] font-bold text-[#1b3b82]">➔</span>
               <strong className="text-[22px] sm:text-[24px] font-bold text-[#1b3b82] leading-tight tracking-tight">
-                放款前直接降低损失
+                放款前直接减少损失
               </strong>
             </div>
           </div>
 
           <p className="lg:col-span-6 text-[15px] text-[#292524] leading-[1.7] lg:pl-4">
             {highlightNumbers(
-              "把风险处置从「出款后追责」前移到[[「放款前止损」]]，在 [[03 初审]]放行后、资金出款前直接拦下异常单。"
+              "把处理时机从「出款后追责」提前到[[「放款前拦截」]]，在 [[03 初审]]通过、钱还没打出去之前先把异常单拦下。"
             )}
           </p>
         </div>

@@ -19,45 +19,45 @@ const strategyPillars = [
   {
     ref: "2.2",
     name: "系统审核",
-    detail: "[[8×16]] 风控矩阵（52 规则），秒放或转审",
+    detail: "[[8×16]] 规则表（52 条规则），秒放或转审",
   },
   {
     ref: "2.3",
     name: "系统派单",
-    detail: "按订单与人员 5 项条件即时精准配人",
+    detail: "按订单和人员 5 项条件现配最合适的人",
   },
   {
     ref: "2.5",
     name: "人工复审",
-    detail: "仅筛高危与异常初审单，放款前拦截止损",
+    detail: "只挑高危和异常初审单，放款前拦下",
   },
   {
     ref: "05",
     name: "违规策略",
-    detail: "放行后持续扫描，依级预警或调接口扣款",
+    detail: "放行后继续扫描，按等级预警或自动扣款",
   },
 ];
 
 const governancePillars = [
   {
     index: "01",
-    name: "数据结构化",
-    detail: "线下口头流程、特殊规则与零散备注转为标准字段入库",
+    name: "格式统一入库",
+    detail: "把口头流程、特殊规则和零散备注改成固定格式存进系统",
   },
   {
     index: "02",
-    name: "链路连续与丰富度",
-    detail: "补齐线上断点与线下记录，直连场馆和跨站特征补依据",
+    name: "数据连续和完整",
+    detail: "补齐线上断点和线下漏记，接通场馆与跨站信息，判断依据更全",
   },
   {
     index: "03",
-    name: "数据时效性",
-    detail: "接通提款前实时打标与秒级算分，消除跨表跨系统延迟",
+    name: "数据够及时",
+    detail: "提款前就能实时打标和算分，不用再跨表、跨系统等数据",
   },
   {
     index: "04",
-    name: "数据准确性",
-    detail: "清洗口径冲突与人工误记，校核规则边界确保算分精准",
+    name: "数据够准确",
+    detail: "清掉算法对不上和人工错记，校对规则边界，减少算错分",
   },
 ];
 
@@ -79,7 +79,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
         <div className="w-full bg-[#faf9f6] px-5 py-4.5">
           <div className="grid grid-cols-1 lg:grid-cols-[144px_minmax(0,1fr)] gap-4 items-center">
             <div className="space-y-0.5">
-              <div className="text-[13.5px] font-semibold text-[#1b3b82]">顶层 · 表层流转</div>
+              <div className="text-[13.5px] font-semibold text-[#1b3b82]">顶层 · 线上步骤</div>
               <div className="text-[17.5px] font-bold text-[#141413]">审核流程</div>
             </div>
 
@@ -121,7 +121,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           <div className="w-full bg-[#faf9f6] px-5 py-4.5">
             <div className="grid grid-cols-1 lg:grid-cols-[144px_minmax(0,1fr)] gap-4 items-center">
               <div className="space-y-0.5">
-                <div className="text-[13.5px] font-semibold text-[#0f766e]">中层 · 规则判定</div>
+                <div className="text-[13.5px] font-semibold text-[#0f766e]">中层 · 规则设置</div>
                 <div className="text-[17.5px] font-bold text-[#141413]">策略制定</div>
               </div>
 
@@ -151,9 +151,9 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
 
               <div className="space-y-3">
                 <div className="bg-[#efece4] px-4 py-2.5 text-[14.5px] leading-[1.68] text-[#292524]">
-                  <span className="font-bold text-[#141413] mr-2">治理前瓶颈：</span>
+                  <span className="font-bold text-[#141413] mr-2">改前卡点：</span>
                   {highlightNumbers(
-                    "大量[[线下靠人约束的业务流程与特殊规则]]未进系统，核心链路数据存在断层——部分[[非结构化]]、部分仅留存[[线下表格/群聊记录]]、部分虽在[[线上但分散不连续]]。"
+                    "很多[[靠人约束的流程和特殊规则]]没进系统，数据也是断的：有的[[没有固定格式]]，有的只记在[[表格和群聊里]]，有的虽在[[线上但分散连不起来]]。"
                   )}
                 </div>
 

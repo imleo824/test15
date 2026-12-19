@@ -19,7 +19,7 @@ const systemSpecificItems: ChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "开发中",
-    detail: "隐蔽型无关联与跨平台联合对打识别复杂，现有单平台特征仍难以全面覆盖。",
+    detail: "换了身份、跨平台联合对打很隐蔽，只看单个平台的数据还不够发现。",
   },
   {
     id: "02",
@@ -27,7 +27,7 @@ const systemSpecificItems: ChallengeItem[] = [
     difficulty: "大",
     frequency: "低",
     status: "开发中",
-    detail: "三方场馆异常派彩或余额异常多出资金，现有对账接口仍缺前置校验与拦截能力。",
+    detail: "三方场馆偶尔异常派彩或余额多出钱，对账接口还缺提前检查和拦截。",
   },
 ];
 
@@ -38,7 +38,7 @@ const manualSpecificItems: ChallengeItem[] = [
     difficulty: "小",
     frequency: "高",
     status: "待调整考核",
-    detail: "转人工多为高危复杂单、需时更长，重压求快易引漏放，且秒放已保大盘均长。",
+    detail: "转到人工的本来就是高危复杂单，硬催速度容易漏放；大盘速度已经靠系统秒放拉起来了。",
   },
   {
     id: "02",
@@ -46,7 +46,7 @@ const manualSpecificItems: ChallengeItem[] = [
     difficulty: "中",
     frequency: "高",
     status: "待制度落地",
-    detail: "质检出错后尚缺阶梯式处罚与末位淘汰开除机制，追责偏轻难形成刚性约束。",
+    detail: "质检出错后还缺分级处罚和淘汰机制，约束力不够强。",
   },
 ];
 
@@ -57,7 +57,7 @@ const sharedProblemItems: ChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "待规则清理",
-    detail: "数十条线下口头规则（代存红利、额外流水等）系统难识别，同时拖慢人工判单。",
+    detail: "几十条口头规则（比如代存算红利、额外流水）系统认不了，也拖慢人工判断。",
   },
   {
     id: "02",
@@ -65,7 +65,7 @@ const sharedProblemItems: ChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "待技术解决",
-    detail: "系统自动统计流水偏差久未根治，人工核对极易错算（11 月剔除后差错率 [[0.764% ➔ 0.171%]]）。",
+    detail: "系统自动算的流水一直有偏差，人工核对很容易算错（11 月去掉流水差错后，人工差错率从 [[0.764% 降到 0.171%]]）。",
   },
 ];
 
@@ -220,12 +220,12 @@ export const CloudShieldAuditChallenges: React.FC = () => {
           <div className="space-y-3 text-[14.5px] sm:text-[15px] text-[#292524] leading-[1.72]">
             <p>
               {highlightNumbers(
-                "以 11 月实测质检数据为例：人工含流水差错率为 [[0.764%]]（12,852 错 / 168.3 万单），剔除流水计算后骤降至 [[0.171%]]，[[降幅达 4.5 倍]]。"
+                "以 11 月实测质检数据为例：人工含流水差错率是 [[0.764%]]（12,852 错 / 168.3 万单），去掉流水计算后降到 [[0.171%]]，[[降了 77.6%（不到原来的 1/4）]]。"
               )}
             </p>
             <p>
               {highlightNumbers(
-                "同期云盾系统含流水差错率仅 [[0.071%]]（约为人工的 [[1/11]]）、不含流水低至 [[0.051%]]（不足人工的 [[1/3]]）；[[根治系统流水统计]]是当前压降人工错单的最大杠杆。"
+                "同期云盾系统含流水差错率只有 [[0.071%]]（约为人工的 [[1/11]]）、不含流水只有 [[0.051%]]（不足人工的 [[1/3]]）；[[先把系统流水算准]]，是现在减少人工错单最管用的办法。"
               )}
             </p>
           </div>

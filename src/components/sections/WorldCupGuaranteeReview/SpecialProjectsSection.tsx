@@ -16,24 +16,24 @@ export const SpecialProjectsSection: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "体育打水与跨站团伙隐蔽难判，多模块反复查表亦导致[[个人尺度偏离]]。",
+          summary: "体育打水和跨站团伙隐藏深，靠人工切换多个页面查表也[[容易判断不一致]]。",
           points: [
-            { label: "体育与团伙难判", text: "滚球异动、跨站套利与换机伪装隐蔽，传统规则难快速穿透。" },
-            { label: "跨页查表低效", text: "人工需切换多页面汇总信息，耗时长且审核定性标准难以统一。" },
+            { label: "体育和团伙难发现", text: "滚球抢投、跨站对打和换设备伪装很隐蔽，普通规则很难看出来。" },
+            { label: "切页面查表慢", text: "审核员要来回切换多个页面拼信息，耗时长，每个人的判断标准也不一样。" },
           ],
         }}
         strategies={{
-          summary: "落地「体育先 C 后 B」「团伙双轨识别」与[[「云盾报告一屏定性」]]三大能力。",
+          summary: "重点做了三件事：「体育先 C 后 B」、「显性+隐形团伙识别」和[[「一页云盾报告」]]。",
           points: [
-            { label: "体育团伙双防线", text: "固化先 C 后 B 体育排查及显性/隐形团伙双轨模型，整批拦截套利。" },
-            { label: "云盾报告同标", text: "输账号直出多维报告，默认看一份报告即可定性，全员共用同一把尺。" },
+            { label: "补齐体育和团伙规则", text: "先拦体育明显异动，再识别明面和隐蔽关联团伙，发现一组整批处理。" },
+            { label: "一页报告统一标准", text: "输入账号直接出完整分析，大家默认看同一份报告判断，减少主观偏差。" },
           ],
         }}
         outcomes={{
-          summary: "完善大额体育与团伙拦截流程，并借云盾报告收敛[[查表耗时与人为偏差]]。",
+          summary: "大额体育和团伙有了成套查法，云盾报告也[[减少查表时间和判断偏差]]。",
           points: [
-            { label: "体育团伙成效", text: "打水占体育 [[83.44%]]；Q4 团伙拦 [[3,920 万]]，综合误伤率低于 [[0.08%]]。" },
-            { label: "审单提效同标", text: "单页云盾报告取代多页拼凑，[[判定仅看客观报告、与谁审无关]]。" },
+            { label: "拦截有结果", text: "打水占体育拦截 [[83.44%]]；Q4 团伙拦截 [[3,920 万]]，综合误伤率低于 [[0.08%]]。" },
+            { label: "审单更省时统一", text: "一页报告替代多页拼凑，[[主要看客观数据，减少因人而异]]。" },
           ],
         }}
       />
@@ -47,7 +47,7 @@ export const SpecialProjectsSection: React.FC = () => {
         {/* 2.6.2 团伙 */}
         <section id="section-2.6.2" className="scroll-mt-18 report-module-stack">
           <ReportSubsectionHeader
-            title="2.6.2 团伙专项：显性与隐形双轨识别"
+            title="2.6.2 团伙专项：显性与隐形两类识别"
             rightContent={<SectionTrail nodes={SPECIAL_PROJECT_NODES} currentIndex={1} />}
           />
           <SyndicateSpecialSection />
@@ -56,7 +56,7 @@ export const SpecialProjectsSection: React.FC = () => {
         {/* 2.6.3 云盾报告 */}
         <section id="section-2.6.3" className="scroll-mt-18 report-module-stack">
           <ReportSubsectionHeader
-            title="2.6.3 云盾报告：单账号一键多维定性"
+            title="2.6.3 云盾报告：输账号一页看清风险"
             rightContent={<SectionTrail nodes={SPECIAL_PROJECT_NODES} currentIndex={2} />}
           />
           <CloudShieldReportSection />

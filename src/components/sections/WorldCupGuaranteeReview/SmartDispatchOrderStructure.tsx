@@ -170,7 +170,7 @@ export const SmartDispatchOrderStructure: React.FC = () => {
     <ReportChartCard
       title="审单主体结构变化（系统 / 总部 / 外包）"
       description={highlightNumbers(
-        "9 月云盾切入并清退全部外包，Q4 人工审单占比逐月压降至 12 月 [[35.00%]]，不再有高差错外包混审。"
+        "9 月云盾上线并清退全部外包，Q4 人工审单占比降到 12 月的 [[35.00%]]，不再有外包混审。"
       )}
       bodyHeight="h-auto"
     >

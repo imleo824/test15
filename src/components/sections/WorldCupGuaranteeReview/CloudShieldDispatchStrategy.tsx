@@ -27,35 +27,35 @@ const dispatchDimensions: DispatchDimension[] = [
     side: "订单侧",
     name: "金额分层",
     weightNote: "权重占比 [[20%]]",
-    rule: "按提款金额衡量潜在赔付，大额单自动配高权限风控，小额进快速队列。",
+    rule: "看提款金额大小：大额单给权限高的人看，小额单进快速队列。",
   },
   {
     index: "02",
     side: "订单侧",
     name: "风险分档",
     weightNote: "权重占比 [[30%]]",
-    rule: "按 02 算分与高危标签评估排查难度，高危疑难单直派骨干专审承接。",
+    rule: "看算分和高危标签：难查的高危单直接派给经验足的骨干。",
   },
   {
     index: "03",
     side: "订单侧",
     name: "专长定向",
     weightNote: "体育/电竞 100% 专审",
-    rule: "体育、电竞盘口异动或代理套利，直派对应专审组以减少误判转单。",
+    rule: "体育、电竞和代理套利单，直接派给对应专审组，少转单少误判。",
   },
   {
     index: "04",
     side: "人员侧",
     name: "实时负载",
     weightNote: "在途上限 [[6 单]]（均 ≤3）",
-    rule: "实时监测在岗人员在途积压，避开高负载队列以保障全盘 10 分钟审结。",
+    rule: "实时看每人手里攒了多少单，避开忙不过来的人，保住 10 分钟审完。",
   },
   {
     index: "05",
     side: "人员侧",
     name: "人员历史绩效",
     weightNote: "准确率 [[70%]] × 时效 [[30%]]",
-    rule: "综合历史准确率、挽损记录与审单速度，高危疑难单优先匹配高精度人员。",
+    rule: "综合看谁平时审得准、审得快，高危单优先派给最稳的人。",
   },
 ];
 
@@ -114,24 +114,24 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去[[机械轮流平均分单]]且[[外包混审]]，不区分订单难度与审核员专长状态。",
+          summary: "以前是[[轮流平均分单]]，加上[[外包混审]]，不看单子难不难、也不看审核员擅不擅长。",
           points: [
-            { label: "人单错配", text: "新手或无资质人员接高危体育/关联单，易误判放行或反复转单。" },
-            { label: "固定对接隐患", text: "代理或特定线别易形成[[固定审核对接]]，存在徇私关联与廉洁风险。" },
+            { label: "人单错配", text: "新手或没资质的人接到高危体育/关联单，容易误放或来回转单。" },
+            { label: "固定对接隐患", text: "代理或某些线别容易变成[[固定几个人审]]，存在熟人和廉洁风险。" },
           ],
         }}
         strategies={{
-          summary: "废除轮流平摊，派单瞬间按[[订单 3 维 × 人员 2 维]]即时匹配并池内随机。",
+          summary: "不再轮流平摊，派单时按[[订单 3 项 + 人员 2 项]]现匹配，并在合格池里随机派。",
           points: [
-            { label: "五维即时算配", text: "按金额([[20%]])、风险([[30%]])、专长([[100%]])与负载([[≤6单]])、绩效配人。" },
-            { label: "防串通隔离", text: "清退 [[133 名]]外包，在合格池内[[随机派单]]，自动回避同代理连审。" },
+            { label: "5 项条件匹配", text: "看金额([[20%]])、风险([[30%]])、专长([[100%]])，再看手里单量([[≤6单]])和准确率。" },
+            { label: "防熟人串通", text: "清退 [[133 名]]外包，合格池里[[随机派单]]，跳过刚审过同一代理的人。" },
           ],
         }}
         outcomes={{
-          summary: "高危疑难单稳派骨干专审，常规单由空闲全职快速消化，兼顾精准与时效。",
+          summary: "高危单稳稳交给骨干审，普通单由空闲全职快速消化，准度和速度都跟得上。",
           points: [
-            { label: "高危精准承接", text: "高危与体育电竞 [[100%]] 匹配专审骨干，避免外行误放与跨站漏审。" },
-            { label: "负载均衡可控", text: "在途均值稳控 [[≤3 单]]，支撑全盘高危人工审单时效稳在 [[10 分钟]]以内。" },
+            { label: "高危专人处理", text: "高危和体育电竞单 [[100%]] 派给专审骨干，减少误放和漏审。" },
+            { label: "手里单量均衡", text: "每人平均在途 [[≤3 单]]，高危人工单基本稳在 [[10 分钟]]内审完。" },
           ],
         }}
       />
@@ -140,11 +140,11 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       <div className="border-t border-b border-[#e5dfd4] py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center tabular-nums">
         <div className="lg:col-span-6 space-y-1">
           <div className="text-[14px] font-bold tracking-wide text-[#423e3a]">
-            派单方式演进 · 从平均摊派到即时人单匹配
+            派单方式变化 · 从轮流平摊到按条件现配
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <span className="text-[16px] sm:text-[17px] font-semibold text-[#4f4a45]">
-              机械轮流平均分单
+              轮流平均分单
             </span>
             <svg
               className="w-5 h-3 text-[#4f4a45] shrink-0"
@@ -160,14 +160,14 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               <path d="M17.5 1.5L22 6L17.5 10.5" />
             </svg>
             <strong className="text-[19px] sm:text-[21px] font-bold text-[#1b3b82] leading-tight">
-              即时精准匹配 + 池内随机
+              按条件匹配 + 池内随机
             </strong>
           </div>
         </div>
 
         <p className="lg:col-span-6 text-[15px] text-[#292524] leading-[1.72] lg:pl-4">
           {highlightNumbers(
-            "取消平均轮流摊派与 [[133 名]]外包混审，按订单难度与人员专长/负载即时算配，合格池内[[随机派单]]防范固定对接。"
+            "取消轮流平摊和 [[133 名]]外包混审，按单子难度和人员专长、忙闲现配，再在合格池里[[随机派单]]，防止固定对接。"
           )}
         </p>
       </div>

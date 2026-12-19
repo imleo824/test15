@@ -8,7 +8,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "系统直出已由 1–8 月加权均值 [[47.6%]]（下图基线按 [[50.0%]] 示意）提至 [[65.0%]]，常规低风险单基本秒放；但向高水位推进时，[[每提升 1 个百分点，策略校准难度与漏放风险均陡增]]，须紧盯底线稳步放量。"
+              "系统直出已经从 1–8 月加权均值 [[47.6%]]（下图按 [[50.0%]] 示意）提到了 [[65.0%]]，普通低风险单基本秒放。再往高处提会越来越难——[[每多放 1 个点，漏放风险和调规则的难度都会明显上升]]，得稳着来。"
             )}
           </p>
         </div>
@@ -17,19 +17,19 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
           <div className="bg-[#efece4] p-5 space-y-2">
             <div className="text-[14.5px] font-bold text-[#0f766e]">近期目标 75.0%（+10.0pp）</div>
             <p className="text-[15px] text-[#292524] leading-[1.7]">
-              {highlightNumbers("收紧强关联与其他风险单误拦各释 [[5pp]]，同时保留 [[15%]] [[高危存量走人工复核]]。")}
+              {highlightNumbers("减少强关联和其他风险单的误拦，各腾出 [[5pp]]；剩下的 [[15%]] [[高危单继续人工复核]]。")}
             </p>
           </div>
           <div className="bg-[#efece4] p-5 space-y-2">
             <div className="text-[14.5px] font-bold text-[#1b3b82]">极限目标 80.0%（+15.0pp）</div>
             <p className="text-[15px] text-[#292524] leading-[1.7]">
-              {highlightNumbers("叠加 [[4.3 底层短板清零]]后再释 [[5pp]]，全盘仍保留 [[20%]] 人工兜底高危对抗。")}
+              {highlightNumbers("等 [[4.3 里的短板补齐]]后再腾出 [[5pp]]，全盘仍保留 [[20%]] 交给人工处理高风险单。")}
             </p>
           </div>
           <div className="bg-[#efece4] p-5 space-y-2">
-            <div className="text-[14.5px] font-bold text-[#9a3412]">核心挑战 · 每升 1% 皆高危</div>
+            <div className="text-[14.5px] font-bold text-[#9a3412]">主要难点 · 每升 1 点都要小心</div>
             <p className="text-[15px] text-[#292524] leading-[1.7]">
-              {highlightNumbers("余下订单多属灰产边缘场景，每提 [[1 个点]]均面临直接资损风险，须靠[[每周抽检严控误放]]。")}
+              {highlightNumbers("剩下的单子多是灰产边缘场景，每提 [[1 个点]]都可能直接赔钱，必须靠[[每周抽检控制误放]]。")}
             </p>
           </div>
         </div>

@@ -85,7 +85,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(
-            "人工审单[[「量降难升」]]：世界杯后云盾接走常规单，人工审单量由 7 月 [[329.37 万]]持续降至 12 月 [[175.00 万]]（[[-46.9%]]）；留下的多为高危疑难单，人工单均时长稳控在 [[10 分钟]]以内。"
+            "人工审单[[「量少了、难度更高」]]：世界杯后常规单交给系统，人工审单量从 7 月 [[329.37 万]]降到 12 月 [[175.00 万]]（[[-46.9%]]）；剩下的大多是高危疑难单，平均时长仍控在 [[10 分钟]]以内。"
           )}
         </p>
       </div>
@@ -100,11 +100,11 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
               items={[
                 { label: "Q1–Q2（2.41 亿 / 2.72 亿）", color: "#bfb7a8", shape: "rect" },
                 { label: "Q3 峰值（2.98 亿）", color: "#4f4a45", shape: "rect" },
-                { label: "Q4 收敛（2.55 亿）", color: chartColors.blue, shape: "rect" },
+                { label: "Q4 回落（2.55 亿）", color: chartColors.blue, shape: "rect" },
               ]}
             />
           }
-          footnote="注：26 Q1（2.410 亿）➔ Q2（2.724 亿）➔ Q3（2.977 亿）达峰后，Q4 随套利成本抬升回落至 2.545 亿（图表约 2.55 亿）。"
+          footnote="注：26 Q1（2.410 亿）➔ Q2（2.724 亿）➔ Q3（2.977 亿）到峰后，Q4 套利减少，回落到 2.545 亿（图上约 2.55 亿）。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={amountData} margin={{ top: 38, right: 12, left: 12, bottom: 10 }}>
@@ -154,7 +154,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
               ]}
             />
           }
-          footnote="注：12 月人工审单降至 175.00 万单（占大盘 35.0%）；12 月专审高危单均值收于 09:45，26 Q4 季均 9.97 分。"
+          footnote="注：12 月人工审单降到 175.00 万单（占全部订单 35.0%）；专审高危单平均时长 09:45，26 Q4 季均 9.97 分。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={effortData} margin={{ top: 46, right: 12, left: 12, bottom: 10 }}>

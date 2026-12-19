@@ -213,7 +213,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(
-            "[[头部集聚特征突出]]：Q3 [[Top 3 站点（4 / 8 / 6+9）占全网 58.87%]]，[[体育类（46.60%）与代理类（19.67%）合计占三分之二]]；Q4 随头部控险收紧回落至约 [[2.55 亿]]。"
+            "[[拦截集中在少数大站]]：Q3 [[前 3 站（4 / 8 / 6+9）占全网 58.87%]]，[[体育类（46.60%）和代理类（19.67%）合占约三分之二]]；Q4 头部管控收紧后降到约 [[2.55 亿]]。"
           )}
         </p>
       </div>

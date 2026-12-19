@@ -20,28 +20,28 @@ const governanceCategories = [
     name: "非必要群聊",
     status: "100% 清零",
     isDone: true,
-    measure: "关停无业务支撑或可被系统替代的对接群 [[20+ 个]]，减少无痕报单。",
+    measure: "关停没有业务需要或系统能替代的群 [[20+ 个]]，减少私下无痕报单。",
   },
   {
     id: "02",
     name: "日常讨论群",
     status: "100% 收紧",
     isDone: true,
-    measure: "严控进出并收紧发言权限，仅作沟通、[[严禁在群内发风控单据]]。",
+    measure: "控制进群和发言权限，只作日常沟通，[[不许在群里发风控单据]]。",
   },
   {
     id: "03",
     name: "高敏审核群",
     status: "100% 转工单",
     isDone: true,
-    measure: "红利、扣款、复审、上标、禁用等高敏业务[[全部迁入后台工单]]。",
+    measure: "红利、扣款、复审、上标、禁用等高敏业务[[全部搬到后台工单]]。",
   },
   {
     id: "04",
     name: "低敏咨询群",
     status: "待配合切换",
     isDone: false,
-    measure: "不含敏感信息的催单核对，待对接方工单上线后迁出并关停（排期 [[27 年 1 月]]）。",
+    measure: "不含敏感信息的催单核对，等对接方工单上线后迁出并关群（排期 [[27 年 1 月]]）。",
   },
 ];
 
@@ -51,16 +51,16 @@ const sourceFixes = [
     title: "体育内嵌玩非体育输光解锁",
     status: "已解决",
     isDone: true,
-    problem: "输光后未自动解锁，引发大量人工解锁申请。",
-    fix: "未新建解锁工单，改由系统识别输光后自动解锁，压降约 [[15%–20%]] 无效单。",
+    problem: "输光后没自动解锁，导致很多人工解锁申请。",
+    fix: "没新开解锁工单，改成系统发现输光就自动解锁，少了约 [[15%–20%]] 无效单。",
   },
   {
     id: "02",
     title: "提款流水咨询与校准",
     status: "待解决",
     isDone: false,
-    problem: "流水计算口径偏差引发大量客服咨询与逐笔核对。",
-    fix: "未新建查流水工单，直接修准流水口径并前端清晰透传，预计压降约 [[30%]] 无效单（排期 27 Q1）。",
+    problem: "流水算法对不上，引来大量客服咨询和人工核对。",
+    fix: "没新开查流水工单，直接把流水修准并在前端说清楚，预计少约 [[30%]] 无效单（排期 27 Q1）。",
   },
 ];
 
@@ -147,10 +147,10 @@ const governanceItems: GovernanceItem[] = [
 export const TgGovernanceSection: React.FC = () => {
   return (
     <div id="section-tg-governance" className="report-subsection-stack">
-      {/* L2.1 群聊分类收口与源头减单 */}
+      {/* L2.1 群聊分类清理与源头减单 */}
       <div id="section-l2.1" className="report-module-stack scroll-mt-18">
         <ReportSubsectionHeader
-          title="L2.1 线下群分类收口与源头减单"
+          title="L2.1 线下群分类清理与源头减单"
           rightContent={<SectionTrail nodes={L2_GOVERNANCE_NODES} currentIndex={0} />}
         />
 
@@ -190,7 +190,7 @@ export const TgGovernanceSection: React.FC = () => {
           {/* 右侧：源头改法减单原则 */}
           <div className="lg:col-span-5 bg-[#efece4] p-5 sm:p-6 flex flex-col justify-between gap-3.5">
             <div className="text-[16px] font-bold text-[#141413]">
-              源头治本减单，杜绝盲目新增工单
+              从源头减少单量，不盲目加新工单
             </div>
             <div className="divide-y divide-[#e5dfd4] flex-1 flex flex-col justify-between">
               {sourceFixes.map((item) => (

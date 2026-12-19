@@ -274,7 +274,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(
-            "[[批量打水主导体育套利]]：Q3 体育拦截 [[13,870.01 万]] 中，[[批量打水占比达 83.44%]]；经先 C 后 B 与降赔联动，Q4 综合体育拦截率由 [[6.60% 收敛至 6.32%]]。"
+            "[[批量打水占了体育拦截的大头]]：Q3 体育拦截 [[13,870.01 万]] 中，[[批量打水占 83.44%]]；加上先 C 后 B 和降赔配合，Q4 综合体育拦截率从 [[6.60% 降到 6.32%]]。"
           )}
         </p>
       </div>

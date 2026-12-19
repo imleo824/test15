@@ -114,7 +114,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(
-            "[[高 V 套利呈断崖分布]]：全年 VIP 6–10 累计禁用 [[490 人]]（涉案 [[3,921.41 万]]），其中 [[VIP 6+7 占比达 87.14%]]；建立观察超 [[7 天 / 15 天]]升级复核红线，严防久拖放损。"
+            "[[主要集中在 V6 和 V7]]：全年 VIP 6–10 共禁用 [[490 人]]（涉案 [[3,921.41 万]]），其中 [[VIP 6+7 占了 87.14%]]；观察超过 [[7 天 / 15 天]]必须升级复核，避免拖久放损。"
           )}
         </p>
       </div>
@@ -133,7 +133,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           </div>
 
           <div className="space-y-1.5 sm:border-l sm:border-[#e5dfd4] sm:pl-7">
-            <div className="text-[14px] font-medium text-[#423e3a]">断崖集中区间（V6 + V7）</div>
+            <div className="text-[14px] font-medium text-[#423e3a]">主要集中区间（V6 + V7）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">87.14%</strong>
               <span className="text-[14px] text-[#423e3a]">合计 427 人</span>
@@ -142,35 +142,35 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           </div>
 
           <div className="space-y-1.5 sm:border-l sm:border-[#e5dfd4] sm:pl-7">
-            <div className="text-[14px] font-medium text-[#423e3a]">主因类型（体育 + 彩金）</div>
+            <div className="text-[14px] font-medium text-[#423e3a]">主要类型（体育 + 彩金）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">70.41%</strong>
               <span className="text-[14px] text-[#423e3a]">2,761.14 万</span>
             </div>
-            <div className="text-[13.5px] text-[#423e3a] pt-0.5">VIP 8 电竞单类高企 307.47 万</div>
+            <div className="text-[13.5px] text-[#423e3a] pt-0.5">VIP 8 电竞单类达 307.47 万</div>
           </div>
         </div>
 
-        {/* 高 V 分级复核升级红线 */}
+        {/* 高 V 分级复核升级时间线 */}
         <div className="border-t border-[#e5dfd4] pt-3.5 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-[14.5px] text-[#292524]">
-          <div className="font-semibold text-[#141413]">高 V 隐蔽作弊升级复核线：</div>
+          <div className="font-semibold text-[#141413]">高 V 升级复核时间线：</div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5">
             <span>
               观察超 <strong className="text-[#1b3b82]">7 天</strong> ➔ 交组长加密复核
             </span>
             <span className="text-[#bfb7a8]">|</span>
             <span>
-              观察超 <strong className="text-[#9a3412]">15 天</strong> ➔ 升级主管最终裁决
+              观察超 <strong className="text-[#9a3412]">15 天</strong> ➔ 升级主管决定
             </span>
           </div>
         </div>
       </div>
 
-      {/* 左右对照：VIP 6-10 断崖柱图 + 五大作弊类型横向结构 */}
+      {/* 左右对照：VIP 6-10 人数分布柱图 + 五大作弊类型横向结构 */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-stretch">
         <div className="xl:col-span-7">
           <ReportChartCard
-            title="VIP 6–VIP 10 禁用人数断崖分布"
+            title="VIP 6–VIP 10 禁用人数分布"
             bodyHeight="h-[250px]"
             legend={
               <ReportChartLegend

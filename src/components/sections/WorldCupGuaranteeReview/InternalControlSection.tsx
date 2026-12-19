@@ -26,7 +26,7 @@ const sensitiveMonitorRows = [
     item: "红利流水错派",
     metric: "1,142 人",
     trend: "涉及 17.13 万（环比 +152%）",
-    detail: "日复核已修正；涉资 [[17.13 万]]，较 Q2（6.79 万）上升 [[152%]]，须优先补齐[[前置二次校验]]。",
+    detail: "日复核已修正；涉资 [[17.13 万]]，较 Q2（6.79 万）上升 [[152%]]，要优先加上[[发前二次校验]]。",
     tone: "alert" as const,
   },
   {
@@ -77,7 +77,7 @@ const baselineAuditRows = [
 const newAuditRows = [
   {
     title: "员工忠诚度测试",
-    content: "[[模拟外部工作室]]钓鱼测试，防堵数据泄露与诱导。",
+    content: "[[模拟外部工作室]]钓鱼测试，防止数据泄露和外部诱导。",
   },
   {
     title: "IM端监控预警",
@@ -99,7 +99,7 @@ export const InternalControlSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "巡检结论：全站点明文查看已压降至日均 [[0–4 条]]、数据导出复核未发现泄露且异常 IP 均已封禁；当前主要反弹项为[[红利流水错派]]，需优先补齐前置二次校验。"
+              "巡检结论：全站姓名明文查看已降到日均 [[0–4 条]]，数据导出复核未发现泄露，异常 IP 都已封禁；目前还在上升的是[[红利流水错派]]，要优先加上发前二次校验。"
             )}
           </p>
         </div>
@@ -148,7 +148,7 @@ export const InternalControlSection: React.FC = () => {
         </ReportTableFrame>
         <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
           {highlightNumbers(
-            "注：以上为 Q3 基准监测数据；Q4 复核延续向好——全站点明文回显降至日均 [[0–2 条]]、红利类型错派降至 118 人（[[2.65 万]]）、红利流水错派环比回落 [[28.2%]] 至 822 人（12.30 万），数据导出降至 [[38,400 次]]且保持[[零泄露]]。"
+            "注：以上为 Q3 基准监测数据；Q4 复核继续变好——全站明文回显降到日均 [[0–2 条]]、红利类型错派降到 118 人（[[2.65 万]]）、红利流水错派环比降 [[28.2%]] 到 822 人（12.30 万），数据导出降到 [[38,400 次]]且[[未发现泄露]]。"
           )}
         </p>
       </div>

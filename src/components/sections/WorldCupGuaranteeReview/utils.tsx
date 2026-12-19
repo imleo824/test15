@@ -165,7 +165,7 @@ export const SAFETY_COMPLIANCE_NODES = [
 ];
 
 export const L2_GOVERNANCE_NODES = [
-  { label: "L2.1 群聊收口", href: "#section-l2.1" },
+  { label: "L2.1 群聊清理", href: "#section-l2.1" },
   { label: "L2.2 工单改造", href: "#section-l2.2" },
 ];
 

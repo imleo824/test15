@@ -8,7 +8,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
       <div className="space-y-3.5 pb-1">
         <p className="text-[15px] sm:text-[15.5px] text-[#292524] leading-[1.75]">
           {highlightNumbers(
-            "现在风控不再只看单一账号，而是同步评估[[「单人自身风险 + 潜在直接或隐形关联风险」]]，将个体异常与跨站团伙串联成完整的风险识别链路。"
+            "现在风控不再只看单一账号，而是同时看[[「单人自身风险 + 直接或隐形关联风险」]]，把单个异常和跨站团伙一起认出来。"
           )}
         </p>
 
@@ -39,7 +39,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
         </div>
 
         <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
-          {highlightNumbers("注：双轨均须「特征命中 + 投注作弊坐实」双确认才整批封控；26 Q4 工作室/全网团伙拦截约 [[3,920 万]]，综合误伤率压降至 [[0.08%]] 以下。")}
+          {highlightNumbers("注：这两类都要「特征命中 + 投注作弊坐实」双确认才整批封控；26 Q4 工作室/全网团伙拦截约 [[3,920 万]]，综合误伤率低于 [[0.08%]]。")}
         </p>
       </div>
 

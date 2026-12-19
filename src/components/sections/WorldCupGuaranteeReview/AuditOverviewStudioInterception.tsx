@@ -171,7 +171,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(
-            "[[高度集中于头部站与体育批量]]：7–9 月工作室拦截 [[4,504.27 万]]（[[Y4 单站占 35.92%]]，[[体育、真人与彩票占 73.82%]]）；双轨聚团拦截下 Q4 收敛至约 [[3,920 万]]。"
+            "[[集中在头部站点和体育批量]]：7–9 月工作室拦截 [[4,504.27 万]]（[[Y4 单站占 35.92%]]，[[体育、真人和彩票占 73.82%]]）；团伙模型上线后，Q4 降到约 [[3,920 万]]。"
           )}
         </p>
       </div>
@@ -182,16 +182,16 @@ export const AuditOverviewStudioInterception: React.FC = () => {
           <div className="text-[14px] font-medium text-[#423e3a]">7–9 月工作室拦截总额</div>
           <div className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">4,504.27 万</div>
           <div className="text-[13.5px] text-[#423e3a] pt-0.5">
-            {highlightNumbers("Q1–Q2 月均约 1,380 万；Q4 全季收敛至约 3,920 万（较 Q3 回落 13.0%）")}
+            {highlightNumbers("Q1–Q2 月均约 1,380 万；Q4 全季降到约 3,920 万（比 Q3 少 13.0%）")}
           </div>
         </div>
         <div className="space-y-1 sm:border-l sm:border-[#e5dfd4] sm:pl-7">
-          <div className="text-[14px] font-medium text-[#423e3a]">单站极度高发（Y4 站）</div>
+          <div className="text-[14px] font-medium text-[#423e3a]">最集中站点（Y4 站）</div>
           <div className="flex items-baseline gap-2.5">
             <strong className="text-2xl sm:text-[28px] font-bold text-[#1b3b82] leading-none">35.92%</strong>
             <span className="text-[14px] text-[#423e3a]">1,618.01 万</span>
           </div>
-          <div className="text-[13.5px] text-[#423e3a] pt-0.5">Top 3（Y4/Y6+Y9/BD+XK）占 56.60%</div>
+          <div className="text-[13.5px] text-[#423e3a] pt-0.5">前 3 站（Y4/Y6+Y9/BD+XK）占 56.60%</div>
         </div>
         <div className="space-y-1 sm:border-l sm:border-[#e5dfd4] sm:pl-7">
           <div className="text-[14px] font-medium text-[#423e3a]">三大批量套利集中度</div>
@@ -270,7 +270,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
 
         <div className="lg:col-span-5 bg-[#efece4]/70 p-5 sm:p-6 flex flex-col justify-between">
           <div className="pb-3">
-            <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">六大作弊品类结构（7–9 月）</h5>
+            <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">六类作弊金额占比（7–9 月）</h5>
           </div>
           <div className="py-3 space-y-4 flex-1 flex flex-col justify-center">
             {STUDIO_CATEGORY_BARS.map((cat) => (
