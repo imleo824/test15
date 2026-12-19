@@ -196,9 +196,9 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
                   <a
                     key={link.href}
                     href={link.href}
-                    className="text-[#1b3b82] hover:text-[#141413] no-underline whitespace-nowrap"
+                    className="text-[#1b3b82] hover:text-[#141413] border-b border-[#1b3b82]/30 hover:border-[#141413] pb-0.5 no-underline whitespace-nowrap"
                   >
-                    {link.label} ↘
+                    {link.label}
                   </a>
                 ))}
               </nav>

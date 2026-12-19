@@ -63,7 +63,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-4.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "当前防线已越过拦截峰值、进入[[「业务高、套利降」的收敛期]]；下阶段围绕「[[稳慎提升系统直出（65% ➔ 75%–80%）]]、[[闭环云盾审核 6 项短板]]及[[补齐安全合规 6 项加固]]」统筹推进。"
+            "当前防线已越过拦截峰值、进入[[「业务高、套利降」的收敛期]]；下阶段围绕「[[稳慎提升系统直出（65% ➔ 75%–80%）]]、[[解决云盾审核 6 项短板]]及[[补齐安全合规 6 项加固]]」统筹推进。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">4.0</span>后续计划

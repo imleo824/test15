@@ -299,7 +299,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
             </div>
           </section>
         }
-        detailSummary="从流程串联、策略大脑与数据底座拆解「云盾」运转逻辑：先看[[三层逻辑架构全景]]，再按 2.1–2.6 展开各环节明细。"
+        detailSummary="从流程串联、策略判定与数据治理拆解「云盾」运转逻辑：先看[[三层逻辑架构]]，再按 2.1–2.6 展开各环节明细。"
         detailLinks={[
           { label: "2.1 审核流程", href: "#section-2.1" },
           { label: "2.2 系统审核", href: "#section-2.2" },

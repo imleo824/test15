@@ -29,7 +29,7 @@ const actionPlanRows: ActionPlanRow[] = [
     task: "完成初期线上问题整改",
     status: "整改推进中",
     statusTone: "pending",
-    action: "补齐代理专属特征维度，将[[佣金核验、异常刷负与质量评分]]统一纳入代理风控引擎。",
+    action: "补齐代理专属特征维度，将[[佣金核验、异常刷负与质量评分]]统一纳入代理风控体系。",
     closureTarget: "完成上线初期规则误报及字段异常问题整改；当前待整改线上问题数 [[12 项]]。",
     milestone: "[[27 年 1 月]]清零",
   },
@@ -75,7 +75,7 @@ const actionPlanRows: ActionPlanRow[] = [
     status: "待技术/协同落地",
     statusTone: "pending",
     action: "协同对接方上线工单后迁出关停[[低敏咨询群]]、修准提款流水口径透传；补齐[[红利流水错派前置二次校验]]。",
-    closureTarget: "低敏群全面销群并压降约 [[30%]] 无效咨询单，遏制红利流水错派反弹（Q4 已回落 [[28.2%]] 至 [[12.30 万]]）。",
+    closureTarget: "低敏群全部关停并压降约 [[30%]] 无效咨询单，遏制红利流水错派反弹（Q4 已回落 [[28.2%]] 至 [[12.30 万]]）。",
     milestone: "[[27 年 1 月]]起陆续上线",
   },
 ];

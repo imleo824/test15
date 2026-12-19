@@ -171,7 +171,7 @@ export const ReportKeyMetrics: React.FC<{
       {items.map((item, idx) => (
         <div
           key={idx}
-          className="flex flex-col justify-between gap-1.5 min-w-0"
+          className="flex flex-col gap-1.5 min-w-0"
         >
           <div className="text-[14.5px] font-medium text-[#423e3a]">
             {item.label}
@@ -316,20 +316,22 @@ export const ReportStepPipeline: React.FC<{
         return (
           <div
             key={idx}
-            className="bg-[var(--report-surface)] px-5 py-4 flex flex-col justify-between space-y-2 text-left"
+            className="bg-[var(--report-surface)] px-5 py-4 flex flex-col justify-between gap-3 text-left"
           >
-            <div className="font-bold text-[#141413] text-[16px] sm:text-[17px] tabular-nums">
-              <span className="text-[#4f4a45] font-semibold mr-1.5">
-                {typeof st.index === "number" ? String(st.index).padStart(2, "0") : st.index}
-              </span>
-              {st.title}
-            </div>
+            <div className="space-y-1.5">
+              <div className="font-bold text-[#141413] text-[16px] sm:text-[17px] tabular-nums">
+                <span className="text-[#4f4a45] font-semibold mr-1.5">
+                  {typeof st.index === "number" ? String(st.index).padStart(2, "0") : st.index}
+                </span>
+                {st.title}
+              </div>
 
-            {st.subtitle && (
-              <span className="text-[14.5px] text-[#423e3a] font-normal leading-snug">
-                {st.subtitle}
-              </span>
-            )}
+              {st.subtitle && (
+                <span className="block text-[14.5px] text-[#423e3a] font-normal leading-snug">
+                  {st.subtitle}
+                </span>
+              )}
+            </div>
 
             {st.status && (
               <div className="pt-0.5 flex items-center gap-1 text-[14px] font-medium">

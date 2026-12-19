@@ -92,7 +92,7 @@ export const PermissionStructureSection: React.FC = () => {
       <div id="section-3.1-pilot" className="scroll-mt-18 space-y-3.5">
         <ReportSubsectionHeader
           title="试点示意 · 维护部门（WH）绑定关系鉴权"
-          rightContent="打标绑定 + 查询拦截闭环"
+          rightContent="打标绑定 + 查询拦截"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 tabular-nums">

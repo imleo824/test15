@@ -652,11 +652,24 @@ export const AnnualSummarySection: React.FC = () => {
               {dimensions.map((dim, idx) => renderDimensionRow(dim, idx))}
             </div>
           </div>
-          <p className="report-no-underline text-[14px] text-[#423e3a] pt-1 leading-relaxed tabular-nums">
-            {highlightNumbers(
-              "口径说明：2026 年度全口径对比；在职人数由 524 人净减至 356 人（清退外包 133 人与远程 84 人共 217 人，并补强场地全职 49 人）；人均单量按组织全盘口径（平台月均 500 万总单 ÷ 总在职人数）折算，人工队列专审云盾分流后的 35% 高危疑难单（详见 1.0）；单均时长按系统 0.25 分、原人工基准 8.0 分加权测算（直出 50% ➔ 65% 对应 4.13 分 ➔ 2.96 分，右图同步展示各季全盘均长及 2.4 高危人工初审实测均长 9.43 分 ➔ 9.97 分）；系统差错率年初取 1–8 月加权基线 0.146%（右图分季展示 Q1 0.217% ➔ Q4 0.072% 实测），质检金额为当季总额。"
-            )}
-          </p>
+          <div className="pt-2 border-t border-[#e5dfd4] grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
+            <p className="report-no-underline">
+              <strong className="text-[#141413] font-semibold mr-1.5">人数口径</strong>
+              2026 年度对比；524 人净减至 356 人（清退外包 133 人与远程 84 人共 217 人，补强场地全职 49 人）。
+            </p>
+            <p className="report-no-underline">
+              <strong className="text-[#141413] font-semibold mr-1.5">人效口径</strong>
+              组织全盘折算（月均 500 万总单 ÷ 总在职人数），人工队列专审云盾分流后的 35% 高危疑难单（详见 1.0）。
+            </p>
+            <p className="report-no-underline">
+              <strong className="text-[#141413] font-semibold mr-1.5">时效口径</strong>
+              按系统 0.25 分、原人工基准 8.0 分加权测算（直出 50% ➔ 65% 对应 4.13 分 ➔ 2.96 分）；右图同步列示 2.4 人工初审实测均长（9.43 ➔ 9.97 分）。
+            </p>
+            <p className="report-no-underline">
+              <strong className="text-[#141413] font-semibold mr-1.5">质量口径</strong>
+              系统差错率年初取 1–8 月加权基线 0.146%（右图分季展示 Q1 0.217% ➔ Q4 0.072% 实测），质检金额为当季总额。
+            </p>
+          </div>
         </div>
       </div>
     </div>

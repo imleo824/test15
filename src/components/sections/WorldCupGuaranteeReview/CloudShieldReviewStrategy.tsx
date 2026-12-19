@@ -59,7 +59,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           summary: "以极低额外审单比例守住资金出款前最后防线，实现[[事前直接止损并反哺质检复盘]]。",
           points: [
             { label: "低扰动高止损", text: "26 Q4 复审触发占比仅 [[3.2%]]，高危拦截挽损率达 [[18.6%]]，不拖慢大盘时效。" },
-            { label: "闭环纠偏考核", text: "复审驳回直接放款前截停降损，结果同步记入质检考核与每周 [[500+]] 样本复盘。" },
+            { label: "复审纠偏与考核", text: "复审驳回直接放款前截停降损，结果同步记入质检考核与每周 [[500+]] 样本复盘。" },
           ],
         }}
       />
@@ -116,7 +116,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           {triggerTracks.map((track) => (
             <div
               key={track.index}
-              className="bg-[#efece4]/70 px-5 py-5 flex flex-col justify-between gap-3.5"
+              className="bg-[#efece4]/70 px-5 py-5 flex flex-col gap-3.5"
             >
               <div className="flex flex-wrap items-baseline gap-2">
                 <span className="text-[13.5px] font-bold text-[#1b3b82]">{track.index}</span>

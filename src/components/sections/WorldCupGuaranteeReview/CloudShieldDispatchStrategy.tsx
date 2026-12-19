@@ -177,7 +177,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         <div className="space-y-1.5 pb-1">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="text-[16.5px] font-bold text-[#141413]">
-              五维瞬时派单因子（订单侧需求 × 人员侧适配）
+              五维实时派单因子（订单侧需求 × 人员侧适配）
             </span>
             <span className="text-[14px] text-[#423e3a] tabular-nums">
               01–03 看订单要什么人 · 04–05 看谁当下最合适

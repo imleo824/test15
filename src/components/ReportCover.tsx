@@ -33,7 +33,7 @@ export const ReportCover: React.FC = () => {
     {
       id: "4.0",
       title: "后续计划",
-      thesis: "防线步入**「业务高、套利降」收敛期**；稳慎提升系统直出（**65% ➔ 75%–80%**），闭环系统与合规各 6 项短板",
+      thesis: "防线步入**「业务高、套利降」收敛期**；稳慎提升系统直出（**65% ➔ 75%–80%**），解决系统与合规各 6 项短板",
     },
   ];
 
@@ -41,7 +41,7 @@ export const ReportCover: React.FC = () => {
     <div className="report-cover-page pt-5 sm:pt-8 lg:pb-4 lg:min-h-[calc(100svh-112px)] print:min-h-0 flex flex-col justify-between gap-8">
       {/* 上部：主标题 */}
       <div className="pt-1">
-        <div className="flex flex-wrap items-baseline justify-between gap-4 pb-5 border-b border-[#423e3a]/[0.12]">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 pb-5 border-b border-[#d9d2c5]">
           <div className="report-cover-title-block">
             <h1>{FA.reportTitle}</h1>
           </div>
