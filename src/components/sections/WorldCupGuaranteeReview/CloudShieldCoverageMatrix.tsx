@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
 import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
 import { highlightNumbers, CLOUD_SHIELD_NODES } from "./utils";
@@ -297,60 +297,6 @@ const CoveredMark: React.FC<{
 );
 
 export const CloudShieldCoverageMatrix: React.FC = () => {
-  const [isProjected, setIsProjected] = useState(false);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const enteredNativeRef = useRef(false);
-
-  useEffect(() => {
-    if (!isProjected) return;
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setIsProjected(false);
-        if (document.fullscreenElement) {
-          document.exitFullscreen?.().catch(() => {});
-        }
-      }
-    };
-
-    const onFullscreenChange = () => {
-      if (enteredNativeRef.current && !document.fullscreenElement) {
-        enteredNativeRef.current = false;
-        setIsProjected(false);
-      }
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    document.addEventListener("fullscreenchange", onFullscreenChange);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("fullscreenchange", onFullscreenChange);
-    };
-  }, [isProjected]);
-
-  const toggleProjection = () => {
-    if (!isProjected) {
-      setIsProjected(true);
-      const target = stageRef.current;
-      if (target?.requestFullscreen) {
-        target
-          .requestFullscreen()
-          .then(() => {
-            enteredNativeRef.current = true;
-          })
-          .catch(() => {
-            enteredNativeRef.current = false;
-          });
-      }
-    } else {
-      setIsProjected(false);
-      enteredNativeRef.current = false;
-      if (document.fullscreenElement) {
-        document.exitFullscreen?.().catch(() => {});
-      }
-    }
-  };
-
   return (
     <section id="section-2.2" className="scroll-mt-18 report-module-stack">
       <ReportSectionHeader
@@ -382,23 +328,11 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         }}
       />
 
-      {/* ===================== 4 色态全屏铺满覆盖矩阵 ===================== */}
-      <div
-        ref={stageRef}
-        className={
-          isProjected
-            ? "fixed inset-0 z-50 bg-[#efece4] p-4 sm:p-6 lg:p-8 flex flex-col gap-4 overflow-auto"
-            : "w-full bg-[#efece4] p-5 sm:p-6 lg:p-7 lg:min-h-[calc(100vh-88px)] flex flex-col gap-5 print:min-h-0"
-        }
-      >
-        {/* 顶部标题/图例与投屏开关 */}
+      {/* ===================== 4 色态覆盖矩阵 ===================== */}
+      <div className="w-full bg-[#efece4] p-5 sm:p-6 lg:p-7 lg:min-h-[calc(100vh-88px)] flex flex-col gap-5 print:min-h-0">
+        {/* 顶部图例 */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-2 shrink-0">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14.5px] sm:text-[15.5px] text-[#292524] font-medium">
-            {isProjected && (
-              <span className="font-bold text-base sm:text-lg text-[#141413] pr-2 border-r border-[#d9d2c5]">
-                2.2 云盾体系：系统审核
-              </span>
-            )}
             {([2, 1] as const).map((tier) => (
               <span key={tier} className="inline-flex items-center gap-2">
                 <span className={`w-4 h-4 inline-block shrink-0 ${TIER_STYLES[tier].swatch}`} />
@@ -416,14 +350,6 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
               <span>暂不涉及</span>
             </span>
           </div>
-
-          <button
-            type="button"
-            onClick={toggleProjection}
-            className="print:hidden bg-[#faf9f6] hover:bg-[#e5dfd4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-semibold text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
-          >
-            {isProjected ? "退出投屏 (ESC)" : "全屏投屏"}
-          </button>
         </div>
 
         {/* 17 列统一矩阵（宽度与全局版心一致，纵向撑满容器高度） */}

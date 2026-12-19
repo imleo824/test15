@@ -114,10 +114,10 @@ const dimensions: DimensionBlock[] = [
     index: "03",
     title: "质量",
     metricName: "系统差错/%",
-    beforeValue: "0.141",
+    beforeValue: "0.146",
     afterValue: "0.072",
-    changeValue: "-48.9%",
-    deltaValue: "-0.069",
+    changeValue: "-50.7%",
+    deltaValue: "-0.074",
     secondaryMetric: {
       metricName: "质检金额/万",
       beforeValue: "1,056.7",
@@ -258,7 +258,7 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "03",
         label: "激励动作跑偏",
-        text: "唯拦截额考核易诱发[[先发后截、轻事前堵漏]]，甚至[[怠于修补前置漏洞]]，使事后拦截越做越大而前端漏洞长期未堵。",
+        text: "唯拦截额考核易诱发[[先发后截、轻事前堵漏]]，怠于修补前置漏洞，导致事后拦截越做越大。",
       },
     ],
     nowTitle: "以单笔质效为核心",
@@ -541,7 +541,7 @@ export const AnnualSummarySection: React.FC = () => {
           {coreConcepts.map((concept) => (
             <div
               key={`mobile-${concept.index}`}
-              className="bg-[#f3f0e9] p-5 sm:p-6 space-y-4"
+              className="bg-[#efece4] p-5 sm:p-6 space-y-4"
             >
               <div className="pb-1">
                 <span className="text-[14px] font-bold tracking-[0.06em] text-[#1b3b82] tabular-nums block">
@@ -627,10 +627,10 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-1.5">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
-            {highlightNumbers("沉淀[[52 项]]系统规则、[[108 项]]风控特征与 L0–L3 安全防线，全年同步兑现人效（[[-32.1%]] 人力）、时效（[[-28.2%]] 均长）与系统质量（[[-48.9%]] 差错）三项改善。")}
+            {highlightNumbers("沉淀[[52 项]]系统规则、[[108 项]]风控特征与 L0–L3 安全防线，全年同步兑现人效（[[-32.1%]] 人力）、时效（[[-28.2%]] 均长）与系统质量（[[-50.7%]] 差错）三项改善。")}
           </p>
           <p className="text-[15.5px] sm:text-[16px] text-[#423e3a] leading-relaxed font-normal">
-            {highlightNumbers("同时须客观看待，虽有持续向好改善，单[[质量仍有提升空间——尤其是人工审核环节差错率仍明显高于系统]]（12 月人工 [[0.880%]] vs 系统 [[0.069%]]，后文 2.0 短板梳理与 4.3 将重点拆解整改）。")}
+            {highlightNumbers("同时须客观看待，虽有持续向好改善，但[[质量仍有提升空间——尤其是人工审核环节差错率仍明显高于系统]]（11 月人工 [[0.764%]] vs 系统 [[0.071%]]，后文 2.0 短板梳理与 4.3 将重点拆解整改）。")}
           </p>
         </div>
 
@@ -654,7 +654,7 @@ export const AnnualSummarySection: React.FC = () => {
           </div>
           <p className="report-no-underline text-[14px] text-[#423e3a] pt-1 leading-relaxed tabular-nums">
             {highlightNumbers(
-              "口径说明：2026 年度全口径对比；在职人数由 524 人净减至 356 人（清退外包 133 人与远程 84 人共 217 人，并补强场地全职 49 人）；人均单量按组织全盘口径（平台月均 500 万总单 ÷ 总在职人数）折算，人工队列专审云盾分流后的 35% 高危疑难单（详见 1.0）；单均时长按系统 0.25 分、原人工基准 8.0 分加权测算（直出 50% ➔ 65% 对应 4.13 分 ➔ 2.96 分，右图同步展示各季全盘均长及 2.4 高危人工初审实测均长 9.43 分 ➔ 9.97 分）；系统差错率年初取前期基线 0.141%（右图分季展示 Q1 0.217% ➔ Q4 0.072% 实测），质检金额为当季总额。"
+              "口径说明：2026 年度全口径对比；在职人数由 524 人净减至 356 人（清退外包 133 人与远程 84 人共 217 人，并补强场地全职 49 人）；人均单量按组织全盘口径（平台月均 500 万总单 ÷ 总在职人数）折算，人工队列专审云盾分流后的 35% 高危疑难单（详见 1.0）；单均时长按系统 0.25 分、原人工基准 8.0 分加权测算（直出 50% ➔ 65% 对应 4.13 分 ➔ 2.96 分，右图同步展示各季全盘均长及 2.4 高危人工初审实测均长 9.43 分 ➔ 9.97 分）；系统差错率年初取 1–8 月加权基线 0.146%（右图分季展示 Q1 0.217% ➔ Q4 0.072% 实测），质检金额为当季总额。"
             )}
           </p>
         </div>

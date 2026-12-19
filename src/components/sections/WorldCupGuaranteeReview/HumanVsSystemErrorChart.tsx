@@ -14,32 +14,32 @@ interface GroupItem {
   orders: number;
 }
 
-const decemberExampleData: GroupItem[] = [
+const novemberExampleData: GroupItem[] = [
   {
     key: "system",
     label: "系统",
     colorTotal: "#1b3b82",
     colorArbitrage: "#7b93c4",
-    totalRate: 0.069,
-    totalLabel: "0.069%",
-    totalErrors: 2003,
-    arbitrageRate: 0.058,
-    arbitrageLabel: "0.058%",
-    arbitrageErrors: 1659,
-    orders: 2864440,
+    totalRate: 0.071,
+    totalLabel: "0.071%",
+    totalErrors: 2124,
+    arbitrageRate: 0.051,
+    arbitrageLabel: "0.051%",
+    arbitrageErrors: 1541,
+    orders: 2999356,
   },
   {
     key: "human",
     label: "人工",
     colorTotal: "#9a3412",
     colorArbitrage: "#d68c72",
-    totalRate: 0.880,
-    totalLabel: "0.880%",
-    totalErrors: 16992,
-    arbitrageRate: 0.190,
-    arbitrageLabel: "0.190%",
-    arbitrageErrors: 3817,
-    orders: 1912236,
+    totalRate: 0.764,
+    totalLabel: "0.764%",
+    totalErrors: 12852,
+    arbitrageRate: 0.171,
+    arbitrageLabel: "0.171%",
+    arbitrageErrors: 2879,
+    orders: 1682981,
   },
 ];
 
@@ -67,7 +67,7 @@ const getBarH = (rate: number) => Math.max(4, (rate / MAX_RATE) * PLOT_H);
 export const HumanVsSystemErrorChart: React.FC = () => {
   const [hoveredGroup, setHoveredGroup] = useState<"system" | "human" | null>(null);
   const activeItem = hoveredGroup
-    ? decemberExampleData.find((d) => d.key === hoveredGroup) ?? null
+    ? novemberExampleData.find((d) => d.key === hoveredGroup) ?? null
     : null;
 
   return (
@@ -79,7 +79,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
             系统与人工差错率
           </h4>
           <p className="text-[14px] text-[#423e3a]">
-            以 12 月为例 · 含流水 vs 不含流水（%）
+            以 11 月实测为例 · 含流水 vs 不含流水（%）
           </p>
         </div>
 
@@ -110,7 +110,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
           viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
           className="w-full max-h-[270px] h-auto select-none block overflow-visible"
           role="img"
-          aria-label="以 12 月为例的系统与人工质检错误率对比图：系统含流水 0.069%、不含流水 0.058%；人工含流水 0.880%、不含流水 0.190%"
+          aria-label="以 11 月实测为例的系统与人工质检错误率对比图：系统含流水 0.071%、不含流水 0.051%；人工含流水 0.764%、不含流水 0.171%"
         >
           {/* 水平网格线与 Y 轴刻度 */}
           {Y_TICKS.map((tick) => {
@@ -142,7 +142,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
             );
           })}
 
-          {decemberExampleData.map((group, idx) => {
+          {novemberExampleData.map((group, idx) => {
             const groupStart = START_X + idx * (PAIR_W + GROUP_GAP);
             const bar1X = groupStart;
             const bar2X = groupStart + BAR_W + PAIR_GAP;
@@ -260,7 +260,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
         {activeItem && (
           <div className="hidden md:block absolute top-1 right-1 z-20 bg-[#faf9f6] border border-[#d9d2c5] p-3 text-[13.5px] tabular-nums min-w-[240px] pointer-events-none">
             <div className="border-b border-[#d9d2c5] pb-1.5 mb-1.5 font-bold text-[#141413]">
-              {activeItem.label}质检明细（12 月示例）
+              {activeItem.label}质检明细（11 月实测）
             </div>
             <div className="space-y-1">
               <div

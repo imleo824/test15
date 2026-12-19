@@ -156,7 +156,7 @@ export const TgGovernanceSection: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* 左侧：四类群聊处置 */}
-          <div className="lg:col-span-7 bg-[#efece4]/70 p-5 sm:p-6 flex flex-col justify-between gap-3.5">
+          <div className="lg:col-span-7 bg-[#efece4] p-5 sm:p-6 flex flex-col justify-between gap-3.5">
             <div className="text-[16px] font-bold text-[#141413]">
               线下群分类处置
             </div>
@@ -188,7 +188,7 @@ export const TgGovernanceSection: React.FC = () => {
           </div>
 
           {/* 右侧：源头改法减单原则 */}
-          <div className="lg:col-span-5 bg-[#f3f0e9] p-5 sm:p-6 flex flex-col justify-between gap-3.5">
+          <div className="lg:col-span-5 bg-[#efece4] p-5 sm:p-6 flex flex-col justify-between gap-3.5">
             <div className="text-[16px] font-bold text-[#141413]">
               源头治本减单，杜绝盲目新增工单
             </div>

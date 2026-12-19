@@ -65,7 +65,7 @@ const sharedProblemItems: ChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "待技术解决",
-    detail: "系统自动统计流水偏差久未根治，人工核对极易错算（剔除后差错率 [[0.880% ➔ 0.190%]]）。",
+    detail: "系统自动统计流水偏差久未根治，人工核对极易错算（11 月剔除后差错率 [[0.764% ➔ 0.171%]]）。",
   },
 ];
 
@@ -111,7 +111,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
               <React.Fragment key={col.title}>
                 {/* Row 1: 列头 */}
                 <div
-                  className={`${colStartClass} row-start-1 bg-[#efece4] px-5 py-3.5 flex items-baseline justify-between gap-2`}
+                  className={`${colStartClass} row-start-1 bg-[#efece4] px-5 pt-4.5 pb-3 flex items-baseline justify-between gap-2`}
                 >
                   <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>
                     {col.title}
@@ -124,9 +124,9 @@ export const CloudShieldAuditChallenges: React.FC = () => {
                   return (
                     <div
                       key={`${col.title}-${row.id}`}
-                      className={`${colStartClass} ${rowStartClass} bg-[#f3f0e9] border-t border-[#faf9f6] p-5 flex flex-col gap-3 tabular-nums`}
+                      className={`${colStartClass} ${rowStartClass} bg-[#efece4] border-t border-[#e5dfd4] px-5 py-4 flex flex-col gap-2 tabular-nums`}
                     >
-                      <div className="space-y-1.5">
+                      <div className="space-y-1">
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
                           <div className="font-bold text-[#141413] text-[15.5px]">
                             <span className="text-[#4f4a45] font-semibold mr-1.5">{row.id}</span>
@@ -145,7 +145,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
                             </span>
                           </div>
                         </div>
-                        <div className="text-[13.5px] text-[#292524] font-semibold">{row.status}</div>
+                        <div className="text-[13.5px] text-[#292524] font-medium">{row.status}</div>
                       </div>
                       <p className="text-[14.5px] text-[#292524] leading-[1.7]">
                         {highlightNumbers(row.detail)}
@@ -163,32 +163,34 @@ export const CloudShieldAuditChallenges: React.FC = () => {
           {categoryColumns.map((col) => (
             <div
               key={`m-${col.title}`}
-              className="flex flex-col bg-[#f3f0e9]"
+              className="flex flex-col bg-[#efece4]"
             >
-              <div className="px-5 py-3.5 bg-[#efece4]">
+              <div className="px-5 pt-4.5 pb-2">
                 <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>{col.title}</h5>
               </div>
-              <div className="divide-y divide-[#faf9f6]">
+              <div className="divide-y divide-[#e5dfd4]">
                 {col.items.map((row) => (
-                  <div key={row.id} className="p-5 space-y-2 tabular-nums">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <div className="font-bold text-[#141413] text-[15.5px]">
-                        <span className="text-[#4f4a45] font-semibold mr-1.5">{row.id}</span>
-                        {row.title}
+                  <div key={row.id} className="px-5 py-4 flex flex-col gap-2 tabular-nums">
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <div className="font-bold text-[#141413] text-[15.5px]">
+                          <span className="text-[#4f4a45] font-semibold mr-1.5">{row.id}</span>
+                          {row.title}
+                        </div>
+                        <div className="text-[13.5px] text-[#423e3a] whitespace-nowrap">
+                          难度{" "}
+                          <strong className={row.difficulty === "大" ? "text-[#9a3412]" : "text-[#292524]"}>
+                            {row.difficulty}
+                          </strong>{" "}
+                          · 频率{" "}
+                          <strong className={row.frequency === "高" ? "text-[#9a3412]" : "text-[#292524]"}>
+                            {row.frequency}
+                          </strong>
+                        </div>
                       </div>
-                      <div className="text-[13.5px] text-[#423e3a] whitespace-nowrap">
-                        难度{" "}
-                        <strong className={row.difficulty === "大" ? "text-[#9a3412]" : "text-[#292524]"}>
-                          {row.difficulty}
-                        </strong>{" "}
-                        · 频率{" "}
-                        <strong className={row.frequency === "高" ? "text-[#9a3412]" : "text-[#292524]"}>
-                          {row.frequency}
-                        </strong>
-                      </div>
+                      <div className="text-[13.5px] text-[#292524] font-medium">{row.status}</div>
                     </div>
-                    <div className="text-[13.5px] text-[#292524] font-semibold">{row.status}</div>
-                    <p className="text-[15px] text-[#292524] leading-[1.7]">
+                    <p className="text-[14.5px] text-[#292524] leading-[1.7]">
                       {highlightNumbers(row.detail)}
                     </p>
                   </div>
@@ -218,12 +220,12 @@ export const CloudShieldAuditChallenges: React.FC = () => {
           <div className="space-y-3 text-[14.5px] sm:text-[15px] text-[#292524] leading-[1.72]">
             <p>
               {highlightNumbers(
-                "以 12 月质检数据为例：人工含流水差错率为 [[0.880%]]（16,992 错 / 191.2 万单），剔除流水计算后骤降至 [[0.190%]]，[[降幅达 4.6 倍]]。"
+                "以 11 月实测质检数据为例：人工含流水差错率为 [[0.764%]]（12,852 错 / 168.3 万单），剔除流水计算后骤降至 [[0.171%]]，[[降幅达 4.5 倍]]。"
               )}
             </p>
             <p>
               {highlightNumbers(
-                "同期云盾系统含流水差错率仅 [[0.069%]]、不含流水低至 [[0.058%]]，两者差错率均不到人工的 [[1/10]]；[[根治系统流水统计]]是当前压降人工错单的最大杠杆。"
+                "同期云盾系统含流水差错率仅 [[0.071%]]、不含流水低至 [[0.051%]]，两者差错率均不到人工的 [[1/10]]；[[根治系统流水统计]]是当前压降人工错单的最大杠杆。"
               )}
             </p>
           </div>

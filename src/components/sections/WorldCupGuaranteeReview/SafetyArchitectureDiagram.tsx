@@ -85,7 +85,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
       {/* 自上而下四层结构矩阵 */}
       <div className="bg-[#faf9f6]">
         {/* 桌面端列头 */}
-        <div className="hidden lg:grid lg:grid-cols-[204px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_168px] gap-x-6 px-5 py-3 bg-[#efece4]/65 text-[14px] font-bold text-[#423e3a]">
+        <div className="hidden lg:grid lg:grid-cols-[204px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_168px] gap-x-6 px-5 py-3 border-b border-[#d9d2c5] bg-[#faf9f6] text-[14px] font-bold text-[#423e3a]">
           <div>防线层级 · 定位</div>
           <div>改造前问题</div>
           <div>核心变化</div>
@@ -100,7 +100,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
               <div
                 key={layer.level}
                 className={`px-4 sm:px-5 py-4.5 lg:grid lg:grid-cols-[204px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_168px] gap-x-6 gap-y-3 items-start ${
-                  layer.isFoundation ? "bg-[#efece4]/75" : ""
+                  layer.isFoundation ? "bg-[#efece4]/50" : "bg-[#faf9f6]"
                 }`}
               >
                 {/* 第 1 列：层级定位 + 锚点 */}

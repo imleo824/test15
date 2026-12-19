@@ -48,9 +48,7 @@ export const InterceptionScissorValidation: React.FC = () => {
           {dimensionColumns.map((col) => (
             <div
               key={col.index}
-              className={`p-5 sm:p-6 space-y-2.5 tabular-nums ${
-                col.emphasis ? "bg-[#efece4]" : "bg-[#f3f0e9]"
-              }`}
+              className="p-5 sm:p-6 space-y-2.5 tabular-nums bg-[#efece4]"
             >
               <div className="flex items-baseline justify-between gap-2">
                 <span className="inline-flex items-baseline gap-1.5 text-[14px] font-semibold text-[#423e3a]">

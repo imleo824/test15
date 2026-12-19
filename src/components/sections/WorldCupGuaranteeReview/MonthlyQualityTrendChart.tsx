@@ -236,7 +236,7 @@ const CustomTooltip = ({
       </div>
 
       {item.quarter === "26 Q3" && (
-        <div className="bg-[#f3f0e9] px-2.5 py-1 text-[13.5px] font-medium text-[#1b3b82]">
+        <div className="bg-[#efece4] px-2.5 py-1 text-[13.5px] font-medium text-[#1b3b82]">
           备注：Q3 含世界杯赛事期
         </div>
       )}

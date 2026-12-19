@@ -89,9 +89,7 @@ const StageBlock: React.FC<{
           {block.points.map((pt, idx) => (
             <div
               key={pt.label}
-              className={`p-5 sm:p-6 flex flex-col gap-2 ${
-                isOutcome ? "bg-[#efece4]" : "bg-[#f3f0e9]"
-              }`}
+              className="p-5 sm:p-6 flex flex-col gap-2 bg-[#efece4]"
             >
               <div
                 className={`text-[16.5px] sm:text-[17.5px] font-bold leading-snug ${
@@ -256,7 +254,7 @@ export const ChapterNextFocusSection: React.FC<ChapterNextFocusSectionProps> = (
           } gap-4 sm:gap-5`}
         >
           {points.map((pt, idx) => (
-            <div key={pt.label} className="bg-[#f3f0e9] p-5 sm:p-6 flex flex-col gap-2">
+            <div key={pt.label} className="bg-[#efece4] p-5 sm:p-6 flex flex-col gap-2">
               <div className="text-[16.5px] sm:text-[17.5px] font-bold text-[#9a3412] leading-snug">
                 <span className="text-[#4f4a45] font-semibold text-[14.5px] mr-2 tabular-nums">
                   0{idx + 1}
@@ -293,14 +291,14 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
       index: "01",
       title: "面临问题",
       accentColor: "text-[#9a3412]",
-      bgClass: "bg-[#f3f0e9]",
+      bgClass: "bg-[#efece4]",
       block: problems,
     },
     {
       index: "02",
       title: "解决策略",
       accentColor: "text-[#141413]",
-      bgClass: "bg-[#f3f0e9]",
+      bgClass: "bg-[#efece4]",
       block: strategies,
     },
     {
@@ -313,7 +311,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
   ];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 items-stretch divide-y lg:divide-y-0 lg:divide-x divide-[#e5dfd4] bg-[#f3f0e9] tabular-nums">
+    <div className="grid grid-cols-1 lg:grid-cols-3 items-stretch divide-y lg:divide-y-0 lg:divide-x divide-[#d9d2c5] bg-[#efece4] tabular-nums">
       {columns.map((col) => (
         <div key={col.index} className={`p-5 sm:px-6 sm:py-5 flex flex-col gap-3 ${col.bgClass}`}>
           <div className="space-y-1.5">

@@ -173,7 +173,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       </div>
 
       {/* 五维动态匹配核心因子（订单侧 3 维 + 人员侧 2 维） */}
-      <div className="bg-[#f3f0e9] p-5 sm:p-6 space-y-4">
+      <div className="bg-[#efece4] p-5 sm:p-6 space-y-4">
         <div className="space-y-1.5 pb-1">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="text-[16.5px] font-bold text-[#141413]">

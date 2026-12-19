@@ -12,7 +12,7 @@ export const ChapterTitle: React.FC<{
       <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2.5">
         <h2>{children}</h2>
         {rightContent ? (
-          <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[14px] text-[#4f4a45]">
+          <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[14px] text-[#423e3a]">
             {rightContent}
           </div>
         ) : null}
@@ -136,7 +136,7 @@ export const ReportSubmoduleHeader: React.FC<{
       <h5 className="text-[18px] sm:text-[19px] font-semibold text-[#141413] tracking-tight tabular-nums">
         {title}
       </h5>
-      {rightContent ? <div className="shrink-0 text-[14px] text-[#4f4a45]">{rightContent}</div> : null}
+      {rightContent ? <div className="shrink-0 text-[14px] text-[#423e3a]">{rightContent}</div> : null}
     </div>
   );
 };

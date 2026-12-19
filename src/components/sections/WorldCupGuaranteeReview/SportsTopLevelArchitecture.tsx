@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import { ReportSubsectionHeader, ReportSubmoduleHeader, ReportTableFrame, SectionTrail } from "../../ReportSections";
 import { highlightNumbers, SPECIAL_PROJECT_NODES } from "./utils";
 
@@ -199,56 +199,6 @@ const dangerBallRows = [
 
 export const SportsTopLevelArchitecture: React.FC = () => {
   const [showSampleOrders, setShowSampleOrders] = useState(false);
-  const [isProjected, setIsProjected] = useState(false);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const enteredNativeRef = useRef(false);
-
-  useEffect(() => {
-    if (!isProjected) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setIsProjected(false);
-        if (document.fullscreenElement) {
-          document.exitFullscreen?.().catch(() => {});
-        }
-      }
-    };
-    const onFullscreenChange = () => {
-      if (enteredNativeRef.current && !document.fullscreenElement) {
-        enteredNativeRef.current = false;
-        setIsProjected(false);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    document.addEventListener("fullscreenchange", onFullscreenChange);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("fullscreenchange", onFullscreenChange);
-    };
-  }, [isProjected]);
-
-  const toggleProjection = () => {
-    if (!isProjected) {
-      setIsProjected(true);
-      const target = stageRef.current;
-      if (target?.requestFullscreen) {
-        target
-          .requestFullscreen()
-          .then(() => {
-            enteredNativeRef.current = true;
-          })
-          .catch(() => {
-            enteredNativeRef.current = false;
-          });
-      }
-    } else {
-      setIsProjected(false);
-      enteredNativeRef.current = false;
-      if (document.fullscreenElement) {
-        document.exitFullscreen?.().catch(() => {});
-      }
-    }
-  };
 
   return (
     <div className="report-module-stack lg:min-h-[calc(100vh-84px)] lg:gap-3.5 flex flex-col justify-between print:min-h-0">
@@ -432,41 +382,25 @@ export const SportsTopLevelArchitecture: React.FC = () => {
         )}
       </div>
 
-      {/* 流程图画幅 + 全屏投屏支持 */}
-      <div
-        ref={stageRef}
-        className={
-          isProjected
-            ? "fixed inset-0 z-50 bg-[#efece4] p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-3 overflow-auto"
-            : "w-full flex-1 flex flex-col justify-between min-h-0 bg-[#efece4]/70 px-4 py-4 sm:px-5 lg:px-6 lg:py-4 gap-3"
-        }
-      >
+      {/* 流程图画幅 */}
+      <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-[#efece4]/70 px-4 py-4 sm:px-5 lg:px-6 lg:py-4 gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-1 shrink-0">
           <span className="text-[15.5px] font-bold text-[#141413] tracking-tight">
             体育先 C 后 B 审核流程图（01 预警上标 ➔ 06 操盘复盘）
           </span>
-          <div className="flex flex-wrap items-center gap-4 sm:gap-5">
-            <div className="hidden lg:flex items-center gap-5 text-[13.5px] text-[#423e3a] font-medium">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-4 h-[1.5px] bg-[#423e3a] inline-block" />
-                <span>业务主流程</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[#1b3b82]">
-                <span className="w-3 h-3 border-[1.5px] border-[#1b3b82] bg-[#faf9f6] rotate-45 inline-block scale-75" />
-                <span>策略判定网关</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[#1b3b82]">
-                <span className="w-4 border-t-[1.5px] border-dashed border-[#1b3b82] inline-block" />
-                <span>体验巡检 / 常规分流</span>
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={toggleProjection}
-              className="hidden lg:inline-block print:hidden bg-[#faf9f6] hover:bg-[#e5dfd4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-semibold text-[#141413] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            >
-              {isProjected ? "退出投屏 (ESC)" : "全屏投屏"}
-            </button>
+          <div className="hidden lg:flex items-center gap-5 text-[13.5px] text-[#423e3a] font-medium">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-4 h-[1.5px] bg-[#423e3a] inline-block" />
+              <span>业务主流程</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[#1b3b82]">
+              <span className="w-3 h-3 border-[1.5px] border-[#1b3b82] bg-[#faf9f6] rotate-45 inline-block scale-75" />
+              <span>策略判定网关</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[#1b3b82]">
+              <span className="w-4 border-t-[1.5px] border-dashed border-[#1b3b82] inline-block" />
+              <span>体验巡检 / 常规分流</span>
+            </span>
           </div>
         </div>
 

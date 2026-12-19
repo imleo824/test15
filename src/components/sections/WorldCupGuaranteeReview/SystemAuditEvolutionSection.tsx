@@ -27,7 +27,7 @@ const cloudShieldProblems: ConciseStageBlock = {
   points: [
     {
       label: "人治与低质混审",
-      text: "常规与高危订单混杂由人工逐笔核查，外包与远程审核差错率高（[[1.910%]]）且存在泄密隐患。",
+      text: "常规与高危订单混杂由人工逐笔核查，外包与远程审核差错率高（[[1.861%]]）且存在泄密隐患。",
     },
     {
       label: "单点补漏、难沉淀",
@@ -98,26 +98,26 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
     items: [
       {
         target: "系统出单",
-        before: "50.4%",
+        before: "47.6%",
         after: "65.0%",
-        delta: "+14.6pp",
-        change: "+29.0%",
+        delta: "+17.4pp",
+        change: "+36.6%",
         accentChange: true,
       },
       {
         target: "外包审单",
-        before: "9.7%",
+        before: "10.3%",
         after: "0%",
-        delta: "-9.7pp",
+        delta: "-10.3pp",
         change: "-100%",
         accentChange: true,
       },
       {
         target: "总部人工",
-        before: "40.0%",
+        before: "42.1%",
         after: "35.0%",
-        delta: "-5.0pp",
-        change: "-12.5%",
+        delta: "-7.1pp",
+        change: "-16.9%",
         accentChange: false,
       },
     ],
@@ -128,10 +128,10 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
       yDomain: [0, 34],
       secondaryYDomain: [24, 78],
       data: [
-        { quarter: "8月", value: 11.9, displayValue: "11.9%", secondaryValue: 48.4, secondaryDisplayValue: "48.4%" },
-        { quarter: "9月切入", value: 7.0, displayValue: "7.0%", secondaryValue: 55.8, secondaryDisplayValue: "55.8%" },
-        { quarter: "10月", value: 0, displayValue: "0%", secondaryValue: 60.7, secondaryDisplayValue: "60.7%" },
-        { quarter: "11月", value: 0, displayValue: "0%", secondaryValue: 63.4, secondaryDisplayValue: "63.4%" },
+        { quarter: "8月", value: 12.8, displayValue: "12.8%", secondaryValue: 44.6, secondaryDisplayValue: "44.6%" },
+        { quarter: "9月切入", value: 7.0, displayValue: "7.0%", secondaryValue: 55.6, secondaryDisplayValue: "55.6%" },
+        { quarter: "10月", value: 0, displayValue: "0%", secondaryValue: 60.0, secondaryDisplayValue: "60.0%" },
+        { quarter: "11月", value: 0, displayValue: "0%", secondaryValue: 64.1, secondaryDisplayValue: "64.1%" },
         { quarter: "12月", value: 0, displayValue: "0%", secondaryValue: 65.0, secondaryDisplayValue: "65.0%" },
       ],
     },
@@ -185,26 +185,26 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
     items: [
       {
         target: "系统自比",
-        before: "0.141%",
+        before: "0.146%",
         after: "0.072%",
-        delta: "-0.069pp",
-        change: "-48.9%",
+        delta: "-0.074pp",
+        change: "-50.7%",
         accentChange: true,
       },
       {
         target: "对比外包",
-        before: "1.910%",
+        before: "1.861%",
         after: "0.072%",
-        delta: "-1.838pp",
-        change: "26.5倍",
+        delta: "-1.789pp",
+        change: "25.8倍",
         accentChange: true,
       },
       {
         target: "对比总部",
-        before: "0.840%",
+        before: "0.808%",
         after: "0.072%",
-        delta: "-0.768pp",
-        change: "11.7倍",
+        delta: "-0.736pp",
+        change: "11.2倍",
         accentChange: true,
       },
     ],
@@ -287,7 +287,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
 
             <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
               {highlightNumbers(
-                "口径说明：人效与成本以 1–8 月均值（50.4% / 9.7% / 40.0%，含 1 位小数舍入）对比 12 月稳态（65.0% / 0% / 35.0%；外包清退 133 人约省 150 万/月，人工手审单量月减约 25 万笔约省 100 万/月）；时效以年初基线对比 26 Q4；质量以系统前期基线（0.141%）、外包均值（1.910%）与总部历史均值（0.840%）对比 26 Q4 系统差错率（0.072%）。"
+                "口径说明：人效与成本以 1–8 月加权均值（47.6% / 10.3% / 42.1%，总部含远程，含 1 位小数舍入）对比 12 月稳态（65.0% / 0% / 35.0%；外包清退 133 人约省 150 万/月，人工手审单量月减约 25 万笔约省 100 万/月）；时效以年初基线对比 26 Q4；质量以系统 1–8 月加权基线（0.146%）、外包 1–9 月加权均值（1.861%）与总部 1–9 月历史加权均值（0.808%）对比 26 Q4 系统差错率（0.072%）。"
               )}
             </p>
 

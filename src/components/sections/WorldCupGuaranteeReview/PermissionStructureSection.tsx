@@ -66,7 +66,7 @@ export const PermissionStructureSection: React.FC = () => {
     <div id="section-permission-structure" className="report-module-stack">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5 items-stretch">
         {permissionItems.map((item) => (
-          <div key={item.id} className="bg-[#efece4]/75 p-5 sm:p-6 flex flex-col gap-2.5">
+          <div key={item.id} className="bg-[#efece4] p-5 sm:p-6 flex flex-col gap-2.5">
             <div className="flex items-baseline justify-between gap-2">
               <div className="text-[16.5px] font-bold text-[#141413] tabular-nums">
                 <span className="text-[#4f4a45] font-semibold text-[13.5px] mr-1.5">0{item.id}</span>
@@ -97,7 +97,7 @@ export const PermissionStructureSection: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 tabular-nums">
           {/* 左：用户维度鉴权配置示意 */}
-          <div className="bg-[#efece4]/75 p-4 sm:p-5 flex flex-col gap-3">
+          <div className="bg-[#efece4] p-4 sm:p-5 flex flex-col gap-3">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-[16px] font-bold text-[#141413]">
                 01 用户维度鉴权配置
@@ -119,17 +119,17 @@ export const PermissionStructureSection: React.FC = () => {
                   {MOCK_AUTH_ROWS.map((row) => (
                     <tr
                       key={row.account}
-                      className={row.highlight ? "bg-[#0f766e]/[0.06]" : "bg-[#faf9f6]"}
+                      className="bg-[#faf9f6]"
                     >
-                      <td className="py-2.5 px-3 font-mono text-[#141413] font-medium">
+                      <td className="py-2.5 px-3 text-[#141413] font-medium">
                         {row.account}
                       </td>
                       <td className="py-2.5 px-3 text-[#423e3a]">{row.role}</td>
                       <td className="py-2.5 px-3">
                         {row.tags === "—" ? (
-                          <span className="text-[#6e675e]">—</span>
+                          <span className="text-[#4f4a45]">—</span>
                         ) : (
-                          <span className="font-mono font-semibold text-[#1b3b82]">
+                          <span className="font-semibold text-[#1b3b82]">
                             {row.tags}
                           </span>
                         )}
@@ -149,7 +149,7 @@ export const PermissionStructureSection: React.FC = () => {
           </div>
 
           {/* 右：会员列表查询校验示意 */}
-          <div className="bg-[#efece4]/75 p-4 sm:p-5 flex flex-col gap-3">
+          <div className="bg-[#efece4] p-4 sm:p-5 flex flex-col gap-3">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-[16px] font-bold text-[#141413]">
                 02 会员列表查询校验
@@ -158,17 +158,17 @@ export const PermissionStructureSection: React.FC = () => {
             </div>
 
             <div className="bg-[#faf9f6] flex flex-col flex-1">
-              <div className="px-3.5 py-2.5 border-b border-[#d9d2c5] bg-[#efece4]/45 flex flex-wrap items-center justify-between gap-2 text-[13.5px]">
-                <span className="font-mono text-[#141413]">
+              <div className="px-3.5 py-2.5 border-b border-[#d9d2c5] bg-[#efece4]/50 flex flex-wrap items-center justify-between gap-2 text-[13.5px]">
+                <span className="text-[#141413]">
                   当前账号：<strong>wh_01</strong> (WH1011)
                 </span>
-                <span className="font-mono text-[#423e3a]">
+                <span className="text-[#423e3a]">
                   查询：player_02（无 WH1011）
                 </span>
               </div>
 
               <div className="p-3.5 flex-1 flex flex-col justify-between gap-3">
-                <div className="bg-[#9a3412]/[0.07] px-3.5 py-2.5 flex items-center gap-2.5">
+                <div className="border-b border-[#d9d2c5] pb-2.5 flex items-center gap-2.5">
                   <XCircle className="w-4 h-4 text-[#9a3412] shrink-0" />
                   <div className="text-[14.5px] font-bold text-[#9a3412]">
                     无权限查询该会员

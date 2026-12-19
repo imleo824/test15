@@ -139,7 +139,7 @@ export const PersonnelDistribution: React.FC = () => {
                 </span>
               </div>
 
-              <div className="bg-[#f3f0e9] px-4 py-3.5 min-h-[78px] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+              <div className="bg-[#efece4] px-4 py-3.5 min-h-[78px] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
                 <div className="min-w-0">
                   <div className="text-[14px] font-medium text-[#423e3a] mb-0.5">年初峰值</div>
                   <div className="text-[20px] xl:text-[22px] font-semibold text-[#4f4a45] leading-none whitespace-nowrap">
@@ -189,7 +189,7 @@ export const PersonnelDistribution: React.FC = () => {
                 </span>
               </div>
 
-              <div className="bg-[#f3f0e9] px-4 py-3.5 min-h-[78px] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+              <div className="bg-[#efece4] px-4 py-3.5 min-h-[78px] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
                 <div className="min-w-0">
                   <div className="text-[14px] font-medium text-[#423e3a] mb-0.5">年初人均</div>
                   <div className="text-[20px] xl:text-[22px] font-semibold text-[#4f4a45] leading-none whitespace-nowrap">
@@ -237,7 +237,7 @@ export const PersonnelDistribution: React.FC = () => {
                 </span>
               </div>
 
-              <div className="bg-[#f3f0e9] px-4 py-3.5 min-h-[78px] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+              <div className="bg-[#efece4] px-4 py-3.5 min-h-[78px] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
                 <div className="min-w-0">
                   <div className="text-[14px] font-medium text-[#423e3a] mb-0.5">原考核模式</div>
                   <div className="text-[19px] xl:text-[21px] font-semibold text-[#4f4a45] leading-none whitespace-nowrap">

@@ -26,17 +26,17 @@ interface MonthlyShareItem {
 }
 
 const monthlyShareData: MonthlyShareItem[] = [
-  { period: "1月", system: 52.66, hq: 37.55, outsource: 9.80 },
-  { period: "2月", system: 45.61, hq: 45.36, outsource: 9.04 },
+  { period: "1月", system: 50.71, hq: 39.09, outsource: 10.20 },
+  { period: "2月", system: 45.63, hq: 45.33, outsource: 9.03 },
   { period: "3月", system: 50.47, hq: 37.60, outsource: 11.93 },
-  { period: "4月", system: 50.33, hq: 38.64, outsource: 11.03 },
-  { period: "5月", system: 54.47, hq: 35.14, outsource: 10.39 },
-  { period: "6月", system: 48.25, hq: 44.02, outsource: 7.73 },
-  { period: "7月", system: 48.01, hq: 42.85, outsource: 9.14 },
-  { period: "8月", system: 48.37, hq: 39.71, outsource: 11.92 },
-  { period: "9月", system: 55.77, hq: 37.24, outsource: 6.99 },
-  { period: "10月", system: 60.72, hq: 39.28, outsource: 0.00 },
-  { period: "11月", system: 63.36, hq: 36.64, outsource: 0.00 },
+  { period: "4月", system: 49.87, hq: 38.76, outsource: 11.38 },
+  { period: "5月", system: 53.87, hq: 35.52, outsource: 10.61 },
+  { period: "6月", system: 44.37, hq: 48.14, outsource: 7.49 },
+  { period: "7月", system: 43.17, hq: 46.84, outsource: 9.99 },
+  { period: "8月", system: 44.55, hq: 42.64, outsource: 12.80 },
+  { period: "9月", system: 55.59, hq: 37.45, outsource: 6.96 },
+  { period: "10月", system: 59.97, hq: 40.03, outsource: 0.00 },
+  { period: "11月", system: 64.06, hq: 35.94, outsource: 0.00 },
   { period: "12月", system: 65.00, hq: 35.00, outsource: 0.00 },
 ];
 
@@ -152,15 +152,15 @@ const renderStackedLegend = () => (
   <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14.5px] text-[#292524]">
     <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
       <span className="h-2.5 w-2.5 bg-[#1b3b82] shrink-0" />
-      <span>系统审核（1–8 月均值 49.77% ➔ 12 月 65.00%）</span>
+      <span>系统审核（1–8 月均值 47.56% ➔ 12 月 65.00%）</span>
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#423e3a]">
       <span className="h-2.5 w-2.5 bg-[#4f4a45] shrink-0" />
-      <span>总部审核（1–8 月均值 40.11% ➔ 12 月 35.00%）</span>
+      <span>总部审核（1–8 月均值 42.11% ➔ 12 月 35.00%）</span>
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#423e3a]">
       <span className="h-2.5 w-2.5 bg-[#bfb7a8] shrink-0" />
-      <span>外包审核（1–8 月均值 10.12% ➔ 12 月 0.00%）</span>
+      <span>外包审核（1–8 月均值 10.33% ➔ 12 月 0.00%）</span>
     </div>
   </div>
 );

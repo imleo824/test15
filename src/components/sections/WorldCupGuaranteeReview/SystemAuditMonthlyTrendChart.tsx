@@ -26,17 +26,17 @@ const monthlyTrendData = [
   {
     month: "2026-01",
     monthLabel: "1月",
-    autoRate: 52.66,
-    autoRateLabel: "52.66%",
-    errorRate: 0.324,
-    errorRateLabel: "0.324%",
+    autoRate: 50.71,
+    autoRateLabel: "50.71%",
+    errorRate: 0.351,
+    errorRateLabel: "0.351%",
     isSeptember: false,
   },
   {
     month: "2026-02",
     monthLabel: "2月",
-    autoRate: 45.61,
-    autoRateLabel: "45.61%",
+    autoRate: 45.63,
+    autoRateLabel: "45.63%",
     errorRate: 0.157,
     errorRateLabel: "0.157%",
     isSeptember: false,
@@ -53,26 +53,26 @@ const monthlyTrendData = [
   {
     month: "2026-04",
     monthLabel: "4月",
-    autoRate: 50.33,
-    autoRateLabel: "50.33%",
-    errorRate: 0.122,
-    errorRateLabel: "0.122%",
+    autoRate: 49.87,
+    autoRateLabel: "49.87%",
+    errorRate: 0.120,
+    errorRateLabel: "0.120%",
     isSeptember: false,
   },
   {
     month: "2026-05",
     monthLabel: "5月",
-    autoRate: 54.47,
-    autoRateLabel: "54.47%",
-    errorRate: 0.082,
-    errorRateLabel: "0.082%",
+    autoRate: 53.87,
+    autoRateLabel: "53.87%",
+    errorRate: 0.080,
+    errorRateLabel: "0.080%",
     isSeptember: false,
   },
   {
     month: "2026-06",
     monthLabel: "6月",
-    autoRate: 48.25,
-    autoRateLabel: "48.25%",
+    autoRate: 44.37,
+    autoRateLabel: "44.37%",
     errorRate: 0.111,
     errorRateLabel: "0.111%",
     isSeptember: false,
@@ -80,46 +80,46 @@ const monthlyTrendData = [
   {
     month: "2026-07",
     monthLabel: "7月",
-    autoRate: 48.01,
-    autoRateLabel: "48.01%",
-    errorRate: 0.094,
-    errorRateLabel: "0.094%",
+    autoRate: 43.17,
+    autoRateLabel: "43.17%",
+    errorRate: 0.115,
+    errorRateLabel: "0.115%",
     isSeptember: false,
   },
   {
     month: "2026-08",
     monthLabel: "8月",
-    autoRate: 48.37,
-    autoRateLabel: "48.37%",
-    errorRate: 0.104,
-    errorRateLabel: "0.104%",
+    autoRate: 44.55,
+    autoRateLabel: "44.55%",
+    errorRate: 0.122,
+    errorRateLabel: "0.122%",
     isSeptember: false,
   },
   {
     month: "2026-09",
     monthLabel: "9月",
-    autoRate: 55.77,
-    autoRateLabel: "55.77%",
-    errorRate: 0.088,
-    errorRateLabel: "0.088%",
+    autoRate: 55.59,
+    autoRateLabel: "55.59%",
+    errorRate: 0.072,
+    errorRateLabel: "0.072%",
     isSeptember: false,
   },
   {
     month: "2026-10",
     monthLabel: "10月",
-    autoRate: 60.72,
-    autoRateLabel: "60.72%",
-    errorRate: 0.076,
-    errorRateLabel: "0.076%",
+    autoRate: 59.97,
+    autoRateLabel: "59.97%",
+    errorRate: 0.070,
+    errorRateLabel: "0.070%",
     isSeptember: true,
   },
   {
     month: "2026-11",
     monthLabel: "11月",
-    autoRate: 63.36,
-    autoRateLabel: "63.36%",
-    errorRate: 0.072,
-    errorRateLabel: "0.072%",
+    autoRate: 64.06,
+    autoRateLabel: "64.06%",
+    errorRate: 0.071,
+    errorRateLabel: "0.071%",
     isSeptember: true,
   },
   {
@@ -231,7 +231,7 @@ const renderCustomLegend = () => (
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#423e3a]">
       <span className="w-4 border-t-2 border-dashed border-[#4f4a45] inline-block my-auto" />
-      <span>差错基线（前期均值 0.141% / Q4 均值 0.072%）</span>
+      <span>差错基线（1–8 月均值 0.146% / Q4 均值 0.072%）</span>
     </div>
   </div>
 );
@@ -311,7 +311,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               </Bar>
 
               <ReferenceLine
-                y={0.141}
+                y={0.146}
                 yAxisId="right"
                 stroke="#bfb7a8"
                 strokeDasharray="3 3"

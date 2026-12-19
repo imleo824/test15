@@ -8,7 +8,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "系统直出已由 1–8 月均值 [[50.4%]]（下图基线按 [[50.0%]] 示意）提至 [[65.0%]]，常规低风险单基本秒放；但向高水位推进时，[[每提升 1 个百分点，策略校准难度与漏放风险均陡增]]，须紧盯底线稳步放量。"
+              "系统直出已由 1–8 月均值 [[47.6%]]（下图基线按 [[50.0%]] 示意）提至 [[65.0%]]，常规低风险单基本秒放；但向高水位推进时，[[每提升 1 个百分点，策略校准难度与漏放风险均陡增]]，须紧盯底线稳步放量。"
             )}
           </p>
         </div>
@@ -22,11 +22,11 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
           </div>
           <div className="bg-[#efece4] p-5 space-y-2">
             <div className="text-[14.5px] font-bold text-[#1b3b82]">极限目标 80.0%（+15.0pp）</div>
-            <p className="text-[14.5px] text-[#292524] leading-[1.7]">
+            <p className="text-[15px] text-[#292524] leading-[1.7]">
               {highlightNumbers("叠加 [[4.3 底层短板清零]]后再释 [[5pp]]，全盘仍保留 [[20%]] 人工兜底高危对抗。")}
             </p>
           </div>
-          <div className="bg-[#9a3412]/[0.06] p-5 space-y-2">
+          <div className="bg-[#efece4] p-5 space-y-2">
             <div className="text-[14.5px] font-bold text-[#9a3412]">核心挑战 · 每升 1% 皆高危</div>
             <p className="text-[15px] text-[#292524] leading-[1.7]">
               {highlightNumbers("余下订单多属灰产边缘场景，每提 [[1 个点]]均面临直接资损风险，须靠[[每周抽检严控误放]]。")}

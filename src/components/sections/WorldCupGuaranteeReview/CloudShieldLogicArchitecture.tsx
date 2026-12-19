@@ -63,7 +63,7 @@ const governancePillars = [
 
 export const CloudShieldLogicArchitecture: React.FC = () => {
   return (
-    <div id="section-2.0-arch" className="bg-[#f3f0e9] scroll-mt-18">
+    <div id="section-2.0-arch" className="bg-[#efece4] scroll-mt-18">
       {/* 极简标题栏 */}
       <div className="flex flex-wrap items-baseline justify-between gap-2 px-5 sm:px-6 pt-5 pb-2">
         <span className="text-[17px] font-bold text-[#141413] tracking-tight">
@@ -118,7 +118,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
         {/* 水面之下：中间层与底层 */}
         <div className="space-y-4">
           {/* 中间层：策略制定 */}
-          <div className="w-full bg-[#efece4] px-5 py-4.5">
+          <div className="w-full bg-[#faf9f6] px-5 py-4.5">
             <div className="grid grid-cols-1 lg:grid-cols-[144px_minmax(0,1fr)] gap-4 items-center">
               <div className="space-y-0.5">
                 <div className="text-[13.5px] font-semibold text-[#0f766e]">中层 · 规则大脑</div>
@@ -127,7 +127,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-stretch tabular-nums">
                 {strategyPillars.map((item) => (
-                  <div key={item.ref} className="bg-[#faf9f6] px-3.5 py-3 flex flex-col gap-1.5">
+                  <div key={item.ref} className="bg-[#efece4] px-3.5 py-3 flex flex-col gap-1.5">
                     <div className="text-[15.5px] font-bold text-[#141413] whitespace-nowrap">
                       <span className="text-[#0f766e] font-semibold text-[14px] mr-1.5">{item.ref}</span>
                       {item.name}
@@ -142,7 +142,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           </div>
 
           {/* 底层：数据治理 */}
-          <div className="w-full bg-[#e6e0d5] px-5 py-4.5">
+          <div className="w-full bg-[#faf9f6] px-5 py-4.5">
             <div className="grid grid-cols-1 lg:grid-cols-[144px_minmax(0,1fr)] gap-4 items-start lg:items-center">
               <div className="space-y-0.5">
                 <div className="text-[13.5px] font-semibold text-[#292524]">底层 · 基础支撑</div>
@@ -150,7 +150,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
               </div>
 
               <div className="space-y-3">
-                <div className="bg-[#faf9f6] px-4 py-2.5 text-[14.5px] leading-[1.68] text-[#292524]">
+                <div className="bg-[#efece4] px-4 py-2.5 text-[14.5px] leading-[1.68] text-[#292524]">
                   <span className="font-bold text-[#141413] mr-2">治理前瓶颈：</span>
                   {highlightNumbers(
                     "大量[[线下靠人约束的业务流程与特殊规则]]未进系统，核心链路数据存在断层——部分[[非结构化]]、部分仅留存[[线下表格/群聊记录]]、部分虽在[[线上但分散不连续]]。"
@@ -159,7 +159,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch tabular-nums">
                   {governancePillars.map((item) => (
-                    <div key={item.index} className="bg-[#faf9f6] px-4 py-3 flex flex-col gap-1.5">
+                    <div key={item.index} className="bg-[#efece4] px-4 py-3 flex flex-col gap-1.5">
                       <div className="text-[15.5px] font-bold text-[#141413] whitespace-nowrap">
                         <span className="text-[#4f4a45] font-semibold text-[14px] mr-1.5">{item.index}</span>
                         {item.name}

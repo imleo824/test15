@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import { ReportSectionHeader, ReportTableFrame, SectionTrail } from "../../ReportSections";
 import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
 import { highlightNumbers, CLOUD_SHIELD_NODES } from "./utils";
@@ -7,36 +7,42 @@ const coreProcessRows = [
   {
     id: "01",
     stage: "上标",
+    status: "强化" as const,
     before: "提款到门槛才查，不跨站比对，群里手动报备上下标",
     now: "提款前自动打标并标出跨站同伙，全部改走后台工单审批",
   },
   {
     id: "02",
     stage: "审核",
+    status: "强化" as const,
     before: "只按粗放金额转人、没有评分，人工跨多个三方后台逐笔查",
     now: "52 项策略和 108 项特征自动算分并直连场馆，低风险秒放，超线或高危转人审（10 分钟内完结）",
   },
   {
     id: "03",
     stage: "派单",
+    status: "强化" as const,
     before: "机械轮流分单，外包混审且高低风险权限没分开",
     now: "取消平均分单和外包混审，按金额、风险、专长、当前负载和历史绩效即时配人",
   },
   {
     id: "04",
     stage: "复审",
+    status: "新增" as const,
     before: "靠群里喊人复审或经验抽查，复审意见难追溯",
     now: "命中高危或落入抽检自动进 04 复审，100% 走后台工单核验留痕",
   },
   {
     id: "05",
     stage: "违规",
+    status: "新增" as const,
     before: "出款后就不再监测，群里口头报单、处罚缺记录",
     now: "放行后继续扫描，发现违规按等级发警告记档或调接口自动扣款",
   },
   {
     id: "06",
     stage: "复盘",
+    status: "新增" as const,
     before: "规则配置一次长期不动，漏放和误拦发现慢",
     now: "每周抽查 500+ 线上订单复盘原因，按结果调整 01–05 的规则和阈值",
   },
@@ -66,57 +72,6 @@ const confidentialityNotes = [
 ];
 
 export const CloudShieldTopLevelFramework: React.FC = () => {
-  const [isProjected, setIsProjected] = useState(false);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const enteredNativeRef = useRef(false);
-
-  useEffect(() => {
-    if (!isProjected) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setIsProjected(false);
-        if (document.fullscreenElement) {
-          document.exitFullscreen?.().catch(() => {});
-        }
-      }
-    };
-    const onFullscreenChange = () => {
-      if (enteredNativeRef.current && !document.fullscreenElement) {
-        enteredNativeRef.current = false;
-        setIsProjected(false);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    document.addEventListener("fullscreenchange", onFullscreenChange);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("fullscreenchange", onFullscreenChange);
-    };
-  }, [isProjected]);
-
-  const toggleProjection = () => {
-    if (!isProjected) {
-      setIsProjected(true);
-      const target = stageRef.current;
-      if (target?.requestFullscreen) {
-        target
-          .requestFullscreen()
-          .then(() => {
-            enteredNativeRef.current = true;
-          })
-          .catch(() => {
-            enteredNativeRef.current = false;
-          });
-      }
-    } else {
-      setIsProjected(false);
-      enteredNativeRef.current = false;
-      if (document.fullscreenElement) {
-        document.exitFullscreen?.().catch(() => {});
-      }
-    }
-  };
-
   return (
     <div id="section-2.1" className="scroll-mt-18 report-module-stack">
       <ReportSectionHeader
@@ -153,19 +108,29 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           <table className="report-standard-table report-standard-table--compact report-standard-table--dense w-full text-left border-collapse min-w-[760px]">
             <thead>
               <tr>
-                <th className="w-[14%]">核心流程</th>
-                <th className="w-[34%]">原来做法</th>
-                <th className="w-[52%]">现在机制</th>
+                <th className="w-[13%]">核心流程</th>
+                <th className="w-[9%]">状态</th>
+                <th className="w-[31%]">原来做法</th>
+                <th className="w-[47%]">现在机制</th>
               </tr>
             </thead>
             <tbody className="tabular-nums">
               {coreProcessRows.map((row) => (
-                <tr key={row.id}>
+                <tr key={row.id} className={row.status === "新增" ? "bg-[#efece4]/55" : undefined}>
                   <td className="align-top font-bold text-[#141413] whitespace-nowrap">
                     <span className="text-[#1b3b82] font-semibold text-[14px] mr-1.5">
                       {row.id}
                     </span>
                     {row.stage}
+                  </td>
+                  <td
+                    className={`align-top whitespace-nowrap ${
+                      row.status === "新增"
+                        ? "font-semibold text-[#1b3b82]"
+                        : "font-medium text-[#423e3a]"
+                    }`}
+                  >
+                    {row.status}
                   </td>
                   <td className="text-[#423e3a] align-top leading-snug">
                     {row.before}
@@ -179,41 +144,25 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </table>
         </ReportTableFrame>
 
-      {/* 流程图画幅 + 底部规则保密防护备注：整体适配投屏单屏视野与全屏投屏 */}
-      <div
-        ref={stageRef}
-        className={
-          isProjected
-            ? "fixed inset-0 z-50 bg-[#efece4] p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-3 overflow-auto"
-            : "w-full flex-1 flex flex-col justify-between min-h-0 bg-[#efece4]/75 px-4 py-4 sm:px-6 lg:px-7 lg:py-5 gap-3"
-        }
-      >
+      {/* 流程图画幅 + 底部规则保密防护备注 */}
+      <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-[#efece4]/75 px-4 py-4 sm:px-6 lg:px-7 lg:py-5 gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-1 shrink-0">
           <span className="text-[16px] font-bold text-[#141413] tracking-tight">
             云盾审核流程图（01 上标 ➔ 06 复盘）
           </span>
-          <div className="flex flex-wrap items-center gap-4 sm:gap-5">
-            <div className="hidden lg:flex items-center gap-5 text-[14px] text-[#423e3a] font-medium">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-4 h-[1.5px] bg-[#423e3a] inline-block" />
-                <span>业务主流程</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[#1b3b82]">
-                <span className="w-3 h-3 border-[1.5px] border-[#1b3b82] bg-[#faf9f6] rotate-45 inline-block scale-75" />
-                <span>策略判定网关</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[#1b3b82]">
-                <span className="w-4 border-t-[1.5px] border-dashed border-[#1b3b82] inline-block" />
-                <span>违规策略扫描</span>
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={toggleProjection}
-              className="hidden lg:inline-block print:hidden bg-[#faf9f6] hover:bg-[#e5dfd4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-semibold text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
-            >
-              {isProjected ? "退出投屏 (ESC)" : "全屏投屏"}
-            </button>
+          <div className="hidden lg:flex items-center gap-5 text-[14px] text-[#423e3a] font-medium">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-4 h-[1.5px] bg-[#423e3a] inline-block" />
+              <span>业务主流程</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[#1b3b82]">
+              <span className="w-3 h-3 border-[1.5px] border-[#1b3b82] bg-[#faf9f6] rotate-45 inline-block scale-75" />
+              <span>策略判定网关</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[#1b3b82]">
+              <span className="w-4 border-t-[1.5px] border-dashed border-[#1b3b82] inline-block" />
+              <span>违规策略扫描</span>
+            </span>
           </div>
         </div>
 

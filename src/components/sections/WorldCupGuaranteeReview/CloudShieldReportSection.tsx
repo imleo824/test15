@@ -1,5 +1,4 @@
 import React from "react";
-import { AlertTriangle, Search } from "lucide-react";
 import { highlightNumbers } from "./utils";
 
 const winLossRows = [
@@ -259,7 +258,7 @@ export const CloudShieldReportSection: React.FC = () => {
     <div id="section-cloud-shield-report" className="report-module-stack">
       {/* 解决的两个核心问题：效率 + 标准化 */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
-        <div className="bg-[#efece4]/75 p-5 sm:p-6 space-y-2">
+        <div className="bg-[#efece4] p-5 sm:p-6 space-y-2">
           <div className="text-[14px] font-semibold text-[#1b3b82] tabular-nums">
             01 审核效率问题 · 一屏替代反复查表
           </div>
@@ -271,7 +270,7 @@ export const CloudShieldReportSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="bg-[#efece4]/75 p-5 sm:p-6 space-y-2">
+        <div className="bg-[#efece4] p-5 sm:p-6 space-y-2">
           <div className="text-[14px] font-semibold text-[#1b3b82] tabular-nums">
             02 审核标准化问题 · 风险结论不因人而异
           </div>
@@ -279,50 +278,40 @@ export const CloudShieldReportSection: React.FC = () => {
             逐步转为默认只看一份报告，全员拉齐判定尺度
           </div>
           <p className="text-[15px] text-[#292524] leading-[1.7]">
-            {highlightNumbers("统一报告模板与客观维度特征，[[所有人审核只看同一套风险事实与等级判定——玩家有没有风险，跟谁审没有关系]]。")}
+            {highlightNumbers("统一报告模板与客观维度特征，[[统一风险事实与等级判定，使审核结论不再因人而异]]。")}
           </p>
         </div>
       </div>
 
       {/* 单页完整云盾报告示意 */}
-      <div className="bg-[#efece4]/75 p-4 sm:p-5 space-y-4 tabular-nums">
-        {/* 顶栏 + 账号查询框 */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b border-[#d9d2c5]">
-          <div className="flex items-baseline gap-2.5">
+      <div className="bg-[#efece4] p-4 sm:p-6 space-y-4 tabular-nums">
+        {/* 顶栏 + 示例账号标识 */}
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-2.5 border-b border-[#d9d2c5]">
+          <div className="flex flex-wrap items-baseline gap-2.5">
             <span className="text-[16.5px] font-bold text-[#141413]">会员云盾报告</span>
+            <span className="text-[13.5px] text-[#423e3a]">示意图 · 模拟数据</span>
           </div>
-          <div className="flex items-center gap-2 text-[13.5px]">
-            <span className="text-[#423e3a]">会员账号</span>
-            <span className="font-mono font-semibold text-[#141413] bg-[#faf9f6] px-3 py-1 min-w-[128px]">
-              cntest289
-            </span>
-            <span className="inline-flex items-center gap-1.5 bg-[#1b3b82] text-[#faf9f6] px-3 py-1 font-semibold">
-              <Search className="w-3.5 h-3.5" />
-              <span>查询</span>
-            </span>
+          <div className="flex items-baseline gap-2 text-[14px]">
+            <span className="text-[#423e3a]">示例账号</span>
+            <span className="font-semibold text-[#141413]">cntest289</span>
           </div>
         </div>
 
         {/* 1. 风险等级 */}
-        <div className="bg-[#faf9f6] px-4 py-3 flex flex-wrap items-center gap-3">
-          <div className="text-[14.5px] font-bold text-[#141413]">
-            <span>风险等级</span>
-          </div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-0.5 bg-[#9a3412]/[0.08] text-[13.5px] font-bold text-[#9a3412]">
-            <AlertTriangle className="w-4 h-4" />
-            <span>风险较高</span>
-          </span>
+        <div className="bg-[#faf9f6] px-4 py-3 flex flex-wrap items-baseline gap-3">
+          <span className="text-[14.5px] font-bold text-[#141413]">风险等级</span>
+          <span className="text-[15px] font-bold text-[#9a3412]">风险较高</span>
         </div>
 
         {/* 2. 基本信息 */}
         <div className="bg-[#faf9f6]">
-          <div className="px-4 py-2.5 bg-[#efece4]/55 text-[14.5px] font-bold text-[#141413]">
+          <div className="px-4 py-2.5 border-b border-[#d9d2c5] text-[14.5px] font-bold text-[#141413]">
             <span>基本信息</span>
           </div>
           <div className="p-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-3.5 text-[14px]">
             <div>
               <div className="text-[#4f4a45] mb-0.5">会员账号</div>
-              <div className="font-mono font-semibold text-[#141413]">
+              <div className="font-semibold text-[#141413]">
                 cntest289 <span className="text-[#0f766e] ml-1">启用</span>
               </div>
             </div>
@@ -339,7 +328,7 @@ export const CloudShieldReportSection: React.FC = () => {
             </div>
             <div>
               <div className="text-[#4f4a45] mb-0.5">上级代理</div>
-              <div className="font-mono text-[#141413]">agent008</div>
+              <div className="text-[#141413]">agent008</div>
             </div>
             <div>
               <div className="text-[#4f4a45] mb-0.5">主玩游戏</div>
@@ -349,35 +338,35 @@ export const CloudShieldReportSection: React.FC = () => {
               <div className="text-[#4f4a45] mb-0.5">
                 账号注册时间 <span className="text-[#1b3b82] ml-1">1年11月26天</span>
               </div>
-              <div className="font-mono text-[#141413]">2024-12-10 14:32:18</div>
+              <div className="text-[#141413]">2024-12-10 14:32:18</div>
             </div>
             <div className="pt-2.5 border-t border-[#d9d2c5]">
               <div className="text-[#4f4a45] mb-0.5">
                 最近登录时间 <span className="text-[#9a3412] ml-1">5天未登录</span>
               </div>
-              <div className="font-mono text-[#141413]">2026-12-01 12:45:36</div>
+              <div className="text-[#141413]">2026-12-01 12:45:36</div>
             </div>
             <div className="pt-2.5 border-t border-[#d9d2c5]">
               <div className="text-[#4f4a45] mb-0.5">最近存款时间</div>
-              <div className="font-mono text-[#141413]">2026-11-30 19:28:42</div>
+              <div className="text-[#141413]">2026-11-30 19:28:42</div>
             </div>
             <div className="pt-2.5 border-t border-[#d9d2c5]">
               <div className="text-[#4f4a45] mb-0.5">最近提款时间</div>
-              <div className="font-mono text-[#141413]">2026-12-01 12:18:56</div>
+              <div className="text-[#141413]">2026-12-01 12:18:56</div>
             </div>
           </div>
         </div>
 
         {/* 3. 输赢信息 */}
         <div className="bg-[#faf9f6]">
-          <div className="px-4 py-2.5 bg-[#efece4]/55 flex items-center justify-between text-[14.5px] font-bold text-[#141413]">
+          <div className="px-4 py-2.5 border-b border-[#d9d2c5] flex items-center justify-between text-[14.5px] font-bold text-[#141413]">
             <span>输赢信息</span>
-            <span className="text-[13.5px] font-medium text-[#1b3b82]">详情 ↗</span>
+            <span className="text-[13.5px] font-normal text-[#423e3a]">支持下钻明细</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-[14px]">
               <thead>
-                <tr className="bg-[#efece4]/45 text-[#423e3a]">
+                <tr className="border-b border-[#d9d2c5] text-[#423e3a]">
                   <th className="py-2 px-3 font-semibold w-40">指标</th>
                   <th className="py-2 px-3 font-semibold">指标内容</th>
                   <th className="py-2 px-3 font-semibold text-right">近7天</th>
@@ -390,12 +379,12 @@ export const CloudShieldReportSection: React.FC = () => {
                 {winLossRows.map((row) => (
                   <tr
                     key={`${row.group}-${row.metric}`}
-                    className={row.isSummary ? "bg-[#efece4]/55 font-semibold" : "bg-[#faf9f6]"}
+                    className={row.isSummary ? "bg-[#efece4]/50 font-semibold" : "bg-[#faf9f6]"}
                   >
                     {row.rowSpan > 0 && (
                       <td
                         rowSpan={row.rowSpan}
-                        className="py-2 px-3 font-semibold text-[#141413] bg-[#efece4]/35 align-middle"
+                        className="py-2 px-3 font-semibold text-[#141413] bg-[#efece4]/40 align-middle"
                       >
                         {row.group}
                       </td>
@@ -414,14 +403,14 @@ export const CloudShieldReportSection: React.FC = () => {
 
         {/* 4. 关联信息 */}
         <div className="bg-[#faf9f6]">
-          <div className="px-4 py-2.5 bg-[#efece4]/55 flex items-center justify-between text-[14.5px] font-bold text-[#141413]">
+          <div className="px-4 py-2.5 border-b border-[#d9d2c5] flex items-center justify-between text-[14.5px] font-bold text-[#141413]">
             <span>关联信息</span>
-            <span className="text-[13.5px] font-medium text-[#1b3b82]">详情 ↗</span>
+            <span className="text-[13.5px] font-normal text-[#423e3a]">支持下钻明细</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-[14px]">
               <thead>
-                <tr className="bg-[#efece4]/45 text-[#423e3a]">
+                <tr className="border-b border-[#d9d2c5] text-[#423e3a]">
                   <th className="py-2 px-3 font-semibold w-40">关联类型</th>
                   <th className="py-2 px-3 font-semibold text-center">与被禁用账号有关联</th>
                   <th className="py-2 px-3 font-semibold text-center">与有高危险标签账号有关联</th>
@@ -431,7 +420,7 @@ export const CloudShieldReportSection: React.FC = () => {
               <tbody className="divide-y divide-[#e5dfd4]">
                 {relationRows.map((row) => (
                   <tr key={row.type} className="bg-[#faf9f6]">
-                    <td className="py-2 px-3 font-semibold text-[#141413] bg-[#efece4]/35">
+                    <td className="py-2 px-3 font-semibold text-[#141413] bg-[#efece4]/40">
                       {row.type}
                     </td>
                     <td
@@ -458,14 +447,14 @@ export const CloudShieldReportSection: React.FC = () => {
 
         {/* 5. 红利信息 */}
         <div className="bg-[#faf9f6]">
-          <div className="px-4 py-2.5 bg-[#efece4]/55 flex items-center justify-between text-[14.5px] font-bold text-[#141413]">
+          <div className="px-4 py-2.5 border-b border-[#d9d2c5] flex items-center justify-between text-[14.5px] font-bold text-[#141413]">
             <span>红利信息</span>
-            <span className="text-[13.5px] font-medium text-[#1b3b82]">详情 ↗</span>
+            <span className="text-[13.5px] font-normal text-[#423e3a]">支持下钻明细</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-[14px]">
               <thead>
-                <tr className="bg-[#efece4]/45 text-[#423e3a]">
+                <tr className="border-b border-[#d9d2c5] text-[#423e3a]">
                   <th className="py-2 px-3 font-semibold w-40">指标</th>
                   <th className="py-2 px-3 font-semibold">指标内容</th>
                   <th className="py-2 px-3 font-semibold text-right">近7天</th>
@@ -485,12 +474,12 @@ export const CloudShieldReportSection: React.FC = () => {
                   return (
                     <tr
                       key={`${row.metric}-${idx}`}
-                      className={row.isRatio ? "bg-[#efece4]/55 font-semibold" : "bg-[#faf9f6]"}
+                      className={row.isRatio ? "bg-[#efece4]/50 font-semibold" : "bg-[#faf9f6]"}
                     >
                       {row.rowSpan > 0 && (
                         <td
                           rowSpan={row.rowSpan}
-                          className="py-2 px-3 font-semibold text-[#141413] bg-[#efece4]/35 align-middle"
+                          className="py-2 px-3 font-semibold text-[#141413] bg-[#efece4]/40 align-middle"
                         >
                           {row.group}
                         </td>
@@ -510,20 +499,20 @@ export const CloudShieldReportSection: React.FC = () => {
 
         {/* 6. 风控信息（风险标签 + 重要备注 + 扣款信息） */}
         <div className="bg-[#faf9f6]">
-          <div className="px-4 py-2.5 bg-[#efece4]/55 text-[14.5px] font-bold text-[#141413]">
+          <div className="px-4 py-2.5 border-b border-[#d9d2c5] text-[14.5px] font-bold text-[#141413]">
             <span>风控信息</span>
           </div>
 
-          <div className="divide-y divide-[#e5dfd4] text-[14px]">
+          <div className="divide-y divide-[#d9d2c5] text-[14px]">
             {/* 风险标签 */}
             <div className="grid grid-cols-1 md:grid-cols-[160px_minmax(0,1fr)]">
-              <div className="py-2.5 px-3 font-semibold text-[#141413] bg-[#efece4]/35 flex items-center">
+              <div className="py-2.5 px-3 font-semibold text-[#141413] bg-[#efece4]/40 flex items-center">
                 风险标签
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-[#efece4]/35 text-[#4f4a45]">
+                    <tr className="border-b border-[#d9d2c5] text-[#423e3a]">
                       <th className="py-2 px-3 font-semibold">标签名称</th>
                       <th className="py-2 px-3 font-semibold text-right">操作时间</th>
                       <th className="py-2 px-3 font-semibold text-right">操作人</th>
@@ -532,15 +521,13 @@ export const CloudShieldReportSection: React.FC = () => {
                   <tbody className="divide-y divide-[#e5dfd4]">
                     {riskTags.map((item) => (
                       <tr key={`${item.name}-${item.time}`}>
-                        <td className="py-2 px-3">
-                          <span className="inline-block px-2.5 py-0.5 bg-[#9a3412]/[0.07] text-[#9a3412] font-medium">
-                            {item.name}
-                          </span>
+                        <td className="py-2 px-3 font-semibold text-[#9a3412]">
+                          {item.name}
                         </td>
-                        <td className="py-2 px-3 text-right font-mono text-[#423e3a]">
+                        <td className="py-2 px-3 text-right text-[#423e3a]">
                           {item.time}
                         </td>
-                        <td className="py-2 px-3 text-right font-mono text-[#423e3a]">
+                        <td className="py-2 px-3 text-right text-[#423e3a]">
                           {item.operator}
                         </td>
                       </tr>
@@ -552,26 +539,26 @@ export const CloudShieldReportSection: React.FC = () => {
 
             {/* 重要备注 */}
             <div className="grid grid-cols-1 md:grid-cols-[160px_minmax(0,1fr)]">
-              <div className="py-2.5 px-3 font-semibold text-[#141413] bg-[#efece4]/35 flex items-center">
+              <div className="py-2.5 px-3 font-semibold text-[#141413] bg-[#efece4]/40 flex items-center">
                 重要备注
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#d9d2c5] text-[#4f4a45]">
+                    <tr className="border-b border-[#d9d2c5] text-[#423e3a]">
                       <th className="py-2 px-3 font-semibold">备注内容</th>
                       <th className="py-2 px-3 font-semibold text-right">操作时间</th>
                       <th className="py-2 px-3 font-semibold text-right">操作人</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#d9d2c5]/60">
+                  <tbody className="divide-y divide-[#e5dfd4]">
                     {riskNotes.map((item) => (
                       <tr key={`${item.note}-${item.time}`}>
                         <td className="py-2 px-3 text-[#141413] font-medium">{item.note}</td>
-                        <td className="py-2 px-3 text-right font-mono text-[#423e3a]">
+                        <td className="py-2 px-3 text-right text-[#423e3a]">
                           {item.time}
                         </td>
-                        <td className="py-2 px-3 text-right font-mono text-[#423e3a]">
+                        <td className="py-2 px-3 text-right text-[#423e3a]">
                           {item.operator}
                         </td>
                       </tr>
@@ -583,30 +570,30 @@ export const CloudShieldReportSection: React.FC = () => {
 
             {/* 扣款信息 */}
             <div className="grid grid-cols-1 md:grid-cols-[160px_minmax(0,1fr)]">
-              <div className="py-2.5 px-3 font-semibold text-[#141413] bg-[#efece4]/35 flex items-center">
+              <div className="py-2.5 px-3 font-semibold text-[#141413] bg-[#efece4]/40 flex items-center">
                 扣款信息
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#d9d2c5] text-[#4f4a45]">
+                    <tr className="border-b border-[#d9d2c5] text-[#423e3a]">
                       <th className="py-2 px-3 font-semibold">扣款类型</th>
                       <th className="py-2 px-3 font-semibold text-right">扣款金额</th>
                       <th className="py-2 px-3 font-semibold text-right">操作时间</th>
                       <th className="py-2 px-3 font-semibold text-right">操作人</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#d9d2c5]/60">
+                  <tbody className="divide-y divide-[#e5dfd4]">
                     {deductionRows.map((item) => (
                       <tr key={`${item.type}-${item.time}`}>
                         <td className="py-2 px-3 text-[#141413] font-medium">{item.type}</td>
-                        <td className="py-2 px-3 text-right font-mono font-semibold text-[#9a3412]">
+                        <td className="py-2 px-3 text-right font-semibold text-[#9a3412]">
                           {item.amount}
                         </td>
-                        <td className="py-2 px-3 text-right font-mono text-[#423e3a]">
+                        <td className="py-2 px-3 text-right text-[#423e3a]">
                           {item.time}
                         </td>
-                        <td className="py-2 px-3 text-right font-mono text-[#423e3a]">
+                        <td className="py-2 px-3 text-right text-[#423e3a]">
                           {item.operator}
                         </td>
                       </tr>
