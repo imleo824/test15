@@ -18,6 +18,7 @@ const NAV_CHAPTERS: NavChapter[] = [
 
 export const ReportChapterNav: React.FC = () => {
   const [activeId, setActiveId] = useState<string>("cover");
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
 
   useEffect(() => {
     const elements = NAV_CHAPTERS.map((item) => document.getElementById(item.targetId)).filter(
@@ -26,14 +27,17 @@ export const ReportChapterNav: React.FC = () => {
     if (elements.length === 0) return;
 
     const handleScroll = () => {
-      const nearBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+      setScrollProgress(pct);
+
+      const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
       if (nearBottom) {
         setActiveId(NAV_CHAPTERS[NAV_CHAPTERS.length - 1].id);
         return;
       }
 
-      const offset = 96;
+      const offset = 104;
       let current = "cover";
       for (const item of NAV_CHAPTERS) {
         const el = document.getElementById(item.targetId);
@@ -48,7 +52,11 @@ export const ReportChapterNav: React.FC = () => {
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, []);
 
   const scrollToTarget = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string, id: string) => {
@@ -61,19 +69,19 @@ export const ReportChapterNav: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-[#faf9f6]/95 border-b border-[#ebe7df] print:hidden">
-      <div className="max-w-[1360px] 2xl:max-w-[1480px] mx-auto px-5 sm:px-10 lg:px-16 h-13 flex items-center justify-between gap-6 lg:gap-8">
+    <header className="sticky top-0 z-30 bg-[#faf9f6] border-b border-[#d9d2c5] print:hidden">
+      <div className="report-nav-inner max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-14 h-14 flex items-center justify-between gap-6 lg:gap-8">
         <a
           href="#cover"
           onClick={(e) => scrollToTarget(e, "cover", "cover")}
-          className="text-[15px] font-bold text-[#141413] tracking-tight whitespace-nowrap shrink-0 no-underline"
+          className="text-[16px] font-bold text-[#141413] tracking-tight whitespace-nowrap shrink-0 no-underline"
         >
           {FA.reportTitle}
         </a>
 
         <nav
           aria-label="报告章节导航"
-          className="flex items-center gap-5 overflow-x-auto no-scrollbar py-1"
+          className="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar h-full"
         >
           {NAV_CHAPTERS.map((chapter) => {
             const isActive = activeId === chapter.id;
@@ -83,10 +91,10 @@ export const ReportChapterNav: React.FC = () => {
                 href={`#${chapter.targetId}`}
                 onClick={(e) => scrollToTarget(e, chapter.targetId, chapter.id)}
                 aria-current={isActive ? "location" : undefined}
-                className={`text-[14.5px] whitespace-nowrap shrink-0 no-underline py-0.5 ${
+                className={`text-[15px] whitespace-nowrap shrink-0 no-underline h-full inline-flex items-center border-b-2 ${
                   isActive
-                    ? "text-[#1b3b82] font-bold"
-                    : "text-[#57534e] font-medium hover:text-[#141413]"
+                    ? "border-[#1b3b82] text-[#1b3b82] font-bold"
+                    : "border-transparent text-[#423e3a] font-medium hover:text-[#141413]"
                 }`}
               >
                 {chapter.label}
@@ -95,10 +103,17 @@ export const ReportChapterNav: React.FC = () => {
           })}
         </nav>
 
-        <span className="hidden xl:inline text-[13.5px] text-[#57534e] tabular-nums whitespace-nowrap shrink-0">
+        <span className="hidden lg:inline text-[14px] font-medium text-[#423e3a] tabular-nums whitespace-nowrap shrink-0">
           {FA.reportDate}
         </span>
       </div>
+
+      {/* 极细底部进度条：便于老板投屏时掌握汇报进度 */}
+      <div
+        aria-hidden="true"
+        className="absolute bottom-[-1px] left-0 h-[2px] bg-[#1b3b82] pointer-events-none"
+        style={{ width: `${scrollProgress}%` }}
+      />
     </header>
   );
 };

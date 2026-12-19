@@ -95,7 +95,7 @@ const categoryColumns: CategoryColumn[] = [
 
 export const CloudShieldAuditChallenges: React.FC = () => {
   return (
-    <div id="section-2.0-challenges" className="scroll-mt-16 space-y-6">
+    <div id="section-2.0-challenges" className="scroll-mt-18 space-y-6">
       <div className="space-y-4">
         <ReportSubsectionHeader
           title="问题成因梳理"
@@ -111,7 +111,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
               <React.Fragment key={col.title}>
                 {/* Row 1: 列头 */}
                 <div
-                  className={`${colStartClass} row-start-1 bg-[#f3f1ec] px-5 py-3.5 flex items-baseline justify-between gap-2`}
+                  className={`${colStartClass} row-start-1 bg-[#efece4] px-5 py-3.5 flex items-baseline justify-between gap-2`}
                 >
                   <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>
                     {col.title}
@@ -124,18 +124,16 @@ export const CloudShieldAuditChallenges: React.FC = () => {
                   return (
                     <div
                       key={`${col.title}-${row.id}`}
-                      className={`${colStartClass} ${rowStartClass} bg-[#f3f1ec]/55 ${
-                        rowIdx > 0 ? "border-t border-[#faf9f6]" : "border-t border-[#faf9f6]"
-                      } p-5 flex flex-col justify-between gap-3 tabular-nums`}
+                      className={`${colStartClass} ${rowStartClass} bg-[#f3f0e9] border-t border-[#faf9f6] p-5 flex flex-col gap-3 tabular-nums`}
                     >
                       <div className="space-y-1.5">
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
                           <div className="font-bold text-[#141413] text-[15.5px]">
-                            <span className="text-[#635e59] font-semibold mr-1.5">{row.id}</span>
+                            <span className="text-[#4f4a45] font-semibold mr-1.5">{row.id}</span>
                             {row.title}
                           </div>
                           <div className="flex items-center gap-1.5 text-[13.5px] whitespace-nowrap">
-                            <span className="text-[#57534e]">
+                            <span className="text-[#423e3a]">
                               难度{" "}
                               <strong className={row.difficulty === "大" ? "text-[#9a3412]" : "text-[#292524]"}>
                                 {row.difficulty}
@@ -165,9 +163,9 @@ export const CloudShieldAuditChallenges: React.FC = () => {
           {categoryColumns.map((col) => (
             <div
               key={`m-${col.title}`}
-              className="flex flex-col bg-[#f3f1ec]/55"
+              className="flex flex-col bg-[#f3f0e9]"
             >
-              <div className="px-5 py-3.5 bg-[#f3f1ec]">
+              <div className="px-5 py-3.5 bg-[#efece4]">
                 <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>{col.title}</h5>
               </div>
               <div className="divide-y divide-[#faf9f6]">
@@ -175,10 +173,10 @@ export const CloudShieldAuditChallenges: React.FC = () => {
                   <div key={row.id} className="p-5 space-y-2 tabular-nums">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <div className="font-bold text-[#141413] text-[15.5px]">
-                        <span className="text-[#635e59] font-semibold mr-1.5">{row.id}</span>
+                        <span className="text-[#4f4a45] font-semibold mr-1.5">{row.id}</span>
                         {row.title}
                       </div>
-                      <div className="text-[13.5px] text-[#57534e] whitespace-nowrap">
+                      <div className="text-[13.5px] text-[#423e3a] whitespace-nowrap">
                         难度{" "}
                         <strong className={row.difficulty === "大" ? "text-[#9a3412]" : "text-[#292524]"}>
                           {row.difficulty}
@@ -190,7 +188,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
                       </div>
                     </div>
                     <div className="text-[13.5px] text-[#292524] font-semibold">{row.status}</div>
-                    <p className="text-[14.5px] text-[#292524] leading-[1.7]">
+                    <p className="text-[15px] text-[#292524] leading-[1.7]">
                       {highlightNumbers(row.detail)}
                     </p>
                   </div>
@@ -202,7 +200,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
       </div>
 
       {/* 下方：质检错误率对比图 + 核心解读 */}
-      <div className="bg-[#f3f1ec] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+      <div className="bg-[#efece4] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         <div className="lg:col-span-7 w-full max-w-[560px] mx-auto lg:mx-0">
           <HumanVsSystemErrorChart />
         </div>

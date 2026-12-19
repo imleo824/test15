@@ -23,7 +23,7 @@ import {
 
 const cloudShieldProblems: ConciseStageBlock = {
   summary:
-    "过往风控审核不成体系、少有机制沉淀，长期停留在单点补漏与事后灭火——高度依赖人工与外包团队，导致[[标准不一、差错偏高与时效滞后]]。",
+    "过往风控审核不成体系、少有机制沉淀，长期停留在单点补漏与事后灭火——依赖人工，甚至外包，导致[[标准不一、差错偏高]]。",
   points: [
     {
       label: "人治与低质混审",
@@ -45,8 +45,8 @@ const cloudShieldStrategies: ConciseStageBlock = {
     "上线「云盾」风控体系，围绕[[「流程 + 策略」双维度重构]]，推动系统接管常规审批与高危识别，显著压降人工依赖。",
   points: [
     {
-      label: "流程重构闭环",
-      text: "[[先补齐底层数据断点]]，再打通「上标 → 算分 → 派单 → 复审 → 违规 → 复盘」全线上自动化闭环。",
+      label: "流程线上串联",
+      text: "[[先补齐底层数据断点]]，再打通「上标 → 算分 → 派单 → 复审 → 违规 → 复盘」线上自动流转。",
     },
     {
       label: "策略替代经验",
@@ -61,11 +61,11 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "搭好可复用的「云盾」风控体系并持续补齐短板，同步兑现[[人效、时效与质量]]三项阶段性改善。",
+    "搭好可复用的「云盾」风控体系并持续补齐短板，年内累计提报需求【待补充】个、上线【待补充】个，同步兑现[[人效、时效与质量]]三项阶段性改善。",
   points: [
     {
       label: "核心资产",
-      text: "沉淀 [[52 项]]系统规则、[[108 项]]风控特征及六步线上闭环，固化放款前复审（Q4 挽损率 [[18.6%]]）与体育先 C 后 B、全网团伙双轨模型（Q4 团伙拦截约 [[3,920 万]]、误伤 [[<0.08%]]）。",
+      text: "沉淀 [[52 项]]系统规则、[[108 项]]风控特征及六步线上流程，固化放款前复审（Q4 挽损率 [[18.6%]]）与体育先 C 后 B、全网团伙双轨模型（Q4 团伙拦截约 [[3,920 万]]、误伤 [[<0.08%]]）。",
     },
     {
       label: "阶段成果",
@@ -204,7 +204,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         before: "0.840%",
         after: "0.072%",
         delta: "-0.768pp",
-        change: "11.6倍",
+        change: "11.7倍",
         accentChange: true,
       },
     ],
@@ -234,11 +234,11 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         strategies={cloudShieldStrategies}
         outcomes={cloudShieldOutcomes}
         outcomeChildren={
-          <section id="section-2.0-outcomes-proof" className="scroll-mt-16 report-module-stack">
+          <section id="section-2.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
             {/* 参照 0.2 全年：核心指标完成情况结构 —— 左数右图对照 */}
             <div className="bg-[#faf9f6]">
               <div
-                className={`hidden lg:grid ${METRIC_OUTER_GRID_CLASS} px-4 sm:px-6 py-3.5 bg-[#f3f1ec] border-b border-b-[#ebe7df] text-[14px] font-semibold text-[#57534e] items-center`}
+                className={`hidden lg:grid ${METRIC_OUTER_GRID_CLASS} px-4 sm:px-6 py-3.5 bg-[#efece4] border-b border-b-[#d9d2c5] text-[14.5px] font-semibold text-[#423e3a] items-center`}
               >
                 <div className={`grid ${METRIC_SUBGRID_CLASS} items-center`}>
                   <div>指标</div>
@@ -250,12 +250,12 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                 <div className="lg:pl-6 xl:pl-7">走势</div>
               </div>
 
-              <div className="divide-y divide-[#ebe7df]">
+              <div className="divide-y divide-[#d9d2c5]">
                 {coreBenefitDimensions.map((dim, idx) => (
                   <div
                     key={dim.index}
                     className={`py-5 lg:py-6 px-4 sm:px-6 grid grid-cols-1 ${METRIC_OUTER_GRID_CLASS} gap-y-4 items-start ${
-                      idx % 2 === 1 ? "bg-[#f3f1ec]/55" : ""
+                      idx % 2 === 1 ? "bg-[#efece4]/60" : ""
                     }`}
                   >
                     <div>
@@ -285,7 +285,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-[14px] text-[#57534e] leading-relaxed tabular-nums">
+            <p className="text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
               {highlightNumbers(
                 "口径说明：人效与成本以 1–8 月均值（50.4% / 9.7% / 40.0%，含 1 位小数舍入）对比 12 月稳态（65.0% / 0% / 35.0%；外包清退 133 人约省 150 万/月，人工手审单量月减约 25 万笔约省 100 万/月）；时效以年初基线对比 26 Q4；质量以系统前期基线（0.141%）、外包均值（1.910%）与总部历史均值（0.840%）对比 26 Q4 系统差错率（0.072%）。"
               )}
@@ -299,7 +299,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
             </div>
           </section>
         }
-        detailSummary="跑通「云盾」风控体系：以下先展示[[「审核流转 ➔ 策略规则 ➔ 数据治理底座」]]三层逻辑全景，再按 2.1–2.6 分节展开细节。"
+        detailSummary="跑通「云盾」风控体系：以下先展示[[「审核流转 ➔ 策略规则 ➔ 数据治理层」]]三层逻辑全景，再按 2.1–2.6 分节展开细节。"
         detailLinks={[
           { label: "2.1 审核流程", href: "#section-2.1" },
           { label: "2.2 系统审核", href: "#section-2.2" },
@@ -332,7 +332,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
       {/* 05 后续重点（现存问题梳理） */}
       <ChapterNextFocusSection
         sectionId="section-2.0-next-focus"
-        summary="针对云盾现存的「系统盲区、人工约束、共性规则」[[6 项]]短板，下阶段在 4.3 集中清零闭环，持续突破系统覆盖与人工审单精度上限。"
+        summary="针对云盾现存的「系统盲区、人工约束、共性规则」[[6 项]]短板，下阶段在 4.3 集中收口清零，持续突破系统覆盖与人工审单精度上限。"
       >
         <CloudShieldAuditChallenges />
       </ChapterNextFocusSection>

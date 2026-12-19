@@ -60,17 +60,17 @@ const l2l3ControlGaps: SecurityChallengeItem[] = [
   },
   {
     id: "02",
-    title: "红利流水派错前置校验",
+    title: "红利流水错派前置校验",
     difficulty: "中",
     frequency: "高",
     status: "待技术开发（重点项）",
-    detail: "红利流水派错为当前主要反弹项（Q3 涉资 [[17.13 万]]，环比 +152%；Q4 回落 28% 至 [[12.30 万]]），须补齐[[前置二次校验]]。",
+    detail: "红利流水错派为当前主要反弹项（Q3 涉资 [[17.13 万]]，环比 +152%；Q4 回落 [[28.2%]] 至 [[12.30 万]]），须补齐[[前置二次校验]]。",
   },
 ];
 
 export const SafetyComplianceChallenges: React.FC = () => {
   return (
-    <div id="section-3.0-challenges" className="scroll-mt-16 space-y-4">
+    <div id="section-3.0-challenges" className="scroll-mt-18 space-y-4">
       <ReportSubsectionHeader
         title="待收口与加固清单"
         rightContent="L0 源头 2 项 · L1 收口 2 项 · L2/L3 校验 2 项"
@@ -96,7 +96,7 @@ export const SafetyComplianceChallenges: React.FC = () => {
         ].map((col) => (
           <div
             key={col.title}
-            className="flex flex-col bg-[#f3f1ec]/65"
+            className="flex flex-col bg-[#efece4]"
           >
             <div className="px-5 pt-4.5 pb-2 flex items-baseline justify-between gap-2">
               <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>
@@ -104,23 +104,23 @@ export const SafetyComplianceChallenges: React.FC = () => {
               </h5>
             </div>
 
-            <div className="flex-1 flex flex-col divide-y divide-[#ebe7df]">
+            <div className="flex-1 flex flex-col divide-y divide-[#d9d2c5]">
               {col.items.map((row) => (
-                <div key={row.id} className="flex-1 px-5 py-4 flex flex-col justify-between space-y-2 tabular-nums">
+                <div key={row.id} className="flex-1 px-5 py-4 flex flex-col gap-2 tabular-nums">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <div className="font-bold text-[#141413] text-[15.5px]">
-                        <span className="text-[#635e59] font-semibold mr-1.5">{row.id}</span>
+                        <span className="text-[#4f4a45] font-semibold mr-1.5">{row.id}</span>
                         {row.title}
                       </div>
                       <div className="flex items-center gap-1.5 text-[13.5px] whitespace-nowrap">
-                        <span className="text-[#57534e]">
+                        <span className="text-[#423e3a]">
                           难度{" "}
-                          <strong className={row.difficulty === "大" ? "text-[#9a3412]" : "text-[#57534e]"}>
+                          <strong className={row.difficulty === "大" ? "text-[#9a3412]" : "text-[#423e3a]"}>
                             {row.difficulty}
                           </strong>{" "}
                           · 频率{" "}
-                          <strong className={row.frequency === "高" ? "text-[#9a3412]" : "text-[#57534e]"}>
+                          <strong className={row.frequency === "高" ? "text-[#9a3412]" : "text-[#423e3a]"}>
                             {row.frequency}
                           </strong>
                         </span>
@@ -128,7 +128,7 @@ export const SafetyComplianceChallenges: React.FC = () => {
                     </div>
                     <div className="text-[13.5px] text-[#292524] font-medium">{row.status}</div>
                   </div>
-                  <p className="text-[14.5px] text-[#57534e] leading-relaxed">
+                  <p className="text-[14.5px] text-[#292524] leading-[1.7]">
                     {highlightNumbers(row.detail)}
                   </p>
                 </div>

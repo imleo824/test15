@@ -1,428 +1,326 @@
 import React from "react";
-import { ReportTableFrame } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
-
-const explicitCaseRows = [
-  {
-    siteAccount: "Site_A · syn_a01",
-    link: "设备指纹 D-8841",
-    action: "皇马 vs 曼城 全场大 2.5/3 · 100,000（23:14:26）",
-    outcome: "主控对打锁定",
-    accent: true,
-  },
-  {
-    siteAccount: "Site_B · syn_b02",
-    link: "同设备 + 同 U 址",
-    action: "同场次全场小 2.5/3 · 反向 100,000（23:14:28 · 差 2 秒）",
-    outcome: "坐实对打套利",
-    accent: true,
-  },
-  {
-    siteAccount: "Site_C · syn_c03",
-    link: "同 C 段 IP + U 址",
-    action: "冷门小联赛配合全包覆盖 · 卡首存红利流水达标",
-    outcome: "连带包号标红",
-    accent: false,
-  },
-  {
-    siteAccount: "Site_D · syn_d04",
-    link: "同收款银行卡归集",
-    action: "无自然留存 · 集中承接关联账号盈利出款",
-    outcome: "归集卡址拉黑",
-    accent: false,
-  },
-];
-
-const hiddenCaseRows = [
-  {
-    cluster: "iso_x01 / x02（Site_A/C）",
-    hardware: "0 重合",
-    modus: "同备用域名 + 12 分钟内均首存 5,000",
-    behavior: "越甲冷门滚球同秒集注 · 流水刚达标申提",
-    accent: true,
-  },
-  {
-    cluster: "iso_x03 / x04（Site_B/E）",
-    hardware: "0 重合",
-    modus: "同备用域名 + 同冷门时段高频转入",
-    behavior: "对冲局定向单向输赢 · 异常移分净流出 86,000",
-    accent: true,
-  },
-  {
-    cluster: "iso_x05 / x06（Site_D/F）",
-    hardware: "0 重合",
-    modus: "同红利卡点节奏 + 同玩法组合偏好",
-    behavior: "与 x01–x04 同分同秒下单同一冷门让球盘",
-    accent: false,
-  },
-];
 
 export const SyndicateTopLevelArchitecture: React.FC = () => {
   return (
     <div className="report-module-stack">
-      {/* 双轨协同识别总则：一表看清识别依据、行为双验与突破价值 */}
-      <div className="space-y-3 pb-2">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
-          <div className="bg-[#f3f1ec]/65 p-5 sm:p-6 space-y-2">
-            <div className="text-[14px] font-semibold text-[#1b3b82] tabular-nums">01 显性关联 · 跨站串查</div>
-            <div className="text-[16.5px] font-bold text-[#141413]">堵住单站封号、他站出款</div>
-            <p className="text-[15px] text-[#292524] leading-[1.7]">
-              用设备、IP、银行卡、币址跨站串号，核实对打或包号后整批标红并拉黑收款卡址。
-            </p>
+      {/* 整体识别逻辑与简洁流程 */}
+      <div className="space-y-3.5 pb-1">
+        <p className="text-[15px] sm:text-[15.5px] text-[#292524] leading-[1.75]">
+          {highlightNumbers(
+            "现在风控不再只看单一账号，而是同步评估[[「单人自身风险 + 潜在直接或隐形关联风险」]]，将个体异常与跨站团伙串联成完整的风险识别链路。"
+          )}
+        </p>
+
+        {/* 简化 3 步核验流程 */}
+        <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e2da] bg-[#f3f1ec]/60 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch tabular-nums">
+          <div className="px-4 py-3.5 flex flex-col justify-center gap-0.5">
+            <span className="text-xs font-bold text-[#1b3b82]">01 提款发起</span>
+            <span className="text-[14px] font-bold text-[#141413]">会员提交提款申请</span>
           </div>
-          <div className="bg-[#f3f1ec]/65 p-5 sm:p-6 space-y-2">
-            <div className="text-[14px] font-semibold text-[#1b3b82] tabular-nums">02 隐形关联 · 同手法聚团</div>
-            <div className="text-[16.5px] font-bold text-[#141413]">识破「一机一号一卡」伪装</div>
-            <p className="text-[15px] text-[#292524] leading-[1.7]">
-              硬件 0 重合时，按注册域名、存款节奏、玩法时段、红利卡点四维归类并入库备用域名。
-            </p>
+
+          <div className="hidden md:flex items-center justify-center px-2 text-[#1b3b82] font-bold text-[16px]" aria-hidden="true">
+            →
+          </div>
+
+          <div className="px-4 py-3.5 border-t md:border-t-0 border-[#e5e2da] flex flex-col justify-center gap-0.5">
+            <span className="text-xs font-bold text-[#1b3b82]">02 系统自动扫描</span>
+            <span className="text-[14px] font-bold text-[#141413]">自动筛查直接或隐形关联风险</span>
+          </div>
+
+          <div className="hidden md:flex items-center justify-center px-2 text-[#1b3b82] font-bold text-[16px]" aria-hidden="true">
+            →
+          </div>
+
+          <div className="px-4 py-3.5 border-t md:border-t-0 border-[#e5e2da] flex flex-col justify-center gap-0.5">
+            <span className="text-xs font-bold text-[#1b3b82]">03 人工二次核验</span>
+            <span className="text-[14px] font-bold text-[#141413]">转人工后调用关联关系查询工具复核</span>
           </div>
         </div>
-        <p className="text-[14px] text-[#57534e] leading-relaxed tabular-nums">
+
+        <p className="text-[13.5px] text-[#57534e] leading-relaxed tabular-nums">
           {highlightNumbers("注：双轨均须「特征命中 + 投注作弊坐实」双确认才整批封控；26 Q4 工作室/全网团伙拦截约 [[3,920 万]]，综合误伤率压降至 [[0.08%]] 以下。")}
         </p>
       </div>
 
-      {/* 三个独立方向模块：统一采用上下结构（机制说明 -> 宽幅架构图 -> 案例明细与结果） */}
-      <div className="space-y-14">
-          {/* 方向 01：有关联团伙 */}
-          <div className="flex flex-col gap-5">
-            <div>
-              <h5 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tabular-nums tracking-tight">
-                <span className="text-[#1b3b82] font-semibold text-[15px] mr-2">01</span>
+      {/* 两个独立方向模块：左右并排对照（左：有关联团伙 / 右：无直接关联团伙） */}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-4 lg:gap-5 items-stretch">
+        {/* 左：方向 01 有关联团伙 */}
+        <div className="flex flex-col gap-4 min-w-0">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413] tabular-nums tracking-tight">
+                <span className="text-[#1b3b82] font-semibold text-[14.5px] mr-2">01</span>
                 有关联团伙：硬证据跨站串查
               </h5>
+              <span className="text-[12.5px] font-semibold text-[#0f766e] shrink-0">
+                已有且稳定运行
+              </span>
             </div>
-
-            <p className="text-[15.5px] text-[#292524] leading-[1.75]">
+            <p className="text-[14.5px] text-[#292524] leading-[1.72]">
               {highlightNumbers(
                 "以[[强关联（同设备、卡、USDT 址、手机）]]为主、[[弱关联（同 C 段 IP、操作习惯）]]为辅向外串查，找出各站主控、对打、包号与归集账号；再核对同局对打、全包与移分行为，关系与行为双命中后整批封控。"
               )}
             </p>
-
-            {/* 2. 宽幅横版架构图 01 */}
-            <div className="w-full flex justify-center bg-[#f3f1ec]/60 py-5 px-4 sm:px-6 overflow-x-auto">
-              <svg
-                viewBox="0 0 980 230"
-                className="w-full min-w-[680px] max-w-[980px] h-auto select-none block"
-                role="img"
-                aria-label="有关联团伙单点异常瞬时锁定关联账号示意图"
-              >
-                <defs>
-                  <marker id="syn1-trigger-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-                    <polygon points="0,0.5 7,3.5 0,6.5" fill="#141413" />
-                  </marker>
-                  <marker id="syn1-lock-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-                    <polygon points="0,0.5 7,3.5 0,6.5" fill="#1b3b82" />
-                  </marker>
-                </defs>
-
-                {/* 左侧触发源：站点 A · 账号 1 */}
-                <g>
-                  <rect x="14" y="69" width="202" height="92" fill="none" stroke="#141413" strokeWidth="1.3" strokeDasharray="4 3" />
-                  <rect x="20" y="75" width="190" height="80" fill="#141413" />
-                  <text x="115" y="108" textAnchor="middle" fill="#faf9f6" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                    站点 A · 账号 1
-                  </text>
-                  <text x="115" y="133" textAnchor="middle" fill="#cfcbc2" fontSize="13.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
-                    异常触发点（首报）
-                  </text>
-                </g>
-
-                {/* 触发源 -> 中心穿透枢纽 */}
-                <line
-                  x1="216"
-                  y1="115"
-                  x2="376"
-                  y2="115"
-                  stroke="#141413"
-                  strokeWidth="2.1"
-                  markerEnd="url(#syn1-trigger-arrow)"
-                />
-                <rect x="242" y="100" width="112" height="30" fill="#faf9f6" stroke="#141413" strokeWidth="1.15" />
-                <text x="298" y="120" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                  强弱关联延展
-                </text>
-
-                {/* 中心枢纽：瞬时穿透 · 秒锁全团 */}
-                <circle cx="436" cy="115" r="54" fill="#f3f1ec" stroke="#1b3b82" strokeWidth="2.1" />
-                <text x="436" y="110" textAnchor="middle" fill="#1b3b82" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  跨站串查
-                </text>
-                <text x="436" y="133" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                  秒级锁全团
-                </text>
-
-                {/* 中心枢纽 -> 三条正交分流线锁定其余关联账号 */}
-                <path
-                  d="M 490 115 H 532 V 42 H 706"
-                  fill="none"
-                  stroke="#1b3b82"
-                  strokeWidth="1.8"
-                  markerEnd="url(#syn1-lock-arrow)"
-                />
-                <line
-                  x1="490"
-                  y1="115"
-                  x2="706"
-                  y2="115"
-                  stroke="#1b3b82"
-                  strokeWidth="1.8"
-                  markerEnd="url(#syn1-lock-arrow)"
-                />
-                <path
-                  d="M 490 115 H 532 V 188 H 706"
-                  fill="none"
-                  stroke="#1b3b82"
-                  strokeWidth="1.8"
-                  markerEnd="url(#syn1-lock-arrow)"
-                />
-
-                {/* 传导关联标签 */}
-                <rect x="554" y="27" width="132" height="30" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.15" />
-                <text x="620" y="47" textAnchor="middle" fill="#1b3b82" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                  设备 / IP · 跨站
-                </text>
-
-                <rect x="554" y="100" width="132" height="30" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.15" />
-                <text x="620" y="120" textAnchor="middle" fill="#1b3b82" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                  C 段 IP · 币址
-                </text>
-
-                <rect x="554" y="173" width="132" height="30" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1.15" />
-                <text x="620" y="193" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                  卡号 / 币址 · 归集
-                </text>
-
-                {/* 右侧节点 B */}
-                <g>
-                  <rect x="714" y="14" width="246" height="56" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.75" />
-                  <path d="M 936 30 v -3.5 a 3.2 3.2 0 0 1 6.4 0 v 3.5 m -8 0 h 9.6 v 7.5 h -9.6 z" fill="none" stroke="#1b3b82" strokeWidth="1.3" />
-                  <text x="826" y="38" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                    站点 B · 账号 2
-                  </text>
-                  <text x="826" y="57" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                    立即锁定 · 跨站对打
-                  </text>
-                </g>
-
-                {/* 右侧节点 C */}
-                <g>
-                  <rect x="714" y="87" width="246" height="56" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.75" />
-                  <path d="M 936 103 v -3.5 a 3.2 3.2 0 0 1 6.4 0 v 3.5 m -8 0 h 9.6 v 7.5 h -9.6 z" fill="none" stroke="#1b3b82" strokeWidth="1.3" />
-                  <text x="826" y="111" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                    站点 C · 账号 3
-                  </text>
-                  <text x="826" y="130" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                    立即锁定 · 配合包号
-                  </text>
-                </g>
-
-                {/* 右侧节点 D */}
-                <g>
-                  <rect x="714" y="160" width="246" height="56" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.75" />
-                  <path d="M 936 176 v -3.5 a 3.2 3.2 0 0 1 6.4 0 v 3.5 m -8 0 h 9.6 v 7.5 h -9.6 z" fill="none" stroke="#1b3b82" strokeWidth="1.3" />
-                  <text x="826" y="184" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                    站点 D · 账号 4
-                  </text>
-                  <text x="826" y="203" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                    立即锁定 · 资金归集
-                  </text>
-                </g>
-              </svg>
-            </div>
-
-            {/* 3. 案例表与结果 */}
-            <div className="space-y-3">
-              <div className="text-[15.5px] font-semibold text-[#141413]">
-                跨站 4 号网状串联与反向对打拦截实例
-              </div>
-              <ReportTableFrame>
-                <table className="report-standard-table w-full text-left border-collapse min-w-[640px] tabular-nums">
-                  <thead>
-                    <tr>
-                      <th className="w-[20%]">站点 / 账号</th>
-                      <th className="w-[22%]">硬关联线索</th>
-                      <th className="w-[40%]">作弊行为还原</th>
-                      <th className="w-[18%]">联合判定</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {explicitCaseRows.map((row) => (
-                      <tr key={row.siteAccount}>
-                        <td className="font-semibold text-[#141413]">{row.siteAccount}</td>
-                        <td className={row.accent ? "font-semibold text-[#1b3b82]" : "text-[#57534e]"}>
-                          {row.link}
-                        </td>
-                        <td className="text-[#292524]">{row.action}</td>
-                        <td className={row.accent ? "font-semibold text-[#1b3b82]" : "text-[#141413]"}>
-                          {row.outcome}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </ReportTableFrame>
-              <div className="pt-1 text-[15px] sm:text-[15.5px] text-[#141413] leading-relaxed">
-                <span className="font-semibold text-[#1b3b82] mr-2">案例结果</span>
-                {highlightNumbers(
-                  "双命中后[[整批 4 个跨站账号同步标红拦截]]，扣盈利并拉黑归集卡址，阻断跨站转移出款。"
-                )}
-              </div>
-            </div>
           </div>
 
-          {/* 方向 02：无直接关联团伙 */}
-          <div className="flex flex-col gap-5">
-            <div>
-              <h5 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tabular-nums tracking-tight">
-                <span className="text-[#1b3b82] font-semibold text-[15px] mr-2">02</span>
+          <div className="flex-1 w-full flex items-center justify-center bg-[#f3f1ec]/60 p-4 sm:p-5">
+            <svg
+              viewBox="0 0 560 280"
+              className="w-full h-auto select-none block"
+              role="img"
+              aria-label="有关联团伙单点异常快速锁定关联账号示意图"
+            >
+              <defs>
+                <marker id="syn1-trigger-arrow" markerWidth="6.5" markerHeight="6.5" refX="5.5" refY="3.25" orient="auto">
+                  <polygon points="0,0.5 6.5,3.25 0,6" fill="#141413" />
+                </marker>
+                <marker id="syn1-lock-arrow" markerWidth="6.5" markerHeight="6.5" refX="5.5" refY="3.25" orient="auto">
+                  <polygon points="0,0.5 6.5,3.25 0,6" fill="#1b3b82" />
+                </marker>
+              </defs>
+
+              {/* 左侧触发源：站点 A · 账号 1 */}
+              <g>
+                <rect x="10" y="96" width="126" height="88" fill="none" stroke="#141413" strokeWidth="1.2" strokeDasharray="4 3" />
+                <rect x="15" y="101" width="116" height="78" fill="#141413" />
+                <text x="73" y="133" textAnchor="middle" fill="#faf9f6" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                  站点 A · 账号 1
+                </text>
+                <text x="73" y="156" textAnchor="middle" fill="#e7e2d8" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+                  异常触发首报
+                </text>
+              </g>
+
+              {/* 触发源 -> 中心穿透枢纽 */}
+              <text x="157" y="128" textAnchor="middle" fill="#4a4642" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                强弱延展
+              </text>
+              <line
+                x1="136"
+                y1="140"
+                x2="177"
+                y2="140"
+                stroke="#141413"
+                strokeWidth="1.8"
+                markerEnd="url(#syn1-trigger-arrow)"
+              />
+
+              {/* 中心枢纽：跨站串查 */}
+              <circle cx="226" cy="140" r="44" fill="#f3f1ec" stroke="#1b3b82" strokeWidth="2" />
+              <text x="226" y="135" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                跨站串查
+              </text>
+              <text x="226" y="156" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                串锁全团
+              </text>
+
+              {/* 中心枢纽 -> 三条正交分流线 */}
+              <path
+                d="M 270 140 H 288 V 52 H 392"
+                fill="none"
+                stroke="#1b3b82"
+                strokeWidth="1.65"
+                markerEnd="url(#syn1-lock-arrow)"
+              />
+              <line
+                x1="270"
+                y1="140"
+                x2="392"
+                y2="140"
+                stroke="#1b3b82"
+                strokeWidth="1.65"
+                markerEnd="url(#syn1-lock-arrow)"
+              />
+              <path
+                d="M 270 140 H 288 V 228 H 392"
+                fill="none"
+                stroke="#1b3b82"
+                strokeWidth="1.65"
+                markerEnd="url(#syn1-lock-arrow)"
+              />
+
+              {/* 关联线索标签 */}
+              <rect x="294" y="39" width="92" height="26" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.2" />
+              <text x="340" y="56" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                设备 / IP
+              </text>
+
+              <rect x="294" y="127" width="92" height="26" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.2" />
+              <text x="340" y="144" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                C 段 / 币址
+              </text>
+
+              <rect x="294" y="215" width="92" height="26" fill="#faf9f6" stroke="#c9c2b5" strokeWidth="1.2" />
+              <text x="340" y="232" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                卡号 / 币址
+              </text>
+
+              {/* 右侧节点 B */}
+              <g>
+                <rect x="398" y="21" width="152" height="62" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.6" />
+                <text x="474" y="47" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                  站点 B · 账号 2
+                </text>
+                <text x="474" y="67" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                  锁定 · 跨站对打
+                </text>
+              </g>
+
+              {/* 右侧节点 C */}
+              <g>
+                <rect x="398" y="109" width="152" height="62" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.6" />
+                <text x="474" y="135" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                  站点 C · 账号 3
+                </text>
+                <text x="474" y="155" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                  锁定 · 配合包号
+                </text>
+              </g>
+
+              {/* 右侧节点 D */}
+              <g>
+                <rect x="398" y="197" width="152" height="62" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.6" />
+                <text x="474" y="223" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                  站点 D · 账号 4
+                </text>
+                <text x="474" y="243" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                  锁定 · 资金归集
+                </text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        {/* 中间协同符号：大号 + */}
+        <div
+          className="flex flex-row lg:flex-col items-center justify-center gap-3 py-1 lg:py-0 lg:px-1 select-none"
+          aria-hidden="true"
+        >
+          <span className="h-[1px] flex-1 lg:h-auto lg:w-[1px] bg-[#dcd8ce]" />
+          <span className="font-display text-[44px] sm:text-[52px] lg:text-[60px] font-bold leading-none text-[#1b3b82]">
+            +
+          </span>
+          <span className="h-[1px] flex-1 lg:h-auto lg:w-[1px] bg-[#dcd8ce]" />
+        </div>
+
+        {/* 右：方向 02 无直接关联团伙 */}
+        <div className="flex flex-col gap-4 min-w-0">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413] tabular-nums tracking-tight">
+                <span className="text-[#1b3b82] font-semibold text-[14.5px] mr-2">02</span>
                 无直接关联团伙：四维同手法归类
               </h5>
+              <span className="text-[12.5px] font-semibold text-[#9a3412] shrink-0">
+                已有但仍需优化
+              </span>
             </div>
-
-            <p className="text-[15.5px] text-[#292524] leading-[1.75]">
+            <p className="text-[14.5px] text-[#292524] leading-[1.72]">
               {highlightNumbers(
                 "不依赖硬件比对，改看[[注册域名、存款节奏、游戏时段、红利申提]]四项操作习惯；只要多个孤立号在入口域名、卡点节奏与冷门玩法高度一致，又同时出现[[同秒集注或定向移分]]，就并入同一团伙。"
               )}
             </p>
-
-            {/* 2. 宽幅横版架构图 02 */}
-            <div className="w-full flex justify-center bg-[#f3f1ec]/60 py-5 px-4 sm:px-6 overflow-x-auto">
-              <svg
-                viewBox="0 0 980 262"
-                className="w-full min-w-[680px] max-w-[980px] h-auto select-none block"
-                role="img"
-                aria-label="无直接关联团伙同手法隐形关联示意图"
-              >
-                {/* 第一层：4 个表层零关联账号 */}
-                <g>
-                  <rect x="20" y="14" width="205" height="54" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1.35" />
-                  <text x="122.5" y="38" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 1</text>
-                  <text x="122.5" y="57" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">一机一号</text>
-                </g>
-
-                <g>
-                  <rect x="265" y="14" width="205" height="54" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1.35" />
-                  <text x="367.5" y="38" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 2</text>
-                  <text x="367.5" y="57" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">换卡改 IP</text>
-                </g>
-
-                <g>
-                  <rect x="510" y="14" width="205" height="54" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1.35" />
-                  <text x="612.5" y="38" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 3</text>
-                  <text x="612.5" y="57" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">独立收款</text>
-                </g>
-
-                <g>
-                  <rect x="755" y="14" width="205" height="54" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1.35" />
-                  <text x="857.5" y="38" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 4</text>
-                  <text x="857.5" y="57" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">跨站潜伏</text>
-                </g>
-
-                <text x="245" y="47" textAnchor="middle" fill="#635e59" fontSize="16" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
-                <text x="490" y="47" textAnchor="middle" fill="#635e59" fontSize="16" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
-                <text x="735" y="47" textAnchor="middle" fill="#635e59" fontSize="16" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
-
-                <text x="490" y="91" textAnchor="middle" fill="#57534e" fontSize="13.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
-                  硬件与资金 0 重合（设备 / IP / 卡 / 币全隔离）
-                </text>
-
-                {/* 下沉提取虚线 */}
-                <g stroke="#1b3b82" strokeWidth="1.4" strokeDasharray="3 3" fill="none">
-                  <line x1="122.5" y1="98" x2="122.5" y2="117" />
-                  <line x1="367.5" y1="98" x2="367.5" y2="117" />
-                  <line x1="612.5" y1="98" x2="612.5" y2="117" />
-                  <line x1="857.5" y1="98" x2="857.5" y2="117" />
-                </g>
-                <polygon points="117.5,113 127.5,113 122.5,120" fill="#1b3b82" />
-                <polygon points="362.5,113 372.5,113 367.5,120" fill="#1b3b82" />
-                <polygon points="607.5,113 617.5,113 612.5,120" fill="#1b3b82" />
-                <polygon points="852.5,113 862.5,113 857.5,120" fill="#1b3b82" />
-
-                {/* 第二层：四维同手法聚类特征 */}
-                <g>
-                  <rect x="20" y="122" width="205" height="54" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.35" />
-                  <text x="122.5" y="146" textAnchor="middle" fill="#1b3b82" fontSize="15" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">注册域名</text>
-                  <text x="122.5" y="165" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">同入口渠道</text>
-                </g>
-
-                <g>
-                  <rect x="265" y="122" width="205" height="54" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.35" />
-                  <text x="367.5" y="146" textAnchor="middle" fill="#1b3b82" fontSize="15" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">存款模式</text>
-                  <text x="367.5" y="165" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">同金额节奏</text>
-                </g>
-
-                <g>
-                  <rect x="510" y="122" width="205" height="54" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.35" />
-                  <text x="612.5" y="146" textAnchor="middle" fill="#1b3b82" fontSize="15" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">游戏模式</text>
-                  <text x="612.5" y="165" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">同玩法时段</text>
-                </g>
-
-                <g>
-                  <rect x="755" y="122" width="205" height="54" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.35" />
-                  <text x="857.5" y="146" textAnchor="middle" fill="#1b3b82" fontSize="15" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">红利模式</text>
-                  <text x="857.5" y="165" textAnchor="middle" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">同卡点申提</text>
-                </g>
-
-                {/* 聚拢总线 */}
-                <path
-                  d="M 122.5 176 V 192 M 367.5 176 V 192 M 612.5 176 V 192 M 857.5 176 V 192 M 122.5 192 H 857.5 M 490 192 V 206"
-                  fill="none"
-                  stroke="#1b3b82"
-                  strokeWidth="1.4"
-                />
-                <polygon points="485,202 495,202 490,210" fill="#1b3b82" />
-
-                {/* 第三层：聚类锁定结果 */}
-                <g>
-                  <rect x="20" y="210" width="940" height="42" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.75" />
-                  <text x="490" y="236" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                    <tspan fill="#1b3b82" fontWeight="700">同手法 · 隐形团伙聚合</tspan>
-                    <tspan dx="16" fill="#57534e">|</tspan>
-                    <tspan dx="16">综合特征高度相近 ➔ 锁定同一幕后操盘团伙并同步写入聚类库</tspan>
-                  </text>
-                </g>
-              </svg>
-            </div>
-
-            {/* 3. 案例表与结果 */}
-            <div className="space-y-3">
-              <div className="text-[15.5px] font-semibold text-[#141413]">
-                硬件 0 重合下 6 个独立号隐形聚团拦截实例
-              </div>
-              <ReportTableFrame>
-                <table className="report-standard-table w-full text-left border-collapse min-w-[640px] tabular-nums">
-                  <thead>
-                    <tr>
-                      <th className="w-[24%]">账号集群</th>
-                      <th className="w-[12%]">硬件关联</th>
-                      <th className="w-[31%]">四维同手法命中</th>
-                      <th className="w-[33%]">作弊行为还原</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {hiddenCaseRows.map((row) => (
-                      <tr key={row.cluster}>
-                        <td className="font-semibold text-[#141413]">{row.cluster}</td>
-                        <td className="text-[#57534e]">{row.hardware}</td>
-                        <td className={row.accent ? "font-medium text-[#1b3b82]" : "text-[#292524]"}>
-                          {row.modus}
-                        </td>
-                        <td className="text-[#292524]">{row.behavior}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </ReportTableFrame>
-              <div className="pt-1 text-[15px] sm:text-[15.5px] text-[#141413] leading-relaxed">
-                <span className="font-semibold text-[#1b3b82] mr-2">案例结果</span>
-                {highlightNumbers(
-                  "识破「改机换卡」，[[将零关联的 6 个跨站号整批拦截]]（单案阻断移分 86,000 元），涉案备用域名实时写入聚类库。"
-                )}
-              </div>
-            </div>
           </div>
+
+          <div className="flex-1 w-full flex items-center justify-center bg-[#f3f1ec]/60 p-4 sm:p-5">
+            <svg
+              viewBox="0 0 560 280"
+              className="w-full h-auto select-none block"
+              role="img"
+              aria-label="无直接关联团伙同手法隐形关联示意图"
+            >
+              {/* 第一层：4 个表层零关联账号 */}
+              <g>
+                <rect x="14" y="18" width="121" height="58" fill="#faf9f6" stroke="#c9c2b5" strokeWidth="1.3" />
+                <text x="74.5" y="43" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 1</text>
+                <text x="74.5" y="63" textAnchor="middle" fill="#4a4642" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">一机一号</text>
+              </g>
+
+              <g>
+                <rect x="151" y="18" width="121" height="58" fill="#faf9f6" stroke="#c9c2b5" strokeWidth="1.3" />
+                <text x="211.5" y="43" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 2</text>
+                <text x="211.5" y="63" textAnchor="middle" fill="#4a4642" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">换卡改 IP</text>
+              </g>
+
+              <g>
+                <rect x="288" y="18" width="121" height="58" fill="#faf9f6" stroke="#c9c2b5" strokeWidth="1.3" />
+                <text x="348.5" y="43" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 3</text>
+                <text x="348.5" y="63" textAnchor="middle" fill="#4a4642" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">独立收款</text>
+              </g>
+
+              <g>
+                <rect x="425" y="18" width="121" height="58" fill="#faf9f6" stroke="#c9c2b5" strokeWidth="1.3" />
+                <text x="485.5" y="43" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 4</text>
+                <text x="485.5" y="63" textAnchor="middle" fill="#4a4642" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">跨站潜伏</text>
+              </g>
+
+              <text x="143" y="52" textAnchor="middle" fill="#55504b" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
+              <text x="280" y="52" textAnchor="middle" fill="#55504b" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
+              <text x="417" y="52" textAnchor="middle" fill="#55504b" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
+
+              <text x="280" y="99" textAnchor="middle" fill="#4a4642" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+                硬件与资金 0 重合（设备 / IP / 卡 / 币全隔离）
+              </text>
+
+              {/* 下沉提取虚线 */}
+              <g stroke="#1b3b82" strokeWidth="1.3" strokeDasharray="3 3" fill="none">
+                <line x1="74.5" y1="107" x2="74.5" y2="125" />
+                <line x1="211.5" y1="107" x2="211.5" y2="125" />
+                <line x1="348.5" y1="107" x2="348.5" y2="125" />
+                <line x1="485.5" y1="107" x2="485.5" y2="125" />
+              </g>
+              <polygon points="70,122 79,122 74.5,129" fill="#1b3b82" />
+              <polygon points="207,122 216,122 211.5,129" fill="#1b3b82" />
+              <polygon points="344,122 353,122 348.5,129" fill="#1b3b82" />
+              <polygon points="481,122 490,122 485.5,129" fill="#1b3b82" />
+
+              {/* 第二层：四维同手法聚类特征 */}
+              <g>
+                <rect x="14" y="131" width="121" height="58" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.3" />
+                <text x="74.5" y="156" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">注册域名</text>
+                <text x="74.5" y="176" textAnchor="middle" fill="#4a4642" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">同入口渠道</text>
+              </g>
+
+              <g>
+                <rect x="151" y="131" width="121" height="58" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.3" />
+                <text x="211.5" y="156" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">存款模式</text>
+                <text x="211.5" y="176" textAnchor="middle" fill="#4a4642" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">同金额节奏</text>
+              </g>
+
+              <g>
+                <rect x="288" y="131" width="121" height="58" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.3" />
+                <text x="348.5" y="156" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">游戏模式</text>
+                <text x="348.5" y="176" textAnchor="middle" fill="#4a4642" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">同玩法时段</text>
+              </g>
+
+              <g>
+                <rect x="425" y="131" width="121" height="58" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.3" />
+                <text x="485.5" y="156" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">红利模式</text>
+                <text x="485.5" y="176" textAnchor="middle" fill="#4a4642" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">同卡点申提</text>
+              </g>
+
+              {/* 聚拢总线 */}
+              <path
+                d="M 74.5 189 V 203 M 211.5 189 V 203 M 348.5 189 V 203 M 485.5 189 V 203 M 74.5 203 H 485.5 M 280 203 V 216"
+                fill="none"
+                stroke="#1b3b82"
+                strokeWidth="1.3"
+              />
+              <polygon points="275.5,213 284.5,213 280,220" fill="#1b3b82" />
+
+              {/* 第三层：聚类锁定结果 */}
+              <g>
+                <rect x="14" y="220" width="532" height="44" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.6" />
+                <text x="280" y="247" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                  <tspan fill="#1b3b82" fontWeight="700">同手法 · 隐形团伙聚合</tspan>
+                  <tspan dx="10" fill="#4a4642">|</tspan>
+                  <tspan dx="10">锁定同一操盘团伙并写入聚类库</tspan>
+                </text>
+              </g>
+            </svg>
+          </div>
+        </div>
       </div>
     </div>
   );

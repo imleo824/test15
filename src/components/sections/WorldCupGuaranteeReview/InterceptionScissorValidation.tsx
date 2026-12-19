@@ -49,11 +49,11 @@ export const InterceptionScissorValidation: React.FC = () => {
             <div
               key={col.index}
               className={`p-5 sm:p-6 space-y-2.5 tabular-nums ${
-                col.emphasis ? "bg-[#f3f1ec]" : "bg-[#f3f1ec]/55"
+                col.emphasis ? "bg-[#efece4]" : "bg-[#f3f0e9]"
               }`}
             >
               <div className="flex items-baseline justify-between gap-2">
-                <span className="inline-flex items-baseline gap-1.5 text-[13.5px] font-semibold text-[#57534e]">
+                <span className="inline-flex items-baseline gap-1.5 text-[14px] font-semibold text-[#423e3a]">
                   <span className="font-bold text-[#1b3b82]">{col.index}</span>
                   <span>{col.dimension}</span>
                 </span>
@@ -79,8 +79,8 @@ export const InterceptionScissorValidation: React.FC = () => {
       </div>
 
       {/* 2. 通栏风控演变图谱（去除冗余标题与图例条，曲线直接内联标注） */}
-      <div className="flex flex-col gap-5 bg-[#f3f1ec] p-5 sm:p-7">
-        <p className="text-[14.5px] sm:text-[15px] text-[#292524] leading-relaxed tabular-nums">
+      <div className="flex flex-col gap-5 bg-[#efece4] p-5 sm:p-7">
+        <p className="text-[15px] sm:text-[15.5px] text-[#292524] leading-relaxed tabular-nums">
           {highlightNumbers(
             "判断依据：业务保持高位而拦截金额回落（8 月 [[1.057 亿]] ➔ 9 月 [[0.882 亿]] ➔ Q4 月均 [[0.848 亿]]），且系统质检差错率同步降至 [[0.072%]]——说明防线收紧推高了套利成本、投机单减少，而非防线松懈。随着系统直出升至 [[75%]]–[[80%]]、代理云盾完善，风险将进一步收敛。"
           )}
@@ -104,8 +104,8 @@ export const InterceptionScissorValidation: React.FC = () => {
           </defs>
 
           {/* 阶段纵向微分隔参考线 */}
-          <line x1="420" y1="26" x2="420" y2="240" stroke="#dcd8ce" strokeWidth="1" strokeDasharray="3 4" />
-          <line x1="708" y1="26" x2="708" y2="240" stroke="#dcd8ce" strokeWidth="1" strokeDasharray="3 4" />
+          <line x1="420" y1="26" x2="420" y2="240" stroke="#c9c2b5" strokeWidth="1" strokeDasharray="3 4" />
+          <line x1="708" y1="26" x2="708" y2="240" stroke="#c9c2b5" strokeWidth="1" strokeDasharray="3 4" />
 
           {/* 业务规模蓝色渐变底影 */}
           <path
@@ -120,7 +120,7 @@ export const InterceptionScissorValidation: React.FC = () => {
           />
 
           {/* 基线 */}
-          <line x1="36" y1="240" x2="964" y2="240" stroke="#dcd8ce" strokeWidth="1.2" />
+          <line x1="36" y1="240" x2="964" y2="240" stroke="#bfb7a8" strokeWidth="1.2" />
 
           {/* 曲线 1：提款金额（业务规模） */}
           <path
@@ -146,7 +146,7 @@ export const InterceptionScissorValidation: React.FC = () => {
           <path
             d="M 36 208 C 190 192, 320 138, 470 110 C 605 120, 740 190, 964 214"
             fill="none"
-            stroke="#57534e"
+            stroke="#423e3a"
             strokeWidth="2.2"
             strokeDasharray="6 5"
             strokeLinecap="round"
@@ -155,7 +155,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             x="832"
             y="185"
             textAnchor="middle"
-            fill="#57534e"
+            fill="#423e3a"
             fontSize="13.5"
             fontWeight="700"
             fontFamily="var(--font-sans, sans-serif)"
@@ -195,7 +195,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             x="340"
             y="21"
             textAnchor="middle"
-            fill="#57534e"
+            fill="#423e3a"
             fontSize="13"
             fontWeight="700"
             fontFamily="var(--font-sans, sans-serif)"
@@ -216,7 +216,7 @@ export const InterceptionScissorValidation: React.FC = () => {
           >
             ▼ 当前阶段
           </text>
-          <circle cx="577" cy="162.8" r="4.8" fill="#1b3b82" stroke="#f3f1ec" strokeWidth="1.8" />
+          <circle cx="577" cy="162.8" r="4.8" fill="#1b3b82" stroke="#efece4" strokeWidth="1.8" />
 
           {/* 目标阶段 */}
           <line x1="765.5" y1="30" x2="765.5" y2="240" stroke="#0f766e" strokeWidth="1.8" strokeDasharray="5 3" />
@@ -231,27 +231,27 @@ export const InterceptionScissorValidation: React.FC = () => {
           >
             ▼ 目标阶段
           </text>
-          <circle cx="765.5" cy="200" r="4.8" fill="#0f766e" stroke="#f3f1ec" strokeWidth="1.8" />
+          <circle cx="765.5" cy="200" r="4.8" fill="#0f766e" stroke="#efece4" strokeWidth="1.8" />
 
           {/* 套利峰值 */}
-          <circle cx="470" cy="110" r="4" fill="#57534e" stroke="#f3f1ec" strokeWidth="1.5" />
+          <circle cx="470" cy="110" r="4" fill="#423e3a" stroke="#efece4" strokeWidth="1.5" />
           <text
             x="470"
             y="93"
             textAnchor="middle"
-            fill="#57534e"
+            fill="#423e3a"
             fontSize="13"
             fontWeight="700"
             fontFamily="var(--font-sans, sans-serif)"
             paintOrder="stroke fill"
-            stroke="#f3f1ec"
+            stroke="#efece4"
             strokeWidth="3.5"
           >
             套利峰值
           </text>
 
           {/* 拦截峰值 */}
-          <circle cx="470" cy="148" r="4" fill="#9a3412" stroke="#f3f1ec" strokeWidth="1.5" />
+          <circle cx="470" cy="148" r="4" fill="#9a3412" stroke="#efece4" strokeWidth="1.5" />
           <text
             x="470"
             y="173"
@@ -261,16 +261,16 @@ export const InterceptionScissorValidation: React.FC = () => {
             fontWeight="700"
             fontFamily="var(--font-sans, sans-serif)"
             paintOrder="stroke fill"
-            stroke="#f3f1ec"
+            stroke="#efece4"
             strokeWidth="3.5"
           >
             拦截峰值
           </text>
 
           {/* 良性收敛差 */}
-          <line x1="904" y1="60" x2="904" y2="200" stroke="#57534e" strokeWidth="1.25" strokeDasharray="4 3" />
-          <polygon points="900.5,62 907.5,62 904,54" fill="#57534e" />
-          <polygon points="900.5,198 907.5,198 904,206" fill="#57534e" />
+          <line x1="904" y1="60" x2="904" y2="200" stroke="#423e3a" strokeWidth="1.25" strokeDasharray="4 3" />
+          <polygon points="900.5,62 907.5,62 904,54" fill="#423e3a" />
+          <polygon points="900.5,198 907.5,198 904,206" fill="#423e3a" />
           <text
             x="904"
             y="134"
@@ -280,7 +280,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             fontWeight="700"
             fontFamily="var(--font-sans, sans-serif)"
             paintOrder="stroke fill"
-            stroke="#f3f1ec"
+            stroke="#efece4"
             strokeWidth="4"
           >
             风险收敛
@@ -288,24 +288,24 @@ export const InterceptionScissorValidation: React.FC = () => {
 
           {/* 底部三阶段标题与精炼释义 */}
           <g>
-            <text x="228" y="268" textAnchor="middle" fill="#57534e" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="228" y="268" textAnchor="middle" fill="#423e3a" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               发展期
             </text>
-            <text x="228" y="290" textAnchor="middle" fill="#635e59" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
+            <text x="228" y="290" textAnchor="middle" fill="#4f4a45" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
               人海追堵，存在风险漏斗
             </text>
 
             <text x="564" y="268" textAnchor="middle" fill="#1b3b82" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               成熟期
             </text>
-            <text x="564" y="290" textAnchor="middle" fill="#57534e" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
+            <text x="564" y="290" textAnchor="middle" fill="#423e3a" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
               越过峰值，套利持续退场
             </text>
 
             <text x="836" y="268" textAnchor="middle" fill="#0f766e" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               稳定期
             </text>
-            <text x="836" y="290" textAnchor="middle" fill="#57534e" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
+            <text x="836" y="290" textAnchor="middle" fill="#423e3a" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
               持续逼近，低风险稳定运行
             </text>
           </g>

@@ -14,14 +14,14 @@ export default function App() {
       <ReportChapterNav />
 
       <div className="flex-1 w-full print:p-0">
-        <main className="report-main w-full max-w-[1360px] 2xl:max-w-[1480px] mx-auto px-5 sm:px-10 lg:px-16 py-8 sm:py-10 lg:py-10 flex flex-col gap-20 print:px-0 print:py-0 print:gap-12 text-base leading-relaxed">
+        <main className="report-main w-full max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-14 py-8 sm:py-10 lg:py-10 flex flex-col gap-20 print:px-0 print:py-0 print:gap-12 text-base leading-relaxed">
           {/* 封面与目录 */}
-          <div id="cover" className="scroll-mt-16">
+          <div id="cover" className="scroll-mt-18">
             <ReportCover />
           </div>
 
           {/* 报告主体 (0.0 - 4.0) */}
-          <div id="fk-world-cup-review" className="scroll-mt-16">
+          <div id="fk-world-cup-review" className="scroll-mt-18">
             <WorldCupGuaranteeReview />
           </div>
 
@@ -32,11 +32,11 @@ export default function App() {
                 <h2 className="font-display text-xl sm:text-2xl font-bold text-[#141413] tracking-tight">
                   汇报结束 · 感谢审阅
                 </h2>
-                <p className="text-sm sm:text-[15px] text-[#57534e] mt-1">
+                <p className="text-sm sm:text-[15px] text-[#4a4642] mt-1">
                   {FA.reportTitle}
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm sm:text-[15px] text-[#57534e] tabular-nums">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm sm:text-[15px] text-[#4a4642] tabular-nums">
                 <span>
                   数据周期 <strong className="text-[#141413] font-semibold ml-1">{FA.navTitle}</strong>
                 </span>

@@ -63,14 +63,14 @@ const governancePillars = [
 
 export const CloudShieldLogicArchitecture: React.FC = () => {
   return (
-    <div id="section-2.0-arch" className="bg-[#f3f1ec]/45 scroll-mt-16">
+    <div id="section-2.0-arch" className="bg-[#f3f0e9] scroll-mt-18">
       {/* 极简标题栏 */}
       <div className="flex flex-wrap items-baseline justify-between gap-2 px-5 sm:px-6 pt-5 pb-2">
-        <span className="text-[16.5px] font-bold text-[#141413] tracking-tight">
+        <span className="text-[17px] font-bold text-[#141413] tracking-tight">
           云盾审核三层架构
         </span>
-        <span className="text-[14px] text-[#57534e]">
-          上面看审核怎么流转 · 下面看策略和数据底座
+        <span className="text-[14px] text-[#423e3a]">
+          上面看审核流转 · 下面看策略规则与数据治理层
         </span>
       </div>
 
@@ -87,7 +87,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
               {processNodes.map((node, idx) => (
                 <div
                   key={node.step}
-                  className="bg-[#f3f1ec] px-3 py-2.5 flex items-center justify-between gap-1"
+                  className="bg-[#efece4] px-3 py-2.5 flex items-center justify-between gap-1"
                 >
                   <div className="min-w-0">
                     <div className="text-[13px] font-semibold text-[#1b3b82] leading-none">{node.step}</div>
@@ -96,7 +96,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
                     </div>
                   </div>
                   {idx < processNodes.length - 1 && (
-                    <span className="text-[13.5px] text-[#635e59] font-semibold shrink-0 hidden sm:inline" aria-hidden="true">
+                    <span className="text-[13.5px] text-[#4f4a45] font-semibold shrink-0 hidden sm:inline" aria-hidden="true">
                       ➔
                     </span>
                   )}
@@ -110,7 +110,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
         <div className="py-1 w-full flex items-center gap-3 text-[13.5px] tabular-nums">
           <div className="flex-1 border-t border-dashed border-[#c25e2b]/65" />
           <span className="font-semibold text-[#9a3412] shrink-0 leading-none">
-            分界线 · 下层策略与数据底座决定上层质量与时效
+            分界线 · 下层策略与数据治理决定上层质量与时效
           </span>
           <div className="flex-1 border-t border-dashed border-[#c25e2b]/65" />
         </div>
@@ -118,7 +118,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
         {/* 水面之下：中间层与底层 */}
         <div className="space-y-4">
           {/* 中间层：策略制定 */}
-          <div className="w-full bg-[#f3f1ec] px-5 py-4.5">
+          <div className="w-full bg-[#efece4] px-5 py-4.5">
             <div className="grid grid-cols-1 lg:grid-cols-[144px_minmax(0,1fr)] gap-4 items-center">
               <div className="space-y-0.5">
                 <div className="text-[13.5px] font-semibold text-[#0f766e]">中层 · 规则大脑</div>
@@ -142,10 +142,10 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           </div>
 
           {/* 底层：数据治理 */}
-          <div className="w-full bg-[#ebe7df]/80 px-5 py-4.5">
+          <div className="w-full bg-[#e6e0d5] px-5 py-4.5">
             <div className="grid grid-cols-1 lg:grid-cols-[144px_minmax(0,1fr)] gap-4 items-start lg:items-center">
               <div className="space-y-0.5">
-                <div className="text-[13.5px] font-semibold text-[#292524]">底层 · 数据底座</div>
+                <div className="text-[13.5px] font-semibold text-[#292524]">底层 · 基础支撑</div>
                 <div className="text-[17.5px] font-bold text-[#141413]">数据治理</div>
               </div>
 
@@ -161,7 +161,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
                   {governancePillars.map((item) => (
                     <div key={item.index} className="bg-[#faf9f6] px-4 py-3 space-y-1.5">
                       <div className="text-[15px] font-bold text-[#141413] whitespace-nowrap">
-                        <span className="text-[#635e59] font-semibold text-[13.5px] mr-1.5">{item.index}</span>
+                        <span className="text-[#4f4a45] font-semibold text-[13.5px] mr-1.5">{item.index}</span>
                         {item.name}
                       </div>
                       <p className="text-[13.5px] text-[#292524] leading-[1.65]">

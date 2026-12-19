@@ -18,35 +18,35 @@
 
 @layer base {
   :root {
-    /* 纸墨主色阶 + 蓝重点色 + 语义松石/陶土色 */
+    /* 纸墨主色阶 + 蓝重点色 + 语义松石/陶土色（直接面向 Zoom 投屏定版） */
     --report-paper: #faf9f6;
-    --report-surface: #f3f1ec;
+    --report-surface: #efece4;
     --report-ink: #141413;
     --report-ink-deep: #141413;
     --report-body: #292524;
-    --report-muted: #57534e;
-    --report-subtle: #635e59;
+    --report-muted: #423e3a;
+    --report-subtle: #4f4a45;
     --report-accent: #1b3b82;
     --report-teal: #0f766e;
     --report-alert: #9a3412;
-    --report-line: #ebe7df;
-    --report-line-strong: #d8d3c8;
-    --report-line-subtle: #f2efe9;
+    --report-line: #d9d2c5;
+    --report-line-strong: #bfb7a8;
+    --report-line-subtle: #e5dfd4;
 
-    --report-font-emphasis: 21px;
-    --report-font-section-title: 24px;
-    --report-font-chapter-title: 32px;
-    --report-font-cover-title: 50px;
-    --report-chart-height: 320px;
+    --report-font-emphasis: 23px;
+    --report-font-section-title: 27px;
+    --report-font-chapter-title: 38px;
+    --report-font-cover-title: 56px;
+    --report-chart-height: 356px;
   }
 
   @media (max-width: 640px) {
     :root {
-      --report-font-emphasis: 18px;
-      --report-font-section-title: 20px;
-      --report-font-chapter-title: 26px;
-      --report-font-cover-title: 34px;
-      --report-chart-height: 270px;
+      --report-font-emphasis: 19px;
+      --report-font-section-title: 21px;
+      --report-font-chapter-title: 28px;
+      --report-font-cover-title: 36px;
+      --report-chart-height: 280px;
     }
   }
 
@@ -60,7 +60,7 @@
     background: var(--report-paper);
     color: var(--report-ink);
     font-family: var(--font-sans);
-    font-size: 16.5px;
+    font-size: 17.5px;
     line-height: 1.72;
     font-variant-numeric: tabular-nums;
   }
@@ -135,16 +135,21 @@
   }
 
   .report-shell [id^="section-"] {
-    scroll-margin-top: 64px;
+    scroll-margin-top: 72px;
   }
 
   /* ==========================================================================
-     2. 垂直节奏留白 (章间104px -> 节间64px -> 子节间44px -> 模块内24px)
+     2. 垂直节奏留白 (章间80px+细线分隔 -> 节间64px -> 子节间44px -> 模块内24px)
      ========================================================================== */
   .report-section-stack {
     display: flex;
     flex-direction: column;
-    gap: 104px;
+    gap: 80px;
+  }
+
+  .report-section-stack > section + section {
+    border-top: 1px solid var(--report-line);
+    padding-top: 56px;
   }
 
   .report-chapter-block {
@@ -173,7 +178,10 @@
 
   @media (max-width: 640px) {
     .report-section-stack {
-      gap: 64px;
+      gap: 56px;
+    }
+    .report-section-stack > section + section {
+      padding-top: 40px;
     }
     .report-chapter-block {
       gap: 22px;
@@ -274,7 +282,7 @@
   .report-submodule-header h5,
   .report-submodule-header h6 {
     color: var(--report-ink-deep);
-    font-size: 18px;
+    font-size: 19px;
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 1.35;
@@ -288,8 +296,8 @@
     border: 0;
     padding: 0;
     color: var(--report-body);
-    font-size: 16px;
-    line-height: 1.74;
+    font-size: 17px;
+    line-height: 1.72;
     font-weight: 400;
     width: 100%;
     max-width: none;
@@ -326,8 +334,8 @@
 
   .report-shell p:not(.report-no-underline) .report-core-underline {
     text-decoration-line: underline;
-    text-decoration-color: rgba(27, 59, 130, 0.42);
-    text-decoration-thickness: 1.5px;
+    text-decoration-color: rgba(27, 59, 130, 0.62);
+    text-decoration-thickness: 2px;
     text-underline-offset: 3px;
   }
 
@@ -351,8 +359,8 @@
   .report-thesis-rule {
     padding-top: 2px;
     color: var(--report-body);
-    font-size: 16px;
-    line-height: 1.76;
+    font-size: 17px;
+    line-height: 1.74;
   }
 
   /* ==========================================================================
@@ -404,14 +412,14 @@
     width: 100%;
     border-collapse: collapse;
     color: var(--report-ink);
-    font-size: 15px;
-    line-height: 1.68;
+    font-size: 16px;
+    line-height: 1.66;
   }
 
   .report-standard-table thead th {
     background: var(--report-surface);
     color: var(--report-ink-deep);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     padding: 12px 14px;
     vertical-align: middle;
@@ -429,18 +437,18 @@
 
   .report-standard-table td {
     padding: 14px 14px;
-    border-bottom: 1px solid #f4f1ea;
+    border-bottom: 1px solid #e4dfd5;
     vertical-align: top;
     color: var(--report-body);
   }
 
   .report-standard-table--compact {
-    font-size: 14.5px;
-    line-height: 1.62;
+    font-size: 15.5px;
+    line-height: 1.6;
   }
 
   .report-standard-table--compact thead th {
-    font-size: 13.5px;
+    font-size: 14.5px;
     padding: 10px 12px;
   }
 
@@ -478,7 +486,7 @@
     border-collapse: collapse;
     color: var(--report-ink);
     font-variant-numeric: tabular-nums;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.54;
   }
 
@@ -492,7 +500,7 @@
   }
 
   .report-data-table tbody td {
-    border-bottom: 1px solid #f4f1ea;
+    border-bottom: 1px solid #e4dfd5;
   }
 
   .report-data-table tbody tr:last-child td {
@@ -510,13 +518,13 @@
     fill: var(--report-body) !important;
     font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
-    font-size: 13.5px;
+    font-size: 14.5px;
     font-weight: 500;
   }
 
   .report-shell .recharts-legend-item-text {
     color: var(--report-ink) !important;
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 

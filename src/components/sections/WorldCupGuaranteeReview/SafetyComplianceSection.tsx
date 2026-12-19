@@ -230,11 +230,11 @@ export const SafetyComplianceSection: React.FC = () => {
         strategies={safetyStrategies}
         outcomes={safetyOutcomes}
         outcomeChildren={
-          <section id="section-3.0-outcomes-proof" className="scroll-mt-16 report-module-stack">
+          <section id="section-3.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
             {/* 参照 0.2 与 2.0 结构 —— 左数右图对照 */}
             <div className="bg-[#faf9f6]">
               <div
-                className={`hidden lg:grid ${METRIC_OUTER_GRID_CLASS} px-4 sm:px-6 py-3 bg-[#f3f1ec] border-b border-b-[#ebe7df] text-[14px] font-semibold text-[#57534e] items-center`}
+                className={`hidden lg:grid ${METRIC_OUTER_GRID_CLASS} px-4 sm:px-6 py-3.5 bg-[#efece4] border-b border-b-[#d9d2c5] text-[14.5px] font-semibold text-[#423e3a] items-center`}
               >
                 <div className={`grid ${METRIC_SUBGRID_CLASS} items-center`}>
                   <div>指标</div>
@@ -246,12 +246,12 @@ export const SafetyComplianceSection: React.FC = () => {
                 <div className="lg:pl-6 xl:pl-7">走势</div>
               </div>
 
-              <div className="divide-y divide-[#ebe7df]">
+              <div className="divide-y divide-[#d9d2c5]">
                 {safetyOutcomeDimensions.map((dim, idx) => (
                   <div
                     key={dim.index}
                     className={`py-5 lg:py-5.5 px-4 sm:px-6 grid grid-cols-1 ${METRIC_OUTER_GRID_CLASS} gap-y-4 items-start ${
-                      idx % 2 === 1 ? "bg-[#f3f1ec]/55" : ""
+                      idx % 2 === 1 ? "bg-[#efece4]/60" : ""
                     }`}
                   >
                     <div>
@@ -281,7 +281,7 @@ export const SafetyComplianceSection: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-[14px] text-[#57534e] leading-relaxed tabular-nums">
+            <p className="text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
               {highlightNumbers(
                 "口径说明：信息防护中明文回显以 26 Q3 基准（9,020 次）对比 26 Q4（日均 [[0–2 条]]），数据导出以 26 Q2（55,017 次）对比 26 Q4（[[38,400 次]]），信息错漏为 Q2（248 条）对比 Q3 复核（192 条）；操作纠偏中红利类型错派以 Q2（36.69 万）对比 Q4（[[2.65 万]]），红利流水错派以 Q3 反弹峰值（17.13 万）对比 Q4（12.30 万）；独立稽查为 2026 全年累计挽损与罚没构成（192 人 / [[63,423 U]]，按平台内控审计 U 计价口径，独立于业务 RMB 拦截金额）。"
               )}
@@ -299,7 +299,7 @@ export const SafetyComplianceSection: React.FC = () => {
       />
 
       {/* 3.1 L0 源头控制 · 权限模式升级 */}
-      <section id="section-3.1" className="scroll-mt-16 report-module-stack">
+      <section id="section-3.1" className="scroll-mt-18 report-module-stack">
         <ReportSectionHeader
           title="3.1 L0 源头控制 · 权限模式升级"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={0} />}
@@ -336,7 +336,7 @@ export const SafetyComplianceSection: React.FC = () => {
       </section>
 
       {/* 3.2 L1 敏感信息治理 · 跨体系收口与权限收紧 */}
-      <section id="section-3.2" className="scroll-mt-16 report-module-stack">
+      <section id="section-3.2" className="scroll-mt-18 report-module-stack">
         <ReportSectionHeader
           title="3.2 L1 敏感信息治理 · 跨体系收口与权限收紧"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={1} />}
@@ -370,7 +370,7 @@ export const SafetyComplianceSection: React.FC = () => {
       </section>
 
       {/* 3.3 L2 流转管控 · 风控工单治理 */}
-      <section id="section-3.3" className="scroll-mt-16 report-module-stack">
+      <section id="section-3.3" className="scroll-mt-18 report-module-stack">
         <ReportSectionHeader
           title="3.3 L2 流转管控 · 风控工单治理"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={2} />}
@@ -385,14 +385,14 @@ export const SafetyComplianceSection: React.FC = () => {
             ],
           }}
           strategies={{
-            summary: "坚持[[「分类收口群聊 + 从源头修掉问题 + 11 项高频业务线上改造」]]，把流转全面拉回后台。",
+            summary: "坚持[[「分类收口群聊 + 从源头修掉问题 + 11 项高频业务线上改造」]]，把流转收归后台。",
             points: [
               { label: "分类清退外部群", text: "非必要群 [[100%]] 清零（关停 [[20+]] 个），高敏与核对群转后台或系统替代，先减单后销群。" },
               { label: "源头减单+工单化", text: "高敏改系统直推直锁，[[11 项]]线下流程通过支付替代(3 项)、自动解锁(1 项)与后台审批(7 项)落地。" },
             ],
           }}
           outcomes={{
-            summary: "[[11 项]]高敏业务流程全部转入线上后台留痕审批或由系统替代，严密封堵线下传图渠道。",
+            summary: "[[11 项]]线下流程全部改为系统替代或后台工单留痕审批，严密封堵线下传图渠道。",
             points: [
               { label: "高敏流转全留痕", text: "实名、绑卡、红利、禁封等 [[7 项高敏流程]]全部迁入后台工单留痕审批，20+ 个非必要群关停。" },
               { label: "源头削减无效单", text: "高敏人工加锁切为系统直推、三方自动核对替代人工对账，流水口径修准预计可再减 [[30%]] 无效单。" },
@@ -404,7 +404,7 @@ export const SafetyComplianceSection: React.FC = () => {
       </section>
 
       {/* 3.4 L3 独立监督 · 专职角色巡检 */}
-      <section id="section-3.4" className="scroll-mt-16 report-module-stack">
+      <section id="section-3.4" className="scroll-mt-18 report-module-stack">
         <ReportSectionHeader
           title="3.4 L3 独立监督 · 专职角色巡检"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={3} />}
@@ -415,11 +415,11 @@ export const SafetyComplianceSection: React.FC = () => {
             summary: "仅有源头权限与线上流程还不足以防住[[内部违规、外部钓鱼诱导及高危敏感操作反弹]]。",
             points: [
               { label: "内部操作失察风险", text: "虚拟机日常办公、IM 端外发文件及外部工作室钓鱼渗透，单靠业务自查难以独立穿透。" },
-              { label: "红利与导出波动", text: "红利流水派错（26 Q3 涉 1,142 人 / [[17.13 万]]，环比 +152%）与高频数据导出需持续独立日巡盯防。" },
+              { label: "红利与导出波动", text: "红利流水错派（26 Q3 涉 1,142 人 / [[17.13 万]]，环比 +152%）与高频数据导出需持续独立日巡盯防。" },
             ],
           }}
           strategies={{
-            summary: "设立独立于审核与开发团队的专职内控与日巡机制，覆盖[[「敏感数据日巡 + 稽查违规惩戒」]]双闭环。",
+            summary: "设立独立于审核与开发团队的专职内控与日巡机制，覆盖[[「敏感数据日巡 + 稽查违规惩戒」]]双线机制。",
             points: [
               { label: "七项敏感日巡追踪", text: "围绕明文回显、红利错派、参数与用户信息修改、异常登录 IP 及数据导出每日复核告警。" },
               { label: "五项稽查+严厉追责", text: "叠加员工忠诚度测试与 IM 端敏感词/文件实时抓取共 [[5 项稽查]]，查实违规即清退追损并罚没。" },
@@ -428,7 +428,7 @@ export const SafetyComplianceSection: React.FC = () => {
           outcomes={{
             summary: "敏感操作实现[[常态日巡兜底]]、保持数据导出[[零泄露]]，同时通过内部稽查刚性追责挽回实质资金损失。",
             points: [
-              { label: "日巡指标全面向好", text: "26 Q4 明文回显降至日均 [[0–2 条]]、数据导出降至 38,400 次且零泄露、异常 IP 全部拉黑、Q4 红利类型错派较 Q2 降 [[92.8%]]。" },
+              { label: "日巡指标持续收敛", text: "26 Q4 明文回显降至日均 [[0–2 条]]、数据导出降至 38,400 次且零泄露、异常 IP 全部拉黑、Q4 红利类型错派较 Q2 降 [[92.8%]]。" },
               { label: "稽查挽损 6.34 万U", text: "全年累计处分 [[192 人]]、追回与罚没 [[63,423 U]]（严重违规清退追损 16 人 / 32,799 U，纪律罚款 176 人 / 30,624 U）。" },
             ],
           }}

@@ -50,7 +50,7 @@ const StageBlock: React.FC<{
   const isProblem = tone === "problem";
 
   return (
-    <section id={id} className="scroll-mt-16 report-module-stack tabular-nums">
+    <section id={id} className="scroll-mt-18 report-module-stack tabular-nums">
       {/* 独立醒目标题行（置于容器外部，与全篇 0.1 / 0.2 / 2.x / 3.x / 4.x 统一） */}
       <ReportSectionHeader
         title={
@@ -74,7 +74,7 @@ const StageBlock: React.FC<{
 
       {/* 导语主旨句 */}
       <div className="report-thesis-rule">
-        <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
+        <p className="text-[16.5px] sm:text-[17.5px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(block.summary)}
         </p>
       </div>
@@ -90,11 +90,11 @@ const StageBlock: React.FC<{
             <div
               key={pt.label}
               className={`p-5 sm:p-6 space-y-2 ${
-                isOutcome ? "bg-[#f3f1ec]/80" : "bg-[#f3f1ec]/55"
+                isOutcome ? "bg-[#efece4]" : "bg-[#f3f0e9]"
               }`}
             >
               <div
-                className={`text-[16px] sm:text-[16.5px] font-bold leading-snug ${
+                className={`text-[16.5px] sm:text-[17.5px] font-bold leading-snug ${
                   isProblem
                     ? "text-[#9a3412]"
                     : isOutcome
@@ -102,12 +102,12 @@ const StageBlock: React.FC<{
                       : "text-[#141413]"
                 }`}
               >
-                <span className="text-[#635e59] font-semibold text-[13.5px] mr-2 tabular-nums">
+                <span className="text-[#4f4a45] font-semibold text-[14px] mr-2 tabular-nums">
                   0{idx + 1}
                 </span>
                 {pt.label}
               </div>
-              <p className="text-[14.5px] sm:text-[15px] text-[#292524] leading-[1.72]">
+              <p className="text-[15px] sm:text-[16px] text-[#292524] leading-[1.72]">
                 {highlightNumbers(pt.text)}
               </p>
             </div>
@@ -172,7 +172,7 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
       {/* 04 详细说明 */}
       <section
         id={`section-${sectionIdPrefix}-details`}
-        className="scroll-mt-16 report-module-stack"
+        className="scroll-mt-18 report-module-stack"
       >
         <ReportSectionHeader
           title={
@@ -187,13 +187,13 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
         {(detailSummary || (detailLinks && detailLinks.length > 0)) && (
           <div className="report-thesis-rule space-y-2.5">
             {detailSummary && (
-              <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
+              <p className="text-[16.5px] sm:text-[17.5px] text-[#141413] leading-relaxed font-medium">
                 {highlightNumbers(detailSummary)}
               </p>
             )}
 
             {detailLinks && detailLinks.length > 0 && (
-              <nav aria-label="本章详细说明导航" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14.5px] font-medium">
+              <nav aria-label="本章详细说明导航" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] font-medium">
                 {detailLinks.map((link) => (
                   <a
                     key={link.href}
@@ -231,7 +231,7 @@ export const ChapterNextFocusSection: React.FC<ChapterNextFocusSectionProps> = (
   const stageTrailNodes = getChapterStageNodes(prefix);
 
   return (
-    <section id={sectionId} className="scroll-mt-16 report-module-stack tabular-nums">
+    <section id={sectionId} className="scroll-mt-18 report-module-stack tabular-nums">
       {/* 05 后续重点 */}
       <ReportSectionHeader
         title={
@@ -244,7 +244,7 @@ export const ChapterNextFocusSection: React.FC<ChapterNextFocusSectionProps> = (
       />
 
       <div className="report-thesis-rule">
-        <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
+        <p className="text-[16.5px] sm:text-[17.5px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(summary)}
         </p>
       </div>
@@ -256,14 +256,14 @@ export const ChapterNextFocusSection: React.FC<ChapterNextFocusSectionProps> = (
           } gap-4 sm:gap-5`}
         >
           {points.map((pt, idx) => (
-            <div key={pt.label} className="bg-[#f3f1ec]/55 p-5 sm:p-6 space-y-2">
-              <div className="text-[16px] sm:text-[16.5px] font-bold text-[#9a3412] leading-snug">
-                <span className="text-[#635e59] font-semibold text-[13.5px] mr-2 tabular-nums">
+            <div key={pt.label} className="bg-[#f3f0e9] p-5 sm:p-6 space-y-2">
+              <div className="text-[16.5px] sm:text-[17.5px] font-bold text-[#9a3412] leading-snug">
+                <span className="text-[#4f4a45] font-semibold text-[14px] mr-2 tabular-nums">
                   0{idx + 1}
                 </span>
                 {pt.label}
               </div>
-              <p className="text-[14.5px] sm:text-[15px] text-[#292524] leading-[1.72]">
+              <p className="text-[15px] sm:text-[16px] text-[#292524] leading-[1.72]">
                 {highlightNumbers(pt.text)}
               </p>
             </div>
@@ -293,21 +293,21 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
       index: "01",
       title: "面临问题",
       accentColor: "text-[#9a3412]",
-      bgClass: "bg-[#f3f1ec]/50",
+      bgClass: "bg-[#f3f0e9]",
       block: problems,
     },
     {
       index: "02",
       title: "解决策略",
       accentColor: "text-[#141413]",
-      bgClass: "bg-[#f3f1ec]/50",
+      bgClass: "bg-[#f3f0e9]",
       block: strategies,
     },
     {
       index: "03",
       title: "阶段成果",
       accentColor: "text-[#1b3b82]",
-      bgClass: "bg-[#f3f1ec]/85",
+      bgClass: "bg-[#efece4]",
       block: outcomes,
     },
   ];
@@ -317,18 +317,18 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
       {columns.map((col) => (
         <div key={col.index} className={`p-5 sm:p-6 flex flex-col gap-3.5 ${col.bgClass}`}>
           <div className="space-y-1.5">
-            <div className={`text-[13.5px] font-bold tracking-wide ${col.accentColor}`}>
+            <div className={`text-[14px] font-bold tracking-wide ${col.accentColor}`}>
               <span className="mr-1.5">{col.index}</span>
               {col.title}
             </div>
-            <div className="text-[15px] sm:text-[16px] font-bold text-[#141413] leading-[1.52]">
+            <div className="text-[15.5px] sm:text-[16.5px] font-bold text-[#141413] leading-[1.52]">
               {highlightNumbers(col.block.summary)}
             </div>
           </div>
 
-          <div className="pt-1 space-y-2 text-[14.5px] leading-[1.68]">
+          <div className="pt-1 space-y-2 text-[15px] leading-[1.68]">
             {col.block.points.map((pt) => (
-              <div key={pt.label} className="text-[#57534e]">
+              <div key={pt.label} className="text-[#423e3a]">
                 <span className="font-bold text-[#141413] mr-1">{pt.label}：</span>
                 <span>{highlightNumbers(pt.text)}</span>
               </div>

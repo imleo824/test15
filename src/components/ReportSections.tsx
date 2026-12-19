@@ -35,11 +35,11 @@ export const ReportSectionHeader: React.FC<{
     <div
       className={`report-section-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2.5 ${className}`}
     >
-      <h3 className="text-[20px] sm:text-[24px] font-bold text-[#141413] tracking-tight text-balance">
+      <h3 className="font-bold text-[#141413] tracking-tight text-balance">
         {title}
       </h3>
       {rightContent ? (
-        <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[13.5px] sm:text-sm text-[#57534e]">
+        <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[13.5px] sm:text-sm text-[#4a4642]">
           {rightContent}
         </div>
       ) : null}
@@ -54,11 +54,11 @@ export const ReportSubsectionHeader: React.FC<{
 }> = ({ title, rightContent, className = "" }) => {
   return (
     <div className={`report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 ${className}`}>
-      <h4 className="text-[18px] sm:text-[20.5px] font-semibold text-[#141413] tracking-tight">
+      <h4 className="font-semibold text-[#141413] tracking-tight">
         {title}
       </h4>
       {rightContent ? (
-        <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[13.5px] sm:text-sm text-[#57534e]">
+        <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[13.5px] sm:text-sm text-[#4a4642]">
           {rightContent}
         </div>
       ) : null}
@@ -167,13 +167,13 @@ export const ReportKeyMetrics: React.FC<{
   className?: string;
 }> = ({ items, className = "" }) => {
   return (
-    <div className={`bg-[#f3f1ec] px-6 sm:px-8 py-6 grid grid-cols-1 md:grid-cols-3 gap-y-6 gap-x-10 items-start ${className}`}>
+    <div className={`bg-[var(--report-surface)] px-6 sm:px-8 py-6 grid grid-cols-1 md:grid-cols-3 gap-y-6 gap-x-10 items-start ${className}`}>
       {items.map((item, idx) => (
         <div
           key={idx}
           className="flex flex-col justify-between gap-1.5 min-w-0"
         >
-          <div className="text-[14px] font-medium text-[#57534e]">
+          <div className="text-[14px] font-medium text-[#4a4642]">
             {item.label}
           </div>
           <div
@@ -184,7 +184,7 @@ export const ReportKeyMetrics: React.FC<{
             {item.value}
           </div>
           {item.note && (
-            <div className="text-[13.5px] sm:text-[14px] text-[#57534e] tabular-nums leading-snug">
+            <div className="text-[13.5px] sm:text-[14px] text-[#4a4642] tabular-nums leading-snug">
               {item.note}
             </div>
           )}
@@ -278,7 +278,7 @@ export const ReportChartCard: React.FC<{
       </div>
 
       {footnote && (
-        <div className="mt-4 pt-2 text-[13.5px] sm:text-[14px] text-[#57534e] font-normal leading-relaxed">
+        <div className="mt-4 pt-2 text-[13.5px] sm:text-[14px] text-[#4a4642] font-normal leading-relaxed">
           <span>{footnote}</span>
         </div>
       )}
@@ -316,17 +316,17 @@ export const ReportStepPipeline: React.FC<{
         return (
           <div
             key={idx}
-            className="bg-[#f3f1ec] px-5 py-4 flex flex-col justify-between space-y-2 text-left"
+            className="bg-[var(--report-surface)] px-5 py-4 flex flex-col justify-between space-y-2 text-left"
           >
             <div className="font-bold text-[#141413] text-[16px] sm:text-[17px] tabular-nums">
-              <span className="text-[#635e59] font-semibold mr-1.5">
+              <span className="text-[#55504b] font-semibold mr-1.5">
                 {typeof st.index === "number" ? String(st.index).padStart(2, "0") : st.index}
               </span>
               {st.title}
             </div>
 
             {st.subtitle && (
-              <span className="text-[14px] text-[#57534e] font-normal leading-snug">
+              <span className="text-[14px] text-[#4a4642] font-normal leading-snug">
                 {st.subtitle}
               </span>
             )}

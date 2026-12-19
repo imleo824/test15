@@ -6,29 +6,29 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
     <div className="space-y-6">
       <div className="space-y-4">
         <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
+          <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "系统直出已从 [[50.0%]] 提至 [[65.0%]]，常规低风险单基本秒放；但向高水位推进时，[[每提升 1 个百分点，策略校准难度与漏放风险均陡增]]，必须紧盯底线稳步放量。"
+              "系统直出已由 1–8 月均值 [[50.4%]]（下图基线按 [[50.0%]] 示意）提至 [[65.0%]]，常规低风险单基本秒放；但向高水位推进时，[[每提升 1 个百分点，策略校准难度与漏放风险均陡增]]，须紧盯底线稳步放量。"
             )}
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5 tabular-nums">
-          <div className="bg-[#f3f1ec]/65 p-5 space-y-2">
-            <div className="text-[14px] font-bold text-[#0f766e]">近期目标 75.0%（+10.0pp）</div>
-            <p className="text-[14.5px] text-[#292524] leading-[1.7]">
+          <div className="bg-[#efece4] p-5 space-y-2">
+            <div className="text-[14.5px] font-bold text-[#0f766e]">近期目标 75.0%（+10.0pp）</div>
+            <p className="text-[15px] text-[#292524] leading-[1.7]">
               {highlightNumbers("收紧强关联与其他风险单误拦各释 [[5pp]]，同时保留 [[15%]] [[高危存量走人工复核]]。")}
             </p>
           </div>
-          <div className="bg-[#f3f1ec]/65 p-5 space-y-2">
-            <div className="text-[14px] font-bold text-[#1b3b82]">极限目标 80.0%（+15.0pp）</div>
+          <div className="bg-[#efece4] p-5 space-y-2">
+            <div className="text-[14.5px] font-bold text-[#1b3b82]">极限目标 80.0%（+15.0pp）</div>
             <p className="text-[14.5px] text-[#292524] leading-[1.7]">
               {highlightNumbers("叠加 [[4.3 底层短板清零]]后再释 [[5pp]]，全盘仍保留 [[20%]] 人工兜底高危对抗。")}
             </p>
           </div>
-          <div className="bg-[#9a3412]/[0.05] p-5 space-y-2">
-            <div className="text-[14px] font-bold text-[#9a3412]">核心挑战 · 每升 1% 皆高危</div>
-            <p className="text-[14.5px] text-[#292524] leading-[1.7]">
+          <div className="bg-[#9a3412]/[0.06] p-5 space-y-2">
+            <div className="text-[14.5px] font-bold text-[#9a3412]">核心挑战 · 每升 1% 皆高危</div>
+            <p className="text-[15px] text-[#292524] leading-[1.7]">
               {highlightNumbers("余下订单多属灰产边缘场景，每提 [[1 个点]]均面临直接资损风险，须靠[[每周抽检严控误放]]。")}
             </p>
           </div>
@@ -47,15 +47,15 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                 >
                   {/* 直接位于目标（近期）+10% 柱正上方的 10% 构成说明框（x=416..836，cx=626 对齐 +10% 柱心） */}
                   <g>
-                    <rect x="416" y="6" width="420" height="114" fill="#f3f1ec" />
+                    <rect x="416" y="6" width="420" height="114" fill="#efece4" />
 
                     <text x="434" y="29" fill="#0f766e" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                       近期提升空间 10.0% 构成
                     </text>
-                    <text x="818" y="29" textAnchor="end" fill="#57534e" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                    <text x="818" y="29" textAnchor="end" fill="#423e3a" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                       人工 35.0% ➔ 25.0%
                     </text>
-                    <line x1="434" y1="40" x2="818" y2="40" stroke="#e5e2da" strokeWidth="1" />
+                    <line x1="434" y1="40" x2="818" y2="40" stroke="#d9d2c5" strokeWidth="1" />
 
                     <text x="434" y="60" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                       强关联多账号

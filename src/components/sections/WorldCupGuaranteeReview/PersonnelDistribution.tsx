@@ -120,11 +120,11 @@ export const PersonnelDistribution: React.FC = () => {
 
   return (
     <div className="report-chapter-content flex-1 flex flex-col">
-      <div id="section-1.1" className="scroll-mt-16 flex-1 flex flex-col justify-between gap-6 lg:gap-7">
+      <div id="section-1.1" className="scroll-mt-18 flex-1 flex flex-col justify-between gap-6 lg:gap-7">
         {/* 1. 三项核心组织重构指标（去框留白对照结构，强化投屏可读性） */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 tabular-nums shrink-0">
           {/* 01 减少人力 */}
-          <div className="py-2 flex flex-col justify-between gap-3.5">
+          <div className="py-2 flex flex-col gap-3.5">
             <div className="space-y-3">
               <div className="flex items-baseline justify-between gap-2">
                 <div className="text-[16px] font-bold text-[#141413]">
@@ -137,7 +137,7 @@ export const PersonnelDistribution: React.FC = () => {
                 </span>
               </div>
 
-              <div className="bg-[#f3f1ec] px-4 py-3.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+              <div className="bg-[#f3f1ec] px-4 py-3.5 min-h-[78px] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
                 <div className="min-w-0">
                   <div className="text-[13.5px] font-medium text-[#57534e] mb-0.5">年初峰值</div>
                   <div className="text-[20px] xl:text-[22px] font-semibold text-[#635e59] leading-none whitespace-nowrap">
@@ -174,7 +174,7 @@ export const PersonnelDistribution: React.FC = () => {
           </div>
 
           {/* 02 提升人效 */}
-          <div className="py-2 flex flex-col justify-between gap-3.5">
+          <div className="py-2 flex flex-col gap-3.5">
             <div className="space-y-3">
               <div className="flex items-baseline justify-between gap-2">
                 <div className="text-[16px] font-bold text-[#141413]">
@@ -187,7 +187,7 @@ export const PersonnelDistribution: React.FC = () => {
                 </span>
               </div>
 
-              <div className="bg-[#f3f1ec] px-4 py-3.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+              <div className="bg-[#f3f1ec] px-4 py-3.5 min-h-[78px] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
                 <div className="min-w-0">
                   <div className="text-[13.5px] font-medium text-[#57534e] mb-0.5">年初人均</div>
                   <div className="text-[20px] xl:text-[22px] font-semibold text-[#635e59] leading-none whitespace-nowrap">
@@ -224,7 +224,7 @@ export const PersonnelDistribution: React.FC = () => {
           </div>
 
           {/* 03 绩效改革 */}
-          <div className="py-2 flex flex-col justify-between gap-3.5">
+          <div className="py-2 flex flex-col gap-3.5">
             <div className="space-y-3">
               <div className="flex items-baseline justify-between gap-2">
                 <div className="text-[16px] font-bold text-[#141413]">
@@ -235,7 +235,7 @@ export const PersonnelDistribution: React.FC = () => {
                 </span>
               </div>
 
-              <div className="bg-[#f3f1ec] px-4 py-3.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+              <div className="bg-[#f3f1ec] px-4 py-3.5 min-h-[78px] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
                 <div className="min-w-0">
                   <div className="text-[13.5px] font-medium text-[#57534e] mb-0.5">原考核模式</div>
                   <div className="text-[19px] xl:text-[21px] font-semibold text-[#635e59] leading-none whitespace-nowrap">
@@ -266,7 +266,7 @@ export const PersonnelDistribution: React.FC = () => {
 
             <p className="text-[14.5px] text-[#292524] leading-[1.7]">
               {highlightNumbers(
-                "不再按个人拦截金额考核，改盯[[质检差错率]]和[[审核时效]]，在 S / D 主力职场[[按组质效比拼]]并执行[[末位淘汰]]。"
+                "从拦截金为主的单人考核，改盯[[质检差错率]]和[[按组竞争]]，在 S / D 主力职场[[按组质效比拼]]并执行[[末位淘汰]]。"
               )}
             </p>
           </div>
