@@ -76,20 +76,20 @@ export const HumanVsSystemErrorChart: React.FC = () => {
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h4 className="text-[17.5px] sm:text-[19px] font-bold text-[#141413] leading-snug">
-            系统与人工错误率
+            系统与人工差错率
           </h4>
-          <p className="text-[13.5px] text-[#423e3a]">
+          <p className="text-[14px] text-[#423e3a]">
             以 12 月为例 · 含流水 vs 不含流水（%）
           </p>
         </div>
 
         {/* 紧凑单行图例 */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13.5px] text-[#292524]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[14px] text-[#292524]">
           <div className="flex items-center gap-1.5 font-semibold text-[#1b3b82]">
             <span className="h-2.5 w-2.5 bg-[#1b3b82] shrink-0" />
             <span>系统 · 含流水</span>
           </div>
-          <div className="flex items-center gap-1.5 font-semibold text-[#4a68a0]">
+          <div className="flex items-center gap-1.5 font-semibold text-[#355594]">
             <span className="h-2.5 w-2.5 bg-[#7b93c4] shrink-0" />
             <span>系统 · 不含流水</span>
           </div>
@@ -97,7 +97,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
             <span className="h-2.5 w-2.5 bg-[#9a3412] shrink-0" />
             <span>人工 · 含流水</span>
           </div>
-          <div className="flex items-center gap-1.5 font-semibold text-[#b85a3a]">
+          <div className="flex items-center gap-1.5 font-semibold text-[#9a3412]">
             <span className="h-2.5 w-2.5 bg-[#d68c72] shrink-0" />
             <span>人工 · 不含流水</span>
           </div>
@@ -123,7 +123,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y1={y}
                   x2={RIGHT_X}
                   y2={y}
-                  stroke={isZero ? "#bfb7a8" : "#d9d2c5"}
+                  stroke={isZero ? "#bfb7a8" : "#e5dfd4"}
                   strokeWidth={1}
                   strokeDasharray={isZero ? undefined : "3 3"}
                 />
@@ -132,7 +132,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y={y + 4}
                   textAnchor="end"
                   fill="#423e3a"
-                  fontSize={13.5}
+                  fontSize={14}
                   fontWeight={500}
                   fontFamily="var(--font-sans, sans-serif)"
                 >
@@ -179,7 +179,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y={bar1Y - 9}
                   textAnchor="middle"
                   fill={group.colorTotal}
-                  fontSize={14}
+                  fontSize={14.5}
                   fontWeight={700}
                   fontFamily="var(--font-sans, sans-serif)"
                   paintOrder="stroke fill"
@@ -194,7 +194,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y={BASE_Y + 18}
                   textAnchor="middle"
                   fill="#423e3a"
-                  fontSize={13}
+                  fontSize={14}
                   fontWeight={500}
                   fontFamily="var(--font-sans, sans-serif)"
                 >
@@ -207,8 +207,8 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   x={bar2X + BAR_W / 2}
                   y={bar2Y - 9}
                   textAnchor="middle"
-                  fill={group.key === "system" ? "#4a68a0" : "#b85a3a"}
-                  fontSize={14}
+                  fill={group.key === "system" ? "#355594" : "#9a3412"}
+                  fontSize={14.5}
                   fontWeight={700}
                   fontFamily="var(--font-sans, sans-serif)"
                   paintOrder="stroke fill"
@@ -223,7 +223,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y={BASE_Y + 18}
                   textAnchor="middle"
                   fill="#423e3a"
-                  fontSize={13}
+                  fontSize={14}
                   fontWeight={500}
                   fontFamily="var(--font-sans, sans-serif)"
                 >
@@ -275,7 +275,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
               </div>
               <div
                 className="flex items-center justify-between gap-3 font-semibold"
-                style={{ color: activeItem.key === "system" ? "#4a68a0" : "#b85a3a" }}
+                style={{ color: activeItem.key === "system" ? "#355594" : "#9a3412" }}
               >
                 <span>不含流水</span>
                 <span>

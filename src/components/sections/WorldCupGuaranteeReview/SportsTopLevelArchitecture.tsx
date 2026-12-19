@@ -13,13 +13,13 @@ const sportsProcessRows = [
     id: "02",
     stage: "C端策略",
     before: "体育规则没细分，缺少跨站查同场关联下注的工具，很难揪出关联套利",
-    now: "拆出 [[13 项]]体育规则并上线「同局关联下注工具」：按同设备/IP/币址/手机/银行卡批量查跨站同场同玩法下注，抓[[跨站对冲]]（如同一设备 2 秒对投 10 万）与[[多号拆单集注]]",
+    now: "拆出 [[13 项]]体育规则并上线「同局关联下注工具」：按同设备/IP/币址/手机/银行卡批量查跨站同场同玩法下注，识别[[跨站对冲]]（如同一设备 2 秒对投 10 万）与[[多号拆单集注]]",
   },
   {
     id: "03",
     stage: "B端策略",
     before: "缺实时百家赔比对和危险球延迟工具，赔率差和信号抢投抓不到",
-    now: "直连 B 端接口加双工具核验：「优势赔率」每 [[3–5 秒]]比对百家赔抓打水时差（如 IM 1.98 vs B体育 1.95）；「卡危险球」按 [[5–10 秒]]延迟抓进球、罚牌、角球抢投（进球危险球占 [[79.06%]]）",
+    now: "直连 B 端接口加双工具核验：「优势赔率」每 [[3–5 秒]]比对百家赔识别赔率差套利（如 IM 1.98 vs B体育 1.95）；「卡危险球」按 [[5–10 秒]]延迟识别进球、罚牌、角球抢投（进球危险球占 [[79.06%]]）",
   },
   {
     id: "04",
@@ -261,7 +261,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowSampleOrders((prev) => !prev)}
-                className="print:hidden bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1.5 text-[13.5px] font-medium text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
+                className="print:hidden bg-[#faf9f6] hover:bg-[#e5dfd4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-semibold text-[#1b3b82] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 {showSampleOrders ? "收起排查样例" : "排查样例 (3 组)"}
               </button>
@@ -287,7 +287,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
                     </span>
                     {row.stage}
                   </td>
-                  <td className="text-[#57534e] align-top leading-relaxed">
+                  <td className="text-[#423e3a] align-top leading-relaxed">
                     {row.before}
                   </td>
                   <td className="text-[#141413] align-top leading-relaxed">
@@ -299,7 +299,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
           </table>
         </ReportTableFrame>
 
-        <p className="text-[14px] text-[#57534e] leading-relaxed tabular-nums">
+        <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
           {highlightNumbers("注：体育占整体审核 [[40%+]]；Q4 「先 C 后 B」全量运行下，C 端本地规则拦截占比 [[68.4%]]、B 端 API 策略拦截占比 [[31.6%]]。")}
         </p>
 
@@ -334,7 +334,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
                         {rIdx === 0 && (
                           <td
                             rowSpan={group.rows.length}
-                            className="font-semibold text-[#57534e] align-middle pr-3"
+                            className="font-semibold text-[#423e3a] align-middle pr-3"
                           >
                             {group.groupId}
                           </td>
@@ -343,19 +343,19 @@ export const SportsTopLevelArchitecture: React.FC = () => {
                         <td className="font-semibold text-[#141413]">{row.account}</td>
                         <td className="text-[#292524]">{row.relation}</td>
                         <td className="text-[#292524]">{row.game}</td>
-                        <td className="text-[#57534e]">{row.roundId}</td>
+                        <td className="text-[#423e3a]">{row.roundId}</td>
                         <td className="text-[#141413]">{row.playType}</td>
                         <td className="text-[#292524]">{row.venue}</td>
-                        <td className="text-[14px] text-[#57534e]">{row.orderId}</td>
+                        <td className="text-[14px] text-[#423e3a]">{row.orderId}</td>
                         <td>
                           <div className="font-semibold text-[#141413]">{row.match}</div>
-                          <div className="text-[14px] text-[#57534e] mt-0.5">{row.detail}</div>
+                          <div className="text-[14px] text-[#423e3a] mt-0.5">{row.detail}</div>
                         </td>
                         <td className="text-right font-semibold text-[#141413]">{row.amount}</td>
-                        <td className={`text-right font-semibold ${row.pnlPositive ? "text-[#1b3b82]" : "text-[#57534e]"}`}>
+                        <td className={`text-right font-semibold ${row.pnlPositive ? "text-[#1b3b82]" : "text-[#423e3a]"}`}>
                           {row.pnl}
                         </td>
-                        <td className="text-right text-[14px] text-[#57534e] whitespace-nowrap">{row.time}</td>
+                        <td className="text-right text-[14px] text-[#423e3a] whitespace-nowrap">{row.time}</td>
                       </tr>
                     ))
                   )}
@@ -382,7 +382,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
                 <tbody>
                   {advantageOddsRows.map((row) => (
                     <tr key={row.id}>
-                      <td className="text-[#57534e]">{row.id}</td>
+                      <td className="text-[#423e3a]">{row.id}</td>
                       <td className="text-[#292524]">{row.site}</td>
                       <td className="font-semibold text-[#141413]">{row.account}</td>
                       <td className="text-[#292524]">{row.oddsType}</td>
@@ -390,7 +390,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
                       <td className="text-[#292524]">{row.game}</td>
                       <td className="text-[#141413]">{row.content}</td>
                       <td className="text-right font-semibold text-[#1b3b82]">{row.odds}</td>
-                      <td className="text-right text-sm text-[#57534e] whitespace-nowrap">{row.time}</td>
+                      <td className="text-right text-[14px] text-[#423e3a] whitespace-nowrap">{row.time}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -437,8 +437,8 @@ export const SportsTopLevelArchitecture: React.FC = () => {
         ref={stageRef}
         className={
           isProjected
-            ? "fixed inset-0 z-50 bg-[#f3f1ec] p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-3 overflow-auto"
-            : "w-full flex-1 flex flex-col justify-between min-h-0 bg-[#f3f1ec]/65 px-4 py-4 sm:px-5 lg:px-6 lg:py-4 gap-3"
+            ? "fixed inset-0 z-50 bg-[#efece4] p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-3 overflow-auto"
+            : "w-full flex-1 flex flex-col justify-between min-h-0 bg-[#efece4]/70 px-4 py-4 sm:px-5 lg:px-6 lg:py-4 gap-3"
         }
       >
         <div className="flex flex-wrap items-center justify-between gap-3 pb-1 shrink-0">
@@ -446,9 +446,9 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             体育先 C 后 B 审核流程图（01 预警上标 ➔ 06 操盘复盘）
           </span>
           <div className="flex flex-wrap items-center gap-4 sm:gap-5">
-            <div className="hidden lg:flex items-center gap-5 text-[13.5px] text-[#57534e] font-medium">
+            <div className="hidden lg:flex items-center gap-5 text-[13.5px] text-[#423e3a] font-medium">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-4 h-[1.5px] bg-[#57534e] inline-block" />
+                <span className="w-4 h-[1.5px] bg-[#423e3a] inline-block" />
                 <span>业务主流程</span>
               </span>
               <span className="inline-flex items-center gap-1.5 text-[#1b3b82]">
@@ -463,7 +463,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             <button
               type="button"
               onClick={toggleProjection}
-              className="hidden lg:inline-block print:hidden bg-[#faf9f6] hover:bg-[#e7e4dc] px-3 py-1.5 text-[13.5px] font-semibold text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
+              className="hidden lg:inline-block print:hidden bg-[#faf9f6] hover:bg-[#e5dfd4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-semibold text-[#141413] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               {isProjected ? "退出投屏 (ESC)" : "全屏投屏"}
             </button>
@@ -484,34 +484,34 @@ export const SportsTopLevelArchitecture: React.FC = () => {
 
             {/* ==================== 第一步：01 预警上标 (x=24..148, cy=188) ==================== */}
             <g>
-              <rect x="24" y="142" width="124" height="92" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1" />
+              <rect x="24" y="142" width="124" height="92" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1" />
               <line x1="24" y1="142" x2="148" y2="142" stroke="#1b3b82" strokeWidth="2.5" />
-              <text x="86" y="174" textAnchor="middle" fill="#1b3b82" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="86" y="174" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 01
               </text>
               <text x="86" y="198" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 预警上标
               </text>
-              <text x="86" y="219" textAnchor="middle" fill="#57534e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+              <text x="86" y="219" textAnchor="middle" fill="#423e3a" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 赛前盯盘 · 提款打标
               </text>
             </g>
 
             {/* 01 -> 02 */}
-            <line x1="148" y1="188" x2="174" y2="188" stroke="#57534e" strokeWidth="1.2" />
-            <polygon points="173.5,185 180,188 173.5,191" fill="#57534e" />
+            <line x1="148" y1="188" x2="174" y2="188" stroke="#423e3a" strokeWidth="1.2" />
+            <polygon points="173.5,185 180,188 173.5,191" fill="#423e3a" />
 
             {/* ==================== 第二步：02 C 端本地策略 (x=180..338, cy=188) ==================== */}
             <g>
               <rect x="180" y="142" width="158" height="92" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.4" />
               <line x1="180" y1="142" x2="338" y2="142" stroke="#1b3b82" strokeWidth="3" />
-              <text x="259" y="172" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="259" y="172" textAnchor="middle" fill="#1b3b82" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 02 C端本地策略
               </text>
               <text x="259" y="196" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 13 项规则 · 同局关联
               </text>
-              <text x="259" y="218" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="259" y="218" textAnchor="middle" fill="#423e3a" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 跨站对冲与关联集注
               </text>
             </g>
@@ -519,7 +519,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             {/* 先 C 后 B：02 -> 03 */}
             <line x1="338" y1="188" x2="368" y2="188" stroke="#1b3b82" strokeWidth="1.3" />
             <polygon points="367.5,185 374,188 367.5,191" fill="#1b3b82" />
-            <text x="356" y="177" textAnchor="middle" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="356" y="177" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               串联
             </text>
 
@@ -527,20 +527,20 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             <g>
               <rect x="374" y="142" width="168" height="92" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.4" />
               <line x1="374" y1="142" x2="542" y2="142" stroke="#1b3b82" strokeWidth="3" />
-              <text x="458" y="172" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="458" y="172" textAnchor="middle" fill="#1b3b82" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 03 B端风控策略
               </text>
               <text x="458" y="196" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 百家赔 · 卡危险球
               </text>
-              <text x="458" y="218" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="458" y="218" textAnchor="middle" fill="#423e3a" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 3–5s 赔率差 · 延迟窗口
               </text>
             </g>
 
             {/* 03 -> 综合判断 */}
-            <line x1="542" y1="188" x2="566" y2="188" stroke="#57534e" strokeWidth="1.2" />
-            <polygon points="565.5,185 572,188 565.5,191" fill="#57534e" />
+            <line x1="542" y1="188" x2="566" y2="188" stroke="#423e3a" strokeWidth="1.2" />
+            <polygon points="565.5,185 572,188 565.5,191" fill="#423e3a" />
 
             {/* ==================== 网关 1：综合判断 (cx=630, cy=188, x=572..688) ==================== */}
             <g>
@@ -553,7 +553,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               <text x="630" y="185" textAnchor="middle" fill="#1b3b82" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 综合判断
               </text>
-              <text x="630" y="203" textAnchor="middle" fill="#57534e" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <text x="630" y="203" textAnchor="middle" fill="#423e3a" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 C+B 融合
               </text>
             </g>
@@ -561,15 +561,15 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             {/* 综合判断(未触发) -> 通过 (上轨 y=56) */}
             <path d="M 630 142 V 56 H 1044" fill="none" stroke="#1b3b82" strokeWidth="1.3" />
             <polygon points="1043.5,53 1050,56 1043.5,59" fill="#1b3b82" />
-            <rect x="644" y="44" width="212" height="22" fill="#faf9f6" />
-            <text x="650" y="60" textAnchor="start" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <rect x="644" y="44" width="224" height="22" fill="#faf9f6" />
+            <text x="650" y="60" textAnchor="start" fill="#1b3b82" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               未触发（低风险常规单直通放行）
             </text>
 
             {/* 综合判断(给人核查) -> 派单策略 */}
             <line x1="688" y1="188" x2="722" y2="188" stroke="#1b3b82" strokeWidth="1.3" />
             <polygon points="721.5,185 728,188 721.5,191" fill="#1b3b82" />
-            <text x="706" y="177" textAnchor="middle" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="706" y="177" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               核查
             </text>
 
@@ -587,56 +587,56 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             </g>
 
             {/* 派单策略(非体育单) -> 常规风控组 (下支路) */}
-            <line x1="782" y1="230" x2="782" y2="270" stroke="#635e59" strokeWidth="1.15" />
-            <polygon points="779.5,269.5 784.5,269.5 782,275" fill="#635e59" />
-            <text x="790" y="257" textAnchor="start" fill="#57534e" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <line x1="782" y1="230" x2="782" y2="270" stroke="#4f4a45" strokeWidth="1.15" />
+            <polygon points="779.5,269.5 784.5,269.5 782,275" fill="#4f4a45" />
+            <text x="790" y="257" textAnchor="start" fill="#423e3a" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               非体育分流
             </text>
             <g>
-              <rect x="726" y="275" width="112" height="42" fill="#f3f1ec" stroke="#cfcbc2" strokeWidth="1" />
-              <text x="782" y="301" textAnchor="middle" fill="#57534e" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="726" y="275" width="112" height="42" fill="#efece4" stroke="#d9d2c5" strokeWidth="1" />
+              <text x="782" y="301" textAnchor="middle" fill="#423e3a" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 常规风控组
               </text>
             </g>
             {/* 常规风控组 -> 拒绝 (水平下轨 y=306 汇入拒绝) */}
-            <path d="M 838 296 H 1044" fill="none" stroke="#635e59" strokeWidth="1.15" strokeDasharray="4 2.5" />
-            <polygon points="1043.5,293.2 1050,296 1043.5,298.8" fill="#635e59" />
+            <path d="M 838 296 H 1044" fill="none" stroke="#4f4a45" strokeWidth="1.15" strokeDasharray="4 2.5" />
+            <polygon points="1043.5,293.2 1050,296 1043.5,298.8" fill="#4f4a45" />
 
             {/* 派单策略(优先给体育组) -> 04 体育专审组 */}
             <line x1="836" y1="188" x2="872" y2="188" stroke="#1b3b82" strokeWidth="1.35" />
             <polygon points="871.5,185 878,188 871.5,191" fill="#1b3b82" />
-            <text x="857" y="177" textAnchor="middle" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="857" y="177" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               优先
             </text>
 
             {/* ==================== 第四步：04 体育专审组 (x=878..1014, cy=188) ==================== */}
             <g>
-              <rect x="878" y="142" width="136" height="92" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1" />
+              <rect x="878" y="142" width="136" height="92" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1" />
               <line x1="878" y1="142" x2="1014" y2="142" stroke="#1b3b82" strokeWidth="2.5" />
-              <text x="946" y="170" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="946" y="170" textAnchor="middle" fill="#1b3b82" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 04 体育专审
               </text>
-              <circle cx="904" cy="190" r="5.5" fill="#f3f1ec" stroke="#141413" strokeWidth="1.3" />
+              <circle cx="904" cy="190" r="5.5" fill="#efece4" stroke="#141413" strokeWidth="1.3" />
               <path d="M 896 204 C 896 198, 912 198, 912 204" fill="none" stroke="#141413" strokeWidth="1.3" strokeLinecap="round" />
-              <text x="958" y="197" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="958" y="197" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 TY 专审组
               </text>
-              <text x="946" y="219" textAnchor="middle" fill="#57534e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+              <text x="946" y="219" textAnchor="middle" fill="#423e3a" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 TY 20+10 · 3 项工具
               </text>
             </g>
 
             {/* 04 审定通过 -> 通过 (上轨 y=84) */}
-            <path d="M 946 142 V 84 H 1044" fill="none" stroke="#57534e" strokeWidth="1.2" />
-            <polygon points="1043.5,81 1050,84 1043.5,87" fill="#57534e" />
-            <text x="956" y="104" textAnchor="start" fill="#292524" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <path d="M 946 142 V 84 H 1044" fill="none" stroke="#423e3a" strokeWidth="1.2" />
+            <polygon points="1043.5,81 1050,84 1043.5,87" fill="#423e3a" />
+            <text x="956" y="104" textAnchor="start" fill="#292524" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               审定通过
             </text>
 
             {/* 04 认定套利 -> 拒绝 (下轨 y=276) */}
             <path d="M 946 234 V 276 H 1044" fill="none" stroke="#141413" strokeWidth="1.35" />
             <polygon points="1043.5,273 1050,276 1043.5,279" fill="#141413" />
-            <text x="956" y="266" textAnchor="start" fill="#141413" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="956" y="266" textAnchor="start" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               认定套利
             </text>
 
@@ -646,7 +646,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               <text x="1097" y="65" textAnchor="middle" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 通过
               </text>
-              <text x="1097" y="86" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1097" y="86" textAnchor="middle" fill="#423e3a" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 正常放行
               </text>
             </g>
@@ -656,7 +656,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               <text x="1097" y="283" textAnchor="middle" fill="#faf9f6" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 拒绝
               </text>
-              <text x="1097" y="304" textAnchor="middle" fill="#cfcbc2" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1097" y="304" textAnchor="middle" fill="#bfb7a8" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 拦截套利
               </text>
             </g>
@@ -665,30 +665,30 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             {/* 通过 -> 体验放行·巡检 */}
             <line x1="1142" y1="68" x2="1202" y2="68" stroke="#1b3b82" strokeWidth="1.3" strokeDasharray="4 3" />
             <polygon points="1201.5,65 1208,68 1201.5,71" fill="#1b3b82" />
-            <text x="1175" y="57" textAnchor="middle" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="1175" y="57" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               05 巡检
             </text>
 
             <g>
-              <rect x="1208" y="38" width="128" height="58" fill="#f3f1ec" />
+              <rect x="1208" y="38" width="128" height="58" fill="#efece4" />
               <line x1="1208" y1="38" x2="1336" y2="38" stroke="#1b3b82" strokeWidth="2.5" />
               <text x="1272" y="64" textAnchor="middle" fill="#1b3b82" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 体验放行 · 巡检
               </text>
-              <text x="1272" y="83" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1272" y="83" textAnchor="middle" fill="#423e3a" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 保障赔率体验
               </text>
             </g>
 
             {/* 拒绝 -> 降水·延迟放款 */}
-            <path d="M 1142 268 H 1172 V 188 H 1202" fill="none" stroke="#635e59" strokeWidth="1.2" />
-            <polygon points="1201.5,185 1208,188 1201.5,191" fill="#635e59" />
+            <path d="M 1142 268 H 1172 V 188 H 1202" fill="none" stroke="#4f4a45" strokeWidth="1.2" />
+            <polygon points="1201.5,185 1208,188 1201.5,191" fill="#4f4a45" />
             <g>
-              <rect x="1208" y="158" width="128" height="58" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1" />
+              <rect x="1208" y="158" width="128" height="58" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1" />
               <text x="1272" y="184" textAnchor="middle" fill="#292524" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 降水 · 延迟放款
               </text>
-              <text x="1272" y="203" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1272" y="203" textAnchor="middle" fill="#423e3a" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 限额分级调节
               </text>
             </g>
@@ -696,7 +696,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             {/* 拒绝 -> 扣盈利·封号 */}
             <line x1="1142" y1="296" x2="1202" y2="296" stroke="#141413" strokeWidth="1.35" />
             <polygon points="1201.5,293 1208,296 1201.5,299" fill="#141413" />
-            <text x="1175" y="286" textAnchor="middle" fill="#141413" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="1175" y="286" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               坐实
             </text>
             <g>
@@ -704,14 +704,14 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               <text x="1272" y="290" textAnchor="middle" fill="#faf9f6" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 扣盈利 · 封号
               </text>
-              <text x="1272" y="309" textAnchor="middle" fill="#cfcbc2" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1272" y="309" textAnchor="middle" fill="#bfb7a8" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 高危套利截断
               </text>
             </g>
 
             {/* ==================== 第六步：06 操盘复盘独立节点 (主流程下方独立节点，无连线穿插) ==================== */}
             <g>
-              <rect x="24" y="352" width="1312" height="62" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1" />
+              <rect x="24" y="352" width="1312" height="62" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1" />
               <line x1="24" y1="352" x2="1336" y2="352" stroke="#1b3b82" strokeWidth="2.5" />
               <text x="46" y="388" textAnchor="start" fill="#1b3b82" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 06 操盘复盘
@@ -719,7 +719,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               <text x="156" y="388" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 早盘/滚球抽水 8/10 对接 · 每日复查误拦与漏拦体育单
               </text>
-              <text x="556" y="388" textAnchor="start" fill="#57534e" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="556" y="388" textAnchor="start" fill="#423e3a" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
                 ➔ 核验百家赔差与危险球延迟窗口
               </text>
               <text x="828" y="388" textAnchor="start" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
@@ -750,11 +750,11 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             <div className="text-[13.5px] font-semibold text-[#1b3b82] tabular-nums">综合判断 ➔ 派单策略 ➔ 04 体育专审</div>
             <div className="grid grid-cols-2 gap-3 text-[14.5px]">
               <div>
-                <span className="text-[#57534e]">未触发</span>
+                <span className="text-[#423e3a]">未触发</span>
                 <div className="font-bold text-[#1b3b82] mt-0.5">➔ 低风险体验直放</div>
               </div>
               <div>
-                <span className="text-[#57534e]">给人核查</span>
+                <span className="text-[#423e3a]">给人核查</span>
                 <div className="font-bold text-[#141413] mt-0.5">➔ 优先体育专审组 (TY 20+10)</div>
               </div>
             </div>
@@ -764,7 +764,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             <div className="bg-[#faf9f6] p-4 space-y-1">
               <div className="font-bold text-[#1b3b82]">05 分级处置</div>
               <div className="text-[#141413] font-semibold">通过：体验放行 · 巡检</div>
-              <div className="text-[#57534e]">拒绝：降水延迟放款 / 扣盈利封号</div>
+              <div className="text-[#423e3a]">拒绝：降水延迟放款 / 扣盈利封号</div>
             </div>
             <div className="bg-[#faf9f6] p-4 space-y-1">
               <div className="font-bold text-[#141413]">06 当天操盘复盘</div>

@@ -32,11 +32,11 @@ export default function App() {
                 <h2 className="font-display text-xl sm:text-2xl font-bold text-[#141413] tracking-tight">
                   汇报结束 · 感谢审阅
                 </h2>
-                <p className="text-sm sm:text-[15px] text-[#4a4642] mt-1">
+                <p className="text-sm sm:text-[15px] text-[#423e3a] mt-1">
                   {FA.reportTitle}
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm sm:text-[15px] text-[#4a4642] tabular-nums">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm sm:text-[15px] text-[#423e3a] tabular-nums">
                 <span>
                   数据周期 <strong className="text-[#141413] font-semibold ml-1">{FA.navTitle}</strong>
                 </span>

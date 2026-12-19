@@ -98,14 +98,14 @@ const governanceItems: GovernanceItem[] = [
     name: "红利审核流程",
     riskLevel: "高风险",
     method: "系统替代",
-    actionDetails: "停掉线下群核对红利，全部转入后台工单处理。",
+    actionDetails: "关停线下群核对红利，全部转入后台工单处理。",
   },
   {
     id: "06",
     name: "审核扣款流程",
     riskLevel: "高风险",
     method: "系统替代",
-    actionDetails: "扣款由系统接口自动执行，禁止在群里发单扣款。",
+    actionDetails: "扣款由系统接口自动执行，严禁于群内下发扣款指令。",
   },
   {
     id: "07",
@@ -148,7 +148,7 @@ export const TgGovernanceSection: React.FC = () => {
   return (
     <div id="section-tg-governance" className="report-subsection-stack">
       {/* L2.1 群聊分类收口与源头减单 */}
-      <div id="section-l2.1" className="report-module-stack scroll-mt-16">
+      <div id="section-l2.1" className="report-module-stack scroll-mt-18">
         <ReportSubsectionHeader
           title="L2.1 线下群分类收口与源头减单"
           rightContent={<SectionTrail nodes={L2_GOVERNANCE_NODES} currentIndex={0} />}
@@ -156,18 +156,18 @@ export const TgGovernanceSection: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* 左侧：四类群聊处置 */}
-          <div className="lg:col-span-7 bg-[#faf9f6] p-5 sm:p-6 flex flex-col justify-between gap-3.5">
+          <div className="lg:col-span-7 bg-[#efece4]/70 p-5 sm:p-6 flex flex-col justify-between gap-3.5">
             <div className="text-[16px] font-bold text-[#141413]">
               线下群分类处置
             </div>
-            <div className="divide-y divide-[#ebe7df] flex-1">
+            <div className="divide-y divide-[#e5dfd4] flex-1">
               {governanceCategories.map((cat) => (
                 <div
                   key={cat.id}
                   className="py-3 first:pt-0 last:pb-0 grid grid-cols-[106px_92px_1fr] sm:grid-cols-[126px_104px_1fr] gap-3 items-baseline text-[14.5px]"
                 >
                   <span className="font-semibold text-[#141413] whitespace-nowrap">
-                    <span className="text-[#635e59] font-medium text-[13.5px] mr-1.5 tabular-nums">
+                    <span className="text-[#4f4a45] font-medium text-[13.5px] mr-1.5 tabular-nums">
                       {cat.id}
                     </span>
                     {cat.name}
@@ -188,16 +188,16 @@ export const TgGovernanceSection: React.FC = () => {
           </div>
 
           {/* 右侧：源头改法减单原则 */}
-          <div className="lg:col-span-5 bg-[#f3f1ec]/75 p-5 sm:p-6 flex flex-col justify-between gap-3.5">
+          <div className="lg:col-span-5 bg-[#f3f0e9] p-5 sm:p-6 flex flex-col justify-between gap-3.5">
             <div className="text-[16px] font-bold text-[#141413]">
               源头治本减单，杜绝盲目新增工单
             </div>
-            <div className="divide-y divide-[#ebe7df] flex-1 flex flex-col justify-between">
+            <div className="divide-y divide-[#e5dfd4] flex-1 flex flex-col justify-between">
               {sourceFixes.map((item) => (
                 <div key={item.id} className="py-3.5 first:pt-0 last:pb-0 space-y-1.5">
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="text-[15.5px] font-bold text-[#141413]">
-                      <span className="text-[#635e59] font-medium text-[13.5px] mr-1.5 tabular-nums">
+                      <span className="text-[#4f4a45] font-medium text-[13.5px] mr-1.5 tabular-nums">
                         {item.id}
                       </span>
                       {item.title}
@@ -210,7 +210,7 @@ export const TgGovernanceSection: React.FC = () => {
                       {item.status}
                     </span>
                   </div>
-                  <p className="text-[14.5px] text-[#57534e] leading-relaxed">
+                  <p className="text-[14.5px] text-[#423e3a] leading-relaxed">
                     问题：{item.problem}
                   </p>
                   <p className="text-[14.5px] text-[#141413] leading-relaxed tabular-nums">
@@ -224,16 +224,18 @@ export const TgGovernanceSection: React.FC = () => {
       </div>
 
       {/* L2.2 高频业务线上工单改造清单 */}
-      <div id="section-l2.2" className="report-module-stack scroll-mt-16">
+      <div id="section-l2.2" className="report-module-stack scroll-mt-18">
         <ReportSubsectionHeader
           title="L2.2 线上工单改造清单（11 项全部落地）"
           rightContent={<SectionTrail nodes={L2_GOVERNANCE_NODES} currentIndex={1} />}
         />
 
         <div className="report-thesis-rule">
-          {highlightNumbers(
-            "11 项线下流程已调整到位：[[3 项]]由支付核对替代并取消，[[1 项]]改为系统自动解锁，其余 [[7 项高敏业务]]转入后台工单留痕审批。"
-          )}
+          <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
+            {highlightNumbers(
+              "11 项线下流程已调整到位：[[3 项]]由支付核对替代并取消，[[1 项]]改为系统自动解锁，其余 [[7 项高敏业务]]转入后台工单留痕审批。"
+            )}
+          </p>
         </div>
 
         <ReportTableFrame>
@@ -252,8 +254,8 @@ export const TgGovernanceSection: React.FC = () => {
                 const isCancelled = item.method === "已取消";
                 const isHighRisk = item.riskLevel === "高风险";
                 return (
-                  <tr key={item.id} className={isCancelled ? "bg-[#f3f1ec]/35" : ""}>
-                    <td className="font-medium text-[#635e59]">{item.id}</td>
+                  <tr key={item.id} className={isCancelled ? "bg-[#efece4]/45" : ""}>
+                    <td className="font-medium text-[#4f4a45]">{item.id}</td>
                     <td className="font-semibold text-[#141413] whitespace-nowrap">
                       {item.name}
                     </td>
@@ -262,7 +264,7 @@ export const TgGovernanceSection: React.FC = () => {
                         className={
                           isHighRisk
                             ? "font-semibold text-[#141413]"
-                            : "font-medium text-[#57534e]"
+                            : "font-medium text-[#423e3a]"
                         }
                       >
                         {item.riskLevel}
@@ -272,7 +274,7 @@ export const TgGovernanceSection: React.FC = () => {
                       <span
                         className={
                           isCancelled
-                            ? "text-[#635e59] font-medium"
+                            ? "text-[#4f4a45] font-medium"
                             : isHighRisk
                               ? "text-[#1b3b82] font-semibold"
                               : "text-[#141413] font-medium"

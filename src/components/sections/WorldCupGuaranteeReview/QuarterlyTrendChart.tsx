@@ -64,11 +64,11 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
 
   return (
     <div className="w-full">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mb-2 text-[13.5px] text-[#57534e] leading-none">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mb-2 text-[14px] text-[#423e3a] leading-none">
         {chartType === "barLine" && seriesLabels ? (
           <div className="flex items-center gap-3.5">
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 bg-[#cfcbc2] inline-block shrink-0" aria-hidden="true" />
+              <span className="w-2.5 h-2.5 bg-[#bfb7a8] inline-block shrink-0" aria-hidden="true" />
               <span>{seriesLabels[0]}</span>
             </span>
             <span className="inline-flex items-center gap-1.5 text-[#1b3b82] font-medium">
@@ -81,7 +81,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
         ) : (
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 bg-[#cfcbc2] inline-block shrink-0" aria-hidden="true" />
+              <span className="w-2.5 h-2.5 bg-[#bfb7a8] inline-block shrink-0" aria-hidden="true" />
               <span>{seriesLabel ?? unit}</span>
             </span>
           </div>
@@ -118,7 +118,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                 domain={secondaryYDomain}
               />
               <Tooltip
-                cursor={{ fill: "rgba(243, 241, 236, 0.7)" }}
+                cursor={{ fill: "rgba(239, 236, 228, 0.7)" }}
                 contentStyle={chartTooltipStyle}
                 itemStyle={chartTooltipItemStyle}
                 labelFormatter={(label) => `${label}`}
@@ -136,7 +136,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
               <Bar
                 yAxisId="left"
                 dataKey="value"
-                fill="#cfcbc2"
+                fill="#bfb7a8"
                 radius={chartBarRadius.standard}
                 barSize={34}
                 isAnimationActive={false}
@@ -158,7 +158,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                       x={x + width / 2}
                       y={y - 8}
                       textAnchor="middle"
-                      fill={point.isTarget ? "#0f766e" : isLast ? "#141413" : "#57534e"}
+                      fill={point.isTarget ? "#0f766e" : isLast ? "#141413" : "#423e3a"}
                       fontSize={13.5}
                       fontWeight={point.isTarget || isLast ? 700 : 600}
                       fontFamily="var(--font-sans, sans-serif)"
@@ -175,7 +175,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                 {data.map((entry, idx) => (
                   <Cell
                     key={`barline-cell-${idx}`}
-                    fill={entry.isTarget ? "#faf9f6" : "#cfcbc2"}
+                    fill={entry.isTarget ? "#faf9f6" : "#bfb7a8"}
                     stroke={entry.isTarget ? "#0f766e" : "none"}
                     strokeWidth={entry.isTarget ? 1.8 : 0}
                     strokeDasharray={entry.isTarget ? "4 2" : undefined}
@@ -266,7 +266,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                 domain={yDomain}
               />
               <Tooltip
-                cursor={{ fill: "rgba(243, 241, 236, 0.7)" }}
+                cursor={{ fill: "rgba(239, 236, 228, 0.7)" }}
                 contentStyle={chartTooltipStyle}
                 itemStyle={chartTooltipItemStyle}
                 labelFormatter={(label) => `${label}`}
@@ -277,7 +277,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
               />
               <Bar
                 dataKey="value"
-                fill="#cfcbc2"
+                fill="#bfb7a8"
                 radius={chartBarRadius.standard}
                 barSize={34}
                 isAnimationActive={false}
@@ -292,7 +292,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                       x={x + width / 2}
                       y={y - 9}
                       textAnchor="middle"
-                      fill={isLast ? "#1b3b82" : "#57534e"}
+                      fill={isLast ? "#1b3b82" : "#423e3a"}
                       fontSize={13.5}
                       fontWeight={isLast ? 700 : 600}
                       fontFamily="var(--font-sans, sans-serif)"
@@ -309,7 +309,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                 {data.map((_, idx) => (
                   <Cell
                     key={`bar-cell-${idx}`}
-                    fill={idx === data.length - 1 ? chartSeriesColors.secondary : "#cfcbc2"}
+                    fill={idx === data.length - 1 ? chartSeriesColors.secondary : "#bfb7a8"}
                   />
                 ))}
               </Bar>

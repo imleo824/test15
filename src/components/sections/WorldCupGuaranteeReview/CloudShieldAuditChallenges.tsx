@@ -15,11 +15,11 @@ interface ChallengeItem {
 const systemSpecificItems: ChallengeItem[] = [
   {
     id: "01",
-    title: "无关联跨平台场馆对打",
+    title: "无关联跨平台对打",
     difficulty: "大",
     frequency: "高",
     status: "开发中",
-    detail: "隐蔽型无关联及跨平台联合对打，现有单平台特征难以覆盖。",
+    detail: "隐蔽型无关联与跨平台联合对打识别复杂，现有单平台特征仍难以全面覆盖。",
   },
   {
     id: "02",
@@ -27,7 +27,7 @@ const systemSpecificItems: ChallengeItem[] = [
     difficulty: "大",
     frequency: "低",
     status: "开发中",
-    detail: "场馆异常派彩或余额异常多出资金，现有接口尚难校验。",
+    detail: "三方场馆异常派彩或余额异常多出资金，现有对账接口仍缺前置校验与拦截能力。",
   },
 ];
 
@@ -38,15 +38,15 @@ const manualSpecificItems: ChallengeItem[] = [
     difficulty: "小",
     frequency: "高",
     status: "待调整考核",
-    detail: "转人工多为高危复杂单、需时更长，重压逼迫求快；且多数单已系统秒放，不拖累全盘均长。",
+    detail: "转人工多为高危复杂单、需时更长，重压求快易引漏放，且秒放已保大盘均长。",
   },
   {
     id: "02",
-    title: "审核质量追责不够严厉",
+    title: "审核质量追责偏轻",
     difficulty: "中",
     frequency: "高",
     status: "待制度落地",
-    detail: "质检出错后缺乏额外处罚乃至淘汰开除机制，追责偏轻难以形成刚性约束。",
+    detail: "质检出错后尚缺阶梯式处罚与末位淘汰开除机制，追责偏轻难形成刚性约束。",
   },
 ];
 
@@ -57,7 +57,7 @@ const sharedProblemItems: ChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "待规则清理",
-    detail: "数十条口头及线下规则（代存算红利、额外流水、特殊超额红利等）系统无法识别，同时拖慢人工判单并增加漏判风险。",
+    detail: "数十条线下口头规则（代存红利、额外流水等）系统难识别，同时拖慢人工判单。",
   },
   {
     id: "02",
@@ -65,7 +65,7 @@ const sharedProblemItems: ChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "待技术解决",
-    detail: "系统自动统计已完成流水存在明显偏差（提出一年余暂未根治），人工逐笔核算复杂易算错（不含流水后人工错误率由 0.880% 降至 0.190%）。",
+    detail: "系统自动统计流水偏差久未根治，人工核对极易错算（剔除后差错率 [[0.880% ➔ 0.190%]]）。",
   },
 ];
 
@@ -218,12 +218,12 @@ export const CloudShieldAuditChallenges: React.FC = () => {
           <div className="space-y-3 text-[14.5px] sm:text-[15px] text-[#292524] leading-[1.72]">
             <p>
               {highlightNumbers(
-                "以 12 月质检数据为例：人工含流水错误率为 [[0.880%]]（16,992 错 / 191.2 万单），剔除流水计算后骤降至 [[0.190%]]，[[降幅达 4.6 倍]]。"
+                "以 12 月质检数据为例：人工含流水差错率为 [[0.880%]]（16,992 错 / 191.2 万单），剔除流水计算后骤降至 [[0.190%]]，[[降幅达 4.6 倍]]。"
               )}
             </p>
             <p>
               {highlightNumbers(
-                "同期云盾系统含流水错误率仅 [[0.069%]]、不含流水低至 [[0.058%]]，两者差错率均不到人工的 [[1/10]]；[[根治系统流水统计]]是当前压降人工错单的最大杠杆。"
+                "同期云盾系统含流水差错率仅 [[0.069%]]、不含流水低至 [[0.058%]]，两者差错率均不到人工的 [[1/10]]；[[根治系统流水统计]]是当前压降人工错单的最大杠杆。"
               )}
             </p>
           </div>

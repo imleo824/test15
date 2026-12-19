@@ -82,14 +82,14 @@ const StageBlock: React.FC<{
       {/* 精简分点（横排多栏结构，无边框留白面块） */}
       {block.points.length > 0 && (
         <div
-          className={`grid grid-cols-1 ${
+          className={`grid grid-cols-1 items-stretch ${
             block.points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
           } gap-4 sm:gap-5`}
         >
           {block.points.map((pt, idx) => (
             <div
               key={pt.label}
-              className={`p-5 sm:p-6 space-y-2 ${
+              className={`p-5 sm:p-6 flex flex-col gap-2 ${
                 isOutcome ? "bg-[#efece4]" : "bg-[#f3f0e9]"
               }`}
             >
@@ -102,12 +102,12 @@ const StageBlock: React.FC<{
                       : "text-[#141413]"
                 }`}
               >
-                <span className="text-[#4f4a45] font-semibold text-[14px] mr-2 tabular-nums">
+                <span className="text-[#4f4a45] font-semibold text-[14.5px] mr-2 tabular-nums">
                   0{idx + 1}
                 </span>
                 {pt.label}
               </div>
-              <p className="text-[15px] sm:text-[16px] text-[#292524] leading-[1.72]">
+              <p className="text-[15.5px] sm:text-[16px] text-[#292524] leading-[1.72]">
                 {highlightNumbers(pt.text)}
               </p>
             </div>
@@ -251,19 +251,19 @@ export const ChapterNextFocusSection: React.FC<ChapterNextFocusSectionProps> = (
 
       {points && points.length > 0 && (
         <div
-          className={`grid grid-cols-1 ${
+          className={`grid grid-cols-1 items-stretch ${
             points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
           } gap-4 sm:gap-5`}
         >
           {points.map((pt, idx) => (
-            <div key={pt.label} className="bg-[#f3f0e9] p-5 sm:p-6 space-y-2">
+            <div key={pt.label} className="bg-[#f3f0e9] p-5 sm:p-6 flex flex-col gap-2">
               <div className="text-[16.5px] sm:text-[17.5px] font-bold text-[#9a3412] leading-snug">
-                <span className="text-[#4f4a45] font-semibold text-[14px] mr-2 tabular-nums">
+                <span className="text-[#4f4a45] font-semibold text-[14.5px] mr-2 tabular-nums">
                   0{idx + 1}
                 </span>
                 {pt.label}
               </div>
-              <p className="text-[15px] sm:text-[16px] text-[#292524] leading-[1.72]">
+              <p className="text-[15.5px] sm:text-[16px] text-[#292524] leading-[1.72]">
                 {highlightNumbers(pt.text)}
               </p>
             </div>
@@ -313,22 +313,22 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
   ];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-5 tabular-nums">
+    <div className="grid grid-cols-1 lg:grid-cols-3 items-stretch divide-y lg:divide-y-0 lg:divide-x divide-[#e5dfd4] bg-[#f3f0e9] tabular-nums">
       {columns.map((col) => (
-        <div key={col.index} className={`p-5 sm:p-6 flex flex-col gap-3.5 ${col.bgClass}`}>
+        <div key={col.index} className={`p-5 sm:px-6 sm:py-5 flex flex-col gap-3 ${col.bgClass}`}>
           <div className="space-y-1.5">
             <div className={`text-[14px] font-bold tracking-wide ${col.accentColor}`}>
               <span className="mr-1.5">{col.index}</span>
               {col.title}
             </div>
-            <div className="text-[15.5px] sm:text-[16.5px] font-bold text-[#141413] leading-[1.52]">
+            <div className="text-[15.5px] sm:text-[16.5px] font-bold text-[#141413] leading-[1.52] lg:min-h-[50px]">
               {highlightNumbers(col.block.summary)}
             </div>
           </div>
 
-          <div className="pt-1 space-y-2 text-[15px] leading-[1.68]">
+          <div className="pt-0.5 space-y-2.5 text-[15px] leading-[1.68]">
             {col.block.points.map((pt) => (
-              <div key={pt.label} className="text-[#423e3a]">
+              <div key={pt.label} className="text-[#423e3a] lg:min-h-[50px]">
                 <span className="font-bold text-[#141413] mr-1">{pt.label}：</span>
                 <span>{highlightNumbers(pt.text)}</span>
               </div>
@@ -352,10 +352,10 @@ export interface OutcomeMetricRowData {
 }
 
 export const METRIC_SUBGRID_CLASS =
-  "sm:grid-cols-[108px_78px_82px_76px_80px] xl:grid-cols-[116px_84px_88px_84px_88px] gap-x-3.5 xl:gap-x-4.5";
+  "sm:grid-cols-[124px_78px_82px_76px_80px] xl:grid-cols-[132px_84px_88px_84px_88px] gap-x-3.5 xl:gap-x-4.5";
 
 export const METRIC_OUTER_GRID_CLASS =
-  "lg:grid-cols-[488px_minmax(0,1fr)] xl:grid-cols-[544px_minmax(0,1fr)] gap-x-6 xl:gap-x-7";
+  "lg:grid-cols-[504px_minmax(0,1fr)] xl:grid-cols-[560px_minmax(0,1fr)] gap-x-6 xl:gap-x-7";
 
 export const OutcomeMetricRow: React.FC<{
   item: OutcomeMetricRowData;
@@ -367,24 +367,24 @@ export const OutcomeMetricRow: React.FC<{
 
   return (
     <div
-      className={isSecondary ? "pt-3.5 mt-3.5 border-t border-[#ebe7df]" : ""}
+      className={isSecondary ? "pt-3.5 mt-3.5 border-t border-[#e5dfd4]" : ""}
     >
       {/* 移动端：diff 模式 4 列 / milestone 模式 3 列 */}
       <div className="sm:hidden">
-        <div className="text-[14.5px] font-semibold text-[#57534e] mb-2">{item.target}</div>
+        <div className="text-[15px] font-semibold text-[#423e3a] mb-2">{item.target}</div>
         {item.milestoneMode ? (
           <div className="grid grid-cols-3 gap-2 tabular-nums">
             <div>
-              <div className="text-[13.5px] text-[#57534e] mb-0.5">{beforeLabel}</div>
-              <div className="text-[15.5px] font-medium text-[#635e59] leading-none">{item.before}</div>
+              <div className="text-[14px] text-[#423e3a] mb-0.5">{beforeLabel}</div>
+              <div className="text-[15.5px] font-medium text-[#4f4a45] leading-none">{item.before}</div>
             </div>
             <div>
-              <div className="text-[13.5px] text-[#57534e] mb-0.5">{afterLabel}</div>
+              <div className="text-[14px] text-[#423e3a] mb-0.5">{afterLabel}</div>
               <div className="text-[16.5px] font-bold text-[#141413] leading-none">{item.after}</div>
             </div>
             <div>
-              <div className="text-[13.5px] text-[#57534e] mb-0.5">状态 / 构成</div>
-              <div className={`text-[14px] font-bold leading-tight ${item.accentChange !== false ? "text-[#1b3b82]" : "text-[#141413]"}`}>
+              <div className="text-[14px] text-[#423e3a] mb-0.5">状态 / 构成</div>
+              <div className={`text-[14.5px] font-bold leading-tight ${item.accentChange !== false ? "text-[#1b3b82]" : "text-[#141413]"}`}>
                 {item.delta ? `${item.delta} · ${item.change}` : item.change}
               </div>
             </div>
@@ -392,23 +392,23 @@ export const OutcomeMetricRow: React.FC<{
         ) : (
           <div className="grid grid-cols-4 gap-2 tabular-nums">
             <div>
-              <div className="text-[13.5px] text-[#57534e] mb-0.5">{beforeLabel}</div>
-              <div className="text-[16px] font-medium text-[#635e59] leading-none">{item.before}</div>
+              <div className="text-[14px] text-[#423e3a] mb-0.5">{beforeLabel}</div>
+              <div className="text-[16px] font-medium text-[#4f4a45] leading-none">{item.before}</div>
             </div>
             <div>
-              <div className="text-[13.5px] text-[#57534e] mb-0.5">{afterLabel}</div>
+              <div className="text-[14px] text-[#423e3a] mb-0.5">{afterLabel}</div>
               <div className="text-[17px] font-bold text-[#141413] leading-none">{item.after}</div>
             </div>
             <div>
-              <div className="text-[13.5px] text-[#57534e] mb-0.5">变化</div>
+              <div className="text-[14px] text-[#423e3a] mb-0.5">变化</div>
               <div className="text-[16px] font-semibold text-[#292524] leading-none">{item.delta}</div>
             </div>
             <div>
-              <div className="text-[13.5px] text-[#57534e] mb-0.5">幅度</div>
+              <div className="text-[14px] text-[#423e3a] mb-0.5">幅度</div>
               <div className="leading-none">
                 <span
                   className={`font-bold ${
-                    isTextualChange ? "text-[14px]" : "text-[16.5px]"
+                    isTextualChange ? "text-[14.5px]" : "text-[16.5px]"
                   } ${item.accentChange !== false ? "text-[#1b3b82]" : "text-[#141413]"}`}
                 >
                   {item.change}
@@ -421,15 +421,15 @@ export const OutcomeMetricRow: React.FC<{
 
       {/* 平板 / 桌面端：左文右数精密对齐（0.2 / 2.0 / 3.0 全篇统一） */}
       <div className={`hidden sm:grid ${METRIC_SUBGRID_CLASS} items-baseline`}>
-        <div className="text-[14px] xl:text-[14.5px] font-semibold text-[#57534e] whitespace-nowrap">
+        <div className="text-[14.5px] xl:text-[15px] font-semibold text-[#423e3a] whitespace-nowrap">
           {item.target}
         </div>
 
         <div
           className={`text-right tabular-nums tracking-tight leading-none whitespace-nowrap ${
             item.milestoneMode
-              ? "text-[15.5px] xl:text-[16.5px] font-medium text-[#635e59]"
-              : "text-[17.5px] xl:text-[18.5px] font-medium text-[#635e59]"
+              ? "text-[15.5px] xl:text-[16.5px] font-medium text-[#4f4a45]"
+              : "text-[17.5px] xl:text-[18.5px] font-medium text-[#4f4a45]"
           }`}
         >
           {item.before}
@@ -448,12 +448,12 @@ export const OutcomeMetricRow: React.FC<{
         {item.milestoneMode ? (
           <div className="col-span-2 text-right leading-none whitespace-nowrap tabular-nums">
             {item.delta && (
-              <span className="text-[13.5px] xl:text-[14px] font-medium text-[#57534e] mr-2">
+              <span className="text-[14px] font-medium text-[#423e3a] mr-2">
                 {item.delta}
               </span>
             )}
             <span
-              className={`text-[14px] xl:text-[14.5px] font-bold ${
+              className={`text-[14.5px] font-bold ${
                 item.accentChange !== false ? "text-[#1b3b82]" : "text-[#141413]"
               }`}
             >

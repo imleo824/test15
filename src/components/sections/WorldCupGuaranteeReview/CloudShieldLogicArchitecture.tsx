@@ -14,27 +14,27 @@ const strategyPillars = [
   {
     ref: "01",
     name: "上标策略",
-    detail: "提款前自动打标，跨站标出同伙",
+    detail: "提款前自动打标，跨站提前标出关联同伙",
   },
   {
     ref: "2.2",
     name: "系统审核",
-    detail: "[[8 类游戏 × 16 维]]风控矩阵（52 项策略 + 108 项特征），秒放或转审",
+    detail: "[[8×16]] 风控矩阵（52 规则），秒放或转审",
   },
   {
     ref: "2.3",
     name: "系统派单",
-    detail: "按订单和人员 5 项条件即时配人",
+    detail: "按订单与人员 5 项条件即时精准配人",
   },
   {
     ref: "2.5",
     name: "人工复审",
-    detail: "只筛高危和异常初审单，放款前止损",
+    detail: "仅筛高危与异常初审单，放款前拦截止损",
   },
   {
     ref: "05",
     name: "违规策略",
-    detail: "放行后继续扫描，预警或调接口扣款",
+    detail: "放行后持续扫描，依级预警或调接口扣款",
   },
 ];
 
@@ -42,12 +42,12 @@ const governancePillars = [
   {
     index: "01",
     name: "数据结构化",
-    detail: "将线下靠人约束的流程、特殊规则与零散备注转为标准字段，不再人工拼表",
+    detail: "线下口头流程、特殊规则与零散备注转为标准字段入库",
   },
   {
     index: "02",
     name: "链路连续与丰富度",
-    detail: "补齐线上断点与线下记录，直连场馆和跨站特征补全依据",
+    detail: "补齐线上断点与线下记录，直连场馆和跨站特征补依据",
   },
   {
     index: "03",
@@ -57,7 +57,7 @@ const governancePillars = [
   {
     index: "04",
     name: "数据准确性",
-    detail: "清洗口径冲突、脏数据与人工误记，校核特殊规则边界，保证算分准确",
+    detail: "清洗口径冲突与人工误记，校核规则边界确保算分精准",
   },
 ];
 
@@ -90,8 +90,8 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
                   className="bg-[#efece4] px-3 py-2.5 flex items-center justify-between gap-1"
                 >
                   <div className="min-w-0">
-                    <div className="text-[13px] font-semibold text-[#1b3b82] leading-none">{node.step}</div>
-                    <div className="text-[14.5px] font-bold text-[#141413] mt-1.5 whitespace-nowrap">
+                    <div className="text-[13.5px] font-semibold text-[#1b3b82] leading-none">{node.step}</div>
+                    <div className="text-[15px] font-bold text-[#141413] mt-1.5 whitespace-nowrap">
                       {node.name}
                     </div>
                   </div>
@@ -125,14 +125,14 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
                 <div className="text-[17.5px] font-bold text-[#141413]">策略制定</div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 tabular-nums">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-stretch tabular-nums">
                 {strategyPillars.map((item) => (
-                  <div key={item.ref} className="bg-[#faf9f6] px-3.5 py-3 space-y-1.5">
-                    <div className="text-[15px] font-bold text-[#141413] whitespace-nowrap">
-                      <span className="text-[#0f766e] font-semibold text-[13.5px] mr-1.5">{item.ref}</span>
+                  <div key={item.ref} className="bg-[#faf9f6] px-3.5 py-3 flex flex-col gap-1.5">
+                    <div className="text-[15.5px] font-bold text-[#141413] whitespace-nowrap">
+                      <span className="text-[#0f766e] font-semibold text-[14px] mr-1.5">{item.ref}</span>
                       {item.name}
                     </div>
-                    <p className="text-[13.5px] text-[#292524] leading-[1.65]">
+                    <p className="text-[14.5px] text-[#292524] leading-[1.68]">
                       {highlightNumbers(item.detail)}
                     </p>
                   </div>
@@ -157,14 +157,14 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
                   )}
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 tabular-nums">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch tabular-nums">
                   {governancePillars.map((item) => (
-                    <div key={item.index} className="bg-[#faf9f6] px-4 py-3 space-y-1.5">
-                      <div className="text-[15px] font-bold text-[#141413] whitespace-nowrap">
-                        <span className="text-[#4f4a45] font-semibold text-[13.5px] mr-1.5">{item.index}</span>
+                    <div key={item.index} className="bg-[#faf9f6] px-4 py-3 flex flex-col gap-1.5">
+                      <div className="text-[15.5px] font-bold text-[#141413] whitespace-nowrap">
+                        <span className="text-[#4f4a45] font-semibold text-[14px] mr-1.5">{item.index}</span>
                         {item.name}
                       </div>
-                      <p className="text-[13.5px] text-[#292524] leading-[1.65]">
+                      <p className="text-[14.5px] text-[#292524] leading-[1.68]">
                         {item.detail}
                       </p>
                     </div>

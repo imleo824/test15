@@ -45,7 +45,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
     const ordered = [...payload].reverse();
     return (
       <div style={chartTooltipStyle} className="p-3.5 space-y-2 min-w-[220px]">
-        <div className="border-b border-[#ebe7df] pb-1.5 font-semibold text-[#141413] text-[15px]">
+        <div className="border-b border-[#d9d2c5] pb-1.5 font-semibold text-[#141413] text-[15px]">
           {label} · 审单主体结构
         </div>
         <div className="space-y-1 text-[14px] tabular-nums">
@@ -93,7 +93,7 @@ const renderInnerStackLabel =
         y={y + height / 2 + 5}
         textAnchor="middle"
         fill={fill}
-        fontSize={12.5}
+        fontSize={13}
         fontWeight={isLast ? 700 : 600}
         fontFamily="var(--font-sans, sans-serif)"
       >
@@ -139,7 +139,7 @@ const renderOutsourceTopLabel = (props: any) => {
       y={y + height / 2 + 4.5}
       textAnchor="middle"
       fill="#292524"
-      fontSize={12.5}
+      fontSize={13}
       fontWeight={600}
       fontFamily="var(--font-sans, sans-serif)"
     >
@@ -149,17 +149,17 @@ const renderOutsourceTopLabel = (props: any) => {
 };
 
 const renderStackedLegend = () => (
-  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14px] text-[#292524]">
+  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14.5px] text-[#292524]">
     <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
       <span className="h-2.5 w-2.5 bg-[#1b3b82] shrink-0" />
       <span>系统审核（1–8 月均值 49.77% ➔ 12 月 65.00%）</span>
     </div>
-    <div className="flex items-center gap-1.5 font-medium text-[#57534e]">
-      <span className="h-2.5 w-2.5 bg-[#635e59] shrink-0" />
+    <div className="flex items-center gap-1.5 font-medium text-[#423e3a]">
+      <span className="h-2.5 w-2.5 bg-[#4f4a45] shrink-0" />
       <span>总部审核（1–8 月均值 40.11% ➔ 12 月 35.00%）</span>
     </div>
-    <div className="flex items-center gap-1.5 font-medium text-[#57534e]">
-      <span className="h-2.5 w-2.5 bg-[#cfcbc2] shrink-0" />
+    <div className="flex items-center gap-1.5 font-medium text-[#423e3a]">
+      <span className="h-2.5 w-2.5 bg-[#bfb7a8] shrink-0" />
       <span>外包审核（1–8 月均值 10.12% ➔ 12 月 0.00%）</span>
     </div>
   </div>
@@ -199,7 +199,7 @@ export const SmartDispatchOrderStructure: React.FC = () => {
                 axisLine={false}
                 tickLine={false}
               />
-              <Tooltip cursor={{ fill: "rgba(243, 241, 236, 0.7)" }} content={<CustomTooltip />} />
+              <Tooltip cursor={{ fill: "rgba(239, 236, 228, 0.7)" }} content={<CustomTooltip />} />
               <Legend content={renderStackedLegend} />
 
               <Bar
@@ -215,7 +215,7 @@ export const SmartDispatchOrderStructure: React.FC = () => {
                 dataKey="hq"
                 name="总部审核"
                 stackId="share"
-                fill="#635e59"
+                fill="#4f4a45"
                 isAnimationActive={false}
               >
                 <LabelList dataKey="hq" content={renderInnerStackLabel(28, "#faf9f6")} />
@@ -224,7 +224,7 @@ export const SmartDispatchOrderStructure: React.FC = () => {
                 dataKey="outsource"
                 name="外包审核"
                 stackId="share"
-                fill="#cfcbc2"
+                fill="#bfb7a8"
                 isAnimationActive={false}
               >
                 <LabelList dataKey="outsource" content={renderOutsourceTopLabel} />

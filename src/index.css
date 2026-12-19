@@ -5,8 +5,8 @@
   --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
 
   /* 报告字号梯队：拉开注释/表头/正文/各级标题之间的对比度 */
-  --text-2xs: 0.75rem;    /* 12px */
-  --text-xs: 0.8125rem;   /* 13px */
+  --text-2xs: 0.8125rem;  /* 13px */
+  --text-xs: 0.84375rem;  /* 13.5px */
   --text-sm: 0.875rem;    /* 14px */
   --text-base: 1rem;      /* 16px */
   --text-lg: 1.1875rem;   /* 19px */
@@ -241,6 +241,10 @@
     text-wrap: balance;
   }
 
+  .report-chapter-title > p {
+    max-width: 58rem;
+  }
+
   .report-section-header {
     padding-bottom: 0;
     margin-bottom: 0;
@@ -316,6 +320,7 @@
     color: var(--report-body);
     line-height: 1.74;
     font-size: inherit;
+    max-width: 58rem;
   }
 
   .report-note strong,
@@ -327,16 +332,17 @@
   .report-shell .report-core-underline,
   .report-core-underline {
     color: var(--report-ink-deep);
-    font-weight: 700;
+    font-weight: 600;
     display: inline;
     text-decoration: none;
   }
 
   .report-shell p:not(.report-no-underline) .report-core-underline {
     text-decoration-line: underline;
-    text-decoration-color: rgba(27, 59, 130, 0.62);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 3px;
+    text-decoration-color: rgba(27, 59, 130, 0.28);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-skip-ink: auto;
   }
 
   .report-shell .report-number {
@@ -361,6 +367,10 @@
     color: var(--report-body);
     font-size: 17px;
     line-height: 1.74;
+  }
+
+  .report-thesis-rule > p {
+    max-width: 58rem;
   }
 
   /* ==========================================================================
@@ -437,7 +447,7 @@
 
   .report-standard-table td {
     padding: 14px 14px;
-    border-bottom: 1px solid #e4dfd5;
+    border-bottom: 1px solid var(--report-line-subtle);
     vertical-align: top;
     color: var(--report-body);
   }
@@ -500,7 +510,7 @@
   }
 
   .report-data-table tbody td {
-    border-bottom: 1px solid #e4dfd5;
+    border-bottom: 1px solid var(--report-line-subtle);
   }
 
   .report-data-table tbody tr:last-child td {

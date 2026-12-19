@@ -47,8 +47,8 @@ const actionPlanRows: ActionPlanRow[] = [
     task: "修准流水并清理线下规则",
     status: "待技术/规则清理",
     statusTone: "pending",
-    action: "联合技术根治系统已完成流水计算错误（历史遗留口径问题），并梳理清退[[口头/线下特殊规则]]（代存算红利、额外流水等）。",
-    closureTarget: "消除流水口径偏差导致的无效人工核对与误判（人工不含流水净错误率仅 [[0.190%]]，含流水为 [[0.880%]]）。",
+    action: "联合技术根治系统「已完成流水」口径偏差（历史遗留问题），并梳理清退[[口头/线下特殊规则]]（代存算红利、额外流水等）。",
+    closureTarget: "消除流水口径偏差导致的无效人工核对与误判（人工不含流水净差错率仅 [[0.190%]]，含流水为 [[0.880%]]）。",
     milestone: "[[27 Q1]] 落地",
   },
   {
@@ -62,12 +62,21 @@ const actionPlanRows: ActionPlanRow[] = [
   },
   {
     track: "04 安全合规加固",
-    task: "补齐 L0/L1 收口、关停低敏群与红利校验",
+    task: "L0 扩面与 L1 跨体系收口",
     status: "试点跑通 · 待扩面",
     statusTone: "pending",
-    action: "推动 L0 [[「绑定关系权限」]]由维护部（WH）试点向全沟通角色扩面并上线[[「凭单查询」]]、统一 L1 财务中台等跨体系字段口径、落地低敏群迁出关停，并针对红利流水错派反弹上线[[前置二次校验]]。",
-    closureTarget: "落实[[「按绑定、按单授权、审完即销」]]与线下群清零，减少跨系统漏管并遏制红利流水错派（Q3 环比 +152%、Q4 已回落 [[28.2%]]）。",
-    milestone: "维护部已跑通 · [[27 Q1]] 分批扩面",
+    action: "推动 L0 [[「绑定关系权限」]]由维护部（WH）试点向全沟通角色扩面并上线[[「凭单查询」]]；协同财务中台等独立体系盘清敏感字段、[[统一字段与权限口径收口]]。",
+    closureTarget: "落实[[「按绑定、按单授权、审完即销」]]与最小必要查看权，消除跨体系敏感信息漏管盲区。",
+    milestone: "WH 已跑通 · [[27 Q1]] 扩面",
+  },
+  {
+    track: "04 安全合规加固",
+    task: "L2 低敏销群与 L3 红利校验",
+    status: "待技术/协同落地",
+    statusTone: "pending",
+    action: "协同对接方上线工单后迁出关停[[低敏咨询群]]、修准提款流水口径透传；补齐[[红利流水错派前置二次校验]]。",
+    closureTarget: "低敏群全面销群并压降约 [[30%]] 无效咨询单，遏制红利流水错派反弹（Q4 已回落 [[28.2%]] 至 [[12.30 万]]）。",
+    milestone: "[[27 年 1 月]]起陆续上线",
   },
 ];
 
@@ -166,47 +175,47 @@ export const FuturePlansSection: React.FC = () => {
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={3} />}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-5 tabular-nums">
-          <div className="bg-[#efece4] p-5 sm:p-6 space-y-2.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-5 items-stretch tabular-nums">
+          <div className="bg-[#efece4] p-5 sm:p-6 flex flex-col gap-2.5">
             <div className="text-[14px] font-semibold text-[#1b3b82]">前提 01 · 先释放空间，再调编制</div>
             <div className="text-[17px] font-bold text-[#141413] leading-snug">
-              系统直出升至 75% 后，再同步精简人工队列
+              系统直出升至 75% 后，再同步调优人工编制
             </div>
             <p className="text-[15px] text-[#292524] leading-[1.72]">
-              {highlightNumbers("先压降强关联误拦并清理线下特殊规则、[[释放 10% 人工空间]]，再调优团队规模，确保不因减人影响时效。")}
+              {highlightNumbers("先压降强关联误拦并清理线下特殊规则，释放 [[10%]] 人工空间后再调规模，确保不因减人影响时效。")}
             </p>
           </div>
 
-          <div className="bg-[#efece4] p-5 sm:p-6 space-y-2.5">
+          <div className="bg-[#efece4] p-5 sm:p-6 flex flex-col gap-2.5">
             <div className="text-[14px] font-semibold text-[#9a3412]">前提 02 · 质量追责与不误伤并重</div>
             <div className="text-[17px] font-bold text-[#141413] leading-snug">
-              修准流水 + 严格质量追责 + 守住正常户体验
+              修准流水、压实追责与守住正常户体验
             </div>
             <p className="text-[15px] text-[#292524] leading-[1.72]">
               {highlightNumbers(
-                "每周调参守住[[低风险秒放率]]，人工端用修准流水、红利前置校验与[[刚性质量追责]]压降差错，避免误拦正常用户。"
+                "每周调参守住[[低风险秒放率]]，人工端依托修准流水、红利前置校验与[[刚性追责]]，压降差错并防误伤。"
               )}
             </p>
           </div>
 
-          <div className="bg-[#efece4] p-5 sm:p-6 space-y-2.5">
+          <div className="bg-[#efece4] p-5 sm:p-6 flex flex-col gap-2.5">
             <div className="text-[14px] font-semibold text-[#141413]">前提 03 · 代理云盾先稳后推</div>
             <div className="text-[17px] font-bold text-[#141413] leading-snug">
-              完成初期误报整改后，切换随机派单
+              先清零代理云盾误报，再推行随机派单
             </div>
             <p className="text-[15px] text-[#292524] leading-[1.72]">
-              {highlightNumbers("随机派单可阻断固定对接，但须[[先清零代理云盾初期误报]]与规则异常，防止影响正常代理结算体验。")}
+              {highlightNumbers("随机派单可阻断固定对接，但须[[先清零代理云盾误报]]与规则异常，避免集中切换影响正常代理结算。")}
             </p>
           </div>
 
-          <div className="bg-[#efece4] p-5 sm:p-6 space-y-2.5">
+          <div className="bg-[#efece4] p-5 sm:p-6 flex flex-col gap-2.5">
             <div className="text-[14px] font-semibold text-[#0f766e]">前提 04 · 跨部门协同与资源拍板</div>
             <div className="text-[17px] font-bold text-[#141413] leading-snug">
-              财务中台收口字段 + 发文废止口头规则 + 优先排期
+              收口中台字段、废止口头规则与高优排期
             </div>
             <p className="text-[15px] text-[#292524] leading-[1.72]">
               {highlightNumbers(
-                "协调业务线[[正式发文废止线下口头规则]]、推动财务中台等独立体系统一敏感字段收口，并将流水修复、红利前置校验与低敏工单切换列为 [[27 Q1]] [[技术高优排期]]。"
+                "协同[[发文废止口头规则]]、推动财务中台字段收口，将流水修复与前置校验列为 [[27 Q1]] [[高优排期]]。"
               )}
             </p>
           </div>

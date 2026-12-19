@@ -276,14 +276,14 @@ export const AuditOverviewAgentInterception: React.FC = () => {
   const maxMonthTotal = Math.max(...processedData.map((item) => item.totalVal));
 
   return (
-    <div id="section-audit-agent-interception" className="report-module-stack scroll-mt-16">
+    <div id="section-audit-agent-interception" className="report-module-stack scroll-mt-18">
       <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-1">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-[14px] font-bold text-[#1b3b82] tabular-nums">04</span>
           <h4 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tracking-tight">
             代理拦截分析
           </h4>
-          <span className="text-[13.5px] font-medium text-[#57534e]">
+          <span className="text-[14px] font-medium text-[#423e3a]">
             1–12 月全口径 · 万元（Q3 占 5,854.86 万）
           </span>
         </div>
@@ -291,46 +291,48 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       </div>
 
       <div className="report-thesis-rule">
-        {highlightNumbers(
-          "[[佣金套利居首、Q4 明显退潮]]：全年代理累计拦截 [[17,739.2 万]]（[[基础与额外佣金占 66.90%]]）；经 7–8 月清查达峰后，Q4 逐月收敛至 [[1,015.0 万]]。"
-        )}
+        <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
+          {highlightNumbers(
+            "[[佣金套利居首、Q4 明显退潮]]：全年代理累计拦截 [[17,739.2 万]]（[[基础与额外佣金占 66.90%]]）；经 7–8 月清查达峰后，Q4 逐月收敛至 [[1,015.0 万]]。"
+          )}
+        </p>
       </div>
 
       {/* 结构结论先行 + 三项核心指标 */}
-      <div className="bg-[#f3f1ec]/70 px-6 sm:px-8 py-6 space-y-5">
+      <div className="bg-[#efece4]/70 px-6 sm:px-8 py-6 space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-6 tabular-nums">
           <div className="space-y-1.5">
-            <div className="text-[13.5px] font-medium text-[#57534e]">
+            <div className="text-[14px] font-medium text-[#423e3a]">
               全年代理累计拦截（Q3 占 5,854.86 万 · Q4 3,245.0 万）
             </div>
             <div className="text-3xl sm:text-[32px] font-bold text-[#141413] tracking-tight leading-none">
               17,739.2 万
             </div>
-            <div className="text-[13.5px] text-[#57534e] pt-0.5">
+            <div className="text-[13.5px] text-[#423e3a] pt-0.5">
               月均 1,478.3 万 · 12 月回落至 1,015.0 万
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <div className="text-[13.5px] font-medium text-[#57534e]">核心拦截项（基础 + 额外佣金）</div>
+            <div className="text-[14px] font-medium text-[#423e3a]">核心拦截项（基础 + 额外佣金）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#1b3b82] leading-none">66.90%</strong>
-              <span className="text-[14px] text-[#57534e]">合计 11,868.2 万</span>
+              <span className="text-[14px] text-[#423e3a]">合计 11,868.2 万</span>
             </div>
-            <div className="text-[13.5px] text-[#57534e] pt-0.5">额外 38.59% · 基础 28.31%</div>
+            <div className="text-[13.5px] text-[#423e3a] pt-0.5">额外 38.59% · 基础 28.31%</div>
           </div>
 
           <div className="space-y-1.5">
-            <div className="text-[13.5px] font-medium text-[#57534e]">年内异常峰值（8 月单月）</div>
+            <div className="text-[14px] font-medium text-[#423e3a]">年内异常峰值（8 月单月）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">2,855.5 万</strong>
-              <span className="text-[14px] text-[#57534e]">占全年 16.10%</span>
+              <span className="text-[14px] text-[#423e3a]">占全年 16.10%</span>
             </div>
-            <div className="text-[13.5px] text-[#57534e] pt-0.5">7 月人头费单月占全年 48.01%</div>
+            <div className="text-[13.5px] text-[#423e3a] pt-0.5">7 月人头费单月占全年 48.01%</div>
           </div>
         </div>
 
-        <p className="text-[14.5px] text-[#292524] leading-[1.72] border-t border-[#ebe7df] pt-3.5">
+        <p className="text-[15px] text-[#292524] leading-[1.72] border-t border-[#d9d2c5]/70 pt-3.5">
           {highlightNumbers("波动原因：8 月因集中清查 [[MK 真人代理佣金]]，单月拦截冲高到 2,855.5 万；7 月因杯赛拉新，[[人头费拦截升至 530.5 万]]；Q4 随代理云盾与对倒模型上线，套佣行为逐月收敛至 1,015.0 万。")}
         </p>
       </div>
@@ -360,7 +362,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
               <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={false} />
               <XAxis
                 dataKey="month"
-                tick={chartAxisTick}
+                tick={{ ...chartAxisTick, fontSize: 13.5 }}
                 axisLine={{ stroke: chartColors.line }}
                 tickLine={false}
               />
@@ -373,6 +375,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 tickFormatter={(v) => `${v}`}
               />
               <Tooltip
+                cursor={{ fill: "rgba(239, 236, 228, 0.7)" }}
                 contentStyle={chartTooltipStyle}
                 itemStyle={chartTooltipItemStyle}
                 formatter={(val: any, name: any) => [`${Number(val).toFixed(1)} 万`, name]}
@@ -425,9 +428,9 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         </div>
       </ReportChartCard>
 
-      <div className="bg-[#f3f1ec]/65 p-5 sm:p-6">
+      <div className="bg-[#efece4]/65 p-5 sm:p-6">
         <div className="pb-3">
-          <h5 className="text-[17px] sm:text-[18.5px] font-bold text-[#141413]">七大类金额结构分布（1–12 月）</h5>
+          <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">七大类金额结构分布（1–12 月）</h5>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-4 pt-2">
           {CATEGORY_STRUCTURE_23.map((cat) => {
@@ -439,16 +442,16 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                   : "bg-[#9c968c]";
             return (
               <div key={cat.name} className="space-y-1.5 tabular-nums">
-                <div className="flex items-baseline justify-between gap-2 text-[13.5px]">
+                <div className="flex items-baseline justify-between gap-2 text-[14px]">
                   <span className="font-medium text-[#292524]">{cat.name}</span>
                   <span className="text-[#141413] font-semibold">
                     {cat.amount}{" "}
-                    <span className={cat.tone === "blue" ? "text-[#1b3b82]" : "text-[#57534e]"}>
+                    <span className={cat.tone === "blue" ? "text-[#1b3b82]" : "text-[#423e3a]"}>
                       ({cat.share.toFixed(2)}%)
                     </span>
                   </span>
                 </div>
-                <div className="h-1.5 w-full bg-[#e5e2da]/70">
+                <div className="h-1.5 w-full bg-[#d9d2c5]/70">
                   <div
                     className={`h-full ${barColor}`}
                     style={{ width: `${Math.max(cat.share, 1.5)}%` }}
@@ -469,7 +472,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setFocusPeakMonths((prev) => !prev)}
-                  className="bg-[#faf9f6] hover:bg-[#e7e4dc] px-3 py-1.5 text-[13.5px] font-medium text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
+                  className="bg-[#faf9f6] hover:bg-[#efece4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-medium text-[#141413] cursor-pointer whitespace-nowrap shrink-0 transition-colors"
                 >
                   {focusPeakMonths ? "查看全部 1–12 月" : "只看峰值与近期月份"}
                 </button>
@@ -477,7 +480,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowDetailTable((prev) => !prev)}
-                className="bg-[#f3f1ec] hover:bg-[#e7e4dc] px-3 py-1.5 text-[13.5px] font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0"
+                className="bg-[#faf9f6] hover:bg-[#e5dfd4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0 transition-colors"
               >
                 {showDetailTable ? "收起明细账本" : "展开明细账本（12 个月 · 17,739.2 万）"}
               </button>
@@ -499,7 +502,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 <th colSpan={2} className="py-2 px-1.5 text-center">新增冲刺</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">其他</th>
               </tr>
-              <tr className="text-[#57534e] font-medium text-[13px]">
+              <tr className="text-[#423e3a] font-medium text-[13.5px]">
                 <th className="px-1.5 py-1.5 text-right">金额</th>
                 <th className="pl-1.5 pr-4 py-1.5 text-right">占比</th>
                 <th className="px-1.5 py-1.5 text-right">金额</th>
@@ -529,43 +532,43 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                     <td className="px-3 py-2.5 text-left font-semibold text-[#141413]">{row.month}</td>
                     <td className="pl-2 pr-4 py-2.5 text-right font-semibold text-[#141413]">{row.total_amt}</td>
                     <td className={`px-1.5 py-2.5 text-right ${isAug ? "text-[#141413] font-semibold" : "text-[#292524]"}`}>{row.base_amt}</td>
-                    <td className={`pl-1.5 pr-4 py-2.5 text-right ${isAug ? "text-[#141413] font-semibold" : "text-[#57534e]"}`}>{row.base_pct}</td>
+                    <td className={`pl-1.5 pr-4 py-2.5 text-right ${isAug ? "text-[#141413] font-semibold" : "text-[#423e3a]"}`}>{row.base_pct}</td>
                     <td className={`px-1.5 py-2.5 text-right ${isAug ? "text-[#141413] font-semibold" : "text-[#292524]"}`}>{row.extra_amt}</td>
-                    <td className={`pl-1.5 pr-4 py-2.5 text-right ${isAug ? "text-[#141413] font-semibold" : "text-[#57534e]"}`}>{row.extra_pct}</td>
+                    <td className={`pl-1.5 pr-4 py-2.5 text-right ${isAug ? "text-[#141413] font-semibold" : "text-[#423e3a]"}`}>{row.extra_pct}</td>
                     <td className={`px-1.5 py-2.5 text-right ${isJul ? "text-[#141413] font-semibold" : "text-[#292524]"}`}>{row.head_amt}</td>
-                    <td className={`pl-1.5 pr-4 py-2.5 text-right ${isJul ? "text-[#141413] font-semibold" : "text-[#57534e]"}`}>{row.head_pct}</td>
+                    <td className={`pl-1.5 pr-4 py-2.5 text-right ${isJul ? "text-[#141413] font-semibold" : "text-[#423e3a]"}`}>{row.head_pct}</td>
                     <td className="px-1.5 py-2.5 text-right text-[#292524]">{row.first_dep_amt}</td>
-                    <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">{row.first_dep_pct}</td>
+                    <td className="pl-1.5 pr-4 py-2.5 text-right text-[#423e3a]">{row.first_dep_pct}</td>
                     <td className="px-1.5 py-2.5 text-right text-[#292524]">{row.reward1_amt}</td>
-                    <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">{row.reward1_pct}</td>
+                    <td className="pl-1.5 pr-4 py-2.5 text-right text-[#423e3a]">{row.reward1_pct}</td>
                     <td className="px-1.5 py-2.5 text-right text-[#292524]">{row.sprint_amt}</td>
-                    <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">{row.sprint_pct}</td>
+                    <td className="pl-1.5 pr-4 py-2.5 text-right text-[#423e3a]">{row.sprint_pct}</td>
                     <td className="px-1.5 py-2.5 text-right text-[#292524]">{row.other_amt}</td>
-                    <td className="pl-1.5 pr-3 py-2.5 text-right text-[#57534e]">{row.other_pct}</td>
+                    <td className="pl-1.5 pr-3 py-2.5 text-right text-[#423e3a]">{row.other_pct}</td>
                   </tr>
                 );
               })}
             </tbody>
             <tfoot className="tabular-nums text-[#141413] font-semibold">
-              <tr className="bg-[#f3f1ec]/65">
+              <tr className="bg-[#efece4]/65">
                 <td className="px-3 py-2.5 text-left font-semibold">小计</td>
                 <td className="pl-2 pr-4 py-2.5 text-right font-semibold text-[#141413]">17,739.2</td>
                 <td className="px-1.5 py-2.5 text-right text-[#292524]">5,022.5</td>
-                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">100.00%</td>
+                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#423e3a]">100.00%</td>
                 <td className="px-1.5 py-2.5 text-right text-[#292524]">6,845.7</td>
-                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">100.00%</td>
+                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#423e3a]">100.00%</td>
                 <td className="px-1.5 py-2.5 text-right text-[#292524]">1,104.9</td>
-                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">100.00%</td>
+                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#423e3a]">100.00%</td>
                 <td className="px-1.5 py-2.5 text-right text-[#292524]">2,113.0</td>
-                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">100.00%</td>
+                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#423e3a]">100.00%</td>
                 <td className="px-1.5 py-2.5 text-right text-[#292524]">862.5</td>
-                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">100.00%</td>
+                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#423e3a]">100.00%</td>
                 <td className="px-1.5 py-2.5 text-right text-[#292524]">1,772.8</td>
-                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#57534e]">100.00%</td>
+                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#423e3a]">100.00%</td>
                 <td className="px-1.5 py-2.5 text-right text-[#292524]">17.8</td>
-                <td className="pl-1.5 pr-3 py-2.5 text-right text-[#57534e]">100.00%</td>
+                <td className="pl-1.5 pr-3 py-2.5 text-right text-[#423e3a]">100.00%</td>
               </tr>
-              <tr className="bg-[#f3f1ec] font-semibold">
+              <tr className="bg-[#efece4] font-semibold">
                 <td className="px-3 py-2.5 text-left font-semibold text-[#141413]">总计</td>
                 <td className="pl-2 pr-4 py-2.5 text-right font-semibold text-[#1b3b82]">17,739.2</td>
                 <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">28.31%</td>
@@ -574,7 +577,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">11.91%</td>
                 <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">4.86%</td>
                 <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">9.99%</td>
-                <td colSpan={2} className="pl-1.5 pr-3 py-2.5 text-right text-[#57534e]">0.10%</td>
+                <td colSpan={2} className="pl-1.5 pr-3 py-2.5 text-right text-[#423e3a]">0.10%</td>
               </tr>
             </tfoot>
           </table>

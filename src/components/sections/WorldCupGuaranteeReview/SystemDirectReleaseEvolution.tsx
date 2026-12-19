@@ -49,57 +49,57 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                   <g>
                     <rect x="416" y="6" width="420" height="114" fill="#efece4" />
 
-                    <text x="434" y="29" fill="#0f766e" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                    <text x="434" y="30" fill="#0f766e" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                       近期提升空间 10.0% 构成
                     </text>
-                    <text x="818" y="29" textAnchor="end" fill="#423e3a" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                    <text x="818" y="30" textAnchor="end" fill="#423e3a" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                       人工 35.0% ➔ 25.0%
                     </text>
-                    <line x1="434" y1="40" x2="818" y2="40" stroke="#d9d2c5" strokeWidth="1" />
+                    <line x1="434" y1="41" x2="818" y2="41" stroke="#d9d2c5" strokeWidth="1" />
 
-                    <text x="434" y="60" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                    <text x="434" y="61" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                       强关联多账号
                     </text>
-                    <text x="542" y="60" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+                    <text x="546" y="61" fill="#423e3a" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
                       10% ➔ 5%（识别边界压缩）
                     </text>
-                    <text x="818" y="60" textAnchor="end" fill="#0f766e" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                    <text x="818" y="61" textAnchor="end" fill="#0f766e" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                       释放 5%
                     </text>
 
-                    <text x="434" y="83" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                    <text x="434" y="84" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                       其他风险订单
                     </text>
-                    <text x="542" y="83" fill="#57534e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+                    <text x="546" y="84" fill="#423e3a" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
                       10% ➔ 5%（策略调优降误拦）
                     </text>
-                    <text x="818" y="83" textAnchor="end" fill="#0f766e" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                    <text x="818" y="84" textAnchor="end" fill="#0f766e" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                       释放 5%
                     </text>
 
-                    <text x="434" y="106" fill="#57534e" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                    <text x="434" y="107" fill="#423e3a" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                       存量风控标签
                     </text>
-                    <text x="542" y="106" fill="#635e59" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+                    <text x="546" y="107" fill="#4f4a45" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
                       15% ➔ 15%（维持人工复核）
                     </text>
-                    <text x="818" y="106" textAnchor="end" fill="#635e59" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                    <text x="818" y="107" textAnchor="end" fill="#4f4a45" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                       释放 0%
                     </text>
                   </g>
 
                   {/* 纵轴基准线（0% -> 100%，总高 230px，y=158..388，1% = 2.3px） */}
-                  <line x1="54" y1="158" x2="1014" y2="158" stroke="#ebe7df" strokeWidth="1" strokeDasharray="3 3" />
-                  <line x1="54" y1="273" x2="1014" y2="273" stroke="#ebe7df" strokeWidth="1" strokeDasharray="3 3" />
-                  <line x1="54" y1="388" x2="1014" y2="388" stroke="#dcd8ce" strokeWidth="1.2" />
+                  <line x1="54" y1="158" x2="1014" y2="158" stroke="#d9d2c5" strokeWidth="1" strokeDasharray="3 3" />
+                  <line x1="54" y1="273" x2="1014" y2="273" stroke="#d9d2c5" strokeWidth="1" strokeDasharray="3 3" />
+                  <line x1="54" y1="388" x2="1014" y2="388" stroke="#d9d2c5" strokeWidth="1.2" />
 
-                  <text x="44" y="162" textAnchor="end" fill="#635e59" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
+                  <text x="44" y="162" textAnchor="end" fill="#4f4a45" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
                     100%
                   </text>
-                  <text x="44" y="277" textAnchor="end" fill="#635e59" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
+                  <text x="44" y="277" textAnchor="end" fill="#4f4a45" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
                     50%
                   </text>
-                  <text x="44" y="392" textAnchor="end" fill="#635e59" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
+                  <text x="44" y="392" textAnchor="end" fill="#4f4a45" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
                     0%
                   </text>
 
@@ -113,20 +113,20 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                       系统
                     </text>
 
-                    <rect x="168" y="273" width="72" height="115" fill="#cfcbc2" />
-                    <text x="204" y="261" textAnchor="middle" fill="#57534e" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                    <rect x="168" y="273" width="72" height="115" fill="#bfb7a8" />
+                    <text x="204" y="261" textAnchor="middle" fill="#423e3a" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                       50.0%
                     </text>
-                    <text x="204" y="410" textAnchor="middle" fill="#635e59" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                    <text x="204" y="410" textAnchor="middle" fill="#4f4a45" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                       人工
                     </text>
 
-                    <text x="162" y="436" textAnchor="middle" fill="#57534e" fontSize="15" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                    <text x="162" y="436" textAnchor="middle" fill="#423e3a" fontSize="15" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                       过去（基线）
                     </text>
                   </g>
 
-                  <text x="288" y="436" textAnchor="middle" fill="#635e59" fontSize="15" fontFamily="var(--font-sans, sans-serif)">
+                  <text x="288" y="436" textAnchor="middle" fill="#4f4a45" fontSize="15" fontFamily="var(--font-sans, sans-serif)">
                     →
                   </text>
 
@@ -140,20 +140,20 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                       系统
                     </text>
 
-                    <rect x="421" y="307.5" width="72" height="80.5" fill="#cfcbc2" />
-                    <text x="457" y="295.5" textAnchor="middle" fill="#57534e" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                    <rect x="421" y="307.5" width="72" height="80.5" fill="#bfb7a8" />
+                    <text x="457" y="295.5" textAnchor="middle" fill="#423e3a" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                       35.0%
                     </text>
-                    <text x="457" y="410" textAnchor="middle" fill="#635e59" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                    <text x="457" y="410" textAnchor="middle" fill="#4f4a45" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                       人工
                     </text>
 
-                    <text x="415" y="436" textAnchor="middle" fill="#57534e" fontSize="15" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                    <text x="415" y="436" textAnchor="middle" fill="#423e3a" fontSize="15" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                       现在（全量）
                     </text>
                   </g>
 
-                  <text x="541" y="436" textAnchor="middle" fill="#635e59" fontSize="15" fontFamily="var(--font-sans, sans-serif)">
+                  <text x="541" y="436" textAnchor="middle" fill="#4f4a45" fontSize="15" fontFamily="var(--font-sans, sans-serif)">
                     →
                   </text>
 
@@ -203,7 +203,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                     <polygon points="622.5,183 629.5,183 626,189" fill="#0f766e" />
                   </g>
 
-                  <text x="794" y="436" textAnchor="middle" fill="#635e59" fontSize="15" fontFamily="var(--font-sans, sans-serif)">
+                  <text x="794" y="436" textAnchor="middle" fill="#4f4a45" fontSize="15" fontFamily="var(--font-sans, sans-serif)">
                     →
                   </text>
 
@@ -241,14 +241,14 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                       width="70.5"
                       height="44.5"
                       fill="rgba(120, 113, 108, 0.1)"
-                      stroke="#635e59"
+                      stroke="#4f4a45"
                       strokeWidth="1.8"
                       strokeDasharray="5 3.5"
                     />
-                    <text x="963" y="330" textAnchor="middle" fill="#57534e" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                    <text x="963" y="330" textAnchor="middle" fill="#423e3a" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                       20.0%
                     </text>
-                    <text x="963" y="410" textAnchor="middle" fill="#635e59" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                    <text x="963" y="410" textAnchor="middle" fill="#4f4a45" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                       人工
                     </text>
 
@@ -261,10 +261,10 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
 
               {/* 移动端（< md）：紧凑说明置顶 + 全宽四阶段双柱图 */}
               <div className="md:hidden space-y-3">
-                <div className="bg-[#f3f1ec]/80 px-4 py-4 space-y-2.5 tabular-nums text-[14px]">
+                <div className="bg-[#efece4] px-4 py-4 space-y-2.5 tabular-nums text-[14px]">
                   <div className="flex items-baseline justify-between gap-2 pb-1">
                     <span className="font-bold text-[#0f766e] text-[15px]">近期提升空间 10.0% 构成</span>
-                    <span className="text-[#57534e] font-semibold">人工 35.0% ➔ 25.0%</span>
+                    <span className="text-[#423e3a] font-semibold">人工 35.0% ➔ 25.0%</span>
                   </div>
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="font-semibold text-[#141413]">强关联多账号（10% ➔ 5%）</span>
@@ -274,7 +274,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                     <span className="font-semibold text-[#141413]">其他风险订单（10% ➔ 5%）</span>
                     <span className="font-bold text-[#0f766e]">释放 5%</span>
                   </div>
-                  <div className="flex items-baseline justify-between gap-2 text-[#635e59]">
+                  <div className="flex items-baseline justify-between gap-2 text-[#4f4a45]">
                     <span className="font-medium">存量风控标签（15% ➔ 15%）</span>
                     <span>释放 0%</span>
                   </div>
@@ -286,53 +286,53 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                   role="img"
                   aria-label="审单模式双柱演进：过去系统 50.0% 与人工 50.0%，现在系统 65.0% 与人工 35.0%，目标（近期）整体松石青碧色系系统 75.0%（+10%）与人工 25.0%，目标（极限）系统 80.0%（+15% 钴蓝）与人工 20.0%"
                 >
-                  <line x1="44" y1="30" x2="554" y2="30" stroke="#e5e2da" strokeWidth="1" strokeDasharray="3 3" />
-                  <line x1="44" y1="130" x2="554" y2="130" stroke="#cfcbc2" strokeWidth="1" strokeDasharray="3 3" />
-                  <line x1="44" y1="230" x2="554" y2="230" stroke="#cfcbc2" strokeWidth="1.25" />
+                  <line x1="44" y1="30" x2="554" y2="30" stroke="#d9d2c5" strokeWidth="1" strokeDasharray="3 3" />
+                  <line x1="44" y1="130" x2="554" y2="130" stroke="#d9d2c5" strokeWidth="1" strokeDasharray="3 3" />
+                  <line x1="44" y1="230" x2="554" y2="230" stroke="#d9d2c5" strokeWidth="1.25" />
 
-                  <text x="38" y="34" textAnchor="end" fill="#635e59" fontSize="12" fontFamily="var(--font-sans, sans-serif)">100%</text>
-                  <text x="38" y="134" textAnchor="end" fill="#635e59" fontSize="12" fontFamily="var(--font-sans, sans-serif)">50%</text>
-                  <text x="38" y="234" textAnchor="end" fill="#635e59" fontSize="12" fontFamily="var(--font-sans, sans-serif)">0%</text>
+                  <text x="38" y="34" textAnchor="end" fill="#4f4a45" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">100%</text>
+                  <text x="38" y="134" textAnchor="end" fill="#4f4a45" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">50%</text>
+                  <text x="38" y="234" textAnchor="end" fill="#4f4a45" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">0%</text>
 
                   {/* 过去（基线） */}
                   <rect x="64" y="130" width="38" height="100" fill="#292524" />
-                  <text x="83" y="122" textAnchor="middle" fill="#141413" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">50.0%</text>
-                  <text x="83" y="247" textAnchor="middle" fill="#292524" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">系统</text>
+                  <text x="83" y="122" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">50.0%</text>
+                  <text x="83" y="247" textAnchor="middle" fill="#292524" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">系统</text>
 
-                  <rect x="106" y="130" width="38" height="100" fill="#cfcbc2" />
-                  <text x="125" y="122" textAnchor="middle" fill="#57534e" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">50.0%</text>
-                  <text x="125" y="247" textAnchor="middle" fill="#635e59" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">人工</text>
-                  <text x="104" y="270" textAnchor="middle" fill="#57534e" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">过去（基线）</text>
+                  <rect x="106" y="130" width="38" height="100" fill="#bfb7a8" />
+                  <text x="125" y="122" textAnchor="middle" fill="#423e3a" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">50.0%</text>
+                  <text x="125" y="247" textAnchor="middle" fill="#4f4a45" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">人工</text>
+                  <text x="104" y="270" textAnchor="middle" fill="#423e3a" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">过去（基线）</text>
 
-                  <text x="166" y="270" textAnchor="middle" fill="#635e59" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">→</text>
+                  <text x="166" y="270" textAnchor="middle" fill="#4f4a45" fontSize="13" fontFamily="var(--font-sans, sans-serif)">→</text>
 
                   {/* 现在（全量） */}
                   <rect x="188" y="100" width="38" height="130" fill="#292524" />
-                  <text x="207" y="92" textAnchor="middle" fill="#141413" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
-                  <text x="207" y="247" textAnchor="middle" fill="#292524" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">系统</text>
+                  <text x="207" y="92" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
+                  <text x="207" y="247" textAnchor="middle" fill="#292524" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">系统</text>
 
-                  <rect x="230" y="160" width="38" height="70" fill="#cfcbc2" />
-                  <text x="249" y="152" textAnchor="middle" fill="#57534e" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">35.0%</text>
-                  <text x="249" y="247" textAnchor="middle" fill="#635e59" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">人工</text>
-                  <text x="228" y="270" textAnchor="middle" fill="#57534e" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">现在（全量）</text>
+                  <rect x="230" y="160" width="38" height="70" fill="#bfb7a8" />
+                  <text x="249" y="152" textAnchor="middle" fill="#423e3a" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">35.0%</text>
+                  <text x="249" y="247" textAnchor="middle" fill="#4f4a45" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">人工</text>
+                  <text x="228" y="270" textAnchor="middle" fill="#423e3a" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">现在（全量）</text>
 
-                  <text x="290" y="270" textAnchor="middle" fill="#635e59" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">→</text>
+                  <text x="290" y="270" textAnchor="middle" fill="#4f4a45" fontSize="13" fontFamily="var(--font-sans, sans-serif)">→</text>
 
                   {/* 目标（近期） */}
                   <rect x="312" y="80" width="38" height="20" fill="#0d9488" />
                   <line x1="312" y1="100" x2="350" y2="100" stroke="#faf9f6" strokeWidth="1" />
-                  <text x="331" y="93.5" textAnchor="middle" fill="#faf9f6" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">+10%</text>
+                  <text x="331" y="93.5" textAnchor="middle" fill="#faf9f6" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">+10%</text>
                   <rect x="312" y="100" width="38" height="130" fill="#134e4a" />
-                  <text x="331" y="168" textAnchor="middle" fill="#faf9f6" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
-                  <text x="331" y="72" textAnchor="middle" fill="#0f766e" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">近期 75.0%</text>
-                  <text x="331" y="247" textAnchor="middle" fill="#0f766e" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">系统</text>
+                  <text x="331" y="168" textAnchor="middle" fill="#faf9f6" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
+                  <text x="331" y="72" textAnchor="middle" fill="#0f766e" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">近期 75.0%</text>
+                  <text x="331" y="247" textAnchor="middle" fill="#0f766e" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">系统</text>
 
                   <rect x="354" y="180" width="38" height="50" fill="#b8d4d0" />
-                  <text x="373" y="172" textAnchor="middle" fill="#0f766e" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">25.0%</text>
-                  <text x="373" y="247" textAnchor="middle" fill="#0f766e" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">人工</text>
-                  <text x="352" y="270" textAnchor="middle" fill="#0f766e" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">目标（近期）</text>
+                  <text x="373" y="172" textAnchor="middle" fill="#0f766e" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">25.0%</text>
+                  <text x="373" y="247" textAnchor="middle" fill="#0f766e" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">人工</text>
+                  <text x="352" y="270" textAnchor="middle" fill="#0f766e" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">目标（近期）</text>
 
-                  <text x="414" y="270" textAnchor="middle" fill="#635e59" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">→</text>
+                  <text x="414" y="270" textAnchor="middle" fill="#4f4a45" fontSize="13" fontFamily="var(--font-sans, sans-serif)">→</text>
 
                   {/* 目标（极限）— 系统与人工均采用虚线轮廓 */}
                   <rect x="436.6" y="70.6" width="36.8" height="29.4" fill="rgba(27, 59, 130, 0.14)" />
@@ -348,10 +348,10 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                     strokeWidth="1.5"
                     strokeDasharray="4 3"
                   />
-                  <text x="455" y="88.5" textAnchor="middle" fill="#1b3b82" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">+15%</text>
-                  <text x="455" y="168" textAnchor="middle" fill="#1b3b82" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
-                  <text x="455" y="62" textAnchor="middle" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">极限 80.0%</text>
-                  <text x="455" y="247" textAnchor="middle" fill="#1b3b82" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">系统</text>
+                  <text x="455" y="88.5" textAnchor="middle" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">+15%</text>
+                  <text x="455" y="168" textAnchor="middle" fill="#1b3b82" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
+                  <text x="455" y="62" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">极限 80.0%</text>
+                  <text x="455" y="247" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">系统</text>
 
                   <rect
                     x="478.6"
@@ -359,13 +359,13 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                     width="36.8"
                     height="38.8"
                     fill="rgba(120, 113, 108, 0.1)"
-                    stroke="#635e59"
+                    stroke="#4f4a45"
                     strokeWidth="1.5"
                     strokeDasharray="4 3"
                   />
-                  <text x="497" y="182" textAnchor="middle" fill="#57534e" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">20.0%</text>
-                  <text x="497" y="247" textAnchor="middle" fill="#635e59" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">人工</text>
-                  <text x="476" y="270" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">目标（极限）</text>
+                  <text x="497" y="182" textAnchor="middle" fill="#423e3a" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">20.0%</text>
+                  <text x="497" y="247" textAnchor="middle" fill="#4f4a45" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">人工</text>
+                  <text x="476" y="270" textAnchor="middle" fill="#1b3b82" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">目标（极限）</text>
                 </svg>
         </div>
       </div>

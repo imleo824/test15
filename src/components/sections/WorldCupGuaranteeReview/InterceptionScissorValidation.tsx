@@ -8,7 +8,7 @@ const dimensionColumns = [
     verdict: "复杂多盘口下 · 框架已成型",
     highlight: "多平台套利 · 复杂多元红利",
     detail:
-      "业务同时面临跨平台关联、多场馆对打与多元红利，风控复杂度较高；目前已搭好[[「云盾策略 + L0–L3 内控」主干框架]]，覆盖 [[8 类游戏 × 16 维能力矩阵]]（由 [[52 项系统策略]]与 [[108 项特征]]支撑，含体育 [[13 项]]）。",
+      "面临跨平台对打与多元红利高复杂度；目前已搭好[[「云盾 + L0–L3」主干]]，沉淀 [[8×16]] 矩阵（[[52]] 规则、[[108]] 特征，含体育 [[13]] 项）。",
     emphasis: true,
   },
   {
@@ -17,7 +17,7 @@ const dimensionColumns = [
     verdict: "大盘体量下 · 高承载已验证",
     highlight: "月均 500 万单（Top 3 占 58.87%）",
     detail:
-      "在[[月均 500 万单]]的高体量运行下，团队人数由 [[524 人]]压降至 [[356 人]]（净减 [[168 人]] / [[-32.1%]]），[[消除单量增长对人工规模的线性依赖]]。",
+      "在[[月均 500 万单]]高体量运行下，团队由 [[524 人]]压降至 [[356 人]]（净减 [[168 人]] / [[-32.1%]]），人均月载升至 [[14,045 单]]。",
     emphasis: false,
   },
   {
@@ -26,7 +26,7 @@ const dimensionColumns = [
     verdict: "越过峰值 · 风险持续收敛",
     highlight: "系统审核为主",
     detail:
-      "外包（[[133 人]]）与远程（[[84 人]]）全部清零，质量与时效同步改善；拦截金额由 26 Q1 [[2.41 亿]]、Q2 [[2.724 亿]]升至 Q3 [[2.98 亿]]达峰后，8 月 [[1.057 亿]]回落至 9 月 [[0.882 亿]]，Q4 收敛至 [[2.55 亿]]（[[-14.5%]]）。",
+      "外包（[[133 人]]）与远程（[[84 人]]）全清零，质量时效同步改善；拦截额由 Q3 [[2.98 亿]]达峰后，Q4 收敛至 [[2.55 亿]]（[[-14.5%]]）。",
     emphasis: false,
   },
 ];
@@ -104,8 +104,8 @@ export const InterceptionScissorValidation: React.FC = () => {
           </defs>
 
           {/* 阶段纵向微分隔参考线 */}
-          <line x1="420" y1="26" x2="420" y2="240" stroke="#c9c2b5" strokeWidth="1" strokeDasharray="3 4" />
-          <line x1="708" y1="26" x2="708" y2="240" stroke="#c9c2b5" strokeWidth="1" strokeDasharray="3 4" />
+          <line x1="420" y1="26" x2="420" y2="240" stroke="#d9d2c5" strokeWidth="1" strokeDasharray="3 4" />
+          <line x1="708" y1="26" x2="708" y2="240" stroke="#d9d2c5" strokeWidth="1" strokeDasharray="3 4" />
 
           {/* 业务规模蓝色渐变底影 */}
           <path
@@ -184,13 +184,13 @@ export const InterceptionScissorValidation: React.FC = () => {
           </text>
 
           {/* 阶段演进方向连线：原来阶段 ➔ 当前阶段 ➔ 目标阶段 */}
-          <line x1="392" y1="16" x2="516" y2="16" stroke="#9a958b" strokeWidth="1.2" strokeDasharray="3 3" />
-          <polygon points="514,12.5 522,16 514,19.5" fill="#9a958b" />
+          <line x1="392" y1="16" x2="516" y2="16" stroke="#6e675e" strokeWidth="1.2" strokeDasharray="3 3" />
+          <polygon points="514,12.5 522,16 514,19.5" fill="#6e675e" />
           <line x1="630" y1="16" x2="706" y2="16" stroke="#0f766e" strokeWidth="1.4" strokeDasharray="4 2.5" />
           <polygon points="704,12.5 712,16 704,19.5" fill="#0f766e" />
 
           {/* 原来阶段 */}
-          <line x1="340" y1="30" x2="340" y2="240" stroke="#78716c" strokeWidth="1.35" strokeDasharray="4 4" />
+          <line x1="340" y1="30" x2="340" y2="240" stroke="#6e675e" strokeWidth="1.35" strokeDasharray="4 4" />
           <text
             x="340"
             y="21"
@@ -292,7 +292,7 @@ export const InterceptionScissorValidation: React.FC = () => {
               发展期
             </text>
             <text x="228" y="290" textAnchor="middle" fill="#4f4a45" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
-              人海追堵，存在风险漏斗
+              人力逐笔追堵，存在风险漏斗
             </text>
 
             <text x="564" y="268" textAnchor="middle" fill="#1b3b82" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">

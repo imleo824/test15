@@ -352,7 +352,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
   };
 
   return (
-    <section id="section-2.2" className="scroll-mt-16 report-module-stack">
+    <section id="section-2.2" className="scroll-mt-18 report-module-stack">
       <ReportSectionHeader
         title="2.2 云盾体系：系统审核"
         rightContent={<SectionTrail nodes={CLOUD_SHIELD_NODES} currentIndex={1} />}
@@ -367,7 +367,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           ],
         }}
         strategies={{
-          summary: "将 [[8 类游戏玩法]]与通用风控封装为 [[16 维能力矩阵]]（底层由 [[52 项]]策略与 [[108 项]]特征支撑），自动拦截分流。",
+          summary: "封装 [[8 类游戏 × 16 维]]能力矩阵（[[52 项]]策略 + [[108 项]]特征），自动拦截分流。",
           points: [
             { label: "玩法+通用交叉", text: "覆盖 [[01–09]] 游戏玩法作弊及 [[10–16]] 高危与通用风控，[[作弊号难绕开]]。" },
             { label: "直出分级放行", text: "常规低风险[[系统直接秒放]]，异常与强关联自动拦截或转人工深挖。" },
@@ -376,8 +376,8 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         outcomes={{
           summary: "[[16 维规则矩阵]]于 26 Q4 稳定运行，系统综合识别准确率与直出占比显著跃升。",
           points: [
-            { label: "系统准度领跑", text: "26 Q4 系统综合识别准确率达 [[99.928%]]（差错率仅 [[0.072%]]，显著优于人工）。" },
-            { label: "大盘大幅分流", text: "系统直出升至 [[65.0%]]（年初约 [[50.0%]]，+15pp），后续向 [[75%]]–[[80%]] 稳慎演进。" },
+            { label: "系统准度领跑", text: "26 Q4 系统综合识别准确率达 [[99.928%]]（差错率 [[0.072%]]，显著优于人工）。" },
+            { label: "大盘大幅分流", text: "系统直出升至 [[65.0%]]（年初 [[50.0%]]，+15pp），后续向 [[75%]]–[[80%]] 演进。" },
           ],
         }}
       />
@@ -387,15 +387,15 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         ref={stageRef}
         className={
           isProjected
-            ? "fixed inset-0 z-50 bg-[#f3f1ec] p-4 sm:p-6 lg:p-8 flex flex-col gap-4 overflow-auto"
-            : "w-full bg-[#f3f1ec] p-5 sm:p-6 lg:p-7 lg:min-h-[calc(100vh-88px)] flex flex-col gap-5 print:min-h-0"
+            ? "fixed inset-0 z-50 bg-[#efece4] p-4 sm:p-6 lg:p-8 flex flex-col gap-4 overflow-auto"
+            : "w-full bg-[#efece4] p-5 sm:p-6 lg:p-7 lg:min-h-[calc(100vh-88px)] flex flex-col gap-5 print:min-h-0"
         }
       >
         {/* 顶部标题/图例与投屏开关 */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-2 shrink-0">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14.5px] sm:text-[15.5px] text-[#292524] font-medium">
             {isProjected && (
-              <span className="font-bold text-base sm:text-lg text-[#141413] pr-2 border-r border-[#dcd8ce]">
+              <span className="font-bold text-base sm:text-lg text-[#141413] pr-2 border-r border-[#d9d2c5]">
                 2.2 云盾体系：系统审核
               </span>
             )}
@@ -409,8 +409,8 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
               <span className={`w-4 h-4 inline-block shrink-0 ${PENDING_STYLE.swatch}`} />
               <span>{PENDING_STYLE.label}</span>
             </span>
-            <span className="inline-flex items-center gap-2 text-[#635e59]">
-              <span className="w-4 h-4 bg-[#e8e4db]/80 text-[#635e59] inline-flex items-center justify-center shrink-0 text-[12px]">
+            <span className="inline-flex items-center gap-2 text-[#4f4a45]">
+              <span className="w-4 h-4 bg-[#e6e0d5] text-[#4f4a45] inline-flex items-center justify-center shrink-0 text-[13px]">
                 —
               </span>
               <span>暂不涉及</span>
@@ -420,7 +420,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           <button
             type="button"
             onClick={toggleProjection}
-            className="print:hidden bg-[#faf9f6] hover:bg-[#e7e4dc] border border-[#dcd8ce] px-3.5 py-1.5 text-[13.5px] sm:text-sm font-semibold text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
+            className="print:hidden bg-[#faf9f6] hover:bg-[#e5dfd4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-semibold text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
           >
             {isProjected ? "退出投屏 (ESC)" : "全屏投屏"}
           </button>
@@ -430,7 +430,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         <div className="flex-1 flex flex-col overflow-x-auto">
           <div className="flex-1 w-full min-w-[980px] lg:min-w-0 grid grid-cols-[88px_repeat(16,minmax(0,1fr))] xl:grid-cols-[104px_repeat(16,minmax(0,1fr))] grid-rows-[auto_repeat(8,minmax(58px,1fr))] lg:grid-rows-[auto_repeat(8,minmax(64px,1fr))] gap-1.5 xl:gap-2 items-stretch">
             {/* 表头行 */}
-            <div className="col-start-1 row-start-1 bg-[#faf9f6]/90 px-2 py-3 flex items-center justify-center text-[13.5px] sm:text-sm xl:text-base font-bold text-[#57534e] whitespace-nowrap">
+            <div className="col-start-1 row-start-1 bg-[#faf9f6]/90 px-2 py-3 flex items-center justify-center text-[14px] xl:text-base font-bold text-[#423e3a] whitespace-nowrap">
               游戏 ╲ 类别
             </div>
 
@@ -439,7 +439,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                 key={col.key}
                 className={`${COL_START[cIdx + 1]} row-start-1 bg-[#faf9f6] px-0.5 py-2.5 text-center flex flex-col justify-between gap-1.5`}
               >
-                <div className="text-[12.5px] text-[#635e59] font-semibold tabular-nums leading-none whitespace-nowrap">
+                <div className="text-[13px] text-[#4f4a45] font-semibold tabular-nums leading-none whitespace-nowrap">
                   {col.num}
                 </div>
                 <div className="text-sm sm:text-base xl:text-[18px] font-bold text-[#141413] leading-tight whitespace-nowrap">
@@ -454,8 +454,8 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                 className={`${COL_START[gIdx + 10]} row-start-1 bg-[#faf9f6] px-0.5 py-2.5 text-center flex flex-col justify-between gap-1.5`}
               >
                 <div
-                  className={`text-[12.5px] font-semibold tabular-nums leading-none whitespace-nowrap ${
-                    col.tag === "通用" ? "text-[#1b3b82]" : "text-[#57534e]"
+                  className={`text-[13px] font-semibold tabular-nums leading-none whitespace-nowrap ${
+                    col.tag === "通用" ? "text-[#1b3b82]" : "text-[#423e3a]"
                   }`}
                 >
                   {col.num} · {col.tag}
@@ -481,7 +481,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                     return (
                       <div
                         key={`${row.id}-${col.key}`}
-                        className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 1]} bg-[#e8e4db]/75 border border-[#dfdacf]/70 text-[#a8a29e]/80 flex items-center justify-center`}
+                        className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 1]} bg-[#e6e0d5]/80 border border-[#d9d2c5]/70 text-[#7a736a] flex items-center justify-center`}
                       >
                         <span className="text-sm select-none">—</span>
                       </div>
@@ -539,9 +539,9 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         </div>
       </div>
 
-      <p className="text-[14px] text-[#57534e] leading-relaxed tabular-nums">
+      <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
         {highlightNumbers(
-          "注：12 关联含有关/无关联场景，15 随机主用于组合兜底；矩阵内两类核心盲区（[[无关联跨平台场馆对打、场馆多钱]]）已转入 4.3 排期开发。"
+          "注：12 关联含有关/无关联场景，15 随机主用于组合兜底；矩阵内两类核心盲区（无关联跨平台场馆对打、场馆多钱）已转入 4.3 排期开发。"
         )}
       </p>
     </section>

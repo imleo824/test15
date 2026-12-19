@@ -72,7 +72,7 @@ export const SecurityUpgradeSection: React.FC = () => {
               return (
                 <tr
                   key={row.name}
-                  className={row.categoryKey === "permission" ? "bg-[#f3f1ec]/45" : ""}
+                  className={row.categoryKey === "permission" ? "bg-[#efece4]/55" : ""}
                 >
                   {isFirstInGroup && (
                     <td
@@ -92,7 +92,7 @@ export const SecurityUpgradeSection: React.FC = () => {
                   >
                     {row.status}
                   </td>
-                  <td className="text-[#57534e] leading-relaxed align-top">
+                  <td className="text-[#423e3a] leading-relaxed align-top">
                     {highlightNumbers(row.risk)}
                   </td>
                   <td className="text-[#292524] leading-relaxed align-top">

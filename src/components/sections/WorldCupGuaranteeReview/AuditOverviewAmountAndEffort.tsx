@@ -48,8 +48,8 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
 
   const getQuarterFill = (quarter: string) => {
     if (quarter === "q4") return chartColors.blue;
-    if (quarter === "q3") return "#635e59";
-    return "#cfcbc2";
+    if (quarter === "q3") return "#4f4a45";
+    return "#bfb7a8";
   };
 
   const renderTopLabel =
@@ -62,7 +62,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
           y={y - 7}
           textAnchor="middle"
           {...getChartLabelStyle(numericValue, values, { highlight })}
-          fontSize={12.5}
+          fontSize={13}
         >
           {formatter(numericValue, index)}
         </text>
@@ -70,22 +70,24 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
     };
 
   return (
-    <div id="section-audit-amount-effort" className="report-module-stack scroll-mt-16">
+    <div id="section-audit-amount-effort" className="report-module-stack scroll-mt-18">
       <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-1">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-[14px] font-bold text-[#1b3b82] tabular-nums">01</span>
           <h4 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tracking-tight">
             拦截金额与处理时效
           </h4>
-          <span className="text-[13.5px] font-medium text-[#57534e]">1–12 月全口径 · 亿元 / 万单</span>
+          <span className="text-[14px] font-medium text-[#423e3a]">1–12 月全口径 · 亿元 / 万单</span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={0} />
       </div>
 
       <div className="report-thesis-rule">
-        {highlightNumbers(
-          "人工审单[[「量降难升」]]：世界杯后云盾接走常规单，人工审单量由 7 月 [[329.37 万]]持续降至 12 月 [[175.00 万]]（[[-46.9%]]）；留下的多为高危疑难单，人工单均时长稳控在 [[10 分钟]]以内。"
-        )}
+        <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
+          {highlightNumbers(
+            "人工审单[[「量降难升」]]：世界杯后云盾接走常规单，人工审单量由 7 月 [[329.37 万]]持续降至 12 月 [[175.00 万]]（[[-46.9%]]）；留下的多为高危疑难单，人工单均时长稳控在 [[10 分钟]]以内。"
+          )}
+        </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-1">
@@ -96,8 +98,8 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
           legend={
             <ReportChartLegend
               items={[
-                { label: "Q1–Q2（2.41 亿 / 2.72 亿）", color: "#cfcbc2", shape: "rect" },
-                { label: "Q3 峰值（2.98 亿）", color: "#635e59", shape: "rect" },
+                { label: "Q1–Q2（2.41 亿 / 2.72 亿）", color: "#bfb7a8", shape: "rect" },
+                { label: "Q3 峰值（2.98 亿）", color: "#4f4a45", shape: "rect" },
                 { label: "Q4 收敛（2.55 亿）", color: chartColors.blue, shape: "rect" },
               ]}
             />
@@ -111,13 +113,13 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 dataKey="month"
                 interval={0}
                 padding={{ left: 8, right: 8 }}
-                tick={{ ...chartAxisTick, fontSize: 13, fontFamily: "var(--font-sans, sans-serif)" }}
+                tick={{ ...chartAxisTick, fontSize: 13.5, fontFamily: "var(--font-sans, sans-serif)" }}
                 axisLine={{ stroke: chartColors.line }}
                 tickLine={false}
               />
               <YAxis hide domain={[0, 1.35]} />
               <Tooltip
-                cursor={{ fill: "rgba(243, 241, 236, 0.7)" }}
+                cursor={{ fill: "rgba(239, 236, 228, 0.7)" }}
                 contentStyle={chartTooltipStyle}
                 itemStyle={chartTooltipItemStyle}
                 labelFormatter={(label) => `2026 年 ${label}`}
@@ -145,14 +147,14 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
           legend={
             <ReportChartLegend
               items={[
-                { label: "Q1–Q2 审单量", color: "#cfcbc2", shape: "rect" },
-                { label: "Q3 审单量", color: "#635e59", shape: "rect" },
+                { label: "Q1–Q2 审单量", color: "#bfb7a8", shape: "rect" },
+                { label: "Q3 审单量", color: "#4f4a45", shape: "rect" },
                 { label: "Q4 审单量", color: chartColors.blue, shape: "rect" },
                 { label: "人工单均时长", color: chartSeriesColors.trend, shape: "line" },
               ]}
             />
           }
-          footnote="注：12 月人工审单降至 175.00 万单（占大盘 35.0%），全职专审高危单平均耗时稳定在 09:45。"
+          footnote="注：12 月人工审单降至 175.00 万单（占大盘 35.0%）；12 月专审高危单均值收于 09:45，26 Q4 季均 9.97 分。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={effortData} margin={{ top: 46, right: 12, left: 12, bottom: 10 }}>
@@ -161,14 +163,14 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 dataKey="month"
                 interval={0}
                 padding={{ left: 8, right: 8 }}
-                tick={{ ...chartAxisTick, fontSize: 13, fontFamily: "var(--font-sans, sans-serif)" }}
+                tick={{ ...chartAxisTick, fontSize: 13.5, fontFamily: "var(--font-sans, sans-serif)" }}
                 axisLine={{ stroke: chartColors.line }}
                 tickLine={false}
               />
               <YAxis yAxisId="volume" hide domain={[0, 760]} />
               <YAxis yAxisId="duration" hide domain={[0, 13]} />
               <Tooltip
-                cursor={{ fill: "rgba(243, 241, 236, 0.7)" }}
+                cursor={{ fill: "rgba(239, 236, 228, 0.7)" }}
                 contentStyle={chartTooltipStyle}
                 itemStyle={chartTooltipItemStyle}
                 labelFormatter={(label) => `2026 年 ${label}`}
@@ -203,7 +205,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                     y={y - 10}
                     textAnchor="middle"
                     {...getChartLabelStyle(effortData[index].durationVal, durationValues, { highlight: "min" })}
-                    fontSize={12.5}
+                    fontSize={13}
                   >
                     {effortData[index].duration}
                   </text>

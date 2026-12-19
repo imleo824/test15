@@ -64,13 +64,13 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
 
 export const SafetyArchitectureDiagram: React.FC = () => {
   return (
-    <div id="section-3.0-arch" className="bg-[#faf9f6] scroll-mt-16">
+    <div id="section-3.0-arch" className="bg-[#faf9f6] scroll-mt-18">
       {/* 极简标题栏（与 2.0 云盾三层架构保持统一） */}
-      <div className="flex flex-wrap items-baseline justify-between gap-3 px-4 sm:px-5 py-3.5 bg-[#f3f1ec]/75">
+      <div className="flex flex-wrap items-baseline justify-between gap-3 px-4 sm:px-5 py-3.5 bg-[#efece4]">
         <span className="text-[16.5px] font-bold text-[#141413] tracking-tight">
           L0–L3 四道安全防线架构
         </span>
-        <div className="flex items-center gap-5 text-[13.5px] font-medium text-[#57534e]">
+        <div className="flex items-center gap-5 text-[13.5px] font-medium text-[#423e3a]">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 bg-[#9a3412] inline-block" />
             <span className="text-[#9a3412] font-semibold">可加强（持续加固）</span>
@@ -85,7 +85,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
       {/* 自上而下四层结构矩阵 */}
       <div className="bg-[#faf9f6]">
         {/* 桌面端列头 */}
-        <div className="hidden lg:grid lg:grid-cols-[204px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_168px] gap-x-6 px-5 py-3 bg-[#f3f1ec]/55 border-b border-[#ebe7df] text-[14px] font-bold text-[#57534e]">
+        <div className="hidden lg:grid lg:grid-cols-[204px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_168px] gap-x-6 px-5 py-3 bg-[#efece4]/65 text-[14px] font-bold text-[#423e3a]">
           <div>防线层级 · 定位</div>
           <div>改造前问题</div>
           <div>核心变化</div>
@@ -93,14 +93,14 @@ export const SafetyArchitectureDiagram: React.FC = () => {
           <div className="text-right">当前状态</div>
         </div>
 
-        <div className="divide-y divide-[#ebe7df]">
+        <div className="divide-y divide-[#e5dfd4]">
           {DEFENSE_LAYERS.map((layer) => {
             const isExecuting = layer.status === "执行中";
             return (
               <div
                 key={layer.level}
                 className={`px-4 sm:px-5 py-4.5 lg:grid lg:grid-cols-[204px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_168px] gap-x-6 gap-y-3 items-start ${
-                  layer.isFoundation ? "bg-[#f3f1ec]/75" : ""
+                  layer.isFoundation ? "bg-[#efece4]/75" : ""
                 }`}
               >
                 {/* 第 1 列：层级定位 + 锚点 */}
@@ -124,7 +124,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                         {layer.name}
                       </span>
                     </div>
-                    <div className="text-[13.5px] font-semibold text-[#57534e] pl-4">
+                    <div className="text-[13.5px] font-semibold text-[#423e3a] pl-4">
                       {layer.focus} <span className="text-[#1b3b82]">↘</span>
                     </div>
                   </a>
@@ -138,14 +138,14 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                     >
                       {layer.status}
                     </span>
-                    <div className="text-[13.5px] text-[#57534e] mt-0.5">{layer.statusDetail}</div>
+                    <div className="text-[13.5px] text-[#423e3a] mt-0.5">{layer.statusDetail}</div>
                   </div>
                 </div>
 
                 {/* 第 2 列：改造前问题 */}
                 <div className="space-y-0.5">
-                  <div className="lg:hidden text-[13.5px] font-bold text-[#635e59]">改造前问题</div>
-                  <p className="text-[14.5px] text-[#57534e] leading-[1.68]">
+                  <div className="lg:hidden text-[13.5px] font-bold text-[#4f4a45]">改造前问题</div>
+                  <p className="text-[14.5px] text-[#423e3a] leading-[1.68]">
                     {highlightNumbers(layer.problem)}
                   </p>
                 </div>
@@ -175,7 +175,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                   >
                     {layer.status}
                   </span>
-                  <span className="text-[13.5px] text-[#57534e] leading-snug">
+                  <span className="text-[13.5px] text-[#423e3a] leading-snug">
                     {layer.statusDetail}
                   </span>
                 </div>

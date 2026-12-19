@@ -11,7 +11,7 @@ import { AuditOverviewHighVipDetail } from "./AuditOverviewHighVipDetail";
 
 export const AuditOverviewSection: React.FC = () => {
   return (
-    <section id="section-2.4" className="scroll-mt-16 report-module-stack">
+    <section id="section-2.4" className="scroll-mt-18 report-module-stack">
       <ReportSectionHeader
         title="2.4 云盾体系：人工初审"
         rightContent={<SectionTrail nodes={CLOUD_SHIELD_NODES} currentIndex={3} />}
@@ -42,23 +42,23 @@ export const AuditOverviewSection: React.FC = () => {
       />
 
       {/* 逻辑拆解导航：全局大盘 ➔ 核心高发业务 ➔ 重点高危客群 */}
-      <div className="bg-[#f3f1ec]/65 px-5 py-4.5 grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 text-[14.5px] tabular-nums">
+      <div className="bg-[#efece4]/70 px-5 py-4.5 grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 text-[14.5px] tabular-nums">
         <div className="space-y-1.5">
-          <div className="text-[13.5px] font-bold text-[#57534e]">01 全局大盘</div>
+          <div className="text-[13.5px] font-bold text-[#423e3a]">一 · 全局大盘</div>
           <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 font-semibold text-[#141413]">
             <a href="#section-audit-amount-effort" className="hover:text-[#1b3b82] no-underline">01 拦截总额与耗时 ↘</a>
             <a href="#section-audit-interception-type" className="hover:text-[#1b3b82] no-underline">02 站点与类型分布 ↘</a>
           </div>
         </div>
-        <div className="space-y-1.5 md:border-l md:border-[#ebe7df] md:pl-5">
-          <div className="text-[13.5px] font-bold text-[#1b3b82]">02 核心高发业务</div>
+        <div className="space-y-1.5 md:border-l md:border-[#e5dfd4] md:pl-5">
+          <div className="text-[13.5px] font-bold text-[#1b3b82]">二 · 核心高发业务</div>
           <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 font-semibold text-[#141413]">
             <a href="#section-audit-sports-interception" className="hover:text-[#1b3b82] no-underline">03 体育拦截 ↘</a>
             <a href="#section-audit-agent-interception" className="hover:text-[#1b3b82] no-underline">04 代理拦截 ↘</a>
           </div>
         </div>
-        <div className="space-y-1.5 md:border-l md:border-[#ebe7df] md:pl-5">
-          <div className="text-[13.5px] font-bold text-[#57534e]">03 重点高危客群</div>
+        <div className="space-y-1.5 md:border-l md:border-[#e5dfd4] md:pl-5">
+          <div className="text-[13.5px] font-bold text-[#423e3a]">三 · 重点高危客群</div>
           <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 font-semibold text-[#141413]">
             <a href="#section-audit-studio-interception" className="hover:text-[#1b3b82] no-underline">05 工作室拦截 ↘</a>
             <a href="#section-audit-high-vip-detail" className="hover:text-[#1b3b82] no-underline">06 高等级会员 ↘</a>

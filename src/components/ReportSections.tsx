@@ -12,7 +12,7 @@ export const ChapterTitle: React.FC<{
       <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2.5">
         <h2>{children}</h2>
         {rightContent ? (
-          <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[13.5px] sm:text-sm text-[#57534e]">
+          <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[14px] text-[#4f4a45]">
             {rightContent}
           </div>
         ) : null}
@@ -39,7 +39,7 @@ export const ReportSectionHeader: React.FC<{
         {title}
       </h3>
       {rightContent ? (
-        <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[13.5px] sm:text-sm text-[#4a4642]">
+        <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[14px] text-[#423e3a]">
           {rightContent}
         </div>
       ) : null}
@@ -58,7 +58,7 @@ export const ReportSubsectionHeader: React.FC<{
         {title}
       </h4>
       {rightContent ? (
-        <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[13.5px] sm:text-sm text-[#4a4642]">
+        <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[14px] text-[#423e3a]">
           {rightContent}
         </div>
       ) : null}
@@ -79,7 +79,7 @@ export const SectionTrail: React.FC<{
   return (
     <nav
       aria-label="章节节点进度"
-      className={`flex flex-wrap items-baseline gap-y-1 text-[13.5px] tabular-nums ${className}`}
+      className={`flex flex-wrap items-baseline gap-y-1 text-[14px] tabular-nums ${className}`}
     >
       {nodes.map((node, idx) => {
         const isCurrent = idx === currentIndex;
@@ -96,7 +96,7 @@ export const SectionTrail: React.FC<{
           <a
             href={node.href}
             className={`whitespace-nowrap no-underline hover:text-[#1b3b82] ${
-              isPast ? "text-[#635e59] font-normal" : "text-[#57534e] font-medium"
+              isPast ? "text-[#4f4a45] font-normal" : "text-[#423e3a] font-medium"
             }`}
           >
             {node.label}
@@ -104,7 +104,7 @@ export const SectionTrail: React.FC<{
         ) : (
           <span
             className={`whitespace-nowrap ${
-              isPast ? "text-[#635e59] font-normal" : "text-[#57534e] font-medium"
+              isPast ? "text-[#4f4a45] font-normal" : "text-[#423e3a] font-medium"
             }`}
           >
             {node.label}
@@ -114,7 +114,7 @@ export const SectionTrail: React.FC<{
         return (
           <React.Fragment key={node.label}>
             {idx > 0 && (
-              <span className="mx-1.5 text-[#cfcbc2] select-none" aria-hidden="true">
+              <span className="mx-1.5 text-[#bfb7a8] select-none" aria-hidden="true">
                 ›
               </span>
             )}
@@ -133,10 +133,10 @@ export const ReportSubmoduleHeader: React.FC<{
 }> = ({ title, rightContent, className = "" }) => {
   return (
     <div className={`report-submodule-header ${className}`}>
-      <h5 className="text-[16.5px] sm:text-[18px] font-semibold text-[#141413] tracking-tight tabular-nums">
+      <h5 className="text-[18px] sm:text-[19px] font-semibold text-[#141413] tracking-tight tabular-nums">
         {title}
       </h5>
-      {rightContent ? <div className="shrink-0 text-[13.5px] sm:text-sm text-[#57534e]">{rightContent}</div> : null}
+      {rightContent ? <div className="shrink-0 text-[14px] text-[#4f4a45]">{rightContent}</div> : null}
     </div>
   );
 };
@@ -173,7 +173,7 @@ export const ReportKeyMetrics: React.FC<{
           key={idx}
           className="flex flex-col justify-between gap-1.5 min-w-0"
         >
-          <div className="text-[14px] font-medium text-[#4a4642]">
+          <div className="text-[14.5px] font-medium text-[#423e3a]">
             {item.label}
           </div>
           <div
@@ -184,7 +184,7 @@ export const ReportKeyMetrics: React.FC<{
             {item.value}
           </div>
           {item.note && (
-            <div className="text-[13.5px] sm:text-[14px] text-[#4a4642] tabular-nums leading-snug">
+            <div className="text-[14px] text-[#423e3a] tabular-nums leading-snug">
               {item.note}
             </div>
           )}
@@ -208,7 +208,7 @@ export const ReportChartLegend: React.FC<{
   return (
     <div
       className={`flex flex-wrap items-center ${
-        compact ? "gap-x-3.5 gap-y-1 text-[13.5px]" : "gap-x-5 gap-y-1 text-[14px]"
+        compact ? "gap-x-3.5 gap-y-1 text-[14px]" : "gap-x-5 gap-y-1 text-[14.5px]"
       } text-[#292524] font-medium ${className}`}
     >
       {items.map((item, idx) => (
@@ -254,7 +254,7 @@ export const ReportChartCard: React.FC<{
         <div className="report-chart-card-head flex items-baseline justify-between gap-4">
           <div className="min-w-0">
             <span className="text-[18px] sm:text-[20px] font-bold text-[#141413] block">{title}</span>
-            {subtitle && <p className="text-[14px] text-[#57534e] font-normal mt-1">{subtitle}</p>}
+            {subtitle && <p className="report-no-underline text-[14.5px] text-[#4f4a45] font-normal mt-1">{subtitle}</p>}
           </div>
           <div className="flex items-baseline gap-2.5 shrink-0">
             {badge}
@@ -263,7 +263,7 @@ export const ReportChartCard: React.FC<{
         </div>
 
         {description && (
-          <div className="text-[15px] text-[#292524] font-normal leading-relaxed pb-3 mb-1.5 block w-full">
+          <div className="text-[15.5px] text-[#292524] font-normal leading-relaxed pb-3 mb-1.5 block w-full">
             {description}
           </div>
         )}
@@ -278,7 +278,7 @@ export const ReportChartCard: React.FC<{
       </div>
 
       {footnote && (
-        <div className="mt-4 pt-2 text-[13.5px] sm:text-[14px] text-[#4a4642] font-normal leading-relaxed">
+        <div className="mt-4 pt-2 text-[14px] text-[#423e3a] font-normal leading-relaxed">
           <span>{footnote}</span>
         </div>
       )}
@@ -319,14 +319,14 @@ export const ReportStepPipeline: React.FC<{
             className="bg-[var(--report-surface)] px-5 py-4 flex flex-col justify-between space-y-2 text-left"
           >
             <div className="font-bold text-[#141413] text-[16px] sm:text-[17px] tabular-nums">
-              <span className="text-[#55504b] font-semibold mr-1.5">
+              <span className="text-[#4f4a45] font-semibold mr-1.5">
                 {typeof st.index === "number" ? String(st.index).padStart(2, "0") : st.index}
               </span>
               {st.title}
             </div>
 
             {st.subtitle && (
-              <span className="text-[14px] text-[#4a4642] font-normal leading-snug">
+              <span className="text-[14.5px] text-[#423e3a] font-normal leading-snug">
                 {st.subtitle}
               </span>
             )}
@@ -339,7 +339,7 @@ export const ReportStepPipeline: React.FC<{
                     <span className="text-[#1b3b82] font-semibold">{st.status}</span>
                   </>
                 ) : (
-                  <span className="text-[#57534e]">{st.status}</span>
+                  <span className="text-[#4f4a45]">{st.status}</span>
                 )}
               </div>
             )}

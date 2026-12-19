@@ -46,22 +46,22 @@ const confidentialityNotes = [
   {
     id: "01",
     title: "最小范围知晓与归档",
-    desc: "规则、参数和权重执行[[「最小范围知晓」]]，不外传并定期离线归档。",
+    desc: "规则、参数与权重执行[[「最小范围知晓」]]，严禁外传并定期离线归档。",
   },
   {
     id: "02",
     title: "四个环节分开受控",
-    desc: "拆成特征、规则、算分、派单四段权限管理，[[单个人看不到全貌]]。",
+    desc: "拆分特征、规则、算分、派单四段权限控管，[[单个人无法窥见全貌]]。",
   },
   {
     id: "03",
     title: "108 项特征每周调参",
-    desc: "覆盖 [[108 项]]特征与核心参数，对照线上结果[[每周微调]]，不让规则僵化。",
+    desc: "覆盖 [[108 项]]特征与核心参数，对照线上实测结果[[每周定期微调]]。",
   },
   {
     id: "04",
     title: "定期回溯更新规则",
-    desc: "紧盯新套利手法，靠[[每周样本回溯和命中率检查]]及时改规则。",
+    desc: "紧盯新型套利演化手法，依托[[每周样本回溯与命中率检查]]及时改写规则。",
   },
 ];
 
@@ -118,7 +118,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
   };
 
   return (
-    <div id="section-2.1" className="scroll-mt-16 report-module-stack">
+    <div id="section-2.1" className="scroll-mt-18 report-module-stack">
       <ReportSectionHeader
         title="2.1 云盾体系：审核流程"
         rightContent={<SectionTrail nodes={CLOUD_SHIELD_NODES} currentIndex={0} />}
@@ -128,22 +128,22 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
         problems={{
           summary: "过往依赖[[人工跨后台核查]]与群聊报备，缺乏端到端系统闭环。",
           points: [
-            { label: "手工串行", text: "提款达门槛才查、[[不跨站比对]]，上标复审违规全靠群里协同。" },
-            { label: "缺评分复盘", text: "仅按金额粗放转人、[[无自动评分]]，规则配置后长期固化、纠偏慢。" },
+            { label: "手工串行", text: "提款达门槛才查、[[不跨站比对]]，上标复审违规长期全靠群里协同。" },
+            { label: "缺评分复盘", text: "仅按金额粗放转人、[[无自动评分]]，规则配置后长期固化、纠偏偏慢。" },
           ],
         }}
         strategies={{
           summary: "搭好[[「01 上标 ➔ 06 复盘」]]线上闭环，并以[[四段分权]]保障规则保密。",
           points: [
-            { label: "全链路线上化", text: "[[52 项]]策略与 [[108 项]]特征算分直连场馆，[[100%]] 走后台工单留痕及放款后巡检。" },
-            { label: "分权周调参", text: "特征、规则、算分、派单四段分权保密，每周回溯 [[500+]] 样本迭代 01–05 规则。" },
+            { label: "全链路线上化", text: "[[52 项]]策略与 [[108 项]]特征直连场馆，[[100%]] 后台工单留痕并巡检。" },
+            { label: "分权周调参", text: "特征、规则、算分、派单四段分权保密，每周回溯 [[500+]] 样本迭代调优。" },
           ],
         }}
         outcomes={{
-          summary: "低风险提款[[自动秒放]]，高危转审与复盘迭代形成闭环，兼顾体验、安全与时效。",
+          summary: "低风险提款[[自动秒放]]，高危转审与复盘迭代成环，兼顾体验、安全与时效。",
           points: [
-            { label: "时效稳控", text: "常规低风险秒放，超线或高危转人审全盘稳控 [[10 分钟]]内完结。" },
-            { label: "规则不泄密", text: "[[最小范围知晓]]与[[四段分权]]落地，单人无法窥见全貌，周度微调防僵化。" },
+            { label: "时效稳控", text: "常规低风险毫秒放行，超线与高危转人审全盘稳控在 [[10 分钟]]内完结。" },
+            { label: "规则不泄密", text: "[[最小范围知晓]]与[[四段分权]]落地，单人难窥全貌，周度微调防止僵化。" },
           ],
         }}
       />
@@ -162,12 +162,12 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               {coreProcessRows.map((row) => (
                 <tr key={row.id}>
                   <td className="align-top font-bold text-[#141413] whitespace-nowrap">
-                    <span className="text-[#1b3b82] font-semibold text-[13.5px] mr-1.5">
+                    <span className="text-[#1b3b82] font-semibold text-[14px] mr-1.5">
                       {row.id}
                     </span>
                     {row.stage}
                   </td>
-                  <td className="text-[#57534e] align-top leading-snug">
+                  <td className="text-[#423e3a] align-top leading-snug">
                     {row.before}
                   </td>
                   <td className="text-[#141413] align-top leading-snug">
@@ -184,18 +184,18 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
         ref={stageRef}
         className={
           isProjected
-            ? "fixed inset-0 z-50 bg-[#f3f1ec] p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-3 overflow-auto"
-            : "w-full flex-1 flex flex-col justify-between min-h-0 bg-[#f3f1ec]/65 px-4 py-4 sm:px-6 lg:px-7 lg:py-5 gap-3"
+            ? "fixed inset-0 z-50 bg-[#efece4] p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-3 overflow-auto"
+            : "w-full flex-1 flex flex-col justify-between min-h-0 bg-[#efece4]/75 px-4 py-4 sm:px-6 lg:px-7 lg:py-5 gap-3"
         }
       >
         <div className="flex flex-wrap items-center justify-between gap-3 pb-1 shrink-0">
-          <span className="text-[15.5px] font-bold text-[#141413] tracking-tight">
+          <span className="text-[16px] font-bold text-[#141413] tracking-tight">
             云盾审核流程图（01 上标 ➔ 06 复盘）
           </span>
           <div className="flex flex-wrap items-center gap-4 sm:gap-5">
-            <div className="hidden lg:flex items-center gap-5 text-[13.5px] text-[#57534e] font-medium">
+            <div className="hidden lg:flex items-center gap-5 text-[14px] text-[#423e3a] font-medium">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-4 h-[1.5px] bg-[#57534e] inline-block" />
+                <span className="w-4 h-[1.5px] bg-[#423e3a] inline-block" />
                 <span>业务主流程</span>
               </span>
               <span className="inline-flex items-center gap-1.5 text-[#1b3b82]">
@@ -210,7 +210,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             <button
               type="button"
               onClick={toggleProjection}
-              className="hidden lg:inline-block print:hidden bg-[#faf9f6] hover:bg-[#e7e4dc] border border-[#dcd8ce] px-3.5 py-1.5 text-[13.5px] font-semibold text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
+              className="hidden lg:inline-block print:hidden bg-[#faf9f6] hover:bg-[#e5dfd4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-semibold text-[#141413] cursor-pointer whitespace-nowrap shrink-0"
             >
               {isProjected ? "退出投屏 (ESC)" : "全屏投屏"}
             </button>
@@ -231,7 +231,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
             {/* ==================== 第一步：01 上标 (x=24..152, cy=194) ==================== */}
             <g>
-              <rect x="24" y="148" width="128" height="92" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1" />
+              <rect x="24" y="148" width="128" height="92" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1" />
               <line x1="24" y1="148" x2="152" y2="148" stroke="#1b3b82" strokeWidth="2.5" />
               <text x="88" y="182" textAnchor="middle" fill="#1b3b82" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 01
@@ -239,14 +239,14 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <text x="88" y="205" textAnchor="middle" fill="#141413" fontSize="16.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 预警上标
               </text>
-              <text x="88" y="226" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="88" y="226" textAnchor="middle" fill="#423e3a" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 提款前预警&打标
               </text>
             </g>
 
             {/* 01 -> 02 */}
-            <line x1="152" y1="194" x2="178" y2="194" stroke="#57534e" strokeWidth="1.2" />
-            <polygon points="177.5,191 184,194 177.5,197" fill="#57534e" />
+            <line x1="152" y1="194" x2="178" y2="194" stroke="#423e3a" strokeWidth="1.2" />
+            <polygon points="177.5,191 184,194 177.5,197" fill="#423e3a" />
 
             {/* ==================== 第二步：02 审核（算分与直连网关, x=184..356, cy=194） ==================== */}
             <g>
@@ -258,7 +258,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <text x="270" y="202" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 52 项策略 / 场馆直连
               </text>
-              <text x="270" y="224" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="270" y="224" textAnchor="middle" fill="#423e3a" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 分值累加 + 高危组合判定
               </text>
             </g>
@@ -272,26 +272,26 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             </text>
 
             {/* 02 审核(转人工) -> 03 派单 */}
-            <line x1="356" y1="194" x2="394" y2="194" stroke="#57534e" strokeWidth="1.2" />
-            <polygon points="393.5,191 400,194 393.5,197" fill="#57534e" />
-            <text x="378" y="182" textAnchor="middle" fill="#292524" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <line x1="356" y1="194" x2="394" y2="194" stroke="#423e3a" strokeWidth="1.2" />
+            <polygon points="393.5,191 400,194 393.5,197" fill="#423e3a" />
+            <text x="378" y="182" textAnchor="middle" fill="#292524" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               转人
             </text>
 
             {/* ==================== 第三步：03 派单 + 初审 (x=400..556, cy=194) ==================== */}
             <g>
-              <rect x="400" y="148" width="156" height="92" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1" />
+              <rect x="400" y="148" width="156" height="92" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1" />
               <line x1="400" y1="148" x2="556" y2="148" stroke="#1b3b82" strokeWidth="2.5" />
-              <text x="478" y="176" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="478" y="176" textAnchor="middle" fill="#1b3b82" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 03 派单 ➔ 初审
               </text>
               {/* 极简人像图标 */}
-              <circle cx="432" cy="196" r="6" fill="#f3f1ec" stroke="#141413" strokeWidth="1.3" />
+              <circle cx="432" cy="196" r="6" fill="#efece4" stroke="#141413" strokeWidth="1.3" />
               <path d="M 423 211 C 423 205, 441 205, 441 211" fill="none" stroke="#141413" strokeWidth="1.3" strokeLinecap="round" />
               <text x="492" y="203" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 五维动态派审
               </text>
-              <text x="478" y="226" textAnchor="middle" fill="#57534e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+              <text x="478" y="226" textAnchor="middle" fill="#423e3a" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 随机隔离 · 10 分钟内核验
               </text>
             </g>
@@ -299,14 +299,14 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             {/* 03 初审拒绝 -> 拒绝 (下轨 y=310) */}
             <path d="M 478 240 V 310 H 958" fill="none" stroke="#141413" strokeWidth="1.35" />
             <polygon points="957.5,307 964,310 957.5,313" fill="#141413" />
-            <text x="492" y="300" textAnchor="start" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="492" y="300" textAnchor="start" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               初审拒绝
             </text>
 
             {/* 03 初审通过 -> 复审策略 */}
-            <line x1="556" y1="194" x2="592" y2="194" stroke="#57534e" strokeWidth="1.2" />
-            <polygon points="591.5,191 598,194 591.5,197" fill="#57534e" />
-            <text x="577" y="182" textAnchor="middle" fill="#292524" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <line x1="556" y1="194" x2="592" y2="194" stroke="#423e3a" strokeWidth="1.2" />
+            <polygon points="591.5,191 598,194 591.5,197" fill="#423e3a" />
+            <text x="577" y="182" textAnchor="middle" fill="#292524" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               通过
             </text>
 
@@ -324,47 +324,47 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             </g>
 
             {/* 复审策略(无需复审) -> 通过 (上轨 y=70) */}
-            <path d="M 660 150 V 70 H 958" fill="none" stroke="#57534e" strokeWidth="1.2" />
-            <polygon points="957.5,67 964,70 957.5,73" fill="#57534e" />
-            <text x="672" y="88" textAnchor="start" fill="#292524" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <path d="M 660 150 V 70 H 958" fill="none" stroke="#423e3a" strokeWidth="1.2" />
+            <polygon points="957.5,67 964,70 957.5,73" fill="#423e3a" />
+            <text x="672" y="88" textAnchor="start" fill="#292524" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               无需复审
             </text>
 
             {/* 复审策略(转复审) -> 04 复审 */}
-            <line x1="722" y1="194" x2="760" y2="194" stroke="#57534e" strokeWidth="1.2" />
-            <polygon points="759.5,191 766,194 759.5,197" fill="#57534e" />
-            <text x="744" y="182" textAnchor="middle" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <line x1="722" y1="194" x2="760" y2="194" stroke="#423e3a" strokeWidth="1.2" />
+            <polygon points="759.5,191 766,194 759.5,197" fill="#423e3a" />
+            <text x="744" y="182" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               转复审
             </text>
 
             {/* ==================== 第四步：04 复审 (x=766..908, cy=194) ==================== */}
             <g>
-              <rect x="766" y="148" width="142" height="92" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1" />
+              <rect x="766" y="148" width="142" height="92" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1" />
               <line x1="766" y1="148" x2="908" y2="148" stroke="#1b3b82" strokeWidth="2.5" />
-              <text x="837" y="176" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="837" y="176" textAnchor="middle" fill="#1b3b82" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 04 复审
               </text>
-              <circle cx="792" cy="196" r="6" fill="#f3f1ec" stroke="#141413" strokeWidth="1.3" />
+              <circle cx="792" cy="196" r="6" fill="#efece4" stroke="#141413" strokeWidth="1.3" />
               <path d="M 783 211 C 783 205, 801 205, 801 211" fill="none" stroke="#141413" strokeWidth="1.3" strokeLinecap="round" />
               <text x="849" y="203" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 二次核验
               </text>
-              <text x="837" y="226" textAnchor="middle" fill="#57534e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+              <text x="837" y="226" textAnchor="middle" fill="#423e3a" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 100% 后台工单留痕
               </text>
             </g>
 
             {/* 04 复审通过 -> 通过 (y=90) */}
-            <path d="M 837 148 V 90 H 958" fill="none" stroke="#57534e" strokeWidth="1.2" />
-            <polygon points="957.5,87 964,90 957.5,93" fill="#57534e" />
-            <text x="849" y="110" textAnchor="start" fill="#292524" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <path d="M 837 148 V 90 H 958" fill="none" stroke="#423e3a" strokeWidth="1.2" />
+            <polygon points="957.5,87 964,90 957.5,93" fill="#423e3a" />
+            <text x="849" y="110" textAnchor="start" fill="#292524" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               复审通过
             </text>
 
             {/* 04 复审拒绝 -> 拒绝 (y=286) */}
             <path d="M 837 240 V 286 H 958" fill="none" stroke="#141413" strokeWidth="1.35" />
             <polygon points="957.5,283 964,286 957.5,289" fill="#141413" />
-            <text x="849" y="276" textAnchor="start" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="849" y="276" textAnchor="start" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               复审拒绝
             </text>
 
@@ -374,7 +374,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <text x="1012" y="66" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 通过
               </text>
-              <text x="1012" y="88" textAnchor="middle" fill="#57534e" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1012" y="88" textAnchor="middle" fill="#423e3a" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 出款放行
               </text>
             </g>
@@ -384,7 +384,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <text x="1012" y="294" textAnchor="middle" fill="#faf9f6" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 拒绝
               </text>
-              <text x="1012" y="316" textAnchor="middle" fill="#cfcbc2" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1012" y="316" textAnchor="middle" fill="#bfb7a8" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 拦截出款
               </text>
             </g>
@@ -402,7 +402,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 stroke="#1b3b82"
                 strokeWidth="1.5"
               />
-              <text x="1158" y="58" textAnchor="middle" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1158" y="58" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 05
               </text>
               <text x="1158" y="74" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
@@ -413,38 +413,38 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             {/* 违规策略 -> 违规预警 */}
             <line x1="1212" y1="62" x2="1238" y2="62" stroke="#1b3b82" strokeWidth="1.3" strokeDasharray="4 3" />
             <polygon points="1237.5,59 1244,62 1237.5,65" fill="#1b3b82" />
-            <text x="1228" y="50" textAnchor="middle" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="1228" y="50" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               命中
             </text>
 
             {/* 违规预警 (x=1244..1336, y=34..92) */}
             <g>
-              <rect x="1244" y="34" width="92" height="58" fill="#f3f1ec" />
+              <rect x="1244" y="34" width="92" height="58" fill="#efece4" />
               <line x1="1244" y1="34" x2="1336" y2="34" stroke="#1b3b82" strokeWidth="2.5" />
               <text x="1290" y="61" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 违规预警
               </text>
-              <text x="1290" y="80" textAnchor="middle" fill="#57534e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1290" y="80" textAnchor="middle" fill="#423e3a" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 挽损与倒查
               </text>
             </g>
 
             {/* 通过/拒绝 -> 警告记档 (在 x=1078 分流，完全不跨 05 违规策略) */}
-            <path d="M 1058 88 H 1078 V 184 H 1238" fill="none" stroke="#78716c" strokeWidth="1.15" />
-            <polygon points="1237.5,181.2 1244,184 1237.5,186.8" fill="#78716c" />
-            <path d="M 1058 282 H 1078 V 202 H 1238" fill="none" stroke="#78716c" strokeWidth="1.15" />
-            <polygon points="1237.5,199.2 1244,202 1237.5,204.8" fill="#78716c" />
-            <text x="1158" y="176" textAnchor="middle" fill="#57534e" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <path d="M 1058 88 H 1078 V 184 H 1238" fill="none" stroke="#6e675e" strokeWidth="1.15" />
+            <polygon points="1237.5,181.2 1244,184 1237.5,186.8" fill="#6e675e" />
+            <path d="M 1058 282 H 1078 V 202 H 1238" fill="none" stroke="#6e675e" strokeWidth="1.15" />
+            <polygon points="1237.5,199.2 1244,202 1237.5,204.8" fill="#6e675e" />
+            <text x="1158" y="176" textAnchor="middle" fill="#423e3a" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               一般操作偏差
             </text>
 
             {/* 警告记档 (x=1244..1336, y=164..222) */}
             <g>
-              <rect x="1244" y="164" width="92" height="58" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1" />
+              <rect x="1244" y="164" width="92" height="58" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1" />
               <text x="1290" y="191" textAnchor="middle" fill="#292524" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 警告记档
               </text>
-              <text x="1290" y="210" textAnchor="middle" fill="#57534e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1290" y="210" textAnchor="middle" fill="#423e3a" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 纳入质检考核
               </text>
             </g>
@@ -452,7 +452,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             {/* 拒绝 -> 接口扣款 (直连 y=306) */}
             <line x1="1058" y1="306" x2="1238" y2="306" stroke="#141413" strokeWidth="1.35" />
             <polygon points="1237.5,303 1244,306 1237.5,309" fill="#141413" />
-            <text x="1158" y="296" textAnchor="middle" fill="#141413" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="1158" y="296" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               确认套利 / 违规放行
             </text>
 
@@ -462,14 +462,14 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <text x="1290" y="294" textAnchor="middle" fill="#faf9f6" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 接口扣款
               </text>
-              <text x="1290" y="313" textAnchor="middle" fill="#cfcbc2" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1290" y="313" textAnchor="middle" fill="#bfb7a8" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 扣盈利 / 禁用
               </text>
             </g>
 
             {/* ==================== 第六步：06 复盘独立迭代节点 (主流程下方独立节点，无连线穿插) ==================== */}
             <g>
-              <rect x="24" y="352" width="1312" height="62" fill="#faf9f6" stroke="#cfcbc2" strokeWidth="1" />
+              <rect x="24" y="352" width="1312" height="62" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1" />
               <line x1="24" y1="352" x2="1336" y2="352" stroke="#1b3b82" strokeWidth="2.5" />
               <text x="46" y="388" textAnchor="start" fill="#1b3b82" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 06 复盘迭代
@@ -477,7 +477,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <text x="158" y="388" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 每周 500+ 通过 / 拒绝 / 预警样本回溯归因
               </text>
-              <text x="486" y="388" textAnchor="start" fill="#57534e" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="486" y="388" textAnchor="start" fill="#423e3a" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
                 ➔ 动态校准风险分阈值、派单权重与新套利特征
               </text>
               <text x="876" y="388" textAnchor="start" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
@@ -498,11 +498,11 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             <div className="text-[13.5px] font-semibold text-[#1b3b82] tabular-nums">02 审核 · 风险算分（52 项策略 / 场馆直连）</div>
             <div className="grid grid-cols-2 gap-3 text-[14.5px]">
               <div>
-                <span className="text-[#57534e]">未超线</span>
+                <span className="text-[#423e3a]">未超线</span>
                 <div className="font-bold text-[#1b3b82] mt-0.5">➔ 秒级通过放行</div>
               </div>
               <div>
-                <span className="text-[#57534e]">超线 / 组合</span>
+                <span className="text-[#423e3a]">超线 / 组合</span>
                 <div className="font-bold text-[#141413] mt-0.5">➔ 转 03 动态派审</div>
               </div>
             </div>
@@ -512,11 +512,11 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             <div className="text-[13.5px] font-semibold text-[#1b3b82] tabular-nums">03 派单 ➔ 初审（五维匹配 · 随机隔离）</div>
             <div className="grid grid-cols-2 gap-3 text-[14.5px]">
               <div>
-                <span className="text-[#57534e]">初审拒绝</span>
+                <span className="text-[#423e3a]">初审拒绝</span>
                 <div className="font-bold text-[#141413] mt-0.5">➔ 拒绝出款</div>
               </div>
               <div>
-                <span className="text-[#57534e]">初审通过</span>
+                <span className="text-[#423e3a]">初审通过</span>
                 <div className="font-bold text-[#141413] mt-0.5">➔ 复审策略判定</div>
               </div>
             </div>
@@ -526,11 +526,11 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             <div className="text-[13.5px] font-semibold text-[#1b3b82] tabular-nums">复审策略 ➔ 04 复审（100% 工单留痕）</div>
             <div className="grid grid-cols-2 gap-3 text-[14.5px]">
               <div>
-                <span className="text-[#57534e]">无需复审 / 复审通过</span>
+                <span className="text-[#423e3a]">无需复审 / 复审通过</span>
                 <div className="font-bold text-[#141413] mt-0.5">➔ 出款通过</div>
               </div>
               <div>
-                <span className="text-[#57534e]">复审拒绝</span>
+                <span className="text-[#423e3a]">复审拒绝</span>
                 <div className="font-bold text-[#141413] mt-0.5">➔ 拦截拒绝</div>
               </div>
             </div>
@@ -540,7 +540,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             <div className="bg-[#faf9f6] p-4 space-y-1">
               <div className="font-bold text-[#1b3b82]">05 违规监测（放行后）</div>
               <div className="text-[#141413] font-semibold">违规策略 ➔ 违规预警 / 警告记档</div>
-              <div className="text-[#57534e]">确认套利或违规放行：接口扣款</div>
+              <div className="text-[#423e3a]">确认套利或违规放行：接口扣款</div>
             </div>
             <div className="bg-[#faf9f6] p-4 space-y-1">
               <div className="font-bold text-[#141413]">06 每周复盘更新</div>
@@ -552,18 +552,18 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
         {/* 备注说明：整体体系规则保密防护机制 */}
         <div className="pt-2 shrink-0 space-y-2.5">
-          <div className="text-[14.5px] font-bold text-[#141413] tracking-tight">
+          <div className="text-[15px] font-bold text-[#141413] tracking-tight">
             备注 · 云盾体系规则保密防护
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2.5">
             {confidentialityNotes.map((item) => (
-              <div key={item.id} className="space-y-1 text-[14px] leading-[1.68]">
+              <div key={item.id} className="space-y-1 text-[14.5px] leading-[1.68]">
                 <div className="font-bold text-[#141413] tabular-nums">
                   <span className="text-[#1b3b82] font-semibold mr-1.5">{item.id}</span>
                   {item.title}
                 </div>
-                <p className="text-[#57534e]">
+                <p className="text-[#423e3a]">
                   {highlightNumbers(item.desc)}
                 </p>
               </div>

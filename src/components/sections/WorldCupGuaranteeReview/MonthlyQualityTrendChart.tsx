@@ -226,35 +226,35 @@ const CustomTooltip = ({
 
   return (
     <div style={chartTooltipStyle} className="p-3.5 space-y-2.5 min-w-[300px] tabular-nums">
-      <div className="border-b border-[#ebe7df] pb-1.5 flex items-baseline justify-between gap-4">
+      <div className="border-b border-[#d9d2c5] pb-1.5 flex items-baseline justify-between gap-4">
         <span className="font-bold text-[#141413] text-[15px]">
           {item.quarter}（{item.periodNote}）
         </span>
-        <span className="text-[13px] text-[#57534e]">
+        <span className="text-[13.5px] text-[#423e3a]">
           总单量 {item.totalOrders.toLocaleString()}
         </span>
       </div>
 
       {item.quarter === "26 Q3" && (
-        <div className="bg-[#f3f1ec] px-2.5 py-1 text-[13px] font-medium text-[#1b3b82]">
+        <div className="bg-[#f3f0e9] px-2.5 py-1 text-[13.5px] font-medium text-[#1b3b82]">
           备注：Q3 含世界杯赛事期
         </div>
       )}
 
       {/* 核心 1：总质检金额 */}
-      <div className="space-y-1 text-[13.5px]">
+      <div className="space-y-1 text-[14px]">
         <div className="flex items-center justify-between gap-4 font-bold text-[#141413]">
           <span>总质检金额（总部 + 系统）</span>
           <span className="text-[#1b3b82]">{item.totalErrorAmountWan.toFixed(2)} 万</span>
         </div>
-        <div className="flex items-center justify-between gap-4 text-[#57534e]">
+        <div className="flex items-center justify-between gap-4 text-[#423e3a]">
           <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 bg-[#cfcbc2] inline-block shrink-0" />
+            <span className="w-2 h-2 bg-[#bfb7a8] inline-block shrink-0" />
             <span>总部错误金额</span>
           </span>
           <span>{formatWan(item.hqErrorAmount)}</span>
         </div>
-        <div className="flex items-center justify-between gap-4 text-[#57534e]">
+        <div className="flex items-center justify-between gap-4 text-[#423e3a]">
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 bg-[#1b3b82] inline-block shrink-0" />
             <span>系统错误金额</span>
@@ -264,7 +264,7 @@ const CustomTooltip = ({
       </div>
 
       {/* 核心 2：错误率 */}
-      <div className="border-t border-[#ebe7df] pt-2 space-y-1 text-[13.5px]">
+      <div className="border-t border-[#d9d2c5] pt-2 space-y-1 text-[14px]">
         <div className="flex items-center justify-between gap-4 font-bold text-[#141413]">
           <span>{scope === "total" ? "全盘总错误率（带流水）" : "全盘套利错误率（不带流水）"}</span>
           <span>
@@ -284,7 +284,7 @@ const CustomTooltip = ({
           </span>
         </div>
         {roles.outsource && (
-          <div className="flex items-center justify-between gap-4 text-[#57534e]">
+          <div className="flex items-center justify-between gap-4 text-[#423e3a]">
             <span>外包审核</span>
             <span>
               {roles.outsource.rateLabel}（{roles.outsource.errors.toLocaleString()} / {roles.outsource.orders.toLocaleString()}）
@@ -292,7 +292,7 @@ const CustomTooltip = ({
           </div>
         )}
         {roles.remote && (
-          <div className="flex items-center justify-between gap-4 text-[#57534e]">
+          <div className="flex items-center justify-between gap-4 text-[#423e3a]">
             <span>远程审核</span>
             <span>
               {roles.remote.rateLabel}（{roles.remote.errors.toLocaleString()} / {roles.remote.orders.toLocaleString()}）
@@ -413,9 +413,9 @@ const renderSystemLineLabel =
   };
 
 const renderCustomLegend = (scope: ErrorScope) => () => (
-  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14px] text-[#292524]">
-    <div className="flex items-center gap-1.5 font-medium text-[#57534e]">
-      <span className="h-2.5 w-2.5 bg-[#cfcbc2] shrink-0" />
+  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14.5px] text-[#292524]">
+    <div className="flex items-center gap-1.5 font-medium text-[#423e3a]">
+      <span className="h-2.5 w-2.5 bg-[#bfb7a8] shrink-0" />
       <span>总部错误金额（万元）</span>
     </div>
     <div className="flex items-center gap-1.5 font-semibold text-[#1b3b82]">
@@ -424,7 +424,7 @@ const renderCustomLegend = (scope: ErrorScope) => () => (
     </div>
     <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
       <span className="h-0.5 w-4 bg-[#141413] inline-block my-auto shrink-0" />
-      <span>{scope === "total" ? "全盘总错误率（带流水）" : "全盘套利错误率（不带流水）"}</span>
+      <span>{scope === "total" ? "全盘总差错率（含流水）" : "全盘套利差错率（不含流水）"}</span>
     </div>
     <div className="flex items-center gap-1.5 font-semibold text-[#1b3b82]">
       <span className="w-4 border-t-2 border-dashed border-[#1b3b82] inline-block my-auto shrink-0" />
@@ -452,17 +452,17 @@ export const MonthlyQualityTrendChart: React.FC = () => {
     <ReportChartCard
       title="季度质检金额与差错率趋势"
       badge={
-        <div className="inline-flex bg-[#f3f1ec] p-0.5 text-[13.5px] font-medium print:hidden shrink-0">
+        <div className="inline-flex bg-[#faf9f6] border border-[#d9d2c5] p-0.5 text-[14px] font-medium print:hidden shrink-0">
           <button
             type="button"
             onClick={() => setScope("total")}
             className={`px-3 py-1 cursor-pointer whitespace-nowrap ${
               scope === "total"
                 ? "bg-[#141413] text-[#faf9f6] font-semibold"
-                : "bg-transparent text-[#57534e] hover:text-[#141413]"
+                : "bg-transparent text-[#423e3a] hover:text-[#141413]"
             }`}
           >
-            总错误（带流水）
+            总差错（含流水）
           </button>
           <button
             type="button"
@@ -470,10 +470,10 @@ export const MonthlyQualityTrendChart: React.FC = () => {
             className={`px-3 py-1 cursor-pointer whitespace-nowrap ${
               scope === "arbitrage"
                 ? "bg-[#141413] text-[#faf9f6] font-semibold"
-                : "bg-transparent text-[#57534e] hover:text-[#141413]"
+                : "bg-transparent text-[#423e3a] hover:text-[#141413]"
             }`}
           >
-            套利错误（不带流水）
+            套利差错（不含流水）
           </button>
         </div>
       }
@@ -509,7 +509,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
                 yAxisId="left"
                 width={68}
                 stroke={chartColors.line}
-                tick={{ ...chartAxisTick, fill: "#57534e", fontSize: 13.5, fontFamily: "var(--font-sans, sans-serif)" }}
+                tick={{ ...chartAxisTick, fill: "#423e3a", fontSize: 13.5, fontFamily: "var(--font-sans, sans-serif)" }}
                 tickFormatter={(val) => `${val}万`}
                 domain={[0, 2000]}
                 ticks={[0, 500, 1000, 1500, 2000]}
@@ -531,7 +531,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
               />
 
               <Tooltip
-                cursor={{ fill: "rgba(243, 241, 236, 0.7)" }}
+                cursor={{ fill: "rgba(239, 236, 228, 0.7)" }}
                 content={<CustomTooltip scope={scope} />}
               />
 
@@ -551,14 +551,14 @@ export const MonthlyQualityTrendChart: React.FC = () => {
                 dataKey="hqErrorAmountWan"
                 name="总部错误金额"
                 stackId="amount"
-                fill="#cfcbc2"
+                fill="#bfb7a8"
                 radius={chartBarRadius.standard}
                 isAnimationActive={false}
               >
                 {chartData.map((entry) => (
                   <Cell
                     key={`hq-cell-${entry.quarter}`}
-                    fill={entry.quarter === "26 Q3" ? "#78716c" : "#cfcbc2"}
+                    fill={entry.quarter === "26 Q3" ? "#6e675e" : "#bfb7a8"}
                   />
                 ))}
                 <LabelList dataKey="totalAmountLabel" content={renderStackedTotalLabel} />

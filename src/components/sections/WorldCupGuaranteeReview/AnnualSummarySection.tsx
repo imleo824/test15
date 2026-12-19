@@ -113,7 +113,7 @@ const dimensions: DimensionBlock[] = [
   {
     index: "03",
     title: "质量",
-    metricName: "错误比例/%",
+    metricName: "系统差错/%",
     beforeValue: "0.141",
     afterValue: "0.072",
     changeValue: "-48.9%",
@@ -128,7 +128,7 @@ const dimensions: DimensionBlock[] = [
     quarterlyTrend: {
       unit: "万元 / %",
       chartType: "barLine",
-      seriesLabels: ["质检金额", "错误比例"],
+      seriesLabels: ["质检金额", "系统差错率"],
       yDomain: [0, 3400],
       yTickFormatter: (v: number) => `${v}万`,
       secondaryYDomain: [-0.17, 0.24],
@@ -242,8 +242,8 @@ const coreConcepts: ConceptShiftItem[] = [
         text: (
           <>
             <strong className="font-bold text-[#141413]">
-              拦截额=(提款+红利)×
-              <span className="text-[#9a3412]">套利规模↓</span>×
+              拦截额 = (提款 + 红利) ×{" "}
+              <span className="text-[#9a3412]">套利规模↓</span> ×{" "}
               <span className="text-[#0f766e]">风控质量↑</span>
             </strong>
             ，防线越严套利越少，用金额评好坏失真。
@@ -258,7 +258,7 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "03",
         label: "激励动作跑偏",
-        text: "唯拦截额考核易诱发[[先发后截、轻事前堵漏]]，甚至产生[[门坏了不修]]的负面效果。",
+        text: "唯拦截额考核易诱发[[先发后截、轻事前堵漏]]，甚至[[怠于修补前置漏洞]]，使事后拦截越做越大而前端漏洞长期未堵。",
       },
     ],
     nowTitle: "以单笔质效为核心",
@@ -295,7 +295,7 @@ const coreConcepts: ConceptShiftItem[] = [
     index: "03",
     anchorId: "section-0.1-concept-3",
     name: "从只管审核安全改为全平台信息安全",
-    problemTitle: "**只管审单口远远不够**，过往安全不成体系、缺沉淀，多靠事后灭火，存在全平台盲区。",
+    problemTitle: "**只管审单口远远不够**，过往安全不成体系、缺沉淀，多靠事后被动处置，存在全平台盲区。",
     whyPoints: [
       {
         num: "01",
@@ -310,7 +310,7 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "03",
         label: "缺事前预防与监督",
-        text: "缺少独立的日常合规稽查与[[越权熔断机制]]，发现异常常沦为事后复盘灭火，难以及时止损。",
+        text: "缺少独立的日常合规稽查与[[越权熔断机制]]，发现异常常沦为出险后追责，难以及时止损。",
       },
     ],
     nowTitle: "共建 L0–L3 全平台防线",
@@ -350,12 +350,12 @@ const renderDimensionRow = (dim: DimensionBlock, idx: number) => (
         />
       )}
       {dim.index === "04" && (
-        <div className="pt-3.5 mt-3.5 border-t border-[#d9d2c5] flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3.5 xl:gap-4.5">
-          <div className="sm:w-[108px] xl:w-[116px] shrink-0 text-[14px] font-semibold text-[#423e3a] whitespace-nowrap">
+        <div className="pt-3.5 mt-3.5 border-t border-[#e5dfd4] flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3.5 xl:gap-4.5">
+          <div className="sm:w-[124px] xl:w-[132px] shrink-0 text-[14.5px] font-semibold text-[#423e3a] whitespace-nowrap">
             安全框架
           </div>
-          <div className="text-[14.5px] font-semibold text-[#141413] leading-relaxed">
-            {highlightNumbers("全平台 **L0–L3 四层安全防线**已搭好主干（L2/L3 常态运行，L0/L1 按计划收口）。")}
+          <div className="text-[15px] font-medium text-[#292524] leading-relaxed">
+            {highlightNumbers("全平台 **L0–L3 四层安全防线**已构建主干（L2/L3 常态运行，L0/L1 按计划收口）。")}
           </div>
         </div>
       )}
@@ -389,7 +389,7 @@ export const AnnualSummarySection: React.FC = () => {
           </p>
           <p className="text-[16px] sm:text-[16.5px] text-[#292524] leading-[1.75] font-normal">
             {highlightNumbers(
-              "核心目标是在[[极低风险]]前提下，以[[最少人力、极低差错、较短时效]]完成审核；围绕这一目标，年内推进质效考核改革、系统策略接管与全平台安全管控，实现风控模式由「人力堆砌」转向[[「系统主导、人工精审、全平台控险」]]。"
+              "核心目标是在[[极低风险]]前提下，以[[最少人力、极低差错、较短时效]]完成审核；围绕这一目标，年内推进质效考核改革、系统策略接管与全平台安全管控，实现风控模式由「人力规模驱动」转向[[「系统主导、人工精审、全平台控险」]]。"
             )}
           </p>
         </div>
@@ -433,7 +433,7 @@ export const AnnualSummarySection: React.FC = () => {
             return (
               <React.Fragment key={`why-${concept.index}`}>
                 <div
-                  className={`${colPos} row-start-2 border-l border-l-[#d9d2c5] px-5 xl:px-6 pt-5 pb-3.5 flex items-start`}
+                  className={`${colPos} row-start-2 border-l border-l-[#e5dfd4] px-5 xl:px-6 pt-5 pb-3.5 flex items-start`}
                 >
                   <div className="text-[16px] xl:text-[16.5px] font-semibold text-[#141413] leading-[1.54]">
                     {highlightNumbers(concept.problemTitle)}
@@ -446,8 +446,8 @@ export const AnnualSummarySection: React.FC = () => {
                   return (
                     <div
                       key={`${concept.index}-${pt.label}`}
-                      className={`${colPos} ${pointRowClasses[pIdx]} border-l border-l-[#d9d2c5] ${
-                        isFirst ? "border-t border-t-[#d9d2c5] pt-3.5" : "pt-2.5"
+                      className={`${colPos} ${pointRowClasses[pIdx]} border-l border-l-[#e5dfd4] ${
+                        isFirst ? "border-t border-t-[#e5dfd4] pt-3.5" : "pt-2.5"
                       } ${isLast ? "pb-5" : "pb-3"} px-5 xl:px-6 flex flex-col justify-start text-[15px] leading-[1.7] tabular-nums`}
                     >
                       <div className="font-bold text-[#141413] mb-0.5">
@@ -465,7 +465,7 @@ export const AnnualSummarySection: React.FC = () => {
           })}
 
           {/* Row 6: 现在做法 */}
-          <div className="col-start-1 row-start-6 border-t border-t-[#d9d2c5] px-4 py-5 flex items-start">
+          <div className="col-start-1 row-start-6 border-t border-t-[#e5dfd4] px-4 py-5 flex items-start">
             <span className="text-[15.5px] font-bold text-[#141413] leading-snug">
               现在做法
             </span>
@@ -476,7 +476,7 @@ export const AnnualSummarySection: React.FC = () => {
             return (
               <div
                 key={`now-${concept.index}`}
-                className={`${colPos} row-start-6 border-t border-t-[#d9d2c5] border-l border-l-[#d9d2c5] px-5 xl:px-6 py-5 flex flex-col gap-1.5`}
+                className={`${colPos} row-start-6 border-t border-t-[#e5dfd4] border-l border-l-[#e5dfd4] px-5 xl:px-6 py-5 flex flex-col gap-1.5`}
               >
                 <div className="text-[16px] font-bold text-[#1b3b82] leading-snug">
                   {concept.nowTitle}
@@ -497,7 +497,7 @@ export const AnnualSummarySection: React.FC = () => {
 
           <div className="col-start-2 col-span-3 row-start-7 bg-[#efece4] border-l border-l-[#faf9f6] px-5 xl:px-6 py-5">
             <div className="grid grid-cols-5">
-              <div className="col-span-3 pr-5 border-r border-[#d9d2c5]">
+              <div className="col-span-3 pr-5 border-r border-[#e5dfd4]">
                 <div className="text-[14px] font-bold tracking-[0.04em] text-[#423e3a]">
                   阶段成果
                 </div>
@@ -541,27 +541,27 @@ export const AnnualSummarySection: React.FC = () => {
           {coreConcepts.map((concept) => (
             <div
               key={`mobile-${concept.index}`}
-              className="bg-[#f3f1ec]/70 p-5 sm:p-6 space-y-4"
+              className="bg-[#f3f0e9] p-5 sm:p-6 space-y-4"
             >
-              <div className="pb-2">
-                <span className="text-[13.5px] font-bold tracking-[0.06em] text-[#1b3b82] tabular-nums block">
+              <div className="pb-1">
+                <span className="text-[14px] font-bold tracking-[0.06em] text-[#1b3b82] tabular-nums block">
                   理念 {concept.index}
                 </span>
-                <h4 className="font-display text-[18px] font-bold text-[#141413] leading-snug mt-0.5">
+                <h4 className="font-display text-[18.5px] font-bold text-[#141413] leading-snug mt-0.5">
                   {concept.name}
                 </h4>
               </div>
 
               <div className="space-y-3">
-                <div className="text-[13.5px] font-bold text-[#57534e]">为什么变</div>
-                <div className="text-[15.5px] font-semibold text-[#141413] leading-snug">
+                <div className="text-[14px] font-bold text-[#423e3a]">为什么变</div>
+                <div className="text-[16px] font-semibold text-[#141413] leading-snug">
                   {highlightNumbers(concept.problemTitle)}
                 </div>
-                <div className="border-t border-[#e5e2da] pt-3 space-y-3">
+                <div className="border-t border-[#e5dfd4] pt-3 space-y-3">
                   {concept.whyPoints.map((pt) => (
-                    <div key={pt.label} className="text-[14.5px] text-[#292524] leading-[1.7]">
+                    <div key={pt.label} className="text-[15px] text-[#292524] leading-[1.7]">
                       <div className="font-bold text-[#141413] mb-0.5">
-                        <span className="text-[#635e59] mr-1.5 tabular-nums">{pt.num}</span>
+                        <span className="text-[#4f4a45] mr-1.5 tabular-nums">{pt.num}</span>
                         {pt.label}
                       </div>
                       <p className="text-[#292524]">
@@ -572,10 +572,10 @@ export const AnnualSummarySection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="border-t border-[#e5e2da] pt-3.5 space-y-1.5">
-                <div className="text-[13.5px] font-bold text-[#57534e]">现在做法</div>
-                <div className="text-[15.5px] font-bold text-[#1b3b82]">{concept.nowTitle}</div>
-                <p className="text-[14.5px] text-[#292524] leading-[1.7]">
+              <div className="border-t border-[#e5dfd4] pt-3.5 space-y-1.5">
+                <div className="text-[14px] font-bold text-[#423e3a]">现在做法</div>
+                <div className="text-[16px] font-bold text-[#1b3b82]">{concept.nowTitle}</div>
+                <p className="text-[15px] text-[#292524] leading-[1.7]">
                   {highlightNumbers(concept.nowDesc)}
                 </p>
               </div>
@@ -625,16 +625,19 @@ export const AnnualSummarySection: React.FC = () => {
           rightContent={<SectionTrail nodes={ANNUAL_SUMMARY_NODES} currentIndex={1} />}
         />
 
-        <div className="report-thesis-rule">
+        <div className="report-thesis-rule space-y-1.5">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
-            {highlightNumbers("沉淀[[52 项]]系统规则、[[108 项]]风控特征与 L0–L3 安全防线，全年同步兑现人效（[[-32.1%]] 人力）、时效（[[-28.2%]] 均长）与质量（[[-48.9%]] 差错）三项改善。")}
+            {highlightNumbers("沉淀[[52 项]]系统规则、[[108 项]]风控特征与 L0–L3 安全防线，全年同步兑现人效（[[-32.1%]] 人力）、时效（[[-28.2%]] 均长）与系统质量（[[-48.9%]] 差错）三项改善。")}
+          </p>
+          <p className="text-[15.5px] sm:text-[16px] text-[#423e3a] leading-relaxed font-normal">
+            {highlightNumbers("同时须客观看待，虽有持续向好改善，单[[质量仍有提升空间——尤其是人工审核环节差错率仍明显高于系统]]（12 月人工 [[0.880%]] vs 系统 [[0.069%]]，后文 2.0 短板梳理与 4.3 将重点拆解整改）。")}
           </p>
         </div>
 
         <div className="space-y-3">
           <div className="bg-[#faf9f6]">
             <div
-              className={`hidden lg:grid ${METRIC_OUTER_GRID_CLASS} px-4 sm:px-6 py-3.5 bg-[#efece4] border-b border-b-[#d9d2c5] text-[14.5px] font-semibold text-[#423e3a] items-center`}
+              className={`hidden lg:grid ${METRIC_OUTER_GRID_CLASS} px-4 sm:px-6 py-3.5 bg-[#efece4] text-[14.5px] font-semibold text-[#423e3a] items-center`}
             >
               <div className={`grid ${METRIC_SUBGRID_CLASS} items-center`}>
                 <div>指标</div>
@@ -645,11 +648,11 @@ export const AnnualSummarySection: React.FC = () => {
               </div>
               <div className="lg:pl-6 xl:pl-7">走势</div>
             </div>
-            <div className="divide-y divide-[#d9d2c5]">
+            <div className="divide-y divide-[#e5dfd4]">
               {dimensions.map((dim, idx) => renderDimensionRow(dim, idx))}
             </div>
           </div>
-          <p className="text-[14px] text-[#423e3a] pt-1 leading-relaxed tabular-nums">
+          <p className="report-no-underline text-[14px] text-[#423e3a] pt-1 leading-relaxed tabular-nums">
             {highlightNumbers(
               "口径说明：2026 年度全口径对比；在职人数由 524 人净减至 356 人（清退外包 133 人与远程 84 人共 217 人，并补强场地全职 49 人）；人均单量按组织全盘口径（平台月均 500 万总单 ÷ 总在职人数）折算，人工队列专审云盾分流后的 35% 高危疑难单（详见 1.0）；单均时长按系统 0.25 分、原人工基准 8.0 分加权测算（直出 50% ➔ 65% 对应 4.13 分 ➔ 2.96 分，右图同步展示各季全盘均长及 2.4 高危人工初审实测均长 9.43 分 ➔ 9.97 分）；系统差错率年初取前期基线 0.141%（右图分季展示 Q1 0.217% ➔ Q4 0.072% 实测），质检金额为当季总额。"
             )}

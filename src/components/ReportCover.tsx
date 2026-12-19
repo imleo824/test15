@@ -18,22 +18,22 @@ export const ReportCover: React.FC = () => {
     {
       id: "1.0",
       title: "组织升级",
-      thesis: "清退外包与远程（[[217 人]]），全员场地全职并**按组竞质效考核**，以团队高密度联动应对大考",
+      thesis: "清退外包与远程（**217 人**），全员场地全职并**按组竞质效考核**，以高密度现场联动承接高危审核",
     },
     {
       id: "2.0",
       title: "云盾审核",
-      thesis: "**先治数据再跑规则**，云盾直出常规提款、人工精审高危单，联动体育与全网团伙防线控险",
+      thesis: "**先治数据再跑规则**，云盾自动直出常规提款、人工精审高危单，联动体育与全网团伙防线控险",
     },
     {
       id: "3.0",
       title: "安全合规",
-      thesis: "搭好 **L0–L3 四道防线**主干（L2/L3 常态运行、L0/L1 按计划收口），工单治理与双线日巡压降明文暴露与错派",
+      thesis: "构建 **L0–L3 四道防线**主干（L2/L3 常态运行、L0/L1 按计划收口），工单治理与双线日巡压降明文暴露与错派",
     },
     {
       id: "4.0",
       title: "后续计划",
-      thesis: "防线步入**「业务高、套利降」收敛期**；稳慎提升系统直出（**65% ➔ 75%–80%**），清零 6 项短板与补齐 L0–L1 收口",
+      thesis: "防线步入**「业务高、套利降」收敛期**；稳慎提升系统直出（**65% ➔ 75%–80%**），闭环系统与合规各 6 项短板",
     },
   ];
 
@@ -41,7 +41,7 @@ export const ReportCover: React.FC = () => {
     <div className="report-cover-page pt-5 sm:pt-8 lg:pb-4 lg:min-h-[calc(100svh-112px)] print:min-h-0 flex flex-col justify-between gap-8">
       {/* 上部：主标题 */}
       <div className="pt-1">
-        <div className="flex flex-wrap items-baseline justify-between gap-4 pb-5 border-b border-[#d9d2c5]">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 pb-5 border-b border-[#e5dfd4]">
           <div className="report-cover-title-block">
             <h1>{FA.reportTitle}</h1>
           </div>
@@ -65,7 +65,7 @@ export const ReportCover: React.FC = () => {
           </span>
         </div>
 
-        <div className="flex-1 flex flex-col justify-between divide-y divide-[#d9d2c5]">
+        <div className="flex-1 flex flex-col justify-between divide-y divide-[#e5dfd4]">
           {sections.map((section) => (
             <a
               key={section.id}
