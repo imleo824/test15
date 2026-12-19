@@ -110,7 +110,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
           viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
           className="w-full max-h-[270px] h-auto select-none block overflow-visible"
           role="img"
-          aria-label="以 11 月实测为例的系统与人工质检错误率对比图：系统含流水 0.071%、不含流水 0.051%；人工含流水 0.764%、不含流水 0.171%"
+          aria-label="以 11 月实测为例的系统与人工质检差错率对比图：系统含流水 0.071%、不含流水 0.051%；人工含流水 0.764%、不含流水 0.171%"
         >
           {/* 水平网格线与 Y 轴刻度 */}
           {Y_TICKS.map((tick) => {

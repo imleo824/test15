@@ -119,7 +119,7 @@ const dimensions: DimensionBlock[] = [
     changeValue: "-50.7%",
     deltaValue: "-0.074",
     secondaryMetric: {
-      metricName: "质检金额/万",
+      metricName: "差错金额/万",
       beforeValue: "1,056.7",
       afterValue: "862.5",
       changeValue: "-18.4%",
@@ -128,7 +128,7 @@ const dimensions: DimensionBlock[] = [
     quarterlyTrend: {
       unit: "万元 / %",
       chartType: "barLine",
-      seriesLabels: ["质检金额", "系统差错率"],
+      seriesLabels: ["差错金额", "系统差错率"],
       yDomain: [0, 3400],
       yTickFormatter: (v: number) => `${v}万`,
       secondaryYDomain: [-0.17, 0.24],
@@ -222,7 +222,7 @@ interface UnifiedCoreDimension {
 const phasedOutcomeDimensions: UnifiedCoreDimension[] = [
   { title: "人效", desc: "在职人数 · 人均单量" },
   { title: "时效", desc: "系统秒出 · 全盘时长" },
-  { title: "质量", desc: "质检差错率 · 质检额" },
+  { title: "质量", desc: "质检差错率 · 差错额" },
 ];
 
 const longTermCoreDimensions: UnifiedCoreDimension[] = [
@@ -667,7 +667,7 @@ export const AnnualSummarySection: React.FC = () => {
             </p>
             <p className="report-no-underline">
               <strong className="text-[#141413] font-semibold mr-1.5">质量口径</strong>
-              系统差错率年初取 1–8 月加权基线 0.146%（右图分季展示 Q1 0.217% ➔ Q4 0.072% 实测），质检金额为当季总额。
+              系统差错率年初取 1–8 月加权基线 0.146%（右图分季展示 Q1 0.217% ➔ Q4 0.072% 实测）；差错金额为当季总部与系统质检差错合计金额。
             </p>
           </div>
         </div>

@@ -241,32 +241,32 @@ const CustomTooltip = ({
         </div>
       )}
 
-      {/* 核心 1：总质检金额 */}
+      {/* 核心 1：总差错金额 */}
       <div className="space-y-1 text-[14px]">
         <div className="flex items-center justify-between gap-4 font-bold text-[#141413]">
-          <span>总质检金额（总部 + 系统）</span>
+          <span>总差错金额（总部 + 系统）</span>
           <span className="text-[#1b3b82]">{item.totalErrorAmountWan.toFixed(2)} 万</span>
         </div>
         <div className="flex items-center justify-between gap-4 text-[#423e3a]">
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 bg-[#bfb7a8] inline-block shrink-0" />
-            <span>总部错误金额</span>
+            <span>总部差错金额</span>
           </span>
           <span>{formatWan(item.hqErrorAmount)}</span>
         </div>
         <div className="flex items-center justify-between gap-4 text-[#423e3a]">
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 bg-[#1b3b82] inline-block shrink-0" />
-            <span>系统错误金额</span>
+            <span>系统差错金额</span>
           </span>
           <span>{formatWan(item.systemErrorAmount)}</span>
         </div>
       </div>
 
-      {/* 核心 2：错误率 */}
+      {/* 核心 2：差错率 */}
       <div className="border-t border-[#d9d2c5] pt-2 space-y-1 text-[14px]">
         <div className="flex items-center justify-between gap-4 font-bold text-[#141413]">
-          <span>{scope === "total" ? "全盘总错误率（带流水）" : "全盘套利错误率（不带流水）"}</span>
+          <span>{scope === "total" ? "全盘总差错率（含流水）" : "全盘套利差错率（不含流水）"}</span>
           <span>
             {activeData.overallRateLabel}（{activeData.overallErrors.toLocaleString()}单）
           </span>
@@ -416,11 +416,11 @@ const renderCustomLegend = (scope: ErrorScope) => () => (
   <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14.5px] text-[#292524]">
     <div className="flex items-center gap-1.5 font-medium text-[#423e3a]">
       <span className="h-2.5 w-2.5 bg-[#bfb7a8] shrink-0" />
-      <span>总部错误金额（万元）</span>
+      <span>总部差错金额（万元）</span>
     </div>
     <div className="flex items-center gap-1.5 font-semibold text-[#1b3b82]">
       <span className="h-2.5 w-2.5 bg-[#1b3b82] shrink-0" />
-      <span>系统错误金额（万元）</span>
+      <span>系统差错金额（万元）</span>
     </div>
     <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
       <span className="h-0.5 w-4 bg-[#141413] inline-block my-auto shrink-0" />
@@ -428,7 +428,7 @@ const renderCustomLegend = (scope: ErrorScope) => () => (
     </div>
     <div className="flex items-center gap-1.5 font-semibold text-[#1b3b82]">
       <span className="w-4 border-t-2 border-dashed border-[#1b3b82] inline-block my-auto shrink-0" />
-      <span>{scope === "total" ? "系统总错误率" : "系统套利错误率"}</span>
+      <span>{scope === "total" ? "系统总差错率" : "系统套利差错率"}</span>
     </div>
   </div>
 );
@@ -450,7 +450,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
 
   return (
     <ReportChartCard
-      title="季度质检金额与差错率趋势"
+      title="季度质检差错金额与差错率趋势"
       badge={
         <div className="inline-flex bg-[#faf9f6] border border-[#d9d2c5] p-0.5 text-[14px] font-medium print:hidden shrink-0">
           <button
@@ -480,14 +480,14 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       description={
         scope === "total"
           ? highlightNumbers(
-              "系统错误金额逐季下降（Q1 [[308.99 万]] ➔ Q2 271.71 万 ➔ Q3 185.67 万 ➔ Q4 [[165.40 万]]）；Q3 总额因世界杯升至 [[1,338.01 万]]，Q4 回落至 [[862.50 万]]且总错误率降至 [[0.368%]]（系统 0.217% ➔ [[0.072%]]）。"
+              "系统差错金额逐季下降（Q1 [[308.99 万]] ➔ Q2 271.71 万 ➔ Q3 185.67 万 ➔ Q4 [[165.40 万]]）；Q3 总额因世界杯升至 [[1,338.01 万]]，Q4 回落至 [[862.50 万]]且总差错率降至 [[0.368%]]（系统 0.217% ➔ [[0.072%]]）。"
             )
           : highlightNumbers(
-              "剔除流水差错后，全盘套利错误率由 Q1 0.229% 降至 Q4 [[0.106%]]（Q3 因世界杯反弹至 0.155%），系统套利错误率由 0.216% 降至 [[0.058%]]（-73.1%）。"
+              "剔除流水差错后，全盘套利差错率由 Q1 0.229% 降至 Q4 [[0.106%]]（Q3 因世界杯反弹至 0.155%），系统套利差错率由 0.216% 降至 [[0.058%]]（-73.1%）。"
             )
       }
       bodyHeight="h-auto"
-      footnote="注：Q3 含世界杯期；Q4 为 10–12 月全季数据（外包清退完毕，系统直出均值 63.03%，12 月达 65.00%）。"
+      footnote="注：Q3 含世界杯期；Q4 为 10–12 月全季数据（外包清退完毕，系统直出占比 63.03%，12 月达 65.00%）。"
     >
       <div className="flex flex-col h-full justify-between">
         <div className="h-[360px] pt-1">
@@ -540,7 +540,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
               <Bar
                 yAxisId="left"
                 dataKey="systemErrorAmountWan"
-                name="系统错误金额"
+                name="系统差错金额"
                 stackId="amount"
                 fill="#1b3b82"
                 radius={chartBarRadius.standard}
@@ -549,7 +549,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
               <Bar
                 yAxisId="left"
                 dataKey="hqErrorAmountWan"
-                name="总部错误金额"
+                name="总部差错金额"
                 stackId="amount"
                 fill="#bfb7a8"
                 radius={chartBarRadius.standard}
@@ -568,7 +568,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
                 yAxisId="right"
                 type="monotone"
                 dataKey="overallRate"
-                name={scope === "total" ? "全盘总错误率" : "全盘套利错误率"}
+                name={scope === "total" ? "全盘总差错率" : "全盘套利差错率"}
                 stroke="#141413"
                 strokeWidth={2.5}
                 dot={{ r: 4.5, fill: "#faf9f6", stroke: "#141413", strokeWidth: 2.2 }}
@@ -582,7 +582,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
                 yAxisId="right"
                 type="monotone"
                 dataKey="systemRate"
-                name={scope === "total" ? "系统总错误率" : "系统套利错误率"}
+                name={scope === "total" ? "系统总差错率" : "系统套利差错率"}
                 stroke="#1b3b82"
                 strokeWidth={2.25}
                 strokeDasharray="5 3"

@@ -231,7 +231,7 @@ const renderCustomLegend = () => (
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#423e3a]">
       <span className="w-4 border-t-2 border-dashed border-[#4f4a45] inline-block my-auto" />
-      <span>差错基线（1–8 月均值 0.146% / Q4 均值 0.072%）</span>
+      <span>差错基线（1–8 月加权 0.146% / Q4 季口径 0.072%）</span>
     </div>
   </div>
 );
@@ -241,10 +241,10 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
     <ReportChartCard
       title="系统出单占比与月度质检差错率趋势"
       description={highlightNumbers(
-        "系统直出逐月抬升至 12 月 [[65.00%]]，质检差错率未出现反弹，Q4 均值降至 [[0.072%]]（12 月收于 [[0.069%]]）。"
+        "系统直出逐月抬升至 12 月 [[65.00%]]，质检差错率未出现反弹，Q4 季口径收于 [[0.072%]]（10–12 月点值 0.070% / 0.071% / [[0.069%]]）。"
       )}
       bodyHeight="h-auto"
-      footnote="注：9 月云盾切入后系统直出稳步扩量，Q4（10–12 月）系统差错率均值收于 0.072%（12 月达 0.069%）。"
+      footnote="注：9 月云盾切入后系统直出稳步扩量。月度曲线为各月质检点值（10–12 月算术均值 0.070%）；Q4 虚线 0.072% 为季度结算台账加权口径（6,807 / 9,454,000 = 0.072%），差异源自跨月结算截点。"
     >
       <div className="flex flex-col h-full justify-between">
         <div className="h-[340px] pt-1">

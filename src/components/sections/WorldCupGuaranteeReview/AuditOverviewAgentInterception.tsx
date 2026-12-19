@@ -284,7 +284,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
             代理拦截分析
           </h4>
           <span className="text-[14px] font-medium text-[#423e3a]">
-            1–12 月全口径 · 万元（Q3 占 5,854.86 万）
+            1–12 月全口径 · 万元（Q3 02 口径 5,854.86 万 / 月表子项 5,646.3 万）
           </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={3} />
@@ -303,7 +303,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-6 tabular-nums">
           <div className="space-y-1.5">
             <div className="text-[14px] font-medium text-[#423e3a]">
-              全年代理累计拦截（Q3 占 5,854.86 万 · Q4 3,245.0 万）
+              全年代理累计拦截（Q3 5,646.3 万* · Q4 3,245.0 万）
             </div>
             <div className="text-3xl sm:text-[32px] font-bold text-[#141413] tracking-tight leading-none">
               17,739.2 万
@@ -341,7 +341,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       <ReportChartCard
         title="1–12 月代理拦截月度构成趋势（万元）"
         bodyHeight="h-[285px]"
-        footnote="注：10–12 月代理月度拦截持续收敛（Q4 合计 3,245.0 万，较 Q3 回落 44.6%）。"
+        footnote="注：02 结算口径 Q3 代理类为 5,854.86 万，本表月度子项口径 7–9 月合计 5,646.3 万（差异 208.56 万 / 3.6%，源自跨期结算与口径尾差）；Q4 合计 3,245.0 万，较 02 结算口径回落 44.6%（较本表子项口径回落 42.5%）。"
         legend={
           <ReportChartLegend
             items={[

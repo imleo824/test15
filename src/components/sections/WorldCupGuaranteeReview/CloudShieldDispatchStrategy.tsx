@@ -136,9 +136,9 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         }}
       />
 
-      {/* 派单逻辑变化：通栏极简对照 */}
-      <div className="bg-[#efece4] px-5 py-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center tabular-nums">
-        <div className="lg:col-span-6 space-y-1.5">
+      {/* 派单逻辑变化：开放式对照抬头（避免与下方因子底色块叠压重复） */}
+      <div className="border-t border-b border-[#e5dfd4] py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center tabular-nums">
+        <div className="lg:col-span-6 space-y-1">
           <div className="text-[14px] font-bold tracking-wide text-[#423e3a]">
             派单方式演进 · 从平均摊派到即时人单匹配
           </div>
@@ -167,7 +167,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
 
         <p className="lg:col-span-6 text-[15px] text-[#292524] leading-[1.72] lg:pl-4">
           {highlightNumbers(
-            "取消平均轮流摊派与 [[133 名]]外包混审，在订单进队瞬间匹配具备对应专长、低负载与高历史准确率的人员，并在合格池内[[随机派单]]防范固定对接徇私。"
+            "取消平均轮流摊派与 [[133 名]]外包混审，按订单难度与人员专长/负载即时算配，合格池内[[随机派单]]防范固定对接。"
           )}
         </p>
       </div>
@@ -232,7 +232,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             派单场景举例（订单与 2 名候选人现场状态 ➔ 系统派单说明）
           </span>
           <span className="text-[14px] text-[#423e3a]">
-            模拟场景示例 · 数值仅作派单演算演示
+            模拟场景示例 · 数值仅作演算演示（表中「准确率」指历史质检无差错率示例值）
           </span>
         </div>
 

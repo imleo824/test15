@@ -8,7 +8,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "系统直出已由 1–8 月均值 [[47.6%]]（下图基线按 [[50.0%]] 示意）提至 [[65.0%]]，常规低风险单基本秒放；但向高水位推进时，[[每提升 1 个百分点，策略校准难度与漏放风险均陡增]]，须紧盯底线稳步放量。"
+              "系统直出已由 1–8 月加权均值 [[47.6%]]（下图基线按 [[50.0%]] 示意）提至 [[65.0%]]，常规低风险单基本秒放；但向高水位推进时，[[每提升 1 个百分点，策略校准难度与漏放风险均陡增]]，须紧盯底线稳步放量。"
             )}
           </p>
         </div>
@@ -50,7 +50,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                     <rect x="416" y="6" width="420" height="114" fill="#efece4" />
 
                     <text x="434" y="30" fill="#0f766e" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                      近期提升空间 10.0% 构成
+                      近期提升空间 10.0pp 构成
                     </text>
                     <text x="818" y="30" textAnchor="end" fill="#423e3a" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                       人工 35.0% ➔ 25.0%
@@ -64,7 +64,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                       10% ➔ 5%（识别边界压缩）
                     </text>
                     <text x="818" y="61" textAnchor="end" fill="#0f766e" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                      释放 5%
+                      释放 5pp
                     </text>
 
                     <text x="434" y="84" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
@@ -74,7 +74,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                       10% ➔ 5%（策略调优降误拦）
                     </text>
                     <text x="818" y="84" textAnchor="end" fill="#0f766e" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                      释放 5%
+                      释放 5pp
                     </text>
 
                     <text x="434" y="107" fill="#423e3a" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
@@ -84,7 +84,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                       15% ➔ 15%（维持人工复核）
                     </text>
                     <text x="818" y="107" textAnchor="end" fill="#4f4a45" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                      释放 0%
+                      释放 0pp
                     </text>
                   </g>
 
@@ -162,7 +162,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                     <rect x="590" y="215.5" width="72" height="23" fill="#0d9488" />
                     <line x1="590" y1="238.5" x2="662" y2="238.5" stroke="#faf9f6" strokeWidth="1.25" />
                     <text x="626" y="232" textAnchor="middle" fill="#faf9f6" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                      +10%
+                      +10pp
                     </text>
                     <rect x="590" y="238.5" width="72" height="149.5" fill="#134e4a" />
                     <text x="626" y="318" textAnchor="middle" fill="#faf9f6" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
@@ -223,7 +223,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                       strokeDasharray="5 3.5"
                     />
                     <text x="879" y="227" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                      +15%
+                      +15pp
                     </text>
                     <text x="879" y="318" textAnchor="middle" fill="#1b3b82" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                       65.0%
@@ -263,20 +263,20 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
               <div className="md:hidden space-y-3">
                 <div className="bg-[#efece4] px-4 py-4 space-y-2.5 tabular-nums text-[14px]">
                   <div className="flex items-baseline justify-between gap-2 pb-1">
-                    <span className="font-bold text-[#0f766e] text-[15px]">近期提升空间 10.0% 构成</span>
+                    <span className="font-bold text-[#0f766e] text-[15px]">近期提升空间 10.0pp 构成</span>
                     <span className="text-[#423e3a] font-semibold">人工 35.0% ➔ 25.0%</span>
                   </div>
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="font-semibold text-[#141413]">强关联多账号（10% ➔ 5%）</span>
-                    <span className="font-bold text-[#0f766e]">释放 5%</span>
+                    <span className="font-bold text-[#0f766e]">释放 5pp</span>
                   </div>
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="font-semibold text-[#141413]">其他风险订单（10% ➔ 5%）</span>
-                    <span className="font-bold text-[#0f766e]">释放 5%</span>
+                    <span className="font-bold text-[#0f766e]">释放 5pp</span>
                   </div>
                   <div className="flex items-baseline justify-between gap-2 text-[#4f4a45]">
                     <span className="font-medium">存量风控标签（15% ➔ 15%）</span>
-                    <span>释放 0%</span>
+                    <span>释放 0pp</span>
                   </div>
                 </div>
 
@@ -321,7 +321,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                   {/* 目标（近期） */}
                   <rect x="312" y="80" width="38" height="20" fill="#0d9488" />
                   <line x1="312" y1="100" x2="350" y2="100" stroke="#faf9f6" strokeWidth="1" />
-                  <text x="331" y="93.5" textAnchor="middle" fill="#faf9f6" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">+10%</text>
+                  <text x="331" y="93.5" textAnchor="middle" fill="#faf9f6" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">+10pp</text>
                   <rect x="312" y="100" width="38" height="130" fill="#134e4a" />
                   <text x="331" y="168" textAnchor="middle" fill="#faf9f6" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
                   <text x="331" y="72" textAnchor="middle" fill="#0f766e" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">近期 75.0%</text>
@@ -348,7 +348,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                     strokeWidth="1.5"
                     strokeDasharray="4 3"
                   />
-                  <text x="455" y="88.5" textAnchor="middle" fill="#1b3b82" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">+15%</text>
+                  <text x="455" y="88.5" textAnchor="middle" fill="#1b3b82" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">+15pp</text>
                   <text x="455" y="168" textAnchor="middle" fill="#1b3b82" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
                   <text x="455" y="62" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">极限 80.0%</text>
                   <text x="455" y="247" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">系统</text>

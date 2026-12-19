@@ -152,15 +152,15 @@ const renderStackedLegend = () => (
   <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14.5px] text-[#292524]">
     <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
       <span className="h-2.5 w-2.5 bg-[#1b3b82] shrink-0" />
-      <span>系统审核（1–8 月均值 47.56% ➔ 12 月 65.00%）</span>
+      <span>系统审核（1–8 月加权均值 47.56% ➔ 12 月 65.00%）</span>
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#423e3a]">
       <span className="h-2.5 w-2.5 bg-[#4f4a45] shrink-0" />
-      <span>总部审核（1–8 月均值 42.11% ➔ 12 月 35.00%）</span>
+      <span>总部审核（1–8 月加权均值 42.11% ➔ 12 月 35.00%）</span>
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#423e3a]">
       <span className="h-2.5 w-2.5 bg-[#bfb7a8] shrink-0" />
-      <span>外包审核（1–8 月均值 10.33% ➔ 12 月 0.00%）</span>
+      <span>外包审核（1–8 月加权均值 10.33% ➔ 12 月 0.00%）</span>
     </div>
   </div>
 );

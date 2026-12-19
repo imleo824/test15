@@ -30,7 +30,7 @@ const actionPlanRows: ActionPlanRow[] = [
     status: "整改推进中",
     statusTone: "pending",
     action: "补齐代理专属特征维度，将[[佣金核验、异常刷负与质量评分]]统一纳入代理风控体系。",
-    closureTarget: "完成上线初期规则误报及字段异常问题整改；当前待整改线上问题数 [[12 项]]。",
+    closureTarget: "完成代理云盾（2.4/4.2 配套专项）上线初期误报及字段异常整改；当前待整改线上问题 [[12 项]]。",
     milestone: "[[27 年 1 月]]清零",
   },
   {
@@ -56,7 +56,7 @@ const actionPlanRows: ActionPlanRow[] = [
     task: "调整人工考核与追责",
     status: "待制度落地",
     statusTone: "pending",
-    action: "取消高危单硬性时长压迫、改为[[重点盯质量准确率]]，同时落地质检差错额外处罚与[[淘汰开除机制]]。",
+    action: "取消高危单硬性时长压迫、改为[[重点盯质检无差错率]]，同时落地质检差错额外处罚与[[淘汰开除机制]]。",
     closureTarget: "避免时长倒逼匆忙出单，建立[[刚性质量追责]]约束。",
     milestone: "[[27 年 1 月]]施行",
   },
@@ -175,50 +175,69 @@ export const FuturePlansSection: React.FC = () => {
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={3} />}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-5 items-stretch tabular-nums">
-          <div className="bg-[#efece4] p-5 sm:p-6 flex flex-col gap-2.5">
-            <div className="text-[14px] font-semibold text-[#1b3b82]">前提 01 · 先释放空间，再调编制</div>
-            <div className="text-[17px] font-bold text-[#141413] leading-snug">
-              系统直出升至 75% 后，再同步调优人工编制
-            </div>
-            <p className="text-[15px] text-[#292524] leading-[1.72]">
-              {highlightNumbers("先压降强关联误拦并清理线下特殊规则，释放 [[10%]] 人工空间后再调规模，确保不因减人影响时效。")}
-            </p>
-          </div>
+        <div className="bg-[#faf9f6] border-t border-b border-[#d9d2c5] grid grid-cols-1 md:grid-cols-2 tabular-nums">
+          {[
+            {
+              index: "01",
+              tag: "编制联动",
+              accent: "text-[#1b3b82]",
+              title: "先释放空间，再调编制",
+              trigger: "系统直出稳步升至 75%（释出 10pp 人工空间）",
+              control: "先压降强关联误拦并清理线下特殊规则，再同步调优人工编制，避免因提前减人拉长时效。",
+            },
+            {
+              index: "02",
+              tag: "质量底线",
+              accent: "text-[#9a3412]",
+              title: "质量追责与不误伤并重",
+              trigger: "每提升 1pp 直出率同步核验低风险秒放与误放率",
+              control: "依托修准流水、红利前置校验与刚性追责，在压降人工差错的同时守住正常用户提款体验。",
+            },
+            {
+              index: "03",
+              tag: "灰度切换",
+              accent: "text-[#141413]",
+              title: "代理云盾先稳后推",
+              trigger: "上线初期 12 项规则误报及字段异常全部清零",
+              control: "随机派单可阻断固定对接，但须先消除策略异常，防止集中切换影响正常代理佣金结算。",
+            },
+            {
+              index: "04",
+              tag: "跨部拍板",
+              accent: "text-[#0f766e]",
+              title: "跨部门协同与资源排期",
+              trigger: "27 Q1 前完成口头规则废止发文与资源锁定",
+              control: "协同推动财务中台字段收口，将提款流水修复与红利前置校验列为跨部门高优交付排期。",
+            },
+          ].map((item, idx) => (
+            <div
+              key={item.index}
+              className={`p-5 sm:p-6 flex flex-col gap-3.5 ${
+                idx % 2 === 1 ? "md:border-l md:border-[#e5dfd4]" : ""
+              } ${idx >= 2 ? "border-t border-[#e5dfd4]" : idx === 1 ? "border-t md:border-t-0 border-[#e5dfd4]" : ""}`}
+            >
+              <div className="flex items-baseline justify-between gap-3">
+                <div className="flex items-baseline gap-2.5 min-w-0">
+                  <span className={`text-[14px] font-bold tabular-nums ${item.accent}`}>
+                    {item.index}
+                  </span>
+                  <h4 className="text-[17px] font-bold text-[#141413] leading-snug">
+                    {item.title}
+                  </h4>
+                </div>
+                <span className={`text-[13.5px] font-semibold whitespace-nowrap shrink-0 ${item.accent}`}>
+                  {item.tag}
+                </span>
+              </div>
 
-          <div className="bg-[#efece4] p-5 sm:p-6 flex flex-col gap-2.5">
-            <div className="text-[14px] font-semibold text-[#9a3412]">前提 02 · 质量追责与不误伤并重</div>
-            <div className="text-[17px] font-bold text-[#141413] leading-snug">
-              修准流水、压实追责与守住正常户体验
+              <div className="grid grid-cols-[68px_1fr] gap-x-3 gap-y-2 text-[14.5px] sm:text-[15px] leading-[1.68] border-t border-[#e5dfd4]/80 pt-3">
+                <span className="text-[13.5px] font-semibold text-[#4f4a45] pt-0.5">触发前提</span>
+                <p className="text-[#141413] font-medium">{highlightNumbers(item.trigger)}</p>
+                <span className="text-[13.5px] font-semibold text-[#4f4a45] pt-0.5">管控动作</span>
+                <p className="text-[#292524]">{highlightNumbers(item.control)}</p>
+              </div>
             </div>
-            <p className="text-[15px] text-[#292524] leading-[1.72]">
-              {highlightNumbers(
-                "每周调参守住[[低风险秒放率]]，人工端依托修准流水、红利前置校验与[[刚性追责]]，压降差错并防误伤。"
-              )}
-            </p>
-          </div>
-
-          <div className="bg-[#efece4] p-5 sm:p-6 flex flex-col gap-2.5">
-            <div className="text-[14px] font-semibold text-[#141413]">前提 03 · 代理云盾先稳后推</div>
-            <div className="text-[17px] font-bold text-[#141413] leading-snug">
-              先清零代理云盾误报，再推行随机派单
-            </div>
-            <p className="text-[15px] text-[#292524] leading-[1.72]">
-              {highlightNumbers("随机派单可阻断固定对接，但须[[先清零代理云盾误报]]与规则异常，避免集中切换影响正常代理结算。")}
-            </p>
-          </div>
-
-          <div className="bg-[#efece4] p-5 sm:p-6 flex flex-col gap-2.5">
-            <div className="text-[14px] font-semibold text-[#0f766e]">前提 04 · 跨部门协同与资源拍板</div>
-            <div className="text-[17px] font-bold text-[#141413] leading-snug">
-              收口中台字段、废止口头规则与高优排期
-            </div>
-            <p className="text-[15px] text-[#292524] leading-[1.72]">
-              {highlightNumbers(
-                "协同[[发文废止口头规则]]、推动财务中台字段收口，将流水修复与前置校验列为 [[27 Q1]] [[高优排期]]。"
-              )}
-            </p>
-          </div>
+          ))}
         </div>
       </div>
     </div>

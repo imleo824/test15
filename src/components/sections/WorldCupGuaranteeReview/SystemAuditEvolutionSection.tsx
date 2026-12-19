@@ -42,7 +42,7 @@ const cloudShieldProblems: ConciseStageBlock = {
 
 const cloudShieldStrategies: ConciseStageBlock = {
   summary:
-    "围绕[[「流程 + 策略」双维度重构]]，推动系统接管常规审批与高危识别，显著压降人工依赖。",
+    "围绕[[「流程 + 策略」双维度重构]]，推动系统接管常规审批与高危识别，压降人工依赖（人工审单较峰值 [[-46.9%]]）。",
   points: [
     {
       label: "流程线上串联",
@@ -196,7 +196,7 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         before: "1.861%",
         after: "0.072%",
         delta: "-1.789pp",
-        change: "25.8倍",
+        change: "-96.1%",
         accentChange: true,
       },
       {
@@ -204,14 +204,14 @@ const coreBenefitDimensions: CoreBenefitDimension[] = [
         before: "0.808%",
         after: "0.072%",
         delta: "-0.736pp",
-        change: "11.2倍",
+        change: "-91.1%",
         accentChange: true,
       },
     ],
     quarterlyTrend: {
       unit: "万元 / %",
       chartType: "barLine",
-      seriesLabels: ["系统错误金额", "系统差错率"],
+      seriesLabels: ["系统差错金额", "系统差错率"],
       yDomain: [0, 660],
       secondaryYDomain: [-0.18, 0.25],
       data: [
@@ -287,7 +287,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
 
             <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
               {highlightNumbers(
-                "口径说明：人效与成本以 1–8 月加权均值（47.6% / 10.3% / 42.1%，总部含远程，含 1 位小数舍入）对比 12 月稳态（65.0% / 0% / 35.0%；外包清退 133 人约省 150 万/月，人工手审单量月减约 25 万笔约省 100 万/月）；时效以年初基线对比 26 Q4；质量以系统 1–8 月加权基线（0.146%）、外包 1–9 月加权均值（1.861%）与总部 1–9 月历史加权均值（0.808%）对比 26 Q4 系统差错率（0.072%）。"
+                "口径说明：人效与成本以 1–8 月加权均值（47.6% / 10.3% / 42.1%，总部含远程，含 1 位小数舍入）对比 12 月稳态（65.0% / 0% / 35.0%；外包清退 133 人约省 150 万/月，人工手审单量月减约 25 万笔约省 100 万/月）；时效以年初基线对比 26 Q4；质量以系统 1–8 月加权基线（0.146%）、外包 1–9 月加权均值（1.861%）与总部 1–9 月历史加权均值（0.808%）对比 26 Q4 系统差错率（0.072%，仅约为外包的 1/26、总部的 1/11）。"
               )}
             </p>
 

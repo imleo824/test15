@@ -104,7 +104,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
               ]}
             />
           }
-          footnote="注：26 Q1（2.41 亿）➔ Q2（2.724 亿）➔ Q3（2.977 亿）达峰后，Q4 随套利成本抬升回落至 2.545 亿（约 2.55 亿）。"
+          footnote="注：26 Q1（2.410 亿）➔ Q2（2.724 亿）➔ Q3（2.977 亿）达峰后，Q4 随套利成本抬升回落至 2.545 亿（图表约 2.55 亿）。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={amountData} margin={{ top: 38, right: 12, left: 12, bottom: 10 }}>

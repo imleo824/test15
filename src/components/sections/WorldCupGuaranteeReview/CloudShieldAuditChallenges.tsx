@@ -201,7 +201,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
         </div>
       </div>
 
-      {/* 下方：质检错误率对比图 + 核心解读 */}
+      {/* 下方：质检差错率对比图 + 核心解读 */}
       <div className="bg-[#efece4] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         <div className="lg:col-span-7 w-full max-w-[560px] mx-auto lg:mx-0">
           <HumanVsSystemErrorChart />
@@ -225,7 +225,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
             </p>
             <p>
               {highlightNumbers(
-                "同期云盾系统含流水差错率仅 [[0.071%]]、不含流水低至 [[0.051%]]，两者差错率均不到人工的 [[1/10]]；[[根治系统流水统计]]是当前压降人工错单的最大杠杆。"
+                "同期云盾系统含流水差错率仅 [[0.071%]]（约为人工的 [[1/11]]）、不含流水低至 [[0.051%]]（不足人工的 [[1/3]]）；[[根治系统流水统计]]是当前压降人工错单的最大杠杆。"
               )}
             </p>
           </div>

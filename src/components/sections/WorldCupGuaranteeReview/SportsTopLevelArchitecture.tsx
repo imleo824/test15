@@ -25,7 +25,7 @@ const sportsProcessRows = [
     id: "04",
     stage: "派单专审",
     before: "体育和电竞单随机分给普通审核员，专业度不够导致误判和返工高",
-    now: "C+B 合并算分后定向派给体育专审组（[[TY 一审 20 / 二审 10 人]]）；体育与电竞单 [[100%]] 专人审核，大幅减少误判和返工",
+    now: "C+B 合并算分后定向派给体育专审组（[[TY 一审 20 / 二审 10 人]]）；体育与电竞单 [[100%]] 专人审核，压降跨组转单与误判返工",
   },
   {
     id: "05",
@@ -250,7 +250,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
         </ReportTableFrame>
 
         <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
-          {highlightNumbers("注：体育占整体审核 [[40%+]]；Q4 「先 C 后 B」全量运行下，C 端本地规则拦截占比 [[68.4%]]、B 端 API 策略拦截占比 [[31.6%]]。")}
+          {highlightNumbers("注：体育占全网 Q3 拦截额 [[46.60%]]（02 口径，占整体审核单量约 [[40%+]]）；Q4「先 C 后 B」全量运行下，C 端本地规则拦截占比 [[68.4%]]、B 端 API 策略拦截占比 [[31.6%]]。")}
         </p>
 
         {showSampleOrders && (
