@@ -417,7 +417,7 @@ export const OutcomeMetricRow: React.FC<{
         )}
       </div>
 
-      {/* 平板 / 桌面端：左文右数精密对齐（0.2 / 2.0 / 3.0 全篇统一） */}
+      {/* 平板 / 桌面端：左文右数精密对齐（0.2 / 2.0 / 4.0 全篇统一） */}
       <div className={`hidden sm:grid ${METRIC_SUBGRID_CLASS} items-baseline`}>
         <div className="text-[14.5px] xl:text-[15px] font-semibold text-[#423e3a] whitespace-nowrap">
           {item.target}

@@ -19,7 +19,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     level: "L0",
     name: "源头权限",
     focus: "权限拆成三档",
-    anchor: "#section-3.1",
+    anchor: "#section-4.1",
     problem: "一线和对接岗位能跨范围查客户资料，没有按职责和负责的客户隔开。",
     change: "拆成**「长期、绑定关系、凭单」**三档，对接岗位只能查绑定的客户，接单临时开、审完就收回。",
     outcome: "做到**按绑定查看、按单授权、审完收回**，从入口减少敏感资料接触面。",
@@ -30,7 +30,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     level: "L1",
     name: "信息管理",
     focus: "统一字段与收紧权限",
-    anchor: "#section-3.2",
+    anchor: "#section-4.2",
     problem: "敏感字段散在各个页面和财务中台等独立系统里，统一管容易漏，维护也费劲。",
     change: "盘清字段位置并**统一各系统标准**，收回非必要岗位的多余查看权。",
     outcome: "减少漏管和重复维护，**拦住非核心岗位看明文**。",
@@ -41,7 +41,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     level: "L2",
     name: "工单流转",
     focus: "群聊与工单规范",
-    anchor: "#section-3.3",
+    anchor: "#section-4.3",
     problem: "跨部门长期在群里发敏感资料截图、口头核对，既没记录也没权限隔离。",
     change: "关掉多余对接群，高敏业务**全部改走后台工单**，同时从源头减少无效单。",
     outcome: "自动解锁压降约 **15%–20%** 无效单，高敏审核 **100%** 线上留记录。",
@@ -52,7 +52,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     level: "L3",
     name: "独立巡检",
     focus: "专人日常排查",
-    anchor: "#section-3.4",
+    anchor: "#section-4.4",
     problem: "没有独立的日常检查，越权查数、错派和违规操作很难及时发现。",
     change: "设立**「敏感组 + 稽查组」每天排查**，核查操作日志，同时盯聊天软件和外部钓鱼。",
     outcome: "明文查看降到日均 **0–2 条**，违规查实就处理，守住最后一道防线。",
@@ -64,8 +64,8 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
 
 export const SafetyArchitectureDiagram: React.FC = () => {
   return (
-    <div id="section-3.0-arch" className="bg-[#faf9f6] scroll-mt-18">
-      {/* 极简标题栏（与 2.0 云盾三层架构保持统一） */}
+    <div id="section-4.0-arch" className="bg-[#faf9f6] scroll-mt-18">
+      {/* 极简标题栏（与 2.0 会员云盾三层架构保持统一） */}
       <div className="flex flex-wrap items-baseline justify-between gap-3 px-4 sm:px-5 py-3.5 bg-[#efece4]">
         <span className="text-[16.5px] font-bold text-[#141413] tracking-tight">
           L0–L3 四道安全防线架构

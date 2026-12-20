@@ -223,14 +223,14 @@ const safetyOutcomeDimensions: SafetyOutcomeDimension[] = [
 export const SafetyComplianceSection: React.FC = () => {
   return (
     <div id="section-safety-compliance" className="report-chapter-content">
-      {/* 3.0 章节开头结构：01 面临问题 ➔ 02 解决策略 ➔ 03 阶段成果 ➔ 04 详细说明 */}
+      {/* 4.0 章节开头结构：01 面临问题 ➔ 02 解决策略 ➔ 03 阶段成果 ➔ 04 详细说明 */}
       <ChapterStructuredIntro
-        sectionIdPrefix="3.0"
+        sectionIdPrefix="4.0"
         problems={safetyProblems}
         strategies={safetyStrategies}
         outcomes={safetyOutcomes}
         outcomeChildren={
-          <section id="section-3.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
+          <section id="section-4.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
             {/* 参照 0.2 与 2.0 结构 —— 左数右图对照 */}
             <div className="bg-[#faf9f6]">
               <div
@@ -289,19 +289,19 @@ export const SafetyComplianceSection: React.FC = () => {
           </section>
         }
         detailLinks={[
-          { label: "3.1 L0 源头控制", href: "#section-3.1" },
-          { label: "3.2 L1 信息治理", href: "#section-3.2" },
-          { label: "3.3 L2 流转管控", href: "#section-3.3" },
-          { label: "3.4 L3 独立监督", href: "#section-3.4" },
+          { label: "4.1 L0 源头控制", href: "#section-4.1" },
+          { label: "4.2 L1 信息治理", href: "#section-4.2" },
+          { label: "4.3 L2 流转管控", href: "#section-4.3" },
+          { label: "4.4 L3 独立监督", href: "#section-4.4" },
         ]}
-        detailSummary="按[[「L0 源头控制 — L1 信息治理 — L2 流转管控 — L3 独立监督」]]四层架构对照，展开全平台安全防线总览与 3.1–3.4 落地明细。"
+        detailSummary="按[[「L0 源头控制 — L1 信息治理 — L2 流转管控 — L3 独立监督」]]四层架构对照，展开全平台安全防线总览与 4.1–4.4 落地明细。"
         detailChildren={<SafetyArchitectureDiagram />}
       />
 
-      {/* 3.1 L0 源头控制 · 权限模式升级 */}
-      <section id="section-3.1" className="scroll-mt-18 report-module-stack">
+      {/* 4.1 L0 源头控制 · 权限模式升级 */}
+      <section id="section-4.1" className="scroll-mt-18 report-module-stack">
         <ReportSectionHeader
-          title="3.1 L0 源头控制 · 权限模式升级"
+          title="4.1 L0 源头控制 · 权限模式升级"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={0} />}
         />
 
@@ -335,10 +335,10 @@ export const SafetyComplianceSection: React.FC = () => {
         <PermissionStructureSection />
       </section>
 
-      {/* 3.2 L1 敏感信息治理 · 跨体系收口与权限收紧 */}
-      <section id="section-3.2" className="scroll-mt-18 report-module-stack">
+      {/* 4.2 L1 敏感信息治理 · 跨体系收口与权限收紧 */}
+      <section id="section-4.2" className="scroll-mt-18 report-module-stack">
         <ReportSectionHeader
-          title="3.2 L1 敏感信息管理 · 统一字段与收紧权限"
+          title="4.2 L1 敏感信息管理 · 统一字段与收紧权限"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={1} />}
         />
 
@@ -369,10 +369,10 @@ export const SafetyComplianceSection: React.FC = () => {
         <SecurityUpgradeSection />
       </section>
 
-      {/* 3.3 L2 流转管控 · 风控工单治理 */}
-      <section id="section-3.3" className="scroll-mt-18 report-module-stack">
+      {/* 4.3 L2 流转管控 · 风控工单治理 */}
+      <section id="section-4.3" className="scroll-mt-18 report-module-stack">
         <ReportSectionHeader
-          title="3.3 L2 流转管理 · 群聊与工单规范"
+          title="4.3 L2 流转管理 · 群聊与工单规范"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={2} />}
         />
 
@@ -403,10 +403,10 @@ export const SafetyComplianceSection: React.FC = () => {
         <TgGovernanceSection />
       </section>
 
-      {/* 3.4 L3 独立监督 · 专职角色巡检 */}
-      <section id="section-3.4" className="scroll-mt-18 report-module-stack">
+      {/* 4.4 L3 独立监督 · 专职角色巡检 */}
+      <section id="section-4.4" className="scroll-mt-18 report-module-stack">
         <ReportSectionHeader
-          title="3.4 L3 独立监督 · 专人日常巡检"
+          title="4.4 L3 独立监督 · 专人日常巡检"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={3} />}
         />
 
@@ -439,8 +439,8 @@ export const SafetyComplianceSection: React.FC = () => {
 
       {/* 05 后续重点（现存问题与下阶段收口重点） */}
       <ChapterNextFocusSection
-        sectionId="section-3.0-next-focus"
-        summary="L0–L3 防线已经把明显风险压住了，下面梳理剩下的 [[6 项短板]]（L0 权限、L1 信息、L2/L3 校验），统一放进 4.3 排期解决。"
+        sectionId="section-4.0-next-focus"
+        summary="L0–L3 防线已经把明显风险压住了，下面梳理剩下的 [[6 项短板]]（L0 权限、L1 信息、L2/L3 校验），统一放进 5.3 排期解决。"
       >
         <SafetyComplianceChallenges />
       </ChapterNextFocusSection>

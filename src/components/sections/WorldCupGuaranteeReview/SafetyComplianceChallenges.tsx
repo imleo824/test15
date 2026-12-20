@@ -88,7 +88,7 @@ const challengeColumns = [
 
 export const SafetyComplianceChallenges: React.FC = () => {
   return (
-    <div id="section-3.0-challenges" className="scroll-mt-18 space-y-4">
+    <div id="section-4.0-challenges" className="scroll-mt-18 space-y-4">
       <ReportSubsectionHeader
         title="待补齐与加固清单"
         rightContent="L0 权限 2 项 · L1 信息 2 项 · L2/L3 工单校验 2 项"

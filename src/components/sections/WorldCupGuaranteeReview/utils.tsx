@@ -123,9 +123,10 @@ export const highlightNumbers = (text: string | any) => {
 export const REPORT_CHAPTER_NODES = [
   { label: "0.0 年度总结", href: "#section-0.0" },
   { label: "1.0 组织升级", href: "#section-1.0" },
-  { label: "2.0 云盾审核", href: "#section-2.0" },
-  { label: "3.0 安全合规", href: "#section-3.0" },
-  { label: "4.0 后续计划", href: "#section-4.0" },
+  { label: "2.0 会员云盾", href: "#section-2.0" },
+  { label: "3.0 代理云盾", href: "#section-3.0" },
+  { label: "4.0 安全合规", href: "#section-4.0" },
+  { label: "5.0 后续计划", href: "#section-5.0" },
 ];
 
 export const ANNUAL_SUMMARY_NODES = [
@@ -157,11 +158,17 @@ export const SPECIAL_PROJECT_NODES = [
   { label: "2.6.3 云盾报告", href: "#section-2.6.3" },
 ];
 
+export const AGENT_CLOUD_SHIELD_NODES = [
+  { label: "3.1 核心突破", href: "#section-3.1" },
+  { label: "3.2 自动佣金审核", href: "#section-3.2" },
+  { label: "3.3 依赖与节奏", href: "#section-3.3" },
+];
+
 export const SAFETY_COMPLIANCE_NODES = [
-  { label: "3.1 L0 源头控制", href: "#section-3.1" },
-  { label: "3.2 L1 信息治理", href: "#section-3.2" },
-  { label: "3.3 L2 流转管控", href: "#section-3.3" },
-  { label: "3.4 L3 独立监督", href: "#section-3.4" },
+  { label: "4.1 L0 源头控制", href: "#section-4.1" },
+  { label: "4.2 L1 信息治理", href: "#section-4.2" },
+  { label: "4.3 L2 流转管控", href: "#section-4.3" },
+  { label: "4.4 L3 独立监督", href: "#section-4.4" },
 ];
 
 export const L2_GOVERNANCE_NODES = [
@@ -175,10 +182,9 @@ export const L3_CONTROL_NODES = [
 ];
 
 export const FUTURE_PLAN_NODES = [
-  { label: "4.1 当前阶段", href: "#section-4.1" },
-  { label: "4.2 提升系统出单", href: "#section-4.2" },
-  { label: "4.3 近期重点", href: "#section-4.3" },
-  { label: "4.4 推进前提", href: "#section-4.4" },
+  { label: "5.1 当前阶段", href: "#section-5.1" },
+  { label: "5.2 提升系统出单", href: "#section-5.2" },
+  { label: "5.3 近期重点", href: "#section-5.3" },
 ];
 
 export const SummaryBox = ({

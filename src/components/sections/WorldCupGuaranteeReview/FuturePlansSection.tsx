@@ -25,22 +25,13 @@ const actionPlanRows: ActionPlanRow[] = [
     milestone: "每周固定校准 · 持续推进",
   },
   {
-    track: "02 代理云盾落地",
-    task: "改完上线初期的问题",
-    status: "整改推进中",
-    statusTone: "pending",
-    action: "补齐代理专属的识别条件，把[[佣金核对、异常刷负和质量评分]]都放进代理风控里。",
-    closureTarget: "修完代理云盾上线初期的误报和字段异常；目前还剩 [[12 项]]线上问题待改。",
-    milestone: "[[27 年 1 月]]清零",
-  },
-  {
-    track: "02 代理云盾落地",
-    task: "改成随机派单",
-    status: "待全量推开",
-    statusTone: "pending",
-    action: "打断代理线和审核员之间的[[固定对接]]，避免熟人关系带来的廉洁隐患。",
-    closureTarget: "代理高敏业务和核心站点全部改用[[随机派单]]。",
-    milestone: "[[27 年 2 月]]上线",
+    track: "02 代理云盾深化",
+    task: "自动佣金审核迭代与对齐",
+    status: "1.0 已上线 · 迭代中",
+    statusTone: "active",
+    action: "已完成随机派单、线下数据全量上云及自动审核 1.0 上线；下阶段持续迭代佣金审核策略并交叉比对人工审核，[[详见 3.0]]。",
+    closureTarget: "系统自动审核与人工标准[[达到一致]]，减少人力依赖并及时发现人的违规审核。",
+    milestone: "待会员云盾稳定后接入结果",
   },
   {
     track: "03 底层清理与考核",
@@ -83,28 +74,28 @@ const actionPlanRows: ActionPlanRow[] = [
 export const FuturePlansSection: React.FC = () => {
   return (
     <div id="section-future-plans" className="report-chapter-content">
-      {/* 4.1 状态：当前所处风控阶段 */}
-      <div id="section-4.1" className="report-module-stack scroll-mt-18">
+      {/* 5.1 状态：当前所处风控阶段 */}
+      <div id="section-5.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="4.1 状态：当前所处风控阶段"
+          title="5.1 状态：当前所处风控阶段"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={0} />}
         />
         <InterceptionScissorValidation />
       </div>
 
-      {/* 4.2 提升系统出单 */}
-      <div id="section-4.2" className="report-module-stack scroll-mt-18">
+      {/* 5.2 提升系统出单 */}
+      <div id="section-5.2" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="4.2 提升系统出单"
+          title="5.2 提升系统出单"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={1} />}
         />
         <SystemDirectReleaseEvolution />
       </div>
 
-      {/* 4.3 近期重点：会员/代理云盾、底层短板与安全加固 */}
-      <div id="section-4.3" className="report-module-stack scroll-mt-18">
+      {/* 5.3 近期重点：会员/代理云盾、底层短板与安全加固 */}
+      <div id="section-5.3" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="4.3 近期重点：云盾深化、短板清理与安全加固"
+          title="5.3 近期重点：云盾深化、短板清理与安全加固"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={2} />}
         />
 
@@ -168,78 +159,6 @@ export const FuturePlansSection: React.FC = () => {
         </ReportTableFrame>
       </div>
 
-      {/* 4.4 推进前提与管理约束 */}
-      <div id="section-4.4" className="report-module-stack scroll-mt-18">
-        <ReportSectionHeader
-          title="4.4 推进前提与管理约束"
-          rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={3} />}
-        />
-
-        <div className="bg-[#faf9f6] border-t border-b border-[#d9d2c5] grid grid-cols-1 md:grid-cols-2 tabular-nums">
-          {[
-            {
-              index: "01",
-              tag: "编制联动",
-              accent: "text-[#1b3b82]",
-              title: "先腾出人手，再调编制",
-              trigger: "系统直出稳步升到 75%（少约 10pp 人工单量）",
-              control: "先改好强关联误拦、清掉线下特殊规则，确认人工压力真降下来再调人数，避免提前减人拖慢审核。",
-            },
-            {
-              index: "02",
-              tag: "质量底线",
-              accent: "text-[#9a3412]",
-              title: "追责和防误伤一起抓",
-              trigger: "直出率每升 1pp，都同步核查秒放和误放率",
-              control: "把流水修准、红利加上发前校验、差错按规追责，既压低人工错单，也不误伤正常用户提款。",
-            },
-            {
-              index: "03",
-              tag: "灰度切换",
-              accent: "text-[#141413]",
-              title: "代理云盾先修稳再全推",
-              trigger: "上线初期 12 项误报和字段异常全部修完",
-              control: "随机派单能避免固定对接，但要先修完异常再全面切过来，别耽误正常代理结算佣金。",
-            },
-            {
-              index: "04",
-              tag: "跨部配合",
-              accent: "text-[#0f766e]",
-              title: "跨部门排期先定死",
-              trigger: "27 Q1 前正式废止口头规则并确定排期",
-              control: "协同财务中台统一敏感字段，把提款流水修复和红利二次校验排到优先开发名单里。",
-            },
-          ].map((item, idx) => (
-            <div
-              key={item.index}
-              className={`p-5 sm:p-6 flex flex-col gap-3.5 ${
-                idx % 2 === 1 ? "md:border-l md:border-[#e5dfd4]" : ""
-              } ${idx >= 2 ? "border-t border-[#e5dfd4]" : idx === 1 ? "border-t md:border-t-0 border-[#e5dfd4]" : ""}`}
-            >
-              <div className="flex items-baseline justify-between gap-3">
-                <div className="flex items-baseline gap-2.5 min-w-0">
-                  <span className={`text-[14px] font-bold tabular-nums ${item.accent}`}>
-                    {item.index}
-                  </span>
-                  <h4 className="text-[17px] font-bold text-[#141413] leading-snug">
-                    {item.title}
-                  </h4>
-                </div>
-                <span className={`text-[13.5px] font-semibold whitespace-nowrap shrink-0 ${item.accent}`}>
-                  {item.tag}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-[68px_1fr] gap-x-3 gap-y-2 text-[14.5px] sm:text-[15px] leading-[1.68] border-t border-[#e5dfd4]/80 pt-3">
-                <span className="text-[13.5px] font-semibold text-[#4f4a45] pt-0.5">触发前提</span>
-                <p className="text-[#141413] font-medium">{highlightNumbers(item.trigger)}</p>
-                <span className="text-[13.5px] font-semibold text-[#4f4a45] pt-0.5">管控动作</span>
-                <p className="text-[#292524]">{highlightNumbers(item.control)}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
     </div>
   );
 };

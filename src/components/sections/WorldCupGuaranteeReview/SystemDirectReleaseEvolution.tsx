@@ -23,7 +23,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
           <div className="bg-[#efece4] p-5 space-y-2">
             <div className="text-[14.5px] font-bold text-[#1b3b82]">极限目标 80.0%（+15.0pp）</div>
             <p className="text-[15px] text-[#292524] leading-[1.7]">
-              {highlightNumbers("等 [[4.3 里的短板补齐]]后再腾出 [[5pp]]，全盘仍保留 [[20%]] 交给人工处理高风险单。")}
+              {highlightNumbers("等 [[5.3 里的短板补齐]]后再腾出 [[5pp]]，全盘仍保留 [[20%]] 交给人工处理高风险单。")}
             </p>
           </div>
           <div className="bg-[#efece4] p-5 space-y-2">

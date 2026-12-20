@@ -467,7 +467,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
       <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
         {highlightNumbers(
-          "注：12 关联包含有关联和无关联场景，15 随机主要用于组合补充拦截；「质检无差错率 = 1 − 质检差错率」，和需要完整正负样本计算的模型识别准确率/召回率不是一回事。表里两类主要盲区（无关联跨平台场馆对打、场馆多钱）已放进 4.3 排期开发。"
+          "注：12 关联包含有关联和无关联场景，15 随机主要用于组合补充拦截；「质检无差错率 = 1 − 质检差错率」，和需要完整正负样本计算的模型识别准确率/召回率不是一回事。表里两类主要盲区（无关联跨平台场馆对打、场馆多钱）已放进 5.3 排期开发。"
         )}
       </p>
     </section>
