@@ -13,9 +13,6 @@ import {
   ChapterNextFocusSection,
   SubsectionBriefStrip,
   ConciseStageBlock,
-  OutcomeMetricRow,
-  METRIC_SUBGRID_CLASS,
-  METRIC_OUTER_GRID_CLASS,
 } from "./ChapterStructuredIntro";
 
 const safetyProblems: ConciseStageBlock = {
@@ -27,8 +24,8 @@ const safetyProblems: ConciseStageBlock = {
       text: "敏感字段散在各个业务页面和财务中台等独立系统里，[[缺少统一管理]]，容易漏管。",
     },
     {
-      label: "群里传敏感图难管",
-      text: "跨部门靠群聊发资料截图，不走线上工单，[[很容易外泄]]，出了事也难查来源。",
+      label: "线下传敏感信息难管",
+      text: "跨部门靠线下（群聊、截图等）传资料，不走线上工单，[[极易泄露敏感信息]]，出了事也难查来源。",
     },
     {
       label: "缺少日常检查",
@@ -58,67 +55,94 @@ const safetyStrategies: ConciseStageBlock = {
 
 const safetyOutcomes: ConciseStageBlock = {
   summary:
-    "[[「L0–L3 四层安全防线」]]已搭好框架（L2/L3 已日常运行，L0/L1 按计划推进），明文查看、操作差错和违规都能及时压住。",
-  points: [
-    {
-      label: "机制与流程落地",
-      text: "把 [[11 项]]线下流程搬到线上（含 [[7 项]]高敏后台工单），日常巡检和违规处理制度已经跑起来。",
-    },
-    {
-      label: "实际效果",
-      text: "收回高敏查看权、关停 [[20+]] 个冗余群并每天巡检后，明文查看降到日均 [[0–2 条]]，导出量下降且[[未发现泄露]]。",
-    },
-  ],
+    "[[「L0–L3 四层安全防线」]]已搭好框架（L2/L3 已日常运行，L0/L1 按计划推进），[[资产流程、信息防护、操作纠偏与独立稽查]]四项成果同步落地。",
+  points: [],
 };
 
-interface SafetyOutcomeItem {
-  target: string;
-  before: string;
-  after: string;
+interface SafetyScorecardRow {
+  label: string;
   delta: string;
-  change: string;
-  accentChange?: boolean;
-  milestoneMode?: boolean;
+  value: string;
 }
 
-interface SafetyOutcomeDimension {
+interface SafetyScorecard {
   index: string;
   title: string;
-  items: SafetyOutcomeItem[];
+  borderClass: string;
+  accentClass: string;
+  headline: string;
+  headlineLabel: string;
+  rows: SafetyScorecardRow[];
+  note: string;
+}
+
+const safetyScorecards: SafetyScorecard[] = [
+  {
+    index: "01",
+    title: "资产（防线与流程）",
+    borderClass: "border-[#141413]",
+    accentClass: "text-[#141413]",
+    headline: "11 项",
+    headlineLabel: "线下流程搬至线上",
+    rows: [
+      { label: "高敏后台工单", delta: "100% 留痕", value: "7 项常态运行" },
+      { label: "冗余对接群", delta: "L0–L3 主干", value: "关停 20+ 个群" },
+    ],
+    note: "L2/L3 已日常运行，L0/L1 按计划推进，巡检与追责制度落地。",
+  },
+  {
+    index: "02",
+    title: "信息防护（收敛防漏）",
+    borderClass: "border-[#1b3b82]",
+    accentClass: "text-[#1b3b82]",
+    headline: "-98%+",
+    headlineLabel: "明文回显日均降幅",
+    rows: [
+      { label: "明文回显", delta: "100% 复核", value: "9,020次 → 0–2条/日" },
+      { label: "数据导出", delta: "-30.2%", value: "55,017 → 38,400次" },
+    ],
+    note: "信息错漏同步压降 22.6%（248 → 192 条），全年未发现泄露。",
+  },
+  {
+    index: "03",
+    title: "操作纠偏（错派压降）",
+    borderClass: "border-[#0f766e]",
+    accentClass: "text-[#0f766e]",
+    headline: "-92.8%",
+    headlineLabel: "红利类型错派下降",
+    rows: [
+      { label: "类型错派", delta: "-34.04万", value: "36.69万 → 2.65万" },
+      { label: "流水错派", delta: "-28.2%", value: "17.13万 → 12.30万" },
+    ],
+    note: "类型错派大幅压降，流水错派反弹已回落，待补前置校验。",
+  },
+  {
+    index: "04",
+    title: "独立稽查（挽损止损）",
+    borderClass: "border-[#9a3412]",
+    accentClass: "text-[#9a3412]",
+    headline: "63,423 U",
+    headlineLabel: "全年累计挽损与罚没",
+    rows: [
+      { label: "严重违规", delta: "占 51.7%", value: "16 人 / 32,799 U" },
+      { label: "纪律惩戒", delta: "占 48.3%", value: "176 人 / 30,624 U" },
+    ],
+    note: "合计处置 192 人，专职日巡形成常态独立止损机制。",
+  },
+];
+
+interface SafetyTrendPanel {
+  index: string;
+  title: string;
+  accentClass: string;
   quarterlyTrend: QuarterlyTrendConfig;
 }
 
-const safetyOutcomeDimensions: SafetyOutcomeDimension[] = [
+const safetyTrendPanels: SafetyTrendPanel[] = [
   {
     index: "01",
-    title: "信息防护",
-    items: [
-      {
-        target: "明文回显",
-        before: "9,020次",
-        after: "0–2条/日",
-        delta: "日均-98%+",
-        change: "100%复核",
-        accentChange: true,
-        milestoneMode: true,
-      },
-      {
-        target: "数据导出",
-        before: "55,017次",
-        after: "38,400次",
-        delta: "-16,617",
-        change: "-30.2%",
-        accentChange: true,
-      },
-      {
-        target: "信息错漏",
-        before: "248条",
-        after: "192条",
-        delta: "-56条",
-        change: "-22.6%",
-        accentChange: false,
-      },
-    ],
+    title: "全站后台数据导出频次",
+    accentClass: "text-[#1b3b82]",
     quarterlyTrend: {
       unit: "次",
       chartType: "bar",
@@ -133,34 +157,8 @@ const safetyOutcomeDimensions: SafetyOutcomeDimension[] = [
   },
   {
     index: "02",
-    title: "操作纠偏",
-    items: [
-      {
-        target: "红利类型错派",
-        before: "36.69万",
-        after: "2.65万",
-        delta: "-34.04万",
-        change: "-92.8%",
-        accentChange: true,
-      },
-      {
-        target: "红利流水错派",
-        before: "17.13万",
-        after: "12.30万",
-        delta: "-4.83万",
-        change: "-28.2%",
-        accentChange: false,
-      },
-      {
-        target: "高敏转工单",
-        before: "线下群",
-        after: "11项线上",
-        delta: "全部迁入",
-        change: "100%留痕",
-        accentChange: true,
-        milestoneMode: true,
-      },
-    ],
+    title: "红利错派金额走势",
+    accentClass: "text-[#0f766e]",
     quarterlyTrend: {
       unit: "万元",
       chartType: "barLine",
@@ -176,36 +174,8 @@ const safetyOutcomeDimensions: SafetyOutcomeDimension[] = [
   },
   {
     index: "03",
-    title: "独立稽查",
-    items: [
-      {
-        target: "稽查总计",
-        before: "全年192人",
-        after: "63,423 U",
-        delta: "100%",
-        change: "常态止损",
-        accentChange: true,
-        milestoneMode: true,
-      },
-      {
-        target: "严重违规",
-        before: "追损16人",
-        after: "32,799 U",
-        delta: "占51.7%",
-        change: "清退追回",
-        accentChange: true,
-        milestoneMode: true,
-      },
-      {
-        target: "纪律惩戒",
-        before: "罚没176人",
-        after: "30,624 U",
-        delta: "占48.3%",
-        change: "依规罚没",
-        accentChange: false,
-        milestoneMode: true,
-      },
-    ],
+    title: "L3 稽查处置挽损构成",
+    accentClass: "text-[#9a3412]",
     quarterlyTrend: {
       unit: "U",
       chartType: "bar",
@@ -231,54 +201,52 @@ export const SafetyComplianceSection: React.FC = () => {
         outcomes={safetyOutcomes}
         outcomeChildren={
           <section id="section-4.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
-            {/* 参照 0.2 与 2.0 结构 —— 左数右图对照 */}
-            <div className="bg-[#faf9f6]">
-              <div
-                className={`hidden lg:grid ${METRIC_OUTER_GRID_CLASS} px-4 sm:px-6 py-3.5 bg-[#efece4] text-[14.5px] font-semibold text-[#423e3a] items-center`}
-              >
-                <div className={`grid ${METRIC_SUBGRID_CLASS} items-center`}>
-                  <div>指标</div>
-                  <div className="text-right">过去</div>
-                  <div className="text-right">现在</div>
-                  <div className="text-right">变化</div>
-                  <div className="text-right">幅度</div>
-                </div>
-                <div className="lg:pl-6 xl:pl-7">走势</div>
-              </div>
+            {/* 参照 2.0 会员云盾成果卡：四栏顶线指标卡（资产流程 / 信息防护 / 操作纠偏 / 独立稽查） */}
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch tabular-nums">
+              {safetyScorecards.map((card) => (
+                <div
+                  key={card.index}
+                  className={`bg-[#efece4] border-t-2 ${card.borderClass} p-5 flex flex-col justify-between gap-4 min-w-0`}
+                >
+                  <div className="space-y-4">
+                    <div className="text-[15px] font-bold text-[#141413] flex items-baseline whitespace-nowrap">
+                      <span className={`${card.accentClass} text-[13.5px] font-bold mr-1.5 shrink-0`}>
+                        {card.index}
+                      </span>
+                      <span>{card.title}</span>
+                    </div>
 
-              <div className="divide-y divide-[#e5dfd4]">
-                {safetyOutcomeDimensions.map((dim, idx) => (
-                  <div
-                    key={dim.index}
-                    className={`py-5 lg:py-5.5 px-4 sm:px-6 grid grid-cols-1 ${METRIC_OUTER_GRID_CLASS} gap-y-4 items-start ${
-                      idx % 2 === 1 ? "bg-[#efece4]/60" : ""
-                    }`}
-                  >
-                    <div>
-                      <div className="text-[17.5px] xl:text-[19px] font-bold text-[#141413] tracking-tight leading-none mb-4.5 flex items-baseline">
-                        <span className="text-[#1b3b82] font-bold text-[14px] mr-2 tabular-nums">
-                          {dim.index}
-                        </span>
-                        <span>{dim.title}</span>
+                    <div className="space-y-1">
+                      <div className={`text-[30px] sm:text-[32px] font-bold leading-none tracking-tight whitespace-nowrap ${card.accentClass}`}>
+                        {card.headline}
                       </div>
-                      {dim.items.map((item, itemIdx) => (
-                        <OutcomeMetricRow
-                          key={`${dim.index}-${item.target}`}
-                          item={item}
-                          isSecondary={itemIdx > 0}
-                        />
+                      <div className="text-[13.5px] text-[#423e3a]">
+                        {card.headlineLabel}
+                      </div>
+                    </div>
+
+                    <div className="border-t border-[#d9d2c5] pt-3.5 space-y-3">
+                      {card.rows.map((row) => (
+                        <div key={`${card.index}-${row.label}`} className="space-y-0.5">
+                          <div className="flex items-baseline justify-between gap-2 text-[13.5px]">
+                            <span className="font-medium text-[#423e3a]">{row.label}</span>
+                            <span className={`font-semibold whitespace-nowrap ${card.accentClass}`}>
+                              {row.delta}
+                            </span>
+                          </div>
+                          <div className="text-[15px] font-bold text-[#141413] whitespace-nowrap">
+                            {row.value}
+                          </div>
+                        </div>
                       ))}
                     </div>
-
-                    <div className="min-w-0 pt-3.5 lg:pt-0 lg:pl-6 xl:pl-7">
-                      <QuarterlyTrendChart
-                        config={dim.quarterlyTrend}
-                        heightClass="h-[164px] sm:h-[172px]"
-                      />
-                    </div>
                   </div>
-                ))}
-              </div>
+
+                  <p className="text-[13.5px] text-[#423e3a] leading-[1.62] pt-3 border-t border-[#d9d2c5]/70 xl:min-h-[45px]">
+                    {highlightNumbers(card.note)}
+                  </p>
+                </div>
+              ))}
             </div>
 
             <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
@@ -286,6 +254,26 @@ export const SafetyComplianceSection: React.FC = () => {
                 "口径说明：信息防护中明文回显以 26 Q3 基准（季度 9,020 次，约 98 次/日）对比 26 Q4（日均 [[0–2 条]]，日均降幅约 [[98%+]]），数据导出以 26 Q2（55,017 次）对比 26 Q4（[[38,400 次]]），信息错漏为 Q2（248 条）对比 Q3 复核（192 条）；操作纠偏中红利类型错派以 Q2（36.69 万）对比 Q4（[[2.65 万]]），红利流水错派以 Q3 反弹峰值（17.13 万）对比 Q4（12.30 万）；独立稽查为 2026 全年累计挽损与罚没构成（192 人 / [[63,423 U]]，按平台内控审计 U 计价口径，独立于业务 RMB 拦截金额）。"
               )}
             </p>
+
+            {/* 三项核心趋势与构成图（与上方成果卡配套展开） */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 pt-2">
+              {safetyTrendPanels.map((panel) => (
+                <div key={panel.index} className="bg-[#efece4]/60 p-4 sm:p-5 flex flex-col gap-3 min-w-0">
+                  <div className="text-[15.5px] font-bold text-[#141413] flex items-baseline">
+                    <span className={`${panel.accentClass} text-[13.5px] font-bold mr-1.5 tabular-nums`}>
+                      {panel.index}
+                    </span>
+                    <span>{panel.title}</span>
+                  </div>
+                  <div className="min-w-0">
+                    <QuarterlyTrendChart
+                      config={panel.quarterlyTrend}
+                      heightClass="h-[180px] sm:h-[192px]"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
           </section>
         }
         detailLinks={[

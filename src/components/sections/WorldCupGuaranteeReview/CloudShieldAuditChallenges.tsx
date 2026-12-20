@@ -72,6 +72,7 @@ const sharedProblemItems: ChallengeItem[] = [
 interface CategoryColumn {
   title: string;
   titleColorClass: string;
+  borderClass: string;
   items: ChallengeItem[];
 }
 
@@ -79,16 +80,19 @@ const categoryColumns: CategoryColumn[] = [
   {
     title: "01 系统审核",
     titleColorClass: "text-[#1b3b82]",
+    borderClass: "border-[#1b3b82]",
     items: systemSpecificItems,
   },
   {
     title: "02 人工审核",
     titleColorClass: "text-[#9a3412]",
+    borderClass: "border-[#9a3412]",
     items: manualSpecificItems,
   },
   {
     title: "03 共性问题",
     titleColorClass: "text-[#0f766e]",
+    borderClass: "border-[#0f766e]",
     items: sharedProblemItems,
   },
 ];
@@ -111,7 +115,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
               <React.Fragment key={col.title}>
                 {/* Row 1: 列头 */}
                 <div
-                  className={`${colStartClass} row-start-1 bg-[#efece4] px-5 pt-4.5 pb-3 flex items-baseline justify-between gap-2`}
+                  className={`${colStartClass} row-start-1 bg-[#efece4] border-t-2 ${col.borderClass} px-5 pt-4 pb-3 flex items-baseline justify-between gap-2`}
                 >
                   <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>
                     {col.title}
@@ -124,7 +128,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
                   return (
                     <div
                       key={`${col.title}-${row.id}`}
-                      className={`${colStartClass} ${rowStartClass} bg-[#efece4] border-t border-[#e5dfd4] px-5 py-4 flex flex-col gap-2 tabular-nums`}
+                      className={`${colStartClass} ${rowStartClass} bg-[#efece4] border-t border-[#d9d2c5]/80 px-5 py-4 flex flex-col gap-2 tabular-nums`}
                     >
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -145,7 +149,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
                             </span>
                           </div>
                         </div>
-                        <div className="text-[13.5px] text-[#292524] font-medium">{row.status}</div>
+                        <div className={`text-[13.5px] font-semibold ${col.titleColorClass}`}>{row.status}</div>
                       </div>
                       <p className="text-[14.5px] text-[#292524] leading-[1.7]">
                         {highlightNumbers(row.detail)}
@@ -163,12 +167,12 @@ export const CloudShieldAuditChallenges: React.FC = () => {
           {categoryColumns.map((col) => (
             <div
               key={`m-${col.title}`}
-              className="flex flex-col bg-[#efece4]"
+              className={`flex flex-col bg-[#efece4] border-t-2 ${col.borderClass}`}
             >
-              <div className="px-5 pt-4.5 pb-2">
+              <div className="px-5 pt-4 pb-2">
                 <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>{col.title}</h5>
               </div>
-              <div className="divide-y divide-[#e5dfd4]">
+              <div className="divide-y divide-[#d9d2c5]/80">
                 {col.items.map((row) => (
                   <div key={row.id} className="px-5 py-4 flex flex-col gap-2 tabular-nums">
                     <div className="space-y-1">
@@ -188,7 +192,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
                           </strong>
                         </div>
                       </div>
-                      <div className="text-[13.5px] text-[#292524] font-medium">{row.status}</div>
+                      <div className={`text-[13.5px] font-semibold ${col.titleColorClass}`}>{row.status}</div>
                     </div>
                     <p className="text-[14.5px] text-[#292524] leading-[1.7]">
                       {highlightNumbers(row.detail)}
@@ -207,7 +211,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
           <HumanVsSystemErrorChart />
         </div>
 
-        <div className="lg:col-span-5 pt-2 lg:pt-0 lg:pl-4 space-y-4 tabular-nums">
+        <div className="lg:col-span-5 pt-4 lg:pt-4 lg:border-t-2 lg:border-[#1b3b82] space-y-4 tabular-nums">
           <div className="space-y-1.5">
             <div className="text-[13.5px] font-bold tracking-[0.04em] text-[#1b3b82]">
               核心归因 · 流水计算占比最大

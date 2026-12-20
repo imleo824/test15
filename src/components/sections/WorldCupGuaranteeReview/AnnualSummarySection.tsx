@@ -233,7 +233,7 @@ const coreConcepts: ConceptShiftItem[] = [
   {
     index: "01",
     anchorId: "section-0.1-concept-1",
-    name: "不再只看拦截额和单人耗时，改为看整体质量和效率",
+    name: "从盯拦截耗时，改为看整体质效",
     problemTitle: "只考核拦截金额或硬压人工时长，**指标失真且容易带偏方向**。",
     whyPoints: [
       {
@@ -294,7 +294,7 @@ const coreConcepts: ConceptShiftItem[] = [
   {
     index: "03",
     anchorId: "section-0.1-concept-3",
-    name: "从只管审核口，改为管全平台信息安全",
+    name: "从管审核，改为看全平台安全",
     problemTitle: "**只盯审核内部远远不够**，过往安全零散且被动，存在不少盲区。",
     whyPoints: [
       {

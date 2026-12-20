@@ -42,15 +42,6 @@ const actionPlanRows: ActionPlanRow[] = [
     milestone: "[[27 Q1]] 落地",
   },
   {
-    track: "03 底层清理与考核",
-    task: "调整人工考核与追责",
-    status: "待制度落地",
-    statusTone: "pending",
-    action: "取消高危单硬性卡时间的要求，改为[[重点看质检无差错率]]；同时落实差错处罚和[[淘汰开除机制]]。",
-    closureTarget: "不再为了赶时间匆忙放单，真正把[[质量追责]]执行下去。",
-    milestone: "[[27 年 1 月]]施行",
-  },
-  {
     track: "04 安全合规加固",
     task: "扩开 L0 权限与统一 L1 字段",
     status: "试点跑通 · 待扩面",
@@ -60,13 +51,56 @@ const actionPlanRows: ActionPlanRow[] = [
     milestone: "WH 已跑通 · [[27 Q1]] 扩面",
   },
   {
-    track: "04 安全合规加固",
-    task: "关停低敏群与加上红利校验",
-    status: "待技术/协同落地",
+    track: "05 新型违规手段",
+    task: "应对 AI 实时动态算率套利",
+    status: "前瞻预警 · 待协同",
     statusTone: "pending",
-    action: "等对接方工单上线后关停[[低敏咨询群]]，修准提款流水展示；同时加上[[红利流水派发前的二次校验]]。",
-    closureTarget: "关掉所有低敏群并减少约 [[30%]] 无效咨询单，压住红利流水错派（Q4 已降 [[28.2%]] 到 [[12.30 万]]）。",
-    milestone: "[[27 年 1 月]]起陆续上线",
+    action: "重点关注 AI 新型手段：针对并非提前固定结果、存在操作空间的实时局（如[[轮盘、21 点]]等），AI 可基于实时数据与状态[[动态计算概率]]，比传统外挂更难发现；需联合 [[B 端游戏侧]]评估应对措施。",
+    closureTarget: "补齐对[[实时动态策略型违规]]的识别能力，推动 B 端游戏本身建立风控前置与反制机制。",
+    milestone: "待专题立项 · 协同 B 端",
+  },
+];
+
+const roadmapTracks = [
+  {
+    index: "01",
+    title: "会员云盾深化",
+    status: "持续优化",
+    active: true,
+    target: "直出 65% → 75%（远期 80%）",
+    timing: "每周固定校准",
+  },
+  {
+    index: "02",
+    title: "代理云盾深化",
+    status: "1.0 迭代中",
+    active: true,
+    target: "对齐人工 · 启用违规预警",
+    timing: "待会员云盾稳定",
+  },
+  {
+    index: "03",
+    title: "底层清理与考核",
+    status: "待技术/规则清理",
+    active: false,
+    target: "修准流水 · 清理线下规则",
+    timing: "27 Q1 落地",
+  },
+  {
+    index: "04",
+    title: "安全合规加固",
+    status: "试点跑通 · 待扩面",
+    active: false,
+    target: "L0 扩面 · 统一 L1 字段",
+    timing: "WH 已跑通 · 27 Q1",
+  },
+  {
+    index: "05",
+    title: "新型违规手段",
+    status: "前瞻预警 · 待协同",
+    active: false,
+    target: "防 AI 实时算率 · B 端游戏应对",
+    timing: "待专题立项",
   },
 ];
 
@@ -76,7 +110,7 @@ export const FuturePlansSection: React.FC = () => {
       {/* 5.1 状态：当前所处风控阶段 */}
       <div id="section-5.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="5.1 状态：当前所处风控阶段"
+          title="5.1 风控阶段演进跃迁目标"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={0} />}
         />
         <InterceptionScissorValidation />
@@ -88,6 +122,54 @@ export const FuturePlansSection: React.FC = () => {
           title="5.2 近期重点：云盾深化、短板清理与安全加固"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={1} />}
         />
+
+        <div className="report-thesis-rule">
+          <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
+            {highlightNumbers(
+              "整体云盾框架与信息安全框架已经搭建完成，[[后续重点是在既有框架下逐步完善细节]]、补齐短板并前瞻应对新型风险。"
+            )}
+          </p>
+        </div>
+
+        {/* 五条推进主线一览（先看全局节奏与状态，再查执行明细） */}
+        <div className="space-y-2.5 tabular-nums">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-stretch">
+            {roadmapTracks.map((track) => {
+              const accent = track.active ? "text-[#1b3b82]" : "text-[#9a3412]";
+              const border = track.active ? "border-[#1b3b82]" : "border-[#9a3412]";
+              return (
+                <div
+                  key={track.index}
+                  className={`bg-[#efece4] border-t-2 ${border} px-3.5 py-3.5 flex flex-col justify-between gap-2.5`}
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <div className="flex items-baseline gap-1.5 min-w-0">
+                        <span className={`text-[12.5px] font-bold ${accent}`}>{track.index}</span>
+                        <span className="text-[14.5px] xl:text-[15px] font-bold text-[#141413] truncate">
+                          {track.title}
+                        </span>
+                      </div>
+                    </div>
+                    <div className={`text-[12.5px] font-semibold ${accent}`}>{track.status}</div>
+                  </div>
+                  <div className="space-y-0.5 text-[13px]">
+                    <div className="text-[#141413] font-medium leading-snug">{track.target}</div>
+                    <div className="text-[#4f4a45]">{track.timing}</div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[13.5px] text-[#423e3a] px-0.5">
+            <span>
+              <span className="text-[#1b3b82] font-semibold">2 条持续推进主线</span>
+              <span className="mx-2 text-[#d9d2c5]">/</span>
+              <span className="text-[#9a3412] font-semibold">3 项待落地与前瞻应对动作</span>
+            </span>
+            <span>时间窗聚焦 2027 年 1 月 – Q1</span>
+          </div>
+        </div>
 
         <ReportTableFrame>
           <table className="report-standard-table w-full text-left border-collapse min-w-[780px]">
@@ -110,14 +192,24 @@ export const FuturePlansSection: React.FC = () => {
                     trackSpan += 1;
                   }
                 }
+                const isPending = row.statusTone === "pending";
+                const trackNum = row.track.slice(0, 2);
+                const trackLabel = row.track.slice(3);
                 return (
-                  <tr key={row.task}>
+                  <tr key={row.task} className={isPending ? "bg-[#efece4]/45" : undefined}>
                     {isFirstInTrack && (
                       <td
                         rowSpan={trackSpan}
-                        className="font-semibold text-[#141413] align-top pr-3 whitespace-nowrap"
+                        className="font-bold text-[#141413] align-top pr-3 whitespace-nowrap bg-[#faf9f6]"
                       >
-                        {row.track}
+                        <span
+                          className={`text-[13.5px] font-bold mr-1.5 ${
+                            isPending ? "text-[#9a3412]" : "text-[#1b3b82]"
+                          }`}
+                        >
+                          {trackNum}
+                        </span>
+                        {trackLabel}
                       </td>
                     )}
                     <td className="font-semibold text-[#141413] align-top">

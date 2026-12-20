@@ -1,315 +1,377 @@
 import React from "react";
 import { highlightNumbers } from "./utils";
 
-const dimensionColumns = [
+const difficultyFactors = [
   {
     index: "01",
-    dimension: "能力对比",
-    verdict: "规则表和防线已搭好",
-    highlight: "多平台套利 · 多种红利叠加",
+    dimension: "业务规模",
+    tag: "量级前提",
+    highlight: "量变带来质变，通用经验容易失效",
     detail:
-      "面对跨平台对打和复杂红利，目前已经搭好[[「云盾 + L0–L3」框架]]，上线 [[8×16]] 规则表（[[52]] 条规则、[[108]] 项特征，含体育 [[13]] 项）。",
-    emphasis: true,
+      "业务体量处于行业头部区间，按常规同类做法，[[至少需要 1,000 人规模才能承接]]；量级上去后，中小站点的经验很难套用，[[需要换一套解法]]。",
   },
   {
     index: "02",
-    dimension: "业务规模对比",
-    verdict: "大单量下扛得住",
-    highlight: "月均 500 万单（Top 3 占 58.87%）",
+    dimension: "多站点运营",
+    tag: "生态结构",
+    highlight: "跨站多账号并存，关联链路变复杂",
     detail:
-      "在[[月均 500 万单]]的业务量下，团队从 [[524 人]]减到 [[356 人]]（净减 [[168 人]] / [[-32.1%]]），人均月单量升到 [[14,045 单]]。",
-    emphasis: false,
+      "多站点并行运行，同一主体的行为会分散在不同站点与账号之间，路径彼此交错，[[单站视角很难看清全貌，排查难度明显抬升]]。",
   },
   {
     index: "03",
-    dimension: "前后自我对比",
-    verdict: "过了峰值，开始回落",
-    highlight: "系统审核为主",
+    dimension: "红利种类",
+    tag: "红利叠加",
+    highlight: "线上线下多轨，门槛类型繁杂",
     detail:
-      "外包（[[133 人]]）和远程（[[84 人]]）全部清退，质量和速度同时变好；拦截额从 Q3 峰值 [[2.98 亿]]回落到 Q4 [[2.55 亿]]（[[-14.5%]]）。",
-    emphasis: false,
+      "红利覆盖线上、线下多个渠道，前置、后置与超额限制等条件并存；规则相互叠加后，[[正常体验与套利行为的边界更难切分]]。",
   },
 ];
 
 export const InterceptionScissorValidation: React.FC = () => {
   return (
     <div className="space-y-6">
-      {/* 1. 核心定位结论 + 三维并列对照卡片 */}
+      {/* 1. 客观定性判断 + 三项结构性背景因素（克制中性配色，不抢下方主图焦点） */}
       <div className="space-y-4">
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "在[[月均 500 万单、多种套利和红利并存]]的情况下，「系统先审、人工盯高危」已经跑通，拦截金额过了峰值，进入[[业务在高位、套利在减少]]的阶段。"
+              "客观来看，我们面对的风控课题和常规站点不太一样——业务体量、多站结构与红利形态叠加在一起，[[很多同行适用的常规做法，放到这里并不直接有效]]。"
             )}
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-5">
-          {dimensionColumns.map((col) => (
+          {difficultyFactors.map((item) => (
             <div
-              key={col.index}
-              className="p-5 sm:p-6 space-y-2.5 tabular-nums bg-[#efece4]"
+              key={item.index}
+              className="p-5 sm:p-6 space-y-2.5 bg-[#efece4] border-t-2 border-t-[#bfb7a8]"
             >
               <div className="flex items-baseline justify-between gap-2">
                 <span className="inline-flex items-baseline gap-1.5 text-[14px] font-semibold text-[#423e3a]">
-                  <span className="font-bold text-[#1b3b82]">{col.index}</span>
-                  <span>{col.dimension}</span>
+                  <span className="font-bold tabular-nums text-[#6e675e]">
+                    {item.index}
+                  </span>
+                  <span>{item.dimension}</span>
                 </span>
-                <span
-                  className={`text-[13.5px] font-bold ${
-                    col.emphasis ? "text-[#1b3b82]" : "text-[#0f766e]"
-                  }`}
-                >
-                  {col.verdict}
+                <span className="text-[13px] font-medium text-[#6e675e]">
+                  {item.tag}
                 </span>
               </div>
 
               <div className="text-[16px] font-bold text-[#141413]">
-                {highlightNumbers(col.highlight)}
+                {item.highlight}
               </div>
 
               <p className="text-[14.5px] text-[#292524] leading-[1.7]">
-                {highlightNumbers(col.detail)}
+                {highlightNumbers(item.detail)}
               </p>
             </div>
           ))}
         </div>
       </div>
 
-      {/* 2. 通栏风控演变图谱（去除冗余标题与图例条，曲线直接内联标注） */}
-      <div className="flex flex-col gap-5 bg-[#efece4] p-5 sm:p-7">
+      {/* 2. 风控收敛演变图谱（阶段分带 + 差值收敛带 + 右侧直标，单一主焦点） */}
+      <div className="flex flex-col gap-5 bg-[#efece4] p-5 sm:p-7 border-t border-t-[#d9d2c5]">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-6">
-          <p className="text-[15px] sm:text-[15.5px] text-[#292524] leading-relaxed tabular-nums">
+          <p className="text-[15px] sm:text-[15.5px] text-[#292524] leading-relaxed">
             {highlightNumbers(
-              "判断依据：业务量没掉，但拦截额在往下走（8 月 [[1.057 亿]] ➔ 9 月 [[0.882 亿]] ➔ Q4 月均 [[0.848 亿]]），同时系统质检差错率降到 [[0.072%]]——说明是规则变严让套利更难赚、来薅羊毛的人变少了，不是查得松了。后续系统直出提到 [[75%]]–[[80%]]、代理云盾补齐后，风险还会继续往下走。"
+              "在这个前提下，我们目前大致处于[[「成熟期」向「稳定期」过渡]]的阶段：相比原来靠人力追堵的时期，主干防线已经跑起来，[[风险峰值已经跨过]]，对套利群体形成一定威慑并抬升其操作成本与暴露风险；客观套利与实际拦截的差距也在收窄，距离稳定低风险仍有底层短板要补。"
             )}
           </p>
-          <span className="shrink-0 text-[13px] font-medium text-[#4f4a45] whitespace-nowrap sm:pt-1">
-            概念示意图（非等比例实测曲线）
+          <span className="shrink-0 text-[12.5px] font-medium text-[#6e675e] whitespace-nowrap sm:pt-1">
+            趋势示意图
           </span>
         </div>
 
         <svg
-          viewBox="0 0 1000 306"
+          viewBox="0 0 1000 302"
           className="w-full h-auto select-none block"
           role="img"
-          aria-label="风控演变图谱：从发展期原来阶段跨越套利与拦截峰值进入成熟期当前阶段，并持续向稳定期目标阶段逼近，呈现业务高位平稳与风险收敛态势"
+          aria-label="风控收敛趋势示意图：业务规模维持高位，从左侧发展期的原来位置跨越风险峰值推进至成熟期的当前位置，并继续向稳定期的目标方向演进，客观套利与实际拦截之间的差值由宽变窄并趋近贴合。"
         >
           <defs>
-            <linearGradient id="scissor-blue-wash" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#1b3b82" stopOpacity="0.09" />
-              <stop offset="100%" stopColor="#1b3b82" stopOpacity="0.0" />
+            {/* 业务规模极淡参考底影 */}
+            <linearGradient id="scale-quiet-wash" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#5d7394" stopOpacity="0.065" />
+              <stop offset="100%" stopColor="#5d7394" stopOpacity="0" />
             </linearGradient>
-            <linearGradient id="scissor-alert-wash" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#9a3412" stopOpacity="0.14" />
-              <stop offset="100%" stopColor="#9a3412" stopOpacity="0.01" />
+            {/* 差值收敛带（由左宽到右极窄） */}
+            <linearGradient id="gap-narrow-wash" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#a64b2a" stopOpacity="0.16" />
+              <stop offset="55%" stopColor="#a64b2a" stopOpacity="0.11" />
+              <stop offset="100%" stopColor="#a64b2a" stopOpacity="0.06" />
             </linearGradient>
           </defs>
 
-          {/* 阶段纵向微分隔参考线 */}
-          <line x1="420" y1="26" x2="420" y2="240" stroke="#d9d2c5" strokeWidth="1" strokeDasharray="3 4" />
-          <line x1="708" y1="26" x2="708" y2="240" stroke="#d9d2c5" strokeWidth="1" strokeDasharray="3 4" />
+          {/* 绘图区底轴 + 底部阶段分段刻度（无纵向遮挡与色块框，画面更通透） */}
+          <line x1="44" y1="244" x2="864" y2="244" stroke="#bfb7a8" strokeWidth="1.2" />
+          <line x1="370" y1="244" x2="660" y2="244" stroke="#1b3b82" strokeWidth="2.2" />
+          <line x1="370" y1="244" x2="370" y2="252" stroke="#bfb7a8" strokeWidth="1.2" />
+          <line x1="660" y1="244" x2="660" y2="252" stroke="#bfb7a8" strokeWidth="1.2" />
 
-          {/* 业务规模蓝色渐变底影 */}
+          {/* 业务规模淡底影 */}
           <path
-            d="M 36 130 C 190 116, 315 70, 470 52 C 625 46, 795 45, 964 45 L 964 106 C 795 106, 625 108, 470 120 C 315 142, 175 154, 36 158 Z"
-            fill="url(#scissor-blue-wash)"
+            d="M 44 150 C 180 140, 290 84, 410 74 C 540 65, 690 64, 864 64 L 864 244 L 44 244 Z"
+            fill="url(#scale-quiet-wash)"
           />
 
-          {/* 拦截金额赭红渐变底影 */}
+          {/* 未覆盖差值收敛带：客观套利(上) 与 实际拦截(下) 之间由宽变极窄 */}
           <path
-            d="M 36 232 C 190 228, 315 202, 470 148 C 610 160, 755 208, 964 230 L 964 240 L 36 240 Z"
-            fill="url(#scissor-alert-wash)"
+            d="M 44 206 C 170 194, 290 120, 410 120 C 535 120, 650 194, 864 214 L 864 217 C 650 198, 535 142, 410 142 C 290 142, 170 224, 44 232 Z"
+            fill="url(#gap-narrow-wash)"
           />
 
-          {/* 基线 */}
-          <line x1="36" y1="240" x2="964" y2="240" stroke="#bfb7a8" strokeWidth="1.2" />
-
-          {/* 曲线 1：提款金额（业务规模） */}
+          {/* 曲线 1：业务规模（背景参考线，低饱和灰蓝） */}
           <path
-            d="M 36 130 C 190 116, 315 70, 470 52 C 625 46, 795 45, 964 45"
+            d="M 44 150 C 180 140, 290 84, 410 74 C 540 65, 690 64, 864 64"
             fill="none"
+            stroke="#687c99"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+          />
+
+          {/* 曲线 2：客观套利（潜在风险基准，沉稳炭灰虚线） */}
+          <path
+            d="M 44 206 C 170 194, 290 120, 410 120 C 535 120, 650 194, 864 214"
+            fill="none"
+            stroke="#5e5850"
+            strokeWidth="1.8"
+            strokeDasharray="5 4"
+            strokeLinecap="round"
+          />
+
+          {/* 曲线 3：实际拦截（防控落位线，柔和赭红实线，向右贴合客观套利） */}
+          <path
+            d="M 44 232 C 170 224, 290 142, 410 142 C 535 142, 650 198, 864 217"
+            fill="none"
+            stroke="#a64b2a"
+            strokeWidth="2.3"
+            strokeLinecap="round"
+          />
+
+          {/* 顶部演进进度条（严格视觉等距：中心距均为 260px，边框间距均为 165px） */}
+          <line x1="289" y1="23" x2="436" y2="23" stroke="#4f4a45" strokeWidth="2" />
+          <polygon points="434,18.5 443,23 434,27.5" fill="#4f4a45" />
+          <line x1="556" y1="23" x2="703" y2="23" stroke="#0f766e" strokeWidth="1.9" strokeDasharray="5 3.5" />
+          <polygon points="701,18.5 710,23 701,27.5" fill="#0f766e" />
+
+          {/* 原来位置（发展期内 x = 240，沉稳灰褐标签，与当前形成清晰对比） */}
+          <line
+            x1="240"
+            y1="42"
+            x2="240"
+            y2="244"
+            stroke="#6e675e"
+            strokeOpacity="0.7"
+            strokeWidth="1.4"
+            strokeDasharray="4 4"
+          />
+          <line x1="240" y1="154.9" x2="240" y2="180.1" stroke="#a64b2a" strokeOpacity="0.75" strokeWidth="1.8" />
+          <circle cx="240" cy="154.9" r="3" fill="#efece4" stroke="#5e5850" strokeWidth="1.5" />
+          <circle cx="240" cy="180.1" r="7.5" fill="#6e675e" fillOpacity="0.14" />
+          <circle cx="240" cy="180.1" r="4.2" fill="#efece4" stroke="#4f4a45" strokeWidth="1.9" />
+          <rect
+            x="196"
+            y="9"
+            width="88"
+            height="28"
+            rx="2"
+            fill="#e5dfd4"
+            stroke="#bfb7a8"
+            strokeWidth="1.2"
+          />
+          <polygon points="235,37 245,37 240,43" fill="#bfb7a8" />
+          <text
+            x="240"
+            y="27.5"
+            textAnchor="middle"
+            fill="#423e3a"
+            fontSize="13.5"
+            fontWeight="700"
+            fontFamily="var(--font-sans, sans-serif)"
+          >
+            原来位置
+          </text>
+
+          {/* 唯一视觉主焦点：当前位置（成熟期内 x = 500，实心钴蓝主标签 + 锚点光晕） */}
+          <line
+            x1="500"
+            y1="44"
+            x2="500"
+            y2="244"
             stroke="#1b3b82"
-            strokeWidth="3.2"
-            strokeLinecap="round"
+            strokeWidth="2.1"
+            strokeDasharray="5 3"
           />
-          <text
-            x="832"
-            y="69"
-            textAnchor="middle"
+          <circle cx="500" cy="131.0" r="3.4" fill="#efece4" stroke="#5e5850" strokeWidth="1.6" />
+          <circle cx="500" cy="150.4" r="10" fill="#1b3b82" fillOpacity="0.16" />
+          <circle cx="500" cy="150.4" r="5.2" fill="#1b3b82" stroke="#faf9f6" strokeWidth="2" />
+          <rect
+            x="449"
+            y="7"
+            width="102"
+            height="32"
+            rx="2"
             fill="#1b3b82"
-            fontSize="13.5"
-            fontWeight="700"
-            fontFamily="var(--font-sans, sans-serif)"
-          >
-            业务规模
-          </text>
-
-          {/* 曲线 2：客观套利（潜在风险） */}
-          <path
-            d="M 36 208 C 190 192, 320 138, 470 110 C 605 120, 740 190, 964 214"
-            fill="none"
-            stroke="#423e3a"
-            strokeWidth="2.2"
-            strokeDasharray="6 5"
-            strokeLinecap="round"
           />
+          <polygon points="494,39 506,39 500,46" fill="#1b3b82" />
           <text
-            x="832"
-            y="185"
+            x="500"
+            y="28"
             textAnchor="middle"
-            fill="#423e3a"
-            fontSize="13.5"
+            fill="#faf9f6"
+            fontSize="14.5"
             fontWeight="700"
             fontFamily="var(--font-sans, sans-serif)"
           >
-            客观套利
+            当前位置
           </text>
 
-          {/* 曲线 3：拦截金额（实际拦截） */}
-          <path
-            d="M 36 232 C 190 228, 315 202, 470 148 C 610 160, 755 208, 964 230"
-            fill="none"
-            stroke="#9a3412"
-            strokeWidth="2.8"
-            strokeLinecap="round"
+          {/* 远端目标参照（稳定期内 x = 760，青灰描边标签） */}
+          <line
+            x1="760"
+            y1="42"
+            x2="760"
+            y2="244"
+            stroke="#0f766e"
+            strokeOpacity="0.78"
+            strokeWidth="1.5"
+            strokeDasharray="4 4"
           />
+          <circle cx="760" cy="204.0" r="8" fill="#0f766e" fillOpacity="0.12" />
+          <circle cx="760" cy="204.0" r="4.4" fill="#faf9f6" stroke="#0f766e" strokeWidth="2" />
+          <rect
+            x="716"
+            y="9"
+            width="88"
+            height="28"
+            rx="2"
+            fill="#e4eeec"
+            stroke="#0f766e"
+            strokeWidth="1.2"
+          />
+          <polygon points="755,37 765,37 760,43" fill="#0f766e" />
           <text
-            x="832"
-            y="232"
-            textAnchor="middle"
-            fill="#9a3412"
-            fontSize="13.5"
-            fontWeight="700"
-            fontFamily="var(--font-sans, sans-serif)"
-          >
-            实际拦截
-          </text>
-
-          {/* 阶段演进方向连线：原来阶段 ➔ 当前阶段 ➔ 目标阶段 */}
-          <line x1="392" y1="16" x2="516" y2="16" stroke="#6e675e" strokeWidth="1.2" strokeDasharray="3 3" />
-          <polygon points="514,12.5 522,16 514,19.5" fill="#6e675e" />
-          <line x1="630" y1="16" x2="706" y2="16" stroke="#0f766e" strokeWidth="1.4" strokeDasharray="4 2.5" />
-          <polygon points="704,12.5 712,16 704,19.5" fill="#0f766e" />
-
-          {/* 原来阶段 */}
-          <line x1="340" y1="30" x2="340" y2="240" stroke="#6e675e" strokeWidth="1.35" strokeDasharray="4 4" />
-          <text
-            x="340"
-            y="21"
-            textAnchor="middle"
-            fill="#423e3a"
-            fontSize="13"
-            fontWeight="700"
-            fontFamily="var(--font-sans, sans-serif)"
-          >
-            ▼ 原来阶段
-          </text>
-
-          {/* 当前阶段 */}
-          <line x1="577" y1="30" x2="577" y2="240" stroke="#1b3b82" strokeWidth="1.8" strokeDasharray="5 3" />
-          <text
-            x="577"
-            y="21"
-            textAnchor="middle"
-            fill="#1b3b82"
-            fontSize="13.5"
-            fontWeight="700"
-            fontFamily="var(--font-sans, sans-serif)"
-          >
-            ▼ 当前阶段
-          </text>
-          <circle cx="577" cy="162.8" r="4.8" fill="#1b3b82" stroke="#efece4" strokeWidth="1.8" />
-
-          {/* 目标阶段 */}
-          <line x1="765.5" y1="30" x2="765.5" y2="240" stroke="#0f766e" strokeWidth="1.8" strokeDasharray="5 3" />
-          <text
-            x="765.5"
-            y="21"
+            x="760"
+            y="27.5"
             textAnchor="middle"
             fill="#0f766e"
             fontSize="13.5"
             fontWeight="700"
             fontFamily="var(--font-sans, sans-serif)"
           >
-            ▼ 目标阶段
+            目标方向
           </text>
-          <circle cx="765.5" cy="200" r="4.8" fill="#0f766e" stroke="#efece4" strokeWidth="1.8" />
 
-          {/* 套利峰值 */}
-          <circle cx="470" cy="110" r="4" fill="#423e3a" stroke="#efece4" strokeWidth="1.5" />
+          {/* 峰值关键拐点（已跨过：形成威慑、抬升套利成本与风险） */}
+          <circle cx="410" cy="120" r="3.4" fill="#423e3a" stroke="#efece4" strokeWidth="1.4" />
           <text
-            x="470"
-            y="93"
+            x="410"
+            y="95"
             textAnchor="middle"
             fill="#423e3a"
-            fontSize="13"
+            fontSize="12"
             fontWeight="700"
             fontFamily="var(--font-sans, sans-serif)"
             paintOrder="stroke fill"
             stroke="#efece4"
             strokeWidth="3.5"
           >
-            套利峰值
+            已跨过-》风险峰值
+          </text>
+          <text
+            x="410"
+            y="110"
+            textAnchor="middle"
+            fill="#6e675e"
+            fontSize="10.5"
+            fontWeight="500"
+            fontFamily="var(--font-sans, sans-serif)"
+            paintOrder="stroke fill"
+            stroke="#efece4"
+            strokeWidth="3"
+          >
+            威慑显现，套利成本与风险抬升
           </text>
 
-          {/* 拦截峰值 */}
-          <circle cx="470" cy="148" r="4" fill="#9a3412" stroke="#efece4" strokeWidth="1.5" />
+          {/* 差值收窄对比标注（精准贴合曲线坐标，突出视觉差距收敛） */}
           <text
-            x="470"
-            y="173"
-            textAnchor="middle"
-            fill="#9a3412"
-            fontSize="13"
-            fontWeight="700"
+            x="229"
+            y="171"
+            textAnchor="end"
+            fill="#7a402c"
+            fontSize="11.5"
+            fontWeight="600"
             fontFamily="var(--font-sans, sans-serif)"
             paintOrder="stroke fill"
             stroke="#efece4"
             strokeWidth="3.5"
           >
-            拦截峰值
+            差值较宽
           </text>
 
-          {/* 良性收敛差 */}
-          <line x1="904" y1="60" x2="904" y2="200" stroke="#423e3a" strokeWidth="1.25" strokeDasharray="4 3" />
-          <polygon points="900.5,62 907.5,62 904,54" fill="#423e3a" />
-          <polygon points="900.5,198 907.5,198 904,206" fill="#423e3a" />
+          <line x1="803" y1="206.5" x2="803" y2="210.3" stroke="#a64b2a" strokeOpacity="0.75" strokeWidth="1.4" />
+          <line x1="803" y1="205.5" x2="803" y2="191" stroke="#a64b2a" strokeOpacity="0.4" strokeWidth="1" strokeDasharray="2 2" />
           <text
-            x="904"
-            y="134"
+            x="803"
+            y="185"
             textAnchor="middle"
-            fill="#141413"
-            fontSize="13"
-            fontWeight="700"
+            fill="#7a402c"
+            fontSize="11.5"
+            fontWeight="600"
             fontFamily="var(--font-sans, sans-serif)"
             paintOrder="stroke fill"
             stroke="#efece4"
-            strokeWidth="4"
+            strokeWidth="3"
           >
-            风险收敛
+            差距趋近收窄
           </text>
 
-          {/* 底部三阶段标题与精炼释义 */}
-          <g>
-            <text x="228" y="268" textAnchor="middle" fill="#423e3a" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          {/* 右侧边缘直标（Economist / Tufte 风格：无图例往返查找、无遮挡） */}
+          <g fontFamily="var(--font-sans, sans-serif)">
+            <text x="876" y="68" fill="#526580" fontSize="13.5" fontWeight="700">
+              业务规模
+            </text>
+            <text x="876" y="85" fill="#6e675e" fontSize="11.5">
+              高位平稳运行
+            </text>
+
+            <line x1="864" y1="214" x2="872" y2="207" stroke="#5e5850" strokeWidth="0.9" strokeOpacity="0.55" />
+            <text x="876" y="210" fill="#423e3a" fontSize="13" fontWeight="700">
+              客观套利
+            </text>
+
+            <line x1="864" y1="217" x2="872" y2="225" stroke="#a64b2a" strokeWidth="0.9" strokeOpacity="0.65" />
+            <text x="876" y="230" fill="#8f4226" fontSize="13" fontWeight="700">
+              实际拦截
+            </text>
+            <text x="876" y="246" fill="#6e675e" fontSize="11.5">
+              趋近贴合
+            </text>
+          </g>
+
+          {/* 底部三阶段定位 */}
+          <g fontFamily="var(--font-sans, sans-serif)">
+            <text x="207" y="270" textAnchor="middle" fill="#4f4a45" fontSize="14.5" fontWeight="700">
               发展期
             </text>
-            <text x="228" y="290" textAnchor="middle" fill="#4f4a45" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
-              人力逐笔追堵，存在风险漏斗
+            <text x="207" y="290" textAnchor="middle" fill="#6e675e" fontSize="12.5">
+              人力逐笔追堵，漏控差值大
             </text>
 
-            <text x="564" y="268" textAnchor="middle" fill="#1b3b82" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="515" y="270" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="700">
               成熟期
             </text>
-            <text x="564" y="290" textAnchor="middle" fill="#423e3a" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
-              越过峰值，套利持续退场
+            <text x="515" y="290" textAnchor="middle" fill="#423e3a" fontSize="12.5">
+              已跨过峰值，差值逐步收窄
             </text>
 
-            <text x="836" y="268" textAnchor="middle" fill="#0f766e" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="762" y="270" textAnchor="middle" fill="#4f6b67" fontSize="14.5" fontWeight="700">
               稳定期
             </text>
-            <text x="836" y="290" textAnchor="middle" fill="#423e3a" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
-              持续逼近，低风险稳定运行
+            <text x="762" y="290" textAnchor="middle" fill="#6e675e" fontSize="12.5">
+              贴近基准，低风险常态运行
             </text>
           </g>
         </svg>

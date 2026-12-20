@@ -72,16 +72,19 @@ const challengeColumns = [
   {
     title: "01 L0 源头权限",
     titleColorClass: "text-[#1b3b82]",
+    borderClass: "border-[#1b3b82]",
     items: l0AuthorityGaps,
   },
   {
     title: "02 L1 信息管理",
     titleColorClass: "text-[#9a3412]",
+    borderClass: "border-[#9a3412]",
     items: l1ConvergenceGaps,
   },
   {
     title: "03 L2 / L3 工单与校验",
     titleColorClass: "text-[#0f766e]",
+    borderClass: "border-[#0f766e]",
     items: l2l3ControlGaps,
   },
 ];
@@ -101,7 +104,7 @@ export const SafetyComplianceChallenges: React.FC = () => {
             colIdx === 0 ? "col-start-1" : colIdx === 1 ? "col-start-2" : "col-start-3";
           return (
             <React.Fragment key={col.title}>
-              <div className={`${colStartClass} row-start-1 bg-[#efece4] px-5 pt-4.5 pb-3`}>
+              <div className={`${colStartClass} row-start-1 bg-[#efece4] border-t-2 ${col.borderClass} px-5 pt-4 pb-3`}>
                 <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>
                   {col.title}
                 </h5>
@@ -112,7 +115,7 @@ export const SafetyComplianceChallenges: React.FC = () => {
                 return (
                   <div
                     key={`${col.title}-${row.id}`}
-                    className={`${colStartClass} ${rowStartClass} bg-[#efece4] border-t border-[#e5dfd4] px-5 py-4 flex flex-col gap-2 tabular-nums`}
+                    className={`${colStartClass} ${rowStartClass} bg-[#efece4] border-t border-[#d9d2c5]/80 px-5 py-4 flex flex-col gap-2 tabular-nums`}
                   >
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -133,7 +136,7 @@ export const SafetyComplianceChallenges: React.FC = () => {
                           </span>
                         </div>
                       </div>
-                      <div className="text-[13.5px] text-[#292524] font-medium">{row.status}</div>
+                      <div className={`text-[13.5px] font-semibold ${col.titleColorClass}`}>{row.status}</div>
                     </div>
                     <p className="text-[14.5px] text-[#292524] leading-[1.7]">
                       {highlightNumbers(row.detail)}
@@ -149,12 +152,12 @@ export const SafetyComplianceChallenges: React.FC = () => {
       {/* 移动端 / 平板端堆叠 */}
       <div className="lg:hidden grid grid-cols-1 gap-4">
         {challengeColumns.map((col) => (
-          <div key={`m-${col.title}`} className="flex flex-col bg-[#efece4]">
-            <div className="px-5 pt-4.5 pb-2">
+          <div key={`m-${col.title}`} className={`flex flex-col bg-[#efece4] border-t-2 ${col.borderClass}`}>
+            <div className="px-5 pt-4 pb-2">
               <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>{col.title}</h5>
             </div>
 
-            <div className="divide-y divide-[#e5dfd4]">
+            <div className="divide-y divide-[#d9d2c5]/80">
               {col.items.map((row) => (
                 <div key={row.id} className="px-5 py-4 flex flex-col gap-2 tabular-nums">
                   <div className="space-y-1">
@@ -174,7 +177,7 @@ export const SafetyComplianceChallenges: React.FC = () => {
                         </strong>
                       </div>
                     </div>
-                    <div className="text-[13.5px] text-[#292524] font-medium">{row.status}</div>
+                    <div className={`text-[13.5px] font-semibold ${col.titleColorClass}`}>{row.status}</div>
                   </div>
                   <p className="text-[14.5px] text-[#292524] leading-[1.7]">
                     {highlightNumbers(row.detail)}

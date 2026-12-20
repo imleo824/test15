@@ -137,14 +137,16 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       />
 
       {/* 五维动态匹配核心因子（订单侧 3 维 + 人员侧 2 维） */}
-      <div className="bg-[#efece4] p-5 sm:p-6 space-y-4">
+      <div className="space-y-4">
         <div className="space-y-1.5 pb-1">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="text-[16.5px] font-bold text-[#141413]">
               五维实时派单因子（订单侧需求 × 人员侧适配）
             </span>
             <span className="text-[14px] text-[#423e3a] tabular-nums">
-              01–03 看订单要什么人 · 04–05 看谁当下最合适
+              <span className="text-[#1b3b82] font-semibold">01–03 订单侧</span>
+              <span className="mx-2 text-[#d9d2c5]">/</span>
+              <span className="text-[#0f766e] font-semibold">04–05 人员侧</span>
             </span>
           </div>
           <p className="text-[15px] text-[#292524] leading-[1.72]">
@@ -154,33 +156,29 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch tabular-nums">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-stretch tabular-nums">
           {dispatchDimensions.map((dim) => {
             const isPersonnelSide = dim.side === "人员侧";
+            const accent = isPersonnelSide ? "text-[#0f766e]" : "text-[#1b3b82]";
+            const border = isPersonnelSide ? "border-[#0f766e]" : "border-[#1b3b82]";
             return (
               <div
                 key={dim.index}
-                className="bg-[#faf9f6] px-4 py-4 flex flex-col justify-between gap-3"
+                className={`bg-[#efece4] border-t-2 ${border} px-4 py-4 flex flex-col justify-between gap-3`}
               >
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`text-[14px] font-bold tracking-wide ${
-                        isPersonnelSide ? "text-[#0f766e]" : "text-[#1b3b82]"
-                      }`}
-                    >
-                      {dim.index} · {dim.side}
-                    </span>
+                  <div className={`text-[13.5px] font-bold tracking-wide ${accent}`}>
+                    {dim.index} · {dim.side}
                   </div>
                   <div className="text-[16.5px] font-bold text-[#141413]">
                     {dim.name}
                   </div>
-                  <p className="text-[14.5px] text-[#292524] leading-[1.68]">
+                  <p className="text-[14px] text-[#292524] leading-[1.66]">
                     {highlightNumbers(dim.rule)}
                   </p>
                 </div>
 
-                <div className="pt-1 text-[14px] text-[#423e3a] font-semibold">
+                <div className="pt-2.5 border-t border-[#d9d2c5] text-[13.5px] text-[#141413] font-semibold">
                   {highlightNumbers(dim.weightNote)}
                 </div>
               </div>
@@ -213,7 +211,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             </thead>
             <tbody className="tabular-nums">
               {dispatchExampleRows.map((row) => (
-                <tr key={row.scene}>
+                <tr key={row.scene} className={row.emphasis ? "bg-[#efece4]/45" : undefined}>
                   <td
                     className={`font-bold align-top whitespace-nowrap ${
                       row.emphasis ? "text-[#1b3b82]" : "text-[#141413]"

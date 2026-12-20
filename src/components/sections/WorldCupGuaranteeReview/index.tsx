@@ -64,7 +64,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-4.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "只盯审核口和事后追查难防全平台盲区，今年[[选择从源头到巡检体系化收口]]，用四层防线管住权限、字段和群聊流转，[[把泄密风险拦在发生之前]]。"
+            "只盯审核口和事后追查难防全平台盲区，今年[[选择从源头到巡检体系化收口]]，用四层防线管住权限、字段和线下流转，[[把泄密风险拦在发生之前]]。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">4.0</span>安全合规
@@ -76,7 +76,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-5.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "目前业务量在高位、拦截金额已回落；下一步重点推进三件事：[[稳步提高系统直出（65% ➔ 75%–80%）]]、[[补齐云盾 6 项短板]]、[[完成安全 6 项加固]]。"
+            "云盾与信息安全框架虽已搭好，但底层短板和新风险仍在；后续[[选择在既有框架下深化完善]]，边补齐细节边[[前瞻应对 AI 实时套利等新型手段]]。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">5.0</span>后续计划
