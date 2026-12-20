@@ -56,9 +56,7 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "「云盾」已跑起来并持续补短板：年内提报需求【待补充】个、上线【待补充】个，[[资产、成本、时效和质量]]四项成果同步落地。",
-  note:
-    "**补充说明：**除了资产、成本、时效和质量的直接改善外，系统多维度的审核还会挖掘出[[潜在的、历史上人根本发现不了或很难发现的隐性问题]]。",
+    "「云盾」已跑起来并持续补短板：年内提报需求【待补充】个、上线【待补充】个，[[资产、成本、时效、质量与隐性问题挖掘]]五项成果同步落地。",
   points: [],
 };
 
@@ -132,6 +130,19 @@ const outcomeScorecards: OutcomeScorecard[] = [
     ],
     note: "系统接手更多订单的同时，自身差错率同步减半。",
   },
+  {
+    index: "05",
+    title: "挖掘（隐性问题）",
+    borderClass: "border-[#9a3412]",
+    accentClass: "text-[#9a3412]",
+    headline: "突破盲区",
+    headlineLabel: "多维审核挖掘潜在问题",
+    rows: [
+      { label: "历史痛点", delta: "人难发现", value: "单点核查有盲区" },
+      { label: "系统增量", delta: "组合泛化", value: "主动暴露隐性风险" },
+    ],
+    note: "依托系统规则组合与泛化能力，可挖出历史上人根本发现不了或很难发现的隐性问题。",
+  },
 ];
 
 export const SystemAuditEvolutionSection: React.FC = () => {
@@ -145,40 +156,40 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         outcomes={cloudShieldOutcomes}
         outcomeChildren={
           <section id="section-2.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
-            {/* 独立四栏成果卡：资产 / 成本 / 时效 / 质量，聚焦系统强相关收益 */}
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch tabular-nums">
+            {/* 独立五栏成果卡：资产 / 成本 / 时效 / 质量 / 隐性问题挖掘 */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 items-stretch tabular-nums">
               {outcomeScorecards.map((card) => (
                 <div
                   key={card.index}
-                  className={`bg-[#efece4] border-t-2 ${card.borderClass} p-5 flex flex-col justify-between gap-4`}
+                  className={`bg-[#efece4] border-t-2 ${card.borderClass} p-4 xl:p-4.5 flex flex-col justify-between gap-4 min-w-0`}
                 >
-                  <div className="space-y-4">
-                    <div className="text-[15px] font-bold text-[#141413] flex items-baseline whitespace-nowrap">
-                      <span className={`${card.accentClass} text-[13.5px] font-bold mr-1.5`}>
+                  <div className="space-y-3.5">
+                    <div className="text-[14px] 2xl:text-[14.5px] font-bold text-[#141413] flex items-baseline">
+                      <span className={`${card.accentClass} text-[13px] font-bold mr-1.5 shrink-0`}>
                         {card.index}
                       </span>
-                      <span>{card.title}</span>
+                      <span className="leading-snug">{card.title}</span>
                     </div>
 
                     <div className="space-y-1">
-                      <div className={`text-[32px] sm:text-[34px] font-bold leading-none tracking-tight whitespace-nowrap ${card.accentClass}`}>
+                      <div className={`text-[26px] 2xl:text-[29px] font-bold leading-none tracking-tight whitespace-nowrap ${card.accentClass}`}>
                         {card.headline}
                       </div>
-                      <div className="text-[13.5px] text-[#423e3a]">
+                      <div className="text-[13px] text-[#423e3a]">
                         {card.headlineLabel}
                       </div>
                     </div>
 
-                    <div className="border-t border-[#d9d2c5] pt-3.5 space-y-3">
+                    <div className="border-t border-[#d9d2c5] pt-3 space-y-2.5">
                       {card.rows.map((row) => (
                         <div key={`${card.index}-${row.label}`} className="space-y-0.5">
-                          <div className="flex items-baseline justify-between gap-2 text-[13.5px]">
+                          <div className="flex items-baseline justify-between gap-1.5 text-[12.5px] 2xl:text-[13px]">
                             <span className="font-medium text-[#423e3a]">{row.label}</span>
                             <span className={`font-semibold whitespace-nowrap ${card.accentClass}`}>
                               {row.delta}
                             </span>
                           </div>
-                          <div className="text-[15px] font-bold text-[#141413] whitespace-nowrap">
+                          <div className="text-[14px] 2xl:text-[14.5px] font-bold text-[#141413] whitespace-nowrap">
                             {row.value}
                           </div>
                         </div>
@@ -186,7 +197,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <p className="text-[13.5px] text-[#423e3a] leading-[1.62] pt-3 border-t border-[#d9d2c5]/70 xl:min-h-[45px]">
+                  <p className="text-[13px] 2xl:text-[13.5px] text-[#423e3a] leading-[1.6] pt-3 border-t border-[#d9d2c5]/70 xl:min-h-[68px]">
                     {highlightNumbers(card.note)}
                   </p>
                 </div>
