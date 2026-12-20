@@ -185,7 +185,7 @@ export const PersonnelDistribution: React.FC = () => {
                 <span className="inline-flex items-center text-[14.5px] font-bold text-[#1b3b82]">
                   +47.2%
                   <CurvedTrendArrow direction="up" />
-                  <span className="text-[14px] font-medium text-[#423e3a] ml-1.5">+4,503 单</span>
+                  <span className="text-[14px] font-medium text-[#423e3a] ml-1.5">+4,400 单</span>
                 </span>
               </div>
 
@@ -193,7 +193,7 @@ export const PersonnelDistribution: React.FC = () => {
                 <div className="min-w-0">
                   <div className="text-[14px] font-medium text-[#423e3a] mb-0.5">年初人均</div>
                   <div className="text-[20px] xl:text-[22px] font-semibold text-[#4f4a45] leading-none whitespace-nowrap">
-                    9,542 单
+                    9,323 单
                   </div>
                 </div>
                 <svg
@@ -212,7 +212,7 @@ export const PersonnelDistribution: React.FC = () => {
                 <div className="min-w-0 text-right">
                   <div className="text-[14px] font-semibold text-[#1b3b82] mb-0.5">26 Q4 人均</div>
                   <div className="text-[24px] xl:text-[28px] font-bold text-[#1b3b82] leading-none tracking-tight whitespace-nowrap">
-                    14,045 单
+                    13,723 单
                   </div>
                 </div>
               </div>
@@ -220,7 +220,7 @@ export const PersonnelDistribution: React.FC = () => {
 
             <p className="text-[15px] text-[#292524] leading-[1.72]">
               {highlightNumbers(
-                "按月均 [[500 万]]总单 ÷ 总人数计算；总单量基本持平、人数减少 [[168 人]]（含清退外包远程与系统分流），整体人均承载升至 [[14,045 单]]（[[+47.2%]]）。"
+                "按 1–12 月月均 [[488.5 万]]总单 ÷ 总人数计算（12 月暂估，月底更新）；人数减少 [[168 人]]，整体人均承载升至 [[13,723 单]]（[[+47.2%]]）。"
               )}
             </p>
           </div>

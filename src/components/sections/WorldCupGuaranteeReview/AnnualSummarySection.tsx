@@ -34,10 +34,10 @@ const dimensions: DimensionBlock[] = [
     deltaValue: "-168",
     secondaryMetric: {
       metricName: "人均单量/单",
-      beforeValue: "9,542",
-      afterValue: "14,045",
+      beforeValue: "9,323",
+      afterValue: "13,723",
       changeValue: "+47.2%",
-      deltaValue: "+4,503",
+      deltaValue: "+4,400",
     },
     quarterlyTrend: {
       unit: "人 / 单",
@@ -52,29 +52,29 @@ const dimensions: DimensionBlock[] = [
           quarter: "26 Q1",
           value: 515,
           displayValue: "515人",
-          secondaryValue: 9709,
-          secondaryDisplayValue: "9,709单",
+          secondaryValue: 9486,
+          secondaryDisplayValue: "9,486单",
         },
         {
           quarter: "26 Q2",
           value: 487,
           displayValue: "487人",
-          secondaryValue: 10267,
-          secondaryDisplayValue: "10,267单",
+          secondaryValue: 10032,
+          secondaryDisplayValue: "10,032单",
         },
         {
           quarter: "26 Q3",
           value: 456,
           displayValue: "456人",
-          secondaryValue: 10965,
-          secondaryDisplayValue: "10,965单",
+          secondaryValue: 10714,
+          secondaryDisplayValue: "10,714单",
         },
         {
           quarter: "26 Q4",
           value: 356,
           displayValue: "356人",
-          secondaryValue: 14045,
-          secondaryDisplayValue: "14,045单",
+          secondaryValue: 13723,
+          secondaryDisplayValue: "13,723单",
         },
       ],
     },
@@ -115,15 +115,15 @@ const dimensions: DimensionBlock[] = [
     title: "质量",
     metricName: "差错比例/%",
     beforeValue: "0.146",
-    afterValue: "0.072",
-    changeValue: "-50.7%",
-    deltaValue: "-0.074",
+    afterValue: "0.070",
+    changeValue: "-52.1%",
+    deltaValue: "-0.076",
     secondaryMetric: {
       metricName: "差错金额/万",
       beforeValue: "1,056.7",
-      afterValue: "862.5",
-      changeValue: "-18.4%",
-      deltaValue: "-194.2",
+      afterValue: "820.6",
+      changeValue: "-22.3%",
+      deltaValue: "-236.1",
     },
     quarterlyTrend: {
       unit: "万元 / %",
@@ -157,10 +157,10 @@ const dimensions: DimensionBlock[] = [
         },
         {
           quarter: "26 Q4",
-          value: 862.5,
-          displayValue: "862.5万",
-          secondaryValue: 0.072,
-          secondaryDisplayValue: "0.072%",
+          value: 820.6,
+          displayValue: "820.6万",
+          secondaryValue: 0.070,
+          secondaryDisplayValue: "0.070%",
         },
       ],
     },
@@ -640,10 +640,10 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-1.5">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
-            {highlightNumbers("年内将系统规则扩充至 [[52 项]]、风控特征扩充至 [[108 项]]，搭起 L0–L3 防线框架；在职人数（[[-32.1%]]）、加权单均时长（[[-28.2%]]）及系统口径差错比例（[[-50.7%]]）均较年初下降。")}
+            {highlightNumbers("年内将系统规则扩充至 [[52 项]]、风控特征扩充至 [[108 项]]，搭起 L0–L3 防线框架；在职人数（[[-32.1%]]）、加权单均时长（[[-28.2%]]）及系统口径差错比例（[[-52.1%]]）均较年初下降。")}
           </p>
           <p className="text-[15.5px] sm:text-[16px] text-[#423e3a] leading-relaxed font-normal">
-            {highlightNumbers("待改进项：[[人工审核差错率仍明显高于系统]]（11 月人工 [[0.764%]] vs 系统 [[0.071%]]）。")}
+            {highlightNumbers("待改进项：[[人工审核差错率仍明显高于系统]]（11 月实测人工 [[0.764%]] vs 系统 [[0.071%]]；12 月为暂估口径，待月底结束后更新）。")}
           </p>
         </div>
 
@@ -672,7 +672,7 @@ export const AnnualSummarySection: React.FC = () => {
             </p>
             <p className="report-no-underline">
               <strong className="text-[#141413] font-semibold mr-1.5">人效口径</strong>
-              按月均 500 万总单 ÷ 总在职人数计算，包含系统分流拉动，反映的是整体人均承载而非纯人工速度。
+              按 1–12 月月均 488.5 万总单 ÷ 总在职人数计算（全年 5,862.6 万单，12 月暂估待月底更新），包含系统分流拉动，反映整体人均承载。
             </p>
             <p className="report-no-underline">
               <strong className="text-[#141413] font-semibold mr-1.5">时效口径</strong>
@@ -680,7 +680,7 @@ export const AnnualSummarySection: React.FC = () => {
             </p>
             <p className="report-no-underline">
               <strong className="text-[#141413] font-semibold mr-1.5">质量口径</strong>
-              差错比例年初取 1–8 月加权基线 0.146%（右图分季展示 Q1 0.217% ➔ Q4 0.072% 实测）；差错金额为当季总部与系统质检差错合计金额。
+              差错比例年初取 1–8 月加权基线 0.146%（右图分季展示 Q1 0.217% ➔ Q4 0.070%，12 月按较 11 月质量提升 10% 暂估）；差错金额为当季总部与系统质检差错合计金额。
             </p>
           </div>
         </div>

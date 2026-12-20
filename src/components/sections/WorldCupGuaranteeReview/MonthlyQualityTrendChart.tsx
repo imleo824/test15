@@ -168,34 +168,34 @@ const quarterlyQualityData: QuarterlyQualityItem[] = [
   },
   {
     quarter: "26 Q4",
-    periodNote: "10–12 月合计",
-    hqErrorAmount: 6971000,
-    systemErrorAmount: 1654000,
-    hqErrorAmountWan: 697.10,
-    systemErrorAmountWan: 165.40,
-    totalErrorAmountWan: 862.50,
-    totalAmountLabel: "862.5万",
-    totalOrders: 15000000,
+    periodNote: "10–12 月合计 · 12月暂估",
+    hqErrorAmount: 6634300,
+    systemErrorAmount: 1571600,
+    hqErrorAmountWan: 663.43,
+    systemErrorAmountWan: 157.16,
+    totalErrorAmountWan: 820.59,
+    totalAmountLabel: "820.6万",
+    totalOrders: 14585000,
     total: {
-      overallErrors: 55168,
-      overallRate: 0.368,
-      overallRateLabel: "0.368%",
-      systemRate: 0.072,
-      systemRateLabel: "0.072%",
+      overallErrors: 52493,
+      overallRate: 0.360,
+      overallRateLabel: "0.360%",
+      systemRate: 0.070,
+      systemRateLabel: "0.070%",
       roles: {
-        system: { orders: 9454000, errors: 6807, rate: 0.072, rateLabel: "0.072%" },
-        hq: { orders: 5546000, errors: 48361, rate: 0.872, rateLabel: "0.872%" },
+        system: { orders: 9184250, errors: 6468, rate: 0.070, rateLabel: "0.070%" },
+        hq: { orders: 5400750, errors: 46025, rate: 0.852, rateLabel: "0.852%" },
       },
     },
     arbitrage: {
-      overallErrors: 15909,
-      overallRate: 0.106,
-      overallRateLabel: "0.106%",
-      systemRate: 0.058,
-      systemRateLabel: "0.058%",
+      overallErrors: 15096,
+      overallRate: 0.104,
+      overallRateLabel: "0.104%",
+      systemRate: 0.057,
+      systemRateLabel: "0.057%",
       roles: {
-        system: { orders: 9454000, errors: 5483, rate: 0.058, rateLabel: "0.058%" },
-        hq: { orders: 5546000, errors: 10426, rate: 0.188, rateLabel: "0.188%" },
+        system: { orders: 9184250, errors: 5193, rate: 0.057, rateLabel: "0.057%" },
+        hq: { orders: 5400750, errors: 9903, rate: 0.183, rateLabel: "0.183%" },
       },
     },
   },
@@ -480,14 +480,14 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       description={
         scope === "total"
           ? highlightNumbers(
-              "系统差错金额逐季下降（Q1 [[308.99 万]] ➔ Q2 271.71 万 ➔ Q3 185.67 万 ➔ Q4 [[165.40 万]]）；Q3 总额因世界杯升到 [[1,338.01 万]]，Q4 降到 [[862.50 万]]，总差错率降到 [[0.368%]]（系统从 0.217% 降到 [[0.072%]]）。"
+              "系统差错金额逐季下降（Q1 [[308.99 万]] ➔ Q2 271.71 万 ➔ Q3 185.67 万 ➔ Q4 [[157.16 万]]）；Q3 总额因世界杯升至 [[1,338.01 万]]，Q4 降至 [[820.59 万]]，总差错率降至 [[0.360%]]（系统从 0.217% 降至 [[0.070%]]）。"
             )
           : highlightNumbers(
-              "去掉流水差错后，整体套利差错率从 Q1 0.229% 降到 Q4 [[0.106%]]（Q3 因世界杯升到 0.155%），系统套利差错率从 0.216% 降到 [[0.058%]]（-73.1%）。"
+              "去掉流水差错后，整体套利差错率从 Q1 0.229% 降至 Q4 [[0.104%]]（Q3 因世界杯升至 0.155%），系统套利差错率从 0.216% 降至 [[0.057%]]（-73.6%）。"
             )
       }
       bodyHeight="h-auto"
-      footnote="注：Q3 含世界杯期；Q4 为 10–12 月全季数据（外包清退完毕，系统直出占比 63.03%，12 月达 65.00%）。"
+      footnote="注：Q3 含世界杯期；Q4 为 10–12 月合计（外包清退完毕，系统直出占比 62.97%，12 月达 65.00%）。12 月暂按较 11 月总单量 -10%、差错率 -10% 测算，待月底结束后更新。"
     >
       <div className="flex flex-col h-full justify-between">
         <div className="h-[360px] pt-1">

@@ -127,8 +127,8 @@ const monthlyTrendData = [
     monthLabel: "12月",
     autoRate: 65.00,
     autoRateLabel: "65.00%",
-    errorRate: 0.069,
-    errorRateLabel: "0.069%",
+    errorRate: 0.064,
+    errorRateLabel: "0.064%",
     isSeptember: true,
   },
 ];
@@ -231,7 +231,7 @@ const renderCustomLegend = () => (
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#423e3a]">
       <span className="w-4 border-t-2 border-dashed border-[#4f4a45] inline-block my-auto" />
-      <span>差错基线（1–8 月加权 0.146% / Q4 季口径 0.072%）</span>
+      <span>差错基线（1–8 月加权 0.146% / Q4 季口径 0.070%）</span>
     </div>
   </div>
 );
@@ -241,10 +241,10 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
     <ReportChartCard
       title="系统出单占比与月度质检差错率趋势"
       description={highlightNumbers(
-        "系统直出逐月升到 12 月 [[65.00%]]，质检差错率没有反弹，Q4 季口径降到 [[0.072%]]（10–12 月分别是 0.070% / 0.071% / [[0.069%]]）。"
+        "系统直出逐月升至 12 月 [[65.00%]]，质检差错率未见反弹，Q4 季口径降至 [[0.070%]]（10–12 月分别为 0.070% / 0.071% / [[0.064%]]）。"
       )}
       bodyHeight="h-auto"
-      footnote="注：9 月云盾上线后系统直出逐步增多。折线是各月质检值（10–12 月平均 0.070%）；Q4 虚线 0.072% 是季度结算台账加权值（6,807 / 9,454,000 = 0.072%），略差是因为跨月结算时间不同。"
+      footnote="注：9 月云盾上线后系统直出逐步提升。折线为各月质检值（10–12 月平均 0.068%）；Q4 虚线 0.070% 为季度加权口径（6,468 / 9,184,250 = 0.070%）。12 月为暂估口径（质量较 11 月提升 10%），待月底结束后更新。"
     >
       <div className="flex flex-col h-full justify-between">
         <div className="h-[340px] pt-1">
@@ -320,7 +320,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               />
 
               <ReferenceLine
-                y={0.072}
+                y={0.070}
                 yAxisId="right"
                 stroke="#4f4a45"
                 strokeDasharray="4 3"

@@ -52,7 +52,7 @@ export const ReportCover: React.FC = () => {
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[15px] sm:text-[15.5px] text-[#423e3a] tabular-nums">
             <span>
-              统计周期 <strong className="font-semibold text-[#141413] ml-1.5">{FA.navTitle}</strong>
+              统计周期 <strong className="font-semibold text-[#141413] ml-1.5">{FA.navTitle}（1–12月，12月暂估）</strong>
             </span>
             <span aria-hidden="true">·</span>
             <span>

@@ -213,7 +213,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(
-            "[[拦截集中在少数大站]]：Q3 [[前 3 站（4 / 8 / 6+9）占全网 58.87%]]，[[体育类（46.60%）和代理类（19.67%）合占约三分之二]]；Q4 头部管控收紧后降到约 [[2.55 亿]]。"
+            "[[拦截集中在少数大站]]：Q3 [[前 3 站（4 / 8 / 6+9）占全网 58.87%]]，[[体育类（46.60%）和代理类（19.67%）合占约三分之二]]；Q4 头部管控收紧后降至约 [[2.48 亿]]（12 月暂估）。"
           )}
         </p>
       </div>
@@ -336,7 +336,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           </div>
 
           <p className="text-[14.5px] text-[#423e3a] leading-relaxed">
-            {highlightNumbers("8 站占 Q3 全网代理拦截 36.31%，红利类以场馆首存与投注豪礼为主（64%）；全年 26 Q1 拦截 2.41 亿、Q3 达峰 2.98 亿后，Q4 随[[头部站点管控收紧回落至约 2.55 亿]]（Top 3 集中度稳定在 58% 左右）。")}
+            {highlightNumbers("8 站占 Q3 全网代理拦截 36.31%，红利类以场馆首存与投注豪礼为主（64%）；全年 26 Q1 拦截 2.41 亿、Q3 达峰 2.98 亿后，Q4 随[[头部站点管控收紧回落至约 2.48 亿]]（12 月暂估；Top 3 集中度稳定在 58% 左右）。")}
           </p>
         </div>
       </div>

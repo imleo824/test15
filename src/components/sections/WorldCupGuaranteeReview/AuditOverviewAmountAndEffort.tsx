@@ -25,7 +25,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
     { month: "9月", amount: 0.882, quarter: "q3" },
     { month: "10月", amount: 0.865, quarter: "q4" },
     { month: "11月", amount: 0.848, quarter: "q4" },
-    { month: "12月", amount: 0.832, quarter: "q4" },
+    { month: "12月", amount: 0.763, quarter: "q4" },
   ];
 
   const effortData = [
@@ -40,7 +40,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
     { month: "9月", volume: 201.92, duration: "10:28", durationVal: 10.47, quarter: "q3" },
     { month: "10月", volume: 196.40, duration: "10:12", durationVal: 10.20, quarter: "q4" },
     { month: "11月", volume: 183.20, duration: "09:58", durationVal: 9.97, quarter: "q4" },
-    { month: "12月", volume: 175.00, duration: "09:45", durationVal: 9.75, quarter: "q4" },
+    { month: "12月", volume: 160.48, duration: "09:45", durationVal: 9.75, quarter: "q4" },
   ];
   const amountValues = amountData.map((item) => item.amount);
   const volumeValues = effortData.map((item) => item.volume);
@@ -85,7 +85,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(
-            "人工审单[[「量少了、难度更高」]]：世界杯后常规单交给系统，人工审单量从 7 月 [[329.37 万]]降到 12 月 [[175.00 万]]（[[-46.9%]]）；剩下的大多是高危疑难单，平均时长仍控在 [[10 分钟]]以内。"
+            "人工审单[[「量减、难度升高」]]：世界杯后常规单交由系统处理，人工审单量从 7 月 [[329.37 万]]降至 12 月 [[160.48 万]]（[[-51.3%]]，12 月暂估）；剩余以高危疑难单为主，平均时长仍控在 [[10 分钟]]以内。"
           )}
         </p>
       </div>
@@ -93,18 +93,18 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-1">
         <ReportChartCard
           title="拦截金额（亿元）"
-          value={<span className="text-[#1b3b82]">26 Q4 2.55 亿</span>}
+          value={<span className="text-[#1b3b82]">26 Q4 2.48 亿</span>}
           bodyHeight="h-[320px]"
           legend={
             <ReportChartLegend
               items={[
                 { label: "Q1–Q2（2.41 亿 / 2.72 亿）", color: "#bfb7a8", shape: "rect" },
                 { label: "Q3 峰值（2.98 亿）", color: "#4f4a45", shape: "rect" },
-                { label: "Q4 回落（2.55 亿）", color: chartColors.blue, shape: "rect" },
+                { label: "Q4 回落（2.48 亿）", color: chartColors.blue, shape: "rect" },
               ]}
             />
           }
-          footnote="注：26 Q1（2.410 亿）➔ Q2（2.724 亿）➔ Q3（2.977 亿）到峰后，Q4 套利减少，回落到 2.545 亿（图上约 2.55 亿）。"
+          footnote="注：26 Q1（2.410 亿）➔ Q2（2.724 亿）➔ Q3（2.977 亿）到峰后，Q4 回落至 2.476 亿（图显约 2.48 亿）；12 月按较 11 月总单量 -10% 暂估，待月底结束后更新。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={amountData} margin={{ top: 38, right: 12, left: 12, bottom: 10 }}>
@@ -154,7 +154,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
               ]}
             />
           }
-          footnote="注：12 月人工审单降到 175.00 万单（占全部订单 35.0%）；专审高危单平均时长 09:45，26 Q4 季均 9.97 分。"
+          footnote="注：12 月人工审单降至 160.48 万单（占总单量 35.0%，12 月按较 11 月总单量 -10% 暂估，月底结束后更新）；专审高危单均长 09:45，26 Q4 季均 9.97 分。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={effortData} margin={{ top: 46, right: 12, left: 12, bottom: 10 }}>
