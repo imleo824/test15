@@ -21,9 +21,9 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
             </p>
           </div>
           <div className="bg-[#efece4] p-5 space-y-2">
-            <div className="text-[14.5px] font-bold text-[#1b3b82]">极限目标 80.0%（+15.0pp）</div>
+            <div className="text-[14.5px] font-bold text-[#1b3b82]">远期目标 80.0%（+15.0pp）</div>
             <p className="text-[15px] text-[#292524] leading-[1.7]">
-              {highlightNumbers("等 [[5.3 里的短板补齐]]后再腾出 [[5pp]]，全盘仍保留 [[20%]] 交给人工处理高风险单。")}
+              {highlightNumbers("等 [[5.2 里的短板补齐]]后再腾出 [[5pp]]，全盘仍保留 [[20%]] 交给人工处理高风险单。")}
             </p>
           </div>
           <div className="bg-[#efece4] p-5 space-y-2">
@@ -43,7 +43,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                   viewBox="0 0 1040 444"
                   className="w-full h-auto select-none block"
                   role="img"
-                  aria-label="审单模式全宽放大双柱演进图：过去系统 50.0% 与人工 50.0%，现在系统 65.0% 与人工 35.0%，目标（近期）整体采用松石青碧色系展示系统 75.0%（含 10.0% 提升空间，并在其正上方直接引出 10% 构成说明）与人工 25.0%，目标（极限）系统 80.0%（含 15.0% 钴蓝提升空间）与人工 20.0%"
+                  aria-label="审单模式全宽放大双柱演进图：过去系统 50.0% 与人工 50.0%，现在系统 65.0% 与人工 35.0%，目标（近期）整体采用松石青碧色系展示系统 75.0%（含 10.0% 提升空间，并在其正上方直接引出 10% 构成说明）与人工 25.0%，目标（远期）系统 80.0%（含 15.0% 钴蓝提升空间）与人工 20.0%"
                 >
                   {/* 直接位于目标（近期）+10% 柱正上方的 10% 构成说明框（x=416..836，cx=626 对齐 +10% 柱心） */}
                   <g>
@@ -207,7 +207,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                     →
                   </text>
 
-                  {/* 阶段 4：目标（极限）— 系统与人工柱体均采用虚线轮廓展示远期目标态 */}
+                  {/* 阶段 4：目标（远期）— 系统与人工柱体均采用虚线轮廓展示远期目标态 */}
                   <g>
                     <rect x="843.75" y="204.75" width="70.5" height="33.75" fill="rgba(27, 59, 130, 0.14)" />
                     <rect x="843.75" y="238.5" width="70.5" height="148.75" fill="rgba(27, 59, 130, 0.05)" />
@@ -229,7 +229,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                       65.0%
                     </text>
                     <text x="879" y="192" textAnchor="middle" fill="#1b3b82" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                      极限 80.0%
+                      远期 80.0%
                     </text>
                     <text x="879" y="410" textAnchor="middle" fill="#1b3b82" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                       系统
@@ -253,7 +253,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                     </text>
 
                     <text x="921" y="436" textAnchor="middle" fill="#1b3b82" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                      目标（极限）
+                      目标（远期）
                     </text>
                   </g>
                 </svg>
@@ -284,7 +284,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                   viewBox="0 0 580 282"
                   className="w-full h-auto select-none block"
                   role="img"
-                  aria-label="审单模式双柱演进：过去系统 50.0% 与人工 50.0%，现在系统 65.0% 与人工 35.0%，目标（近期）整体松石青碧色系系统 75.0%（+10%）与人工 25.0%，目标（极限）系统 80.0%（+15% 钴蓝）与人工 20.0%"
+                  aria-label="审单模式双柱演进：过去系统 50.0% 与人工 50.0%，现在系统 65.0% 与人工 35.0%，目标（近期）整体松石青碧色系系统 75.0%（+10%）与人工 25.0%，目标（远期）系统 80.0%（+15% 钴蓝）与人工 20.0%"
                 >
                   <line x1="44" y1="30" x2="554" y2="30" stroke="#d9d2c5" strokeWidth="1" strokeDasharray="3 3" />
                   <line x1="44" y1="130" x2="554" y2="130" stroke="#d9d2c5" strokeWidth="1" strokeDasharray="3 3" />
@@ -334,7 +334,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
 
                   <text x="414" y="270" textAnchor="middle" fill="#4f4a45" fontSize="13" fontFamily="var(--font-sans, sans-serif)">→</text>
 
-                  {/* 目标（极限）— 系统与人工均采用虚线轮廓 */}
+                  {/* 目标（远期）— 系统与人工均采用虚线轮廓 */}
                   <rect x="436.6" y="70.6" width="36.8" height="29.4" fill="rgba(27, 59, 130, 0.14)" />
                   <rect x="436.6" y="100" width="36.8" height="129.4" fill="rgba(27, 59, 130, 0.05)" />
                   <line x1="436.6" y1="100" x2="473.4" y2="100" stroke="#1b3b82" strokeWidth="1" strokeDasharray="3 2.5" />
@@ -350,7 +350,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                   />
                   <text x="455" y="88.5" textAnchor="middle" fill="#1b3b82" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">+15pp</text>
                   <text x="455" y="168" textAnchor="middle" fill="#1b3b82" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
-                  <text x="455" y="62" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">极限 80.0%</text>
+                  <text x="455" y="62" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">远期 80.0%</text>
                   <text x="455" y="247" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">系统</text>
 
                   <rect
@@ -365,7 +365,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                   />
                   <text x="497" y="182" textAnchor="middle" fill="#423e3a" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">20.0%</text>
                   <text x="497" y="247" textAnchor="middle" fill="#4f4a45" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">人工</text>
-                  <text x="476" y="270" textAnchor="middle" fill="#1b3b82" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">目标（极限）</text>
+                  <text x="476" y="270" textAnchor="middle" fill="#1b3b82" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">目标（远期）</text>
                 </svg>
         </div>
       </div>

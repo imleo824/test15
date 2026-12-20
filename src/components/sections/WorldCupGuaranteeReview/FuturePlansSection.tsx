@@ -2,7 +2,6 @@ import React from "react";
 import { ReportSectionHeader, ReportTableFrame, SectionTrail } from "../../ReportSections";
 import { highlightNumbers, FUTURE_PLAN_NODES } from "./utils";
 import { InterceptionScissorValidation } from "./InterceptionScissorValidation";
-import { SystemDirectReleaseEvolution } from "./SystemDirectReleaseEvolution";
 
 interface ActionPlanRow {
   track: string;
@@ -83,20 +82,11 @@ export const FuturePlansSection: React.FC = () => {
         <InterceptionScissorValidation />
       </div>
 
-      {/* 5.2 提升系统出单 */}
+      {/* 5.2 近期重点：会员/代理云盾、底层短板与安全加固 */}
       <div id="section-5.2" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="5.2 提升系统出单"
+          title="5.2 近期重点：云盾深化、短板清理与安全加固"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={1} />}
-        />
-        <SystemDirectReleaseEvolution />
-      </div>
-
-      {/* 5.3 近期重点：会员/代理云盾、底层短板与安全加固 */}
-      <div id="section-5.3" className="report-module-stack scroll-mt-18">
-        <ReportSectionHeader
-          title="5.3 近期重点：云盾深化、短板清理与安全加固"
-          rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={2} />}
         />
 
         <ReportTableFrame>

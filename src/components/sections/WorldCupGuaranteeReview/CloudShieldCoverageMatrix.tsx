@@ -2,6 +2,7 @@ import React from "react";
 import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
 import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
 import { highlightNumbers, CLOUD_SHIELD_NODES } from "./utils";
+import { SystemDirectReleaseEvolution } from "./SystemDirectReleaseEvolution";
 
 type GameTechKey =
   | "duida"
@@ -309,7 +310,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           summary: "过去靠人工经验和几十条口头规则查作弊，[[管不全，标准也不一样]]。",
           points: [
             { label: "隐蔽套利难发现", text: "对打、藏分、打水、协议等手法变化多，[[单靠人眼很难跨站看出来]]。" },
-            { label: "常规单占人力", text: "低风险单和高危单全靠人工看，既浪费人力也容易误拦。" },
+            { label: "数据和系统基础薄弱", text: "原始数据分散、口径不一，部分业务还停留在群聊和表格，[[系统支撑弱、规则难直接落地]]。" },
           ],
         }}
         strategies={{
@@ -467,9 +468,25 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
       <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
         {highlightNumbers(
-          "注：12 关联包含有关联和无关联场景，15 随机主要用于组合补充拦截；「质检无差错率 = 1 − 质检差错率」，和需要完整正负样本计算的模型识别准确率/召回率不是一回事。表里两类主要盲区（无关联跨平台场馆对打、场馆多钱）已放进 5.3 排期开发。"
+          "注：12 关联包含有关联和无关联场景，15 随机主要用于组合补充拦截；「质检无差错率 = 1 − 质检差错率」，和需要完整正负样本计算的模型识别准确率/召回率不是一回事。表里两类主要盲区（无关联跨平台场馆对打、场馆多钱）已放进 5.2 排期开发。"
         )}
       </p>
+
+      {/* 提升系统出单（原 5.2 移入 2.2 下方） */}
+      <div className="pt-4 space-y-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
+          <div className="flex items-baseline gap-2.5">
+            <span className="text-[14px] font-bold text-[#1b3b82]">目标演进</span>
+            <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">
+              提升系统出单
+            </h4>
+          </div>
+          <span className="text-[14px] text-[#423e3a]">
+            近期目标 75.0% · 远期目标 80.0%
+          </span>
+        </div>
+        <SystemDirectReleaseEvolution />
+      </div>
     </section>
   );
 };

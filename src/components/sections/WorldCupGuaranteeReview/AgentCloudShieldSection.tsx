@@ -147,6 +147,11 @@ const negativePlayDimensions = [
     title: "成员对打行为",
     desc: "结合下注时机、盘口与反向投注特征，识别同场或跨站对打制造负盈利的行为。",
   },
+  {
+    step: "05",
+    title: "代理成员关联",
+    desc: "排查代理本人及其关联账号与赢钱会员之间的设备、IP、资金或身份关联，识别自建号对打套佣。",
+  },
 ];
 
 export const AgentCloudShieldSection: React.FC = () => {
@@ -246,48 +251,53 @@ export const AgentCloudShieldSection: React.FC = () => {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 items-stretch">
-              {autoCommissionDimensions.map((dim) => {
-                const isHard = "hard" in dim && dim.hard;
-                const borderClass = dim.supported
-                  ? "border-[#0f766e]"
-                  : isHard
-                    ? "border-[#9a3412]"
-                    : "border-[#1b3b82]";
-                const indexColor = dim.supported
-                  ? "text-[#0f766e]"
-                  : isHard
-                    ? "text-[#9a3412]"
-                    : "text-[#1b3b82]";
-                const statusColor = dim.supported
-                  ? "text-[#0f766e]"
-                  : isHard
-                    ? "text-[#9a3412]"
-                    : "text-[#4f4a45]";
+            <ReportTableFrame>
+              <table className="report-standard-table w-full text-left border-collapse min-w-[680px] tabular-nums">
+                <thead>
+                  <tr>
+                    <th className="w-[22%]">维度</th>
+                    <th className="w-[62%]">识别说明</th>
+                    <th className="w-[16%] text-center">当前状态</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {autoCommissionDimensions.map((dim) => {
+                    const isHard = "hard" in dim && dim.hard;
+                    const indexColor = dim.supported
+                      ? "text-[#0f766e]"
+                      : isHard
+                        ? "text-[#9a3412]"
+                        : "text-[#1b3b82]";
+                    const statusColor = dim.supported
+                      ? "text-[#0f766e]"
+                      : isHard
+                        ? "text-[#9a3412]"
+                        : "text-[#4f4a45]";
 
-                return (
-                  <div
-                    key={dim.step}
-                    className={`bg-[#faf9f6] border-t-2 ${borderClass} p-4 flex flex-col gap-1.5`}
-                  >
-                    <div className="flex items-baseline justify-between gap-2">
-                      <div className="text-[15.5px] font-bold text-[#141413] leading-snug">
-                        <span className={`${indexColor} font-semibold text-[13px] mr-1.5`}>
-                          {dim.step}
-                        </span>
-                        {dim.title}
-                      </div>
-                      <span className={`text-[13px] font-bold whitespace-nowrap shrink-0 ${statusColor}`}>
-                        {dim.status}
-                      </span>
-                    </div>
-                    <p className="text-[14px] text-[#292524] leading-[1.66]">
-                      {dim.desc}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
+                    return (
+                      <tr key={dim.step}>
+                        <td className="align-middle whitespace-nowrap">
+                          <span className={`${indexColor} font-semibold text-[13.5px] mr-2`}>
+                            {dim.step}
+                          </span>
+                          <span className="text-[15.5px] font-bold text-[#141413]">
+                            {dim.title}
+                          </span>
+                        </td>
+                        <td className="align-middle text-[14.5px] text-[#292524] leading-[1.68]">
+                          {dim.desc}
+                        </td>
+                        <td className="align-middle text-center whitespace-nowrap">
+                          <span className={`text-[14.5px] font-bold ${statusColor}`}>
+                            {dim.status}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </ReportTableFrame>
           </div>
 
           {/* 下半部分：维度 06「代理打负」单独展开专项说明 */}
@@ -338,10 +348,14 @@ export const AgentCloudShieldSection: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 flex-1 items-stretch">
-                {negativePlayDimensions.map((dim) => (
+                {negativePlayDimensions.map((dim, idx) => (
                   <div
                     key={dim.step}
-                    className="bg-[#faf9f6] border-t-2 border-[#9a3412] p-4 flex flex-col gap-1.5"
+                    className={`bg-[#faf9f6] border-t-2 border-[#9a3412] p-4 flex flex-col gap-1.5 ${
+                      idx === negativePlayDimensions.length - 1 && negativePlayDimensions.length % 2 === 1
+                        ? "sm:col-span-2"
+                        : ""
+                    }`}
                   >
                     <div className="text-[16px] font-bold text-[#141413] leading-snug">
                       <span className="text-[#9a3412] font-semibold text-[13.5px] mr-1.5">

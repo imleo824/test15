@@ -239,7 +239,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
       {/* 05 后续重点（现存问题梳理） */}
       <ChapterNextFocusSection
         sectionId="section-2.0-next-focus"
-        summary="针对云盾还存在的「系统盲区、人工约束、共性规则」[[6 项]]短板，下阶段统一放到 5.3 排期解决，继续提高系统覆盖和人工审单准度。"
+        summary="针对云盾还存在的「系统盲区、人工约束、共性规则」[[6 项]]短板，下阶段统一放到 5.2 排期解决，继续提高系统覆盖和人工审单准度。"
       >
         <CloudShieldAuditChallenges />
       </ChapterNextFocusSection>

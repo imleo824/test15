@@ -272,7 +272,52 @@ export const CloudShieldReviewStrategy: React.FC = () => {
         </div>
 
         <div className="bg-[#efece4]/80 px-5 py-5 sm:px-6 space-y-5">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          {/* 演进过程：事后质检 → 事前复审 → 事前拦截 */}
+          <div className="space-y-2.5">
+            <div className="text-[13.5px] font-semibold text-[#423e3a]">
+              演进过程（从靠人兜底到靠系统拦截）
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch gap-2.5 sm:gap-3">
+              <div className="bg-[#faf9f6] border-t-2 border-[#8a8275] p-4 flex flex-col gap-1.5">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[13px] font-semibold text-[#4f4a45]">阶段 01 · 过去</span>
+                  <span className="text-[13px] font-semibold text-[#4f4a45]">靠人</span>
+                </div>
+                <div className="text-[17px] font-bold text-[#423e3a]">事后质检</div>
+                <div className="text-[14px] text-[#4f4a45]">已经损失，放款后再追查</div>
+              </div>
+
+              <div className="flex items-center justify-center text-[#4f4a45] font-bold text-[18px] py-0.5 md:py-0" aria-hidden="true">
+                <span className="md:hidden">↓</span>
+                <span className="hidden md:inline">→</span>
+              </div>
+
+              <div className="bg-[#faf9f6] border-t-2 border-[#0f766e] p-4 flex flex-col gap-1.5">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[13px] font-semibold text-[#0f766e]">阶段 02 · 当前</span>
+                  <span className="text-[13px] font-semibold text-[#0f766e]">靠人</span>
+                </div>
+                <div className="text-[17px] font-bold text-[#141413]">事前复审</div>
+                <div className="text-[14px] text-[#292524]">降低损失，人工放款前兜底</div>
+              </div>
+
+              <div className="flex items-center justify-center text-[#1b3b82] font-bold text-[18px] py-0.5 md:py-0" aria-hidden="true">
+                <span className="md:hidden">↓</span>
+                <span className="hidden md:inline">→</span>
+              </div>
+
+              <div className="bg-[#faf9f6] border-t-2 border-[#1b3b82] p-4 flex flex-col gap-1.5">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[13px] font-semibold text-[#1b3b82]">阶段 03 · 终极目标</span>
+                  <span className="text-[13px] font-bold text-[#1b3b82]">靠系统</span>
+                </div>
+                <div className="text-[17px] font-bold text-[#1b3b82]">事前拦截</div>
+                <div className="text-[14px] text-[#141413] font-medium">降低损失，命中直接强制挂起</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-[#d9d2c5] grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
             <div className="lg:col-span-6 space-y-2">
               <div className="text-[13.5px] font-semibold text-[#423e3a]">
                 长期演进 · 命中即直接挂起

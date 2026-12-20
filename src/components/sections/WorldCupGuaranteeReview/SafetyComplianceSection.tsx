@@ -440,7 +440,7 @@ export const SafetyComplianceSection: React.FC = () => {
       {/* 05 后续重点（现存问题与下阶段收口重点） */}
       <ChapterNextFocusSection
         sectionId="section-4.0-next-focus"
-        summary="L0–L3 防线已经把明显风险压住了，下面梳理剩下的 [[6 项短板]]（L0 权限、L1 信息、L2/L3 校验），统一放进 5.3 排期解决。"
+        summary="L0–L3 防线已经把明显风险压住了，下面梳理剩下的 [[6 项短板]]（L0 权限、L1 信息、L2/L3 校验），统一放进 5.2 排期解决。"
       >
         <SafetyComplianceChallenges />
       </ChapterNextFocusSection>
