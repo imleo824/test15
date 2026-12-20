@@ -125,7 +125,7 @@ export const REPORT_CHAPTER_NODES = [
   { label: "1.0 组织升级", href: "#section-1.0" },
   { label: "2.0 会员云盾", href: "#section-2.0" },
   { label: "3.0 代理云盾", href: "#section-3.0" },
-  { label: "4.0 安全合规", href: "#section-4.0" },
+  { label: "4.0 信息安全", href: "#section-4.0" },
   { label: "5.0 后续计划", href: "#section-5.0" },
 ];
 
@@ -135,7 +135,7 @@ export const ANNUAL_SUMMARY_NODES = [
 ];
 
 export const CLOUD_SHIELD_NODES = [
-  { label: "2.1 流程", href: "#section-2.1" },
+  { label: "2.1 审核流程", href: "#section-2.1" },
   { label: "2.2 系统审核", href: "#section-2.2" },
   { label: "2.3 系统派单", href: "#section-2.3" },
   { label: "2.4 人工初审", href: "#section-2.4" },
@@ -165,7 +165,7 @@ export const AGENT_CLOUD_SHIELD_NODES = [
 
 export const SAFETY_COMPLIANCE_NODES = [
   { label: "4.1 L0 源头控制", href: "#section-4.1" },
-  { label: "4.2 L1 信息治理", href: "#section-4.2" },
+  { label: "4.2 L1 信息管理", href: "#section-4.2" },
   { label: "4.3 L2 流转管控", href: "#section-4.3" },
   { label: "4.4 L3 独立监督", href: "#section-4.4" },
 ];
@@ -181,7 +181,7 @@ export const L3_CONTROL_NODES = [
 ];
 
 export const FUTURE_PLAN_NODES = [
-  { label: "5.1 当前阶段", href: "#section-5.1" },
+  { label: "5.1 演进跃迁目标", href: "#section-5.1" },
   { label: "5.2 近期重点", href: "#section-5.2" },
 ];
 

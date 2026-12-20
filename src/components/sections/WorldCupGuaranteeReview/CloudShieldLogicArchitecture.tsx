@@ -130,7 +130,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           <div className="w-full bg-[#faf9f6] px-5 py-4.5">
             <div className="grid grid-cols-1 lg:grid-cols-[144px_minmax(0,1fr)] gap-4 items-start lg:items-center">
               <div className="space-y-0.5">
-                <div className="text-[13.5px] font-semibold text-[#0f766e]">中层 · 规则设置</div>
+                <div className="text-[13.5px] font-semibold text-[#0f766e]">中层 · 核心大脑</div>
                 <div className="text-[17.5px] font-bold text-[#141413]">策略制定</div>
               </div>
 

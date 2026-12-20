@@ -36,7 +36,7 @@ export const InterceptionScissorValidation: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "客观来看，我们面对的风控课题和常规站点不太一样——业务体量、多站结构与红利形态叠加在一起，[[很多同行适用的常规做法，放到这里并不直接有效]]。"
+              "受业务体量、多站结构与红利形态叠加影响，[[常规中小站点的经验难以直接复用，需要更贴合自身条件的做法]]。"
             )}
           </p>
         </div>
@@ -76,7 +76,7 @@ export const InterceptionScissorValidation: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-6">
           <p className="text-[15px] sm:text-[15.5px] text-[#292524] leading-relaxed">
             {highlightNumbers(
-              "在这个前提下，我们目前大致处于[[「成熟期」向「稳定期」过渡]]的阶段：相比原来靠人力追堵的时期，主干防线已经跑起来，[[风险峰值已经跨过]]，对套利群体形成一定威慑并抬升其操作成本与暴露风险；客观套利与实际拦截的差距也在收窄，距离稳定低风险仍有底层短板要补。"
+              "按当前阶段走势判断，整体处于[[「成熟期」向「稳定期」过渡]]的区间：主干防线已跑起来，[[风险峰值已跨过]]，对常见套利形成约束并抬升其操作成本；同时新型隐蔽手段与底层短板仍在，距离稳定低风险尚有距离。"
             )}
           </p>
           <span className="shrink-0 text-[12.5px] font-medium text-[#6e675e] whitespace-nowrap sm:pt-1">
@@ -264,36 +264,39 @@ export const InterceptionScissorValidation: React.FC = () => {
             目标方向
           </text>
 
-          {/* 峰值关键拐点（已跨过：形成威慑、抬升套利成本与风险） */}
-          <circle cx="410" cy="120" r="3.4" fill="#423e3a" stroke="#efece4" strokeWidth="1.4" />
-          <text
-            x="410"
-            y="95"
-            textAnchor="middle"
-            fill="#423e3a"
-            fontSize="12"
-            fontWeight="700"
-            fontFamily="var(--font-sans, sans-serif)"
-            paintOrder="stroke fill"
-            stroke="#efece4"
-            strokeWidth="3.5"
-          >
-            已跨过-》风险峰值
-          </text>
-          <text
-            x="410"
-            y="110"
-            textAnchor="middle"
-            fill="#6e675e"
-            fontSize="10.5"
-            fontWeight="500"
-            fontFamily="var(--font-sans, sans-serif)"
-            paintOrder="stroke fill"
-            stroke="#efece4"
-            strokeWidth="3"
-          >
-            威慑显现，套利成本与风险抬升
-          </text>
+          {/* 峰值关键拐点（已跨过：移至曲线下方开阔区，采用左竖线批注卡，清晰不拥挤） */}
+          <line
+            x1="410"
+            y1="126"
+            x2="410"
+            y2="178"
+            stroke="#a64b2a"
+            strokeOpacity="0.6"
+            strokeWidth="1.2"
+            strokeDasharray="3 2.5"
+          />
+          <circle cx="410" cy="120" r="7.5" fill="#a64b2a" fillOpacity="0.14" />
+          <circle cx="410" cy="120" r="4" fill="#a64b2a" stroke="#faf9f6" strokeWidth="1.6" />
+          <circle cx="410" cy="178" r="2.2" fill="#a64b2a" />
+          <g fontFamily="var(--font-sans, sans-serif)">
+            <rect
+              x="308"
+              y="178"
+              width="180"
+              height="48"
+              rx="2"
+              fill="#faf9f6"
+              stroke="#d9d2c5"
+              strokeWidth="1"
+            />
+            <rect x="308" y="178" width="3" height="48" rx="1" fill="#a64b2a" />
+            <text x="321" y="198" fill="#7a321b" fontSize="12.5" fontWeight="700">
+              风险峰值 · 已跨过
+            </text>
+            <text x="321" y="216" fill="#4f4a45" fontSize="11" fontWeight="500">
+              常见套利成本与暴露风险抬升
+            </text>
+          </g>
 
           {/* 差值收窄对比标注（精准贴合曲线坐标，突出视觉差距收敛） */}
           <text

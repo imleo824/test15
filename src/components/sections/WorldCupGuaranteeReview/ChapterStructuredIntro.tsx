@@ -95,7 +95,13 @@ const StageBlock: React.FC<{
           {block.points.map((pt, idx) => (
             <div
               key={pt.label}
-              className="p-5 sm:p-6 flex flex-col gap-2 bg-[#efece4]"
+              className={`p-5 sm:p-6 flex flex-col gap-2 bg-[#efece4] border-t-2 ${
+                isProblem
+                  ? "border-t-[#9a3412]/75"
+                  : isOutcome
+                    ? "border-t-[#1b3b82]/75"
+                    : "border-t-[#4f4a45]/60"
+              }`}
             >
               <div
                 className={`text-[16.5px] sm:text-[17.5px] font-bold leading-snug ${
@@ -260,7 +266,7 @@ export const ChapterNextFocusSection: React.FC<ChapterNextFocusSectionProps> = (
           } gap-4 sm:gap-5`}
         >
           {points.map((pt, idx) => (
-            <div key={pt.label} className="bg-[#efece4] p-5 sm:p-6 flex flex-col gap-2">
+            <div key={pt.label} className="bg-[#efece4] border-t-2 border-t-[#9a3412]/75 p-5 sm:p-6 flex flex-col gap-2">
               <div className="text-[16.5px] sm:text-[17.5px] font-bold text-[#9a3412] leading-snug">
                 <span className="text-[#4f4a45] font-semibold text-[14.5px] mr-2 tabular-nums">
                   0{idx + 1}
@@ -297,21 +303,21 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
       index: "01",
       title: "面临问题",
       accentColor: "text-[#9a3412]",
-      bgClass: "bg-[#efece4]",
+      bgClass: "bg-[#efece4] border-t-2 border-t-[#9a3412]/75",
       block: problems,
     },
     {
       index: "02",
       title: "解决策略",
       accentColor: "text-[#141413]",
-      bgClass: "bg-[#efece4]",
+      bgClass: "bg-[#efece4] border-t-2 border-t-[#4f4a45]/60",
       block: strategies,
     },
     {
       index: "03",
       title: "阶段成果",
       accentColor: "text-[#1b3b82]",
-      bgClass: "bg-[#efece4]",
+      bgClass: "bg-[#efece4] border-t-2 border-t-[#1b3b82]/75",
       block: outcomes,
     },
   ];

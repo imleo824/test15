@@ -13,7 +13,7 @@ const NAV_CHAPTERS: NavChapter[] = [
   { id: "1.0", targetId: "section-1.0", label: "1.0 组织升级" },
   { id: "2.0", targetId: "section-2.0", label: "2.0 会员云盾" },
   { id: "3.0", targetId: "section-3.0", label: "3.0 代理云盾" },
-  { id: "4.0", targetId: "section-4.0", label: "4.0 安全合规" },
+  { id: "4.0", targetId: "section-4.0", label: "4.0 信息安全" },
   { id: "5.0", targetId: "section-5.0", label: "5.0 后续计划" },
 ];
 

@@ -28,26 +28,26 @@ const actionPlanRows: ActionPlanRow[] = [
     task: "自动佣金审核迭代与对齐",
     status: "1.0 已上线 · 迭代中",
     statusTone: "active",
-    action: "已完成随机派单、线下数据全量上云及自动审核 1.0 上线；下阶段持续迭代佣金审核策略并交叉比对人工审核，[[详见 3.0]]。",
+    action: "已完成随机派单、线下数据全量上云及自动审核 1.0 上线；下阶段持续迭代佣金审核策略并交叉比对人工审核。",
     closureTarget: "系统自动审核与人工标准[[达到一致]]，减少人力依赖并及时发现人的违规审核。",
     milestone: "待会员云盾稳定后接入结果",
   },
   {
-    track: "03 底层清理与考核",
+    track: "03 流水与规则清理",
     task: "修准流水并清理线下规则",
     status: "待技术/规则清理",
     statusTone: "pending",
     action: "和研发一起修准系统「已完成流水」的计算偏差（历史遗留问题），同时清理[[口头/线下特殊规则]]（如代存算红利、额外流水等）。",
-    closureTarget: "不再因为流水算错造成无效人工核对和误判（11 月人工不算流水差错率只有 [[0.171%]]，算上流水是 [[0.764%]]）。",
+    closureTarget: "减少因流水口径偏差造成的无效人工核对和误判（11 月人工不算流水差错率只有 [[0.171%]]，算上流水是 [[0.764%]]）。",
     milestone: "[[27 Q1]] 落地",
   },
   {
-    track: "04 安全合规加固",
+    track: "04 信息安全加固",
     task: "扩开 L0 权限与统一 L1 字段",
     status: "试点跑通 · 待扩面",
     statusTone: "pending",
     action: "把 L0 [[「绑定关系权限」]]从维护部（WH）试点推到全部沟通岗，并上线[[「凭单查询」]]；和财务中台等独立系统一起把敏感字段盘清，[[统一管理标准]]。",
-    closureTarget: "做到[[「按绑定、按单开权限、审完就收回」]]，不留跨系统漏管死角。",
+    closureTarget: "做到[[「按绑定、按单开权限、审完就收回」]]，消除跨系统漏管盲区。",
     milestone: "WH 已跑通 · [[27 Q1]] 扩面",
   },
   {
@@ -58,6 +58,15 @@ const actionPlanRows: ActionPlanRow[] = [
     action: "重点关注 AI 新型手段：针对并非提前固定结果、存在操作空间的实时局（如[[轮盘、21 点]]等），AI 可基于实时数据与状态[[动态计算概率]]，比传统外挂更难发现；需联合 [[B 端游戏侧]]评估应对措施。",
     closureTarget: "补齐对[[实时动态策略型违规]]的识别能力，推动 B 端游戏本身建立风控前置与反制机制。",
     milestone: "待专题立项 · 协同 B 端",
+  },
+  {
+    track: "05 新型违规手段",
+    task: "防范 AI 直接接管电脑操作",
+    status: "前瞻预警 · 待评估",
+    statusTone: "pending",
+    action: "类似 [[OpenAI Skydive]] 这类实时看屏并接管键鼠的 AI 能力，可直接操控电脑完成多步骤真实操作，[[行为更接近真人、传统脚本特征难识别]]，是未来需要重点盯防的新场景。",
+    closureTarget: "提前研究针对[[AI 接管式操作]]的行为识别与反制思路，避免原有外挂/接口检测失效。",
+    milestone: "待专题立项 · 持续跟进",
   },
 ];
 
@@ -80,7 +89,7 @@ const roadmapTracks = [
   },
   {
     index: "03",
-    title: "底层清理与考核",
+    title: "流水与规则清理",
     status: "待技术/规则清理",
     active: false,
     target: "修准流水 · 清理线下规则",
@@ -88,7 +97,7 @@ const roadmapTracks = [
   },
   {
     index: "04",
-    title: "安全合规加固",
+    title: "信息安全加固",
     status: "试点跑通 · 待扩面",
     active: false,
     target: "L0 扩面 · 统一 L1 字段",
@@ -97,9 +106,9 @@ const roadmapTracks = [
   {
     index: "05",
     title: "新型违规手段",
-    status: "前瞻预警 · 待协同",
+    status: "前瞻预警 · 2 项",
     active: false,
-    target: "防 AI 实时算率 · B 端游戏应对",
+    target: "AI 实时算率 · 接管电脑操作",
     timing: "待专题立项",
   },
 ];
@@ -107,7 +116,7 @@ const roadmapTracks = [
 export const FuturePlansSection: React.FC = () => {
   return (
     <div id="section-future-plans" className="report-chapter-content">
-      {/* 5.1 状态：当前所处风控阶段 */}
+      {/* 5.1 风控阶段演进跃迁目标 */}
       <div id="section-5.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
           title="5.1 风控阶段演进跃迁目标"
@@ -126,7 +135,7 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "整体云盾框架与信息安全框架已经搭建完成，[[后续重点是在既有框架下逐步完善细节]]、补齐短板并前瞻应对新型风险。"
+              "云盾与信息安全主干框架已搭起，[[后续重点是在既有框架下完善细节]]、补齐短板并前瞻跟踪新型风险。"
             )}
           </p>
         </div>
@@ -165,7 +174,7 @@ export const FuturePlansSection: React.FC = () => {
             <span>
               <span className="text-[#1b3b82] font-semibold">2 条持续推进主线</span>
               <span className="mx-2 text-[#d9d2c5]">/</span>
-              <span className="text-[#9a3412] font-semibold">3 项待落地与前瞻应对动作</span>
+              <span className="text-[#9a3412] font-semibold">4 项待落地与前瞻应对动作</span>
             </span>
             <span>时间窗聚焦 2027 年 1 月 – Q1</span>
           </div>

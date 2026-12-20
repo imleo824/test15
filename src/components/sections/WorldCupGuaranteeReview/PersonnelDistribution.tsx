@@ -170,7 +170,7 @@ export const PersonnelDistribution: React.FC = () => {
 
             <p className="text-[15px] text-[#292524] leading-[1.72]">
               {highlightNumbers(
-                "年内清退外包（[[133 人]]）和远程（[[84 人]]）共 [[217 人]]。现在是场地，更方便管理，也减少泄密和标准不一的风险。"
+                "年内清退外包（[[133 人]]）和远程（[[84 人]]）共 [[217 人]]。现已全部转为场地全职，更方便管理，也减少泄密和标准不一的风险。"
               )}
             </p>
           </div>
@@ -220,7 +220,7 @@ export const PersonnelDistribution: React.FC = () => {
 
             <p className="text-[15px] text-[#292524] leading-[1.72]">
               {highlightNumbers(
-                "按月均 [[500 万]]总单 ÷ 总人数衡量整体人效；总单量不变、人数减少 [[168 人]]，人均承载提升至 [[14,045 单]]（[[+47.2%]]）。"
+                "按月均 [[500 万]]总单 ÷ 总人数计算；总单量基本持平、人数减少 [[168 人]]（含清退外包远程与系统分流），整体人均承载升至 [[14,045 单]]（[[+47.2%]]）。"
               )}
             </p>
           </div>
@@ -268,7 +268,7 @@ export const PersonnelDistribution: React.FC = () => {
 
             <p className="text-[15px] text-[#292524] leading-[1.72]">
               {highlightNumbers(
-                "改变拦截额的主导的考核思路，改为盯[[质量和效率]]和[[按组比拼]]，实行[[组内质效排名]]和[[末位淘汰]]。"
+                "改变以拦截额为主导的考核思路，改为紧盯[[质量和效率]]、[[按组比拼]]，实行[[组内质效排名]]与[[末位淘汰]]。"
               )}
             </p>
           </div>
@@ -323,14 +323,14 @@ export const PersonnelDistribution: React.FC = () => {
                     />
                     <Bar
                       dataKey="outsource"
-                      name="外包人员"
+                      name="外包"
                       stackId="headcount"
                       fill="#9c968c"
                       isAnimationActive={false}
                     />
                     <Bar
                       dataKey="remote"
-                      name="远程人员"
+                      name="远程"
                       stackId="headcount"
                       fill="#bfb7a8"
                       isAnimationActive={false}

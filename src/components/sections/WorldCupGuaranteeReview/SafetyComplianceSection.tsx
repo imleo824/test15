@@ -55,7 +55,7 @@ const safetyStrategies: ConciseStageBlock = {
 
 const safetyOutcomes: ConciseStageBlock = {
   summary:
-    "[[「L0–L3 四层安全防线」]]已搭好框架（L2/L3 已日常运行，L0/L1 按计划推进），[[资产流程、信息防护、操作纠偏与独立稽查]]四项成果同步落地。",
+    "[[「L0–L3 四层安全防线」]]已搭好框架（L2/L3 已日常运行，L0/L1 按计划推进），[[资产流程、信息防护、操作纠偏与独立稽查]]四方面有阶段进展，L0 扩面与 L1 统一仍是缺口。",
   points: [],
 };
 
@@ -101,7 +101,7 @@ const safetyScorecards: SafetyScorecard[] = [
       { label: "明文回显", delta: "100% 复核", value: "9,020次 → 0–2条/日" },
       { label: "数据导出", delta: "-30.2%", value: "55,017 → 38,400次" },
     ],
-    note: "信息错漏同步压降 22.6%（248 → 192 条），全年未发现泄露。",
+    note: "信息错漏较 Q2 降 22.6%（248 → 192 条）；当前监测范围内未发现泄露。",
   },
   {
     index: "03",
@@ -114,7 +114,7 @@ const safetyScorecards: SafetyScorecard[] = [
       { label: "类型错派", delta: "-34.04万", value: "36.69万 → 2.65万" },
       { label: "流水错派", delta: "-28.2%", value: "17.13万 → 12.30万" },
     ],
-    note: "类型错派大幅压降，流水错派反弹已回落，待补前置校验。",
+    note: "类型错派已明显收敛；流水错派 Q3 曾反弹，Q4 回落但仍缺前置校验。",
   },
   {
     index: "04",
@@ -127,7 +127,7 @@ const safetyScorecards: SafetyScorecard[] = [
       { label: "严重违规", delta: "占 51.7%", value: "16 人 / 32,799 U" },
       { label: "纪律惩戒", delta: "占 48.3%", value: "176 人 / 30,624 U" },
     ],
-    note: "合计处置 192 人，专职日巡形成常态独立止损机制。",
+    note: "合计处置 192 人；说明内部合规风险仍客观存在，需靠日常巡检持续排查。",
   },
 ];
 
@@ -146,7 +146,7 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
     quarterlyTrend: {
       unit: "次",
       chartType: "bar",
-      seriesLabel: "全站后台数据导出频次（未发现泄露）",
+      seriesLabel: "全站后台数据导出频次（监测内未发现泄露）",
       yDomain: [0, 68000],
       data: [
         { quarter: "26 Q2", value: 55017, displayValue: "55,017次" },
@@ -278,11 +278,11 @@ export const SafetyComplianceSection: React.FC = () => {
         }
         detailLinks={[
           { label: "4.1 L0 源头控制", href: "#section-4.1" },
-          { label: "4.2 L1 信息治理", href: "#section-4.2" },
+          { label: "4.2 L1 信息管理", href: "#section-4.2" },
           { label: "4.3 L2 流转管控", href: "#section-4.3" },
           { label: "4.4 L3 独立监督", href: "#section-4.4" },
         ]}
-        detailSummary="按[[「L0 源头控制 — L1 信息治理 — L2 流转管控 — L3 独立监督」]]四层架构对照，展开全平台安全防线总览与 4.1–4.4 落地明细。"
+        detailSummary="按[[「L0 源头控制 — L1 信息管理 — L2 流转管控 — L3 独立监督」]]四层架构对照，展开全平台安全防线总览与 4.1–4.4 落地明细。"
         detailChildren={<SafetyArchitectureDiagram />}
       />
 
@@ -326,7 +326,7 @@ export const SafetyComplianceSection: React.FC = () => {
       {/* 4.2 L1 敏感信息治理 · 跨体系收口与权限收紧 */}
       <section id="section-4.2" className="scroll-mt-18 report-module-stack">
         <ReportSectionHeader
-          title="4.2 L1 敏感信息管理 · 统一字段与收紧权限"
+          title="4.2 L1 信息管理 · 统一字段与收紧权限"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={1} />}
         />
 
@@ -341,7 +341,7 @@ export const SafetyComplianceSection: React.FC = () => {
           strategies={{
             summary: "重点做两件事：[[「统一管好各系统敏感字段」]]和[[「按实际需要收回多余权限」]]。",
             points: [
-              { label: "跨系统统一管理", text: "盘清字段放在哪、关掉多余页面，把业务模块和财务中台的字段标准统一起来。" },
+              { label: "跨系统统一管理", text: "盘清字段放在哪、关停多余页面，把业务模块和财务中台的字段标准统一起来。" },
               { label: "收回多余权限", text: "把非必要岗位的高敏查看权收回来，只留核心专岗，并清掉闲置账号。" },
             ],
           }}
@@ -360,13 +360,13 @@ export const SafetyComplianceSection: React.FC = () => {
       {/* 4.3 L2 流转管控 · 风控工单治理 */}
       <section id="section-4.3" className="scroll-mt-18 report-module-stack">
         <ReportSectionHeader
-          title="4.3 L2 流转管理 · 群聊与工单规范"
+          title="4.3 L2 流转管控 · 群聊与工单规范"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={2} />}
         />
 
         <SubsectionBriefStrip
           problems={{
-            summary: "很多敏感修改、封号和红利核查以前靠 TG 等[[线下群发图报单]]，容易泄密也没记录。",
+            summary: "很多敏感修改、封号和红利核查以前靠 TG 群聊、截图等[[线下渠道传图报单]]，容易泄密也没记录。",
             points: [
               { label: "群里发图不安全", text: "审核、加锁和实名流程在外部群传图，信息外发和私下操作都不好管。" },
               { label: "源头问题转成群单", text: "高敏人工加锁、流水算不准、群太多，平白多了很多没必要的群聊工单。" },
@@ -375,12 +375,12 @@ export const SafetyComplianceSection: React.FC = () => {
           strategies={{
             summary: "按[[「群聊分类清理 + 源头修问题 + 11 项搬线上」]]三步，把流程收回后台。",
             points: [
-              { label: "分类清理外部群", text: "多余对接群 [[100%]] 关掉，需要核对的转去后台或系统处理。" },
+              { label: "分类清理外部群", text: "多余对接群 [[100%]] 关停，需要核对的转去后台或系统处理。" },
               { label: "从源头减少工单", text: "高敏改由系统直接加锁，[[11 项]]线下流程分别用系统替代、自动解锁或后台审批。" },
             ],
           }}
           outcomes={{
-            summary: "[[11 项]]线下流程都改成系统处理或后台工单留记录，减少群聊里直接传图。",
+            summary: "[[11 项]]线下流程都改成系统处理或后台工单留记录，减少线下直接传图。",
             points: [
               { label: "高敏流程有记录", text: "实名、绑卡、红利和禁封 [[7 项流程]]搬进后台工单，关停 [[20+]] 个冗余群。" },
               { label: "无效咨询减少", text: "自动解锁已经减少无效单；流水修准后预计还能再减约 [[30%]] 无效单。" },
@@ -414,9 +414,9 @@ export const SafetyComplianceSection: React.FC = () => {
             ],
           }}
           outcomes={{
-            summary: "敏感操作有[[专人天天查]]，数据导出[[未发现泄露]]，查实违规也追回了实际损失。",
+            summary: "敏感操作已纳入[[每日巡检]]，监测范围内[[未发现数据泄露]]，查实案件按规追责追损。",
             points: [
-              { label: "各项风险在回落", text: "26 Q4 明文降到日均 [[0–2 条]]、导出 [[38,400 次]]无泄露、类型错派降 [[92.8%]]。" },
+              { label: "各项风险在回落", text: "26 Q4 明文降到日均 [[0–2 条]]、导出 [[38,400 次]]监测内未发现泄露、类型错派降 [[92.8%]]。" },
               { label: "稽查挽损 6.34万U", text: "全年处分 [[192 人]]、追损罚没 [[63,423 U]]（严重违规 16 人 + 纪律处分 176 人）。" },
             ],
           }}
@@ -428,7 +428,7 @@ export const SafetyComplianceSection: React.FC = () => {
       {/* 05 后续重点（现存问题与下阶段收口重点） */}
       <ChapterNextFocusSection
         sectionId="section-4.0-next-focus"
-        summary="L0–L3 防线已经把明显风险压住了，下面梳理剩下的 [[6 项短板]]（L0 权限、L1 信息、L2/L3 校验），统一放进 5.2 排期解决。"
+        summary="L0–L3 防线已经把明显风险压住了，下面梳理剩下的 [[6 项短板]]（L0 权限、L1 信息、L2/L3 校验），其中核心权限与字段治理已纳入 5.2 排期推进。"
       >
         <SafetyComplianceChallenges />
       </ChapterNextFocusSection>

@@ -278,7 +278,7 @@ export const CloudShieldReportSection: React.FC = () => {
             逐步转为默认只看一份报告，全员拉齐判定尺度
           </div>
           <p className="text-[15px] text-[#292524] leading-[1.7]">
-            {highlightNumbers("统一报告模板与客观维度特征，[[统一风险事实与等级判定，使审核结论不再因人而异]]。")}
+            {highlightNumbers("统一报告模板与客观维度特征，[[统一风险事实与等级判定口径，减少因人而异的判断偏差]]。")}
           </p>
         </div>
       </div>

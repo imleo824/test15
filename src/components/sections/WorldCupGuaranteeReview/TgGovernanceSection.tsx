@@ -52,7 +52,7 @@ const sourceFixes = [
     status: "已解决",
     isDone: true,
     problem: "输光后没自动解锁，导致很多人工解锁申请。",
-    fix: "没新开解锁工单，改成系统发现输光就自动解锁，少了约 [[15%–20%]] 无效单。",
+    fix: "不新开解锁工单，改为系统识别输光后自动解锁，减少约 [[15%–20%]] 无效单。",
   },
   {
     id: "02",
@@ -60,7 +60,7 @@ const sourceFixes = [
     status: "待解决",
     isDone: false,
     problem: "流水算法对不上，引来大量客服咨询和人工核对。",
-    fix: "没新开查流水工单，直接把流水修准并在前端说清楚，预计少约 [[30%]] 无效单（排期 27 Q1）。",
+    fix: "不新开查流水工单，直接校准流水口径并在前端清晰展示，预计减少约 [[30%]] 无效单（排期 27 Q1）。",
   },
 ];
 
@@ -91,14 +91,14 @@ const governanceItems: GovernanceItem[] = [
     name: "场馆解锁流程",
     riskLevel: "低风险",
     method: "系统替代",
-    actionDetails: "内嵌游戏输光后系统自动解锁，取消线下群申请解锁。",
+    actionDetails: "内嵌游戏输光后系统自动解锁，取消线下渠道申请解锁。",
   },
   {
     id: "05",
     name: "红利审核流程",
     riskLevel: "高风险",
     method: "系统替代",
-    actionDetails: "关停线下群核对红利，全部转入后台工单处理。",
+    actionDetails: "关停线下核对红利，全部转入后台工单处理。",
   },
   {
     id: "06",
@@ -226,7 +226,7 @@ export const TgGovernanceSection: React.FC = () => {
       {/* L2.2 高频业务线上工单改造清单 */}
       <div id="section-l2.2" className="report-module-stack scroll-mt-18">
         <ReportSubsectionHeader
-          title="L2.2 线上工单改造清单（11 项全部落地）"
+          title="L2.2 线上工单改造清单（11 项已切换）"
           rightContent={<SectionTrail nodes={L2_GOVERNANCE_NODES} currentIndex={1} />}
         />
 

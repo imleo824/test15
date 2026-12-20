@@ -56,7 +56,7 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "「云盾」已跑起来并持续补短板：年内提报需求【待补充】个、上线【待补充】个，[[资产、成本、时效、质量与隐性问题挖掘]]五项成果同步落地。",
+    "「云盾」已跑起来并持续补短板：年内提报需求【待补充】个、上线【待补充】个，[[资产、成本、时效、质量与隐性问题挖掘]]五方面有阶段进展，但仍存底层短板。",
   points: [],
 };
 
@@ -115,7 +115,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "优质单耗时", delta: "-7.75分", value: "8.00分 → 0.25分" },
       { label: "折合秒数", delta: "秒级放行", value: "480秒 → 15秒" },
     ],
-    note: "仅列系统直出覆盖的优质单，直观体现客户到账提速。",
+    note: "统计范围为系统直出覆盖的优质单（65%）；其余 35% 人工高危单均长仍为 9.97 分。",
   },
   {
     index: "04",
@@ -128,20 +128,20 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "系统出单", delta: "+17.4pp · +36.6%", value: "47.6% → 65.0%" },
       { label: "系统自比", delta: "-0.074pp · -50.7%", value: "0.146% → 0.072%" },
     ],
-    note: "系统接手更多订单的同时，自身差错率同步减半。",
+    note: "直出占比抬升期间，已抽检口径下的系统差错率同步下降；不含未覆盖盲区。",
   },
   {
     index: "05",
     title: "挖掘（隐性问题）",
     borderClass: "border-[#9a3412]",
     accentClass: "text-[#9a3412]",
-    headline: "突破盲区",
+    headline: "拓展检出",
     headlineLabel: "多维审核挖掘潜在问题",
     rows: [
       { label: "历史痛点", delta: "人难发现", value: "单点核查有盲区" },
-      { label: "系统增量", delta: "组合泛化", value: "主动暴露隐性风险" },
+      { label: "系统增量", delta: "组合泛化", value: "辅助暴露隐性风险" },
     ],
-    note: "依托系统规则组合与泛化能力，可挖出历史上人根本发现不了或很难发现的隐性问题。",
+    note: "依托规则组合与泛化能力，可辅助识别人工单点核查不易察觉的异常；规则未覆盖的新手法仍可能漏判。",
   },
 ];
 
@@ -206,7 +206,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
 
             <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
               {highlightNumbers(
-                "口径说明：仅保留与云盾系统强相关的直接收益，减少与 0.2 / 1.0 重复——成本侧，系统直出升至 65.0%（1–8 月加权基线 47.6%），直接剔除外包 133 人（约省 150 万/月）与远程 84 人，人工手审单量月减约 25 万笔（约省 100 万/月）；时效侧，仅保留系统直出覆盖的优质单（65%），由原人工 8.00 分降至 0.25 分（15 秒）；质量侧，仅保留系统自比（1–8 月加权基线 0.146% 对比 26 Q4 系统差错率 0.072%）。"
+                "口径说明：以下列示与云盾系统直接相关的阶段变化，避免与 0.2 / 1.0 重复计算；节省金额为按人力单价测算的估算值——成本侧，系统直出升至 65.0%（1–8 月加权基线 47.6%），清退外包 133 人（约省 150 万/月）与远程 84 人，人工手审单量月减约 25 万笔（约省 100 万/月）；时效侧，统计系统直出覆盖的优质单（65%），由原人工 8.00 分降至 0.25 分（15 秒），人工单均长为 9.97 分；质量侧为系统自比（1–8 月加权基线 0.146% 对比 26 Q4 已抽检口径 0.072%）。"
               )}
             </p>
 
@@ -250,7 +250,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
       {/* 05 后续重点（现存问题梳理） */}
       <ChapterNextFocusSection
         sectionId="section-2.0-next-focus"
-        summary="针对云盾还存在的「系统盲区、人工约束、共性规则」[[6 项]]短板，下阶段统一放到 5.2 排期解决，继续提高系统覆盖和人工审单准度。"
+        summary="针对云盾还存在的「系统盲区、人工约束、共性规则」[[6 项]]短板，其中核心系统与流水规则项已纳入 5.2 排期推进，持续提升系统覆盖与审单准度。"
       >
         <CloudShieldAuditChallenges />
       </ChapterNextFocusSection>

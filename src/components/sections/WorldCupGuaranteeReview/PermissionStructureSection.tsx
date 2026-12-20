@@ -61,12 +61,21 @@ const STATUS_TONE_CLASS: Record<PermissionItem["statusTone"], string> = {
   pending: "text-[#9a3412]",
 };
 
+const STATUS_BORDER_CLASS: Record<PermissionItem["statusTone"], string> = {
+  supported: "border-[#1b3b82]",
+  pilot: "border-[#0f766e]",
+  pending: "border-[#9a3412]",
+};
+
 export const PermissionStructureSection: React.FC = () => {
   return (
     <div id="section-permission-structure" className="report-module-stack">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5 items-stretch">
         {permissionItems.map((item) => (
-          <div key={item.id} className="bg-[#efece4] p-5 sm:p-6 flex flex-col gap-2.5">
+          <div
+            key={item.id}
+            className={`bg-[#efece4] border-t-2 ${STATUS_BORDER_CLASS[item.statusTone]} p-5 sm:p-6 flex flex-col gap-2.5`}
+          >
             <div className="flex items-baseline justify-between gap-2">
               <div className="text-[16.5px] font-bold text-[#141413] tabular-nums">
                 <span className="text-[#4f4a45] font-semibold text-[13.5px] mr-1.5">0{item.id}</span>

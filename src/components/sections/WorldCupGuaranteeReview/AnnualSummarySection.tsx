@@ -113,7 +113,7 @@ const dimensions: DimensionBlock[] = [
   {
     index: "03",
     title: "质量",
-    metricName: "系统差错/%",
+    metricName: "差错比例/%",
     beforeValue: "0.146",
     afterValue: "0.072",
     changeValue: "-50.7%",
@@ -128,7 +128,7 @@ const dimensions: DimensionBlock[] = [
     quarterlyTrend: {
       unit: "万元 / %",
       chartType: "barLine",
-      seriesLabels: ["差错金额", "系统差错率"],
+      seriesLabels: ["差错金额", "差错比例"],
       yDomain: [0, 3400],
       yTickFormatter: (v: number) => `${v}万`,
       secondaryYDomain: [-0.17, 0.24],
@@ -315,7 +315,7 @@ const coreConcepts: ConceptShiftItem[] = [
     ],
     nowTitle: "共建 L0–L3 四层安全防线",
     nowDesc:
-      "按[[源头分权（L0）、信息管理（L1）、工单留痕（L2）、独立巡检（L3）]]四层推进（详见 4.0）。",
+      "按[[源头分权（L0）、信息管理（L1）、工单留痕（L2）、独立巡检（L3）]]四层推进。",
   },
 ];
 
@@ -383,7 +383,7 @@ export const AnnualSummarySection: React.FC = () => {
             <span className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span>0.1 年初：推动三个理念变化</span>
               <span className="text-[16px] sm:text-[18px] font-semibold text-[#1b3b82] tracking-normal">
-                · 理念不变，越做越错。
+                · 理念不变，越做越错
               </span>
             </span>
           }
@@ -393,7 +393,7 @@ export const AnnualSummarySection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[16.5px] text-[#292524] leading-[1.75] font-normal">
             {highlightNumbers(
-              "反复全员宣贯：在[[全面保障信息安全]]的基础上，用[[更少的人工、更少的出错、更快的速度]]把单审好。今年围绕改考核、上系统、管安全三件事，从过去的「靠人堆」转变为[[「系统先审、人工盯高危、全平台管安全」]]。"
+              "今年对齐的目标是：在[[保障信息安全底线]]的前提下，用[[更少的人工、更少的差错、更短的耗时]]把单审好。围绕改考核、上系统、管安全三件事，从「靠人堆」转向[[「系统先审、人工盯高危、按层管安全」]]。"
             )}
           </p>
         </div>
@@ -472,7 +472,7 @@ export const AnnualSummarySection: React.FC = () => {
 
           {/* Row 6: 现在做法 */}
           <div className="col-start-1 row-start-6 border-t border-t-[#e5dfd4] px-4 py-5 flex items-start">
-            <span className="text-[15.5px] font-bold text-[#141413] leading-snug">
+            <span className="text-[15px] font-bold text-[#141413] leading-snug">
               现在做法
             </span>
           </div>
@@ -496,7 +496,7 @@ export const AnnualSummarySection: React.FC = () => {
 
           {/* Row 7: 核心指标（跨三列合并为统一一行，暖纸底色自然收口） */}
           <div className="col-start-1 row-start-7 bg-[#efece4] px-4 py-5 flex items-start">
-            <span className="text-[15.5px] font-bold text-[#141413] leading-snug">
+            <span className="text-[15px] font-bold text-[#141413] leading-snug">
               核心指标
             </span>
           </div>
@@ -631,7 +631,7 @@ export const AnnualSummarySection: React.FC = () => {
             <span className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span>0.2 全年：核心指标完成情况</span>
               <span className="text-[16px] sm:text-[18px] font-semibold text-[#1b3b82] tracking-normal">
-                · 全面改善，仍可提升
+                · 阶段进展与现存短板
               </span>
             </span>
           }
@@ -640,10 +640,10 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-1.5">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
-            {highlightNumbers("全年把系统规则加到 [[52 项]]、风控特征加到 [[108 项]]，并搭好 L0–L3 安全防线；人力（[[-32.1%]]）、单均时长（[[-28.2%]]）和系统差错率（[[-50.7%]]）均明显改善。")}
+            {highlightNumbers("年内将系统规则扩充至 [[52 项]]、风控特征扩充至 [[108 项]]，搭起 L0–L3 防线框架；在职人数（[[-32.1%]]）、加权单均时长（[[-28.2%]]）及系统口径差错比例（[[-50.7%]]）均较年初下降。")}
           </p>
           <p className="text-[15.5px] sm:text-[16px] text-[#423e3a] leading-relaxed font-normal">
-            {highlightNumbers("但也要实事求是地说，[[质量上还有不少提升空间——尤其是人工审核环节，差错率仍明显高于系统]]（11 月人工 [[0.764%]] vs 系统 [[0.071%]]，具体原因见 2.0 短板梳理，整改计划见 5.2）。")}
+            {highlightNumbers("现存缺陷同样突出：[[人工审核差错率仍远高于系统]]（11 月人工 [[0.764%]] vs 系统 [[0.071%]]），部分原因来自底层流水口径偏差与硬卡时长。")}
           </p>
         </div>
 
@@ -672,7 +672,7 @@ export const AnnualSummarySection: React.FC = () => {
             </p>
             <p className="report-no-underline">
               <strong className="text-[#141413] font-semibold mr-1.5">人效口径</strong>
-              按月均 500 万总单 ÷ 总在职人数计算，直接反映团队整体审核效率（详见 1.0）。
+              按月均 500 万总单 ÷ 总在职人数计算，包含系统分流拉动，反映的是整体人均承载而非纯人工速度。
             </p>
             <p className="report-no-underline">
               <strong className="text-[#141413] font-semibold mr-1.5">时效口径</strong>
@@ -680,7 +680,7 @@ export const AnnualSummarySection: React.FC = () => {
             </p>
             <p className="report-no-underline">
               <strong className="text-[#141413] font-semibold mr-1.5">质量口径</strong>
-              系统差错率年初取 1–8 月加权基线 0.146%（右图分季展示 Q1 0.217% ➔ Q4 0.072% 实测）；差错金额为当季总部与系统质检差错合计金额。
+              差错比例年初取 1–8 月加权基线 0.146%（右图分季展示 Q1 0.217% ➔ Q4 0.072% 实测）；差错金额为当季总部与系统质检差错合计金额。
             </p>
           </div>
         </div>
