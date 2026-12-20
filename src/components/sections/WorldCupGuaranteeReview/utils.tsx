@@ -159,9 +159,8 @@ export const SPECIAL_PROJECT_NODES = [
 ];
 
 export const AGENT_CLOUD_SHIELD_NODES = [
-  { label: "3.1 核心突破", href: "#section-3.1" },
-  { label: "3.2 自动佣金审核", href: "#section-3.2" },
-  { label: "3.3 依赖与节奏", href: "#section-3.3" },
+  { label: "3.1 流程架构总表", href: "#section-3.1" },
+  { label: "3.2 后续重点", href: "#section-3.2" },
 ];
 
 export const SAFETY_COMPLIANCE_NODES = [

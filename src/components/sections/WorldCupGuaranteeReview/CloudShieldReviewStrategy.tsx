@@ -258,6 +258,68 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* 04 · 终极目标 */}
+      <div className="space-y-3.5 tabular-nums">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
+          <div className="flex items-baseline gap-2.5">
+            <span className="text-[14px] font-bold text-[#1b3b82]">04</span>
+            <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">终极目标</h4>
+          </div>
+          <span className="text-[14px] text-[#423e3a]">
+            长期方向：从「人工复审」升级为「系统自动质检」
+          </span>
+        </div>
+
+        <div className="bg-[#efece4]/80 px-5 py-5 sm:px-6 space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div className="lg:col-span-6 space-y-2">
+              <div className="text-[13.5px] font-semibold text-[#423e3a]">
+                长期演进 · 命中即直接挂起
+              </div>
+              <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
+                <span className="text-[15.5px] font-medium text-[#4f4a45] line-through decoration-[#4f4a45]/75">
+                  转入人工复审再确认
+                </span>
+                <span className="text-[14px] font-bold text-[#1b3b82]">➔</span>
+                <strong className="text-[20px] sm:text-[22px] font-bold text-[#1b3b82] leading-tight tracking-tight">
+                  实锤 ≥ 70% 直接强制挂起
+                </strong>
+              </div>
+            </div>
+
+            <p className="lg:col-span-6 text-[15px] text-[#292524] leading-[1.7] lg:pl-4">
+              {highlightNumbers(
+                "当前转到复审的单子，实锤有问题的准确率要逐步提升；直到达到 [[70% 以上]] 后，这类单子不再进入复审，直接由系统[[强制挂起处理]]。"
+              )}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+            <div className="bg-[#faf9f6] border-t-2 border-[#1b3b82] p-4 sm:p-5 flex flex-col gap-2">
+              <div className="text-[14px] font-bold text-[#1b3b82]">
+                01 · 流程跃迁（不再绕道复审）
+              </div>
+              <p className="text-[14.5px] text-[#292524] leading-[1.7]">
+                {highlightNumbers(
+                  "现阶段命中策略的单子先转人工复审兜底；当实锤问题准确率稳在 [[70% 以上]]，同类单子直接强制挂起处置，减少重复人工复核。"
+                )}
+              </p>
+            </div>
+
+            <div className="bg-[#faf9f6] border-t-2 border-[#0f766e] p-4 sm:p-5 flex flex-col gap-2">
+              <div className="text-[14px] font-bold text-[#0f766e]">
+                02 · 本质升级（系统自动全量质检）
+              </div>
+              <p className="text-[14.5px] text-[#292524] leading-[1.7]">
+                {highlightNumbers(
+                  "本质是把人审质检升级为[[系统自动质检]]：系统按稳定规则跑，[[不会有状态起伏，且能做到全量质检]]，不再完全依赖人工抽查。"
+                )}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 };

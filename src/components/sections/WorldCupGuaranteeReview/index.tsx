@@ -52,7 +52,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-3.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "已完成[[随机派单、线下审核数据全部线上化、自动审核 1.0 上线]]；接下来重点做自动佣金审核，整体按[[会员先行、代理并行打基础]]推进。"
+            "[[人工派单与人工审核]]已解决；系统审核 1.0 尚未对齐人工，下阶段重点做好[[系统审核、违规预警与代理打负识别]]。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">3.0</span>代理云盾审核

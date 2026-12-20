@@ -17,6 +17,7 @@ export interface ConcisePointItem {
 
 export interface ConciseStageBlock {
   summary: string;
+  note?: string;
   points: ConcisePointItem[];
 }
 
@@ -73,10 +74,15 @@ const StageBlock: React.FC<{
       />
 
       {/* 导语主旨句 */}
-      <div className="report-thesis-rule">
+      <div className="report-thesis-rule space-y-2">
         <p className="text-[16.5px] sm:text-[17.5px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(block.summary)}
         </p>
+        {block.note && (
+          <p className="text-[14.5px] sm:text-[15px] text-[#423e3a] leading-[1.68]">
+            {highlightNumbers(block.note)}
+          </p>
+        )}
       </div>
 
       {/* 精简分点（横排多栏结构，无边框留白面块） */}

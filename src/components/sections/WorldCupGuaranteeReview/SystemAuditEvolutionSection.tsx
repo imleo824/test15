@@ -1,9 +1,7 @@
 import React from "react";
 import { highlightNumbers } from "./utils";
-import { SmartDispatchOrderStructure } from "./SmartDispatchOrderStructure";
 import { MonthlyQualityTrendChart } from "./MonthlyQualityTrendChart";
 import { SystemAuditMonthlyTrendChart } from "./SystemAuditMonthlyTrendChart";
-import { QuarterlyTrendChart, QuarterlyTrendConfig } from "./QuarterlyTrendChart";
 import { CloudShieldTopLevelFramework } from "./CloudShieldTopLevelFramework";
 import { CloudShieldCoverageMatrix } from "./CloudShieldCoverageMatrix";
 import { CloudShieldDispatchStrategy } from "./CloudShieldDispatchStrategy";
@@ -16,9 +14,6 @@ import {
   ChapterStructuredIntro,
   ChapterNextFocusSection,
   ConciseStageBlock,
-  OutcomeMetricRow,
-  METRIC_SUBGRID_CLASS,
-  METRIC_OUTER_GRID_CLASS,
 } from "./ChapterStructuredIntro";
 
 const cloudShieldProblems: ConciseStageBlock = {
@@ -61,166 +56,81 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "「云盾」已跑起来并持续补短板：年内提报需求【待补充】个、上线【待补充】个，[[人效、时效和质量]]三项指标都在变好。",
-  points: [
-    {
-      label: "规则与工具落地",
-      text: "上线 [[52 项]]规则、[[108 项]]特征和 6 步线上流程，配套放款前复审（挽损率 [[18.6%]]）与体育/团伙识别（Q4 拦截约 [[3,920 万]]）。",
-    },
-    {
-      label: "审单方式变了",
-      text: "系统直出升至 [[65.0%]]、外包全部清退，人工只审剩下的 [[35%]] 高危单，[[人变少了、出错率没反弹]]（数据见下表）。",
-    },
-  ],
+    "「云盾」已跑起来并持续补短板：年内提报需求【待补充】个、上线【待补充】个，[[资产、成本、时效和质量]]四项成果同步落地。",
+  note:
+    "**补充说明：**除了资产、成本、时效和质量的直接改善外，系统多维度的审核还会挖掘出[[潜在的、历史上人根本发现不了或很难发现的隐性问题]]。",
+  points: [],
 };
 
-interface CoreBenefitItem {
-  target: string;
-  before: string;
-  after: string;
+interface OutcomeScorecardRow {
+  label: string;
   delta: string;
-  change: string;
-  accentChange?: boolean;
-  milestoneMode?: boolean;
+  value: string;
 }
 
-interface CoreBenefitDimension {
+interface OutcomeScorecard {
   index: string;
   title: string;
-  items: CoreBenefitItem[];
-  quarterlyTrend: QuarterlyTrendConfig;
+  borderClass: string;
+  accentClass: string;
+  headline: string;
+  headlineLabel: string;
+  rows: OutcomeScorecardRow[];
+  note: string;
 }
 
-const coreBenefitDimensions: CoreBenefitDimension[] = [
+const outcomeScorecards: OutcomeScorecard[] = [
   {
     index: "01",
-    title: "人效与成本",
-    items: [
-      {
-        target: "系统出单",
-        before: "47.6%",
-        after: "65.0%",
-        delta: "+17.4pp",
-        change: "+36.6%",
-        accentChange: true,
-      },
-      {
-        target: "外包审单",
-        before: "10.3%",
-        after: "0%",
-        delta: "-10.3pp",
-        change: "-100%",
-        accentChange: true,
-      },
-      {
-        target: "总部人工",
-        before: "42.1%",
-        after: "35.0%",
-        delta: "-7.1pp",
-        change: "-16.9%",
-        accentChange: false,
-      },
+    title: "资产（规则与工具）",
+    borderClass: "border-[#141413]",
+    accentClass: "text-[#141413]",
+    headline: "52 / 108",
+    headlineLabel: "上线规则与特征（项）",
+    rows: [
+      { label: "流程与复审", delta: "挽损率 18.6%", value: "6 步线上流程" },
+      { label: "体育 / 团伙识别", delta: "Q4 拦截", value: "约 3,920 万" },
     ],
-    quarterlyTrend: {
-      unit: "%",
-      chartType: "barLine",
-      seriesLabels: ["外包审单占比", "系统直出占比"],
-      yDomain: [0, 34],
-      secondaryYDomain: [24, 78],
-      data: [
-        { quarter: "8月", value: 12.8, displayValue: "12.8%", secondaryValue: 44.6, secondaryDisplayValue: "44.6%" },
-        { quarter: "9月切入", value: 7.0, displayValue: "7.0%", secondaryValue: 55.6, secondaryDisplayValue: "55.6%" },
-        { quarter: "10月", value: 0, displayValue: "0%", secondaryValue: 60.0, secondaryDisplayValue: "60.0%" },
-        { quarter: "11月", value: 0, displayValue: "0%", secondaryValue: 64.1, secondaryDisplayValue: "64.1%" },
-        { quarter: "12月", value: 0, displayValue: "0%", secondaryValue: 65.0, secondaryDisplayValue: "65.0%" },
-      ],
-    },
+    note: "规则、特征与专项工具全部沉淀为线上可复用系统资产。",
   },
   {
     index: "02",
-    title: "审批时效",
-    items: [
-      {
-        target: "全盘均长",
-        before: "4.13分",
-        after: "2.96分",
-        delta: "-1.17分",
-        change: "-28.2%",
-        accentChange: true,
-      },
-      {
-        target: "优质单65%",
-        before: "8.00分",
-        after: "0.25分",
-        delta: "-7.75分",
-        change: "-96.9%",
-        accentChange: true,
-      },
-      {
-        target: "风险单35%",
-        before: "混杂排查",
-        after: "10分内",
-        delta: "精准审结",
-        change: "专审提质",
-        accentChange: false,
-        milestoneMode: true,
-      },
+    title: "成本（剔除远程外包）",
+    borderClass: "border-[#1b3b82]",
+    accentClass: "text-[#1b3b82]",
+    headline: "-217 人",
+    headlineLabel: "外包与远程全部清退",
+    rows: [
+      { label: "外包人员", delta: "-100%", value: "133人 → 0人" },
+      { label: "远程人员", delta: "-100%", value: "84人 → 0人" },
     ],
-    quarterlyTrend: {
-      unit: "分钟",
-      chartType: "bar",
-      seriesLabel: "全盘单均时长（分）",
-      yDomain: [0, 5.2],
-      data: [
-        { quarter: "26 Q1", value: 4.16, displayValue: "4.16分" },
-        { quarter: "26 Q2", value: 4.05, displayValue: "4.05分" },
-        { quarter: "26 Q3", value: 4.07, displayValue: "4.07分" },
-        { quarter: "26 Q4", value: 2.96, displayValue: "2.96分" },
-      ],
-    },
+    note: "外包清退约省 150 万/月，手审月减约 25 万笔约省 100 万/月。",
   },
   {
     index: "03",
-    title: "审核质量",
-    items: [
-      {
-        target: "系统自比",
-        before: "0.146%",
-        after: "0.072%",
-        delta: "-0.074pp",
-        change: "-50.7%",
-        accentChange: true,
-      },
-      {
-        target: "对比外包",
-        before: "1.861%",
-        after: "0.072%",
-        delta: "-1.789pp",
-        change: "-96.1%",
-        accentChange: true,
-      },
-      {
-        target: "对比总部",
-        before: "0.808%",
-        after: "0.072%",
-        delta: "-0.736pp",
-        change: "-91.1%",
-        accentChange: true,
-      },
+    title: "时效（客户体验提升）",
+    borderClass: "border-[#0f766e]",
+    accentClass: "text-[#0f766e]",
+    headline: "-96.9%",
+    headlineLabel: "优质单（65%）平均耗时",
+    rows: [
+      { label: "优质单耗时", delta: "-7.75分", value: "8.00分 → 0.25分" },
+      { label: "折合秒数", delta: "秒级放行", value: "480秒 → 15秒" },
     ],
-    quarterlyTrend: {
-      unit: "万元 / %",
-      chartType: "barLine",
-      seriesLabels: ["系统差错金额", "系统差错率"],
-      yDomain: [0, 660],
-      secondaryYDomain: [-0.18, 0.25],
-      data: [
-        { quarter: "26 Q1", value: 309.0, displayValue: "309.0万", secondaryValue: 0.217, secondaryDisplayValue: "0.217%" },
-        { quarter: "26 Q2", value: 271.7, displayValue: "271.7万", secondaryValue: 0.103, secondaryDisplayValue: "0.103%" },
-        { quarter: "26 Q3", value: 185.7, displayValue: "185.7万", secondaryValue: 0.102, secondaryDisplayValue: "0.102%" },
-        { quarter: "26 Q4", value: 165.4, displayValue: "165.4万", secondaryValue: 0.072, secondaryDisplayValue: "0.072%" },
-      ],
-    },
+    note: "仅列系统直出覆盖的优质单，直观体现客户到账提速。",
+  },
+  {
+    index: "04",
+    title: "质量（系统出单自比）",
+    borderClass: "border-[#1b3b82]",
+    accentClass: "text-[#1b3b82]",
+    headline: "-50.7%",
+    headlineLabel: "系统自身差错率下降",
+    rows: [
+      { label: "系统出单", delta: "+17.4pp · +36.6%", value: "47.6% → 65.0%" },
+      { label: "系统自比", delta: "-0.074pp · -50.7%", value: "0.146% → 0.072%" },
+    ],
+    note: "系统接手更多订单的同时，自身差错率同步减半。",
   },
 ];
 
@@ -235,65 +145,62 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         outcomes={cloudShieldOutcomes}
         outcomeChildren={
           <section id="section-2.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
-            {/* 参照 0.2 全年：核心指标完成情况结构 —— 左数右图对照 */}
-            <div className="bg-[#faf9f6]">
-              <div
-                className={`hidden lg:grid ${METRIC_OUTER_GRID_CLASS} px-4 sm:px-6 py-3.5 bg-[#efece4] text-[14.5px] font-semibold text-[#423e3a] items-center`}
-              >
-                <div className={`grid ${METRIC_SUBGRID_CLASS} items-center`}>
-                  <div>指标</div>
-                  <div className="text-right">过去</div>
-                  <div className="text-right">现在</div>
-                  <div className="text-right">变化</div>
-                  <div className="text-right">幅度</div>
-                </div>
-                <div className="lg:pl-6 xl:pl-7">走势</div>
-              </div>
+            {/* 独立四栏成果卡：资产 / 成本 / 时效 / 质量，聚焦系统强相关收益 */}
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch tabular-nums">
+              {outcomeScorecards.map((card) => (
+                <div
+                  key={card.index}
+                  className={`bg-[#efece4] border-t-2 ${card.borderClass} p-5 flex flex-col justify-between gap-4`}
+                >
+                  <div className="space-y-4">
+                    <div className="text-[15px] font-bold text-[#141413] flex items-baseline whitespace-nowrap">
+                      <span className={`${card.accentClass} text-[13.5px] font-bold mr-1.5`}>
+                        {card.index}
+                      </span>
+                      <span>{card.title}</span>
+                    </div>
 
-              <div className="divide-y divide-[#e5dfd4]">
-                {coreBenefitDimensions.map((dim, idx) => (
-                  <div
-                    key={dim.index}
-                    className={`py-5 lg:py-6 px-4 sm:px-6 grid grid-cols-1 ${METRIC_OUTER_GRID_CLASS} gap-y-4 items-start ${
-                      idx % 2 === 1 ? "bg-[#efece4]/60" : ""
-                    }`}
-                  >
-                    <div>
-                      <div className="text-[17.5px] xl:text-[19px] font-bold text-[#141413] tracking-tight leading-none mb-4.5 flex items-baseline">
-                        <span className="text-[#1b3b82] font-bold text-[14px] mr-2 tabular-nums">
-                          {dim.index}
-                        </span>
-                        <span>{dim.title}</span>
+                    <div className="space-y-1">
+                      <div className={`text-[32px] sm:text-[34px] font-bold leading-none tracking-tight whitespace-nowrap ${card.accentClass}`}>
+                        {card.headline}
                       </div>
-                      {dim.items.map((item, itemIdx) => (
-                        <OutcomeMetricRow
-                          key={`${dim.index}-${item.target}`}
-                          item={item}
-                          isSecondary={itemIdx > 0}
-                        />
+                      <div className="text-[13.5px] text-[#423e3a]">
+                        {card.headlineLabel}
+                      </div>
+                    </div>
+
+                    <div className="border-t border-[#d9d2c5] pt-3.5 space-y-3">
+                      {card.rows.map((row) => (
+                        <div key={`${card.index}-${row.label}`} className="space-y-0.5">
+                          <div className="flex items-baseline justify-between gap-2 text-[13.5px]">
+                            <span className="font-medium text-[#423e3a]">{row.label}</span>
+                            <span className={`font-semibold whitespace-nowrap ${card.accentClass}`}>
+                              {row.delta}
+                            </span>
+                          </div>
+                          <div className="text-[15px] font-bold text-[#141413] whitespace-nowrap">
+                            {row.value}
+                          </div>
+                        </div>
                       ))}
                     </div>
-
-                    <div className="min-w-0 pt-3.5 lg:pt-0 lg:pl-6 xl:pl-7">
-                      <QuarterlyTrendChart
-                        config={dim.quarterlyTrend}
-                        heightClass="h-[164px] sm:h-[172px]"
-                      />
-                    </div>
                   </div>
-                ))}
-              </div>
+
+                  <p className="text-[13.5px] text-[#423e3a] leading-[1.62] pt-3 border-t border-[#d9d2c5]/70 xl:min-h-[45px]">
+                    {highlightNumbers(card.note)}
+                  </p>
+                </div>
+              ))}
             </div>
 
             <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
               {highlightNumbers(
-                "口径说明：人效与成本以 1–8 月加权均值（47.6% / 10.3% / 42.1%，总部含远程，含 1 位小数舍入）对比 12 月稳态（65.0% / 0% / 35.0%；外包清退 133 人约省 150 万/月，人工手审单量月减约 25 万笔约省 100 万/月）；时效以年初基线对比 26 Q4；质量以系统 1–8 月加权基线（0.146%）、外包 1–9 月加权均值（1.861%）与总部 1–9 月历史加权均值（0.808%）对比 26 Q4 系统差错率（0.072%，仅约为外包的 1/26、总部的 1/11）。"
+                "口径说明：仅保留与云盾系统强相关的直接收益，减少与 0.2 / 1.0 重复——成本侧，系统直出升至 65.0%（1–8 月加权基线 47.6%），直接剔除外包 133 人（约省 150 万/月）与远程 84 人，人工手审单量月减约 25 万笔（约省 100 万/月）；时效侧，仅保留系统直出覆盖的优质单（65%），由原人工 8.00 分降至 0.25 分（15 秒）；质量侧，仅保留系统自比（1–8 月加权基线 0.146% 对比 26 Q4 系统差错率 0.072%）。"
               )}
             </p>
 
-            {/* 审单主体结构演进、系统出单与月度质检趋势、季度质检金额拆解 */}
+            {/* 系统出单与月度质检趋势、季度质检金额拆解 */}
             <div className="flex flex-col gap-12 pt-4">
-              <SmartDispatchOrderStructure />
               <SystemAuditMonthlyTrendChart />
               <MonthlyQualityTrendChart />
             </div>
