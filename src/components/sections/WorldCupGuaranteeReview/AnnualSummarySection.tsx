@@ -119,46 +119,46 @@ const dimensions: DimensionBlock[] = [
     changeValue: "-52.1%",
     deltaValue: "-0.076",
     secondaryMetric: {
-      metricName: "差错金额/万",
-      beforeValue: "1,056.7",
-      afterValue: "820.6",
+      metricName: "差错金额/%",
+      beforeValue: "100.0",
+      afterValue: "77.7",
       changeValue: "-22.3%",
-      deltaValue: "-236.1",
+      deltaValue: "-22.3",
     },
     quarterlyTrend: {
-      unit: "万元 / %",
+      unit: "%",
       chartType: "barLine",
-      seriesLabels: ["差错金额", "差错比例"],
-      yDomain: [0, 3400],
-      yTickFormatter: (v: number) => `${v}万`,
+      seriesLabels: ["差错金额（较Q1）", "差错比例"],
+      yDomain: [0, 320],
+      yTickFormatter: (v: number) => `${v}%`,
       secondaryYDomain: [-0.17, 0.24],
       secondaryYTickFormatter: (v: number) => `${v.toFixed(2)}%`,
       data: [
         {
           quarter: "26 Q1",
-          value: 1056.7,
-          displayValue: "1,056.7万",
+          value: 100.0,
+          displayValue: "基线",
           secondaryValue: 0.217,
           secondaryDisplayValue: "0.217%",
         },
         {
           quarter: "26 Q2",
-          value: 892.8,
-          displayValue: "892.8万",
+          value: 84.5,
+          displayValue: "-15.5%",
           secondaryValue: 0.103,
           secondaryDisplayValue: "0.103%",
         },
         {
           quarter: "26 Q3",
-          value: 1338.0,
-          displayValue: "1,338.0万",
+          value: 126.6,
+          displayValue: "+26.6%",
           secondaryValue: 0.102,
           secondaryDisplayValue: "0.102%",
         },
         {
           quarter: "26 Q4",
-          value: 820.6,
-          displayValue: "820.6万",
+          value: 77.7,
+          displayValue: "-22.3%",
           secondaryValue: 0.070,
           secondaryDisplayValue: "0.070%",
         },
@@ -680,7 +680,7 @@ export const AnnualSummarySection: React.FC = () => {
             </p>
             <p className="report-no-underline">
               <strong className="text-[#141413] font-semibold mr-1.5">质量口径</strong>
-              差错比例年初取 1–8 月加权基线 0.146%（右图分季展示 Q1 0.217% ➔ Q4 0.070%，12 月按较 11 月质量提升 10% 暂估）；差错金额为当季总部与系统质检差错合计金额。
+              差错比例年初取 1–8 月加权基线 0.146%（右图分季展示 Q1 0.217% ➔ Q4 0.070%，12 月按较 11 月质量提升 10% 暂估）；差错金额以 Q1 合计为基线（100.0%），仅展示相对变化比例。
             </p>
           </div>
         </div>

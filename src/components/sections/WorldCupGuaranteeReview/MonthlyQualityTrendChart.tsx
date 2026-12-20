@@ -33,12 +33,11 @@ interface RoleMetrics {
 interface QuarterlyQualityItem {
   quarter: string;
   periodNote: string;
-  hqErrorAmount: number; // 元
-  systemErrorAmount: number; // 元
-  hqErrorAmountWan: number; // 万元
-  systemErrorAmountWan: number; // 万元
-  totalErrorAmountWan: number; // 万元
-  totalAmountLabel: string;
+  hqErrorIndex: number; // 占 Q1 总额比例（%）
+  systemErrorIndex: number; // 占 Q1 总额比例（%）
+  totalErrorIndex: number; // 较 Q1 总额基线（100%）
+  totalChangeLabel: string; // 柱顶变化比例文案
+  systemChangeVsQ1: string; // 系统较 Q1 系统变动比例
   totalOrders: number;
   total: {
     overallErrors: number;
@@ -62,12 +61,11 @@ const quarterlyQualityData: QuarterlyQualityItem[] = [
   {
     quarter: "26 Q1",
     periodNote: "1–3 月合计",
-    hqErrorAmount: 7477388,
-    systemErrorAmount: 3089916,
-    hqErrorAmountWan: 747.74,
-    systemErrorAmountWan: 308.99,
-    totalErrorAmountWan: 1056.73,
-    totalAmountLabel: "1,056.7万",
+    hqErrorIndex: 70.8,
+    systemErrorIndex: 29.2,
+    totalErrorIndex: 100.0,
+    totalChangeLabel: "基线",
+    systemChangeVsQ1: "基线",
     totalOrders: 13187564,
     total: {
       overallErrors: 85080,
@@ -99,12 +97,11 @@ const quarterlyQualityData: QuarterlyQualityItem[] = [
   {
     quarter: "26 Q2",
     periodNote: "4–6 月合计",
-    hqErrorAmount: 6210610,
-    systemErrorAmount: 2717102,
-    hqErrorAmountWan: 621.06,
-    systemErrorAmountWan: 271.71,
-    totalErrorAmountWan: 892.77,
-    totalAmountLabel: "892.8万",
+    hqErrorIndex: 58.8,
+    systemErrorIndex: 25.7,
+    totalErrorIndex: 84.5,
+    totalChangeLabel: "-15.5%",
+    systemChangeVsQ1: "-12.1%",
     totalOrders: 15653503,
     total: {
       overallErrors: 82393,
@@ -134,12 +131,11 @@ const quarterlyQualityData: QuarterlyQualityItem[] = [
   {
     quarter: "26 Q3",
     periodNote: "7–9 月合计",
-    hqErrorAmount: 11523323,
-    systemErrorAmount: 1856745,
-    hqErrorAmountWan: 1152.33,
-    systemErrorAmountWan: 185.67,
-    totalErrorAmountWan: 1338.01,
-    totalAmountLabel: "1,338.0万",
+    hqErrorIndex: 109.0,
+    systemErrorIndex: 17.6,
+    totalErrorIndex: 126.6,
+    totalChangeLabel: "+26.6%",
+    systemChangeVsQ1: "-39.9%",
     totalOrders: 15199846,
     total: {
       overallErrors: 96848,
@@ -169,12 +165,11 @@ const quarterlyQualityData: QuarterlyQualityItem[] = [
   {
     quarter: "26 Q4",
     periodNote: "10–12 月合计 · 12月暂估",
-    hqErrorAmount: 6634300,
-    systemErrorAmount: 1571600,
-    hqErrorAmountWan: 663.43,
-    systemErrorAmountWan: 157.16,
-    totalErrorAmountWan: 820.59,
-    totalAmountLabel: "820.6万",
+    hqErrorIndex: 62.8,
+    systemErrorIndex: 14.9,
+    totalErrorIndex: 77.7,
+    totalChangeLabel: "-22.3%",
+    systemChangeVsQ1: "-49.1%",
     totalOrders: 14585000,
     total: {
       overallErrors: 52493,
@@ -200,8 +195,6 @@ const quarterlyQualityData: QuarterlyQualityItem[] = [
     },
   },
 ];
-
-const formatWan = (val: number) => `${(val / 10000).toFixed(2)}万`;
 
 const CustomTooltip = ({
   active,
@@ -241,25 +234,31 @@ const CustomTooltip = ({
         </div>
       )}
 
-      {/* 核心 1：总差错金额 */}
+      {/* 核心 1：差错金额（较 Q1 基线比例） */}
       <div className="space-y-1 text-[14px]">
         <div className="flex items-center justify-between gap-4 font-bold text-[#141413]">
-          <span>总差错金额（总部 + 系统）</span>
-          <span className="text-[#1b3b82]">{item.totalErrorAmountWan.toFixed(2)} 万</span>
+          <span>总差错金额（Q1 = 100%）</span>
+          <span className="text-[#1b3b82]">
+            {item.totalErrorIndex.toFixed(1)}%
+            {item.totalChangeLabel !== "基线" ? `（${item.totalChangeLabel}）` : "（基线）"}
+          </span>
         </div>
         <div className="flex items-center justify-between gap-4 text-[#423e3a]">
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 bg-[#bfb7a8] inline-block shrink-0" />
-            <span>总部差错金额</span>
+            <span>总部（占 Q1 总额）</span>
           </span>
-          <span>{formatWan(item.hqErrorAmount)}</span>
+          <span>{item.hqErrorIndex.toFixed(1)}%</span>
         </div>
         <div className="flex items-center justify-between gap-4 text-[#423e3a]">
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 bg-[#1b3b82] inline-block shrink-0" />
-            <span>系统差错金额</span>
+            <span>系统（占 Q1 总额）</span>
           </span>
-          <span>{formatWan(item.systemErrorAmount)}</span>
+          <span>
+            {item.systemErrorIndex.toFixed(1)}%
+            {item.systemChangeVsQ1 !== "基线" ? `（较Q1系统 ${item.systemChangeVsQ1}）` : ""}
+          </span>
         </div>
       </div>
 
@@ -309,7 +308,7 @@ const renderStackedTotalLabel = ({ x, y, width, value, index }: any) => {
     return null;
   }
   const cx = x + width / 2;
-  const isPeak = index === 2; // Q3 1,338.0万
+  const isPeak = index === 2; // Q3 +26.6%
   const isLast = index === quarterlyQualityData.length - 1;
   return (
     <text
@@ -416,11 +415,11 @@ const renderCustomLegend = (scope: ErrorScope) => () => (
   <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14.5px] text-[#292524]">
     <div className="flex items-center gap-1.5 font-medium text-[#423e3a]">
       <span className="h-2.5 w-2.5 bg-[#bfb7a8] shrink-0" />
-      <span>总部差错金额（万元）</span>
+      <span>总部差错金额（Q1 总额 = 100%）</span>
     </div>
     <div className="flex items-center gap-1.5 font-semibold text-[#1b3b82]">
       <span className="h-2.5 w-2.5 bg-[#1b3b82] shrink-0" />
-      <span>系统差错金额（万元）</span>
+      <span>系统差错金额（Q1 总额 = 100%）</span>
     </div>
     <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
       <span className="h-0.5 w-4 bg-[#141413] inline-block my-auto shrink-0" />
@@ -450,7 +449,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
 
   return (
     <ReportChartCard
-      title="季度质检差错金额与差错率趋势"
+      title="季度质检差错金额变化与差错率趋势"
       badge={
         <div className="inline-flex bg-[#faf9f6] border border-[#d9d2c5] p-0.5 text-[14px] font-medium print:hidden shrink-0">
           <button
@@ -480,14 +479,14 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       description={
         scope === "total"
           ? highlightNumbers(
-              "系统差错金额逐季下降（Q1 [[308.99 万]] ➔ Q2 271.71 万 ➔ Q3 185.67 万 ➔ Q4 [[157.16 万]]）；Q3 总额因世界杯升至 [[1,338.01 万]]，Q4 降至 [[820.59 万]]，总差错率降至 [[0.360%]]（系统从 0.217% 降至 [[0.070%]]）。"
+              "以 Q1 总差错额为基线（100%）：系统差错金额逐季下降，Q4 较 Q1 系统降 [[49.1%]]；总额 Q3 因世界杯升至 [[+26.6%]]，Q4 较 Q1 降低 [[22.3%]]，总差错率降至 [[0.360%]]（系统 0.217% ➔ [[0.070%]]）。"
             )
           : highlightNumbers(
               "去掉流水差错后，整体套利差错率从 Q1 0.229% 降至 Q4 [[0.104%]]（Q3 因世界杯升至 0.155%），系统套利差错率从 0.216% 降至 [[0.057%]]（-73.6%）。"
             )
       }
       bodyHeight="h-auto"
-      footnote="注：Q3 含世界杯期；Q4 为 10–12 月合计（外包清退完毕，系统直出占比 62.97%，12 月达 65.00%）。12 月暂按较 11 月总单量 -10%、差错率 -10% 测算，待月底结束后更新。"
+      footnote="注：Q3 含世界杯期；Q4 为 10–12 月合计（外包清退完毕，系统直出占比 62.97%，12 月达 65.00%）。差错金额以 Q1 合计为 100% 基线，仅展示相对变动比例；12 月暂按较 11 月总单量 -10%、差错率 -10% 测算，待月底结束后更新。"
     >
       <div className="flex flex-col h-full justify-between">
         <div className="h-[360px] pt-1">
@@ -510,9 +509,9 @@ export const MonthlyQualityTrendChart: React.FC = () => {
                 width={68}
                 stroke={chartColors.line}
                 tick={{ ...chartAxisTick, fill: "#423e3a", fontSize: 13.5, fontFamily: "var(--font-sans, sans-serif)" }}
-                tickFormatter={(val) => `${val}万`}
-                domain={[0, 2000]}
-                ticks={[0, 500, 1000, 1500, 2000]}
+                tickFormatter={(val) => `${val}%`}
+                domain={[0, 200]}
+                ticks={[0, 50, 100, 150, 200]}
                 axisLine={false}
                 tickLine={false}
               />
@@ -539,7 +538,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
 
               <Bar
                 yAxisId="left"
-                dataKey="systemErrorAmountWan"
+                dataKey="systemErrorIndex"
                 name="系统差错金额"
                 stackId="amount"
                 fill="#1b3b82"
@@ -548,7 +547,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
               />
               <Bar
                 yAxisId="left"
-                dataKey="hqErrorAmountWan"
+                dataKey="hqErrorIndex"
                 name="总部差错金额"
                 stackId="amount"
                 fill="#bfb7a8"
@@ -561,7 +560,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
                     fill={entry.quarter === "26 Q3" ? "#6e675e" : "#bfb7a8"}
                   />
                 ))}
-                <LabelList dataKey="totalAmountLabel" content={renderStackedTotalLabel} />
+                <LabelList dataKey="totalChangeLabel" content={renderStackedTotalLabel} />
               </Bar>
 
               <Line

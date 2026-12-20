@@ -56,7 +56,7 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "年内提报需求【待补充】个、上线【待补充】个，从 0 到 1 建成的「云盾体系」已进入常态运行并持续完善；[[资产、成本、时效、质量与隐性风险识别]]五个维度取得阶段进展。",
+    "年内提报需求【待补充】个、上线【待补充】个，从 0 到 1 建成的「云盾体系」已进入常态运行并持续完善；[[资产、成本、时效、质量与灵活度]]五个维度取得阶段进展。",
   points: [],
 };
 
@@ -132,16 +132,16 @@ const outcomeScorecards: OutcomeScorecard[] = [
   },
   {
     index: "05",
-    title: "挖掘（隐性问题）",
-    borderClass: "border-[#9a3412]",
-    accentClass: "text-[#9a3412]",
-    headline: "拓展检出",
-    headlineLabel: "多维审核挖掘潜在问题",
+    title: "灵活度（实时适配）",
+    borderClass: "border-[#141413]",
+    accentClass: "text-[#141413]",
+    headline: "实时生效",
+    headlineLabel: "按阶段规则与目标动态调整",
     rows: [
-      { label: "历史问题", delta: "人工难识别", value: "单点核查有盲区" },
-      { label: "系统增量", delta: "组合泛化", value: "辅助暴露隐性风险" },
+      { label: "风控尺度", delta: "动态可调", value: "适配不同阶段目标" },
+      { label: "出单比例", delta: "参数切换", value: "调整后全部实时生效" },
     ],
-    note: "依托规则组合与泛化能力，可辅助识别人工单点核查不易察觉的异常。",
+    note: "可基于不同阶段的业务规则和目标灵活调整，从风控尺度到出单比例均实时生效。",
   },
 ];
 
@@ -156,7 +156,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         outcomes={cloudShieldOutcomes}
         outcomeChildren={
           <section id="section-2.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
-            {/* 独立五栏成果卡：资产 / 成本 / 时效 / 质量 / 隐性问题挖掘 */}
+            {/* 独立五栏成果卡：资产 / 成本 / 时效 / 质量 / 灵活度 */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 items-stretch tabular-nums">
               {outcomeScorecards.map((card) => (
                 <div
