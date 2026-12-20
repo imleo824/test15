@@ -53,7 +53,7 @@ const dispatchDimensions: DispatchDimension[] = [
   {
     index: "05",
     side: "人员侧",
-    name: "人员历史绩效",
+    name: "历史绩效",
     weightNote: "准确率 [[70%]] × 时效 [[30%]]",
     rule: "综合看谁平时审得准、审得快，高危单优先派给最稳的人。",
   },
@@ -135,42 +135,6 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           ],
         }}
       />
-
-      {/* 派单逻辑变化：开放式对照抬头（避免与下方因子底色块叠压重复） */}
-      <div className="border-t border-b border-[#e5dfd4] py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center tabular-nums">
-        <div className="lg:col-span-6 space-y-1">
-          <div className="text-[14px] font-bold tracking-wide text-[#423e3a]">
-            派单方式变化 · 从轮流平摊到按条件现配
-          </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-            <span className="text-[16px] sm:text-[17px] font-semibold text-[#4f4a45]">
-              轮流平均分单
-            </span>
-            <svg
-              className="w-5 h-3 text-[#4f4a45] shrink-0"
-              viewBox="0 0 24 12"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M1 6H22" />
-              <path d="M17.5 1.5L22 6L17.5 10.5" />
-            </svg>
-            <strong className="text-[19px] sm:text-[21px] font-bold text-[#1b3b82] leading-tight">
-              按条件匹配 + 池内随机
-            </strong>
-          </div>
-        </div>
-
-        <p className="lg:col-span-6 text-[15px] text-[#292524] leading-[1.72] lg:pl-4">
-          {highlightNumbers(
-            "取消轮流平摊和 [[133 名]]外包混审，按单子难度和人员专长、忙闲现配，再在合格池里[[随机派单]]，防止固定对接。"
-          )}
-        </p>
-      </div>
 
       {/* 五维动态匹配核心因子（订单侧 3 维 + 人员侧 2 维） */}
       <div className="bg-[#efece4] p-5 sm:p-6 space-y-4">

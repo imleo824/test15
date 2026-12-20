@@ -39,7 +39,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-2.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "按「[[先修数据 ➔ 上线规则 ➔ 补齐专项]]」三步推进，把上标、算分、派单、复审和复盘串到线上，[[人效、时效和质量同步改善]]。"
+            "单靠管人难根治差错和尺度波动，今年[[选择从系统切入]]，用统一规则承接大部分常规单，[[把人力释放给高危疑难单]]。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">2.0</span>云盾审核

@@ -226,7 +226,7 @@ const phasedOutcomeDimensions: UnifiedCoreDimension[] = [
 ];
 
 const longTermCoreDimensions: UnifiedCoreDimension[] = [
-  { title: "资产", desc: "系统规则 · 风控特征 · 严谨流程 · 安全机制与防线框架" },
+  { title: "资产", desc: "系统规则 · 风控特征 · 严谨流程 · 信息安全" },
 ];
 
 const coreConcepts: ConceptShiftItem[] = [
@@ -246,7 +246,7 @@ const coreConcepts: ConceptShiftItem[] = [
               <span className="text-[#9a3412]">套利规模↓</span> ×{" "}
               <span className="text-[#0f766e]">风控质量↑</span>
             </strong>
-            ，防得越严套利越少，单看拦截金额高低不准确。
+            ；前两项不受风控控制，风控只能决定自身质量（且防得越严套利越少），单看拦截金额高低不准确。
           </>
         ),
       },
@@ -258,7 +258,7 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "03",
         label: "考核容易带偏动作",
-        text: "只考核拦截额，容易让人[[只顾事后拦截、不愿提前堵漏]]，问题反而越攒越多。",
+        text: "考核拦截额为核心，容易让人[[只顾事后拦截、不愿提前堵漏]]，问题反而越攒越多。",
       },
     ],
     nowTitle: "看单笔质量和整体时效",
@@ -304,8 +304,8 @@ const coreConcepts: ConceptShiftItem[] = [
       },
       {
         num: "02",
-        label: "缺少统一记录",
-        text: "权限和数据主要靠人工配置，既没有统一脱敏要求，也没有[[完整的查看和流转记录]]，出了事查不到。",
+        label: "敏感信息分散漏管",
+        text: "[[敏感信息散落在不同模块]]和独立系统，各点分散维护、脱敏和权限标准不统一，容易漏管。",
       },
       {
         num: "03",
@@ -379,17 +379,21 @@ export const AnnualSummarySection: React.FC = () => {
         className="report-module-stack scroll-mt-18"
       >
         <ReportSectionHeader
-          title="0.1 年初：推动三个理念变化"
+          title={
+            <span className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span>0.1 年初：推动三个理念变化</span>
+              <span className="text-[16px] sm:text-[18px] font-semibold text-[#1b3b82] tracking-normal">
+                · 理念不变，越做越错。
+              </span>
+            </span>
+          }
           rightContent={<SectionTrail nodes={ANNUAL_SUMMARY_NODES} currentIndex={0} />}
         />
 
-        <div className="report-thesis-rule space-y-1.5">
-          <p className="text-[16.5px] sm:text-[17.5px] text-[#141413] leading-relaxed font-semibold">
-            理念不变，越做越错。
-          </p>
+        <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[16.5px] text-[#292524] leading-[1.75] font-normal">
             {highlightNumbers(
-              "目标很明确：在[[风险可控]]的前提下，用[[更少的人、更少的出错、更快的速度]]把单审好。今年围绕改考核、上系统、管安全三件事，从过去的「靠人堆」转变为[[「系统先审、人工盯高危、全平台管安全」]]。"
+              "反复全员宣贯：在[[全面保障信息安全]]的基础上，用[[更少的人工、更少的出错、更快的速度]]把单审好。今年围绕改考核、上系统、管安全三件事，从过去的「靠人堆」转变为[[「系统先审、人工盯高危、全平台管安全」]]。"
             )}
           </p>
         </div>
@@ -621,7 +625,14 @@ export const AnnualSummarySection: React.FC = () => {
         className="report-module-stack scroll-mt-18"
       >
         <ReportSectionHeader
-          title="0.2 全年：核心指标完成情况"
+          title={
+            <span className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span>0.2 全年：核心指标完成情况</span>
+              <span className="text-[16px] sm:text-[18px] font-semibold text-[#1b3b82] tracking-normal">
+                · 全面改善，仍可提升
+              </span>
+            </span>
+          }
           rightContent={<SectionTrail nodes={ANNUAL_SUMMARY_NODES} currentIndex={1} />}
         />
 
@@ -659,7 +670,7 @@ export const AnnualSummarySection: React.FC = () => {
             </p>
             <p className="report-no-underline">
               <strong className="text-[#141413] font-semibold mr-1.5">人效口径</strong>
-              按月均 500 万总单 ÷ 总人数计算；系统先放行低风险单，人工专审剩下的 35% 高危单（详见 1.0）。
+              按月均 500 万总单 ÷ 总在职人数计算，直接反映团队整体审核效率（详见 1.0）。
             </p>
             <p className="report-no-underline">
               <strong className="text-[#141413] font-semibold mr-1.5">时效口径</strong>

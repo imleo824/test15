@@ -19,52 +19,27 @@ export const AuditOverviewSection: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "系统接管前，人工要处理大量普通提款；同时风险主要集中在头部站点、体育、代理和工作室。",
+          summary: "人工初审的核心痛点在于[[标准不统一、水平参差不齐，流程也不尽相同]]。",
           points: [
-            { label: "普通单占人力", text: "7 月峰值人工审了 [[329.37 万]]笔，普通单占掉了骨干查套利的时间。" },
-            { label: "风险很集中", text: "Q3 前 [[3]] 个站占全网拦截 [[58.87%]]，代理佣金([[66.90%]])和体育打水([[83.44%]])最多。" },
+            { label: "尺度依赖个人", text: "同一笔单由不同人审核，查法、依据和判断结论差距大，[[出错率明显高于系统]]。" },
+            { label: "流程各行其是", text: "缺少统一必经的审核步骤，容易出现跳步、漏查或凭经验草率放行。" },
           ],
         }}
         strategies={{
-          summary: "普通单交给系统直接过，全职团队专心看[[高危初审]]，按四大重点分别盯防。",
+          summary: "核心抓两件事：[[提供标准化工具]]，并[[重构一套约束任何人的必经标准流程]]。",
           points: [
-            { label: "省下常规人力", text: "低风险单由系统先放行，[[全职集中精力细审高危单]]。" },
-            { label: "按重点分开盯", text: "把头部站点、体育打水、代理佣金和工作室/V8+ 客群[[分开看清风险]]。" },
+            { label: "提供标准化工具", text: "把多处零散核查整合为统一工具，减少跨页查表和个人主观判断。" },
+            { label: "重构必经流程", text: "建立统一的审核步骤，要求[[任何审核人员都必须按步走完]]，不得绕过。" },
           ],
         }}
         outcomes={{
-          summary: "人工初审单量比 7 月峰值少了 [[46.9%]]，留下来的高危单也能在 10 分钟左右细审完。",
+          summary: "[[标准化工具已取得较大突破]]；但流程强制必经[[目前仅部分环节做到，尚未 100%]]。",
           points: [
-            { label: "单量明显减少", text: "12 月人工审单比 7 月峰值降了 [[46.9%]]（[[329.37 万 ➔ 175.00 万]]）。" },
-            { label: "时长稳得住", text: "留下来的高危单专审均长稳在 [[09:45]]（26 Q4 季均 [[9.97 分]]）。" },
+            { label: "工具突破明显", text: "[[禁用、上标、备注、扣款、通用查询工具]]等已有明显突破，减少跨页拼凑、统一处置依据。" },
+            { label: "接下来核心", text: "强制必经流程尚未覆盖 [[100%]] 环节，[[补齐剩余环节硬约束是下一阶段重点]]。" },
           ],
         }}
       />
-
-      {/* 逻辑拆解导航：全局大盘 ➔ 核心高发业务 ➔ 重点高危客群 */}
-      <div className="bg-[#efece4]/70 px-5 py-4.5 grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 text-[14.5px] tabular-nums">
-        <div className="space-y-1.5">
-          <div className="text-[13.5px] font-bold text-[#423e3a]">一 · 全局大盘</div>
-          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 font-semibold text-[#141413]">
-            <a href="#section-audit-amount-effort" className="hover:text-[#1b3b82] no-underline">01 拦截总额与耗时 ↘</a>
-            <a href="#section-audit-interception-type" className="hover:text-[#1b3b82] no-underline">02 站点与类型分布 ↘</a>
-          </div>
-        </div>
-        <div className="space-y-1.5 md:border-l md:border-[#e5dfd4] md:pl-5">
-          <div className="text-[13.5px] font-bold text-[#1b3b82]">二 · 核心高发业务</div>
-          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 font-semibold text-[#141413]">
-            <a href="#section-audit-sports-interception" className="hover:text-[#1b3b82] no-underline">03 体育拦截 ↘</a>
-            <a href="#section-audit-agent-interception" className="hover:text-[#1b3b82] no-underline">04 代理拦截 ↘</a>
-          </div>
-        </div>
-        <div className="space-y-1.5 md:border-l md:border-[#e5dfd4] md:pl-5">
-          <div className="text-[13.5px] font-bold text-[#423e3a]">三 · 重点高危客群</div>
-          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 font-semibold text-[#141413]">
-            <a href="#section-audit-studio-interception" className="hover:text-[#1b3b82] no-underline">05 工作室拦截 ↘</a>
-            <a href="#section-audit-high-vip-detail" className="hover:text-[#1b3b82] no-underline">06 高等级会员 ↘</a>
-          </div>
-        </div>
-      </div>
 
       <div className="report-chapter-content">
         {/* 01 拦截金额与处理时效 */}

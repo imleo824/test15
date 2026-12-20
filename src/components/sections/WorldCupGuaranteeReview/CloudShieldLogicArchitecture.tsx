@@ -77,31 +77,40 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
       <div className="p-4 sm:p-6 space-y-4">
         {/* 顶层：水面之上 */}
         <div className="w-full bg-[#faf9f6] px-5 py-4.5">
-          <div className="grid grid-cols-1 lg:grid-cols-[144px_minmax(0,1fr)] gap-4 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[144px_minmax(0,1fr)] gap-4 items-start lg:items-center">
             <div className="space-y-0.5">
               <div className="text-[13.5px] font-semibold text-[#1b3b82]">顶层 · 线上步骤</div>
               <div className="text-[17.5px] font-bold text-[#141413]">审核流程</div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 tabular-nums">
-              {processNodes.map((node, idx) => (
-                <div
-                  key={node.step}
-                  className="bg-[#efece4] px-3 py-2.5 flex items-center justify-between gap-1"
-                >
-                  <div className="min-w-0">
-                    <div className="text-[13.5px] font-semibold text-[#1b3b82] leading-none">{node.step}</div>
-                    <div className="text-[15px] font-bold text-[#141413] mt-1.5 whitespace-nowrap">
-                      {node.name}
+            <div className="space-y-3">
+              <div className="bg-[#efece4] px-4 py-2.5 text-[14.5px] leading-[1.68] text-[#292524]">
+                <span className="font-bold text-[#141413] mr-2">改前卡点：</span>
+                {highlightNumbers(
+                  "上标和违规处理靠[[群聊报备、人工来回切后台]]，且[[没有前置打标、复审和事后复盘]]，流程断节难追溯。"
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 tabular-nums">
+                {processNodes.map((node, idx) => (
+                  <div
+                    key={node.step}
+                    className="bg-[#efece4] px-3 py-2.5 flex items-center justify-between gap-1"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-[13.5px] font-semibold text-[#1b3b82] leading-none">{node.step}</div>
+                      <div className="text-[15px] font-bold text-[#141413] mt-1.5 whitespace-nowrap">
+                        {node.name}
+                      </div>
                     </div>
+                    {idx < processNodes.length - 1 && (
+                      <span className="text-[13.5px] text-[#4f4a45] font-semibold shrink-0 hidden sm:inline" aria-hidden="true">
+                        ➔
+                      </span>
+                    )}
                   </div>
-                  {idx < processNodes.length - 1 && (
-                    <span className="text-[13.5px] text-[#4f4a45] font-semibold shrink-0 hidden sm:inline" aria-hidden="true">
-                      ➔
-                    </span>
-                  )}
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -119,24 +128,33 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
         <div className="space-y-4">
           {/* 中间层：策略制定 */}
           <div className="w-full bg-[#faf9f6] px-5 py-4.5">
-            <div className="grid grid-cols-1 lg:grid-cols-[144px_minmax(0,1fr)] gap-4 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-[144px_minmax(0,1fr)] gap-4 items-start lg:items-center">
               <div className="space-y-0.5">
                 <div className="text-[13.5px] font-semibold text-[#0f766e]">中层 · 规则设置</div>
                 <div className="text-[17.5px] font-bold text-[#141413]">策略制定</div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-stretch tabular-nums">
-                {strategyPillars.map((item) => (
-                  <div key={item.ref} className="bg-[#efece4] px-3.5 py-3 flex flex-col gap-1.5">
-                    <div className="text-[15.5px] font-bold text-[#141413] whitespace-nowrap">
-                      <span className="text-[#0f766e] font-semibold text-[14px] mr-1.5">{item.ref}</span>
-                      {item.name}
+              <div className="space-y-3">
+                <div className="bg-[#efece4] px-4 py-2.5 text-[14.5px] leading-[1.68] text-[#292524]">
+                  <span className="font-bold text-[#141413] mr-2">改前卡点：</span>
+                  {highlightNumbers(
+                    "缺少自动算分和动态派单，主要靠[[个人经验和口头特殊规则]]判断，审核尺度不一、规则固化难调整。"
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-stretch tabular-nums">
+                  {strategyPillars.map((item) => (
+                    <div key={item.ref} className="bg-[#efece4] px-3.5 py-3 flex flex-col gap-1.5">
+                      <div className="text-[15.5px] font-bold text-[#141413] whitespace-nowrap">
+                        <span className="text-[#0f766e] font-semibold text-[14px] mr-1.5">{item.ref}</span>
+                        {item.name}
+                      </div>
+                      <p className="text-[14.5px] text-[#292524] leading-[1.68]">
+                        {highlightNumbers(item.detail)}
+                      </p>
                     </div>
-                    <p className="text-[14.5px] text-[#292524] leading-[1.68]">
-                      {highlightNumbers(item.detail)}
-                    </p>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
           </div>

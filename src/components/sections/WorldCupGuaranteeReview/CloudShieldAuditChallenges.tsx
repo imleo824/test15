@@ -57,7 +57,7 @@ const sharedProblemItems: ChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "待规则清理",
-    detail: "几十条口头规则（比如代存算红利、额外流水）系统认不了，也拖慢人工判断。",
+    detail: "几十条口头规则（比如代存算红利、额外流水）系统认不了，也拖慢人工审核及遗漏导致出错。",
   },
   {
     id: "02",
