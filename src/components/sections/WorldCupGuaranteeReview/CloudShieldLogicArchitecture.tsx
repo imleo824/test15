@@ -19,7 +19,7 @@ const strategyPillars = [
   {
     ref: "2.2",
     name: "系统审核",
-    detail: "[[8×16]] 规则表（52 条规则），秒放或转审",
+    detail: "[[8×16]] 规则表（52 条规则），自动放行或转审",
   },
   {
     ref: "2.3",
@@ -130,7 +130,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           <div className="w-full bg-[#faf9f6] px-5 py-4.5">
             <div className="grid grid-cols-1 lg:grid-cols-[144px_minmax(0,1fr)] gap-4 items-start lg:items-center">
               <div className="space-y-0.5">
-                <div className="text-[13.5px] font-semibold text-[#0f766e]">中层 · 核心大脑</div>
+                <div className="text-[13.5px] font-semibold text-[#0f766e]">中层 · 策略规则</div>
                 <div className="text-[17.5px] font-bold text-[#141413]">策略制定</div>
               </div>
 
@@ -171,7 +171,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
                 <div className="bg-[#efece4] px-4 py-2.5 text-[14.5px] leading-[1.68] text-[#292524]">
                   <span className="font-bold text-[#141413] mr-2">改前卡点：</span>
                   {highlightNumbers(
-                    "很多[[靠人约束的流程和特殊规则]]没进系统，数据也是断的：有的[[没有固定格式]]，有的只记在[[表格和群聊里]]，有的虽在[[线上但分散连不起来]]。"
+                    "大量[[依赖人工约束的流程和特殊规则]]未进入系统，数据处于割裂状态：部分[[缺少固定格式]]，部分仅记在[[表格和群聊中]]，部分虽在线上但[[分散无法关联]]。"
                   )}
                 </div>
 

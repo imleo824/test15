@@ -19,7 +19,7 @@ export const AuditOverviewSection: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "人工初审的核心痛点在于[[标准不统一、水平参差不齐，流程也不尽相同]]。",
+          summary: "人工初审的核心问题在于[[标准不统一、水平参差不齐，流程也不尽相同]]。",
           points: [
             { label: "尺度依赖个人", text: "同一笔单由不同人审核，查法、依据和判断结论差距大，[[出错率明显高于系统]]。" },
             { label: "流程各行其是", text: "缺少统一必经的审核步骤，容易出现跳步、漏查或凭经验草率放行。" },

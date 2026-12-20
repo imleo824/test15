@@ -20,7 +20,7 @@ const actionPlanRows: ActionPlanRow[] = [
     status: "持续优化",
     statusTone: "active",
     action: "[[每周抽查 500+ 线上单子]]微调规则，减少强关联误拦，同时上线[[无关联跨平台对打]]和场馆多钱规则。",
-    closureTarget: "近期把系统直出从 [[65.0%]] 稳步提到 [[75.0%]]（远期往 [[80.0%]] 走），继续减少人工重复审单。",
+    closureTarget: "近期将系统直出由 [[65.0%]] 提升至 [[75.0%]]（远期目标 [[80.0%]]），继续减少人工重复审单。",
     milestone: "每周固定校准 · 持续推进",
   },
   {
@@ -47,7 +47,7 @@ const actionPlanRows: ActionPlanRow[] = [
     status: "试点跑通 · 待扩面",
     statusTone: "pending",
     action: "把 L0 [[「绑定关系权限」]]从维护部（WH）试点推到全部沟通岗，并上线[[「凭单查询」]]；和财务中台等独立系统一起把敏感字段盘清，[[统一管理标准]]。",
-    closureTarget: "做到[[「按绑定、按单开权限、审完就收回」]]，消除跨系统漏管盲区。",
+    closureTarget: "落实[[「按绑定、按单开权限、审完即收回」]]，减少跨系统漏管。",
     milestone: "WH 已跑通 · [[27 Q1]] 扩面",
   },
   {
@@ -64,8 +64,8 @@ const actionPlanRows: ActionPlanRow[] = [
     task: "防范 AI 直接接管电脑操作",
     status: "前瞻预警 · 待评估",
     statusTone: "pending",
-    action: "类似 [[OpenAI Skydive]] 这类实时看屏并接管键鼠的 AI 能力，可直接操控电脑完成多步骤真实操作，[[行为更接近真人、传统脚本特征难识别]]，是未来需要重点盯防的新场景。",
-    closureTarget: "提前研究针对[[AI 接管式操作]]的行为识别与反制思路，避免原有外挂/接口检测失效。",
+    action: "类似 [[OpenAI Skydive]] 这类实时看屏并接管键鼠的 AI 能力，可直接操控电脑完成多步骤真实操作，[[行为更接近真人、传统脚本特征难识别]]，是后续需要重点防范的新场景。",
+    closureTarget: "提前研究针对[[AI 接管式操作]]的行为识别与反制思路，降低传统脚本检测失效的风险。",
     milestone: "待专题立项 · 持续跟进",
   },
 ];
@@ -116,10 +116,10 @@ const roadmapTracks = [
 export const FuturePlansSection: React.FC = () => {
   return (
     <div id="section-future-plans" className="report-chapter-content">
-      {/* 5.1 风控阶段演进跃迁目标 */}
+      {/* 5.1 风控阶段演进目标 */}
       <div id="section-5.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="5.1 风控阶段演进跃迁目标"
+          title="5.1 风控阶段演进目标"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={0} />}
         />
         <InterceptionScissorValidation />

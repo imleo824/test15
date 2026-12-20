@@ -6,14 +6,14 @@ const difficultyFactors = [
     index: "01",
     dimension: "业务规模",
     tag: "量级前提",
-    highlight: "量变带来质变，通用经验容易失效",
+    highlight: "规模扩大后，中小站点经验不再适用",
     detail:
-      "业务体量处于行业头部区间，按常规同类做法，[[至少需要 1,000 人规模才能承接]]；量级上去后，中小站点的经验很难套用，[[需要换一套解法]]。",
+      "业务体量处于行业头部区间，按常规同类做法，[[至少需要 1,000 人规模才能承接]]；规模放大后，中小站点的经验难以直接复用，[[需要调整管理与技术方案]]。",
   },
   {
     index: "02",
     dimension: "多站点运营",
-    tag: "生态结构",
+    tag: "站点结构",
     highlight: "跨站多账号并存，关联链路变复杂",
     detail:
       "多站点并行运行，同一主体的行为会分散在不同站点与账号之间，路径彼此交错，[[单站视角很难看清全貌，排查难度明显抬升]]。",
@@ -76,7 +76,7 @@ export const InterceptionScissorValidation: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-6">
           <p className="text-[15px] sm:text-[15.5px] text-[#292524] leading-relaxed">
             {highlightNumbers(
-              "按当前阶段走势判断，整体处于[[「成熟期」向「稳定期」过渡]]的区间：主干防线已跑起来，[[风险峰值已跨过]]，对常见套利形成约束并抬升其操作成本；同时新型隐蔽手段与底层短板仍在，距离稳定低风险尚有距离。"
+              "按当前阶段走势判断，整体处于[[「成熟期」向「稳定期」过渡]]区间：主干机制已运行，[[风险峰值已跨过]]，常见套利的操作成本明显抬升；后续仍需补齐底层短板并跟进新型隐蔽手段。"
             )}
           </p>
           <span className="shrink-0 text-[12.5px] font-medium text-[#6e675e] whitespace-nowrap sm:pt-1">

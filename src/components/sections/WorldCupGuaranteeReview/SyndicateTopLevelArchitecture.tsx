@@ -39,7 +39,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
         </div>
 
         <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
-          {highlightNumbers("注：这两类都要「特征命中 + 投注作弊坐实」双确认才整批封控；26 Q4 工作室/全网团伙拦截约 [[3,920 万]]，综合误伤率低于 [[0.08%]]。")}
+          {highlightNumbers("注：两类团伙均需经「特征命中 + 投注作弊确认」双重核验后再整批封控；26 Q4 工作室/全网团伙拦截约 [[3,920 万]]，综合误伤率低于 [[0.08%]]。")}
         </p>
       </div>
 

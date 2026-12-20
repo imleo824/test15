@@ -170,7 +170,7 @@ export const PersonnelDistribution: React.FC = () => {
 
             <p className="text-[15px] text-[#292524] leading-[1.72]">
               {highlightNumbers(
-                "年内清退外包（[[133 人]]）和远程（[[84 人]]）共 [[217 人]]。现已全部转为场地全职，更方便管理，也减少泄密和标准不一的风险。"
+                "年内清退外包（[[133 人]]）和远程（[[84 人]]）共 [[217 人]]，现已全部转为场地全职，便于统一管理，降低泄密及标准不一风险。"
               )}
             </p>
           </div>
@@ -268,7 +268,7 @@ export const PersonnelDistribution: React.FC = () => {
 
             <p className="text-[15px] text-[#292524] leading-[1.72]">
               {highlightNumbers(
-                "改变以拦截额为主导的考核思路，改为紧盯[[质量和效率]]、[[按组比拼]]，实行[[组内质效排名]]与[[末位淘汰]]。"
+                "调整以拦截额为主导的考核方式，改为聚焦[[质量和效率]]、[[按组考核]]，实行[[组内质效排名]]与[[末位淘汰]]。"
               )}
             </p>
           </div>
@@ -297,7 +297,7 @@ export const PersonnelDistribution: React.FC = () => {
                 <ResponsiveContainer width="100%" height="100%">
                   <ComposedChart
                     data={headcountTrendData}
-                    margin={{ top: 56, right: 12, left: 12, bottom: 4 }}
+                    margin={{ top: 56, right: 24, left: 12, bottom: 4 }}
                     barCategoryGap="24%"
                   >
                     <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
@@ -312,6 +312,9 @@ export const PersonnelDistribution: React.FC = () => {
                       cursor={{ fill: "rgba(250, 249, 246, 0.7)" }}
                       contentStyle={chartTooltipStyle}
                       itemStyle={chartTooltipItemStyle}
+                      labelFormatter={(label) =>
+                        label === "26 Q4" ? "26 Q4（云盾审核启动）" : `${label}`
+                      }
                       formatter={(val: any, name: any) => [`${val} 人`, name]}
                     />
                     <Bar
@@ -365,6 +368,10 @@ export const PersonnelDistribution: React.FC = () => {
                           ? ((delta / first.payload.total) * 100).toFixed(1)
                           : "0.0";
                         const diffLabel = `Q1 ➔ Q4：${delta} 人（${pct}%）`;
+                        const tipW = 94;
+                        const tipH = 22;
+                        const tipY = Math.max(railY + 18, last.y - 60);
+                        const tipX = last.x - tipW / 2;
 
                         return (
                           <g className="pointer-events-none select-none">
@@ -402,6 +409,35 @@ export const PersonnelDistribution: React.FC = () => {
                                   fontFamily="var(--font-sans, sans-serif)"
                                 >
                                   {diffLabel}
+                                </text>
+
+                                {/* 26 Q4 关键节点提示：云盾审核启动 */}
+                                <rect
+                                  x={tipX}
+                                  y={tipY}
+                                  width={tipW}
+                                  height={tipH}
+                                  fill="#faf9f6"
+                                  stroke={chartColors.blue}
+                                  strokeWidth={1}
+                                />
+                                <rect
+                                  x={tipX}
+                                  y={tipY}
+                                  width={3}
+                                  height={tipH}
+                                  fill={chartColors.blue}
+                                />
+                                <text
+                                  x={last.x + 1}
+                                  y={tipY + 15}
+                                  textAnchor="middle"
+                                  fill={chartColors.blue}
+                                  fontSize={12.5}
+                                  fontWeight={700}
+                                  fontFamily="var(--font-sans, sans-serif)"
+                                >
+                                  云盾审核启动
                                 </text>
                               </g>
                             )}

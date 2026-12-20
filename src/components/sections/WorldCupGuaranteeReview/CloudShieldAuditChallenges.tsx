@@ -38,7 +38,7 @@ const manualSpecificItems: ChallengeItem[] = [
     difficulty: "小",
     frequency: "高",
     status: "待调整考核",
-    detail: "转到人工的本来就是高危复杂单，硬催速度容易漏放；大盘速度已经靠系统秒放拉起来了。",
+    detail: "转入人工的均为高危复杂单，压缩耗时易导致漏放；整体处理时长已由系统自动放行显著缩短。",
   },
   {
     id: "02",
@@ -46,7 +46,7 @@ const manualSpecificItems: ChallengeItem[] = [
     difficulty: "中",
     frequency: "高",
     status: "待制度落地",
-    detail: "质检出错后还缺分级处罚和淘汰机制，约束力不够强。",
+    detail: "质检差错缺少对应的分级处罚与淘汰机制，管理约束不足。",
   },
 ];
 

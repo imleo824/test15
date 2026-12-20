@@ -16,7 +16,7 @@ const coreProcessRows = [
     stage: "审核",
     status: "重构" as const,
     before: "只按粗放金额转人、没有评分，人工跨多个三方后台逐笔查",
-    now: "52 项策略和 108 项特征自动算分并直连场馆，低风险秒放，超线或高危转人审（10 分钟内完结）",
+    now: "52 项策略和 108 项特征自动算分并直连场馆，低风险自动放行，超线或高危转人审（10 分钟内完结）",
   },
   {
     id: "03",
@@ -52,7 +52,7 @@ const confidentialityNotes = [
   {
     id: "01",
     title: "知道的人越少越好",
-    desc: "规则、参数和权重执行[[「最小范围知晓」]]，不许外传，并定期离线备份。",
+    desc: "规则、参数和权重执行[[「最小范围知晓」]]，禁止外传，并定期离线备份。",
   },
   {
     id: "02",
@@ -81,7 +81,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去[[流程不全、衔接靠人]]，大量关键动作散在群聊和线下，整体难追溯。",
+          summary: "过去[[流程不完整、环节衔接依赖人工]]，大量关键动作散在群聊和线下，整体难追溯。",
           points: [
             { label: "流程断在线下", text: "上标、复审、违规等环节[[靠群里报单和口头协同]]，人工跨后台交接，效率低且易漏。" },
             { label: "环节缺前缺后", text: "流程停在单一审核出款动作，[[缺少前置预警、放款前复核与事后复盘]]，问题难纠偏。" },
@@ -173,7 +173,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             className="w-full h-full select-none block"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="云盾审核流程图：01上标前置打标，02审核风险算分（未超线低风险秒放，转人工至03派单与初审），初审通过经复审策略判定（无需复审通过，转复审至04复审），通过或拒绝后衔接05违规策略扫描、预警、警告记档与接口扣款；主流程下方独立设置06复盘迭代节点，每周回溯500+样本校准并同步更新策略"
+            aria-label="云盾审核流程图：01上标前置打标，02审核风险算分（未超线低风险自动放行，转人工至03派单与初审），初审通过经复审策略判定（无需复审通过，转复审至04复审），通过或拒绝后衔接05违规策略扫描、预警、警告记档与接口扣款；主流程下方独立设置06复盘迭代节点，每周回溯500+样本校准并同步更新策略"
           >
             {/* 背景微导区：上轨（通过与违规预警）、中轨（审核主干） */}
             <rect x="18" y="22" width="1324" height="94" fill="#faf9f6" fillOpacity="0.65" />
@@ -217,7 +217,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             <polygon points="957.5,47 964,50 957.5,53" fill="#1b3b82" />
             <rect x="284" y="38" width="188" height="22" fill="#faf9f6" />
             <text x="290" y="54" textAnchor="start" fill="#1b3b82" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              未超线（低风险秒级自动放行）
+              未超线（低风险自动放行）
             </text>
 
             {/* 02 审核(转人工) -> 03 派单 */}
@@ -448,7 +448,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             <div className="grid grid-cols-2 gap-3 text-[14.5px]">
               <div>
                 <span className="text-[#423e3a]">未超线</span>
-                <div className="font-bold text-[#1b3b82] mt-0.5">➔ 秒级通过放行</div>
+                <div className="font-bold text-[#1b3b82] mt-0.5">➔ 自动通过放行</div>
               </div>
               <div>
                 <span className="text-[#423e3a]">超线 / 组合</span>

@@ -27,14 +27,14 @@ const governanceCategories = [
     name: "日常讨论群",
     status: "100% 收紧",
     isDone: true,
-    measure: "控制进群和发言权限，只作日常沟通，[[不许在群里发风控单据]]。",
+    measure: "控制进群和发言权限，仅作日常沟通，[[禁止在群内发送风控单据]]。",
   },
   {
     id: "03",
     name: "高敏审核群",
     status: "100% 转工单",
     isDone: true,
-    measure: "红利、扣款、复审、上标、禁用等高敏业务[[全部搬到后台工单]]。",
+    measure: "红利、扣款、复审、上标、禁用等高敏业务[[全部转入后台工单]]。",
   },
   {
     id: "04",
@@ -190,7 +190,7 @@ export const TgGovernanceSection: React.FC = () => {
           {/* 右侧：源头改法减单原则 */}
           <div className="lg:col-span-5 bg-[#efece4] p-5 sm:p-6 flex flex-col justify-between gap-3.5">
             <div className="text-[16px] font-bold text-[#141413]">
-              从源头减少单量，不盲目加新工单
+              从源头减少单量，避免新增冗余工单
             </div>
             <div className="divide-y divide-[#e5dfd4] flex-1 flex flex-col justify-between">
               {sourceFixes.map((item) => (

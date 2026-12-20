@@ -221,7 +221,7 @@ interface UnifiedCoreDimension {
 
 const phasedOutcomeDimensions: UnifiedCoreDimension[] = [
   { title: "人效", desc: "在职人数 · 人均单量" },
-  { title: "时效", desc: "系统秒出 · 全盘时长" },
+  { title: "时效", desc: "系统直出 · 全盘时长" },
   { title: "质量", desc: "质检差错率 · 差错额" },
 ];
 
@@ -234,7 +234,7 @@ const coreConcepts: ConceptShiftItem[] = [
     index: "01",
     anchorId: "section-0.1-concept-1",
     name: "从盯拦截耗时，改为看整体质效",
-    problemTitle: "只考核拦截金额或硬压人工时长，**指标失真且容易带偏方向**。",
+    problemTitle: "仅考核拦截金额或压缩人工时长，**指标失真且易偏离风控目标**。",
     whyPoints: [
       {
         num: "01",
@@ -253,28 +253,28 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "02",
         label: "时效要看整体",
-        text: "时效是全盘结果；复杂单不能硬压人工，应靠[[系统秒放拉低整体均长]]。",
+        text: "时效是全盘结果；复杂单不宜压缩人工时长，通过[[系统自动放行降低整体均长]]。",
       },
       {
         num: "03",
         label: "考核容易带偏动作",
-        text: "唯拦截额考核易让人[[只顾事后拦截、轻事前堵漏]]，问题越攒越多。",
+        text: "唯拦截额考核易导向[[重事后拦截、轻事前预防]]，问题持续累积。",
       },
     ],
     nowTitle: "看单笔质量和整体时效",
     nowDesc:
-      "不再只比拦截额和人工速度：用[[质检差错率]]保证审得准，用[[系统秒放]]缩短整体处理时间。",
+      "不再只比拦截额和人工速度：用[[质检差错率]]衡量准确度，用[[系统自动放行]]缩短整体处理时间。",
   },
   {
     index: "02",
     anchorId: "section-0.1-concept-2",
-    name: "从靠人审，改为系统策略为主",
-    problemTitle: "过度依赖人数和个人经验，**标准不统一、风险大、成本也高**。",
+    name: "从依赖人工，转为系统策略为主",
+    problemTitle: "过度依赖人数和个人经验，**标准不统一、风险大、成本高**。",
     whyPoints: [
       {
         num: "01",
         label: "标准不稳、经验会走",
-        text: "人工判断因人而异，[[人走了经验也流失]]；人越多，信息外泄风险越高。",
+        text: "人工判断因人而异，[[人员变动易造成经验流失]]；人员规模越大，信息外泄风险越高。",
       },
       {
         num: "02",
@@ -284,10 +284,10 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "03",
         label: "成本固定、无法复用",
-        text: "人力是长期固定支出且伴随管理风险，[[难沉淀为可复用的规则]]。",
+        text: "人力属长期固定支出且伴随管理风险，[[难转化为可复用的系统规则]]。",
       },
     ],
-    nowTitle: "系统先审，人工盯高危",
+    nowTitle: "系统初筛，人工处理高危",
     nowDesc:
       "[[先把数据修准，再用云盾规则审核]]：低风险单系统直接放行，高危单交人工细查，经验不断写成规则。",
   },
@@ -295,22 +295,22 @@ const coreConcepts: ConceptShiftItem[] = [
     index: "03",
     anchorId: "section-0.1-concept-3",
     name: "从管审核，改为看全平台安全",
-    problemTitle: "**只盯审核内部远远不够**，过往安全零散且被动，存在不少盲区。",
+    problemTitle: "**仅覆盖审核部门存在盲区**，过往安全措施分散且偏重事后处理。",
     whyPoints: [
       {
         num: "01",
-        label: "各自为战有盲区",
-        text: "过去只管审核部门自己，[[不同部门和系统各管各的]]，跨出去就没人盯。",
+        label: "跨部门存在盲区",
+        text: "过去管理范围局限于审核部门，[[不同部门和系统各自维护]]，跨边界缺少统筹。",
       },
       {
         num: "02",
         label: "敏感信息分散漏管",
-        text: "[[敏感信息散落各模块]]和独立系统，分散维护、标准不一，极易漏管。",
+        text: "[[敏感信息分散在各模块]]和独立系统中，标准不一，容易出现遗漏。",
       },
       {
         num: "03",
         label: "缺少日常检查",
-        text: "缺独立日常巡检和[[越权拦截]]，往往出了事才追责，无法提前止损。",
+        text: "缺少独立的日常巡检和[[越权拦截]]，通常在异常发生后才追责，难以提前发现。",
       },
     ],
     nowTitle: "共建 L0–L3 四层安全防线",
@@ -393,7 +393,7 @@ export const AnnualSummarySection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[16.5px] text-[#292524] leading-[1.75] font-normal">
             {highlightNumbers(
-              "今年对齐的目标是：在[[保障信息安全底线]]的前提下，用[[更少的人工、更少的差错、更短的耗时]]把单审好。围绕改考核、上系统、管安全三件事，从「靠人堆」转向[[「系统先审、人工盯高危、按层管安全」]]。"
+              "年度目标：在[[守住信息安全底线]]的前提下，以[[更少的人力、更低的差错、更短的耗时]]完成审核。围绕改考核、上系统、管安全三项工作，从「人力堆叠」转向[[「系统初筛、人工处理高危、分层管控安全」]]。"
             )}
           </p>
         </div>
@@ -631,7 +631,7 @@ export const AnnualSummarySection: React.FC = () => {
             <span className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span>0.2 全年：核心指标完成情况</span>
               <span className="text-[16px] sm:text-[18px] font-semibold text-[#1b3b82] tracking-normal">
-                · 阶段进展与现存短板
+                · 改善明显，仍需提升
               </span>
             </span>
           }
@@ -643,7 +643,7 @@ export const AnnualSummarySection: React.FC = () => {
             {highlightNumbers("年内将系统规则扩充至 [[52 项]]、风控特征扩充至 [[108 项]]，搭起 L0–L3 防线框架；在职人数（[[-32.1%]]）、加权单均时长（[[-28.2%]]）及系统口径差错比例（[[-50.7%]]）均较年初下降。")}
           </p>
           <p className="text-[15.5px] sm:text-[16px] text-[#423e3a] leading-relaxed font-normal">
-            {highlightNumbers("现存缺陷同样突出：[[人工审核差错率仍远高于系统]]（11 月人工 [[0.764%]] vs 系统 [[0.071%]]），部分原因来自底层流水口径偏差与硬卡时长。")}
+            {highlightNumbers("待改进项：[[人工审核差错率仍明显高于系统]]（11 月人工 [[0.764%]] vs 系统 [[0.071%]]）。")}
           </p>
         </div>
 

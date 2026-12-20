@@ -28,7 +28,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
         <ChapterTitle
           className="pt-1 pb-0 shrink-0"
           lead={highlightNumbers(
-            "清退全部外包和远程人员，改为[[按组比拼质量和效率]]；常规单交给系统自动处理，[[场地全职集中审高危和疑难单]]。"
+            "清退外包和远程人员（共 [[217 人]]），调整为[[按组考核质量和效率]]；常规单由系统自动处理，[[场地全职集中处理高危和疑难单]]。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">1.0</span>组织升级
@@ -40,7 +40,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-2.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "单靠管人难压降差错和尺度波动，今年[[从系统切入]]，用统一规则承接常规单，[[把人力腾给高危与疑难单]]。"
+            "针对人工管理难以降低差错和尺度波动的问题，今年[[从系统切入]]，以统一规则承接常规单，[[人力集中处理高危与疑难单]]。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">2.0</span>会员云盾审核
@@ -52,7 +52,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-3.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "单靠人工对接和线下汇总易出现人情单与尺度波动，今年先[[规范派单留痕并补齐数据]]，[[系统审核与预警仍在对齐人工标准]]。"
+            "针对人工对接和线下汇总带来的违规审核和信息安全风险，今年先[[完成随机派单、线上留痕与数据补齐]]，[[系统审核与预警仍在对齐人工标准]]。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">3.0</span>代理云盾审核
@@ -64,7 +64,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-4.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "只盯审核口和事后追查易留跨部门盲区，今年[[按四层防线梳理权限、字段与线下流转]]，先落核心环节并建立日巡，[[减少高敏信息暴露与无痕流转]]。"
+            "针对跨部门权限过宽、字段分散和线下流转风险，今年[[按四层架构梳理权限、字段与工单]]，L2/L3 已常态运行，L0/L1 按计划推进，[[减少高敏信息暴露与无痕流转]]。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">4.0</span>信息安全
@@ -76,7 +76,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-5.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "云盾与信息安全主干虽已搭起，但底层数据、跨系统权限和新风险短板仍在；后续[[在既有框架下继续补齐细节]]，并跟踪 AI 实时套利等新型手段，[[逐步向「稳定期」靠拢]]。"
+            "云盾与信息安全主干框架已建立，后续[[在既有框架下补齐短板]]，跟踪 AI 实时套利等新型手段，[[向「稳定期」推进]]。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">5.0</span>后续计划

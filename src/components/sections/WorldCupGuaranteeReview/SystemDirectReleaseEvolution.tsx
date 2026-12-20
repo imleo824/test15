@@ -8,7 +8,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "系统直出已经从 1–8 月加权均值 [[47.6%]]（下图按 [[50.0%]] 示意）提到了 [[65.0%]]，普通低风险单基本秒放。再往高处提会越来越难——[[每多放 1 个点，漏放风险和调规则的难度都会明显上升]]，得稳着来。"
+              "系统直出已由 1–8 月加权均值 [[47.6%]]（下图按 [[50.0%]] 示意）提升至 [[65.0%]]，低风险常规单由系统自动放行。继续提高占比后，[[每增加 1 个百分点，漏放风险与规则调优难度均会上升]]。"
             )}
           </p>
         </div>
@@ -27,9 +27,9 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
             </p>
           </div>
           <div className="bg-[#efece4] p-5 space-y-2">
-            <div className="text-[14.5px] font-bold text-[#9a3412]">主要难点 · 每升 1 点都要小心</div>
+            <div className="text-[14.5px] font-bold text-[#9a3412]">推进约束 · 控制误放风险</div>
             <p className="text-[15px] text-[#292524] leading-[1.7]">
-              {highlightNumbers("剩下的单子多是灰产边缘场景，每提 [[1 个点]]都可能直接赔钱，必须靠[[每周抽检控制误放]]。")}
+              {highlightNumbers("剩余订单多涉及灰产边缘场景，每提升 [[1 个百分点]]均伴随资金损失风险，需配合[[每周抽检控制误放]]。")}
             </p>
           </div>
         </div>

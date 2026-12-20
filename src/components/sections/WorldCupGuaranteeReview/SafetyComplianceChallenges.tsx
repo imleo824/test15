@@ -37,7 +37,7 @@ const l1ConvergenceGaps: SecurityChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "待统一管理",
-    detail: "部分敏感字段散在各个业务页面和财务中台等独立系统里，[[统一管容易漏]]，维护也费劲。",
+    detail: "部分敏感字段散在各业务页面和财务中台等独立系统中，[[统一管理易遗漏]]，维护成本较高。",
   },
   {
     id: "02",

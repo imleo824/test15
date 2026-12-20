@@ -247,7 +247,7 @@
   }
 
   .report-chapter-title > p {
-    max-width: 58rem;
+    max-width: none;
   }
 
   .report-section-header {
@@ -326,7 +326,7 @@
     color: var(--report-body);
     line-height: 1.74;
     font-size: inherit;
-    max-width: 58rem;
+    max-width: none;
     text-wrap: pretty;
   }
 
@@ -377,7 +377,7 @@
   }
 
   .report-thesis-rule > p {
-    max-width: 58rem;
+    max-width: none;
     text-wrap: pretty;
   }
 

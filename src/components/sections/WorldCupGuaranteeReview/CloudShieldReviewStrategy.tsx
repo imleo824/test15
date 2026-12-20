@@ -15,7 +15,7 @@ const triggerTracks: ReviewTriggerTrack[] = [
   {
     index: "01",
     title: "高危风险订单",
-    subtitle: "止损 · 盯住大额赔付",
+    subtitle: "止损 · 复核大额赔付",
     basis:
       "初审通过后，系统判定为「高风险」且「盈利多或红利高」的订单，自动转入复审列表。",
     goal:
@@ -42,7 +42,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去[[没有复审环节]]，初审通过即直接进入财务出款，[[异常只能等钱放出去后再追查]]。",
+          summary: "过去[[没有复审环节]]，初审通过即直接进入财务出款，[[异常仅能在出款后追查]]。",
           points: [
             { label: "缺少出款前止损", text: "初审单边放行后直达财务出款，高风险且盈利多或红利高的订单缺少二次拦截。" },
             { label: "缺少随机稽查", text: "无随机抽查环节，难以及时发现违规出款，也难定位并处理经常出错的人员。" },
@@ -108,7 +108,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">哪些订单被复审</h4>
           </div>
           <span className="text-[14px] font-medium text-[#1b3b82]">
-            双维策略筛单 · 没有固定「必复」，全靠策略动态控制
+            双维策略筛单 · 动态控制复审范围
           </span>
         </div>
 
@@ -259,15 +259,15 @@ export const CloudShieldReviewStrategy: React.FC = () => {
         </div>
       </div>
 
-      {/* 04 · 终极目标 */}
+      {/* 04 · 长期目标 */}
       <div className="space-y-3.5 tabular-nums">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
           <div className="flex items-baseline gap-2.5">
             <span className="text-[14px] font-bold text-[#1b3b82]">04</span>
-            <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">终极目标</h4>
+            <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">长期目标</h4>
           </div>
           <span className="text-[14px] text-[#423e3a]">
-            长期方向：从「人工复审」升级为「系统自动质检」
+            演进方向：从「人工复审」升级为「系统自动质检」
           </span>
         </div>
 
@@ -275,16 +275,16 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           {/* 演进过程：事后质检 → 事前复审 → 事前拦截 */}
           <div className="space-y-2.5">
             <div className="text-[13.5px] font-semibold text-[#423e3a]">
-              演进过程（从靠人兜底到靠系统拦截）
+              演进过程（从人工复核到系统拦截）
             </div>
             <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch gap-2.5 sm:gap-3">
               <div className="bg-[#faf9f6] border-t-2 border-[#8a8275] p-4 flex flex-col gap-1.5">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[13px] font-semibold text-[#4f4a45]">阶段 01 · 过去</span>
-                  <span className="text-[13px] font-semibold text-[#4f4a45]">靠人</span>
+                  <span className="text-[13px] font-semibold text-[#4f4a45]">人工</span>
                 </div>
                 <div className="text-[17px] font-bold text-[#423e3a]">事后质检</div>
-                <div className="text-[14px] text-[#4f4a45]">已经损失，放款后再追查</div>
+                <div className="text-[14px] text-[#4f4a45]">放款后再追查异常</div>
               </div>
 
               <div className="flex items-center justify-center text-[#4f4a45] font-bold text-[18px] py-0.5 md:py-0" aria-hidden="true">
@@ -295,10 +295,10 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               <div className="bg-[#faf9f6] border-t-2 border-[#0f766e] p-4 flex flex-col gap-1.5">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[13px] font-semibold text-[#0f766e]">阶段 02 · 当前</span>
-                  <span className="text-[13px] font-semibold text-[#0f766e]">靠人</span>
+                  <span className="text-[13px] font-semibold text-[#0f766e]">人工</span>
                 </div>
                 <div className="text-[17px] font-bold text-[#141413]">事前复审</div>
-                <div className="text-[14px] text-[#292524]">降低损失，人工放款前兜底</div>
+                <div className="text-[14px] text-[#292524]">放款前人工复核拦截</div>
               </div>
 
               <div className="flex items-center justify-center text-[#1b3b82] font-bold text-[18px] py-0.5 md:py-0" aria-hidden="true">
@@ -308,11 +308,11 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
               <div className="bg-[#faf9f6] border-t-2 border-[#1b3b82] p-4 flex flex-col gap-1.5">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[13px] font-semibold text-[#1b3b82]">阶段 03 · 终极目标</span>
-                  <span className="text-[13px] font-bold text-[#1b3b82]">靠系统</span>
+                  <span className="text-[13px] font-semibold text-[#1b3b82]">阶段 03 · 长期目标</span>
+                  <span className="text-[13px] font-bold text-[#1b3b82]">系统</span>
                 </div>
                 <div className="text-[17px] font-bold text-[#1b3b82]">事前拦截</div>
-                <div className="text-[14px] text-[#141413] font-medium">降低损失，命中直接强制挂起</div>
+                <div className="text-[14px] text-[#141413] font-medium">命中后直接强制挂起</div>
               </div>
             </div>
           </div>
@@ -328,14 +328,14 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                 </span>
                 <span className="text-[14px] font-bold text-[#1b3b82]">➔</span>
                 <strong className="text-[20px] sm:text-[22px] font-bold text-[#1b3b82] leading-tight tracking-tight">
-                  实锤 ≥ 70% 直接强制挂起
+                  确认违规率 ≥ 70% 直接强制挂起
                 </strong>
               </div>
             </div>
 
             <p className="lg:col-span-6 text-[15px] text-[#292524] leading-[1.7] lg:pl-4">
               {highlightNumbers(
-                "当前转到复审的单子，实锤有问题的准确率要逐步提升；直到达到 [[70% 以上]] 后，这类单子不再进入复审，直接由系统[[强制挂起处理]]。"
+                "当前转入复审订单的违规确认准确率需持续提升；达到 [[70% 以上]] 后，此类订单不再转入复审，直接由系统[[强制挂起处理]]。"
               )}
             </p>
           </div>
@@ -343,22 +343,22 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
             <div className="bg-[#faf9f6] border-t-2 border-[#1b3b82] p-4 sm:p-5 flex flex-col gap-2">
               <div className="text-[14px] font-bold text-[#1b3b82]">
-                01 · 流程跃迁（不再绕道复审）
+                01 · 流程调整（不再转入复审）
               </div>
               <p className="text-[14.5px] text-[#292524] leading-[1.7]">
                 {highlightNumbers(
-                  "现阶段命中策略的单子先转人工复审兜底；当实锤问题准确率稳在 [[70% 以上]]，同类单子直接强制挂起处置，减少重复人工复核。"
+                  "现阶段命中策略的订单先转人工复审确认；当违规确认准确率稳定在 [[70% 以上]]，同类订单直接强制挂起处置，减少重复人工复核。"
                 )}
               </p>
             </div>
 
             <div className="bg-[#faf9f6] border-t-2 border-[#0f766e] p-4 sm:p-5 flex flex-col gap-2">
               <div className="text-[14px] font-bold text-[#0f766e]">
-                02 · 本质升级（系统自动全量质检）
+                02 · 机制升级（系统自动全量质检）
               </div>
               <p className="text-[14.5px] text-[#292524] leading-[1.7]">
                 {highlightNumbers(
-                  "本质是把人审质检升级为[[系统自动质检]]：系统按既定规则运行，[[可减少人工状态波动并覆盖全量订单]]，但前提仍是规则本身准确、无重大盲区。"
+                  "将人工抽样质检逐步升级为[[系统自动质检]]：按既定规则运行，[[可减少人工状态波动并覆盖全量订单]]，前提仍是规则本身准确且无重大盲区。"
                 )}
               </p>
             </div>

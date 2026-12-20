@@ -260,25 +260,25 @@ export const CloudShieldReportSection: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
         <div className="bg-[#efece4] p-5 sm:p-6 space-y-2">
           <div className="text-[14px] font-semibold text-[#1b3b82] tabular-nums">
-            01 审核效率问题 · 一屏替代反复查表
+            01 审核效率 · 一屏替代反复查表
           </div>
           <div className="text-[16.5px] font-bold text-[#141413]">
-            输入账号直接展示云盾报告，终结跨页面来回查询汇总
+            输入账号直接展示云盾报告，减少跨页面查询汇总
           </div>
           <p className="text-[15px] text-[#292524] leading-[1.7]">
-            {highlightNumbers("取代过去在会员、输赢、关联、红利、风控标签等多模块反复点击拼凑的低效模式，[[单账号一页直出全维度判定依据]]。")}
+            {highlightNumbers("替代过去在会员、输赢、关联、红利、风控标签等多模块反复切换汇总的方式，[[单账号一页呈现主要判定依据]]。")}
           </p>
         </div>
 
         <div className="bg-[#efece4] p-5 sm:p-6 space-y-2">
           <div className="text-[14px] font-semibold text-[#1b3b82] tabular-nums">
-            02 审核标准化问题 · 风险结论不因人而异
+            02 审核标准化 · 减少结论因人而异
           </div>
           <div className="text-[16.5px] font-bold text-[#141413]">
-            逐步转为默认只看一份报告，全员拉齐判定尺度
+            逐步转为默认查阅同一报告，统一判定尺度
           </div>
           <p className="text-[15px] text-[#292524] leading-[1.7]">
-            {highlightNumbers("统一报告模板与客观维度特征，[[统一风险事实与等级判定口径，减少因人而异的判断偏差]]。")}
+            {highlightNumbers("统一报告模板与客观维度特征，[[对齐风险事实与等级判定口径，减少主观判断偏差]]。")}
           </p>
         </div>
       </div>

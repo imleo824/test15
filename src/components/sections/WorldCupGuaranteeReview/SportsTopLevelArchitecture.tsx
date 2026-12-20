@@ -6,7 +6,7 @@ const sportsProcessRows = [
   {
     id: "01",
     stage: "预警上标",
-    before: "没有赛前预警和跨站自动打标，全靠人工在群里零散报备",
+    before: "缺少赛前预警和跨站自动打标，依赖人工在群内零散报备",
     now: "早盘/滚球抽水 [[8/10]]、限额提前分级；赛前 [[5/3/1h]] 盯盘预警，提款前自动打标",
   },
   {
@@ -631,7 +631,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             <line x1="1142" y1="296" x2="1202" y2="296" stroke="#141413" strokeWidth="1.35" />
             <polygon points="1201.5,293 1208,296 1201.5,299" fill="#141413" />
             <text x="1175" y="286" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              坐实
+              确认
             </text>
             <g>
               <rect x="1208" y="264" width="128" height="58" fill="#141413" />
