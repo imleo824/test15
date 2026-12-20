@@ -52,7 +52,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-3.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "[[人工派单与人工审核]]已解决；系统审核 1.0 尚未对齐人工，下阶段重点做好[[系统审核、违规预警与代理打负识别]]。"
+            "单靠人工对接和线下汇总难防人情单与尺度波动，今年[[选择从派单与系统切入]]，先规范留痕并补齐数据，[[再逐步推进机审对齐与违规预警]]。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">3.0</span>代理云盾审核
@@ -64,7 +64,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-4.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "按「L0 源头权限 — L1 信息管理 — L2 工单流转 — L3 独立巡检」[[搭好四层防线]]（L2/L3 已日常运行，L0/L1 按计划推进），统一字段、收紧权限并减少群聊传图。"
+            "只盯审核口和事后追查难防全平台盲区，今年[[选择从源头到巡检体系化收口]]，用四层防线管住权限、字段和群聊流转，[[把泄密风险拦在发生之前]]。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">4.0</span>安全合规

@@ -234,7 +234,7 @@ const coreConcepts: ConceptShiftItem[] = [
     index: "01",
     anchorId: "section-0.1-concept-1",
     name: "不再只看拦截额和单人耗时，改为看整体质量和效率",
-    problemTitle: "只考核拦截金额或硬压人工时长，**指标不准，也容易把工作方向带偏**。",
+    problemTitle: "只考核拦截金额或硬压人工时长，**指标失真且容易带偏方向**。",
     whyPoints: [
       {
         num: "01",
@@ -242,23 +242,23 @@ const coreConcepts: ConceptShiftItem[] = [
         text: (
           <>
             <strong className="font-bold text-[#141413]">
-              拦截额 = (提款 + 红利) ×{" "}
-              <span className="text-[#9a3412]">套利规模↓</span> ×{" "}
+              拦截额=(提款+红利)×<span className="text-[#9a3412]">套利规模↓</span>×
               <span className="text-[#0f766e]">风控质量↑</span>
             </strong>
-            ；前两项不受风控控制，风控只能决定自身质量（且防得越严套利越少），单看拦截金额高低不准确。
+            <br />
+            前两项不可控，质量越高套利会越少，单看失真。
           </>
         ),
       },
       {
         num: "02",
         label: "时效要看整体",
-        text: "时效是全盘结果；复杂单不能靠硬压人工抢速度，而是靠[[系统秒放把整体均长拉低]]。",
+        text: "时效是全盘结果；复杂单不能硬压人工，应靠[[系统秒放拉低整体均长]]。",
       },
       {
         num: "03",
         label: "考核容易带偏动作",
-        text: "考核拦截额为核心，容易让人[[只顾事后拦截、不愿提前堵漏]]，问题反而越攒越多。",
+        text: "唯拦截额考核易让人[[只顾事后拦截、轻事前堵漏]]，问题越攒越多。",
       },
     ],
     nowTitle: "看单笔质量和整体时效",
@@ -274,17 +274,17 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "01",
         label: "标准不稳、经验会走",
-        text: "人工判断因人而异，[[人走了经验也跟着流失]]；人越多，信息外泄风险越大。",
+        text: "人工判断因人而异，[[人走了经验也流失]]；人越多，信息外泄风险越高。",
       },
       {
         num: "02",
         label: "搬迁和停摆成本高",
-        text: "遇到环境或政策变化需要调整办公时，大团队很难快速迁移，[[容易影响正常出款]]。",
+        text: "遇环境或政策变化需调整办公时，大团队难快速迁移，[[易影响出款]]。",
       },
       {
         num: "03",
         label: "成本固定、无法复用",
-        text: "人力是长期固定支出，还伴随管理风险，[[不能变成可以反复使用的规则]]。",
+        text: "人力是长期固定支出且伴随管理风险，[[难沉淀为可复用的规则]]。",
       },
     ],
     nowTitle: "系统先审，人工盯高危",
@@ -295,22 +295,22 @@ const coreConcepts: ConceptShiftItem[] = [
     index: "03",
     anchorId: "section-0.1-concept-3",
     name: "从只管审核口，改为管全平台信息安全",
-    problemTitle: "**只盯审核内部远远不够**，过去安全零散、多是出事后再补，存在不少盲区。",
+    problemTitle: "**只盯审核内部远远不够**，过往安全零散且被动，存在不少盲区。",
     whyPoints: [
       {
         num: "01",
         label: "各自为战有盲区",
-        text: "过去只管审核部门自己，[[不同部门和系统各管各的]]，跨过去就没人盯。",
+        text: "过去只管审核部门自己，[[不同部门和系统各管各的]]，跨出去就没人盯。",
       },
       {
         num: "02",
         label: "敏感信息分散漏管",
-        text: "[[敏感信息散落在不同模块]]和独立系统，各点分散维护、脱敏和权限标准不统一，容易漏管。",
+        text: "[[敏感信息散落各模块]]和独立系统，分散维护、标准不一，极易漏管。",
       },
       {
         num: "03",
         label: "缺少日常检查",
-        text: "没有独立的日常巡检和[[越权拦截]]，往往等出了问题才追责，没法提前拦下。",
+        text: "缺独立日常巡检和[[越权拦截]]，往往出了事才追责，无法提前止损。",
       },
     ],
     nowTitle: "共建 L0–L3 四层安全防线",
@@ -451,8 +451,10 @@ export const AnnualSummarySection: React.FC = () => {
                     <div
                       key={`${concept.index}-${pt.label}`}
                       className={`${colPos} ${pointRowClasses[pIdx]} border-l border-l-[#e5dfd4] ${
-                        isFirst ? "border-t border-t-[#e5dfd4] pt-3.5" : "pt-2.5"
-                      } ${isLast ? "pb-5" : "pb-3"} px-5 xl:px-6 flex flex-col justify-start text-[15px] leading-[1.7] tabular-nums`}
+                        isFirst
+                          ? "border-t border-t-[#e5dfd4] pt-3.5"
+                          : "border-t border-t-[#e5dfd4]/60 pt-3.5"
+                      } ${isLast ? "pb-5" : "pb-3.5"} px-5 xl:px-6 flex flex-col justify-start text-[14.5px] xl:text-[15px] leading-[1.68] tabular-nums`}
                     >
                       <div className="font-bold text-[#141413] mb-0.5">
                         <span className="text-[#4f4a45] mr-1.5 tabular-nums">{pt.num}</span>
