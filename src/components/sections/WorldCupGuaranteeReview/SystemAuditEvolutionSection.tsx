@@ -30,7 +30,7 @@ const cloudShieldProblems: ConciseStageBlock = {
     },
     {
       label: "数据和系统基础薄弱",
-      text: "原始数据分散、口径不一，部分业务仍依赖群聊和表格，[[系统支撑不足、规则难直接落地]]。",
+      text: "原始数据分散、口径不一，部分业务仍依赖群聊和表格，[[系统支撑不足、规则难以直接执行]]。",
     },
   ],
 };
@@ -183,7 +183,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                     <div className="border-t border-[#d9d2c5] pt-3 space-y-2.5">
                       {card.rows.map((row) => (
                         <div key={`${card.index}-${row.label}`} className="space-y-0.5">
-                          <div className="flex items-baseline justify-between gap-1.5 text-[12.5px] 2xl:text-[13px]">
+                          <div className="flex items-baseline justify-between gap-1.5 text-[13px] 2xl:text-[13.5px]">
                             <span className="font-medium text-[#423e3a]">{row.label}</span>
                             <span className={`font-semibold whitespace-nowrap ${card.accentClass}`}>
                               {row.delta}

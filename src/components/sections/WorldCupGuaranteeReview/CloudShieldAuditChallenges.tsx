@@ -19,7 +19,7 @@ const systemSpecificItems: ChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "开发中",
-    detail: "换了身份、跨平台联合对打很隐蔽，只看单个平台的数据还不够发现。",
+    detail: "更换身份跨平台联合对打较为隐蔽，仅依赖单平台数据难以识别。",
   },
   {
     id: "02",
@@ -27,7 +27,7 @@ const systemSpecificItems: ChallengeItem[] = [
     difficulty: "大",
     frequency: "低",
     status: "开发中",
-    detail: "三方场馆偶尔异常派彩或余额多出钱，对账接口还缺提前检查和拦截。",
+    detail: "三方场馆偶发异常派彩或余额异常增加，对账接口尚缺前置校验与拦截。",
   },
 ];
 
@@ -45,7 +45,7 @@ const manualSpecificItems: ChallengeItem[] = [
     title: "审核质量追责偏轻",
     difficulty: "中",
     frequency: "高",
-    status: "待制度落地",
+    status: "待制度执行",
     detail: "质检差错缺少对应的分级处罚与淘汰机制，管理约束不足。",
   },
 ];
@@ -57,7 +57,7 @@ const sharedProblemItems: ChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "待规则清理",
-    detail: "几十条口头规则（比如代存算红利、额外流水）系统认不了，也拖慢人工审核及遗漏导致出错。",
+    detail: "数十条口头规则（如代存算红利、额外流水）系统无法识别，拖慢人工核对并易遗漏出错。",
   },
   {
     id: "02",
@@ -65,7 +65,7 @@ const sharedProblemItems: ChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "待技术解决",
-    detail: "系统自动算的流水一直有偏差，人工核对很容易算错（11 月去掉流水差错后，人工差错率从 [[0.764% 降到 0.171%]]）。",
+    detail: "系统自动计算的流水存在偏差，易导致人工核对出错（11 月剔除流水差错后，人工差错率由 [[0.764% 降至 0.171%]]）。",
   },
 ];
 
@@ -224,12 +224,12 @@ export const CloudShieldAuditChallenges: React.FC = () => {
           <div className="space-y-3 text-[14.5px] sm:text-[15px] text-[#292524] leading-[1.72]">
             <p>
               {highlightNumbers(
-                "以 11 月实测质检数据为例：人工含流水差错率是 [[0.764%]]（12,852 错 / 168.3 万单），去掉流水计算后降到 [[0.171%]]，[[降了 77.6%（不到原来的 1/4）]]。"
+                "以 11 月实测质检数据为例：人工含流水差错率为 [[0.764%]]（12,852 错 / 168.3 万单），剔除流水差错后降至 [[0.171%]]，[[下降 77.6%（不足原来的 1/4）]]。"
               )}
             </p>
             <p>
               {highlightNumbers(
-                "同期云盾系统含流水差错率只有 [[0.071%]]（约为人工的 [[1/11]]）、不含流水只有 [[0.051%]]（不足人工的 [[1/3]]）；[[先把系统流水算准]]，是现在减少人工错单最管用的办法。"
+                "同期云盾系统含流水差错率为 [[0.071%]]（约为人工的 [[1/11]]）、剔除流水后为 [[0.051%]]（不足人工的 [[1/3]]）；[[校准系统流水]]是当前降低人工差错率的首要措施。"
               )}
             </p>
           </div>

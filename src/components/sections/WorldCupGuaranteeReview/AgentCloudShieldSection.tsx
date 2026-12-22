@@ -455,9 +455,9 @@ export const AgentCloudShieldSection: React.FC = () => {
                   </div>
 
                   {/* 极简流向示意：会员赢钱 ➔ 代理拿佣金 */}
-                  <div className="bg-[#faf9f6] px-4 py-3 flex items-center justify-between gap-3 text-[14px]">
+                  <div className="bg-[#faf9f6] px-4 py-3 flex items-center justify-between gap-3 text-[14.5px]">
                     <div className="min-w-0">
-                      <div className="text-[12.5px] text-[#4f4a45]">会员端</div>
+                      <div className="text-[13.5px] text-[#4f4a45]">会员端</div>
                       <div className="font-bold text-[#141413] mt-0.5 truncate">
                         {sc.memberNode}
                       </div>
@@ -465,13 +465,13 @@ export const AgentCloudShieldSection: React.FC = () => {
 
                     <div className="flex-1 flex items-center gap-1 min-w-[36px] max-w-[92px]" aria-hidden="true">
                       <span className={`h-[1.5px] flex-1 ${sc.arrowColor}`} />
-                      <span className={`text-[13px] leading-none font-bold ${sc.accent}`}>
+                      <span className={`text-[14px] leading-none font-bold ${sc.accent}`}>
                         ›
                       </span>
                     </div>
 
                     <div className="min-w-0 text-right">
-                      <div className="text-[12.5px] text-[#4f4a45]">代理端</div>
+                      <div className="text-[13.5px] text-[#4f4a45]">代理端</div>
                       <div className={`font-bold mt-0.5 truncate ${sc.agentTone}`}>
                         {sc.agentNode}
                       </div>

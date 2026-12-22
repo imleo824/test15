@@ -14,7 +14,7 @@ const difficultyFactors = [
     index: "02",
     dimension: "多站点运营",
     tag: "站点结构",
-    highlight: "跨站多账号并存，关联链路变复杂",
+    highlight: "跨站多账号并存，关联路径交错复杂",
     detail:
       "多站点并行运行，同一主体的行为会分散在不同站点与账号之间，路径彼此交错，[[单站视角很难看清全貌，排查难度明显抬升]]。",
   },
@@ -79,7 +79,7 @@ export const InterceptionScissorValidation: React.FC = () => {
               "按当前阶段走势判断，整体处于[[「成熟期」向「稳定期」过渡]]区间：主干机制已运行，[[风险峰值已跨过]]，常见套利的操作成本明显抬升；后续仍需补齐底层短板并跟进新型隐蔽手段。"
             )}
           </p>
-          <span className="shrink-0 text-[12.5px] font-medium text-[#6e675e] whitespace-nowrap sm:pt-1">
+          <span className="shrink-0 text-[13.5px] font-medium text-[#6e675e] whitespace-nowrap sm:pt-1">
             趋势示意图
           </span>
         </div>
@@ -280,21 +280,21 @@ export const InterceptionScissorValidation: React.FC = () => {
           <circle cx="410" cy="178" r="2.2" fill="#a64b2a" />
           <g fontFamily="var(--font-sans, sans-serif)">
             <rect
-              x="308"
+              x="300"
               y="178"
-              width="180"
-              height="48"
+              width="196"
+              height="52"
               rx="2"
               fill="#faf9f6"
               stroke="#d9d2c5"
               strokeWidth="1"
             />
-            <rect x="308" y="178" width="3" height="48" rx="1" fill="#a64b2a" />
-            <text x="321" y="198" fill="#7a321b" fontSize="12.5" fontWeight="700">
+            <rect x="300" y="178" width="3" height="52" rx="1" fill="#a64b2a" />
+            <text x="313" y="199" fill="#7a321b" fontSize="13.5" fontWeight="700">
               风险峰值 · 已跨过
             </text>
-            <text x="321" y="216" fill="#4f4a45" fontSize="11" fontWeight="500">
-              常见套利成本与暴露风险抬升
+            <text x="313" y="219" fill="#4f4a45" fontSize="12.5" fontWeight="500">
+              常见套利成本与暴露抬升
             </text>
           </g>
 
@@ -304,7 +304,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             y="171"
             textAnchor="end"
             fill="#7a402c"
-            fontSize="11.5"
+            fontSize="13"
             fontWeight="600"
             fontFamily="var(--font-sans, sans-serif)"
             paintOrder="stroke fill"
@@ -321,7 +321,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             y="185"
             textAnchor="middle"
             fill="#7a402c"
-            fontSize="11.5"
+            fontSize="13"
             fontWeight="600"
             fontFamily="var(--font-sans, sans-serif)"
             paintOrder="stroke fill"
@@ -331,49 +331,49 @@ export const InterceptionScissorValidation: React.FC = () => {
             差距趋近收窄
           </text>
 
-          {/* 右侧边缘直标（Economist / Tufte 风格：无图例往返查找、无遮挡） */}
+          {/* 右侧边缘直标（无图例往返查找、无遮挡） */}
           <g fontFamily="var(--font-sans, sans-serif)">
-            <text x="876" y="68" fill="#526580" fontSize="13.5" fontWeight="700">
+            <text x="876" y="68" fill="#526580" fontSize="14" fontWeight="700">
               业务规模
             </text>
-            <text x="876" y="85" fill="#6e675e" fontSize="11.5">
+            <text x="876" y="86" fill="#6e675e" fontSize="12.5">
               高位平稳运行
             </text>
 
             <line x1="864" y1="214" x2="872" y2="207" stroke="#5e5850" strokeWidth="0.9" strokeOpacity="0.55" />
-            <text x="876" y="210" fill="#423e3a" fontSize="13" fontWeight="700">
+            <text x="876" y="210" fill="#423e3a" fontSize="13.5" fontWeight="700">
               客观套利
             </text>
 
             <line x1="864" y1="217" x2="872" y2="225" stroke="#a64b2a" strokeWidth="0.9" strokeOpacity="0.65" />
-            <text x="876" y="230" fill="#8f4226" fontSize="13" fontWeight="700">
+            <text x="876" y="230" fill="#8f4226" fontSize="13.5" fontWeight="700">
               实际拦截
             </text>
-            <text x="876" y="246" fill="#6e675e" fontSize="11.5">
+            <text x="876" y="247" fill="#6e675e" fontSize="12.5">
               趋近贴合
             </text>
           </g>
 
           {/* 底部三阶段定位 */}
           <g fontFamily="var(--font-sans, sans-serif)">
-            <text x="207" y="270" textAnchor="middle" fill="#4f4a45" fontSize="14.5" fontWeight="700">
+            <text x="207" y="270" textAnchor="middle" fill="#4f4a45" fontSize="15" fontWeight="700">
               发展期
             </text>
-            <text x="207" y="290" textAnchor="middle" fill="#6e675e" fontSize="12.5">
+            <text x="207" y="291" textAnchor="middle" fill="#6e675e" fontSize="13">
               人力逐笔追堵，漏控差值大
             </text>
 
-            <text x="515" y="270" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="700">
+            <text x="515" y="270" textAnchor="middle" fill="#1b3b82" fontSize="15" fontWeight="700">
               成熟期
             </text>
-            <text x="515" y="290" textAnchor="middle" fill="#423e3a" fontSize="12.5">
+            <text x="515" y="291" textAnchor="middle" fill="#423e3a" fontSize="13">
               已跨过峰值，差值逐步收窄
             </text>
 
-            <text x="762" y="270" textAnchor="middle" fill="#4f6b67" fontSize="14.5" fontWeight="700">
+            <text x="762" y="270" textAnchor="middle" fill="#4f6b67" fontSize="15" fontWeight="700">
               稳定期
             </text>
-            <text x="762" y="290" textAnchor="middle" fill="#6e675e" fontSize="12.5">
+            <text x="762" y="291" textAnchor="middle" fill="#6e675e" fontSize="13">
               贴近基准，低风险常态运行
             </text>
           </g>

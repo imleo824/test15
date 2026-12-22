@@ -368,9 +368,9 @@ export const PersonnelDistribution: React.FC = () => {
                           ? ((delta / first.payload.total) * 100).toFixed(1)
                           : "0.0";
                         const diffLabel = `Q1 ➔ Q4：${delta} 人（${pct}%）`;
-                        const tipW = 94;
-                        const tipH = 22;
-                        const tipY = Math.max(railY + 18, last.y - 60);
+                        const tipW = 102;
+                        const tipH = 24;
+                        const tipY = Math.max(railY + 18, last.y - 62);
                         const tipX = last.x - tipW / 2;
 
                         return (
@@ -430,10 +430,10 @@ export const PersonnelDistribution: React.FC = () => {
                                 />
                                 <text
                                   x={last.x + 1}
-                                  y={tipY + 15}
+                                  y={tipY + 16.5}
                                   textAnchor="middle"
                                   fill={chartColors.blue}
-                                  fontSize={12.5}
+                                  fontSize={13}
                                   fontWeight={700}
                                   fontFamily="var(--font-sans, sans-serif)"
                                 >

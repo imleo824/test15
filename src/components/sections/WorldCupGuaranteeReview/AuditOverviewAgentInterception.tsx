@@ -293,7 +293,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(
-            "[[佣金套利占比最高、Q4 已回落]]：全年代理累计拦截 [[17,739.2 万]]（[[基础和额外佣金占 66.90%]]）；7–8 月集中清查到峰后，Q4 逐月降到 [[1,015.0 万]]。"
+            "[[佣金套利占比最高、Q4 已回落]]：全年代理累计拦截 [[17,739.2 万]]（[[基础与额外佣金占 66.90%]]）；7–8 月集中清查达峰后，Q4 逐月降至 [[1,015.0 万]]。"
           )}
         </p>
       </div>
@@ -333,7 +333,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         </div>
 
         <p className="text-[15px] text-[#292524] leading-[1.72] border-t border-[#d9d2c5]/70 pt-3.5">
-          {highlightNumbers("波动原因：8 月集中清查 [[MK 真人代理佣金]]，单月拦截冲高到 2,855.5 万；7 月杯赛拉新，[[人头费拦截升到 530.5 万]]；Q4 代理云盾和对倒模型上线后，拦截额逐月降到 1,015.0 万。")}
+          {highlightNumbers("波动原因：8 月集中清查 [[MK 真人代理佣金]]，单月拦截升至 2,855.5 万；7 月杯赛拉新期间，[[人头费拦截升至 530.5 万]]；Q4 代理云盾及对倒模型上线后，拦截额逐月降至 1,015.0 万。")}
         </p>
       </div>
 
@@ -482,7 +482,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 onClick={() => setShowDetailTable((prev) => !prev)}
                 className="bg-[#faf9f6] hover:bg-[#e5dfd4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0 transition-colors"
               >
-                {showDetailTable ? "收起明细账本" : "展开明细账本（12 个月 · 17,739.2 万）"}
+                {showDetailTable ? "收起明细表" : "展开明细表（12 个月 · 17,739.2 万）"}
               </button>
             </div>
           }

@@ -246,7 +246,7 @@ const coreConcepts: ConceptShiftItem[] = [
               <span className="text-[#0f766e]">风控质量↑</span>
             </strong>
             <br />
-            前两项不可控，质量越高套利会越少，单看失真。
+            前两项不可控，质量高套利会少，单看拦截失真。
           </>
         ),
       },
@@ -258,7 +258,7 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "03",
         label: "考核容易带偏动作",
-        text: "唯拦截额易导向[[先放后拦的弊端，产生虚高的指标，但问题没有解决]]",
+        text: "唯拦截额易导向[[先放后拦，指标虚高但问题未解决]]。",
       },
     ],
     nowTitle: "看单笔质量和整体时效",
@@ -289,7 +289,7 @@ const coreConcepts: ConceptShiftItem[] = [
     ],
     nowTitle: "系统初筛，人工处理高危",
     nowDesc:
-      "[[先把数据修准，再用云盾规则审核]]：低风险单系统直接放行，高危单交人工细查，经验不断写成规则。",
+      "[[先完成数据校准，再启用云盾规则审核]]：低风险单由系统直接放行，高危单转交人工复核，持续将核验经验固化为规则。",
   },
   {
     index: "03",
@@ -355,7 +355,7 @@ const renderDimensionRow = (dim: DimensionBlock, idx: number) => (
             安全框架
           </div>
           <div className="text-[15px] font-medium text-[#292524] leading-relaxed">
-            {highlightNumbers("全平台 **L0–L3 四层安全防线**已搭好框架（L2/L3 已日常运行，L0/L1 按计划推进）。")}
+            {highlightNumbers("全平台 **L0–L3 四层安全防线**框架已建立（L2/L3 已日常运行，L0/L1 按计划推进）。")}
           </div>
         </div>
       )}
@@ -379,14 +379,7 @@ export const AnnualSummarySection: React.FC = () => {
         className="report-module-stack scroll-mt-18"
       >
         <ReportSectionHeader
-          title={
-            <span className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span>0.1 年初：推动三个理念变化</span>
-              <span className="text-[16px] sm:text-[18px] font-semibold text-[#1b3b82] tracking-normal">
-                · 理念不变，越做越错
-              </span>
-            </span>
-          }
+          title="0.1 年初：推动三个理念变化"
           rightContent={<SectionTrail nodes={ANNUAL_SUMMARY_NODES} currentIndex={0} />}
         />
 
@@ -627,20 +620,13 @@ export const AnnualSummarySection: React.FC = () => {
         className="report-module-stack scroll-mt-18"
       >
         <ReportSectionHeader
-          title={
-            <span className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span>0.2 全年：核心指标完成情况</span>
-              <span className="text-[16px] sm:text-[18px] font-semibold text-[#1b3b82] tracking-normal">
-                · 改善明显，仍需提升
-              </span>
-            </span>
-          }
+          title="0.2 全年：核心指标完成情况"
           rightContent={<SectionTrail nodes={ANNUAL_SUMMARY_NODES} currentIndex={1} />}
         />
 
         <div className="report-thesis-rule space-y-1.5">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
-            {highlightNumbers("年内将系统规则扩充至 [[52 项]]、风控特征扩充至 [[108 项]]，搭起 L0–L3 防线框架；在职人数（[[-32.1%]]）、加权单均时长（[[-28.2%]]）及系统口径差错比例（[[-52.1%]]）均较年初下降。")}
+            {highlightNumbers("年内将系统规则扩充至 [[52 项]]、风控特征扩充至 [[108 项]]，建立 L0–L3 防线框架；在职人数（[[-32.1%]]）、加权单均时长（[[-28.2%]]）及系统口径差错比例（[[-52.1%]]）均较年初下降。")}
           </p>
           <p className="text-[15.5px] sm:text-[16px] text-[#423e3a] leading-relaxed font-normal">
             {highlightNumbers("待改进项：[[人工审核差错率仍明显高于系统]]（11 月实测人工 [[0.764%]] vs 系统 [[0.071%]]；12 月为暂估口径，待月底结束后更新）。")}

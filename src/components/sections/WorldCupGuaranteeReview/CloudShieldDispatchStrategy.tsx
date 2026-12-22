@@ -191,10 +191,10 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       <div className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="text-[16.5px] font-bold text-[#141413]">
-            派单场景举例（订单与 2 名候选人现场状态 ➔ 系统派单说明）
+            派单场景示例
           </span>
           <span className="text-[14px] text-[#423e3a]">
-            模拟场景示例 · 数值仅作演算演示（表中「准确率」指历史质检无差错率示例值）
+            模拟演算示例 · 表中「准确率」为历史质检无差错率示例值
           </span>
         </div>
 
@@ -203,9 +203,9 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             <thead>
               <tr>
                 <th className="w-[14%]">典型场景</th>
-                <th className="w-[21%]">此刻订单情况</th>
-                <th className="w-[30%]">候选 2 人情况对比</th>
-                <th className="w-[10%]">系统派给谁</th>
+                <th className="w-[21%]">订单特征</th>
+                <th className="w-[30%]">候选人状态对比</th>
+                <th className="w-[10%]">派单结果</th>
                 <th className="w-[25%]">派单决策说明</th>
               </tr>
             </thead>

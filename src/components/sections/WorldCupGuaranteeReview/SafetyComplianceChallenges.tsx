@@ -18,7 +18,7 @@ const l0AuthorityGaps: SecurityChallengeItem[] = [
     difficulty: "中",
     frequency: "高",
     status: "试点已跑通（WH）· 27 Q1 扩面",
-    detail: "维护部（WH）[[首个试点已经跑通]]（只能查自己绑定的玩家），其他沟通岗位计划 [[27 Q1]] 跟上。",
+    detail: "维护部（WH）[[首个试点已跑通]]（仅可查询绑定玩家），其余沟通岗计划 [[27 Q1]] 推广。",
   },
   {
     id: "02",
@@ -26,7 +26,7 @@ const l0AuthorityGaps: SecurityChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "待支持（27 Q1）",
-    detail: "一线客服和常规审单还没有临时授权功能，需要做到[[「平时看不了、接单再开通、审完就收回」]]。",
+    detail: "一线客服与常规审单尚未上线临时授权，目标为[[「无单不可查、接单临时开、完结即收回」]]。",
   },
 ];
 
@@ -37,7 +37,7 @@ const l1ConvergenceGaps: SecurityChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "待统一管理",
-    detail: "部分敏感字段散在各业务页面和财务中台等独立系统中，[[统一管理易遗漏]]，维护成本较高。",
+    detail: "部分敏感字段分散于业务页面与财务中台等独立系统，[[统一管控易遗漏]]、维护成本较高。",
   },
   {
     id: "02",
@@ -45,7 +45,7 @@ const l1ConvergenceGaps: SecurityChallengeItem[] = [
     difficulty: "中",
     frequency: "中",
     status: "推进中",
-    detail: "各模块和财务中台各管各的权限、松紧不一，需要[[按实际需要收回多余权限]]，清掉闲置账号。",
+    detail: "各模块与财务中台独立维护权限、松紧不一，需[[按职责回收冗余权限]]并清理闲置账号。",
   },
 ];
 
@@ -56,7 +56,7 @@ const l2l3ControlGaps: SecurityChallengeItem[] = [
     difficulty: "中",
     frequency: "高",
     status: "待配合（27 年 1 月起）",
-    detail: "等对接方上线工单后就把低敏咨询群关掉；把提款流水算准并显示清楚，预计能少约 [[30%]] 无效咨询单。",
+    detail: "待对接方工单上线后关闭低敏咨询群；校准并清晰展示提款流水，预计减少约 [[30%]] 无效咨询单。",
   },
   {
     id: "02",
@@ -64,7 +64,7 @@ const l2l3ControlGaps: SecurityChallengeItem[] = [
     difficulty: "中",
     frequency: "高",
     status: "待技术开发（重点项）",
-    detail: "红利流水错派曾经反弹（Q3 涉及 [[17.13 万]]，Q4 降了 [[28.2%]] 到 [[12.30 万]]），需要在派发前[[加一道系统校验]]。",
+    detail: "红利流水错派曾在 Q3 反弹至 [[17.13 万]]（Q4 降至 [[12.30 万]]，-28.2%），需在派发前[[增加系统二次校验]]。",
   },
 ];
 

@@ -19,7 +19,7 @@ export const SpecialProjectsSection: React.FC = () => {
           summary: "体育打水和跨站团伙隐蔽性强，人工跨页核查耗时且[[判断标准易不一致]]。",
           points: [
             { label: "体育和团伙难发现", text: "滚球抢投、跨站对打和换设备伪装隐蔽性强，常规规则难以覆盖。" },
-            { label: "切页面查表慢", text: "审核员需在多个页面间切换拼凑信息，耗时较长且主观差异明显。" },
+            { label: "跨页核查耗时", text: "审核员需在多个页面间切换汇总信息，耗时较长且主观差异明显。" },
           ],
         }}
         strategies={{
@@ -33,7 +33,7 @@ export const SpecialProjectsSection: React.FC = () => {
           summary: "大额体育和团伙形成标准化排查机制，云盾报告[[缩短查表耗时并统一口径]]。",
           points: [
             { label: "拦截结果明确", text: "打水占体育拦截 [[83.44%]]；Q4 团伙拦截 [[3,920 万]]，综合误伤率低于 [[0.08%]]。" },
-            { label: "审单更省时统一", text: "一页报告替代多页拼凑，[[以客观数据为准，减少因人而异]]。" },
+            { label: "核查提效且口径统一", text: "一页报告替代多页汇总，[[以客观数据为准，减少因人而异]]。" },
           ],
         }}
       />
@@ -56,7 +56,7 @@ export const SpecialProjectsSection: React.FC = () => {
         {/* 2.6.3 云盾报告 */}
         <section id="section-2.6.3" className="scroll-mt-18 report-module-stack">
           <ReportSubsectionHeader
-            title="2.6.3 云盾报告：输账号一页看清风险"
+            title="2.6.3 云盾报告：单页呈现账号风险全貌"
             rightContent={<SectionTrail nodes={SPECIAL_PROJECT_NODES} currentIndex={2} />}
           />
           <CloudShieldReportSection />

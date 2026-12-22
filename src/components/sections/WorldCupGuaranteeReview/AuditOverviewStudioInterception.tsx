@@ -171,7 +171,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(
-            "[[集中在头部站点和体育批量]]：7–9 月工作室拦截 [[4,504.27 万]]（[[Y4 单站占 35.92%]]，[[体育、真人和彩票占 73.82%]]）；团伙模型上线后，Q4 降到约 [[3,920 万]]。"
+            "[[集中于头部站点与体育批量]]：7–9 月工作室拦截 [[4,504.27 万]]（[[Y4 单站占 35.92%]]，[[体育、真人和彩票占 73.82%]]）；团伙模型上线后，Q4 降至约 [[3,920 万]]。"
           )}
         </p>
       </div>
@@ -182,7 +182,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
           <div className="text-[14px] font-medium text-[#423e3a]">7–9 月工作室拦截总额</div>
           <div className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">4,504.27 万</div>
           <div className="text-[13.5px] text-[#423e3a] pt-0.5">
-            {highlightNumbers("Q1–Q2 月均约 1,380 万；Q4 全季降到约 3,920 万（比 Q3 少 13.0%）")}
+            {highlightNumbers("Q1–Q2 月均约 1,380 万；Q4 全季降至约 3,920 万（较 Q3 下降 13.0%）")}
           </div>
         </div>
         <div className="space-y-1 sm:border-l sm:border-[#e5dfd4] sm:pl-7">
@@ -312,7 +312,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                 onClick={() => setShowDetailTable((prev) => !prev)}
                 className="bg-[#faf9f6] hover:bg-[#e5dfd4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0 transition-colors"
               >
-                {showDetailTable ? "收起明细账本" : "展开明细账本（10 站 · 4,504.27 万）"}
+                {showDetailTable ? "收起明细表" : "展开明细表（10 站 · 4,504.27 万）"}
               </button>
             </div>
           }

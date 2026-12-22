@@ -19,7 +19,7 @@ const actionPlanRows: ActionPlanRow[] = [
     task: "校准规则并补盲区",
     status: "持续优化",
     statusTone: "active",
-    action: "[[每周抽查 500+ 线上单子]]微调规则，减少强关联误拦，同时上线[[无关联跨平台对打]]和场馆多钱规则。",
+    action: "[[每周抽查 500+ 笔线上订单]]微调规则，减少强关联误拦，同时上线[[无关联跨平台对打]]和场馆多钱规则。",
     closureTarget: "近期将系统直出由 [[65.0%]] 提升至 [[75.0%]]（远期目标 [[80.0%]]），继续减少人工重复审单。",
     milestone: "每周固定校准 · 持续推进",
   },
@@ -37,17 +37,17 @@ const actionPlanRows: ActionPlanRow[] = [
     task: "修准流水并清理线下规则",
     status: "待技术/规则清理",
     statusTone: "pending",
-    action: "和研发一起修准系统「已完成流水」的计算偏差（历史遗留问题），同时清理[[口头/线下特殊规则]]（如代存算红利、额外流水等）。",
-    closureTarget: "减少因流水口径偏差造成的无效人工核对和误判（11 月人工不算流水差错率只有 [[0.171%]]，算上流水是 [[0.764%]]）。",
-    milestone: "[[27 Q1]] 落地",
+    action: "联合研发校准系统「已完成流水」计算偏差（历史遗留问题），同时清理[[口头/线下特殊规则]]（如代存算红利、额外流水等）。",
+    closureTarget: "减少因流水口径偏差造成的无效人工核对与误判（11 月人工剔除流水差错率为 [[0.171%]]，含流水为 [[0.764%]]）。",
+    milestone: "[[27 Q1]] 完成",
   },
   {
     track: "04 信息安全加固",
-    task: "扩开 L0 权限与统一 L1 字段",
+    task: "推广 L0 权限与统一 L1 字段",
     status: "试点跑通 · 待扩面",
     statusTone: "pending",
-    action: "把 L0 [[「绑定关系权限」]]从维护部（WH）试点推到全部沟通岗，并上线[[「凭单查询」]]；和财务中台等独立系统一起把敏感字段盘清，[[统一管理标准]]。",
-    closureTarget: "落实[[「按绑定、按单开权限、审完即收回」]]，减少跨系统漏管。",
+    action: "将 L0 [[「绑定关系权限」]]由维护部（WH）试点推广至全部沟通岗，上线[[「凭单查询」]]；联合财务中台等独立系统盘清敏感字段，[[统一管理标准]]。",
+    closureTarget: "执行[[「按绑定、按单开权限、完结即收回」]]，减少跨系统漏管。",
     milestone: "WH 已跑通 · [[27 Q1]] 扩面",
   },
   {
@@ -93,7 +93,7 @@ const roadmapTracks = [
     status: "待技术/规则清理",
     active: false,
     target: "修准流水 · 清理线下规则",
-    timing: "27 Q1 落地",
+    timing: "27 Q1 完成",
   },
   {
     index: "04",
@@ -135,34 +135,34 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "云盾与信息安全主干框架已搭起，[[后续重点是在既有框架下完善细节]]、补齐短板并前瞻跟踪新型风险。"
+              "云盾与信息安全主干框架已建立，[[后续重点是在既有框架下完善细节]]、补齐短板并跟踪新型风险。"
             )}
           </p>
         </div>
 
         {/* 五条推进主线一览（先看全局节奏与状态，再查执行明细） */}
-        <div className="space-y-2.5 tabular-nums">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-stretch">
+        <div className="space-y-3 tabular-nums">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-stretch">
             {roadmapTracks.map((track) => {
               const accent = track.active ? "text-[#1b3b82]" : "text-[#9a3412]";
               const border = track.active ? "border-[#1b3b82]" : "border-[#9a3412]";
               return (
                 <div
                   key={track.index}
-                  className={`bg-[#efece4] border-t-2 ${border} px-3.5 py-3.5 flex flex-col justify-between gap-2.5`}
+                  className={`bg-[#efece4] border-t-2 ${border} px-4 py-4 flex flex-col justify-between gap-3`}
                 >
                   <div className="space-y-1">
                     <div className="flex items-baseline justify-between gap-2">
                       <div className="flex items-baseline gap-1.5 min-w-0">
-                        <span className={`text-[12.5px] font-bold ${accent}`}>{track.index}</span>
-                        <span className="text-[14.5px] xl:text-[15px] font-bold text-[#141413] truncate">
+                        <span className={`text-[13.5px] font-bold ${accent}`}>{track.index}</span>
+                        <span className="text-[15px] xl:text-[15.5px] font-bold text-[#141413] truncate">
                           {track.title}
                         </span>
                       </div>
                     </div>
-                    <div className={`text-[12.5px] font-semibold ${accent}`}>{track.status}</div>
+                    <div className={`text-[13.5px] font-semibold ${accent}`}>{track.status}</div>
                   </div>
-                  <div className="space-y-0.5 text-[13px]">
+                  <div className="space-y-1 text-[13.5px]">
                     <div className="text-[#141413] font-medium leading-snug">{track.target}</div>
                     <div className="text-[#4f4a45]">{track.timing}</div>
                   </div>
@@ -170,11 +170,11 @@ export const FuturePlansSection: React.FC = () => {
               );
             })}
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[13.5px] text-[#423e3a] px-0.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[14px] text-[#423e3a] px-0.5">
             <span>
               <span className="text-[#1b3b82] font-semibold">2 条持续推进主线</span>
               <span className="mx-2 text-[#d9d2c5]">/</span>
-              <span className="text-[#9a3412] font-semibold">4 项待落地与前瞻应对动作</span>
+              <span className="text-[#9a3412] font-semibold">4 项待推进与前瞻事项</span>
             </span>
             <span>时间窗聚焦 2027 年 1 月 – Q1</span>
           </div>
@@ -187,8 +187,8 @@ export const FuturePlansSection: React.FC = () => {
                 <th className="w-[15%]">主线方向</th>
                 <th className="w-[17%]">核心动作</th>
                 <th className="w-[11%]">当前状态</th>
-                <th className="w-[26%]">具体做法</th>
-                <th className="w-[18%]">落地目标</th>
+                <th className="w-[26%]">主要措施</th>
+                <th className="w-[18%]">阶段目标</th>
                 <th className="w-[13%]">时间 / 缺口</th>
               </tr>
             </thead>

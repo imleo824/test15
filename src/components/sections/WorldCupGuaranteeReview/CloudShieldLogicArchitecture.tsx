@@ -24,12 +24,12 @@ const strategyPillars = [
   {
     ref: "2.3",
     name: "系统派单",
-    detail: "按订单和人员 5 项条件现配最合适的人",
+    detail: "按订单与人员 5 项条件动态匹配最优人员",
   },
   {
     ref: "2.5",
     name: "人工复审",
-    detail: "只挑高危和异常初审单，放款前拦下",
+    detail: "筛选高危与异常初审单，放款前拦截",
   },
   {
     ref: "05",
@@ -42,22 +42,22 @@ const governancePillars = [
   {
     index: "01",
     name: "格式统一入库",
-    detail: "把口头流程、特殊规则和零散备注改成固定格式存进系统",
+    detail: "将口头流程、特殊规则与零散备注转为标准格式入库",
   },
   {
     index: "02",
     name: "数据连续和完整",
-    detail: "补齐线上断点和线下漏记，接通场馆与跨站信息，判断依据更全",
+    detail: "补齐线上断点与线下漏记，接入场馆与跨站数据",
   },
   {
     index: "03",
-    name: "数据够及时",
-    detail: "提款前就能实时打标和算分，不用再跨表、跨系统等数据",
+    name: "数据及时性",
+    detail: "提款前实时打标算分，减少跨表跨系统等待",
   },
   {
     index: "04",
-    name: "数据够准确",
-    detail: "清掉算法对不上和人工错记，校对规则边界，减少算错分",
+    name: "数据准确性",
+    detail: "修正算法偏差与人工错记，校对规则边界，减少误判",
   },
 ];
 
@@ -70,7 +70,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           云盾审核三层架构
         </span>
         <span className="text-[14px] text-[#423e3a]">
-          上面看审核流转 · 下面看策略规则与数据治理层
+          上层审核流转 · 下层策略规则与数据治理
         </span>
       </div>
 
@@ -85,9 +85,9 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
 
             <div className="space-y-3">
               <div className="bg-[#efece4] px-4 py-2.5 text-[14.5px] leading-[1.68] text-[#292524]">
-                <span className="font-bold text-[#141413] mr-2">改前卡点：</span>
+                <span className="font-bold text-[#141413] mr-2">改造前问题：</span>
                 {highlightNumbers(
-                  "上标和违规处理靠[[群聊报备、人工来回切后台]]，且[[没有前置打标、复审和事后复盘]]，流程断节难追溯。"
+                  "上标与违规处理依赖[[群聊报备、人工切换后台]]，且[[缺少前置打标、复审与事后复盘]]，流程断节难追溯。"
                 )}
               </div>
 
@@ -119,7 +119,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
         <div className="py-1 w-full flex items-center gap-3 text-[13.5px] tabular-nums">
           <div className="flex-1 border-t border-dashed border-[#c25e2b]/65" />
           <span className="font-semibold text-[#9a3412] shrink-0 leading-none">
-            分界线 · 下层策略与数据治理决定上层质量与时效
+            下层策略与数据治理支撑上层质量与时效
           </span>
           <div className="flex-1 border-t border-dashed border-[#c25e2b]/65" />
         </div>
@@ -136,9 +136,9 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
 
               <div className="space-y-3">
                 <div className="bg-[#efece4] px-4 py-2.5 text-[14.5px] leading-[1.68] text-[#292524]">
-                  <span className="font-bold text-[#141413] mr-2">改前卡点：</span>
+                  <span className="font-bold text-[#141413] mr-2">改造前问题：</span>
                   {highlightNumbers(
-                    "缺少自动算分和动态派单，主要靠[[个人经验和口头特殊规则]]判断，审核尺度不一、规则固化难调整。"
+                    "缺少自动算分与动态派单，主要依赖[[个人经验与口头特殊规则]]判断，审核尺度不一、规则固化难调整。"
                   )}
                 </div>
 
@@ -169,9 +169,9 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
 
               <div className="space-y-3">
                 <div className="bg-[#efece4] px-4 py-2.5 text-[14.5px] leading-[1.68] text-[#292524]">
-                  <span className="font-bold text-[#141413] mr-2">改前卡点：</span>
+                  <span className="font-bold text-[#141413] mr-2">改造前问题：</span>
                   {highlightNumbers(
-                    "大量[[依赖人工约束的流程和特殊规则]]未进入系统，数据处于割裂状态：部分[[缺少固定格式]]，部分仅记在[[表格和群聊中]]，部分虽在线上但[[分散无法关联]]。"
+                    "大量[[依赖人工约束的流程与特殊规则]]未进入系统，数据处于割裂状态：部分[[缺少固定格式]]，部分仅记在[[表格与群聊中]]，部分虽在线上但[[分散无法关联]]。"
                   )}
                 </div>
 

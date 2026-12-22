@@ -42,7 +42,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去[[没有复审环节]]，初审通过即直接进入财务出款，[[异常仅能在出款后追查]]。",
+          summary: "过去[[缺少复审环节]]，初审通过即进入财务出款，[[异常仅能在出款后追查]]。",
           points: [
             { label: "缺少出款前止损", text: "初审单边放行后直达财务出款，高风险且盈利多或红利高的订单缺少二次拦截。" },
             { label: "缺少随机稽查", text: "无随机抽查环节，难以及时发现违规出款，也难定位并处理经常出错的人员。" },
@@ -58,8 +58,8 @@ export const CloudShieldReviewStrategy: React.FC = () => {
         outcomes={{
           summary: "抽取 [[3.2%]] 的订单进入复审，在放款前增加一层人工复核，并将结果回流复盘。",
           points: [
-            { label: "少抽单也能拦住", text: "26 Q4 复审占比只有 [[3.2%]]，高危拦截挽损率 [[18.6%]]，不拖慢整体出款。" },
-            { label: "结果记入考核", text: "复审驳回直接在放款前截住，结果同步进质检考核和每周 [[500+]] 样本复盘。" },
+            { label: "低抽检精准拦截", text: "26 Q4 复审占比仅 [[3.2%]]，高危拦截挽损率 [[18.6%]]，不影响整体出款时效。" },
+            { label: "结果纳入考核", text: "复审驳回直接在放款前拦截，结果同步纳入质检考核与每周 [[500+]] 样本复盘。" },
           ],
         }}
       />
@@ -72,18 +72,18 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">为什么增加复审</h4>
           </div>
           <span className="text-[14px] text-[#423e3a]">
-            核心变化：放款前直接拦下，而不是放完再追责
+            核心变化：放款前直接拦截，避免出款后再追责
           </span>
         </div>
 
         <div className="bg-[#efece4]/80 px-5 py-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div className="lg:col-span-6 space-y-2">
             <div className="text-[13.5px] font-semibold text-[#423e3a]">
-              风控动作提前 · 放款前拦下
+              风控节点前移 · 放款前拦截
             </div>
             <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
               <span className="text-[15.5px] font-medium text-[#4f4a45] line-through decoration-[#4f4a45]/75">
-                钱出去了再追责
+                出款后再追责
               </span>
               <span className="text-[14px] font-bold text-[#1b3b82]">➔</span>
               <strong className="text-[22px] sm:text-[24px] font-bold text-[#1b3b82] leading-tight tracking-tight">
@@ -94,7 +94,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
           <p className="lg:col-span-6 text-[15px] text-[#292524] leading-[1.7] lg:pl-4">
             {highlightNumbers(
-              "把处理时机从「出款后追责」提前到[[「放款前拦截」]]，在 [[03 初审]]通过、钱还没打出去之前先把异常单拦下。"
+              "将处置节点由「出款后追责」前移至[[「放款前拦截」]]，在 [[03 初审]]通过、资金出款前完成异常单拦截。"
             )}
           </p>
         </div>
@@ -158,7 +158,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               viewBox="0 0 1120 148"
               className="w-full h-auto select-none block"
               role="img"
-              aria-label="复审流程图：03 初审通过进入复审策略网关，未命中策略的绝大多数订单无需复审直接放行出款；极低比例命中策略后进入 04 复审由不同人员交叉核验，确认无误放行出款，驳回则在放款前直接降损并留痕联动质检与复盘"
+              aria-label="复审流程图：03 初审通过进入复审策略网关，未命中策略的绝大多数订单无需复审直接放行出款；极低比例命中策略后进入 04 复审由不同人员交叉核验，确认无误放行出款，驳回则在放款前直接降损并留痕同步质检与复盘"
             >
               {/* 03 初审通过 */}
               <rect x="12" y="46" width="136" height="58" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1" />
@@ -225,7 +225,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               <path d="M 690 92 H 752 V 120 H 952" fill="none" stroke="#141413" strokeWidth="1.4" />
               <polygon points="951,116.8 958,120 951,123.2" fill="#141413" />
               <text x="768" y="113" textAnchor="start" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                复审驳回 ➔ 出款前截停 + 联动复盘
+                复审驳回 ➔ 出款前截停 + 同步复盘
               </text>
 
               {/* 右侧终局节点 */}
@@ -253,7 +253,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             </div>
             <div className="bg-[#faf9f6] p-4 space-y-1">
               <div className="font-bold text-[#141413]">终局 · 放行或截停降损</div>
-              <div className="text-[#423e3a]">确认无误出款；驳回则在放款前直接降损并联动复盘。</div>
+              <div className="text-[#423e3a]">确认无误出款；驳回则在放款前直接降损并同步复盘。</div>
             </div>
           </div>
         </div>

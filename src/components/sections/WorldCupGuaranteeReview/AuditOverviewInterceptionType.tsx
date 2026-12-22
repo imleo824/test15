@@ -360,7 +360,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                 onClick={() => setShowDetailTable((prev) => !prev)}
                 className="bg-[#faf9f6] hover:bg-[#e5dfd4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0 transition-colors"
               >
-                {showDetailTable ? "收起明细账本" : "展开明细账本（10 站 · 29,765.92 万）"}
+                {showDetailTable ? "收起明细表" : "展开明细表（10 站 · 29,765.92 万）"}
               </button>
             </div>
           }

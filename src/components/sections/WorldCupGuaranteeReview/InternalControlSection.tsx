@@ -26,7 +26,7 @@ const sensitiveMonitorRows = [
     item: "红利流水错派",
     metric: "1,142 人",
     trend: "涉及 17.13 万（环比 +152%）",
-    detail: "日复核已修正；涉资 [[17.13 万]]，较 Q2（6.79 万）上升 [[152%]]，需优先加上[[发前二次校验]]。",
+    detail: "日复核已修正；涉资 [[17.13 万]]，较 Q2（6.79 万）上升 [[152%]]，需优先增设[[发前二次校验]]。",
     tone: "alert" as const,
   },
   {
@@ -81,7 +81,7 @@ const newAuditRows = [
   },
   {
     title: "IM端监控预警",
-    content: "实时抓取虚拟机敏感词与外发文件，触发即告警抽查。",
+    content: "实时监测虚拟机敏感词与外发文件，触发即告警抽查。",
   },
 ];
 
@@ -99,7 +99,7 @@ export const InternalControlSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "巡检结论：全站姓名明文查看 Q3 降至日均 0–4 条、Q4 续降至 [[0–2 条]]，数据导出在当前监测范围内未发现泄露，已识别异常 IP 已封禁；[[红利流水错派]] Q3 曾反弹至 17.13 万，Q4 已回落至 [[12.30 万]]（-28.2%），仍需优先加上发前二次校验。"
+              "巡检结论：全站姓名明文查看 Q3 降至日均 0–4 条、Q4 续降至 [[0–2 条]]，数据导出在当前监测范围内未发现泄露，已识别异常 IP 已封禁；[[红利流水错派]] Q3 曾反弹至 17.13 万，Q4 已回落至 [[12.30 万]]（-28.2%），仍需优先增设发前二次校验。"
             )}
           </p>
         </div>
@@ -148,7 +148,7 @@ export const InternalControlSection: React.FC = () => {
         </ReportTableFrame>
         <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
           {highlightNumbers(
-            "注：以上为 Q3 基准监测数据；Q4 复核较 Q3 有所回落——全站明文回显降到日均 [[0–2 条]]、红利类型错派降到 118 人（[[2.65 万]]）、红利流水错派环比降 [[28.2%]] 到 822 人（12.30 万），数据导出降到 [[38,400 次]]（[[监测内未发现泄露]]）。"
+            "注：以上为 Q3 基准监测数据；Q4 复核较 Q3 有所回落——全站明文回显降至日均 [[0–2 条]]、红利类型错派降至 118 人（[[2.65 万]]）、红利流水错派环比下降 [[28.2%]] 至 822 人（12.30 万），数据导出降至 [[38,400 次]]（[[监测内未发现泄露]]）。"
           )}
         </p>
       </div>

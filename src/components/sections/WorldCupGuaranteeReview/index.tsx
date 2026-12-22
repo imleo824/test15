@@ -40,7 +40,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-2.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "针对人工管理难以降低差错和尺度波动的问题，今年[[从系统切入]]，以统一规则承接常规单，[[人力集中处理高危与疑难单]]。"
+            "针对人工管理难以降低差错和尺度波动的问题，今年[[从系统切入]]，提升系统出单比例，[[人力集中处理高危与疑难单]]。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">2.0</span>会员云盾审核

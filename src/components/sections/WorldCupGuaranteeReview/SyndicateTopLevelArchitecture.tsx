@@ -8,7 +8,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
       <div className="space-y-3.5 pb-1">
         <p className="text-[15px] sm:text-[15.5px] text-[#292524] leading-[1.75]">
           {highlightNumbers(
-            "现在风控不再只看单一账号，而是同时看[[「单人自身风险 + 直接或隐形关联风险」]]，把单个异常和跨站团伙一起认出来。"
+            "风控已由单账号研判升级为[[「单人自身风险 + 直接或隐形关联风险」]]并行监测，同步识别单个异常与跨站团伙。"
           )}
         </p>
 
@@ -297,7 +297,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
               <g>
                 <rect x="425" y="131" width="121" height="58" fill="#faf9f6" stroke="#1b3b82" strokeWidth="1.3" />
                 <text x="485.5" y="156" textAnchor="middle" fill="#1b3b82" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">红利模式</text>
-                <text x="485.5" y="176" textAnchor="middle" fill="#423e3a" fontSize="13" fontFamily="var(--font-sans, sans-serif)">同卡点申提</text>
+                <text x="485.5" y="176" textAnchor="middle" fill="#423e3a" fontSize="13" fontFamily="var(--font-sans, sans-serif)">同节点申提</text>
               </g>
 
               {/* 聚拢总线 */}

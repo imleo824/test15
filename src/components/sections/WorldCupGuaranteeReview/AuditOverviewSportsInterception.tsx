@@ -274,7 +274,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(
-            "[[批量打水占了体育拦截的大头]]：Q3 体育拦截 [[13,870.01 万]] 中，[[批量打水占 83.44%]]；加上先 C 后 B 和降赔配合，Q4 综合体育拦截率从 [[6.60% 降到 6.32%]]。"
+            "[[批量打水为体育拦截主要构成]]：Q3 体育拦截 [[13,870.01 万]] 中，[[批量打水占 83.44%]]；结合先 C 后 B 与降赔联动，Q4 综合体育拦截率由 [[6.60% 降至 6.32%]]。"
           )}
         </p>
       </div>
@@ -339,7 +339,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                 onClick={() => setShowDetailTable((prev) => !prev)}
                 className="bg-[#faf9f6] hover:bg-[#e5dfd4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0 transition-colors"
               >
-                {showDetailTable ? "收起明细账本" : "展开明细账本（10 站 · 13,870.01 万）"}
+                {showDetailTable ? "收起明细表" : "展开明细表（10 站 · 13,870.01 万）"}
               </button>
             </div>
           }

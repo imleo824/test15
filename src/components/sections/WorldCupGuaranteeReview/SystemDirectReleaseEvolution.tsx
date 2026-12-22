@@ -17,13 +17,13 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
           <div className="bg-[#efece4] p-5 space-y-2">
             <div className="text-[14.5px] font-bold text-[#0f766e]">近期目标 75.0%（+10.0pp）</div>
             <p className="text-[15px] text-[#292524] leading-[1.7]">
-              {highlightNumbers("减少强关联和其他风险单的误拦，各腾出 [[5pp]]；剩下的 [[15%]] [[高危单继续人工复核]]。")}
+              {highlightNumbers("减少强关联和其他风险单的误拦，各释放 [[5pp]]；剩余 [[15%]] [[高危单继续人工复核]]。")}
             </p>
           </div>
           <div className="bg-[#efece4] p-5 space-y-2">
             <div className="text-[14.5px] font-bold text-[#1b3b82]">远期目标 80.0%（+15.0pp）</div>
             <p className="text-[15px] text-[#292524] leading-[1.7]">
-              {highlightNumbers("等 [[5.2 里的短板补齐]]后再腾出 [[5pp]]，全盘仍保留 [[20%]] 交给人工处理高风险单。")}
+              {highlightNumbers("待 [[5.2 所列短板补齐]]后再释放 [[5pp]]，全盘仍保留 [[20%]] 交由人工处理高风险单。")}
             </p>
           </div>
           <div className="bg-[#efece4] p-5 space-y-2">

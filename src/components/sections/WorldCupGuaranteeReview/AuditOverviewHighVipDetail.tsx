@@ -114,7 +114,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(
-            "[[主要集中在 V6 和 V7]]：全年 VIP 6–10 共禁用 [[490 人]]（涉案 [[3,921.41 万]]），其中 [[VIP 6+7 占了 87.14%]]；观察超过 [[7 天 / 15 天]]必须升级复核，避免拖久放损。"
+            "[[集中于 V6 与 V7]]：全年 VIP 6–10 共禁用 [[490 人]]（涉案 [[3,921.41 万]]），其中 [[VIP 6+7 占 87.14%]]；观察超过 [[7 天 / 15 天]]须升级复核，防范拖延放损。"
           )}
         </p>
       </div>
@@ -298,7 +298,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
               onClick={() => setShowDetailTable((prev) => !prev)}
               className="print:hidden bg-[#faf9f6] hover:bg-[#e5dfd4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0 transition-colors"
             >
-              {showDetailTable ? "收起明细账本" : "展开明细账本（5 档 · 490 人 / 3,921.41 万）"}
+              {showDetailTable ? "收起明细表" : "展开明细表（5 档 · 490 人 / 3,921.41 万）"}
             </button>
           }
         />

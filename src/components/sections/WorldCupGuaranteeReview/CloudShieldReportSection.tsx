@@ -260,7 +260,7 @@ export const CloudShieldReportSection: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
         <div className="bg-[#efece4] p-5 sm:p-6 space-y-2">
           <div className="text-[14px] font-semibold text-[#1b3b82] tabular-nums">
-            01 审核效率 · 一屏替代反复查表
+            01 审核效率 · 单页替代反复查表
           </div>
           <div className="text-[16.5px] font-bold text-[#141413]">
             输入账号直接展示云盾报告，减少跨页面查询汇总

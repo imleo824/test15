@@ -62,11 +62,11 @@ export const ReportCover: React.FC = () => {
         </div>
       </div>
 
-      {/* 下部：章节索引 */}
-      <div className="bg-[#efece4] px-6 sm:px-10 py-7 flex-1 flex flex-col justify-between gap-3">
+      {/* 下部：目录 */}
+      <div className="bg-[#efece4] px-6 sm:px-10 py-8 flex-1 flex flex-col justify-between gap-4">
         <div className="pb-2">
           <span className="font-display text-[20px] font-bold tracking-[0.06em] text-[#141413]">
-            章节索引
+            目录
           </span>
         </div>
 
@@ -75,7 +75,7 @@ export const ReportCover: React.FC = () => {
             <a
               key={section.id}
               href={`#section-${section.id}`}
-              className="group grid grid-cols-[52px_1fr] sm:grid-cols-[62px_156px_1fr] items-baseline gap-x-4 sm:gap-x-7 py-4 px-3 -mx-3 hover:bg-[#faf9f6] no-underline"
+              className="group grid grid-cols-[52px_1fr] sm:grid-cols-[62px_156px_1fr] items-baseline gap-x-4 sm:gap-x-7 py-5 px-3 -mx-3 hover:bg-[#faf9f6] no-underline"
             >
               <span className="text-[15px] font-semibold text-[#4f4a45] group-hover:text-[#1b3b82] tabular-nums">
                 {section.id}
