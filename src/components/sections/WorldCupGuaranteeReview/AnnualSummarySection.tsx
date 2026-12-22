@@ -258,7 +258,7 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "03",
         label: "考核容易带偏动作",
-        text: "唯拦截额考核易导向[[重事后拦截、轻事前预防]]，问题持续累积。",
+        text: "唯拦截额易导向[[先放后拦的弊端，产生虚高的指标，但问题没有解决]]",
       },
     ],
     nowTitle: "看单笔质量和整体时效",
@@ -393,7 +393,7 @@ export const AnnualSummarySection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[16.5px] text-[#292524] leading-[1.75] font-normal">
             {highlightNumbers(
-              "年度目标：在[[守住信息安全底线]]的前提下，以[[更少的人力、更低的差错、更短的耗时]]完成审核。围绕改考核、上系统、管安全三项工作，从「人力堆叠」转向[[「系统初筛、人工处理高危、分层管控安全」]]。"
+              "年度目标：在持续提升[[信息安全]]的基础上，以[[更少的人力、更低的差错、更短的耗时]]完成审核。围绕改考核、上系统、管安全三项工作，从「人力堆叠」转向[[「系统初筛、人工处理高危、分层管控安全」]]。"
             )}
           </p>
         </div>
