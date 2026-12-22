@@ -76,15 +76,15 @@ const processRows: ProcessTableRow[] = [
     step: "03",
     stage: "系统审核",
     status: "需完善",
-    shortNote: "1.0 上线 · 待对齐人工",
+    shortNote: "1.0 上线 · 需继续优化",
     problems: [
       "过去佣金审核依赖人工逐条核对，耗时且不同人员的把握尺度不一致。",
     ],
     actions: [
-      "已经具备基础机审能力，但暂未达到替代人工的标准，仍需对齐人工口径。",
+      "已具备基础机审能力，当前持续优化规则权重与特征维度，提升判定准确率。",
     ],
     currentAndNext:
-      "继续完善规则，并在 [[2.0 会员云盾]] 稳定后引入下级违规结果；准确率对齐人工后再逐步替代常规人工。",
+      "继续迭代规则，并在 [[2.0 会员云盾]] 稳定后引入下级违规结果；待准确率稳定达到高精度标准后，逐步替代常规人工审核。",
   },
   {
     step: "04",
@@ -98,7 +98,7 @@ const processRows: ProcessTableRow[] = [
       "预留机审与人审比对机制：将系统判定结论与人工实际结果逐单比对，系统判高危而人工放行的标记预警并复核。",
     ],
     currentAndNext:
-      "受限于 1.0 系统审核准确率暂未对齐人工，当前暂不用于直接定性违规审核，待「03 系统审核」达标后启用。",
+      "当前 1.0 系统审核准确率尚不足以直接定性违规审核，待「03 系统审核」准确率提升至高精度标准后正式启用。",
   },
 ];
 
@@ -149,7 +149,7 @@ const commissionLanes: {
     count: "2 项",
     accent: "text-[#1b3b82]",
     border: "border-[#1b3b82]",
-    subtitle: "规则持续补齐，逐步对齐人工",
+    subtitle: "规则持续补齐，持续提升判定准确率",
     items: [
       {
         step: "04",
@@ -185,7 +185,7 @@ const commissionLanes: {
 const negativePlayScenarios = [
   {
     id: "场景一",
-    title: "站外",
+    title: "站内站外之间",
     tag: "跨平台隐蔽度高",
     accent: "text-[#9a3412]",
     border: "border-[#9a3412]",
@@ -197,12 +197,12 @@ const negativePlayScenarios = [
   },
   {
     id: "场景二",
-    title: "站内（可控站点）",
+    title: "站内站点之间）",
     tag: "同平台可完整溯源",
     accent: "text-[#1b3b82]",
     border: "border-[#1b3b82]",
-    memberNode: "内部站点赢钱",
-    agentNode: "内部站点拿佣金",
+    memberNode: "内部A站点赢钱",
+    agentNode: "内部B站点拿佣金",
     agentTone: "text-[#1b3b82]",
     arrowColor: "bg-[#1b3b82]/55",
     desc: "会员在内部站点赢钱，代理在内部站点拿佣金。",
@@ -286,7 +286,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               <span className="text-[#9a3412] font-semibold">1 项未解决</span>
             </span>
             <span>
-              前置依赖：需先完成 <strong className="text-[#1b3b82] font-semibold">03 系统审核</strong> 对齐人工，方可启用 <strong className="text-[#9a3412] font-semibold">04 违规预警</strong>
+              前置依赖：需先将 <strong className="text-[#1b3b82] font-semibold">03 系统审核</strong> 准确率提升至高精度标准，方可启用 <strong className="text-[#9a3412] font-semibold">04 违规预警</strong>
             </span>
           </div>
         </div>
@@ -360,7 +360,7 @@ export const AgentCloudShieldSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[16.5px] text-[#141413] font-medium leading-[1.7] tabular-nums">
             {highlightNumbers(
-              "围绕下级会员数据，从 [[6 个核心维度]]自动识别无效数据，逐步对齐人工标准并预警违规审核（待 [[2.0 会员云盾]] 稳定后引入下级违规结果作输入）。"
+              "围绕下级会员数据，从 [[6 个核心维度]]自动识别无效数据，持续提升系统审核准确率，达到高精度标准后启用违规预警（待 [[2.0 会员云盾]] 稳定后引入下级违规结果作输入）。"
             )}
           </p>
         </div>

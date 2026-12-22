@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   ResponsiveContainer,
   BarChart,
@@ -23,7 +23,6 @@ import {
   chartTooltipStyle,
 } from "./chartStyles";
 
-const CORE_STUDIO_SITES = new Set(["Y4", "Y6+Y9", "BD+XK", "Y7", "综合"]);
 
 const STUDIO_RANKED_SITES = [
   { site: "Y4", amount: 1618.01, pct: "35.92%", highlight: true },
@@ -48,8 +47,6 @@ const STUDIO_CATEGORY_BARS = [
 ];
 
 export const AuditOverviewStudioInterception: React.FC = () => {
-  const [showDetailTable, setShowDetailTable] = useState(false);
-  const [focusCoreSites, setFocusCoreSites] = useState(false);
   const studioData = [
     {
       site: "Y1",
@@ -296,28 +293,9 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       <div className="report-module-stack pt-2">
         <ReportSubmoduleHeader
           title="工作室拦截站点与分类明细（7–9 月 · 万元）"
-          rightContent={
-            <div className="flex flex-wrap items-center gap-2.5 print:hidden">
-              {showDetailTable && (
-                <button
-                  type="button"
-                  onClick={() => setFocusCoreSites((prev) => !prev)}
-                  className="bg-[#faf9f6] hover:bg-[#efece4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-medium text-[#141413] cursor-pointer whitespace-nowrap shrink-0 transition-colors"
-                >
-                  {focusCoreSites ? "查看全部 10 站" : "只看 Top 5 重点站"}
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setShowDetailTable((prev) => !prev)}
-                className="bg-[#faf9f6] hover:bg-[#e5dfd4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0 transition-colors"
-              >
-                {showDetailTable ? "收起明细表" : "展开明细表（10 站 · 4,504.27 万）"}
-              </button>
-            </div>
-          }
+          rightContent="10 站 · 4,504.27 万"
         />
-        <div className={showDetailTable ? "block" : "hidden print:block"}>
+        <div>
           <ReportTableFrame>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
             <thead>
@@ -351,12 +329,8 @@ export const AuditOverviewStudioInterception: React.FC = () => {
             <tbody className="tabular-nums">
               {studioData.map((row, idx) => {
                 const isSiteY4 = row.site === "Y4";
-                const isHiddenOnFocus = focusCoreSites && !CORE_STUDIO_SITES.has(row.site);
                 return (
-                  <tr
-                    key={idx}
-                    className={`${isHiddenOnFocus ? "hidden print:table-row" : ""}`}
-                  >
+                  <tr key={idx}>
                     <td className="px-3 py-2.5 text-left font-semibold text-[#141413]">{row.site}</td>
                     <td className={`px-1.5 py-2.5 text-right font-semibold ${isSiteY4 ? "text-[#141413]" : "text-[#292524]"}`}>{row.total_amt}</td>
                     <td className={`pl-1.5 pr-4 py-2.5 text-right ${isSiteY4 ? "text-[#141413] font-semibold" : "text-[#423e3a]"}`}>{row.total_pct}</td>

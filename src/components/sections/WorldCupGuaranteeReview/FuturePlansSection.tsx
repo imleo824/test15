@@ -25,11 +25,11 @@ const actionPlanRows: ActionPlanRow[] = [
   },
   {
     track: "02 代理云盾深化",
-    task: "自动佣金审核迭代与对齐",
+    task: "自动佣金审核准确率提升",
     status: "1.0 已上线 · 迭代中",
     statusTone: "active",
     action: "已完成随机派单、线下数据全量上云及自动审核 1.0 上线；下阶段持续迭代佣金审核策略并交叉比对人工审核。",
-    closureTarget: "系统自动审核与人工标准[[达到一致]]，减少人力依赖并及时发现人的违规审核。",
+    closureTarget: "系统自动审核准确率[[稳定达到高精度标准]]，减少人力依赖并据此启用违规预警。",
     milestone: "待会员云盾稳定后接入结果",
   },
   {
@@ -84,7 +84,7 @@ const roadmapTracks = [
     title: "代理云盾深化",
     status: "1.0 迭代中",
     active: true,
-    target: "对齐人工 · 启用违规预警",
+    target: "提升准确率 · 启用违规预警",
     timing: "待会员云盾稳定",
   },
   {

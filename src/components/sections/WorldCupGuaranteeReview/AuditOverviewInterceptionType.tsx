@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   ResponsiveContainer,
   BarChart,
@@ -23,7 +23,6 @@ import {
   chartTooltipStyle,
 } from "./chartStyles";
 
-const CORE_SITES_22 = new Set(["4", "8", "6+9", "BD+XK", "综合"]);
 
 const SITE_PARETO_Q3 = [
   { site: "4 站", q3: 10365.44, pct: "34.82%", delta: "+1,375", top3: true },
@@ -39,8 +38,6 @@ const SITE_PARETO_Q3 = [
 ];
 
 export const AuditOverviewInterceptionType: React.FC = () => {
-  const [showDetailTable, setShowDetailTable] = useState(false);
-  const [focusCoreSites, setFocusCoreSites] = useState(false);
 
   const tableData = [
     {
@@ -344,28 +341,9 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       <div className="report-module-stack pt-2">
         <ReportSubmoduleHeader
           title="各站点拦截类型分布明细（Q2 vs Q3 · 万元）"
-          rightContent={
-            <div className="flex flex-wrap items-center gap-2.5 print:hidden">
-              {showDetailTable && (
-                <button
-                  type="button"
-                  onClick={() => setFocusCoreSites((prev) => !prev)}
-                  className="bg-[#faf9f6] hover:bg-[#efece4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-medium text-[#141413] cursor-pointer whitespace-nowrap shrink-0 transition-colors"
-                >
-                  {focusCoreSites ? "查看全部 10 站" : "只看 Top 5 重点站"}
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setShowDetailTable((prev) => !prev)}
-                className="bg-[#faf9f6] hover:bg-[#e5dfd4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0 transition-colors"
-              >
-                {showDetailTable ? "收起明细表" : "展开明细表（10 站 · 29,765.92 万）"}
-              </button>
-            </div>
-          }
+          rightContent="10 站 · 29,765.92 万"
         />
-        <div className={showDetailTable ? "block" : "hidden print:block"}>
+        <div>
           <ReportTableFrame>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
             <thead>
@@ -396,12 +374,8 @@ export const AuditOverviewInterceptionType: React.FC = () => {
             <tbody className="tabular-nums">
               {tableData.map((row, idx) => {
                 const isMainSports = row.sports_pct && parseFloat(row.sports_pct) > 30;
-                const isHiddenOnFocus = focusCoreSites && !CORE_SITES_22.has(row.site);
                 return (
-                  <tr
-                    key={idx}
-                    className={`${isHiddenOnFocus ? "hidden print:table-row" : ""}`}
-                  >
+                  <tr key={idx}>
                     <td className="py-2.5 px-3 text-left font-semibold text-[#141413]">{row.site}</td>
                     <td className="py-2.5 px-1.5 text-right text-[#292524]">{row.q2_amt}</td>
                     <td className="py-2.5 pl-1.5 pr-4 text-right text-[#423e3a]">{row.q2_pct}</td>

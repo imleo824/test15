@@ -155,87 +155,93 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           {/* 桌面端极简清晰流程图 */}
           <div className="hidden lg:block">
             <svg
-              viewBox="0 0 1120 148"
+              viewBox="0 0 1120 202"
               className="w-full h-auto select-none block"
               role="img"
               aria-label="复审流程图：03 初审通过进入复审策略网关，未命中策略的绝大多数订单无需复审直接放行出款；极低比例命中策略后进入 04 复审由不同人员交叉核验，确认无误放行出款，驳回则在放款前直接降损并留痕同步质检与复盘"
             >
-              {/* 03 初审通过 */}
-              <rect x="12" y="46" width="136" height="58" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1" />
-              <line x1="12" y1="46" x2="148" y2="46" stroke="#141413" strokeWidth="2" />
-              <text x="80" y="72" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              {/* 03 初审通过 (cy=107) */}
+              <rect x="12" y="76" width="136" height="62" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1" />
+              <line x1="12" y1="76" x2="148" y2="76" stroke="#141413" strokeWidth="2" />
+              <text x="80" y="103" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 03 初审通过
               </text>
-              <text x="80" y="92" textAnchor="middle" fill="#423e3a" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+              <text x="80" y="124" textAnchor="middle" fill="#423e3a" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 初审单边放行
               </text>
 
-              <line x1="148" y1="75" x2="196" y2="75" stroke="#423e3a" strokeWidth="1.25" />
-              <polygon points="195,71.8 202,75 195,78.2" fill="#423e3a" />
+              <line x1="148" y1="107" x2="196" y2="107" stroke="#423e3a" strokeWidth="1.25" />
+              <polygon points="195,103.8 202,107 195,110.2" fill="#423e3a" />
 
-              {/* 复审策略网关钻石 */}
+              {/* 复审策略网关钻石 (cy=107, top=61, bottom=153) */}
               <polygon
-                points="280,29 358,75 280,121 202,75"
+                points="280,61 358,107 280,153 202,107"
                 fill="#faf9f6"
                 stroke="#1b3b82"
                 strokeWidth="1.6"
               />
-              <text x="280" y="70" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="280" y="102" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 复审策略网关
               </text>
-              <text x="280" y="90" textAnchor="middle" fill="#423e3a" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="280" y="122" textAnchor="middle" fill="#423e3a" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 双维策略动态判
               </text>
 
-              {/* 上支路：未命中策略 -> 直接放行 */}
-              <path d="M 280 29 V 18 H 952" fill="none" stroke="#4f4a45" strokeWidth="1.2" />
-              <polygon points="951,14.8 958,18 951,21.2" fill="#4f4a45" />
-              <rect x="306" y="7" width="272" height="20" fill="#faf9f6" />
-              <text x="312" y="21" textAnchor="start" fill="#292524" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              {/* 上支路：未命中策略 -> 直接放行（文字严格在线上方，无重叠） */}
+              <path d="M 280 61 V 32 H 952" fill="none" stroke="#4f4a45" strokeWidth="1.25" />
+              <polygon points="951,28.8 958,32 951,35.2" fill="#4f4a45" />
+              <text x="296" y="21" textAnchor="start" fill="#292524" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 未命中策略（绝大多数）· 无需复审直放
               </text>
 
               {/* 主干：极低比例命中策略 -> 04 复审 */}
-              <line x1="358" y1="75" x2="438" y2="75" stroke="#1b3b82" strokeWidth="1.4" />
-              <polygon points="437,71.8 444,75 437,78.2" fill="#1b3b82" />
-              <text x="398" y="65" textAnchor="middle" fill="#1b3b82" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <line x1="358" y1="107" x2="438" y2="107" stroke="#1b3b82" strokeWidth="1.4" />
+              <polygon points="437,103.8 444,107 437,110.2" fill="#1b3b82" />
+              <text x="401" y="96" textAnchor="middle" fill="#1b3b82" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 极低比例触发
               </text>
 
-              {/* 04 复审后台工单交叉核验 */}
-              <rect x="444" y="37" width="246" height="76" fill="#efece4" stroke="#1b3b82" strokeWidth="1.4" />
-              <line x1="444" y1="37" x2="690" y2="37" stroke="#1b3b82" strokeWidth="2.5" />
-              <text x="567" y="60" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              {/* 04 复审后台工单交叉核验 (y=67..147, cy=107) */}
+              <rect x="444" y="67" width="246" height="80" fill="#efece4" stroke="#1b3b82" strokeWidth="1.4" />
+              <line x1="444" y1="67" x2="690" y2="67" stroke="#1b3b82" strokeWidth="2.5" />
+              <text x="567" y="92" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 04 复审 · 后台工单核验
               </text>
-              <text x="567" y="81" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="567" y="114" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 初审人 ≠ 复审人
               </text>
-              <text x="567" y="100" textAnchor="middle" fill="#423e3a" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+              <text x="567" y="134" textAnchor="middle" fill="#423e3a" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 全程留痕不可篡改
               </text>
 
-              {/* 04 复审分支 -> 通过 / 拦截 */}
-              <path d="M 690 58 H 752 V 30 H 952" fill="none" stroke="#1b3b82" strokeWidth="1.25" />
-              <polygon points="951,26.8 958,30 951,33.2" fill="#1b3b82" />
-              <text x="768" y="23" textAnchor="start" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                确认无误 ➔ 放行出款（进 05 巡检）
+              {/* 04 复审 -> 通过出款（文字严格置于 y=64 线下方，居中于 x=726..958 空白带） */}
+              <path d="M 690 88 H 726 V 64 H 952" fill="none" stroke="#1b3b82" strokeWidth="1.3" />
+              <polygon points="951,60.8 958,64 951,67.2" fill="#1b3b82" />
+              <text x="842" y="85" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                确认无误 ➔ 放行出款
+              </text>
+              <text x="842" y="103" textAnchor="middle" fill="#4f4a45" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+                （进入 05 巡检）
               </text>
 
-              <path d="M 690 92 H 752 V 120 H 952" fill="none" stroke="#141413" strokeWidth="1.4" />
-              <polygon points="951,116.8 958,120 951,123.2" fill="#141413" />
-              <text x="768" y="113" textAnchor="start" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                复审驳回 ➔ 出款前截停 + 同步复盘
+              {/* 04 复审 -> 放款前截停（文字分置 y=164 线上下，居中于 x=726..958 空白带） */}
+              <path d="M 690 126 H 726 V 164 H 952" fill="none" stroke="#141413" strokeWidth="1.4" />
+              <polygon points="951,160.8 958,164 951,167.2" fill="#141413" />
+              <text x="842" y="152" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                复审驳回 ➔ 出款前截停
+              </text>
+              <text x="842" y="183" textAnchor="middle" fill="#423e3a" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+                同步质检考核与复盘
               </text>
 
               {/* 右侧终局节点 */}
-              <rect x="958" y="10" width="148" height="42" fill="#faf9f6" stroke="#141413" strokeWidth="1.4" />
-              <text x="1032" y="36" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="958" y="18" width="148" height="60" fill="#faf9f6" stroke="#141413" strokeWidth="1.4" />
+              <text x="1032" y="53" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 通过出款
               </text>
 
-              <rect x="958" y="98" width="148" height="42" fill="#141413" />
-              <text x="1032" y="124" textAnchor="middle" fill="#faf9f6" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="958" y="140" width="148" height="48" fill="#141413" />
+              <text x="1032" y="169" textAnchor="middle" fill="#faf9f6" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 放款前截停 · 降损
               </text>
             </svg>
@@ -260,107 +266,123 @@ export const CloudShieldReviewStrategy: React.FC = () => {
       </div>
 
       {/* 04 · 长期目标 */}
-      <div className="space-y-3.5 tabular-nums">
+      <div className="space-y-4 tabular-nums">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
           <div className="flex items-baseline gap-2.5">
             <span className="text-[14px] font-bold text-[#1b3b82]">04</span>
             <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">长期目标</h4>
           </div>
           <span className="text-[14px] text-[#423e3a]">
-            演进方向：从「人工复审」升级为「系统自动质检」
+            演进方向：从人工复核升级为系统拦截与自动质检
           </span>
         </div>
 
-        <div className="bg-[#efece4]/80 px-5 py-5 sm:px-6 space-y-5">
-          {/* 演进过程：事后质检 → 事前复审 → 事前拦截 */}
-          <div className="space-y-2.5">
-            <div className="text-[13.5px] font-semibold text-[#423e3a]">
-              演进过程（从人工复核到系统拦截）
+        <div className="bg-[#efece4]/60 px-6 py-7 sm:px-8 sm:py-8 space-y-7">
+          {/* 上半区：三阶段演进主轴（单层排布，无嵌套卡片） */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7 md:gap-6">
+            {/* 阶段 01 */}
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center gap-3 h-5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#8a8275] shrink-0" />
+                <div className="hidden md:block h-[1.5px] flex-1 bg-[#bfb7a8]" />
+              </div>
+              <div className="flex items-baseline justify-between gap-2 pt-0.5">
+                <span className="text-[13px] font-semibold text-[#4f4a45]">阶段 01 · 过去</span>
+                <span className="text-[13px] font-medium text-[#4f4a45]">人工</span>
+              </div>
+              <div className="text-[19px] font-bold text-[#423e3a] tracking-tight">事后质检</div>
+              <div className="text-[14.5px] text-[#4f4a45] leading-relaxed">
+                放款后再追查异常
+              </div>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch gap-2.5 sm:gap-3">
-              <div className="bg-[#faf9f6] border-t-2 border-[#8a8275] p-4 flex flex-col gap-1.5">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[13px] font-semibold text-[#4f4a45]">阶段 01 · 过去</span>
-                  <span className="text-[13px] font-semibold text-[#4f4a45]">人工</span>
+
+            {/* 阶段 02（当前） */}
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center gap-3 h-5">
+                <span className="w-3 h-3 rounded-full bg-[#0f766e] shrink-0 ring-4 ring-[#0f766e]/15" />
+                <div className="hidden md:flex items-center flex-1 gap-2">
+                  <div className="flex-1 border-t-[1.5px] border-dashed border-[#1b3b82]/70" />
+                  <span className="text-[12.5px] font-semibold text-[#1b3b82] whitespace-nowrap leading-none">
+                    达标切换 →
+                  </span>
                 </div>
-                <div className="text-[17px] font-bold text-[#423e3a]">事后质检</div>
-                <div className="text-[14px] text-[#4f4a45]">放款后再追查异常</div>
               </div>
-
-              <div className="flex items-center justify-center text-[#4f4a45] font-bold text-[18px] py-0.5 md:py-0" aria-hidden="true">
-                <span className="md:hidden">↓</span>
-                <span className="hidden md:inline">→</span>
+              <div className="flex items-baseline justify-between gap-2 pt-0.5">
+                <span className="text-[13px] font-bold text-[#0f766e]">阶段 02 · 当前</span>
+                <span className="text-[13px] font-semibold text-[#0f766e]">人工</span>
               </div>
-
-              <div className="bg-[#faf9f6] border-t-2 border-[#0f766e] p-4 flex flex-col gap-1.5">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[13px] font-semibold text-[#0f766e]">阶段 02 · 当前</span>
-                  <span className="text-[13px] font-semibold text-[#0f766e]">人工</span>
-                </div>
-                <div className="text-[17px] font-bold text-[#141413]">事前复审</div>
-                <div className="text-[14px] text-[#292524]">放款前人工复核拦截</div>
+              <div className="text-[19px] font-bold text-[#141413] tracking-tight">事前复审</div>
+              <div className="text-[14.5px] text-[#292524] leading-relaxed">
+                放款前人工复核拦截
               </div>
+            </div>
 
-              <div className="flex items-center justify-center text-[#1b3b82] font-bold text-[18px] py-0.5 md:py-0" aria-hidden="true">
-                <span className="md:hidden">↓</span>
-                <span className="hidden md:inline">→</span>
+            {/* 阶段 03（目标） */}
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center gap-3 h-5">
+                <span className="w-3 h-3 bg-[#1b3b82] shrink-0" />
+                <div className="hidden md:block h-[2px] flex-1 bg-[#1b3b82]" />
               </div>
-
-              <div className="bg-[#faf9f6] border-t-2 border-[#1b3b82] p-4 flex flex-col gap-1.5">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[13px] font-semibold text-[#1b3b82]">阶段 03 · 长期目标</span>
-                  <span className="text-[13px] font-bold text-[#1b3b82]">系统</span>
-                </div>
-                <div className="text-[17px] font-bold text-[#1b3b82]">事前拦截</div>
-                <div className="text-[14px] text-[#141413] font-medium">命中后直接强制挂起</div>
+              <div className="flex items-baseline justify-between gap-2 pt-0.5">
+                <span className="text-[13px] font-bold text-[#1b3b82]">阶段 03 · 目标</span>
+                <span className="text-[13px] font-bold text-[#1b3b82]">系统</span>
+              </div>
+              <div className="text-[19px] font-bold text-[#1b3b82] tracking-tight">事前拦截</div>
+              <div className="text-[14.5px] text-[#141413] font-medium leading-relaxed">
+                命中后直接强制挂起
               </div>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[#d9d2c5] grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-            <div className="lg:col-span-6 space-y-2">
+          {/* 下半区：单一阈值锚点 + 两项终局变更 */}
+          <div className="pt-6 border-t border-[#d9d2c5] grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+            {/* 左列：核心切换门槛 */}
+            <div className="lg:col-span-4 space-y-2.5 lg:pr-6 lg:border-r lg:border-[#d9d2c5]">
               <div className="text-[13.5px] font-semibold text-[#423e3a]">
-                长期演进 · 命中即直接挂起
+                切换门槛 · 阶段 02 → 03
               </div>
-              <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
-                <span className="text-[15.5px] font-medium text-[#4f4a45] line-through decoration-[#4f4a45]/75">
-                  转入人工复审再确认
-                </span>
-                <span className="text-[14px] font-bold text-[#1b3b82]">➔</span>
-                <strong className="text-[20px] sm:text-[22px] font-bold text-[#1b3b82] leading-tight tracking-tight">
-                  确认违规率 ≥ 70% 直接强制挂起
-                </strong>
+              <div className="text-[40px] sm:text-[44px] font-bold text-[#1b3b82] leading-none tracking-tight">
+                ≥ 70%
               </div>
-            </div>
-
-            <p className="lg:col-span-6 text-[15px] text-[#292524] leading-[1.7] lg:pl-4">
-              {highlightNumbers(
-                "当前转入复审订单的违规确认准确率需持续提升；达到 [[70% 以上]] 后，此类订单不再转入复审，直接由系统[[强制挂起处理]]。"
-              )}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
-            <div className="bg-[#faf9f6] border-t-2 border-[#1b3b82] p-4 sm:p-5 flex flex-col gap-2">
-              <div className="text-[14px] font-bold text-[#1b3b82]">
-                01 · 流程调整（不再转入复审）
+              <div className="text-[15px] font-bold text-[#141413] pt-0.5">
+                违规确认准确率
               </div>
-              <p className="text-[14.5px] text-[#292524] leading-[1.7]">
-                {highlightNumbers(
-                  "现阶段命中策略的订单先转人工复审确认；当违规确认准确率稳定在 [[70% 以上]]，同类订单直接强制挂起处置，减少重复人工复核。"
-                )}
+              <p className="text-[14px] text-[#423e3a] leading-[1.65]">
+                持续校准复审命中质量；指标稳定达标后，切换至系统前置拦截。
               </p>
             </div>
 
-            <div className="bg-[#faf9f6] border-t-2 border-[#0f766e] p-4 sm:p-5 flex flex-col gap-2">
-              <div className="text-[14px] font-bold text-[#0f766e]">
-                02 · 机制升级（系统自动全量质检）
+            {/* 右列：达标后的两项变化 */}
+            <div className="lg:col-span-8 divide-y divide-[#d9d2c5]/90">
+              <div className="pb-5 grid grid-cols-1 sm:grid-cols-[112px_minmax(0,1fr)] gap-2 sm:gap-6 items-baseline">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-[13.5px] font-bold text-[#1b3b82]">01</span>
+                  <span className="text-[15.5px] font-bold text-[#141413]">流程调整</span>
+                </div>
+                <div className="space-y-1">
+                  <div className="text-[15px] font-semibold text-[#1b3b82]">
+                    不再转入人工复审，直接强制挂起
+                  </div>
+                  <p className="text-[14.5px] text-[#292524] leading-[1.7]">
+                    同类命中订单由系统直接挂起处置，减少重复人工复核。
+                  </p>
+                </div>
               </div>
-              <p className="text-[14.5px] text-[#292524] leading-[1.7]">
-                {highlightNumbers(
-                  "将人工抽样质检逐步升级为[[系统自动质检]]：按既定规则运行，[[可减少人工状态波动并覆盖全量订单]]，前提仍是规则本身准确且无重大盲区。"
-                )}
-              </p>
+
+              <div className="pt-5 grid grid-cols-1 sm:grid-cols-[112px_minmax(0,1fr)] gap-2 sm:gap-6 items-baseline">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-[13.5px] font-bold text-[#0f766e]">02</span>
+                  <span className="text-[15.5px] font-bold text-[#141413]">质检升级</span>
+                </div>
+                <div className="space-y-1">
+                  <div className="text-[15px] font-semibold text-[#0f766e]">
+                    由人工抽样转为系统自动全量质检
+                  </div>
+                  <p className="text-[14.5px] text-[#292524] leading-[1.7]">
+                    按既定规则全量运行，减少人工参与；前提是规则准确且无重大盲区。
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

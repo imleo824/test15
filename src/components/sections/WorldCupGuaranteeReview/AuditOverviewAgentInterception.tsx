@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   ResponsiveContainer,
   BarChart,
@@ -24,7 +24,6 @@ import {
   SectionTrail,
 } from "../../ReportSections";
 
-const PEAK_MONTHS_23 = new Set(["1月", "7月", "8月", "9月", "10月", "11月", "12月"]);
 
 const CATEGORY_STRUCTURE_23 = [
   { name: "额外拦截（佣金）", amount: "6,845.7 万", share: 38.59, tone: "blue" as const },
@@ -37,8 +36,6 @@ const CATEGORY_STRUCTURE_23 = [
 ];
 
 export const AuditOverviewAgentInterception: React.FC = () => {
-  const [showDetailTable, setShowDetailTable] = useState(false);
-  const [focusPeakMonths, setFocusPeakMonths] = useState(false);
   const agentTableData = [
     {
       month: "1月",
@@ -466,28 +463,9 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       <div className="report-module-stack pt-2">
         <ReportSubmoduleHeader
           title="代理拦截月度明细（1–12 月 · 万元）"
-          rightContent={
-            <div className="flex flex-wrap items-center gap-2.5 print:hidden">
-              {showDetailTable && (
-                <button
-                  type="button"
-                  onClick={() => setFocusPeakMonths((prev) => !prev)}
-                  className="bg-[#faf9f6] hover:bg-[#efece4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-medium text-[#141413] cursor-pointer whitespace-nowrap shrink-0 transition-colors"
-                >
-                  {focusPeakMonths ? "查看全部 1–12 月" : "只看峰值与近期月份"}
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setShowDetailTable((prev) => !prev)}
-                className="bg-[#faf9f6] hover:bg-[#e5dfd4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0 transition-colors"
-              >
-                {showDetailTable ? "收起明细表" : "展开明细表（12 个月 · 17,739.2 万）"}
-              </button>
-            </div>
-          }
+          rightContent="12 个月 · 17,739.2 万"
         />
-        <div className={showDetailTable ? "block" : "hidden print:block"}>
+        <div>
           <ReportTableFrame>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
             <thead>
@@ -523,12 +501,8 @@ export const AuditOverviewAgentInterception: React.FC = () => {
               {processedData.map((row, idx) => {
                 const isAug = row.month === "8月";
                 const isJul = row.month === "7月";
-                const isHiddenOnFocus = focusPeakMonths && !PEAK_MONTHS_23.has(row.month);
                 return (
-                  <tr
-                    key={idx}
-                    className={`${isHiddenOnFocus ? "hidden print:table-row" : ""}`}
-                  >
+                  <tr key={idx}>
                     <td className="px-3 py-2.5 text-left font-semibold text-[#141413]">{row.month}</td>
                     <td className="pl-2 pr-4 py-2.5 text-right font-semibold text-[#141413]">{row.total_amt}</td>
                     <td className={`px-1.5 py-2.5 text-right ${isAug ? "text-[#141413] font-semibold" : "text-[#292524]"}`}>{row.base_amt}</td>

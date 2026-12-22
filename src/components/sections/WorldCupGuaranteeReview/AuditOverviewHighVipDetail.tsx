@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   ResponsiveContainer,
   BarChart,
@@ -42,7 +42,6 @@ const VIP_CHEAT_CATEGORIES = [
 ];
 
 export const AuditOverviewHighVipDetail: React.FC = () => {
-  const [showDetailTable, setShowDetailTable] = useState(false);
   const vipDetailData = [
     {
       vip_level: "VIP 6",
@@ -292,17 +291,9 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       <div className="report-module-stack pt-2">
         <ReportSubmoduleHeader
           title="高等级会员禁用与拦截明细（VIP 6 – VIP 10 · 人 / 万元）"
-          rightContent={
-            <button
-              type="button"
-              onClick={() => setShowDetailTable((prev) => !prev)}
-              className="print:hidden bg-[#faf9f6] hover:bg-[#e5dfd4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-semibold text-[#1b3b82] cursor-pointer whitespace-nowrap shrink-0 transition-colors"
-            >
-              {showDetailTable ? "收起明细表" : "展开明细表（5 档 · 490 人 / 3,921.41 万）"}
-            </button>
-          }
+          rightContent="5 档 · 490 人 / 3,921.41 万"
         />
-        <div className={showDetailTable ? "block" : "hidden print:block"}>
+        <div>
           <ReportTableFrame>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
             <thead>

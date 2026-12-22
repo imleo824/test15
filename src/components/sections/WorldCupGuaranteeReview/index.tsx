@@ -40,7 +40,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-2.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "针对人工管理难以降低差错和尺度波动的问题，今年[[从系统切入]]，提升系统出单比例，[[人力集中处理高危与疑难单]]。"
+            "针对人工管理难、差错高和尺度波动的问题，今年[[从系统切入]]，完善流程和补充策略，提升系统出单比例，[[人力集中处理高危与疑难单]]。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">2.0</span>会员云盾审核
@@ -52,7 +52,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-3.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "针对人工对接和线下汇总带来的违规审核和信息安全风险，今年先[[完成随机派单、线上留痕与数据补齐]]，[[系统审核与预警仍在对齐人工标准]]。"
+            "针对人工对接和线下汇总带来的违规审核和信息安全风险，今年先[[完成随机派单、线上留痕与数据补齐]]，[[后续重点提升系统审核准确率，达到高精度标准后启用违规预警]]。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">3.0</span>代理云盾审核

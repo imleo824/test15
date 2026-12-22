@@ -626,7 +626,7 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-1.5">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
-            {highlightNumbers("年内将系统规则扩充至 [[52 项]]、风控特征扩充至 [[108 项]]，建立 L0–L3 防线框架；在职人数（[[-32.1%]]）、加权单均时长（[[-28.2%]]）及系统口径差错比例（[[-52.1%]]）均较年初下降。")}
+            {highlightNumbers("年内将系统规则扩充至 [[52 项]]、风控特征扩充至 [[108 项]]，推动建立 L0–L3 信息安全框架；在职人数（[[-32.1%]]）、加权单均时长（[[-28.2%]]）及系统口径差错比例（[[-52.1%]]）均较年初下降。")}
           </p>
           <p className="text-[15.5px] sm:text-[16px] text-[#423e3a] leading-relaxed font-normal">
             {highlightNumbers("待改进项：[[人工审核差错率仍明显高于系统]]（11 月实测人工 [[0.764%]] vs 系统 [[0.071%]]；12 月为暂估口径，待月底结束后更新）。")}

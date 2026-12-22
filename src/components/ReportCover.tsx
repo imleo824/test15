@@ -28,7 +28,7 @@ export const ReportCover: React.FC = () => {
     {
       id: "3.0",
       title: "代理云盾审核",
-      thesis: "规范随机派单与线上留痕，持续推进自动审核对齐人工。",
+      thesis: "规范随机派单与线上留痕，持续提升系统审核准确率。",
     },
     {
       id: "4.0",
