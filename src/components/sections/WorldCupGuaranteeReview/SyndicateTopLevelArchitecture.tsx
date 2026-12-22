@@ -13,7 +13,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
         </p>
 
         {/* 简化 3 步核验流程 */}
-        <div className="bg-[#efece4]/75 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch tabular-nums">
+        <div className="bg-[#efece4] grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch tabular-nums">
           <div className="px-4 py-3.5 flex flex-col justify-center gap-0.5">
             <span className="text-[13.5px] font-bold text-[#1b3b82]">01 提款发起</span>
             <span className="text-[15px] font-bold text-[#141413]">会员提交提款申请</span>
@@ -64,7 +64,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex-1 w-full flex items-center justify-center bg-[#efece4]/70 p-4 sm:p-5">
+          <div className="flex-1 w-full flex items-center justify-center bg-[#efece4] p-4 sm:p-5">
             <svg
               viewBox="0 0 560 280"
               className="w-full h-auto select-none block"
@@ -198,7 +198,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
           aria-hidden="true"
         >
           <span className="h-[1px] flex-1 lg:h-auto lg:w-[1px] bg-[#d9d2c5]" />
-          <span className="font-display text-[44px] sm:text-[52px] lg:text-[60px] font-bold leading-none text-[#1b3b82]">
+          <span className="font-display text-[28px] sm:text-[32px] font-medium leading-none text-[#4f4a45]">
             +
           </span>
           <span className="h-[1px] flex-1 lg:h-auto lg:w-[1px] bg-[#d9d2c5]" />
@@ -223,7 +223,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex-1 w-full flex items-center justify-center bg-[#efece4]/70 p-4 sm:p-5">
+          <div className="flex-1 w-full flex items-center justify-center bg-[#efece4] p-4 sm:p-5">
             <svg
               viewBox="0 0 560 280"
               className="w-full h-auto select-none block"

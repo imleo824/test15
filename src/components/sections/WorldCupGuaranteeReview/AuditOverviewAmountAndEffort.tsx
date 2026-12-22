@@ -104,7 +104,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
               ]}
             />
           }
-          footnote="注：26 Q1（2.410 亿）➔ Q2（2.724 亿）➔ Q3（2.977 亿）到峰后，Q4 回落至 2.476 亿（图显约 2.48 亿）；12 月按较 11 月总单量 -10% 暂估，待月底结束后更新。"
+          footnote="注：26 Q1（2.410 亿）→ Q2（2.724 亿）→ Q3（2.977 亿）到峰后，Q4 回落至 2.476 亿（图显约 2.48 亿）；12 月按较 11 月总单量 -10% 暂估，待月底结束后更新。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={amountData} margin={{ top: 38, right: 12, left: 12, bottom: 10 }}>

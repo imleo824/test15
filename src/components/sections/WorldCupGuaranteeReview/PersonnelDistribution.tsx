@@ -367,7 +367,7 @@ export const PersonnelDistribution: React.FC = () => {
                         const pct = first.payload?.total
                           ? ((delta / first.payload.total) * 100).toFixed(1)
                           : "0.0";
-                        const diffLabel = `Q1 ➔ Q4：${delta} 人（${pct}%）`;
+                        const diffLabel = `Q1 → Q4：${delta} 人（${pct}%）`;
                         const tipW = 102;
                         const tipH = 24;
                         const tipY = Math.max(railY + 18, last.y - 62);
@@ -474,7 +474,7 @@ export const PersonnelDistribution: React.FC = () => {
               </div>
 
               <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed pt-2 tabular-nums">
-                注：年内累计清退外包 133 人与远程 84 人（共 217 人），同步补强场地全职 49 人，总编制由年初峰值 524 人净减 168 人至 26 Q4 的 356 人（100% 场地全职）；柱图 Q1 ➔ Q4 净减 159 人（-30.9%）。
+                注：年内累计清退外包 133 人与远程 84 人（共 217 人），同步补强场地全职 49 人，总编制由年初峰值 524 人净减 168 人至 26 Q4 的 356 人（100% 场地全职）；柱图 Q1 → Q4 净减 159 人（-30.9%）。
               </p>
             </div>
           </div>

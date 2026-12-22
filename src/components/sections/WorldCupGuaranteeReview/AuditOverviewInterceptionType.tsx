@@ -277,7 +277,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           </ReportChartCard>
         </div>
 
-        <div className="lg:col-span-5 bg-[#efece4]/70 p-5 sm:p-6 flex flex-col justify-between gap-5 tabular-nums">
+        <div className="lg:col-span-5 bg-[#efece4] p-5 sm:p-6 flex flex-col justify-between gap-5 tabular-nums">
           <div className="space-y-4">
             <div className="pb-3.5 border-b border-[#d9d2c5]/80">
               <div className="text-[14px] font-medium text-[#423e3a]">Q3 全平台总拦截（Q2 为 27,233.47 万）</div>

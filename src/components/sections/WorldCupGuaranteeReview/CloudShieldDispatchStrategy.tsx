@@ -65,7 +65,7 @@ const dispatchExampleRows: DispatchExampleRow[] = [
     orderInfo: "金额 [[85,000 元]] · 风险 [[92 分]] · 体育滚球异动 + 关联账户",
     reviewerA: "A（体育骨干）：有专审认证，准确率 [[99.2%]]，在途 [[3 单]]",
     reviewerB: "B（常规全职）：无体育资质，准确率 [[94.5%]]，在途 [[0 单]]",
-    dispatchedTo: "➔ 派给 A",
+    dispatchedTo: "→ 派给 A",
     rationale: "质量优先：B 虽空闲但无体育专审资质且准度偏低；A 兼备专审能力、高准度且未满载，大额高危单优先派给 A。",
     emphasis: true,
   },
@@ -74,7 +74,7 @@ const dispatchExampleRows: DispatchExampleRow[] = [
     orderInfo: "金额 [[2,600 元]] · 风险 [[58 分]] · 常规设备变更（无高危）",
     reviewerA: "A（资深骨干）：准确率 [[99.2%]]，在途 [[4 单]]（高负载）",
     reviewerB: "B（常规全职）：准确率 [[94.5%]] · 均单 [[3.1 分钟]]，在途 [[0 单]]",
-    dispatchedTo: "➔ 派给 B",
+    dispatchedTo: "→ 派给 B",
     rationale: "效率优先：常规复核单复杂度低、B 可稳定处置，直接派给空闲的 B 消化，避免挤压资深骨干高危队列。",
   },
   {
@@ -82,7 +82,7 @@ const dispatchExampleRows: DispatchExampleRow[] = [
     orderInfo: "金额 [[42,000 元]] · 风险 [[88 分]] · 跨站强关联 + 疑似骗分",
     reviewerA: "C（绩优骨干）：准确率 [[98.8%]] · 挽损前 [[10%]]，在途 [[2 单]]",
     reviewerB: "D（新转正）：准确率 [[91.0%]] · 均单 [[6.5 分钟]]，在途 [[1 单]]",
-    dispatchedTo: "➔ 派给 C",
+    dispatchedTo: "→ 派给 C",
     rationale: "绩效择优：强关联套利隐蔽性强，D 历史差错偏高，系统按历史绩效优先派给稳定性更高的 C。",
     emphasis: true,
   },
@@ -91,7 +91,7 @@ const dispatchExampleRows: DispatchExampleRow[] = [
     orderInfo: "金额 [[12,000 元]] · 风险 [[74 分]] · 电竞盘口异动（中度风险）",
     reviewerA: "E（体育专审）：准确率 [[98.5%]]，在途 [[6 单]]（临近上限）",
     reviewerB: "F（体育专审）：准确率 [[97.8%]]，在途 [[1 单]]（低负载）",
-    dispatchedTo: "➔ 派给 F",
+    dispatchedTo: "→ 派给 F",
     rationale: "负载分流：E 与 F 专审资质相近，系统避开临近在途上限的 E，派给负载仅 1 单的 F 以守住 10 分钟内完结。",
   },
   {
@@ -99,7 +99,7 @@ const dispatchExampleRows: DispatchExampleRow[] = [
     orderInfo: "金额 [[28,000 元]] · 风险 [[82 分]] · 同代理 [[10 分钟]]内第 [[3]] 笔",
     reviewerA: "G（代理专岗）：刚审过该代理上一笔，准确率 [[98.0%]]，在途 [[1 单]]",
     reviewerB: "H（代理专岗）：绩效达标，准确率 [[97.6%]]，在途 [[2 单]]",
-    dispatchedTo: "➔ 派给 H",
+    dispatchedTo: "→ 派给 H",
     rationale: "回避关联：G 虽在途更少，但刚审过同一代理上一笔；系统自动跳过 G 派给 H，阻断同人连审与固定对接风险。",
   },
 ];
@@ -160,11 +160,10 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           {dispatchDimensions.map((dim) => {
             const isPersonnelSide = dim.side === "人员侧";
             const accent = isPersonnelSide ? "text-[#0f766e]" : "text-[#1b3b82]";
-            const border = isPersonnelSide ? "border-[#0f766e]/80" : "border-[#1b3b82]/80";
             return (
               <div
                 key={dim.index}
-                className={`bg-[#efece4] border-t-2 ${border} px-4.5 py-4.5 flex flex-col justify-between gap-3.5`}
+                className="bg-[#efece4] border-t border-[#d9d2c5] px-4.5 py-4.5 flex flex-col justify-between gap-3.5"
               >
                 <div className="space-y-2">
                   <div className={`text-[13.5px] font-bold tracking-wide ${accent}`}>

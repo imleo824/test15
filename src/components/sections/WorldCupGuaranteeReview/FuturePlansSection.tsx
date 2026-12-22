@@ -145,11 +145,10 @@ export const FuturePlansSection: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
             {roadmapTracks.map((track) => {
               const accent = track.active ? "text-[#1b3b82]" : "text-[#9a3412]";
-              const border = track.active ? "border-[#1b3b82]/80" : "border-[#9a3412]/80";
               return (
                 <div
                   key={track.index}
-                  className={`bg-[#efece4] border-t-2 ${border} px-4.5 py-4.5 flex flex-col justify-between gap-3.5`}
+                  className="bg-[#efece4] border-t border-[#d9d2c5] px-4.5 py-4.5 flex flex-col justify-between gap-3.5"
                 >
                   <div className="space-y-1">
                     <div className="flex items-baseline justify-between gap-2">

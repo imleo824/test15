@@ -105,7 +105,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
                     </div>
                     {idx < processNodes.length - 1 && (
                       <span className="text-[13.5px] text-[#4f4a45] font-semibold shrink-0 hidden sm:inline" aria-hidden="true">
-                        ➔
+                        →
                       </span>
                     )}
                   </div>

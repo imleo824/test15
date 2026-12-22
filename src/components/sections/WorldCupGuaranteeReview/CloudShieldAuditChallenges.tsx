@@ -211,7 +211,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
           <HumanVsSystemErrorChart />
         </div>
 
-        <div className="lg:col-span-5 pt-5 lg:pt-5 lg:border-t-2 lg:border-[#1b3b82] space-y-4 tabular-nums">
+        <div className="lg:col-span-5 pt-5 lg:pt-5 lg:border-t lg:border-[#d9d2c5] space-y-4 tabular-nums">
           <div className="space-y-1.5">
             <div className="text-[13.5px] font-bold tracking-[0.04em] text-[#1b3b82]">
               主要原因 · 流水核算偏差

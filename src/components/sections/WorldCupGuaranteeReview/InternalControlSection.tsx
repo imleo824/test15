@@ -161,7 +161,7 @@ export const InternalControlSection: React.FC = () => {
         />
 
         {/* 挽损总计与构成比例 */}
-        <div className="bg-[#efece4]/75 px-6 sm:px-7 py-5.5 space-y-4">
+        <div className="bg-[#efece4] px-6 sm:px-7 py-5.5 space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-3 tabular-nums">
             <div className="text-[14.5px] font-semibold text-[#423e3a]">
               2026 全年稽查处理与挽回（U 计价）

@@ -21,23 +21,20 @@ interface ProcessTableRow {
 
 const STATUS_STYLE: Record<
   ProcessStatus,
-  { text: string; border: string; surface: string; dot: string }
+  { text: string; surface: string; dot: string }
 > = {
   已解决: {
     text: "text-[#0f766e]",
-    border: "border-[#0f766e]",
     surface: "bg-[#efece4]",
     dot: "bg-[#0f766e]",
   },
   需完善: {
     text: "text-[#1b3b82]",
-    border: "border-[#1b3b82]",
     surface: "bg-[#efece4]",
     dot: "bg-[#1b3b82]",
   },
   未解决: {
     text: "text-[#9a3412]",
-    border: "border-[#9a3412]",
     surface: "bg-[#efece4]",
     dot: "bg-[#9a3412]",
   },
@@ -255,7 +252,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               return (
                 <div
                   key={`strip-${row.step}`}
-                  className={`${st.surface} border-t-2 ${st.border} px-4.5 py-4 flex flex-col justify-between gap-2.5`}
+                  className={`${st.surface} border-t border-[#d9d2c5] px-4.5 py-4 flex flex-col justify-between gap-2.5`}
                 >
                   <div className="flex items-baseline justify-between gap-2">
                     <div className="flex items-baseline gap-1.5 min-w-0">
@@ -413,7 +410,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           ))}
         </div>
 
-        {/* 下半部分：维度 06「代理打负」专项展开（两类场景示意图 ➔ 五维交叉对称矩阵） */}
+        {/* 下半部分：维度 06「代理打负」专项展开（两类场景示意图 → 五维交叉对称矩阵） */}
         <div className="report-module-stack pt-4">
           <ReportSubmoduleHeader
             title={
@@ -454,7 +451,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                     </span>
                   </div>
 
-                  {/* 极简流向示意：会员赢钱 ➔ 代理拿佣金 */}
+                  {/* 极简流向示意：会员赢钱 → 代理拿佣金 */}
                   <div className="bg-[#faf9f6] px-4 py-3 flex items-center justify-between gap-3 text-[14.5px]">
                     <div className="min-w-0">
                       <div className="text-[13.5px] text-[#4f4a45]">会员端</div>

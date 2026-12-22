@@ -18,7 +18,7 @@ import {
 
 const cloudShieldProblems: ConciseStageBlock = {
   summary:
-    "过去审核依赖人工逐笔排查和外包混审，且以事后补救为主，[[标准不统一、差错率偏高]]。",
+    "过去审核依赖人工逐笔排查和外包混审，信息存在较大泄露隐患，[[标准不统一、差错率偏高]]。",
   points: [
     {
       label: "依赖堆砌人工审核",
@@ -69,7 +69,6 @@ interface OutcomeScorecardRow {
 interface OutcomeScorecard {
   index: string;
   title: string;
-  borderClass: string;
   accentClass: string;
   headline: string;
   headlineSizeClass?: string;
@@ -82,7 +81,6 @@ const outcomeScorecards: OutcomeScorecard[] = [
   {
     index: "01",
     title: "成本（精简人力）",
-    borderClass: "border-[#1b3b82]",
     accentClass: "text-[#1b3b82]",
     headline: "-217 人",
     headlineLabel: "外包与远程清退，同步淘汰低效",
@@ -95,7 +93,6 @@ const outcomeScorecards: OutcomeScorecard[] = [
   {
     index: "02",
     title: "时效（客户体验提升）",
-    borderClass: "border-[#0f766e]",
     accentClass: "text-[#0f766e]",
     headline: "-96.9%",
     headlineLabel: "优质单（65%）平均耗时",
@@ -108,7 +105,6 @@ const outcomeScorecards: OutcomeScorecard[] = [
   {
     index: "03",
     title: "质量（系统出单自比）",
-    borderClass: "border-[#1b3b82]",
     accentClass: "text-[#1b3b82]",
     headline: "-52.1%",
     headlineLabel: "系统自身差错率下降",
@@ -121,9 +117,8 @@ const outcomeScorecards: OutcomeScorecard[] = [
   {
     index: "04",
     title: "资产（规则与特征）",
-    borderClass: "border-[#141413]",
     accentClass: "text-[#141413]",
-    headline: "流程和策略沉淀",
+    headline: "流程与策略线上化",
     headlineSizeClass: "text-[20px] 2xl:text-[23px]",
     headlineLabel: "线上运行并按周校准",
     rows: [
@@ -135,7 +130,6 @@ const outcomeScorecards: OutcomeScorecard[] = [
   {
     index: "05",
     title: "灵活度（实时适配）",
-    borderClass: "border-[#141413]",
     accentClass: "text-[#141413]",
     headline: "实时生效",
     headlineLabel: "按阶段规则与目标动态调整",
@@ -150,7 +144,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
 export const SystemAuditEvolutionSection: React.FC = () => {
   return (
     <div id="section-system-audit-evolution" className="report-chapter-content">
-      {/* 2.0 章节开头结构：01 面临问题 ➔ 02 解决策略 ➔ 03 阶段成果 ➔ 04 详细说明 */}
+      {/* 2.0 章节开头结构：01 面临问题 → 02 解决策略 → 03 阶段成果 → 04 详细说明 */}
       <ChapterStructuredIntro
         sectionIdPrefix="2.0"
         problems={cloudShieldProblems}
@@ -163,7 +157,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
               {outcomeScorecards.map((card) => (
                 <div
                   key={card.index}
-                  className={`bg-[#efece4] border-t-2 ${card.borderClass} p-4.5 xl:p-5 flex flex-col justify-between gap-4 min-w-0`}
+                  className="bg-[#efece4] border-t border-[#d9d2c5] p-4.5 xl:p-5 flex flex-col justify-between gap-4 min-w-0"
                 >
                   <div className="space-y-3.5">
                     <div className="text-[14px] 2xl:text-[14.5px] font-bold text-[#141413] flex items-baseline">

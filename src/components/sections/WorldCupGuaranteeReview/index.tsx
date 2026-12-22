@@ -14,7 +14,11 @@ export const WorldCupGuaranteeReview: React.FC = () => {
     <div className="report-section-stack pb-6">
       {/* 0.0 年度总结 */}
       <section id="section-0.0" className="report-chapter-block scroll-mt-18">
-        <ChapterTitle>
+        <ChapterTitle
+          lead={highlightNumbers(
+            "年度目标：在提升[[信息安全]]的前提下，以[[更少人力、更低差错、更短耗时]]完成审核。围绕改考核、上系统、管安全三项工作，从「人力堆叠」转向[[「系统初筛、人工处理高危、分层管控安全」]]。"
+          )}
+        >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">0.0</span>年度总结
         </ChapterTitle>
         <AnnualSummarySection />

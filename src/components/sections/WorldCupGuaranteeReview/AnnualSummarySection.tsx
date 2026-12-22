@@ -386,7 +386,7 @@ export const AnnualSummarySection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[16.5px] text-[#292524] leading-[1.75] font-normal">
             {highlightNumbers(
-              "年度目标：在提升[[信息安全]]的前提下，以[[更少人力、更低差错、更短耗时]]完成审核。围绕改考核、上系统、管安全三项工作，从「人力堆叠」转向[[「系统初筛、人工处理高危、分层管控安全」]]。"
+              "推进考核、系统与安全改造前，必须先纠偏旧的风控理念；[[理念不对，投入越多、偏差越大]]。"
             )}
           </p>
         </div>
@@ -662,11 +662,11 @@ export const AnnualSummarySection: React.FC = () => {
             </p>
             <p className="report-no-underline">
               <strong className="text-[#141413] font-semibold mr-1.5">时效口径</strong>
-              按系统 0.25 分、原人工 8.0 分加权计算（直出 50% ➔ 65% 对应 4.13 分 ➔ 2.96 分）；右图同时标出 2.4 人工初审实测均长（9.43 ➔ 9.97 分）。
+              按系统 0.25 分、原人工 8.0 分加权计算（直出 50% → 65% 对应 4.13 分 → 2.96 分）；右图同时标出 2.4 人工初审实测均长（9.43 → 9.97 分）。
             </p>
             <p className="report-no-underline">
               <strong className="text-[#141413] font-semibold mr-1.5">质量口径</strong>
-              差错比例年初取 1–8 月加权基线 0.146%（右图分季展示 Q1 0.217% ➔ Q4 0.070%，12 月按较 11 月质量提升 10% 暂估）；差错金额以 Q1 合计为基线（100.0%），仅展示相对变化比例。
+              差错比例年初取 1–8 月加权基线 0.146%（右图分季展示 Q1 0.217% → Q4 0.070%，12 月按较 11 月质量提升 10% 暂估）；差错金额以 Q1 合计为基线（100.0%），仅展示相对变化比例。
             </p>
           </div>
         </div>

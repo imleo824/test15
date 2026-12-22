@@ -119,7 +119,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       </div>
 
       {/* 开放式社论三栏指标带 + 高V 升级裁决红线 */}
-      <div className="bg-[#efece4]/70 px-6 sm:px-7 py-5.5 space-y-4 tabular-nums">
+      <div className="bg-[#efece4] px-6 sm:px-7 py-5.5 space-y-4 tabular-nums">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-5">
           <div className="space-y-1.5">
             <div className="text-[14px] font-medium text-[#423e3a]">VIP 6–10 累计禁用（2026 全年口径）</div>
@@ -155,11 +155,11 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           <div className="font-semibold text-[#141413]">高 V 升级复核时间线：</div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5">
             <span>
-              观察超 <strong className="text-[#1b3b82]">7 天</strong> ➔ 交组长加密复核
+              观察超 <strong className="text-[#1b3b82]">7 天</strong> → 交组长加密复核
             </span>
             <span className="text-[#bfb7a8]">|</span>
             <span>
-              观察超 <strong className="text-[#9a3412]">15 天</strong> ➔ 升级主管决定
+              观察超 <strong className="text-[#9a3412]">15 天</strong> → 升级主管决定
             </span>
           </div>
         </div>
@@ -245,7 +245,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           </ReportChartCard>
         </div>
 
-        <div className="xl:col-span-5 bg-[#efece4]/70 px-6 py-5.5 flex flex-col justify-between gap-4">
+        <div className="xl:col-span-5 bg-[#efece4] px-6 py-5.5 flex flex-col justify-between gap-4">
           <div className="pb-2">
             <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">
               五大作弊类型涉案占比

@@ -68,7 +68,6 @@ interface SafetyScorecardRow {
 interface SafetyScorecard {
   index: string;
   title: string;
-  borderClass: string;
   accentClass: string;
   headline: string;
   headlineLabel: string;
@@ -80,7 +79,6 @@ const safetyScorecards: SafetyScorecard[] = [
   {
     index: "01",
     title: "资产（防线与流程）",
-    borderClass: "border-[#141413]",
     accentClass: "text-[#141413]",
     headline: "11 项",
     headlineLabel: "线下流程转入线上",
@@ -93,7 +91,6 @@ const safetyScorecards: SafetyScorecard[] = [
   {
     index: "02",
     title: "信息防护（收敛防漏）",
-    borderClass: "border-[#1b3b82]",
     accentClass: "text-[#1b3b82]",
     headline: "-98%+",
     headlineLabel: "明文回显日均降幅",
@@ -106,7 +103,6 @@ const safetyScorecards: SafetyScorecard[] = [
   {
     index: "03",
     title: "操作纠偏（错派压降）",
-    borderClass: "border-[#0f766e]",
     accentClass: "text-[#0f766e]",
     headline: "-92.8%",
     headlineLabel: "红利类型错派下降",
@@ -119,7 +115,6 @@ const safetyScorecards: SafetyScorecard[] = [
   {
     index: "04",
     title: "独立稽查（挽损止损）",
-    borderClass: "border-[#9a3412]",
     accentClass: "text-[#9a3412]",
     headline: "63,423 U",
     headlineLabel: "全年累计挽损与罚没",
@@ -193,7 +188,7 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
 export const SafetyComplianceSection: React.FC = () => {
   return (
     <div id="section-safety-compliance" className="report-chapter-content">
-      {/* 4.0 章节开头结构：01 面临问题 ➔ 02 解决策略 ➔ 03 阶段成果 ➔ 04 详细说明 */}
+      {/* 4.0 章节开头结构：01 面临问题 → 02 解决策略 → 03 阶段成果 → 04 详细说明 */}
       <ChapterStructuredIntro
         sectionIdPrefix="4.0"
         problems={safetyProblems}
@@ -206,7 +201,7 @@ export const SafetyComplianceSection: React.FC = () => {
               {safetyScorecards.map((card) => (
                 <div
                   key={card.index}
-                  className={`bg-[#efece4] border-t-2 ${card.borderClass} p-5 flex flex-col justify-between gap-4 min-w-0`}
+                  className="bg-[#efece4] border-t border-[#d9d2c5] p-5 flex flex-col justify-between gap-4 min-w-0"
                 >
                   <div className="space-y-4">
                     <div className="text-[15px] font-bold text-[#141413] flex items-baseline whitespace-nowrap">
@@ -258,7 +253,7 @@ export const SafetyComplianceSection: React.FC = () => {
             {/* 三项核心趋势与构成图（与上方成果卡配套展开） */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 pt-2">
               {safetyTrendPanels.map((panel) => (
-                <div key={panel.index} className="bg-[#efece4]/60 p-4 sm:p-5 flex flex-col gap-3 min-w-0">
+                <div key={panel.index} className="bg-[#efece4] p-4 sm:p-5 flex flex-col gap-3 min-w-0">
                   <div className="text-[15.5px] font-bold text-[#141413] flex items-baseline">
                     <span className={`${panel.accentClass} text-[13.5px] font-bold mr-1.5 tabular-nums`}>
                       {panel.index}

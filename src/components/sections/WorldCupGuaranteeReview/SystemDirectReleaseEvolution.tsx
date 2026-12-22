@@ -53,7 +53,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                       近期提升空间 10.0pp 构成
                     </text>
                     <text x="818" y="30" textAnchor="end" fill="#423e3a" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                      人工 35.0% ➔ 25.0%
+                      人工 35.0% → 25.0%
                     </text>
                     <line x1="434" y1="41" x2="818" y2="41" stroke="#d9d2c5" strokeWidth="1" />
 
@@ -61,7 +61,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                       强关联多账号
                     </text>
                     <text x="546" y="61" fill="#423e3a" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
-                      10% ➔ 5%（识别边界压缩）
+                      10% → 5%（识别边界压缩）
                     </text>
                     <text x="818" y="61" textAnchor="end" fill="#0f766e" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                       释放 5pp
@@ -71,7 +71,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                       其他风险订单
                     </text>
                     <text x="546" y="84" fill="#423e3a" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
-                      10% ➔ 5%（策略调优降误拦）
+                      10% → 5%（策略调优降误拦）
                     </text>
                     <text x="818" y="84" textAnchor="end" fill="#0f766e" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                       释放 5pp
@@ -81,7 +81,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                       存量风控标签
                     </text>
                     <text x="546" y="107" fill="#4f4a45" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
-                      15% ➔ 15%（维持人工复核）
+                      15% → 15%（维持人工复核）
                     </text>
                     <text x="818" y="107" textAnchor="end" fill="#4f4a45" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                       释放 0pp
@@ -264,18 +264,18 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                 <div className="bg-[#efece4] px-4 py-4 space-y-2.5 tabular-nums text-[14px]">
                   <div className="flex items-baseline justify-between gap-2 pb-1">
                     <span className="font-bold text-[#0f766e] text-[15px]">近期提升空间 10.0pp 构成</span>
-                    <span className="text-[#423e3a] font-semibold">人工 35.0% ➔ 25.0%</span>
+                    <span className="text-[#423e3a] font-semibold">人工 35.0% → 25.0%</span>
                   </div>
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-semibold text-[#141413]">强关联多账号（10% ➔ 5%）</span>
+                    <span className="font-semibold text-[#141413]">强关联多账号（10% → 5%）</span>
                     <span className="font-bold text-[#0f766e]">释放 5pp</span>
                   </div>
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-semibold text-[#141413]">其他风险订单（10% ➔ 5%）</span>
+                    <span className="font-semibold text-[#141413]">其他风险订单（10% → 5%）</span>
                     <span className="font-bold text-[#0f766e]">释放 5pp</span>
                   </div>
                   <div className="flex items-baseline justify-between gap-2 text-[#4f4a45]">
-                    <span className="font-medium">存量风控标签（15% ➔ 15%）</span>
+                    <span className="font-medium">存量风控标签（15% → 15%）</span>
                     <span>释放 0pp</span>
                   </div>
                 </div>

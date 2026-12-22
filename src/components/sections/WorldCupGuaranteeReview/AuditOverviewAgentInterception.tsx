@@ -296,7 +296,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       </div>
 
       {/* 结构结论先行 + 三项核心指标 */}
-      <div className="bg-[#efece4]/70 px-6 sm:px-8 py-6 space-y-5">
+      <div className="bg-[#efece4] px-6 sm:px-8 py-6 space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-6 tabular-nums">
           <div className="space-y-1.5">
             <div className="text-[14px] font-medium text-[#423e3a]">
@@ -425,7 +425,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         </div>
       </ReportChartCard>
 
-      <div className="bg-[#efece4]/65 p-5 sm:p-6">
+      <div className="bg-[#efece4] p-5 sm:p-6">
         <div className="pb-3">
           <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">七大类金额结构分布（1–12 月）</h5>
         </div>

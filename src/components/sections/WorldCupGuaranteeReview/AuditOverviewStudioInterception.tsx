@@ -174,7 +174,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       </div>
 
       {/* 开放式顶线三栏判据带 */}
-      <div className="bg-[#efece4]/70 px-6 sm:px-7 py-5.5 grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-4 tabular-nums">
+      <div className="bg-[#efece4] px-6 sm:px-7 py-5.5 grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-4 tabular-nums">
         <div className="space-y-1">
           <div className="text-[14px] font-medium text-[#423e3a]">7–9 月工作室拦截总额</div>
           <div className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">4,504.27 万</div>
@@ -265,7 +265,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
           </ReportChartCard>
         </div>
 
-        <div className="lg:col-span-5 bg-[#efece4]/70 p-5 sm:p-6 flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-[#efece4] p-5 sm:p-6 flex flex-col justify-between">
           <div className="pb-3">
             <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">六类作弊金额占比（7–9 月）</h5>
           </div>

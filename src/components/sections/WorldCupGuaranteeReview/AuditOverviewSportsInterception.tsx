@@ -35,7 +35,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
   const benchmarkQ3 = toPercent(6.60);
 
   const renderRateTrackBlock = (title: string, items: RateShiftItem[]) => (
-    <div className="bg-[#efece4]/65 p-5 sm:p-6 space-y-5">
+    <div className="bg-[#efece4] p-5 sm:p-6 space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">{title}</h5>
         <div className="flex items-center gap-4 text-[13.5px] text-[#423e3a] tabular-nums">
@@ -277,7 +277,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       </div>
 
       {/* 精简指标与判据带：替代重复的 SummaryBox + 3 栏卡片叠层 */}
-      <div className="bg-[#efece4]/70 px-6 sm:px-8 py-5.5 space-y-4">
+      <div className="bg-[#efece4] px-6 sm:px-8 py-5.5 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-4 tabular-nums">
           <div className="space-y-1">
             <div className="text-[14px] font-medium text-[#423e3a]">Q3 批量打水主导占比（11,573.25 万）</div>
