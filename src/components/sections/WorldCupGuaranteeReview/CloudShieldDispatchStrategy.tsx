@@ -156,15 +156,15 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-stretch tabular-nums">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch tabular-nums">
           {dispatchDimensions.map((dim) => {
             const isPersonnelSide = dim.side === "人员侧";
             const accent = isPersonnelSide ? "text-[#0f766e]" : "text-[#1b3b82]";
-            const border = isPersonnelSide ? "border-[#0f766e]" : "border-[#1b3b82]";
+            const border = isPersonnelSide ? "border-[#0f766e]/80" : "border-[#1b3b82]/80";
             return (
               <div
                 key={dim.index}
-                className={`bg-[#efece4] border-t-2 ${border} px-4 py-4 flex flex-col justify-between gap-3`}
+                className={`bg-[#efece4] border-t-2 ${border} px-4.5 py-4.5 flex flex-col justify-between gap-3.5`}
               >
                 <div className="space-y-2">
                   <div className={`text-[13.5px] font-bold tracking-wide ${accent}`}>

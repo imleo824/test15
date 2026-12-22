@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 
 interface GroupItem {
   key: "system" | "human";
@@ -65,11 +65,6 @@ const getBarY = (rate: number) => BASE_Y - (rate / MAX_RATE) * PLOT_H;
 const getBarH = (rate: number) => Math.max(4, (rate / MAX_RATE) * PLOT_H);
 
 export const HumanVsSystemErrorChart: React.FC = () => {
-  const [hoveredGroup, setHoveredGroup] = useState<"system" | "human" | null>(null);
-  const activeItem = hoveredGroup
-    ? novemberExampleData.find((d) => d.key === hoveredGroup) ?? null
-    : null;
-
   return (
     <div className="h-full flex flex-col justify-between space-y-2.5">
       {/* 标题与图例 */}
@@ -104,11 +99,11 @@ export const HumanVsSystemErrorChart: React.FC = () => {
         </div>
       </div>
 
-      {/* 主图表（限制高度与比例，避免过度拉伸） */}
-      <div className="relative w-full flex items-center">
+      {/* 主图表（静态全量展示，无需悬停交互） */}
+      <div className="w-full flex flex-col gap-3">
         <svg
           viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
-          className="w-full max-h-[270px] h-auto select-none block overflow-visible"
+          className="w-full max-h-[256px] h-auto select-none block overflow-visible"
           role="img"
           aria-label="以 11 月实测为例的系统与人工质检差错率对比图：系统含流水 0.071%、不含流水 0.051%；人工含流水 0.764%、不含流水 0.171%"
         >
@@ -153,25 +148,8 @@ export const HumanVsSystemErrorChart: React.FC = () => {
             const bar2Y = getBarY(group.arbitrageRate);
             const bar2H = getBarH(group.arbitrageRate);
 
-            const isHovered = hoveredGroup === group.key;
-
             return (
-              <g
-                key={group.key}
-                onMouseEnter={() => setHoveredGroup(group.key)}
-                onMouseLeave={() => setHoveredGroup(null)}
-                className="cursor-pointer"
-              >
-                {/* 组别悬浮背景区 */}
-                <rect
-                  x={groupStart - 12}
-                  y={TOP_Y - 14}
-                  width={PAIR_W + 24}
-                  height={BASE_Y - TOP_Y + 76}
-                  fill={isHovered ? "#faf9f6" : "transparent"}
-                  fillOpacity={isHovered ? 0.8 : 0}
-                />
-
+              <g key={group.key}>
                 {/* 柱 1：含流水 */}
                 <rect x={bar1X} y={bar1Y} width={BAR_W} height={bar1H} fill={group.colorTotal} />
                 <text
@@ -256,36 +234,19 @@ export const HumanVsSystemErrorChart: React.FC = () => {
           })}
         </svg>
 
-        {/* 悬浮明细框 */}
-        {activeItem && (
-          <div className="hidden md:block absolute top-1 right-1 z-20 bg-[#faf9f6] border border-[#d9d2c5] p-3 text-[13.5px] tabular-nums min-w-[240px] pointer-events-none">
-            <div className="border-b border-[#d9d2c5] pb-1.5 mb-1.5 font-bold text-[#141413]">
-              {activeItem.label}质检明细（11 月实测）
+        {/* 实测样本笔数直列展示（便于投屏汇报直接读取） */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 pt-2 border-t border-[#d9d2c5]/80 text-[13.5px] text-[#423e3a] tabular-nums">
+          {novemberExampleData.map((group) => (
+            <div key={`sample-${group.key}`} className="flex flex-wrap items-baseline justify-between gap-x-2">
+              <span className="font-semibold" style={{ color: group.colorTotal }}>
+                {group.label}样本（{group.orders.toLocaleString()} 单）
+              </span>
+              <span className="whitespace-nowrap">
+                含流水 {group.totalErrors.toLocaleString()} / 不含 {group.arbitrageErrors.toLocaleString()}
+              </span>
             </div>
-            <div className="space-y-1">
-              <div
-                className="flex items-center justify-between gap-3 font-semibold"
-                style={{ color: activeItem.colorTotal }}
-              >
-                <span>含流水</span>
-                <span>
-                  {activeItem.totalLabel}（{activeItem.totalErrors.toLocaleString()} /{" "}
-                  {activeItem.orders.toLocaleString()}）
-                </span>
-              </div>
-              <div
-                className="flex items-center justify-between gap-3 font-semibold"
-                style={{ color: activeItem.key === "system" ? "#355594" : "#9a3412" }}
-              >
-                <span>不含流水</span>
-                <span>
-                  {activeItem.arbitrageLabel}（{activeItem.arbitrageErrors.toLocaleString()} /{" "}
-                  {activeItem.orders.toLocaleString()}）
-                </span>
-              </div>
-            </div>
-          </div>
-        )}
+          ))}
+        </div>
       </div>
     </div>
   );

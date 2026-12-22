@@ -170,7 +170,7 @@ export const PersonnelDistribution: React.FC = () => {
 
             <p className="text-[15px] text-[#292524] leading-[1.72]">
               {highlightNumbers(
-                "年内清退外包（[[133 人]]）和远程（[[84 人]]）共 [[217 人]]，现已全部转为场地全职，便于统一管理，降低泄密及标准不一风险。"
+                "年内清退外包（[[133 人]]）与远程（[[84 人]]）共 [[217 人]]，现已全部转为场地全职，统一管理标准并降低泄密风险。"
               )}
             </p>
           </div>
@@ -260,7 +260,7 @@ export const PersonnelDistribution: React.FC = () => {
                 <div className="min-w-0 text-right">
                   <div className="text-[14px] font-semibold text-[#1b3b82] mb-0.5">新考核机制</div>
                   <div className="text-[22px] xl:text-[25px] font-bold text-[#1b3b82] leading-none tracking-tight whitespace-nowrap">
-                    按组 · 竞质效
+                    按组 · 考质效
                   </div>
                 </div>
               </div>
@@ -268,7 +268,7 @@ export const PersonnelDistribution: React.FC = () => {
 
             <p className="text-[15px] text-[#292524] leading-[1.72]">
               {highlightNumbers(
-                "调整以拦截额为主导的考核方式，改为聚焦[[质量和效率]]、[[按组考核]]，实行[[组内质效排名]]与[[末位淘汰]]。"
+                "取消以拦截额为主导的考核，改为聚焦[[质量和效率]]、[[按组考核]]，实行[[组内质效排名]]与[[末位淘汰]]。"
               )}
             </p>
           </div>

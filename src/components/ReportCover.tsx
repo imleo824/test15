@@ -13,7 +13,7 @@ export const ReportCover: React.FC = () => {
     {
       id: "0.0",
       title: "年度总结",
-      thesis: "确立三项管理理念，复盘全年质效与资产变化。",
+      thesis: "明确三项管理原则，汇总全年质效与资产变化。",
     },
     {
       id: "1.0",
@@ -33,12 +33,12 @@ export const ReportCover: React.FC = () => {
     {
       id: "4.0",
       title: "信息安全",
-      thesis: "按四层架构管理权限、字段与流转，L0/L1 仍在推进补齐。",
+      thesis: "按四层架构管理权限、字段与流转，L0/L1 按计划补齐中。",
     },
     {
       id: "5.0",
       title: "后续计划",
-      thesis: "补齐既有架构短板，跟踪新型风险并向稳定期推进。",
+      thesis: "补齐既有短板，跟踪新型风险，推进体系稳定运行。",
     },
   ];
 
@@ -75,7 +75,7 @@ export const ReportCover: React.FC = () => {
             <a
               key={section.id}
               href={`#section-${section.id}`}
-              className="group grid grid-cols-[52px_1fr] sm:grid-cols-[62px_156px_1fr] items-baseline gap-x-4 sm:gap-x-7 py-5 px-3 -mx-3 hover:bg-[#faf9f6] no-underline"
+              className="group grid grid-cols-[52px_1fr] sm:grid-cols-[62px_156px_1fr] items-baseline gap-x-4 sm:gap-x-7 py-6 px-3 -mx-3 hover:bg-[#faf9f6] no-underline"
             >
               <span className="text-[15px] font-semibold text-[#4f4a45] group-hover:text-[#1b3b82] tabular-nums">
                 {section.id}

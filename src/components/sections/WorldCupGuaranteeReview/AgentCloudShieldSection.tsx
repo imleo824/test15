@@ -55,7 +55,7 @@ const processRows: ProcessTableRow[] = [
     actions: [
       "全部改为[[系统随机分配]]，并加入[[同代理不连审]]规则（同一代理不连续派给同一个人审核），打断固定对应关系。",
     ],
-    currentAndNext: "人工派单风险已解决，按现有规则常态运行。",
+    currentAndNext: "人工派单风险已解决，按现有规则日常运行。",
   },
   {
     step: "02",
@@ -84,7 +84,7 @@ const processRows: ProcessTableRow[] = [
       "已具备基础机审能力，当前持续优化规则权重与特征维度，提升判定准确率。",
     ],
     currentAndNext:
-      "继续迭代规则，并在 [[2.0 会员云盾]] 稳定后引入下级违规结果；待准确率稳定达到高精度标准后，逐步替代常规人工审核。",
+      "继续校准规则，并在 [[2.0 会员云盾]] 稳定后接入下级违规结果；待准确率达到高精度标准后，逐步替代常规人工审核。",
   },
   {
     step: "04",
@@ -149,7 +149,7 @@ const commissionLanes: {
     count: "2 项",
     accent: "text-[#1b3b82]",
     border: "border-[#1b3b82]",
-    subtitle: "规则持续补齐，持续提升判定准确率",
+    subtitle: "规则补齐中，稳步提升判定准确率",
     items: [
       {
         step: "04",
@@ -162,7 +162,7 @@ const commissionLanes: {
         desc: "排查代理之间、代理与下级会员之间的隐性关联，防范多线套佣与利益输送。",
       },
     ],
-    footnote: "待 2.0 会员云盾稳定后，进一步引入下级违规结果作为输入。",
+    footnote: "待 2.0 会员云盾稳定后，引入下级违规结果作为输入。",
   },
   {
     key: "hard",
@@ -197,15 +197,15 @@ const negativePlayScenarios = [
   },
   {
     id: "场景二",
-    title: "站内站点之间）",
+    title: "站内站点之间",
     tag: "同平台可完整溯源",
     accent: "text-[#1b3b82]",
     border: "border-[#1b3b82]",
-    memberNode: "内部A站点赢钱",
-    agentNode: "内部B站点拿佣金",
+    memberNode: "内部 A 站点赢钱",
+    agentNode: "内部 B 站点拿佣金",
     agentTone: "text-[#1b3b82]",
     arrowColor: "bg-[#1b3b82]/55",
-    desc: "会员在内部站点赢钱，代理在内部站点拿佣金。",
+    desc: "会员在内部 A 站点赢钱，代理在内部 B 站点拿佣金。",
   },
 ];
 
@@ -249,20 +249,20 @@ export const AgentCloudShieldSection: React.FC = () => {
 
         {/* 四环节进展条（一屏看清已完成项、当前卡点与前置依赖） */}
         <div className="space-y-2.5 tabular-nums">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
             {processRows.map((row) => {
               const st = STATUS_STYLE[row.status];
               return (
                 <div
                   key={`strip-${row.step}`}
-                  className={`${st.surface} border-t-2 ${st.border} px-4 py-3.5 flex flex-col justify-between gap-2`}
+                  className={`${st.surface} border-t-2 ${st.border} px-4.5 py-4 flex flex-col justify-between gap-2.5`}
                 >
                   <div className="flex items-baseline justify-between gap-2">
                     <div className="flex items-baseline gap-1.5 min-w-0">
-                      <span className={`text-[13px] font-bold ${st.text}`}>
+                      <span className={`text-[13px] font-bold shrink-0 ${st.text}`}>
                         {row.step}
                       </span>
-                      <span className="text-[16px] font-bold text-[#141413] truncate">
+                      <span className="text-[16px] font-bold text-[#141413] leading-snug">
                         {row.stage}
                       </span>
                     </div>
@@ -360,17 +360,17 @@ export const AgentCloudShieldSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[16.5px] text-[#141413] font-medium leading-[1.7] tabular-nums">
             {highlightNumbers(
-              "围绕下级会员数据，从 [[6 个核心维度]]自动识别无效数据，持续提升系统审核准确率，达到高精度标准后启用违规预警（待 [[2.0 会员云盾]] 稳定后引入下级违规结果作输入）。"
+              "围绕下级会员数据，从 [[6 个核心维度]]自动识别无效数据，提升系统审核准确率，达到高精度标准后启用违规预警（待 [[2.0 会员云盾]] 稳定后引入下级违规结果作为输入）。"
             )}
           </p>
         </div>
 
         {/* 上半部分：6 大核心维度按成熟度三栏归类（已支持 3 / 待完善 2 / 难点专项 1） */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch tabular-nums">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch tabular-nums">
           {commissionLanes.map((lane) => (
             <div
               key={lane.key}
-              className={`bg-[#efece4] border-t-2 ${lane.border} p-5 flex flex-col justify-between gap-4`}
+              className="bg-[#efece4] border-t border-[#d9d2c5] p-5 sm:p-6 flex flex-col justify-between gap-4"
             >
               <div className="space-y-4">
                 <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#d9d2c5]">
@@ -434,11 +434,11 @@ export const AgentCloudShieldSection: React.FC = () => {
             <div className="text-[14px] font-semibold text-[#423e3a]">
               两类重点研究场景
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
               {negativePlayScenarios.map((sc) => (
                 <div
                   key={sc.id}
-                  className={`bg-[#efece4] border-t-2 ${sc.border} p-5 flex flex-col gap-3.5`}
+                  className="bg-[#efece4] border-t border-[#d9d2c5] p-5 sm:p-6 flex flex-col gap-3.5"
                 >
                   <div className="flex items-baseline justify-between gap-2">
                     <div className="flex items-baseline gap-2">
@@ -458,7 +458,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                   <div className="bg-[#faf9f6] px-4 py-3 flex items-center justify-between gap-3 text-[14.5px]">
                     <div className="min-w-0">
                       <div className="text-[13.5px] text-[#4f4a45]">会员端</div>
-                      <div className="font-bold text-[#141413] mt-0.5 truncate">
+                      <div className="font-bold text-[#141413] mt-0.5 leading-snug">
                         {sc.memberNode}
                       </div>
                     </div>
@@ -472,7 +472,7 @@ export const AgentCloudShieldSection: React.FC = () => {
 
                     <div className="min-w-0 text-right">
                       <div className="text-[13.5px] text-[#4f4a45]">代理端</div>
-                      <div className={`font-bold mt-0.5 truncate ${sc.agentTone}`}>
+                      <div className={`font-bold mt-0.5 leading-snug ${sc.agentTone}`}>
                         {sc.agentNode}
                       </div>
                     </div>
@@ -497,11 +497,11 @@ export const AgentCloudShieldSection: React.FC = () => {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-stretch">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
               {negativePlayDimensions.map((dim) => (
                 <div
                   key={dim.step}
-                  className="bg-[#efece4] border-t-2 border-[#9a3412] p-4 flex flex-col gap-2"
+                  className="bg-[#efece4] border-t border-[#d9d2c5] p-4.5 flex flex-col gap-2"
                 >
                   <div className="text-[15px] font-bold text-[#141413] leading-snug">
                     <span className="text-[#9a3412] font-semibold text-[13px] mr-1.5">
@@ -509,7 +509,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                     </span>
                     {dim.title}
                   </div>
-                  <p className="text-[13.5px] text-[#292524] leading-[1.66]">
+                  <p className="text-[13.5px] text-[#292524] leading-[1.68]">
                     {dim.desc}
                   </p>
                 </div>

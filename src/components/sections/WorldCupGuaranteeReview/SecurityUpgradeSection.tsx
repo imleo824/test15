@@ -26,7 +26,7 @@ const securityMatrixRows: SecurityMatrixRow[] = [
     name: "独立系统（财务中台等）脱节",
     status: "待处理",
     risk: "部分敏感字段位于[[财务中台等独立系统]]，分开维护易出现口径偏差与漏管。",
-    measure: "统一业务模块与财务中台等独立系统的[[字段标准与同步机制]]。",
+    measure: "统一业务模块与财务中台等独立系统的[[字段标准与同步规则]]。",
   },
   {
     categoryKey: "permission",
@@ -58,7 +58,7 @@ export const SecurityUpgradeSection: React.FC = () => {
         <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[740px]">
           <thead>
             <tr>
-              <th className="w-[18%]">治理维度</th>
+              <th className="w-[18%]">治理事项</th>
               <th className="w-[19%] pl-3.5">具体场景</th>
               <th className="w-[9%]">状态</th>
               <th className="w-[27%]">存在问题</th>

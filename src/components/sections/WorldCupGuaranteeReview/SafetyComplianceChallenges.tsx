@@ -17,8 +17,8 @@ const l0AuthorityGaps: SecurityChallengeItem[] = [
     title: "绑定权限待扩大范围",
     difficulty: "中",
     frequency: "高",
-    status: "试点已跑通（WH）· 27 Q1 扩面",
-    detail: "维护部（WH）[[首个试点已跑通]]（仅可查询绑定玩家），其余沟通岗计划 [[27 Q1]] 推广。",
+    status: "试点已上线（WH）· 27 Q1 扩面",
+    detail: "维护部（WH）[[首个试点已上线]]（仅可查询绑定玩家），其余沟通岗计划 [[27 Q1]] 推广。",
   },
   {
     id: "02",
@@ -98,13 +98,13 @@ export const SafetyComplianceChallenges: React.FC = () => {
       />
 
       {/* 桌面端：3 列 × 2 行显式同行对齐矩阵 */}
-      <div className="hidden lg:grid lg:grid-cols-3 lg:gap-x-5">
+      <div className="hidden lg:grid lg:grid-cols-3 lg:gap-x-6">
         {challengeColumns.map((col, colIdx) => {
           const colStartClass =
             colIdx === 0 ? "col-start-1" : colIdx === 1 ? "col-start-2" : "col-start-3";
           return (
             <React.Fragment key={col.title}>
-              <div className={`${colStartClass} row-start-1 bg-[#efece4] border-t-2 ${col.borderClass} px-5 pt-4 pb-3`}>
+              <div className={`${colStartClass} row-start-1 bg-[#efece4] border-t border-[#d9d2c5] px-6 pt-5 pb-3`}>
                 <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>
                   {col.title}
                 </h5>
@@ -115,7 +115,7 @@ export const SafetyComplianceChallenges: React.FC = () => {
                 return (
                   <div
                     key={`${col.title}-${row.id}`}
-                    className={`${colStartClass} ${rowStartClass} bg-[#efece4] border-t border-[#d9d2c5]/80 px-5 py-4 flex flex-col gap-2 tabular-nums`}
+                    className={`${colStartClass} ${rowStartClass} bg-[#efece4] border-t border-[#d9d2c5]/80 px-6 py-5 flex flex-col gap-2.5 tabular-nums`}
                   >
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -152,7 +152,7 @@ export const SafetyComplianceChallenges: React.FC = () => {
       {/* 移动端 / 平板端堆叠 */}
       <div className="lg:hidden grid grid-cols-1 gap-4">
         {challengeColumns.map((col) => (
-          <div key={`m-${col.title}`} className={`flex flex-col bg-[#efece4] border-t-2 ${col.borderClass}`}>
+          <div key={`m-${col.title}`} className="flex flex-col bg-[#efece4] border-t border-[#d9d2c5]">
             <div className="px-5 pt-4 pb-2">
               <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>{col.title}</h5>
             </div>

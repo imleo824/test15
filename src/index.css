@@ -139,12 +139,12 @@
   }
 
   /* ==========================================================================
-     2. 垂直节奏留白 (章间96px -> 节间72px -> 子节间52px -> 模块内28px，适配 Zoom 投屏呼吸感)
+     2. 垂直节奏留白 (章间104px -> 节间76px -> 子节间56px -> 模块内32px，适配 Zoom 投屏呼吸感)
      ========================================================================== */
   .report-section-stack {
     display: flex;
     flex-direction: column;
-    gap: 96px;
+    gap: 104px;
   }
 
   .report-section-stack > section + section {
@@ -155,25 +155,25 @@
   .report-chapter-block {
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: 42px;
   }
 
   .report-chapter-content {
     display: flex;
     flex-direction: column;
-    gap: 72px;
+    gap: 76px;
   }
 
   .report-subsection-stack {
     display: flex;
     flex-direction: column;
-    gap: 52px;
+    gap: 56px;
   }
 
   .report-module-stack {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 32px;
   }
 
   @media (max-width: 640px) {

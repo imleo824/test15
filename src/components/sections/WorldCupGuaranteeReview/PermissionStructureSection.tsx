@@ -24,7 +24,7 @@ const permissionItems: PermissionItem[] = [
   {
     id: 2,
     name: "绑定关系权限",
-    status: "试点已跑通（WH）",
+    status: "试点已上线（WH）",
     statusTone: "pilot",
     applicableScope: "维护部（WH）及特定沟通岗",
     rule: "配置鉴权标签并启用后[[仅可查绑定玩家]]，非绑定会员系统直接拦截不予调阅。",
@@ -169,7 +169,7 @@ export const PermissionStructureSection: React.FC = () => {
             <div className="bg-[#faf9f6] flex flex-col flex-1">
               <div className="px-3.5 py-2.5 border-b border-[#d9d2c5] bg-[#efece4]/50 flex flex-wrap items-center justify-between gap-2 text-[13.5px]">
                 <span className="text-[#141413]">
-                  当前账号：<strong>wh_01</strong> (WH1011)
+                  当前账号：<strong>wh_01</strong>（WH1011）
                 </span>
                 <span className="text-[#423e3a]">
                   查询：player_02（无 WH1011）

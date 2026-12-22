@@ -15,20 +15,20 @@ interface ActionPlanRow {
 
 const actionPlanRows: ActionPlanRow[] = [
   {
-    track: "01 会员云盾深化",
+    track: "01 会员云盾调优",
     task: "校准规则并补盲区",
     status: "持续优化",
     statusTone: "active",
     action: "[[每周抽查 500+ 笔线上订单]]微调规则，减少强关联误拦，同时上线[[无关联跨平台对打]]和场馆多钱规则。",
     closureTarget: "近期将系统直出由 [[65.0%]] 提升至 [[75.0%]]（远期目标 [[80.0%]]），继续减少人工重复审单。",
-    milestone: "每周固定校准 · 持续推进",
+    milestone: "每周固定校准",
   },
   {
-    track: "02 代理云盾深化",
+    track: "02 代理云盾调优",
     task: "自动佣金审核准确率提升",
-    status: "1.0 已上线 · 迭代中",
+    status: "1.0 运行中",
     statusTone: "active",
-    action: "已完成随机派单、线下数据全量上云及自动审核 1.0 上线；下阶段持续迭代佣金审核策略并交叉比对人工审核。",
+    action: "已完成随机派单、线下数据全量上云及自动审核 1.0 上线；下阶段继续优化佣金审核策略并交叉比对人工审核。",
     closureTarget: "系统自动审核准确率[[稳定达到高精度标准]]，减少人力依赖并据此启用违规预警。",
     milestone: "待会员云盾稳定后接入结果",
   },
@@ -44,11 +44,11 @@ const actionPlanRows: ActionPlanRow[] = [
   {
     track: "04 信息安全加固",
     task: "推广 L0 权限与统一 L1 字段",
-    status: "试点跑通 · 待扩面",
+    status: "试点已上线 · 待扩面",
     statusTone: "pending",
     action: "将 L0 [[「绑定关系权限」]]由维护部（WH）试点推广至全部沟通岗，上线[[「凭单查询」]]；联合财务中台等独立系统盘清敏感字段，[[统一管理标准]]。",
     closureTarget: "执行[[「按绑定、按单开权限、完结即收回」]]，减少跨系统漏管。",
-    milestone: "WH 已跑通 · [[27 Q1]] 扩面",
+    milestone: "WH 已上线 · [[27 Q1]] 扩面",
   },
   {
     track: "05 新型违规手段",
@@ -73,7 +73,7 @@ const actionPlanRows: ActionPlanRow[] = [
 const roadmapTracks = [
   {
     index: "01",
-    title: "会员云盾深化",
+    title: "会员云盾调优",
     status: "持续优化",
     active: true,
     target: "直出 65% → 75%（远期 80%）",
@@ -81,8 +81,8 @@ const roadmapTracks = [
   },
   {
     index: "02",
-    title: "代理云盾深化",
-    status: "1.0 迭代中",
+    title: "代理云盾调优",
+    status: "1.0 运行中",
     active: true,
     target: "提升准确率 · 启用违规预警",
     timing: "待会员云盾稳定",
@@ -98,10 +98,10 @@ const roadmapTracks = [
   {
     index: "04",
     title: "信息安全加固",
-    status: "试点跑通 · 待扩面",
+    status: "试点已上线 · 待扩面",
     active: false,
     target: "L0 扩面 · 统一 L1 字段",
-    timing: "WH 已跑通 · 27 Q1",
+    timing: "WH 已上线 · 27 Q1",
   },
   {
     index: "05",
@@ -128,7 +128,7 @@ export const FuturePlansSection: React.FC = () => {
       {/* 5.2 近期重点：会员/代理云盾、底层短板与安全加固 */}
       <div id="section-5.2" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="5.2 近期重点：云盾深化、短板清理与安全加固"
+          title="5.2 近期重点：规则调优、短板清理与安全加固"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={1} />}
         />
 
@@ -142,20 +142,20 @@ export const FuturePlansSection: React.FC = () => {
 
         {/* 五条推进主线一览（先看全局节奏与状态，再查执行明细） */}
         <div className="space-y-3 tabular-nums">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
             {roadmapTracks.map((track) => {
               const accent = track.active ? "text-[#1b3b82]" : "text-[#9a3412]";
-              const border = track.active ? "border-[#1b3b82]" : "border-[#9a3412]";
+              const border = track.active ? "border-[#1b3b82]/80" : "border-[#9a3412]/80";
               return (
                 <div
                   key={track.index}
-                  className={`bg-[#efece4] border-t-2 ${border} px-4 py-4 flex flex-col justify-between gap-3`}
+                  className={`bg-[#efece4] border-t-2 ${border} px-4.5 py-4.5 flex flex-col justify-between gap-3.5`}
                 >
                   <div className="space-y-1">
                     <div className="flex items-baseline justify-between gap-2">
                       <div className="flex items-baseline gap-1.5 min-w-0">
-                        <span className={`text-[13.5px] font-bold ${accent}`}>{track.index}</span>
-                        <span className="text-[15px] xl:text-[15.5px] font-bold text-[#141413] truncate">
+                        <span className={`text-[13.5px] font-bold shrink-0 ${accent}`}>{track.index}</span>
+                        <span className="text-[15px] xl:text-[15.5px] font-bold text-[#141413] leading-snug">
                           {track.title}
                         </span>
                       </div>
@@ -172,7 +172,7 @@ export const FuturePlansSection: React.FC = () => {
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 text-[14px] text-[#423e3a] px-0.5">
             <span>
-              <span className="text-[#1b3b82] font-semibold">2 条持续推进主线</span>
+              <span className="text-[#1b3b82] font-semibold">2 条在推进主线</span>
               <span className="mx-2 text-[#d9d2c5]">/</span>
               <span className="text-[#9a3412] font-semibold">4 项待推进与前瞻事项</span>
             </span>

@@ -19,7 +19,7 @@ const triggerTracks: ReviewTriggerTrack[] = [
     basis:
       "初审通过后，系统判定为「高风险」且「盈利多或红利高」的订单，自动转入复审列表。",
     goal:
-      "二次审核通过后方可进入财务出款；如发现异常则[[挂起订单，交由二审进一步处理]]。",
+      "二次审核通过后方可进入财务出款；如发现异常则[[挂起订单，交由二审处理]]。",
   },
   {
     index: "02",
@@ -72,7 +72,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">为什么增加复审</h4>
           </div>
           <span className="text-[14px] text-[#423e3a]">
-            核心变化：放款前直接拦截，避免出款后再追责
+            放款前直接拦截，避免出款后再追责
           </span>
         </div>
 
@@ -273,7 +273,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">长期目标</h4>
           </div>
           <span className="text-[14px] text-[#423e3a]">
-            演进方向：从人工复核升级为系统拦截与自动质检
+            从人工复核升级为系统拦截与自动质检
           </span>
         </div>
 

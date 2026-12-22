@@ -46,7 +46,7 @@ const governancePillars = [
   },
   {
     index: "02",
-    name: "数据连续和完整",
+    name: "数据连续与完整",
     detail: "补齐线上断点与线下漏记，接入场馆与跨站数据",
   },
   {
@@ -138,7 +138,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
                 <div className="bg-[#efece4] px-4 py-2.5 text-[14.5px] leading-[1.68] text-[#292524]">
                   <span className="font-bold text-[#141413] mr-2">改造前问题：</span>
                   {highlightNumbers(
-                    "缺少自动算分与动态派单，主要依赖[[个人经验与口头特殊规则]]判断，审核尺度不一、规则固化难调整。"
+                    "缺少自动算分与动态派单，主要依赖[[个人经验与口头特殊规则]]判断，审核尺度不一、规则长期固定难调整。"
                   )}
                 </div>
 

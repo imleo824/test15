@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   ComposedChart,
   Bar,
@@ -432,9 +432,11 @@ const renderCustomLegend = (scope: ErrorScope) => () => (
   </div>
 );
 
-export const MonthlyQualityTrendChart: React.FC = () => {
-  const [scope, setScope] = useState<ErrorScope>("total");
-
+const QualityScopeChart: React.FC<{ scope: ErrorScope; title: string; description: React.ReactNode }> = ({
+  scope,
+  title,
+  description,
+}) => {
   const chartData = quarterlyQualityData.map((d) => ({
     ...d,
     overallRate: d[scope].overallRate,
@@ -449,51 +451,17 @@ export const MonthlyQualityTrendChart: React.FC = () => {
 
   return (
     <ReportChartCard
-      title="季度质检差错金额变化与差错率趋势"
-      badge={
-        <div className="inline-flex bg-[#faf9f6] border border-[#d9d2c5] p-0.5 text-[14px] font-medium print:hidden shrink-0">
-          <button
-            type="button"
-            onClick={() => setScope("total")}
-            className={`px-3 py-1 cursor-pointer whitespace-nowrap ${
-              scope === "total"
-                ? "bg-[#141413] text-[#faf9f6] font-semibold"
-                : "bg-transparent text-[#423e3a] hover:text-[#141413]"
-            }`}
-          >
-            总差错（含流水）
-          </button>
-          <button
-            type="button"
-            onClick={() => setScope("arbitrage")}
-            className={`px-3 py-1 cursor-pointer whitespace-nowrap ${
-              scope === "arbitrage"
-                ? "bg-[#141413] text-[#faf9f6] font-semibold"
-                : "bg-transparent text-[#423e3a] hover:text-[#141413]"
-            }`}
-          >
-            套利差错（不含流水）
-          </button>
-        </div>
-      }
-      description={
-        scope === "total"
-          ? highlightNumbers(
-              "以 Q1 总差错额为基线（100%）：系统差错金额逐季下降，Q4 较 Q1 系统降 [[49.1%]]；总额 Q3 因世界杯升至 [[+26.6%]]，Q4 较 Q1 降低 [[22.3%]]，总差错率降至 [[0.360%]]（系统 0.217% ➔ [[0.070%]]）。"
-            )
-          : highlightNumbers(
-              "去掉流水差错后，整体套利差错率从 Q1 0.229% 降至 Q4 [[0.104%]]（Q3 因世界杯升至 0.155%），系统套利差错率从 0.216% 降至 [[0.057%]]（-73.6%）。"
-            )
-      }
+      title={title}
+      description={description}
       bodyHeight="h-auto"
       footnote="注：Q3 含世界杯期；Q4 为 10–12 月合计（外包清退完毕，系统直出占比 62.97%，12 月达 65.00%）。差错金额以 Q1 合计为 100% 基线，仅展示相对变动比例；12 月暂按较 11 月总单量 -10%、差错率 -10% 测算，待月底结束后更新。"
     >
       <div className="flex flex-col h-full justify-between">
-        <div className="h-[360px] pt-1">
+        <div className="h-[340px] pt-1">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart
               data={chartData}
-              barSize={68}
+              barSize={64}
               margin={{ top: 52, right: 24, left: 10, bottom: 20 }}
             >
               <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
@@ -599,5 +567,26 @@ export const MonthlyQualityTrendChart: React.FC = () => {
         </div>
       </div>
     </ReportChartCard>
+  );
+};
+
+export const MonthlyQualityTrendChart: React.FC = () => {
+  return (
+    <div className="flex flex-col gap-8">
+      <QualityScopeChart
+        scope="total"
+        title="季度质检差错金额变化与差错率趋势 · 总差错（含流水）"
+        description={highlightNumbers(
+          "以 Q1 总差错额为基线（100%）：系统差错金额逐季下降，Q4 较 Q1 系统降 [[49.1%]]；总额 Q3 因世界杯升至 [[+26.6%]]，Q4 较 Q1 降低 [[22.3%]]，总差错率降至 [[0.360%]]（系统 0.217% ➔ [[0.070%]]）。"
+        )}
+      />
+      <QualityScopeChart
+        scope="arbitrage"
+        title="季度质检差错金额变化与差错率趋势 · 套利差错（不含流水）"
+        description={highlightNumbers(
+          "去掉流水差错后，整体套利差错率从 Q1 0.229% 降至 Q4 [[0.104%]]（Q3 因世界杯升至 0.155%），系统套利差错率从 0.216% 降至 [[0.057%]]（-73.6%）。"
+        )}
+      />
+    </div>
   );
 };

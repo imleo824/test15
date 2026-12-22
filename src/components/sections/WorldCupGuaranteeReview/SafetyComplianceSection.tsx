@@ -55,7 +55,7 @@ const safetyStrategies: ConciseStageBlock = {
 
 const safetyOutcomes: ConciseStageBlock = {
   summary:
-    "[[「L0–L3 四层安全防线」]]框架已建立（L2/L3 已日常运行，L0/L1 按计划推进），[[资产流程、信息防护、操作纠偏与独立稽查]]四方面有阶段进展，L0 扩面与 L1 统一仍是缺口。",
+    "[[L0–L3 四层防线]]框架已建立（L2/L3 日常运行，L0/L1 推进中），[[流程、防护、纠偏与稽查]]四项已见结果，L0 扩面与 L1 统一待补齐。",
   points: [],
 };
 
@@ -85,10 +85,10 @@ const safetyScorecards: SafetyScorecard[] = [
     headline: "11 项",
     headlineLabel: "线下流程转入线上",
     rows: [
-      { label: "高敏后台工单", delta: "100% 留痕", value: "7 项常态运行" },
+      { label: "高敏后台工单", delta: "100% 留痕", value: "7 项日常运行" },
       { label: "冗余对接群", delta: "L0–L3 主干", value: "关停 20+ 个群" },
     ],
-    note: "L2/L3 已日常运行，L0/L1 按计划推进，巡检与追责制度已常态执行。",
+    note: "L2/L3 与巡检追责已日常运行，L0/L1 按计划推进。",
   },
   {
     index: "02",
@@ -114,7 +114,7 @@ const safetyScorecards: SafetyScorecard[] = [
       { label: "类型错派", delta: "-34.04万", value: "36.69万 → 2.65万" },
       { label: "流水错派", delta: "-28.2%", value: "17.13万 → 12.30万" },
     ],
-    note: "类型错派已明显收敛；流水错派 Q3 曾反弹，Q4 回落但仍缺前置校验。",
+    note: "类型错派已大幅下降；流水错派 Q3 曾反弹，Q4 回落但仍缺前置校验。",
   },
   {
     index: "04",
@@ -127,7 +127,7 @@ const safetyScorecards: SafetyScorecard[] = [
       { label: "严重违规", delta: "占 51.7%", value: "16 人 / 32,799 U" },
       { label: "纪律惩戒", delta: "占 48.3%", value: "176 人 / 30,624 U" },
     ],
-    note: "合计处置 192 人；表明内部合规风险持续存在，须依托日常巡检常态排查。",
+    note: "合计处置 192 人；内部违规仍有发生，需保持日常巡检。",
   },
 ];
 
@@ -202,7 +202,7 @@ export const SafetyComplianceSection: React.FC = () => {
         outcomeChildren={
           <section id="section-4.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
             {/* 参照 2.0 会员云盾成果卡：四栏顶线指标卡（资产流程 / 信息防护 / 操作纠偏 / 独立稽查） */}
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch tabular-nums">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 xl:gap-5 items-stretch tabular-nums">
               {safetyScorecards.map((card) => (
                 <div
                   key={card.index}
@@ -282,7 +282,7 @@ export const SafetyComplianceSection: React.FC = () => {
           { label: "4.3 L2 流转管控", href: "#section-4.3" },
           { label: "4.4 L3 独立监督", href: "#section-4.4" },
         ]}
-        detailSummary="按[[「L0 源头控制 — L1 信息管理 — L2 流转管控 — L3 独立监督」]]四层架构对照，展开全平台安全防线总览与 4.1–4.4 明细。"
+        detailSummary="按[[「L0 源头控制 — L1 信息管理 — L2 流转管控 — L3 独立监督」]]四层说明安全防线总览及 4.1–4.4 明细。"
         detailChildren={<SafetyArchitectureDiagram />}
       />
 
@@ -309,12 +309,12 @@ export const SafetyComplianceSection: React.FC = () => {
             ],
           }}
           outcomes={{
-            summary: "专岗日志留痕和维护部（WH）[[绑定试点已跑通]]，其余岗位 [[27 Q1]] 推广。",
+            summary: "专岗日志留痕和维护部（WH）[[绑定试点已上线]]，其余岗位 [[27 Q1]] 推广。",
             points: [
               { label: "专岗留痕已上线", text: "[[01 长期权限]]已运行，专岗查看与操作 100% 记日志并纳入日巡。" },
               {
-                label: "绑定试点跑通",
-                text: "[[02 绑定关系]]已在维护部（WH）跑通：仅可查询绑定玩家，非绑定请求自动拦截。",
+                label: "绑定试点上线",
+                text: "[[02 绑定关系]]已在维护部（WH）上线：仅可查询绑定玩家，非绑定请求自动拦截。",
               },
             ],
           }}
@@ -348,7 +348,7 @@ export const SafetyComplianceSection: React.FC = () => {
           outcomes={{
             summary: "全站姓名明文查看降至日均 [[0–2 条]]，冗余查看权限正按计划回收并纳入日巡。",
             points: [
-              { label: "明文查看明显减少", text: "全站高敏姓名明文查看先降至日均 0–4 条，26 Q4 复核继续降至日均 [[0–2 条]]。" },
+              { label: "明文查看大幅下降", text: "全站高敏姓名明文查看先降至日均 0–4 条，26 Q4 复核继续降至日均 [[0–2 条]]。" },
               { label: "权限集中到专岗", text: "非必要岗位查看权按计划回收，保留的核心专岗操作全部[[记日志并纳入日巡]]。" },
             ],
           }}

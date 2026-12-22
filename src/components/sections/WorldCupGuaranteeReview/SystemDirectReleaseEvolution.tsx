@@ -321,7 +321,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                   {/* 目标（近期） */}
                   <rect x="312" y="80" width="38" height="20" fill="#0d9488" />
                   <line x1="312" y1="100" x2="350" y2="100" stroke="#faf9f6" strokeWidth="1" />
-                  <text x="331" y="93.5" textAnchor="middle" fill="#faf9f6" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">+10pp</text>
+                  <text x="331" y="94" textAnchor="middle" fill="#faf9f6" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">+10pp</text>
                   <rect x="312" y="100" width="38" height="130" fill="#134e4a" />
                   <text x="331" y="168" textAnchor="middle" fill="#faf9f6" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
                   <text x="331" y="72" textAnchor="middle" fill="#0f766e" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">近期 75.0%</text>
@@ -348,7 +348,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                     strokeWidth="1.5"
                     strokeDasharray="4 3"
                   />
-                  <text x="455" y="88.5" textAnchor="middle" fill="#1b3b82" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">+15pp</text>
+                  <text x="455" y="89" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">+15pp</text>
                   <text x="455" y="168" textAnchor="middle" fill="#1b3b82" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
                   <text x="455" y="62" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">远期 80.0%</text>
                   <text x="455" y="247" textAnchor="middle" fill="#1b3b82" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">系统</text>

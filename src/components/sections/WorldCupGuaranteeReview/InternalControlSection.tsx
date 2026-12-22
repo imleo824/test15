@@ -19,14 +19,14 @@ const sensitiveMonitorRows = [
     item: "红利类型错派",
     metric: "161 人",
     trend: "涉及 3.73 万（环比 -89.83%）",
-    detail: "日复核退回；涉资 [[3.73 万]]，较 Q2（36.69 万）下降 [[89.83%]]。",
+    detail: "日复核退回（Q2 基线 36.69 万）。",
     tone: "good" as const,
   },
   {
     item: "红利流水错派",
     metric: "1,142 人",
     trend: "涉及 17.13 万（环比 +152%）",
-    detail: "日复核已修正；涉资 [[17.13 万]]，较 Q2（6.79 万）上升 [[152%]]，需优先增设[[发前二次校验]]。",
+    detail: "日复核已修正（Q2 基线 6.79 万），需优先增设[[发前二次校验]]。",
     tone: "alert" as const,
   },
   {
@@ -40,7 +40,7 @@ const sensitiveMonitorRows = [
     item: "用户信息修改",
     metric: "15,135 条",
     trend: "错漏 192 条（环比 -22.58%）",
-    detail: "核查漏记/错记 [[192 条]]，较 Q2（248 条）下降 [[22.58%]]。",
+    detail: "核查漏记/错记条目（Q2 基线 248 条）。",
     tone: "neutral" as const,
   },
   {
@@ -54,7 +54,7 @@ const sensitiveMonitorRows = [
     item: "数据导出监测",
     metric: "43,087 次",
     trend: "环比 -21.68% · 监测内未发现泄露",
-    detail: "人工与系统双向复核[[未发现泄露]]；较 Q2（55,017 次）下降 [[21.68%]]。",
+    detail: "人工与系统双向复核（Q2 基线 55,017 次）。",
     tone: "good" as const,
   },
 ];
@@ -99,7 +99,7 @@ export const InternalControlSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "巡检结论：全站姓名明文查看 Q3 降至日均 0–4 条、Q4 续降至 [[0–2 条]]，数据导出在当前监测范围内未发现泄露，已识别异常 IP 已封禁；[[红利流水错派]] Q3 曾反弹至 17.13 万，Q4 已回落至 [[12.30 万]]（-28.2%），仍需优先增设发前二次校验。"
+              "全站姓名明文查看 Q3 降至日均 0–4 条、Q4 续降至 [[0–2 条]]，数据导出在当前监测范围内未发现泄露，已识别异常 IP 均已封禁；[[红利流水错派]] Q3 曾反弹至 17.13 万，Q4 已回落至 [[12.30 万]]（-28.2%），仍需优先增设发前二次校验。"
             )}
           </p>
         </div>
@@ -164,7 +164,7 @@ export const InternalControlSection: React.FC = () => {
         <div className="bg-[#efece4]/75 px-6 sm:px-7 py-5.5 space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-3 tabular-nums">
             <div className="text-[14.5px] font-semibold text-[#423e3a]">
-              2026 全年稽查处理与挽回总计（内控审计 U 计价口径）
+              2026 全年稽查处理与挽回（U 计价）
             </div>
             <strong className="text-2xl sm:text-[28px] font-bold text-[#1b3b82] tracking-tight leading-none">
               192 人 · 63,423 U

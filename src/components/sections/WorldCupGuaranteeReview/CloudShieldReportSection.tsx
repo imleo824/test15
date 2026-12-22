@@ -275,10 +275,10 @@ export const CloudShieldReportSection: React.FC = () => {
             02 审核标准化 · 减少结论因人而异
           </div>
           <div className="text-[16.5px] font-bold text-[#141413]">
-            逐步转为默认查阅同一报告，统一判定尺度
+            默认查阅同一份报告，统一判定尺度
           </div>
           <p className="text-[15px] text-[#292524] leading-[1.7]">
-            {highlightNumbers("统一报告模板与客观维度特征，[[对齐风险事实与等级判定口径，减少主观判断偏差]]。")}
+            {highlightNumbers("统一报告模板与风险指标，[[按同一事实与等级口径判定，减少主观差异]]。")}
           </p>
         </div>
       </div>

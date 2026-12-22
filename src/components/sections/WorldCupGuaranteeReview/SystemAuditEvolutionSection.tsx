@@ -56,7 +56,7 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "年内提报需求【待补充】个、上线【待补充】个，从 0 到 1 建成的「云盾体系」已进入常态运行并持续完善；[[资产、成本、时效、质量与灵活度]]五个维度取得阶段进展。",
+    "年内提报需求【待补充】个、上线【待补充】个；云盾体系已投入日常运行，[[成本、时效、质量、资产与灵活度]]五项均取得实际进展。",
   points: [],
 };
 
@@ -72,6 +72,7 @@ interface OutcomeScorecard {
   borderClass: string;
   accentClass: string;
   headline: string;
+  headlineSizeClass?: string;
   headlineLabel: string;
   rows: OutcomeScorecardRow[];
   note: string;
@@ -80,32 +81,19 @@ interface OutcomeScorecard {
 const outcomeScorecards: OutcomeScorecard[] = [
   {
     index: "01",
-    title: "资产（规则与工具）",
-    borderClass: "border-[#141413]",
-    accentClass: "text-[#141413]",
-    headline: "52 / 108",
-    headlineLabel: "上线规则与特征（项）",
-    rows: [
-      { label: "流程与复审", delta: "挽损率 18.6%", value: "6 步线上流程" },
-      { label: "体育 / 团伙识别", delta: "Q4 拦截", value: "约 3,920 万" },
-    ],
-    note: "规则、特征与专项工具均已转化为线上可复用系统资产。",
-  },
-  {
-    index: "02",
-    title: "成本（剔除远程外包）",
+    title: "成本（精简人力）",
     borderClass: "border-[#1b3b82]",
     accentClass: "text-[#1b3b82]",
     headline: "-217 人",
-    headlineLabel: "外包与远程全部清退",
+    headlineLabel: "外包与远程清退，同步淘汰低效",
     rows: [
       { label: "外包人员", delta: "-100%", value: "133人 → 0人" },
       { label: "远程人员", delta: "-100%", value: "84人 → 0人" },
     ],
-    note: "外包清退约省 150 万/月，手审月减约 25 万笔约省 100 万/月。",
+    note: "除清退外包与远程外，同步淘汰低效人员；外包约省 150 万/月，手审月减约 25 万笔约省 100 万/月。",
   },
   {
-    index: "03",
+    index: "02",
     title: "时效（客户体验提升）",
     borderClass: "border-[#0f766e]",
     accentClass: "text-[#0f766e]",
@@ -118,7 +106,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
     note: "统计范围为系统直出覆盖的优质单（65%）；其余 35% 人工高危单均长仍为 9.97 分。",
   },
   {
-    index: "04",
+    index: "03",
     title: "质量（系统出单自比）",
     borderClass: "border-[#1b3b82]",
     accentClass: "text-[#1b3b82]",
@@ -129,6 +117,20 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "系统自比", delta: "-0.076pp · -52.1%", value: "0.146% → 0.070%" },
     ],
     note: "直出占比抬升期间，已抽检口径下的系统差错率同步下降；不含未覆盖盲区。",
+  },
+  {
+    index: "04",
+    title: "资产（规则与特征）",
+    borderClass: "border-[#141413]",
+    accentClass: "text-[#141413]",
+    headline: "流程和策略沉淀",
+    headlineSizeClass: "text-[20px] 2xl:text-[23px]",
+    headlineLabel: "线上运行并按周校准",
+    rows: [
+      { label: "流程重构", delta: "线上流转", value: "全新 6 环节审核流程" },
+      { label: "规则特征", delta: "+162.3%", value: "52 规则 / 108 特征" },
+    ],
+    note: "规则与特征由 Q1 合计 61 项扩充至 160 项，线下经验转为线上资产。",
   },
   {
     index: "05",
@@ -156,12 +158,12 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         outcomes={cloudShieldOutcomes}
         outcomeChildren={
           <section id="section-2.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
-            {/* 独立五栏成果卡：资产 / 成本 / 时效 / 质量 / 灵活度 */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 items-stretch tabular-nums">
+            {/* 独立五栏成果卡：成本 / 时效 / 质量 / 资产 / 灵活度 */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 xl:gap-5 items-stretch tabular-nums">
               {outcomeScorecards.map((card) => (
                 <div
                   key={card.index}
-                  className={`bg-[#efece4] border-t-2 ${card.borderClass} p-4 xl:p-4.5 flex flex-col justify-between gap-4 min-w-0`}
+                  className={`bg-[#efece4] border-t-2 ${card.borderClass} p-4.5 xl:p-5 flex flex-col justify-between gap-4 min-w-0`}
                 >
                   <div className="space-y-3.5">
                     <div className="text-[14px] 2xl:text-[14.5px] font-bold text-[#141413] flex items-baseline">
@@ -172,7 +174,9 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                     </div>
 
                     <div className="space-y-1">
-                      <div className={`text-[26px] 2xl:text-[29px] font-bold leading-none tracking-tight whitespace-nowrap ${card.accentClass}`}>
+                      <div
+                        className={`${card.headlineSizeClass ?? "text-[26px] 2xl:text-[29px]"} min-h-[26px] 2xl:min-h-[29px] flex items-end font-bold leading-none tracking-tight whitespace-nowrap ${card.accentClass}`}
+                      >
                         {card.headline}
                       </div>
                       <div className="text-[13px] text-[#423e3a]">
@@ -217,7 +221,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
             </div>
           </section>
         }
-        detailSummary="从流程串联、策略判定与数据治理拆解「云盾」运转逻辑：先看[[三层逻辑架构]]，再按 2.1–2.6 展开各环节明细。"
+        detailSummary="按流程、策略与数据三层说明云盾运行方式，以下依次呈现[[三层逻辑架构]]与 2.1–2.6 各环节情况。"
         detailLinks={[
           { label: "2.1 审核流程", href: "#section-2.1" },
           { label: "2.2 系统审核", href: "#section-2.2" },

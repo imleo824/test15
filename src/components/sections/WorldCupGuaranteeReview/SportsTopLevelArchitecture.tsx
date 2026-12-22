@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { ReportSubsectionHeader, ReportSubmoduleHeader, ReportTableFrame, SectionTrail } from "../../ReportSections";
 import { highlightNumbers, SPECIAL_PROJECT_NODES } from "./utils";
 
@@ -198,25 +198,12 @@ const dangerBallRows = [
 ];
 
 export const SportsTopLevelArchitecture: React.FC = () => {
-  const [showSampleOrders, setShowSampleOrders] = useState(false);
-
   return (
-    <div className="report-module-stack lg:min-h-[calc(100vh-84px)] lg:gap-3.5 flex flex-col justify-between print:min-h-0">
+    <div className="report-module-stack print:min-h-0">
       <div className="flex flex-col gap-3 shrink-0">
         <ReportSubsectionHeader
           title="2.6.1 体育专项：先 C 后 B 审核流程"
-          rightContent={
-            <div className="flex flex-wrap items-center gap-4">
-              <SectionTrail nodes={SPECIAL_PROJECT_NODES} currentIndex={0} />
-              <button
-                type="button"
-                onClick={() => setShowSampleOrders((prev) => !prev)}
-                className="print:hidden bg-[#faf9f6] hover:bg-[#e5dfd4] border border-[#d9d2c5] px-3.5 py-1.5 text-[14px] font-semibold text-[#1b3b82] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-              >
-                {showSampleOrders ? "收起排查样例" : "排查样例 (3 组)"}
-              </button>
-            </div>
-          }
+          rightContent={<SectionTrail nodes={SPECIAL_PROJECT_NODES} currentIndex={0} />}
         />
 
         <ReportTableFrame>
@@ -252,134 +239,6 @@ export const SportsTopLevelArchitecture: React.FC = () => {
         <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
           {highlightNumbers("注：体育占全网 Q3 拦截额 [[46.60%]]（02 口径，占整体审核单量约 [[40%+]]）；Q4「先 C 后 B」全量运行下，C 端本地规则拦截占比 [[68.4%]]、B 端 API 策略拦截占比 [[31.6%]]。")}
         </p>
-
-        {showSampleOrders && (
-          <div className="report-module-stack pt-2">
-            <ReportSubmoduleHeader
-              title="02 C端策略 · 样例 01 · 同局关联下注排查账单（member_001 / member_002 · 元）"
-            />
-            <ReportTableFrame>
-              <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[1080px] tabular-nums">
-                <thead>
-                  <tr>
-                    <th className="w-[3%]">ID</th>
-                    <th className="w-[6%] pl-3">站点</th>
-                    <th className="w-[9%]">会员账号</th>
-                    <th className="w-[6%]">关联</th>
-                    <th className="w-[5%]">游戏</th>
-                    <th className="w-[7%]">局号</th>
-                    <th className="w-[8%]">玩法</th>
-                    <th className="w-[5%]">场馆</th>
-                    <th className="w-[11%]">订单号</th>
-                    <th className="w-[17%]">下注内容</th>
-                    <th className="text-right w-[7%]">金额</th>
-                    <th className="text-right w-[6%]">盈亏</th>
-                    <th className="text-right w-[10%]">下注时间</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {sameMatchOrders.map((group) =>
-                    group.rows.map((row, rIdx) => (
-                      <tr key={`${group.groupId}-${rIdx}`}>
-                        {rIdx === 0 && (
-                          <td
-                            rowSpan={group.rows.length}
-                            className="font-semibold text-[#423e3a] align-middle pr-3"
-                          >
-                            {group.groupId}
-                          </td>
-                        )}
-                        <td className="pl-3 text-[#292524]">{row.site}</td>
-                        <td className="font-semibold text-[#141413]">{row.account}</td>
-                        <td className="text-[#292524]">{row.relation}</td>
-                        <td className="text-[#292524]">{row.game}</td>
-                        <td className="text-[#423e3a]">{row.roundId}</td>
-                        <td className="text-[#141413]">{row.playType}</td>
-                        <td className="text-[#292524]">{row.venue}</td>
-                        <td className="text-[14px] text-[#423e3a]">{row.orderId}</td>
-                        <td>
-                          <div className="font-semibold text-[#141413]">{row.match}</div>
-                          <div className="text-[14px] text-[#423e3a] mt-0.5">{row.detail}</div>
-                        </td>
-                        <td className="text-right font-semibold text-[#141413]">{row.amount}</td>
-                        <td className={`text-right font-semibold ${row.pnlPositive ? "text-[#1b3b82]" : "text-[#423e3a]"}`}>
-                          {row.pnl}
-                        </td>
-                        <td className="text-right text-[14px] text-[#423e3a] whitespace-nowrap">{row.time}</td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </ReportTableFrame>
-
-            <ReportSubmoduleHeader title="03 B端API · 样例 02 · 优势赔率实时比对记录" />
-            <ReportTableFrame>
-              <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[820px] tabular-nums">
-                <thead>
-                  <tr>
-                    <th className="w-[5%]">ID</th>
-                    <th className="w-[8%]">站点</th>
-                    <th className="w-[10%]">会员账号</th>
-                    <th className="w-[9%]">赔率类型</th>
-                    <th className="w-[8%]">场馆</th>
-                    <th className="w-[7%]">游戏</th>
-                    <th className="w-[33%]">下注内容</th>
-                    <th className="text-right w-[7%]">赔率</th>
-                    <th className="text-right w-[13%]">更新时间</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {advantageOddsRows.map((row) => (
-                    <tr key={row.id}>
-                      <td className="text-[#423e3a]">{row.id}</td>
-                      <td className="text-[#292524]">{row.site}</td>
-                      <td className="font-semibold text-[#141413]">{row.account}</td>
-                      <td className="text-[#292524]">{row.oddsType}</td>
-                      <td className="font-semibold text-[#141413]">{row.venue}</td>
-                      <td className="text-[#292524]">{row.game}</td>
-                      <td className="text-[#141413]">{row.content}</td>
-                      <td className="text-right font-semibold text-[#1b3b82]">{row.odds}</td>
-                      <td className="text-right text-[14px] text-[#423e3a] whitespace-nowrap">{row.time}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </ReportTableFrame>
-
-            <ReportSubmoduleHeader title="03 B端API · 样例 03 · 卡危险球排查统计" />
-            <ReportTableFrame>
-              <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[680px] tabular-nums">
-                <thead>
-                  <tr>
-                    <th className="w-[12%]">站点</th>
-                    <th className="w-[18%]">会员账号</th>
-                    <th className="w-[16%]">危险类型</th>
-                    <th className="text-right w-[13%]">投注总次</th>
-                    <th className="text-right w-[16%]">投注金额</th>
-                    <th className="text-right w-[13%]">危险球次数</th>
-                    <th className="text-right w-[12%]">占比</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {dangerBallRows.map((row) => (
-                    <tr key={row.account}>
-                      <td className="text-[#292524]">{row.site}</td>
-                      <td className="font-semibold text-[#141413]">{row.account}</td>
-                      <td className="text-[#141413] font-medium">{row.type}</td>
-                      <td className="text-right text-[#292524]">{row.totalCount}</td>
-                      <td className="text-right text-[#141413]">{row.totalAmount}</td>
-                      <td className="text-right font-semibold text-[#141413]">{row.dangerCount}</td>
-                      <td className={`text-right ${row.isHighRisk ? "font-semibold text-[#1b3b82]" : "font-medium text-[#292524]"}`}>
-                        {row.ratio}{row.isHighRisk ? "（高危）" : ""}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </ReportTableFrame>
-          </div>
-        )}
       </div>
 
       {/* 流程图画幅 */}
@@ -707,7 +566,133 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             </div>
           </div>
         </div>
+      </div>
 
+      {/* 排查样例明细（直接展示，便于汇报投屏查阅） */}
+      <div className="report-module-stack pt-2">
+        <ReportSubmoduleHeader
+          title="02 C端策略 · 样例 01 · 同局关联下注排查账单（member_001 / member_002 · 元）"
+        />
+        <ReportTableFrame>
+          <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[1080px] tabular-nums">
+            <thead>
+              <tr>
+                <th className="w-[3%]">ID</th>
+                <th className="w-[6%] pl-3">站点</th>
+                <th className="w-[9%]">会员账号</th>
+                <th className="w-[6%]">关联</th>
+                <th className="w-[5%]">游戏</th>
+                <th className="w-[7%]">局号</th>
+                <th className="w-[8%]">玩法</th>
+                <th className="w-[5%]">场馆</th>
+                <th className="w-[11%]">订单号</th>
+                <th className="w-[17%]">下注内容</th>
+                <th className="text-right w-[7%]">金额</th>
+                <th className="text-right w-[6%]">盈亏</th>
+                <th className="text-right w-[10%]">下注时间</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sameMatchOrders.map((group) =>
+                group.rows.map((row, rIdx) => (
+                  <tr key={`${group.groupId}-${rIdx}`}>
+                    {rIdx === 0 && (
+                      <td
+                        rowSpan={group.rows.length}
+                        className="font-semibold text-[#423e3a] align-middle pr-3"
+                      >
+                        {group.groupId}
+                      </td>
+                    )}
+                    <td className="pl-3 text-[#292524]">{row.site}</td>
+                    <td className="font-semibold text-[#141413]">{row.account}</td>
+                    <td className="text-[#292524]">{row.relation}</td>
+                    <td className="text-[#292524]">{row.game}</td>
+                    <td className="text-[#423e3a]">{row.roundId}</td>
+                    <td className="text-[#141413]">{row.playType}</td>
+                    <td className="text-[#292524]">{row.venue}</td>
+                    <td className="text-[14px] text-[#423e3a]">{row.orderId}</td>
+                    <td>
+                      <div className="font-semibold text-[#141413]">{row.match}</div>
+                      <div className="text-[14px] text-[#423e3a] mt-0.5">{row.detail}</div>
+                    </td>
+                    <td className="text-right font-semibold text-[#141413]">{row.amount}</td>
+                    <td className={`text-right font-semibold ${row.pnlPositive ? "text-[#1b3b82]" : "text-[#423e3a]"}`}>
+                      {row.pnl}
+                    </td>
+                    <td className="text-right text-[14px] text-[#423e3a] whitespace-nowrap">{row.time}</td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </ReportTableFrame>
+
+        <ReportSubmoduleHeader title="03 B端API · 样例 02 · 优势赔率实时比对记录" />
+        <ReportTableFrame>
+          <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[820px] tabular-nums">
+            <thead>
+              <tr>
+                <th className="w-[5%]">ID</th>
+                <th className="w-[8%]">站点</th>
+                <th className="w-[10%]">会员账号</th>
+                <th className="w-[9%]">赔率类型</th>
+                <th className="w-[8%]">场馆</th>
+                <th className="w-[7%]">游戏</th>
+                <th className="w-[33%]">下注内容</th>
+                <th className="text-right w-[7%]">赔率</th>
+                <th className="text-right w-[13%]">更新时间</th>
+              </tr>
+            </thead>
+            <tbody>
+              {advantageOddsRows.map((row) => (
+                <tr key={row.id}>
+                  <td className="text-[#423e3a]">{row.id}</td>
+                  <td className="text-[#292524]">{row.site}</td>
+                  <td className="font-semibold text-[#141413]">{row.account}</td>
+                  <td className="text-[#292524]">{row.oddsType}</td>
+                  <td className="font-semibold text-[#141413]">{row.venue}</td>
+                  <td className="text-[#292524]">{row.game}</td>
+                  <td className="text-[#141413]">{row.content}</td>
+                  <td className="text-right font-semibold text-[#1b3b82]">{row.odds}</td>
+                  <td className="text-right text-[14px] text-[#423e3a] whitespace-nowrap">{row.time}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </ReportTableFrame>
+
+        <ReportSubmoduleHeader title="03 B端API · 样例 03 · 卡危险球排查统计" />
+        <ReportTableFrame>
+          <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[680px] tabular-nums">
+            <thead>
+              <tr>
+                <th className="w-[12%]">站点</th>
+                <th className="w-[18%]">会员账号</th>
+                <th className="w-[16%]">危险类型</th>
+                <th className="text-right w-[13%]">投注总次</th>
+                <th className="text-right w-[16%]">投注金额</th>
+                <th className="text-right w-[13%]">危险球次数</th>
+                <th className="text-right w-[12%]">占比</th>
+              </tr>
+            </thead>
+            <tbody>
+              {dangerBallRows.map((row) => (
+                <tr key={row.account}>
+                  <td className="text-[#292524]">{row.site}</td>
+                  <td className="font-semibold text-[#141413]">{row.account}</td>
+                  <td className="text-[#141413] font-medium">{row.type}</td>
+                  <td className="text-right text-[#292524]">{row.totalCount}</td>
+                  <td className="text-right text-[#141413]">{row.totalAmount}</td>
+                  <td className="text-right font-semibold text-[#141413]">{row.dangerCount}</td>
+                  <td className={`text-right ${row.isHighRisk ? "font-semibold text-[#1b3b82]" : "font-medium text-[#292524]"}`}>
+                    {row.ratio}{row.isHighRisk ? "（高危）" : ""}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </ReportTableFrame>
       </div>
     </div>
   );

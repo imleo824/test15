@@ -246,7 +246,7 @@ const coreConcepts: ConceptShiftItem[] = [
               <span className="text-[#0f766e]">风控质量↑</span>
             </strong>
             <br />
-            前两项不可控，质量高套利会少，单看拦截失真。
+            前两项不可控，质量高时套利会减少，单看拦截额易失真。
           </>
         ),
       },
@@ -289,7 +289,7 @@ const coreConcepts: ConceptShiftItem[] = [
     ],
     nowTitle: "系统初筛，人工处理高危",
     nowDesc:
-      "[[先完成数据校准，再启用云盾规则审核]]：低风险单由系统直接放行，高危单转交人工复核，持续将核验经验固化为规则。",
+      "[[先完成数据校准，再启用云盾规则审核]]：低风险单由系统直接放行，高危单转交人工复核，将核验经验转为线上规则。",
   },
   {
     index: "03",
@@ -386,7 +386,7 @@ export const AnnualSummarySection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[16.5px] text-[#292524] leading-[1.75] font-normal">
             {highlightNumbers(
-              "年度目标：在持续提升[[信息安全]]的基础上，以[[更少的人力、更低的差错、更短的耗时]]完成审核。围绕改考核、上系统、管安全三项工作，从「人力堆叠」转向[[「系统初筛、人工处理高危、分层管控安全」]]。"
+              "年度目标：在提升[[信息安全]]的前提下，以[[更少人力、更低差错、更短耗时]]完成审核。围绕改考核、上系统、管安全三项工作，从「人力堆叠」转向[[「系统初筛、人工处理高危、分层管控安全」]]。"
             )}
           </p>
         </div>
@@ -626,7 +626,7 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-1.5">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
-            {highlightNumbers("年内将系统规则扩充至 [[52 项]]、风控特征扩充至 [[108 项]]，推动建立 L0–L3 信息安全框架；在职人数（[[-32.1%]]）、加权单均时长（[[-28.2%]]）及系统口径差错比例（[[-52.1%]]）均较年初下降。")}
+            {highlightNumbers("年内将系统规则增至 [[52 项]]、风控特征增至 [[108 项]]，建立 L0–L3 信息安全框架；在职人数（[[-32.1%]]）、加权单均时长（[[-28.2%]]）及系统口径差错比例（[[-52.1%]]）均较年初下降。")}
           </p>
           <p className="text-[15.5px] sm:text-[16px] text-[#423e3a] leading-relaxed font-normal">
             {highlightNumbers("待改进项：[[人工审核差错率仍明显高于系统]]（11 月实测人工 [[0.764%]] vs 系统 [[0.071%]]；12 月为暂估口径，待月底结束后更新）。")}

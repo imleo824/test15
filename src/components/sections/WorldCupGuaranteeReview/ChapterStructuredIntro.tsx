@@ -90,18 +90,12 @@ const StageBlock: React.FC<{
         <div
           className={`grid grid-cols-1 items-stretch ${
             block.points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
-          } gap-4 sm:gap-5`}
+          } gap-5 sm:gap-6`}
         >
           {block.points.map((pt, idx) => (
             <div
               key={pt.label}
-              className={`p-5 sm:p-6 flex flex-col gap-2 bg-[#efece4] border-t-2 ${
-                isProblem
-                  ? "border-t-[#9a3412]/75"
-                  : isOutcome
-                    ? "border-t-[#1b3b82]/75"
-                    : "border-t-[#4f4a45]/60"
-              }`}
+              className="p-6 sm:p-7 flex flex-col gap-2.5 bg-[#efece4] border-t border-t-[#d9d2c5]"
             >
               <div
                 className={`text-[16.5px] sm:text-[17.5px] font-bold leading-snug ${
@@ -112,7 +106,7 @@ const StageBlock: React.FC<{
                       : "text-[#141413]"
                 }`}
               >
-                <span className="text-[#4f4a45] font-semibold text-[14.5px] mr-2 tabular-nums">
+                <span className="text-[#6e675e] font-semibold text-[14.5px] mr-2 tabular-nums">
                   0{idx + 1}
                 </span>
                 {pt.label}
@@ -263,12 +257,12 @@ export const ChapterNextFocusSection: React.FC<ChapterNextFocusSectionProps> = (
         <div
           className={`grid grid-cols-1 items-stretch ${
             points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
-          } gap-4 sm:gap-5`}
+          } gap-5 sm:gap-6`}
         >
           {points.map((pt, idx) => (
-            <div key={pt.label} className="bg-[#efece4] border-t-2 border-t-[#9a3412]/75 p-5 sm:p-6 flex flex-col gap-2">
+            <div key={pt.label} className="bg-[#efece4] border-t border-t-[#d9d2c5] p-6 sm:p-7 flex flex-col gap-2.5">
               <div className="text-[16.5px] sm:text-[17.5px] font-bold text-[#9a3412] leading-snug">
-                <span className="text-[#4f4a45] font-semibold text-[14.5px] mr-2 tabular-nums">
+                <span className="text-[#6e675e] font-semibold text-[14.5px] mr-2 tabular-nums">
                   0{idx + 1}
                 </span>
                 {pt.label}
@@ -303,29 +297,29 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
       index: "01",
       title: "面临问题",
       accentColor: "text-[#9a3412]",
-      bgClass: "bg-[#efece4] border-t-2 border-t-[#9a3412]/75",
+      bgClass: "bg-[#efece4]",
       block: problems,
     },
     {
       index: "02",
       title: "解决策略",
       accentColor: "text-[#141413]",
-      bgClass: "bg-[#efece4] border-t-2 border-t-[#4f4a45]/60",
+      bgClass: "bg-[#efece4]",
       block: strategies,
     },
     {
       index: "03",
       title: "阶段成果",
       accentColor: "text-[#1b3b82]",
-      bgClass: "bg-[#efece4] border-t-2 border-t-[#1b3b82]/75",
+      bgClass: "bg-[#efece4]",
       block: outcomes,
     },
   ];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 items-stretch divide-y lg:divide-y-0 lg:divide-x divide-[#d9d2c5] bg-[#efece4] tabular-nums">
+    <div className="grid grid-cols-1 lg:grid-cols-3 items-stretch divide-y lg:divide-y-0 lg:divide-x divide-[#d9d2c5] border-y border-[#d9d2c5] bg-[#efece4] tabular-nums">
       {columns.map((col) => (
-        <div key={col.index} className={`p-5 sm:px-6 sm:py-5 flex flex-col gap-3 ${col.bgClass}`}>
+        <div key={col.index} className={`p-6 sm:px-7 sm:py-6 flex flex-col gap-3.5 ${col.bgClass}`}>
           <div className="space-y-1.5">
             <div className={`text-[14px] font-bold tracking-wide ${col.accentColor}`}>
               <span className="mr-1.5">{col.index}</span>

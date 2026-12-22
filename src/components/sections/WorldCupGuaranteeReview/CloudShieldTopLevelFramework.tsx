@@ -88,16 +88,16 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           ],
         }}
         strategies={{
-          summary: "补齐缺失环节，将[[「01 上标 ➔ 06 复盘」]]六步流程[[分步转入线上并贯通]]。",
+          summary: "补齐缺失环节，将[[「01 上标 ➔ 06 复盘」]]六步流程[[全部转入线上并衔接]]。",
           points: [
             { label: "全流程线上化", text: "取消群聊报备与手工交接，六步流转[[100% 走系统与后台工单]]，每步留痕可查。" },
-            { label: "前后环节衔接", text: "补齐[[复审、违规监测、复盘]]三个环节，按固定周期用结果反哺前序流程调整。" },
+            { label: "前后环节衔接", text: "补齐[[复审、违规监测、复盘]]三个环节，按固定周期依据复盘结果调整前序流程。" },
           ],
         }}
         outcomes={{
-          summary: "跑通从提款前到放行后的[[六步线上标准流程]]，实现[[线上留痕与可回溯]]，部分环节仍需人工复盘迭代。",
+          summary: "衔接提款前到放行后的六步线上流程，[[全程留痕可查]]；部分环节按周复盘调整。",
           points: [
-            { label: "流程完整可查", text: "主要线下断点已收归线上，[[01–06 流程已贯通]]，订单处理轨迹可回溯核查。" },
+            { label: "流程完整可查", text: "主要线下断点已收归线上，[[01–06 流程已衔接]]，订单处理轨迹可回溯核查。" },
             { label: "偏差及时修正", text: "依托 06 复盘回连 01–05，[[发现问题可及时调整流程]]，避免配置一次长期不动。" },
           ],
         }}
@@ -173,7 +173,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             className="w-full h-full select-none block"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="云盾审核流程图：01上标前置打标，02审核风险算分（未超线低风险自动放行，转人工至03派单与初审），初审通过经复审策略判定（无需复审通过，转复审至04复审），通过或拒绝后衔接05违规策略扫描、预警、警告记档与接口扣款；主流程下方独立设置06复盘迭代节点，每周回溯500+样本校准并同步更新策略"
+            aria-label="云盾审核流程图：01上标前置打标，02审核风险算分（未超线低风险自动放行，转人工至03派单与初审），初审通过经复审策略判定（无需复审通过，转复审至04复审），通过或拒绝后衔接05违规策略扫描、预警、警告记档与接口扣款；主流程下方独立设置06复盘校准节点，每周回溯500+样本校准并同步更新策略"
           >
             {/* 背景微导区：上轨（通过与违规预警）、中轨（审核主干） */}
             <rect x="18" y="22" width="1324" height="94" fill="#faf9f6" fillOpacity="0.65" />
@@ -416,12 +416,12 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               </text>
             </g>
 
-            {/* ==================== 第六步：06 复盘独立迭代节点 (主流程下方独立节点，无连线穿插) ==================== */}
+            {/* ==================== 第六步：06 复盘校准节点 (主流程下方独立节点，无连线穿插) ==================== */}
             <g>
               <rect x="24" y="352" width="1312" height="62" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1" />
               <line x1="24" y1="352" x2="1336" y2="352" stroke="#1b3b82" strokeWidth="2.5" />
               <text x="46" y="388" textAnchor="start" fill="#1b3b82" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                06 复盘迭代
+                06 复盘校准
               </text>
               <text x="158" y="388" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 每周 500+ 通过 / 拒绝 / 预警样本回溯归因

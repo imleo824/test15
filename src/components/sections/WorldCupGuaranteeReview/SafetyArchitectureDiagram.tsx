@@ -24,7 +24,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     change: "划分为**「长期、绑定关系、凭单」**三档，对接岗位仅可查绑定客户，接单临时开通、完结即收回。",
     outcome: "实现**按绑定查看、按单授权、完结收回**，从入口收窄敏感资料接触面。",
     status: "可加强",
-    statusDetail: "长期已支持 · 绑定试点已跑通(WH) / 凭单待上线",
+    statusDetail: "长期已支持 · 绑定试点已上线(WH) / 凭单待上线",
   },
   {
     level: "L1",
@@ -77,7 +77,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 bg-[#1b3b82] inline-block" />
-            <span className="text-[#1b3b82] font-semibold">执行中（常态运行）</span>
+            <span className="text-[#1b3b82] font-semibold">执行中（日常运行）</span>
           </span>
         </div>
       </div>

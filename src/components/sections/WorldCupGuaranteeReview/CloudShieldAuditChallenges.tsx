@@ -38,7 +38,7 @@ const manualSpecificItems: ChallengeItem[] = [
     difficulty: "小",
     frequency: "高",
     status: "待调整考核",
-    detail: "转入人工的均为高危复杂单，压缩耗时易导致漏放；整体处理时长已由系统自动放行显著缩短。",
+    detail: "转入人工的均为高危复杂单，压缩耗时易导致漏放；整体处理时长已因系统自动放行缩短。",
   },
   {
     id: "02",
@@ -107,7 +107,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
         />
 
         {/* 3 列 × 2 行对齐矩阵（去边框与粗顶线，仅以浅暖底与微留白分层） */}
-        <div className="hidden lg:grid lg:grid-cols-3 lg:gap-x-5">
+        <div className="hidden lg:grid lg:grid-cols-3 lg:gap-x-6">
           {categoryColumns.map((col, colIdx) => {
             const colStartClass =
               colIdx === 0 ? "col-start-1" : colIdx === 1 ? "col-start-2" : "col-start-3";
@@ -115,7 +115,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
               <React.Fragment key={col.title}>
                 {/* Row 1: 列头 */}
                 <div
-                  className={`${colStartClass} row-start-1 bg-[#efece4] border-t-2 ${col.borderClass} px-5 pt-4 pb-3 flex items-baseline justify-between gap-2`}
+                  className={`${colStartClass} row-start-1 bg-[#efece4] border-t border-[#d9d2c5] px-6 pt-5 pb-3 flex items-baseline justify-between gap-2`}
                 >
                   <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>
                     {col.title}
@@ -128,7 +128,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
                   return (
                     <div
                       key={`${col.title}-${row.id}`}
-                      className={`${colStartClass} ${rowStartClass} bg-[#efece4] border-t border-[#d9d2c5]/80 px-5 py-4 flex flex-col gap-2 tabular-nums`}
+                      className={`${colStartClass} ${rowStartClass} bg-[#efece4] border-t border-[#d9d2c5]/80 px-6 py-5 flex flex-col gap-2.5 tabular-nums`}
                     >
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -167,7 +167,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
           {categoryColumns.map((col) => (
             <div
               key={`m-${col.title}`}
-              className={`flex flex-col bg-[#efece4] border-t-2 ${col.borderClass}`}
+              className="flex flex-col bg-[#efece4] border-t border-[#d9d2c5]"
             >
               <div className="px-5 pt-4 pb-2">
                 <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>{col.title}</h5>
@@ -206,15 +206,15 @@ export const CloudShieldAuditChallenges: React.FC = () => {
       </div>
 
       {/* 下方：质检差错率对比图 + 核心解读 */}
-      <div className="bg-[#efece4] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-        <div className="lg:col-span-7 w-full max-w-[560px] mx-auto lg:mx-0">
+      <div className="bg-[#efece4] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+        <div className="lg:col-span-7 w-full">
           <HumanVsSystemErrorChart />
         </div>
 
-        <div className="lg:col-span-5 pt-4 lg:pt-4 lg:border-t-2 lg:border-[#1b3b82] space-y-4 tabular-nums">
+        <div className="lg:col-span-5 pt-5 lg:pt-5 lg:border-t-2 lg:border-[#1b3b82] space-y-4 tabular-nums">
           <div className="space-y-1.5">
             <div className="text-[13.5px] font-bold tracking-[0.04em] text-[#1b3b82]">
-              核心归因 · 流水计算占比最大
+              主要原因 · 流水核算偏差
             </div>
             <h5 className="text-[17.5px] sm:text-[19px] font-bold text-[#141413] leading-snug">
               人工差错中近八成源自流水核算偏差
