@@ -141,8 +141,7 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
     quarterlyTrend: {
       unit: "次",
       chartType: "bar",
-      seriesLabel: "全站后台数据导出频次",
-      caveat: "当前监测范围内未发现泄露",
+      seriesLabel: "全站后台数据导出频次（监测内未发现泄露）",
       yDomain: [0, 68000],
       data: [
         { quarter: "26 Q2", value: 55017, displayValue: "55,017次" },
@@ -157,14 +156,14 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
     accentClass: "text-[#0f766e]",
     quarterlyTrend: {
       unit: "万元",
-      chartType: "groupedBar",
-      seriesLabels: ["红利类型错派", "红利流水错派"],
-      yDomain: [0, 44],
-      yTickFormatter: (v: number) => `${v}万`,
+      chartType: "barLine",
+      seriesLabels: ["红利类型错派(万)", "红利流水错派(万)"],
+      yDomain: [0, 82],
+      secondaryYDomain: [-18, 22],
       data: [
-        { quarter: "26 Q2", value: 36.69, displayValue: "36.69", secondaryValue: 6.79, secondaryDisplayValue: "6.79" },
-        { quarter: "26 Q3", value: 3.73, displayValue: "3.73", secondaryValue: 17.13, secondaryDisplayValue: "17.13" },
-        { quarter: "26 Q4", value: 2.65, displayValue: "2.65", secondaryValue: 12.3, secondaryDisplayValue: "12.30" },
+        { quarter: "26 Q2", value: 36.69, displayValue: "36.69万", secondaryValue: 6.79, secondaryDisplayValue: "6.79万" },
+        { quarter: "26 Q3", value: 3.73, displayValue: "3.73万", secondaryValue: 17.13, secondaryDisplayValue: "17.13万" },
+        { quarter: "26 Q4", value: 2.65, displayValue: "2.65万", secondaryValue: 12.3, secondaryDisplayValue: "12.30万" },
       ],
     },
   },

@@ -70,184 +70,312 @@ export const InterceptionScissorValidation: React.FC = () => {
         </div>
       </div>
 
-      {/* 2. 风控收敛演变定性示意（三段时期 + 风险峰值 + 差值收敛方向，明确非实测数值刻度） */}
-      <div className="flex flex-col gap-5 bg-[#efece4] p-5 sm:p-7 border-t-2 border-t-[#141413] report-print-keep">
+      {/* 2. 风控收敛演变图谱（阶段分带 + 差值收敛带 + 右侧直标，单一主焦点） */}
+      <div className="flex flex-col gap-5 bg-[#efece4] p-5 sm:p-7 border-t-2 border-t-[#141413]">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-6">
           <p className="text-[15px] sm:text-[15.5px] text-[#292524] leading-relaxed">
             {highlightNumbers(
               "按当前阶段走势判断，整体处于[[「成熟期」向「稳定期」过渡]]区间：主干机制已运行，[[风险峰值已跨过]]，常见套利的操作成本明显抬升；后续仍需补齐底层短板并跟进新型隐蔽手段。"
             )}
           </p>
-          <span className="shrink-0 text-[13px] font-bold text-[#9a3412] whitespace-nowrap sm:pt-0.5">
-            定性阶段示意 · 非实测数值刻度
+          <span className="shrink-0 text-[13.5px] font-medium text-[#6e675e] whitespace-nowrap sm:pt-1">
+            趋势示意图
           </span>
         </div>
 
         <svg
-          viewBox="0 0 1000 318"
+          viewBox="0 0 1000 340"
           className="w-full h-auto select-none block"
           role="img"
-          aria-label="风控收敛定性阶段示意图（无定量刻度）：展示发展期、成熟期、稳定期三个阶段，跨过风险峰值后客观套利与实际拦截之间的差值由宽变窄并趋近贴合。"
+          aria-label="风控收敛趋势示意图：业务规模维持高位，原来位置、当前位置、目标方向逐级抬升，跨越风险峰值后客观套利与实际拦截之间的差值由宽变窄并趋近贴合。"
         >
-          {/* 三段定性时期底带（明确区分阶段而非连续统计坐标系） */}
-          <rect x="44" y="20" width="326" height="218" fill="#e6e0d5" fillOpacity="0.52" />
-          <rect x="370" y="20" width="290" height="218" fill="#dfe5f0" fillOpacity="0.55" />
-          <rect x="660" y="20" width="204" height="218" fill="#dfeae8" fillOpacity="0.5" />
+          <defs>
+            {/* 业务规模极淡参考底影 */}
+            <linearGradient id="scale-quiet-wash" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#5d7394" stopOpacity="0.065" />
+              <stop offset="100%" stopColor="#5d7394" stopOpacity="0" />
+            </linearGradient>
+            {/* 差值收敛带（由左宽到右极窄） */}
+            <linearGradient id="gap-narrow-wash" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#a64b2a" stopOpacity="0.16" />
+              <stop offset="55%" stopColor="#a64b2a" stopOpacity="0.11" />
+              <stop offset="100%" stopColor="#a64b2a" stopOpacity="0.06" />
+            </linearGradient>
+          </defs>
 
-          {/* 阶段分隔虚线 */}
-          <line x1="370" y1="20" x2="370" y2="238" stroke="#bfb7a8" strokeWidth="1.2" strokeDasharray="4 4" />
-          <line x1="660" y1="20" x2="660" y2="238" stroke="#bfb7a8" strokeWidth="1.2" strokeDasharray="4 4" />
+          {/* 顶部演进进度条（高度逐级抬升：中心 y = 86 → 58 → 30，等距 Δx=260 / Δy=-28，倾角 -9.63°） */}
+          <line x1="291" y1="84.8" x2="438" y2="59.9" stroke="#4f4a45" strokeWidth="2" />
+          <polygon points="0,0 -10,-4.6 -10,4.6" transform="translate(443,59) rotate(-9.63)" fill="#4f4a45" />
+          <line x1="558" y1="56.8" x2="705" y2="31.9" stroke="#0f766e" strokeWidth="1.9" strokeDasharray="5 3.5" />
+          <polygon points="0,0 -10,-4.6 -10,4.6" transform="translate(710,31) rotate(-9.63)" fill="#0f766e" />
 
-          {/* 顶部三段状态标签（原来位置 → 当前位置 → 目标方向） */}
-          <rect x="150" y="34" width="114" height="26" fill="#faf9f6" stroke="#bfb7a8" strokeWidth="1.1" />
-          <text x="207" y="51.5" textAnchor="middle" fill="#423e3a" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          {/* 原来位置（低位起步：x = 240，中心 y = 86） */}
+          <line
+            x1="240"
+            y1="106"
+            x2="240"
+            y2="282"
+            stroke="#6e675e"
+            strokeOpacity="0.7"
+            strokeWidth="1.4"
+            strokeDasharray="4 4"
+          />
+          <rect
+            x="196"
+            y="72"
+            width="88"
+            height="28"
+            fill="#e5dfd4"
+            stroke="#bfb7a8"
+            strokeWidth="1.2"
+          />
+          <polygon points="235,100 245,100 240,106" fill="#bfb7a8" />
+          <text
+            x="240"
+            y="90.5"
+            textAnchor="middle"
+            fill="#423e3a"
+            fontSize="13.5"
+            fontWeight="700"
+            fontFamily="var(--font-sans, sans-serif)"
+          >
             原来位置
           </text>
 
-          <line x1="274" y1="47" x2="444" y2="47" stroke="#6e675e" strokeWidth="1.4" />
-          <polygon points="443,43.5 450,47 443,50.5" fill="#6e675e" />
-
-          <rect x="454" y="31" width="122" height="32" fill="#1b3b82" />
-          <text x="515" y="52" textAnchor="middle" fill="#faf9f6" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          {/* 当前位置（中位抬升：x = 500，中心 y = 58，唯一视觉主焦点） */}
+          <line
+            x1="500"
+            y1="80"
+            x2="500"
+            y2="282"
+            stroke="#1b3b82"
+            strokeWidth="2.1"
+            strokeDasharray="5 3"
+          />
+          <rect
+            x="449"
+            y="42"
+            width="102"
+            height="32"
+            fill="#1b3b82"
+          />
+          <polygon points="494,74 506,74 500,81" fill="#1b3b82" />
+          <text
+            x="500"
+            y="63"
+            textAnchor="middle"
+            fill="#faf9f6"
+            fontSize="14.5"
+            fontWeight="700"
+            fontFamily="var(--font-sans, sans-serif)"
+          >
             当前位置
           </text>
 
-          <line x1="586" y1="47" x2="696" y2="47" stroke="#0f766e" strokeWidth="1.5" strokeDasharray="5 3.5" />
-          <polygon points="695,43.5 702,47 695,50.5" fill="#0f766e" />
-
-          <rect x="706" y="34" width="112" height="26" fill="#faf9f6" stroke="#0f766e" strokeWidth="1.2" />
-          <text x="762" y="51.5" textAnchor="middle" fill="#0f766e" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          {/* 目标方向（高位目标：x = 760，中心 y = 30） */}
+          <line
+            x1="760"
+            y1="49"
+            x2="760"
+            y2="282"
+            stroke="#0f766e"
+            strokeOpacity="0.78"
+            strokeWidth="1.5"
+            strokeDasharray="4 4"
+          />
+          <rect
+            x="716"
+            y="16"
+            width="88"
+            height="28"
+            fill="#e4eeec"
+            stroke="#0f766e"
+            strokeWidth="1.2"
+          />
+          <polygon points="755,44 765,44 760,50" fill="#0f766e" />
+          <text
+            x="760"
+            y="34.5"
+            textAnchor="middle"
+            fill="#0f766e"
+            fontSize="13.5"
+            fontWeight="700"
+            fontFamily="var(--font-sans, sans-serif)"
+          >
             目标方向
           </text>
 
-          {/* 阶段关系示意路径（明确无 Y 轴、无阴影面积，纯关系矢量） */}
-          <g transform="translate(0, 12)">
-            {/* 未覆盖差值收敛带 */}
+          {/* 绘图区整体下移 38px，为上方逐级升高的阶段标签留出充裕空间 */}
+          <g transform="translate(0, 38)">
+            {/* 绘图区底轴 + 底部阶段分段刻度（无纵向遮挡与色块框，画面更通透） */}
+            <line x1="44" y1="244" x2="864" y2="244" stroke="#bfb7a8" strokeWidth="1.2" />
+            <line x1="370" y1="244" x2="660" y2="244" stroke="#1b3b82" strokeWidth="2.2" />
+            <line x1="370" y1="244" x2="370" y2="252" stroke="#bfb7a8" strokeWidth="1.2" />
+            <line x1="660" y1="244" x2="660" y2="252" stroke="#bfb7a8" strokeWidth="1.2" />
+
+            {/* 业务规模淡底影 */}
             <path
-              d="M 60 156 L 207 136 L 410 92 L 515 100 L 762 174 L 850 184 L 850 188 L 762 180 L 515 122 L 410 116 L 207 174 L 60 192 Z"
-              fill="#a64b2a"
-              fillOpacity="0.14"
+              d="M 44 150 C 180 140, 290 84, 410 74 C 540 65, 690 64, 864 64 L 864 244 L 44 244 Z"
+              fill="url(#scale-quiet-wash)"
             />
 
-            {/* 业务规模参考方向 */}
-            <polyline
-              points="60,122 207,108 410,74 515,72 850,72"
+            {/* 未覆盖差值收敛带：客观套利(上) 与 实际拦截(下) 之间由宽变极窄 */}
+            <path
+              d="M 44 206 C 170 194, 290 120, 410 120 C 535 120, 650 194, 864 214 L 864 217 C 650 198, 535 142, 410 142 C 290 142, 170 224, 44 232 Z"
+              fill="url(#gap-narrow-wash)"
+            />
+
+            {/* 曲线 1：业务规模（背景参考线，低饱和灰蓝） */}
+            <path
+              d="M 44 150 C 180 140, 290 84, 410 74 C 540 65, 690 64, 864 64"
               fill="none"
               stroke="#687c99"
-              strokeWidth="1.8"
-              strokeDasharray="2 4"
+              strokeWidth="1.9"
+              strokeLinecap="round"
             />
 
-            {/* 客观套利基准方向 */}
-            <polyline
-              points="60,156 207,136 410,92 515,100 762,174 850,184"
+            {/* 曲线 2：客观套利（潜在风险基准，沉稳炭灰虚线） */}
+            <path
+              d="M 44 206 C 170 194, 290 120, 410 120 C 535 120, 650 194, 864 214"
               fill="none"
               stroke="#5e5850"
-              strokeWidth="2"
-              strokeDasharray="6 4"
+              strokeWidth="1.8"
+              strokeDasharray="5 4"
+              strokeLinecap="round"
             />
 
-            {/* 实际拦截贴合方向 */}
-            <polyline
-              points="60,192 207,174 410,116 515,122 762,180 850,188"
+            {/* 曲线 3：实际拦截（防控落位线，柔和赭红实线，向右贴合客观套利） */}
+            <path
+              d="M 44 232 C 170 224, 290 142, 410 142 C 535 142, 650 198, 864 217"
               fill="none"
               stroke="#a64b2a"
-              strokeWidth="2.4"
+              strokeWidth="2.3"
+              strokeLinecap="round"
             />
 
-            {/* 差值对比括号示意（左宽 vs 右窄） */}
-            <line x1="207" y1="136" x2="207" y2="174" stroke="#a64b2a" strokeWidth="2.2" />
-            <circle cx="207" cy="136" r="3" fill="#5e5850" />
-            <circle cx="207" cy="174" r="3.5" fill="#faf9f6" stroke="#a64b2a" strokeWidth="2" />
-            <text
-              x="196"
-              y="159"
-              textAnchor="end"
-              fill="#7a321b"
-              fontSize="13"
-              fontWeight="700"
-              fontFamily="var(--font-sans, sans-serif)"
-            >
-              差值较宽
-            </text>
+            {/* 曲线上三处定位锚点 */}
+            <line x1="240" y1="154.9" x2="240" y2="180.1" stroke="#a64b2a" strokeOpacity="0.75" strokeWidth="1.8" />
+            <circle cx="240" cy="154.9" r="3" fill="#efece4" stroke="#5e5850" strokeWidth="1.5" />
+            <circle cx="240" cy="180.1" r="7.5" fill="#6e675e" fillOpacity="0.14" />
+            <circle cx="240" cy="180.1" r="4.2" fill="#efece4" stroke="#4f4a45" strokeWidth="1.9" />
 
-            {/* 当前位置节点 */}
-            <line x1="515" y1="100" x2="515" y2="122" stroke="#1b3b82" strokeWidth="2.2" />
-            <circle cx="515" cy="122" r="5" fill="#1b3b82" stroke="#faf9f6" strokeWidth="2" />
+            <circle cx="500" cy="131.0" r="3.4" fill="#efece4" stroke="#5e5850" strokeWidth="1.6" />
+            <circle cx="500" cy="150.4" r="10" fill="#1b3b82" fillOpacity="0.16" />
+            <circle cx="500" cy="150.4" r="5.2" fill="#1b3b82" stroke="#faf9f6" strokeWidth="2" />
 
-            {/* 峰值关键拐点 */}
-            <line x1="410" y1="92" x2="410" y2="148" stroke="#a64b2a" strokeWidth="1.2" strokeDasharray="3 2.5" />
-            <circle cx="410" cy="92" r="4.5" fill="#a64b2a" stroke="#faf9f6" strokeWidth="1.8" />
-            <rect x="304" y="148" width="212" height="50" fill="#faf9f6" />
-            <line x1="304" y1="148" x2="516" y2="148" stroke="#a64b2a" strokeWidth="2.2" />
-            <text x="318" y="169" fill="#7a321b" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <circle cx="760" cy="204.0" r="8" fill="#0f766e" fillOpacity="0.12" />
+            <circle cx="760" cy="204.0" r="4.4" fill="#faf9f6" stroke="#0f766e" strokeWidth="2" />
+
+          {/* 峰值关键拐点（已跨过：移至曲线下方开阔区，采用锐角顶线批注卡，清晰不拥挤） */}
+          <line
+            x1="410"
+            y1="126"
+            x2="410"
+            y2="178"
+            stroke="#a64b2a"
+            strokeOpacity="0.6"
+            strokeWidth="1.2"
+            strokeDasharray="3 2.5"
+          />
+          <circle cx="410" cy="120" r="7.5" fill="#a64b2a" fillOpacity="0.14" />
+          <circle cx="410" cy="120" r="4" fill="#a64b2a" stroke="#faf9f6" strokeWidth="1.6" />
+          <circle cx="410" cy="178" r="2.2" fill="#a64b2a" />
+          <g fontFamily="var(--font-sans, sans-serif)">
+            <rect
+              x="300"
+              y="178"
+              width="196"
+              height="52"
+              fill="#faf9f6"
+            />
+            <line x1="300" y1="178" x2="496" y2="178" stroke="#a64b2a" strokeWidth="2.2" />
+            <text x="313" y="199" fill="#7a321b" fontSize="13.5" fontWeight="700">
               风险峰值 · 已跨过
             </text>
-            <text x="318" y="188" fill="#4f4a45" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+            <text x="313" y="219" fill="#4f4a45" fontSize="12.5" fontWeight="500">
               常见套利成本与暴露抬升
-            </text>
-
-            {/* 右侧收窄提示 */}
-            <line x1="762" y1="174" x2="762" y2="180" stroke="#0f766e" strokeWidth="2.5" />
-            <circle cx="762" cy="177" r="4" fill="#faf9f6" stroke="#0f766e" strokeWidth="2" />
-            <text
-              x="762"
-              y="160"
-              textAnchor="middle"
-              fill="#0f766e"
-              fontSize="13"
-              fontWeight="700"
-              fontFamily="var(--font-sans, sans-serif)"
-            >
-              差值明显收窄
             </text>
           </g>
 
-          {/* 右侧直标（无图例往返查找） */}
+          {/* 差值收窄对比标注（精准贴合曲线坐标，突出视觉差距收敛） */}
+          <text
+            x="229"
+            y="171"
+            textAnchor="end"
+            fill="#7a402c"
+            fontSize="13"
+            fontWeight="600"
+            fontFamily="var(--font-sans, sans-serif)"
+            paintOrder="stroke fill"
+            stroke="#efece4"
+            strokeWidth="3.5"
+          >
+            差值较宽
+          </text>
+
+          <line x1="803" y1="206.5" x2="803" y2="210.3" stroke="#a64b2a" strokeOpacity="0.75" strokeWidth="1.4" />
+          <line x1="803" y1="205.5" x2="803" y2="191" stroke="#a64b2a" strokeOpacity="0.4" strokeWidth="1" strokeDasharray="2 2" />
+          <text
+            x="803"
+            y="185"
+            textAnchor="middle"
+            fill="#7a402c"
+            fontSize="13"
+            fontWeight="600"
+            fontFamily="var(--font-sans, sans-serif)"
+            paintOrder="stroke fill"
+            stroke="#efece4"
+            strokeWidth="3"
+          >
+            差值明显收窄
+          </text>
+
+          {/* 右侧边缘直标（无图例往返查找、无遮挡） */}
           <g fontFamily="var(--font-sans, sans-serif)">
-            <text x="876" y="88" fill="#526580" fontSize="13.5" fontWeight="700">
+            <text x="876" y="68" fill="#526580" fontSize="14" fontWeight="700">
               业务规模
             </text>
-            <text x="876" y="106" fill="#6e675e" fontSize="12">
+            <text x="876" y="86" fill="#6e675e" fontSize="12.5">
               高位平稳运行
             </text>
 
-            <text x="876" y="190" fill="#423e3a" fontSize="13.5" fontWeight="700">
+            <line x1="864" y1="214" x2="872" y2="207" stroke="#5e5850" strokeWidth="0.9" strokeOpacity="0.55" />
+            <text x="876" y="210" fill="#423e3a" fontSize="13.5" fontWeight="700">
               客观套利
             </text>
-            <text x="876" y="210" fill="#8f4226" fontSize="13.5" fontWeight="700">
+
+            <line x1="864" y1="217" x2="872" y2="225" stroke="#a64b2a" strokeWidth="0.9" strokeOpacity="0.65" />
+            <text x="876" y="230" fill="#8f4226" fontSize="13.5" fontWeight="700">
               实际拦截
             </text>
-            <text x="876" y="227" fill="#6e675e" fontSize="12">
+            <text x="876" y="247" fill="#6e675e" fontSize="12.5">
               趋近贴合
             </text>
           </g>
 
-          {/* 底部阶段轴 */}
-          <line x1="44" y1="238" x2="864" y2="238" stroke="#bfb7a8" strokeWidth="1.2" />
-          <line x1="370" y1="238" x2="660" y2="238" stroke="#1b3b82" strokeWidth="2.4" />
-
+          {/* 底部三阶段定位 */}
           <g fontFamily="var(--font-sans, sans-serif)">
-            <text x="207" y="266" textAnchor="middle" fill="#4f4a45" fontSize="15" fontWeight="700">
+            <text x="207" y="270" textAnchor="middle" fill="#4f4a45" fontSize="15" fontWeight="700">
               发展期 · 2025 及以前
             </text>
-            <text x="207" y="287" textAnchor="middle" fill="#6e675e" fontSize="13">
+            <text x="207" y="291" textAnchor="middle" fill="#6e675e" fontSize="13">
               人力逐笔追堵，漏控差值大
             </text>
 
-            <text x="515" y="266" textAnchor="middle" fill="#1b3b82" fontSize="15" fontWeight="700">
+            <text x="515" y="270" textAnchor="middle" fill="#1b3b82" fontSize="15" fontWeight="700">
               成熟期 · 2026 年内
             </text>
-            <text x="515" y="287" textAnchor="middle" fill="#423e3a" fontSize="13">
+            <text x="515" y="291" textAnchor="middle" fill="#423e3a" fontSize="13">
               已跨过峰值，差值逐步收窄
             </text>
 
-            <text x="762" y="266" textAnchor="middle" fill="#0f766e" fontSize="15" fontWeight="700">
+            <text x="762" y="270" textAnchor="middle" fill="#4f6b67" fontSize="15" fontWeight="700">
               稳定期 · 2027 年起
             </text>
-            <text x="762" y="287" textAnchor="middle" fill="#6e675e" fontSize="13">
+            <text x="762" y="291" textAnchor="middle" fill="#6e675e" fontSize="13">
               贴近基准，低风险日常运行
             </text>
+          </g>
           </g>
         </svg>
       </div>

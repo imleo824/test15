@@ -13,7 +13,7 @@ interface ActionPlanRow {
   milestone: string;
 }
 
-const deliveryPlanRows: ActionPlanRow[] = [
+const actionPlanRows: ActionPlanRow[] = [
   {
     track: "01 会员云盾调优",
     task: "校准规则并补盲区",
@@ -50,9 +50,6 @@ const deliveryPlanRows: ActionPlanRow[] = [
     closureTarget: "执行[[「按绑定、按单开权限、完结即收回」]]，减少跨系统漏管。",
     milestone: "WH 已上线 · [[27 Q1]] 扩面",
   },
-];
-
-const aiRiskRows: ActionPlanRow[] = [
   {
     track: "05 新型违规手段",
     task: "应对 AI 实时动态算率套利",
@@ -218,45 +215,57 @@ export const FuturePlansSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 执行明细表（仅保留 01–04 既定落地主线，避免与前瞻风险混作确定排期） */}
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="text-[15.5px] font-bold text-[#141413]">
-              既定落地主线明细（01–04）
-            </span>
-            <span className="text-[13.5px] text-[#423e3a]">
-              已有明确推进节点与阶段依赖
-            </span>
-          </div>
-          <ReportTableFrame>
-            <table className="report-standard-table w-full text-left border-collapse min-w-[780px]">
-              <thead>
-                <tr>
-                  <th className="w-[15%]">主线方向</th>
-                  <th className="w-[17%]">核心动作</th>
-                  <th className="w-[12%]">当前状态</th>
-                  <th className="w-[25%]">主要措施</th>
-                  <th className="w-[18%]">阶段目标</th>
-                  <th className="w-[13%]">推进节点 / 依赖</th>
-                </tr>
-              </thead>
-              <tbody className="tabular-nums">
-                {deliveryPlanRows.map((row) => {
-                  const isPending = row.statusTone === "pending";
-                  const trackNum = row.track.slice(0, 2);
-                  const trackLabel = row.track.slice(3);
-                  return (
-                    <tr key={row.task} className={isPending ? "bg-[#f3f0e8]" : undefined}>
-                      <td className="font-bold text-[#141413] align-top pr-3 whitespace-nowrap">
-                        <span
-                          className={`text-[13.5px] font-bold mr-1.5 ${
-                            isPending ? "text-[#9a3412]" : "text-[#1b3b82]"
-                          }`}
+        {/* 执行明细表（明确分层：01–04 既定落地主线 vs 05 AI 新型手段前瞻预警） */}
+        <ReportTableFrame>
+          <table className="report-standard-table w-full text-left border-collapse min-w-[780px]">
+            <thead>
+              <tr>
+                <th className="w-[15%]">主线方向</th>
+                <th className="w-[17%]">核心动作</th>
+                <th className="w-[11%]">当前状态</th>
+                <th className="w-[26%]">主要措施</th>
+                <th className="w-[18%]">阶段目标</th>
+                <th className="w-[13%]">推进节点 / 依赖</th>
+              </tr>
+            </thead>
+            <tbody className="tabular-nums">
+              {actionPlanRows.map((row, idx) => {
+                const isFirstInTrack = idx === 0 || actionPlanRows[idx - 1].track !== row.track;
+                let trackSpan = 1;
+                if (isFirstInTrack) {
+                  for (let j = idx + 1; j < actionPlanRows.length && actionPlanRows[j].track === row.track; j++) {
+                    trackSpan += 1;
+                  }
+                }
+                const isPending = row.statusTone === "pending";
+                const trackNum = row.track.slice(0, 2);
+                const trackLabel = row.track.slice(3);
+                const showAiRadarHeader = isFirstInTrack && trackNum === "05";
+                return (
+                  <React.Fragment key={row.task}>
+                    {showAiRadarHeader && (
+                      <tr className="bg-[#f9f1ec] border-t-2 border-t-[#9a3412]">
+                        <td colSpan={6} className="py-2.5 px-3 text-[13.5px] font-bold text-[#9a3412]">
+                          前瞻风险预警 · 新型 AI 对抗手段
+                        </td>
+                      </tr>
+                    )}
+                    <tr className={isPending ? "bg-[#f3f0e8]" : undefined}>
+                      {isFirstInTrack && (
+                        <td
+                          rowSpan={trackSpan}
+                          className="font-bold text-[#141413] align-top pr-3 whitespace-nowrap bg-[#faf9f6]"
                         >
-                          {trackNum}
-                        </span>
-                        {trackLabel}
-                      </td>
+                          <span
+                            className={`text-[13.5px] font-bold mr-1.5 ${
+                              isPending ? "text-[#9a3412]" : "text-[#1b3b82]"
+                            }`}
+                          >
+                            {trackNum}
+                          </span>
+                          {trackLabel}
+                        </td>
+                      )}
                       <td className="font-semibold text-[#141413] align-top">
                         {row.task}
                       </td>
@@ -279,61 +288,12 @@ export const FuturePlansSection: React.FC = () => {
                         {highlightNumbers(row.milestone)}
                       </td>
                     </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </ReportTableFrame>
-        </div>
-
-        {/* 独立前瞻风险预警区（05 新型 AI 对抗手段，明确非既定排期交付项） */}
-        <div className="space-y-3 pt-2 report-print-keep">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
-            <div className="flex items-baseline gap-2.5">
-              <span className="text-[14px] font-bold text-[#9a3412]">前瞻风险雷达 · 05</span>
-              <h4 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">
-                新型 AI 对抗手段跟踪
-              </h4>
-            </div>
-            <span className="text-[13.5px] font-medium text-[#9a3412]">
-              待专题立项 · 非既定 Q1–Q3 交付排期
-            </span>
-          </div>
-
-          <div className="bg-[#f9f1ec] border-t-2 border-t-[#9a3412] border-b border-[#e5d2c5] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#e5d2c5]">
-            {aiRiskRows.map((risk, idx) => (
-              <div key={risk.task} className="p-5 sm:p-6 flex flex-col justify-between gap-4">
-                <div className="space-y-3">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#e5d2c5]">
-                    <span className="text-[16.5px] font-bold text-[#141413]">
-                      <span className="text-[#9a3412] text-[13.5px] font-bold mr-2 tabular-nums">
-                        05.{idx + 1}
-                      </span>
-                      {risk.task}
-                    </span>
-                    <span className="text-[13px] font-semibold text-[#9a3412] whitespace-nowrap">
-                      {risk.status}
-                    </span>
-                  </div>
-
-                  <p className="text-[14.5px] text-[#292524] leading-[1.72]">
-                    {highlightNumbers(risk.action)}
-                  </p>
-                </div>
-
-                <div className="pt-3 border-t border-[#e5d2c5] space-y-1.5 text-[14px] leading-[1.64]">
-                  <div>
-                    <span className="font-bold text-[#141413] mr-1.5">应对目标：</span>
-                    <span className="text-[#292524]">{highlightNumbers(risk.closureTarget)}</span>
-                  </div>
-                  <div className="text-[#9a3412] font-semibold">
-                    当前状态：{highlightNumbers(risk.milestone)}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+                  </React.Fragment>
+                );
+              })}
+            </tbody>
+          </table>
+        </ReportTableFrame>
       </div>
 
     </div>

@@ -260,28 +260,11 @@ export const TgGovernanceSection: React.FC = () => {
               </tr>
             </thead>
             <tbody className="tabular-nums">
-              {governanceItems.map((item, idx) => {
+              {governanceItems.map((item) => {
                 const isCancelled = item.method === "已取消";
                 const isHighRisk = item.riskLevel === "高风险";
-                const showCancelledHeader = idx === 0;
-                const showReplacedHeader = idx === 3;
                 return (
-                  <React.Fragment key={item.id}>
-                    {showCancelledHeader && (
-                      <tr className="bg-[#efece4] border-t border-[#d9d2c5]">
-                        <td colSpan={5} className="py-2 px-3 text-[13px] font-bold text-[#423e3a]">
-                          已取消 · 3 项（低风险支付核对替代，取消群聊二次确认）
-                        </td>
-                      </tr>
-                    )}
-                    {showReplacedHeader && (
-                      <tr className="bg-[#eff2f7] border-t-2 border-t-[#1b3b82]">
-                        <td colSpan={5} className="py-2 px-3 text-[13px] font-bold text-[#1b3b82]">
-                          系统替代 · 8 项（1 项自动解锁 + 7 项高敏业务后台工单留痕审批）
-                        </td>
-                      </tr>
-                    )}
-                    <tr className={isCancelled ? "bg-[#f3f0e8]" : ""}>
+                  <tr key={item.id} className={isCancelled ? "bg-[#f3f0e8]" : ""}>
                     <td className="font-medium text-[#4f4a45]">{item.id}</td>
                     <td className="font-semibold text-[#141413] whitespace-nowrap">
                       {item.name}
@@ -314,7 +297,6 @@ export const TgGovernanceSection: React.FC = () => {
                       {highlightNumbers(item.actionDetails)}
                     </td>
                   </tr>
-                  </React.Fragment>
                 );
               })}
             </tbody>

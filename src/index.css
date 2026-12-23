@@ -592,8 +592,7 @@
     page-break-after: avoid;
   }
   .report-chart-card,
-  .report-note,
-  .report-print-keep {
+  .report-note {
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -601,11 +600,11 @@
     overflow-x: visible !important;
   }
   .report-data-table {
-    font-size: 9.5pt !important;
+    font-size: 9pt !important;
     min-width: 0 !important;
   }
   .report-standard-table {
-    font-size: 10pt !important;
+    font-size: 9.5pt !important;
     min-width: 0 !important;
   }
   .report-table-frame tr {
