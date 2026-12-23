@@ -1,32 +1,14 @@
 import React from "react";
-import {
-  ResponsiveContainer,
-  ComposedChart,
-  Bar,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-} from "recharts";
 import { ReportSubmoduleHeader, ReportChartLegend } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
-import { chartAxisTick, chartColors, chartTooltipItemStyle, chartTooltipStyle } from "./chartStyles";
+import { chartColors } from "./chartStyles";
 
-interface HeadcountTrendRow {
-  period: string;
-  site: number;
-  outsource: number;
-  remote: number;
-  total: number;
-  isCurrent?: boolean;
-}
-
-const headcountTrendData: HeadcountTrendRow[] = [
-  { period: "26 Q1", site: 365, outsource: 131, remote: 19, total: 515 },
-  { period: "26 Q2", site: 366, outsource: 121, remote: 0, total: 487 },
-  { period: "26 Q3", site: 356, outsource: 100, remote: 0, total: 456 },
-  { period: "26 Q4", site: 356, outsource: 0, remote: 0, total: 356, isCurrent: true },
+const waterfallSteps = [
+  { label: "26 Q1", sub: "在职起点", start: 0, end: 515, valueText: "515 人", kind: "total" as const, color: "#141413" },
+  { label: "清退外包", sub: "占净减 82.4%", start: 384, end: 515, valueText: "−131", kind: "delta" as const, color: "#9a3412" },
+  { label: "清退远程", sub: "Q2 收口", start: 365, end: 384, valueText: "−19", kind: "delta" as const, color: "#c25e2b" },
+  { label: "清退低效", sub: "Q3 淘汰", start: 356, end: 365, valueText: "−9", kind: "delta" as const, color: "#6e675e" },
+  { label: "26 Q4", sub: "全员全职", start: 0, end: 356, valueText: "356 人", kind: "final" as const, color: "#1b3b82" },
 ];
 
 const reductionDrivers = [
@@ -87,19 +69,6 @@ const workplaceBreakdown = [
 ];
 
 export const PersonnelDistribution: React.FC = () => {
-  const SiteBarShape = (props: any) => {
-    const { x, y, width, height, payload } = props;
-    if (width <= 0 || height <= 0) return null;
-    return (
-      <rect
-        x={x}
-        y={y}
-        width={width}
-        height={height}
-        fill={payload?.isCurrent ? chartColors.blue : chartColors.ink}
-      />
-    );
-  };
 
   return (
     <div className="report-chapter-content flex-1 flex flex-col">
@@ -249,181 +218,174 @@ export const PersonnelDistribution: React.FC = () => {
 
         {/* 2. 左图右表：人数变化（含三维度清退去向） + 人员分布（100% 集中度构成 + 季度编制明细） */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-8 items-stretch flex-1">
-          {/* 左侧：人数变化（6/12 栏） */}
+          {/* 左侧：人数变化瀑布图（6/12 栏） */}
           <div className="lg:col-span-6 flex flex-col gap-3 min-w-0">
             <ReportSubmoduleHeader
-              title="人数变化与清退结构"
+              title="人数变化瀑布图（Q1 → Q4）"
               rightContent={
                 <ReportChartLegend
                   compact
                   items={[
-                    { label: "场地全职", color: chartColors.ink },
-                    { label: "外包", color: "#9c968c" },
-                    { label: "远程", color: "#bfb7a8" },
+                    { label: "起点/期末", color: chartColors.blue },
+                    { label: "清退扣减", color: "#9a3412" },
                   ]}
                 />
               }
             />
 
             <div className="border-t-2 border-t-[#141413] border-b border-[#d9d2c5] py-5 flex-1 flex flex-col justify-between gap-4">
-              <div className="flex-1 min-h-[250px] lg:min-h-[280px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <ComposedChart
-                    data={headcountTrendData}
-                    margin={{ top: 56, right: 24, left: 12, bottom: 4 }}
-                    barCategoryGap="24%"
-                  >
-                    <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
-                    <XAxis
-                      dataKey="period"
-                      tick={{ ...chartAxisTick, fontSize: 14, fontWeight: 600 }}
-                      axisLine={{ stroke: chartColors.line }}
-                      tickLine={false}
-                    />
-                    <YAxis hide domain={[0, 620]} />
-                    <Tooltip
-                      cursor={{ fill: "rgba(239, 236, 228, 0.7)" }}
-                      contentStyle={chartTooltipStyle}
-                      itemStyle={chartTooltipItemStyle}
-                      labelFormatter={(label) =>
-                        label === "26 Q4" ? "26 Q4（云盾审核启动）" : `${label}`
-                      }
-                      formatter={(val: any, name: any) => [`${val} 人`, name]}
-                    />
-                    <Bar
-                      dataKey="site"
-                      name="场地全职"
-                      stackId="headcount"
-                      shape={<SiteBarShape />}
-                      isAnimationActive={false}
-                    />
-                    <Bar
-                      dataKey="outsource"
-                      name="外包"
-                      stackId="headcount"
-                      fill="#9c968c"
-                      isAnimationActive={false}
-                    />
-                    <Bar
-                      dataKey="remote"
-                      name="远程"
-                      stackId="headcount"
-                      fill="#bfb7a8"
-                      isAnimationActive={false}
-                    />
-                    <Line
-                      dataKey="total"
-                      name="总人数"
-                      stroke="none"
-                      dot={false}
-                      activeDot={false}
-                      legendType="none"
-                      tooltipType="none"
-                      isAnimationActive={false}
-                      shape={(shapeProps: any) => {
-                        const pts = (shapeProps?.points ?? []).filter(
-                          (pt: any) =>
-                            pt &&
-                            typeof pt.x === "number" &&
-                            typeof pt.y === "number" &&
-                            !Number.isNaN(pt.x) &&
-                            !Number.isNaN(pt.y)
-                        );
-                        if (pts.length === 0) return null;
+              <div className="w-full flex-1 flex flex-col justify-center">
+                {(() => {
+                  const chartTop = 38;
+                  const chartBottom = 248;
+                  const maxVal = 580;
+                  const yPos = (val: number) =>
+                    chartBottom - (val / maxVal) * (chartBottom - chartTop);
+                  const colCenters = [84, 198, 312, 426, 540];
+                  const barW = 62;
+                  const peakY = yPos(524);
 
-                        const first = pts[0];
-                        const last = pts[pts.length - 1];
-                        const minY = Math.min(...pts.map((p: any) => p.y));
-                        const railY = Math.max(20, minY - 42);
-                        const midX = (first.x + last.x) / 2;
-                        const delta = (last.payload?.total ?? 0) - (first.payload?.total ?? 0);
-                        const pct = first.payload?.total
-                          ? ((delta / first.payload.total) * 100).toFixed(1)
-                          : "0.0";
-                        const diffLabel = `Q1 → Q4：${delta} 人（${pct}%）`;
-
+                  return (
+                    <svg
+                      viewBox="0 0 620 296"
+                      className="w-full h-auto block select-none tabular-nums"
+                      role="img"
+                      aria-label="人数变化瀑布图：Q1在职515人，经清退外包131人、清退远程19人、清退低效9人后，至Q4为356人（净减159人）。另标出年初峰值524人作为独立基准。"
+                    >
+                      {/* Y 轴辅助线 */}
+                      {[0, 200, 400, 515].map((tick) => {
+                        const ty = yPos(tick);
                         return (
-                          <g className="pointer-events-none select-none">
-                            {pts.length >= 2 && (
-                              <g>
-                                <path
-                                  d={`M ${first.x} ${first.y - 28} L ${first.x} ${railY} L ${last.x} ${railY} L ${last.x} ${last.y - 33}`}
-                                  fill="none"
-                                  stroke={chartColors.blue}
-                                  strokeWidth={1.5}
-                                  strokeDasharray="4 3"
-                                />
-                                <circle cx={first.x} cy={first.y - 28} r={2.5} fill={chartColors.blue} />
-                                <polygon
-                                  points={`${last.x - 4},${last.y - 37} ${last.x + 4},${last.y - 37} ${last.x},${last.y - 29}`}
-                                  fill={chartColors.blue}
-                                />
-                                <text
-                                  x={midX}
-                                  y={railY - 7}
-                                  textAnchor="middle"
-                                  fill={chartColors.blue}
-                                  fontSize={13.5}
-                                  fontWeight={700}
-                                  fontFamily="var(--font-sans, sans-serif)"
-                                  stroke="#faf9f6"
-                                  strokeWidth={5}
-                                  paintOrder="stroke fill"
-                                  strokeLinejoin="round"
-                                >
-                                  {diffLabel}
-                                </text>
-
-                                {/* 26 Q4 关键节点直标：无外框遮挡，直接悬浮于柱顶差值标签上方 */}
-                                <text
-                                  x={last.x}
-                                  y={Math.max(railY + 18, last.y - 47)}
-                                  textAnchor="middle"
-                                  fill={chartColors.blue}
-                                  fontSize={12.5}
-                                  fontWeight={700}
-                                  fontFamily="var(--font-sans, sans-serif)"
-                                  stroke="#faf9f6"
-                                  strokeWidth={4}
-                                  paintOrder="stroke fill"
-                                  strokeLinejoin="round"
-                                >
-                                  云盾审核启动
-                                </text>
-                              </g>
+                          <g key={`ytick-${tick}`}>
+                            <line
+                              x1="40"
+                              y1={ty}
+                              x2="588"
+                              y2={ty}
+                              stroke={tick === 0 ? "#bfb7a8" : "#e5dfd4"}
+                              strokeWidth={tick === 0 ? 1.3 : 1}
+                              strokeDasharray={tick === 0 ? undefined : "3 3"}
+                            />
+                            {tick !== 515 && (
+                              <text
+                                x="34"
+                                y={ty + 4}
+                                textAnchor="end"
+                                fill="#6e675e"
+                                fontSize="11.5"
+                                fontFamily="var(--font-sans, sans-serif)"
+                              >
+                                {tick}
+                              </text>
                             )}
-
-                            {pts.map((pt: any, idx: number) => {
-                              const row = pt.payload as HeadcountTrendRow | undefined;
-                              if (!row) return null;
-                              return (
-                                <text
-                                  key={`total-label-${row.period}-${idx}`}
-                                  x={pt.x}
-                                  y={pt.y - 9}
-                                  textAnchor="middle"
-                                  fill={row.isCurrent ? chartColors.blue : chartColors.ink}
-                                  fontSize={row.isCurrent ? 15 : 14.5}
-                                  fontWeight={row.isCurrent ? 700 : 600}
-                                  fontFamily="var(--font-sans, sans-serif)"
-                                  stroke="#faf9f6"
-                                  strokeWidth={4}
-                                  paintOrder="stroke fill"
-                                  strokeLinejoin="round"
-                                >
-                                  {row.total}人
-                                </text>
-                              );
-                            })}
                           </g>
                         );
-                      }}
-                    />
-                  </ComposedChart>
-                </ResponsiveContainer>
+                      })}
+
+                      {/* 独立基准：年初峰值 524 人（虚线单独标注，不混入 515→356 瀑布链） */}
+                      <line
+                        x1="40"
+                        y1={peakY}
+                        x2="588"
+                        y2={peakY}
+                        stroke="#4f4a45"
+                        strokeWidth="1.2"
+                        strokeDasharray="5 4"
+                        strokeOpacity="0.65"
+                      />
+                      <rect x="330" y={peakY - 19} width="256" height="17" fill="#faf9f6" />
+                      <text
+                        x="584"
+                        y={peakY - 6}
+                        textAnchor="end"
+                        fill="#423e3a"
+                        fontSize="12"
+                        fontWeight="600"
+                        fontFamily="var(--font-sans, sans-serif)"
+                      >
+                        独立基准 · 年初峰值 524 人（较 Q4 −168 人）
+                      </text>
+
+                      {/* 瀑布桥接虚线 */}
+                      {waterfallSteps.slice(0, -1).map((step, idx) => {
+                        const connVal = idx === 0 ? step.end : step.start;
+                        const cy = yPos(connVal);
+                        return (
+                          <line
+                            key={`conn-${idx}`}
+                            x1={colCenters[idx] + barW / 2}
+                            y1={cy}
+                            x2={colCenters[idx + 1] - barW / 2}
+                            y2={cy}
+                            stroke="#6e675e"
+                            strokeWidth="1.2"
+                            strokeDasharray="3 2.5"
+                          />
+                        );
+                      })}
+
+                      {/* 瀑布柱体与数值直标 */}
+                      {waterfallSteps.map((step, idx) => {
+                        const cx = colCenters[idx];
+                        const yTop = yPos(step.end);
+                        const yBot = yPos(step.start);
+                        const h = Math.max(4, yBot - yTop);
+                        const isDelta = step.kind === "delta";
+                        const labelY = isDelta ? yTop - 8 : yTop - 10;
+
+                        return (
+                          <g key={step.label}>
+                            <rect
+                              x={cx - barW / 2}
+                              y={yTop}
+                              width={barW}
+                              height={h}
+                              fill={step.color}
+                            />
+                            <text
+                              x={cx}
+                              y={labelY}
+                              textAnchor="middle"
+                              fill={step.kind === "final" ? "#1b3b82" : isDelta ? "#9a3412" : "#141413"}
+                              fontSize={step.kind === "final" || step.kind === "total" ? "14" : "13.5"}
+                              fontWeight="700"
+                              fontFamily="var(--font-sans, sans-serif)"
+                              stroke="#faf9f6"
+                              strokeWidth="3.5"
+                              paintOrder="stroke fill"
+                            >
+                              {step.valueText}
+                            </text>
+                            <text
+                              x={cx}
+                              y={chartBottom + 20}
+                              textAnchor="middle"
+                              fill={step.kind === "final" ? "#1b3b82" : "#141413"}
+                              fontSize="13"
+                              fontWeight="700"
+                              fontFamily="var(--font-sans, sans-serif)"
+                            >
+                              {step.label}
+                            </text>
+                            <text
+                              x={cx}
+                              y={chartBottom + 37}
+                              textAnchor="middle"
+                              fill="#6e675e"
+                              fontSize="11.5"
+                              fontFamily="var(--font-sans, sans-serif)"
+                            >
+                              {step.sub}
+                            </text>
+                          </g>
+                        );
+                      })}
+                    </svg>
+                  );
+                })()}
               </div>
 
-              {/* 净减 159 人清退分解细带（无嵌套边框，暖纸底色直陈三类清退去向） */}
+              {/* 净减 159 人清退分解细带 */}
               <div className="bg-[#efece4] border-t border-[#d9d2c5] grid grid-cols-3 divide-x divide-[#d9d2c5] tabular-nums">
                 {reductionDrivers.map((d) => (
                   <div key={d.label} className="px-3.5 py-2.5">
@@ -437,7 +399,7 @@ export const PersonnelDistribution: React.FC = () => {
               </div>
 
               <p className="report-no-underline text-[13.5px] text-[#423e3a] leading-relaxed tabular-nums">
-                {highlightNumbers("注：Q1 → Q4 为 515 → 356 人，净减 159 人（-30.9%）；年度峰值口径为 524 → 356 人（净减 168 人），当前 100% 场地全职。")}
+                {highlightNumbers("口径说明：瀑布主链严格对应 Q1 → Q4（515 − 131 − 19 − 9 = 356 人，净减 159 人 / -30.9%）；上方虚线单列年初峰值 524 人（至 Q4 净减 168 人），两套基线不混用。")}
               </p>
             </div>
           </div>

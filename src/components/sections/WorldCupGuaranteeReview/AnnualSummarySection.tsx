@@ -41,40 +41,42 @@ const dimensions: DimensionBlock[] = [
     },
     quarterlyTrend: {
       unit: "人 / 单",
-      chartType: "barLine",
+      chartType: "splitDual",
       seriesLabels: ["总在职人数", "人均承载单量"],
-      yDomain: [0, 1400],
-      yTickFormatter: (v: number) => `${v}人`,
-      secondaryYDomain: [-4500, 16000],
+      seriesUnits: ["单位：人", "单位：单（12月暂估）"],
+      yDomain: [0, 620],
+      yTickFormatter: (v: number) => `${v}`,
+      secondaryYDomain: [0, 16000],
       secondaryYTickFormatter: (v: number) => (v === 0 ? "0" : `${(v / 10000).toFixed(1)}万`),
+      caveat: "口径提示：左侧为季度末实测人数；右侧按月均总单÷总人数计算（12月暂估待更新）",
       data: [
         {
           quarter: "26 Q1",
           value: 515,
           displayValue: "515人",
           secondaryValue: 9486,
-          secondaryDisplayValue: "9,486单",
+          secondaryDisplayValue: "9,486",
         },
         {
           quarter: "26 Q2",
           value: 487,
           displayValue: "487人",
           secondaryValue: 10032,
-          secondaryDisplayValue: "10,032单",
+          secondaryDisplayValue: "10,032",
         },
         {
           quarter: "26 Q3",
           value: 456,
           displayValue: "456人",
           secondaryValue: 10714,
-          secondaryDisplayValue: "10,714单",
+          secondaryDisplayValue: "10,714",
         },
         {
           quarter: "26 Q4",
           value: 356,
           displayValue: "356人",
           secondaryValue: 13723,
-          secondaryDisplayValue: "13,723单",
+          secondaryDisplayValue: "13,723",
         },
       ],
     },
@@ -96,17 +98,19 @@ const dimensions: DimensionBlock[] = [
     },
     quarterlyTrend: {
       unit: "分钟",
-      chartType: "barLine",
-      seriesLabels: ["单均时长", "人工均长"],
-      yDomain: [0, 8.8],
+      chartType: "splitDual",
+      seriesLabels: ["全盘加权单均时长", "人工初审实测均长"],
+      seriesUnits: ["单位：分钟", "单位：分钟（仅人工单）"],
+      yDomain: [0, 5.5],
       yTickFormatter: (v: number) => `${v.toFixed(1)}`,
-      secondaryYDomain: [4.5, 11.2],
-      secondaryYTickFormatter: (v: number) => `${v.toFixed(1)}分`,
+      secondaryYDomain: [0, 12],
+      secondaryYTickFormatter: (v: number) => `${v.toFixed(0)}分`,
+      caveat: "统计对象不同：左为含系统直出全盘加权；右仅为转入人工的复杂高危单实测",
       data: [
-        { quarter: "26 Q1", value: 4.16, displayValue: "4.16分", secondaryValue: 9.43, secondaryDisplayValue: "9.43分" },
-        { quarter: "26 Q2", value: 4.05, displayValue: "4.05分", secondaryValue: 8.75, secondaryDisplayValue: "8.75分" },
-        { quarter: "26 Q3", value: 4.07, displayValue: "4.07分", secondaryValue: 9.26, secondaryDisplayValue: "9.26分" },
-        { quarter: "26 Q4", value: 2.96, displayValue: "2.96分", secondaryValue: 9.97, secondaryDisplayValue: "9.97分" },
+        { quarter: "26 Q1", value: 4.16, displayValue: "4.16", secondaryValue: 9.43, secondaryDisplayValue: "9.43" },
+        { quarter: "26 Q2", value: 4.05, displayValue: "4.05", secondaryValue: 8.75, secondaryDisplayValue: "8.75" },
+        { quarter: "26 Q3", value: 4.07, displayValue: "4.07", secondaryValue: 9.26, secondaryDisplayValue: "9.26" },
+        { quarter: "26 Q4", value: 2.96, displayValue: "2.96", secondaryValue: 9.97, secondaryDisplayValue: "9.97" },
       ],
     },
   },
@@ -126,13 +130,15 @@ const dimensions: DimensionBlock[] = [
       deltaValue: "-2.47",
     },
     quarterlyTrend: {
-      unit: "百万",
-      chartType: "barLine",
-      seriesLabels: ["差错金额/百万", "差错比例"],
-      yDomain: [0, 24],
+      unit: "百万 / %",
+      chartType: "splitDual",
+      seriesLabels: ["差错金额", "差错比例"],
+      seriesUnits: ["单位：百万（12月暂估）", "单位：%（12月暂估）"],
+      yDomain: [0, 18],
       yTickFormatter: (v: number) => `${v}`,
-      secondaryYDomain: [-0.35, 0.70],
+      secondaryYDomain: [0, 0.85],
       secondaryYTickFormatter: (v: number) => `${v.toFixed(2)}%`,
+      caveat: "12月暂估：按较11月总单量 -10%、差错率 -10% 测算，待月底结束后更新",
       data: [
         {
           quarter: "26 Q1",
@@ -140,7 +146,6 @@ const dimensions: DimensionBlock[] = [
           displayValue: "10.57",
           secondaryValue: 0.645,
           secondaryDisplayValue: "0.645%",
-          secondaryLabelPos: "top",
         },
         {
           quarter: "26 Q2",
@@ -148,7 +153,6 @@ const dimensions: DimensionBlock[] = [
           displayValue: "8.93",
           secondaryValue: 0.526,
           secondaryDisplayValue: "0.526%",
-          secondaryLabelPos: "top",
         },
         {
           quarter: "26 Q3",
@@ -156,7 +160,6 @@ const dimensions: DimensionBlock[] = [
           displayValue: "13.38",
           secondaryValue: 0.637,
           secondaryDisplayValue: "0.637%",
-          secondaryLabelPos: "top",
           note: "世界杯",
         },
         {
@@ -165,7 +168,6 @@ const dimensions: DimensionBlock[] = [
           displayValue: "8.10",
           secondaryValue: 0.360,
           secondaryDisplayValue: "0.360%",
-          secondaryLabelPos: "top",
         },
       ],
     },
@@ -187,12 +189,14 @@ const dimensions: DimensionBlock[] = [
     },
     quarterlyTrend: {
       unit: "项",
-      chartType: "barLine",
+      chartType: "splitDual",
       seriesLabels: ["系统规则数", "风控特征数"],
-      yDomain: [0, 130],
-      yTickFormatter: (v: number) => `${v}项`,
-      secondaryYDomain: [-140, 130],
-      secondaryYTickFormatter: (v: number) => `${v}项`,
+      seriesUnits: ["单位：项", "单位：项"],
+      yDomain: [0, 120],
+      yTickFormatter: (v: number) => `${v}`,
+      secondaryYDomain: [0, 120],
+      secondaryYTickFormatter: (v: number) => `${v}`,
+      caveat: "左右统一 0–120 项刻度，直观对比规则与特征沉淀增速",
       data: [
         { quarter: "26 Q1", value: 21, displayValue: "21项", secondaryValue: 40, secondaryDisplayValue: "40项" },
         { quarter: "26 Q2", value: 33, displayValue: "33项", secondaryValue: 62, secondaryDisplayValue: "62项" },
@@ -359,10 +363,8 @@ const renderDimensionRow = (dim: DimensionBlock) => (
         config={dim.quarterlyTrend}
         heightClass={
           dim.quarterlyTrend.data.some((d) => d.note)
-            ? "h-[212px] sm:h-[220px]"
-            : dim.quarterlyTrend.chartType === "barLine"
-              ? "h-[148px] sm:h-[154px]"
-              : "h-[132px] sm:h-[138px]"
+            ? "h-[178px] sm:h-[186px]"
+            : "h-[156px] sm:h-[164px]"
         }
       />
     </div>
@@ -390,112 +392,72 @@ export const AnnualSummarySection: React.FC = () => {
           </p>
         </div>
 
-        {/* 桌面端：四栏对比矩阵（去重外框与粗顶线，以浅纸色与极细分隔保持齐平对齐） */}
-        <div className="hidden lg:grid lg:grid-cols-[100px_repeat(3,minmax(0,1fr))] xl:grid-cols-[112px_repeat(3,minmax(0,1fr))] bg-[#faf9f6]">
-          {/* Row 1: 表头带（暖纸底色通栏，底色自然区分行带，无需粗边框） */}
-          <div className="col-start-1 row-start-1 bg-[#efece4] px-4 py-4.5 flex items-center">
-            <span className="text-[14.5px] font-semibold text-[#423e3a]">维度</span>
-          </div>
-
-          {coreConcepts.map((concept, idx) => {
-            const colPos = idx === 0 ? "col-start-2" : idx === 1 ? "col-start-3" : "col-start-4";
-            return (
-              <div
-                key={`head-${concept.index}`}
-                id={concept.anchorId}
-                className={`${colPos} row-start-1 bg-[#efece4] border-l border-l-[#faf9f6] px-5 xl:px-6 py-4.5 flex flex-col justify-center scroll-mt-18`}
-              >
-                <span className="text-[14px] font-bold tracking-[0.06em] text-[#1b3b82] tabular-nums">
-                  理念 {concept.index}
-                </span>
-                <h4 className="font-display text-[18.5px] xl:text-[20px] font-bold text-[#141413] leading-[1.35] mt-1">
-                  {concept.name}
-                </h4>
+        {/* 三个连续主题论证带：一条理念一层全宽展开（适配 Zoom 投屏与 A4 纵版 PDF，不挤窄三列） */}
+        <div className="space-y-6">
+          {coreConcepts.map((concept) => (
+            <article
+              key={`concept-${concept.index}`}
+              id={concept.anchorId}
+              className="scroll-mt-18 bg-[#faf9f6] border-t-2 border-t-[#141413] border-b border-[#d9d2c5] report-print-keep"
+            >
+              {/* 1. 理念变化标题 + 原有问题判断 */}
+              <div className="px-5 sm:px-7 py-5 bg-[#efece4] border-b border-[#d9d2c5] grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-3 lg:gap-8 items-baseline">
+                <div>
+                  <span className="text-[13.5px] font-bold tracking-[0.06em] text-[#1b3b82] tabular-nums block">
+                    理念 {concept.index}
+                  </span>
+                  <h4 className="font-display text-[20px] sm:text-[22px] font-bold text-[#141413] leading-[1.32] mt-0.5">
+                    {concept.name}
+                  </h4>
+                </div>
+                <div className="text-[15.5px] sm:text-[16.5px] font-medium text-[#141413] leading-[1.6] lg:border-l lg:border-[#d9d2c5] lg:pl-7">
+                  <span className="text-[13px] font-bold text-[#4f4a45] tracking-[0.04em] block mb-1">
+                    原有问题判断
+                  </span>
+                  {highlightNumbers(concept.problemTitle)}
+                </div>
               </div>
-            );
-          })}
 
-          {/* Row 2–5: 为什么变（核心问题 + 01 / 02 / 03 三点严格横向齐平） */}
-          <div className="col-start-1 row-start-2 row-span-4 px-4 py-5 flex items-start">
-            <span className="text-[15px] font-bold text-[#141413] leading-snug">
-              为什么变
-            </span>
-          </div>
-
-          {coreConcepts.map((concept, idx) => {
-            const colPos = idx === 0 ? "col-start-2" : idx === 1 ? "col-start-3" : "col-start-4";
-            const pointRowClasses = ["row-start-3", "row-start-4", "row-start-5"] as const;
-
-            return (
-              <React.Fragment key={`why-${concept.index}`}>
-                <div
-                  className={`${colPos} row-start-2 border-l border-l-[#e5dfd4] px-5 xl:px-6 pt-5 pb-3.5 flex items-start`}
-                >
-                  <div className="text-[16px] xl:text-[16.5px] font-semibold text-[#141413] leading-[1.54]">
-                    {highlightNumbers(concept.problemTitle)}
-                  </div>
-                </div>
-
-                {concept.whyPoints.map((pt, pIdx) => {
-                  const isFirst = pIdx === 0;
-                  const isLast = pIdx === concept.whyPoints.length - 1;
-                  return (
-                    <div
-                      key={`${concept.index}-${pt.label}`}
-                      className={`${colPos} ${pointRowClasses[pIdx]} border-l border-l-[#e5dfd4] ${
-                        isFirst
-                          ? "border-t border-t-[#d9d2c5] pt-3.5"
-                          : "border-t border-t-[#e5dfd4] pt-3.5"
-                      } ${isLast ? "pb-5" : "pb-3.5"} px-5 xl:px-6 flex flex-col justify-start text-[14.5px] xl:text-[15px] leading-[1.68] tabular-nums`}
-                    >
-                      <div className="font-bold text-[#141413] mb-0.5">
-                        <span className="text-[#4f4a45] mr-1.5 tabular-nums">{pt.num}</span>
-                        {pt.label}
-                      </div>
-                      <p className="text-[#292524]">
-                        {typeof pt.text === "string" ? highlightNumbers(pt.text) : pt.text}
-                      </p>
+              {/* 2. 三条“为什么变”（宽松三栏横向展开，文字舒展不挤窄） */}
+              <div className="px-5 sm:px-7 py-5 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e5dfd4]">
+                {concept.whyPoints.map((pt, pIdx) => (
+                  <div
+                    key={`${concept.index}-${pt.label}`}
+                    className={`py-3 md:py-0 ${
+                      pIdx === 0 ? "md:pr-6" : pIdx === 1 ? "md:px-6" : "md:pl-6"
+                    } text-[14.5px] sm:text-[15px] leading-[1.7] tabular-nums`}
+                  >
+                    <div className="font-bold text-[#141413] mb-1">
+                      <span className="text-[#4f4a45] mr-1.5 tabular-nums">{pt.num}</span>
+                      {pt.label}
                     </div>
-                  );
-                })}
-              </React.Fragment>
-            );
-          })}
+                    <p className="text-[#292524]">
+                      {typeof pt.text === "string" ? highlightNumbers(pt.text) : pt.text}
+                    </p>
+                  </div>
+                ))}
+              </div>
 
-          {/* Row 6: 现在做法（顶线蓝标 + 浅蓝纸底色，与上方问题分析形成清晰转折） */}
-          <div className="col-start-1 row-start-6 bg-[#eff2f7] border-t-2 border-t-[#1b3b82] px-4 py-5 flex items-start">
-            <span className="text-[15px] font-bold text-[#1b3b82] leading-snug">
-              现在做法
-            </span>
-          </div>
-
-          {coreConcepts.map((concept, idx) => {
-            const colPos = idx === 0 ? "col-start-2" : idx === 1 ? "col-start-3" : "col-start-4";
-            return (
-              <div
-                key={`now-${concept.index}`}
-                className={`${colPos} row-start-6 bg-[#eff2f7] border-t-2 border-t-[#1b3b82] border-l border-l-[#faf9f6] px-5 xl:px-6 py-5 flex flex-col gap-1.5`}
-              >
-                <div className="text-[16px] font-bold text-[#1b3b82] leading-snug">
-                  {concept.nowTitle}
+              {/* 3. 现在的做法（蓝色顶线收口带，论证落点清晰） */}
+              <div className="px-5 sm:px-7 py-4 bg-[#eff2f7] border-t-2 border-t-[#1b3b82] grid grid-cols-1 lg:grid-cols-[200px_minmax(0,1fr)] gap-1.5 lg:gap-6 items-baseline">
+                <div className="text-[15px] font-bold text-[#1b3b82] leading-snug">
+                  现在做法 · {concept.nowTitle}
                 </div>
-                <p className="text-[15px] xl:text-[15.5px] text-[#292524] leading-[1.7]">
+                <p className="text-[15px] sm:text-[15.5px] text-[#292524] leading-[1.7]">
                   {highlightNumbers(concept.nowDesc)}
                 </p>
               </div>
-            );
-          })}
+            </article>
+          ))}
         </div>
 
-        {/* 桌面端收口映射带：将三项理念变化统一收束至 0.2 四类指标维度，避免跨列网格互相挤压 */}
-        <div className="hidden lg:grid lg:grid-cols-[100px_minmax(0,1fr)] xl:grid-cols-[112px_minmax(0,1fr)] bg-[#efece4] border-t border-[#d9d2c5]">
-          <div className="px-4 py-4.5 flex items-center">
-            <span className="text-[15px] font-bold text-[#141413] leading-snug">
-              核心指标
-            </span>
+        {/* 统一核心指标收口带：将三项理念变化统一收束至 0.2 四类指标维度 */}
+        <div className="bg-[#efece4] border-t-2 border-t-[#141413] border-b border-[#d9d2c5] px-5 sm:px-7 py-4.5 grid grid-cols-1 lg:grid-cols-[120px_minmax(0,1fr)] gap-4 lg:gap-6 items-center report-print-keep">
+          <div className="text-[15px] font-bold text-[#141413] leading-snug">
+            对应核心指标
           </div>
-          <div className="border-l border-l-[#faf9f6] px-5 xl:px-6 py-4.5 grid grid-cols-5 items-center">
-            <div className="col-span-3 pr-6 border-r border-[#d9d2c5]">
+          <div className="grid grid-cols-1 sm:grid-cols-5 gap-5 items-start lg:border-l lg:border-[#d9d2c5] lg:pl-6">
+            <div className="sm:col-span-3 sm:pr-5 sm:border-r sm:border-[#d9d2c5]">
               <div className="text-[13.5px] font-bold tracking-[0.04em] text-[#423e3a]">
                 阶段成果
               </div>
@@ -505,7 +467,7 @@ export const AnnualSummarySection: React.FC = () => {
                     <div className="text-[17px] font-bold text-[#141413] leading-snug">
                       {dim.title}
                     </div>
-                    <div className="text-[14px] text-[#423e3a] mt-0.5 leading-snug">
+                    <div className="text-[13.5px] text-[#423e3a] mt-0.5 leading-snug">
                       {dim.desc}
                     </div>
                   </div>
@@ -513,7 +475,7 @@ export const AnnualSummarySection: React.FC = () => {
               </div>
             </div>
 
-            <div className="col-span-2 pl-6">
+            <div className="sm:col-span-2">
               <div className="text-[13.5px] font-bold tracking-[0.04em] text-[#1b3b82]">
                 长期核心
               </div>
@@ -523,89 +485,11 @@ export const AnnualSummarySection: React.FC = () => {
                     <div className="text-[17px] font-bold text-[#1b3b82] leading-snug">
                       {dim.title}
                     </div>
-                    <div className="text-[14px] text-[#423e3a] mt-0.5 leading-snug">
+                    <div className="text-[13.5px] text-[#423e3a] mt-0.5 leading-snug">
                       {dim.desc}
                     </div>
                   </div>
                 ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 移动端 / 平板端：统一暖纸卡片视觉（去边框、提字号） */}
-        <div className="lg:hidden space-y-5 pt-1">
-          {coreConcepts.map((concept) => (
-            <div
-              key={`mobile-${concept.index}`}
-              className="bg-[#efece4] p-5 sm:p-6 space-y-4"
-            >
-              <div className="pb-1">
-                <span className="text-[14px] font-bold tracking-[0.06em] text-[#1b3b82] tabular-nums block">
-                  理念 {concept.index}
-                </span>
-                <h4 className="font-display text-[18.5px] font-bold text-[#141413] leading-snug mt-0.5">
-                  {concept.name}
-                </h4>
-              </div>
-
-              <div className="space-y-3">
-                <div className="text-[14px] font-bold text-[#423e3a]">为什么变</div>
-                <div className="text-[16px] font-semibold text-[#141413] leading-snug">
-                  {highlightNumbers(concept.problemTitle)}
-                </div>
-                <div className="border-t border-[#e5dfd4] pt-3 space-y-3">
-                  {concept.whyPoints.map((pt) => (
-                    <div key={pt.label} className="text-[15px] text-[#292524] leading-[1.7]">
-                      <div className="font-bold text-[#141413] mb-0.5">
-                        <span className="text-[#4f4a45] mr-1.5 tabular-nums">{pt.num}</span>
-                        {pt.label}
-                      </div>
-                      <p className="text-[#292524]">
-                        {typeof pt.text === "string" ? highlightNumbers(pt.text) : pt.text}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="bg-[#eff2f7] border-t-2 border-t-[#1b3b82] -mx-5 -mb-5 sm:-mx-6 sm:-mb-6 px-5 py-4 sm:px-6 space-y-1.5">
-                <div className="text-[14px] font-bold text-[#423e3a]">现在做法</div>
-                <div className="text-[16px] font-bold text-[#1b3b82]">{concept.nowTitle}</div>
-                <p className="text-[15px] text-[#292524] leading-[1.7]">
-                  {highlightNumbers(concept.nowDesc)}
-                </p>
-              </div>
-            </div>
-          ))}
-
-          {/* 移动端统一核心指标收口 */}
-          <div className="bg-[#efece4] p-5 sm:p-6 space-y-3.5">
-            <div className="text-[14.5px] font-bold text-[#423e3a]">核心指标</div>
-
-            <div className="pt-1 grid grid-cols-1 sm:grid-cols-5 gap-4">
-              <div className="sm:col-span-3 space-y-2">
-                <div className="text-[14px] font-bold text-[#423e3a]">阶段成果</div>
-                <div className="grid grid-cols-3 gap-3">
-                  {phasedOutcomeDimensions.map((dim) => (
-                    <div key={`m-out-${dim.title}`}>
-                      <div className="text-[16px] font-bold text-[#141413]">{dim.title}</div>
-                      <div className="text-[14px] text-[#423e3a] mt-0.5 leading-snug">{dim.desc}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="sm:col-span-2 pt-3 sm:pt-0 sm:pl-4 space-y-2">
-                <div className="text-[14px] font-bold text-[#1b3b82]">长期核心</div>
-                <div className="grid grid-cols-1 gap-3">
-                  {longTermCoreDimensions.map((dim) => (
-                    <div key={`m-core-${dim.title}`}>
-                      <div className="text-[16px] font-bold text-[#1b3b82]">{dim.title}</div>
-                      <div className="text-[14px] text-[#423e3a] mt-0.5 leading-snug">{dim.desc}</div>
-                    </div>
-                  ))}
-                </div>
               </div>
             </div>
           </div>

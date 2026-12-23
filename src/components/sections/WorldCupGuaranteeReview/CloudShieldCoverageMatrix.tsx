@@ -250,20 +250,32 @@ const ROW_START = [
   "row-start-10",
 ] as const;
 
-const CheckMark: React.FC<{ size?: "sm" | "lg" }> = ({ size = "sm" }) => (
+const StableMark: React.FC<{ size?: "sm" | "lg" }> = ({ size = "sm" }) => (
   <svg
     viewBox="0 0 16 16"
     fill="none"
-    className={size === "lg" ? "w-7 h-7 sm:w-8 sm:h-8" : "w-5 h-5 sm:w-6 sm:h-6"}
-    aria-label="已覆盖"
+    className={size === "lg" ? "w-6 h-6 sm:w-7 sm:h-7" : "w-4.5 h-4.5 sm:w-5 sm:h-5"}
+    aria-label="稳定可用"
   >
     <path
-      d="M3.2 8.4L6.4 11.5L12.8 4.8"
+      d="M3 8.4L6.3 11.7L13 4.6"
       stroke="currentColor"
-      strokeWidth={2.2}
+      strokeWidth={2.4}
       strokeLinecap="square"
       strokeLinejoin="miter"
     />
+  </svg>
+);
+
+const TuningMark: React.FC<{ size?: "sm" | "lg" }> = ({ size = "sm" }) => (
+  <svg
+    viewBox="0 0 16 16"
+    fill="none"
+    className={size === "lg" ? "w-6 h-6 sm:w-7 sm:h-7" : "w-4 h-4 sm:w-4.5 sm:h-4.5"}
+    aria-label="支持待优"
+  >
+    <circle cx="8" cy="8" r="5.2" stroke="currentColor" strokeWidth={1.7} />
+    <path d="M8 2.8A5.2 5.2 0 0 1 8 13.2Z" fill="currentColor" />
   </svg>
 );
 
@@ -271,7 +283,7 @@ const PendingMark: React.FC<{ size?: "sm" | "lg" }> = ({ size = "sm" }) => (
   <svg
     viewBox="0 0 16 16"
     fill="none"
-    className={size === "lg" ? "w-6 h-6 sm:w-7 sm:h-7" : "w-4 h-4 sm:w-5 sm:h-5"}
+    className={size === "lg" ? "w-6 h-6 sm:w-7 sm:h-7" : "w-4 h-4 sm:w-4.5 sm:h-4.5"}
     aria-label="暂未覆盖"
   >
     <circle
@@ -286,16 +298,15 @@ const PendingMark: React.FC<{ size?: "sm" | "lg" }> = ({ size = "sm" }) => (
 );
 
 const CoveredMark: React.FC<{
+  tier: CoveredTier;
   degree?: number;
   size?: "sm" | "lg";
-}> = ({ degree, size = "sm" }) => (
-  <div className="flex items-center justify-center gap-1.5">
-    <CheckMark size={size} />
-    {typeof degree === "number" && (
-      <span className="text-[13.5px] sm:text-sm font-bold tabular-nums leading-none">
-        {degree}%
-      </span>
-    )}
+}> = ({ tier, degree, size = "sm" }) => (
+  <div className={`flex flex-col items-center justify-center ${size === "lg" ? "gap-1.5" : "gap-0.5"}`}>
+    {tier === 2 ? <StableMark size={size} /> : <TuningMark size={size} />}
+    <span className={`${size === "lg" ? "text-[13px]" : "text-[11px]"} font-bold leading-none tracking-wide`}>
+      {typeof degree === "number" ? `${degree}%` : tier === 2 ? "稳" : "优"}
+    </span>
   </div>
 );
 
@@ -343,22 +354,37 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           const globalTuning = GLOBAL_COLS.filter((c) => c.status === 1).length;
           return (
             <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#d9d2c5] shrink-0">
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14.5px] sm:text-[15px] text-[#292524] font-medium">
-                {([2, 1] as const).map((tier) => (
-                  <span key={tier} className="inline-flex items-center gap-2">
-                    <span className={`w-4 h-4 inline-block shrink-0 ${TIER_STYLES[tier].swatch}`} />
-                    <span>{TIER_STYLES[tier].label}</span>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] sm:text-[14.5px] text-[#292524] font-medium">
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-5 h-5 bg-[#1b3b82] text-[#faf9f6] inline-flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 16 16" fill="none" className="w-3.5 h-3.5" aria-hidden="true">
+                      <path d="M3 8.4L6.3 11.7L13 4.6" stroke="currentColor" strokeWidth={2.4} strokeLinecap="square" />
+                    </svg>
                   </span>
-                ))}
+                  <span>稳定可用（✓ 稳）</span>
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-5 h-5 bg-[#b8c5df] text-[#141413] inline-flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 16 16" fill="none" className="w-3.5 h-3.5" aria-hidden="true">
+                      <circle cx="8" cy="8" r="5" stroke="currentColor" strokeWidth={1.7} />
+                      <path d="M8 3A5 5 0 0 1 8 13Z" fill="currentColor" />
+                    </svg>
+                  </span>
+                  <span>支持待优（◐ 优）</span>
+                </span>
                 <span className="inline-flex items-center gap-2 text-[#9a3412]">
-                  <span className={`w-4 h-4 inline-block shrink-0 ${PENDING_STYLE.swatch}`} />
-                  <span>{PENDING_STYLE.label}</span>
+                  <span className={`w-5 h-5 inline-flex items-center justify-center shrink-0 ${PENDING_STYLE.swatch}`}>
+                    <svg viewBox="0 0 16 16" fill="none" className="w-3.5 h-3.5" aria-hidden="true">
+                      <circle cx="8" cy="8" r="4.5" stroke="currentColor" strokeWidth={1.7} strokeDasharray="2.4 1.8" />
+                    </svg>
+                  </span>
+                  <span>暂未覆盖（◌）</span>
                 </span>
                 <span className="inline-flex items-center gap-2 text-[#4f4a45]">
-                  <span className="w-4 h-4 bg-[#e6e0d5] text-[#4f4a45] inline-flex items-center justify-center shrink-0 text-[13px]">
+                  <span className="w-5 h-5 bg-[#e6e0d5] text-[#4f4a45] inline-flex items-center justify-center shrink-0 text-[13px]">
                     —
                   </span>
-                  <span>暂不涉及</span>
+                  <span>暂不涉及（—）</span>
                 </span>
               </div>
               <div className="text-[13.5px] sm:text-[14px] text-[#423e3a] tabular-nums whitespace-nowrap">
@@ -389,7 +415,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
               <span>01–09 玩法专项维度</span>
               <span className="text-[12.5px] font-medium text-[#4f4a45]">分游戏独立校验 · 逐格判定</span>
             </div>
-            <div className="col-start-11 col-span-7 row-start-1 bg-[#eff2f7] border-t-2 border-t-[#1b3b82] px-3 py-2 flex items-center justify-between gap-2 text-[13.5px] font-bold text-[#1b3b82]">
+            <div className="col-start-11 col-span-7 row-start-1 ml-1.5 bg-[#eff2f7] border-t-2 border-t-[#1b3b82] px-3 py-2 flex items-center justify-between gap-2 text-[13.5px] font-bold text-[#1b3b82]">
               <span>10–16 通用及财务维度</span>
               <span className="text-[12.5px] font-medium text-[#1b3b82]">全游戏贯通立柱</span>
             </div>
@@ -416,7 +442,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             {GLOBAL_COLS.map((col, gIdx) => (
               <div
                 key={col.num}
-                className={`${COL_START[gIdx + 10]} row-start-2 bg-[#faf9f6] px-0.5 py-2.5 text-center flex flex-col justify-between gap-1.5`}
+                className={`${COL_START[gIdx + 10]} row-start-2 ${gIdx === 0 ? "ml-1.5" : ""} bg-[#faf9f6] px-0.5 py-2.5 text-center flex flex-col justify-between gap-1.5`}
               >
                 <div
                   className={`text-[13px] font-semibold tabular-nums leading-none whitespace-nowrap ${
@@ -466,9 +492,10 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                     return (
                       <div
                         key={`${row.id}-${col.key}`}
-                        className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 2]} flex items-center justify-center ${PENDING_STYLE.container}`}
+                        className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 2]} flex flex-col items-center justify-center gap-0.5 ${PENDING_STYLE.container}`}
                       >
                         <PendingMark />
+                        <span className="text-[10.5px] font-bold leading-none">待补</span>
                       </div>
                     );
                   }
@@ -479,7 +506,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                       key={`${row.id}-${col.key}`}
                       className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 2]} flex items-center justify-center ${tierStyle.container}`}
                     >
-                      <CoveredMark degree={cell.degree} />
+                      <CoveredMark tier={cell.status} degree={cell.degree} />
                     </div>
                   );
                 })}
@@ -489,13 +516,15 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
             {/* 10–16 列：跨全部 8 行游戏的纵向贯通立柱 */}
             {GLOBAL_COLS.map((col, gIdx) => {
+              const gapLeft = gIdx === 0 ? "ml-1.5" : "";
               if (col.status === "pending") {
                 return (
                   <div
                     key={col.num}
-                    className={`${COL_START[gIdx + 10]} row-start-3 row-span-8 flex items-center justify-center ${PENDING_STYLE.container}`}
+                    className={`${COL_START[gIdx + 10]} ${gapLeft} row-start-3 row-span-8 flex flex-col items-center justify-center gap-1 ${PENDING_STYLE.container}`}
                   >
                     <PendingMark size="lg" />
+                    <span className="text-[12px] font-bold leading-none">待补</span>
                   </div>
                 );
               }
@@ -504,9 +533,9 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
               return (
                 <div
                   key={col.num}
-                  className={`${COL_START[gIdx + 10]} row-start-3 row-span-8 flex items-center justify-center ${tierStyle.container}`}
+                  className={`${COL_START[gIdx + 10]} ${gapLeft} row-start-3 row-span-8 flex items-center justify-center ${tierStyle.container}`}
                 >
-                  <CoveredMark degree={col.degree} size="lg" />
+                  <CoveredMark tier={col.status} degree={col.degree} size="lg" />
                 </div>
               );
             })}
