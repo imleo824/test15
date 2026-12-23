@@ -114,10 +114,10 @@ const dimensions: DimensionBlock[] = [
     index: "03",
     title: "质量",
     metricName: "差错比例/%",
-    beforeValue: "0.146",
-    afterValue: "0.070",
-    changeValue: "-52.1%",
-    deltaValue: "-0.076",
+    beforeValue: "0.645",
+    afterValue: "0.360",
+    changeValue: "-44.2%",
+    deltaValue: "-0.285",
     secondaryMetric: {
       metricName: "差错金额/百万",
       beforeValue: "10.57",
@@ -131,31 +131,31 @@ const dimensions: DimensionBlock[] = [
       seriesLabels: ["差错金额/百万", "差错比例"],
       yDomain: [0, 24],
       yTickFormatter: (v: number) => `${v}`,
-      secondaryYDomain: [-0.32, 0.24],
+      secondaryYDomain: [-0.35, 0.70],
       secondaryYTickFormatter: (v: number) => `${v.toFixed(2)}%`,
       data: [
         {
           quarter: "26 Q1",
           value: 10.57,
           displayValue: "10.57",
-          secondaryValue: 0.217,
-          secondaryDisplayValue: "0.217%",
+          secondaryValue: 0.645,
+          secondaryDisplayValue: "0.645%",
           secondaryLabelPos: "top",
         },
         {
           quarter: "26 Q2",
           value: 8.93,
           displayValue: "8.93",
-          secondaryValue: 0.103,
-          secondaryDisplayValue: "0.103%",
+          secondaryValue: 0.526,
+          secondaryDisplayValue: "0.526%",
           secondaryLabelPos: "top",
         },
         {
           quarter: "26 Q3",
           value: 13.38,
           displayValue: "13.38",
-          secondaryValue: 0.102,
-          secondaryDisplayValue: "0.102%",
+          secondaryValue: 0.637,
+          secondaryDisplayValue: "0.637%",
           secondaryLabelPos: "top",
           note: "世界杯",
         },
@@ -163,8 +163,8 @@ const dimensions: DimensionBlock[] = [
           quarter: "26 Q4",
           value: 8.10,
           displayValue: "8.10",
-          secondaryValue: 0.070,
-          secondaryDisplayValue: "0.070%",
+          secondaryValue: 0.360,
+          secondaryDisplayValue: "0.360%",
           secondaryLabelPos: "top",
         },
       ],
@@ -625,7 +625,7 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-1.5">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
-            {highlightNumbers("年内将系统规则增至 [[52 项]]、风控特征增至 [[108 项]]，建立 L0–L3 信息安全框架；在职人数（[[-32.1%]]）、加权单均时长（[[-28.2%]]）及系统口径差错比例（[[-52.1%]]）均较年初下降。")}
+            {highlightNumbers("年内将系统规则增至 [[52 项]]、风控特征增至 [[108 项]]，建立 L0–L3 信息安全框架；在职人数（[[-32.1%]]）、加权单均时长（[[-28.2%]]）及整体差错比例（[[-44.2%]]）均较年初下降。")}
           </p>
           <p className="text-[15.5px] sm:text-[16px] text-[#423e3a] leading-relaxed font-normal">
             {highlightNumbers("待改进项：[[人工审核差错率仍明显高于系统]]（11 月实测人工 [[0.764%]] vs 系统 [[0.071%]]；12 月为暂估口径，待月底结束后更新）。")}
@@ -667,7 +667,7 @@ export const AnnualSummarySection: React.FC = () => {
             </p>
             <p className="report-no-underline">
               <strong className="text-[#141413] font-semibold mr-1.5">质量口径</strong>
-              差错比例年初取 1–8 月加权基线 0.146%（右图分季展示 Q1 0.217% → Q4 0.070%，12 月按较 11 月质量提升 10% 暂估）；差错金额单位为百万，12 月差错金额暂按较 11 月总单量 -10%、差错率 -10%（11 月 × 0.81）测算，待月底更新。
+              均为全盘整体口径（不拆分系统与人工，仅在 2.2 系统模块中单独列示系统指标）。差错比例为 26 Q1 0.645% → Q4 0.360%（12 月按较 11 月质量提升 10% 暂估）；差错金额单位为百万，12 月暂按较 11 月总单量 -10%、差错率 -10%（11 月 × 0.81）测算，待月底更新。
             </p>
             <p className="report-no-underline">
               <strong className="text-[#141413] font-semibold mr-1.5">资产口径</strong>

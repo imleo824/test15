@@ -84,8 +84,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
     headline: "-217 人",
     headlineLabel: "清退外包、远程与低效",
     rows: [
-      { label: "外包人员", delta: "-100%", value: "133人 → 0人" },
-      { label: "远程人员", delta: "-100%", value: "84人 → 0人" },
+      { label: "外包与远程", delta: "-100%", value: "217人 → 0人（133/84）" },
       { label: "清退低效", delta: "-2.5%", value: "365人 → 356人（-9人）" },
     ],
     note: "清退外包、远程与低效人员；外包约省 150 万/月，手审月减约 25 万笔约省 100 万/月。",
@@ -106,13 +105,13 @@ const outcomeScorecards: OutcomeScorecard[] = [
     index: "03",
     title: "质量（差错率与差错额）",
     accentClass: "text-[#1b3b82]",
-    headline: "-52.1%",
-    headlineLabel: "差错比例下降（同 0.2 口径）",
+    headline: "-44.2%",
+    headlineLabel: "整体差错比例下降（同 0.2 口径）",
     rows: [
-      { label: "差错比例", delta: "-0.076pp · -52.1%", value: "0.146% → 0.070%" },
+      { label: "差错比例", delta: "-0.285pp · -44.2%", value: "0.645% → 0.360%" },
       { label: "差错金额", delta: "-2.47 · -23.4%", value: "10.57 → 8.10 百万" },
     ],
-    note: "与 0.2 质量指标同口径：差错比例 0.146% → 0.070%，差错金额 10.57 → 8.10 百万（12 月暂估）。",
+    note: "与 0.2 质量指标同口径（全盘整体）：差错比例 0.645% → 0.360%，差错金额 10.57 → 8.10 百万（12 月暂估）。",
   },
   {
     index: "04",
