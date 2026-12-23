@@ -90,6 +90,17 @@ export const ReportCover: React.FC = () => {
           ))}
         </div>
       </div>
+
+      {/* 全局汇报口径与阅读提示（收敛分散声明，方便投屏前统一预期） */}
+      <div className="pt-3 border-t border-[#d9d2c5] flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 text-[14px] text-[#423e3a] tabular-nums">
+        <p className="report-no-underline leading-relaxed">
+          <strong className="font-semibold text-[#141413] mr-2">汇报主线</strong>
+          先纠偏考核与风控理念（0.1），再落到组织精简（1.0）、系统承接（2.0–3.0）与四层安全防线（4.0），最后明确后续补短板与防 AI 新手段排期（5.0）。
+        </p>
+        <span className="shrink-0 whitespace-nowrap text-[#4f4a45]">
+          12 月数据为暂估口径 · 【待补充】项保留待定
+        </span>
+      </div>
     </div>
   );
 };

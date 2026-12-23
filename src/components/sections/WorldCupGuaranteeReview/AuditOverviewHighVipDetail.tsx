@@ -151,16 +151,17 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         </div>
 
         {/* 高 V 分级复核升级时间线 */}
-        <div className="border-t border-[#e5dfd4] pt-3.5 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-[14.5px] text-[#292524]">
-          <div className="font-semibold text-[#141413]">高 V 升级复核时间线：</div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5">
-            <span>
-              观察超 <strong className="text-[#1b3b82]">7 天</strong> → 交组长加密复核
-            </span>
-            <span className="text-[#bfb7a8]">|</span>
-            <span>
-              观察超 <strong className="text-[#9a3412]">15 天</strong> → 升级主管决定
-            </span>
+        <div className="border-t border-[#d9d2c5] pt-4 space-y-2.5">
+          <div className="text-[14px] font-bold text-[#141413]">高 V 升级复核时间线</div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-[14.5px]">
+            <div className="bg-[#faf9f6] border-l-[3px] border-l-[#1b3b82] px-4 py-2.5 flex items-baseline justify-between gap-3">
+              <span className="font-bold text-[#1b3b82] whitespace-nowrap">观察超 7 天</span>
+              <span className="text-[#292524]">交组长加密复核</span>
+            </div>
+            <div className="bg-[#faf9f6] border-l-[3px] border-l-[#9a3412] px-4 py-2.5 flex items-baseline justify-between gap-3">
+              <span className="font-bold text-[#9a3412] whitespace-nowrap">观察超 15 天</span>
+              <span className="text-[#292524]">升级主管决定</span>
+            </div>
           </div>
         </div>
       </div>
@@ -278,7 +279,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                       </span>
                     </div>
                   </div>
-                  <div className="h-2 w-full bg-[#d9d2c5]/70">
+                  <div className="h-2 w-full bg-[#d9d2c5]">
                     <div className={`h-full ${barColor}`} style={{ width: `${Math.max(cat.share, 3)}%` }} />
                   </div>
                 </div>
@@ -288,10 +289,10 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         </div>
       </div>
 
-      <div className="report-module-stack pt-2">
+      <div className="report-module-stack pt-4 border-t border-[#d9d2c5]">
         <ReportSubmoduleHeader
-          title="高等级会员禁用与拦截明细（VIP 6 – VIP 10 · 人 / 万元）"
-          rightContent="5 档 · 490 人 / 3,921.41 万"
+          title="附表 · 高等级会员禁用与拦截明细（VIP 6 – VIP 10 · 人 / 万元）"
+          rightContent="明细核对 · 5 档 / 490 人 / 3,921.41 万"
         />
         <div>
           <ReportTableFrame>

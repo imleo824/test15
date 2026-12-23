@@ -136,6 +136,93 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         }}
       />
 
+      {/* 派单分流比例示意（进单 100% → 系统直出 / 人工复核池 → 专审队列随机派发） */}
+      <div className="bg-[#efece4] px-5 py-4.5 sm:px-6 sm:py-5 border-t border-[#d9d2c5] space-y-3 tabular-nums">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <span className="text-[15.5px] sm:text-[16px] font-bold text-[#141413]">
+            进单分流路径示意（以 26 年 12 月结构计）
+          </span>
+          <span className="text-[13.5px] text-[#423e3a]">
+            清退全部外包后，人工池 100% 为场地全职专岗
+          </span>
+        </div>
+
+        <svg
+          viewBox="0 0 960 116"
+          className="w-full h-auto block select-none"
+          role="img"
+          aria-label="进单分流示意：100%进单经过云盾规则初筛后，65%进入系统自动直出放行，35%进入人工复核池，通过五维匹配随机派发给专审与常规全职队列，在途上限6单且规避连审"
+        >
+          {/* 节点 1：100% 进单 */}
+          <rect x="8" y="24" width="144" height="68" fill="#4f4a45" />
+          <text x="80" y="51" textAnchor="middle" fill="#e5dfd4" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            提款审单入口
+          </text>
+          <text x="80" y="75" textAnchor="middle" fill="#faf9f6" fontSize="18" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            100.0%
+          </text>
+
+          {/* 分流带：65% 上路 / 35% 下路 */}
+          <path d="M 152 44 C 214 44, 214 34, 276 34" fill="none" stroke="#1b3b82" strokeWidth="18" strokeOpacity="0.88" />
+          <path d="M 152 74 C 214 74, 214 84, 276 84" fill="none" stroke="#9a3412" strokeWidth="10" strokeOpacity="0.72" />
+          <text x="214" y="22" textAnchor="middle" fill="#1b3b82" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            65.0% 低风险
+          </text>
+          <text x="214" y="106" textAnchor="middle" fill="#9a3412" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            35.0% 疑难 / 高危
+          </text>
+
+          {/* 上路终点：系统直出 */}
+          <rect x="276" y="12" width="236" height="44" fill="#1b3b82" />
+          <text x="394" y="39" textAnchor="middle" fill="#faf9f6" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            系统自动直出放行 · 0.25 分均长
+          </text>
+
+          {/* 下路中间：五维动态匹配引擎 */}
+          <rect x="276" y="64" width="236" height="42" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1.2" />
+          <text x="394" y="89" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            订单 3 维 × 人员 2 维实时匹配
+          </text>
+
+          {/* 连接至专审与常规队列 */}
+          <path d="M 512 85 L 552 85 L 552 44 L 580 44" fill="none" stroke="#0f766e" strokeWidth="1.8" />
+          <polygon points="576,40 584,44 576,48" fill="#0f766e" />
+          <path d="M 512 85 L 580 85" fill="none" stroke="#4f4a45" strokeWidth="1.8" />
+          <polygon points="576,81 584,85 576,89" fill="#4f4a45" />
+
+          {/* 专审队列 */}
+          <rect x="584" y="18" width="208" height="44" fill="#faf9f6" stroke="#0f766e" strokeWidth="1.2" />
+          <rect x="584" y="18" width="3" height="44" fill="#0f766e" />
+          <text x="598" y="37" fill="#0f766e" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            体育 / 电竞 / 代理专审组
+          </text>
+          <text x="598" y="54" fill="#423e3a" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+            100% 定向 · 跳过同人连审
+          </text>
+
+          {/* 常规复核队列 */}
+          <rect x="584" y="68" width="208" height="40" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1.2" />
+          <rect x="584" y="68" width="3" height="40" fill="#4f4a45" />
+          <text x="598" y="86" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            常规全职快速复核池
+          </text>
+          <text x="598" y="102" fill="#423e3a" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+            合格池内随机派单
+          </text>
+
+          {/* 终态保障 */}
+          <line x1="792" y1="40" x2="818" y2="58" stroke="#bfb7a8" strokeWidth="1.4" />
+          <line x1="792" y1="88" x2="818" y2="66" stroke="#bfb7a8" strokeWidth="1.4" />
+          <rect x="818" y="30" width="134" height="62" fill="#e4eeec" stroke="#0f766e" strokeWidth="1.2" />
+          <text x="885" y="56" textAnchor="middle" fill="#0f766e" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            在途均 ≤ 3 单
+          </text>
+          <text x="885" y="77" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            10 分钟内完结
+          </text>
+        </svg>
+      </div>
+
       {/* 五维动态匹配核心因子（订单侧 3 维 + 人员侧 2 维） */}
       <div className="space-y-4">
         <div className="space-y-1.5 pb-1">

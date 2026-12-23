@@ -70,46 +70,46 @@ const actionPlanRows: ActionPlanRow[] = [
   },
 ];
 
-const roadmapTracks = [
+const swimlaneRows = [
   {
-    index: "01",
-    title: "会员云盾调优",
-    status: "持续优化",
-    active: true,
-    target: "直出 65% → 75%（远期 80%）",
-    timing: "每周固定校准",
+    lane: "体系调优",
+    tone: "active" as const,
+    item: "会员云盾调优",
+    status: "每周校准",
+    spanClass: "col-start-1 col-span-3",
+    barLabel: "每周抽查 500+ 笔 · 直出 65% → 75%（远期 80%）",
   },
   {
-    index: "02",
-    title: "代理云盾调优",
+    lane: "体系调优",
+    tone: "active" as const,
+    item: "代理云盾调优",
     status: "1.0 运行中",
-    active: true,
-    target: "提升准确率 · 启用违规预警",
-    timing: "待会员云盾稳定",
+    spanClass: "col-start-1 col-span-3",
+    barLabel: "提升准确率 · 待会员稳定后接入并开预警",
   },
   {
-    index: "03",
-    title: "流水与规则清理",
-    status: "待技术/规则清理",
-    active: false,
-    target: "修准流水 · 清理线下规则",
-    timing: "27 Q1 完成",
+    lane: "短板清理",
+    tone: "pending" as const,
+    item: "流水与规则清理",
+    status: "27 Q1 完成",
+    spanClass: "col-start-1 col-span-2",
+    barLabel: "修准已完成流水 · 清理口头/线下特殊规则",
   },
   {
-    index: "04",
-    title: "信息安全加固",
-    status: "试点已上线 · 待扩面",
-    active: false,
-    target: "L0 扩面 · 统一 L1 字段",
-    timing: "WH 已上线 · 27 Q1",
+    lane: "安全加固",
+    tone: "pending" as const,
+    item: "L0 扩面与 L1 统一",
+    status: "WH 已上线",
+    spanClass: "col-start-1 col-span-2",
+    barLabel: "WH 试点 → 全沟通岗 + 凭单查询 + 财务中台字段统一",
   },
   {
-    index: "05",
-    title: "新型违规手段",
-    status: "前瞻预警 · 2 项",
-    active: false,
-    target: "AI 实时算率 · 接管电脑操作",
-    timing: "待专题立项",
+    lane: "前瞻预警",
+    tone: "watch" as const,
+    item: "AI 实时算率与接管",
+    status: "待专题立项",
+    spanClass: "col-start-2 col-span-2",
+    barLabel: "协同 B 端应对实时动态算率 · 研究 OpenAI Skydive 类接管反制",
   },
 ];
 
@@ -125,7 +125,7 @@ export const FuturePlansSection: React.FC = () => {
         <InterceptionScissorValidation />
       </div>
 
-      {/* 5.2 近期重点：会员/代理云盾、底层短板与安全加固 */}
+      {/* 5.2 近期重点：季度泳道路线图（去重整合原 5 栏卡片与总表） */}
       <div id="section-5.2" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
           title="5.2 近期重点：规则调优、短板清理与安全加固"
@@ -140,45 +140,80 @@ export const FuturePlansSection: React.FC = () => {
           </p>
         </div>
 
-        {/* 五条推进主线一览（先看全局节奏与状态，再查执行明细） */}
-        <div className="space-y-3 tabular-nums">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
-            {roadmapTracks.map((track) => {
-              const accent = track.active ? "text-[#1b3b82]" : "text-[#9a3412]";
-              return (
-                <div
-                  key={track.index}
-                  className="bg-[#efece4] border-t border-[#d9d2c5] px-4.5 py-4.5 flex flex-col justify-between gap-3.5"
-                >
-                  <div className="space-y-1">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <div className="flex items-baseline gap-1.5 min-w-0">
-                        <span className={`text-[13.5px] font-bold shrink-0 ${accent}`}>{track.index}</span>
-                        <span className="text-[15px] xl:text-[15.5px] font-bold text-[#141413] leading-snug">
-                          {track.title}
-                        </span>
+        {/* 季度泳道路线图（一图看清四条泳道 × 三个时间窗与关键依赖） */}
+        <div className="bg-[#efece4] border-t border-[#d9d2c5] p-4 sm:p-5 space-y-3 tabular-nums">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <span className="text-[15.5px] font-bold text-[#141413]">
+              推进节奏泳道图（26 Q4 – 27 Q2+）
+            </span>
+            <div className="flex flex-wrap items-center gap-4 text-[13px] text-[#423e3a]">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 bg-[#1b3b82] inline-block" />
+                持续调优（2 项）
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 bg-[#9a3412] inline-block" />
+                补短板攻坚（2 项）
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 bg-[#4f4a45] inline-block" />
+                前瞻研究（2 子项）
+              </span>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto">
+            <div className="min-w-[740px] space-y-px bg-[#d9d2c5] border border-[#d9d2c5]">
+              {/* 表头 */}
+              <div className="grid grid-cols-[190px_repeat(3,minmax(0,1fr))] bg-[#faf9f6] text-[13.5px] font-bold text-[#423e3a]">
+                <div className="px-3.5 py-2.5">泳道 · 事项</div>
+                <div className="px-3.5 py-2.5 border-l border-[#e5dfd4] text-center">26 Q4（当下）</div>
+                <div className="px-3.5 py-2.5 border-l border-[#e5dfd4] text-center">27 Q1（攻坚窗口）</div>
+                <div className="px-3.5 py-2.5 border-l border-[#e5dfd4] text-center">27 Q2+（持续 / 立项）</div>
+              </div>
+
+              {/* 泳道条 */}
+              {swimlaneRows.map((row) => {
+                const barClass =
+                  row.tone === "active"
+                    ? "bg-[#1b3b82] text-[#faf9f6]"
+                    : row.tone === "pending"
+                      ? "bg-[#9a3412] text-[#faf9f6]"
+                      : "bg-[#4f4a45] text-[#faf9f6]";
+                const tagClass =
+                  row.tone === "active"
+                    ? "text-[#1b3b82]"
+                    : row.tone === "pending"
+                      ? "text-[#9a3412]"
+                      : "text-[#4f4a45]";
+
+                return (
+                  <div
+                    key={row.item}
+                    className="grid grid-cols-[190px_repeat(3,minmax(0,1fr))] bg-[#faf9f6] items-center"
+                  >
+                    <div className="px-3.5 py-2.5 flex flex-col gap-0.5">
+                      <span className="text-[14px] font-bold text-[#141413] leading-snug">
+                        {row.item}
+                      </span>
+                      <span className={`text-[12px] font-semibold ${tagClass}`}>
+                        {row.lane} · {row.status}
+                      </span>
+                    </div>
+
+                    <div className="col-span-3 grid grid-cols-3 border-l border-[#e5dfd4] p-2 items-center bg-[#faf9f6]">
+                      <div className={`${row.spanClass} ${barClass} px-3 py-1.5 text-[12.5px] font-medium leading-snug`}>
+                        {row.barLabel}
                       </div>
                     </div>
-                    <div className={`text-[13.5px] font-semibold ${accent}`}>{track.status}</div>
                   </div>
-                  <div className="space-y-1 text-[13.5px]">
-                    <div className="text-[#141413] font-medium leading-snug">{track.target}</div>
-                    <div className="text-[#4f4a45]">{track.timing}</div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[14px] text-[#423e3a] px-0.5">
-            <span>
-              <span className="text-[#1b3b82] font-semibold">2 条在推进主线</span>
-              <span className="mx-2 text-[#d9d2c5]">/</span>
-              <span className="text-[#9a3412] font-semibold">4 项待推进与前瞻事项</span>
-            </span>
-            <span>时间窗聚焦 2027 年 1 月 – Q1</span>
+                );
+              })}
+            </div>
           </div>
         </div>
 
+        {/* 执行明细表（专注具体措施、量化目标与完成口径） */}
         <ReportTableFrame>
           <table className="report-standard-table w-full text-left border-collapse min-w-[780px]">
             <thead>

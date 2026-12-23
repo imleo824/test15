@@ -244,48 +244,67 @@ export const AgentCloudShieldSection: React.FC = () => {
           rightContent={<SectionTrail nodes={AGENT_CLOUD_SHIELD_NODES} currentIndex={0} />}
         />
 
-        {/* 四环节进展条（一屏看清已完成项、当前卡点与前置依赖） */}
-        <div className="space-y-2.5 tabular-nums">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
-            {processRows.map((row) => {
+        {/* 四环节依赖链条（直观呈现 01 → 02 → 03 瓶颈卡点 → 04 待解锁） */}
+        <div className="bg-[#efece4] border-t border-[#d9d2c5] p-5 sm:p-6 space-y-3.5 tabular-nums">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <span className="text-[15.5px] font-bold text-[#141413]">
+              流程推进依赖链
+            </span>
+            <span className="text-[13.5px] text-[#423e3a]">
+              <span className="text-[#0f766e] font-semibold">2 项已解决</span>
+              <span className="mx-2 text-[#bfb7a8]">/</span>
+              <span className="text-[#1b3b82] font-semibold">1 项瓶颈待优</span>
+              <span className="mx-2 text-[#bfb7a8]">/</span>
+              <span className="text-[#9a3412] font-semibold">1 项前置锁定</span>
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_24px_1fr_24px_1fr_24px_1fr] gap-y-3 lg:gap-y-0 items-stretch">
+            {processRows.map((row, idx) => {
               const st = STATUS_STYLE[row.status];
+              const isBottleneck = row.step === "03";
+              const isBlocked = row.step === "04";
               return (
-                <div
-                  key={`strip-${row.step}`}
-                  className={`${st.surface} border-t border-[#d9d2c5] px-4.5 py-4 flex flex-col justify-between gap-2.5`}
-                >
-                  <div className="flex items-baseline justify-between gap-2">
-                    <div className="flex items-baseline gap-1.5 min-w-0">
-                      <span className={`text-[13px] font-bold shrink-0 ${st.text}`}>
-                        {row.step}
-                      </span>
-                      <span className="text-[16px] font-bold text-[#141413] leading-snug">
-                        {row.stage}
+                <React.Fragment key={`strip-${row.step}`}>
+                  <div
+                    className={`bg-[#faf9f6] px-4 py-3.5 flex flex-col justify-between gap-2 ${
+                      isBottleneck
+                        ? "border-2 border-[#1b3b82]"
+                        : isBlocked
+                          ? "border border-dashed border-[#9a3412]"
+                          : "border border-[#d9d2c5]"
+                    }`}
+                  >
+                    <div className="flex items-baseline justify-between gap-2">
+                      <div className="flex items-baseline gap-1.5 min-w-0">
+                        <span className={`text-[13px] font-bold shrink-0 ${st.text}`}>
+                          {row.step}
+                        </span>
+                        <span className="text-[15.5px] font-bold text-[#141413] leading-snug">
+                          {row.stage}
+                        </span>
+                      </div>
+                      <span className={`text-[12.5px] font-bold whitespace-nowrap shrink-0 ${st.text}`}>
+                        {isBottleneck ? "当前卡点" : isBlocked ? "前置锁定" : row.status}
                       </span>
                     </div>
-                    <span className={`text-[13.5px] font-bold whitespace-nowrap shrink-0 ${st.text}`}>
-                      {row.status}
-                    </span>
+                    <div className="text-[13.5px] text-[#423e3a] leading-snug">
+                      {row.shortNote}
+                    </div>
                   </div>
-                  <div className="text-[13.5px] text-[#423e3a] leading-snug">
-                    {row.shortNote}
-                  </div>
-                </div>
+                  {idx < processRows.length - 1 && (
+                    <div className="hidden lg:flex items-center justify-center text-[#4f4a45] font-bold text-[16px]" aria-hidden="true">
+                      →
+                    </div>
+                  )}
+                </React.Fragment>
               );
             })}
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[13.5px] text-[#423e3a] px-0.5">
-            <span>
-              <span className="text-[#0f766e] font-semibold">2 项已解决</span>
-              <span className="mx-2 text-[#d9d2c5]">/</span>
-              <span className="text-[#1b3b82] font-semibold">1 项需完善</span>
-              <span className="mx-2 text-[#d9d2c5]">/</span>
-              <span className="text-[#9a3412] font-semibold">1 项未解决</span>
-            </span>
-            <span>
-              前置依赖：需先将 <strong className="text-[#1b3b82] font-semibold">03 系统审核</strong> 准确率提升至高精度标准，方可启用 <strong className="text-[#9a3412] font-semibold">04 违规预警</strong>
-            </span>
-          </div>
+
+          <p className="text-[13.5px] text-[#423e3a] leading-relaxed">
+            前置依赖：须先将 <strong className="text-[#1b3b82] font-semibold">03 系统审核</strong> 准确率提升至高精度标准，方可启用 <strong className="text-[#9a3412] font-semibold">04 违规预警</strong>。
+          </p>
         </div>
 
         {/* 逐环节对照总表 */}
@@ -307,7 +326,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 return (
                   <tr
                     key={row.step}
-                    className={isOpen ? "bg-[#efece4]/45" : undefined}
+                    className={isOpen ? "bg-[#f3f0e8]" : undefined}
                   >
                     <td className="align-top whitespace-nowrap">
                       <span className={`text-[13.5px] font-bold mr-1.5 ${st.text}`}>
@@ -367,7 +386,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           {commissionLanes.map((lane) => (
             <div
               key={lane.key}
-              className="bg-[#efece4] border-t border-[#d9d2c5] p-5 sm:p-6 flex flex-col justify-between gap-4"
+              className={`bg-[#efece4] border-t-2 ${lane.border} p-5 sm:p-6 flex flex-col justify-between gap-4`}
             >
               <div className="space-y-4">
                 <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#d9d2c5]">
@@ -483,34 +502,53 @@ export const AgentCloudShieldSection: React.FC = () => {
             </div>
           </div>
 
-          {/* 第二层：五维交叉识别模型（等宽五栏对称排布，彻底消除孤立通栏卡） */}
-          <div className="space-y-2.5 pt-1 tabular-nums">
+          {/* 第二层：五维特征汇聚判定模型（表格 + 汇聚判定节点，打断连续卡片网格堆叠） */}
+          <div className="space-y-2.5 pt-2 tabular-nums">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="text-[14px] font-semibold text-[#423e3a]">
-                打负识别模型的核心维度
+              <span className="text-[14.5px] font-bold text-[#141413]">
+                打负识别模型的核心维度（五维信号汇聚判定）
               </span>
               <span className="text-[13.5px] text-[#4f4a45]">
-                五维特征交叉判断 · 综合识别套佣异常
+                单一特征易误杀，须五维特征交叉印证
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
-              {negativePlayDimensions.map((dim) => (
-                <div
-                  key={dim.step}
-                  className="bg-[#efece4] border-t border-[#d9d2c5] p-4.5 flex flex-col gap-2"
-                >
-                  <div className="text-[15px] font-bold text-[#141413] leading-snug">
-                    <span className="text-[#9a3412] font-semibold text-[13px] mr-1.5">
-                      {dim.step}
-                    </span>
-                    {dim.title}
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_34px_220px] items-stretch border-y border-[#d9d2c5] bg-[#faf9f6]">
+              {/* 左侧：5 项信号精简行表 */}
+              <div className="divide-y divide-[#e5dfd4]">
+                {negativePlayDimensions.map((dim) => (
+                  <div
+                    key={dim.step}
+                    className="grid grid-cols-1 sm:grid-cols-[152px_minmax(0,1fr)] gap-x-4 gap-y-1 px-4 py-3 items-baseline"
+                  >
+                    <div className="text-[14.5px] font-bold text-[#141413] whitespace-nowrap">
+                      <span className="text-[#9a3412] font-semibold text-[13px] mr-2">
+                        {dim.step}
+                      </span>
+                      {dim.title}
+                    </div>
+                    <p className="text-[14px] text-[#292524] leading-[1.6]">
+                      {dim.desc}
+                    </p>
                   </div>
-                  <p className="text-[13.5px] text-[#292524] leading-[1.68]">
-                    {dim.desc}
-                  </p>
+                ))}
+              </div>
+
+              {/* 中间汇聚连接符 */}
+              <div className="hidden lg:flex items-center justify-center border-x border-[#e5dfd4] bg-[#efece4] text-[#9a3412] font-bold text-[18px]" aria-hidden="true">
+                →
+              </div>
+
+              {/* 右侧：综合判定输出节点 */}
+              <div className="bg-[#efece4] px-5 py-5 flex flex-col justify-center gap-2 border-t lg:border-t-0 border-[#e5dfd4]">
+                <span className="text-[13px] font-bold text-[#9a3412]">交叉判定输出</span>
+                <div className="text-[16.5px] font-bold text-[#141413] leading-snug">
+                  代理打负异常评分
                 </div>
-              ))}
+                <p className="text-[13.5px] text-[#423e3a] leading-[1.62]">
+                  高置信组合转入人工专审复核，并与 2.0 会员云盾结果联动校验，达标后启用违规预警。
+                </p>
+              </div>
             </div>
           </div>
         </div>

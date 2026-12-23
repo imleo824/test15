@@ -281,7 +281,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
             代理拦截分析
           </h4>
           <span className="text-[14px] font-medium text-[#423e3a]">
-            1–12 月全口径 · 万元（Q3 02 口径 5,854.86 万 / 月表子项 5,646.3 万）
+            1–12 月全口径 · 万元（口径差异见下方图注）
           </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={3} />
@@ -329,7 +329,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
           </div>
         </div>
 
-        <p className="text-[15px] text-[#292524] leading-[1.72] border-t border-[#d9d2c5]/70 pt-3.5">
+        <p className="text-[15px] text-[#292524] leading-[1.72] border-t border-[#d9d2c5] pt-3.5">
           {highlightNumbers("波动原因：8 月集中清查 [[MK 真人代理佣金]]，单月拦截升至 2,855.5 万；7 月杯赛拉新期间，[[人头费拦截升至 530.5 万]]；Q4 代理云盾及对倒模型上线后，拦截额逐月降至 1,015.0 万。")}
         </p>
       </div>
@@ -425,11 +425,12 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         </div>
       </ReportChartCard>
 
-      <div className="bg-[#efece4] p-5 sm:p-6">
-        <div className="pb-3">
-          <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">七大类金额结构分布（1–12 月）</h5>
+      <div className="bg-[#efece4] p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1 border-b border-[#d9d2c5]">
+          <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">七大类金额结构分布（1–12 月 · 按占比排序）</h5>
+          <span className="text-[13.5px] text-[#423e3a] tabular-nums">合计 17,739.2 万</span>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-4 pt-2">
+        <div className="space-y-3 pt-1">
           {CATEGORY_STRUCTURE_23.map((cat) => {
             const barColor =
               cat.tone === "blue"
@@ -438,32 +439,37 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                   ? "bg-[#141413]"
                   : "bg-[#9c968c]";
             return (
-              <div key={cat.name} className="space-y-1.5 tabular-nums">
-                <div className="flex items-baseline justify-between gap-2 text-[14px]">
-                  <span className="font-medium text-[#292524]">{cat.name}</span>
-                  <span className="text-[#141413] font-semibold">
-                    {cat.amount}{" "}
-                    <span className={cat.tone === "blue" ? "text-[#1b3b82]" : "text-[#423e3a]"}>
-                      ({cat.share.toFixed(2)}%)
-                    </span>
-                  </span>
-                </div>
-                <div className="h-1.5 w-full bg-[#d9d2c5]/70">
+              <div
+                key={cat.name}
+                className="grid grid-cols-[136px_minmax(0,1fr)_148px] sm:grid-cols-[164px_minmax(0,1fr)_172px] items-center gap-3 sm:gap-5 tabular-nums text-[14px]"
+              >
+                <span className="font-semibold text-[#141413] truncate">{cat.name}</span>
+                <div className="h-2.5 w-full bg-[#d9d2c5]">
                   <div
                     className={`h-full ${barColor}`}
                     style={{ width: `${Math.max(cat.share, 1.5)}%` }}
                   />
                 </div>
+                <span className="text-right whitespace-nowrap">
+                  <strong className="text-[#141413] font-semibold">{cat.amount}</strong>
+                  <span
+                    className={`ml-2 inline-block w-[58px] text-right font-semibold ${
+                      cat.tone === "blue" ? "text-[#1b3b82]" : "text-[#423e3a]"
+                    }`}
+                  >
+                    {cat.share.toFixed(2)}%
+                  </span>
+                </span>
               </div>
             );
           })}
         </div>
       </div>
 
-      <div className="report-module-stack pt-2">
+      <div className="report-module-stack pt-4 border-t border-[#d9d2c5]">
         <ReportSubmoduleHeader
-          title="代理拦截月度明细（1–12 月 · 万元）"
-          rightContent="12 个月 · 17,739.2 万"
+          title="附表 · 代理拦截月度明细（1–12 月 · 万元）"
+          rightContent="明细核对 · 12 个月 / 17,739.2 万"
         />
         <div>
           <ReportTableFrame>
@@ -524,7 +530,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
               })}
             </tbody>
             <tfoot className="tabular-nums text-[#141413] font-semibold">
-              <tr className="bg-[#efece4]/65">
+              <tr className="bg-[#f3f0e8]">
                 <td className="px-3 py-2.5 text-left font-semibold">小计</td>
                 <td className="pl-2 pr-4 py-2.5 text-right font-semibold text-[#141413]">17,739.2</td>
                 <td className="px-1.5 py-2.5 text-right text-[#292524]">5,022.5</td>

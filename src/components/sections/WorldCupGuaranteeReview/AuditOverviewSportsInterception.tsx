@@ -62,14 +62,14 @@ export const AuditOverviewSportsInterception: React.FC = () => {
           const q3Pos = toPercent(item.q3);
           return (
             <div key={item.name} className="grid grid-cols-12 items-center gap-3 tabular-nums">
-              <div className="col-span-3 sm:col-span-2 text-[14.5px] font-semibold text-[#141413]">
+              <div className="col-span-2 text-[14.5px] font-semibold text-[#141413]">
                 {item.name}
               </div>
 
-              <div className="col-span-6 sm:col-span-7 relative h-7 flex items-center">
+              <div className="col-span-5 sm:col-span-6 relative h-7 flex items-center">
                 <div className="w-full h-[1px] bg-[#d9d2c5]" />
                 <div
-                  className="absolute top-0.5 bottom-0.5 border-l border-dashed border-[#141413]/45"
+                  className="absolute top-0.5 bottom-0.5 border-l border-dashed border-[#6e675e]"
                   style={{ left: `${benchmarkQ3}%` }}
                   title="Q3 综合基准 6.60%"
                 />
@@ -91,7 +91,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                 />
               </div>
 
-              <div className="col-span-3 text-right text-[14px] whitespace-nowrap">
+              <div className="col-span-5 sm:col-span-4 text-right text-[14px] whitespace-nowrap">
                 <span className="text-[#423e3a]">{item.q2.toFixed(2)}%</span>
                 <span className="mx-1 text-[#4f4a45]">→</span>
                 <strong className="font-semibold text-[#141413]">{item.q3.toFixed(2)}%</strong>
@@ -109,14 +109,14 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-12 items-center gap-3 text-[13.5px] text-[#4f4a45] tabular-nums pt-1">
-        <div className="col-span-3 sm:col-span-2">区间标尺</div>
-        <div className="col-span-6 sm:col-span-7 flex justify-between">
+        <div className="col-span-2">区间标尺</div>
+        <div className="col-span-5 sm:col-span-6 flex justify-between">
           <span>5.4%</span>
           <span>5.9%</span>
           <span>6.4%</span>
           <span>6.9%</span>
         </div>
-        <div className="col-span-3 text-right">Q2 → Q3 环比</div>
+        <div className="col-span-5 sm:col-span-4 text-right">Q2 → Q3 环比</div>
       </div>
     </div>
   );
@@ -301,7 +301,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             </div>
           </div>
         </div>
-        <p className="text-[15px] text-[#292524] leading-[1.7] border-t border-[#d9d2c5]/70 pt-3.5">
+        <p className="text-[15px] text-[#292524] leading-[1.7] border-t border-[#d9d2c5] pt-3.5">
           {highlightNumbers("套利主要集中于盘口赔率差和小联赛，经团伙排查并采取[[降水、延迟放款、扣盈利封号]]后，各系别与场馆拦截率保持平稳；综合体育拦截率由 Q1 [[6.38%]]、Q3 赛事高峰 [[6.60%]]，在 Q4 先 C 后 B 上线运行后回落至 [[6.32%]]。")}
         </p>
       </div>
@@ -317,10 +317,10 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         )}
       </div>
 
-      <div className="report-module-stack pt-2">
+      <div className="report-module-stack pt-4 border-t border-[#d9d2c5]">
         <ReportSubmoduleHeader
-          title="体育拦截分类与站点明细（Q3 · 万元）"
-          rightContent="10 站 · 13,870.01 万"
+          title="附表 · 体育拦截分类与站点明细（Q3 · 万元）"
+          rightContent="明细核对 · 10 站 / 13,870.01 万"
         />
         <div>
           <ReportTableFrame>
@@ -375,7 +375,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
               })}
             </tbody>
             <tfoot className="tabular-nums text-[#141413] font-semibold">
-              <tr className="bg-[#efece4]/65">
+              <tr className="bg-[#f3f0e8]">
                 <td className="text-left font-semibold py-2.5 px-3">小计</td>
                 <td className="text-right tabular-nums text-[#141413] font-semibold py-2.5 pl-2 pr-4">{categoryDetailSubtotal.total}</td>
                 {categoryDetailSubtotal.columns.flatMap((amount, index) => {

@@ -76,23 +76,23 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </span>
         </div>
 
-        <div className="bg-[#efece4] px-5 py-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-          <div className="lg:col-span-6 space-y-2">
+        <div className="bg-[#efece4] px-5 py-5 sm:px-6 space-y-3.5">
+          <div className="space-y-2">
             <div className="text-[13.5px] font-semibold text-[#423e3a]">
               风控节点前移 · 放款前拦截
             </div>
-            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
-              <span className="text-[15.5px] font-medium text-[#4f4a45] line-through decoration-[#4f4a45]/75">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              <span className="text-[16px] font-medium text-[#4f4a45] line-through decoration-[#4f4a45]">
                 出款后再追责
               </span>
-              <span className="text-[14px] font-bold text-[#1b3b82]">→</span>
+              <span className="text-[16px] font-bold text-[#1b3b82]">→</span>
               <strong className="text-[22px] sm:text-[24px] font-bold text-[#1b3b82] leading-tight tracking-tight">
                 放款前直接减少损失
               </strong>
             </div>
           </div>
 
-          <p className="lg:col-span-6 text-[15px] text-[#292524] leading-[1.7] lg:pl-4">
+          <p className="text-[15px] text-[#292524] leading-[1.7] border-t border-[#d9d2c5] pt-3">
             {highlightNumbers(
               "将处置节点由「出款后追责」前移至[[「放款前拦截」]]，在 [[03 初审]]通过、资金出款前完成异常单拦截。"
             )}
@@ -299,9 +299,9 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             {/* 阶段 02（当前） */}
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-3 h-5">
-                <span className="w-3 h-3 rounded-full bg-[#0f766e] shrink-0 ring-4 ring-[#0f766e]/15" />
+                <span className="w-3 h-3 rounded-full bg-[#0f766e] shrink-0" />
                 <div className="hidden md:flex items-center flex-1 gap-2">
-                  <div className="flex-1 border-t-[1.5px] border-dashed border-[#1b3b82]/70" />
+                  <div className="flex-1 border-t-[1.5px] border-dashed border-[#1b3b82]" />
                   <span className="text-[13px] font-semibold text-[#1b3b82] whitespace-nowrap leading-none">
                     达标切换 →
                   </span>
@@ -353,7 +353,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             </div>
 
             {/* 右列：达标后的两项变化 */}
-            <div className="lg:col-span-8 divide-y divide-[#d9d2c5]/90">
+            <div className="lg:col-span-8 divide-y divide-[#d9d2c5]">
               <div className="pb-5 grid grid-cols-1 sm:grid-cols-[112px_minmax(0,1fr)] gap-2 sm:gap-6 items-baseline">
                 <div className="flex items-baseline gap-2">
                   <span className="text-[13.5px] font-bold text-[#1b3b82]">01</span>

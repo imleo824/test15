@@ -292,54 +292,71 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
   strategies,
   outcomes,
 }) => {
-  const columns = [
-    {
-      index: "01",
-      title: "面临问题",
-      accentColor: "text-[#9a3412]",
-      bgClass: "bg-[#efece4]",
-      block: problems,
-    },
-    {
-      index: "02",
-      title: "解决策略",
-      accentColor: "text-[#141413]",
-      bgClass: "bg-[#efece4]",
-      block: strategies,
-    },
-    {
-      index: "03",
-      title: "阶段成果",
-      accentColor: "text-[#1b3b82]",
-      bgClass: "bg-[#efece4]",
-      block: outcomes,
-    },
-  ];
-
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 items-stretch divide-y lg:divide-y-0 lg:divide-x divide-[#d9d2c5] border-y border-[#d9d2c5] bg-[#efece4] tabular-nums">
-      {columns.map((col) => (
-        <div key={col.index} className={`p-6 sm:px-7 sm:py-6 flex flex-col gap-3.5 ${col.bgClass}`}>
-          <div className="space-y-1.5">
-            <div className={`text-[14px] font-bold tracking-wide ${col.accentColor}`}>
-              <span className="mr-1.5">{col.index}</span>
-              {col.title}
-            </div>
-            <div className="text-[15.5px] sm:text-[16.5px] font-bold text-[#141413] leading-[1.52] lg:min-h-[50px]">
-              {highlightNumbers(col.block.summary)}
-            </div>
-          </div>
+    <div className="border-y border-[#d9d2c5] bg-[#faf9f6] tabular-nums divide-y divide-[#e5dfd4]">
+      {/* 主结论带（全宽标题 + 单列上下排列要点，Zoom 投屏最易扫读） */}
+      <div className="border-l-[3px] border-l-[#1b3b82] bg-[#efece4] px-5 sm:px-6 py-4 sm:py-5 space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3">
+          <span className="text-[13.5px] font-bold text-[#1b3b82] tracking-wide whitespace-nowrap shrink-0">
+            本节结论
+          </span>
+          <p className="text-[16px] sm:text-[17px] font-bold text-[#141413] leading-[1.52]">
+            {highlightNumbers(outcomes.summary)}
+          </p>
+        </div>
 
-          <div className="pt-0.5 space-y-2.5 text-[15px] leading-[1.68]">
-            {col.block.points.map((pt) => (
-              <div key={pt.label} className="text-[#423e3a] lg:min-h-[50px]">
-                <span className="font-bold text-[#141413] mr-1">{pt.label}：</span>
+        {outcomes.points.length > 0 && (
+          <div className="flex flex-col gap-1.5 pt-2.5 border-t border-[#d9d2c5] text-[14.5px] leading-[1.68]">
+            {outcomes.points.map((pt) => (
+              <div key={pt.label} className="text-[#292524]">
+                <strong className="text-[#1b3b82] font-semibold">{pt.label}：</strong>
                 <span>{highlightNumbers(pt.text)}</span>
               </div>
             ))}
           </div>
+        )}
+      </div>
+
+      {/* 因果对照行（等宽双栏左对齐：问题 / 策略，细项同样上下逐条排列） */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#e5dfd4] bg-[#faf9f6]">
+        <div className="px-5 sm:px-6 py-4 flex flex-col gap-2">
+          <div className="flex items-baseline gap-2.5 text-[14.5px] leading-[1.6]">
+            <span className="text-[13.5px] font-bold text-[#9a3412] whitespace-nowrap shrink-0">
+              问题
+            </span>
+            <span className="font-semibold text-[#141413]">{highlightNumbers(problems.summary)}</span>
+          </div>
+          {problems.points.length > 0 && (
+            <div className="flex flex-col gap-1 text-[14px] text-[#423e3a] leading-[1.65]">
+              {problems.points.map((pt) => (
+                <div key={pt.label}>
+                  <strong className="font-semibold text-[#292524]">{pt.label}：</strong>
+                  <span>{highlightNumbers(pt.text)}</span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
-      ))}
+
+        <div className="px-5 sm:px-6 py-4 flex flex-col gap-2">
+          <div className="flex items-baseline gap-2.5 text-[14.5px] leading-[1.6]">
+            <span className="text-[13.5px] font-bold text-[#141413] whitespace-nowrap shrink-0">
+              策略
+            </span>
+            <span className="font-semibold text-[#141413]">{highlightNumbers(strategies.summary)}</span>
+          </div>
+          {strategies.points.length > 0 && (
+            <div className="flex flex-col gap-1 text-[14px] text-[#423e3a] leading-[1.65]">
+              {strategies.points.map((pt) => (
+                <div key={pt.label}>
+                  <strong className="font-semibold text-[#292524]">{pt.label}：</strong>
+                  <span>{highlightNumbers(pt.text)}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 };

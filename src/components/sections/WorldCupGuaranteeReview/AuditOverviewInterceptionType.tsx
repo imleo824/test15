@@ -279,7 +279,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
 
         <div className="lg:col-span-5 bg-[#efece4] p-5 sm:p-6 flex flex-col justify-between gap-5 tabular-nums">
           <div className="space-y-4">
-            <div className="pb-3.5 border-b border-[#d9d2c5]/80">
+            <div className="pb-3.5 border-b border-[#d9d2c5]">
               <div className="text-[14px] font-medium text-[#423e3a]">Q3 全平台总拦截（Q2 为 27,233.47 万）</div>
               <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
                 <strong className="text-3xl sm:text-[32px] font-bold text-[#1b3b82] leading-none">
@@ -303,30 +303,30 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                 <div style={{ width: "12.49%" }} className="bg-[#bfb7a8]" title="红利类 12.49%" />
               </div>
 
-              <div className="grid grid-cols-2 gap-x-5 gap-y-2.5 text-[14px] pt-1">
-                <div className="flex items-baseline justify-between pb-1">
-                  <span className="inline-flex items-center gap-1.5 text-[#292524] font-medium">
-                    <span className="w-2 h-2 bg-[#1b3b82] shrink-0" />体育类
+              <div className="divide-y divide-[#d9d2c5] text-[14px]">
+                <div className="flex items-baseline justify-between gap-3 py-2 first:pt-1">
+                  <span className="inline-flex items-center gap-2 text-[#141413] font-semibold">
+                    <span className="w-2.5 h-2.5 bg-[#1b3b82] shrink-0" />体育类
                   </span>
-                  <span className="font-bold text-[#1b3b82]">46.60% · 13,870万</span>
+                  <span className="font-bold text-[#1b3b82] whitespace-nowrap">46.60% · 13,870.01 万</span>
                 </div>
-                <div className="flex items-baseline justify-between pb-1">
-                  <span className="inline-flex items-center gap-1.5 text-[#292524] font-medium">
-                    <span className="w-2 h-2 bg-[#141413] shrink-0" />其他类
+                <div className="flex items-baseline justify-between gap-3 py-2">
+                  <span className="inline-flex items-center gap-2 text-[#292524] font-medium">
+                    <span className="w-2.5 h-2.5 bg-[#141413] shrink-0" />其他类
                   </span>
-                  <span className="font-semibold text-[#141413]">21.25% · 6,324万</span>
+                  <span className="font-semibold text-[#141413] whitespace-nowrap">21.25% · 6,323.78 万</span>
                 </div>
-                <div className="flex items-baseline justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-[#292524] font-medium">
-                    <span className="w-2 h-2 bg-[#4f4a45] shrink-0" />代理类
+                <div className="flex items-baseline justify-between gap-3 py-2">
+                  <span className="inline-flex items-center gap-2 text-[#292524] font-medium">
+                    <span className="w-2.5 h-2.5 bg-[#4f4a45] shrink-0" />代理类
                   </span>
-                  <span className="font-semibold text-[#141413]">19.67% · 5,855万</span>
+                  <span className="font-semibold text-[#141413] whitespace-nowrap">19.67% · 5,854.86 万</span>
                 </div>
-                <div className="flex items-baseline justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-[#292524] font-medium">
-                    <span className="w-2 h-2 bg-[#bfb7a8] shrink-0" />红利类
+                <div className="flex items-baseline justify-between gap-3 py-2 last:pb-0">
+                  <span className="inline-flex items-center gap-2 text-[#292524] font-medium">
+                    <span className="w-2.5 h-2.5 bg-[#bfb7a8] shrink-0" />红利类
                   </span>
-                  <span className="font-semibold text-[#141413]">12.49% · 3,717万</span>
+                  <span className="font-semibold text-[#141413] whitespace-nowrap">12.49% · 3,717.27 万</span>
                 </div>
               </div>
             </div>
@@ -338,10 +338,10 @@ export const AuditOverviewInterceptionType: React.FC = () => {
         </div>
       </div>
 
-      <div className="report-module-stack pt-2">
+      <div className="report-module-stack pt-4 border-t border-[#d9d2c5]">
         <ReportSubmoduleHeader
-          title="各站点拦截类型分布明细（Q2 vs Q3 · 万元）"
-          rightContent="10 站 · 29,765.92 万"
+          title="附表 · 各站点拦截类型分布明细（Q2 vs Q3 · 万元）"
+          rightContent="明细核对 · 10 站 / 29,765.92 万"
         />
         <div>
           <ReportTableFrame>
@@ -394,7 +394,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
               })}
             </tbody>
             <tfoot className="font-semibold tabular-nums">
-              <tr className="bg-[#efece4]/65">
+              <tr className="bg-[#f3f0e8]">
                 <td className="py-2.5 px-3 text-left font-semibold text-[#141413]">小计</td>
                 <td className="py-2.5 px-1.5 text-right text-[#292524]">27,233.47</td>
                 <td className="py-2.5 pl-1.5 pr-4 text-right text-[#423e3a]">100%</td>

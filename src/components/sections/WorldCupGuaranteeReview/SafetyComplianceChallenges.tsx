@@ -68,125 +68,97 @@ const l2l3ControlGaps: SecurityChallengeItem[] = [
   },
 ];
 
-const challengeColumns = [
-  {
-    title: "01 L0 源头权限",
-    titleColorClass: "text-[#1b3b82]",
-    borderClass: "border-[#1b3b82]",
-    items: l0AuthorityGaps,
-  },
-  {
-    title: "02 L1 信息管理",
-    titleColorClass: "text-[#9a3412]",
-    borderClass: "border-[#9a3412]",
-    items: l1ConvergenceGaps,
-  },
-  {
-    title: "03 L2 / L3 工单与校验",
-    titleColorClass: "text-[#0f766e]",
-    borderClass: "border-[#0f766e]",
-    items: l2l3ControlGaps,
-  },
-];
-
 export const SafetyComplianceChallenges: React.FC = () => {
+  const allItems = [
+    ...l0AuthorityGaps.map((i) => ({ ...i, layer: "L0 源头权限", color: "text-[#1b3b82]" })),
+    ...l1ConvergenceGaps.map((i) => ({ ...i, layer: "L1 信息管理", color: "text-[#9a3412]" })),
+    ...l2l3ControlGaps.map((i) => ({ ...i, layer: "L2/L3 工单与校验", color: "text-[#0f766e]" })),
+  ];
+
+  const qHighHardHighFreq = allItems.filter((i) => i.difficulty === "大" && i.frequency === "高");
+  const qMedHardHighFreq = allItems.filter((i) => i.difficulty !== "大" && i.frequency === "高");
+  const qHighHardMedFreq = allItems.filter((i) => i.difficulty === "大" && i.frequency !== "高");
+  const qMedHardMedFreq = allItems.filter((i) => i.difficulty !== "大" && i.frequency !== "高");
+
+  const renderItem = (item: (typeof allItems)[number]) => (
+    <div key={`${item.layer}-${item.id}`} className="bg-[#faf9f6] border border-[#e5dfd4] p-4 space-y-1.5 tabular-nums">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <span className="text-[15px] font-bold text-[#141413]">{item.title}</span>
+        <span className={`text-[12.5px] font-bold whitespace-nowrap ${item.color}`}>
+          {item.layer}
+        </span>
+      </div>
+      <div className="text-[13px] font-semibold text-[#4f4a45]">{item.status}</div>
+      <p className="text-[13.5px] text-[#292524] leading-[1.6]">{highlightNumbers(item.detail)}</p>
+    </div>
+  );
+
   return (
     <div id="section-4.0-challenges" className="scroll-mt-18 space-y-4">
       <ReportSubsectionHeader
-        title="待补齐与加固清单"
-        rightContent="L0 权限 2 项 · L1 信息 2 项 · L2/L3 工单校验 2 项"
+        title="待补齐与加固优先级矩阵（实施难度 × 发生频率）"
+        rightContent="共 6 项：L0 2 项 · L1 2 项 · L2/L3 2 项"
       />
 
-      {/* 桌面端：3 列 × 2 行显式同行对齐矩阵 */}
-      <div className="hidden lg:grid lg:grid-cols-3 lg:gap-x-6">
-        {challengeColumns.map((col, colIdx) => {
-          const colStartClass =
-            colIdx === 0 ? "col-start-1" : colIdx === 1 ? "col-start-2" : "col-start-3";
-          return (
-            <React.Fragment key={col.title}>
-              <div className={`${colStartClass} row-start-1 bg-[#efece4] border-t border-[#d9d2c5] px-6 pt-5 pb-3`}>
-                <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>
-                  {col.title}
-                </h5>
-              </div>
+      {/* 2×2 优先级矩阵 */}
+      <div className="grid grid-cols-1 lg:grid-cols-[72px_1fr_1fr] gap-px bg-[#d9d2c5] border border-[#d9d2c5]">
+        {/* 左上占位 */}
+        <div className="hidden lg:flex items-center justify-center bg-[#efece4] text-[12.5px] font-semibold text-[#4f4a45] p-2">
+          难度 / 频率
+        </div>
+        {/* 顶部列头 */}
+        <div className="bg-[#efece4] px-4 py-2.5 flex items-baseline justify-between">
+          <span className="text-[14px] font-bold text-[#141413]">发生频率：高</span>
+          <span className="text-[12.5px] text-[#9a3412] font-semibold">优先处理区</span>
+        </div>
+        <div className="bg-[#efece4] px-4 py-2.5 flex items-baseline justify-between">
+          <span className="text-[14px] font-bold text-[#141413]">发生频率：中</span>
+          <span className="text-[12.5px] text-[#4f4a45] font-medium">稳步推进区</span>
+        </div>
 
-              {col.items.map((row, rowIdx) => {
-                const rowStartClass = rowIdx === 0 ? "row-start-2" : "row-start-3";
-                return (
-                  <div
-                    key={`${col.title}-${row.id}`}
-                    className={`${colStartClass} ${rowStartClass} bg-[#efece4] border-t border-[#d9d2c5]/80 px-6 py-5 flex flex-col gap-2.5 tabular-nums`}
-                  >
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <div className="font-bold text-[#141413] text-[15.5px]">
-                          <span className="text-[#4f4a45] font-semibold mr-1.5">{row.id}</span>
-                          {row.title}
-                        </div>
-                        <div className="flex items-center gap-1.5 text-[13.5px] whitespace-nowrap">
-                          <span className="text-[#423e3a]">
-                            难度{" "}
-                            <strong className={row.difficulty === "大" ? "text-[#9a3412]" : "text-[#292524]"}>
-                              {row.difficulty}
-                            </strong>{" "}
-                            · 频率{" "}
-                            <strong className={row.frequency === "高" ? "text-[#9a3412]" : "text-[#292524]"}>
-                              {row.frequency}
-                            </strong>
-                          </span>
-                        </div>
-                      </div>
-                      <div className={`text-[13.5px] font-semibold ${col.titleColorClass}`}>{row.status}</div>
-                    </div>
-                    <p className="text-[14.5px] text-[#292524] leading-[1.7]">
-                      {highlightNumbers(row.detail)}
-                    </p>
-                  </div>
-                );
-              })}
-            </React.Fragment>
-          );
-        })}
-      </div>
-
-      {/* 移动端 / 平板端堆叠 */}
-      <div className="lg:hidden grid grid-cols-1 gap-4">
-        {challengeColumns.map((col) => (
-          <div key={`m-${col.title}`} className="flex flex-col bg-[#efece4] border-t border-[#d9d2c5]">
-            <div className="px-5 pt-4 pb-2">
-              <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>{col.title}</h5>
-            </div>
-
-            <div className="divide-y divide-[#d9d2c5]/80">
-              {col.items.map((row) => (
-                <div key={row.id} className="px-5 py-4 flex flex-col gap-2 tabular-nums">
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <div className="font-bold text-[#141413] text-[15.5px]">
-                        <span className="text-[#4f4a45] font-semibold mr-1.5">{row.id}</span>
-                        {row.title}
-                      </div>
-                      <div className="text-[13.5px] text-[#423e3a] whitespace-nowrap">
-                        难度{" "}
-                        <strong className={row.difficulty === "大" ? "text-[#9a3412]" : "text-[#292524]"}>
-                          {row.difficulty}
-                        </strong>{" "}
-                        · 频率{" "}
-                        <strong className={row.frequency === "高" ? "text-[#9a3412]" : "text-[#292524]"}>
-                          {row.frequency}
-                        </strong>
-                      </div>
-                    </div>
-                    <div className={`text-[13.5px] font-semibold ${col.titleColorClass}`}>{row.status}</div>
-                  </div>
-                  <p className="text-[14.5px] text-[#292524] leading-[1.7]">
-                    {highlightNumbers(row.detail)}
-                  </p>
-                </div>
-              ))}
-            </div>
+        {/* 第一行：难度大 */}
+        <div className="bg-[#efece4] px-3 py-3 lg:py-4 flex lg:flex-col items-center justify-center gap-1 text-[13.5px] font-bold text-[#9a3412]">
+          <span>实施难度</span>
+          <span>大</span>
+        </div>
+        <div className="bg-[#f9f1ec] p-4 space-y-3">
+          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#9a3412]">
+            <span>P0 重点攻坚</span>
+            <span>{qHighHardHighFreq.length} 项</span>
           </div>
-        ))}
+          {qHighHardHighFreq.map(renderItem)}
+        </div>
+        <div className="bg-[#faf9f6] p-4 space-y-3">
+          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#4f4a45]">
+            <span>中长期专项</span>
+            <span>{qHighHardMedFreq.length} 项</span>
+          </div>
+          {qHighHardMedFreq.length > 0 ? (
+            qHighHardMedFreq.map(renderItem)
+          ) : (
+            <div className="py-6 text-center text-[13.5px] text-[#6e675e]">当前无此类事项</div>
+          )}
+        </div>
+
+        {/* 第二行：难度中 */}
+        <div className="bg-[#efece4] px-3 py-3 lg:py-4 flex lg:flex-col items-center justify-center gap-1 text-[13.5px] font-bold text-[#1b3b82]">
+          <span>实施难度</span>
+          <span>中</span>
+        </div>
+        <div className="bg-[#eff2f7] p-4 space-y-3">
+          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#1b3b82]">
+            <span>P1 快速推进</span>
+            <span>{qMedHardHighFreq.length} 项</span>
+          </div>
+          {qMedHardHighFreq.map(renderItem)}
+        </div>
+        <div className="bg-[#faf9f6] p-4 space-y-3">
+          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#0f766e]">
+            <span>日常收口</span>
+            <span>{qMedHardMedFreq.length} 项</span>
+          </div>
+          {qMedHardMedFreq.map(renderItem)}
+        </div>
       </div>
     </div>
   );

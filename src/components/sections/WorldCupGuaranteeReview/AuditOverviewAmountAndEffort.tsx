@@ -90,6 +90,38 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
         </p>
       </div>
 
+      {/* 三项关键锚点（先看起止幅度，再看月度走势） */}
+      <div className="bg-[#efece4] px-6 sm:px-7 py-4.5 grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-4 tabular-nums">
+        <div className="space-y-1">
+          <div className="text-[13.5px] font-medium text-[#423e3a]">季度拦截金额（Q3 峰值 → Q4）</div>
+          <div className="flex items-baseline gap-2">
+            <span className="text-[17px] font-semibold text-[#4f4a45]">2.98 亿</span>
+            <span className="text-[14px] text-[#4f4a45]">→</span>
+            <strong className="text-[22px] sm:text-[24px] font-bold text-[#1b3b82] leading-none">2.48 亿</strong>
+          </div>
+          <div className="text-[13px] text-[#423e3a]">Q1 2.41 亿 · Q2 2.72 亿 · 12 月暂估</div>
+        </div>
+
+        <div className="space-y-1 sm:border-l sm:border-[#d9d2c5] sm:pl-7">
+          <div className="text-[13.5px] font-medium text-[#423e3a]">人工审单量（7 月峰值 → 12 月）</div>
+          <div className="flex items-baseline gap-2">
+            <span className="text-[17px] font-semibold text-[#4f4a45]">329.37 万</span>
+            <span className="text-[14px] text-[#4f4a45]">→</span>
+            <strong className="text-[22px] sm:text-[24px] font-bold text-[#1b3b82] leading-none">160.48 万</strong>
+          </div>
+          <div className="text-[13px] text-[#423e3a]">降幅 -51.3%（占 12 月总单量 35.0%）</div>
+        </div>
+
+        <div className="space-y-1 sm:border-l sm:border-[#d9d2c5] sm:pl-7">
+          <div className="text-[13.5px] font-medium text-[#423e3a]">人工单均处理时长（12 月）</div>
+          <div className="flex items-baseline gap-2">
+            <strong className="text-[22px] sm:text-[24px] font-bold text-[#141413] leading-none">09:45</strong>
+            <span className="text-[13.5px] font-semibold text-[#0f766e]">≤ 10 分钟目标</span>
+          </div>
+          <div className="text-[13px] text-[#423e3a]">26 Q4 季均 9.97 分（高危疑难单为主）</div>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-1">
         <ReportChartCard
           title="拦截金额（亿元）"

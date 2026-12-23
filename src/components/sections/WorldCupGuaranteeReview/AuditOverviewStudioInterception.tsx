@@ -281,7 +281,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                     </span>
                   </span>
                 </div>
-                <div className="h-2 w-full bg-[#d9d2c5]/70">
+                <div className="h-2 w-full bg-[#d9d2c5]">
                   <div className={`h-full ${cat.color}`} style={{ width: `${Math.max(cat.share, 2)}%` }} />
                 </div>
               </div>
@@ -290,10 +290,10 @@ export const AuditOverviewStudioInterception: React.FC = () => {
         </div>
       </div>
 
-      <div className="report-module-stack pt-2">
+      <div className="report-module-stack pt-4 border-t border-[#d9d2c5]">
         <ReportSubmoduleHeader
-          title="工作室拦截站点与分类明细（7–9 月 · 万元）"
-          rightContent="10 站 · 4,504.27 万"
+          title="附表 · 工作室拦截站点与分类明细（7–9 月 · 万元）"
+          rightContent="明细核对 · 10 站 / 4,504.27 万"
         />
         <div>
           <ReportTableFrame>
@@ -351,7 +351,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
               })}
             </tbody>
             <tfoot className="tabular-nums text-[#141413] font-semibold">
-              <tr className="bg-[#efece4]/65">
+              <tr className="bg-[#f3f0e8]">
                 <td className="px-3 py-2.5 text-left font-semibold">小计</td>
                 <td className="px-1.5 py-2.5 text-right font-semibold text-[#141413]">4,504.27</td>
                 <td className="pl-1.5 pr-4 py-2.5 text-right font-semibold text-[#141413]">100%</td>

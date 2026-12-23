@@ -274,6 +274,117 @@ export const PersonnelDistribution: React.FC = () => {
           </div>
         </div>
 
+        {/* 1.5 年度编制变动瀑布桥图（524 → -133 外包 → -84 远程 → +49 场地全职 → 356） */}
+        <div className="bg-[#efece4] px-5 py-4.5 sm:px-6 sm:py-5 border-t border-[#d9d2c5] space-y-3 tabular-nums">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="flex items-baseline gap-2.5">
+              <span className="text-[15.5px] sm:text-[16.5px] font-bold text-[#141413]">
+                年度编制变动桥图（峰值 → Q4）
+              </span>
+              <span className="text-[13.5px] text-[#423e3a]">
+                净减 168 人（-32.1%），结构由混合用工转为 100% 场地全职
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-4 text-[13px] text-[#423e3a]">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 bg-[#4f4a45] inline-block" />
+                总编制基期
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 bg-[#9a3412] inline-block" />
+                清退减少
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 bg-[#0f766e] inline-block" />
+                全职补强
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 bg-[#1b3b82] inline-block" />
+                26 Q4 在职
+              </span>
+            </div>
+          </div>
+
+          <svg
+            viewBox="0 0 920 190"
+            className="w-full h-auto block select-none"
+            role="img"
+            aria-label="年度编制变动瀑布桥图：年初峰值524人，清退外包133人降至391人，清退远程84人降至307人，补强场地全职49人至26 Q4在职356人"
+          >
+            {/* 基准线 y=150 对应 0，y=30 对应 600（每 1 人 = 0.2px） */}
+            <line x1="36" y1="150" x2="884" y2="150" stroke="#bfb7a8" strokeWidth="1.2" />
+
+            {/* 524 年初峰值：y = 150 - 524*0.2 = 45.2, h = 104.8 */}
+            <rect x="64" y="45.2" width="108" height="104.8" fill="#4f4a45" />
+            <text x="118" y="37" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              524 人
+            </text>
+            <text x="118" y="170" textAnchor="middle" fill="#292524" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              年初峰值
+            </text>
+
+            {/* 连接虚线 524 → 391 */}
+            <line x1="172" y1="45.2" x2="238" y2="45.2" stroke="#6e675e" strokeWidth="1.1" strokeDasharray="3 3" />
+
+            {/* -133 外包：524→391, y = 45.2, h = 26.6 */}
+            <rect x="238" y="45.2" width="108" height="26.6" fill="#9a3412" />
+            <text x="292" y="37" textAnchor="middle" fill="#9a3412" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              −133 人
+            </text>
+            <text x="292" y="88" textAnchor="middle" fill="#4f4a45" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+              余 391 人
+            </text>
+            <text x="292" y="170" textAnchor="middle" fill="#292524" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              清退外包
+            </text>
+
+            {/* 连接虚线 391 → 307 */}
+            <line x1="346" y1="71.8" x2="412" y2="71.8" stroke="#6e675e" strokeWidth="1.1" strokeDasharray="3 3" />
+
+            {/* -84 远程：391→307, y = 71.8, h = 16.8 */}
+            <rect x="412" y="71.8" width="108" height="16.8" fill="#9a3412" opacity="0.82" />
+            <text x="466" y="63.5" textAnchor="middle" fill="#9a3412" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              −84 人
+            </text>
+            <text x="466" y="105" textAnchor="middle" fill="#4f4a45" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+              余 307 人
+            </text>
+            <text x="466" y="170" textAnchor="middle" fill="#292524" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              清退远程
+            </text>
+
+            {/* 连接虚线 307 → +49 */}
+            <line x1="520" y1="88.6" x2="586" y2="88.6" stroke="#6e675e" strokeWidth="1.1" strokeDasharray="3 3" />
+
+            {/* +49 场地全职：307→356, y = 150 - 356*0.2 = 78.8, h = 9.8 */}
+            <rect x="586" y="78.8" width="108" height="9.8" fill="#0f766e" />
+            <text x="640" y="70.5" textAnchor="middle" fill="#0f766e" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              +49 人
+            </text>
+            <text x="640" y="105" textAnchor="middle" fill="#4f4a45" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+              达 356 人
+            </text>
+            <text x="640" y="170" textAnchor="middle" fill="#292524" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              补强全职
+            </text>
+
+            {/* 连接虚线 356 → 356 */}
+            <line x1="694" y1="78.8" x2="760" y2="78.8" stroke="#1b3b82" strokeWidth="1.1" strokeDasharray="3 3" />
+
+            {/* 356 26 Q4：y = 78.8, h = 71.2 */}
+            <rect x="760" y="78.8" width="108" height="71.2" fill="#1b3b82" />
+            <text x="814" y="70.5" textAnchor="middle" fill="#1b3b82" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              356 人
+            </text>
+            <text x="814" y="121" textAnchor="middle" fill="#faf9f6" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              100% 全职
+            </text>
+            <text x="814" y="170" textAnchor="middle" fill="#1b3b82" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              26 Q4 在职
+            </text>
+          </svg>
+        </div>
+
         {/* 2. 左图右表：人数变化 + 人员分布（等宽双栏，顶部标题与底部基线对齐） */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 xl:gap-8 items-stretch flex-1">
           {/* 左侧：人数变化（季度编制收缩堆叠柱状图） */}

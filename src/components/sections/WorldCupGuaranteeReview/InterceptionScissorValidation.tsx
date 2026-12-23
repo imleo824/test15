@@ -362,21 +362,21 @@ export const InterceptionScissorValidation: React.FC = () => {
           {/* 底部三阶段定位 */}
           <g fontFamily="var(--font-sans, sans-serif)">
             <text x="207" y="270" textAnchor="middle" fill="#4f4a45" fontSize="15" fontWeight="700">
-              发展期
+              发展期 · 2025 及以前
             </text>
             <text x="207" y="291" textAnchor="middle" fill="#6e675e" fontSize="13">
               人力逐笔追堵，漏控差值大
             </text>
 
             <text x="515" y="270" textAnchor="middle" fill="#1b3b82" fontSize="15" fontWeight="700">
-              成熟期
+              成熟期 · 2026 年内
             </text>
             <text x="515" y="291" textAnchor="middle" fill="#423e3a" fontSize="13">
               已跨过峰值，差值逐步收窄
             </text>
 
             <text x="762" y="270" textAnchor="middle" fill="#4f6b67" fontSize="15" fontWeight="700">
-              稳定期
+              稳定期 · 2027 年起
             </text>
             <text x="762" y="291" textAnchor="middle" fill="#6e675e" fontSize="13">
               贴近基准，低风险日常运行

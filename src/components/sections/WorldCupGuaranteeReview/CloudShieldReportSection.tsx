@@ -283,13 +283,16 @@ export const CloudShieldReportSection: React.FC = () => {
         </div>
       </div>
 
-      {/* 单页完整云盾报告示意 */}
-      <div className="bg-[#efece4] p-4 sm:p-6 space-y-4 tabular-nums">
-        {/* 顶栏 + 示例账号标识 */}
-        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-2.5 border-b border-[#d9d2c5]">
-          <div className="flex flex-wrap items-baseline gap-2.5">
-            <span className="text-[16.5px] font-bold text-[#141413]">会员云盾报告</span>
-            <span className="text-[13.5px] text-[#423e3a]">示意图 · 模拟数据</span>
+      {/* 单页完整云盾报告示意（样张框线，明确与本年度真实统计表区分） */}
+      <div className="border-[1.5px] border-dashed border-[#bfb7a8] bg-[#efece4] p-4 sm:p-6 space-y-4 tabular-nums">
+        {/* 顶栏 + 样张声明 */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#d9d2c5]">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="bg-[#4f4a45] text-[#faf9f6] px-2.5 py-0.5 text-[12.5px] font-bold tracking-wide">
+              样张示例
+            </span>
+            <span className="text-[16.5px] font-bold text-[#141413]">会员云盾单账号报告</span>
+            <span className="text-[13.5px] text-[#423e3a]">模拟数据 · 非本年实绩统计</span>
           </div>
           <div className="flex items-baseline gap-2 text-[14px]">
             <span className="text-[#423e3a]">示例账号</span>

@@ -116,8 +116,12 @@ export const InternalControlSection: React.FC = () => {
             </thead>
             <tbody className="tabular-nums">
               {sensitiveMonitorRows.map((row) => (
-                <tr key={row.item} className={row.tone === "alert" ? "bg-[#efece4]/70" : ""}>
-                  <td className="align-top font-semibold text-[#141413]">
+                <tr key={row.item} className={row.tone === "alert" ? "bg-[#f9f1ec]" : ""}>
+                  <td
+                    className={`align-top font-semibold text-[#141413] ${
+                      row.tone === "alert" ? "border-l-[3px] border-l-[#9a3412]" : ""
+                    }`}
+                  >
                     {row.item}
                   </td>
                   <td
@@ -216,7 +220,7 @@ export const InternalControlSection: React.FC = () => {
               </thead>
               <tbody>
                 {newAuditRows.map((row) => (
-                  <tr key={row.title} className="bg-[#efece4]/55">
+                  <tr key={row.title} className="bg-[#eff2f7]">
                     <td className="font-semibold text-[#1b3b82] whitespace-nowrap">年内新增</td>
                     <td className="font-semibold text-[#141413]">{row.title}</td>
                     <td className="text-[#141413] leading-relaxed">{highlightNumbers(row.content)}</td>

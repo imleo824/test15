@@ -154,17 +154,22 @@ export const TgGovernanceSection: React.FC = () => {
           rightContent={<SectionTrail nodes={L2_GOVERNANCE_NODES} currentIndex={0} />}
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          {/* 左侧：四类群聊处置 */}
-          <div className="lg:col-span-7 bg-[#efece4] p-5 sm:p-6 flex flex-col justify-between gap-3.5">
-            <div className="text-[16px] font-bold text-[#141413]">
-              线下群分类处置
+        <div className="space-y-5">
+          {/* 上：线下群分类处置（通栏四行整齐对齐，消除左右高度失衡） */}
+          <div className="bg-[#efece4] p-5 sm:p-6 space-y-3.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1 border-b border-[#d9d2c5]">
+              <span className="text-[16px] font-bold text-[#141413]">
+                线下群分类处置
+              </span>
+              <span className="text-[13.5px] text-[#423e3a] tabular-nums">
+                3 类已完成 · 1 类待配合切换（27 年 1 月）
+              </span>
             </div>
-            <div className="divide-y divide-[#e5dfd4] flex-1">
+            <div className="divide-y divide-[#d9d2c5]">
               {governanceCategories.map((cat) => (
                 <div
                   key={cat.id}
-                  className="py-3 first:pt-0 last:pb-0 grid grid-cols-[106px_92px_1fr] sm:grid-cols-[126px_104px_1fr] gap-3 items-baseline text-[14.5px]"
+                  className="py-3 first:pt-1 last:pb-0 grid grid-cols-1 sm:grid-cols-[148px_124px_minmax(0,1fr)] gap-1.5 sm:gap-4 items-baseline text-[14.5px]"
                 >
                   <span className="font-semibold text-[#141413] whitespace-nowrap">
                     <span className="text-[#4f4a45] font-medium text-[13.5px] mr-1.5 tabular-nums">
@@ -187,15 +192,20 @@ export const TgGovernanceSection: React.FC = () => {
             </div>
           </div>
 
-          {/* 右侧：源头改法减单原则 */}
-          <div className="lg:col-span-5 bg-[#efece4] p-5 sm:p-6 flex flex-col justify-between gap-3.5">
-            <div className="text-[16px] font-bold text-[#141413]">
+          {/* 下：从源头减少单量（等高双栏对照） */}
+          <div className="space-y-3">
+            <div className="text-[15.5px] font-bold text-[#141413]">
               从源头减少单量，避免新增冗余工单
             </div>
-            <div className="divide-y divide-[#e5dfd4] flex-1 flex flex-col justify-between">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
               {sourceFixes.map((item) => (
-                <div key={item.id} className="py-3.5 first:pt-0 last:pb-0 space-y-1.5">
-                  <div className="flex items-baseline justify-between gap-2">
+                <div
+                  key={item.id}
+                  className={`bg-[#efece4] border-t-2 ${
+                    item.isDone ? "border-t-[#1b3b82]" : "border-t-[#9a3412]"
+                  } p-5 flex flex-col gap-2.5`}
+                >
+                  <div className="flex items-baseline justify-between gap-2 pb-1 border-b border-[#d9d2c5]">
                     <span className="text-[15.5px] font-bold text-[#141413]">
                       <span className="text-[#4f4a45] font-medium text-[13.5px] mr-1.5 tabular-nums">
                         {item.id}
@@ -211,10 +221,12 @@ export const TgGovernanceSection: React.FC = () => {
                     </span>
                   </div>
                   <p className="text-[14.5px] text-[#423e3a] leading-relaxed">
-                    问题：{item.problem}
+                    <strong className="text-[#141413] font-semibold">问题：</strong>
+                    {item.problem}
                   </p>
                   <p className="text-[14.5px] text-[#141413] leading-relaxed tabular-nums">
-                    方案：{highlightNumbers(item.fix)}
+                    <strong className="text-[#1b3b82] font-semibold">方案：</strong>
+                    {highlightNumbers(item.fix)}
                   </p>
                 </div>
               ))}
@@ -254,7 +266,7 @@ export const TgGovernanceSection: React.FC = () => {
                 const isCancelled = item.method === "已取消";
                 const isHighRisk = item.riskLevel === "高风险";
                 return (
-                  <tr key={item.id} className={isCancelled ? "bg-[#efece4]/45" : ""}>
+                  <tr key={item.id} className={isCancelled ? "bg-[#f3f0e8]" : ""}>
                     <td className="font-medium text-[#4f4a45]">{item.id}</td>
                     <td className="font-semibold text-[#141413] whitespace-nowrap">
                       {item.name}

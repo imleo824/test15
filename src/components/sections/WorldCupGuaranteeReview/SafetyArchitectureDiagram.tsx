@@ -63,13 +63,20 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
 ];
 
 export const SafetyArchitectureDiagram: React.FC = () => {
+  const apertureWidths = ["lg:w-full", "lg:w-[94%]", "lg:w-[88%]", "lg:w-[82%]"];
+
   return (
-    <div id="section-4.0-arch" className="bg-[#faf9f6] scroll-mt-18">
-      {/* 极简标题栏（与 2.0 会员云盾三层架构保持统一） */}
-      <div className="flex flex-wrap items-baseline justify-between gap-3 px-4 sm:px-5 py-3.5 bg-[#efece4]">
-        <span className="text-[16.5px] font-bold text-[#141413] tracking-tight">
-          L0–L3 四道安全防线架构
-        </span>
+    <div id="section-4.0-arch" className="bg-[#efece4] p-5 sm:p-6 border-t border-[#d9d2c5] space-y-5 scroll-mt-18">
+      {/* 标题与图例 */}
+      <div className="flex flex-wrap items-baseline justify-between gap-3 pb-3 border-b border-[#d9d2c5]">
+        <div className="flex flex-wrap items-baseline gap-2.5">
+          <span className="text-[16.5px] font-bold text-[#141413] tracking-tight">
+            L0–L3 纵深防御屏障（Defense-in-Depth）
+          </span>
+          <span className="text-[13.5px] text-[#423e3a]">
+            逐层收窄高敏信息暴露面，单一防线失守仍由下层兜底
+          </span>
+        </div>
         <div className="flex items-center gap-5 text-[13.5px] font-medium text-[#423e3a]">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 bg-[#9a3412] inline-block" />
@@ -82,107 +89,66 @@ export const SafetyArchitectureDiagram: React.FC = () => {
         </div>
       </div>
 
-      {/* 自上而下四层结构矩阵 */}
-      <div className="bg-[#faf9f6]">
-        {/* 桌面端列头 */}
-        <div className="hidden lg:grid lg:grid-cols-[204px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_168px] gap-x-6 px-5 py-3 border-b border-[#d9d2c5] bg-[#faf9f6] text-[14px] font-bold text-[#423e3a]">
-          <div>防线层级 · 定位</div>
-          <div>改造前问题</div>
-          <div>核心变化</div>
-          <div>解决效果</div>
-          <div className="text-right">当前状态</div>
-        </div>
+      {/* 自外向内逐层收窄的四道屏障（桌面端呈现递进防御宽度） */}
+      <div className="space-y-3 flex flex-col items-center">
+        {DEFENSE_LAYERS.map((layer, idx) => {
+          const isExecuting = layer.status === "执行中";
+          const accentText = isExecuting ? "text-[#1b3b82]" : "text-[#9a3412]";
+          const accentBorder = isExecuting ? "border-l-[#1b3b82]" : "border-l-[#9a3412]";
+          const widthClass = apertureWidths[idx];
 
-        <div className="divide-y divide-[#e5dfd4]">
-          {DEFENSE_LAYERS.map((layer) => {
-            const isExecuting = layer.status === "执行中";
-            return (
-              <div
-                key={layer.level}
-                className={`px-4 sm:px-5 py-4.5 lg:grid lg:grid-cols-[204px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_168px] gap-x-6 gap-y-3 items-start ${
-                  layer.isFoundation ? "bg-[#efece4]/50" : "bg-[#faf9f6]"
-                }`}
-              >
-                {/* 第 1 列：层级定位 + 锚点 */}
-                <div className="flex items-start justify-between gap-3 lg:block">
-                  <a href={layer.anchor} className="group inline-flex flex-col gap-0.5 no-underline">
-                    <div className="flex items-center gap-2 tabular-nums">
-                      <span
-                        className={`w-2 h-2 shrink-0 ${
-                          isExecuting ? "bg-[#1b3b82]" : "bg-[#9a3412]"
-                        }`}
-                        aria-hidden="true"
-                      />
-                      <span
-                        className={`text-[13.5px] font-bold ${
-                          isExecuting ? "text-[#1b3b82]" : "text-[#9a3412]"
-                        }`}
-                      >
-                        {layer.level}
-                      </span>
-                      <span className="font-display text-[17.5px] font-bold text-[#141413] group-hover:text-[#1b3b82]">
-                        {layer.name}
-                      </span>
-                    </div>
-                    <div className="text-[13.5px] font-semibold text-[#423e3a] pl-4">
-                      {layer.focus} <span className="text-[#1b3b82]">↘</span>
-                    </div>
-                  </a>
-
-                  {/* 移动端状态 */}
-                  <div className="lg:hidden text-right shrink-0">
-                    <span
-                      className={`text-[13.5px] font-bold ${
-                        isExecuting ? "text-[#1b3b82]" : "text-[#9a3412]"
-                      }`}
-                    >
-                      {layer.status}
-                    </span>
-                    <div className="text-[13.5px] text-[#423e3a] mt-0.5">{layer.statusDetail}</div>
-                  </div>
-                </div>
-
-                {/* 第 2 列：改造前问题 */}
-                <div className="space-y-0.5">
-                  <div className="lg:hidden text-[13.5px] font-bold text-[#4f4a45]">改造前问题</div>
-                  <p className="text-[14.5px] text-[#423e3a] leading-[1.68]">
-                    {highlightNumbers(layer.problem)}
-                  </p>
-                </div>
-
-                {/* 第 3 列：核心变化 */}
-                <div className="space-y-0.5">
-                  <div className="lg:hidden text-[13.5px] font-bold text-[#141413]">核心变化</div>
-                  <p className="text-[14.5px] text-[#141413] font-medium leading-[1.68]">
-                    {highlightNumbers(layer.change)}
-                  </p>
-                </div>
-
-                {/* 第 4 列：解决效果 */}
-                <div className="space-y-0.5">
-                  <div className="lg:hidden text-[13.5px] font-bold text-[#1b3b82]">解决效果</div>
-                  <p className="text-[14.5px] text-[#292524] leading-[1.68]">
-                    {highlightNumbers(layer.outcome)}
-                  </p>
-                </div>
-
-                {/* 第 5 列：当前状态 */}
-                <div className="hidden lg:flex flex-col items-end text-right gap-0.5">
-                  <span
-                    className={`text-[14.5px] font-bold ${
-                      isExecuting ? "text-[#1b3b82]" : "text-[#9a3412]"
-                    }`}
-                  >
-                    {layer.status}
+          return (
+            <div
+              key={layer.level}
+              className={`w-full ${widthClass} bg-[#faf9f6] border border-[#d9d2c5] border-l-[4px] ${accentBorder} px-4 sm:px-5 py-4 space-y-2.5`}
+            >
+              {/* 层级头部 + 跳转锚点 + 状态 */}
+              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#e5dfd4]">
+                <a href={layer.anchor} className="group inline-flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 no-underline">
+                  <span className={`text-[14px] font-bold tabular-nums ${accentText}`}>
+                    {layer.level} 防线
                   </span>
-                  <span className="text-[13.5px] text-[#423e3a] leading-snug">
-                    {layer.statusDetail}
+                  <span className="font-display text-[17px] font-bold text-[#141413] group-hover:text-[#1b3b82]">
+                    {layer.name}
                   </span>
+                  <span className="text-[13.5px] font-medium text-[#423e3a]">
+                    · {layer.focus} <span className="text-[#1b3b82]">↘</span>
+                  </span>
+                </a>
+
+                <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-[13.5px]">
+                  <span className={`font-bold ${accentText}`}>{layer.status}</span>
+                  <span className="text-[#4f4a45]">{layer.statusDetail}</span>
                 </div>
               </div>
-            );
-          })}
-        </div>
+
+              {/* 层内三列因果摘要 */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-x-5 gap-y-2 text-[14px] leading-[1.62]">
+                <div>
+                  <span className="text-[12.5px] font-bold text-[#4f4a45] block mb-0.5">改造前缺口</span>
+                  <p className="text-[#423e3a]">{highlightNumbers(layer.problem)}</p>
+                </div>
+                <div>
+                  <span className="text-[12.5px] font-bold text-[#141413] block mb-0.5">防御措施</span>
+                  <p className="text-[#141413] font-medium">{highlightNumbers(layer.change)}</p>
+                </div>
+                <div>
+                  <span className={`text-[12.5px] font-bold block mb-0.5 ${accentText}`}>收敛效果</span>
+                  <p className="text-[#292524]">{highlightNumbers(layer.outcome)}</p>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* 底部收敛终点提示 */}
+      <div className="pt-1 flex items-center justify-center gap-3 text-[13.5px] text-[#423e3a] tabular-nums">
+        <span className="h-[1px] w-10 bg-[#bfb7a8]" aria-hidden="true" />
+        <span>
+          最终收口目标：<strong className="text-[#1b3b82] font-semibold">明文查看日均 0–2 条</strong> · 高敏审核 <strong className="text-[#1b3b82] font-semibold">100% 线上留痕</strong>
+        </span>
+        <span className="h-[1px] w-10 bg-[#bfb7a8]" aria-hidden="true" />
       </div>
     </div>
   );

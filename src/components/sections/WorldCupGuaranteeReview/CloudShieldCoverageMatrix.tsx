@@ -331,27 +331,50 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
       {/* ===================== 4 色态覆盖矩阵 ===================== */}
       <div className="w-full bg-[#efece4] p-5 sm:p-6 lg:p-7 lg:min-h-[calc(100vh-88px)] flex flex-col gap-5 print:min-h-0">
-        {/* 顶部图例 */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-2 shrink-0">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14.5px] sm:text-[15.5px] text-[#292524] font-medium">
-            {([2, 1] as const).map((tier) => (
-              <span key={tier} className="inline-flex items-center gap-2">
-                <span className={`w-4 h-4 inline-block shrink-0 ${TIER_STYLES[tier].swatch}`} />
-                <span>{TIER_STYLES[tier].label}</span>
-              </span>
-            ))}
-            <span className="inline-flex items-center gap-2 text-[#9a3412]">
-              <span className={`w-4 h-4 inline-block shrink-0 ${PENDING_STYLE.swatch}`} />
-              <span>{PENDING_STYLE.label}</span>
-            </span>
-            <span className="inline-flex items-center gap-2 text-[#4f4a45]">
-              <span className="w-4 h-4 bg-[#e6e0d5] text-[#4f4a45] inline-flex items-center justify-center shrink-0 text-[13px]">
-                —
-              </span>
-              <span>暂不涉及</span>
-            </span>
-          </div>
-        </div>
+        {/* 顶部图例 + 实时汇总统计（由矩阵数据自动计算，避免口径遗漏） */}
+        {(() => {
+          const allGameCells = GAME_ROWS.flatMap((row) => Object.values(row.coverage));
+          const stableCount = allGameCells.filter((c) => c.status === 2).length;
+          const tuningCount = allGameCells.filter((c) => c.status === 1).length;
+          const pendingCount = allGameCells.filter((c) => c.status === "pending").length;
+          const globalStable = GLOBAL_COLS.filter((c) => c.status === 2).length;
+          const globalTuning = GLOBAL_COLS.filter((c) => c.status === 1).length;
+          return (
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#d9d2c5] shrink-0">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14.5px] sm:text-[15px] text-[#292524] font-medium">
+                {([2, 1] as const).map((tier) => (
+                  <span key={tier} className="inline-flex items-center gap-2">
+                    <span className={`w-4 h-4 inline-block shrink-0 ${TIER_STYLES[tier].swatch}`} />
+                    <span>{TIER_STYLES[tier].label}</span>
+                  </span>
+                ))}
+                <span className="inline-flex items-center gap-2 text-[#9a3412]">
+                  <span className={`w-4 h-4 inline-block shrink-0 ${PENDING_STYLE.swatch}`} />
+                  <span>{PENDING_STYLE.label}</span>
+                </span>
+                <span className="inline-flex items-center gap-2 text-[#4f4a45]">
+                  <span className="w-4 h-4 bg-[#e6e0d5] text-[#4f4a45] inline-flex items-center justify-center shrink-0 text-[13px]">
+                    —
+                  </span>
+                  <span>暂不涉及</span>
+                </span>
+              </div>
+              <div className="text-[13.5px] sm:text-[14px] text-[#423e3a] tabular-nums whitespace-nowrap">
+                <span className="font-semibold text-[#141413]">玩法格（01–09）：</span>
+                <span className="font-bold text-[#1b3b82]">稳定 {stableCount}</span>
+                <span className="mx-1.5 text-[#bfb7a8]">·</span>
+                <span>待优 {tuningCount}</span>
+                <span className="mx-1.5 text-[#bfb7a8]">·</span>
+                <span className="font-bold text-[#9a3412]">待补 {pendingCount}</span>
+                <span className="mx-2.5 text-[#d9d2c5]">|</span>
+                <span className="font-semibold text-[#141413]">通用列（10–16）：</span>
+                <span className="font-bold text-[#1b3b82]">稳定 {globalStable}</span>
+                <span className="mx-1.5 text-[#bfb7a8]">·</span>
+                <span>待优 {globalTuning}</span>
+              </div>
+            </div>
+          );
+        })()}
 
         {/* 17 列统一矩阵（宽度与全局版心一致，纵向撑满容器高度） */}
         <div className="flex-1 flex flex-col overflow-x-auto">
@@ -394,12 +417,21 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             ))}
 
             {/* 第 2–9 行：8 个游戏 + 01–09 覆盖状态格 */}
-            {GAME_ROWS.map((row, rIdx) => (
+            {GAME_ROWS.map((row, rIdx) => {
+              const cells = Object.values(row.coverage);
+              const applicable = cells.filter((c) => c.status !== "none").length;
+              const covered = cells.filter((c) => c.status === 1 || c.status === 2).length;
+              return (
               <React.Fragment key={row.id}>
                 <div
-                  className={`col-start-1 ${ROW_START[rIdx + 1]} bg-[#faf9f6] px-2 flex items-center justify-center text-base sm:text-lg xl:text-[20px] font-bold text-[#141413] tracking-wide whitespace-nowrap`}
+                  className={`col-start-1 ${ROW_START[rIdx + 1]} bg-[#faf9f6] px-2 flex flex-col items-center justify-center gap-0.5 whitespace-nowrap`}
                 >
-                  {row.name}
+                  <span className="text-base sm:text-lg xl:text-[19px] font-bold text-[#141413] tracking-wide leading-tight">
+                    {row.name}
+                  </span>
+                  <span className="text-[12px] font-medium text-[#4f4a45] tabular-nums leading-none">
+                    已覆盖 {covered}/{applicable}
+                  </span>
                 </div>
 
                 {GAME_TECH_COLS.map((col, cIdx) => {
@@ -437,7 +469,8 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                   );
                 })}
               </React.Fragment>
-            ))}
+              );
+            })}
 
             {/* 10–16 列：跨全部 8 行游戏的纵向贯通立柱 */}
             {GLOBAL_COLS.map((col, gIdx) => {
@@ -472,13 +505,13 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         )}
       </p>
 
-      {/* 提升系统出单（原 5.2 移入 2.2 下方） */}
-      <div className="pt-4 space-y-4">
+      {/* 提升系统出单（独立分割为「目标规划」子模块，与上方现状矩阵区分） */}
+      <div className="pt-7 mt-2 border-t border-[#d9d2c5] space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
           <div className="flex items-baseline gap-2.5">
-            <span className="text-[14px] font-bold text-[#1b3b82]">目标演进</span>
+            <span className="text-[13.5px] font-bold text-[#0f766e]">目标规划</span>
             <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">
-              提升系统出单
+              提升系统直出比例（与上方现状矩阵独立）
             </h4>
           </div>
           <span className="text-[14px] text-[#423e3a]">

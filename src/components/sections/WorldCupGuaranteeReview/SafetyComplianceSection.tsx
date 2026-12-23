@@ -237,7 +237,7 @@ export const SafetyComplianceSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <p className="text-[13.5px] text-[#423e3a] leading-[1.62] pt-3 border-t border-[#d9d2c5]/70 xl:min-h-[45px]">
+                  <p className="text-[13.5px] text-[#423e3a] leading-[1.62] pt-3 border-t border-[#d9d2c5] xl:min-h-[45px]">
                     {highlightNumbers(card.note)}
                   </p>
                 </div>

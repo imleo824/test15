@@ -445,8 +445,8 @@ export const AnnualSummarySection: React.FC = () => {
                       key={`${concept.index}-${pt.label}`}
                       className={`${colPos} ${pointRowClasses[pIdx]} border-l border-l-[#e5dfd4] ${
                         isFirst
-                          ? "border-t border-t-[#e5dfd4] pt-3.5"
-                          : "border-t border-t-[#e5dfd4]/60 pt-3.5"
+                          ? "border-t border-t-[#d9d2c5] pt-3.5"
+                          : "border-t border-t-[#e5dfd4] pt-3.5"
                       } ${isLast ? "pb-5" : "pb-3.5"} px-5 xl:px-6 flex flex-col justify-start text-[14.5px] xl:text-[15px] leading-[1.68] tabular-nums`}
                     >
                       <div className="font-bold text-[#141413] mb-0.5">
@@ -463,9 +463,9 @@ export const AnnualSummarySection: React.FC = () => {
             );
           })}
 
-          {/* Row 6: 现在做法 */}
-          <div className="col-start-1 row-start-6 border-t border-t-[#e5dfd4] px-4 py-5 flex items-start">
-            <span className="text-[15px] font-bold text-[#141413] leading-snug">
+          {/* Row 6: 现在做法（顶线蓝标 + 浅蓝纸底色，与上方问题分析形成清晰转折） */}
+          <div className="col-start-1 row-start-6 bg-[#eff2f7] border-t-2 border-t-[#1b3b82] px-4 py-5 flex items-start">
+            <span className="text-[15px] font-bold text-[#1b3b82] leading-snug">
               现在做法
             </span>
           </div>
@@ -475,7 +475,7 @@ export const AnnualSummarySection: React.FC = () => {
             return (
               <div
                 key={`now-${concept.index}`}
-                className={`${colPos} row-start-6 border-t border-t-[#e5dfd4] border-l border-l-[#e5dfd4] px-5 xl:px-6 py-5 flex flex-col gap-1.5`}
+                className={`${colPos} row-start-6 bg-[#eff2f7] border-t-2 border-t-[#1b3b82] border-l border-l-[#faf9f6] px-5 xl:px-6 py-5 flex flex-col gap-1.5`}
               >
                 <div className="text-[16px] font-bold text-[#1b3b82] leading-snug">
                   {concept.nowTitle}
@@ -631,6 +631,38 @@ export const AnnualSummarySection: React.FC = () => {
           <p className="text-[15.5px] sm:text-[16px] text-[#423e3a] leading-relaxed font-normal">
             {highlightNumbers("待改进项：[[人工审核差错率仍明显高于系统]]（11 月实测人工 [[0.764%]] vs 系统 [[0.071%]]；12 月为暂估口径，待月底结束后更新）。")}
           </p>
+        </div>
+
+        {/* 一屏总览：年初 → 年末（Q4）哑铃对比带（按各自实测数值等比绘制，先看方向与幅度） */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-y lg:divide-y-0 divide-[#d9d2c5] border-y border-[#d9d2c5] bg-[#efece4] tabular-nums">
+          {[
+            { label: "在职人数", from: "524", to: "356 人", pct: "-32.1%", fromPos: 92, toPos: 62 },
+            { label: "人均单量", from: "9,323", to: "13,723", pct: "+47.2%", fromPos: 62, toPos: 92 },
+            { label: "单均时长", from: "4.13", to: "2.96 分", pct: "-28.2%", fromPos: 92, toPos: 66 },
+            { label: "差错比例", from: "0.146%", to: "0.070%", pct: "-52.1%", fromPos: 92, toPos: 44 },
+            { label: "系统规则", from: "21", to: "52 项", pct: "+147.6%", fromPos: 37, toPos: 92 },
+            { label: "风控特征", from: "40", to: "108 项", pct: "+170.0%", fromPos: 34, toPos: 92 },
+          ].map((k) => {
+            const minX = Math.min(k.fromPos, k.toPos);
+            const maxX = Math.max(k.fromPos, k.toPos);
+            return (
+              <div key={k.label} className="px-3.5 py-3.5 flex flex-col gap-1.5">
+                <div className="flex items-baseline justify-between gap-1.5">
+                  <span className="text-[13px] font-semibold text-[#423e3a]">{k.label}</span>
+                  <span className="text-[14.5px] font-bold text-[#1b3b82]">{k.pct}</span>
+                </div>
+                <div className="text-[13.5px] text-[#4f4a45] whitespace-nowrap">
+                  {k.from} → <strong className="text-[#141413] font-bold">{k.to}</strong>
+                </div>
+                <svg viewBox="0 0 100 10" className="w-full h-2.5 mt-0.5 block" aria-hidden="true">
+                  <line x1="0" y1="5" x2="100" y2="5" stroke="#d9d2c5" strokeWidth="1.5" />
+                  <line x1={minX} y1="5" x2={maxX} y2="5" stroke="#1b3b82" strokeWidth="2.5" />
+                  <circle cx={k.fromPos} cy="5" r="2.6" fill="#efece4" stroke="#6e675e" strokeWidth="1.5" />
+                  <circle cx={k.toPos} cy="5" r="3.2" fill="#1b3b82" />
+                </svg>
+              </div>
+            );
+          })}
         </div>
 
         <div className="space-y-3">

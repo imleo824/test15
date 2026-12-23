@@ -206,42 +206,12 @@ export const SportsTopLevelArchitecture: React.FC = () => {
           rightContent={<SectionTrail nodes={SPECIAL_PROJECT_NODES} currentIndex={0} />}
         />
 
-        <ReportTableFrame>
-          <table className="report-standard-table report-standard-table--compact report-standard-table--dense w-full text-left border-collapse min-w-[760px]">
-            <thead>
-              <tr>
-                <th className="w-[15%]">核心流程</th>
-                <th className="w-[31%]">原来做法</th>
-                <th className="w-[54%]">现在机制（含已上线规则与工具）</th>
-              </tr>
-            </thead>
-            <tbody className="tabular-nums text-[14.5px]">
-              {sportsProcessRows.map((row) => (
-                <tr key={row.id}>
-                  <td className="align-top font-bold text-[#141413] whitespace-nowrap">
-                    <span className="text-[#1b3b82] font-semibold text-[13.5px] mr-1.5">
-                      {row.id}
-                    </span>
-                    {row.stage}
-                  </td>
-                  <td className="text-[#423e3a] align-top leading-relaxed">
-                    {row.before}
-                  </td>
-                  <td className="text-[#141413] align-top leading-relaxed">
-                    {highlightNumbers(row.now)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </ReportTableFrame>
-
         <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
           {highlightNumbers("注：体育占全网 Q3 拦截额 [[46.60%]]（02 口径，占整体审核单量约 [[40%+]]）；Q4「先 C 后 B」全量运行下，C 端本地规则拦截占比 [[68.4%]]、B 端 API 策略拦截占比 [[31.6%]]。")}
         </p>
       </div>
 
-      {/* 流程图画幅 */}
+      {/* 流程图画幅（先看流程架构，再查下方对照表与样例明细） */}
       <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-[#efece4] px-4 py-4 sm:px-5 lg:px-6 lg:py-4 gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-1 shrink-0">
           <span className="text-[15.5px] font-bold text-[#141413] tracking-tight">
@@ -568,10 +538,42 @@ export const SportsTopLevelArchitecture: React.FC = () => {
         </div>
       </div>
 
+      {/* 六步流程对照表 */}
+      <ReportTableFrame>
+        <table className="report-standard-table report-standard-table--compact report-standard-table--dense w-full text-left border-collapse min-w-[760px]">
+          <thead>
+            <tr>
+              <th className="w-[15%]">核心流程</th>
+              <th className="w-[31%]">原来做法</th>
+              <th className="w-[54%]">现在机制（含已上线规则与工具）</th>
+            </tr>
+          </thead>
+          <tbody className="tabular-nums text-[14.5px]">
+            {sportsProcessRows.map((row) => (
+              <tr key={row.id}>
+                <td className="align-top font-bold text-[#141413] whitespace-nowrap">
+                  <span className="text-[#1b3b82] font-semibold text-[13.5px] mr-1.5">
+                    {row.id}
+                  </span>
+                  {row.stage}
+                </td>
+                <td className="text-[#423e3a] align-top leading-relaxed">
+                  {row.before}
+                </td>
+                <td className="text-[#141413] align-top leading-relaxed">
+                  {highlightNumbers(row.now)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </ReportTableFrame>
+
       {/* 排查样例明细（直接展示，便于汇报投屏查阅） */}
-      <div className="report-module-stack pt-2">
+      <div className="report-module-stack pt-4 border-t border-[#d9d2c5]">
         <ReportSubmoduleHeader
-          title="02 C端策略 · 样例 01 · 同局关联下注排查账单（member_001 / member_002 · 元）"
+          title="附表 · 样例 01 · 同局关联下注排查账单（member_001 / member_002 · 元）"
+          rightContent="02 C 端策略示例"
         />
         <ReportTableFrame>
           <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[1080px] tabular-nums">
@@ -628,7 +630,10 @@ export const SportsTopLevelArchitecture: React.FC = () => {
           </table>
         </ReportTableFrame>
 
-        <ReportSubmoduleHeader title="03 B端API · 样例 02 · 优势赔率实时比对记录" />
+        <ReportSubmoduleHeader
+          title="附表 · 样例 02 · 优势赔率实时比对记录"
+          rightContent="03 B 端 API 示例"
+        />
         <ReportTableFrame>
           <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[820px] tabular-nums">
             <thead>
@@ -662,7 +667,10 @@ export const SportsTopLevelArchitecture: React.FC = () => {
           </table>
         </ReportTableFrame>
 
-        <ReportSubmoduleHeader title="03 B端API · 样例 03 · 卡危险球排查统计" />
+        <ReportSubmoduleHeader
+          title="附表 · 样例 03 · 卡危险球排查统计"
+          rightContent="03 B 端 API 示例"
+        />
         <ReportTableFrame>
           <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[680px] tabular-nums">
             <thead>

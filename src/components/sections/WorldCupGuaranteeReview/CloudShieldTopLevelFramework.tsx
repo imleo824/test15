@@ -104,47 +104,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
       />
 
       <div className="report-module-stack">
-        <ReportTableFrame>
-          <table className="report-standard-table report-standard-table--compact report-standard-table--dense w-full text-left border-collapse min-w-[760px]">
-            <thead>
-              <tr>
-                <th className="w-[13%]">核心流程</th>
-                <th className="w-[9%]">状态</th>
-                <th className="w-[31%]">原来做法</th>
-                <th className="w-[47%]">现在机制</th>
-              </tr>
-            </thead>
-            <tbody className="tabular-nums">
-              {coreProcessRows.map((row) => (
-                <tr key={row.id} className={row.status === "新增" ? "bg-[#efece4]/55" : undefined}>
-                  <td className="align-top font-bold text-[#141413] whitespace-nowrap">
-                    <span className="text-[#1b3b82] font-semibold text-[14px] mr-1.5">
-                      {row.id}
-                    </span>
-                    {row.stage}
-                  </td>
-                  <td
-                    className={`align-top whitespace-nowrap ${
-                      row.status === "新增"
-                        ? "font-semibold text-[#1b3b82]"
-                        : "font-medium text-[#423e3a]"
-                    }`}
-                  >
-                    {row.status}
-                  </td>
-                  <td className="text-[#423e3a] align-top leading-snug">
-                    {row.before}
-                  </td>
-                  <td className="text-[#141413] align-top leading-snug">
-                    {highlightNumbers(row.now)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </ReportTableFrame>
-
-      {/* 流程图画幅 + 底部规则保密防护备注 */}
+      {/* 流程图画幅（先看全局流转图，再对照下方重构明细表） */}
       <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-[#efece4] px-4 py-4 sm:px-6 lg:px-7 lg:py-5 gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-1 shrink-0">
           <span className="text-[16px] font-bold text-[#141413] tracking-tight">
@@ -500,7 +460,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
         </div>
 
         {/* 备注说明：整体体系规则保密防护机制 */}
-        <div className="pt-2 shrink-0 space-y-2.5">
+        <div className="pt-4 mt-1 border-t border-[#d9d2c5] shrink-0 space-y-2.5">
           <div className="text-[15px] font-bold text-[#141413] tracking-tight">
             备注 · 云盾体系规则保密防护
           </div>
@@ -520,6 +480,47 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </div>
         </div>
       </div>
+
+        {/* 六步流程改造明细对照表 */}
+        <ReportTableFrame>
+          <table className="report-standard-table report-standard-table--compact report-standard-table--dense w-full text-left border-collapse min-w-[760px]">
+            <thead>
+              <tr>
+                <th className="w-[13%]">核心流程</th>
+                <th className="w-[9%]">状态</th>
+                <th className="w-[31%]">原来做法</th>
+                <th className="w-[47%]">现在机制</th>
+              </tr>
+            </thead>
+            <tbody className="tabular-nums">
+              {coreProcessRows.map((row) => (
+                <tr key={row.id} className={row.status === "新增" ? "bg-[#eff2f7]" : undefined}>
+                  <td className="align-top font-bold text-[#141413] whitespace-nowrap">
+                    <span className="text-[#1b3b82] font-semibold text-[14px] mr-1.5">
+                      {row.id}
+                    </span>
+                    {row.stage}
+                  </td>
+                  <td
+                    className={`align-top whitespace-nowrap ${
+                      row.status === "新增"
+                        ? "font-semibold text-[#1b3b82]"
+                        : "font-medium text-[#423e3a]"
+                    }`}
+                  >
+                    {row.status}
+                  </td>
+                  <td className="text-[#423e3a] align-top leading-snug">
+                    {row.before}
+                  </td>
+                  <td className="text-[#141413] align-top leading-snug">
+                    {highlightNumbers(row.now)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </ReportTableFrame>
     </div>
     </div>
   );
