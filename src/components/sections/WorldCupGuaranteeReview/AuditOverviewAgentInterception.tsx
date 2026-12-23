@@ -8,6 +8,7 @@ import {
   CartesianGrid,
   Tooltip,
   LabelList,
+  ReferenceLine,
 } from "recharts";
 import { highlightNumbers, AUDIT_OVERVIEW_NODES } from "./utils";
 import {
@@ -295,10 +296,10 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         </p>
       </div>
 
-      {/* 结构结论先行 + 三项核心指标 */}
-      <div className="bg-[#efece4] px-6 sm:px-8 py-6 space-y-5">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-6 tabular-nums">
-          <div className="space-y-1.5">
+      {/* 结构结论先行 + 三项核心指标（开放纸面顶线带，避免与下方构成区叠成双层重色块） */}
+      <div className="border-t-2 border-t-[#141413] border-b border-[#d9d2c5] py-5 space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-5 divide-y sm:divide-y-0 sm:divide-x divide-[#e5dfd4] tabular-nums">
+          <div className="space-y-1.5 pt-1 sm:pt-0">
             <div className="text-[14px] font-medium text-[#423e3a]">
               全年代理累计拦截（Q3 5,646.3 万* · Q4 3,245.0 万）
             </div>
@@ -310,7 +311,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
             </div>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-7">
             <div className="text-[14px] font-medium text-[#423e3a]">核心拦截项（基础 + 额外佣金）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#1b3b82] leading-none">66.90%</strong>
@@ -319,17 +320,17 @@ export const AuditOverviewAgentInterception: React.FC = () => {
             <div className="text-[13.5px] text-[#423e3a] pt-0.5">额外 38.59% · 基础 28.31%</div>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-7">
             <div className="text-[14px] font-medium text-[#423e3a]">年内异常峰值（8 月单月）</div>
             <div className="flex items-baseline gap-3">
-              <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">2,855.5 万</strong>
+              <strong className="text-2xl sm:text-[28px] font-bold text-[#9a3412] leading-none">2,855.5 万</strong>
               <span className="text-[14px] text-[#423e3a]">占全年 16.10%</span>
             </div>
             <div className="text-[13.5px] text-[#423e3a] pt-0.5">7 月人头费单月占全年 48.01%</div>
           </div>
         </div>
 
-        <p className="text-[15px] text-[#292524] leading-[1.72] border-t border-[#d9d2c5] pt-3.5">
+        <p className="text-[15px] text-[#292524] leading-[1.72] border-t border-dashed border-[#d9d2c5] pt-3.5">
           {highlightNumbers("波动原因：8 月集中清查 [[MK 真人代理佣金]]，单月拦截升至 2,855.5 万；7 月杯赛拉新期间，[[人头费拦截升至 530.5 万]]；Q4 代理云盾及对倒模型上线后，拦截额逐月降至 1,015.0 万。")}
         </p>
       </div>
@@ -377,6 +378,19 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 itemStyle={chartTooltipItemStyle}
                 formatter={(val: any, name: any) => [`${Number(val).toFixed(1)} 万`, name]}
               />
+              <ReferenceLine
+                y={1478.3}
+                stroke="#9a3412"
+                strokeDasharray="4 3"
+                strokeWidth={1.2}
+                label={{
+                  value: "月均 1,478.3",
+                  position: "insideTopRight",
+                  fill: "#9a3412",
+                  fontSize: 12.5,
+                  fontWeight: 600,
+                }}
+              />
               <Bar
                 dataKey="commission"
                 name="佣金（基础+额外）"
@@ -401,17 +415,18 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 <LabelList
                   dataKey="totalVal"
                   position="top"
-                  content={({ x, y, width, value }: any) => {
+                  content={({ x, y, width, value, index }: any) => {
                     const num = Number(value);
                     const isMax = num === maxMonthTotal;
+                    const isQ4Tail = index === processedData.length - 1;
                     return (
                       <text
                         x={Number(x) + Number(width) / 2}
                         y={Number(y) - 7}
                         textAnchor="middle"
-                        fill={isMax ? chartColors.blue : chartColors.ink}
+                        fill={isMax ? "#9a3412" : isQ4Tail ? "#0f766e" : chartColors.ink}
                         fontSize={13}
-                        fontWeight={isMax ? 700 : 600}
+                        fontWeight={isMax || isQ4Tail ? 700 : 600}
                         fontFamily="var(--font-sans, sans-serif)"
                       >
                         {num.toFixed(1)}
@@ -425,10 +440,15 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         </div>
       </ReportChartCard>
 
-      <div className="bg-[#efece4] p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1 border-b border-[#d9d2c5]">
-          <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">七大类金额结构分布（1–12 月 · 按占比排序）</h5>
-          <span className="text-[13.5px] text-[#423e3a] tabular-nums">合计 17,739.2 万</span>
+      {/* 七大类作弊结构：按「佣金类 / 活动与存款类 / 人头费及其他」三群收束呈现 */}
+      <div className="bg-[#efece4] border-t-2 border-t-[#1b3b82] p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#d9d2c5]">
+          <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">
+            七大类金额结构分布（1–12 月 · 三域归类）
+          </h5>
+          <span className="text-[13.5px] text-[#423e3a] tabular-nums">
+            佣金 66.90% · 活动拉新 26.86% · 人头费及其他 6.33%
+          </span>
         </div>
         <div className="space-y-3 pt-1">
           {CATEGORY_STRUCTURE_23.map((cat) => {
@@ -531,7 +551,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
             </tbody>
             <tfoot className="tabular-nums text-[#141413] font-semibold">
               <tr className="bg-[#f3f0e8]">
-                <td className="px-3 py-2.5 text-left font-semibold">小计</td>
+                <td className="px-3 py-2.5 text-left font-semibold">合计</td>
                 <td className="pl-2 pr-4 py-2.5 text-right font-semibold text-[#141413]">17,739.2</td>
                 <td className="px-1.5 py-2.5 text-right text-[#292524]">5,022.5</td>
                 <td className="pl-1.5 pr-4 py-2.5 text-right text-[#423e3a]">100.00%</td>
@@ -549,7 +569,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 <td className="pl-1.5 pr-3 py-2.5 text-right text-[#423e3a]">100.00%</td>
               </tr>
               <tr className="bg-[#efece4] font-semibold">
-                <td className="px-3 py-2.5 text-left font-semibold text-[#141413]">总计</td>
+                <td className="px-3 py-2.5 text-left font-semibold text-[#141413]">占总计比</td>
                 <td className="pl-2 pr-4 py-2.5 text-right font-semibold text-[#1b3b82]">17,739.2</td>
                 <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">28.31%</td>
                 <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right font-bold text-[#1b3b82]">38.59%</td>

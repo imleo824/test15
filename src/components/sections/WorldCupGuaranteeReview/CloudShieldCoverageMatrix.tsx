@@ -247,6 +247,7 @@ const ROW_START = [
   "row-start-7",
   "row-start-8",
   "row-start-9",
+  "row-start-10",
 ] as const;
 
 const CheckMark: React.FC<{ size?: "sm" | "lg" }> = ({ size = "sm" }) => (
@@ -331,7 +332,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
       />
 
       {/* ===================== 4 色态覆盖矩阵 ===================== */}
-      <div className="w-full bg-[#efece4] p-5 sm:p-6 lg:p-7 lg:min-h-[calc(100vh-88px)] flex flex-col gap-5 print:min-h-0">
+      <div className="w-full bg-[#efece4] border-t-2 border-t-[#141413] p-5 sm:p-6 lg:p-7 lg:min-h-[calc(100vh-88px)] flex flex-col gap-5 print:min-h-0">
         {/* 顶部图例 + 实时汇总统计（由矩阵数据自动计算，避免口径遗漏） */}
         {(() => {
           const allGameCells = GAME_ROWS.flatMap((row) => Object.values(row.coverage));
@@ -377,18 +378,31 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           );
         })()}
 
-        {/* 17 列统一矩阵（宽度与全局版心一致，纵向撑满容器高度） */}
+        {/* 17 列统一矩阵（宽度与全局版心一致，新增分组顶标区分 01–09 分游戏格与 10–16 全游戏立柱） */}
         <div className="flex-1 flex flex-col overflow-x-auto">
-          <div className="flex-1 w-full min-w-[980px] lg:min-w-0 grid grid-cols-[88px_repeat(16,minmax(0,1fr))] xl:grid-cols-[104px_repeat(16,minmax(0,1fr))] grid-rows-[auto_repeat(8,minmax(58px,1fr))] lg:grid-rows-[auto_repeat(8,minmax(64px,1fr))] gap-1.5 xl:gap-2 items-stretch">
-            {/* 表头行 */}
-            <div className="col-start-1 row-start-1 bg-[#faf9f6] px-2 py-3 flex items-center justify-center text-[14px] xl:text-base font-bold text-[#423e3a] whitespace-nowrap">
+          <div className="flex-1 w-full min-w-[980px] lg:min-w-0 grid grid-cols-[88px_repeat(16,minmax(0,1fr))] xl:grid-cols-[104px_repeat(16,minmax(0,1fr))] grid-rows-[auto_auto_repeat(8,minmax(56px,1fr))] lg:grid-rows-[auto_auto_repeat(8,minmax(62px,1fr))] gap-1.5 xl:gap-2 items-stretch">
+            {/* 顶分组标头（Row 1） */}
+            <div className="col-start-1 row-start-1 bg-[#faf9f6] border-t-2 border-t-[#4f4a45] px-2 py-2 flex items-center justify-center text-[13px] font-bold text-[#423e3a] whitespace-nowrap">
+              覆盖结构
+            </div>
+            <div className="col-start-2 col-span-9 row-start-1 bg-[#faf9f6] border-t-2 border-t-[#141413] px-3 py-2 flex items-center justify-between gap-2 text-[13.5px] font-bold text-[#141413]">
+              <span>01–09 玩法专项维度</span>
+              <span className="text-[12.5px] font-medium text-[#4f4a45]">分游戏独立校验 · 逐格判定</span>
+            </div>
+            <div className="col-start-11 col-span-7 row-start-1 bg-[#eff2f7] border-t-2 border-t-[#1b3b82] px-3 py-2 flex items-center justify-between gap-2 text-[13.5px] font-bold text-[#1b3b82]">
+              <span>10–16 通用及财务维度</span>
+              <span className="text-[12.5px] font-medium text-[#1b3b82]">全游戏贯通立柱</span>
+            </div>
+
+            {/* 列名表头行（Row 2） */}
+            <div className="col-start-1 row-start-2 bg-[#faf9f6] px-2 py-3 flex items-center justify-center text-[14px] xl:text-base font-bold text-[#423e3a] whitespace-nowrap">
               游戏 ╲ 类别
             </div>
 
             {GAME_TECH_COLS.map((col, cIdx) => (
               <div
                 key={col.key}
-                className={`${COL_START[cIdx + 1]} row-start-1 bg-[#faf9f6] px-0.5 py-2.5 text-center flex flex-col justify-between gap-1.5`}
+                className={`${COL_START[cIdx + 1]} row-start-2 bg-[#faf9f6] px-0.5 py-2.5 text-center flex flex-col justify-between gap-1.5`}
               >
                 <div className="text-[13px] text-[#4f4a45] font-semibold tabular-nums leading-none whitespace-nowrap">
                   {col.num}
@@ -402,7 +416,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             {GLOBAL_COLS.map((col, gIdx) => (
               <div
                 key={col.num}
-                className={`${COL_START[gIdx + 10]} row-start-1 bg-[#faf9f6] px-0.5 py-2.5 text-center flex flex-col justify-between gap-1.5`}
+                className={`${COL_START[gIdx + 10]} row-start-2 bg-[#faf9f6] px-0.5 py-2.5 text-center flex flex-col justify-between gap-1.5`}
               >
                 <div
                   className={`text-[13px] font-semibold tabular-nums leading-none whitespace-nowrap ${
@@ -417,7 +431,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
               </div>
             ))}
 
-            {/* 第 2–9 行：8 个游戏 + 01–09 覆盖状态格 */}
+            {/* 第 3–10 行：8 个游戏 + 01–09 覆盖状态格 */}
             {GAME_ROWS.map((row, rIdx) => {
               const cells = Object.values(row.coverage);
               const applicable = cells.filter((c) => c.status !== "none").length;
@@ -425,7 +439,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
               return (
               <React.Fragment key={row.id}>
                 <div
-                  className={`col-start-1 ${ROW_START[rIdx + 1]} bg-[#faf9f6] px-2 flex flex-col items-center justify-center gap-0.5 whitespace-nowrap`}
+                  className={`col-start-1 ${ROW_START[rIdx + 2]} bg-[#faf9f6] px-2 flex flex-col items-center justify-center gap-0.5 whitespace-nowrap`}
                 >
                   <span className="text-base sm:text-lg xl:text-[19px] font-bold text-[#141413] tracking-wide leading-tight">
                     {row.name}
@@ -441,7 +455,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                     return (
                       <div
                         key={`${row.id}-${col.key}`}
-                        className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 1]} bg-[#e6e0d5] border border-[#d9d2c5] text-[#7a736a] flex items-center justify-center`}
+                        className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 2]} bg-[#e6e0d5] border border-[#d9d2c5] text-[#7a736a] flex items-center justify-center`}
                       >
                         <span className="text-sm select-none">—</span>
                       </div>
@@ -452,7 +466,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                     return (
                       <div
                         key={`${row.id}-${col.key}`}
-                        className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 1]} flex items-center justify-center ${PENDING_STYLE.container}`}
+                        className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 2]} flex items-center justify-center ${PENDING_STYLE.container}`}
                       >
                         <PendingMark />
                       </div>
@@ -463,7 +477,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                   return (
                     <div
                       key={`${row.id}-${col.key}`}
-                      className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 1]} flex items-center justify-center ${tierStyle.container}`}
+                      className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 2]} flex items-center justify-center ${tierStyle.container}`}
                     >
                       <CoveredMark degree={cell.degree} />
                     </div>
@@ -479,7 +493,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                 return (
                   <div
                     key={col.num}
-                    className={`${COL_START[gIdx + 10]} row-start-2 row-span-8 flex items-center justify-center ${PENDING_STYLE.container}`}
+                    className={`${COL_START[gIdx + 10]} row-start-3 row-span-8 flex items-center justify-center ${PENDING_STYLE.container}`}
                   >
                     <PendingMark size="lg" />
                   </div>
@@ -490,7 +504,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
               return (
                 <div
                   key={col.num}
-                  className={`${COL_START[gIdx + 10]} row-start-2 row-span-8 flex items-center justify-center ${tierStyle.container}`}
+                  className={`${COL_START[gIdx + 10]} row-start-3 row-span-8 flex items-center justify-center ${tierStyle.container}`}
                 >
                   <CoveredMark degree={col.degree} size="lg" />
                 </div>

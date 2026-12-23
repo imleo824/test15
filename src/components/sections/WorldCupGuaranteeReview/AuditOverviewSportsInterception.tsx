@@ -376,7 +376,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             </tbody>
             <tfoot className="tabular-nums text-[#141413] font-semibold">
               <tr className="bg-[#f3f0e8]">
-                <td className="text-left font-semibold py-2.5 px-3">小计</td>
+                <td className="text-left font-semibold py-2.5 px-3">合计</td>
                 <td className="text-right tabular-nums text-[#141413] font-semibold py-2.5 pl-2 pr-4">{categoryDetailSubtotal.total}</td>
                 {categoryDetailSubtotal.columns.flatMap((amount, index) => {
                   const isLastCol = index === categoryDetailSubtotal.columns.length - 1;
@@ -387,7 +387,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                 })}
               </tr>
               <tr className="bg-[#efece4] font-semibold">
-                <td className="text-left font-semibold py-2.5 px-3 text-[#141413]">总计</td>
+                <td className="text-left font-semibold py-2.5 px-3 text-[#141413]">占总计比</td>
                 <td className="text-right tabular-nums font-semibold text-[#1b3b82] py-2.5 pl-2 pr-4">{categoryDetailTotalPct.total}</td>
                 {categoryDetailTotalPct.columns.map((pct, index) => {
                   const isLastCol = index === categoryDetailTotalPct.columns.length - 1;

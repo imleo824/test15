@@ -82,12 +82,12 @@ const outcomeScorecards: OutcomeScorecard[] = [
     title: "成本（精简人力）",
     accentClass: "text-[#1b3b82]",
     headline: "-217 人",
-    headlineLabel: "清退外包、远程与低效",
+    headlineLabel: "年度累计清退外包与远程",
     rows: [
       { label: "外包与远程", delta: "-100%", value: "217人 → 0人（133/84）" },
-      { label: "清退低效", delta: "-2.5%", value: "365人 → 356人（-9人）" },
+      { label: "Q4 清退低效", delta: "-2.5%", value: "365人 → 356人（-9人）" },
     ],
-    note: "清退外包、远程与低效人员；外包约省 150 万/月，手审月减约 25 万笔约省 100 万/月。",
+    note: "年度累计清退外包 133、远程 84，另 Q4 清退低效 9 人；外包约省 150 万/月，手审月减约 25 万笔约省 100 万/月。",
   },
   {
     index: "02",
@@ -151,54 +151,100 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         outcomes={cloudShieldOutcomes}
         outcomeChildren={
           <section id="section-2.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
-            {/* 独立五栏成果卡：成本 / 时效 / 质量 / 资产 / 灵活度 */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 xl:gap-5 items-stretch tabular-nums">
-              {outcomeScorecards.map((card) => (
-                <div
-                  key={card.index}
-                  className="bg-[#efece4] border-t border-[#d9d2c5] p-4.5 xl:p-5 flex flex-col justify-between gap-4 min-w-0"
-                >
-                  <div className="space-y-3.5">
-                    <div className="text-[14px] 2xl:text-[14.5px] font-bold text-[#141413] flex items-baseline">
-                      <span className={`${card.accentClass} text-[13px] font-bold mr-1.5 shrink-0`}>
-                        {card.index}
-                      </span>
-                      <span className="leading-snug">{card.title}</span>
+            {/* 两层式成果记分卡：上排 3 项量化经营指标（宽幅聚焦），下排 2 项底层能力建设（横向收口） */}
+            <div className="border-t-2 border-t-[#1b3b82] bg-[#efece4] divide-y divide-[#d9d2c5] tabular-nums">
+              {/* 第一层：成本 / 时效 / 质量（三项核心量化指标） */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#d9d2c5]">
+                {outcomeScorecards.slice(0, 3).map((card) => (
+                  <div
+                    key={card.index}
+                    className="p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0"
+                  >
+                    <div className="space-y-4">
+                      <div className="text-[15px] font-bold text-[#141413] flex items-baseline">
+                        <span className={`${card.accentClass} text-[13.5px] font-bold mr-1.5 shrink-0`}>
+                          {card.index}
+                        </span>
+                        <span className="leading-snug">{card.title}</span>
+                      </div>
+
+                      <div className="space-y-1">
+                        <div
+                          className={`text-[30px] sm:text-[34px] font-bold leading-none tracking-tight whitespace-nowrap ${card.accentClass}`}
+                        >
+                          {card.headline}
+                        </div>
+                        <div className="text-[13.5px] text-[#423e3a]">
+                          {card.headlineLabel}
+                        </div>
+                      </div>
+
+                      <div className="border-t border-[#d9d2c5] pt-3.5 space-y-2.5">
+                        {card.rows.map((row) => (
+                          <div key={`${card.index}-${row.label}`} className="flex items-baseline justify-between gap-3 text-[14px]">
+                            <span className="font-medium text-[#423e3a] whitespace-nowrap">{row.label}</span>
+                            <div className="text-right min-w-0">
+                              <span className="font-bold text-[#141413] whitespace-nowrap mr-2">
+                                {row.value}
+                              </span>
+                              <span className={`text-[13px] font-semibold whitespace-nowrap ${card.accentClass}`}>
+                                {row.delta}
+                              </span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
                     </div>
 
-                    <div className="space-y-1">
-                      <div
-                        className={`${card.headlineSizeClass ?? "text-[26px] 2xl:text-[29px]"} min-h-[26px] 2xl:min-h-[29px] flex items-end font-bold leading-none tracking-tight whitespace-nowrap ${card.accentClass}`}
-                      >
-                        {card.headline}
+                    <p className="text-[13.5px] text-[#423e3a] leading-[1.64] pt-3 border-t border-[#d9d2c5]">
+                      {highlightNumbers(card.note)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* 第二层：资产 / 灵活度（两项底层体系能力） */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#d9d2c5] bg-[#f3f0e8]">
+                {outcomeScorecards.slice(3).map((card) => (
+                  <div
+                    key={card.index}
+                    className="p-5 sm:p-6 flex flex-col gap-3.5 min-w-0"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#d9d2c5]">
+                      <div className="text-[15.5px] font-bold text-[#141413] flex items-baseline">
+                        <span className={`${card.accentClass} text-[13.5px] font-bold mr-1.5 shrink-0`}>
+                          {card.index}
+                        </span>
+                        <span>{card.title}</span>
                       </div>
-                      <div className="text-[13px] text-[#423e3a]">
-                        {card.headlineLabel}
+                      <div className="flex items-baseline gap-2">
+                        <span className={`text-[18px] font-bold ${card.accentClass}`}>
+                          {card.headline}
+                        </span>
+                        <span className="text-[13px] text-[#423e3a]">· {card.headlineLabel}</span>
                       </div>
                     </div>
 
-                    <div className="border-t border-[#d9d2c5] pt-3 space-y-2.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-[14px]">
                       {card.rows.map((row) => (
-                        <div key={`${card.index}-${row.label}`} className="space-y-0.5">
-                          <div className="flex items-baseline justify-between gap-1.5 text-[13px] 2xl:text-[13.5px]">
-                            <span className="font-medium text-[#423e3a]">{row.label}</span>
-                            <span className={`font-semibold whitespace-nowrap ${card.accentClass}`}>
+                        <div key={`${card.index}-${row.label}`} className="flex flex-col gap-0.5">
+                          <div className="flex items-baseline justify-between gap-2">
+                            <span className="text-[13px] font-medium text-[#423e3a]">{row.label}</span>
+                            <span className={`text-[13px] font-semibold ${card.accentClass}`}>
                               {row.delta}
                             </span>
                           </div>
-                          <div className="text-[14px] 2xl:text-[14.5px] font-bold text-[#141413] whitespace-nowrap">
-                            {row.value}
-                          </div>
+                          <div className="font-bold text-[#141413]">{row.value}</div>
                         </div>
                       ))}
                     </div>
-                  </div>
 
-                  <p className="text-[13px] 2xl:text-[13.5px] text-[#423e3a] leading-[1.6] pt-3 border-t border-[#d9d2c5] xl:min-h-[68px]">
-                    {highlightNumbers(card.note)}
-                  </p>
-                </div>
-              ))}
+                    <p className="text-[13.5px] text-[#423e3a] leading-[1.62]">
+                      {highlightNumbers(card.note)}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
 
             {/* 季度质检差错金额与差错率趋势 */}

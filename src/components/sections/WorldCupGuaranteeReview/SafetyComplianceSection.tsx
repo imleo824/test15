@@ -196,12 +196,12 @@ export const SafetyComplianceSection: React.FC = () => {
         outcomes={safetyOutcomes}
         outcomeChildren={
           <section id="section-4.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
-            {/* 参照 2.0 会员云盾成果卡：四栏顶线指标卡（资产流程 / 信息防护 / 操作纠偏 / 独立稽查） */}
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 xl:gap-5 items-stretch tabular-nums">
+            {/* 四栏成果记分卡（统一暖纸面分栏带，细线分隔消除独立小框堆叠） */}
+            <div className="border-t-2 border-t-[#1b3b82] bg-[#efece4] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#d9d2c5] items-stretch tabular-nums">
               {safetyScorecards.map((card) => (
                 <div
                   key={card.index}
-                  className="bg-[#efece4] border-t border-[#d9d2c5] p-5 flex flex-col justify-between gap-4 min-w-0"
+                  className="p-5 flex flex-col justify-between gap-4 min-w-0"
                 >
                   <div className="space-y-4">
                     <div className="text-[15px] font-bold text-[#141413] flex items-baseline whitespace-nowrap">
@@ -237,17 +237,17 @@ export const SafetyComplianceSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <p className="text-[13.5px] text-[#423e3a] leading-[1.62] pt-3 border-t border-[#d9d2c5] xl:min-h-[45px]">
+                  <p className="text-[13.5px] text-[#423e3a] leading-[1.62] pt-3 border-t border-[#d9d2c5]">
                     {highlightNumbers(card.note)}
                   </p>
                 </div>
               ))}
             </div>
 
-            {/* 三项核心趋势与构成图（与上方成果卡配套展开） */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 pt-2">
+            {/* 三项核心趋势与构成图（统一三栏细线带，与上方成果带对齐） */}
+            <div className="bg-[#efece4] border-t-2 border-t-[#141413] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#d9d2c5]">
               {safetyTrendPanels.map((panel) => (
-                <div key={panel.index} className="bg-[#efece4] p-4 sm:p-5 flex flex-col gap-3 min-w-0">
+                <div key={panel.index} className="p-4 sm:p-5 flex flex-col gap-3 min-w-0">
                   <div className="text-[15.5px] font-bold text-[#141413] flex items-baseline">
                     <span className={`${panel.accentClass} text-[13.5px] font-bold mr-1.5 tabular-nums`}>
                       {panel.index}

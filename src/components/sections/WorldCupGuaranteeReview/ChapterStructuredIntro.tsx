@@ -85,28 +85,16 @@ const StageBlock: React.FC<{
         )}
       </div>
 
-      {/* 精简分点（横排多栏结构，无边框留白面块） */}
-      {block.points.length > 0 && (
-        <div
-          className={`grid grid-cols-1 items-stretch ${
-            block.points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
-          } gap-5 sm:gap-6`}
-        >
+      {/* 01 面临问题：暖棕细线清单；02 解决策略：白纸分栏立柱；03 阶段成果：暖纸底色锚定带 */}
+      {block.points.length > 0 && isProblem ? (
+        <div className="border-y border-[#d9d2c5] divide-y divide-[#e5dfd4]">
           {block.points.map((pt, idx) => (
             <div
               key={pt.label}
-              className="p-6 sm:p-7 flex flex-col gap-2.5 bg-[#efece4] border-t border-t-[#d9d2c5]"
+              className="py-4 sm:py-4.5 grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-x-8 gap-y-1.5 items-baseline"
             >
-              <div
-                className={`text-[16.5px] sm:text-[17.5px] font-bold leading-snug ${
-                  isProblem
-                    ? "text-[#9a3412]"
-                    : isOutcome
-                      ? "text-[#1b3b82]"
-                      : "text-[#141413]"
-                }`}
-              >
-                <span className="text-[#6e675e] font-semibold text-[14.5px] mr-2 tabular-nums">
+              <div className="text-[16px] sm:text-[16.5px] font-bold text-[#9a3412] leading-snug">
+                <span className="text-[#6e675e] font-semibold text-[14px] mr-2.5 tabular-nums">
                   0{idx + 1}
                 </span>
                 {pt.label}
@@ -117,7 +105,53 @@ const StageBlock: React.FC<{
             </div>
           ))}
         </div>
-      )}
+      ) : block.points.length > 0 && !isOutcome ? (
+        <div
+          className={`border-t-2 border-t-[#141413] border-b border-[#d9d2c5] grid grid-cols-1 items-stretch ${
+            block.points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+          } divide-y md:divide-y-0 md:divide-x divide-[#e5dfd4]`}
+        >
+          {block.points.map((pt, idx) => (
+            <div
+              key={pt.label}
+              className="py-4 sm:py-5 md:px-5 first:md:pl-0 last:md:pr-0 flex flex-col gap-2"
+            >
+              <div className="text-[16.5px] sm:text-[17px] font-bold leading-snug text-[#141413]">
+                <span className="text-[#1b3b82] font-semibold text-[14px] mr-2 tabular-nums">
+                  0{idx + 1}
+                </span>
+                {pt.label}
+              </div>
+              <p className="text-[15px] sm:text-[15.5px] text-[#292524] leading-[1.72]">
+                {highlightNumbers(pt.text)}
+              </p>
+            </div>
+          ))}
+        </div>
+      ) : block.points.length > 0 ? (
+        <div
+          className={`bg-[#efece4] border-t-2 border-t-[#1b3b82] grid grid-cols-1 items-stretch ${
+            block.points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+          } divide-y md:divide-y-0 md:divide-x divide-[#d9d2c5]`}
+        >
+          {block.points.map((pt, idx) => (
+            <div
+              key={pt.label}
+              className="p-5 sm:p-6 flex flex-col gap-2"
+            >
+              <div className="text-[16.5px] sm:text-[17px] font-bold leading-snug text-[#1b3b82]">
+                <span className="text-[#6e675e] font-semibold text-[14px] mr-2 tabular-nums">
+                  0{idx + 1}
+                </span>
+                {pt.label}
+              </div>
+              <p className="text-[15px] sm:text-[15.5px] text-[#292524] leading-[1.72]">
+                {highlightNumbers(pt.text)}
+              </p>
+            </div>
+          ))}
+        </div>
+      ) : null}
 
       {children ? <div className="report-module-stack">{children}</div> : null}
     </section>
@@ -255,19 +289,19 @@ export const ChapterNextFocusSection: React.FC<ChapterNextFocusSectionProps> = (
 
       {points && points.length > 0 && (
         <div
-          className={`grid grid-cols-1 items-stretch ${
+          className={`bg-[#efece4] border-t-2 border-t-[#9a3412] grid grid-cols-1 items-stretch ${
             points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
-          } gap-5 sm:gap-6`}
+          } divide-y md:divide-y-0 md:divide-x divide-[#d9d2c5]`}
         >
           {points.map((pt, idx) => (
-            <div key={pt.label} className="bg-[#efece4] border-t border-t-[#d9d2c5] p-6 sm:p-7 flex flex-col gap-2.5">
-              <div className="text-[16.5px] sm:text-[17.5px] font-bold text-[#9a3412] leading-snug">
-                <span className="text-[#6e675e] font-semibold text-[14.5px] mr-2 tabular-nums">
+            <div key={pt.label} className="p-5 sm:p-6 flex flex-col gap-2">
+              <div className="text-[16.5px] sm:text-[17px] font-bold text-[#9a3412] leading-snug">
+                <span className="text-[#6e675e] font-semibold text-[14px] mr-2 tabular-nums">
                   0{idx + 1}
                 </span>
                 {pt.label}
               </div>
-              <p className="text-[15.5px] sm:text-[16px] text-[#292524] leading-[1.72]">
+              <p className="text-[15px] sm:text-[15.5px] text-[#292524] leading-[1.72]">
                 {highlightNumbers(pt.text)}
               </p>
             </div>
@@ -293,20 +327,20 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
   outcomes,
 }) => {
   return (
-    <div className="border-y border-[#d9d2c5] bg-[#faf9f6] tabular-nums divide-y divide-[#e5dfd4]">
-      {/* 主结论带（全宽标题 + 单列上下排列要点，Zoom 投屏最易扫读） */}
-      <div className="border-l-[3px] border-l-[#1b3b82] bg-[#efece4] px-5 sm:px-6 py-4 sm:py-5 space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3">
+    <div className="border-t-2 border-t-[#1b3b82] border-b border-[#d9d2c5] tabular-nums divide-y divide-[#e5dfd4]">
+      {/* 主结论行：开放纸面排版 + 细线分层，消除连续 10 节厚重嵌套框感 */}
+      <div className="py-4 sm:py-5 space-y-2.5">
+        <div className="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3.5">
           <span className="text-[13.5px] font-bold text-[#1b3b82] tracking-wide whitespace-nowrap shrink-0">
             本节结论
           </span>
-          <p className="text-[16px] sm:text-[17px] font-bold text-[#141413] leading-[1.52]">
+          <p className="text-[16.5px] sm:text-[17.5px] font-bold text-[#141413] leading-[1.52]">
             {highlightNumbers(outcomes.summary)}
           </p>
         </div>
 
         {outcomes.points.length > 0 && (
-          <div className="flex flex-col gap-1.5 pt-2.5 border-t border-[#d9d2c5] text-[14.5px] leading-[1.68]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 pt-2.5 border-t border-dashed border-[#e5dfd4] text-[14.5px] leading-[1.68]">
             {outcomes.points.map((pt) => (
               <div key={pt.label} className="text-[#292524]">
                 <strong className="text-[#1b3b82] font-semibold">{pt.label}：</strong>
@@ -317,9 +351,9 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
         )}
       </div>
 
-      {/* 因果对照行（等宽双栏左对齐：问题 / 策略，细项同样上下逐条排列） */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#e5dfd4] bg-[#faf9f6]">
-        <div className="px-5 sm:px-6 py-4 flex flex-col gap-2">
+      {/* 因果对照行：问题与策略单层并置，中间以 1px 竖线隔断 */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#e5dfd4]">
+        <div className="py-3.5 sm:py-4 lg:pr-6 flex flex-col gap-1.5">
           <div className="flex items-baseline gap-2.5 text-[14.5px] leading-[1.6]">
             <span className="text-[13.5px] font-bold text-[#9a3412] whitespace-nowrap shrink-0">
               问题
@@ -338,7 +372,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
           )}
         </div>
 
-        <div className="px-5 sm:px-6 py-4 flex flex-col gap-2">
+        <div className="py-3.5 sm:py-4 lg:pl-6 flex flex-col gap-1.5">
           <div className="flex items-baseline gap-2.5 text-[14.5px] leading-[1.6]">
             <span className="text-[13.5px] font-bold text-[#141413] whitespace-nowrap shrink-0">
               策略

@@ -155,9 +155,9 @@ export const TgGovernanceSection: React.FC = () => {
         />
 
         <div className="space-y-5">
-          {/* 上：线下群分类处置（通栏四行整齐对齐，消除左右高度失衡） */}
-          <div className="bg-[#efece4] p-5 sm:p-6 space-y-3.5">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1 border-b border-[#d9d2c5]">
+          {/* 上：线下群分类处置（开放纸面顶线账本，与下方暖石源头减单形成清晰明暗对比） */}
+          <div className="bg-[#faf9f6] border-t-2 border-t-[#141413] border-b border-[#d9d2c5] py-4 space-y-3.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#e5dfd4]">
               <span className="text-[16px] font-bold text-[#141413]">
                 线下群分类处置
               </span>
@@ -165,7 +165,7 @@ export const TgGovernanceSection: React.FC = () => {
                 3 类已完成 · 1 类待配合切换（27 年 1 月）
               </span>
             </div>
-            <div className="divide-y divide-[#d9d2c5]">
+            <div className="divide-y divide-[#e5dfd4]">
               {governanceCategories.map((cat) => (
                 <div
                   key={cat.id}
@@ -197,15 +197,13 @@ export const TgGovernanceSection: React.FC = () => {
             <div className="text-[15.5px] font-bold text-[#141413]">
               从源头减少单量，避免新增冗余工单
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+            <div className="bg-[#efece4] border-t-2 border-t-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#d9d2c5] items-stretch">
               {sourceFixes.map((item) => (
                 <div
                   key={item.id}
-                  className={`bg-[#efece4] border-t-2 ${
-                    item.isDone ? "border-t-[#1b3b82]" : "border-t-[#9a3412]"
-                  } p-5 flex flex-col gap-2.5`}
+                  className="p-5 flex flex-col gap-2.5"
                 >
-                  <div className="flex items-baseline justify-between gap-2 pb-1 border-b border-[#d9d2c5]">
+                  <div className="flex items-baseline justify-between gap-2 pb-1.5 border-b border-[#d9d2c5]">
                     <span className="text-[15.5px] font-bold text-[#141413]">
                       <span className="text-[#4f4a45] font-medium text-[13.5px] mr-1.5 tabular-nums">
                         {item.id}

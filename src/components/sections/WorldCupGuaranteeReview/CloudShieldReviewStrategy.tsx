@@ -76,12 +76,12 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </span>
         </div>
 
-        <div className="bg-[#efece4] px-5 py-5 sm:px-6 space-y-3.5">
-          <div className="space-y-2">
+        <div className="bg-[#efece4] border-t-2 border-t-[#1b3b82] px-5 py-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+          <div className="lg:col-span-6 space-y-1.5">
             <div className="text-[13.5px] font-semibold text-[#423e3a]">
               风控节点前移 · 放款前拦截
             </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
               <span className="text-[16px] font-medium text-[#4f4a45] line-through decoration-[#4f4a45]">
                 出款后再追责
               </span>
@@ -92,7 +92,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             </div>
           </div>
 
-          <p className="text-[15px] text-[#292524] leading-[1.7] border-t border-[#d9d2c5] pt-3">
+          <p className="lg:col-span-6 text-[15px] text-[#292524] leading-[1.7] pt-3 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[#d9d2c5] lg:pl-7">
             {highlightNumbers(
               "将处置节点由「出款后追责」前移至[[「放款前拦截」]]，在 [[03 初审]]通过、资金出款前完成异常单拦截。"
             )}
@@ -112,13 +112,13 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="bg-[#efece4] border-t-2 border-t-[#1b3b82] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#d9d2c5]">
           {triggerTracks.map((track) => (
             <div
               key={track.index}
-              className="bg-[#efece4] px-5 py-5 flex flex-col gap-3.5"
+              className="px-5 py-5 flex flex-col gap-3.5"
             >
-              <div className="flex flex-wrap items-baseline gap-2">
+              <div className="flex flex-wrap items-baseline gap-2 pb-2 border-b border-[#d9d2c5]">
                 <span className="text-[13.5px] font-bold text-[#1b3b82]">{track.index}</span>
                 <span className="text-[17px] font-bold text-[#141413]">{track.title}</span>
                 <span className="text-[13.5px] text-[#423e3a]">· {track.subtitle}</span>
@@ -248,16 +248,16 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </div>
 
           {/* 移动端极简步骤条 */}
-          <div className="lg:hidden grid grid-cols-1 sm:grid-cols-3 gap-3 text-[14.5px]">
-            <div className="bg-[#faf9f6] p-4 space-y-1">
+          <div className="lg:hidden bg-[#faf9f6] border-t border-b border-[#d9d2c5] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#e5dfd4] text-[14px]">
+            <div className="p-4 space-y-1">
               <div className="font-bold text-[#141413]">03 初审通过 → 策略网关</div>
               <div className="text-[#423e3a]">绝大多数无需复审直放；仅极低比例触发 04 复审。</div>
             </div>
-            <div className="bg-[#faf9f6] p-4 space-y-1">
+            <div className="p-4 space-y-1">
               <div className="font-bold text-[#1b3b82]">04 复审 · 双人背靠背</div>
               <div className="text-[#423e3a]">初审人 ≠ 复审人，后台工单 100% 留痕核验。</div>
             </div>
-            <div className="bg-[#faf9f6] p-4 space-y-1">
+            <div className="p-4 space-y-1">
               <div className="font-bold text-[#141413]">终局 · 放行或截停降损</div>
               <div className="text-[#423e3a]">确认无误出款；驳回则在放款前直接降损并同步复盘。</div>
             </div>
@@ -277,65 +277,66 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </span>
         </div>
 
-        <div className="bg-[#efece4] px-6 py-7 sm:px-8 sm:py-8 space-y-7">
-          {/* 上半区：三阶段演进主轴（单层排布，无嵌套卡片） */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7 md:gap-6">
+        <div className="space-y-0">
+          {/* 上半区：三阶段演进主轴（开放纸面，去嵌叠） */}
+          <div className="bg-[#faf9f6] border-t-2 border-t-[#141413] border-b border-[#d9d2c5] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e5dfd4]">
             {/* 阶段 01 */}
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-3 h-5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#8a8275] shrink-0" />
-                <div className="hidden md:block h-[1.5px] flex-1 bg-[#bfb7a8]" />
+            <div className="p-5 sm:p-6 flex flex-col justify-between gap-3">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-[#4f4a45]">
+                  <span>阶段 01 · 过去</span>
+                  <span className="text-[#9a3412]">已经损失</span>
+                </div>
+                <div className="text-[20px] font-bold text-[#423e3a] tracking-tight">事后质检</div>
+                <p className="text-[14px] text-[#4f4a45] leading-relaxed">
+                  放款后再追查异常
+                </p>
               </div>
-              <div className="flex items-baseline justify-between gap-2 pt-0.5">
-                <span className="text-[13px] font-semibold text-[#4f4a45]">阶段 01 · 过去</span>
-                <span className="text-[13px] font-medium text-[#4f4a45]">人工</span>
-              </div>
-              <div className="text-[19px] font-bold text-[#423e3a] tracking-tight">事后质检</div>
-              <div className="text-[14.5px] text-[#4f4a45] leading-relaxed">
-                放款后再追查异常
+              <div className="pt-2.5 border-t border-[#e5dfd4] flex items-baseline justify-between text-[13.5px]">
+                <span className="text-[#6e675e]">驱动主体</span>
+                <strong className="font-semibold text-[#423e3a]">靠人</strong>
               </div>
             </div>
 
             {/* 阶段 02（当前） */}
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-3 h-5">
-                <span className="w-3 h-3 rounded-full bg-[#0f766e] shrink-0" />
-                <div className="hidden md:flex items-center flex-1 gap-2">
-                  <div className="flex-1 border-t-[1.5px] border-dashed border-[#1b3b82]" />
-                  <span className="text-[13px] font-semibold text-[#1b3b82] whitespace-nowrap leading-none">
-                    达标切换 →
-                  </span>
+            <div className="p-5 sm:p-6 flex flex-col justify-between gap-3">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2 text-[13px] font-bold text-[#0f766e]">
+                  <span>阶段 02 · 当前</span>
+                  <span>降低损失</span>
                 </div>
+                <div className="text-[20px] font-bold text-[#141413] tracking-tight">事前复审</div>
+                <p className="text-[14px] text-[#292524] leading-relaxed">
+                  放款前人工复核拦截
+                </p>
               </div>
-              <div className="flex items-baseline justify-between gap-2 pt-0.5">
-                <span className="text-[13px] font-bold text-[#0f766e]">阶段 02 · 当前</span>
-                <span className="text-[13px] font-semibold text-[#0f766e]">人工</span>
-              </div>
-              <div className="text-[19px] font-bold text-[#141413] tracking-tight">事前复审</div>
-              <div className="text-[14.5px] text-[#292524] leading-relaxed">
-                放款前人工复核拦截
+              <div className="pt-2.5 border-t border-[#e5dfd4] flex items-baseline justify-between text-[13.5px]">
+                <span className="text-[#6e675e]">驱动主体</span>
+                <strong className="font-bold text-[#0f766e]">靠人（达标切换 →）</strong>
               </div>
             </div>
 
             {/* 阶段 03（目标） */}
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-3 h-5">
-                <span className="w-3 h-3 bg-[#1b3b82] shrink-0" />
-                <div className="hidden md:block h-[2px] flex-1 bg-[#1b3b82]" />
+            <div className="p-5 sm:p-6 flex flex-col justify-between gap-3 bg-[#eff2f7]/55">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2 text-[13px] font-bold text-[#1b3b82]">
+                  <span>阶段 03 · 终极目标</span>
+                  <span>降低损失</span>
+                </div>
+                <div className="text-[20px] font-bold text-[#1b3b82] tracking-tight">事前拦截</div>
+                <p className="text-[14px] text-[#141413] font-medium leading-relaxed">
+                  命中后直接强制挂起
+                </p>
               </div>
-              <div className="flex items-baseline justify-between gap-2 pt-0.5">
-                <span className="text-[13px] font-bold text-[#1b3b82]">阶段 03 · 目标</span>
-                <span className="text-[13px] font-bold text-[#1b3b82]">系统</span>
-              </div>
-              <div className="text-[19px] font-bold text-[#1b3b82] tracking-tight">事前拦截</div>
-              <div className="text-[14.5px] text-[#141413] font-medium leading-relaxed">
-                命中后直接强制挂起
+              <div className="pt-2.5 border-t border-[#d9d2c5] flex items-baseline justify-between text-[13.5px]">
+                <span className="text-[#423e3a]">驱动主体</span>
+                <strong className="font-bold text-[#1b3b82]">靠系统</strong>
               </div>
             </div>
           </div>
 
-          {/* 下半区：单一阈值锚点 + 两项终局变更 */}
-          <div className="pt-6 border-t border-[#d9d2c5] grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+          {/* 下半区：单一阈值锚点 + 两项终局变更（暖石底带承接切换门槛） */}
+          <div className="bg-[#efece4] px-6 py-6 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start border-b border-[#d9d2c5]">
             {/* 左列：核心切换门槛 */}
             <div className="lg:col-span-4 space-y-2.5 lg:pr-6 lg:border-r lg:border-[#d9d2c5]">
               <div className="text-[13.5px] font-semibold text-[#423e3a]">

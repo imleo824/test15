@@ -38,11 +38,11 @@ export const InterceptionScissorValidation: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch">
+        <div className="border-t-2 border-t-[#141413] border-b border-[#d9d2c5] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#d9d2c5] items-stretch">
           {difficultyFactors.map((item) => (
             <div
               key={item.index}
-              className="p-6 sm:p-7 flex flex-col gap-3.5 bg-[#efece4] border-t border-t-[#d9d2c5] tabular-nums"
+              className="py-5 lg:px-6 lg:first:pl-0 lg:last:pr-0 flex flex-col gap-3 tabular-nums"
             >
               <div className="space-y-1.5">
                 <div className="flex items-baseline justify-between gap-2">
@@ -71,7 +71,7 @@ export const InterceptionScissorValidation: React.FC = () => {
       </div>
 
       {/* 2. 风控收敛演变图谱（阶段分带 + 差值收敛带 + 右侧直标，单一主焦点） */}
-      <div className="flex flex-col gap-5 bg-[#efece4] p-5 sm:p-7 border-t border-t-[#d9d2c5]">
+      <div className="flex flex-col gap-5 bg-[#efece4] p-5 sm:p-7 border-t-2 border-t-[#141413]">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-6">
           <p className="text-[15px] sm:text-[15.5px] text-[#292524] leading-relaxed">
             {highlightNumbers(
@@ -125,7 +125,6 @@ export const InterceptionScissorValidation: React.FC = () => {
             y="72"
             width="88"
             height="28"
-            rx="2"
             fill="#e5dfd4"
             stroke="#bfb7a8"
             strokeWidth="1.2"
@@ -158,7 +157,6 @@ export const InterceptionScissorValidation: React.FC = () => {
             y="42"
             width="102"
             height="32"
-            rx="2"
             fill="#1b3b82"
           />
           <polygon points="494,74 506,74 500,81" fill="#1b3b82" />
@@ -190,7 +188,6 @@ export const InterceptionScissorValidation: React.FC = () => {
             y="16"
             width="88"
             height="28"
-            rx="2"
             fill="#e4eeec"
             stroke="#0f766e"
             strokeWidth="1.2"
@@ -269,7 +266,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             <circle cx="760" cy="204.0" r="8" fill="#0f766e" fillOpacity="0.12" />
             <circle cx="760" cy="204.0" r="4.4" fill="#faf9f6" stroke="#0f766e" strokeWidth="2" />
 
-          {/* 峰值关键拐点（已跨过：移至曲线下方开阔区，采用左竖线批注卡，清晰不拥挤） */}
+          {/* 峰值关键拐点（已跨过：移至曲线下方开阔区，采用锐角顶线批注卡，清晰不拥挤） */}
           <line
             x1="410"
             y1="126"
@@ -289,12 +286,9 @@ export const InterceptionScissorValidation: React.FC = () => {
               y="178"
               width="196"
               height="52"
-              rx="2"
               fill="#faf9f6"
-              stroke="#d9d2c5"
-              strokeWidth="1"
             />
-            <rect x="300" y="178" width="3" height="52" rx="1" fill="#a64b2a" />
+            <line x1="300" y1="178" x2="496" y2="178" stroke="#a64b2a" strokeWidth="2.2" />
             <text x="313" y="199" fill="#7a321b" fontSize="13.5" fontWeight="700">
               风险峰值 · 已跨过
             </text>

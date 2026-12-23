@@ -277,7 +277,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           </ReportChartCard>
         </div>
 
-        <div className="lg:col-span-5 bg-[#efece4] p-5 sm:p-6 flex flex-col justify-between gap-5 tabular-nums">
+        <div className="lg:col-span-5 bg-[#efece4] border-t-2 border-t-[#1b3b82] p-5 sm:p-6 flex flex-col justify-between gap-5 tabular-nums">
           <div className="space-y-4">
             <div className="pb-3.5 border-b border-[#d9d2c5]">
               <div className="text-[14px] font-medium text-[#423e3a]">Q3 全平台总拦截（Q2 为 27,233.47 万）</div>
@@ -395,7 +395,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
             </tbody>
             <tfoot className="font-semibold tabular-nums">
               <tr className="bg-[#f3f0e8]">
-                <td className="py-2.5 px-3 text-left font-semibold text-[#141413]">小计</td>
+                <td className="py-2.5 px-3 text-left font-semibold text-[#141413]">合计</td>
                 <td className="py-2.5 px-1.5 text-right text-[#292524]">27,233.47</td>
                 <td className="py-2.5 pl-1.5 pr-4 text-right text-[#423e3a]">100%</td>
                 <td className="py-2.5 px-1.5 text-right font-semibold text-[#141413]">29,765.92</td>
@@ -410,7 +410,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                 <td className="py-2.5 pl-1.5 pr-3 text-right text-[#423e3a]">100%</td>
               </tr>
               <tr className="bg-[#efece4] font-semibold">
-                <td className="py-2.5 px-3 text-left font-semibold text-[#141413]">总计</td>
+                <td className="py-2.5 px-3 text-left font-semibold text-[#141413]">占总计比</td>
                 <td className="py-2.5 px-1.5 text-right text-[#141413]">27,233.47</td>
                 <td className="py-2.5 pl-1.5 pr-4 text-right text-[#423e3a]">100%</td>
                 <td className="py-2.5 px-1.5 text-right font-semibold text-[#1b3b82]">29,765.92</td>

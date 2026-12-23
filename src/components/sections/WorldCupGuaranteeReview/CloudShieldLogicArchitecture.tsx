@@ -41,12 +41,12 @@ const strategyPillars = [
 const governancePillars = [
   {
     index: "01",
-    name: "格式统一入库",
+    name: "数据结构化",
     detail: "将口头流程、特殊规则与零散备注转为标准格式入库",
   },
   {
     index: "02",
-    name: "数据连续与完整",
+    name: "数据连续性",
     detail: "补齐线上断点与线下漏记，接入场馆与跨站数据",
   },
   {
@@ -63,9 +63,9 @@ const governancePillars = [
 
 export const CloudShieldLogicArchitecture: React.FC = () => {
   return (
-    <div id="section-2.0-arch" className="bg-[#efece4] scroll-mt-18">
+    <div id="section-2.0-arch" className="bg-[#efece4] border-t-2 border-t-[#141413] scroll-mt-18">
       {/* 极简标题栏 */}
-      <div className="flex flex-wrap items-baseline justify-between gap-2 px-5 sm:px-6 pt-5 pb-2">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 px-5 sm:px-6 py-4 border-b border-[#d9d2c5]">
         <span className="text-[17px] font-bold text-[#141413] tracking-tight">
           云盾审核三层架构
         </span>
@@ -74,121 +74,113 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
         </span>
       </div>
 
-      <div className="p-4 sm:p-6 space-y-4">
-        {/* 顶层：水面之上 */}
-        <div className="w-full bg-[#faf9f6] px-5 py-4.5">
-          <div className="grid grid-cols-1 lg:grid-cols-[144px_minmax(0,1fr)] gap-4 items-start lg:items-center">
-            <div className="space-y-0.5">
-              <div className="text-[13.5px] font-semibold text-[#1b3b82]">顶层 · 线上步骤</div>
-              <div className="text-[17.5px] font-bold text-[#141413]">审核流程</div>
-            </div>
+      {/* 顶层：水面之上（单层暖纸托底 + 细线节点带） */}
+      <div className="px-5 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] gap-4 lg:gap-6 items-start">
+        <div className="space-y-0.5 lg:pt-1">
+          <div className="text-[13.5px] font-semibold text-[#1b3b82]">顶层 · 线上步骤</div>
+          <div className="text-[17.5px] font-bold text-[#141413]">审核流程</div>
+        </div>
 
-            <div className="space-y-3">
-              <div className="bg-[#efece4] px-4 py-2.5 text-[14.5px] leading-[1.68] text-[#292524]">
-                <span className="font-bold text-[#141413] mr-2">改造前问题：</span>
-                {highlightNumbers(
-                  "上标与违规处理依赖[[群聊报备、人工切换后台]]，且[[缺少前置打标、复审与事后复盘]]，流程断节难追溯。"
+        <div className="space-y-3">
+          <p className="text-[14.5px] leading-[1.68] text-[#292524]">
+            <span className="font-bold text-[#9a3412] mr-2">改造前问题：</span>
+            {highlightNumbers(
+              "上标与违规处理依赖[[群聊报备、人工切换后台]]，且[[缺少前置打标、复审与事后复盘]]，流程断节难追溯。"
+            )}
+          </p>
+
+          <div className="bg-[#faf9f6] border-t-2 border-t-[#1b3b82] border-b border-[#d9d2c5] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-[#e5dfd4] tabular-nums">
+            {processNodes.map((node, idx) => (
+              <div
+                key={node.step}
+                className="px-3.5 py-3 flex items-center justify-between gap-1.5"
+              >
+                <div className="min-w-0">
+                  <div className="text-[13px] font-semibold text-[#1b3b82] leading-none">{node.step}</div>
+                  <div className="text-[15px] font-bold text-[#141413] mt-1.5 whitespace-nowrap">
+                    {node.name}
+                  </div>
+                </div>
+                {idx < processNodes.length - 1 && (
+                  <span className="text-[13.5px] text-[#6e675e] font-semibold shrink-0 hidden sm:inline" aria-hidden="true">
+                    →
+                  </span>
                 )}
               </div>
+            ))}
+          </div>
+        </div>
+      </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 tabular-nums">
-                {processNodes.map((node, idx) => (
-                  <div
-                    key={node.step}
-                    className="bg-[#efece4] px-3 py-2.5 flex items-center justify-between gap-1"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-[13.5px] font-semibold text-[#1b3b82] leading-none">{node.step}</div>
-                      <div className="text-[15px] font-bold text-[#141413] mt-1.5 whitespace-nowrap">
-                        {node.name}
-                      </div>
-                    </div>
-                    {idx < processNodes.length - 1 && (
-                      <span className="text-[13.5px] text-[#4f4a45] font-semibold shrink-0 hidden sm:inline" aria-hidden="true">
-                        →
-                      </span>
-                    )}
+      {/* 陶土红横向虚线分界线（水面分割线） */}
+      <div className="px-5 sm:px-6 py-1.5 w-full flex items-center gap-3 text-[13.5px] tabular-nums">
+        <div className="flex-1 border-t border-dashed border-[#c25e2b]" />
+        <span className="font-semibold text-[#9a3412] shrink-0 leading-none">
+          下层策略与数据治理支撑上层质量与时效
+        </span>
+        <div className="flex-1 border-t border-dashed border-[#c25e2b]" />
+      </div>
+
+      {/* 水面之下：中间层（策略制定）+ 底层（数据治理） */}
+      <div className="divide-y divide-[#d9d2c5]">
+        {/* 中间层：策略制定 */}
+        <div className="px-5 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] gap-4 lg:gap-6 items-start">
+          <div className="space-y-0.5 lg:pt-1">
+            <div className="text-[13.5px] font-semibold text-[#0f766e]">中层 · 中枢大脑</div>
+            <div className="text-[17.5px] font-bold text-[#141413]">策略制定</div>
+          </div>
+
+          <div className="space-y-3">
+            <p className="text-[14.5px] leading-[1.68] text-[#292524]">
+              <span className="font-bold text-[#9a3412] mr-2">改造前问题：</span>
+              {highlightNumbers(
+                "缺少自动算分与动态派单，主要依赖[[个人经验与口头特殊规则]]判断，审核尺度不一、规则长期固定难调整。"
+              )}
+            </p>
+
+            <div className="bg-[#faf9f6] border-t-2 border-t-[#0f766e] border-b border-[#d9d2c5] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-[#e5dfd4] items-stretch tabular-nums">
+              {strategyPillars.map((item) => (
+                <div key={item.ref} className="px-4 py-3.5 flex flex-col gap-1.5">
+                  <div className="text-[15.5px] font-bold text-[#141413] whitespace-nowrap">
+                    <span className="text-[#0f766e] font-semibold text-[13.5px] mr-1.5">{item.ref}</span>
+                    {item.name}
                   </div>
-                ))}
-              </div>
+                  <p className="text-[14px] text-[#292524] leading-[1.65]">
+                    {highlightNumbers(item.detail)}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* 陶土红横向虚线分界线 */}
-        <div className="py-1 w-full flex items-center gap-3 text-[13.5px] tabular-nums">
-          <div className="flex-1 border-t border-dashed border-[#c25e2b]" />
-          <span className="font-semibold text-[#9a3412] shrink-0 leading-none">
-            下层策略与数据治理支撑上层质量与时效
-          </span>
-          <div className="flex-1 border-t border-dashed border-[#c25e2b]" />
-        </div>
-
-        {/* 水面之下：中间层与底层 */}
-        <div className="space-y-4">
-          {/* 中间层：策略制定 */}
-          <div className="w-full bg-[#faf9f6] px-5 py-4.5">
-            <div className="grid grid-cols-1 lg:grid-cols-[144px_minmax(0,1fr)] gap-4 items-start lg:items-center">
-              <div className="space-y-0.5">
-                <div className="text-[13.5px] font-semibold text-[#0f766e]">中层 · 策略规则</div>
-                <div className="text-[17.5px] font-bold text-[#141413]">策略制定</div>
-              </div>
-
-              <div className="space-y-3">
-                <div className="bg-[#efece4] px-4 py-2.5 text-[14.5px] leading-[1.68] text-[#292524]">
-                  <span className="font-bold text-[#141413] mr-2">改造前问题：</span>
-                  {highlightNumbers(
-                    "缺少自动算分与动态派单，主要依赖[[个人经验与口头特殊规则]]判断，审核尺度不一、规则长期固定难调整。"
-                  )}
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-stretch tabular-nums">
-                  {strategyPillars.map((item) => (
-                    <div key={item.ref} className="bg-[#efece4] px-3.5 py-3 flex flex-col gap-1.5">
-                      <div className="text-[15.5px] font-bold text-[#141413] whitespace-nowrap">
-                        <span className="text-[#0f766e] font-semibold text-[14px] mr-1.5">{item.ref}</span>
-                        {item.name}
-                      </div>
-                      <p className="text-[14.5px] text-[#292524] leading-[1.68]">
-                        {highlightNumbers(item.detail)}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+        {/* 底层：数据治理 */}
+        <div className="px-5 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] gap-4 lg:gap-6 items-start">
+          <div className="space-y-0.5 lg:pt-1">
+            <div className="text-[13.5px] font-semibold text-[#423e3a]">底层 · 基础支撑</div>
+            <div className="text-[17.5px] font-bold text-[#141413]">数据治理</div>
           </div>
 
-          {/* 底层：数据治理 */}
-          <div className="w-full bg-[#faf9f6] px-5 py-4.5">
-            <div className="grid grid-cols-1 lg:grid-cols-[144px_minmax(0,1fr)] gap-4 items-start lg:items-center">
-              <div className="space-y-0.5">
-                <div className="text-[13.5px] font-semibold text-[#292524]">底层 · 基础支撑</div>
-                <div className="text-[17.5px] font-bold text-[#141413]">数据治理</div>
-              </div>
+          <div className="space-y-3">
+            <p className="text-[14.5px] leading-[1.68] text-[#292524]">
+              <span className="font-bold text-[#9a3412] mr-2">改造前问题：</span>
+              {highlightNumbers(
+                "大量[[依赖人工约束的流程与特殊规则]]未进入系统，数据处于割裂状态：部分[[缺少固定格式]]，部分仅记在[[表格与群聊中]]，部分虽在线上但[[分散无法关联]]。"
+              )}
+            </p>
 
-              <div className="space-y-3">
-                <div className="bg-[#efece4] px-4 py-2.5 text-[14.5px] leading-[1.68] text-[#292524]">
-                  <span className="font-bold text-[#141413] mr-2">改造前问题：</span>
-                  {highlightNumbers(
-                    "大量[[依赖人工约束的流程与特殊规则]]未进入系统，数据处于割裂状态：部分[[缺少固定格式]]，部分仅记在[[表格与群聊中]]，部分虽在线上但[[分散无法关联]]。"
-                  )}
+            <div className="bg-[#faf9f6] border-t-2 border-t-[#423e3a] border-b border-[#d9d2c5] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#e5dfd4] items-stretch tabular-nums">
+              {governancePillars.map((item) => (
+                <div key={item.index} className="px-4 py-3.5 flex flex-col gap-1.5">
+                  <div className="text-[15.5px] font-bold text-[#141413] whitespace-nowrap">
+                    <span className="text-[#4f4a45] font-semibold text-[13.5px] mr-1.5">{item.index}</span>
+                    {item.name}
+                  </div>
+                  <p className="text-[14px] text-[#292524] leading-[1.65]">
+                    {item.detail}
+                  </p>
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch tabular-nums">
-                  {governancePillars.map((item) => (
-                    <div key={item.index} className="bg-[#efece4] px-4 py-3 flex flex-col gap-1.5">
-                      <div className="text-[15.5px] font-bold text-[#141413] whitespace-nowrap">
-                        <span className="text-[#4f4a45] font-semibold text-[14px] mr-1.5">{item.index}</span>
-                        {item.name}
-                      </div>
-                      <p className="text-[14.5px] text-[#292524] leading-[1.68]">
-                        {item.detail}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>

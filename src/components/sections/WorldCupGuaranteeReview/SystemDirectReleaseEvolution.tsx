@@ -13,22 +13,22 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5 tabular-nums">
-          <div className="bg-[#efece4] p-5 space-y-2">
+        <div className="bg-[#efece4] border-t-2 border-t-[#0f766e] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#d9d2c5] tabular-nums">
+          <div className="p-5 sm:p-5.5 space-y-2">
             <div className="text-[14.5px] font-bold text-[#0f766e]">近期目标 75.0%（+10.0pp）</div>
-            <p className="text-[15px] text-[#292524] leading-[1.7]">
+            <p className="text-[14.5px] text-[#292524] leading-[1.68]">
               {highlightNumbers("强关联与其他风险单误拦各释放 [[5pp]]（合计 [[10pp]]），人工复核占比降至 [[25%]]（含 [[15%]] 存量风控标签）。")}
             </p>
           </div>
-          <div className="bg-[#efece4] p-5 space-y-2">
+          <div className="p-5 sm:p-5.5 space-y-2">
             <div className="text-[14.5px] font-bold text-[#1b3b82]">远期目标 80.0%（+15.0pp）</div>
-            <p className="text-[15px] text-[#292524] leading-[1.7]">
+            <p className="text-[14.5px] text-[#292524] leading-[1.68]">
               {highlightNumbers("待 [[5.2 所列短板补齐]]后再释放 [[5pp]]，全盘仍保留 [[20%]] 交由人工处理高风险单。")}
             </p>
           </div>
-          <div className="bg-[#efece4] p-5 space-y-2">
+          <div className="p-5 sm:p-5.5 space-y-2">
             <div className="text-[14.5px] font-bold text-[#9a3412]">推进约束 · 控制误放风险</div>
-            <p className="text-[15px] text-[#292524] leading-[1.7]">
+            <p className="text-[14.5px] text-[#292524] leading-[1.68]">
               {highlightNumbers("剩余订单多涉及灰产边缘场景，每提升 [[1 个百分点]]均伴随资金损失风险，需配合[[每周抽检控制误放]]。")}
             </p>
           </div>

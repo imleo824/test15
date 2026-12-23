@@ -485,50 +485,49 @@ export const AnnualSummarySection: React.FC = () => {
               </div>
             );
           })}
+        </div>
 
-          {/* Row 7: 核心指标（跨三列合并为统一一行，暖纸底色自然收口） */}
-          <div className="col-start-1 row-start-7 bg-[#efece4] px-4 py-5 flex items-start">
+        {/* 桌面端收口映射带：将三项理念变化统一收束至 0.2 四类指标维度，避免跨列网格互相挤压 */}
+        <div className="hidden lg:grid lg:grid-cols-[100px_minmax(0,1fr)] xl:grid-cols-[112px_minmax(0,1fr)] bg-[#efece4] border-t border-[#d9d2c5]">
+          <div className="px-4 py-4.5 flex items-center">
             <span className="text-[15px] font-bold text-[#141413] leading-snug">
               核心指标
             </span>
           </div>
-
-          <div className="col-start-2 col-span-3 row-start-7 bg-[#efece4] border-l border-l-[#faf9f6] px-5 xl:px-6 py-5">
-            <div className="grid grid-cols-5">
-              <div className="col-span-3 pr-5 border-r border-[#e5dfd4]">
-                <div className="text-[14px] font-bold tracking-[0.04em] text-[#423e3a]">
-                  阶段成果
-                </div>
-                <div className="mt-2 grid grid-cols-3 gap-4">
-                  {phasedOutcomeDimensions.map((dim) => (
-                    <div key={dim.title} className="min-w-0">
-                      <div className="text-[17px] font-bold text-[#141413] leading-snug">
-                        {dim.title}
-                      </div>
-                      <div className="text-[14.5px] text-[#423e3a] mt-0.5 leading-snug">
-                        {dim.desc}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+          <div className="border-l border-l-[#faf9f6] px-5 xl:px-6 py-4.5 grid grid-cols-5 items-center">
+            <div className="col-span-3 pr-6 border-r border-[#d9d2c5]">
+              <div className="text-[13.5px] font-bold tracking-[0.04em] text-[#423e3a]">
+                阶段成果
               </div>
-
-              <div className="col-span-2 pl-5">
-                <div className="text-[14px] font-bold tracking-[0.04em] text-[#1b3b82]">
-                  长期核心
-                </div>
-                <div className="mt-2 grid grid-cols-1 gap-4">
-                  {longTermCoreDimensions.map((dim) => (
-                    <div key={dim.title} className="min-w-0">
-                      <div className="text-[17px] font-bold text-[#1b3b82] leading-snug">
-                        {dim.title}
-                      </div>
-                      <div className="text-[14.5px] text-[#423e3a] mt-0.5 leading-snug">
-                        {dim.desc}
-                      </div>
+              <div className="mt-1.5 grid grid-cols-3 gap-4">
+                {phasedOutcomeDimensions.map((dim) => (
+                  <div key={dim.title} className="min-w-0">
+                    <div className="text-[17px] font-bold text-[#141413] leading-snug">
+                      {dim.title}
                     </div>
-                  ))}
-                </div>
+                    <div className="text-[14px] text-[#423e3a] mt-0.5 leading-snug">
+                      {dim.desc}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="col-span-2 pl-6">
+              <div className="text-[13.5px] font-bold tracking-[0.04em] text-[#1b3b82]">
+                长期核心
+              </div>
+              <div className="mt-1.5">
+                {longTermCoreDimensions.map((dim) => (
+                  <div key={dim.title} className="min-w-0">
+                    <div className="text-[17px] font-bold text-[#1b3b82] leading-snug">
+                      {dim.title}
+                    </div>
+                    <div className="text-[14px] text-[#423e3a] mt-0.5 leading-snug">
+                      {dim.desc}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -650,29 +649,44 @@ export const AnnualSummarySection: React.FC = () => {
               {dimensions.map((dim) => renderDimensionRow(dim))}
             </div>
           </div>
-          <div className="pt-1 flex flex-col gap-2 text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
-            <p className="report-no-underline">
-              <strong className="text-[#141413] font-semibold mr-1.5">人数口径</strong>
-              {highlightNumbers(
-                "2026 年度对比；年初峰值 524 人净减至 356 人（净减 168 人）。Q1 → Q4 净减 159 人（515 → 356 人），其中清退外包 131 人、远程 19 人、低效 9 人（年度累计清退外包 133 人、远程 84 人）。"
-              )}
-            </p>
-            <p className="report-no-underline">
-              <strong className="text-[#141413] font-semibold mr-1.5">人效口径</strong>
-              按 1–12 月月均 488.5 万总单 ÷ 总在职人数计算（全年 5,862.6 万单，12 月暂估待月底更新），包含系统分流拉动，反映整体人均承载。
-            </p>
-            <p className="report-no-underline">
-              <strong className="text-[#141413] font-semibold mr-1.5">时效口径</strong>
-              按系统 0.25 分、原人工 8.0 分加权计算（直出 50% → 65% 对应 4.13 分 → 2.96 分）；右图同时标出 2.4 人工初审实测均长（9.43 → 9.97 分）。
-            </p>
-            <p className="report-no-underline">
-              <strong className="text-[#141413] font-semibold mr-1.5">质量口径</strong>
-              均为全盘整体口径（不拆分系统与人工，仅在 2.2 系统模块中单独列示系统指标）。差错比例为 26 Q1 0.645% → Q4 0.360%（12 月按较 11 月质量提升 10% 暂估）；差错金额单位为百万，12 月暂按较 11 月总单量 -10%、差错率 -10%（11 月 × 0.81）测算，待月底更新。
-            </p>
-            <p className="report-no-underline">
-              <strong className="text-[#141413] font-semibold mr-1.5">资产口径</strong>
-              指沉淀下来的可复用核心能力，涵盖系统规则（21 → 52 项）、风控特征（40 → 108 项）以及线上化审核流程、判定标准与信息安全机制等长期资产。
-            </p>
+          <div className="border-t border-b border-[#d9d2c5] bg-[#faf9f6] px-4 sm:px-6 py-3.5 tabular-nums">
+            <div className="text-[13px] font-bold tracking-[0.04em] text-[#423e3a] pb-2 border-b border-[#e5dfd4]">
+              统计口径说明（0.2 全盘指标基准）
+            </div>
+            <dl className="divide-y divide-[#e5dfd4] text-[13.5px] leading-[1.68]">
+              <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
+                <dt className="font-bold text-[#141413]">人数口径</dt>
+                <dd className="text-[#423e3a] report-no-underline">
+                  {highlightNumbers(
+                    "2026 年度对比；年初峰值 524 人净减至 356 人（净减 168 人）。Q1 → Q4 净减 159 人（515 → 356 人），其中清退外包 131 人、远程 19 人、低效 9 人（年度累计清退外包 133 人、远程 84 人）。"
+                  )}
+                </dd>
+              </div>
+              <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
+                <dt className="font-bold text-[#141413]">人效口径</dt>
+                <dd className="text-[#423e3a]">
+                  按 1–12 月月均 488.5 万总单 ÷ 总在职人数计算（全年 5,862.6 万单，12 月暂估待月底更新），包含系统分流拉动，反映整体人均承载。
+                </dd>
+              </div>
+              <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
+                <dt className="font-bold text-[#141413]">时效口径</dt>
+                <dd className="text-[#423e3a]">
+                  按系统 0.25 分、原人工 8.0 分加权计算（直出 50% → 65% 对应 4.13 分 → 2.96 分）；右图同时标出 2.4 人工初审实测均长（9.43 → 9.97 分）。
+                </dd>
+              </div>
+              <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
+                <dt className="font-bold text-[#141413]">质量口径</dt>
+                <dd className="text-[#423e3a]">
+                  均为全盘整体口径（不拆分系统与人工，仅在 2.2 系统模块中单独列示系统指标）。差错比例为 26 Q1 0.645% → Q4 0.360%（12 月按较 11 月质量提升 10% 暂估）；差错金额单位为百万，12 月暂按较 11 月总单量 -10%、差错率 -10%（11 月 × 0.81）测算，待月底更新。
+                </dd>
+              </div>
+              <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
+                <dt className="font-bold text-[#141413]">资产口径</dt>
+                <dd className="text-[#423e3a]">
+                  指沉淀下来的可复用核心能力，涵盖系统规则（21 → 52 项）、风控特征（40 → 108 项）以及线上化审核流程、判定标准与信息安全机制等长期资产。
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
       </div>

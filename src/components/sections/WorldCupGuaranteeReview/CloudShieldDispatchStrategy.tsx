@@ -137,7 +137,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       />
 
       {/* 派单分流比例示意（进单 100% → 系统直出 / 人工复核池 → 专审队列随机派发） */}
-      <div className="bg-[#efece4] px-5 py-4.5 sm:px-6 sm:py-5 border-t border-[#d9d2c5] space-y-3 tabular-nums">
+      <div className="bg-[#efece4] px-5 py-4.5 sm:px-6 sm:py-5 border-t-2 border-t-[#141413] space-y-3 tabular-nums">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="text-[15.5px] sm:text-[16px] font-bold text-[#141413]">
             进单分流路径示意（以 26 年 12 月结构计）
@@ -191,8 +191,8 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           <polygon points="576,81 584,85 576,89" fill="#4f4a45" />
 
           {/* 专审队列 */}
-          <rect x="584" y="18" width="208" height="44" fill="#faf9f6" stroke="#0f766e" strokeWidth="1.2" />
-          <rect x="584" y="18" width="3" height="44" fill="#0f766e" />
+          <rect x="584" y="18" width="208" height="44" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1.2" />
+          <line x1="584" y1="18" x2="792" y2="18" stroke="#0f766e" strokeWidth="2.2" />
           <text x="598" y="37" fill="#0f766e" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             体育 / 电竞 / 代理专审组
           </text>
@@ -202,7 +202,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
 
           {/* 常规复核队列 */}
           <rect x="584" y="68" width="208" height="40" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1.2" />
-          <rect x="584" y="68" width="3" height="40" fill="#4f4a45" />
+          <line x1="584" y1="68" x2="792" y2="68" stroke="#4f4a45" strokeWidth="2.2" />
           <text x="598" y="86" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             常规全职快速复核池
           </text>
@@ -243,33 +243,68 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch tabular-nums">
-          {dispatchDimensions.map((dim) => {
-            const isPersonnelSide = dim.side === "人员侧";
-            const accent = isPersonnelSide ? "text-[#0f766e]" : "text-[#1b3b82]";
-            return (
-              <div
-                key={dim.index}
-                className="bg-[#efece4] border-t border-[#d9d2c5] px-4.5 py-4.5 flex flex-col justify-between gap-3.5"
-              >
-                <div className="space-y-2">
-                  <div className={`text-[13.5px] font-bold tracking-wide ${accent}`}>
-                    {dim.index} · {dim.side}
+        {/* 对称双侧匹配账本：订单侧 3 维 × 人员侧 2 维 */}
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_auto_minmax(0,2fr)] gap-4 items-stretch tabular-nums">
+          {/* 订单侧 01-03 */}
+          <div className="bg-[#efece4] border-t-2 border-t-[#1b3b82] flex flex-col">
+            <div className="px-4.5 py-3 border-b border-[#d9d2c5] flex items-baseline justify-between gap-2">
+              <span className="text-[14px] font-bold text-[#1b3b82]">订单侧特征需求（01–03）</span>
+              <span className="text-[13px] text-[#4f4a45]">识别订单复杂度与专审归属</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#d9d2c5] flex-1">
+              {dispatchDimensions
+                .filter((d) => d.side === "订单侧")
+                .map((dim) => (
+                  <div key={dim.index} className="p-4 flex flex-col justify-between gap-2.5">
+                    <div className="space-y-1.5">
+                      <div className="flex items-baseline gap-1.5">
+                        <span className="text-[13px] font-bold text-[#1b3b82]">{dim.index}</span>
+                        <span className="text-[15.5px] font-bold text-[#141413]">{dim.name}</span>
+                      </div>
+                      <p className="text-[13.5px] text-[#292524] leading-[1.64]">
+                        {highlightNumbers(dim.rule)}
+                      </p>
+                    </div>
+                    <div className="pt-2 border-t border-[#d9d2c5] text-[13px] font-semibold text-[#1b3b82]">
+                      {highlightNumbers(dim.weightNote)}
+                    </div>
                   </div>
-                  <div className="text-[16.5px] font-bold text-[#141413]">
-                    {dim.name}
-                  </div>
-                  <p className="text-[14px] text-[#292524] leading-[1.66]">
-                    {highlightNumbers(dim.rule)}
-                  </p>
-                </div>
+                ))}
+            </div>
+          </div>
 
-                <div className="pt-2.5 border-t border-[#d9d2c5] text-[13.5px] text-[#141413] font-semibold">
-                  {highlightNumbers(dim.weightNote)}
-                </div>
-              </div>
-            );
-          })}
+          {/* 实时匹配算子 */}
+          <div className="flex items-center justify-center px-1 py-0.5 text-[22px] font-bold text-[#4f4a45] select-none" aria-hidden="true">
+            ×
+          </div>
+
+          {/* 人员侧 04-05 */}
+          <div className="bg-[#efece4] border-t-2 border-t-[#0f766e] flex flex-col">
+            <div className="px-4.5 py-3 border-b border-[#d9d2c5] flex items-baseline justify-between gap-2">
+              <span className="text-[14px] font-bold text-[#0f766e]">人员侧供给状态（04–05）</span>
+              <span className="text-[13px] text-[#4f4a45]">合格池内随机匹配</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#d9d2c5] flex-1">
+              {dispatchDimensions
+                .filter((d) => d.side === "人员侧")
+                .map((dim) => (
+                  <div key={dim.index} className="p-4 flex flex-col justify-between gap-2.5">
+                    <div className="space-y-1.5">
+                      <div className="flex items-baseline gap-1.5">
+                        <span className="text-[13px] font-bold text-[#0f766e]">{dim.index}</span>
+                        <span className="text-[15.5px] font-bold text-[#141413]">{dim.name}</span>
+                      </div>
+                      <p className="text-[13.5px] text-[#292524] leading-[1.64]">
+                        {highlightNumbers(dim.rule)}
+                      </p>
+                    </div>
+                    <div className="pt-2 border-t border-[#d9d2c5] text-[13px] font-semibold text-[#0f766e]">
+                      {highlightNumbers(dim.weightNote)}
+                    </div>
+                  </div>
+                ))}
+            </div>
+          </div>
         </div>
       </div>
 

@@ -64,18 +64,14 @@ const STATUS_TONE_CLASS: Record<PermissionItem["statusTone"], string> = {
 export const PermissionStructureSection: React.FC = () => {
   return (
     <div id="section-permission-structure" className="report-module-stack">
-      {/* 权限收窄递进带：从全站核心专岗逐步收窄至单张工单 */}
-      <div className="bg-[#efece4] p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1 border-b border-[#d9d2c5]">
-          <span className="text-[15.5px] font-bold text-[#141413]">
-            三档权限范围递进收窄
-          </span>
-          <span className="text-[13.5px] text-[#423e3a]">
-            长期权限（全站） → 绑定关系（归属玩家） → 凭单查询（单笔工单）
-          </span>
-        </div>
+      {/* 权限收窄递进带：独立模块标题 + 三档递进细线分栏 */}
+      <div className="space-y-3.5">
+        <ReportSubsectionHeader
+          title="三档权限范围递进收窄"
+          rightContent="长期权限（全站） → 绑定关系（归属玩家） → 凭单查询（单笔工单）"
+        />
 
-        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] gap-4 md:gap-3 items-stretch">
+        <div className="border-b border-[#d9d2c5] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e5dfd4]">
           {permissionItems.map((item, idx) => {
             const scopeBarClass =
               idx === 0
@@ -96,75 +92,65 @@ export const PermissionStructureSection: React.FC = () => {
                   ? "border-t-2 border-t-[#0f766e]"
                   : "border-t-2 border-t-[#9a3412]";
             return (
-              <React.Fragment key={item.id}>
-                <div
-                  className={`bg-[#faf9f6] ${topAccentClass} p-4 sm:p-5 flex flex-col justify-between gap-3`}
-                >
-                  <div className="space-y-2.5">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <div className="text-[16px] font-bold text-[#141413] tabular-nums">
-                        <span className="text-[#4f4a45] font-semibold text-[13.5px] mr-1.5">0{item.id}</span>
-                        {item.name}
-                      </div>
-                      <span className={`text-[13px] font-semibold shrink-0 ${STATUS_TONE_CLASS[item.statusTone]}`}>
-                        {item.status}
-                      </span>
+              <div
+                key={item.id}
+                className={`${topAccentClass} py-4 sm:py-5 md:px-5 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-3.5`}
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <div className="text-[16px] font-bold text-[#141413] tabular-nums">
+                      <span className="text-[#4f4a45] font-semibold text-[13.5px] mr-1.5">0{item.id}</span>
+                      {item.name}
                     </div>
+                    <span className={`text-[13px] font-semibold shrink-0 ${STATUS_TONE_CLASS[item.statusTone]}`}>
+                      {item.status}
+                    </span>
+                  </div>
 
-                    <div className="space-y-1">
-                      <div className="h-1.5 w-full bg-[#e5dfd4]">
-                        <div className={`h-full ${scopeBarClass}`} />
-                      </div>
-                      <div className="text-[12.5px] font-medium text-[#423e3a]">
-                        {scopeLabel}
-                      </div>
+                  <div className="space-y-1">
+                    <div className="h-1.5 w-full bg-[#e5dfd4]">
+                      <div className={`h-full ${scopeBarClass}`} />
                     </div>
-
-                    <div className="text-[13.5px] font-semibold text-[#423e3a]">
-                      适用范围：{item.applicableScope}
+                    <div className="text-[12.5px] font-medium text-[#423e3a]">
+                      {scopeLabel}
                     </div>
                   </div>
 
-                  <p className="text-[14.5px] text-[#292524] leading-[1.68] pt-2 border-t border-[#e5dfd4]">
-                    {highlightNumbers(item.rule)}
-                  </p>
+                  <div className="text-[13.5px] font-semibold text-[#423e3a]">
+                    适用范围：{item.applicableScope}
+                  </div>
                 </div>
 
-                {idx < permissionItems.length - 1 && (
-                  <div
-                    className="hidden md:flex items-center justify-center text-[#6e675e] font-bold text-[16px] select-none px-0.5"
-                    aria-hidden="true"
-                  >
-                    →
-                  </div>
-                )}
-              </React.Fragment>
+                <p className="text-[14.5px] text-[#292524] leading-[1.68] pt-2.5 border-t border-[#e5dfd4]">
+                  {highlightNumbers(item.rule)}
+                </p>
+              </div>
             );
           })}
         </div>
       </div>
 
-      {/* 首个试点示意图：维护部门用户维度鉴权（WH） */}
+      {/* 首个试点示意图：维护部门用户维度鉴权（WH）——平铺双账本对照 */}
       <div id="section-4.1-pilot" className="scroll-mt-18 space-y-3.5">
         <ReportSubsectionHeader
           title="试点示意 · 维护部门（WH）绑定关系鉴权"
           rightContent="打标绑定 + 查询拦截"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 tabular-nums">
+        <div className="border-t-2 border-t-[#141413] border-b border-[#d9d2c5] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#d9d2c5] tabular-nums">
           {/* 左：用户维度鉴权配置示意 */}
-          <div className="bg-[#efece4] p-4 sm:p-5 flex flex-col gap-3">
+          <div className="py-4 sm:py-5 lg:pr-6 flex flex-col gap-3">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-[16px] font-bold text-[#141413]">
+              <span className="text-[15.5px] font-bold text-[#141413]">
                 01 用户维度鉴权配置
               </span>
-              <span className="text-[13.5px] text-[#423e3a]">绑标签 + 启用状态生效</span>
+              <span className="text-[13px] text-[#423e3a]">绑标签 + 启用状态生效</span>
             </div>
 
-            <div className="bg-[#faf9f6] overflow-x-auto flex-1">
+            <div className="border-t border-[#d9d2c5] overflow-x-auto flex-1">
               <table className="w-full text-left border-collapse text-[13.5px]">
                 <thead>
-                  <tr className="bg-[#f3f0e8] border-b border-[#d9d2c5] text-[#423e3a]">
+                  <tr className="bg-[#efece4] border-b border-[#d9d2c5] text-[#423e3a]">
                     <th className="py-2.5 px-3 font-semibold">账号</th>
                     <th className="py-2.5 px-3 font-semibold">角色</th>
                     <th className="py-2.5 px-3 font-semibold">鉴权标签</th>
@@ -173,10 +159,7 @@ export const PermissionStructureSection: React.FC = () => {
                 </thead>
                 <tbody className="divide-y divide-[#e5dfd4]">
                   {MOCK_AUTH_ROWS.map((row) => (
-                    <tr
-                      key={row.account}
-                      className="bg-[#faf9f6]"
-                    >
+                    <tr key={row.account}>
                       <td className="py-2.5 px-3 text-[#141413] font-medium">
                         {row.account}
                       </td>
@@ -205,16 +188,16 @@ export const PermissionStructureSection: React.FC = () => {
           </div>
 
           {/* 右：会员列表查询校验示意 */}
-          <div className="bg-[#efece4] p-4 sm:p-5 flex flex-col gap-3">
+          <div className="py-4 sm:py-5 lg:pl-6 flex flex-col gap-3">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-[16px] font-bold text-[#141413]">
+              <span className="text-[15.5px] font-bold text-[#141413]">
                 02 会员列表查询校验
               </span>
-              <span className="text-[13.5px] text-[#9a3412]">查非绑定会员直接拦截</span>
+              <span className="text-[13px] font-semibold text-[#9a3412]">查非绑定会员直接拦截</span>
             </div>
 
-            <div className="bg-[#faf9f6] flex flex-col flex-1">
-              <div className="px-3.5 py-2.5 border-b border-[#d9d2c5] bg-[#f3f0e8] flex flex-wrap items-center justify-between gap-2 text-[13.5px]">
+            <div className="border-t border-[#d9d2c5] flex flex-col flex-1">
+              <div className="px-3.5 py-2.5 border-b border-[#d9d2c5] bg-[#efece4] flex flex-wrap items-center justify-between gap-2 text-[13.5px]">
                 <span className="text-[#141413]">
                   当前账号：<strong>wh_01</strong>（WH1011）
                 </span>
@@ -223,21 +206,21 @@ export const PermissionStructureSection: React.FC = () => {
                 </span>
               </div>
 
-              <div className="p-3.5 flex-1 flex flex-col justify-between gap-3">
-                <div className="border-b border-[#d9d2c5] pb-2.5 flex items-center gap-2.5">
+              <div className="py-4 flex-1 flex flex-col justify-between gap-3">
+                <div className="flex items-center gap-2.5 px-1">
                   <XCircle className="w-4 h-4 text-[#9a3412] shrink-0" />
                   <div className="text-[14.5px] font-bold text-[#9a3412]">
                     无权限查询该会员
-                    <span className="font-normal text-[#423e3a] ml-2 text-[13.5px]">
+                    <span className="font-normal text-[#423e3a] ml-2 text-[13px]">
                       （未绑定 WH1011 标签，直接阻断）
                     </span>
                   </div>
                 </div>
 
-                <div className="bg-[#faf9f6] border border-[#d9d2c5] overflow-x-auto">
+                <div className="border-t border-[#e5dfd4] overflow-x-auto">
                   <table className="w-full text-left border-collapse text-[13.5px]">
                     <thead>
-                      <tr className="bg-[#f3f0e8] border-b border-[#d9d2c5] text-[#423e3a]">
+                      <tr className="border-b border-[#d9d2c5] text-[#423e3a]">
                         <th className="py-2 px-3 font-semibold">会员账号</th>
                         <th className="py-2 px-3 font-semibold">
                           <span className="inline-flex items-center gap-1">
@@ -250,7 +233,7 @@ export const PermissionStructureSection: React.FC = () => {
                     </thead>
                     <tbody>
                       <tr>
-                        <td colSpan={3} className="py-3.5 px-3 text-center text-[#4f4a45]">
+                        <td colSpan={3} className="py-4 px-3 text-center text-[#4f4a45]">
                           <span className="inline-flex items-center gap-1.5">
                             <Lock className="w-3.5 h-3.5 text-[#9a3412]" />
                             <span>无数据返回</span>

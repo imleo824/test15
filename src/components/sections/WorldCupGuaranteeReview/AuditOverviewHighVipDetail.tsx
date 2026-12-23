@@ -118,9 +118,9 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         </p>
       </div>
 
-      {/* 开放式社论三栏指标带 + 高V 升级裁决红线 */}
-      <div className="bg-[#efece4] px-6 sm:px-7 py-5.5 space-y-4 tabular-nums">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-5">
+      {/* 开放纸面顶线三栏指标带 + 独立高 V 升级裁决红线带（消除嵌套卡片） */}
+      <div className="space-y-5 tabular-nums">
+        <div className="border-t-2 border-t-[#141413] border-b border-[#d9d2c5] py-5 grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-5 divide-y sm:divide-y-0 sm:divide-x divide-[#e5dfd4]">
           <div className="space-y-1.5">
             <div className="text-[14px] font-medium text-[#423e3a]">VIP 6–10 累计禁用（2026 全年口径）</div>
             <div className="text-3xl sm:text-[32px] font-bold text-[#1b3b82] tracking-tight leading-none">
@@ -131,7 +131,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
             </div>
           </div>
 
-          <div className="space-y-1.5 sm:border-l sm:border-[#e5dfd4] sm:pl-7">
+          <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-7">
             <div className="text-[14px] font-medium text-[#423e3a]">主要集中区间（V6 + V7）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">87.14%</strong>
@@ -140,7 +140,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
             <div className="text-[13.5px] text-[#423e3a] pt-0.5">VIP 6（254 人）· VIP 7（173 人）</div>
           </div>
 
-          <div className="space-y-1.5 sm:border-l sm:border-[#e5dfd4] sm:pl-7">
+          <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-7">
             <div className="text-[14px] font-medium text-[#423e3a]">主要类型（体育 + 彩金）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">70.41%</strong>
@@ -150,27 +150,34 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           </div>
         </div>
 
-        {/* 高 V 分级复核升级时间线 */}
-        <div className="border-t border-[#d9d2c5] pt-4 space-y-2.5">
-          <div className="text-[14px] font-bold text-[#141413]">高 V 升级复核时间线</div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-[14.5px]">
-            <div className="bg-[#faf9f6] border-l-[3px] border-l-[#1b3b82] px-4 py-2.5 flex items-baseline justify-between gap-3">
-              <span className="font-bold text-[#1b3b82] whitespace-nowrap">观察超 7 天</span>
-              <span className="text-[#292524]">交组长加密复核</span>
+        {/* 独立高 V 升级复核时效闸门（三阶梯纯纸面顶线） */}
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <span className="text-[15px] font-bold text-[#141413]">高 V 升级复核时间线</span>
+            <span className="text-[13.5px] text-[#423e3a]">防范长期挂单拖延放损</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-[#d9d2c5] divide-y sm:divide-y-0 sm:divide-x divide-[#d9d2c5] text-[14px]">
+            <div className="bg-[#efece4]/55 border-t-2 border-t-[#9c968c] px-4 py-3 flex items-baseline justify-between gap-2">
+              <span className="font-semibold text-[#4f4a45] whitespace-nowrap">0–7 天观察期</span>
+              <span className="text-[#423e3a]">常规跟踪排查</span>
             </div>
-            <div className="bg-[#faf9f6] border-l-[3px] border-l-[#9a3412] px-4 py-2.5 flex items-baseline justify-between gap-3">
-              <span className="font-bold text-[#9a3412] whitespace-nowrap">观察超 15 天</span>
-              <span className="text-[#292524]">升级主管决定</span>
+            <div className="bg-[#eff2f7]/65 border-t-2 border-t-[#1b3b82] px-4 py-3 flex items-baseline justify-between gap-2">
+              <span className="font-bold text-[#1b3b82] whitespace-nowrap">观察超 7 天 →</span>
+              <span className="font-medium text-[#141413]">交组长加密复核</span>
+            </div>
+            <div className="bg-[#f9e7dc]/65 border-t-2 border-t-[#9a3412] px-4 py-3 flex items-baseline justify-between gap-2">
+              <span className="font-bold text-[#9a3412] whitespace-nowrap">观察超 15 天 →</span>
+              <span className="font-semibold text-[#141413]">升级主管决定</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* 左右对照：VIP 6-10 人数分布柱图 + 五大作弊类型横向结构 */}
+      {/* 左右反向 5:7 对照：左侧 V6–V10 人数断崖柱图 + 右侧五大类「人数 × 人均 × 总额」强度账本 */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-stretch">
-        <div className="xl:col-span-7">
+        <div className="xl:col-span-5">
           <ReportChartCard
-            title="VIP 6–VIP 10 禁用人数分布"
+            title="VIP 6–VIP 10 禁用人数断崖"
             bodyHeight="h-[250px]"
             legend={
               <ReportChartLegend
@@ -185,21 +192,21 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={VIP_CLIFF_SERIES}
-                  margin={{ top: 28, right: 16, left: 4, bottom: 8 }}
-                  barCategoryGap="30%"
+                  margin={{ top: 28, right: 12, left: 4, bottom: 8 }}
+                  barCategoryGap="28%"
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={false} />
                   <XAxis
                     dataKey="level"
-                    tick={{ ...chartAxisTick, fontSize: 13.5 }}
+                    tick={{ ...chartAxisTick, fontSize: 13 }}
                     axisLine={{ stroke: chartColors.line }}
                     tickLine={false}
                   />
                   <YAxis
-                    tick={{ ...chartAxisTick, fontSize: 13 }}
+                    tick={{ ...chartAxisTick, fontSize: 12.5 }}
                     axisLine={false}
                     tickLine={false}
-                    width={38}
+                    width={34}
                     domain={[0, 300]}
                   />
                   <Tooltip
@@ -230,11 +237,11 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                             y={Number(y) - 7}
                             textAnchor="middle"
                             fill={row.highlight ? chartColors.blue : chartColors.ink}
-                            fontSize={13.5}
+                            fontSize={12.5}
                             fontWeight={row.highlight ? 700 : 600}
                             fontFamily="var(--font-sans, sans-serif)"
                           >
-                            {row.people}人 ({row.pct})
+                            {row.people}人
                           </text>
                         );
                       }}
@@ -246,45 +253,41 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           </ReportChartCard>
         </div>
 
-        <div className="xl:col-span-5 bg-[#efece4] px-6 py-5.5 flex flex-col justify-between gap-4">
-          <div className="pb-2">
+        <div className="xl:col-span-7 bg-[#efece4] border-t-2 border-t-[#141413] px-5 sm:px-6 py-5 flex flex-col justify-between gap-3 tabular-nums">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#d9d2c5]">
             <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">
-              五大作弊类型涉案占比
+              五大作弊类型涉案强度与占比
             </h5>
+            <span className="text-[13.5px] text-[#423e3a]">全盘均涉案 8.00 万/人</span>
           </div>
 
-          <div className="flex-1 flex flex-col justify-between gap-3.5 py-1">
-            {VIP_CHEAT_CATEGORIES.map((cat) => {
-              const barColor =
-                cat.tone === "blue"
-                  ? "bg-[#1b3b82]"
-                  : cat.tone === "ink"
-                    ? "bg-[#141413]"
-                    : "bg-[#9c968c]";
-              return (
-                <div key={cat.name} className="space-y-1.5 tabular-nums">
-                  <div className="flex items-baseline justify-between gap-2 text-[14.5px]">
-                    <span className="font-bold text-[#141413]">{cat.name}</span>
-                    <div className="flex items-baseline gap-2.5 text-[14px]">
-                      <span className="text-[#423e3a]">
-                        {cat.people} 人 · 均 {cat.perCapita}
-                      </span>
-                      <span className="font-semibold text-[#141413]">{cat.amount}</span>
-                      <span
-                        className={`font-bold w-15 text-right ${
-                          cat.tone === "blue" ? "text-[#1b3b82]" : "text-[#423e3a]"
-                        }`}
-                      >
+          <div className="overflow-x-auto flex-1 flex flex-col justify-center">
+            <table className="w-full border-collapse text-[14px]">
+              <thead>
+                <tr className="border-b border-[#d9d2c5] text-[#423e3a] text-[13px]">
+                  <th className="py-2 text-left font-bold">作弊类型</th>
+                  <th className="py-2 text-right font-semibold">人数</th>
+                  <th className="py-2 text-right font-semibold">人均涉案</th>
+                  <th className="py-2 text-right font-semibold">涉案金额</th>
+                  <th className="py-2 text-right font-bold">占比</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#d9d2c5]">
+                {VIP_CHEAT_CATEGORIES.map((cat) => (
+                  <tr key={cat.name}>
+                    <td className="py-2.5 text-left font-bold text-[#141413]">{cat.name}</td>
+                    <td className="py-2.5 text-right text-[#292524]">{cat.people} 人</td>
+                    <td className="py-2.5 text-right text-[#423e3a]">{cat.perCapita}</td>
+                    <td className="py-2.5 text-right font-semibold text-[#141413]">{cat.amount}</td>
+                    <td className="py-2.5 text-right">
+                      <span className={`font-bold ${cat.tone === "blue" ? "text-[#1b3b82]" : "text-[#423e3a]"}`}>
                         {cat.share.toFixed(2)}%
                       </span>
-                    </div>
-                  </div>
-                  <div className="h-2 w-full bg-[#d9d2c5]">
-                    <div className={`h-full ${barColor}`} style={{ width: `${Math.max(cat.share, 3)}%` }} />
-                  </div>
-                </div>
-              );
-            })}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </div>

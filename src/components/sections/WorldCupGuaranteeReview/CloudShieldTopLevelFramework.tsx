@@ -16,7 +16,7 @@ const coreProcessRows = [
     stage: "审核",
     status: "重构" as const,
     before: "仅按金额门槛转人工、无风险评分，人工跨多个三方后台逐笔核查",
-    now: "52 项策略和 108 项特征自动算分并直连场馆，低风险自动放行，超线或高危转人审（10 分钟内完结）",
+    now: "52 条规则和 108 项特征自动算分并直连场馆，低风险自动放行，超线或高危转人审（10 分钟内完结）",
   },
   {
     id: "03",
@@ -105,7 +105,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
       <div className="report-module-stack">
       {/* 流程图画幅（先看全局流转图，再对照下方重构明细表） */}
-      <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-[#efece4] px-4 py-4 sm:px-6 lg:px-7 lg:py-5 gap-3">
+      <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-[#efece4] border-t-2 border-t-[#141413] px-4 py-4 sm:px-6 lg:px-7 lg:py-5 gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-1 shrink-0">
           <span className="text-[16px] font-bold text-[#141413] tracking-tight">
             云盾审核流程图（01 上标 → 06 复盘）
@@ -165,7 +165,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 02 审核 · 风险算分
               </text>
               <text x="270" y="202" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                52 项策略 / 场馆直连
+                52 条规则 / 场馆直连
               </text>
               <text x="270" y="224" textAnchor="middle" fill="#423e3a" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 分值累加 + 高危组合判定
@@ -396,16 +396,16 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </svg>
         </div>
 
-        {/* 移动端 / 平板端：01–06 全链路纵向卡片流 */}
-        <div className="lg:hidden space-y-3">
-          <div className="bg-[#faf9f6] p-4">
+        {/* 移动端 / 平板端：01–06 统一细线纵向流程清单（取消多块套叠） */}
+        <div className="lg:hidden bg-[#faf9f6] border-t border-b border-[#d9d2c5] divide-y divide-[#e5dfd4]">
+          <div className="p-4">
             <div className="text-[13.5px] font-semibold text-[#1b3b82] tabular-nums">01 前置上标</div>
-            <div className="text-[15.5px] font-bold text-[#141413] mt-0.5">提款前自动扫描打标 · 跨站标出同伙</div>
+            <div className="text-[15px] font-bold text-[#141413] mt-0.5">提款前自动扫描打标 · 跨站标出同伙</div>
           </div>
 
-          <div className="bg-[#faf9f6] p-4 space-y-2">
-            <div className="text-[13.5px] font-semibold text-[#1b3b82] tabular-nums">02 审核 · 风险算分（52 项策略 / 场馆直连）</div>
-            <div className="grid grid-cols-2 gap-3 text-[14.5px]">
+          <div className="p-4 space-y-2">
+            <div className="text-[13.5px] font-semibold text-[#1b3b82] tabular-nums">02 审核 · 风险算分（52 条规则 / 场馆直连）</div>
+            <div className="grid grid-cols-2 gap-3 text-[14px]">
               <div>
                 <span className="text-[#423e3a]">未超线</span>
                 <div className="font-bold text-[#1b3b82] mt-0.5">→ 自动通过放行</div>
@@ -417,9 +417,9 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-[#faf9f6] p-4 space-y-2">
+          <div className="p-4 space-y-2">
             <div className="text-[13.5px] font-semibold text-[#1b3b82] tabular-nums">03 派单 → 初审（五维匹配 · 随机隔离）</div>
-            <div className="grid grid-cols-2 gap-3 text-[14.5px]">
+            <div className="grid grid-cols-2 gap-3 text-[14px]">
               <div>
                 <span className="text-[#423e3a]">初审拒绝</span>
                 <div className="font-bold text-[#141413] mt-0.5">→ 拒绝出款</div>
@@ -431,9 +431,9 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-[#faf9f6] p-4 space-y-2">
+          <div className="p-4 space-y-2">
             <div className="text-[13.5px] font-semibold text-[#1b3b82] tabular-nums">复审策略 → 04 复审（100% 工单留痕）</div>
-            <div className="grid grid-cols-2 gap-3 text-[14.5px]">
+            <div className="grid grid-cols-2 gap-3 text-[14px]">
               <div>
                 <span className="text-[#423e3a]">无需复审 / 复审通过</span>
                 <div className="font-bold text-[#141413] mt-0.5">→ 出款通过</div>
@@ -445,39 +445,47 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[14.5px]">
-            <div className="bg-[#faf9f6] p-4 space-y-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#e5dfd4] text-[14px]">
+            <div className="p-4 space-y-1">
               <div className="font-bold text-[#1b3b82]">05 违规监测（放行后）</div>
               <div className="text-[#141413] font-semibold">违规策略 → 违规预警 / 警告记档</div>
               <div className="text-[#423e3a]">确认套利或违规放行：接口扣款</div>
             </div>
-            <div className="bg-[#faf9f6] p-4 space-y-1">
+            <div className="p-4 space-y-1">
               <div className="font-bold text-[#141413]">06 每周复盘更新</div>
               <div className="text-[#292524]">每周 500+ 线上样本回溯校准</div>
               <div className="text-[#1b3b82] font-semibold">同步写回更新 01–05 规则</div>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* 备注说明：整体体系规则保密防护机制 */}
-        <div className="pt-4 mt-1 border-t border-[#d9d2c5] shrink-0 space-y-2.5">
-          <div className="text-[15px] font-bold text-[#141413] tracking-tight">
-            备注 · 云盾体系规则保密防护
-          </div>
+      {/* 体系规则保密与动态校准机制：独立于流程图画布外，四列细线分隔 */}
+      <div className="border-y border-[#d9d2c5] py-4 space-y-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <span className="text-[15.5px] font-bold text-[#141413] tracking-tight">
+            体系运行保障 · 规则保密与动态微调
+          </span>
+          <span className="text-[13.5px] text-[#423e3a]">
+            四段隔离 · 定期校准
+          </span>
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2.5">
-            {confidentialityNotes.map((item) => (
-              <div key={item.id} className="space-y-1 text-[14.5px] leading-[1.68]">
-                <div className="font-bold text-[#141413] tabular-nums">
-                  <span className="text-[#1b3b82] font-semibold mr-1.5">{item.id}</span>
-                  {item.title}
-                </div>
-                <p className="text-[#423e3a]">
-                  {highlightNumbers(item.desc)}
-                </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#e5dfd4]">
+          {confidentialityNotes.map((item) => (
+            <div
+              key={item.id}
+              className="py-2 sm:py-1 lg:px-4 first:lg:pl-0 last:lg:pr-0 space-y-1 text-[14px] leading-[1.68]"
+            >
+              <div className="font-bold text-[#141413] tabular-nums">
+                <span className="text-[#1b3b82] font-semibold mr-1.5">{item.id}</span>
+                {item.title}
               </div>
-            ))}
-          </div>
+              <p className="text-[#423e3a]">
+                {highlightNumbers(item.desc)}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
 

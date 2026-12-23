@@ -19,7 +19,7 @@ const sportsProcessRows = [
     id: "03",
     stage: "B端策略",
     before: "缺实时百家赔比对与危险球延迟工具，赔率差和信号抢投难以捕获",
-    now: "直连 B 端接口加双工具核验：「优势赔率」每 [[3–5 秒]]比对百家赔识别赔率差套利（如 IM 1.98 vs B体育 1.95）；「卡危险球」按 [[5–10 秒]]延迟识别进球、罚牌、角球抢投（进球危险球占 [[79.06%]]）",
+    now: "直连 B 端接口加双工具核验：「优势赔率」每 [[3–5 秒]]比对百家赔识别赔率差套利（如 IM 1.98 vs B体育 1.95）；「卡危险球」按 [[5–10 秒]]延迟识别进球、红牌、点球及危险任意球抢投（进球危险球占 [[79.06%]]）",
   },
   {
     id: "04",
@@ -569,138 +569,157 @@ export const SportsTopLevelArchitecture: React.FC = () => {
         </table>
       </ReportTableFrame>
 
-      {/* 排查样例明细（直接展示，便于汇报投屏查阅） */}
-      <div className="report-module-stack pt-4 border-t border-[#d9d2c5]">
-        <ReportSubmoduleHeader
-          title="附表 · 样例 01 · 同局关联下注排查账单（member_001 / member_002 · 元）"
-          rightContent="02 C 端策略示例"
-        />
-        <ReportTableFrame>
-          <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[1080px] tabular-nums">
-            <thead>
-              <tr>
-                <th className="w-[3%]">ID</th>
-                <th className="w-[6%] pl-3">站点</th>
-                <th className="w-[9%]">会员账号</th>
-                <th className="w-[6%]">关联</th>
-                <th className="w-[5%]">游戏</th>
-                <th className="w-[7%]">局号</th>
-                <th className="w-[8%]">玩法</th>
-                <th className="w-[5%]">场馆</th>
-                <th className="w-[11%]">订单号</th>
-                <th className="w-[17%]">下注内容</th>
-                <th className="text-right w-[7%]">金额</th>
-                <th className="text-right w-[6%]">盈亏</th>
-                <th className="text-right w-[10%]">下注时间</th>
-              </tr>
-            </thead>
-            <tbody>
-              {sameMatchOrders.map((group) =>
-                group.rows.map((row, rIdx) => (
-                  <tr key={`${group.groupId}-${rIdx}`}>
-                    {rIdx === 0 && (
-                      <td
-                        rowSpan={group.rows.length}
-                        className="font-semibold text-[#423e3a] align-middle pr-3"
-                      >
-                        {group.groupId}
+      {/* 排查样例明细：按先 C 后 B 主流程分组呈现实证 */}
+      <div className="report-module-stack pt-4 border-t border-[#d9d2c5] space-y-6">
+        {/* C 端实证组 */}
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1 border-b border-[#e5dfd4]">
+            <span className="text-[15px] font-bold text-[#1b3b82]">
+              02 C 端策略实证 · 跨端同局关联排查
+            </span>
+            <span className="text-[13.5px] text-[#423e3a]">先从 C 端锁定同一场比赛反向/关联下注账户</span>
+          </div>
+          <ReportSubmoduleHeader
+            title="附表 · 样例 01 · 同局关联下注排查账单（member_001 / member_002 · 元）"
+            rightContent="C 端策略示例"
+          />
+          <ReportTableFrame>
+            <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[1080px] tabular-nums">
+              <thead>
+                <tr>
+                  <th className="w-[3%]">ID</th>
+                  <th className="w-[6%] pl-3">站点</th>
+                  <th className="w-[9%]">会员账号</th>
+                  <th className="w-[6%]">关联</th>
+                  <th className="w-[5%]">游戏</th>
+                  <th className="w-[7%]">局号</th>
+                  <th className="w-[8%]">玩法</th>
+                  <th className="w-[5%]">场馆</th>
+                  <th className="w-[11%]">订单号</th>
+                  <th className="w-[17%]">下注内容</th>
+                  <th className="text-right w-[7%]">金额</th>
+                  <th className="text-right w-[6%]">盈亏</th>
+                  <th className="text-right w-[10%]">下注时间</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sameMatchOrders.map((group) =>
+                  group.rows.map((row, rIdx) => (
+                    <tr key={`${group.groupId}-${rIdx}`}>
+                      {rIdx === 0 && (
+                        <td
+                          rowSpan={group.rows.length}
+                          className="font-semibold text-[#423e3a] align-middle pr-3"
+                        >
+                          {group.groupId}
+                        </td>
+                      )}
+                      <td className="pl-3 text-[#292524]">{row.site}</td>
+                      <td className="font-semibold text-[#141413]">{row.account}</td>
+                      <td className="text-[#292524]">{row.relation}</td>
+                      <td className="text-[#292524]">{row.game}</td>
+                      <td className="text-[#423e3a]">{row.roundId}</td>
+                      <td className="text-[#141413]">{row.playType}</td>
+                      <td className="text-[#292524]">{row.venue}</td>
+                      <td className="text-[14px] text-[#423e3a]">{row.orderId}</td>
+                      <td>
+                        <div className="font-semibold text-[#141413]">{row.match}</div>
+                        <div className="text-[14px] text-[#423e3a] mt-0.5">{row.detail}</div>
                       </td>
-                    )}
-                    <td className="pl-3 text-[#292524]">{row.site}</td>
+                      <td className="text-right font-semibold text-[#141413]">{row.amount}</td>
+                      <td className={`text-right font-semibold ${row.pnlPositive ? "text-[#1b3b82]" : "text-[#423e3a]"}`}>
+                        {row.pnl}
+                      </td>
+                      <td className="text-right text-[14px] text-[#423e3a] whitespace-nowrap">{row.time}</td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </ReportTableFrame>
+        </div>
+
+        {/* B 端 API 实证组 */}
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1 border-b border-[#e5dfd4]">
+            <span className="text-[15px] font-bold text-[#0f766e]">
+              03 B 端 API 实证 · 优势赔率与危险球实时比对
+            </span>
+            <span className="text-[13.5px] text-[#423e3a]">C 端无法定性时调取 B 端实时赔率与危险球序列</span>
+          </div>
+
+          <ReportSubmoduleHeader
+            title="附表 · 样例 02 · 优势赔率实时比对记录"
+            rightContent="B 端 API 示例"
+          />
+          <ReportTableFrame>
+            <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[820px] tabular-nums">
+              <thead>
+                <tr>
+                  <th className="w-[5%]">ID</th>
+                  <th className="w-[8%]">站点</th>
+                  <th className="w-[10%]">会员账号</th>
+                  <th className="w-[9%]">赔率类型</th>
+                  <th className="w-[8%]">场馆</th>
+                  <th className="w-[7%]">游戏</th>
+                  <th className="w-[33%]">下注内容</th>
+                  <th className="text-right w-[7%]">赔率</th>
+                  <th className="text-right w-[13%]">更新时间</th>
+                </tr>
+              </thead>
+              <tbody>
+                {advantageOddsRows.map((row) => (
+                  <tr key={row.id}>
+                    <td className="text-[#423e3a]">{row.id}</td>
+                    <td className="text-[#292524]">{row.site}</td>
                     <td className="font-semibold text-[#141413]">{row.account}</td>
-                    <td className="text-[#292524]">{row.relation}</td>
+                    <td className="text-[#292524]">{row.oddsType}</td>
+                    <td className="font-semibold text-[#141413]">{row.venue}</td>
                     <td className="text-[#292524]">{row.game}</td>
-                    <td className="text-[#423e3a]">{row.roundId}</td>
-                    <td className="text-[#141413]">{row.playType}</td>
-                    <td className="text-[#292524]">{row.venue}</td>
-                    <td className="text-[14px] text-[#423e3a]">{row.orderId}</td>
-                    <td>
-                      <div className="font-semibold text-[#141413]">{row.match}</div>
-                      <div className="text-[14px] text-[#423e3a] mt-0.5">{row.detail}</div>
-                    </td>
-                    <td className="text-right font-semibold text-[#141413]">{row.amount}</td>
-                    <td className={`text-right font-semibold ${row.pnlPositive ? "text-[#1b3b82]" : "text-[#423e3a]"}`}>
-                      {row.pnl}
-                    </td>
+                    <td className="text-[#141413]">{row.content}</td>
+                    <td className="text-right font-semibold text-[#1b3b82]">{row.odds}</td>
                     <td className="text-right text-[14px] text-[#423e3a] whitespace-nowrap">{row.time}</td>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </ReportTableFrame>
+                ))}
+              </tbody>
+            </table>
+          </ReportTableFrame>
 
-        <ReportSubmoduleHeader
-          title="附表 · 样例 02 · 优势赔率实时比对记录"
-          rightContent="03 B 端 API 示例"
-        />
-        <ReportTableFrame>
-          <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[820px] tabular-nums">
-            <thead>
-              <tr>
-                <th className="w-[5%]">ID</th>
-                <th className="w-[8%]">站点</th>
-                <th className="w-[10%]">会员账号</th>
-                <th className="w-[9%]">赔率类型</th>
-                <th className="w-[8%]">场馆</th>
-                <th className="w-[7%]">游戏</th>
-                <th className="w-[33%]">下注内容</th>
-                <th className="text-right w-[7%]">赔率</th>
-                <th className="text-right w-[13%]">更新时间</th>
-              </tr>
-            </thead>
-            <tbody>
-              {advantageOddsRows.map((row) => (
-                <tr key={row.id}>
-                  <td className="text-[#423e3a]">{row.id}</td>
-                  <td className="text-[#292524]">{row.site}</td>
-                  <td className="font-semibold text-[#141413]">{row.account}</td>
-                  <td className="text-[#292524]">{row.oddsType}</td>
-                  <td className="font-semibold text-[#141413]">{row.venue}</td>
-                  <td className="text-[#292524]">{row.game}</td>
-                  <td className="text-[#141413]">{row.content}</td>
-                  <td className="text-right font-semibold text-[#1b3b82]">{row.odds}</td>
-                  <td className="text-right text-[14px] text-[#423e3a] whitespace-nowrap">{row.time}</td>
+          <ReportSubmoduleHeader
+            title="附表 · 样例 03 · 卡危险球排查统计"
+            rightContent="B 端 API 示例"
+          />
+          <ReportTableFrame>
+            <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[680px] tabular-nums">
+              <thead>
+                <tr>
+                  <th className="w-[12%]">站点</th>
+                  <th className="w-[18%]">会员账号</th>
+                  <th className="w-[16%]">危险类型</th>
+                  <th className="text-right w-[13%]">投注总次</th>
+                  <th className="text-right w-[16%]">投注金额</th>
+                  <th className="text-right w-[13%]">危险球次数</th>
+                  <th className="text-right w-[12%]">占比</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </ReportTableFrame>
-
-        <ReportSubmoduleHeader
-          title="附表 · 样例 03 · 卡危险球排查统计"
-          rightContent="03 B 端 API 示例"
-        />
-        <ReportTableFrame>
-          <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[680px] tabular-nums">
-            <thead>
-              <tr>
-                <th className="w-[12%]">站点</th>
-                <th className="w-[18%]">会员账号</th>
-                <th className="w-[16%]">危险类型</th>
-                <th className="text-right w-[13%]">投注总次</th>
-                <th className="text-right w-[16%]">投注金额</th>
-                <th className="text-right w-[13%]">危险球次数</th>
-                <th className="text-right w-[12%]">占比</th>
-              </tr>
-            </thead>
-            <tbody>
-              {dangerBallRows.map((row) => (
-                <tr key={row.account}>
-                  <td className="text-[#292524]">{row.site}</td>
-                  <td className="font-semibold text-[#141413]">{row.account}</td>
-                  <td className="text-[#141413] font-medium">{row.type}</td>
-                  <td className="text-right text-[#292524]">{row.totalCount}</td>
-                  <td className="text-right text-[#141413]">{row.totalAmount}</td>
-                  <td className="text-right font-semibold text-[#141413]">{row.dangerCount}</td>
-                  <td className={`text-right ${row.isHighRisk ? "font-semibold text-[#1b3b82]" : "font-medium text-[#292524]"}`}>
-                    {row.ratio}{row.isHighRisk ? "（高危）" : ""}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </ReportTableFrame>
+              </thead>
+              <tbody>
+                {dangerBallRows.map((row) => (
+                  <tr key={row.account}>
+                    <td className="text-[#292524]">{row.site}</td>
+                    <td className="font-semibold text-[#141413]">{row.account}</td>
+                    <td className="text-[#141413] font-medium">{row.type}</td>
+                    <td className="text-right text-[#292524]">{row.totalCount}</td>
+                    <td className="text-right text-[#141413]">{row.totalAmount}</td>
+                    <td className="text-right font-semibold text-[#141413]">{row.dangerCount}</td>
+                    <td className={`text-right ${row.isHighRisk ? "font-semibold text-[#1b3b82]" : "font-medium text-[#292524]"}`}>
+                      {row.ratio}{row.isHighRisk ? "（高危）" : ""}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </ReportTableFrame>
+        </div>
       </div>
     </div>
   );

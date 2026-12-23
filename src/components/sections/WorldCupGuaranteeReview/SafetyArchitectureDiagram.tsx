@@ -66,7 +66,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
   const apertureWidths = ["lg:w-full", "lg:w-[94%]", "lg:w-[88%]", "lg:w-[82%]"];
 
   return (
-    <div id="section-4.0-arch" className="bg-[#efece4] p-5 sm:p-6 border-t border-[#d9d2c5] space-y-5 scroll-mt-18">
+    <div id="section-4.0-arch" className="border-t-2 border-t-[#141413] border-b border-[#d9d2c5] py-5 space-y-5 scroll-mt-18">
       {/* 标题与图例 */}
       <div className="flex flex-wrap items-baseline justify-between gap-3 pb-3 border-b border-[#d9d2c5]">
         <div className="flex flex-wrap items-baseline gap-2.5">
@@ -74,7 +74,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
             L0–L3 纵深防御屏障
           </span>
           <span className="text-[13.5px] text-[#423e3a]">
-            逐层收窄高敏信息暴露面，单一防线失守仍由下层兜底
+            自外向内逐层收窄高敏信息暴露面，单一防线失守仍由下层兜底
           </span>
         </div>
         <div className="flex items-center gap-5 text-[13.5px] font-medium text-[#423e3a]">
@@ -94,16 +94,16 @@ export const SafetyArchitectureDiagram: React.FC = () => {
         {DEFENSE_LAYERS.map((layer, idx) => {
           const isExecuting = layer.status === "执行中";
           const accentText = isExecuting ? "text-[#1b3b82]" : "text-[#9a3412]";
-          const accentBorder = isExecuting ? "border-l-[#1b3b82]" : "border-l-[#9a3412]";
+          const accentBorder = isExecuting ? "border-t-[#1b3b82]" : "border-t-[#9a3412]";
           const widthClass = apertureWidths[idx];
 
           return (
             <div
               key={layer.level}
-              className={`w-full ${widthClass} bg-[#faf9f6] border border-[#d9d2c5] border-l-[4px] ${accentBorder} px-4 sm:px-5 py-4 space-y-2.5`}
+              className={`w-full ${widthClass} bg-[#efece4] border-b border-[#d9d2c5] border-t-2 ${accentBorder} px-4 sm:px-5 py-4 space-y-2.5`}
             >
               {/* 层级头部 + 跳转锚点 + 状态 */}
-              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#e5dfd4]">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#d9d2c5]">
                 <a href={layer.anchor} className="group inline-flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 no-underline">
                   <span className={`text-[14px] font-bold tabular-nums ${accentText}`}>
                     {layer.level} 防线

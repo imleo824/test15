@@ -54,26 +54,30 @@ export const SecurityUpgradeSection: React.FC = () => {
 
   return (
     <div id="section-security-upgrade" className="report-module-stack">
-      {/* 治理结构示意：分散维护态 → 集中收口态 */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_36px_1fr] gap-y-3 lg:gap-y-0 items-stretch bg-[#efece4] p-5 border-t border-[#d9d2c5]">
+      {/* 治理结构示意：分散维护态 → 集中收口态（纯纸面双侧对照，零盒中嵌盒） */}
+      <div className="border-t-2 border-t-[#141413] border-b border-[#d9d2c5] py-5 grid grid-cols-1 lg:grid-cols-[1fr_44px_1fr] gap-y-5 lg:gap-y-0 items-stretch">
         {/* 左：当前分散态 */}
-        <div className="bg-[#faf9f6] border border-[#d9d2c5] p-4 space-y-3">
-          <div className="flex items-baseline justify-between gap-2 pb-1.5 border-b border-[#e5dfd4]">
-            <span className="text-[14px] font-bold text-[#9a3412]">当前分散态</span>
-            <span className="text-[12.5px] text-[#4f4a45]">口径不一 · 易漏管</span>
+        <div className="flex flex-col justify-between gap-3.5">
+          <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#d9d2c5]">
+            <span className="text-[15.5px] font-bold text-[#9a3412]">当前分散态</span>
+            <span className="text-[13px] text-[#4f4a45]">口径不一 · 易漏管</span>
           </div>
-          <div className="grid grid-cols-2 gap-2.5 text-[13.5px]">
-            <div className="border border-dashed border-[#c25e2b] bg-[#f9f1ec] px-3 py-2 text-center font-medium text-[#141413]">
-              多个业务页面分散
+          <div className="grid grid-cols-2 border-t-2 border-t-[#c25e2b] border-b border-[#e5dfd4] divide-x divide-[#e5dfd4] text-[13.5px]">
+            <div className="divide-y divide-[#e5dfd4]">
+              <div className="bg-[#f9e7dc]/45 px-3 py-3 text-center font-semibold text-[#141413]">
+                多个业务页面分散
+              </div>
+              <div className="bg-[#faf9f6] px-3 py-3 text-center text-[#423e3a]">
+                非核心岗位可直查
+              </div>
             </div>
-            <div className="border border-dashed border-[#c25e2b] bg-[#f9f1ec] px-3 py-2 text-center font-medium text-[#141413]">
-              财务中台独立维护
-            </div>
-            <div className="border border-[#d9d2c5] bg-[#efece4] px-3 py-2 text-center text-[#423e3a]">
-              非核心岗位可直查
-            </div>
-            <div className="border border-[#d9d2c5] bg-[#efece4] px-3 py-2 text-center text-[#423e3a]">
-              各系统各自授权
+            <div className="divide-y divide-[#e5dfd4]">
+              <div className="bg-[#f9e7dc]/45 px-3 py-3 text-center font-semibold text-[#141413]">
+                财务中台独立维护
+              </div>
+              <div className="bg-[#faf9f6] px-3 py-3 text-center text-[#423e3a]">
+                各系统各自授权
+              </div>
             </div>
           </div>
         </div>
@@ -84,20 +88,20 @@ export const SecurityUpgradeSection: React.FC = () => {
         </div>
 
         {/* 右：目标收口态 */}
-        <div className="bg-[#faf9f6] border border-[#1b3b82] p-4 space-y-3">
-          <div className="flex items-baseline justify-between gap-2 pb-1.5 border-b border-[#e5dfd4]">
-            <span className="text-[14px] font-bold text-[#1b3b82]">目标收口态</span>
-            <span className="text-[12.5px] text-[#4f4a45]">统一标准 · 最小权限</span>
+        <div className="flex flex-col justify-between gap-3.5">
+          <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#1b3b82]">
+            <span className="text-[15.5px] font-bold text-[#1b3b82]">目标收口态</span>
+            <span className="text-[13px] text-[#4f4a45]">统一标准 · 最小权限</span>
           </div>
-          <div className="space-y-2.5 text-[13.5px]">
-            <div className="bg-[#1b3b82] text-[#faf9f6] px-3 py-2 text-center font-bold">
+          <div className="border-t-2 border-t-[#1b3b82] border-b border-[#d9d2c5]">
+            <div className="bg-[#1b3b82] text-[#faf9f6] px-4 py-3 text-center font-bold text-[13.5px]">
               统一敏感字段标准与同步规则（含财务中台）
             </div>
-            <div className="grid grid-cols-2 gap-2.5">
-              <div className="border border-[#0f766e] bg-[#e4eeec] px-3 py-2 text-center font-medium text-[#0f766e]">
+            <div className="grid grid-cols-2 divide-x divide-[#d9d2c5] text-[13.5px]">
+              <div className="bg-[#eff2f7]/65 px-3 py-3 text-center font-semibold text-[#0f766e]">
                 仅核心专岗保留权限
               </div>
-              <div className="border border-[#0f766e] bg-[#e4eeec] px-3 py-2 text-center font-medium text-[#0f766e]">
+              <div className="bg-[#eff2f7]/65 px-3 py-3 text-center font-semibold text-[#0f766e]">
                 全量日志 + 定期清理
               </div>
             </div>
@@ -128,7 +132,7 @@ export const SecurityUpgradeSection: React.FC = () => {
                   {isFirstInGroup && (
                     <td
                       rowSpan={categorySpans[row.categoryKey]}
-                      className="align-middle pr-4 font-semibold text-[#141413]"
+                      className="align-top pr-4 font-semibold text-[#141413]"
                     >
                       {row.categoryTitle}
                     </td>

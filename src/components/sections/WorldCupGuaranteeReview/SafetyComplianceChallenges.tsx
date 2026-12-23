@@ -81,7 +81,7 @@ export const SafetyComplianceChallenges: React.FC = () => {
   const qMedHardMedFreq = allItems.filter((i) => i.difficulty !== "大" && i.frequency !== "高");
 
   const renderItem = (item: (typeof allItems)[number]) => (
-    <div key={`${item.layer}-${item.id}`} className="bg-[#faf9f6] border border-[#e5dfd4] p-4 space-y-1.5 tabular-nums">
+    <div key={`${item.layer}-${item.id}`} className="py-3 first:pt-2 last:pb-0 space-y-1 tabular-nums">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <span className="text-[15px] font-bold text-[#141413]">{item.title}</span>
         <span className={`text-[12.5px] font-bold whitespace-nowrap ${item.color}`}>
@@ -100,18 +100,18 @@ export const SafetyComplianceChallenges: React.FC = () => {
         rightContent="共 6 项：L0 2 项 · L1 2 项 · L2/L3 2 项"
       />
 
-      {/* 2×2 优先级矩阵 */}
-      <div className="grid grid-cols-1 lg:grid-cols-[72px_1fr_1fr] gap-px bg-[#d9d2c5] border border-[#d9d2c5]">
+      {/* 2×2 优先级矩阵（象限内采用单层细线清单，取消卡片套象限嵌套） */}
+      <div className="grid grid-cols-1 lg:grid-cols-[72px_1fr_1fr] gap-px bg-[#d9d2c5] border-y border-[#d9d2c5]">
         {/* 左上占位 */}
         <div className="hidden lg:flex items-center justify-center bg-[#efece4] text-[12.5px] font-semibold text-[#4f4a45] p-2">
           难度 / 频率
         </div>
         {/* 顶部列头 */}
-        <div className="bg-[#efece4] px-4 py-2.5 flex items-baseline justify-between">
+        <div className="bg-[#efece4] px-5 py-2.5 flex items-baseline justify-between">
           <span className="text-[14px] font-bold text-[#141413]">发生频率：高</span>
           <span className="text-[12.5px] text-[#9a3412] font-semibold">优先处理区</span>
         </div>
-        <div className="bg-[#efece4] px-4 py-2.5 flex items-baseline justify-between">
+        <div className="bg-[#efece4] px-5 py-2.5 flex items-baseline justify-between">
           <span className="text-[14px] font-bold text-[#141413]">发生频率：中</span>
           <span className="text-[12.5px] text-[#4f4a45] font-medium">稳步推进区</span>
         </div>
@@ -121,22 +121,26 @@ export const SafetyComplianceChallenges: React.FC = () => {
           <span>实施难度</span>
           <span>大</span>
         </div>
-        <div className="bg-[#f9f1ec] p-4 space-y-3">
-          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#9a3412]">
+        <div className="bg-[#f9f1ec] px-5 py-4 space-y-2">
+          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#9a3412] pb-1.5 border-b border-[#e5d2c7]">
             <span>P0 重点攻坚</span>
             <span>{qHighHardHighFreq.length} 项</span>
           </div>
-          {qHighHardHighFreq.map(renderItem)}
+          <div className="divide-y divide-[#e5d2c7]">
+            {qHighHardHighFreq.map(renderItem)}
+          </div>
         </div>
-        <div className="bg-[#faf9f6] p-4 space-y-3">
-          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#4f4a45]">
+        <div className="bg-[#faf9f6] px-5 py-4 space-y-2">
+          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#4f4a45] pb-1.5 border-b border-[#e5dfd4]">
             <span>中长期专项</span>
             <span>{qHighHardMedFreq.length} 项</span>
           </div>
           {qHighHardMedFreq.length > 0 ? (
-            qHighHardMedFreq.map(renderItem)
+            <div className="divide-y divide-[#e5dfd4]">
+              {qHighHardMedFreq.map(renderItem)}
+            </div>
           ) : (
-            <div className="py-6 text-center text-[13.5px] text-[#6e675e]">当前无此类事项</div>
+            <div className="py-5 text-center text-[13.5px] text-[#6e675e]">当前无此类事项</div>
           )}
         </div>
 
@@ -145,19 +149,23 @@ export const SafetyComplianceChallenges: React.FC = () => {
           <span>实施难度</span>
           <span>中</span>
         </div>
-        <div className="bg-[#eff2f7] p-4 space-y-3">
-          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#1b3b82]">
+        <div className="bg-[#eff2f7] px-5 py-4 space-y-2">
+          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#1b3b82] pb-1.5 border-b border-[#d4dce8]">
             <span>P1 快速推进</span>
             <span>{qMedHardHighFreq.length} 项</span>
           </div>
-          {qMedHardHighFreq.map(renderItem)}
+          <div className="divide-y divide-[#d4dce8]">
+            {qMedHardHighFreq.map(renderItem)}
+          </div>
         </div>
-        <div className="bg-[#faf9f6] p-4 space-y-3">
-          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#0f766e]">
+        <div className="bg-[#faf9f6] px-5 py-4 space-y-2">
+          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#0f766e] pb-1.5 border-b border-[#e5dfd4]">
             <span>日常收口</span>
             <span>{qMedHardMedFreq.length} 项</span>
           </div>
-          {qMedHardMedFreq.map(renderItem)}
+          <div className="divide-y divide-[#e5dfd4]">
+            {qMedHardMedFreq.map(renderItem)}
+          </div>
         </div>
       </div>
     </div>

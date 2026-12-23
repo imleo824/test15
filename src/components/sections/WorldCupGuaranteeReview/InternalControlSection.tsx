@@ -118,8 +118,8 @@ export const InternalControlSection: React.FC = () => {
               {sensitiveMonitorRows.map((row) => (
                 <tr key={row.item} className={row.tone === "alert" ? "bg-[#f9f1ec]" : ""}>
                   <td
-                    className={`align-top font-semibold text-[#141413] ${
-                      row.tone === "alert" ? "border-l-[3px] border-l-[#9a3412]" : ""
+                    className={`align-top font-semibold ${
+                      row.tone === "alert" ? "text-[#9a3412]" : "text-[#141413]"
                     }`}
                   >
                     {row.item}

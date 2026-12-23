@@ -70,46 +70,39 @@ const actionPlanRows: ActionPlanRow[] = [
   },
 ];
 
-const swimlaneRows = [
+const roadmapTargets = [
   {
-    lane: "体系调优",
-    tone: "active" as const,
-    item: "会员云盾调优",
-    status: "每周校准",
-    spanClass: "col-start-1 col-span-3",
-    barLabel: "每周抽查 500+ 笔 · 直出 65% → 75%（远期 80%）",
+    index: "01",
+    item: "会员云盾",
+    q1: "75%",
+    q1Sub: "系统直出",
+    q2: "80%",
+    q2Sub: "系统直出",
+    q3: "—",
+    q1Highlight: true,
+    q2Highlight: true,
   },
   {
-    lane: "体系调优",
-    tone: "active" as const,
-    item: "代理云盾调优",
-    status: "1.0 运行中",
-    spanClass: "col-start-1 col-span-3",
-    barLabel: "提升准确率 · 待会员稳定后接入并开预警",
+    index: "02",
+    item: "代理云盾",
+    q1: "系统审核和人工审标准拉齐",
+    q1Sub: "",
+    q2: "系统审核为主 + 人工复核模式 + 人工违规预警",
+    q2Sub: "",
+    q3: "识别打负模型成熟可用",
+    q1Highlight: false,
+    q2Highlight: false,
   },
   {
-    lane: "短板清理",
-    tone: "pending" as const,
-    item: "流水与规则清理",
-    status: "27 Q1 完成",
-    spanClass: "col-start-1 col-span-2",
-    barLabel: "修准已完成流水 · 清理口头/线下特殊规则",
-  },
-  {
-    lane: "安全加固",
-    tone: "pending" as const,
-    item: "L0 扩面与 L1 统一",
-    status: "WH 已上线",
-    spanClass: "col-start-1 col-span-2",
-    barLabel: "WH 试点 → 全沟通岗 + 凭单查询 + 财务中台字段统一",
-  },
-  {
-    lane: "前瞻预警",
-    tone: "watch" as const,
-    item: "AI 实时算率与接管",
-    status: "待专题立项",
-    spanClass: "col-start-2 col-span-2",
-    barLabel: "协同 B 端应对实时动态算率 · 研究 OpenAI Skydive 类接管反制",
+    index: "03",
+    item: "信息安全",
+    q1: "全部站点推全",
+    q1Sub: "",
+    q2: "—",
+    q2Sub: "",
+    q3: "—",
+    q1Highlight: false,
+    q2Highlight: false,
   },
 ];
 
@@ -140,80 +133,89 @@ export const FuturePlansSection: React.FC = () => {
           </p>
         </div>
 
-        {/* 季度泳道路线图（一图看清四条泳道 × 三个时间窗与关键依赖） */}
-        <div className="bg-[#efece4] border-t border-[#d9d2c5] p-4 sm:p-5 space-y-3 tabular-nums">
+        {/* 推进节奏（直接列示 27 Q1 / Q2 / Q3 目标） */}
+        <div className="border-t-2 border-t-[#1b3b82] pt-4 space-y-3.5 tabular-nums">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="text-[15.5px] font-bold text-[#141413]">
-              推进节奏泳道图（26 Q4 – 27 Q2+）
+              推进节奏
             </span>
-            <div className="flex flex-wrap items-center gap-4 text-[13px] text-[#423e3a]">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 bg-[#1b3b82] inline-block" />
-                持续调优（2 项）
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 bg-[#9a3412] inline-block" />
-                补短板攻坚（2 项）
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 bg-[#4f4a45] inline-block" />
-                前瞻研究（2 子项）
-              </span>
-            </div>
+            <span className="text-[13.5px] text-[#423e3a]">
+              27 Q1–Q3 分阶段明确达成目标
+            </span>
           </div>
 
-          <div className="overflow-x-auto">
-            <div className="min-w-[740px] space-y-px bg-[#d9d2c5] border border-[#d9d2c5]">
-              {/* 表头 */}
-              <div className="grid grid-cols-[190px_repeat(3,minmax(0,1fr))] bg-[#faf9f6] text-[13.5px] font-bold text-[#423e3a]">
-                <div className="px-3.5 py-2.5">泳道 · 事项</div>
-                <div className="px-3.5 py-2.5 border-l border-[#e5dfd4] text-center">26 Q4（当下）</div>
-                <div className="px-3.5 py-2.5 border-l border-[#e5dfd4] text-center">27 Q1（攻坚窗口）</div>
-                <div className="px-3.5 py-2.5 border-l border-[#e5dfd4] text-center">27 Q2+（持续 / 立项）</div>
-              </div>
-
-              {/* 泳道条 */}
-              {swimlaneRows.map((row) => {
-                const barClass =
-                  row.tone === "active"
-                    ? "bg-[#1b3b82] text-[#faf9f6]"
-                    : row.tone === "pending"
-                      ? "bg-[#9a3412] text-[#faf9f6]"
-                      : "bg-[#4f4a45] text-[#faf9f6]";
-                const tagClass =
-                  row.tone === "active"
-                    ? "text-[#1b3b82]"
-                    : row.tone === "pending"
-                      ? "text-[#9a3412]"
-                      : "text-[#4f4a45]";
-
-                return (
-                  <div
-                    key={row.item}
-                    className="grid grid-cols-[190px_repeat(3,minmax(0,1fr))] bg-[#faf9f6] items-center"
-                  >
-                    <div className="px-3.5 py-2.5 flex flex-col gap-0.5">
-                      <span className="text-[14px] font-bold text-[#141413] leading-snug">
-                        {row.item}
+          <div className="overflow-x-auto border-y border-[#d9d2c5]">
+            <table className="w-full min-w-[760px] border-collapse text-left bg-[#faf9f6]">
+              <thead>
+                <tr className="border-b border-[#d9d2c5] bg-[#efece4] text-[13.5px] font-bold text-[#423e3a]">
+                  <th className="w-[19%] px-4 py-2.5">事项</th>
+                  <th className="w-[27%] px-4 py-2.5 border-l border-[#d9d2c5]">27 Q1 目标</th>
+                  <th className="w-[27%] px-4 py-2.5 border-l border-[#d9d2c5]">27 Q2 目标</th>
+                  <th className="w-[27%] px-4 py-2.5 border-l border-[#d9d2c5]">27 Q3 目标</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#e5dfd4]">
+                {roadmapTargets.map((row) => (
+                  <tr key={row.item}>
+                    <td className="px-4 py-3.5 text-[15px] font-bold text-[#141413] whitespace-nowrap">
+                      <span className="text-[#1b3b82] text-[13.5px] font-semibold mr-2">
+                        {row.index}
                       </span>
-                      <span className={`text-[12px] font-semibold ${tagClass}`}>
-                        {row.lane} · {row.status}
-                      </span>
-                    </div>
-
-                    <div className="col-span-3 grid grid-cols-3 border-l border-[#e5dfd4] p-2 items-center bg-[#faf9f6]">
-                      <div className={`${row.spanClass} ${barClass} px-3 py-1.5 text-[12.5px] font-medium leading-snug`}>
-                        {row.barLabel}
+                      {row.item}
+                    </td>
+                    <td className="px-4 py-3.5 border-l border-[#e5dfd4]">
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <span
+                          className={
+                            row.q1Highlight
+                              ? "text-[22px] font-bold text-[#1b3b82] leading-none"
+                              : "text-[15px] font-semibold text-[#141413]"
+                          }
+                        >
+                          {row.q1}
+                        </span>
+                        {row.q1Sub && (
+                          <span className="text-[13px] text-[#423e3a]">{row.q1Sub}</span>
+                        )}
                       </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+                    </td>
+                    <td className="px-4 py-3.5 border-l border-[#e5dfd4]">
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <span
+                          className={
+                            row.q2Highlight
+                              ? "text-[22px] font-bold text-[#0f766e] leading-none"
+                              : row.q2 === "—"
+                                ? "text-[15px] text-[#8a8275]"
+                                : "text-[15px] font-semibold text-[#141413]"
+                          }
+                        >
+                          {row.q2}
+                        </span>
+                        {row.q2Sub && (
+                          <span className="text-[13px] text-[#423e3a]">{row.q2Sub}</span>
+                        )}
+                      </div>
+                    </td>
+                    <td className="px-4 py-3.5 border-l border-[#e5dfd4]">
+                      <span
+                        className={
+                          row.q3 === "—"
+                            ? "text-[15px] text-[#8a8275]"
+                            : "text-[15px] font-semibold text-[#141413]"
+                        }
+                      >
+                        {row.q3}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
 
-        {/* 执行明细表（专注具体措施、量化目标与完成口径） */}
+        {/* 执行明细表（明确分层：01–04 既定落地主线 vs 05 AI 新型手段前瞻预警） */}
         <ReportTableFrame>
           <table className="report-standard-table w-full text-left border-collapse min-w-[780px]">
             <thead>
@@ -238,45 +240,55 @@ export const FuturePlansSection: React.FC = () => {
                 const isPending = row.statusTone === "pending";
                 const trackNum = row.track.slice(0, 2);
                 const trackLabel = row.track.slice(3);
+                const showAiRadarHeader = isFirstInTrack && trackNum === "05";
                 return (
-                  <tr key={row.task} className={isPending ? "bg-[#f3f0e8]" : undefined}>
-                    {isFirstInTrack && (
-                      <td
-                        rowSpan={trackSpan}
-                        className="font-bold text-[#141413] align-top pr-3 whitespace-nowrap bg-[#faf9f6]"
-                      >
+                  <React.Fragment key={row.task}>
+                    {showAiRadarHeader && (
+                      <tr className="bg-[#f9f1ec] border-t-2 border-t-[#9a3412]">
+                        <td colSpan={6} className="py-2.5 px-3 text-[13.5px] font-bold text-[#9a3412]">
+                          前瞻风险预警 · 新型 AI 对抗手段
+                        </td>
+                      </tr>
+                    )}
+                    <tr className={isPending ? "bg-[#f3f0e8]" : undefined}>
+                      {isFirstInTrack && (
+                        <td
+                          rowSpan={trackSpan}
+                          className="font-bold text-[#141413] align-top pr-3 whitespace-nowrap bg-[#faf9f6]"
+                        >
+                          <span
+                            className={`text-[13.5px] font-bold mr-1.5 ${
+                              isPending ? "text-[#9a3412]" : "text-[#1b3b82]"
+                            }`}
+                          >
+                            {trackNum}
+                          </span>
+                          {trackLabel}
+                        </td>
+                      )}
+                      <td className="font-semibold text-[#141413] align-top">
+                        {row.task}
+                      </td>
+                      <td className="align-top whitespace-nowrap">
                         <span
-                          className={`text-[13.5px] font-bold mr-1.5 ${
-                            isPending ? "text-[#9a3412]" : "text-[#1b3b82]"
+                          className={`font-semibold ${
+                            row.statusTone === "active" ? "text-[#1b3b82]" : "text-[#9a3412]"
                           }`}
                         >
-                          {trackNum}
+                          {row.status}
                         </span>
-                        {trackLabel}
                       </td>
-                    )}
-                    <td className="font-semibold text-[#141413] align-top">
-                      {row.task}
-                    </td>
-                    <td className="align-top whitespace-nowrap">
-                      <span
-                        className={`font-semibold ${
-                          row.statusTone === "active" ? "text-[#1b3b82]" : "text-[#9a3412]"
-                        }`}
-                      >
-                        {row.status}
-                      </span>
-                    </td>
-                    <td className="text-[#292524] leading-relaxed align-top">
-                      {highlightNumbers(row.action)}
-                    </td>
-                    <td className="text-[#141413] leading-relaxed align-top">
-                      {highlightNumbers(row.closureTarget)}
-                    </td>
-                    <td className="text-[#423e3a] leading-relaxed align-top">
-                      {highlightNumbers(row.milestone)}
-                    </td>
-                  </tr>
+                      <td className="text-[#292524] leading-relaxed align-top">
+                        {highlightNumbers(row.action)}
+                      </td>
+                      <td className="text-[#141413] leading-relaxed align-top">
+                        {highlightNumbers(row.closureTarget)}
+                      </td>
+                      <td className="text-[#423e3a] leading-relaxed align-top">
+                        {highlightNumbers(row.milestone)}
+                      </td>
+                    </tr>
+                  </React.Fragment>
                 );
               })}
             </tbody>
