@@ -119,48 +119,53 @@ const dimensions: DimensionBlock[] = [
     changeValue: "-52.1%",
     deltaValue: "-0.076",
     secondaryMetric: {
-      metricName: "差错金额/%",
-      beforeValue: "100.0",
-      afterValue: "77.7",
-      changeValue: "-22.3%",
-      deltaValue: "-22.3",
+      metricName: "差错金额/百万",
+      beforeValue: "10.57",
+      afterValue: "8.10",
+      changeValue: "-23.4%",
+      deltaValue: "-2.47",
     },
     quarterlyTrend: {
-      unit: "%",
+      unit: "百万",
       chartType: "barLine",
-      seriesLabels: ["差错金额（较Q1）", "差错比例"],
-      yDomain: [0, 320],
-      yTickFormatter: (v: number) => `${v}%`,
-      secondaryYDomain: [-0.17, 0.24],
+      seriesLabels: ["差错金额/百万", "差错比例"],
+      yDomain: [0, 24],
+      yTickFormatter: (v: number) => `${v}`,
+      secondaryYDomain: [-0.32, 0.24],
       secondaryYTickFormatter: (v: number) => `${v.toFixed(2)}%`,
       data: [
         {
           quarter: "26 Q1",
-          value: 100.0,
-          displayValue: "基线",
+          value: 10.57,
+          displayValue: "10.57",
           secondaryValue: 0.217,
           secondaryDisplayValue: "0.217%",
+          secondaryLabelPos: "top",
         },
         {
           quarter: "26 Q2",
-          value: 84.5,
-          displayValue: "-15.5%",
+          value: 8.93,
+          displayValue: "8.93",
           secondaryValue: 0.103,
           secondaryDisplayValue: "0.103%",
+          secondaryLabelPos: "top",
         },
         {
           quarter: "26 Q3",
-          value: 126.6,
-          displayValue: "+26.6%",
+          value: 13.38,
+          displayValue: "13.38",
           secondaryValue: 0.102,
           secondaryDisplayValue: "0.102%",
+          secondaryLabelPos: "top",
+          note: "世界杯",
         },
         {
           quarter: "26 Q4",
-          value: 77.7,
-          displayValue: "-22.3%",
+          value: 8.10,
+          displayValue: "8.10",
           secondaryValue: 0.070,
           secondaryDisplayValue: "0.070%",
+          secondaryLabelPos: "top",
         },
       ],
     },
@@ -168,7 +173,7 @@ const dimensions: DimensionBlock[] = [
   {
     index: "04",
     title: "资产",
-    metricName: "系统规则/项",
+    metricName: "流程规则/项",
     beforeValue: "21",
     afterValue: "52",
     changeValue: "+147.6%",
@@ -242,7 +247,7 @@ const coreConcepts: ConceptShiftItem[] = [
         text: (
           <>
             <strong className="font-bold text-[#141413]">
-              拦截额=(提款+红利)×<span className="text-[#9a3412]">套利规模↓</span>×
+              拦截额 = (提款 + 红利) × <span className="text-[#9a3412]">套利规模↓</span> ×{" "}
               <span className="text-[#0f766e]">风控质量↑</span>
             </strong>
             <br />
@@ -258,7 +263,7 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "03",
         label: "考核容易带偏动作",
-        text: "唯拦截额易导向[[先放后拦，指标虚高但问题未解决]]。",
+        text: "唯拦截额易导向[[先放后拦，指标虚高，但问题却一直未得到解决]]。",
       },
     ],
     nowTitle: "看单笔质量和整体时效",
@@ -287,9 +292,9 @@ const coreConcepts: ConceptShiftItem[] = [
         text: "人力属长期固定支出且伴随管理风险，[[难转化为可复用的系统规则]]。",
       },
     ],
-    nowTitle: "系统初筛，人工处理高危",
+    nowTitle: "低风险直接出，高风险给人复核",
     nowDesc:
-      "[[先完成数据校准，再启用云盾规则审核]]：低风险单由系统直接放行，高危单转交人工复核，将核验经验转为线上规则。",
+      "[[先完成数据校准，再启用云盾规则审核]]：识别订单风险程度，低风险直接出，高风险交由人工复核，将核验经验转为线上规则。",
   },
   {
     index: "03",
@@ -300,7 +305,7 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "01",
         label: "跨部门存在盲区",
-        text: "过去管理范围局限于审核部门，[[不同部门和系统各自维护]]，跨边界缺少统筹。",
+        text: "原管理范围仅限审核部门，[[各部门和系统各自维护]]，跨边界缺少统筹。",
       },
       {
         num: "02",
@@ -328,16 +333,14 @@ const toOutcomeRow = (metric: MetricComparison) => ({
   accentChange: true,
 });
 
-const renderDimensionRow = (dim: DimensionBlock, idx: number) => (
+const renderDimensionRow = (dim: DimensionBlock) => (
   <div
     key={dim.index}
-    className={`py-5 lg:py-6 px-4 sm:px-6 grid grid-cols-1 ${METRIC_OUTER_GRID_CLASS} gap-y-4 items-start ${
-      idx % 2 === 1 ? "bg-[#efece4]/60" : ""
-    }`}
+    className={`py-5 lg:py-6 px-4 sm:px-6 grid grid-cols-1 ${METRIC_OUTER_GRID_CLASS} gap-y-5 lg:items-center bg-[#faf9f6]`}
   >
-    <div>
-      <div className="text-[17.5px] xl:text-[19px] font-bold text-[#141413] tracking-tight leading-none mb-4.5 flex items-baseline">
-        <span className="text-[#1b3b82] font-bold text-[14px] mr-2 tabular-nums">{dim.index}</span>
+    <div className="min-w-0 lg:pr-6 xl:pr-8">
+      <div className="text-[16.5px] xl:text-[17.5px] font-bold text-[#141413] tracking-tight leading-none mb-3.5 pb-2 border-b border-[#e5dfd4] flex items-baseline">
+        <span className="text-[#1b3b82] font-bold text-[13.5px] mr-2 tabular-nums">{dim.index}</span>
         <span>{dim.title}</span>
       </div>
       <OutcomeMetricRow item={toOutcomeRow(dim)} beforeLabel="年初" afterLabel="年末(Q4)" />
@@ -349,22 +352,18 @@ const renderDimensionRow = (dim: DimensionBlock, idx: number) => (
           afterLabel="年末(Q4)"
         />
       )}
-      {dim.index === "04" && (
-        <div className="pt-3.5 mt-3.5 border-t border-[#e5dfd4] flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3.5 xl:gap-4.5">
-          <div className="sm:w-[124px] xl:w-[132px] shrink-0 text-[14.5px] font-semibold text-[#423e3a] whitespace-nowrap">
-            安全框架
-          </div>
-          <div className="text-[15px] font-medium text-[#292524] leading-relaxed">
-            {highlightNumbers("全平台 **L0–L3 四层安全防线**框架已建立（L2/L3 已日常运行，L0/L1 按计划推进）。")}
-          </div>
-        </div>
-      )}
     </div>
 
-    <div className="min-w-0 pt-3.5 lg:pt-0 lg:pl-6 xl:pl-7">
+    <div className="min-w-0 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[#e5dfd4] lg:pl-6 xl:pl-8">
       <QuarterlyTrendChart
         config={dim.quarterlyTrend}
-        heightClass={dim.quarterlyTrend.chartType === "barLine" ? "h-[146px] sm:h-[152px]" : "h-[130px] sm:h-[136px]"}
+        heightClass={
+          dim.quarterlyTrend.data.some((d) => d.note)
+            ? "h-[212px] sm:h-[220px]"
+            : dim.quarterlyTrend.chartType === "barLine"
+              ? "h-[148px] sm:h-[154px]"
+              : "h-[132px] sm:h-[138px]"
+        }
       />
     </div>
   </div>
@@ -571,7 +570,7 @@ export const AnnualSummarySection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="border-t border-[#e5dfd4] pt-3.5 space-y-1.5">
+              <div className="bg-[#eff2f7] border-t-2 border-t-[#1b3b82] -mx-5 -mb-5 sm:-mx-6 sm:-mb-6 px-5 py-4 sm:px-6 space-y-1.5">
                 <div className="text-[14px] font-bold text-[#423e3a]">现在做法</div>
                 <div className="text-[16px] font-bold text-[#1b3b82]">{concept.nowTitle}</div>
                 <p className="text-[15px] text-[#292524] leading-[1.7]">
@@ -633,60 +632,30 @@ export const AnnualSummarySection: React.FC = () => {
           </p>
         </div>
 
-        {/* 一屏总览：年初 → 年末（Q4）哑铃对比带（按各自实测数值等比绘制，先看方向与幅度） */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-y lg:divide-y-0 divide-[#d9d2c5] border-y border-[#d9d2c5] bg-[#efece4] tabular-nums">
-          {[
-            { label: "在职人数", from: "524", to: "356 人", pct: "-32.1%", fromPos: 92, toPos: 62 },
-            { label: "人均单量", from: "9,323", to: "13,723", pct: "+47.2%", fromPos: 62, toPos: 92 },
-            { label: "单均时长", from: "4.13", to: "2.96 分", pct: "-28.2%", fromPos: 92, toPos: 66 },
-            { label: "差错比例", from: "0.146%", to: "0.070%", pct: "-52.1%", fromPos: 92, toPos: 44 },
-            { label: "系统规则", from: "21", to: "52 项", pct: "+147.6%", fromPos: 37, toPos: 92 },
-            { label: "风控特征", from: "40", to: "108 项", pct: "+170.0%", fromPos: 34, toPos: 92 },
-          ].map((k) => {
-            const minX = Math.min(k.fromPos, k.toPos);
-            const maxX = Math.max(k.fromPos, k.toPos);
-            return (
-              <div key={k.label} className="px-3.5 py-3.5 flex flex-col gap-1.5">
-                <div className="flex items-baseline justify-between gap-1.5">
-                  <span className="text-[13px] font-semibold text-[#423e3a]">{k.label}</span>
-                  <span className="text-[14.5px] font-bold text-[#1b3b82]">{k.pct}</span>
-                </div>
-                <div className="text-[13.5px] text-[#4f4a45] whitespace-nowrap">
-                  {k.from} → <strong className="text-[#141413] font-bold">{k.to}</strong>
-                </div>
-                <svg viewBox="0 0 100 10" className="w-full h-2.5 mt-0.5 block" aria-hidden="true">
-                  <line x1="0" y1="5" x2="100" y2="5" stroke="#d9d2c5" strokeWidth="1.5" />
-                  <line x1={minX} y1="5" x2={maxX} y2="5" stroke="#1b3b82" strokeWidth="2.5" />
-                  <circle cx={k.fromPos} cy="5" r="2.6" fill="#efece4" stroke="#6e675e" strokeWidth="1.5" />
-                  <circle cx={k.toPos} cy="5" r="3.2" fill="#1b3b82" />
-                </svg>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="space-y-3">
-          <div className="bg-[#faf9f6]">
+        <div className="space-y-3.5">
+          <div className="bg-[#faf9f6] border-y border-[#d9d2c5]">
             <div
-              className={`hidden lg:grid ${METRIC_OUTER_GRID_CLASS} px-4 sm:px-6 py-3.5 bg-[#efece4] text-[14.5px] font-semibold text-[#423e3a] items-center`}
+              className={`hidden lg:grid ${METRIC_OUTER_GRID_CLASS} px-4 sm:px-6 py-3 bg-[#efece4] border-b border-[#d9d2c5] text-[13.5px] font-bold tracking-wide text-[#423e3a] items-center`}
             >
-              <div className={`grid ${METRIC_SUBGRID_CLASS} items-center`}>
-                <div>指标</div>
+              <div className={`grid ${METRIC_SUBGRID_CLASS} items-center lg:pr-6 xl:pr-8`}>
+                <div className="text-left">指标</div>
                 <div className="text-right">年初</div>
                 <div className="text-right">年末</div>
                 <div className="text-right">变化</div>
                 <div className="text-right">幅度</div>
               </div>
-              <div className="lg:pl-6 xl:pl-7">走势</div>
+              <div className="lg:border-l lg:border-[#d9d2c5] lg:pl-6 xl:pl-8 text-left">走势</div>
             </div>
             <div className="divide-y divide-[#e5dfd4]">
-              {dimensions.map((dim, idx) => renderDimensionRow(dim, idx))}
+              {dimensions.map((dim) => renderDimensionRow(dim))}
             </div>
           </div>
-          <div className="pt-2 border-t border-[#e5dfd4] grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
+          <div className="pt-1 flex flex-col gap-2 text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
             <p className="report-no-underline">
               <strong className="text-[#141413] font-semibold mr-1.5">人数口径</strong>
-              2026 年度对比；524 人净减至 356 人（清退外包 133 人与远程 84 人共 217 人，补强场地全职 49 人）。
+              {highlightNumbers(
+                "2026 年度对比；年初峰值 524 人净减至 356 人（净减 168 人）。Q1 → Q4 净减 159 人（515 → 356 人），其中清退外包 131 人、远程 19 人、低效 9 人（年度累计清退外包 133 人、远程 84 人）。"
+              )}
             </p>
             <p className="report-no-underline">
               <strong className="text-[#141413] font-semibold mr-1.5">人效口径</strong>
@@ -698,7 +667,11 @@ export const AnnualSummarySection: React.FC = () => {
             </p>
             <p className="report-no-underline">
               <strong className="text-[#141413] font-semibold mr-1.5">质量口径</strong>
-              差错比例年初取 1–8 月加权基线 0.146%（右图分季展示 Q1 0.217% → Q4 0.070%，12 月按较 11 月质量提升 10% 暂估）；差错金额以 Q1 合计为基线（100.0%），仅展示相对变化比例。
+              差错比例年初取 1–8 月加权基线 0.146%（右图分季展示 Q1 0.217% → Q4 0.070%，12 月按较 11 月质量提升 10% 暂估）；差错金额单位为百万，12 月差错金额暂按较 11 月总单量 -10%、差错率 -10%（11 月 × 0.81）测算，待月底更新。
+            </p>
+            <p className="report-no-underline">
+              <strong className="text-[#141413] font-semibold mr-1.5">资产口径</strong>
+              指沉淀下来的可复用核心能力，涵盖系统规则（21 → 52 项）、风控特征（40 → 108 项）以及线上化审核流程、判定标准与信息安全机制等长期资产。
             </p>
           </div>
         </div>

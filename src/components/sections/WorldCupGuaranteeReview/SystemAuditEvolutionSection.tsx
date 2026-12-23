@@ -1,7 +1,6 @@
 import React from "react";
 import { highlightNumbers } from "./utils";
 import { MonthlyQualityTrendChart } from "./MonthlyQualityTrendChart";
-import { SystemAuditMonthlyTrendChart } from "./SystemAuditMonthlyTrendChart";
 import { CloudShieldTopLevelFramework } from "./CloudShieldTopLevelFramework";
 import { CloudShieldCoverageMatrix } from "./CloudShieldCoverageMatrix";
 import { CloudShieldDispatchStrategy } from "./CloudShieldDispatchStrategy";
@@ -22,7 +21,7 @@ const cloudShieldProblems: ConciseStageBlock = {
   points: [
     {
       label: "依赖堆砌人工审核",
-      text: "常规单和高危单均依赖人工逐笔审核，其中外包和远程差错率高（[[1.861%]]），且存在信息泄露风险。",
+      text: "低风险订单和高危单均依赖人工逐笔审核，其中外包和远程差错率高（[[1.861%]]），且存在信息泄露风险。",
     },
     {
       label: "依赖经验、难复用",
@@ -30,7 +29,7 @@ const cloudShieldProblems: ConciseStageBlock = {
     },
     {
       label: "数据和系统基础薄弱",
-      text: "原始数据分散、口径不一，部分业务仍依赖群聊和表格，[[系统支撑不足、规则难以直接执行]]。",
+      text: "原始数据分散、口径不一，核心业务流程仍依赖群聊和表格等[[非结构化的线下处理执行]]。",
     },
   ],
 };
@@ -83,12 +82,13 @@ const outcomeScorecards: OutcomeScorecard[] = [
     title: "成本（精简人力）",
     accentClass: "text-[#1b3b82]",
     headline: "-217 人",
-    headlineLabel: "外包与远程清退，同步淘汰低效",
+    headlineLabel: "清退外包、远程与低效",
     rows: [
       { label: "外包人员", delta: "-100%", value: "133人 → 0人" },
       { label: "远程人员", delta: "-100%", value: "84人 → 0人" },
+      { label: "清退低效", delta: "-2.5%", value: "365人 → 356人（-9人）" },
     ],
-    note: "除清退外包与远程外，同步淘汰低效人员；外包约省 150 万/月，手审月减约 25 万笔约省 100 万/月。",
+    note: "清退外包、远程与低效人员；外包约省 150 万/月，手审月减约 25 万笔约省 100 万/月。",
   },
   {
     index: "02",
@@ -104,15 +104,15 @@ const outcomeScorecards: OutcomeScorecard[] = [
   },
   {
     index: "03",
-    title: "质量（系统出单自比）",
+    title: "质量（差错率与差错额）",
     accentClass: "text-[#1b3b82]",
     headline: "-52.1%",
-    headlineLabel: "系统自身差错率下降",
+    headlineLabel: "差错比例下降（同 0.2 口径）",
     rows: [
-      { label: "系统出单", delta: "+17.4pp · +36.6%", value: "47.6% → 65.0%" },
-      { label: "系统自比", delta: "-0.076pp · -52.1%", value: "0.146% → 0.070%" },
+      { label: "差错比例", delta: "-0.076pp · -52.1%", value: "0.146% → 0.070%" },
+      { label: "差错金额", delta: "-2.47 · -23.4%", value: "10.57 → 8.10 百万" },
     ],
-    note: "直出占比抬升期间，已抽检口径下的系统差错率同步下降；不含未覆盖盲区。",
+    note: "与 0.2 质量指标同口径：差错比例 0.146% → 0.070%，差错金额 10.57 → 8.10 百万（12 月暂估）。",
   },
   {
     index: "04",
@@ -195,22 +195,15 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <p className="text-[13px] 2xl:text-[13.5px] text-[#423e3a] leading-[1.6] pt-3 border-t border-[#d9d2c5]/70 xl:min-h-[68px]">
+                  <p className="text-[13px] 2xl:text-[13.5px] text-[#423e3a] leading-[1.6] pt-3 border-t border-[#d9d2c5] xl:min-h-[68px]">
                     {highlightNumbers(card.note)}
                   </p>
                 </div>
               ))}
             </div>
 
-            <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
-              {highlightNumbers(
-                "口径说明：以下列示与云盾系统直接相关的阶段变化，避免与 0.2 / 1.0 重复计算；节省金额为按人力单价测算的估算值——成本侧，系统直出升至 65.0%（1–8 月加权基线 47.6%），清退外包 133 人（约省 150 万/月）与远程 84 人，人工手审单量月减约 25 万笔（约省 100 万/月）；时效侧，统计系统直出覆盖的优质单（65%），由原人工 8.00 分降至 0.25 分（15 秒），人工单均长为 9.97 分；质量侧为系统自比（1–8 月加权基线 0.146% 对比 26 Q4 口径 0.070%，12 月按较 11 月总单量 -10%、质量提升 10% 暂估，月底结束后更新）。"
-              )}
-            </p>
-
-            {/* 系统出单与月度质检趋势、季度质检金额拆解 */}
-            <div className="flex flex-col gap-12 pt-4">
-              <SystemAuditMonthlyTrendChart />
+            {/* 季度质检差错金额与差错率趋势 */}
+            <div className="pt-4">
               <MonthlyQualityTrendChart />
             </div>
           </section>

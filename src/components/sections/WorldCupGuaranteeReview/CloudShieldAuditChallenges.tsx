@@ -128,7 +128,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
                   return (
                     <div
                       key={`${col.title}-${row.id}`}
-                      className={`${colStartClass} ${rowStartClass} bg-[#efece4] border-t border-[#d9d2c5]/80 px-6 py-5 flex flex-col gap-2.5 tabular-nums`}
+                      className={`${colStartClass} ${rowStartClass} bg-[#efece4] border-t border-[#d9d2c5] px-6 py-5 flex flex-col gap-2.5 tabular-nums`}
                     >
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -172,7 +172,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
               <div className="px-5 pt-4 pb-2">
                 <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>{col.title}</h5>
               </div>
-              <div className="divide-y divide-[#d9d2c5]/80">
+              <div className="divide-y divide-[#d9d2c5]">
                 {col.items.map((row) => (
                   <div key={row.id} className="px-5 py-4 flex flex-col gap-2 tabular-nums">
                     <div className="space-y-1">

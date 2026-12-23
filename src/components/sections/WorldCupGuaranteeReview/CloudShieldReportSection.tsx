@@ -382,12 +382,12 @@ export const CloudShieldReportSection: React.FC = () => {
                 {winLossRows.map((row) => (
                   <tr
                     key={`${row.group}-${row.metric}`}
-                    className={row.isSummary ? "bg-[#efece4]/50 font-semibold" : "bg-[#faf9f6]"}
+                    className={row.isSummary ? "bg-[#f3f0e8] font-semibold" : "bg-[#faf9f6]"}
                   >
                     {row.rowSpan > 0 && (
                       <td
                         rowSpan={row.rowSpan}
-                        className="py-2 px-3 font-semibold text-[#141413] bg-[#efece4]/40 align-middle"
+                        className="py-2 px-3 font-semibold text-[#141413] bg-[#efece4] align-middle"
                       >
                         {row.group}
                       </td>
@@ -416,14 +416,14 @@ export const CloudShieldReportSection: React.FC = () => {
                 <tr className="border-b border-[#d9d2c5] text-[#423e3a]">
                   <th className="py-2 px-3 font-semibold w-40">关联类型</th>
                   <th className="py-2 px-3 font-semibold text-center">与被禁用账号有关联</th>
-                  <th className="py-2 px-3 font-semibold text-center">与有高危险标签账号有关联</th>
+                  <th className="py-2 px-3 font-semibold text-center">与高危标签账号有关联</th>
                   <th className="py-2 px-3 font-semibold text-center">与低VIP账号有关联</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#e5dfd4]">
                 {relationRows.map((row) => (
                   <tr key={row.type} className="bg-[#faf9f6]">
-                    <td className="py-2 px-3 font-semibold text-[#141413] bg-[#efece4]/40">
+                    <td className="py-2 px-3 font-semibold text-[#141413] bg-[#efece4]">
                       {row.type}
                     </td>
                     <td
@@ -477,12 +477,12 @@ export const CloudShieldReportSection: React.FC = () => {
                   return (
                     <tr
                       key={`${row.metric}-${idx}`}
-                      className={row.isRatio ? "bg-[#efece4]/50 font-semibold" : "bg-[#faf9f6]"}
+                      className={row.isRatio ? "bg-[#f3f0e8] font-semibold" : "bg-[#faf9f6]"}
                     >
                       {row.rowSpan > 0 && (
                         <td
                           rowSpan={row.rowSpan}
-                          className="py-2 px-3 font-semibold text-[#141413] bg-[#efece4]/40 align-middle"
+                          className="py-2 px-3 font-semibold text-[#141413] bg-[#efece4] align-middle"
                         >
                           {row.group}
                         </td>
@@ -509,7 +509,7 @@ export const CloudShieldReportSection: React.FC = () => {
           <div className="divide-y divide-[#d9d2c5] text-[14px]">
             {/* 风险标签 */}
             <div className="grid grid-cols-1 md:grid-cols-[160px_minmax(0,1fr)]">
-              <div className="py-2.5 px-3 font-semibold text-[#141413] bg-[#efece4]/40 flex items-center">
+              <div className="py-2.5 px-3 font-semibold text-[#141413] bg-[#efece4] flex items-center">
                 风险标签
               </div>
               <div className="overflow-x-auto">
@@ -542,7 +542,7 @@ export const CloudShieldReportSection: React.FC = () => {
 
             {/* 重要备注 */}
             <div className="grid grid-cols-1 md:grid-cols-[160px_minmax(0,1fr)]">
-              <div className="py-2.5 px-3 font-semibold text-[#141413] bg-[#efece4]/40 flex items-center">
+              <div className="py-2.5 px-3 font-semibold text-[#141413] bg-[#efece4] flex items-center">
                 重要备注
               </div>
               <div className="overflow-x-auto">
@@ -573,7 +573,7 @@ export const CloudShieldReportSection: React.FC = () => {
 
             {/* 扣款信息 */}
             <div className="grid grid-cols-1 md:grid-cols-[160px_minmax(0,1fr)]">
-              <div className="py-2.5 px-3 font-semibold text-[#141413] bg-[#efece4]/40 flex items-center">
+              <div className="py-2.5 px-3 font-semibold text-[#141413] bg-[#efece4] flex items-center">
                 扣款信息
               </div>
               <div className="overflow-x-auto">

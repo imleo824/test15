@@ -244,12 +244,6 @@ export const SafetyComplianceSection: React.FC = () => {
               ))}
             </div>
 
-            <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
-              {highlightNumbers(
-                "口径说明：信息防护中明文回显以 26 Q3 基准（季度 9,020 次，约 98 次/日）对比 26 Q4（日均 [[0–2 条]]，日均降幅约 [[98%+]]），数据导出以 26 Q2（55,017 次）对比 26 Q4（[[38,400 次]]），信息错漏为 Q2（248 条）对比 Q3 复核（192 条）；操作纠偏中红利类型错派以 Q2（36.69 万）对比 Q4（[[2.65 万]]），红利流水错派以 Q3 反弹峰值（17.13 万）对比 Q4（12.30 万）；独立稽查为 2026 全年累计挽损与罚没构成（192 人 / [[63,423 U]]，按平台内控审计 U 计价口径，独立于业务 RMB 拦截金额）。"
-              )}
-            </p>
-
             {/* 三项核心趋势与构成图（与上方成果卡配套展开） */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 pt-2">
               {safetyTrendPanels.map((panel) => (

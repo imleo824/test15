@@ -128,7 +128,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           ],
         }}
         outcomes={{
-          summary: "高危单定向交由骨干处理，常规单由空闲全职快速消化，兼顾准确率与时效。",
+          summary: "高危单定向交由骨干处理，中低风险复核单由空闲全职快速消化，兼顾准确率与时效。",
           points: [
             { label: "高危专人处理", text: "高危和体育电竞单 [[100%]] 派给专审骨干，减少误放和漏审。" },
             { label: "负载保持均衡", text: "人均在途 [[≤3 单]]，高危人工单稳定控制在 [[10 分钟]]内完结。" },
@@ -238,7 +238,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           </div>
           <p className="text-[15px] text-[#292524] leading-[1.72]">
             {highlightNumbers(
-              "派单逻辑：综合评估订单金额、风险等级和专长要求，结合审核员实时负载与历史准确率——[[高危单派骨干保障质量，常规单派空闲全职保障效率]]，并在合格池内随机派单，防范固定对接风险。"
+              "派单逻辑：综合评估订单金额、风险等级和专长要求，结合审核员实时负载与历史准确率——[[高危单派骨干保障质量，其余人工单派空闲全职保障效率]]，并在合格池内随机派单，防范固定对接风险。"
             )}
           </p>
         </div>
@@ -297,7 +297,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             </thead>
             <tbody className="tabular-nums">
               {dispatchExampleRows.map((row) => (
-                <tr key={row.scene} className={row.emphasis ? "bg-[#efece4]/45" : undefined}>
+                <tr key={row.scene} className={row.emphasis ? "bg-[#eff2f7]" : undefined}>
                   <td
                     className={`font-bold align-top whitespace-nowrap ${
                       row.emphasis ? "text-[#1b3b82]" : "text-[#141413]"

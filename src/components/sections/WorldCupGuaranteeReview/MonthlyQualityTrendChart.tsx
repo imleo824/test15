@@ -6,7 +6,6 @@ import {
   XAxis,
   YAxis,
   CartesianGrid,
-  Tooltip,
   Legend,
   ResponsiveContainer,
   LabelList,
@@ -18,36 +17,25 @@ import {
   chartAxisTick,
   chartColors,
   chartBarRadius,
-  chartTooltipStyle,
 } from "./chartStyles";
 
-type ErrorScope = "total" | "arbitrage";
 
 interface RoleMetrics {
   system: { orders: number; errors: number; rate: number; rateLabel: string };
   hq: { orders: number; errors: number; rate: number; rateLabel: string };
-  remote?: { orders: number; errors: number; rate: number; rateLabel: string };
-  outsource?: { orders: number; errors: number; rate: number; rateLabel: string };
 }
 
 interface QuarterlyQualityItem {
   quarter: string;
   periodNote: string;
-  hqErrorIndex: number; // 占 Q1 总额比例（%）
-  systemErrorIndex: number; // 占 Q1 总额比例（%）
-  totalErrorIndex: number; // 较 Q1 总额基线（100%）
-  totalChangeLabel: string; // 柱顶变化比例文案
+  hqErrorMillion: number; // 总部差错金额（百万）
+  systemErrorMillion: number; // 系统差错金额（百万）
+  totalErrorMillion: number; // 合计差错金额（百万）
+  totalAmountLabel: string; // 柱顶金额文案（百万）
+  totalChangeLabel: string; // 较 Q1 总额变化比例文案
   systemChangeVsQ1: string; // 系统较 Q1 系统变动比例
   totalOrders: number;
   total: {
-    overallErrors: number;
-    overallRate: number;
-    overallRateLabel: string;
-    systemRate: number;
-    systemRateLabel: string;
-    roles: RoleMetrics;
-  };
-  arbitrage: {
     overallErrors: number;
     overallRate: number;
     overallRateLabel: string;
@@ -61,9 +49,10 @@ const quarterlyQualityData: QuarterlyQualityItem[] = [
   {
     quarter: "26 Q1",
     periodNote: "1–3 月合计",
-    hqErrorIndex: 70.8,
-    systemErrorIndex: 29.2,
-    totalErrorIndex: 100.0,
+    hqErrorMillion: 7.48,
+    systemErrorMillion: 3.09,
+    totalErrorMillion: 10.57,
+    totalAmountLabel: "10.57",
     totalChangeLabel: "基线",
     systemChangeVsQ1: "基线",
     totalOrders: 13187564,
@@ -76,30 +65,16 @@ const quarterlyQualityData: QuarterlyQualityItem[] = [
       roles: {
         system: { orders: 6469188, errors: 14027, rate: 0.217, rateLabel: "0.217%" },
         hq: { orders: 4594276, errors: 34888, rate: 0.759, rateLabel: "0.759%" },
-        remote: { orders: 746759, errors: 11253, rate: 1.507, rateLabel: "1.507%" },
-        outsource: { orders: 1377341, errors: 24912, rate: 1.809, rateLabel: "1.809%" },
-      },
-    },
-    arbitrage: {
-      overallErrors: 30194,
-      overallRate: 0.229,
-      overallRateLabel: "0.229%",
-      systemRate: 0.216,
-      systemRateLabel: "0.216%",
-      roles: {
-        system: { orders: 6469188, errors: 13980, rate: 0.216, rateLabel: "0.216%" },
-        hq: { orders: 4594276, errors: 7730, rate: 0.168, rateLabel: "0.168%" },
-        remote: { orders: 746759, errors: 2914, rate: 0.390, rateLabel: "0.390%" },
-        outsource: { orders: 1377341, errors: 5570, rate: 0.404, rateLabel: "0.404%" },
       },
     },
   },
   {
     quarter: "26 Q2",
     periodNote: "4–6 月合计",
-    hqErrorIndex: 58.8,
-    systemErrorIndex: 25.7,
-    totalErrorIndex: 84.5,
+    hqErrorMillion: 6.21,
+    systemErrorMillion: 2.72,
+    totalErrorMillion: 8.93,
+    totalAmountLabel: "8.93",
     totalChangeLabel: "-15.5%",
     systemChangeVsQ1: "-12.1%",
     totalOrders: 15653503,
@@ -112,28 +87,16 @@ const quarterlyQualityData: QuarterlyQualityItem[] = [
       roles: {
         system: { orders: 7647948, errors: 7896, rate: 0.103, rateLabel: "0.103%" },
         hq: { orders: 6506378, errors: 46387, rate: 0.713, rateLabel: "0.713%" },
-        outsource: { orders: 1499177, errors: 28110, rate: 1.875, rateLabel: "1.875%" },
-      },
-    },
-    arbitrage: {
-      overallErrors: 21586,
-      overallRate: 0.138,
-      overallRateLabel: "0.138%",
-      systemRate: 0.102,
-      systemRateLabel: "0.102%",
-      roles: {
-        system: { orders: 7647948, errors: 7810, rate: 0.102, rateLabel: "0.102%" },
-        hq: { orders: 6506378, errors: 10701, rate: 0.164, rateLabel: "0.164%" },
-        outsource: { orders: 1499177, errors: 3075, rate: 0.205, rateLabel: "0.205%" },
       },
     },
   },
   {
     quarter: "26 Q3",
     periodNote: "7–9 月合计",
-    hqErrorIndex: 109.0,
-    systemErrorIndex: 17.6,
-    totalErrorIndex: 126.6,
+    hqErrorMillion: 11.52,
+    systemErrorMillion: 1.86,
+    totalErrorMillion: 13.38,
+    totalAmountLabel: "13.38",
     totalChangeLabel: "+26.6%",
     systemChangeVsQ1: "-39.9%",
     totalOrders: 15199846,
@@ -146,30 +109,18 @@ const quarterlyQualityData: QuarterlyQualityItem[] = [
       roles: {
         system: { orders: 7195604, errors: 7334, rate: 0.102, rateLabel: "0.102%" },
         hq: { orders: 6486908, errors: 60759, rate: 0.937, rateLabel: "0.937%" },
-        outsource: { orders: 1517334, errors: 28755, rate: 1.895, rateLabel: "1.895%" },
-      },
-    },
-    arbitrage: {
-      overallErrors: 23501,
-      overallRate: 0.155,
-      overallRateLabel: "0.155%",
-      systemRate: 0.096,
-      systemRateLabel: "0.096%",
-      roles: {
-        system: { orders: 7195604, errors: 6924, rate: 0.096, rateLabel: "0.096%" },
-        hq: { orders: 6486908, errors: 14335, rate: 0.221, rateLabel: "0.221%" },
-        outsource: { orders: 1517334, errors: 2242, rate: 0.148, rateLabel: "0.148%" },
       },
     },
   },
   {
     quarter: "26 Q4",
     periodNote: "10–12 月合计 · 12月暂估",
-    hqErrorIndex: 62.8,
-    systemErrorIndex: 14.9,
-    totalErrorIndex: 77.7,
-    totalChangeLabel: "-22.3%",
-    systemChangeVsQ1: "-49.1%",
+    hqErrorMillion: 6.01,
+    systemErrorMillion: 2.09,
+    totalErrorMillion: 8.10,
+    totalAmountLabel: "8.10",
+    totalChangeLabel: "-23.4%",
+    systemChangeVsQ1: "-32.4%",
     totalOrders: 14585000,
     total: {
       overallErrors: 52493,
@@ -182,147 +133,26 @@ const quarterlyQualityData: QuarterlyQualityItem[] = [
         hq: { orders: 5400750, errors: 46025, rate: 0.852, rateLabel: "0.852%" },
       },
     },
-    arbitrage: {
-      overallErrors: 15096,
-      overallRate: 0.104,
-      overallRateLabel: "0.104%",
-      systemRate: 0.057,
-      systemRateLabel: "0.057%",
-      roles: {
-        system: { orders: 9184250, errors: 5193, rate: 0.057, rateLabel: "0.057%" },
-        hq: { orders: 5400750, errors: 9903, rate: 0.183, rateLabel: "0.183%" },
-      },
-    },
   },
 ];
 
-const CustomTooltip = ({
-  active,
-  payload,
-  scope,
-}: {
-  active?: boolean;
-  payload?: any[];
-  scope: ErrorScope;
-}) => {
-  if (!active || !payload || payload.length === 0) return null;
-  const item = payload[0]?.payload as QuarterlyQualityItem & {
-    overallRate: number;
-    overallRateLabel: string;
-    systemRate: number;
-    systemRateLabel: string;
-  };
-  if (!item) return null;
-
-  const activeData = item[scope];
-  const { roles } = activeData;
-
-  return (
-    <div style={chartTooltipStyle} className="p-3.5 space-y-2.5 min-w-[300px] tabular-nums">
-      <div className="border-b border-[#d9d2c5] pb-1.5 flex items-baseline justify-between gap-4">
-        <span className="font-bold text-[#141413] text-[15px]">
-          {item.quarter}（{item.periodNote}）
-        </span>
-        <span className="text-[13.5px] text-[#423e3a]">
-          总单量 {item.totalOrders.toLocaleString()}
-        </span>
-      </div>
-
-      {item.quarter === "26 Q3" && (
-        <div className="bg-[#efece4] px-2.5 py-1 text-[13.5px] font-medium text-[#1b3b82]">
-          备注：Q3 含世界杯赛事期
-        </div>
-      )}
-
-      {/* 核心 1：差错金额（较 Q1 基线比例） */}
-      <div className="space-y-1 text-[14px]">
-        <div className="flex items-center justify-between gap-4 font-bold text-[#141413]">
-          <span>总差错金额（Q1 = 100%）</span>
-          <span className="text-[#1b3b82]">
-            {item.totalErrorIndex.toFixed(1)}%
-            {item.totalChangeLabel !== "基线" ? `（${item.totalChangeLabel}）` : "（基线）"}
-          </span>
-        </div>
-        <div className="flex items-center justify-between gap-4 text-[#423e3a]">
-          <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 bg-[#bfb7a8] inline-block shrink-0" />
-            <span>总部（占 Q1 总额）</span>
-          </span>
-          <span>{item.hqErrorIndex.toFixed(1)}%</span>
-        </div>
-        <div className="flex items-center justify-between gap-4 text-[#423e3a]">
-          <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 bg-[#1b3b82] inline-block shrink-0" />
-            <span>系统（占 Q1 总额）</span>
-          </span>
-          <span>
-            {item.systemErrorIndex.toFixed(1)}%
-            {item.systemChangeVsQ1 !== "基线" ? `（较Q1系统 ${item.systemChangeVsQ1}）` : ""}
-          </span>
-        </div>
-      </div>
-
-      {/* 核心 2：差错率 */}
-      <div className="border-t border-[#d9d2c5] pt-2 space-y-1 text-[14px]">
-        <div className="flex items-center justify-between gap-4 font-bold text-[#141413]">
-          <span>{scope === "total" ? "全盘总差错率（含流水）" : "全盘套利差错率（不含流水）"}</span>
-          <span>
-            {activeData.overallRateLabel}（{activeData.overallErrors.toLocaleString()}单）
-          </span>
-        </div>
-        <div className="flex items-center justify-between gap-4 text-[#1b3b82] font-semibold">
-          <span>系统审核</span>
-          <span>
-            {roles.system.rateLabel}（{roles.system.errors.toLocaleString()} / {roles.system.orders.toLocaleString()}）
-          </span>
-        </div>
-        <div className="flex items-center justify-between gap-4 text-[#292524]">
-          <span>总部审核</span>
-          <span>
-            {roles.hq.rateLabel}（{roles.hq.errors.toLocaleString()} / {roles.hq.orders.toLocaleString()}）
-          </span>
-        </div>
-        {roles.outsource && (
-          <div className="flex items-center justify-between gap-4 text-[#423e3a]">
-            <span>外包审核</span>
-            <span>
-              {roles.outsource.rateLabel}（{roles.outsource.errors.toLocaleString()} / {roles.outsource.orders.toLocaleString()}）
-            </span>
-          </div>
-        )}
-        {roles.remote && (
-          <div className="flex items-center justify-between gap-4 text-[#423e3a]">
-            <span>远程审核</span>
-            <span>
-              {roles.remote.rateLabel}（{roles.remote.errors.toLocaleString()} / {roles.remote.orders.toLocaleString()}）
-            </span>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-};
 
 const renderStackedTotalLabel = ({ x, y, width, value, index }: any) => {
   if (typeof x !== "number" || typeof y !== "number" || typeof width !== "number" || !value) {
     return null;
   }
   const cx = x + width / 2;
-  const isPeak = index === 2; // Q3 +26.6%
+  const isPeak = index === 2; // Q3 13.38
   const isLast = index === quarterlyQualityData.length - 1;
   return (
     <text
       x={cx}
-      y={y - 8}
+      y={y + 20}
       textAnchor="middle"
-      fill={isPeak ? "#1b3b82" : "#292524"}
+      fill={isPeak ? "#faf9f6" : "#141413"}
       fontSize={13.5}
       fontWeight={isPeak || isLast ? 700 : 600}
       fontFamily="var(--font-sans, sans-serif)"
-      paintOrder="stroke fill"
-      stroke="#faf9f6"
-      strokeWidth={3.5}
-      strokeLinejoin="round"
     >
       {value}
     </text>
@@ -411,50 +241,47 @@ const renderSystemLineLabel =
     );
   };
 
-const renderCustomLegend = (scope: ErrorScope) => () => (
+const renderCustomLegend = () => (
   <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14.5px] text-[#292524]">
     <div className="flex items-center gap-1.5 font-medium text-[#423e3a]">
       <span className="h-2.5 w-2.5 bg-[#bfb7a8] shrink-0" />
-      <span>总部差错金额（Q1 总额 = 100%）</span>
+      <span>总部差错金额（百万）</span>
     </div>
     <div className="flex items-center gap-1.5 font-semibold text-[#1b3b82]">
       <span className="h-2.5 w-2.5 bg-[#1b3b82] shrink-0" />
-      <span>系统差错金额（Q1 总额 = 100%）</span>
+      <span>系统差错金额（百万）</span>
     </div>
     <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
       <span className="h-0.5 w-4 bg-[#141413] inline-block my-auto shrink-0" />
-      <span>{scope === "total" ? "全盘总差错率（含流水）" : "全盘套利差错率（不含流水）"}</span>
+      <span>全盘总差错率</span>
     </div>
     <div className="flex items-center gap-1.5 font-semibold text-[#1b3b82]">
       <span className="w-4 border-t-2 border-dashed border-[#1b3b82] inline-block my-auto shrink-0" />
-      <span>{scope === "total" ? "系统总差错率" : "系统套利差错率"}</span>
+      <span>系统总差错率</span>
     </div>
   </div>
 );
 
-const QualityScopeChart: React.FC<{ scope: ErrorScope; title: string; description: React.ReactNode }> = ({
-  scope,
-  title,
-  description,
-}) => {
+export const MonthlyQualityTrendChart: React.FC = () => {
   const chartData = quarterlyQualityData.map((d) => ({
     ...d,
-    overallRate: d[scope].overallRate,
-    overallRateLabel: d[scope].overallRateLabel,
-    systemRate: d[scope].systemRate,
-    systemRateLabel: d[scope].systemRateLabel,
+    overallRate: d.total.overallRate,
+    overallRateLabel: d.total.overallRateLabel,
+    systemRate: d.total.systemRate,
+    systemRateLabel: d.total.systemRateLabel,
   }));
 
-  const rightDomain: [number, number] = scope === "total" ? [0, 0.8] : [0, 0.3];
-  const rightTicks =
-    scope === "total" ? [0, 0.2, 0.4, 0.6, 0.8] : [0, 0.1, 0.2, 0.3];
+  const rightDomain: [number, number] = [0, 0.75];
+  const rightTicks = [0, 0.25, 0.5, 0.75];
 
   return (
     <ReportChartCard
-      title={title}
-      description={description}
+      title="差错额与差错率趋势"
+      description={highlightNumbers(
+        "除 Q3 受世界杯影响阶段性反弹外，全年[[差错额与差错率整体呈下降趋势]]，审核质量持续向好。"
+      )}
       bodyHeight="h-auto"
-      footnote="注：Q3 含世界杯期；Q4 为 10–12 月合计（外包清退完毕，系统直出占比 62.97%，12 月达 65.00%）。差错金额以 Q1 合计为 100% 基线，仅展示相对变动比例；12 月暂按较 11 月总单量 -10%、差错率 -10% 测算，待月底结束后更新。"
+      footnote="注：差错金额单位为百万。Q3 含世界杯期；Q4 为 10–12 月合计（外包清退完毕，系统直出占比 62.97%，12 月达 65.00%），其中 12 月差错金额暂按较 11 月总单量 -10%、差错率 -10%（11 月 × 0.81）测算，待月底结束后更新。"
     >
       <div className="flex flex-col h-full justify-between">
         <div className="h-[340px] pt-1">
@@ -477,9 +304,9 @@ const QualityScopeChart: React.FC<{ scope: ErrorScope; title: string; descriptio
                 width={68}
                 stroke={chartColors.line}
                 tick={{ ...chartAxisTick, fill: "#423e3a", fontSize: 13.5, fontFamily: "var(--font-sans, sans-serif)" }}
-                tickFormatter={(val) => `${val}%`}
-                domain={[0, 200]}
-                ticks={[0, 50, 100, 150, 200]}
+                tickFormatter={(val) => `${val}`}
+                domain={[0, 24]}
+                ticks={[0, 6, 12, 18, 24]}
                 axisLine={false}
                 tickLine={false}
               />
@@ -497,16 +324,11 @@ const QualityScopeChart: React.FC<{ scope: ErrorScope; title: string; descriptio
                 tickLine={false}
               />
 
-              <Tooltip
-                cursor={{ fill: "rgba(239, 236, 228, 0.7)" }}
-                content={<CustomTooltip scope={scope} />}
-              />
-
-              <Legend content={renderCustomLegend(scope)} />
+              <Legend content={renderCustomLegend} />
 
               <Bar
                 yAxisId="left"
-                dataKey="systemErrorIndex"
+                dataKey="systemErrorMillion"
                 name="系统差错金额"
                 stackId="amount"
                 fill="#1b3b82"
@@ -515,7 +337,7 @@ const QualityScopeChart: React.FC<{ scope: ErrorScope; title: string; descriptio
               />
               <Bar
                 yAxisId="left"
-                dataKey="hqErrorIndex"
+                dataKey="hqErrorMillion"
                 name="总部差错金额"
                 stackId="amount"
                 fill="#bfb7a8"
@@ -528,18 +350,18 @@ const QualityScopeChart: React.FC<{ scope: ErrorScope; title: string; descriptio
                     fill={entry.quarter === "26 Q3" ? "#6e675e" : "#bfb7a8"}
                   />
                 ))}
-                <LabelList dataKey="totalChangeLabel" content={renderStackedTotalLabel} />
+                <LabelList dataKey="totalAmountLabel" content={renderStackedTotalLabel} />
               </Bar>
 
               <Line
                 yAxisId="right"
                 type="monotone"
                 dataKey="overallRate"
-                name={scope === "total" ? "全盘总差错率" : "全盘套利差错率"}
+                name="全盘总差错率"
                 stroke="#141413"
                 strokeWidth={2.5}
                 dot={{ r: 4.5, fill: "#faf9f6", stroke: "#141413", strokeWidth: 2.2 }}
-                activeDot={{ r: 6.5 }}
+                activeDot={false}
                 isAnimationActive={false}
               >
                 <LabelList dataKey="overallRateLabel" content={renderOverallLineLabel} />
@@ -549,17 +371,17 @@ const QualityScopeChart: React.FC<{ scope: ErrorScope; title: string; descriptio
                 yAxisId="right"
                 type="monotone"
                 dataKey="systemRate"
-                name={scope === "total" ? "系统总差错率" : "系统套利差错率"}
+                name="系统总差错率"
                 stroke="#1b3b82"
                 strokeWidth={2.25}
                 strokeDasharray="5 3"
                 dot={{ r: 4, fill: "#faf9f6", stroke: "#1b3b82", strokeWidth: 2.2 }}
-                activeDot={{ r: 6 }}
+                activeDot={false}
                 isAnimationActive={false}
               >
                 <LabelList
                   dataKey="systemRateLabel"
-                  content={renderSystemLineLabel(scope === "total" ? "above" : "below")}
+                  content={renderSystemLineLabel("above")}
                 />
               </Line>
             </ComposedChart>
@@ -567,26 +389,5 @@ const QualityScopeChart: React.FC<{ scope: ErrorScope; title: string; descriptio
         </div>
       </div>
     </ReportChartCard>
-  );
-};
-
-export const MonthlyQualityTrendChart: React.FC = () => {
-  return (
-    <div className="flex flex-col gap-8">
-      <QualityScopeChart
-        scope="total"
-        title="季度质检差错金额变化与差错率趋势 · 总差错（含流水）"
-        description={highlightNumbers(
-          "以 Q1 总差错额为基线（100%）：系统差错金额逐季下降，Q4 较 Q1 系统降 [[49.1%]]；总额 Q3 因世界杯升至 [[+26.6%]]，Q4 较 Q1 降低 [[22.3%]]，总差错率降至 [[0.360%]]（系统 0.217% → [[0.070%]]）。"
-        )}
-      />
-      <QualityScopeChart
-        scope="arbitrage"
-        title="季度质检差错金额变化与差错率趋势 · 套利差错（不含流水）"
-        description={highlightNumbers(
-          "去掉流水差错后，整体套利差错率从 Q1 0.229% 降至 Q4 [[0.104%]]（Q3 因世界杯升至 0.155%），系统套利差错率从 0.216% 降至 [[0.057%]]（-73.6%）。"
-        )}
-      />
-    </div>
   );
 };

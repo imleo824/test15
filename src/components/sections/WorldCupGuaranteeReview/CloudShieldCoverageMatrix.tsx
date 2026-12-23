@@ -3,6 +3,7 @@ import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
 import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
 import { highlightNumbers, CLOUD_SHIELD_NODES } from "./utils";
 import { SystemDirectReleaseEvolution } from "./SystemDirectReleaseEvolution";
+import { SystemAuditMonthlyTrendChart } from "./SystemAuditMonthlyTrendChart";
 
 type GameTechKey =
   | "duida"
@@ -317,7 +318,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           summary: "建立 [[8 类游戏 × 16 维]]规则表（[[52 项]]策略 + [[108 项]]特征），自动拦截和分流。",
           points: [
             { label: "玩法与通用并行校验", text: "同时覆盖 [[01–09]] 游戏玩法作弊和 [[10–16]] 通用风险，[[提升对已知手法的识别覆盖]]。" },
-            { label: "低风险直接放行", text: "常规单[[系统自动放行]]，异常和强关联单自动拦截或转人工细查。" },
+            { label: "按风险分流处置", text: "识别订单风险程度，[[低风险直接出，高风险给到人复核]]，异常和强关联单自动拦截。" },
           ],
         }}
         outcomes={{
@@ -380,7 +381,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         <div className="flex-1 flex flex-col overflow-x-auto">
           <div className="flex-1 w-full min-w-[980px] lg:min-w-0 grid grid-cols-[88px_repeat(16,minmax(0,1fr))] xl:grid-cols-[104px_repeat(16,minmax(0,1fr))] grid-rows-[auto_repeat(8,minmax(58px,1fr))] lg:grid-rows-[auto_repeat(8,minmax(64px,1fr))] gap-1.5 xl:gap-2 items-stretch">
             {/* 表头行 */}
-            <div className="col-start-1 row-start-1 bg-[#faf9f6]/90 px-2 py-3 flex items-center justify-center text-[14px] xl:text-base font-bold text-[#423e3a] whitespace-nowrap">
+            <div className="col-start-1 row-start-1 bg-[#faf9f6] px-2 py-3 flex items-center justify-center text-[14px] xl:text-base font-bold text-[#423e3a] whitespace-nowrap">
               游戏 ╲ 类别
             </div>
 
@@ -440,7 +441,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                     return (
                       <div
                         key={`${row.id}-${col.key}`}
-                        className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 1]} bg-[#e6e0d5]/80 border border-[#d9d2c5]/70 text-[#7a736a] flex items-center justify-center`}
+                        className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 1]} bg-[#e6e0d5] border border-[#d9d2c5] text-[#7a736a] flex items-center justify-center`}
                       >
                         <span className="text-sm select-none">—</span>
                       </div>
@@ -501,9 +502,14 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
       <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
         {highlightNumbers(
-          "注：12 关联包含有关联和无关联场景，15 随机主要用于组合补充拦截；「质检无差错率 = 1 − 质检差错率」，和需要完整正负样本计算的模型识别准确率/召回率不是一回事。表里两类主要盲区（无关联跨平台场馆对打、场馆多钱）已放进 5.2 排期开发。"
+          "注：12 关联包含有关联和无关联场景，15 随机主要用于组合补充拦截；「质检无差错率 = 1 − 质检差错率」，和需要完整正负样本计算的模型识别准确率/召回率不是一回事。表中两类主要盲区（无关联跨平台场馆对打、场馆多钱）已纳入 5.2 排期开发。"
         )}
       </p>
+
+      {/* 系统出单占比与月度质检差错率趋势 */}
+      <div className="pt-7 mt-2 border-t border-[#d9d2c5]">
+        <SystemAuditMonthlyTrendChart />
+      </div>
 
       {/* 提升系统出单（独立分割为「目标规划」子模块，与上方现状矩阵区分） */}
       <div className="pt-7 mt-2 border-t border-[#d9d2c5] space-y-4">
@@ -511,7 +517,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           <div className="flex items-baseline gap-2.5">
             <span className="text-[13.5px] font-bold text-[#0f766e]">目标规划</span>
             <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">
-              提升系统直出比例（与上方现状矩阵独立）
+              提升系统直出比例
             </h4>
           </div>
           <span className="text-[14px] text-[#423e3a]">

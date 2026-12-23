@@ -202,7 +202,7 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
                   <a
                     key={link.href}
                     href={link.href}
-                    className="text-[#1b3b82] hover:text-[#141413] border-b border-[#1b3b82]/30 hover:border-[#141413] pb-0.5 no-underline whitespace-nowrap"
+                    className="text-[#1b3b82] hover:text-[#141413] border-b border-[#9cb0d4] hover:border-[#141413] pb-0.5 no-underline whitespace-nowrap"
                   >
                     {link.label}
                   </a>
@@ -373,10 +373,10 @@ export interface OutcomeMetricRowData {
 }
 
 export const METRIC_SUBGRID_CLASS =
-  "sm:grid-cols-[124px_78px_82px_76px_80px] xl:grid-cols-[132px_84px_88px_84px_88px] gap-x-3.5 xl:gap-x-4.5";
+  "sm:grid-cols-[minmax(124px,1.5fr)_repeat(4,minmax(78px,1fr))] gap-x-3 xl:gap-x-4";
 
 export const METRIC_OUTER_GRID_CLASS =
-  "lg:grid-cols-[504px_minmax(0,1fr)] xl:grid-cols-[560px_minmax(0,1fr)] gap-x-6 xl:gap-x-7";
+  "lg:grid-cols-[minmax(480px,54%)_minmax(0,46%)] xl:grid-cols-[minmax(560px,52%)_minmax(0,48%)]";
 
 export const OutcomeMetricRow: React.FC<{
   item: OutcomeMetricRowData;
@@ -388,23 +388,23 @@ export const OutcomeMetricRow: React.FC<{
 
   return (
     <div
-      className={isSecondary ? "pt-3.5 mt-3.5 border-t border-[#e5dfd4]" : ""}
+      className={isSecondary ? "pt-3 mt-3 border-t border-dashed border-[#d9d2c5]" : ""}
     >
       {/* 移动端：diff 模式 4 列 / milestone 模式 3 列 */}
       <div className="sm:hidden">
-        <div className="text-[15px] font-semibold text-[#423e3a] mb-2">{item.target}</div>
+        <div className="text-[14.5px] font-medium text-[#423e3a] mb-2">{item.target}</div>
         {item.milestoneMode ? (
           <div className="grid grid-cols-3 gap-2 tabular-nums">
             <div>
-              <div className="text-[14px] text-[#423e3a] mb-0.5">{beforeLabel}</div>
-              <div className="text-[15.5px] font-medium text-[#4f4a45] leading-none">{item.before}</div>
+              <div className="text-[13px] text-[#4f4a45] mb-0.5">{beforeLabel}</div>
+              <div className="text-[15px] font-normal text-[#4f4a45] leading-none">{item.before}</div>
             </div>
             <div>
-              <div className="text-[14px] text-[#423e3a] mb-0.5">{afterLabel}</div>
-              <div className="text-[16.5px] font-bold text-[#141413] leading-none">{item.after}</div>
+              <div className="text-[13px] text-[#4f4a45] mb-0.5">{afterLabel}</div>
+              <div className="text-[16px] font-bold text-[#141413] leading-none">{item.after}</div>
             </div>
             <div>
-              <div className="text-[14px] text-[#423e3a] mb-0.5">状态 / 构成</div>
+              <div className="text-[13px] text-[#4f4a45] mb-0.5">状态 / 构成</div>
               <div className={`text-[14.5px] font-bold leading-tight ${item.accentChange !== false ? "text-[#1b3b82]" : "text-[#141413]"}`}>
                 {item.delta ? `${item.delta} · ${item.change}` : item.change}
               </div>
@@ -413,23 +413,23 @@ export const OutcomeMetricRow: React.FC<{
         ) : (
           <div className="grid grid-cols-4 gap-2 tabular-nums">
             <div>
-              <div className="text-[14px] text-[#423e3a] mb-0.5">{beforeLabel}</div>
-              <div className="text-[16px] font-medium text-[#4f4a45] leading-none">{item.before}</div>
+              <div className="text-[13px] text-[#4f4a45] mb-0.5">{beforeLabel}</div>
+              <div className="text-[15px] font-normal text-[#4f4a45] leading-none">{item.before}</div>
             </div>
             <div>
-              <div className="text-[14px] text-[#423e3a] mb-0.5">{afterLabel}</div>
-              <div className="text-[17px] font-bold text-[#141413] leading-none">{item.after}</div>
+              <div className="text-[13px] text-[#4f4a45] mb-0.5">{afterLabel}</div>
+              <div className="text-[16px] font-bold text-[#141413] leading-none">{item.after}</div>
             </div>
             <div>
-              <div className="text-[14px] text-[#423e3a] mb-0.5">变化</div>
-              <div className="text-[16px] font-semibold text-[#292524] leading-none">{item.delta}</div>
+              <div className="text-[13px] text-[#4f4a45] mb-0.5">变化</div>
+              <div className="text-[15px] font-medium text-[#292524] leading-none">{item.delta}</div>
             </div>
             <div>
-              <div className="text-[14px] text-[#423e3a] mb-0.5">幅度</div>
+              <div className="text-[13px] text-[#4f4a45] mb-0.5">幅度</div>
               <div className="leading-none">
                 <span
                   className={`font-bold ${
-                    isTextualChange ? "text-[14.5px]" : "text-[16.5px]"
+                    isTextualChange ? "text-[14px]" : "text-[15.5px]"
                   } ${item.accentChange !== false ? "text-[#1b3b82]" : "text-[#141413]"}`}
                 >
                   {item.change}
@@ -440,28 +440,18 @@ export const OutcomeMetricRow: React.FC<{
         )}
       </div>
 
-      {/* 平板 / 桌面端：左文右数精密对齐（0.2 / 2.0 / 4.0 全篇统一） */}
-      <div className={`hidden sm:grid ${METRIC_SUBGRID_CLASS} items-baseline`}>
-        <div className="text-[14.5px] xl:text-[15px] font-semibold text-[#423e3a] whitespace-nowrap">
+      {/* 平板 / 桌面端：左文右数等宽对齐、统一字号层级与基线 */}
+      <div className={`hidden sm:grid ${METRIC_SUBGRID_CLASS} items-baseline py-0.5`}>
+        <div className="text-[14.5px] font-medium text-[#423e3a] text-left whitespace-nowrap">
           {item.target}
         </div>
 
-        <div
-          className={`text-right tabular-nums tracking-tight leading-none whitespace-nowrap ${
-            item.milestoneMode
-              ? "text-[15.5px] xl:text-[16.5px] font-medium text-[#4f4a45]"
-              : "text-[17.5px] xl:text-[18.5px] font-medium text-[#4f4a45]"
-          }`}
-        >
+        <div className="text-right text-[15.5px] xl:text-[16px] font-normal text-[#4f4a45] tabular-nums tracking-tight leading-none whitespace-nowrap">
           {item.before}
         </div>
 
         <div className="text-right leading-none whitespace-nowrap tabular-nums">
-          <span
-            className={`font-bold text-[#141413] tracking-tight ${
-              item.milestoneMode ? "text-[16.5px] xl:text-[18px]" : "text-[18.5px] xl:text-[20px]"
-            }`}
-          >
+          <span className="text-[17px] xl:text-[18px] font-bold text-[#141413] tracking-tight">
             {item.after}
           </span>
         </div>
@@ -469,7 +459,7 @@ export const OutcomeMetricRow: React.FC<{
         {item.milestoneMode ? (
           <div className="col-span-2 text-right leading-none whitespace-nowrap tabular-nums">
             {item.delta && (
-              <span className="text-[14px] font-medium text-[#423e3a] mr-2">
+              <span className="text-[14px] font-normal text-[#423e3a] mr-2">
                 {item.delta}
               </span>
             )}
@@ -483,7 +473,7 @@ export const OutcomeMetricRow: React.FC<{
           </div>
         ) : (
           <>
-            <div className="text-right text-[17.5px] xl:text-[18.5px] font-semibold text-[#292524] tabular-nums tracking-tight leading-none whitespace-nowrap">
+            <div className="text-right text-[15.5px] xl:text-[16px] font-medium text-[#292524] tabular-nums tracking-tight leading-none whitespace-nowrap">
               {item.delta}
             </div>
 
@@ -491,8 +481,8 @@ export const OutcomeMetricRow: React.FC<{
               <span
                 className={`font-bold tracking-tight ${
                   isTextualChange
-                    ? "text-[14.5px] xl:text-[15.5px]"
-                    : "text-[18px] xl:text-[19px]"
+                    ? "text-[14px] xl:text-[14.5px]"
+                    : "text-[16px] xl:text-[17px]"
                 } ${item.accentChange !== false ? "text-[#1b3b82]" : "text-[#141413]"}`}
               >
                 {item.change}

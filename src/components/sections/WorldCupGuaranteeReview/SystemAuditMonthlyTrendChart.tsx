@@ -239,9 +239,9 @@ const renderCustomLegend = () => (
 export const SystemAuditMonthlyTrendChart: React.FC = () => {
   return (
     <ReportChartCard
-      title="系统出单占比与月度质检差错率趋势"
+      title="系统出单占比与差错率趋势"
       description={highlightNumbers(
-        "系统直出逐月升至 12 月 [[65.00%]]，质检差错率未见反弹，Q4 季口径降至 [[0.070%]]（10–12 月分别为 0.070% / 0.071% / [[0.064%]]）。"
+        "随着系统出单比例提升及流程、工具完善，[[系统质量与总体质量均持续向好]]。"
       )}
       bodyHeight="h-auto"
       footnote="注：9 月云盾上线后系统直出逐步提升。折线为各月质检值（10–12 月平均 0.068%）；Q4 虚线 0.070% 为季度加权口径（6,468 / 9,184,250 = 0.070%）。12 月为暂估口径（质量较 11 月提升 10%），待月底结束后更新。"

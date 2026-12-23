@@ -16,7 +16,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-0.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "年度目标：在提升[[信息安全]]的前提下，以[[更少人力、更低差错、更短耗时]]完成审核。围绕改考核、上系统、管安全三项工作，从「人力堆叠」转向[[「系统初筛、人工处理高危、分层管控安全」]]。"
+            "年度目标：在提升[[信息安全]]的前提下，以[[更少人力、更低差错、更短耗时]]完成审核。围绕改考核、上系统、管安全三项工作，从「人力堆叠」转向[[「低风险直接出、高风险人复核、分层管控安全」]]。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">0.0</span>年度总结
@@ -32,7 +32,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
         <ChapterTitle
           className="pt-1 pb-0 shrink-0"
           lead={highlightNumbers(
-            "清退外包和远程人员（共 [[217 人]]），调整为[[按组考核质量和效率]]；常规单由系统自动处理，[[场地全职集中处理高危和疑难单]]。"
+            "清退外包 [[131 人]]、远程 [[19 人]]、低效 [[9 人]]（Q1 → Q4 净减 [[159 人]]），调整为[[按组考核质量和效率]]；系统识别订单风险程度，[[低风险直接出，高风险交由场地全职复核]]。"
           )}
         >
           <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">1.0</span>组织升级

@@ -24,7 +24,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     change: "划分为**「长期、绑定关系、凭单」**三档，对接岗位仅可查绑定客户，接单临时开通、完结即收回。",
     outcome: "实现**按绑定查看、按单授权、完结收回**，从入口收窄敏感资料接触面。",
     status: "可加强",
-    statusDetail: "长期已支持 · 绑定试点已上线(WH) / 凭单待上线",
+    statusDetail: "长期已支持 · 绑定试点已上线（WH） / 凭单待上线",
   },
   {
     level: "L1",
@@ -71,7 +71,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
       <div className="flex flex-wrap items-baseline justify-between gap-3 pb-3 border-b border-[#d9d2c5]">
         <div className="flex flex-wrap items-baseline gap-2.5">
           <span className="text-[16.5px] font-bold text-[#141413] tracking-tight">
-            L0–L3 纵深防御屏障（Defense-in-Depth）
+            L0–L3 纵深防御屏障
           </span>
           <span className="text-[13.5px] text-[#423e3a]">
             逐层收窄高敏信息暴露面，单一防线失守仍由下层兜底

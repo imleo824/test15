@@ -326,7 +326,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             <polygon points="1043.5,53 1050,56 1043.5,59" fill="#1b3b82" />
             <rect x="644" y="44" width="224" height="22" fill="#faf9f6" />
             <text x="650" y="60" textAnchor="start" fill="#1b3b82" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              未触发（低风险常规单直通放行）
+              未触发（低风险订单直出放行）
             </text>
 
             {/* 综合判断(给人核查) -> 派单策略 */}

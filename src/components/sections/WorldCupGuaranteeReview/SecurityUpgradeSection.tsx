@@ -84,7 +84,7 @@ export const SecurityUpgradeSection: React.FC = () => {
         </div>
 
         {/* 右：目标收口态 */}
-        <div className="bg-[#faf9f6] border border-[#1b3b82]/40 p-4 space-y-3">
+        <div className="bg-[#faf9f6] border border-[#1b3b82] p-4 space-y-3">
           <div className="flex items-baseline justify-between gap-2 pb-1.5 border-b border-[#e5dfd4]">
             <span className="text-[14px] font-bold text-[#1b3b82]">目标收口态</span>
             <span className="text-[12.5px] text-[#4f4a45]">统一标准 · 最小权限</span>
@@ -94,10 +94,10 @@ export const SecurityUpgradeSection: React.FC = () => {
               统一敏感字段标准与同步规则（含财务中台）
             </div>
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="border border-[#0f766e]/50 bg-[#e4eeec] px-3 py-2 text-center font-medium text-[#0f766e]">
+              <div className="border border-[#0f766e] bg-[#e4eeec] px-3 py-2 text-center font-medium text-[#0f766e]">
                 仅核心专岗保留权限
               </div>
-              <div className="border border-[#0f766e]/50 bg-[#e4eeec] px-3 py-2 text-center font-medium text-[#0f766e]">
+              <div className="border border-[#0f766e] bg-[#e4eeec] px-3 py-2 text-center font-medium text-[#0f766e]">
                 全量日志 + 定期清理
               </div>
             </div>
@@ -123,7 +123,7 @@ export const SecurityUpgradeSection: React.FC = () => {
               return (
                 <tr
                   key={row.name}
-                  className={row.categoryKey === "permission" ? "bg-[#efece4]/55" : ""}
+                  className={row.categoryKey === "permission" ? "bg-[#f3f0e8]" : ""}
                 >
                   {isFirstInGroup && (
                     <td

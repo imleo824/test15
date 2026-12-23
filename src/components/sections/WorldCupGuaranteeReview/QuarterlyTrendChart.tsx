@@ -29,6 +29,7 @@ export interface QuarterlyPoint {
   secondaryDisplayValue?: string;
   secondaryLabelPos?: "top" | "bottom";
   isTarget?: boolean;
+  note?: string;
 }
 
 export interface QuarterlyTrendConfig {
@@ -62,6 +63,46 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
     secondaryYDomain,
   } = config;
 
+  const hasNote = data.some((d) => Boolean(d.note));
+  const noteByQuarter = new Map(
+    data.filter((d) => d.note).map((d) => [d.quarter, d.note as string])
+  );
+
+  const renderXAxisTick = ({ x, y, payload }: any) => {
+    const label = payload?.value as string;
+    const note = noteByQuarter.get(label);
+    return (
+      <g transform={`translate(${x},${y})`}>
+        <text
+          x={0}
+          y={0}
+          dy={13}
+          textAnchor="middle"
+          fill={note ? "#1b3b82" : chartAxisTick.fill}
+          fontSize={chartAxisTick.fontSize}
+          fontWeight={note ? 700 : 600}
+          fontFamily="var(--font-sans, sans-serif)"
+        >
+          {label}
+        </text>
+        {note && (
+          <text
+            x={0}
+            y={0}
+            dy={29}
+            textAnchor="middle"
+            fill="#1b3b82"
+            fontSize={12.5}
+            fontWeight={600}
+            fontFamily="var(--font-sans, sans-serif)"
+          >
+            {note}
+          </text>
+        )}
+      </g>
+    );
+  };
+
   return (
     <div className="w-full">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mb-2 text-[14px] text-[#423e3a] leading-none">
@@ -92,7 +133,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
           {chartType === "barLine" ? (
             <ComposedChart
               data={data}
-              margin={{ top: 28, right: 12, left: 6, bottom: 2 }}
+              margin={{ top: 28, right: 12, left: 6, bottom: hasNote ? 18 : 2 }}
             >
               <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
               <XAxis
@@ -102,7 +143,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                   left: data.length <= 2 ? 32 : 10,
                   right: data.length <= 2 ? 32 : 10,
                 }}
-                tick={{ ...chartAxisTick, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
+                tick={hasNote ? renderXAxisTick : { ...chartAxisTick, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
                 axisLine={{ stroke: chartColors.line }}
                 tickLine={false}
               />
@@ -121,7 +162,10 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                 cursor={{ fill: "rgba(239, 236, 228, 0.7)" }}
                 contentStyle={chartTooltipStyle}
                 itemStyle={chartTooltipItemStyle}
-                labelFormatter={(label) => `${label}`}
+                labelFormatter={(label) => {
+                  const note = noteByQuarter.get(String(label));
+                  return note ? `${label}（${note}）` : `${label}`;
+                }}
                 formatter={(val: any, name: any, item: any) => {
                   const isSecondary = name === "secondaryValue";
                   const display = isSecondary
@@ -175,7 +219,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                 {data.map((entry, idx) => (
                   <Cell
                     key={`barline-cell-${idx}`}
-                    fill={entry.isTarget ? "#faf9f6" : "#bfb7a8"}
+                    fill={entry.isTarget ? "#faf9f6" : entry.note ? "#6e675e" : "#bfb7a8"}
                     stroke={entry.isTarget ? "#0f766e" : "none"}
                     strokeWidth={entry.isTarget ? 1.8 : 0}
                     strokeDasharray={entry.isTarget ? "4 2" : undefined}

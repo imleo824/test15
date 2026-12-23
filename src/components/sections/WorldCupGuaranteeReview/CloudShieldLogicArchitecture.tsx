@@ -117,11 +117,11 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
 
         {/* 陶土红横向虚线分界线 */}
         <div className="py-1 w-full flex items-center gap-3 text-[13.5px] tabular-nums">
-          <div className="flex-1 border-t border-dashed border-[#c25e2b]/65" />
+          <div className="flex-1 border-t border-dashed border-[#c25e2b]" />
           <span className="font-semibold text-[#9a3412] shrink-0 leading-none">
             下层策略与数据治理支撑上层质量与时效
           </span>
-          <div className="flex-1 border-t border-dashed border-[#c25e2b]/65" />
+          <div className="flex-1 border-t border-dashed border-[#c25e2b]" />
         </div>
 
         {/* 水面之下：中间层与底层 */}

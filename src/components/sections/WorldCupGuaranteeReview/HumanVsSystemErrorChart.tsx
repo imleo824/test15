@@ -235,7 +235,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
         </svg>
 
         {/* 实测样本笔数直列展示（便于投屏汇报直接读取） */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 pt-2 border-t border-[#d9d2c5]/80 text-[13.5px] text-[#423e3a] tabular-nums">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 pt-2 border-t border-[#d9d2c5] text-[13.5px] text-[#423e3a] tabular-nums">
           {novemberExampleData.map((group) => (
             <div key={`sample-${group.key}`} className="flex flex-wrap items-baseline justify-between gap-x-2">
               <span className="font-semibold" style={{ color: group.colorTotal }}>

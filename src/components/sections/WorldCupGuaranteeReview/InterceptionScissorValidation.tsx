@@ -333,7 +333,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             stroke="#efece4"
             strokeWidth="3"
           >
-            差距趋近收窄
+            差值明显收窄
           </text>
 
           {/* 右侧边缘直标（无图例往返查找、无遮挡） */}

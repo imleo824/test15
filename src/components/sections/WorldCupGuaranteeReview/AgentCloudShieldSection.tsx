@@ -189,8 +189,8 @@ const negativePlayScenarios = [
     memberNode: "内部站点赢钱",
     agentNode: "外部站点拿佣金",
     agentTone: "text-[#9a3412]",
-    arrowColor: "bg-[#9a3412]/55",
-    desc: "会员在内部站点赢钱，代理在外部站点拿佣金。",
+    arrowColor: "bg-[#9a3412]",
+    desc: "涉及外部站点佣金流向，跨平台取证受限，识别隐蔽度高。",
   },
   {
     id: "场景二",
@@ -201,8 +201,8 @@ const negativePlayScenarios = [
     memberNode: "内部 A 站点赢钱",
     agentNode: "内部 B 站点拿佣金",
     agentTone: "text-[#1b3b82]",
-    arrowColor: "bg-[#1b3b82]/55",
-    desc: "会员在内部 A 站点赢钱，代理在内部 B 站点拿佣金。",
+    arrowColor: "bg-[#1b3b82]",
+    desc: "赢钱与拿佣均发生于内部站点，可依托站内全量数据完整溯源。",
   },
 ];
 
@@ -285,7 +285,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                         </span>
                       </div>
                       <span className={`text-[12.5px] font-bold whitespace-nowrap shrink-0 ${st.text}`}>
-                        {isBottleneck ? "当前卡点" : isBlocked ? "前置锁定" : row.status}
+                        {isBottleneck ? "继续完善" : isBlocked ? "前置锁定" : row.status}
                       </span>
                     </div>
                     <div className="text-[13.5px] text-[#423e3a] leading-snug">

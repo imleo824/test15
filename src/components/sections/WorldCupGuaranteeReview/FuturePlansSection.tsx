@@ -223,7 +223,7 @@ export const FuturePlansSection: React.FC = () => {
                 <th className="w-[11%]">当前状态</th>
                 <th className="w-[26%]">主要措施</th>
                 <th className="w-[18%]">阶段目标</th>
-                <th className="w-[13%]">时间 / 缺口</th>
+                <th className="w-[13%]">推进节点 / 依赖</th>
               </tr>
             </thead>
             <tbody className="tabular-nums">
@@ -239,7 +239,7 @@ export const FuturePlansSection: React.FC = () => {
                 const trackNum = row.track.slice(0, 2);
                 const trackLabel = row.track.slice(3);
                 return (
-                  <tr key={row.task} className={isPending ? "bg-[#efece4]/45" : undefined}>
+                  <tr key={row.task} className={isPending ? "bg-[#f3f0e8]" : undefined}>
                     {isFirstInTrack && (
                       <td
                         rowSpan={trackSpan}

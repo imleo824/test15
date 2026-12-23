@@ -8,7 +8,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "系统直出已由 1–8 月加权均值 [[47.6%]]（下图按 [[50.0%]] 示意）提升至 [[65.0%]]，低风险常规单由系统自动放行。继续提高占比后，[[每增加 1 个百分点，漏放风险与规则调优难度均会上升]]。"
+              "系统直出已由 1–8 月加权均值 [[47.6%]]（下图按 [[50.0%]] 示意）提升至 [[65.0%]]：识别订单风险程度，[[低风险直接出，高风险给到人复核]]。继续提高占比后，[[每增加 1 个百分点，漏放风险与规则调优难度均会上升]]。"
             )}
           </p>
         </div>
@@ -17,7 +17,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
           <div className="bg-[#efece4] p-5 space-y-2">
             <div className="text-[14.5px] font-bold text-[#0f766e]">近期目标 75.0%（+10.0pp）</div>
             <p className="text-[15px] text-[#292524] leading-[1.7]">
-              {highlightNumbers("减少强关联和其他风险单的误拦，各释放 [[5pp]]；剩余 [[15%]] [[高危单继续人工复核]]。")}
+              {highlightNumbers("强关联与其他风险单误拦各释放 [[5pp]]（合计 [[10pp]]），人工复核占比降至 [[25%]]（含 [[15%]] 存量风控标签）。")}
             </p>
           </div>
           <div className="bg-[#efece4] p-5 space-y-2">
