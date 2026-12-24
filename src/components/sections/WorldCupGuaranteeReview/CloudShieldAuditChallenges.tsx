@@ -149,9 +149,9 @@ export const CloudShieldAuditChallenges: React.FC = () => {
                         className={`py-4 ${isLastCol ? "pl-4 pr-0" : "px-4"} align-top bg-[#fcfcfb]`}
                       >
                         {items.length === 0 ? (
-                          <div className="py-4 text-[13.5px] text-[#9c968c] select-none">—</div>
+                          <div className="py-4 text-[13.5px] text-[#66635e] select-none">—</div>
                         ) : (
-                          <div className="divide-y divide-[#e7e4de]">
+                          <div className="divide-y divide-[#eeebe4]">
                             {items.map((row) => (
                               <div
                                 key={`${row.domain}-${row.id}`}
@@ -210,12 +210,12 @@ export const CloudShieldAuditChallenges: React.FC = () => {
           <div className="space-y-3 text-[14.5px] sm:text-[15px] text-[#262523] leading-[1.72]">
             <p>
               {highlightNumbers(
-                "以 11 月实测质检数据为例：人工含流水差错率为 [[0.764%]]（12,852 错 / 168.3 万单），剔除流水差错后降至 [[0.171%]]，[[下降 77.6%（不足原来的 1/4）]]。"
+                "以 11 月实测质检数据为例：人工含流水差错率为 [[0.764%]]（12,852 错 / 168.3 万单），剔除流水差错后降至 [[0.171%]]，下降 [[77.6%]]（不足原来的 1/4）。"
               )}
             </p>
             <p>
               {highlightNumbers(
-                "同期云盾系统含流水差错率为 [[0.071%]]（约为人工的 [[1/11]]）、剔除流水后为 [[0.051%]]（不足人工的 [[1/3]]）；[[校准系统流水]]是当前降低人工差错率的首要措施。"
+                "同期云盾系统含流水差错率为 [[0.071%]]（约为人工 1/11）、剔除流水后为 [[0.051%]]（不足人工 1/3）；[[校准系统流水]]是当前降低人工差错率的首要措施。"
               )}
             </p>
           </div>

@@ -19,7 +19,7 @@ const permissionItems: PermissionItem[] = [
     status: "已支持",
     statusTone: "supported",
     applicableScope: "核心专岗日常工作（风控）",
-    rule: "仅向少数专岗开放；每次查看与操作 [[100% 记日志并纳入日巡告警]]。",
+    rule: "仅向少数专岗开放；每次查看与操作 [[100% 记日志]] 并纳入日巡。",
   },
   {
     id: 2,
@@ -27,7 +27,7 @@ const permissionItems: PermissionItem[] = [
     status: "试点已上线（WH）",
     statusTone: "pilot",
     applicableScope: "维护部（WH）及特定沟通岗",
-    rule: "配置鉴权标签并启用后[[仅可查绑定玩家]]，非绑定会员系统直接拦截不予调阅。",
+    rule: "配置标签并启用后[[仅查绑定玩家]]，非绑定会员系统直接拦截。",
   },
   {
     id: 3,
@@ -35,7 +35,7 @@ const permissionItems: PermissionItem[] = [
     status: "待支持（27 Q1）",
     statusTone: "pending",
     applicableScope: "一线客服、常规审核、经办",
-    rule: "平时无敏感查看权；仅在受理具体工单时开放关联资料，[[审完即收回]]。",
+    rule: "平时无查看权；仅受理具体工单时临时开放，[[完结即收回]]。",
   },
 ];
 
@@ -102,7 +102,7 @@ export const PermissionStructureSection: React.FC = () => {
                   </div>
 
                   <div className="space-y-1">
-                    <div className="h-1.5 w-full bg-[#e7e4de]">
+                    <div className="h-1.5 w-full bg-[#eeebe4]">
                       <div className={`h-full ${scopeBarClass}`} />
                     </div>
                     <div className="text-[12.5px] font-medium text-[#52504c]">
@@ -115,7 +115,7 @@ export const PermissionStructureSection: React.FC = () => {
                   </div>
                 </div>
 
-                <p className="text-[14.5px] text-[#262523] leading-[1.68] pt-2.5 border-t border-[#e7e4de]">
+                <p className="text-[14.5px] text-[#262523] leading-[1.68] pt-2.5 border-t border-[#f0ede6]">
                   {highlightNumbers(item.rule)}
                 </p>
               </div>
@@ -151,7 +151,7 @@ export const PermissionStructureSection: React.FC = () => {
                     <th className="py-2.5 pl-3 pr-0 font-semibold text-right">鉴权状态</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#e7e4de]">
+                <tbody className="divide-y divide-[#eeebe4]">
                   {MOCK_AUTH_ROWS.map((row) => (
                     <tr key={row.account}>
                       <td className="py-2.5 pl-0 pr-3 text-[#141413] font-medium">
@@ -191,7 +191,7 @@ export const PermissionStructureSection: React.FC = () => {
             </div>
 
             <div className="border-t border-[#141413] border-b border-[#141413] flex flex-col flex-1">
-              <div className="py-2.5 border-b border-[#d6d3cc] bg-transparent flex flex-wrap items-center justify-between gap-2 text-[13.5px]">
+              <div className="py-2.5 border-b border-[#ebe8e1] bg-transparent flex flex-wrap items-center justify-between gap-2 text-[13.5px]">
                 <span className="text-[#141413]">
                   当前账号：<strong>wh_01</strong>（WH1011）
                 </span>
@@ -200,7 +200,7 @@ export const PermissionStructureSection: React.FC = () => {
                 </span>
               </div>
 
-              <div className="py-4 flex-1 flex flex-col justify-between gap-3">
+              <div className="py-3.5 flex-1 flex flex-col justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <XCircle className="w-4 h-4 text-[#141413] shrink-0" />
                   <div className="text-[14.5px] font-bold text-[#141413]">
@@ -211,7 +211,7 @@ export const PermissionStructureSection: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="border-t border-[#141413] overflow-x-auto">
+                <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-[13.5px]">
                     <thead>
                       <tr className="border-b border-[#141413] text-[#52504c]">

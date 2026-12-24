@@ -210,7 +210,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(
-            "[[拦截集中在少数大站]]：Q3 [[前 3 站（4 / 8 / 6+9）占全网 58.87%]]，[[体育类（46.60%）和代理类（19.67%）合占约三分之二]]；Q4 头部管控收紧后降至约 [[2.48 亿]]（12 月暂估）。"
+            "[[拦截集中于头部]]：Q3 前 3 站（4 / 8 / 6+9）占全网 [[58.87%]]，体育类（[[46.60%]]）和代理类（[[19.67%]]）合占约三分之二；Q4 管控收紧后降至约 [[2.48 亿]]（12 月暂估）。"
           )}
         </p>
       </div>
@@ -279,7 +279,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
 
         <div className="lg:col-span-5 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 flex flex-col justify-between gap-5 tabular-nums">
           <div className="space-y-4">
-            <div className="pb-3.5 border-b border-[#d6d3cc]">
+            <div className="pb-3.5 border-b border-[#ebe8e1]">
               <div className="text-[14px] font-medium text-[#52504c]">Q3 全平台总拦截（Q2 为 27,233.47 万）</div>
               <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
                 <strong className="text-3xl sm:text-[32px] font-bold text-[#1a365d] leading-none">
@@ -333,12 +333,12 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           </div>
 
           <p className="text-[14.5px] text-[#52504c] leading-relaxed">
-            {highlightNumbers("8 站占 Q3 全网代理拦截 36.31%，红利类以场馆首存与投注豪礼为主（64%）；全年 26 Q1 拦截 2.41 亿、Q3 达峰 2.98 亿后，Q4 随[[头部站点管控收紧回落至约 2.48 亿]]（12 月暂估；Top 3 集中度稳定在 58% 左右）。")}
+            {highlightNumbers("8 站占 Q3 全网代理拦截 36.31%，红利类以场馆首存与投注豪礼为主（64%）；全年 26 Q1 拦截 2.41 亿、Q3 达峰 2.98 亿后，Q4 随头部管控收紧回落至约 [[2.48 亿]]（12 月暂估；Top 3 集中度稳定在 58% 左右）。")}
           </p>
         </div>
       </div>
 
-      <div className="report-module-stack pt-4 border-t border-[#d6d3cc]">
+      <div className="report-module-stack">
         <ReportSubmoduleHeader
           title="附表 · 各站点拦截类型分布明细（Q2 vs Q3 · 万元）"
           rightContent="明细核对 · 10 站 / 29,765.92 万"
@@ -348,7 +348,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
             <thead>
               <tr className="text-[#141413] font-semibold">
-                <th rowSpan={2} className="py-2.5 px-3 text-left">站点</th>
+                <th rowSpan={2} className="py-2.5 pl-0 pr-3 text-left">站点</th>
                 <th colSpan={2} className="py-2 px-2 text-center">26 Q2 总计</th>
                 <th colSpan={2} className="py-2 px-2 text-center text-[#141413]">26 Q3 总计</th>
                 <th colSpan={2} className="py-2 px-2 text-center">代理类</th>
@@ -368,7 +368,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                 <th className="py-1.5 px-1.5 text-right">金额</th>
                 <th className="py-1.5 pl-1.5 pr-4 text-right">占比</th>
                 <th className="py-1.5 px-1.5 text-right">金额</th>
-                <th className="py-1.5 pl-1.5 pr-3 text-right">占比</th>
+                <th className="py-1.5 pl-1.5 pr-0 text-right">占比</th>
               </tr>
             </thead>
             <tbody className="tabular-nums">
@@ -376,7 +376,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                 const isMainSports = row.sports_pct && parseFloat(row.sports_pct) > 30;
                 return (
                   <tr key={idx}>
-                    <td className="py-2.5 px-3 text-left font-semibold text-[#141413]">{row.site}</td>
+                    <td className="py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">{row.site}</td>
                     <td className="py-2.5 px-1.5 text-right text-[#262523]">{row.q2_amt}</td>
                     <td className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">{row.q2_pct}</td>
                     <td className="py-2.5 px-1.5 text-right font-semibold text-[#141413]">{row.q3_amt}</td>
@@ -388,14 +388,14 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                     <td className="py-2.5 px-1.5 text-right text-[#262523]">{row.bonus_amt}</td>
                     <td className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">{row.bonus_pct}</td>
                     <td className="py-2.5 px-1.5 text-right text-[#262523]">{row.other_amt}</td>
-                    <td className="py-2.5 pl-1.5 pr-3 text-right text-[#52504c]">{row.other_pct}</td>
+                    <td className="py-2.5 pl-1.5 pr-0 text-right text-[#52504c]">{row.other_pct}</td>
                   </tr>
                 );
               })}
             </tbody>
             <tfoot className="font-semibold tabular-nums">
               <tr className="bg-transparent">
-                <td className="py-2.5 px-3 text-left font-semibold text-[#141413]">合计</td>
+                <td className="py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">合计</td>
                 <td className="py-2.5 px-1.5 text-right text-[#262523]">27,233.47</td>
                 <td className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">100%</td>
                 <td className="py-2.5 px-1.5 text-right font-semibold text-[#141413]">29,765.92</td>
@@ -407,10 +407,10 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                 <td className="py-2.5 px-1.5 text-right text-[#262523]">3,717.27</td>
                 <td className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">100%</td>
                 <td className="py-2.5 px-1.5 text-right text-[#262523]">6,323.78</td>
-                <td className="py-2.5 pl-1.5 pr-3 text-right text-[#52504c]">100%</td>
+                <td className="py-2.5 pl-1.5 pr-0 text-right text-[#52504c]">100%</td>
               </tr>
               <tr className="bg-transparent font-semibold">
-                <td className="py-2.5 px-3 text-left font-semibold text-[#141413]">占总计比</td>
+                <td className="py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">占总计比</td>
                 <td className="py-2.5 px-1.5 text-right text-[#141413]">27,233.47</td>
                 <td className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">100%</td>
                 <td className="py-2.5 px-1.5 text-right font-semibold text-[#1a365d]">29,765.92</td>
@@ -418,7 +418,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                 <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right text-[#262523]">19.67%</td>
                 <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right font-bold text-[#1a365d]">46.60%</td>
                 <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right text-[#262523]">12.49%</td>
-                <td colSpan={2} className="py-2.5 pl-1.5 pr-3 text-right text-[#262523]">21.25%</td>
+                <td colSpan={2} className="py-2.5 pl-1.5 pr-0 text-right text-[#262523]">21.25%</td>
               </tr>
             </tfoot>
           </table>

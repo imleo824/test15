@@ -230,7 +230,7 @@ const renderCustomLegend = () => (
       <span>月度质检差错率</span>
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
-      <span className="w-4 border-t-2 border-dashed border-[#52504c] inline-block my-auto" />
+      <span className="w-4 border-t border-dashed border-[#52504c] inline-block my-auto" />
       <span>差错基线（1–8 月加权 0.146% / Q4 季口径 0.070%）</span>
     </div>
   </div>
@@ -240,8 +240,9 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
   return (
     <ReportChartCard
       title="系统出单占比与差错率趋势"
+      hideTopRule
       description={highlightNumbers(
-        "随着系统出单比例提升及流程、工具完善，[[系统质量与总体质量均持续向好]]。"
+        "随着系统出单比例提升及流程、工具完善，系统与总体质量[[持续向好]]。"
       )}
       bodyHeight="h-auto"
       footnote="注：10–12 月月均 0.068%，Q4 加权 0.070%；12 月按质量较 11 月提升 10% 暂估。"
@@ -257,15 +258,17 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
               <XAxis
                 dataKey="monthLabel"
-                stroke={chartColors.line}
-                tick={{ ...chartAxisTick, fontSize: 14, fontFamily: "var(--font-sans, sans-serif)" }}
+                axisLine={{ stroke: chartColors.ink, strokeWidth: 1 }}
+                tickLine={false}
+                tick={{ ...chartAxisTick, fontSize: 13.5, fontFamily: "var(--font-sans, sans-serif)" }}
               />
 
               <YAxis
                 yAxisId="left"
                 width={54}
-                stroke={chartColors.blue}
-                tick={{ ...chartAxisTick, fill: "#1a365d", fontSize: 14, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
+                axisLine={false}
+                tickLine={false}
+                tick={{ ...chartAxisTick, fill: "#1a365d", fontSize: 13.5, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
                 tickFormatter={(val) => `${val}%`}
                 domain={[0, 75]}
                 ticks={[0, 15, 30, 45, 60, 75]}
@@ -275,8 +278,9 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 yAxisId="right"
                 orientation="right"
                 width={64}
-                stroke="#141413"
-                tick={{ ...chartAxisTick, fill: "#141413", fontSize: 14, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
+                axisLine={false}
+                tickLine={false}
+                tick={{ ...chartAxisTick, fill: "#141413", fontSize: 13.5, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
                 tickFormatter={(val) => `${Number(val).toFixed(2)}%`}
                 domain={[0, 0.40]}
                 ticks={[0, 0.08, 0.16, 0.24, 0.32, 0.40]}

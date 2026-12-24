@@ -113,7 +113,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(
-            "[[集中于 V6 与 V7]]：全年 VIP 6–10 共禁用 [[490 人]]（涉案 [[3,921.41 万]]），其中 [[VIP 6+7 占 87.14%]]；观察超过 [[7 天 / 15 天]]须升级复核，防范拖延放损。"
+            "[[集中于 V6 与 V7]]：全年 VIP 6–10 共禁用 [[490 人]]（涉案 [[3,921.41 万]]），其中 VIP 6+7 占 [[87.14%]]；观察超过 [[7 天 / 15 天]]须升级复核，防范拖延放损。"
           )}
         </p>
       </div>
@@ -264,7 +264,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           <div className="overflow-x-auto flex-1 flex flex-col justify-center">
             <table className="w-full border-collapse text-[14px]">
               <thead>
-                <tr className="border-t border-[#141413] border-b border-b-[#141413] text-[#52504c] text-[13px]">
+                <tr className="border-b border-b-[#141413] text-[#52504c] text-[13px]">
                   <th className="py-2 text-left font-bold">作弊类型</th>
                   <th className="py-2 text-right font-semibold">人数</th>
                   <th className="py-2 text-right font-semibold">人均涉案</th>
@@ -272,7 +272,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                   <th className="py-2 text-right font-bold">占比</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e4de]">
+              <tbody className="divide-y divide-[#eeebe4]">
                 {VIP_CHEAT_CATEGORIES.map((cat) => (
                   <tr key={cat.name}>
                     <td className="py-2.5 text-left font-bold text-[#141413]">{cat.name}</td>
@@ -292,7 +292,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         </div>
       </div>
 
-      <div className="report-module-stack pt-4 border-t border-[#d6d3cc]">
+      <div className="report-module-stack">
         <ReportSubmoduleHeader
           title="附表 · 高等级会员禁用与拦截明细（VIP 6 – VIP 10 · 人 / 万元）"
           rightContent="明细核对 · 5 档 / 490 人 / 3,921.41 万"
@@ -302,7 +302,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
             <thead>
               <tr className="font-semibold text-[#141413]">
-                <th rowSpan={2} className="py-2.5 px-3 text-left">VIP等级</th>
+                <th rowSpan={2} className="py-2.5 pl-0 pr-3 text-left">VIP等级</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center text-[#141413]">总人数</th>
                 <th colSpan={3} className="py-2 px-1.5 text-center">体育</th>
                 <th colSpan={3} className="py-2 px-1.5 text-center">电竞</th>
@@ -332,7 +332,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
 
                 <th className="px-1.5 py-1.5 text-right">人数</th>
                 <th className="px-1.5 py-1.5 text-right">金额(万)</th>
-                <th className="pl-1.5 pr-3 py-1.5 text-right">占比</th>
+                <th className="pl-1.5 pr-0 py-1.5 text-right">占比</th>
               </tr>
             </thead>
             <tbody className="tabular-nums">
@@ -340,7 +340,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                 const isHighDensity = row.vip_level === "VIP 6" || row.vip_level === "VIP 7";
                 return (
                   <tr key={idx}>
-                    <td className="px-3 py-2.5 text-left font-semibold text-[#141413]">
+                    <td className="pl-0 pr-3 py-2.5 text-left font-semibold text-[#141413]">
                       {row.vip_level}
                     </td>
                     <td className={`px-1.5 py-2.5 text-right ${isHighDensity ? "text-[#141413] font-semibold" : "text-[#262523]"}`}>{row.total_people}</td>
@@ -364,14 +364,14 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
 
                     <td className="px-1.5 py-2.5 text-right text-[#262523]">{row.software_people}</td>
                     <td className="px-1.5 py-2.5 text-right text-[#262523]">{row.software_amt}</td>
-                    <td className="pl-1.5 pr-3 py-2.5 text-right text-[#52504c]">{row.software_pct}</td>
+                    <td className="pl-1.5 pr-0 py-2.5 text-right text-[#52504c]">{row.software_pct}</td>
                   </tr>
                 );
               })}
             </tbody>
             <tfoot className="bg-transparent font-semibold tabular-nums text-[#141413]">
               <tr>
-                <td className="px-3 py-2.5 text-left font-semibold text-[#141413]">总计</td>
+                <td className="pl-0 pr-3 py-2.5 text-left font-semibold text-[#141413]">总计</td>
                 <td className="px-1.5 py-2.5 text-right text-[#1a365d] font-semibold">490</td>
                 <td className="pl-1.5 pr-4 py-2.5 text-right text-[#141413] font-semibold">100.00%</td>
 
@@ -393,7 +393,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
 
                 <td className="px-1.5 py-2.5 text-right">20</td>
                 <td className="px-1.5 py-2.5 text-right text-[#141413]">108.58</td>
-                <td className="pl-1.5 pr-3 py-2.5 text-right text-[#52504c]">100.00%</td>
+                <td className="pl-1.5 pr-0 py-2.5 text-right text-[#52504c]">100.00%</td>
               </tr>
             </tfoot>
           </table>

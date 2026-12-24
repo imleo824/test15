@@ -71,11 +71,11 @@ export const ReportChapterNav: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-30 bg-[#fcfcfb] border-b border-[#d6d3cc] print:hidden">
-      <div className="report-nav-inner max-w-[1320px] mx-auto px-5 sm:px-10 lg:px-14 h-13 flex items-center justify-between gap-6 lg:gap-8">
+      <div className="report-nav-inner max-w-[1320px] mx-auto px-5 sm:px-10 lg:px-14 h-11 flex items-center justify-between gap-6 lg:gap-8">
         <a
           href="#cover"
           onClick={(e) => scrollToTarget(e, "cover", "cover")}
-          className="text-[14.5px] font-bold text-[#141413] tracking-tight whitespace-nowrap shrink-0 no-underline"
+          className="font-display text-[14px] font-bold text-[#141413] tracking-[0.02em] whitespace-nowrap shrink-0 no-underline"
         >
           {FA.reportTitle}
         </a>
@@ -92,9 +92,9 @@ export const ReportChapterNav: React.FC = () => {
                 href={`#${chapter.targetId}`}
                 onClick={(e) => scrollToTarget(e, chapter.targetId, chapter.id)}
                 aria-current={isActive ? "location" : undefined}
-                className={`text-[13.5px] whitespace-nowrap shrink-0 no-underline h-full inline-flex items-center border-b ${
+                className={`text-[13px] whitespace-nowrap shrink-0 no-underline h-full inline-flex items-center border-b tabular-nums ${
                   isActive
-                    ? "border-[#141413] text-[#141413] font-bold"
+                    ? "border-[#1a365d] text-[#1a365d] font-bold"
                     : "border-transparent text-[#52504c] font-medium hover:text-[#141413]"
                 }`}
               >
@@ -104,15 +104,15 @@ export const ReportChapterNav: React.FC = () => {
           })}
         </nav>
 
-        <span className="hidden lg:inline text-[13px] font-medium text-[#66635e] tabular-nums whitespace-nowrap shrink-0">
-          {FA.reportDate}
+        <span className="hidden lg:inline text-[12.5px] font-medium text-[#52504c] tabular-nums whitespace-nowrap shrink-0">
+          统计周期 {FA.navTitle} · {FA.reportDate}
         </span>
       </div>
 
-      {/* 1px 阅读位置指示线 */}
+      {/* 1px 阅读进度基准线 */}
       <div
         aria-hidden="true"
-        className="absolute bottom-[-1px] left-0 h-[1px] bg-[#1a365d] pointer-events-none"
+        className="absolute bottom-[-1px] left-0 h-[1px] bg-[#141413] pointer-events-none"
         style={{ width: `${scrollProgress}%` }}
       />
     </header>

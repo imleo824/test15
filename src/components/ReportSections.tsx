@@ -114,8 +114,8 @@ export const SectionTrail: React.FC<{
         return (
           <React.Fragment key={node.label}>
             {idx > 0 && (
-              <span className="mx-1.5 text-[#c7c4bc] select-none" aria-hidden="true">
-                ›
+              <span className="mx-2 text-[#8a857d] select-none" aria-hidden="true">
+                ·
               </span>
             )}
             {nodeContent}
@@ -236,6 +236,7 @@ export const ReportChartCard: React.FC<{
   footnote?: React.ReactNode;
   className?: string;
   bodyHeight?: string;
+  hideTopRule?: boolean;
 }> = ({
   title,
   subtitle,
@@ -247,9 +248,10 @@ export const ReportChartCard: React.FC<{
   footnote,
   className = "",
   bodyHeight,
+  hideTopRule = false,
 }) => {
   return (
-    <div className={`report-chart-card flex flex-col justify-between h-full ${className}`}>
+    <div className={`report-chart-card flex flex-col justify-between h-full ${hideTopRule ? "border-t-0 pt-0" : ""} ${className}`}>
       <div className="flex-1 flex flex-col min-h-0">
         <div className="report-chart-card-head flex items-baseline justify-between gap-4">
           <div className="min-w-0">
@@ -278,7 +280,7 @@ export const ReportChartCard: React.FC<{
       </div>
 
       {footnote && (
-        <div className="mt-3 pt-2 border-t border-[#e7e4de] text-[12.5px] text-[#52504c] font-normal leading-relaxed">
+        <div className="mt-3 pt-2 border-t border-[#f0ede6] text-[13px] text-[#52504c] font-normal leading-relaxed">
           <span>{footnote}</span>
         </div>
       )}

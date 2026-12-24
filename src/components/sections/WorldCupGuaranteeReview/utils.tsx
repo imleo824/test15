@@ -1,7 +1,7 @@
 import React from "react";
 
 const summaryNumberClass =
-  "report-number font-semibold tabular-nums";
+  "report-number tabular-nums";
 const summaryExplicitNumberClass =
   "font-semibold text-[#111110] tabular-nums whitespace-nowrap";
 const summaryCoreClass =

@@ -94,7 +94,7 @@ const StageBlock: React.FC<{
 
       {/* 01 / 02 / 03 统一极简书线排版：纯白纸面 + 1px 水平/垂直细线，杜绝彩条与大色块 */}
       {block.points.length > 0 && isProblem ? (
-        <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] divide-y divide-[#e7e4de]">
+        <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] divide-y divide-[#eeebe4]">
           {block.points.map((pt, idx) => (
             <div
               key={pt.label}
@@ -223,15 +223,21 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
             )}
 
             {detailLinks && detailLinks.length > 0 && (
-              <nav aria-label="本章详细说明导航" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] font-medium">
-                {detailLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className="text-[#1a365d] hover:text-[#141413] border-b border-[#1a365d]/35 hover:border-[#141413] pb-0.5 no-underline whitespace-nowrap"
-                  >
-                    {link.label}
-                  </a>
+              <nav aria-label="本章详细说明导航" className="flex flex-wrap items-baseline gap-y-1.5 text-[14px] font-medium tabular-nums">
+                {detailLinks.map((link, idx) => (
+                  <React.Fragment key={link.href}>
+                    {idx > 0 && (
+                      <span className="mx-2.5 text-[#8a857d] select-none" aria-hidden="true">
+                        ·
+                      </span>
+                    )}
+                    <a
+                      href={link.href}
+                      className="text-[#1a365d] hover:text-[#141413] no-underline whitespace-nowrap"
+                    >
+                      {link.label}
+                    </a>
+                  </React.Fragment>
                 ))}
               </nav>
             )}
@@ -349,7 +355,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
   ];
 
   return (
-    <div className="border-b border-b-[#141413] divide-y divide-[#d6d3cc] tabular-nums bg-[#fcfcfb]">
+    <div className="border-b border-b-[#d6d3cc] divide-y divide-[#eeebe4] tabular-nums bg-[#fcfcfb]">
       {rows.map(({ key, label, labelClass, rowClass, block }) => {
         const isOutcome = key === "outcome";
         const gridCols =
@@ -436,7 +442,7 @@ export const OutcomeMetricRow: React.FC<{
 
   return (
     <div
-      className={isSecondary ? "pt-3 mt-3 border-t border-[#e7e4de]" : ""}
+      className={isSecondary ? "pt-2.5 mt-2.5 border-t border-[#f0ede6]" : ""}
     >
       {/* 移动端：diff 模式 4 列 / milestone 模式 3 列 */}
       <div className="sm:hidden">

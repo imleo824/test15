@@ -14,25 +14,25 @@ export default function App() {
       <ReportChapterNav />
 
       <div className="flex-1 w-full print:p-0">
-        <main className="report-main w-full max-w-[1320px] mx-auto px-5 sm:px-10 lg:px-14 py-10 sm:py-12 lg:py-12 flex flex-col gap-20 lg:gap-28 print:px-0 print:py-0 print:gap-12 text-base leading-relaxed">
+        <main className="report-main w-full max-w-[1320px] mx-auto px-5 sm:px-10 lg:px-14 py-8 sm:py-10 lg:py-10 flex flex-col gap-20 lg:gap-24 print:px-0 print:py-0 print:gap-12 text-base leading-relaxed">
           {/* 封面与目录 */}
-          <div id="cover" className="scroll-mt-18">
+          <div id="cover" className="scroll-mt-16">
             <ReportCover />
           </div>
 
           {/* 报告主体 (0.0 - 5.0) */}
-          <div id="fk-world-cup-review" className="scroll-mt-18">
+          <div id="fk-world-cup-review" className="scroll-mt-16">
             <WorldCupGuaranteeReview />
           </div>
 
           {/* 极简封底 */}
-          <footer className="report-end-page print:hidden mt-8 py-8">
+          <footer className="report-end-page print:hidden mt-8 border-t border-[#111110]">
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
               <div>
                 <h2 className="font-display text-xl sm:text-2xl font-bold text-[#141413] tracking-tight">
                   汇报结束 · 感谢审阅
                 </h2>
-                <p className="text-sm sm:text-[15px] text-[#52504c] mt-1">
+                <p className="text-sm sm:text-[15px] text-[#52504c] mt-1.5">
                   {FA.reportTitle}
                 </p>
               </div>

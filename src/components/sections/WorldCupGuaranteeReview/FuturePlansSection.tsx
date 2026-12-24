@@ -19,8 +19,8 @@ const committedPlanRows: ActionPlanRow[] = [
     task: "校准规则并补盲区",
     status: "持续优化",
     statusTone: "active",
-    action: "[[每周抽查 500+ 笔线上订单]]微调规则，减少强关联误拦，同时上线[[无关联跨平台对打]]和场馆多钱规则。",
-    closureTarget: "按节奏将系统直出提升至 [[70% → 75% → 80%]]（27 Q1–Q3），Q4 实现差错率 [[降 50%]]，继续减少人工重复审单。",
+    action: "每周抽查 [[500+ 笔]]线上订单微调规则，减少强关联误拦，同时上线[[无关联跨平台对打]]和场馆多钱规则。",
+    closureTarget: "按节奏将系统直出提升至 [[70% → 75% → 80%]]（27 Q1–Q3），Q4 实现差错率[[降 50%]]，继续减少人工重复审单。",
     milestone: "每周固定校准",
   },
   {
@@ -29,17 +29,17 @@ const committedPlanRows: ActionPlanRow[] = [
     status: "运行中",
     statusTone: "active",
     action: "已完成随机派单、线下数据全量上云及自动审核上线；下阶段继续优化佣金审核策略并交叉比对人工审核。",
-    closureTarget: "系统自动审核准确率[[稳定达到高精度标准]]，减少人力依赖并据此启用违规预警。",
-    milestone: "待会员云盾稳定后接入结果",
+    closureTarget: "系统自动审核准确率达[[高精度标准]]，减少人力依赖并据此启用违规预警。",
+    milestone: "27 Q1 拉齐标准 · Q2–Q3 预警与打负落地",
   },
   {
     track: "03 信息安全加固",
     task: "推广 L0 权限与统一 L1 字段",
     status: "试点已上线 · 待扩面",
     statusTone: "pending",
-    action: "将 L0 [[「绑定关系权限」]]由维护部（WH）试点推广至全部沟通岗，上线[[「凭单查询」]]；联合财务中台等独立系统盘清敏感字段，[[统一管理标准]]。",
-    closureTarget: "执行[[「按绑定、按单开权限、完结即收回」]]，减少跨系统漏管。",
-    milestone: "WH 已上线 · [[27 Q1]] 扩面",
+    action: "将 L0「[[绑定关系权限]]」由维护部（WH）试点推广至全部沟通岗，上线「[[凭单查询]]」；联合财务中台等独立系统盘清敏感字段，[[统一标准]]。",
+    closureTarget: "执行「[[按绑定、按单开权、完结即收回]]」，减少跨系统漏管。",
+    milestone: "WH 已上线 · 27 Q1 扩面",
   },
 ];
 
@@ -58,7 +58,7 @@ const emergingAiRisks: EmergingRiskRow[] = [
     title: "应对 AI 实时动态算率套利",
     status: "前瞻预警 · 待协同",
     mechanism:
-      "重点关注 AI 新型手段：针对并非提前固定结果、存在操作空间的实时局（如[[轮盘、21 点]]等），AI 可基于实时数据与状态[[动态计算概率]]，比传统外挂更难发现；需联合 [[B 端游戏侧]]评估应对措施。",
+      "重点关注 AI 新型手段：针对并非提前固定结果、存在操作空间的实时局（如轮盘、21 点等），AI 可基于实时数据与状态[[动态计算概率]]，比传统外挂更难发现；需联合 B 端游戏侧评估应对措施。",
     defenseGoal:
       "补齐对[[实时动态策略型违规]]的识别能力，推动 B 端游戏本身建立风控前置与反制机制。",
     coordination: "待专题立项 · 协同 B 端",
@@ -68,7 +68,7 @@ const emergingAiRisks: EmergingRiskRow[] = [
     title: "防范 AI 直接接管电脑操作",
     status: "前瞻预警 · 待评估",
     mechanism:
-      "类似 [[OpenAI Skydive]] 这类实时看屏并接管键鼠的 AI 能力，可直接操控电脑完成多步骤真实操作，[[行为更接近真人、传统脚本特征难识别]]，是后续需要重点防范的新场景。",
+      "类似 [[OpenAI Skydive]] 这类实时看屏并接管键鼠的 AI 能力，可直接操控电脑完成多步骤真实操作，[[行为更接近真人]]、传统脚本难识别，是后续需重点防范的新场景。",
     defenseGoal:
       "提前研究针对[[AI 接管式操作]]的行为识别与反制思路，降低传统脚本检测失效的风险。",
     coordination: "待专题立项 · 持续跟进",
@@ -155,7 +155,7 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "云盾与信息安全主干框架已建立，[[后续重点是在既有框架下完善细节]]、补齐短板并跟踪新型风险。"
+              "云盾与信息安全主干框架已建立，后续重点是在既有框架下[[完善细节、补齐短板]]并跟踪新型风险。"
             )}
           </p>
         </div>
@@ -211,7 +211,7 @@ export const FuturePlansSection: React.FC = () => {
                             row.q2Highlight
                               ? "text-[22px] font-bold text-[#1a365d] leading-none"
                               : row.q2 === "—"
-                                ? "text-[14.5px] text-[#9c968c]"
+                                ? "text-[14.5px] text-[#66635e]"
                                 : "text-[14.5px] font-semibold text-[#141413]"
                           }
                         >
@@ -229,7 +229,7 @@ export const FuturePlansSection: React.FC = () => {
                             row.q3Highlight
                               ? "text-[22px] font-bold text-[#1a365d] leading-none"
                               : row.q3 === "—"
-                                ? "text-[14.5px] text-[#9c968c]"
+                                ? "text-[14.5px] text-[#66635e]"
                                 : "text-[14.5px] font-semibold text-[#141413]"
                           }
                         >
@@ -252,7 +252,7 @@ export const FuturePlansSection: React.FC = () => {
                             row.q4Highlight
                               ? "text-[22px] font-bold text-[#1a365d] leading-none"
                               : row.q4 === "—"
-                                ? "text-[14.5px] text-[#9c968c]"
+                                ? "text-[14.5px] text-[#66635e]"
                                 : "text-[14.5px] font-semibold text-[#141413]"
                           }
                         >

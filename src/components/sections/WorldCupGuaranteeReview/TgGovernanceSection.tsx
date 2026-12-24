@@ -41,7 +41,7 @@ const governanceCategories = [
     name: "低敏咨询群",
     status: "待配合切换",
     isDone: false,
-    measure: "不含敏感信息的催单核对，待对接方工单上线后迁出并关群（排期 [[27 年 1 月]]）。",
+    measure: "不含敏感信息的催单核对，待对接方工单上线后迁出并关群（排期 27 年 1 月）。",
   },
 ];
 
@@ -52,15 +52,15 @@ const sourceFixes = [
     status: "已解决",
     isDone: true,
     problem: "输光后未自动解锁，产生大量人工解锁申请。",
-    fix: "不新增解锁工单，改为系统识别输光后自动解锁，压降约 [[15%–20%]] 无效单。",
+    fix: "系统识别输光后自动解锁，压降约 [[15%–20%]] 无效单。",
   },
   {
     id: "02",
     title: "提款流水咨询与校准",
     status: "待解决",
     isDone: false,
-    problem: "流水计算口径存在差异，引发大量客服咨询与人工核对。",
-    fix: "不新增查流水工单，直接校准流水口径并在前端清晰展示，预计压降约 [[30%]] 无效单（排期 27 Q1）。",
+    problem: "流水口径存在差异，引发大量客服咨询与核对。",
+    fix: "校准口径并在前端展示，预计压降约 [[30%]] 无效单（27 Q1）。",
   },
 ];
 
@@ -155,9 +155,9 @@ export const TgGovernanceSection: React.FC = () => {
         />
 
         <div className="space-y-5">
-          {/* 上：线下群分类处置（开放纸面顶线账本，与下方暖石源头减单形成清晰明暗对比） */}
-          <div className="bg-[#fcfcfb] border-t border-t-[#141413] border-b border-[#d6d3cc] py-4 space-y-3.5">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#e7e4de]">
+          {/* 上：线下群分类处置（标题落于纸面，与下方源头减单视觉统一） */}
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="text-[16px] font-bold text-[#141413]">
                 线下群分类处置
               </span>
@@ -165,11 +165,11 @@ export const TgGovernanceSection: React.FC = () => {
                 3 类已完成 · 1 类待配合切换（27 年 1 月）
               </span>
             </div>
-            <div className="divide-y divide-[#e7e4de]">
+            <div className="bg-[#fcfcfb] border-t border-t-[#141413] border-b border-[#d6d3cc] divide-y divide-[#eeebe4]">
               {governanceCategories.map((cat) => (
                 <div
                   key={cat.id}
-                  className="py-3 first:pt-1 last:pb-0 grid grid-cols-1 sm:grid-cols-[148px_124px_minmax(0,1fr)] gap-1.5 sm:gap-4 items-baseline text-[14.5px]"
+                  className="py-3 grid grid-cols-1 sm:grid-cols-[148px_124px_minmax(0,1fr)] gap-1.5 sm:gap-4 items-baseline text-[14.5px]"
                 >
                   <span className="font-semibold text-[#141413] whitespace-nowrap">
                     <span className="text-[#52504c] font-medium text-[13.5px] mr-1.5 tabular-nums">
@@ -203,7 +203,7 @@ export const TgGovernanceSection: React.FC = () => {
                   key={item.id}
                   className="py-5 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col gap-2.5"
                 >
-                  <div className="flex items-baseline justify-between gap-2 pb-1.5 border-b border-[#d6d3cc]">
+                  <div className="flex items-baseline justify-between gap-2 pb-1.5 border-b border-[#ebe8e1]">
                     <span className="text-[15.5px] font-bold text-[#141413]">
                       <span className="text-[#52504c] font-medium text-[13.5px] mr-1.5 tabular-nums">
                         {item.id}
@@ -277,7 +277,7 @@ export const TgGovernanceSection: React.FC = () => {
                       <tr className="bg-transparent border-t border-t-[#141413] border-b border-b-[#d6d3cc]">
                         <td
                           colSpan={5}
-                          className="py-2 px-3 text-[13px] font-bold text-[#141413] tracking-wide"
+                          className="py-2 pl-0 pr-3 text-[13px] font-bold text-[#141413] tracking-wide"
                         >
                           {groupHeader}
                         </td>

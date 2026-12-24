@@ -291,7 +291,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(
-            "[[佣金套利占比最高、Q4 已回落]]：全年代理累计拦截 [[17,739.2 万]]（[[基础与额外佣金占 66.90%]]）；7–8 月集中清查达峰后，Q4 逐月降至 [[1,015.0 万]]。"
+            "[[佣金套利占比最高]]：全年代理累计拦截 [[17,739.2 万]]（基础与额外佣金占 [[66.90%]]）；7–8 月集中清查达峰后，Q4 逐月降至 [[1,015.0 万]]。"
           )}
         </p>
       </div>
@@ -330,8 +330,8 @@ export const AuditOverviewAgentInterception: React.FC = () => {
           </div>
         </div>
 
-        <p className="text-[15px] text-[#262523] leading-[1.72] border-t border-[#eeebe4] pt-3.5">
-          {highlightNumbers("波动原因：8 月集中清查 [[MK 真人代理佣金]]，单月拦截升至 2,855.5 万；7 月杯赛拉新期间，[[人头费拦截升至 530.5 万]]；Q4 代理云盾及对倒模型上线后，拦截额逐月降至 1,015.0 万。")}
+        <p className="text-[15px] text-[#262523] leading-[1.72] border-t border-[#f0ede6] pt-3">
+          {highlightNumbers("波动原因：8 月集中清查 MK 真人代理佣金，单月拦截升至 [[2,855.5 万]]；7 月杯赛拉新期间，人头费拦截升至 [[530.5 万]]；Q4 代理云盾及对倒模型上线后，拦截额逐月降至 [[1,015.0 万]]。")}
         </p>
       </div>
 
@@ -382,10 +382,10 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 y={1478.3}
                 stroke="#52504c"
                 strokeDasharray="4 3"
-                strokeWidth={1.2}
+                strokeWidth={1}
                 label={{
                   value: "月均 1,478.3",
-                  position: "insideTopRight",
+                  position: "insideTopLeft",
                   fill: "#52504c",
                   fontSize: 12.5,
                   fontWeight: 600,
@@ -441,8 +441,8 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       </ReportChartCard>
 
       {/* 七大类作弊结构：按「佣金类 / 活动与存款类 / 人头费及其他」三群收束呈现 */}
-      <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 space-y-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#d6d3cc]">
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">
             七大类金额结构分布（1–12 月 · 三域归类）
           </h5>
@@ -450,7 +450,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
             佣金 66.90% · 活动拉新 26.86% · 人头费及其他 6.33%
           </span>
         </div>
-        <div className="space-y-3 pt-1">
+        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 space-y-3">
           {CATEGORY_STRUCTURE_23.map((cat) => {
             const barColor =
               cat.tone === "blue"
@@ -486,7 +486,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         </div>
       </div>
 
-      <div className="report-module-stack pt-4 border-t border-[#d6d3cc]">
+      <div className="report-module-stack">
         <ReportSubmoduleHeader
           title="附表 · 代理拦截月度明细（1–12 月 · 万元）"
           rightContent="明细核对 · 12 个月 / 17,739.2 万"
@@ -496,7 +496,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
             <thead>
               <tr className="font-semibold text-[#141413]">
-                <th rowSpan={2} className="py-2.5 px-3 text-left">时间</th>
+                <th rowSpan={2} className="py-2.5 pl-0 pr-3 text-left">时间</th>
                 <th rowSpan={2} className="py-2.5 pl-2 pr-4 text-right text-[#141413]">合计</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">基础拦截</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">额外拦截金额</th>
@@ -520,7 +520,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 <th className="px-1.5 py-1.5 text-right">金额</th>
                 <th className="pl-1.5 pr-4 py-1.5 text-right">占比</th>
                 <th className="px-1.5 py-1.5 text-right">金额</th>
-                <th className="pl-1.5 pr-3 py-1.5 text-right">占比</th>
+                <th className="pl-1.5 pr-0 py-1.5 text-right">占比</th>
               </tr>
             </thead>
             <tbody className="tabular-nums">
@@ -529,7 +529,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 const isJul = row.month === "7月";
                 return (
                   <tr key={idx}>
-                    <td className="px-3 py-2.5 text-left font-semibold text-[#141413]">{row.month}</td>
+                    <td className="pl-0 pr-3 py-2.5 text-left font-semibold text-[#141413]">{row.month}</td>
                     <td className="pl-2 pr-4 py-2.5 text-right font-semibold text-[#141413]">{row.total_amt}</td>
                     <td className={`px-1.5 py-2.5 text-right ${isAug ? "text-[#141413] font-semibold" : "text-[#262523]"}`}>{row.base_amt}</td>
                     <td className={`pl-1.5 pr-4 py-2.5 text-right ${isAug ? "text-[#141413] font-semibold" : "text-[#52504c]"}`}>{row.base_pct}</td>
@@ -544,14 +544,14 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                     <td className="px-1.5 py-2.5 text-right text-[#262523]">{row.sprint_amt}</td>
                     <td className="pl-1.5 pr-4 py-2.5 text-right text-[#52504c]">{row.sprint_pct}</td>
                     <td className="px-1.5 py-2.5 text-right text-[#262523]">{row.other_amt}</td>
-                    <td className="pl-1.5 pr-3 py-2.5 text-right text-[#52504c]">{row.other_pct}</td>
+                    <td className="pl-1.5 pr-0 py-2.5 text-right text-[#52504c]">{row.other_pct}</td>
                   </tr>
                 );
               })}
             </tbody>
             <tfoot className="tabular-nums text-[#141413] font-semibold">
               <tr className="bg-transparent">
-                <td className="px-3 py-2.5 text-left font-semibold">合计</td>
+                <td className="pl-0 pr-3 py-2.5 text-left font-semibold">合计</td>
                 <td className="pl-2 pr-4 py-2.5 text-right font-semibold text-[#141413]">17,739.2</td>
                 <td className="px-1.5 py-2.5 text-right text-[#262523]">5,022.5</td>
                 <td className="pl-1.5 pr-4 py-2.5 text-right text-[#52504c]">100.00%</td>
@@ -566,10 +566,10 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 <td className="px-1.5 py-2.5 text-right text-[#262523]">1,772.8</td>
                 <td className="pl-1.5 pr-4 py-2.5 text-right text-[#52504c]">100.00%</td>
                 <td className="px-1.5 py-2.5 text-right text-[#262523]">17.8</td>
-                <td className="pl-1.5 pr-3 py-2.5 text-right text-[#52504c]">100.00%</td>
+                <td className="pl-1.5 pr-0 py-2.5 text-right text-[#52504c]">100.00%</td>
               </tr>
               <tr className="bg-transparent font-semibold">
-                <td className="px-3 py-2.5 text-left font-semibold text-[#141413]">占总计比</td>
+                <td className="pl-0 pr-3 py-2.5 text-left font-semibold text-[#141413]">占总计比</td>
                 <td className="pl-2 pr-4 py-2.5 text-right font-semibold text-[#1a365d]">17,739.2</td>
                 <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">28.31%</td>
                 <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right font-bold text-[#1a365d]">38.59%</td>
@@ -577,7 +577,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">11.91%</td>
                 <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">4.86%</td>
                 <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">9.99%</td>
-                <td colSpan={2} className="pl-1.5 pr-3 py-2.5 text-right text-[#52504c]">0.10%</td>
+                <td colSpan={2} className="pl-1.5 pr-0 py-2.5 text-right text-[#52504c]">0.10%</td>
               </tr>
             </tfoot>
           </table>

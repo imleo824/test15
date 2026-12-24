@@ -17,18 +17,18 @@ const triggerTracks: ReviewTriggerTrack[] = [
     title: "高危风险订单",
     subtitle: "止损 · 复核大额赔付",
     basis:
-      "初审通过后，系统判定为「高风险」且「盈利多或红利高」的订单，自动转入复审列表。",
+      "初审通过后，系统判为「高风险」且「盈利多或红利高」的订单自动转入复审。",
     goal:
-      "二次审核通过后方可进入财务出款；如发现异常则[[挂起订单，交由二审处理]]。",
+      "二次审核通过后方可出款；发现异常则[[挂起并转二审]]处理。",
   },
   {
     index: "02",
     title: "可能违规的出款单",
     subtitle: "稽查 · 随机抽查与追责",
     basis:
-      "对可能存在违规风险的出款订单增加随机抽查（如结论背离算分、审单过快、短时连过等）。",
+      "对疑似违规出款增加随机抽查（结论背离算分、审单过快、短时连过等）。",
     goal:
-      "及时发现违规出款，并对[[经常出错的人员进行处理]]，结果同步纳入质检考核与复盘。",
+      "及时识别违规出款，处置[[高频差错人员]]，并纳入质检与复盘。",
   },
 ];
 
@@ -42,24 +42,24 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去[[缺少复审环节]]，初审通过即进入财务出款，[[异常仅能在出款后追查]]。",
+          summary: "过去缺少复审环节，初审通过即进入财务出款，异常仅能在[[出款后追查]]。",
           points: [
-            { label: "缺少出款前止损", text: "初审单边放行后直达财务出款，高风险且盈利多或红利高的订单缺少二次拦截。" },
-            { label: "缺少随机稽查", text: "无随机抽查环节，难以及时发现违规出款，也难定位并处理经常出错的人员。" },
+            { label: "缺少出款前止损", text: "初审单边放行直达出款，高危大额或高红利单缺少二次拦截。" },
+            { label: "缺少随机稽查", text: "无随机抽查环节，难以及时发现违规出款及高频差错人员。" },
           ],
         }}
         strategies={{
-          summary: "新增[[「复审环节」]]，围绕[[止损与稽查]]两项目标，复审通过后方可进入财务出款。",
+          summary: "新增[[复审环节]]，围绕[[止损与稽查]]两项目标，复审通过后方可出款。",
           points: [
-            { label: "高危二次审核止损", text: "初审通过后，「高风险且盈利多或红利高」订单进复审列表，异常则挂起交二审处理。" },
-            { label: "随机抽查违规稽查", text: "对可能违规的出款增加随机抽查，强制「初审人 ≠ 复审人」，并对经常出错人员进行处理。" },
+            { label: "高危二次审核止损", text: "初审通过后，高危且盈利或红利偏高订单转复审，异常挂起转二审。" },
+            { label: "随机抽查违规稽查", text: "疑似违规单随机抽查，强制「初审 ≠ 复审」，追踪高频差错人员。" },
           ],
         }}
         outcomes={{
-          summary: "抽取 [[3.2%]] 的订单进入复审，在放款前增加一层人工复核，并将结果回流复盘。",
+          summary: "抽取 [[3.2%]] 的订单进入复审，在放款前增加人工复核并回流复盘。",
           points: [
-            { label: "低抽检精准拦截", text: "26 Q4 复审占比仅 [[3.2%]]，高危拦截挽损率 [[18.6%]]，不影响整体出款时效。" },
-            { label: "结果纳入考核", text: "复审驳回直接在放款前拦截，结果同步纳入质检考核与每周 [[500+]] 样本复盘。" },
+            { label: "低抽检精准拦截", text: "Q4 复审占比仅 [[3.2%]]，高危拦截挽损率 [[18.6%]]，不拖慢出款。" },
+            { label: "结果纳入考核", text: "驳回在放款前直接拦截，结果同步质检考核与周度 [[500+]] 复盘。" },
           ],
         }}
       />
@@ -94,7 +94,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
           <p className="lg:col-span-6 text-[15px] text-[#262523] leading-[1.7] pt-3 lg:pt-0 border-t lg:border-t-0 border-[#d6d3cc]">
             {highlightNumbers(
-              "将处置节点由「出款后追责」前移至[[「放款前拦截」]]，在 [[03 初审]]通过、资金出款前完成异常单拦截。"
+              "将处置节点由「出款后追责」前移至「[[放款前拦截]]」，在 03 初审通过、资金出款前完成异常单拦截。"
             )}
           </p>
         </div>
@@ -118,7 +118,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               key={track.index}
               className="py-5 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col gap-3.5"
             >
-              <div className="flex flex-wrap items-baseline gap-2 pb-2 border-b border-[#d6d3cc]">
+              <div className="flex flex-wrap items-baseline gap-2 pb-2 border-b border-[#ebe8e1]">
                 <span className="text-[13.5px] font-bold text-[#1a365d]">{track.index}</span>
                 <span className="text-[17px] font-bold text-[#141413]">{track.title}</span>
                 <span className="text-[13.5px] text-[#52504c]">· {track.subtitle}</span>
@@ -169,7 +169,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                 初审单边放行
               </text>
 
-              <line x1="148" y1="107" x2="196" y2="107" stroke="#52504c" strokeWidth="1.2" />
+              <line x1="148" y1="107" x2="196" y2="107" stroke="#52504c" strokeWidth="1" />
               <polygon points="195,103.8 202,107 195,110.2" fill="#52504c" />
 
               {/* 复审策略网关钻石 (cy=107, top=61, bottom=153) */}
@@ -177,7 +177,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                 points="280,61 358,107 280,153 202,107"
                 fill="#fcfcfb"
                 stroke="#1a365d"
-                strokeWidth="1.3"
+                strokeWidth="1"
               />
               <text x="280" y="102" textAnchor="middle" fill="#1a365d" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 复审策略网关
@@ -187,21 +187,21 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               </text>
 
               {/* 上支路：未命中策略 -> 直接放行（文字严格在线上方，无重叠） */}
-              <path d="M 280 61 V 32 H 952" fill="none" stroke="#52504c" strokeWidth="1.2" />
+              <path d="M 280 61 V 32 H 952" fill="none" stroke="#52504c" strokeWidth="1" />
               <polygon points="951,28.8 958,32 951,35.2" fill="#52504c" />
               <text x="296" y="21" textAnchor="start" fill="#262523" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 未命中策略（绝大多数）· 无需复审直放
               </text>
 
               {/* 主干：极低比例命中策略 -> 04 复审 */}
-              <line x1="358" y1="107" x2="438" y2="107" stroke="#1a365d" strokeWidth="1.3" />
+              <line x1="358" y1="107" x2="438" y2="107" stroke="#1a365d" strokeWidth="1" />
               <polygon points="437,103.8 444,107 437,110.2" fill="#1a365d" />
               <text x="401" y="96" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 极低比例触发
               </text>
 
               {/* 04 复审后台工单交叉核验 (y=67..147, cy=107) */}
-              <rect x="444" y="67" width="246" height="80" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.3" />
+              <rect x="444" y="67" width="246" height="80" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
               <text x="567" y="92" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 04 复审 · 后台工单核验
               </text>
@@ -213,7 +213,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               </text>
 
               {/* 04 复审 -> 通过出款（文字严格置于 y=64 线下方，居中于 x=726..958 空白带） */}
-              <path d="M 690 88 H 726 V 64 H 952" fill="none" stroke="#1a365d" strokeWidth="1.3" />
+              <path d="M 690 88 H 726 V 64 H 952" fill="none" stroke="#1a365d" strokeWidth="1" />
               <polygon points="951,60.8 958,64 951,67.2" fill="#1a365d" />
               <text x="842" y="85" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 确认无误 → 放行出款
@@ -223,7 +223,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               </text>
 
               {/* 04 复审 -> 放款前截停（文字分置 y=164 线上下，居中于 x=726..958 空白带） */}
-              <path d="M 690 126 H 726 V 164 H 952" fill="none" stroke="#141413" strokeWidth="1.4" />
+              <path d="M 690 126 H 726 V 164 H 952" fill="none" stroke="#141413" strokeWidth="1" />
               <polygon points="951,160.8 958,164 951,167.2" fill="#141413" />
               <text x="842" y="152" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 复审驳回 → 出款前截停
@@ -233,20 +233,21 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               </text>
 
               {/* 右侧终局节点 */}
-              <rect x="958" y="18" width="148" height="60" fill="#fcfcfb" stroke="#141413" strokeWidth="1.4" />
-              <text x="1032" y="53" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="958" y="18" width="148" height="60" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+              <text x="1032" y="53" textAnchor="middle" fill="#1a365d" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 通过出款
               </text>
 
-              <rect x="958" y="140" width="148" height="48" fill="#141413" />
-              <text x="1032" y="169" textAnchor="middle" fill="#fcfcfb" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="958" y="140" width="148" height="48" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+              <rect x="962" y="144" width="140" height="40" fill="none" stroke="#141413" strokeWidth="1" />
+              <text x="1032" y="169" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 放款前截停 · 降损
               </text>
             </svg>
           </div>
 
           {/* 移动端极简步骤条 */}
-          <div className="lg:hidden bg-[#fcfcfb] border-t border-b border-[#d6d3cc] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] text-[14px]">
+          <div className="lg:hidden bg-[#fcfcfb] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] text-[14px]">
             <div className="py-4 sm:pr-5 space-y-1">
               <div className="font-bold text-[#141413]">03 初审通过 → 策略网关</div>
               <div className="text-[#52504c]">绝大多数无需复审直放；仅极低比例触发 04 复审。</div>
@@ -290,7 +291,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   放款后再追查异常
                 </p>
               </div>
-              <div className="pt-2.5 border-t border-[#eeebe4] flex items-baseline justify-between text-[13.5px]">
+              <div className="pt-2.5 border-t border-[#f0ede6] flex items-baseline justify-between text-[13.5px]">
                 <span className="text-[#66635e]">驱动主体</span>
                 <strong className="font-semibold text-[#52504c]">靠人</strong>
               </div>
@@ -308,7 +309,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   放款前人工复核拦截
                 </p>
               </div>
-              <div className="pt-2.5 border-t border-[#eeebe4] flex items-baseline justify-between text-[13.5px]">
+              <div className="pt-2.5 border-t border-[#f0ede6] flex items-baseline justify-between text-[13.5px]">
                 <span className="text-[#66635e]">驱动主体</span>
                 <strong className="font-bold text-[#1a365d]">靠人（达标切换 →）</strong>
               </div>
@@ -326,7 +327,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   命中后直接强制挂起
                 </p>
               </div>
-              <div className="pt-2.5 border-t border-[#d6d3cc] flex items-baseline justify-between text-[13.5px]">
+              <div className="pt-2.5 border-t border-[#f0ede6] flex items-baseline justify-between text-[13.5px]">
                 <span className="text-[#52504c]">驱动主体</span>
                 <strong className="font-bold text-[#1a365d]">靠系统</strong>
               </div>
@@ -334,7 +335,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </div>
 
           {/* 下半区：单一阈值锚点 + 两项终局变更 */}
-          <div className="bg-transparent py-6 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start border-b border-[#d6d3cc]">
+          <div className="bg-transparent py-6 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start border-b border-[#e7e4de]">
             {/* 左列：核心切换门槛 */}
             <div className="lg:col-span-4 space-y-2.5">
               <div className="text-[13.5px] font-semibold text-[#52504c]">

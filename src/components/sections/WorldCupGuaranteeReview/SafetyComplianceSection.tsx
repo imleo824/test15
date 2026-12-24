@@ -34,13 +34,13 @@ const safetyProblems: ConciseStageBlock = {
 
 const safetyStrategies: ConciseStageBlock = {
   summary:
-    "按[[「L0 源头权限 — L1 信息管理 — L2 工单流转 — L3 独立巡检」]]四层推进，实现敏感信息与高敏流转的统一管控。",
+    "按 L0 源头权限、L1 信息管理、L2 工单流转、L3 独立巡检[[四层协同推进]]，统一管控敏感信息与高敏流转。",
   points: [],
 };
 
 const safetyOutcomes: ConciseStageBlock = {
   summary:
-    "[[L0–L3 四层防线]]框架已建立（L2/L3 日常运行，L0/L1 推进中），[[流程、防护、纠偏与稽查]]四项已见结果，L0 扩面与 L1 统一待补齐。",
+    "L0–L3 四层防线框架已建立（L2/L3 日常运行，L0/L1 推进中），[[流程、防护、纠偏与稽查]]均已见结果，L0 扩面与 L1 统一待补齐。",
   points: [],
 };
 
@@ -83,7 +83,7 @@ const safetyScorecards: SafetyScorecard[] = [
       { label: "明文回显", delta: "100% 复核", value: "9,020次 → 0–2条/日" },
       { label: "数据导出", delta: "-30.2%", value: "55,017 → 38,400次" },
     ],
-    note: "信息错漏较 Q2 降 22.6%（248 → 192 条）；当前监测范围内未发现泄露。",
+    note: "信息错漏较 Q2 降 22.6%（248→192 条）；暂未见泄露。",
   },
   {
     index: "03",
@@ -95,7 +95,7 @@ const safetyScorecards: SafetyScorecard[] = [
       { label: "类型错派", delta: "-34.04万", value: "36.69万 → 2.65万" },
       { label: "流水错派", delta: "-28.2%", value: "17.13万 → 12.30万" },
     ],
-    note: "类型错派已大幅下降；流水错派 Q3 曾反弹，Q4 回落但仍缺前置校验。",
+    note: "类型错派大幅下降；流水错派回落但缺前置校验。",
   },
   {
     index: "04",
@@ -107,7 +107,7 @@ const safetyScorecards: SafetyScorecard[] = [
       { label: "严重违规", delta: "占 51.7%", value: "16 人 / 32,799 U" },
       { label: "纪律惩戒", delta: "占 48.3%", value: "176 人 / 30,624 U" },
     ],
-    note: "合计处置 192 人；内部违规仍有发生，需保持日常巡检。",
+    note: "全年合计处置 192 人；需持续保持日常巡检。",
   },
 ];
 
@@ -216,7 +216,7 @@ export const SafetyComplianceSection: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="border-t border-[#eeebe4] pt-3 space-y-2.5">
+                    <div className="border-t border-[#f0ede6] pt-3 space-y-2.5">
                       {card.rows.map((row) => (
                         <div key={`${card.index}-${row.label}`} className="space-y-0.5">
                           <div className="flex items-baseline justify-between gap-2 text-[13px]">
@@ -233,7 +233,7 @@ export const SafetyComplianceSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <p className="text-[13px] text-[#52504c] leading-[1.6] pt-3 border-t border-[#eeebe4]">
+                  <p className="text-[13px] text-[#52504c] leading-[1.6] pt-2.5 border-t border-[#f0ede6]">
                     {highlightNumbers(card.note)}
                   </p>
                 </div>
@@ -241,7 +241,7 @@ export const SafetyComplianceSection: React.FC = () => {
             </div>
 
             {/* 三项核心趋势与构成图（独立单轴/同轴零起点图表，消除双轴失真） */}
-            <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5 grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1]">
+            <div className="report-exhibit-band border-t border-t-[#e7e4de] border-b border-b-[#d6d3cc] py-5 grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1]">
               {safetyTrendPanels.map((panel) => (
                 <div
                   key={panel.index}
@@ -289,19 +289,19 @@ export const SafetyComplianceSection: React.FC = () => {
             ],
           }}
           strategies={{
-            summary: "将长期固定权限划分为[[「长期专岗 / 绑定关系 / 按单临时查」]]三档。",
+            summary: "将长期固定权限划分为「[[长期专岗]] / [[绑定关系]] / [[按单临时查]]」三档。",
             points: [
               { label: "三档分开给权", text: "长期权限只留少数专岗；对接岗位只查绑定客户；一线审核[[接单才临时开权限]]。" },
               { label: "查看全部留记录", text: "专岗每次查看和操作 [[100%]] 记日志，每日检查异常。" },
             ],
           }}
           outcomes={{
-            summary: "专岗日志留痕和维护部（WH）[[绑定试点已上线]]，其余岗位 [[27 Q1]] 推广。",
+            summary: "专岗日志留痕和维护部（WH）[[绑定试点已上线]]，其余岗位 27 Q1 推广。",
             points: [
-              { label: "专岗留痕已上线", text: "[[01 长期权限]]已运行，专岗查看与操作 100% 记日志并纳入日巡。" },
+              { label: "专岗留痕已上线", text: "01 长期权限已运行，专岗查看与操作 [[100% 记日志]]并纳入日巡。" },
               {
                 label: "绑定试点上线",
-                text: "[[02 绑定关系]]已在维护部（WH）上线：仅可查询绑定玩家，非绑定请求自动拦截。",
+                text: "02 绑定关系已在维护部（WH）上线：[[仅可查绑定玩家]]，非绑定请求自动拦截。",
               },
             ],
           }}
@@ -321,12 +321,12 @@ export const SafetyComplianceSection: React.FC = () => {
           problems={{
             summary: "敏感字段分散在多业务页面和财务中台等独立系统中，[[统一管控易遗漏]]，各处权限松紧不一。",
             points: [
-              { label: "字段分散", text: "敏感字段分布在多模块及[[财务中台等独立系统]]，分开维护导致口径难以对齐。" },
+              { label: "字段分散", text: "敏感字段分布在多模块及[[财务中台]]等独立系统，分开维护导致口径难以对齐。" },
               { label: "多余权限多", text: "非核心岗位仍具备较多高敏字段查看权，跨页面和独立系统均可直接查询。" },
             ],
           }}
           strategies={{
-            summary: "围绕[[「跨系统统一管理敏感字段」]]和[[「按需回收多余权限」]]两项推进。",
+            summary: "围绕「[[跨系统统一字段]]」和「[[回收多余权限]]」两项推进。",
             points: [
               { label: "跨系统统一管理", text: "盘清字段位置、关闭冗余页面，统一业务模块与财务中台的字段标准。" },
               { label: "回收多余权限", text: "收回非必要岗位的高敏查看权，仅保留核心专岗，并清理闲置账号。" },
@@ -360,16 +360,16 @@ export const SafetyComplianceSection: React.FC = () => {
             ],
           }}
           strategies={{
-            summary: "按[[「群聊分类清理 + 源头修问题 + 11 项线上化」]]三步推进，将流程收归后台。",
+            summary: "按「[[群聊清理]] + [[源头修问题]] + [[11 项线上化]]」三步推进，将流程收归后台。",
             points: [
               { label: "分类清理外部群", text: "冗余对接群 [[100%]] 关停，必要核对事项转入后台或系统处理。" },
               { label: "从源头减少工单", text: "高敏场景改为系统直接加锁，[[11 项]]线下流程分别由系统替代、自动解锁或后台审批。" },
             ],
           }}
           outcomes={{
-            summary: "[[11 项]]线下流程已完成系统替代或后台工单留痕，减少线下直接传图。",
+            summary: "11 项线下流程已完成系统替代或后台工单留痕，[[减少线下传图]]。",
             points: [
-              { label: "高敏流程有记录", text: "实名、绑卡、红利和禁封 [[7 项流程]]转入后台工单，关停 [[20+]] 个冗余群。" },
+              { label: "高敏流程有记录", text: "实名、绑卡、红利和禁封 7 项流程转入后台工单，关停 [[20+ 个]]冗余群。" },
               { label: "无效咨询减少", text: "自动解锁已减少无效单；流水校准后预计可再降约 [[30%]] 无效单。" },
             ],
           }}
@@ -387,14 +387,14 @@ export const SafetyComplianceSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "仅有权限与线上流程不足以覆盖全部风险，仍需防范[[内部违规、外部钓鱼和高危操作反弹]]。",
+            summary: "仅有权限与线上流程不足以覆盖全部风险，仍需防范[[内部违规]]、[[外部钓鱼]]和高危操作反弹。",
             points: [
               { label: "内部操作难自查", text: "虚拟机办公、聊天软件外发文件和外部钓鱼，仅靠业务部门自查难以发现。" },
               { label: "错派与导出需持续巡检", text: "红利流水错派曾出现反弹（Q3 涉 [[17.13 万]]，+152%），高频导出需保持日巡。" },
             ],
           }}
           strategies={{
-            summary: "设立独立内控团队，每天同时做[[「敏感操作检查 + 违规稽查处理」]]。",
+            summary: "设立独立内控团队，每天同步开展「[[敏感操作检查]] + [[违规稽查处理]]」。",
             points: [
               { label: "7 项敏感日巡", text: "每日核查明文查看、红利错派、参数修改、异常 IP 与数据导出。" },
               { label: "5 项稽查与追责", text: "加上忠诚度测试和聊天敏感词告警共 [[5 项稽查]]，查实即按规清退追损。" },

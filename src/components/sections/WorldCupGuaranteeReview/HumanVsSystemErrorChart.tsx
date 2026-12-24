@@ -19,7 +19,7 @@ const novemberExampleData: GroupItem[] = [
     key: "system",
     label: "系统",
     colorTotal: "#1a365d",
-    colorArbitrage: "#647fa6",
+    colorArbitrage: "url(#err-hatch-prussian)",
     totalRate: 0.071,
     totalLabel: "0.071%",
     totalErrors: 2124,
@@ -84,8 +84,16 @@ export const HumanVsSystemErrorChart: React.FC = () => {
             <span className="h-2.5 w-2.5 bg-[#1a365d] shrink-0" />
             <span>系统 · 含流水</span>
           </div>
-          <div className="flex items-center gap-1.5 font-semibold text-[#4a6b94]">
-            <span className="h-2.5 w-2.5 bg-[#647fa6] shrink-0" />
+          <div className="flex items-center gap-1.5 font-semibold text-[#1a365d]">
+            <svg className="h-2.5 w-2.5 shrink-0" viewBox="0 0 10 10" aria-hidden="true">
+              <defs>
+                <pattern id="err-legend-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="4" height="4" fill="#fcfcfb" />
+                  <line x1="0" y1="0" x2="0" y2="4" stroke="#1a365d" strokeWidth="1.4" />
+                </pattern>
+              </defs>
+              <rect x="0.5" y="0.5" width="9" height="9" fill="url(#err-legend-hatch)" stroke="#1a365d" strokeWidth="1" />
+            </svg>
             <span>系统 · 不含流水</span>
           </div>
           <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
@@ -107,6 +115,12 @@ export const HumanVsSystemErrorChart: React.FC = () => {
           role="img"
           aria-label="以 11 月实测为例的系统与人工质检差错率对比图：系统含流水 0.071%、不含流水 0.051%；人工含流水 0.764%、不含流水 0.171%"
         >
+          <defs>
+            <pattern id="err-hatch-prussian" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="6" height="6" fill="#fcfcfb" />
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#1a365d" strokeWidth="1.6" />
+            </pattern>
+          </defs>
           {/* 水平网格线与 Y 轴刻度 */}
           {Y_TICKS.map((tick) => {
             const y = getBarY(tick);
@@ -180,12 +194,20 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                 </text>
 
                 {/* 柱 2：不含流水 */}
-                <rect x={bar2X} y={bar2Y} width={BAR_W} height={bar2H} fill={group.colorArbitrage} />
+                <rect
+                  x={bar2X}
+                  y={bar2Y}
+                  width={BAR_W}
+                  height={bar2H}
+                  fill={group.colorArbitrage}
+                  stroke={group.key === "system" ? "#1a365d" : "none"}
+                  strokeWidth={group.key === "system" ? 1 : 0}
+                />
                 <text
                   x={bar2X + BAR_W / 2}
                   y={bar2Y - 9}
                   textAnchor="middle"
-                  fill={group.key === "system" ? "#4a6b94" : "#52504c"}
+                  fill={group.key === "system" ? "#1a365d" : "#52504c"}
                   fontSize={14.5}
                   fontWeight={700}
                   fontFamily="var(--font-sans, sans-serif)"
@@ -215,8 +237,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   x2={bar2X + BAR_W}
                   y2={BASE_Y + 29}
                   stroke={group.colorTotal}
-                  strokeWidth={1.5}
-                  strokeOpacity={0.55}
+                  strokeWidth={1}
                 />
                 <text
                   x={groupCenter}

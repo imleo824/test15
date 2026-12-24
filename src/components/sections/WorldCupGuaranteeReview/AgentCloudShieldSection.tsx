@@ -16,7 +16,7 @@ import { highlightNumbers, AGENT_CLOUD_SHIELD_NODES } from "./utils";
 
 const agentProblems: ConciseStageBlock = {
   summary:
-    "过去代理审核全链路依赖人工、线下数据汇总，[[人为违规风险、多站重复凑数与隐蔽打负]]问题突出。",
+    "过去代理审核全链路依赖人工、线下数据汇总，[[违规风险]]、多站凑数与隐蔽打负问题突出。",
   points: [
     {
       label: "依赖人工线下操作",
@@ -24,7 +24,7 @@ const agentProblems: ConciseStageBlock = {
     },
     {
       label: "多站重复凑数",
-      text: "多站运营下，[[同一人可在多个站点被反复用来凑数]]（如凑新增、凑活跃）。",
+      text: "多站运营下，同一人可在多站被[[反复用来凑数]]（如凑新增、凑活跃）。",
     },
     {
       label: "隐蔽代理打负",
@@ -35,25 +35,25 @@ const agentProblems: ConciseStageBlock = {
 
 const agentStrategies: ConciseStageBlock = {
   summary:
-    "推进[[随机派单不连审、机审规则建模、审核留痕线上化]]三项改造，先规范系统分单与人审留痕，再以系统逐步替代常规人审。",
+    "推进[[随机派单]]、[[机审建模]]、[[审核留痕线上化]]三项改造，先规范分单与留痕，再以系统替代常规人审。",
   points: [],
 };
 
 const agentOutcomes: ConciseStageBlock = {
   summary:
-    "流程层「[[01 系统派单]]」与「[[03 人工审核]]」已完成改造并日常运行，[[02 系统审核]]佣金系统审核已上线 [[3 项基础维度]]，正攻关关联识别与打负模型。",
+    "流程层「01 系统派单」与「03 人工审核」已日常运行，02 系统审核已构建「3 类定性 × 5 项过程」矩阵（上线 [[3 项过程 / 2 类结果]]），正攻关关联识别与打负模型。",
   points: [
     {
       label: "派单与留痕线上化",
-      text: "系统随机分单与同代理不连审规则已全面运行，风控明细留痕及原始补数迁入线上，消除线下分单与汇总隐患。",
+      text: "随机分单与同代理不连审已稳定运行，明细留痕迁入线上。",
     },
     {
-      label: "基础识别维度上线",
-      text: "具备基础自动识别能力，已完成[[成员风控、成员转代、凑新增活跃]] 3 项自动识别维度上线，支撑常规筛选。",
+      label: "过程与结果能力上线",
+      text: "已上线[[成员风控、转代与拼凑数据]]，支持两类刷子自动筛选。",
     },
     {
       label: "明确下一步门控目标",
-      text: "先提升 [[02 系统审核]]准确率并联动 2.0 会员云盾结果，达标后再正式启用 [[04 违规预警]]与打负模型。",
+      text: "持续提升机审准确率并完善打负模型，达标后启用 [[04 预警]]。",
     },
   ],
 };
@@ -102,7 +102,7 @@ const processRows: ProcessTableRow[] = [
       "已具备基础机审能力，当前持续优化规则权重与特征维度，提升判定准确率。",
     ],
     currentAndNext:
-      "继续校准规则，并在 [[2.0 会员云盾]] 稳定后接入下级违规结果；待准确率达到高精度标准后，逐步替代常规人工审核。",
+      "继续校准规则权重与特征维度，提升机审判定准确率；待达到高精度标准后，逐步替代常规人工审核。",
   },
   {
     step: "03",
@@ -165,81 +165,195 @@ const manualAuditComparisonRows = [
   },
 ];
 
-interface CommissionDim {
+type AgentCoverageStatus = "none" | "pending" | 1 | 2;
+
+type AgentProcessKey =
+  | "risk"
+  | "transfer"
+  | "dataStitching"
+  | "memberLink"
+  | "agentLink";
+
+interface AgentProcessCol {
+  key: AgentProcessKey;
   step: string;
   title: string;
+  group: "supported" | "pending";
+  status: Exclude<AgentCoverageStatus, "none">;
+  statusTag: string;
   desc: string;
 }
 
-const commissionLanes: {
-  key: string;
-  title: string;
-  count: string;
-  accent: string;
-  subtitle: string;
-  items: CommissionDim[];
-  footnote?: string;
-}[] = [
+const agentProcessCols: AgentProcessCol[] = [
   {
-    key: "supported",
-    title: "已支持",
-    count: "3 项",
-    accent: "text-[#1a365d]",
-    subtitle: "已纳入系统规则运行",
-    items: [
-      {
-        step: "01",
-        title: "成员风控",
-        desc: "接入下级会员风控结果，自动识别套利、异常投注等违规成员带来的无效数据。",
-      },
-      {
-        step: "02",
-        title: "成员转代",
-        desc: "排查老会员或异常账号转入代理线的情况，剔除异常转代产生的虚增业绩。",
-      },
-      {
-        step: "03",
-        title: "凑新增活跃",
-        desc: "识别小额凑单、突击注册等凑活跃人数行为，自动剔除虚假新增与无效活跃。",
-      },
-    ],
+    key: "risk",
+    step: "01",
+    title: "成员风控",
+    group: "supported",
+    status: 2,
+    statusTag: "已上线",
+    desc: "接入下级会员风控结果，剔除套利及违规成员异常数据。",
   },
   {
-    key: "pending",
-    title: "待完善",
-    count: "2 项",
-    accent: "text-[#1a365d]",
-    subtitle: "规则补齐中，稳步提升判定准确率",
-    items: [
-      {
-        step: "04",
-        title: "成员关联",
-        desc: "识别下级会员之间的设备、IP、收款及行为关联，拦截团伙刷量与自充套佣。",
-      },
-      {
-        step: "05",
-        title: "代理关联",
-        desc: "排查代理之间、代理与下级会员之间的隐性关联，防范多线套佣与利益输送。",
-      },
-    ],
-    footnote: "待 2.0 会员云盾稳定后，引入下级违规结果作为输入。",
+    key: "transfer",
+    step: "02",
+    title: "成员转代",
+    group: "supported",
+    status: 2,
+    statusTag: "已上线",
+    desc: "排查老会员或异常账号转入代理线的虚增业绩与奖励。",
   },
   {
-    key: "hard",
-    title: "难点专项",
-    count: "1 项",
-    accent: "text-[#141413]",
-    subtitle: "逻辑较复杂，单独开展建模",
-    items: [
-      {
-        step: "06",
-        title: "代理打负",
-        desc: "逻辑较复杂、识别难度较高，需单独研究打负识别模型。",
-      },
-    ],
-    footnote: "隐蔽性高于前 5 项。",
+    key: "dataStitching",
+    step: "03",
+    title: "拼凑数据",
+    group: "supported",
+    status: 2,
+    statusTag: "已上线",
+    desc: "识别小额凑单、突击注册及跨站重复凑数等拼凑行为。",
+  },
+  {
+    key: "memberLink",
+    step: "04",
+    title: "成员关联",
+    group: "pending",
+    status: 1,
+    statusTag: "补齐中",
+    desc: "排查下级设备、IP、收款及行为关联特征，定位团伙串联。",
+  },
+  {
+    key: "agentLink",
+    step: "05",
+    title: "代理关联",
+    group: "pending",
+    status: 1,
+    statusTag: "补齐中",
+    desc: "排查代理间及上下级隐性关联链路，防范多线利益输送。",
   },
 ];
+
+interface AgentOutcomeRow {
+  id: string;
+  step: string;
+  label: string;
+  statusTag: string;
+  statusTone: "active" | "hard";
+  cells: Record<AgentProcessKey, AgentCoverageStatus>;
+}
+
+const agentOutcomeMatrixRows: AgentOutcomeRow[] = [
+  {
+    id: "brushing",
+    step: "01",
+    label: "业绩刷子",
+    statusTag: "已上线 · 剔除虚假新增与活跃",
+    statusTone: "active",
+    cells: {
+      risk: 2,
+      transfer: 2,
+      dataStitching: 2,
+      memberLink: 1,
+      agentLink: 1,
+    },
+  },
+  {
+    id: "reward_brushing",
+    step: "02",
+    label: "奖励刷子",
+    statusTag: "已上线 · 拦截刷奖与人头费",
+    statusTone: "active",
+    cells: {
+      risk: 2,
+      transfer: 2,
+      dataStitching: 2,
+      memberLink: 1,
+      agentLink: 1,
+    },
+  },
+  {
+    id: "negative_play",
+    step: "03",
+    label: "代理打负",
+    statusTag: "专项建模 · 跨站对冲套佣",
+    statusTone: "hard",
+    cells: {
+      risk: 1,
+      transfer: "none",
+      dataStitching: "none",
+      memberLink: "pending",
+      agentLink: "pending",
+    },
+  },
+];
+
+const AgentHarveyBall: React.FC<{ status: AgentCoverageStatus; size?: number }> = ({
+  status,
+  size = 15,
+}) => {
+  if (status === 2) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
+        <circle cx="8" cy="8" r="6" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (status === 1) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
+        <circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M8 2.5 A5.5 5.5 0 0 1 8 13.5 Z" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (status === "pending") {
+    return (
+      <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
+        <circle
+          cx="8"
+          cy="8"
+          r="5.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeDasharray="2.8 2"
+        />
+      </svg>
+    );
+  }
+  return <span className="text-[14px] text-[#66635e] select-none">—</span>;
+};
+
+const renderAgentMatrixCell = (status: AgentCoverageStatus) => {
+  if (status === "none") {
+    return (
+      <div className="h-full w-full flex items-center justify-center text-[#66635e]">
+        <span className="text-[14px] select-none">—</span>
+      </div>
+    );
+  }
+  if (status === "pending") {
+    return (
+      <div className="h-full w-full bg-[#fcfcfb] border border-dashed border-[#66635e] text-[#141413] flex items-center justify-center gap-1.5 py-1.5 px-2">
+        <AgentHarveyBall status="pending" size={14} />
+        <span className="text-[12.5px] font-bold leading-none">待</span>
+      </div>
+    );
+  }
+  if (status === 1) {
+    return (
+      <div className="h-full w-full bg-[#fcfcfb] border border-[#1a365d] text-[#1a365d] flex items-center justify-center gap-1.5 py-1.5 px-2">
+        <AgentHarveyBall status={1} size={14} />
+        <span className="text-[12.5px] font-semibold leading-none">优</span>
+      </div>
+    );
+  }
+  return (
+    <div className="h-full w-full bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb] flex items-center justify-center gap-1.5 py-1.5 px-2">
+      <AgentHarveyBall status={2} size={14} />
+      <span className="text-[12.5px] font-semibold leading-none">稳</span>
+    </div>
+  );
+};
 
 const negativePlayScenarios = [
   {
@@ -331,26 +445,28 @@ export const AgentCloudShieldSection: React.FC = () => {
         />
 
         {/* 流程图画幅（参照 2.1 会员云盾流程图视觉语法） */}
-        <div className="w-full flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-4 lg:py-5 gap-3">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-1 shrink-0">
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 shrink-0">
             <span className="text-[16px] font-bold text-[#141413] tracking-tight">
               代理审核流程图（01 系统派单 → 04 违规预警）
             </span>
             <div className="hidden lg:flex items-center gap-5 text-[14px] text-[#52504c] font-medium">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-4 h-[1.5px] bg-[#52504c] inline-block" />
+                <span className="w-4 h-[1px] bg-[#52504c] inline-block" />
                 <span>业务主流程</span>
               </span>
               <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
-                <span className="w-3 h-3 border-[1.5px] border-[#1a365d] bg-[#fcfcfb] rotate-45 inline-block scale-75" />
+                <span className="w-3 h-3 border border-[#1a365d] bg-[#fcfcfb] rotate-45 inline-block scale-75" />
                 <span>比对判定网关</span>
               </span>
               <span className="inline-flex items-center gap-1.5 text-[#52504c]">
-                <span className="w-4 border-t-[1.5px] border-dashed border-[#52504c] inline-block" />
+                <span className="w-4 border-t border-dashed border-[#52504c] inline-block" />
                 <span>待 02 达标后启用</span>
               </span>
             </div>
           </div>
+
+          <div className="w-full flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-4 lg:py-5 gap-3">
 
           {/* 桌面端：1260x350 零交叉流程图 */}
           <div className="hidden lg:flex items-center justify-center min-h-0">
@@ -359,11 +475,11 @@ export const AgentCloudShieldSection: React.FC = () => {
               className="w-full h-full select-none block"
               preserveAspectRatio="xMidYMid meet"
               role="img"
-              aria-label="代理审核流程图：01系统派单随机分配且同代理不连审，02系统审核基于佣金系统审核六维自动识别，03人工审核线上留痕并补齐原始数据，经机审人审比对网关判断，结果一致正常出佣归档，系统判高危而人工放行则在02达标后触发04违规预警与复核；下方持续校准并联动2.0会员云盾结果"
+              aria-label="代理审核流程图：01系统派单随机分配且同代理不连审，02系统审核基于三类定性结果与五项识别过程交叉矩阵自动识别，03人工审核线上留痕并补齐原始数据，经机审人审比对网关判断，结果一致正常出佣归档，系统判高危而人工放行则在02达标后触发04违规预警与复核；下方比对偏差样本持续校准规则权重与特征维度"
             >
               {/* 01 系统派单 (x=24..214, cy=146) */}
               <g>
-                <rect x="24" y="96" width="190" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.2" />
+                <rect x="24" y="96" width="190" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                 <text x="119" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   01 · 已解决
                 </text>
@@ -376,12 +492,12 @@ export const AgentCloudShieldSection: React.FC = () => {
               </g>
 
               {/* 01 -> 02 */}
-              <line x1="214" y1="146" x2="254" y2="146" stroke="#52504c" strokeWidth="1.25" />
+              <line x1="214" y1="146" x2="254" y2="146" stroke="#52504c" strokeWidth="1" />
               <polygon points="253.5,143 260,146 253.5,149" fill="#52504c" />
 
               {/* 02 系统审核 (x=260..470, cy=146) */}
               <g>
-                <rect x="260" y="96" width="210" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.4" />
+                <rect x="260" y="96" width="210" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                 <text x="365" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   02 · 需完善（核心门控）
                 </text>
@@ -389,12 +505,12 @@ export const AgentCloudShieldSection: React.FC = () => {
                   系统审核
                 </text>
                 <text x="365" y="178" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                  系统规则 · 六维自动识别
+                  3 类结果 × 5 项过程矩阵
                 </text>
               </g>
 
               {/* 02 远期高准确率后直出目标线（上轨虚线） */}
-              <path d="M 365 96 V 42 H 996" fill="none" stroke="#1a365d" strokeWidth="1.1" strokeDasharray="5 4" />
+              <path d="M 365 96 V 42 H 996" fill="none" stroke="#1a365d" strokeWidth="1" strokeDasharray="5 4" />
               <polygon points="995.5,39 1002,42 995.5,45" fill="#1a365d" />
               <rect x="444" y="30" width="290" height="22" fill="#fcfcfb" />
               <text x="589" y="46" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
@@ -402,7 +518,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               </text>
 
               {/* 02 -> 03 */}
-              <line x1="470" y1="146" x2="516" y2="146" stroke="#52504c" strokeWidth="1.25" />
+              <line x1="470" y1="146" x2="516" y2="146" stroke="#52504c" strokeWidth="1" />
               <polygon points="515.5,143 522,146 515.5,149" fill="#52504c" />
               <text x="496" y="135" textAnchor="middle" fill="#52504c" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 复核
@@ -410,7 +526,7 @@ export const AgentCloudShieldSection: React.FC = () => {
 
               {/* 03 人工审核 (x=522..722, cy=146) */}
               <g>
-                <rect x="522" y="96" width="200" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.2" />
+                <rect x="522" y="96" width="200" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                 <text x="622" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   03 · 已解决
                 </text>
@@ -423,7 +539,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               </g>
 
               {/* 03 -> 比对网关 */}
-              <line x1="722" y1="146" x2="768" y2="146" stroke="#52504c" strokeWidth="1.25" />
+              <line x1="722" y1="146" x2="768" y2="146" stroke="#52504c" strokeWidth="1" />
               <polygon points="767.5,143 774,146 767.5,149" fill="#52504c" />
 
               {/* 比对网关钻石 (cx=852, cy=146) */}
@@ -432,7 +548,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                   points="852,92 930,146 852,200 774,146"
                   fill="#fcfcfb"
                   stroke="#1a365d"
-                  strokeWidth="1.5"
+                  strokeWidth="1"
                 />
                 <text x="852" y="141" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   机审人审
@@ -443,14 +559,14 @@ export const AgentCloudShieldSection: React.FC = () => {
               </g>
 
               {/* 网关(结果一致) -> 正常归档 (上右 x=1002, y=18..76) */}
-              <path d="M 852 92 V 56 H 996" fill="none" stroke="#52504c" strokeWidth="1.2" />
+              <path d="M 852 92 V 56 H 996" fill="none" stroke="#52504c" strokeWidth="1" />
               <polygon points="995.5,53 1002,56 995.5,59" fill="#52504c" />
               <text x="926" y="72" textAnchor="middle" fill="#52504c" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 判定一致
               </text>
 
               <g>
-                <rect x="1002" y="20" width="234" height="66" fill="#fcfcfb" stroke="#141413" strokeWidth="1.3" />
+                <rect x="1002" y="20" width="234" height="66" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
                 <text x="1119" y="48" textAnchor="middle" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   正常出佣归档
                 </text>
@@ -460,14 +576,14 @@ export const AgentCloudShieldSection: React.FC = () => {
               </g>
 
               {/* 网关(系统高危 / 人工放行) -> 04 违规预警 (虚线，待 02 达标启用) */}
-              <line x1="930" y1="146" x2="996" y2="146" stroke="#52504c" strokeWidth="1.35" strokeDasharray="5 3" />
+              <line x1="930" y1="146" x2="996" y2="146" stroke="#52504c" strokeWidth="1" strokeDasharray="5 3" />
               <polygon points="995.5,143 1002,146 995.5,149" fill="#52504c" />
               <text x="963" y="135" textAnchor="middle" fill="#52504c" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 偏差
               </text>
 
               <g>
-                <rect x="1002" y="96" width="234" height="100" fill="#fcfcfb" stroke="#52504c" strokeWidth="1.3" strokeDasharray="5 3" />
+                <rect x="1002" y="96" width="234" height="100" fill="#fcfcfb" stroke="#52504c" strokeWidth="1" strokeDasharray="5 3" />
                 <text x="1119" y="128" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   04 · 未解决（待解锁）
                 </text>
@@ -479,16 +595,16 @@ export const AgentCloudShieldSection: React.FC = () => {
                 </text>
               </g>
 
-              {/* 底部反馈闭环：校准 02 系统审核规则 & 联动 2.0 */}
-              <path d="M 1119 196 V 230 H 365 V 202" fill="none" stroke="#c7c4bc" strokeWidth="1.1" strokeDasharray="4 3" />
+              {/* 底部反馈闭环：校准 02 系统审核规则 */}
+              <path d="M 1119 196 V 230 H 365 V 202" fill="none" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 3" />
               <polygon points="362,203 365,196 368,203" fill="#9c968c" />
               <g>
                 <rect x="24" y="256" width="1212" height="68" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
                 <text x="46" y="295" textAnchor="start" fill="#1a365d" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  持续校准与跨章联动
+                  持续校准与策略迭代
                 </text>
                 <text x="232" y="295" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                  接入 2.0 会员云盾下级违规结果 → 持续校准 02 规则权重与特征维度
+                  比对偏差样本反哺特征调优 → 持续校准 02 规则权重与特征维度
                 </text>
                 <text x="760" y="295" textAnchor="start" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   → 准确率达标后解锁 04 违规预警
@@ -498,11 +614,11 @@ export const AgentCloudShieldSection: React.FC = () => {
           </div>
 
           {/* 移动端 / 平板端纵向流程图 */}
-          <div className="lg:hidden bg-[#fcfcfb] border-t border-b border-[#d6d3cc] divide-y divide-[#e7e4de] text-[14px]">
+          <div className="lg:hidden bg-[#fcfcfb] divide-y divide-[#eeebe4] text-[14px]">
             {processRows.map((row) => {
               const st = STATUS_STYLE[row.status];
               return (
-                <div key={`mobile-flow-${row.step}`} className="p-4 flex items-baseline justify-between gap-3">
+                <div key={`mobile-flow-${row.step}`} className="py-3.5 px-1 flex items-baseline justify-between gap-3">
                   <div>
                     <span className={`font-bold mr-2 tabular-nums ${st.text}`}>{row.step}</span>
                     <span className="font-bold text-[#141413]">{row.stage}</span>
@@ -515,6 +631,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               );
             })}
           </div>
+        </div>
         </div>
 
         {/* 逐环节对照总表 */}
@@ -585,7 +702,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           strategies={{
-            summary: "取消线下人工分单，全部改为[[系统随机分配]]并强制[[「同代理不连审」]]。",
+            summary: "取消线下人工分单，全部改为[[系统随机分配]]并强制「[[同代理不连审]]」。",
             points: [],
           }}
           outcomes={{
@@ -619,7 +736,7 @@ export const AgentCloudShieldSection: React.FC = () => {
         </ReportTableFrame>
       </section>
 
-      {/* ==================== 3.3 系统审核（含六维成熟度看板 + 维度 06 代理打负专项） ==================== */}
+      {/* ==================== 3.3 系统审核（含 3×5 结果×过程矩阵 + 代理打负专项） ==================== */}
       <section id="section-3.3" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
           title="3.3 系统审核"
@@ -630,15 +747,15 @@ export const AgentCloudShieldSection: React.FC = () => {
           problems={{
             summary: "过去佣金审核依赖人工逐条核对，耗时且[[不同人员的把握尺度不一致]]。",
             points: [
-              { label: "多站重复凑数", text: "同一人可在多个站点被反复用来凑数（如凑新增、凑活跃）。" },
+              { label: "多站拼凑数据", text: "同一人可在多个站点被反复拼凑新增与活跃数据（如小额凑单、突击注册）。" },
               { label: "隐蔽代理打负", text: "跨站关联复杂、隐蔽度高，传统人工方式识别难度大。" },
             ],
           }}
           strategies={{
-            summary: "围绕下级会员数据，从 [[6 个核心维度]]自动识别无效数据，并持续优化规则权重与特征维度。",
+            summary: "围绕「[[3 类定性]] × [[5 项过程]]」建立交叉矩阵，以过程特征自动判定刷子结果并持续校准权重。",
             points: [
-              { label: "已上线维度", text: "已上线[[成员风控、成员转代、凑新增活跃]] 3 项自动识别维度。" },
-              { label: "联动 2.0 输入", text: "待 [[2.0 会员云盾]] 稳定后引入下级违规结果，补齐关联与打负模型。" },
+              { label: "过程与结果已上线", text: "过程端已上线成员风控、成员转代、拼凑数据 3 项，自动判定[[业绩刷子、奖励刷子]]。" },
+              { label: "关联与打负补齐", text: "过程端补齐成员关联、代理关联 2 项规则，结果端推进[[代理打负]]专项建模。" },
             ],
           }}
           outcomes={{
@@ -647,81 +764,223 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
         />
 
-        {/* 上半部分：6 大核心维度按成熟度分层横向展开 */}
-        <div className="border-t border-t-[#141413] border-b border-b-[#141413] divide-y divide-[#d6d3cc] tabular-nums">
-          {commissionLanes.map((lane) => {
-            const itemGridClass =
-              lane.items.length === 3
-                ? "grid-cols-1 md:grid-cols-3"
-                : lane.items.length === 2
-                  ? "grid-cols-1 md:grid-cols-2"
-                  : "grid-cols-1";
+        {/* 上半部分：3×5 交叉矩阵（纵轴：3 类定性结果 × 横轴：01–05 识别过程） */}
+        {(() => {
+          const allAgentCells = agentOutcomeMatrixRows.flatMap((r) => Object.values(r.cells));
+          const agentStableCount = allAgentCells.filter((s) => s === 2).length;
+          const agentTuningCount = allAgentCells.filter((s) => s === 1).length;
+          const agentPendingCount = allAgentCells.filter((s) => s === "pending").length;
+          const agentNoneCount = allAgentCells.filter((s) => s === "none").length;
 
-            return (
-              <div
-                key={lane.key}
-                className="bg-transparent grid grid-cols-1 lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-x-8"
-              >
-                <div className="py-4.5 lg:py-5 border-b lg:border-b-0 border-[#e7e4de] flex flex-row lg:flex-col items-baseline lg:items-start justify-between gap-2">
-                  <div className="space-y-0.5">
-                    <div className={`text-[16px] font-bold ${lane.accent}`}>
-                      {lane.title}
-                    </div>
-                    <div className="text-[13px] text-[#52504c] leading-snug">
-                      {lane.subtitle}
-                    </div>
-                  </div>
-                  <span className={`text-[18px] font-bold whitespace-nowrap ${lane.accent}`}>
-                    {lane.count}
+          return (
+            <div className="report-exhibit-band space-y-2.5 bg-[#fcfcfb] tabular-nums">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 className="text-[16px] font-bold text-[#141413]">
+                  表 3.3 · 代理云盾 3 × 5 系统审核覆盖矩阵（定性结果 3 类 × 识别过程 01–05）
+                </h4>
+                <span className="text-[12.5px] text-[#52504c]">
+                  Harvey Ball 形状 + 文字双重编码 · 黑白打印可辨
+                </span>
+              </div>
+
+              <div className="border-t border-t-[#141413] border-b border-b-[#141413] pb-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 py-2.5 border-b border-[#e7e4de] text-[13.5px]">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-medium text-[#262523]">
+                  <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
+                    <AgentHarveyBall status={2} size={14} />
+                    <span>稳定可用（稳）</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-[#141413]">
+                    <AgentHarveyBall status={1} size={14} />
+                    <span>支持待优（优）</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-[#52504c]">
+                    <AgentHarveyBall status="pending" size={14} />
+                    <span>暂未覆盖（待）</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-[#66635e]">
+                    <span>—</span>
+                    <span>暂不涉及</span>
                   </span>
                 </div>
-
-                <div className="flex flex-col">
-                  <div
-                    className={`grid ${itemGridClass} divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]`}
-                  >
-                    {lane.items.map((dim) => (
-                      <div
-                        key={dim.step}
-                        className="py-4.5 lg:py-5 md:px-5 first:md:pl-0 last:md:pr-0 flex flex-col gap-1.5"
-                      >
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <div className="text-[15.5px] font-bold text-[#141413] leading-snug">
-                            <span className={`${lane.accent} text-[13.5px] font-semibold mr-1.5`}>
-                              {dim.step}
-                            </span>
-                            {dim.title}
-                          </div>
-                        </div>
-                        <p className="text-[14px] text-[#262523] leading-[1.66]">
-                          {dim.desc}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                  {lane.footnote && (
-                    <div className="py-2.5 border-t border-[#e7e4de] bg-transparent text-[13.5px] text-[#52504c]">
-                      {lane.footnote}
-                    </div>
-                  )}
+                <div className="text-[13px] text-[#52504c] whitespace-nowrap">
+                  <span className="font-semibold text-[#141413]">3 × 5 交叉项：</span>
+                  <span className="font-bold text-[#1a365d]">稳定 {agentStableCount}</span>
+                  <span className="mx-1.5 text-[#8a857d]">·</span>
+                  <span>待优 {agentTuningCount}</span>
+                  <span className="mx-1.5 text-[#8a857d]">·</span>
+                  <span className="font-bold text-[#141413]">待补 {agentPendingCount}</span>
+                  <span className="mx-1.5 text-[#8a857d]">·</span>
+                  <span>不涉及 {agentNoneCount}</span>
                 </div>
               </div>
-            );
-          })}
-        </div>
 
-        {/* 下半部分：维度 06「代理打负」专项展开 */}
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[900px] border-collapse table-fixed tabular-nums">
+                  <colgroup>
+                    <col className="w-[192px]" />
+                    {agentProcessCols.map((col) => (
+                      <col key={`ag-cg-${col.step}`} />
+                    ))}
+                    <col className="w-[62px]" />
+                  </colgroup>
+                  <thead>
+                    <tr className="bg-transparent">
+                      <th
+                        rowSpan={2}
+                        className="py-2 pl-0 pr-3 align-bottom text-left text-[13px] font-bold text-[#52504c] border-b border-[#141413] border-r border-r-[#ebe8e1]"
+                      >
+                        定性结果 ╲ 识别过程
+                      </th>
+                      <th
+                        colSpan={3}
+                        className="pt-1 pb-1.5 pl-2.5 pr-2 text-left text-[12px] font-bold text-[#1a365d] tracking-wide border-b border-[#d6d3cc]"
+                      >
+                        已上线 · 自动过程识别（3 项）
+                      </th>
+                      <th
+                        colSpan={2}
+                        className="pt-1 pb-1.5 pl-3 pr-2 text-left text-[12px] font-bold text-[#141413] tracking-wide border-b border-[#d6d3cc] border-l border-l-[#d6d3cc]"
+                      >
+                        补齐中 · 关联特征识别（2 项）
+                      </th>
+                      <th
+                        rowSpan={2}
+                        className="py-2 pl-2 pr-0 align-bottom text-right text-[12px] font-bold text-[#52504c] whitespace-nowrap border-b border-[#141413] border-l border-l-[#ebe8e1]"
+                      >
+                        已稳
+                      </th>
+                    </tr>
+                    <tr className="border-b border-[#141413] bg-transparent">
+                      {agentProcessCols.map((col, idx) => {
+                        const padClass =
+                          idx === 0
+                            ? "pl-2.5 pr-1.5"
+                            : idx === 3
+                            ? "pl-3 pr-1.5 border-l border-l-[#d6d3cc]"
+                            : "px-1.5";
+                        return (
+                          <th key={col.step} className={`py-2.5 ${padClass} text-center`}>
+                            <div
+                              className={`text-[12px] font-semibold leading-none ${
+                                col.status === 2 ? "text-[#1a365d]" : "text-[#52504c]"
+                              }`}
+                            >
+                              {col.step}·{col.statusTag}
+                            </div>
+                            <div className="text-[15px] font-bold text-[#141413] mt-1 leading-tight whitespace-nowrap">
+                              {col.title}
+                            </div>
+                          </th>
+                        );
+                      })}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {agentOutcomeMatrixRows.map((row, rIdx) => {
+                      const rowVals = Object.values(row.cells);
+                      const applicable = rowVals.filter((s) => s !== "none").length;
+                      const stable = rowVals.filter((s) => s === 2).length;
+                      const rowDivider =
+                        rIdx < agentOutcomeMatrixRows.length - 1
+                          ? "border-b border-[#eeebe4]"
+                          : "border-b border-[#d6d3cc]";
+
+                      return (
+                        <tr key={row.id} className="h-[58px]">
+                          <td
+                            className={`py-2 pl-0 pr-3 border-r border-r-[#ebe8e1] align-middle ${rowDivider}`}
+                          >
+                            <div className="flex items-baseline gap-2 whitespace-nowrap">
+                              <span
+                                className={`text-[12px] font-bold ${
+                                  row.statusTone === "active" ? "text-[#1a365d]" : "text-[#52504c]"
+                                }`}
+                              >
+                                {row.step}
+                              </span>
+                              <span className="text-[15px] font-bold text-[#141413]">
+                                {row.label}
+                              </span>
+                            </div>
+                            <div className="text-[12px] text-[#52504c] leading-tight mt-0.5 whitespace-nowrap">
+                              {row.statusTag}
+                            </div>
+                          </td>
+                          {agentProcessCols.map((col, idx) => {
+                            const padClass =
+                              idx === 0
+                                ? "pl-2.5 pr-1.5"
+                                : idx === 3
+                                ? "pl-3 pr-1.5 border-l border-l-[#d6d3cc]"
+                                : "px-1.5";
+                            return (
+                              <td
+                                key={`${row.id}-${col.key}`}
+                                className={`py-1.5 ${padClass} h-[58px] align-middle ${rowDivider}`}
+                              >
+                                {renderAgentMatrixCell(row.cells[col.key])}
+                              </td>
+                            );
+                          })}
+                          <td
+                            className={`py-1.5 pl-2 pr-0 text-right font-semibold text-[13px] text-[#52504c] whitespace-nowrap border-l border-l-[#ebe8e1] align-middle ${rowDivider}`}
+                          >
+                            {stable}/{applicable}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                    <tr>
+                      <td className="py-3 pl-0 pr-3 font-bold text-[13.5px] text-[#52504c] whitespace-nowrap border-r border-r-[#ebe8e1] align-top">
+                        过程口径
+                      </td>
+                      {agentProcessCols.map((col, idx) => {
+                        const padClass =
+                          idx === 0
+                            ? "pl-2.5 pr-2"
+                            : idx === 3
+                            ? "pl-3 pr-2 border-l border-l-[#d6d3cc]"
+                            : "px-2 border-l border-l-[#ebe8e1]";
+                        return (
+                          <td
+                            key={`desc-${col.step}`}
+                            className={`py-3 ${padClass} align-top text-[12.5px] text-[#52504c] leading-[1.58]`}
+                          >
+                            {col.desc}
+                          </td>
+                        );
+                      })}
+                      <td className="py-3 pl-2 pr-0 text-right text-[12px] text-[#66635e] border-l border-l-[#ebe8e1] align-top">
+                        —
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              </div>
+            </div>
+          );
+        })()}
+
+        <p className="report-no-underline text-[13.5px] text-[#52504c] leading-relaxed tabular-nums">
+          {highlightNumbers(
+            "注：横轴 01–05 为识别过程信号，纵轴为三类最终定性结果；「业绩刷子、奖励刷子」已依托 01–03 过程稳定自动判定，04–05 关联特征补齐中；「代理打负」隐蔽性强，已转入下方五维专项建模。"
+          )}
+        </p>
+
+        {/* 下半部分：结果 03「代理打负」专项展开 */}
         <div className="report-module-stack pt-2">
           <ReportSubmoduleHeader
             title={
               <span className="inline-flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                <span className="text-[#141413] font-bold">维度 06 专项</span>
+                <span className="text-[#141413] font-bold">结果专项</span>
                 <span>研究「代理打负」识别模型</span>
               </span>
             }
             rightContent={
               <span className="text-[13.5px] text-[#52504c]">
-                相对前 5 项逻辑更复杂 · 隐蔽性更强 · 需单独建模
+                定性结果最隐蔽项 · 依托前置过程信号单独建模
               </span>
             }
           />
@@ -730,11 +989,11 @@ export const AgentCloudShieldSection: React.FC = () => {
             <div className="text-[14px] font-semibold text-[#52504c]">
               两类重点研究场景
             </div>
-            <div className="border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
+            <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
               {negativePlayScenarios.map((sc) => (
                 <div
                   key={sc.id}
-                  className={`${sc.topBorder} py-5 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-3.5`}
+                  className="py-5 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-3.5"
                 >
                   <div className="space-y-3.5">
                     <div className="flex items-baseline justify-between gap-2">
@@ -760,9 +1019,9 @@ export const AgentCloudShieldSection: React.FC = () => {
                       </div>
 
                       <div className="flex-1 flex flex-col items-center gap-0.5 min-w-[44px] max-w-[100px]" aria-hidden="true">
-                        <span className={`text-[11.5px] font-semibold ${sc.accent}`}>对冲流向</span>
+                        <span className={`text-[12px] font-semibold ${sc.accent}`}>对冲流向</span>
                         <div className="w-full flex items-center gap-1">
-                          <span className={`h-[1.5px] flex-1 ${sc.arrowColor}`} />
+                          <span className={`h-[1px] flex-1 ${sc.arrowColor}`} />
                           <span className={`text-[14px] leading-none font-bold ${sc.accent}`}>
                             ›
                           </span>
@@ -782,7 +1041,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="pt-2.5 border-t border-[#e7e4de] text-[13px] text-[#52504c]">
+                  <div className="pt-2.5 border-t border-[#f0ede6] text-[13px] text-[#52504c]">
                     <span className={`font-semibold mr-1.5 ${sc.accent}`}>取证边界</span>
                     <span>{sc.boundary}</span>
                   </div>
@@ -834,7 +1093,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                   代理打负异常评分
                 </div>
                 <p className="text-[13.5px] text-[#52504c] leading-[1.64]">
-                  高置信组合转入人工专审复核，并与 2.0 会员云盾结果联动校验，达标后启用违规预警。
+                  高置信组合转入人工专审复核，并持续反哺特征权重校准，达标后启用违规预警。
                 </p>
               </div>
             </div>
@@ -916,21 +1175,21 @@ export const AgentCloudShieldSection: React.FC = () => {
             <div className="text-[12.5px] font-bold text-[#1a365d]">输入一 · 系统侧</div>
             <div className="text-[16px] font-bold text-[#141413]">02 系统审核判定</div>
             <p className="text-[13.5px] text-[#52504c] leading-[1.65]">
-              输出每笔代理佣金单的机审风险结论（含 6 维识别与打负评分）。
+              输出每笔佣金单机审结论，覆盖 5 项过程与 3 类结果。
             </p>
           </div>
           <div className="py-4.5 md:px-6 space-y-1">
             <div className="text-[12.5px] font-bold text-[#1a365d]">输入二 · 人工侧</div>
             <div className="text-[16px] font-bold text-[#141413]">03 人工审核结果</div>
             <p className="text-[13.5px] text-[#52504c] leading-[1.65]">
-              与系统结论逐单比对，识别「系统判高危、人工选择放行」的偏差单。
+              与系统结论逐单比对，识别「判高危却放行」的偏差单。
             </p>
           </div>
           <div className="py-4.5 md:pl-6 space-y-1">
             <div className="text-[12.5px] font-bold text-[#52504c]">启用门控 · 待解锁</div>
             <div className="text-[16px] font-bold text-[#141413]">标记预警并复核</div>
             <p className="text-[13.5px] text-[#52504c] leading-[1.65]">
-              待「02 系统审核」准确率提升至高精度标准后正式启用，防止漏审与人为违规放行。
+              待 02 系统审核达标后正式启用，防范漏审与违规放行。
             </p>
           </div>
         </div>
@@ -939,7 +1198,7 @@ export const AgentCloudShieldSection: React.FC = () => {
       {/* 05 后续重点 */}
       <ChapterNextFocusSection
         sectionId="section-3.0-next-focus"
-        summary="下一阶段重点聚焦 [[02 系统审核]]准确率提升：补齐成员与代理关联规则、推进维度 06「代理打负」建模并联动 [[2.0 会员云盾]]结果；达标后正式解锁 [[04 违规预警]]。"
+        summary="下一阶段重点聚焦 02 系统审核[[准确率提升]]：补齐过程端成员与代理关联规则，并推进结果端「代理打负」专项建模；达标后正式解锁 [[04 违规预警]]。"
       />
     </div>
   );

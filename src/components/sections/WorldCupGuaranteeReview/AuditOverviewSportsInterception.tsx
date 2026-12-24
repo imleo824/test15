@@ -40,7 +40,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">{title}</h5>
         <div className="flex items-center gap-4 text-[13.5px] text-[#52504c] tabular-nums">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full border-2 border-[#66635e] bg-[#fcfcfb]" />
+            <span className="w-2.5 h-2.5 rounded-full border border-[#66635e] bg-[#fcfcfb]" />
             <span>Q2</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
@@ -74,11 +74,11 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                   title="Q3 综合基准 6.60%"
                 />
                 <div
-                  className={`absolute h-[2.5px] ${item.positive ? "bg-[#1a365d]" : "bg-[#52504c]"}`}
+                  className={`absolute h-[1.5px] ${item.positive ? "bg-[#1a365d]" : "bg-[#52504c]"}`}
                   style={{ left: `${leftPos}%`, width: `${widthPos}%` }}
                 />
                 <span
-                  className="absolute w-2.5 h-2.5 rounded-full border-2 border-[#66635e] bg-[#fcfcfb] -translate-x-1/2"
+                  className="absolute w-2.5 h-2.5 rounded-full border border-[#66635e] bg-[#fcfcfb] -translate-x-1/2"
                   style={{ left: `${q2Pos}%` }}
                   title={`Q2: ${item.q2.toFixed(2)}%`}
                 />
@@ -271,7 +271,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(
-            "[[批量打水为体育拦截主要构成]]：Q3 体育拦截 [[13,870.01 万]] 中，[[批量打水占 83.44%]]；结合先 C 后 B 与降赔联动，Q4 综合体育拦截率由 [[6.60% 降至 6.32%]]。"
+            "[[批量打水为主]]：Q3 体育拦截 [[13,870.01 万]]中，批量打水占 [[83.44%]]；结合先 C 后 B 与降赔联动，Q4 综合体育拦截率由 6.60% 降至 [[6.32%]]。"
           )}
         </p>
       </div>
@@ -301,8 +301,8 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             </div>
           </div>
         </div>
-        <p className="text-[15px] text-[#262523] leading-[1.7] border-t border-[#eeebe4] pt-3.5">
-          {highlightNumbers("套利主要集中于盘口赔率差和小联赛，经团伙排查并采取[[降水、延迟放款、扣盈利封号]]后，各系别与场馆拦截率保持平稳；综合体育拦截率由 Q1 [[6.38%]]、Q3 赛事高峰 [[6.60%]]，在 Q4 先 C 后 B 上线运行后回落至 [[6.32%]]。")}
+        <p className="text-[15px] text-[#262523] leading-[1.7] border-t border-[#f0ede6] pt-3">
+          {highlightNumbers("套利主要集中于盘口赔率差和小联赛，经团伙排查并采取[[降水、延迟放款、扣盈利封号]]后，各系别与场馆拦截率保持平稳；综合体育拦截率由 Q1 6.38%、Q3 赛事高峰 6.60%，在 Q4 先 C 后 B 上线运行后回落至 [[6.32%]]。")}
         </p>
       </div>
 
@@ -321,7 +321,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         </div>
       </div>
 
-      <div className="report-module-stack pt-4 border-t border-[#d6d3cc]">
+      <div className="report-module-stack">
         <ReportSubmoduleHeader
           title="附表 · 体育拦截分类与站点明细（Q3 · 万元）"
           rightContent="明细核对 · 10 站 / 13,870.01 万"
@@ -331,7 +331,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
             <thead>
               <tr className="font-semibold text-[#141413]">
-                <th rowSpan={3} className="py-2.5 px-3 text-left">站点</th>
+                <th rowSpan={3} className="py-2.5 pl-0 pr-3 text-left">站点</th>
                 <th rowSpan={3} className="py-2.5 pl-2 pr-4 text-right text-[#141413]">合计</th>
                 <th colSpan={6} className="text-center py-2 px-1.5">体育打水</th>
                 <th colSpan={4} className="text-center py-2 px-1.5">出货</th>
@@ -352,7 +352,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                   const isLastCol = index === categoryDetailColumns.length - 1;
                   return [
                     <th key={`${index}-amount`} className="text-right py-1.5 px-1">金额</th>,
-                    <th key={`${index}-pct`} className={`text-right py-1.5 pl-1 ${!isLastCol ? "pr-4" : "pr-3"}`}>占比</th>,
+                    <th key={`${index}-pct`} className={`text-right py-1.5 pl-1 ${!isLastCol ? "pr-4" : "pr-0"}`}>占比</th>,
                   ];
                 })}
               </tr>
@@ -362,7 +362,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                 const isMain = row.col1_pct && parseFloat(row.col1_pct) > 30;
                 return (
                   <tr key={idx}>
-                    <td className="text-left font-semibold text-[#141413] py-2.5 px-3">{row.site}</td>
+                    <td className="text-left font-semibold text-[#141413] py-2.5 pl-0 pr-3">{row.site}</td>
                     <td className="text-right tabular-nums font-semibold text-[#141413] py-2.5 pl-2 pr-4">{getCategoryDetailRowTotal(row)}</td>
                     {categoryDetailColumns.flatMap((_, columnIndex) => {
                       const key = `col${columnIndex + 1}`;
@@ -371,7 +371,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
 
                       return [
                         <td key={`${row.site}-${key}-amount`} className={`text-right tabular-nums py-2.5 px-1 ${isCol1 && isMain ? "font-semibold text-[#141413]" : "text-[#262523]"}`}>{row[`${key}_amt` as keyof typeof row]}</td>,
-                        <td key={`${row.site}-${key}-pct`} className={`text-right tabular-nums py-2.5 pl-1 ${!isLastCol ? "pr-4" : "pr-3"} ${isCol1 && isMain ? "font-semibold text-[#141413]" : "text-[#52504c]"}`}>{row[`${key}_pct` as keyof typeof row]}</td>,
+                        <td key={`${row.site}-${key}-pct`} className={`text-right tabular-nums py-2.5 pl-1 ${!isLastCol ? "pr-4" : "pr-0"} ${isCol1 && isMain ? "font-semibold text-[#141413]" : "text-[#52504c]"}`}>{row[`${key}_pct` as keyof typeof row]}</td>,
                       ];
                     })}
                   </tr>
@@ -380,23 +380,23 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             </tbody>
             <tfoot className="tabular-nums text-[#141413] font-semibold">
               <tr className="bg-transparent">
-                <td className="text-left font-semibold py-2.5 px-3">合计</td>
+                <td className="text-left font-semibold py-2.5 pl-0 pr-3">合计</td>
                 <td className="text-right tabular-nums text-[#141413] font-semibold py-2.5 pl-2 pr-4">{categoryDetailSubtotal.total}</td>
                 {categoryDetailSubtotal.columns.flatMap((amount, index) => {
                   const isLastCol = index === categoryDetailSubtotal.columns.length - 1;
                   return [
                     <td key={`subtotal-${index}-amount`} className="text-right tabular-nums text-[#262523] py-2.5 px-1">{amount}</td>,
-                    <td key={`subtotal-${index}-pct`} className={`text-right tabular-nums text-[#52504c] py-2.5 pl-1 ${!isLastCol ? "pr-4" : "pr-3"}`}>100%</td>,
+                    <td key={`subtotal-${index}-pct`} className={`text-right tabular-nums text-[#52504c] py-2.5 pl-1 ${!isLastCol ? "pr-4" : "pr-0"}`}>100%</td>,
                   ];
                 })}
               </tr>
               <tr className="bg-transparent font-semibold">
-                <td className="text-left font-semibold py-2.5 px-3 text-[#141413]">占总计比</td>
+                <td className="text-left font-semibold py-2.5 pl-0 pr-3 text-[#141413]">占总计比</td>
                 <td className="text-right tabular-nums font-semibold text-[#1a365d] py-2.5 pl-2 pr-4">{categoryDetailTotalPct.total}</td>
                 {categoryDetailTotalPct.columns.map((pct, index) => {
                   const isLastCol = index === categoryDetailTotalPct.columns.length - 1;
                   return (
-                    <td key={`total-${index}`} colSpan={2} className={`text-right tabular-nums py-2.5 pl-1 ${!isLastCol ? "pr-4" : "pr-3"} ${index === 0 ? "font-bold text-[#1a365d]" : "text-[#262523]"}`}>{pct}</td>
+                    <td key={`total-${index}`} colSpan={2} className={`text-right tabular-nums py-2.5 pl-1 ${!isLastCol ? "pr-4" : "pr-0"} ${index === 0 ? "font-bold text-[#1a365d]" : "text-[#262523]"}`}>{pct}</td>
                   );
                 })}
               </tr>

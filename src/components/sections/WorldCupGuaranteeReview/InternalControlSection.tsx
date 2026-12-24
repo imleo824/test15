@@ -33,7 +33,7 @@ const sensitiveMonitorRows = [
     item: "平台参数修改",
     metric: "52 条",
     trend: "核验未见异常",
-    detail: "覆盖返水比例、财务费率、代理分红与存提配置变更，[[核验未见异常]]。",
+    detail: "覆盖返水比例、财务费率、代理分红与存提配置变更，核验未见异常。",
     tone: "neutral" as const,
   },
   {
@@ -47,7 +47,7 @@ const sensitiveMonitorRows = [
     item: "后台登录监测",
     metric: "742+ 常用IP",
     trend: "异常跳跃 179 条",
-    detail: "含 8 月 29 日高频切 IP [[110 条]]及 VPN 节点跳跃，[[异常 IP 均已拉黑]]。",
+    detail: "含 8 月 29 日高频切 IP 110 条及 VPN 节点跳跃，[[异常 IP 均已拉黑]]。",
     tone: "neutral" as const,
   },
   {
@@ -152,7 +152,7 @@ export const InternalControlSection: React.FC = () => {
         </ReportTableFrame>
         <p className="report-no-underline text-[14px] text-[#52504c] leading-relaxed tabular-nums">
           {highlightNumbers(
-            "注：以上为 Q3 基准监测数据；Q4 复核较 Q3 有所回落——全站明文回显降至日均 [[0–2 条]]、红利类型错派降至 118 人（[[2.65 万]]）、红利流水错派环比下降 [[28.2%]] 至 822 人（12.30 万），数据导出降至 [[38,400 次]]（[[监测内未发现泄露]]）。"
+            "注：以上为 Q3 基准监测数据；Q4 复核较 Q3 有所回落——全站明文回显降至日均 [[0–2 条]]、红利类型错派降至 118 人（2.65 万）、红利流水错派环比降 [[28.2%]] 至 822 人（12.30 万），数据导出降至 38,400 次（[[监测内未发现泄露]]）。"
           )}
         </p>
       </div>

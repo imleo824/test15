@@ -266,7 +266,7 @@ export const CloudShieldReportSection: React.FC = () => {
             输入账号直接展示云盾报告，减少跨页面查询汇总
           </div>
           <p className="text-[14.5px] text-[#262523] leading-[1.7]">
-            {highlightNumbers("替代过去在会员、输赢、关联、红利、风控标签等多模块反复切换汇总的方式，[[单账号一页呈现主要判定依据]]。")}
+            {highlightNumbers("替代过去在会员、输赢、关联、红利、风控标签等多模块反复切换汇总的方式，单账号一页呈现[[主要判定依据]]。")}
           </p>
         </div>
 
@@ -278,15 +278,15 @@ export const CloudShieldReportSection: React.FC = () => {
             默认查阅同一份报告，统一判定尺度
           </div>
           <p className="text-[14.5px] text-[#262523] leading-[1.7]">
-            {highlightNumbers("统一报告模板与风险指标，[[按同一事实与等级口径判定，减少主观差异]]。")}
+            {highlightNumbers("统一报告模板与风险指标，按[[同一事实与口径]]判定，减少主观差异。")}
           </p>
         </div>
       </div>
 
       {/* 单页完整云盾报告示意（开放纸面 Booktabs 档案样张） */}
-      <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] divide-y divide-[#d6d3cc] tabular-nums">
+      <div className="space-y-2.5 tabular-nums">
         {/* 顶栏 + 样张声明 + 风险判定摘要 */}
-        <div className="bg-transparent py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex flex-wrap items-baseline gap-2.5">
             <span className="text-[12px] font-semibold tracking-wide text-[#52504c]">
               [样张示例]
@@ -307,9 +307,10 @@ export const CloudShieldReportSection: React.FC = () => {
           </div>
         </div>
 
+        <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] divide-y divide-[#d6d3cc]">
         {/* 1. 基本信息 */}
-        <div>
-          <div className="bg-transparent py-2.5 border-b border-[#e7e4de] flex items-baseline justify-between gap-2 text-[14.5px] font-bold text-[#141413]">
+        <div className="pt-3">
+          <div className="bg-transparent py-1.5 flex items-baseline justify-between gap-2 text-[14.5px] font-bold text-[#141413]">
             <span>01 · 基本信息</span>
             <span className="text-[13.5px] font-semibold text-[#141413]">风险评级：风险较高</span>
           </div>
@@ -339,23 +340,23 @@ export const CloudShieldReportSection: React.FC = () => {
               <div className="text-[#52504c] mb-0.5">主玩游戏</div>
               <div className="font-semibold text-[#141413]">体育</div>
             </div>
-            <div className="col-span-2 sm:col-span-1 lg:col-span-2 pt-2.5 border-t border-[#e7e4de]">
+            <div className="col-span-2 sm:col-span-1 lg:col-span-2 pt-2.5 border-t border-[#f0ede6]">
               <div className="text-[#52504c] mb-0.5">
                 账号注册时间 <span className="text-[#1a365d] ml-1">1年11月26天</span>
               </div>
               <div className="text-[#141413]">2024-12-10 14:32:18</div>
             </div>
-            <div className="pt-2.5 border-t border-[#e7e4de]">
+            <div className="pt-2.5 border-t border-[#f0ede6]">
               <div className="text-[#52504c] mb-0.5">
                 最近登录时间 <span className="text-[#52504c] font-semibold ml-1">5天未登录</span>
               </div>
               <div className="text-[#141413]">2026-12-01 12:45:36</div>
             </div>
-            <div className="pt-2.5 border-t border-[#e7e4de]">
+            <div className="pt-2.5 border-t border-[#f0ede6]">
               <div className="text-[#52504c] mb-0.5">最近存款时间</div>
               <div className="text-[#141413]">2026-11-30 19:28:42</div>
             </div>
-            <div className="pt-2.5 border-t border-[#e7e4de]">
+            <div className="pt-2.5 border-t border-[#f0ede6]">
               <div className="text-[#52504c] mb-0.5">最近提款时间</div>
               <div className="text-[#141413]">2026-12-01 12:18:56</div>
             </div>
@@ -363,8 +364,8 @@ export const CloudShieldReportSection: React.FC = () => {
         </div>
 
         {/* 2. 输赢信息 */}
-        <div>
-          <div className="bg-transparent py-2.5 border-b border-[#e7e4de] flex items-center justify-between text-[14.5px] font-bold text-[#141413]">
+        <div className="pt-2.5">
+          <div className="bg-transparent py-1.5 flex items-center justify-between text-[14.5px] font-bold text-[#141413]">
             <span>02 · 输赢信息</span>
             <span className="text-[13.5px] font-normal text-[#52504c]">支持下钻明细</span>
           </div>
@@ -407,8 +408,8 @@ export const CloudShieldReportSection: React.FC = () => {
         </div>
 
         {/* 3. 关联信息 */}
-        <div>
-          <div className="bg-transparent py-2.5 border-b border-[#e7e4de] flex items-center justify-between text-[14.5px] font-bold text-[#141413]">
+        <div className="pt-2.5">
+          <div className="bg-transparent py-1.5 flex items-center justify-between text-[14.5px] font-bold text-[#141413]">
             <span>03 · 关联信息</span>
             <span className="text-[13.5px] font-normal text-[#52504c]">支持下钻明细</span>
           </div>
@@ -451,8 +452,8 @@ export const CloudShieldReportSection: React.FC = () => {
         </div>
 
         {/* 4. 红利信息 */}
-        <div>
-          <div className="bg-transparent py-2.5 border-b border-[#e7e4de] flex items-center justify-between text-[14.5px] font-bold text-[#141413]">
+        <div className="pt-2.5">
+          <div className="bg-transparent py-1.5 flex items-center justify-between text-[14.5px] font-bold text-[#141413]">
             <span>04 · 红利信息</span>
             <span className="text-[13.5px] font-normal text-[#52504c]">支持下钻明细</span>
           </div>
@@ -503,8 +504,8 @@ export const CloudShieldReportSection: React.FC = () => {
         </div>
 
         {/* 5. 风控信息（风险标签 × 扣款记录并列 + 重要备注通栏） */}
-        <div>
-          <div className="bg-transparent py-2.5 border-b border-[#e7e4de] text-[14.5px] font-bold text-[#141413]">
+        <div className="pt-2.5">
+          <div className="bg-transparent py-1.5 text-[14.5px] font-bold text-[#141413]">
             <span>05 · 风控信息（标签 · 扣款记录 · 重要备注）</span>
           </div>
 
@@ -562,6 +563,7 @@ export const CloudShieldReportSection: React.FC = () => {
                 </table>
               </div>
             </div>
+          </div>
           </div>
         </div>
       </div>

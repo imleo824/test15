@@ -120,7 +120,7 @@
 
   .report-shell a:focus-visible,
   .report-shell button:focus-visible {
-    outline: 1.5px solid var(--report-accent);
+    outline: 1px solid var(--report-accent);
     outline-offset: 2px;
   }
 
@@ -146,12 +146,11 @@
   .report-section-stack {
     display: flex;
     flex-direction: column;
-    gap: 116px;
+    gap: 108px;
   }
 
   .report-section-stack > section + section {
-    border-top: 0;
-    padding-top: 24px;
+    padding-top: 16px;
   }
 
   .report-chapter-block {
@@ -226,13 +225,13 @@
      4. 标题层级（纯墨色 + 1px 细线，杜绝粗彩条）
      ========================================================================== */
   .report-chapter-title {
-    padding: 20px 0 4px;
+    padding: 8px 0 4px;
     margin: 0;
   }
 
   .report-chapter-title > div:first-child {
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--report-ink);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--report-ink-deep);
   }
 
   .report-shell .report-section-stack > section:first-child .report-chapter-title {
@@ -250,12 +249,13 @@
   }
 
   .report-chapter-title > p {
-    max-width: 78ch;
+    width: 100%;
+    max-width: none;
   }
 
   .report-section-header {
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--report-line);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--report-hairline-v);
     margin-bottom: 0;
   }
 
@@ -352,7 +352,7 @@
     color: inherit;
     font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
-    font-weight: 600;
+    font-weight: inherit;
     display: inline;
     white-space: nowrap;
   }
@@ -382,13 +382,12 @@
   }
 
   /* ==========================================================================
-     6. 图表容器（直接排布于白纸之上，上下 1px 书线收口，去掉大块灰底盒）
+     6. 图表容器（直接落于纯白档案纸面，以极细淡线轻度界定信息块边界）
      ========================================================================== */
   .report-chart-card {
     background: transparent;
-    border-top: 1px solid var(--report-ink);
-    border-bottom: 1px solid var(--report-line);
-    padding: 18px 0 18px;
+    border-top: 1px solid var(--report-hairline-v);
+    padding: 14px 0 10px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -397,17 +396,17 @@
 
   @media (max-width: 640px) {
     .report-chart-card {
-      padding: 14px 0 14px;
+      padding: 10px 0 8px;
     }
   }
 
   .report-chart-card-head {
     display: flex;
-    align-items: flex-start;
+    align-items: baseline;
     justify-content: space-between;
     gap: 16px;
     padding-bottom: 4px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     min-height: 30px;
   }
 
@@ -618,6 +617,9 @@
 
 /* 打印与 PDF 导出规范 */
 @media print {
+  @page {
+    margin: 14mm 16mm;
+  }
   body {
     background: #ffffff !important;
     color: #000000 !important;
@@ -637,6 +639,12 @@
     page-break-after: always;
     border-bottom: 0 !important;
     padding-bottom: 0 !important;
+  }
+  .report-section-stack > section + section {
+    border-top: 0 !important;
+    padding-top: 0 !important;
+    break-before: page;
+    page-break-before: always;
   }
   .report-chapter-title,
   .report-section-header,

@@ -17,16 +17,16 @@ const securityMatrixRows: SecurityMatrixRow[] = [
     categoryTitle: "01 跨系统字段统一",
     name: "不同模块页面分散",
     status: "待处理",
-    risk: "敏感字段[[分散在多个业务页面]]，统一管控易遗漏，维护成本高。",
-    measure: "盘清字段分布、下线冗余页面，将敏感信息[[集中统一管控]]。",
+    risk: "敏感字段[[分散在多页面]]，统一管控易遗漏，维护成本高。",
+    measure: "盘清字段分布、下线冗余页面，将敏感信息[[集中管控]]。",
   },
   {
     categoryKey: "maintenance",
     categoryTitle: "01 跨系统字段统一",
     name: "独立系统（财务中台等）脱节",
     status: "待处理",
-    risk: "部分敏感字段位于[[财务中台等独立系统]]，分开维护易出现口径偏差与漏管。",
-    measure: "统一业务模块与财务中台等独立系统的[[字段标准与同步规则]]。",
+    risk: "部分敏感字段位于[[财务中台]]等独立系统，分开维护易出现口径偏差与漏管。",
+    measure: "统一业务模块与财务中台等独立系统的[[字段标准]]与同步规则。",
   },
   {
     categoryKey: "permission",
@@ -57,25 +57,25 @@ export const SecurityUpgradeSection: React.FC = () => {
       {/* 治理结构示意：分散维护态 → 集中收口态（纯纸面双侧对照，零盒中嵌盒） */}
       <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 grid grid-cols-1 lg:grid-cols-[1fr_44px_1fr] gap-y-5 lg:gap-y-0 items-stretch">
         {/* 左：当前分散态 */}
-        <div className="flex flex-col justify-between gap-3.5">
-          <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#141413]">
+        <div className="flex flex-col justify-between gap-3">
+          <div className="flex items-baseline justify-between gap-2">
             <span className="text-[15.5px] font-bold text-[#141413]">当前分散态</span>
             <span className="text-[13px] text-[#52504c]">口径不一 · 易漏管</span>
           </div>
-          <div className="grid grid-cols-2 divide-x divide-[#ebe8e1] border-t border-t-[#141413] border-b border-[#d6d3cc] text-[13.5px]">
-            <div className="divide-y divide-[#eeebe4] pr-3">
-              <div className="bg-[#fcfcfb] py-3 text-center font-semibold text-[#141413]">
+          <div className="grid grid-cols-2 divide-x divide-[#ebe8e1] text-[13.5px]">
+            <div className="divide-y divide-[#f0ede6] pr-3">
+              <div className="bg-[#fcfcfb] py-2.5 text-center font-semibold text-[#141413]">
                 多个业务页面分散
               </div>
-              <div className="bg-[#fcfcfb] py-3 text-center text-[#52504c]">
+              <div className="bg-[#fcfcfb] py-2.5 text-center text-[#52504c]">
                 非核心岗位可直查
               </div>
             </div>
-            <div className="divide-y divide-[#eeebe4] pl-3">
-              <div className="bg-[#fcfcfb] py-3 text-center font-semibold text-[#141413]">
+            <div className="divide-y divide-[#f0ede6] pl-3">
+              <div className="bg-[#fcfcfb] py-2.5 text-center font-semibold text-[#141413]">
                 财务中台独立维护
               </div>
-              <div className="bg-[#fcfcfb] py-3 text-center text-[#52504c]">
+              <div className="bg-[#fcfcfb] py-2.5 text-center text-[#52504c]">
                 各系统各自授权
               </div>
             </div>
@@ -88,20 +88,20 @@ export const SecurityUpgradeSection: React.FC = () => {
         </div>
 
         {/* 右：目标收口态 */}
-        <div className="flex flex-col justify-between gap-3.5">
-          <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#1a365d]">
+        <div className="flex flex-col justify-between gap-3">
+          <div className="flex items-baseline justify-between gap-2">
             <span className="text-[15.5px] font-bold text-[#1a365d]">目标收口态</span>
             <span className="text-[13px] text-[#52504c]">统一标准 · 最小权限</span>
           </div>
-          <div className="border-t border-t-[#141413] border-b border-[#d6d3cc]">
-            <div className="bg-[#1a365d] text-[#fcfcfb] px-4 py-3 text-center font-bold text-[13.5px]">
+          <div>
+            <div className="bg-[#fcfcfb] border-b border-[#ebe8e1] text-[#1a365d] px-4 py-2.5 text-center font-bold text-[13.5px]">
               统一敏感字段标准与同步规则（含财务中台）
             </div>
             <div className="grid grid-cols-2 divide-x divide-[#ebe8e1] text-[13.5px]">
-              <div className="bg-[#fcfcfb] py-3 pr-3 text-center font-semibold text-[#1a365d]">
+              <div className="bg-[#fcfcfb] py-2.5 pr-3 text-center font-semibold text-[#1a365d]">
                 仅核心专岗保留权限
               </div>
-              <div className="bg-[#fcfcfb] py-3 pl-3 text-center font-semibold text-[#1a365d]">
+              <div className="bg-[#fcfcfb] py-2.5 pl-3 text-center font-semibold text-[#1a365d]">
                 全量日志 + 定期清理
               </div>
             </div>

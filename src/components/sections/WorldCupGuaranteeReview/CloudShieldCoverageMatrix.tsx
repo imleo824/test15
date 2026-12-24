@@ -227,7 +227,7 @@ const HarveyBall: React.FC<{ status: CoverageStatus; size?: number }> = ({
 };
 
 const MatrixLegend: React.FC<{ summaryText: React.ReactNode }> = ({ summaryText }) => (
-  <div className="flex flex-wrap items-center justify-between gap-3 py-2.5 border-b border-[#141413] text-[13.5px]">
+  <div className="flex flex-wrap items-center justify-between gap-3 py-2.5 border-b border-[#e7e4de] text-[13.5px]">
     <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-medium text-[#262523]">
       <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
         <HarveyBall status={2} size={14} />
@@ -263,7 +263,7 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
 
   if (status === "pending") {
     return (
-      <div className="h-full w-full bg-transparent border border-dashed border-[#52504c] text-[#141413] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
+      <div className="h-full w-full bg-[#fcfcfb] border border-dashed border-[#66635e] text-[#141413] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
         <HarveyBall status="pending" size={isPillar ? 20 : 15} />
         <span className="text-[12px] font-bold leading-none">待</span>
       </div>
@@ -272,7 +272,7 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
 
   if (status === 1) {
     return (
-      <div className="h-full w-full bg-transparent text-[#141413] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
+      <div className="h-full w-full bg-[#fcfcfb] border border-[#1a365d] text-[#1a365d] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
         <HarveyBall status={1} size={isPillar ? 20 : 15} />
         <span className="text-[12px] font-semibold leading-none tabular-nums">
           {typeof degree === "number" ? `${degree}%` : "优"}
@@ -282,7 +282,7 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
   }
 
   return (
-    <div className="h-full w-full bg-[#1a365d] text-[#fcfcfb] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
+    <div className="h-full w-full bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
       <HarveyBall status={2} size={isPillar ? 20 : 15} />
       <span className="text-[12px] font-semibold leading-none tabular-nums">
         {typeof degree === "number" ? `${degree}%` : "稳"}
@@ -308,30 +308,30 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去依赖人工经验和几十条口头规则查作弊，[[覆盖有限，执行标准不统一]]。",
+          summary: "过去依赖人工经验和几十条口头规则查作弊，覆盖有限，[[执行标准不统一]]。",
           points: [
-            { label: "隐蔽套利难发现", text: "对打、藏分、打水、协议等手法变化多，[[人工难以完成跨站识别]]。" },
-            { label: "数据和系统基础薄弱", text: "原始数据分散、口径不一，部分业务仍停留在群聊和表格，[[系统支撑不足、规则难以直接执行]]。" },
+            { label: "隐蔽套利难发现", text: "对打、藏分、打水、协议等手法变化多，人工[[难完成跨站识别]]。" },
+            { label: "数据和系统基础薄弱", text: "原始数据分散、口径不一，部分业务仍停留在群聊和表格，[[规则难直接执行]]。" },
           ],
         }}
         strategies={{
-          summary: "建立 [[8 类游戏 × 16 维]]规则表（[[52 项]]策略 + [[108 项]]特征），自动拦截和分流。",
+          summary: "建立 [[8 类 × 16 维]]规则表（52 项策略 + 108 项特征），自动拦截和分流。",
           points: [
-            { label: "玩法与通用并行校验", text: "同时覆盖 [[01–09]] 游戏玩法作弊和 [[10–16]] 通用风险，[[提升对已知手法的识别覆盖]]。" },
-            { label: "按风险分流处置", text: "识别订单风险程度，[[低风险直接出，高风险给到人复核]]，异常和强关联单自动拦截。" },
+            { label: "玩法与通用并行校验", text: "同时覆盖 01–09 玩法作弊和 10–16 通用风险，[[提升已知手法覆盖]]。" },
+            { label: "按风险分流处置", text: "识别订单风险程度，[[低风险直出]]、[[高风险复核]]，异常和强关联单自动拦截。" },
           ],
         }}
         outcomes={{
-          summary: "[[16 维规则表]]在 26 Q4 稳定运行，系统差错率与直出占比均较基线改善，但仍有未覆盖盲区待补。",
+          summary: "16 维规则表在 26 Q4 稳定运行，[[差错率与直出均改善]]，但仍有盲区待补。",
           points: [
             { label: "系统出错更少", text: "26 Q4 系统质检无差错率达 [[99.930%]]（差错率 [[0.070%]]，12 月暂估，低于同期人工）。" },
-            { label: "直出占比提高", text: "系统直出升至 [[65.0%]]（1–8 月加权均值 [[47.6%]]，示意基线 [[50.0%]]），后续目标提升至 [[75%]]–[[80%]]。" },
+            { label: "直出占比提高", text: "系统直出升至 [[65.0%]]（1–8 月均值 47.6%，示意基线 50.0%），目标提升至 [[75%–80%]]。" },
           ],
         }}
       />
 
       {/* ===================== 全景矩阵：8 类游戏 × 16 维风控规则（01–09 玩法专项 + 10–16 通用及财务） ===================== */}
-      <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] pt-3.5 pb-4 space-y-3 bg-[#fcfcfb]">
+      <div className="report-exhibit-band space-y-2.5 bg-[#fcfcfb]">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h4 className="text-[16px] font-bold text-[#141413]">
             表 2.2 · 8 类游戏 × 16 维规则全景覆盖矩阵（01–09 玩法专项 · 10–16 通用及财务）
@@ -341,6 +341,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           </span>
         </div>
 
+        <div className="border-t border-t-[#141413] border-b border-b-[#141413] pb-4 space-y-3">
         <MatrixLegend
           summaryText={
             <>
@@ -395,7 +396,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
               <tr className="border-b border-[#141413] bg-transparent">
                 {GAME_TECH_COLS.map((col, idx) => (
                   <th key={col.key} className={`py-2 ${idx === 0 ? "pl-2 pr-0.5" : "px-0.5"} text-center`}>
-                    <div className="text-[11px] font-semibold text-[#66635e] leading-none">
+                    <div className="text-[12px] font-semibold text-[#66635e] leading-none">
                       {col.num}
                     </div>
                     <div className="text-[14px] font-bold text-[#141413] mt-1 leading-tight">
@@ -418,7 +419,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                     } text-center`}
                   >
                     <div
-                      className={`text-[11px] font-semibold leading-none ${
+                      className={`text-[12px] font-semibold leading-none ${
                         col.tag === "通用" ? "text-[#1a365d]" : "text-[#52504c]"
                       }`}
                     >
@@ -473,7 +474,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                               : "px-1"
                           } align-stretch`}
                         >
-                          <div className="h-[404px]">
+                          <div className="h-[408px]">
                             {renderStatusCell(col.status, col.degree, true)}
                           </div>
                         </td>
@@ -484,6 +485,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             </tbody>
           </table>
         </div>
+        </div>
       </div>
 
       <p className="report-no-underline text-[13.5px] text-[#52504c] leading-relaxed tabular-nums">
@@ -493,13 +495,11 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
       </p>
 
       {/* 系统出单占比与月度质检差错率趋势 */}
-      <div className="pt-7 mt-2 border-t border-[#d6d3cc]">
-        <SystemAuditMonthlyTrendChart />
-      </div>
+      <SystemAuditMonthlyTrendChart />
 
       {/* 提升系统出单（独立分割为「目标规划」子模块，与上方现状矩阵区分） */}
-      <div className="pt-7 mt-2 border-t border-[#d6d3cc] space-y-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
+      <div className="space-y-4 pt-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div className="flex items-baseline gap-2.5">
             <span className="text-[13.5px] font-bold text-[#1a365d]">目标规划</span>
             <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">

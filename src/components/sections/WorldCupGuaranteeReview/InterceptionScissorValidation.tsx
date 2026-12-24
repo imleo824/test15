@@ -75,7 +75,7 @@ export const InterceptionScissorValidation: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-6">
           <p className="text-[15px] sm:text-[15.5px] text-[#262523] leading-relaxed">
             {highlightNumbers(
-              "按当前阶段走势判断，整体处于[[「成熟期」向「稳定期」过渡]]区间：主干机制已运行，[[风险峰值已跨过]]，常见套利的操作成本明显抬升；后续仍需补齐底层短板并跟进新型隐蔽手段。"
+              "按当前阶段走势判断，整体处于「[[成熟期]]」向「[[稳定期]]」过渡区间：主干机制已运行，[[风险峰值已跨过]]，常见套利的操作成本明显抬升；后续仍需补齐底层短板并跟进新型隐蔽手段。"
             )}
           </p>
           <span className="shrink-0 text-[13px] font-medium text-[#52504c] whitespace-nowrap sm:mt-0.5">
@@ -94,39 +94,40 @@ export const InterceptionScissorValidation: React.FC = () => {
           <line x1="624" y1="48" x2="624" y2="250" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 4" />
 
           {/* 顶部三处阶段定位锚标 */}
-          <line x1="189" y1="30" x2="479" y2="30" stroke="#66635e" strokeWidth="1.2" strokeDasharray="3 3" />
-          <line x1="479" y1="30" x2="742" y2="30" stroke="#1a365d" strokeWidth="1.2" strokeDasharray="3 3" />
+          <line x1="189" y1="30" x2="479" y2="30" stroke="#66635e" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="479" y1="30" x2="742" y2="30" stroke="#1a365d" strokeWidth="1" strokeDasharray="3 3" />
 
           {/* 原来位置 */}
           <line x1="189" y1="44" x2="189" y2="250" stroke="#66635e" strokeWidth="1" strokeDasharray="3 3" />
-          <rect x="143" y="16" width="92" height="26" fill="#fcfcfb" stroke="#66635e" strokeWidth="1.2" />
+          <rect x="143" y="16" width="92" height="26" fill="#fcfcfb" stroke="#66635e" strokeWidth="1" />
           <text x="189" y="33.5" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             原来位置
           </text>
 
           {/* 当前位置（唯一强调） */}
-          <line x1="479" y1="44" x2="479" y2="250" stroke="#1a365d" strokeWidth="1.6" strokeDasharray="4 3" />
-          <rect x="429" y="14" width="100" height="30" fill="#1a365d" />
-          <text x="479" y="33.5" textAnchor="middle" fill="#fcfcfb" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          <line x1="479" y1="44" x2="479" y2="250" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
+          <rect x="429" y="14" width="100" height="30" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+          <rect x="433" y="18" width="92" height="22" fill="none" stroke="#1a365d" strokeWidth="1" />
+          <text x="479" y="33.5" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             当前位置
           </text>
 
           {/* 目标方向 */}
-          <line x1="742" y1="44" x2="742" y2="250" stroke="#1a365d" strokeWidth="1.2" strokeDasharray="3 3" />
-          <rect x="696" y="16" width="92" height="26" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.2" />
+          <line x1="742" y1="44" x2="742" y2="250" stroke="#1a365d" strokeWidth="1" strokeDasharray="3 3" />
+          <rect x="696" y="16" width="92" height="26" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
           <text x="742" y="33.5" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             目标方向
           </text>
 
           {/* 水平底基准轴（无 Y 轴数值刻度） */}
-          <line x1="44" y1="250" x2="860" y2="250" stroke="#141413" strokeWidth="1.2" />
+          <line x1="44" y1="250" x2="860" y2="250" stroke="#141413" strokeWidth="1" />
 
           {/* 1. 业务规模方向线（折线示意，高位平稳） */}
           <polyline
             points="64,178 240,124 390,92 848,92"
             fill="none"
             stroke="#9c968c"
-            strokeWidth="1.8"
+            strokeWidth="1.4"
             strokeDasharray="6 4"
           />
 
@@ -135,7 +136,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             points="64,218 240,174 390,128 624,186 848,214"
             fill="none"
             stroke="#141413"
-            strokeWidth="1.9"
+            strokeWidth="1.6"
             strokeDasharray="5 4"
           />
 
@@ -144,33 +145,33 @@ export const InterceptionScissorValidation: React.FC = () => {
             points="64,242 240,210 390,154 624,198 848,220"
             fill="none"
             stroke="#1a365d"
-            strokeWidth="2.4"
+            strokeWidth="2.2"
           />
 
           {/* 发展期：差值较宽括号标注 */}
-          <line x1="189" y1="187" x2="189" y2="220" stroke="#52504c" strokeWidth="1.6" />
-          <line x1="183" y1="187" x2="195" y2="187" stroke="#52504c" strokeWidth="1.4" />
-          <line x1="183" y1="220" x2="195" y2="220" stroke="#52504c" strokeWidth="1.4" />
+          <line x1="189" y1="187" x2="189" y2="220" stroke="#52504c" strokeWidth="1" />
+          <line x1="183" y1="187" x2="195" y2="187" stroke="#52504c" strokeWidth="1" />
+          <line x1="183" y1="220" x2="195" y2="220" stroke="#52504c" strokeWidth="1" />
           <text x="174" y="208" textAnchor="end" fill="#52504c" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             差值较宽
           </text>
 
           {/* 峰值关键拐点（明确标注已跨过） */}
-          <circle cx="390" cy="128" r="4.5" fill="#141413" stroke="#fcfcfb" strokeWidth="1.6" />
+          <circle cx="390" cy="128" r="4.5" fill="#141413" stroke="#fcfcfb" strokeWidth="1.5" />
           <line x1="390" y1="133" x2="390" y2="198" stroke="#52504c" strokeWidth="1" strokeDasharray="2.5 2.5" />
           <rect x="304" y="198" width="172" height="42" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
           <text x="390" y="216" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             风险峰值 · 已跨过
           </text>
-          <text x="390" y="233" textAnchor="middle" fill="#52504c" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+          <text x="390" y="233" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
             常见套利成本与暴露抬升
           </text>
 
           {/* 当前位置节点 */}
-          <circle cx="479" cy="167" r="5" fill="#1a365d" stroke="#fcfcfb" strokeWidth="1.8" />
+          <circle cx="479" cy="167" r="5" fill="#1a365d" stroke="#fcfcfb" strokeWidth="1.5" />
 
           {/* 稳定期：差值明显收窄标注 */}
-          <line x1="780" y1="205" x2="780" y2="213" stroke="#1a365d" strokeWidth="1.6" />
+          <line x1="780" y1="205" x2="780" y2="213" stroke="#1a365d" strokeWidth="1" />
           <line x1="780" y1="204" x2="780" y2="188" stroke="#1a365d" strokeWidth="1" strokeDasharray="2 2" />
           <text x="780" y="182" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             差值明显收窄
@@ -191,7 +192,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             <text x="872" y="232" fill="#1a365d" fontSize="13" fontWeight="700">
               实际拦截
             </text>
-            <text x="872" y="248" fill="#66635e" fontSize="11.5">
+            <text x="872" y="248" fill="#52504c" fontSize="12">
               趋近贴合
             </text>
           </g>

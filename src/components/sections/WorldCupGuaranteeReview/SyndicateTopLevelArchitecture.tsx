@@ -8,7 +8,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
       <div className="space-y-3.5 pb-1">
         <p className="text-[15px] sm:text-[15.5px] text-[#262523] leading-[1.75]">
           {highlightNumbers(
-            "风控已由单账号研判升级为[[「单人自身风险 + 直接或隐形关联风险」]]并行监测，同步识别单个异常与跨站团伙。"
+            "风控已由单账号研判升级为「[[单人自身风险]] + [[直接或隐形关联风险]]」并行监测，同步识别单个异常与跨站团伙。"
           )}
         </p>
 
@@ -59,12 +59,12 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
             </div>
             <p className="text-[15px] text-[#262523] leading-[1.72]">
               {highlightNumbers(
-                "以[[强关联（同设备、卡、USDT 址、手机）]]为主、[[弱关联（同 C 段 IP、操作习惯）]]为辅向外串查，找出各站主控、对打、包号与归集账号；再核对同局对打、全包与移分行为，关系与行为双命中后整批封控。"
+                "以[[强关联]]（同设备、卡、USDT 址、手机）为主、[[弱关联]]（同 C 段 IP、操作习惯）为辅向外串查，找出各站主控、对打、包号与归集账号；再核对同局对打、全包与移分行为，关系与行为双命中后整批封控。"
               )}
             </p>
           </div>
 
-          <div className="flex-1 w-full flex items-center justify-center bg-transparent border-t border-[#e7e4de] pt-3">
+          <div className="flex-1 w-full flex items-center justify-center bg-transparent pt-2">
             <svg
               viewBox="0 0 560 280"
               className="w-full h-auto select-none block"
@@ -82,12 +82,12 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
 
               {/* 左侧触发源：站点 A · 账号 1 */}
               <g>
-                <rect x="10" y="96" width="126" height="88" fill="none" stroke="#141413" strokeWidth="1.2" strokeDasharray="4 3" />
-                <rect x="15" y="101" width="116" height="78" fill="#141413" />
-                <text x="73" y="133" textAnchor="middle" fill="#fcfcfb" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <rect x="10" y="96" width="126" height="88" fill="none" stroke="#141413" strokeWidth="1" strokeDasharray="4 3" />
+                <rect x="15" y="101" width="116" height="78" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+                <text x="73" y="133" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   站点 A · 账号 1
                 </text>
-                <text x="73" y="156" textAnchor="middle" fill="#c7c4bc" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+                <text x="73" y="156" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
                   异常触发首报
                 </text>
               </g>
@@ -102,12 +102,12 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 x2="177"
                 y2="140"
                 stroke="#141413"
-                strokeWidth="1.8"
+                strokeWidth="1"
                 markerEnd="url(#syn1-trigger-arrow)"
               />
 
               {/* 中心枢纽：跨站串查 */}
-              <circle cx="226" cy="140" r="44" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.4" />
+              <circle cx="226" cy="140" r="44" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
               <text x="226" y="135" textAnchor="middle" fill="#1a365d" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 跨站串查
               </text>
@@ -120,7 +120,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 d="M 270 140 H 288 V 52 H 392"
                 fill="none"
                 stroke="#1a365d"
-                strokeWidth="1.65"
+                strokeWidth="1"
                 markerEnd="url(#syn1-lock-arrow)"
               />
               <line
@@ -129,36 +129,36 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 x2="392"
                 y2="140"
                 stroke="#1a365d"
-                strokeWidth="1.65"
+                strokeWidth="1"
                 markerEnd="url(#syn1-lock-arrow)"
               />
               <path
                 d="M 270 140 H 288 V 228 H 392"
                 fill="none"
                 stroke="#1a365d"
-                strokeWidth="1.65"
+                strokeWidth="1"
                 markerEnd="url(#syn1-lock-arrow)"
               />
 
               {/* 关联线索标签 */}
-              <rect x="294" y="39" width="92" height="26" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.2" />
+              <rect x="294" y="39" width="92" height="26" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
               <text x="340" y="57" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 设备 / IP
               </text>
 
-              <rect x="294" y="127" width="92" height="26" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.2" />
+              <rect x="294" y="127" width="92" height="26" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
               <text x="340" y="145" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 C 段 / 手机
               </text>
 
-              <rect x="294" y="215" width="92" height="26" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1.2" />
+              <rect x="294" y="215" width="92" height="26" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
               <text x="340" y="233" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 卡号 / 币址
               </text>
 
               {/* 右侧节点 B */}
               <g>
-                <rect x="398" y="21" width="152" height="62" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.6" />
+                <rect x="398" y="21" width="152" height="62" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                 <text x="474" y="47" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   站点 B · 账号 2
                 </text>
@@ -169,7 +169,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
 
               {/* 右侧节点 C */}
               <g>
-                <rect x="398" y="109" width="152" height="62" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.6" />
+                <rect x="398" y="109" width="152" height="62" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                 <text x="474" y="135" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   站点 C · 账号 3
                 </text>
@@ -180,7 +180,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
 
               {/* 右侧节点 D */}
               <g>
-                <rect x="398" y="197" width="152" height="62" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.6" />
+                <rect x="398" y="197" width="152" height="62" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                 <text x="474" y="223" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   站点 D · 账号 4
                 </text>
@@ -218,12 +218,12 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
             </div>
             <p className="text-[15px] text-[#262523] leading-[1.72]">
               {highlightNumbers(
-                "不依赖硬件比对，改看[[注册域名、存款节奏、游戏时段、红利申提]]四项习惯；若多号入口、节奏与冷门玩法一致，且出现[[同秒集注或定向移分]]，即并入同一团伙。"
+                "不依赖硬件比对，改看注册域名、存款节奏、游戏时段、红利申提四项习惯；若多号入口、节奏与冷门玩法一致，且出现[[同秒集注]]或[[定向移分]]，即并入同一团伙。"
               )}
             </p>
           </div>
 
-          <div className="flex-1 w-full flex items-center justify-center bg-transparent border-t border-[#e7e4de] pt-3">
+          <div className="flex-1 w-full flex items-center justify-center bg-transparent pt-2">
             <svg
               viewBox="0 0 560 280"
               className="w-full h-auto select-none block"
@@ -232,25 +232,25 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
             >
               {/* 第一层：4 个表层零关联账号 */}
               <g>
-                <rect x="14" y="18" width="121" height="58" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1.3" />
+                <rect x="14" y="18" width="121" height="58" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
                 <text x="74.5" y="43" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 1</text>
                 <text x="74.5" y="63" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">一机一号</text>
               </g>
 
               <g>
-                <rect x="151" y="18" width="121" height="58" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1.3" />
+                <rect x="151" y="18" width="121" height="58" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
                 <text x="211.5" y="43" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 2</text>
                 <text x="211.5" y="63" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">换卡改 IP</text>
               </g>
 
               <g>
-                <rect x="288" y="18" width="121" height="58" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1.3" />
+                <rect x="288" y="18" width="121" height="58" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
                 <text x="348.5" y="43" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 3</text>
                 <text x="348.5" y="63" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">独立收款</text>
               </g>
 
               <g>
-                <rect x="425" y="18" width="121" height="58" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1.3" />
+                <rect x="425" y="18" width="121" height="58" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
                 <text x="485.5" y="43" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 4</text>
                 <text x="485.5" y="63" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">跨站潜伏</text>
               </g>
@@ -264,7 +264,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
               </text>
 
               {/* 下沉提取虚线 */}
-              <g stroke="#1a365d" strokeWidth="1.3" strokeDasharray="3 3" fill="none">
+              <g stroke="#1a365d" strokeWidth="1" strokeDasharray="3 3" fill="none">
                 <line x1="74.5" y1="107" x2="74.5" y2="125" />
                 <line x1="211.5" y1="107" x2="211.5" y2="125" />
                 <line x1="348.5" y1="107" x2="348.5" y2="125" />
@@ -277,25 +277,25 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
 
               {/* 第二层：四维同手法聚类特征 */}
               <g>
-                <rect x="14" y="131" width="121" height="58" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.3" />
+                <rect x="14" y="131" width="121" height="58" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                 <text x="74.5" y="156" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">注册域名</text>
                 <text x="74.5" y="176" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">同入口渠道</text>
               </g>
 
               <g>
-                <rect x="151" y="131" width="121" height="58" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.3" />
+                <rect x="151" y="131" width="121" height="58" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                 <text x="211.5" y="156" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">存款模式</text>
                 <text x="211.5" y="176" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">同金额节奏</text>
               </g>
 
               <g>
-                <rect x="288" y="131" width="121" height="58" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.3" />
+                <rect x="288" y="131" width="121" height="58" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                 <text x="348.5" y="156" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">游戏模式</text>
                 <text x="348.5" y="176" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">同玩法时段</text>
               </g>
 
               <g>
-                <rect x="425" y="131" width="121" height="58" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.3" />
+                <rect x="425" y="131" width="121" height="58" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                 <text x="485.5" y="156" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">红利模式</text>
                 <text x="485.5" y="176" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">同节点申提</text>
               </g>
@@ -305,13 +305,14 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 d="M 74.5 189 V 203 M 211.5 189 V 203 M 348.5 189 V 203 M 485.5 189 V 203 M 74.5 203 H 485.5 M 280 203 V 216"
                 fill="none"
                 stroke="#1a365d"
-                strokeWidth="1.3"
+                strokeWidth="1"
               />
               <polygon points="275.5,213 284.5,213 280,220" fill="#1a365d" />
 
               {/* 第三层：聚类锁定结果 */}
               <g>
-                <rect x="14" y="220" width="532" height="44" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.6" />
+                <rect x="14" y="220" width="532" height="44" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+                <rect x="18" y="224" width="524" height="36" fill="none" stroke="#1a365d" strokeWidth="1" />
                 <text x="280" y="247" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   <tspan fill="#1a365d" fontWeight="700">同手法 · 隐形团伙聚合</tspan>
                   <tspan dx="10" fill="#52504c">|</tspan>
