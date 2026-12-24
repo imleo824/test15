@@ -15,8 +15,9 @@ interface WaterfallStep {
 }
 
 /**
- * IBCS 瀑布桥图：严格隔离两条人数口径
- * - 主变动链：Q1 515 → 外包 -131 → 远程 -19 → 低效 -9 → Q4 356（净减 159 人）
+ * IBCS 季度瀑布桥图：完整呈现 Q1 → Q2 → Q3 → Q4 人数演进，并隔离年初峰值 524 口径
+ * - 季度主链：Q1 515 → (-28) → Q2 487 → (-31) → Q3 456 → (-100) → Q4 356（净减 159 人）
+ * - 清退构成：外包 131 人、远程 19 人、低效 9 人
  * - 独立基准线：年初峰值 524 人（虚线标注在链外，不混入 Q1→Q4 瀑布加减）
  */
 const waterfallSteps: WaterfallStep[] = [
@@ -32,34 +33,56 @@ const waterfallSteps: WaterfallStep[] = [
     isTotal: true,
   },
   {
-    key: "outsource",
-    label: "清退外包",
-    sublabel: "占净减 82.4%",
+    key: "d12",
+    label: "Q1→Q2",
+    sublabel: "净减 28",
     start: 515,
-    end: 384,
-    deltaText: "−131",
-    fill: "#52504c",
+    end: 487,
+    deltaText: "−28",
+    fill: "#78736a",
     labelColor: "#52504c",
   },
   {
-    key: "remote",
-    label: "清退远程",
-    sublabel: "Q2 收口",
-    start: 384,
-    end: 365,
-    deltaText: "−19",
-    fill: "#66635e",
+    key: "q2",
+    label: "26 Q2",
+    sublabel: "季末在职",
+    start: 0,
+    end: 487,
+    deltaText: "487 人",
+    fill: "#141413",
+    labelColor: "#141413",
+    isTotal: true,
+  },
+  {
+    key: "d23",
+    label: "Q2→Q3",
+    sublabel: "净减 31",
+    start: 487,
+    end: 456,
+    deltaText: "−31",
+    fill: "#78736a",
     labelColor: "#52504c",
   },
   {
-    key: "low",
-    label: "清退低效",
-    sublabel: "Q3 淘汰",
-    start: 365,
+    key: "q3",
+    label: "26 Q3",
+    sublabel: "季末在职",
+    start: 0,
+    end: 456,
+    deltaText: "456 人",
+    fill: "#141413",
+    labelColor: "#141413",
+    isTotal: true,
+  },
+  {
+    key: "d34",
+    label: "Q3→Q4",
+    sublabel: "云盾清退",
+    start: 456,
     end: 356,
-    deltaText: "−9",
-    fill: "#9c968c",
-    labelColor: "#66635e",
+    deltaText: "−100",
+    fill: "#78736a",
+    labelColor: "#141413",
   },
   {
     key: "q4",
@@ -128,22 +151,22 @@ const workplaceBreakdown = [
 const HeadcountWaterfallChart: React.FC = () => {
   const maxVal = 600;
   const chartLeft = 42;
-  const chartRight = 582;
-  const chartTop = 26;
+  const chartRight = 584;
+  const chartTop = 28;
   const chartBottom = 216;
   const chartHeight = chartBottom - chartTop;
   const yOf = (v: number) => chartBottom - (v / maxVal) * chartHeight;
   const peakY = yOf(524);
   const ticks = [0, 150, 300, 450, 600];
   const slotWidth = (chartRight - chartLeft) / waterfallSteps.length;
-  const barWidth = 56;
+  const barWidth = 42;
 
   return (
     <svg
       viewBox="0 0 600 264"
       className="w-full h-auto block select-none"
       role="img"
-      aria-label="Q1 至 Q4 人数变化瀑布桥图：515 人经清退外包 131 人、远程 19 人、低效 9 人后降至 356 人；年初峰值 524 人作为独立基准线单独标示。"
+      aria-label="Q1 至 Q4 人数变化瀑布桥图：Q1 在职 515 人，经 Q2 降至 487 人（-28）、Q3 降至 456 人（-31）、Q4 云盾加速清退降至 356 人（-100），累计净减 159 人；年初峰值 524 人作为独立基准线单独标示。"
     >
       {/* 水平基准网格与真实 0 起点 Y 轴刻度 */}
       {ticks.map((t) => {
@@ -186,14 +209,17 @@ const HeadcountWaterfallChart: React.FC = () => {
       />
       <text
         x={chartRight}
-        y={peakY - 7}
+        y={peakY - 8}
         textAnchor="end"
         fill="#52504c"
-        fontSize={12}
+        fontSize={11.5}
         fontWeight={600}
         fontFamily="var(--font-sans, sans-serif)"
+        stroke="#fcfcfb"
+        strokeWidth={3}
+        paintOrder="stroke"
       >
-        年初峰值 524 人（Q4云盾启动后开始全面清退）
+        年初峰值 524 人（Q4云盾启动后加速清退）
       </text>
 
       {/* 瀑布步骤与连接细线 */}
@@ -240,9 +266,12 @@ const HeadcountWaterfallChart: React.FC = () => {
               y={step.isTotal ? yTop - 8 : Math.min(yTop - 7, chartBottom - 8)}
               textAnchor="middle"
               fill={step.labelColor}
-              fontSize={step.isTotal ? 13.5 : 13}
+              fontSize={step.isTotal ? 13 : 12.5}
               fontWeight={700}
               fontFamily="var(--font-sans, sans-serif)"
+              stroke="#fcfcfb"
+              strokeWidth={3}
+              paintOrder="stroke"
             >
               {step.deltaText}
             </text>
@@ -434,15 +463,16 @@ export const PersonnelDistribution: React.FC = () => {
               <ReportChartLegend
                 compact
                 items={[
-                  { label: "期初/期末", color: "#1a365d" },
-                  { label: "清退减少", color: "#52504c" },
+                  { label: "季度在职（Q1–Q3）", color: "#141413" },
+                  { label: "期末全职（Q4）", color: "#1a365d" },
+                  { label: "季度净减", color: "#78736a" },
                 ]}
               />
             }
           />
 
           <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            {/* 左列：图表口径与净变动拆解 */}
+            {/* 左列：图表口径与季度变动拆解 */}
             <div className="lg:col-span-5 py-4 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-center gap-3.5 tabular-nums">
               <div className="pb-3 border-b border-[#ebe8e1]">
                 <div className="text-[12.5px] font-medium text-[#52504c]">
@@ -459,27 +489,27 @@ export const PersonnelDistribution: React.FC = () => {
 
               <div className="divide-y divide-[#ebe8e1] text-[13.5px]">
                 <div className="flex items-baseline justify-between gap-3 py-2 first:pt-0">
-                  <span className="font-semibold text-[#141413]">
-                    清退外包 <span className="font-normal text-[#66635e] ml-1">占净减 82.4%</span>
+                  <span className="font-medium text-[#262523]">
+                    Q1 → Q2 <span className="font-normal text-[#66635e] ml-1">515 → 487 人 · 占净减 17.6%</span>
                   </span>
-                  <span className="font-bold text-[#141413] whitespace-nowrap">-131 人</span>
+                  <span className="font-semibold text-[#141413] whitespace-nowrap">-28 人</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-3 py-2">
                   <span className="font-medium text-[#262523]">
-                    清退远程 <span className="font-normal text-[#66635e] ml-1">Q2 收口</span>
+                    Q2 → Q3 <span className="font-normal text-[#66635e] ml-1">487 → 456 人 · 占净减 19.5%</span>
                   </span>
-                  <span className="font-semibold text-[#141413] whitespace-nowrap">-19 人</span>
+                  <span className="font-semibold text-[#141413] whitespace-nowrap">-31 人</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-3 py-2 last:pb-0">
-                  <span className="font-medium text-[#262523]">
-                    清退低效 <span className="font-normal text-[#66635e] ml-1">Q3 淘汰</span>
+                  <span className="font-semibold text-[#141413]">
+                    Q3 → Q4 <span className="font-normal text-[#66635e] ml-1">456 → 356 人 · 占净减 62.9%</span>
                   </span>
-                  <span className="font-semibold text-[#141413] whitespace-nowrap">-9 人</span>
+                  <span className="font-bold text-[#1a365d] whitespace-nowrap">-100 人</span>
                 </div>
               </div>
 
               <p className="pt-2.5 border-t border-[#ebe8e1] text-[12.5px] leading-[1.6] text-[#52504c]">
-                基准隔离：524 人为年初历史峰值（Q4 云盾启动后全面清退起点），单列于链外虚线，不混入 Q1→Q4 加减序列。
+                结构与基准：按人员类型拆解为清退外包 131 人（82.4%）、远程 19 人、低效 9 人；524 人年初峰值单列链外虚线，不混入加减序列。
               </p>
             </div>
 
