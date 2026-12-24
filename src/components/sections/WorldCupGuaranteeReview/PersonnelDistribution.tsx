@@ -129,8 +129,8 @@ const HeadcountWaterfallChart: React.FC = () => {
   const maxVal = 600;
   const chartLeft = 44;
   const chartRight = 560;
-  const chartTop = 44;
-  const chartBottom = 264;
+  const chartTop = 30;
+  const chartBottom = 236;
   const chartHeight = chartBottom - chartTop;
   const yOf = (v: number) => chartBottom - (v / maxVal) * chartHeight;
   const peakY = yOf(524);
@@ -140,7 +140,7 @@ const HeadcountWaterfallChart: React.FC = () => {
 
   return (
     <svg
-      viewBox="0 0 580 318"
+      viewBox="0 0 580 284"
       className="w-full h-auto block select-none"
       role="img"
       aria-label="Q1 至 Q4 人数变化瀑布桥图：515 人经清退外包 131 人、远程 19 人、低效 9 人后降至 356 人；年初峰值 524 人作为独立基准线单独标示。"
@@ -427,23 +427,25 @@ export const PersonnelDistribution: React.FC = () => {
         </div>
 
         {/* 2. 左图右表：IBCS 瀑布桥图（隔离 524 与 515 口径） + 场地分布与季度构成表 */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch flex-1">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-x-8 lg:gap-y-3 items-stretch flex-1">
           {/* 左侧：Q1→Q4 瀑布桥图 */}
-          <div className="report-exhibit-band lg:col-span-6 flex flex-col gap-3 min-w-0">
-            <ReportSubmoduleHeader
-              title="图 1.0-A · 人数变动瀑布桥（Q1 → Q4）"
-              rightContent={
-                <ReportChartLegend
-                  compact
-                  items={[
-                    { label: "期初/期末", color: "#1a365d" },
-                    { label: "清退减少", color: "#52504c" },
-                  ]}
-                />
-              }
-            />
+          <div className="report-exhibit-band flex flex-col gap-3 min-w-0 lg:contents">
+            <div className="lg:col-span-6 lg:row-start-1 lg:self-end min-w-0">
+              <ReportSubmoduleHeader
+                title="图 1.0-A · 人数变动瀑布桥（Q1 → Q4）"
+                rightContent={
+                  <ReportChartLegend
+                    compact
+                    items={[
+                      { label: "期初/期末", color: "#1a365d" },
+                      { label: "清退减少", color: "#52504c" },
+                    ]}
+                  />
+                }
+              />
+            </div>
 
-            <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-4 flex-1 flex flex-col justify-center">
+            <div className="lg:col-span-6 lg:row-start-2 border-t border-t-[#141413] border-b border-b-[#141413] py-3 flex flex-col justify-center min-w-0">
               <div className="w-full bg-transparent">
                 <HeadcountWaterfallChart />
               </div>
@@ -451,28 +453,50 @@ export const PersonnelDistribution: React.FC = () => {
           </div>
 
           {/* 右侧：季度编制与场地分布表 */}
-          <div className="report-exhibit-band lg:col-span-6 flex flex-col gap-3 min-w-0">
-            <ReportSubmoduleHeader
-              title="表 1.0-B · 场地分布与季度编制"
-              rightContent="S+D 两主力场地合计占 91.6%"
-            />
+          <div className="report-exhibit-band flex flex-col gap-3 min-w-0 lg:contents">
+            <div className="lg:col-span-6 lg:row-start-1 lg:self-end min-w-0">
+              <ReportSubmoduleHeader
+                title="表 1.0-B · 场地分布与季度编制"
+                rightContent="S+D 两主力场地合计占 91.6%"
+              />
+            </div>
 
-            <div className="border-t border-t-[#141413] border-b border-b-[#141413] flex-1 overflow-x-auto flex flex-col justify-between tabular-nums">
-              <table className="w-full h-full border-collapse text-[14.5px] tabular-nums">
+            <div className="lg:col-span-6 lg:row-start-2 overflow-x-auto tabular-nums min-w-0">
+              <table className="w-full lg:h-full border-collapse border-t border-t-[#141413] border-b border-b-[#141413] text-[14.5px] tabular-nums">
                 <thead>
-                  <tr className="border-b border-b-[#141413] text-[#52504c] text-[13px]">
-                    <th className="py-3 pl-0 pr-2.5 text-left font-bold">场地</th>
-                    <th className="py-3 px-2 text-right font-semibold">Q1</th>
-                    <th className="py-3 px-2 text-right font-semibold">Q2</th>
-                    <th className="py-3 px-2 text-right font-semibold">Q3</th>
-                    <th className="py-3 px-2.5 text-right font-bold text-[#1a365d]">Q4</th>
-                    <th className="py-3 pl-2.5 pr-0 text-right font-bold">占比</th>
+                  <tr className="h-[58px] border-b border-b-[#141413] text-[#52504c]">
+                    <th className="py-3 pl-0 pr-2.5 text-left align-bottom">
+                      <div className="text-[12.5px] font-bold text-[#52504c] leading-tight">场地</div>
+                      <div className="mt-1 text-[14.5px] font-bold text-[#141413] leading-tight">合计</div>
+                    </th>
+                    <th className="py-3 px-2 text-right align-bottom">
+                      <div className="text-[12.5px] font-semibold text-[#52504c] leading-tight">Q1</div>
+                      <div className="mt-1 text-[14.5px] font-bold text-[#52504c] leading-tight">365</div>
+                    </th>
+                    <th className="py-3 px-2 text-right align-bottom">
+                      <div className="text-[12.5px] font-semibold text-[#52504c] leading-tight">Q2</div>
+                      <div className="mt-1 text-[14.5px] font-bold text-[#52504c] leading-tight">366</div>
+                    </th>
+                    <th className="py-3 px-2 text-right align-bottom">
+                      <div className="text-[12.5px] font-semibold text-[#52504c] leading-tight">Q3</div>
+                      <div className="mt-1 text-[14.5px] font-bold text-[#262523] leading-tight">356</div>
+                    </th>
+                    <th className="py-3 px-2.5 text-right align-bottom">
+                      <div className="text-[12.5px] font-bold text-[#1a365d] leading-tight">Q4</div>
+                      <div className="mt-1 text-[14.5px] font-bold text-[#1a365d] leading-tight whitespace-nowrap">
+                        356 人
+                      </div>
+                    </th>
+                    <th className="py-3 pl-2.5 pr-0 text-right align-bottom">
+                      <div className="text-[12.5px] font-bold text-[#52504c] leading-tight">占比</div>
+                      <div className="mt-1 text-[14.5px] font-bold text-[#141413] leading-tight">100.0%</div>
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#eeebe4]">
                   {workplaceBreakdown.map((site) => (
                     <tr key={site.name}>
-                      <td className="py-3.5 pl-0 pr-2.5 text-left">
+                      <td className="py-4 pl-0 pr-2.5 text-left">
                         <div className="flex items-center gap-2">
                           <span
                             className="w-2.5 h-2.5 shrink-0 inline-block"
@@ -484,13 +508,13 @@ export const PersonnelDistribution: React.FC = () => {
                           </span>
                         </div>
                       </td>
-                      <td className="py-3.5 px-2 text-right text-[#52504c]">{site.q1}</td>
-                      <td className="py-3.5 px-2 text-right text-[#52504c]">{site.q2}</td>
-                      <td className="py-3.5 px-2 text-right text-[#262523]">{site.q3}</td>
-                      <td className="py-3.5 px-2.5 text-right font-bold text-[#1a365d] text-[15px]">
+                      <td className="py-4 px-2 text-right text-[#52504c]">{site.q1}</td>
+                      <td className="py-4 px-2 text-right text-[#52504c]">{site.q2}</td>
+                      <td className="py-4 px-2 text-right text-[#262523]">{site.q3}</td>
+                      <td className="py-4 px-2.5 text-right font-bold text-[#1a365d] text-[15px] whitespace-nowrap">
                         {site.q4} 人
                       </td>
-                      <td className="py-3.5 pl-2.5 pr-0 text-right">
+                      <td className="py-4 pl-2.5 pr-0 text-right">
                         <div className="flex items-center justify-end gap-2">
                           <div className="w-14 h-1.5 bg-transparent hidden sm:block overflow-hidden">
                             <div
@@ -510,16 +534,6 @@ export const PersonnelDistribution: React.FC = () => {
                     </tr>
                   ))}
                 </tbody>
-                <tfoot>
-                  <tr className="border-t border-[#141413] font-bold text-[#141413]">
-                    <td className="py-3 pl-0 pr-2.5 text-left">合计</td>
-                    <td className="py-3 px-2 text-right text-[#52504c]">365</td>
-                    <td className="py-3 px-2 text-right text-[#52504c]">366</td>
-                    <td className="py-3 px-2 text-right text-[#262523]">356</td>
-                    <td className="py-3 px-2.5 text-right text-[#1a365d]">356 人</td>
-                    <td className="py-3 pl-2.5 pr-0 text-right">100.0%</td>
-                  </tr>
-                </tfoot>
               </table>
             </div>
           </div>

@@ -358,8 +358,6 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
     <div className="border-b border-b-[#d6d3cc] divide-y divide-[#eeebe4] tabular-nums bg-[#fcfcfb]">
       {rows.map(({ key, label, labelClass, rowClass, block }) => {
         const isOutcome = key === "outcome";
-        const gridCols =
-          block.points.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2";
 
         return (
           <div
@@ -373,8 +371,8 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
               {label}
             </div>
 
-            {/* 统一右侧内容纵轴：先主结论句，后对齐子要点（去掉多余内横线，改用极弱竖线分隔各列） */}
-            <div className="space-y-2.5 min-w-0 md:border-l md:border-[#ebe8e1] md:pl-6">
+            {/* 统一右侧内容纵轴：先主结论句，后逐行单行要点（01 标题：正文） */}
+            <div className="space-y-2 min-w-0 md:border-l md:border-[#ebe8e1] md:pl-6">
               <p
                 className={`leading-[1.64] ${
                   isOutcome
@@ -386,25 +384,24 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
               </p>
 
               {block.points.length > 0 && (
-                <div
-                  className={`grid grid-cols-1 ${gridCols} divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] pt-1`}
-                >
+                <div className="divide-y divide-[#eeebe4] pt-0.5">
                   {block.points.map((pt, idx) => (
-                    <div key={pt.label} className="py-2.5 md:py-0.5 md:px-5 first:md:pl-0 last:md:pr-0 space-y-1 min-w-0">
-                      <div
-                        className={`text-[13.5px] sm:text-[13px] font-bold leading-snug ${
+                    <p
+                      key={pt.label}
+                      className="py-2 md:py-1.5 first:pt-1 last:pb-0 text-[14px] sm:text-[13.5px] text-[#52504c] leading-[1.68]"
+                    >
+                      <span
+                        className={`font-bold mr-1 tabular-nums ${
                           isOutcome ? "text-[#1a365d]" : "text-[#262523]"
                         }`}
                       >
-                        <span className="text-[#66635e] font-semibold mr-1.5 tabular-nums">
+                        <span className="text-[#66635e] font-semibold mr-1.5">
                           0{idx + 1}
                         </span>
-                        {pt.label}
-                      </div>
-                      <p className="text-[14px] sm:text-[13.5px] text-[#52504c] leading-[1.68]">
-                        {highlightNumbers(pt.text)}
-                      </p>
-                    </div>
+                        {pt.label}：
+                      </span>
+                      {highlightNumbers(pt.text)}
+                    </p>
                   ))}
                 </div>
               )}
