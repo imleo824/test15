@@ -4,24 +4,24 @@ import { highlightNumbers } from "./utils";
 const difficultyFactors = [
   {
     index: "01",
-    dimension: "业务规模",
+    dimension: "业务规模大",
     tag: "体量更大",
-    highlight: "规模处于头部区间，人工模式无法承接",
-    body: "按行业常规配置，同等体量通常需要 [[1,000 人以上]]承接。量级放大后，人员管理、判定一致性与泄密风险同步上升，中小站点依赖人工逐笔审核的做法在这里难以持续。",
+    highlight: "规模处于头部区间，单一人工模式难以承接",
+    body: "按行业常规配置，同等体量通常需要 [[1,000 人以上]]承接。量级放大后，[[人员管理、判定一致性与泄密风险]]同步上升，中小站点依赖人工逐笔审核的做法在这里难以持续。",
   },
   {
     index: "02",
     dimension: "多站点运营",
     tag: "结构更复杂",
     highlight: "跨站多账号并行，关联识别难度更高",
-    body: "多站同时运营，同一主体的行为分散在不同站点与账号之间。相比单站只需核查站内流水，这里需要额外解决跨站关联、数据割裂与规则口径统一的问题。",
+    body: "多站同时运营，同一主体的行为分散在不同站点与账号之间。相比单站只需核查站内流水，这里需要额外解决[[跨站关联、数据割裂与规则口径统一]]的问题。",
   },
   {
     index: "03",
-    dimension: "红利种类",
+    dimension: "红利种类杂",
     tag: "约束更多",
     highlight: "多渠道规则叠加，判定边界更难把握",
-    body: "红利覆盖线上线下多条渠道，前置、后置与超额限制并存，活动调整频率高于单一规则站点。阈值过严会影响正常体验，过松会放大套利空间，策略调整余地更小。",
+    body: "红利覆盖线上线下多条渠道，前置、后置与超额限制并存，活动调整频率高于单一规则站点。[[阈值过严影响体验，过松放大套利]]，策略调整余地更小。",
   },
 ];
 
@@ -33,7 +33,7 @@ export const InterceptionScissorValidation: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "受高体量、多站点与多轨红利叠加影响，我们面对的风控复杂度与风险敞口明显高于一般站点；在此前提下仍能精简人力并保持较低差错，当前模式已得到实际验证。"
+              "受[[高体量、多站点与多轨红利]]叠加影响，我们面对的风控复杂度与风险敞口明显高于一般站点；在此前提下仍能精简人力并保持较低差错，[[当前人机分工模式已见成效]]。"
             )}
           </p>
         </div>
@@ -75,7 +75,7 @@ export const InterceptionScissorValidation: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-6">
           <p className="text-[15px] sm:text-[15.5px] text-[#262523] leading-relaxed">
             {highlightNumbers(
-              "按当前阶段走势判断，整体处于「[[成熟期]]」向「[[稳定期]]」过渡区间：主干机制已运行，[[风险峰值已跨过]]，常见套利的操作成本明显抬升；后续仍需补齐底层短板并跟进新型隐蔽手段。"
+              "按当前阶段走势判断，整体处于「[[成熟期]]」向「[[稳定期]]」过渡区间：主干机制已运行，[[阶段高点已过]]，常见套利的操作成本明显抬升；后续仍需补齐底层短板并跟进新型隐蔽手段。"
             )}
           </p>
           <span className="shrink-0 text-[13px] font-medium text-[#52504c] whitespace-nowrap sm:mt-0.5">
@@ -161,7 +161,7 @@ export const InterceptionScissorValidation: React.FC = () => {
           <line x1="390" y1="133" x2="390" y2="198" stroke="#52504c" strokeWidth="1" strokeDasharray="2.5 2.5" />
           <rect x="304" y="198" width="172" height="42" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
           <text x="390" y="216" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-            风险峰值 · 已跨过
+            阶段高点 · 已回落
           </text>
           <text x="390" y="233" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
             常见套利成本与暴露抬升
@@ -210,7 +210,7 @@ export const InterceptionScissorValidation: React.FC = () => {
               成熟期 · 2026 年内
             </text>
             <text x="479" y="297" textAnchor="middle" fill="#52504c" fontSize="12.5">
-              已跨过峰值，差值逐步收窄
+              阶段高点已过，差值逐步收窄
             </text>
 
             <text x="742" y="276" textAnchor="middle" fill="#1a365d" fontSize="14.5" fontWeight="700">

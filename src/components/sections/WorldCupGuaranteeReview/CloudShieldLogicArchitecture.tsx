@@ -14,7 +14,7 @@ const strategyPillars = [
   {
     ref: "01",
     name: "上标策略",
-    detail: "提款前自动打标，跨站提前标出关联同伙",
+    detail: "提款前[[自动打标]]，跨站提前标出关联同伙",
   },
   {
     ref: "2.2",
@@ -24,17 +24,17 @@ const strategyPillars = [
   {
     ref: "2.3",
     name: "系统派单",
-    detail: "按订单与人员 5 项条件动态匹配最优人员",
+    detail: "按订单与人员 5 项条件[[动态匹配]]最优人员",
   },
   {
     ref: "2.5",
     name: "人工复审",
-    detail: "筛选高危与异常初审单，放款前拦截",
+    detail: "筛选高危与异常初审单，[[放款前拦截]]",
   },
   {
     ref: "05",
     name: "违规策略",
-    detail: "放行后继续扫描，按等级预警或自动扣款",
+    detail: "放行后持续扫描，按等级[[预警或自动扣款]]",
   },
 ];
 
@@ -42,22 +42,22 @@ const governancePillars = [
   {
     index: "01",
     name: "数据结构化",
-    detail: "将口头流程、特殊规则与零散备注转为标准格式入库",
+    detail: "将口头流程、特殊规则与零散备注[[转为标准格式]]入库",
   },
   {
     index: "02",
     name: "数据连续性",
-    detail: "补齐线上断点与线下漏记，接入场馆与跨站数据",
+    detail: "补齐线上断点与线下漏记，[[接入场馆与跨站数据]]",
   },
   {
     index: "03",
     name: "数据及时性",
-    detail: "提款前实时打标算分，减少跨表跨系统等待",
+    detail: "提款前[[实时打标算分]]，减少跨表跨系统等待",
   },
   {
     index: "04",
     name: "数据准确性",
-    detail: "修正算法偏差与人工错记，校对规则边界，减少误判",
+    detail: "修正算法偏差与人工错记，[[校对规则边界]]，减少误判",
   },
 ];
 
@@ -93,18 +93,10 @@ const SupportBridge: React.FC<{ label: string; tone?: "accent" | "ink" }> = ({
           <path d="M1.5 5.5L5 1.5L8.5 5.5" stroke={strokeColor} strokeWidth="1" fill="none" />
         </svg>
       </div>
-      <div className="flex items-center gap-3.5 lg:pl-6">
-        <div className="flex-1 border-t border-dashed border-[#c7c4bc]" />
-        <div className={`inline-flex items-center gap-2 text-[12.5px] font-medium whitespace-nowrap ${textColor}`}>
-          <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
-            <path d="M4 1L7.5 6.5H0.5L4 1Z" fill="currentColor" />
-          </svg>
-          <span>{label}</span>
-          <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
-            <path d="M4 1L7.5 6.5H0.5L4 1Z" fill="currentColor" />
-          </svg>
-        </div>
-        <div className="flex-1 border-t border-dashed border-[#c7c4bc]" />
+      <div className="flex items-center justify-center lg:pl-6">
+        <span className={`text-[12.5px] font-medium whitespace-nowrap ${textColor}`}>
+          {label}
+        </span>
       </div>
     </div>
   );
@@ -124,7 +116,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           </span>
         </div>
         <span className="text-[13.5px] text-[#52504c]">
-          顶层审核流程 · 中层策略引擎 · 底层数据底座
+          顶层审核流程 · 中层策略引擎 · 底层数据治理
         </span>
       </div>
 
@@ -145,7 +137,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
               </div>
             </div>
             <div className="text-[12.5px] text-[#52504c] lg:pt-2">
-              六步闭环 · 全程留痕
+              六步衔接 · 全程留痕
             </div>
           </div>
 
@@ -187,7 +179,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
               <div className="flex items-center gap-2">
                 <TierElevationMark active="mid" />
                 <span className="text-[12px] font-semibold text-[#52504c]">
-                  中层 · 中枢大脑
+                  中层 · 规则决策
                 </span>
               </div>
               <div className="text-[19px] font-bold text-[#141413] leading-tight tracking-tight">
@@ -238,14 +230,14 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
             <p className="text-[13px] leading-[1.64] text-[#52504c]">
               <span className="font-semibold text-[#141413] mr-2">改造前问题</span>
               {highlightNumbers(
-                "缺少自动算分与动态派单，主要依赖[[个人经验]]与口头特殊规则判断，审核尺度不一、规则长期固定难调整。"
+                "缺少[[自动算分与动态派单]]，主要依赖[[个人经验]]与口头特殊规则判断，审核尺度不一、规则长期固定难调整。"
               )}
             </p>
           </div>
         </div>
 
         {/* 层间支撑箭头：底层 → 中层 */}
-        <SupportBridge label="统一数据口径 · 支撑策略建模与精准判定" tone="ink" />
+        <SupportBridge label="统一数据口径 · 支撑规则计算与判定" tone="ink" />
 
         {/* ==================== 底层：数据治理 ==================== */}
         <div className="bg-[#f5f3ef] border border-[#dcd7ce] border-l-[3px] border-l-[#66635e] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
@@ -262,7 +254,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
               </div>
             </div>
             <div className="text-[12.5px] text-[#52504c] lg:pt-2">
-              四维底座 · 线上贯通
+              四项基础 · 统一口径
             </div>
           </div>
 
@@ -283,7 +275,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
                     </span>
                   </div>
                   <p className="text-[13.5px] text-[#52504c] leading-[1.64]">
-                    {item.detail}
+                    {highlightNumbers(item.detail)}
                   </p>
                 </div>
               ))}

@@ -9,42 +9,42 @@ const coreProcessRows = [
     stage: "上标",
     status: "重构" as const,
     before: "提款到门槛才查，不跨站比对，群里手动报备上下标",
-    now: "提款前自动打标并标出跨站同伙，全部转入后台工单审批",
+    now: "提款前[[自动打标]]并标出[[跨站同伙]]，全部转入[[后台工单]]审批",
   },
   {
     id: "02",
     stage: "审核",
     status: "重构" as const,
     before: "仅按金额门槛转人工、无风险评分，人工跨多个三方后台逐笔核查",
-    now: "52 条规则和 108 项特征自动算分并直连场馆，低风险自动放行，超线或高危转人审（10 分钟内完结）",
+    now: "52 条规则和 108 项特征[[自动算分]]并直连场馆，[[低风险自动放行]]，超线或高危转人审（10 分钟内完结）",
   },
   {
     id: "03",
     stage: "派单",
     status: "重构" as const,
     before: "机械轮流分单，外包混审且高低风险权限未隔离",
-    now: "取消轮流分单与外包混审，按金额、风险、专长、实时负载与历史绩效动态匹配",
+    now: "取消轮流分单与远程及外包混审，按[[金额、风险、专长、负载与绩效]]动态匹配",
   },
   {
     id: "04",
     stage: "复审",
     status: "新增" as const,
     before: "无复审环节，初审通过即进入财务出款",
-    now: "新增复审：初审通过后将「高风险且盈利多/红利高」或抽查单转入复审列表，通过方可出款，异常挂起交二审处理",
+    now: "新增复审：初审通过后将「高风险且盈利多/红利高」或抽查单转入复审列表，[[通过方可出款]]，异常挂起交二审处理",
   },
   {
     id: "05",
     stage: "违规",
     status: "新增" as const,
     before: "出款后无持续监测，群内口头报单、处罚缺少记录",
-    now: "放行后继续扫描，发现违规按等级发警告记档或调接口自动扣款",
+    now: "放行后持续扫描，发现违规按等级[[警告记档]]或调接口[[自动扣款]]",
   },
   {
     id: "06",
     stage: "复盘",
     status: "新增" as const,
     before: "规则配置后长期固化，漏放与误拦发现滞后",
-    now: "每周抽查 500+ 线上订单复盘原因，按结果调整 01–05 的规则和阈值",
+    now: "[[每周抽查 500+ 订单]]复盘原因，按结果调整 01–05 的规则和阈值",
   },
 ];
 
@@ -81,10 +81,10 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去流程不完整、[[衔接靠人工]]，关键动作分散于群聊与线下，整体难追溯。",
+          summary: "过去流程不完整、[[衔接靠人工]]，关键动作分散于[[群聊与线下]]，整体难追溯。",
           points: [
             { label: "流程断在线下", text: "上标、复审、违规等[[依赖群聊报单]]，跨后台处理效率低且易漏。" },
-            { label: "环节缺前缺后", text: "流程停在单一审核出款，缺少[[前置预警、复审与复盘]]，难纠偏。" },
+            { label: "环节缺前缺后", text: "流程停在单一审核出款，缺少[[前置预警、复审与复盘]]，难及时调整。" },
           ],
         }}
         strategies={{
@@ -95,7 +95,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           ],
         }}
         outcomes={{
-          summary: "衔接提款前到放行后的六步线上流程，[[全程留痕可查]]，按周复盘调整。",
+          summary: "衔接提款前到放行后的六步线上流程，[[全程留痕可查]]，按[[周复盘调整]]。",
           points: [
             { label: "流程完整可查", text: "主要线下断点已收归线上，[[01–06 已衔接]]，处理轨迹可回溯。" },
             { label: "偏差及时修正", text: "依托 06 复盘回连 01–05，发现问题[[及时调整]]流程与阈值。" },
@@ -128,14 +128,14 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
         <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-4 lg:py-5">
 
-        {/* 桌面端：1360x426 零交叉全链路流程图（06 复盘独立置于主流程下方） */}
+        {/* 桌面端：1472x426 零交叉全链路流程图（06 复盘独立置于主流程下方） */}
         <div className="hidden lg:flex flex-1 items-center justify-center min-h-0">
           <svg
-            viewBox="0 0 1360 426"
+            viewBox="0 0 1472 426"
             className="w-full h-full select-none block"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="云盾审核流程图：01上标前置打标，02审核风险算分（未超线低风险自动放行，转人工至03派单与初审），初审通过经复审策略判定（无需复审通过，转复审至04复审），通过或拒绝后衔接05违规策略扫描、预警、警告记档与接口扣款；主流程下方独立设置06复盘校准节点，每周回溯500+样本校准并同步更新策略"
+            aria-label="云盾审核流程图：01上标前置打标，会员发起提款后进入02审核风险算分（未超线低风险自动放行，转人工至03派单与初审），初审通过经复审策略判定（无需复审通过，转复审至04复审），通过或拒绝后衔接05违规策略扫描、预警、警告记档与接口扣款；主流程下方独立设置06复盘校准节点，每周回溯500+样本校准并同步更新策略"
           >
             {/* ==================== 第一步：01 上标 (x=24..152, cy=194) ==================== */}
             <g>
@@ -151,10 +151,39 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               </text>
             </g>
 
-            {/* 01 -> 02 */}
-            <line x1="152" y1="194" x2="178" y2="194" stroke="#52504c" strokeWidth="1" />
-            <polygon points="177.5,191 184,194 177.5,197" fill="#52504c" />
+            {/* 01 -> 会员提款 */}
+            <line x1="152" y1="194" x2="196" y2="194" stroke="#52504c" strokeWidth="1" />
+            <polygon points="195.5,191 202,194 195.5,197" fill="#52504c" />
 
+            {/* 触发节点：会员提款（人形图标示意，cx=224, cy=194） */}
+            <g>
+              <circle cx="224" cy="194" r="22" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+              <circle cx="224" cy="187" r="6" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+              <path
+                d="M 213 205 C 213 197, 235 197, 235 205"
+                fill="none"
+                stroke="#141413"
+                strokeWidth="1"
+                strokeLinecap="round"
+              />
+              <text
+                x="224"
+                y="236"
+                textAnchor="middle"
+                fill="#141413"
+                fontSize="13.5"
+                fontWeight="700"
+                fontFamily="var(--font-sans, sans-serif)"
+              >
+                会员提款
+              </text>
+            </g>
+
+            {/* 会员提款 -> 02 */}
+            <line x1="246" y1="194" x2="290" y2="194" stroke="#52504c" strokeWidth="1" />
+            <polygon points="289.5,191 296,194 289.5,197" fill="#52504c" />
+
+            <g transform="translate(112, 0)">
             {/* ==================== 第二步：02 审核（算分与直连网关, x=184..356, cy=194） ==================== */}
             <g>
               <rect x="184" y="148" width="172" height="92" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
@@ -371,20 +400,21 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 扣盈利 / 禁用
               </text>
             </g>
+            </g>
 
             {/* ==================== 第六步：06 复盘校准节点 (主流程下方独立节点，无连线穿插) ==================== */}
             <g>
-              <rect x="24" y="352" width="1312" height="62" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+              <rect x="24" y="352" width="1424" height="62" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
               <text x="46" y="388" textAnchor="start" fill="#1a365d" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 06 复盘校准
               </text>
-              <text x="158" y="388" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <text x="170" y="388" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 每周 500+ 通过 / 拒绝 / 预警样本回溯归因
               </text>
-              <text x="486" y="388" textAnchor="start" fill="#52504c" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="530" y="388" textAnchor="start" fill="#52504c" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
                 → 动态校准风险分阈值、派单权重与新套利特征
               </text>
-              <text x="876" y="388" textAnchor="start" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="960" y="388" textAnchor="start" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 → 灰度验证并同步更新 01–05 规则
               </text>
             </g>
@@ -396,6 +426,19 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           <div className="p-4">
             <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">01 前置上标</div>
             <div className="text-[15px] font-bold text-[#141413] mt-0.5">提款前自动扫描打标 · 跨站标出同伙</div>
+          </div>
+
+          <div className="p-4 flex items-center gap-3">
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#141413] bg-[#fcfcfb]" aria-hidden="true">
+              <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="#141413" strokeWidth="1.4" strokeLinecap="round">
+                <circle cx="12" cy="8.5" r="3.5" />
+                <path d="M5.5 19c0-3.4 2.9-5.2 6.5-5.2s6.5 1.8 6.5 5.2" />
+              </svg>
+            </span>
+            <div>
+              <div className="text-[14.5px] font-bold text-[#141413]">会员提款</div>
+              <div className="text-[13.5px] text-[#52504c]">发起提款申请，进入系统风险算分</div>
+            </div>
           </div>
 
           <div className="p-4 space-y-2">

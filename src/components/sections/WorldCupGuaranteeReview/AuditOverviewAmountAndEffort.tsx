@@ -85,7 +85,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(
-            "人工审单「[[量减、难度升高]]」：世界杯后系统识别订单风险程度，低风险直接出、高风险给到人复核，人工审单量从 7 月 329.37 万降至 12 月 [[160.48 万]]（[[-51.3%]]，12 月暂估）；平均时长仍控制在 [[10 分钟]]以内。"
+            "人工审单「[[量减、难度升高]]」：世界杯后系统识别订单风险程度，[[低风险直接出、高风险给到人复核]]，人工审单量从 7 月 329.37 万降至 12 月 [[160.48 万]]（[[-51.3%]]，12 月暂估）；平均时长仍控制在 [[10 分钟]]以内。"
           )}
         </p>
       </div>

@@ -15,7 +15,7 @@ import {
 
 const safetyProblems: ConciseStageBlock = {
   summary:
-    "仅覆盖审核部门难以控制跨部门风险；过往安全措施分散且偏重事后补救，[[全平台存在管理盲区]]。",
+    "仅覆盖审核部门难以控制跨部门风险；过往安全措施分散且偏重事后补救，[[跨部门环节存在管理盲区]]。",
   points: [
     {
       label: "敏感字段分散",
@@ -34,13 +34,13 @@ const safetyProblems: ConciseStageBlock = {
 
 const safetyStrategies: ConciseStageBlock = {
   summary:
-    "按 L0 源头权限、L1 信息管理、L2 工单流转、L3 独立巡检[[四层协同推进]]，统一管控敏感信息与高敏流转。",
+    "按 L0 [[源头权限]]、L1 [[信息管理]]、L2 [[工单流转]]、L3 [[独立巡检]]四层协同推进，统一管控敏感信息与高敏流转。",
   points: [],
 };
 
 const safetyOutcomes: ConciseStageBlock = {
   summary:
-    "L0–L3 四层防线框架已建立（L2/L3 日常运行，L0/L1 推进中），[[流程、防护、纠偏与稽查]]均已见结果，L0 扩面与 L1 统一待补齐。",
+    "L0–L3 四层防线框架已建立（[[L2/L3 日常运行]]，L0/L1 推进中），[[流程、防护、错派压降与稽查]]均已见结果，L0 扩面与 L1 统一待补齐。",
   points: [],
 };
 
@@ -69,7 +69,7 @@ const safetyScorecards: SafetyScorecard[] = [
     headlineLabel: "线下流程转入线上",
     rows: [
       { label: "高敏后台工单", delta: "100% 留痕", value: "7 项日常运行" },
-      { label: "冗余对接群", delta: "L0–L3 主干", value: "关停 20+ 个群" },
+      { label: "冗余对接群", delta: "分类清理", value: "关停 20+ 个群" },
     ],
     note: "L2/L3 与巡检追责已日常运行，L0/L1 按计划推进。",
   },
@@ -83,19 +83,19 @@ const safetyScorecards: SafetyScorecard[] = [
       { label: "明文回显", delta: "100% 复核", value: "9,020次 → 0–2条/日" },
       { label: "数据导出", delta: "-30.2%", value: "55,017 → 38,400次" },
     ],
-    note: "信息错漏较 Q2 降 22.6%（248→192 条）；暂未见泄露。",
+    note: "用户信息错漏 Q3 较 Q2 降 22.6%（248→192 条）；监测内未见泄露。",
   },
   {
     index: "03",
-    title: "操作纠偏（错派压降）",
+    title: "操作控制（错派压降）",
     accentClass: "text-[#1a365d]",
     headline: "-92.8%",
-    headlineLabel: "红利类型错派下降",
+    headlineLabel: "红利类型错派下降（Q2→Q4）",
     rows: [
-      { label: "类型错派", delta: "-34.04万", value: "36.69万 → 2.65万" },
-      { label: "流水错派", delta: "-28.2%", value: "17.13万 → 12.30万" },
+      { label: "类型错派（Q2→Q4）", delta: "-34.04万", value: "36.69万 → 2.65万" },
+      { label: "流水错派（Q3→Q4）", delta: "-28.2%", value: "17.13万 → 12.30万" },
     ],
-    note: "类型错派大幅下降；流水错派回落但缺前置校验。",
+    note: "类型错派降至 2.65 万；流水错派较 Q3 回落，仍缺前置校验。",
   },
   {
     index: "04",
@@ -291,7 +291,7 @@ export const SafetyComplianceSection: React.FC = () => {
           strategies={{
             summary: "将长期固定权限划分为「[[长期专岗]] / [[绑定关系]] / [[按单临时查]]」三档。",
             points: [
-              { label: "三档分开给权", text: "长期权限只留少数专岗；对接岗位只查绑定客户；一线审核[[接单才临时开权限]]。" },
+              { label: "三档分开给权", text: "长期权限只留少数专岗；对接岗位[[只查绑定客户]]；一线审核[[接单才临时开权限]]。" },
               { label: "查看全部留记录", text: "专岗每次查看和操作 [[100%]] 记日志，每日检查异常。" },
             ],
           }}
@@ -328,8 +328,8 @@ export const SafetyComplianceSection: React.FC = () => {
           strategies={{
             summary: "围绕「[[跨系统统一字段]]」和「[[回收多余权限]]」两项推进。",
             points: [
-              { label: "跨系统统一管理", text: "盘清字段位置、关闭冗余页面，统一业务模块与财务中台的字段标准。" },
-              { label: "回收多余权限", text: "收回非必要岗位的高敏查看权，仅保留核心专岗，并清理闲置账号。" },
+              { label: "跨系统统一管理", text: "盘清字段位置、关闭冗余页面，[[统一业务模块与财务中台]]的字段标准。" },
+              { label: "回收多余权限", text: "收回非必要岗位的高敏查看权，[[仅保留核心专岗]]，并清理闲置账号。" },
             ],
           }}
           outcomes={{
@@ -362,8 +362,8 @@ export const SafetyComplianceSection: React.FC = () => {
           strategies={{
             summary: "按「[[群聊清理]] + [[源头修问题]] + [[11 项线上化]]」三步推进，将流程收归后台。",
             points: [
-              { label: "分类清理外部群", text: "冗余对接群 [[100%]] 关停，必要核对事项转入后台或系统处理。" },
-              { label: "从源头减少工单", text: "高敏场景改为系统直接加锁，[[11 项]]线下流程分别由系统替代、自动解锁或后台审批。" },
+              { label: "分类清理外部群", text: "冗余对接群 [[100%]] 关停，必要核对事项[[转入后台或系统处理]]。" },
+              { label: "从源头减少工单", text: "高敏场景改为[[系统直接加锁]]，11 项线下流程分别由系统替代、自动解锁或后台审批。" },
             ],
           }}
           outcomes={{
@@ -396,8 +396,8 @@ export const SafetyComplianceSection: React.FC = () => {
           strategies={{
             summary: "设立独立内控团队，每天同步开展「[[敏感操作检查]] + [[违规稽查处理]]」。",
             points: [
-              { label: "7 项敏感日巡", text: "每日核查明文查看、红利错派、参数修改、异常 IP 与数据导出。" },
-              { label: "5 项稽查与追责", text: "加上忠诚度测试和聊天敏感词告警共 [[5 项稽查]]，查实即按规清退追损。" },
+              { label: "7 项敏感日巡", text: "每日核查明文查看、红利错派、参数修改、异常 IP 与[[数据导出]]。" },
+              { label: "5 项稽查与追责", text: "加上忠诚度测试和聊天敏感词告警共 5 项稽查，查实即[[按规清退追损]]。" },
             ],
           }}
           outcomes={{

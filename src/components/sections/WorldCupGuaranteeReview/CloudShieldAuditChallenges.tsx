@@ -23,7 +23,7 @@ const allChallenges: ChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "开发中",
-    detail: "更换身份跨平台联合对打较为隐蔽，仅依赖单平台数据难以识别。",
+    detail: "更换身份跨平台联合对打较为隐蔽，[[仅依赖单平台数据难以识别]]。",
   },
   {
     id: "02",
@@ -33,7 +33,7 @@ const allChallenges: ChallengeItem[] = [
     difficulty: "大",
     frequency: "低",
     status: "开发中",
-    detail: "三方场馆偶发异常派彩或余额异常增加，对账接口尚缺前置校验与拦截。",
+    detail: "三方场馆偶发异常派彩或余额异常增加，对账接口尚缺[[前置校验与拦截]]。",
   },
   {
     id: "01",
@@ -43,7 +43,7 @@ const allChallenges: ChallengeItem[] = [
     difficulty: "小",
     frequency: "高",
     status: "待调整考核",
-    detail: "转入人工的均为高危复杂单，压缩耗时易导致漏放；整体处理时长已因系统自动放行缩短。",
+    detail: "转入人工的均为高危复杂单，[[压缩耗时易导致漏放]]；整体处理时长已因系统自动放行缩短。",
   },
   {
     id: "02",
@@ -53,7 +53,7 @@ const allChallenges: ChallengeItem[] = [
     difficulty: "中",
     frequency: "高",
     status: "待制度执行",
-    detail: "质检差错缺少对应的分级处罚与淘汰机制，管理约束不足。",
+    detail: "质检差错缺少对应的[[分级处罚与淘汰机制]]，管理约束不足。",
   },
   {
     id: "01",
@@ -63,7 +63,7 @@ const allChallenges: ChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "待规则清理",
-    detail: "数十条口头规则（如代存算红利、额外流水）系统无法识别，拖慢人工核对并易遗漏出错。",
+    detail: "[[数十条口头规则]]（如代存算红利、额外流水）系统无法识别，拖慢人工核对并易遗漏出错。",
   },
   {
     id: "02",
@@ -73,7 +73,7 @@ const allChallenges: ChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "待技术解决",
-    detail: "系统自动计算的流水存在偏差，易导致人工核对出错（11 月剔除流水差错后，人工差错率由 [[0.764% 降至 0.171%]]）。",
+    detail: "系统自动计算的[[流水存在偏差]]，易导致人工核对出错（11 月剔除流水差错后，人工差错率由 [[0.764% 降至 0.171%]]）。",
   },
 ];
 
@@ -203,14 +203,14 @@ export const CloudShieldAuditChallenges: React.FC = () => {
               图 2.6-B · 主要原因 · 流水核算偏差
             </div>
             <h5 className="text-[18px] sm:text-[19px] font-bold text-[#141413] leading-snug">
-              人工差错中近八成源自流水核算偏差
+              人工差错中 77.6% 与流水核算偏差有关
             </h5>
           </div>
 
           <div className="space-y-3 text-[14.5px] sm:text-[15px] text-[#262523] leading-[1.72]">
             <p>
               {highlightNumbers(
-                "以 11 月实测质检数据为例：人工含流水差错率为 [[0.764%]]（12,852 错 / 168.3 万单），剔除流水差错后降至 [[0.171%]]，下降 [[77.6%]]（不足原来的 1/4）。"
+                "以 11 月实测质检数据为例：人工含流水差错率为 0.764%（12,852 错 / 168.3 万单），剔除流水差错后降至 [[0.171%]]，[[下降 77.6%]]（不足原来的 1/4）。"
               )}
             </p>
             <p>

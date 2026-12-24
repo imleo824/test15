@@ -16,21 +16,21 @@ export const SpecialProjectsSection: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "体育打水和跨站团伙隐蔽性强，人工跨页核查耗时且[[判断标准易不一致]]。",
+          summary: "[[体育打水和跨站团伙]]隐蔽性强，人工跨页核查耗时且[[判断标准易不一致]]。",
           points: [
-            { label: "体育和团伙难发现", text: "滚球抢投、跨站对打和换设备伪装隐蔽性强，常规规则难以覆盖。" },
-            { label: "跨页核查耗时", text: "审核员需在多个页面间切换汇总信息，耗时较长且主观差异明显。" },
+            { label: "体育和团伙难发现", text: "滚球抢投、跨站对打和换设备伪装隐蔽性强，[[常规规则难以覆盖]]。" },
+            { label: "跨页核查耗时", text: "审核员需在多个页面间切换汇总信息，[[耗时较长且主观差异明显]]。" },
           ],
         }}
         strategies={{
-          summary: "推进三项重点：「体育先 C 后 B」、「显性 + 隐形团伙识别」及「[[一页云盾报告]]」。",
+          summary: "推进三项重点：「[[体育先 C 后 B]]」、「[[显性 + 隐形团伙识别]]」及「[[一页云盾报告]]」。",
           points: [
-            { label: "补齐体育和团伙规则", text: "先拦截体育明显异动，再识别显性和隐蔽关联团伙，按批次核查处置。" },
-            { label: "一页报告统一标准", text: "输入账号生成统一分析视图，以同一报告作为判定依据，减少主观偏差。" },
+            { label: "补齐体育和团伙规则", text: "先拦截体育明显异动，再识别显性和隐蔽关联团伙，[[按批次核查处置]]。" },
+            { label: "一页报告统一标准", text: "输入账号生成统一分析视图，以[[同一报告为依据]]，减少主观偏差。" },
           ],
         }}
         outcomes={{
-          summary: "大额体育和团伙形成标准化排查机制，云盾报告[[缩短查表耗时并统一口径]]。",
+          summary: "大额体育和团伙形成[[标准化排查机制]]，云盾报告[[缩短查表耗时并统一口径]]。",
           points: [
             { label: "拦截结果明确", text: "打水占体育拦截 [[83.44%]]；Q4 团伙拦截 [[3,920 万]]，综合误伤率低于 [[0.08%]]。" },
             { label: "核查提效且口径统一", text: "一页报告替代多页汇总，以客观数据为准，[[减少因人而异]]。" },
@@ -56,7 +56,7 @@ export const SpecialProjectsSection: React.FC = () => {
         {/* 2.6.3 云盾报告 */}
         <section id="section-2.6.3" className="scroll-mt-18 report-module-stack">
           <ReportSubsectionHeader
-            title="2.6.3 云盾报告：单页呈现账号风险全貌"
+            title="2.6.3 云盾报告：单页汇总账号风险信息"
             rightContent={<SectionTrail nodes={SPECIAL_PROJECT_NODES} currentIndex={2} />}
           />
           <CloudShieldReportSection />

@@ -17,7 +17,7 @@ const triggerTracks: ReviewTriggerTrack[] = [
     title: "高危风险订单",
     subtitle: "止损 · 复核大额赔付",
     basis:
-      "初审通过后，系统判为「高风险」且「盈利多或红利高」的订单自动转入复审。",
+      "初审通过后，系统判为「[[高风险]]」且「[[盈利多或红利高]]」的订单自动转入复审。",
     goal:
       "二次审核通过后方可出款；发现异常则[[挂起并转二审]]处理。",
   },
@@ -26,7 +26,7 @@ const triggerTracks: ReviewTriggerTrack[] = [
     title: "可能违规的出款单",
     subtitle: "稽查 · 随机抽查与追责",
     basis:
-      "对疑似违规出款增加随机抽查（结论背离算分、审单过快、短时连过等）。",
+      "对疑似违规出款增加[[随机抽查]]（结论背离算分、审单过快、短时连过等）。",
     goal:
       "及时识别违规出款，处置[[高频差错人员]]，并纳入质检与复盘。",
   },
@@ -42,24 +42,24 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去缺少复审环节，初审通过即进入财务出款，异常仅能在[[出款后追查]]。",
+          summary: "过去[[缺少复审环节]]，初审通过即进入财务出款，异常仅能在[[出款后追查]]。",
           points: [
-            { label: "缺少出款前止损", text: "初审单边放行直达出款，高危大额或高红利单缺少二次拦截。" },
-            { label: "缺少随机稽查", text: "无随机抽查环节，难以及时发现违规出款及高频差错人员。" },
+            { label: "缺少出款前止损", text: "初审单边放行直达出款，高危大额或高红利单[[缺少二次拦截]]。" },
+            { label: "缺少随机稽查", text: "无随机抽查环节，难以及时发现违规出款及[[高频差错人员]]。" },
           ],
         }}
         strategies={{
-          summary: "新增[[复审环节]]，围绕[[止损与稽查]]两项目标，复审通过后方可出款。",
+          summary: "新增[[复审环节]]，围绕[[止损与稽查]]两项目标，[[复审通过方可出款]]。",
           points: [
-            { label: "高危二次审核止损", text: "初审通过后，高危且盈利或红利偏高订单转复审，异常挂起转二审。" },
-            { label: "随机抽查违规稽查", text: "疑似违规单随机抽查，强制「初审 ≠ 复审」，追踪高频差错人员。" },
+            { label: "高危二次审核止损", text: "初审通过后，高危且盈利或红利偏高订单转复审，异常[[挂起转二审]]。" },
+            { label: "随机抽查违规稽查", text: "疑似违规单随机抽查，强制「[[初审 ≠ 复审]]」，追踪高频差错人员。" },
           ],
         }}
         outcomes={{
-          summary: "抽取 [[3.2%]] 的订单进入复审，在放款前增加人工复核并回流复盘。",
+          summary: "抽取 [[3.2%]] 的订单进入复审，在[[放款前]]增加人工复核并回流复盘。",
           points: [
             { label: "低抽检精准拦截", text: "Q4 复审占比仅 [[3.2%]]，高危拦截挽损率 [[18.6%]]，不拖慢出款。" },
-            { label: "结果纳入考核", text: "驳回在放款前直接拦截，结果同步质检考核与周度 [[500+]] 复盘。" },
+            { label: "结果纳入考核", text: "驳回在[[放款前直接拦截]]，结果同步质检考核与周度 500+ 复盘。" },
           ],
         }}
       />
@@ -158,7 +158,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               viewBox="0 0 1120 202"
               className="w-full h-auto select-none block"
               role="img"
-              aria-label="复审流程图：03 初审通过进入复审策略网关，未命中策略的绝大多数订单无需复审直接放行出款；极低比例命中策略后进入 04 复审由不同人员交叉核验，确认无误放行出款，驳回则在放款前直接降损并留痕同步质检与复盘"
+              aria-label="复审流程图：03 初审通过进入复审策略网关，约 96.8% 未命中策略的订单无需复审直接放行出款；约 3.2% 命中策略后进入 04 复审由不同人员交叉核验，确认无误放行出款，驳回则在放款前直接降损并留痕同步质检与复盘"
             >
               {/* 03 初审通过 (cy=107) */}
               <rect x="2" y="76" width="146" height="62" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
@@ -190,14 +190,14 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               <path d="M 280 61 V 32 H 952" fill="none" stroke="#52504c" strokeWidth="1" />
               <polygon points="951,28.8 958,32 951,35.2" fill="#52504c" />
               <text x="296" y="21" textAnchor="start" fill="#262523" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                未命中策略（绝大多数）· 无需复审直放
+                未命中策略（约 96.8%）· 无需复审直放
               </text>
 
-              {/* 主干：极低比例命中策略 -> 04 复审 */}
+              {/* 主干：约 3.2% 命中策略 -> 04 复审 */}
               <line x1="358" y1="107" x2="438" y2="107" stroke="#1a365d" strokeWidth="1" />
               <polygon points="437,103.8 444,107 437,110.2" fill="#1a365d" />
               <text x="401" y="96" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                极低比例触发
+                约 3.2% 触发
               </text>
 
               {/* 04 复审后台工单交叉核验 (y=67..147, cy=107) */}
@@ -209,7 +209,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                 初审人 ≠ 复审人
               </text>
               <text x="567" y="134" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                全程留痕不可篡改
+                全程留痕可追溯
               </text>
 
               {/* 04 复审 -> 通过出款（文字严格置于 y=64 线下方，居中于 x=726..958 空白带） */}
@@ -250,10 +250,10 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           <div className="lg:hidden bg-[#fcfcfb] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] text-[14px]">
             <div className="py-4 sm:pr-5 space-y-1">
               <div className="font-bold text-[#141413]">03 初审通过 → 策略网关</div>
-              <div className="text-[#52504c]">绝大多数无需复审直放；仅极低比例触发 04 复审。</div>
+              <div className="text-[#52504c]">约 96.8% 无需复审直放；约 3.2% 触发 04 复审。</div>
             </div>
             <div className="py-4 sm:px-5 space-y-1">
-              <div className="font-bold text-[#1a365d]">04 复审 · 双人背靠背</div>
+              <div className="font-bold text-[#1a365d]">04 复审 · 双人独立核验</div>
               <div className="text-[#52504c]">初审人 ≠ 复审人，后台工单 100% 留痕核验。</div>
             </div>
             <div className="py-4 sm:pl-5 space-y-1">
@@ -272,7 +272,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">长期目标</h4>
           </div>
           <span className="text-[14px] text-[#52504c]">
-            从人工复核升级为系统拦截与自动质检
+            由人工复核逐步转向系统拦截与自动质检
           </span>
         </div>
 
@@ -319,7 +319,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             <div className="py-5 md:pl-6 flex flex-col justify-between gap-3">
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2 text-[13px] font-bold text-[#1a365d]">
-                  <span>阶段 03 · 终极目标</span>
+                  <span>阶段 03 · 长期目标</span>
                   <span>降低损失</span>
                 </div>
                 <div className="text-[20px] font-bold text-[#1a365d] tracking-tight">事前拦截</div>
@@ -372,7 +372,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               <div className="pt-5 grid grid-cols-1 sm:grid-cols-[112px_minmax(0,1fr)] gap-2 sm:gap-6 items-baseline">
                 <div className="flex items-baseline gap-2">
                   <span className="text-[13.5px] font-bold text-[#1a365d]">02</span>
-                  <span className="text-[15.5px] font-bold text-[#141413]">质检升级</span>
+                  <span className="text-[15.5px] font-bold text-[#141413]">自动质检</span>
                 </div>
                 <div className="space-y-1">
                   <div className="text-[15px] font-semibold text-[#1a365d]">

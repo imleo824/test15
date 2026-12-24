@@ -16,7 +16,7 @@ import { highlightNumbers, AGENT_CLOUD_SHIELD_NODES } from "./utils";
 
 const agentProblems: ConciseStageBlock = {
   summary:
-    "过去代理审核全链路依赖人工、线下数据汇总，[[违规风险]]、多站凑数与隐蔽打负问题突出。",
+    "过去代理审核各环节主要依赖人工、线下数据汇总，[[违规风险]]、多站凑数与隐蔽打负问题突出。",
   points: [
     {
       label: "依赖人工线下操作",
@@ -41,11 +41,11 @@ const agentStrategies: ConciseStageBlock = {
 
 const agentOutcomes: ConciseStageBlock = {
   summary:
-    "流程层「01 系统派单」与「03 人工审核」已日常运行，02 系统审核已构建「3 类定性 × 5 项过程」矩阵（上线 [[3 项过程 / 2 类结果]]），正攻关关联识别与打负模型。",
+    "流程层「01 系统派单」与「03 人工审核」已日常运行，02 系统审核已构建「3 类定性 × 5 项过程」矩阵（上线 [[3 项过程 / 2 类结果]]），正补齐关联识别并推进打负建模。",
   points: [
     {
       label: "派单与留痕线上化",
-      text: "随机分单与同代理不连审已稳定运行，明细留痕迁入线上。",
+      text: "[[随机分单与同代理不连审]]已稳定运行，明细留痕迁入线上。",
     },
     {
       label: "过程与结果能力上线",
@@ -53,7 +53,7 @@ const agentOutcomes: ConciseStageBlock = {
     },
     {
       label: "明确下一步门控目标",
-      text: "持续提升机审准确率并完善打负模型，达标后启用 [[04 预警]]。",
+      text: "持续[[提升机审准确率]]并完善打负模型，达标后启用 [[04 预警]]。",
     },
   ],
 };
@@ -102,7 +102,7 @@ const processRows: ProcessTableRow[] = [
       "已具备基础机审能力，当前持续优化规则权重与特征维度，提升判定准确率。",
     ],
     currentAndNext:
-      "继续校准规则权重与特征维度，提升机审判定准确率；待达到高精度标准后，逐步替代常规人工审核。",
+      "继续校准规则权重与特征维度，提升机审判定准确率；待与人工审核口径对齐后，逐步替代常规人工审核。",
   },
   {
     step: "03",
@@ -114,8 +114,8 @@ const processRows: ProcessTableRow[] = [
       "② 线上已有审核数据不全，需另用 Excel 补充核验所需的原始数据。",
     ],
     actions: [
-      "① 下级风控明细改由线上系统直接记录与留痕，减少月底人工汇总；",
-      "② 补齐审核所需原始数据并统一接入线上页面，不再依赖 Excel 导表补数。",
+      "① 下级风控明细改由[[线上系统直接记录与留痕]]，减少月底人工汇总；",
+      "② 补齐审核所需原始数据并[[统一接入线上页面]]，不再依赖 Excel 导表补数。",
     ],
     currentAndNext: "明细记录与基础数据缺失两项问题已完成改造。",
   },
@@ -128,10 +128,10 @@ const processRows: ProcessTableRow[] = [
       "漏审、错放或人为违规放行等问题，仅依赖人工抽查难以及时发现。",
     ],
     actions: [
-      "预留机审与人审比对机制：将系统判定结论与人工实际结果逐单比对，系统判高危而人工放行的标记预警并复核。",
+      "预留[[机审与人审比对机制]]：将系统判定结论与人工实际结果逐单比对，系统判高危而人工放行的标记预警并复核。",
     ],
     currentAndNext:
-      "当前系统审核准确率尚不足以直接定性违规审核，待「02 系统审核」准确率提升至高精度标准后正式启用。",
+      "当前系统审核准确率尚不足以直接定性违规审核，待「02 系统审核」[[与人工口径对齐]]后正式启用。",
   },
 ];
 
@@ -155,13 +155,13 @@ const manualAuditComparisonRows = [
     id: "01",
     item: "下级风控明细",
     before: "线下逐个记录每个代理下级的风控明细，月底依赖人工汇总，耗时长且难回查",
-    now: "改由线上系统直接记录与留痕，取消月底人工汇总，支持随时回查",
+    now: "改由[[线上系统直接记录与留痕]]，取消月底人工汇总，支持随时回查",
   },
   {
     id: "02",
     item: "核验原始数据",
     before: "线上已有审核数据不全，需另用 Excel 补充核验所需的原始数据",
-    now: "补齐审核所需原始数据并统一接入线上页面，不再依赖 Excel 导表补数",
+    now: "补齐审核所需原始数据并[[统一接入线上页面]]，不再依赖 Excel 导表补数",
   },
 ];
 
@@ -379,7 +379,7 @@ const negativePlayScenarios = [
     agentNode: "内部 B 站点拿佣金",
     agentTone: "text-[#1a365d]",
     arrowColor: "bg-[#1a365d]",
-    boundary: "A/B 两站同属内部体系 · 可直接穿透设备/IP/资金核查",
+    boundary: "A/B 两站同属内部体系 · 可直接关联设备/IP/资金核查",
     desc: "赢钱与拿佣均发生于内部站点，可依托站内全量数据完整溯源。",
   },
 ];
@@ -604,7 +604,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                   持续校准与策略迭代
                 </text>
                 <text x="232" y="295" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                  比对偏差样本反哺特征调优 → 持续校准 02 规则权重与特征维度
+                  比对偏差样本用于特征调优 → 持续校准 02 规则权重与特征维度
                 </text>
                 <text x="760" y="295" textAnchor="start" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   → 准确率达标后解锁 04 违规预警
@@ -706,7 +706,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: "[[已解决]]：系统派单规则已全面运行，打断固定对应关系，消除线下分单隐患。",
+            summary: "[[已解决]]：系统派单规则已上线运行，打断固定对应关系，减少线下分单隐患。",
             points: [],
           }}
         />
@@ -759,7 +759,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             ],
           }}
           outcomes={{
-            summary: "[[需完善（核心门控）]]：已具备基础机审能力，待准确率达到高精度标准后逐步替代常规人工审核并解锁 04 违规预警。",
+            summary: "[[需完善（核心门控）]]：已具备基础机审能力，待与人工口径对齐后逐步替代常规人工审核并启用 04 违规预警。",
             points: [],
           }}
         />
@@ -776,11 +776,8 @@ export const AgentCloudShieldSection: React.FC = () => {
             <div className="report-exhibit-band space-y-2.5 bg-[#fcfcfb] tabular-nums">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h4 className="text-[16px] font-bold text-[#141413]">
-                  表 3.3 · 代理云盾 3 × 5 系统审核覆盖矩阵（定性结果 3 类 × 识别过程 01–05）
+                  表 3.3 · 佣金审核能力覆盖矩阵
                 </h4>
-                <span className="text-[12.5px] text-[#52504c]">
-                  Harvey Ball 形状 + 文字双重编码 · 黑白打印可辨
-                </span>
               </div>
 
               <div className="border-t border-t-[#141413] border-b border-b-[#141413] pb-4 space-y-3">
@@ -825,33 +822,12 @@ export const AgentCloudShieldSection: React.FC = () => {
                     <col className="w-[62px]" />
                   </colgroup>
                   <thead>
-                    <tr className="bg-transparent">
+                    <tr className="border-b border-[#141413] bg-transparent">
                       <th
-                        rowSpan={2}
-                        className="py-2 pl-0 pr-3 align-bottom text-left text-[13px] font-bold text-[#52504c] border-b border-[#141413] border-r border-r-[#ebe8e1]"
+                        className="py-2 pl-0 pr-3 align-bottom text-left text-[13px] font-bold text-[#52504c] border-r border-r-[#ebe8e1]"
                       >
                         定性结果 ╲ 识别过程
                       </th>
-                      <th
-                        colSpan={3}
-                        className="pt-1 pb-1.5 pl-2.5 pr-2 text-left text-[12px] font-bold text-[#1a365d] tracking-wide border-b border-[#d6d3cc]"
-                      >
-                        已上线 · 自动过程识别（3 项）
-                      </th>
-                      <th
-                        colSpan={2}
-                        className="pt-1 pb-1.5 pl-3 pr-2 text-left text-[12px] font-bold text-[#141413] tracking-wide border-b border-[#d6d3cc] border-l border-l-[#d6d3cc]"
-                      >
-                        补齐中 · 关联特征识别（2 项）
-                      </th>
-                      <th
-                        rowSpan={2}
-                        className="py-2 pl-2 pr-0 align-bottom text-right text-[12px] font-bold text-[#52504c] whitespace-nowrap border-b border-[#141413] border-l border-l-[#ebe8e1]"
-                      >
-                        已稳
-                      </th>
-                    </tr>
-                    <tr className="border-b border-[#141413] bg-transparent">
                       {agentProcessCols.map((col, idx) => {
                         const padClass =
                           idx === 0
@@ -874,6 +850,11 @@ export const AgentCloudShieldSection: React.FC = () => {
                           </th>
                         );
                       })}
+                      <th
+                        className="py-2.5 pl-2 pr-0 align-bottom text-right text-[12px] font-bold text-[#52504c] whitespace-nowrap border-l border-l-[#ebe8e1]"
+                      >
+                        已稳
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1093,7 +1074,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                   代理打负异常评分
                 </div>
                 <p className="text-[13.5px] text-[#52504c] leading-[1.64]">
-                  高置信组合转入人工专审复核，并持续反哺特征权重校准，达标后启用违规预警。
+                  高置信组合转入人工专审复核，并用于特征权重校准，达标后启用违规预警。
                 </p>
               </div>
             </div>
@@ -1198,7 +1179,7 @@ export const AgentCloudShieldSection: React.FC = () => {
       {/* 05 后续重点 */}
       <ChapterNextFocusSection
         sectionId="section-3.0-next-focus"
-        summary="下一阶段重点聚焦 02 系统审核[[准确率提升]]：补齐过程端成员与代理关联规则，并推进结果端「代理打负」专项建模；达标后正式解锁 [[04 违规预警]]。"
+        summary="下一阶段重点聚焦 02 系统审核[[准确率提升]]：[[补齐成员与代理关联规则]]，并推进「[[代理打负]]」专项建模；达标后正式解锁 [[04 违规预警]]。"
       />
     </div>
   );

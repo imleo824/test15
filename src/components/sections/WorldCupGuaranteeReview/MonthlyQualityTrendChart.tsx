@@ -279,7 +279,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       title="差错额与差错率趋势"
       hideTopRule
       description={highlightNumbers(
-        "除 Q3 受世界杯影响阶段性反弹外，全年差错额与差错率[[整体呈下降趋势]]，审核质量持续向好。"
+        "除 Q3 受世界杯影响阶段性反弹外，全年差错额与差错率[[整体回落]]。"
       )}
       bodyHeight="h-auto"
       footnote="注：差错金额单位为百万；12 月差错金额按较 11 月总单量 -10%、差错率 -10%（11 月 × 0.81）暂估。"

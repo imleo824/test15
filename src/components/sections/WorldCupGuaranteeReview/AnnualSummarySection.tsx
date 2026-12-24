@@ -213,19 +213,19 @@ const coreConcepts: ConceptShiftItem[] = [
               <span className="text-[#1a365d]">风控质量↑</span>
             </strong>
             <br />
-            前两项不可控，质量高时套利会减少，单看拦截额易失真。
+            前两项不可控，质量高时套利会减少，[[单看拦截额易失真]]。
           </>
         ),
       },
       {
         num: "02",
         label: "时效要看整体",
-        text: "时效是全盘结果；复杂单不宜压缩人工时长，通过[[系统直出]]降低整体均长。",
+        text: "时效是全盘结果；复杂单[[不宜压缩人工时长]]，通过[[系统直出]]降低整体均长。",
       },
       {
         num: "03",
         label: "拦截容易带偏动作",
-        text: "唯拦截额易导向先放后拦、[[指标虚高]]，根因并未解决；质量高了，拦截是自然结果。",
+        text: "唯拦截额易导向先放后拦、[[指标虚高]]；[[质量高了，拦截是自然结果]]。",
       },
     ],
     nowTitle: "看单笔质量和整体时效",
@@ -241,7 +241,7 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "01",
         label: "标准不稳、经验会走",
-        text: "人工判断因人而异，[[人员变动易流失经验]]；规模越大，信息外泄风险越高。",
+        text: "人工判断因人而异，[[经验易流失]]；规模越大，[[外泄风险越高]]。",
       },
       {
         num: "02",
@@ -256,7 +256,7 @@ const coreConcepts: ConceptShiftItem[] = [
     ],
     nowTitle: "低风险直接出，高风险给人复核",
     nowDesc:
-      "系统按风险分级：[[低风险直出、高风险人审]]，并将核验经验持续沉淀为线上规则。",
+      "系统按风险分级：[[低风险直出、高风险人审]]，并将经验[[转化为线上规则]]。",
   },
   {
     index: "03",
@@ -277,12 +277,12 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "03",
         label: "缺少日常检查",
-        text: "缺少独立的日常巡检和[[越权拦截]]，通常异常发生后才追责。",
+        text: "缺少[[独立日常巡检]]和越权拦截，通常[[事后才追责]]。",
       },
     ],
     nowTitle: "共建 L0–L3 四层安全防线",
     nowDesc:
-      "按 L0 源头分权、L1 信息管理、L2 工单留痕、L3 独立巡检[[四层推进]]。",
+      "按 L0 [[源头分权]]、L1 [[信息管理]]、L2 [[工单留痕]]、L3 [[独立巡检]]四层推进。",
   },
 ];
 
@@ -299,7 +299,7 @@ export const AnnualSummarySection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[16.5px] text-[#262523] leading-[1.75] font-normal">
             {highlightNumbers(
-              "推进考核、系统与安全改造前，必须先纠偏旧的风控理念；[[理念不对，投入越多、偏差越大]]。"
+              "推进考核、系统与安全改造前，先明确评估口径与分工边界，[[避免方向偏差带来无效投入]]。"
             )}
           </p>
         </div>
@@ -403,7 +403,7 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-1.5">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
-            {highlightNumbers("阶段成果实现[[降本、增效、提质]]同步达成，更具长期价值的是沉淀了一套全新的[[风控体系资产]]；整体指标在 Q3 至 Q4 明显改善，核心得益于[[云盾启用与推全]]。")}
+            {highlightNumbers("年度人力、全盘时效与质检差错率均较年初改善，同时形成[[规则、特征与线上流程]]等可复用资产；指标改善主要集中在 Q3 至 Q4，与[[云盾上线并扩大直出范围]]同步。")}
           </p>
           <p className="text-[15.5px] sm:text-[16px] text-[#52504c] leading-relaxed font-normal">
             {highlightNumbers("待改进项：[[人工审核差错率]]仍具优化空间。")}
@@ -604,7 +604,7 @@ export const AnnualSummarySection: React.FC = () => {
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">时效口径</dt>
               <dd className="text-[#52504c]">
-                按系统 0.25 分、原人工 8.0 分加权计算（直出 50% → 65% 对应 4.13 分 → 2.96 分）；右图同时标出 2.4 人工初审实测均长（9.43 → 9.97 分）。
+                按系统 0.25 分、原人工 8.0 分加权计算（直出 50% → 65% 对应 4.13 分 → 2.96 分）；表中同时列示 2.4 人工初审实测均长（9.43 → 9.97 分），供与全盘加权时效对照。
               </dd>
             </div>
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
@@ -616,7 +616,7 @@ export const AnnualSummarySection: React.FC = () => {
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">资产口径</dt>
               <dd className="text-[#52504c]">
-                指沉淀下来的可复用核心能力，涵盖系统规则（21 → 52 项）、风控特征（40 → 108 项）以及线上化审核流程、判定标准与信息安全机制等长期资产。
+                指可复用的系统与管理能力，包括系统规则（21 → 52 项）、风控特征（40 → 108 项），以及线上审核流程、判定标准与信息安全机制。
               </dd>
             </div>
           </dl>

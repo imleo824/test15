@@ -8,7 +8,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "系统直出已由 1–8 月加权均值 [[47.6%]]（下图按 [[50.0%]] 示意）提升至 [[65.0%]]：低风险直接出，高风险人复核。继续提高占比后，每增 [[1 个百分点]]，漏放风险与调优难度均会上升。"
+              "系统直出已由 1–8 月加权均值 47.6%（下图按 50.0% 示意）提升至 [[65.0%]]：[[低风险直接出，高风险人复核]]。继续提高占比后，每增 1 个百分点，[[漏放风险与调优难度均会上升]]。"
             )}
           </p>
         </div>
@@ -17,7 +17,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
           <div className="py-5 md:pr-6 space-y-2">
             <div className="text-[14.5px] font-bold text-[#1a365d]">近期目标 75.0%（+10.0pp）</div>
             <p className="text-[14.5px] text-[#262523] leading-[1.68]">
-              {highlightNumbers("强关联与其他风险单误拦各释放 [[5pp]]（合计 [[10pp]]），人工复核占比降至 [[25%]]（含 [[15%]] 存量风控标签）。")}
+              {highlightNumbers("[[强关联与其他风险单误拦]]各释放 [[5pp]]（合计 10pp），人工复核占比降至 25%（含 15% 存量风控标签）。")}
             </p>
           </div>
           <div className="py-5 md:px-6 space-y-2">
@@ -29,7 +29,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
           <div className="py-5 md:pl-6 space-y-2">
             <div className="text-[14.5px] font-bold text-[#141413]">推进约束 · 控制误放风险</div>
             <p className="text-[14.5px] text-[#262523] leading-[1.68]">
-              {highlightNumbers("剩余订单多涉及灰产边缘场景，每提升 [[1 个百分点]]均伴随资金损失风险，需配合[[每周抽检控制误放]]。")}
+              {highlightNumbers("剩余订单多涉及[[灰产边缘场景]]，每提升 1 个百分点均伴随资金损失风险，需配合[[每周抽检控制误放]]。")}
             </p>
           </div>
         </div>

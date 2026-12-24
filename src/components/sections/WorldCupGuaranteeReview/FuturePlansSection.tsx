@@ -20,7 +20,7 @@ const committedPlanRows: ActionPlanRow[] = [
     status: "持续优化",
     statusTone: "active",
     action: "每周抽查 [[500+ 笔]]线上订单微调规则，减少强关联误拦，同时上线[[无关联跨平台对打]]和场馆多钱规则。",
-    closureTarget: "按节奏将系统直出提升至 [[70% → 75% → 80%]]（27 Q1–Q3），Q4 实现差错率[[降 50%]]，继续减少人工重复审单。",
+    closureTarget: "按节奏将系统直出提升至 [[70% → 75% → 80%]]（27 Q1–Q3），Q4 目标差错率[[降 50%]]，继续减少人工重复审单。",
     milestone: "每周固定校准",
   },
   {
@@ -28,8 +28,8 @@ const committedPlanRows: ActionPlanRow[] = [
     task: "自动佣金审核准确率提升",
     status: "运行中",
     statusTone: "active",
-    action: "已完成随机派单、线下数据全量上云及自动审核上线；下阶段继续优化佣金审核策略并交叉比对人工审核。",
-    closureTarget: "系统自动审核准确率达[[高精度标准]]，减少人力依赖并据此启用违规预警。",
+    action: "已完成[[随机派单、线下数据上云]]及自动审核上线；下阶段继续[[优化佣金审核策略]]并交叉比对人工审核。",
+    closureTarget: "系统自动审核与人工口径对齐，降低人力依赖并据此[[启用违规预警]]。",
     milestone: "27 Q1 拉齐标准 · Q2–Q3 预警与打负落地",
   },
   {
@@ -56,7 +56,7 @@ const emergingAiRisks: EmergingRiskRow[] = [
   {
     code: "04-A",
     title: "应对 AI 实时动态算率套利",
-    status: "前瞻预警 · 待协同",
+    status: "风险观察 · 待协同",
     mechanism:
       "重点关注 AI 新型手段：针对并非提前固定结果、存在操作空间的实时局（如轮盘、21 点等），AI 可基于实时数据与状态[[动态计算概率]]，比传统外挂更难发现；需联合 B 端游戏侧评估应对措施。",
     defenseGoal:
@@ -66,7 +66,7 @@ const emergingAiRisks: EmergingRiskRow[] = [
   {
     code: "04-B",
     title: "防范 AI 直接接管电脑操作",
-    status: "前瞻预警 · 待评估",
+    status: "风险观察 · 待评估",
     mechanism:
       "类似 [[OpenAI Skydive]] 这类实时看屏并接管键鼠的 AI 能力，可直接操控电脑完成多步骤真实操作，[[行为更接近真人]]、传统脚本难识别，是后续需重点防范的新场景。",
     defenseGoal:
@@ -116,7 +116,7 @@ const roadmapTargets: RoadmapTargetRow[] = [
     q1Sub: "",
     q2: "系统审核为主 + 人工复核模式 + 人工违规预警",
     q2Sub: "",
-    q3: "识别打负模型成熟可用",
+    q3: "打负识别模型投入可用",
     q3Sub: "",
     q4: "—",
   },
@@ -340,7 +340,7 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-exhibit-band pt-2 space-y-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h4 className="text-[16px] font-bold text-[#141413]">
-              表 5.2-C · 前瞻风险雷达（04 新型 AI 对抗手段）
+              表 5.2-C · 新型风险观察（04 新型 AI 对抗手段）
             </h4>
             <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap">
               待专题立项 · 非既定排期

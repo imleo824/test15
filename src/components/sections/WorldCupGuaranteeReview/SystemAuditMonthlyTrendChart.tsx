@@ -242,7 +242,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
       title="系统出单占比与差错率趋势"
       hideTopRule
       description={highlightNumbers(
-        "随着系统出单比例提升及流程、工具完善，系统与总体质量[[持续向好]]。"
+        "系统出单比例升至 12 月 [[65.00%]]，同期系统月度质检差错率由 1 月 0.351% 降至 12 月 [[0.064%]]（暂估）。"
       )}
       bodyHeight="h-auto"
       footnote="注：10–12 月月均 0.068%，Q4 加权 0.070%；12 月按质量较 11 月提升 10% 暂估。"

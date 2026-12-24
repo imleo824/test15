@@ -12,7 +12,7 @@ const agentStrategyPillars = [
   {
     ref: "01",
     name: "随机防连审",
-    detail: "系统随机分配，强制「同代理不连审」，打断固定对应关系",
+    detail: "系统随机分配，强制「[[同代理不连审]]」，打断固定对应关系",
   },
   {
     ref: "02",
@@ -35,22 +35,22 @@ const agentGovernancePillars = [
   {
     index: "01",
     name: "明细线上留痕",
-    detail: "下级风控明细改由线上系统直接记录，取消月底人工汇总",
+    detail: "下级风控明细改由[[线上系统直接记录]]，取消月底人工汇总",
   },
   {
     index: "02",
     name: "原始数据补齐",
-    detail: "补齐审核所需原始数据并统一接入线上，不再依赖 Excel 导表",
+    detail: "补齐审核所需原始数据并统一接入线上，[[不再依赖 Excel 导表]]",
   },
   {
     index: "03",
     name: "跨站数据串联",
-    detail: "打通站内多站点设备、IP、资金与行为数据，支撑关联溯源",
+    detail: "[[打通站内多站点]]设备、IP、资金与行为数据，支撑关联溯源",
   },
   {
     index: "04",
     name: "机审人审比对",
-    detail: "预留系统结论与人工结果逐单比对记录，支撑预警与规则校准",
+    detail: "预留系统结论与人工结果[[逐单比对记录]]，支撑预警与规则校准",
   },
 ];
 
@@ -99,18 +99,10 @@ const AgentSupportBridge: React.FC<{ label: string; tone?: "accent" | "ink" }> =
           <path d="M1.5 5.5L5 1.5L8.5 5.5" stroke={strokeColor} strokeWidth="1" fill="none" />
         </svg>
       </div>
-      <div className="flex items-center gap-3.5 lg:pl-6">
-        <div className="flex-1 border-t border-dashed border-[#c7c4bc]" />
-        <div className={`inline-flex items-center gap-2 text-[12.5px] font-medium whitespace-nowrap ${textColor}`}>
-          <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
-            <path d="M4 1L7.5 6.5H0.5L4 1Z" fill="currentColor" />
-          </svg>
-          <span>{label}</span>
-          <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
-            <path d="M4 1L7.5 6.5H0.5L4 1Z" fill="currentColor" />
-          </svg>
-        </div>
-        <div className="flex-1 border-t border-dashed border-[#c7c4bc]" />
+      <div className="flex items-center justify-center lg:pl-6">
+        <span className={`text-[12.5px] font-medium whitespace-nowrap ${textColor}`}>
+          {label}
+        </span>
       </div>
     </div>
   );
@@ -130,7 +122,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
           </span>
         </div>
         <span className="text-[13.5px] text-[#52504c]">
-          顶层审核流程 · 中层策略引擎 · 底层数据底座
+          顶层审核流程 · 中层策略引擎 · 底层数据治理
         </span>
       </div>
 
@@ -196,7 +188,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
             <p className="text-[13px] leading-[1.64] text-[#52504c]">
               <span className="font-semibold text-[#141413] mr-2">改造前问题</span>
               {highlightNumbers(
-                "线下人工分配、逐个记录下级风控明细并依赖人工汇总，[[缺少机审人审比对预警]]，全链路人为违规风险高。"
+                "线下人工分配、逐个记录下级风控明细并依赖人工汇总，[[缺少机审人审比对预警]]，各环节人为违规风险较高。"
               )}
             </p>
           </div>
@@ -212,7 +204,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
               <div className="flex items-center gap-2">
                 <AgentTierElevationMark active="mid" />
                 <span className="text-[12px] font-semibold text-[#52504c]">
-                  中层 · 中枢大脑
+                  中层 · 规则决策
                 </span>
               </div>
               <div className="text-[19px] font-bold text-[#141413] leading-tight tracking-tight">
@@ -285,7 +277,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
               </div>
             </div>
             <div className="text-[12.5px] text-[#52504c] lg:pt-2">
-              四项底座 · 全面上云
+              四项基础 · 统一线上
             </div>
           </div>
 
@@ -306,7 +298,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
                     </span>
                   </div>
                   <p className="text-[13.5px] text-[#52504c] leading-[1.64]">
-                    {item.detail}
+                    {highlightNumbers(item.detail)}
                   </p>
                 </div>
               ))}

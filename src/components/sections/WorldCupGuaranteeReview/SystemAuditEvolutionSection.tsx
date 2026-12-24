@@ -17,7 +17,7 @@ import {
 
 const cloudShieldProblems: ConciseStageBlock = {
   summary:
-    "过去审核依赖人工逐笔排查和外包混审，信息存在较大泄露隐患，标准不统一、[[差错率偏高]]。",
+    "过去审核依赖[[人工逐笔排查]]和远程及外包混审，存在[[泄露隐患]]、标准不统一及[[差错率偏高]]等问题。",
   points: [
     {
       label: "依赖堆砌人工审核",
@@ -25,11 +25,11 @@ const cloudShieldProblems: ConciseStageBlock = {
     },
     {
       label: "依赖经验、难复用",
-      text: "主要依据个人经验和口头规则，[[判断标准因人而异]]，经验难以沉淀复用。",
+      text: "主要依据个人经验和口头规则，[[判断标准因人而异]]，经验难以固化复用。",
     },
     {
       label: "数据和系统基础薄弱",
-      text: "原始数据分散、口径不一，核心流程仍依赖[[群聊和表格]]等线下方式。",
+      text: "[[数据分散]]、口径不一，核心流程仍依赖[[群聊和表格]]等线下方式。",
     },
   ],
 };
@@ -42,7 +42,7 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "年内提报需求【待补充】个、上线【待补充】个；云盾体系已投入日常运行，人效、时效、质量、资产与灵活度[[五项均取得进展]]。",
+    "年内提报需求【待补充】个、上线【待补充】个；云盾体系[[已投入日常运行]]，人效、时效、质量、资产与灵活度[[五项指标与能力均有进展]]。",
   points: [],
 };
 
@@ -108,10 +108,10 @@ const outcomeScorecards: OutcomeScorecard[] = [
     headlineSizeClass: "text-[16px] xl:text-[18px]",
     headlineLabel: "线上运行并按周校准",
     rows: [
-      { label: "流程重构", delta: "线上流转", value: "全新 6 环节审核流程" },
+      { label: "流程改造", delta: "线上流转", value: "6 环节线上审核流程" },
       { label: "规则特征", delta: "+162.3%", value: "52 规则 / 108 特征" },
     ],
-    note: "规则特征 Q1 合计 61 增至 160 项，全面线上化。",
+    note: "规则特征 Q1 合计 61 增至 160 项，已转入线上配置。",
   },
   {
     index: "05",
@@ -121,7 +121,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
     headlineLabel: "按阶段规则与目标动态调整",
     rows: [
       { label: "风控尺度", delta: "动态可调", value: "适配不同阶段目标" },
-      { label: "出单比例", delta: "参数切换", value: "调整后全部实时生效" },
+      { label: "出单比例", delta: "参数切换", value: "调整后实时生效" },
     ],
     note: "风控尺度与出单比例按阶段目标实时动态调整。",
   },

@@ -25,13 +25,13 @@ export const ReportCover: React.FC = () => {
     },
     {
       id: "2.0",
-      role: "核心引擎",
+      role: "会员审核",
       title: "会员云盾",
       thesis: "识别订单风险程度，低风险直接出，高风险给到人复核。",
     },
     {
       id: "3.0",
-      role: "核心引擎",
+      role: "代理审核",
       title: "代理云盾",
       thesis: "规范随机派单与线上留痕，持续提升系统审核准确率。",
     },
@@ -112,7 +112,7 @@ export const ReportCover: React.FC = () => {
       <div className="pt-4 border-t border-[#d6d3cc] flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 text-[13.5px] text-[#52504c] tabular-nums">
         <p className="report-no-underline leading-relaxed">
           <strong className="font-semibold text-[#141413] mr-2">汇报主线</strong>
-          先纠偏考核与风控理念（0.1），再落到组织精简（1.0）、系统承接（2.0–3.0）与四层安全防线（4.0），最后明确后续补短板与防 AI 新手段排期（5.0）。
+          先明确考核、人机与安全口径（0.1），再落到组织精简（1.0）、系统承接（2.0–3.0）与四层安全防线（4.0），最后明确后续补短板与防 AI 新手段排期（5.0）。
         </p>
         <span className="shrink-0 whitespace-nowrap text-[#52504c]">
           12 月数据为暂估口径 · 【待补充】项保留待定

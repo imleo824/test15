@@ -373,7 +373,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="pt-3 border-t border-[#f0ede6] text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                "按月均 488.5 万总单 ÷ 总人数计（12 月暂估）；人数减 168，人均升至 [[13,723 单]]。"
+                "按月均 488.5 万总单 ÷ 总人数计（12 月暂估，含系统直出分流）；人数减 168，人均升至 [[13,723 单]]。"
               )}
             </p>
           </div>

@@ -308,21 +308,21 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去依赖人工经验和几十条口头规则查作弊，覆盖有限，[[执行标准不统一]]。",
+          summary: "过去依赖[[人工经验]]和几十条口头规则查作弊，覆盖有限，[[执行标准不统一]]。",
           points: [
             { label: "隐蔽套利难发现", text: "对打、藏分、打水、协议等手法变化多，人工[[难完成跨站识别]]。" },
             { label: "数据和系统基础薄弱", text: "原始数据分散、口径不一，部分业务仍停留在群聊和表格，[[规则难直接执行]]。" },
           ],
         }}
         strategies={{
-          summary: "建立 [[8 类 × 16 维]]规则表（52 项策略 + 108 项特征），自动拦截和分流。",
+          summary: "建立 [[8 类 × 16 维]]规则表（52 项策略 + 108 项特征），[[自动拦截和分流]]。",
           points: [
             { label: "玩法与通用并行校验", text: "同时覆盖 01–09 玩法作弊和 10–16 通用风险，[[提升已知手法覆盖]]。" },
-            { label: "按风险分流处置", text: "识别订单风险程度，[[低风险直出]]、[[高风险复核]]，异常和强关联单自动拦截。" },
+            { label: "按风险分流处置", text: "识别订单风险程度，[[低风险直出]]、[[高风险复核]]，异常和强关联单[[自动拦截]]。" },
           ],
         }}
         outcomes={{
-          summary: "16 维规则表在 26 Q4 稳定运行，[[差错率与直出均改善]]，但仍有盲区待补。",
+          summary: "16 维规则表在 26 Q4 稳定运行，[[差错率与直出均改善]]，但仍有[[盲区待补]]。",
           points: [
             { label: "系统出错更少", text: "26 Q4 系统质检无差错率达 [[99.930%]]（差错率 [[0.070%]]，12 月暂估，低于同期人工）。" },
             { label: "直出占比提高", text: "系统直出升至 [[65.0%]]（1–8 月均值 47.6%，示意基线 50.0%），目标提升至 [[75%–80%]]。" },
@@ -334,11 +334,8 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
       <div className="report-exhibit-band space-y-2.5 bg-[#fcfcfb]">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h4 className="text-[16px] font-bold text-[#141413]">
-            表 2.2 · 8 类游戏 × 16 维规则全景覆盖矩阵（01–09 玩法专项 · 10–16 通用及财务）
+            表 2.2 · 提款审核能力覆盖矩阵
           </h4>
-          <span className="text-[12.5px] text-[#52504c]">
-            Harvey Ball 形状 + 文字双重编码 · 黑白打印可辨
-          </span>
         </div>
 
         <div className="border-t border-t-[#141413] border-b border-b-[#141413] pb-4 space-y-3">
@@ -373,27 +370,12 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
               ))}
             </colgroup>
             <thead>
-              <tr className="bg-transparent">
+              <tr className="border-b border-[#141413] bg-transparent">
                 <th
-                  rowSpan={2}
-                  className="py-2 pl-0 pr-3 align-bottom text-left text-[13px] font-bold text-[#52504c] border-b border-[#141413] border-r border-r-[#ebe8e1]"
+                  className="py-2 pl-0 pr-3 align-bottom text-left text-[13px] font-bold text-[#52504c] border-r border-r-[#ebe8e1]"
                 >
                   游戏 ╲ 维度
                 </th>
-                <th
-                  colSpan={GAME_TECH_COLS.length + 1}
-                  className="pt-1 pb-1.5 pl-2 pr-4 text-left text-[12px] font-bold text-[#141413] tracking-wide border-b border-[#d6d3cc]"
-                >
-                  01–09 玩法专项维度（分游戏独立校验）
-                </th>
-                <th
-                  colSpan={GLOBAL_COLS.length}
-                  className="pt-1 pb-1.5 pl-3.5 text-left text-[12px] font-bold text-[#1a365d] tracking-wide border-b border-[#d6d3cc] border-l border-l-[#d6d3cc]"
-                >
-                  10–16 通用及财务维度（全游戏贯通立柱）
-                </th>
-              </tr>
-              <tr className="border-b border-[#141413] bg-transparent">
                 {GAME_TECH_COLS.map((col, idx) => (
                   <th key={col.key} className={`py-2 ${idx === 0 ? "pl-2 pr-0.5" : "px-0.5"} text-center`}>
                     <div className="text-[12px] font-semibold text-[#66635e] leading-none">
@@ -490,7 +472,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
       <p className="report-no-underline text-[13.5px] text-[#52504c] leading-relaxed tabular-nums">
         {highlightNumbers(
-          "注：12 关联含有关联与无关联场景，15 随机用于组合补充拦截；两类盲区（无关联跨平台场馆对打、场馆多钱）已纳入 5.2 排期。"
+          "注：12 关联含有关联与无关联场景，15 随机用于组合补充拦截；两类盲区（[[无关联跨平台场馆对打]]、[[场馆多钱]]）已纳入 5.2 排期。"
         )}
       </p>
 

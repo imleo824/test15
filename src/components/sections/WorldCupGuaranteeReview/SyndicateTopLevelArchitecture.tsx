@@ -8,7 +8,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
       <div className="space-y-3.5 pb-1">
         <p className="text-[15px] sm:text-[15.5px] text-[#262523] leading-[1.75]">
           {highlightNumbers(
-            "风控已由单账号研判升级为「[[单人自身风险]] + [[直接或隐形关联风险]]」并行监测，同步识别单个异常与跨站团伙。"
+            "风控已由单账号核查扩展为「[[单人自身风险]] + [[直接或隐形关联风险]]」并行监测，同步识别单个异常与跨站团伙。"
           )}
         </p>
 
@@ -39,7 +39,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
         </div>
 
         <p className="report-no-underline text-[14px] text-[#52504c] leading-relaxed tabular-nums">
-          {highlightNumbers("注：两类团伙均需经「特征命中 + 投注作弊确认」双重核验后再整批封控；26 Q4 工作室/全网团伙拦截约 [[3,920 万]]，综合误伤率低于 [[0.08%]]。")}
+          {highlightNumbers("注：两类团伙均需经「[[特征命中 + 投注作弊确认]]」双重核验后再整批封控；26 Q4 工作室/全网团伙拦截约 [[3,920 万]]，综合误伤率低于 [[0.08%]]。")}
         </p>
       </div>
 
@@ -59,7 +59,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
             </div>
             <p className="text-[15px] text-[#262523] leading-[1.72]">
               {highlightNumbers(
-                "以[[强关联]]（同设备、卡、USDT 址、手机）为主、[[弱关联]]（同 C 段 IP、操作习惯）为辅向外串查，找出各站主控、对打、包号与归集账号；再核对同局对打、全包与移分行为，关系与行为双命中后整批封控。"
+                "以[[强关联]]（同设备、卡、USDT 址、手机）为主、[[弱关联]]（同 C 段 IP、操作习惯）为辅向外串查，找出各站主控、对打、包号与归集账号；再核对同局对打、全包与移分行为，[[关系与行为双命中后整批封控]]。"
               )}
             </p>
           </div>
@@ -112,7 +112,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 跨站串查
               </text>
               <text x="226" y="156" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                串锁全团
+                串联关联号
               </text>
 
               {/* 中心枢纽 -> 三条正交分流线 */}
@@ -218,7 +218,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
             </div>
             <p className="text-[15px] text-[#262523] leading-[1.72]">
               {highlightNumbers(
-                "不依赖硬件比对，改看注册域名、存款节奏、游戏时段、红利申提四项习惯；若多号入口、节奏与冷门玩法一致，且出现[[同秒集注]]或[[定向移分]]，即并入同一团伙。"
+                "不依赖硬件比对，改看[[注册域名、存款节奏、游戏时段、红利申提]]四项习惯；若多号入口、节奏与冷门玩法一致，且出现[[同秒集注]]或[[定向移分]]，即并入同一团伙。"
               )}
             </p>
           </div>
@@ -316,7 +316,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 <text x="280" y="247" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   <tspan fill="#1a365d" fontWeight="700">同手法 · 隐形团伙聚合</tspan>
                   <tspan dx="10" fill="#52504c">|</tspan>
-                  <tspan dx="10">锁定同一操盘团伙并写入聚类库</tspan>
+                  <tspan dx="10">归入同一疑似团伙并写入聚类库</tspan>
                 </text>
               </g>
             </svg>
