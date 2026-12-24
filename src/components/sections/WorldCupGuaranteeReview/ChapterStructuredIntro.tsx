@@ -2,13 +2,18 @@ import React from "react";
 import { ReportSectionHeader, SectionTrail, SectionTrailNode } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
-const getChapterStageNodes = (prefix: string): SectionTrailNode[] => [
-  { label: "01 面临问题", href: `#section-${prefix}-problems` },
-  { label: "02 解决策略", href: `#section-${prefix}-strategies` },
-  { label: "03 阶段成果", href: `#section-${prefix}-outcomes` },
-  { label: "04 详细说明", href: `#section-${prefix}-details` },
-  { label: "05 后续重点", href: `#section-${prefix}-next-focus` },
-];
+const getChapterStageNodes = (prefix: string, includeNextFocus = true): SectionTrailNode[] => {
+  const nodes: SectionTrailNode[] = [
+    { label: "01 面临问题", href: `#section-${prefix}-problems` },
+    { label: "02 解决策略", href: `#section-${prefix}-strategies` },
+    { label: "03 阶段成果", href: `#section-${prefix}-outcomes` },
+    { label: "04 详细说明", href: `#section-${prefix}-details` },
+  ];
+  if (includeNextFocus) {
+    nodes.push({ label: "05 后续重点", href: `#section-${prefix}-next-focus` });
+  }
+  return nodes;
+};
 
 export interface ConcisePointItem {
   label: string;
@@ -36,6 +41,7 @@ export interface ChapterStructuredIntroProps {
   detailLinks?: DetailLinkItem[];
   detailSummary?: string;
   detailChildren?: React.ReactNode;
+  includeNextFocus?: boolean;
 }
 
 const StageBlock: React.FC<{
@@ -150,8 +156,9 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
   detailLinks,
   detailSummary,
   detailChildren,
+  includeNextFocus = true,
 }) => {
-  const stageTrailNodes = getChapterStageNodes(sectionIdPrefix);
+  const stageTrailNodes = getChapterStageNodes(sectionIdPrefix, includeNextFocus);
 
   return (
     <div id={`section-${sectionIdPrefix}-overview`} className="report-subsection-stack tabular-nums">

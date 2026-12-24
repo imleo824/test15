@@ -20,7 +20,7 @@ const committedPlanRows: ActionPlanRow[] = [
     status: "持续优化",
     statusTone: "active",
     action: "[[每周抽查 500+ 笔线上订单]]微调规则，减少强关联误拦，同时上线[[无关联跨平台对打]]和场馆多钱规则。",
-    closureTarget: "近期将系统直出由 [[65.0%]] 提升至 [[75.0%]]（远期目标 [[80.0%]]），继续减少人工重复审单。",
+    closureTarget: "按节奏将系统直出提升至 [[70% → 75% → 80%]]（27 Q1–Q3），Q4 实现差错率 [[降 50%]]，继续减少人工重复审单。",
     milestone: "每周固定校准",
   },
   {
@@ -75,17 +75,39 @@ const emergingAiRisks: EmergingRiskRow[] = [
   },
 ];
 
-const roadmapTargets = [
+interface RoadmapTargetRow {
+  index: string;
+  item: string;
+  q1: string;
+  q1Sub: string;
+  q2: string;
+  q2Sub: string;
+  q3: string;
+  q3Sub: string;
+  q4: string;
+  q4Prefix?: string;
+  q1Highlight?: boolean;
+  q2Highlight?: boolean;
+  q3Highlight?: boolean;
+  q4Highlight?: boolean;
+}
+
+const roadmapTargets: RoadmapTargetRow[] = [
   {
     index: "01",
     item: "会员云盾",
-    q1: "75%",
+    q1: "70%",
     q1Sub: "系统直出",
-    q2: "80%",
+    q2: "75%",
     q2Sub: "系统直出",
-    q3: "—",
+    q3: "80%",
+    q3Sub: "系统直出",
+    q4Prefix: "差错率",
+    q4: "-50%",
     q1Highlight: true,
     q2Highlight: true,
+    q3Highlight: true,
+    q4Highlight: true,
   },
   {
     index: "02",
@@ -95,8 +117,8 @@ const roadmapTargets = [
     q2: "系统审核为主 + 人工复核模式 + 人工违规预警",
     q2Sub: "",
     q3: "识别打负模型成熟可用",
-    q1Highlight: false,
-    q2Highlight: false,
+    q3Sub: "",
+    q4: "—",
   },
   {
     index: "03",
@@ -106,8 +128,8 @@ const roadmapTargets = [
     q2: "—",
     q2Sub: "",
     q3: "—",
-    q1Highlight: false,
-    q2Highlight: false,
+    q3Sub: "",
+    q4: "—",
   },
 ];
 
@@ -138,22 +160,23 @@ export const FuturePlansSection: React.FC = () => {
           </p>
         </div>
 
-        {/* 1. 推进节奏（直接列示 27 Q1 / Q2 / Q3 明确达成目标） */}
+        {/* 1. 推进节奏（直接列示 27 Q1 / Q2 / Q3 / Q4 明确达成目标） */}
         <div className="report-exhibit-band space-y-3 tabular-nums">
           <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1.5 border-b border-[#141413]">
             <span className="text-[16px] font-bold text-[#141413]">
               表 5.2-A · 推进节奏
-            </span>        
+            </span>
           </div>
 
           <div className="overflow-x-auto border-b border-[#141413]">
-            <table className="w-full min-w-[740px] border-collapse text-left bg-[#fcfcfb]">
+            <table className="w-full min-w-[840px] border-collapse text-left bg-[#fcfcfb]">
               <thead>
                 <tr className="border-b border-[#c7c4bc] bg-transparent text-[13px] font-bold text-[#52504c]">
-                  <th className="w-[19%] px-4 py-2.5">事项</th>
-                  <th className="w-[27%] px-4 py-2.5 border-l border-[#e7e4de]">27 Q1 目标</th>
-                  <th className="w-[27%] px-4 py-2.5 border-l border-[#e7e4de]">27 Q2 目标</th>
-                  <th className="w-[27%] px-4 py-2.5 border-l border-[#e7e4de]">27 Q3 目标</th>
+                  <th className="w-[16%] px-4 py-2.5">事项</th>
+                  <th className="w-[21%] px-4 py-2.5 border-l border-[#e7e4de]">27 Q1 目标</th>
+                  <th className="w-[21%] px-4 py-2.5 border-l border-[#e7e4de]">27 Q2 目标</th>
+                  <th className="w-[21%] px-4 py-2.5 border-l border-[#e7e4de]">27 Q3 目标</th>
+                  <th className="w-[21%] px-4 py-2.5 border-l border-[#e7e4de]">27 Q4 目标</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#e7e4de]">
@@ -200,15 +223,42 @@ export const FuturePlansSection: React.FC = () => {
                       </div>
                     </td>
                     <td className="px-4 py-3.5 border-l border-[#e7e4de]">
-                      <span
-                        className={
-                          row.q3 === "—"
-                            ? "text-[14.5px] text-[#787570]"
-                            : "text-[14.5px] font-semibold text-[#141413]"
-                        }
-                      >
-                        {row.q3}
-                      </span>
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <span
+                          className={
+                            row.q3Highlight
+                              ? "text-[22px] font-bold text-[#1a365d] leading-none"
+                              : row.q3 === "—"
+                                ? "text-[14.5px] text-[#787570]"
+                                : "text-[14.5px] font-semibold text-[#141413]"
+                          }
+                        >
+                          {row.q3}
+                        </span>
+                        {row.q3Sub && (
+                          <span className="text-[12.5px] text-[#52504c]">{row.q3Sub}</span>
+                        )}
+                      </div>
+                    </td>
+                    <td className="px-4 py-3.5 border-l border-[#e7e4de]">
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        {row.q4Prefix && (
+                          <span className="text-[13px] font-medium text-[#52504c]">
+                            {row.q4Prefix}
+                          </span>
+                        )}
+                        <span
+                          className={
+                            row.q4Highlight
+                              ? "text-[22px] font-bold text-[#1a365d] leading-none"
+                              : row.q4 === "—"
+                                ? "text-[14.5px] text-[#787570]"
+                                : "text-[14.5px] font-semibold text-[#141413]"
+                          }
+                        >
+                          {row.q4}
+                        </span>
+                      </div>
                     </td>
                   </tr>
                 ))}

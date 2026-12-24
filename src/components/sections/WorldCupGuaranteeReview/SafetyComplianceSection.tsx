@@ -6,11 +6,9 @@ import { PermissionStructureSection } from "./PermissionStructureSection";
 import { SecurityUpgradeSection } from "./SecurityUpgradeSection";
 import { TgGovernanceSection } from "./TgGovernanceSection";
 import { InternalControlSection } from "./InternalControlSection";
-import { SafetyComplianceChallenges } from "./SafetyComplianceChallenges";
 import { QuarterlyTrendChart, QuarterlyTrendConfig } from "./QuarterlyTrendChart";
 import {
   ChapterStructuredIntro,
-  ChapterNextFocusSection,
   SubsectionBriefStrip,
   ConciseStageBlock,
 } from "./ChapterStructuredIntro";
@@ -284,6 +282,7 @@ export const SafetyComplianceSection: React.FC = () => {
           { label: "4.3 L2 流转管控", href: "#section-4.3" },
           { label: "4.4 L3 独立监督", href: "#section-4.4" },
         ]}
+        includeNextFocus={false}
       />
 
       {/* 4.1 L0 源头控制 · 权限模式升级 */}
@@ -424,14 +423,6 @@ export const SafetyComplianceSection: React.FC = () => {
 
         <InternalControlSection />
       </section>
-
-      {/* 05 后续重点（现存问题与下阶段收口重点） */}
-      <ChapterNextFocusSection
-        sectionId="section-4.0-next-focus"
-        summary="L0–L3 防线已覆盖主要显性风险，以下列出剩余 [[6 项待补项]]（L0 权限、L1 信息、L2/L3 校验），其中核心权限与字段治理已纳入 5.2 排期。"
-      >
-        <SafetyComplianceChallenges />
-      </ChapterNextFocusSection>
     </div>
   );
 };
