@@ -337,7 +337,7 @@ export const FuturePlansSection: React.FC = () => {
         </div>
 
         {/* 3. 轨道二：前瞻风险雷达（独立观察池，与既定排期隔离） */}
-        <div className="report-exhibit-band pt-2 space-y-2.5">
+        <div className="report-exhibit-band space-y-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h4 className="text-[16px] font-bold text-[#141413]">
               表 5.2-C · 新型风险观察（04 新型 AI 对抗手段）

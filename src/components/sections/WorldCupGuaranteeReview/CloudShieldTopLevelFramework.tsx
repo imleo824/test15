@@ -103,7 +103,6 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
         }}
       />
 
-      <div className="report-module-stack">
       {/* 流程图画幅（先看全局流转图，再对照下方重构明细表） */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3 shrink-0">
@@ -568,7 +567,6 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             </tbody>
           </table>
         </ReportTableFrame>
-    </div>
     </div>
   );
 };

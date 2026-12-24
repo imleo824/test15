@@ -194,7 +194,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
 
   return (
     <div id="section-audit-interception-type" className="report-module-stack scroll-mt-18">
-      <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-1">
+      <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-[14px] font-bold text-[#1a365d] tabular-nums">02</span>
           <h4 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tracking-tight">

@@ -204,7 +204,7 @@ export const InternalControlSection: React.FC = () => {
         </div>
 
         {/* 统一对照表：年内新增（2 项）与常规巡检（3 项）合并单表呈现 */}
-        <div className="report-module-stack pt-2">
+        <div className="report-module-stack">
           <ReportSubmoduleHeader
             title="日常稽查项目对照"
           />

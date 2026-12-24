@@ -81,14 +81,14 @@ const processRows: ProcessTableRow[] = [
     step: "01",
     stage: "系统派单",
     status: "已解决",
-    shortNote: "系统随机 · 不连审",
+    shortNote: "系统随机 · 限权留痕",
     problems: [
-      "线下人工分配易形成固定人员长期对接固定代理线，存在熟人照顾与廉洁风险。",
+      "线下人工分配易形成固定人员长期对接固定代理线，且改派缺少留痕与权限约束，存在熟人照顾与廉洁风险。",
     ],
     actions: [
-      "全部改为[[系统随机分配]]，并加入[[同代理不连审]]规则（同一代理不连续派给同一个人审核），打断固定对应关系。",
+      "全部改为[[系统随机分配]]并执行[[同代理不连审]]规则，严格控制[[修改审核人权限]]，派单及修改操作[[线上全程留痕]]。",
     ],
-    currentAndNext: "系统派单风险已解决，按现有规则日常运行。",
+    currentAndNext: "系统派单、权限控制与修改留痕均已上线，按现有规则日常运行。",
   },
   {
     step: "02",
@@ -148,6 +148,18 @@ const dispatchComparisonRows = [
     before: "无连续派单限制，存在熟人照顾与廉洁隐患",
     now: "强制执行[[同代理不连审]]规则（同一代理不连续派给同一个人审核），打断固定对应关系",
   },
+  {
+    id: "03",
+    item: "修改留痕",
+    before: "派单调整或状态修改多在群聊口头处理，过程无记录，事后难以溯源核查",
+    now: "所有派单调整与参数修改[[线上全程留痕]]，自动记录修改前后内容、操作人与修改时间",
+  },
+  {
+    id: "04",
+    item: "修改审核人",
+    before: "更换审核人缺少统一权限限制，转派随意且未留存调整依据",
+    now: "[[严格控制修改审核人权限]]（仅限授权管理角色），每次改派[[强制记录原/新审核人、修改人及原因并留痕]]",
+  },
 ];
 
 const dispatchBeforeAfterExamples = [
@@ -168,6 +180,12 @@ const dispatchBeforeAfterExamples = [
     context: "月初结算高峰 6 人在线，代理 AG_309 涉及跨站成员关联复核",
     before: "线下群聊或表格点名派单，易集中派向个别熟手或原对接人，流转与经办记录难追溯。",
     now: "取消群内点名，由系统从合格池随机派单并[[跳过上轮审核人丁]]，派单轨迹与经办记录[[线上全程留痕]]。",
+  },
+  {
+    scene: "例 4 · 异常离岗改派审核人",
+    context: "专岗丙突发离岗，需将其名下待审代理单 AG_418 变更审核人",
+    before: "组内私下在群里转单或随意口头更换审核人，无权限校验，变更轨迹无留痕可查。",
+    now: "普通岗位无权更改审核人；由授权管理岗在后台提交改派并填写原因，系统重派并[[同步留痕原/新审核人及修改人]]。",
   },
 ];
 
@@ -508,7 +526,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                   系统派单
                 </text>
                 <text x="119" y="178" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                  随机分配 · 同代理不连审
+                  随机 · 不连审 · 限权留痕
                 </text>
               </g>
 
@@ -719,15 +737,15 @@ export const AgentCloudShieldSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "线下人工分配易形成固定人员长期对接固定代理线，[[存在熟人照顾与廉洁风险]]。",
+            summary: "线下人工分配与随意改派易形成固定对应关系，[[缺少修改留痕与权限约束]]。",
             points: [],
           }}
           strategies={{
-            summary: "取消线下人工分单，全部改为[[系统随机分配]]并强制「[[同代理不连审]]」。",
+            summary: "改为[[系统随机分配]]与[[同代理不连审]]，[[严格控制修改审核人权限]]并做到派单及修改[[全程留痕]]。",
             points: [],
           }}
           outcomes={{
-            summary: "[[已解决]]：系统派单规则已上线运行，打断固定对应关系，减少线下分单隐患。",
+            summary: "[[已解决]]：随机分单、不连审、改派限权与修改留痕均已上线运行，全程可追溯。",
             points: [],
           }}
         />
@@ -757,13 +775,13 @@ export const AgentCloudShieldSection: React.FC = () => {
         </ReportTableFrame>
 
         {/* 派单前后对比示例 */}
-        <div className="space-y-3 pt-1">
+        <div className="space-y-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="text-[15.5px] font-bold text-[#141413]">
               派单机制前后对比示例
             </span>
             <span className="text-[13.5px] text-[#52504c]">
-              脱敏示意 · 对比「人工指定分单」与「系统随机 + 同代理不连审」
+              脱敏示意 · 对比「线下人工分单」与「系统随机 + 权限留痕」
             </span>
           </div>
 
@@ -986,16 +1004,15 @@ export const AgentCloudShieldSection: React.FC = () => {
                 </table>
               </div>
               </div>
+              <p className="report-no-underline text-[13.5px] text-[#52504c] leading-relaxed tabular-nums">
+                {highlightNumbers(
+                  "注：横轴 01–05 为识别过程信号，纵轴为三类最终定性结果；「业绩刷子、奖励刷子」已依托 01–03 过程稳定自动判定，04–05 关联特征补齐中；「代理打负」隐蔽性强，已转入下方五维专项建模。"
+                )}
+              </p>
             </div>
 
-        <p className="report-no-underline text-[13.5px] text-[#52504c] leading-relaxed tabular-nums">
-          {highlightNumbers(
-            "注：横轴 01–05 为识别过程信号，纵轴为三类最终定性结果；「业绩刷子、奖励刷子」已依托 01–03 过程稳定自动判定，04–05 关联特征补齐中；「代理打负」隐蔽性强，已转入下方五维专项建模。"
-          )}
-        </p>
-
         {/* 下半部分：结果 03「代理打负」专项展开 */}
-        <div className="report-module-stack pt-2">
+        <div className="report-module-stack">
           <ReportSubmoduleHeader
             title={
               <span className="inline-flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
@@ -1075,7 +1092,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="space-y-2.5 pt-2 tabular-nums">
+          <div className="space-y-2.5 tabular-nums">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="text-[14.5px] font-bold text-[#141413]">
                 打负识别模型的核心维度（五维信号汇聚判定）

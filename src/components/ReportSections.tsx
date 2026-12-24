@@ -18,7 +18,7 @@ export const ChapterTitle: React.FC<{
         ) : null}
       </div>
       {lead && (
-        <p className="mt-3 text-[16px] sm:text-[17.5px] text-[#262523] leading-[1.78] font-normal">
+        <p className="mt-2.5 text-[16px] sm:text-[17.5px] text-[#262523] leading-[1.72] font-normal">
           {lead}
         </p>
       )}

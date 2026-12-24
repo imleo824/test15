@@ -41,7 +41,7 @@ export const AuditOverviewSection: React.FC = () => {
         }}
       />
 
-      <div className="report-chapter-content">
+      <div className="report-subsection-stack">
         {/* 01 拦截金额与处理时效 */}
         <AuditOverviewAmountAndEffort />
 

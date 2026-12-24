@@ -141,7 +141,7 @@ const StageBlock: React.FC<{
         </div>
       ) : null}
 
-      {children ? <div className="report-module-stack">{children}</div> : null}
+      {children ?? null}
     </section>
   );
 };
@@ -308,7 +308,7 @@ export const ChapterNextFocusSection: React.FC<ChapterNextFocusSectionProps> = (
       )}
 
       {/* 下接本章仍存在问题与待加固项明细（如有） */}
-      {children ? <div className="report-module-stack">{children}</div> : null}
+      {children ?? null}
     </section>
   );
 };

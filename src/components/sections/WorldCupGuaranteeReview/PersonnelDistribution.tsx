@@ -280,8 +280,8 @@ const HeadcountWaterfallChart: React.FC = () => {
 
 export const PersonnelDistribution: React.FC = () => {
   return (
-    <div className="report-chapter-content flex-1 flex flex-col">
-      <div id="section-1.1" className="scroll-mt-18 flex-1 flex flex-col gap-7 lg:gap-8">
+    <div className="report-chapter-content">
+      <div id="section-1.1" className="scroll-mt-18 report-module-stack">
         {/* 1. 三项核心组织重构指标（每列严格三段分层：核心结论 → 前后对照 → 口径说明） */}
         <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e4e0d8] items-stretch tabular-nums shrink-0">
           {/* 01 减少人力 */}

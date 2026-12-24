@@ -414,69 +414,36 @@ export const AnnualSummarySection: React.FC = () => {
         <div className="report-exhibit-band space-y-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h4 className="text-[16px] font-bold text-[#141413]">
-              表 0.2-A · 年度核心指标总览账本
-            </h4>
-            <div className="text-[12.5px] text-[#52504c] tabular-nums flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-              <span>
-                <span className="text-[#141413] font-bold">†</span> 含 12 月暂估
-              </span>
-              <span className="text-[#8a857d]">|</span>
-              <span>
-                <span className="font-semibold text-[#141413]">‡</span> 变化/幅度按年初峰值 524 人计（人均 9,323 单）
-              </span>
-              <span className="text-[#8a857d]">|</span>
-              <span>
-                <span className="font-semibold text-[#141413]">§</span> 变化/幅度按直出 50% 基线 4.13 分计
-              </span>
-            </div>
+              表 0.2-A · 年度核心指标总览
+            </h4>         
           </div>
 
           <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413]">
             <table className="w-full min-w-[780px] border-collapse tabular-nums bg-[#fcfcfb] text-[15px]">
               <thead>
-                <tr>
-                  <th
-                    rowSpan={2}
-                    className="border-b border-b-[#141413] py-2.5 pl-0 pr-3 text-left align-bottom text-[13px] font-bold text-[#52504c] tracking-wide w-[10%]"
-                  >
+                <tr className="border-b border-[#141413] text-[13px] tracking-wide">
+                  <th className="py-2.5 pl-0 pr-3 text-left align-bottom font-bold text-[#52504c] w-[10%]">
                     维度
                   </th>
-                  <th
-                    rowSpan={2}
-                    className="border-b border-b-[#141413] py-2.5 px-3 text-left align-bottom text-[13px] font-bold text-[#52504c] tracking-wide w-[17%]"
-                  >
+                  <th className="py-2.5 px-3 text-left align-bottom font-bold text-[#52504c] w-[17%]">
                     指标名称
                   </th>
-                  <th
-                    colSpan={2}
-                    className="border-b border-b-[#1a365d] border-l border-l-[#ebe8e1] py-1.5 px-4 text-center text-[12px] font-bold tracking-[0.08em] text-[#1a365d]"
-                  >
-                    年度成果
-                  </th>
-                  <th
-                    colSpan={4}
-                    className="border-b border-b-[#d6d3cc] border-l border-l-[#ebe8e1] py-1.5 pl-4 pr-0 text-center text-[12px] font-semibold tracking-[0.06em] text-[#52504c]"
-                  >
-                    季度过程（Q4 → Q1）
-                  </th>
-                </tr>
-                <tr className="border-b border-[#141413] text-[13px] tracking-wide">
-                  <th className="border-l border-l-[#ebe8e1] py-2 pl-4 pr-3 text-right font-bold text-[#1a365d] text-[13.5px] w-[12%]">
+                  <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-bold text-[#1a365d] text-[13.5px] w-[12%]">
                     变化
                   </th>
-                  <th className="py-2 px-3 text-right font-bold text-[#1a365d] text-[13.5px] w-[13%]">
+                  <th className="py-2.5 px-3 text-right align-bottom font-bold text-[#1a365d] text-[13.5px] w-[13%]">
                     幅度
                   </th>
-                  <th className="border-l border-l-[#ebe8e1] py-2 pl-4 pr-3 text-right font-semibold text-[#141413] w-[13%]">
+                  <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#141413] w-[13%]">
                     Q4（年末）
                   </th>
-                  <th className="py-2 px-3 text-right font-semibold text-[#52504c] w-[12%]">
+                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[12%]">
                     Q3
                   </th>
-                  <th className="py-2 px-3 text-right font-semibold text-[#52504c] w-[12%]">
+                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[12%]">
                     Q2
                   </th>
-                  <th className="py-2 pl-3 pr-0 text-right font-semibold text-[#52504c] w-[11%]">
+                  <th className="py-2.5 pl-3 pr-0 text-right align-bottom font-semibold text-[#52504c] w-[11%]">
                     Q1（年初）
                   </th>
                 </tr>

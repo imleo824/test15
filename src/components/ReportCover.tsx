@@ -50,9 +50,9 @@ export const ReportCover: React.FC = () => {
   ];
 
   return (
-    <div className="report-cover-page pt-6 sm:pt-10 lg:pb-6 lg:min-h-[calc(100svh-104px)] print:min-h-0 flex flex-col justify-between gap-10">
+    <div className="report-cover-page pt-4 sm:pt-8 lg:pb-4 lg:min-h-[calc(100svh-104px)] print:min-h-0 print:py-0 print:gap-6 flex flex-col justify-between gap-8 sm:gap-10">
       {/* 上部：经典出版物封面头（单一纯白纸面 + 1px 黑墨通栏线） */}
-      <div className="space-y-5">
+      <div className="space-y-4 sm:space-y-5">
         <div className="flex flex-wrap items-baseline justify-between gap-4 pb-3 border-b border-[#111110] text-[13.5px] text-[#52504c] tabular-nums">
           <span className="tracking-[0.12em] font-semibold text-[#141413]">
             年度风控治理报告
@@ -68,7 +68,7 @@ export const ReportCover: React.FC = () => {
           </div>
         </div>
 
-        <div className="report-cover-title-block pt-4 pb-5">
+        <div className="report-cover-title-block pt-3 sm:pt-4 pb-3 sm:pb-4">
           <h1>{FA.reportTitle}</h1>
         </div>
       </div>

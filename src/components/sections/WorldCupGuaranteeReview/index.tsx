@@ -11,7 +11,7 @@ import { FuturePlansSection } from "./FuturePlansSection";
 
 export const WorldCupGuaranteeReview: React.FC = () => {
   return (
-    <div className="report-section-stack pb-6">
+    <div className="report-section-stack">
       {/* 0.0 年度总结 */}
       <section id="section-0.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
@@ -27,10 +27,9 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 1.0 组织升级 */}
       <section
         id="section-1.0"
-        className="report-chapter-block scroll-mt-18 lg:min-h-[calc(100vh-76px)] lg:flex lg:flex-col lg:justify-between lg:gap-5 print:min-h-0"
+        className="report-chapter-block scroll-mt-18"
       >
         <ChapterTitle
-          className="pt-1 pb-0 shrink-0"
           lead={highlightNumbers(
             "[[清退外包、远程与低效]]（净减 [[159 人]]：外包 131、远程 19、低效 9），调整为[[按组考核]]质量和效率；系统识别风险程度，[[低风险直接出]]，高风险交由[[场地全职]]复核。"
           )}

@@ -442,19 +442,18 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           </table>
         </div>
         </div>
+        <p className="report-no-underline text-[13.5px] text-[#52504c] leading-relaxed tabular-nums">
+          {highlightNumbers(
+            "注：12 关联含有关联与无关联场景，15 随机用于组合补充拦截；两类盲区（[[无关联跨平台场馆对打]]、[[场馆多钱]]）已纳入 5.2 排期。"
+          )}
+        </p>
       </div>
-
-      <p className="report-no-underline text-[13.5px] text-[#52504c] leading-relaxed tabular-nums">
-        {highlightNumbers(
-          "注：12 关联含有关联与无关联场景，15 随机用于组合补充拦截；两类盲区（[[无关联跨平台场馆对打]]、[[场馆多钱]]）已纳入 5.2 排期。"
-        )}
-      </p>
 
       {/* 系统出单占比与月度质检差错率趋势 */}
       <SystemAuditMonthlyTrendChart />
 
       {/* 提升系统出单（独立分割为「目标规划」子模块，与上方现状矩阵区分） */}
-      <div className="space-y-4 pt-2">
+      <div className="space-y-3.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div className="flex items-baseline gap-2.5">
             <span className="text-[13.5px] font-bold text-[#1a365d]">目标规划</span>

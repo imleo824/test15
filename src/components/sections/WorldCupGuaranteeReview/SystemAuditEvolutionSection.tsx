@@ -90,7 +90,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
   },
   {
     index: "03",
-    title: "质量（差错率与差错额）",
+    title: "质量（差错整体下降）",
     accentClass: "text-[#1a365d]",
     headline: "-44.2%",
     headlineLabel: "整体差错比例下降（同 0.2 口径）",
@@ -102,7 +102,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
   },
   {
     index: "04",
-    title: "资产（规则与特征）",
+    title: "资产（彻底规则流程）",
     accentClass: "text-[#141413]",
     headline: "流程与策略线上化",
     headlineSizeClass: "text-[16px] xl:text-[18px]",
@@ -115,7 +115,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
   },
   {
     index: "05",
-    title: "灵活度（实时适配）",
+    title: "灵活（实时适配生效）",
     accentClass: "text-[#141413]",
     headline: "实时生效",
     headlineLabel: "按阶段规则与目标动态调整",
@@ -198,9 +198,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
             </div>
 
             {/* 季度质检差错金额与差错率趋势 */}
-            <div className="pt-4">
-              <MonthlyQualityTrendChart />
-            </div>
+            <MonthlyQualityTrendChart />
           </section>
         }
         detailLinks={[
