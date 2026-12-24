@@ -120,8 +120,8 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
 
       {/* 开放纸面顶线三栏指标带 + 独立高 V 升级裁决红线带（消除嵌套卡片） */}
       <div className="space-y-5 tabular-nums">
-        <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-5 divide-y sm:divide-y-0 sm:divide-x divide-[#e7e4de]">
-          <div className="space-y-1.5">
+        <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1]">
+          <div className="space-y-1.5 pb-4 sm:pb-0 sm:pr-6">
             <div className="text-[14px] font-medium text-[#52504c]">VIP 6–10 累计禁用（2026 全年口径）</div>
             <div className="text-3xl sm:text-[32px] font-bold text-[#1a365d] tracking-tight leading-none">
               490 人
@@ -131,7 +131,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
             </div>
           </div>
 
-          <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-7">
+          <div className="space-y-1.5 py-4 sm:py-0 sm:px-6">
             <div className="text-[14px] font-medium text-[#52504c]">主要集中区间（V6 + V7）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">87.14%</strong>
@@ -140,7 +140,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
             <div className="text-[13.5px] text-[#52504c] pt-0.5">VIP 6（254 人）· VIP 7（173 人）</div>
           </div>
 
-          <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-7">
+          <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-6">
             <div className="text-[14px] font-medium text-[#52504c]">主要类型（体育 + 彩金）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">70.41%</strong>
@@ -156,17 +156,17 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
             <span className="text-[15px] font-bold text-[#141413]">高 V 升级复核时间线</span>
             <span className="text-[13.5px] text-[#52504c]">防范长期挂单拖延放损</span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-t-[#141413] border-b border-[#d6d3cc] divide-y sm:divide-y-0 sm:divide-x divide-[#e7e4de] text-[14px]">
-            <div className="py-3 sm:pr-5 flex items-baseline justify-between gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-t-[#141413] border-b border-[#d6d3cc] divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] text-[14px]">
+            <div className="py-3 sm:pr-6 flex items-baseline justify-between gap-2">
               <span className="font-semibold text-[#52504c] whitespace-nowrap">0–7 天观察期</span>
               <span className="text-[#52504c]">常规跟踪排查</span>
             </div>
-            <div className="py-3 sm:px-5 flex items-baseline justify-between gap-2">
+            <div className="py-3 sm:px-6 flex items-baseline justify-between gap-2">
               <span className="font-bold text-[#1a365d] whitespace-nowrap">观察超 7 天 →</span>
               <span className="font-medium text-[#141413]">交组长加密复核</span>
             </div>
-            <div className="py-3 sm:pl-5 flex items-baseline justify-between gap-2">
-              <span className="font-bold text-[#8c2d19] whitespace-nowrap">观察超 15 天 →</span>
+            <div className="py-3 sm:pl-6 flex items-baseline justify-between gap-2">
+              <span className="font-bold text-[#141413] whitespace-nowrap">观察超 15 天 →</span>
               <span className="font-semibold text-[#141413]">升级主管决定</span>
             </div>
           </div>
@@ -253,8 +253,8 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           </ReportChartCard>
         </div>
 
-        <div className="xl:col-span-7 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 flex flex-col justify-between gap-3 tabular-nums">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#e7e4de]">
+        <div className="xl:col-span-7 bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-5 flex flex-col justify-between gap-3 tabular-nums">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2">
             <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">
               五大作弊类型涉案强度与占比
             </h5>
@@ -264,7 +264,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           <div className="overflow-x-auto flex-1 flex flex-col justify-center">
             <table className="w-full border-collapse text-[14px]">
               <thead>
-                <tr className="border-b border-[#d6d3cc] text-[#52504c] text-[13px]">
+                <tr className="border-t border-[#141413] border-b border-b-[#141413] text-[#52504c] text-[13px]">
                   <th className="py-2 text-left font-bold">作弊类型</th>
                   <th className="py-2 text-right font-semibold">人数</th>
                   <th className="py-2 text-right font-semibold">人均涉案</th>
@@ -272,7 +272,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                   <th className="py-2 text-right font-bold">占比</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#d6d3cc]">
+              <tbody className="divide-y divide-[#e7e4de]">
                 {VIP_CHEAT_CATEGORIES.map((cat) => (
                   <tr key={cat.name}>
                     <td className="py-2.5 text-left font-bold text-[#141413]">{cat.name}</td>

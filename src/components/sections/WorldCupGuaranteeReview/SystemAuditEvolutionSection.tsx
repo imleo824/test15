@@ -139,14 +139,14 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         outcomes={cloudShieldOutcomes}
         outcomeChildren={
           <section id="section-2.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
-            {/* 两层式成果记分卡：上排 3 项量化经营指标（宽幅聚焦），下排 2 项底层能力建设（横向收口） */}
-            <div className="border-t border-t-[#141413] bg-transparent divide-y divide-[#d6d3cc] tabular-nums">
+            {/* 两层式成果记分卡：直接落于档案纸面，上下 1px 书线收口，靠字号比例与列间留白拉开层级 */}
+            <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] bg-transparent divide-y divide-[#d6d3cc] tabular-nums">
               {/* 第一层：成本 / 时效 / 质量（三项核心量化指标） */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#d6d3cc]">
+              <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:gap-x-10">
                 {outcomeScorecards.slice(0, 3).map((card) => (
                   <div
                     key={card.index}
-                    className="p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0"
+                    className="py-5 sm:py-6 flex flex-col justify-between gap-4 min-w-0"
                   >
                     <div className="space-y-4">
                       <div className="text-[15px] font-bold text-[#141413] flex items-baseline">
@@ -167,7 +167,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="border-t border-[#d6d3cc] pt-3.5 space-y-2.5">
+                      <div className="border-t border-[#e7e4de] pt-3.5 space-y-2.5">
                         {card.rows.map((row) => (
                           <div key={`${card.index}-${row.label}`} className="flex items-baseline justify-between gap-3 text-[14px]">
                             <span className="font-medium text-[#52504c] whitespace-nowrap">{row.label}</span>
@@ -184,7 +184,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                       </div>
                     </div>
 
-                    <p className="text-[13.5px] text-[#52504c] leading-[1.64] pt-3 border-t border-[#d6d3cc]">
+                    <p className="text-[13.5px] text-[#52504c] leading-[1.64] pt-3 border-t border-[#e7e4de]">
                       {highlightNumbers(card.note)}
                     </p>
                   </div>
@@ -192,13 +192,13 @@ export const SystemAuditEvolutionSection: React.FC = () => {
               </div>
 
               {/* 第二层：资产 / 灵活度（两项底层体系能力） */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#d6d3cc] bg-transparent">
+              <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:gap-x-10 bg-transparent">
                 {outcomeScorecards.slice(3).map((card) => (
                   <div
                     key={card.index}
-                    className="p-5 sm:p-6 flex flex-col gap-3.5 min-w-0"
+                    className="py-5 sm:py-6 flex flex-col gap-3.5 min-w-0"
                   >
-                    <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#d6d3cc]">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#e7e4de]">
                       <div className="text-[15.5px] font-bold text-[#141413] flex items-baseline">
                         <span className={`${card.accentClass} text-[13.5px] font-bold mr-1.5 shrink-0`}>
                           {card.index}

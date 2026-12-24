@@ -74,7 +74,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                   title="Q3 综合基准 6.60%"
                 />
                 <div
-                  className={`absolute h-[2.5px] ${item.positive ? "bg-[#1a365d]" : "bg-[#8c2d19]"}`}
+                  className={`absolute h-[2.5px] ${item.positive ? "bg-[#1a365d]" : "bg-[#52504c]"}`}
                   style={{ left: `${leftPos}%`, width: `${widthPos}%` }}
                 />
                 <span
@@ -84,7 +84,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                 />
                 <span
                   className={`absolute w-3 h-3 rounded-full -translate-x-1/2 ${
-                    item.positive ? "bg-[#1a365d]" : "bg-[#8c2d19]"
+                    item.positive ? "bg-[#1a365d]" : "bg-[#52504c]"
                   }`}
                   style={{ left: `${q3Pos}%` }}
                   title={`Q3: ${item.q3.toFixed(2)}%`}
@@ -97,7 +97,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                 <strong className="font-semibold text-[#141413]">{item.q3.toFixed(2)}%</strong>
                 <span
                   className={`ml-2 font-semibold ${
-                    item.positive ? "text-[#1a365d]" : "text-[#8c2d19]"
+                    item.positive ? "text-[#1a365d]" : "text-[#52504c]"
                   }`}
                 >
                   {item.deltaLabel}
@@ -278,22 +278,22 @@ export const AuditOverviewSportsInterception: React.FC = () => {
 
       {/* 精简指标与判据带 */}
       <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-4 tabular-nums">
-          <div className="space-y-1">
+        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] tabular-nums">
+          <div className="pb-4 md:pb-0 md:pr-6 space-y-1">
             <div className="text-[14px] font-medium text-[#52504c]">Q3 批量打水主导占比（11,573.25 万）</div>
             <div className="flex items-baseline gap-2.5">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#1a365d] leading-none">83.44%</strong>
               <span className="text-[13.5px] text-[#52504c]">+ 打负/租卖号 9.56% = 93.00%</span>
             </div>
           </div>
-          <div className="space-y-1">
+          <div className="py-4 md:py-0 md:px-6 space-y-1">
             <div className="text-[14px] font-medium text-[#52504c]">Q3 Top 3 站点集中度（4 / 6+9 / 8 站）</div>
             <div className="flex items-baseline gap-2.5">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">59.89%</strong>
               <span className="text-[13.5px] text-[#52504c]">8,306.82 万 · 仅 4 站 37.94%</span>
             </div>
           </div>
-          <div className="space-y-1">
+          <div className="pt-4 md:pt-0 md:pl-6 space-y-1">
             <div className="text-[14px] font-medium text-[#52504c]">Q3 综合体育拦截率（Q2 为 6.50%）</div>
             <div className="flex items-baseline gap-2.5">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#1a365d] leading-none">6.60%</strong>
@@ -301,20 +301,24 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             </div>
           </div>
         </div>
-        <p className="text-[15px] text-[#262523] leading-[1.7] border-t border-[#d6d3cc] pt-3.5">
+        <p className="text-[15px] text-[#262523] leading-[1.7] border-t border-[#eeebe4] pt-3.5">
           {highlightNumbers("套利主要集中于盘口赔率差和小联赛，经团伙排查并采取[[降水、延迟放款、扣盈利封号]]后，各系别与场馆拦截率保持平稳；综合体育拦截率由 Q1 [[6.38%]]、Q3 赛事高峰 [[6.60%]]，在 Q4 先 C 后 B 上线运行后回落至 [[6.32%]]。")}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-1">
-        {renderRateTrackBlock(
-          "各系别体育拦截率迁移（Q2 → Q3）",
-          SYSTEM_RATE_SHIFTS,
-        )}
-        {renderRateTrackBlock(
-          "各场馆体育拦截率迁移（Q2 → Q3）",
-          VENUE_RATE_SHIFTS,
-        )}
+      <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] pt-1">
+        <div className="pb-5 lg:pb-0 lg:pr-7">
+          {renderRateTrackBlock(
+            "各系别体育拦截率迁移（Q2 → Q3）",
+            SYSTEM_RATE_SHIFTS,
+          )}
+        </div>
+        <div className="pt-5 lg:pt-0 lg:pl-7">
+          {renderRateTrackBlock(
+            "各场馆体育拦截率迁移（Q2 → Q3）",
+            VENUE_RATE_SHIFTS,
+          )}
+        </div>
       </div>
 
       <div className="report-module-stack pt-4 border-t border-[#d6d3cc]">

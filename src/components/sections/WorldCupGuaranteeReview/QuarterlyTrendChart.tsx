@@ -59,7 +59,7 @@ interface QuarterlyTrendChartProps {
 const ACCENT_HEX: Record<NonNullable<QuarterlyTrendConfig["accentTone"]>, string> = {
   blue: "#1a365d",
   teal: "#1a365d",
-  alert: "#8c2d19",
+  alert: "#141413",
   ink: "#141413",
 };
 
@@ -133,7 +133,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
               <span>{seriesLabels[0]}</span>
             </span>
             <span className="inline-flex items-center gap-1.5 font-medium text-[#52504c]">
-              <span className="w-2.5 h-2.5 bg-[#8c2d19] inline-block shrink-0" aria-hidden="true" />
+              <span className="w-2.5 h-2.5 bg-[#52504c] inline-block shrink-0" aria-hidden="true" />
               <span>{seriesLabels[1]}</span>
             </span>
           </div>
@@ -159,7 +159,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
           </div>
         )}
         {caveat && (
-          <span className="text-[12px] text-[#8c2d19] font-medium whitespace-nowrap tabular-nums">
+          <span className="text-[12px] text-[#52504c] font-medium whitespace-nowrap tabular-nums">
             {caveat}
           </span>
         )}
@@ -195,7 +195,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                 domain={secondaryYDomain}
               />
               <Tooltip
-                cursor={{ fill: "rgba(239, 236, 228, 0.7)" }}
+                cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
                 contentStyle={chartTooltipStyle}
                 itemStyle={chartTooltipItemStyle}
                 labelFormatter={(label) => {
@@ -353,7 +353,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                 tickCount={4}
               />
               <Tooltip
-                cursor={{ fill: "rgba(239, 236, 228, 0.7)" }}
+                cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
                 contentStyle={chartTooltipStyle}
                 itemStyle={chartTooltipItemStyle}
                 labelFormatter={(label) => {
@@ -402,7 +402,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
               />
               <Bar
                 dataKey="secondaryValue"
-                fill="#8c2d19"
+                fill="#52504c"
                 barSize={26}
                 isAnimationActive={false}
                 label={({ x, y, width, index }: any) => {
@@ -415,7 +415,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                       x={x + width / 2}
                       y={y - 7}
                       textAnchor="middle"
-                      fill="#8c2d19"
+                      fill="#52504c"
                       fontSize={12}
                       fontWeight={700}
                       fontFamily="var(--font-sans, sans-serif)"
@@ -455,7 +455,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                 tickCount={4}
               />
               <Tooltip
-                cursor={{ fill: "rgba(239, 236, 228, 0.7)" }}
+                cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
                 contentStyle={chartTooltipStyle}
                 itemStyle={chartTooltipItemStyle}
                 labelFormatter={(label) => {

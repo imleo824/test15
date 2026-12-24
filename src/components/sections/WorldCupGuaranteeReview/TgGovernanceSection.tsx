@@ -179,7 +179,7 @@ export const TgGovernanceSection: React.FC = () => {
                   </span>
                   <span
                     className={`font-semibold whitespace-nowrap ${
-                      cat.isDone ? "text-[#1a365d]" : "text-[#8c2d19]"
+                      cat.isDone ? "text-[#1a365d]" : "text-[#52504c]"
                     }`}
                   >
                     {cat.status}
@@ -197,11 +197,11 @@ export const TgGovernanceSection: React.FC = () => {
             <div className="text-[15.5px] font-bold text-[#141413]">
               从源头减少单量，避免新增冗余工单
             </div>
-            <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#d6d3cc] items-stretch">
+            <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
               {sourceFixes.map((item) => (
                 <div
                   key={item.id}
-                  className="p-5 flex flex-col gap-2.5"
+                  className="py-5 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col gap-2.5"
                 >
                   <div className="flex items-baseline justify-between gap-2 pb-1.5 border-b border-[#d6d3cc]">
                     <span className="text-[15.5px] font-bold text-[#141413]">
@@ -212,7 +212,7 @@ export const TgGovernanceSection: React.FC = () => {
                     </span>
                     <span
                       className={`text-[13.5px] font-semibold shrink-0 ${
-                        item.isDone ? "text-[#1a365d]" : "text-[#8c2d19]"
+                        item.isDone ? "text-[#1a365d]" : "text-[#52504c]"
                       }`}
                     >
                       {item.status}

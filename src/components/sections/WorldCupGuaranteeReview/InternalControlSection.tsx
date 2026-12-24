@@ -119,7 +119,7 @@ export const InternalControlSection: React.FC = () => {
                 <tr key={row.item}>
                   <td
                     className={`align-top font-semibold ${
-                      row.tone === "alert" ? "text-[#8c2d19]" : "text-[#141413]"
+                      row.tone === "alert" ? "text-[#141413] font-bold" : "text-[#141413]"
                     }`}
                   >
                     {row.item}
@@ -129,7 +129,7 @@ export const InternalControlSection: React.FC = () => {
                       row.tone === "good"
                         ? "text-[#1a365d]"
                         : row.tone === "alert"
-                          ? "text-[#8c2d19]"
+                          ? "text-[#141413] font-bold"
                           : "text-[#141413]"
                     }`}
                   >
@@ -137,7 +137,7 @@ export const InternalControlSection: React.FC = () => {
                   </td>
                   <td
                     className={`pl-5 align-top ${
-                      row.tone === "alert" ? "font-semibold text-[#8c2d19]" : "text-[#262523]"
+                      row.tone === "alert" ? "font-bold text-[#141413]" : "text-[#262523]"
                     }`}
                   >
                     {row.trend}

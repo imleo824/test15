@@ -230,7 +230,7 @@ const renderCustomLegend = () => (
       <span>月度质检差错率</span>
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
-      <span className="w-4 border-t border-[#e7e4de] inline-block my-auto" />
+      <span className="w-4 border-t-2 border-dashed border-[#52504c] inline-block my-auto" />
       <span>差错基线（1–8 月加权 0.146% / Q4 季口径 0.070%）</span>
     </div>
   </div>

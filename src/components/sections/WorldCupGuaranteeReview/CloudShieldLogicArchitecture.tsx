@@ -83,20 +83,18 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
 
         <div className="space-y-3.5">
           <p className="text-[14.5px] leading-[1.68] text-[#262523]">
-            <span className="font-semibold text-[#8c2d19] mr-2">改造前问题：</span>
+            <span className="font-semibold text-[#141413] mr-2">改造前问题：</span>
             {highlightNumbers(
               "上标与违规处理依赖[[群聊报备、人工切换后台]]，且[[缺少前置打标、复审与事后复盘]]，流程断节难追溯。"
             )}
           </p>
 
           <div className="space-y-1.5">
-            <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-[#e7e4de] tabular-nums">
+            <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] tabular-nums">
               {processNodes.map((node, idx) => (
                 <div
                   key={node.step}
-                  className={`py-3 flex items-center justify-between gap-1.5 ${
-                    idx === 0 ? "pr-3" : idx === processNodes.length - 1 ? "pl-3" : "px-3"
-                  }`}
+                  className="py-3 sm:px-3.5 first:sm:pl-0 last:sm:pr-0 flex items-center justify-between gap-1.5"
                 >
                   <div className="min-w-0">
                     <div className="text-[12.5px] font-semibold text-[#1a365d] leading-none">{node.step}</div>
@@ -105,7 +103,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
                     </div>
                   </div>
                   {idx < processNodes.length - 1 && (
-                    <span className="text-[13px] text-[#787570] shrink-0 hidden sm:inline" aria-hidden="true">
+                    <span className="text-[13px] text-[#9c968c] shrink-0 hidden sm:inline" aria-hidden="true">
                       →
                     </span>
                   )}
@@ -144,19 +142,17 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
 
           <div className="space-y-3.5">
             <p className="text-[14.5px] leading-[1.68] text-[#262523]">
-              <span className="font-semibold text-[#8c2d19] mr-2">改造前问题：</span>
+              <span className="font-semibold text-[#141413] mr-2">改造前问题：</span>
               {highlightNumbers(
                 "缺少自动算分与动态派单，主要依赖[[个人经验与口头特殊规则]]判断，审核尺度不一、规则长期固定难调整。"
               )}
             </p>
 
-            <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-[#e7e4de] items-stretch tabular-nums">
-              {strategyPillars.map((item, idx) => (
+            <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch tabular-nums">
+              {strategyPillars.map((item) => (
                 <div
                   key={item.ref}
-                  className={`py-3.5 flex flex-col gap-1.5 ${
-                    idx === 0 ? "lg:pr-4" : idx === strategyPillars.length - 1 ? "lg:pl-4" : "lg:px-4"
-                  }`}
+                  className="py-3.5 lg:px-4 first:lg:pl-0 last:lg:pr-0 flex flex-col gap-1.5"
                 >
                   <div className="text-[15.5px] font-bold text-[#141413] whitespace-nowrap">
                     <span className="text-[#141413] font-semibold text-[13px] mr-1.5">{item.ref}</span>
@@ -180,19 +176,17 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
 
           <div className="space-y-3.5">
             <p className="text-[14.5px] leading-[1.68] text-[#262523]">
-              <span className="font-semibold text-[#8c2d19] mr-2">改造前问题：</span>
+              <span className="font-semibold text-[#141413] mr-2">改造前问题：</span>
               {highlightNumbers(
                 "大量[[依赖人工约束的流程与特殊规则]]未进入系统，数据处于割裂状态：部分[[缺少固定格式]]，部分仅记在[[表格与群聊中]]，部分虽在线上但[[分散无法关联]]。"
               )}
             </p>
 
-            <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#e7e4de] items-stretch tabular-nums">
-              {governancePillars.map((item, idx) => (
+            <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch tabular-nums">
+              {governancePillars.map((item) => (
                 <div
                   key={item.index}
-                  className={`py-3.5 flex flex-col gap-1.5 ${
-                    idx === 0 ? "lg:pr-4" : idx === governancePillars.length - 1 ? "lg:pl-4" : "lg:px-4"
-                  }`}
+                  className="py-3.5 lg:px-5 first:lg:pl-0 last:lg:pr-0 flex flex-col gap-1.5"
                 >
                   <div className="text-[15.5px] font-bold text-[#141413] whitespace-nowrap">
                     <span className="text-[#52504c] font-semibold text-[13px] mr-1.5">{item.index}</span>

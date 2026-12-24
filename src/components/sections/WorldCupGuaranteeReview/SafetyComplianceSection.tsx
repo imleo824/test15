@@ -100,7 +100,7 @@ const safetyScorecards: SafetyScorecard[] = [
   {
     index: "04",
     title: "独立稽查（挽损止损）",
-    accentClass: "text-[#8c2d19]",
+    accentClass: "text-[#141413]",
     headline: "63,423 U",
     headlineLabel: "全年累计挽损与罚没",
     rows: [
@@ -161,7 +161,7 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
   {
     index: "03",
     title: "L3 稽查处置挽损构成",
-    accentClass: "text-[#8c2d19]",
+    accentClass: "text-[#141413]",
     quarterlyTrend: {
       unit: "U",
       chartType: "bar",
@@ -170,7 +170,7 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
       yDomain: [0, 76000],
       yTickFormatter: (v: number) => (v === 0 ? "0" : `${(v / 10000).toFixed(1)}万`),
       showYAxis: true,
-      accentTone: "alert",
+      accentTone: "ink",
       data: [
         { quarter: "严重违规(16人)", value: 32799, displayValue: "32,799 U" },
         { quarter: "纪律罚没(176人)", value: 30624, displayValue: "30,624 U" },
@@ -192,18 +192,12 @@ export const SafetyComplianceSection: React.FC = () => {
         outcomes={safetyOutcomes}
         outcomeChildren={
           <section id="section-4.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
-            {/* 四栏成果账本（极简开放纸面分栏，仅用上下细规则线与竖线分界） */}
-            <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#d6d3cc] bg-[#fcfcfb] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#e7e4de] items-stretch tabular-nums">
-              {safetyScorecards.map((card, idx) => (
+            {/* 四栏成果账本（极简开放纸面分栏，靠留白与 1px 水平规则分隔） */}
+            <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#d6d3cc] bg-[#fcfcfb] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 divide-y md:divide-y-0 xl:divide-x divide-[#ebe8e1] items-stretch tabular-nums">
+              {safetyScorecards.map((card) => (
                 <div
                   key={card.index}
-                  className={`py-5 ${
-                    idx === 0
-                      ? "xl:pr-5 md:pr-5"
-                      : idx === 3
-                        ? "xl:pl-5 md:pl-5"
-                        : "xl:px-5 md:px-5"
-                  } flex flex-col justify-between gap-4 min-w-0`}
+                  className="py-5 xl:px-6 first:xl:pl-0 last:xl:pr-0 flex flex-col justify-between gap-4 min-w-0"
                 >
                   <div className="space-y-4">
                     <div className="text-[14.5px] font-bold text-[#141413] flex items-baseline whitespace-nowrap">
@@ -222,7 +216,7 @@ export const SafetyComplianceSection: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="border-t border-[#e7e4de] pt-3 space-y-2.5">
+                    <div className="border-t border-[#eeebe4] pt-3 space-y-2.5">
                       {card.rows.map((row) => (
                         <div key={`${card.index}-${row.label}`} className="space-y-0.5">
                           <div className="flex items-baseline justify-between gap-2 text-[13px]">
@@ -239,7 +233,7 @@ export const SafetyComplianceSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <p className="text-[13px] text-[#52504c] leading-[1.6] pt-3 border-t border-[#e7e4de]">
+                  <p className="text-[13px] text-[#52504c] leading-[1.6] pt-3 border-t border-[#eeebe4]">
                     {highlightNumbers(card.note)}
                   </p>
                 </div>
@@ -247,17 +241,11 @@ export const SafetyComplianceSection: React.FC = () => {
             </div>
 
             {/* 三项核心趋势与构成图（独立单轴/同轴零起点图表，消除双轴失真） */}
-            <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5 grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#e7e4de]">
-              {safetyTrendPanels.map((panel, idx) => (
+            <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5 grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1]">
+              {safetyTrendPanels.map((panel) => (
                 <div
                   key={panel.index}
-                  className={`py-4 lg:py-0 ${
-                    idx === 0
-                      ? "lg:pr-5"
-                      : idx === 2
-                        ? "lg:pl-5"
-                        : "lg:px-5"
-                  } flex flex-col gap-3 min-w-0`}
+                  className="py-4 lg:py-0 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col gap-3 min-w-0"
                 >
                   <div className="text-[15px] font-bold text-[#141413] flex items-baseline">
                     <span className={`${panel.accentClass} text-[13px] font-bold mr-1.5 tabular-nums`}>

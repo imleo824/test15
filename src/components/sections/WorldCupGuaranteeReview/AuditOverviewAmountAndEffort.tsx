@@ -91,8 +91,8 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       </div>
 
       {/* 三项关键锚点（先看起止幅度，再看月度走势） */}
-      <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#d6d3cc] tabular-nums">
-        <div className="px-6 py-4.5 space-y-1">
+      <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] tabular-nums">
+        <div className="py-4.5 sm:pr-6 space-y-1">
           <div className="text-[13.5px] font-medium text-[#52504c]">季度拦截金额（Q3 峰值 → Q4）</div>
           <div className="flex items-baseline gap-2">
             <span className="text-[17px] font-semibold text-[#52504c]">2.98 亿</span>
@@ -102,7 +102,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
           <div className="text-[13px] text-[#52504c]">Q1 2.41 亿 · Q2 2.72 亿 · 12 月暂估</div>
         </div>
 
-        <div className="px-6 py-4.5 space-y-1">
+        <div className="py-4.5 sm:px-6 space-y-1">
           <div className="text-[13.5px] font-medium text-[#52504c]">人工审单量（7 月峰值 → 12 月）</div>
           <div className="flex items-baseline gap-2">
             <span className="text-[17px] font-semibold text-[#52504c]">329.37 万</span>
@@ -112,7 +112,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
           <div className="text-[13px] text-[#52504c]">降幅 -51.3%（占 12 月总单量 35.0%）</div>
         </div>
 
-        <div className="px-6 py-4.5 space-y-1">
+        <div className="py-4.5 sm:pl-6 space-y-1">
           <div className="text-[13.5px] font-medium text-[#52504c]">人工单均处理时长（12 月）</div>
           <div className="flex items-baseline gap-2">
             <strong className="text-[22px] sm:text-[24px] font-bold text-[#141413] leading-none">09:45</strong>
@@ -151,7 +151,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
               />
               <YAxis hide domain={[0, 1.35]} />
               <Tooltip
-                cursor={{ fill: "rgba(239, 236, 228, 0.7)" }}
+                cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
                 contentStyle={chartTooltipStyle}
                 itemStyle={chartTooltipItemStyle}
                 labelFormatter={(label) => `2026 年 ${label}`}
@@ -202,7 +202,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
               <YAxis yAxisId="volume" hide domain={[0, 760]} />
               <YAxis yAxisId="duration" hide domain={[0, 13]} />
               <Tooltip
-                cursor={{ fill: "rgba(239, 236, 228, 0.7)" }}
+                cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
                 contentStyle={chartTooltipStyle}
                 itemStyle={chartTooltipItemStyle}
                 labelFormatter={(label) => `2026 年 ${label}`}

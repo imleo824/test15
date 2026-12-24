@@ -38,7 +38,7 @@ const allChallenges: ChallengeItem[] = [
   {
     id: "01",
     domain: "人工审核",
-    domainColor: "#8c2d19",
+    domainColor: "#141413",
     title: "审核时长考核过重",
     difficulty: "小",
     frequency: "高",
@@ -48,7 +48,7 @@ const allChallenges: ChallengeItem[] = [
   {
     id: "02",
     domain: "人工审核",
-    domainColor: "#8c2d19",
+    domainColor: "#141413",
     title: "审核质量追责偏轻",
     difficulty: "中",
     frequency: "高",
@@ -58,7 +58,7 @@ const allChallenges: ChallengeItem[] = [
   {
     id: "01",
     domain: "共性问题",
-    domainColor: "#52504c",
+    domainColor: "#66635e",
     title: "线下特殊规则太多",
     difficulty: "大",
     frequency: "高",
@@ -68,7 +68,7 @@ const allChallenges: ChallengeItem[] = [
   {
     id: "02",
     domain: "共性问题",
-    domainColor: "#52504c",
+    domainColor: "#66635e",
     title: "系统流水计算错误",
     difficulty: "大",
     frequency: "高",
@@ -96,11 +96,11 @@ export const CloudShieldAuditChallenges: React.FC = () => {
             <span>系统审核</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 bg-[#8c2d19] inline-block" aria-hidden="true" />
+            <span className="w-2.5 h-2.5 bg-[#141413] inline-block" aria-hidden="true" />
             <span>人工审核</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 bg-[#52504c] inline-block" aria-hidden="true" />
+            <span className="w-2.5 h-2.5 bg-[#66635e] inline-block" aria-hidden="true" />
             <span>共性问题</span>
           </span>
         </div>
@@ -108,17 +108,17 @@ export const CloudShieldAuditChallenges: React.FC = () => {
         <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413]">
           <table className="w-full min-w-[780px] border-collapse table-fixed bg-[#fcfcfb] tabular-nums">
             <thead>
-              <tr className="border-b border-[#c7c4bc] bg-transparent text-[13px] font-bold text-[#52504c]">
-                <th className="w-[104px] py-2.5 px-3 text-left border-r border-[#d6d3cc]">
+              <tr className="border-b border-[#141413] bg-transparent text-[13px] font-bold text-[#52504c]">
+                <th className="w-[104px] py-2.5 pl-0 pr-3 text-left">
                   频率 ╲ 难度
                 </th>
-                <th className="w-[26%] py-2.5 px-4 text-left border-r border-[#d6d3cc]">
+                <th className="w-[26%] py-2.5 px-4 text-left">
                   难度 · 小
                 </th>
-                <th className="w-[26%] py-2.5 px-4 text-left border-r border-[#d6d3cc]">
+                <th className="w-[26%] py-2.5 px-4 text-left">
                   难度 · 中
                 </th>
-                <th className="w-[36%] py-2.5 px-4 text-left">
+                <th className="w-[36%] py-2.5 pl-4 pr-0 text-left">
                   难度 · 大
                 </th>
               </tr>
@@ -128,11 +128,11 @@ export const CloudShieldAuditChallenges: React.FC = () => {
                 <tr key={freq}>
                   <th
                     scope="row"
-                    className="py-5 px-3 text-left align-top border-r border-[#d6d3cc] bg-[#fcfcfb]"
+                    className="py-5 pl-0 pr-3 text-left align-top bg-[#fcfcfb]"
                   >
                     <div
                       className={`text-[15px] font-bold ${
-                        freq === "高" ? "text-[#8c2d19]" : "text-[#52504c]"
+                        freq === "高" ? "text-[#141413]" : "text-[#52504c]"
                       }`}
                     >
                       {freq}频率
@@ -142,18 +142,16 @@ export const CloudShieldAuditChallenges: React.FC = () => {
                     const items = allChallenges.filter(
                       (item) => item.frequency === freq && item.difficulty === diff
                     );
-                    const isHotCell = freq === "高" && diff === "大";
+                    const isLastCol = cIdx === DIFF_COLS.length - 1;
                     return (
                       <td
                         key={`${freq}-${diff}`}
-                        className={`p-4 align-top ${
-                          cIdx < DIFF_COLS.length - 1 ? "border-r border-[#e7e4de]" : ""
-                        } bg-[#fcfcfb]`}
+                        className={`py-4 ${isLastCol ? "pl-4 pr-0" : "px-4"} align-top bg-[#fcfcfb]`}
                       >
                         {items.length === 0 ? (
-                          <div className="py-4 text-[13.5px] text-[#787570] select-none">—</div>
+                          <div className="py-4 text-[13.5px] text-[#9c968c] select-none">—</div>
                         ) : (
-                          <div className="divide-y divide-[#d6d3cc]">
+                          <div className="divide-y divide-[#e7e4de]">
                             {items.map((row) => (
                               <div
                                 key={`${row.domain}-${row.id}`}
@@ -199,7 +197,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
           <HumanVsSystemErrorChart />
         </div>
 
-        <div className="lg:col-span-5 pt-4 lg:pt-0 lg:border-l lg:border-[#d6d3cc] lg:pl-8 space-y-4 tabular-nums">
+        <div className="lg:col-span-5 pt-4 lg:pt-0 space-y-4 tabular-nums">
           <div className="space-y-1.5">
             <div className="text-[13px] font-bold tracking-[0.04em] text-[#1a365d]">
               图 2.6-B · 主要原因 · 流水核算偏差

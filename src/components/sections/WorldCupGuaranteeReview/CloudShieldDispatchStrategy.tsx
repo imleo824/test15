@@ -164,11 +164,11 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
 
           {/* 分流带：65% 上路 / 35% 下路（比例线宽克制表达） */}
           <path d="M 146 46 C 210 46, 210 34, 274 34" fill="none" stroke="#1a365d" strokeWidth="7" strokeOpacity="0.88" />
-          <path d="M 146 72 C 210 72, 210 85, 274 85" fill="none" stroke="#8c2d19" strokeWidth="3.8" strokeOpacity="0.82" />
+          <path d="M 146 72 C 210 72, 210 85, 274 85" fill="none" stroke="#52504c" strokeWidth="3.8" strokeOpacity="0.82" />
           <text x="210" y="22" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             65.0% 低风险
           </text>
-          <text x="210" y="106" textAnchor="middle" fill="#8c2d19" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          <text x="210" y="106" textAnchor="middle" fill="#52504c" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             35.0% 疑难 / 高危
           </text>
 
@@ -249,15 +249,13 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               <span className="text-[14px] font-bold text-[#1a365d]">订单侧特征需求（01–03）</span>
               <span className="text-[13px] text-[#52504c]">识别订单复杂度与专审归属</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#e7e4de] flex-1">
+            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] flex-1">
               {dispatchDimensions
                 .filter((d) => d.side === "订单侧")
-                .map((dim, idx) => (
+                .map((dim) => (
                   <div
                     key={dim.index}
-                    className={`py-4 flex flex-col justify-between gap-2.5 ${
-                      idx === 0 ? "sm:pr-4" : idx === 2 ? "sm:pl-4" : "sm:px-4"
-                    }`}
+                    className="py-4 sm:px-4 first:sm:pl-0 last:sm:pr-0 flex flex-col justify-between gap-2.5"
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-baseline gap-1.5">
@@ -268,7 +266,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                         {highlightNumbers(dim.rule)}
                       </p>
                     </div>
-                    <div className="pt-2 border-t border-[#e7e4de] text-[13px] font-semibold text-[#1a365d]">
+                    <div className="pt-1 text-[13px] font-semibold text-[#1a365d]">
                       {highlightNumbers(dim.weightNote)}
                     </div>
                   </div>
@@ -277,7 +275,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           </div>
 
           {/* 实时匹配算子 */}
-          <div className="flex items-center justify-center px-1 py-0.5 text-[20px] font-medium text-[#787570] select-none" aria-hidden="true">
+          <div className="flex items-center justify-center px-1 py-0.5 text-[20px] font-medium text-[#9c968c] select-none" aria-hidden="true">
             ×
           </div>
 
@@ -287,15 +285,13 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               <span className="text-[14px] font-bold text-[#141413]">人员侧供给状态（04–05）</span>
               <span className="text-[13px] text-[#52504c]">合格池内随机匹配</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#e7e4de] flex-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] flex-1">
               {dispatchDimensions
                 .filter((d) => d.side === "人员侧")
-                .map((dim, idx) => (
+                .map((dim) => (
                   <div
                     key={dim.index}
-                    className={`py-4 flex flex-col justify-between gap-2.5 ${
-                      idx === 0 ? "sm:pr-4" : "sm:pl-4"
-                    }`}
+                    className="py-4 sm:px-4 first:sm:pl-0 last:sm:pr-0 flex flex-col justify-between gap-2.5"
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-baseline gap-1.5">
@@ -306,7 +302,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                         {highlightNumbers(dim.rule)}
                       </p>
                     </div>
-                    <div className="pt-2 border-t border-[#e7e4de] text-[13px] font-semibold text-[#141413]">
+                    <div className="pt-1 text-[13px] font-semibold text-[#141413]">
                       {highlightNumbers(dim.weightNote)}
                     </div>
                   </div>

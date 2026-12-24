@@ -298,8 +298,8 @@ export const AuditOverviewAgentInterception: React.FC = () => {
 
       {/* 结构结论先行 + 三项核心指标（开放纸面顶线带，避免与下方构成区叠成双层重色块） */}
       <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-5 divide-y sm:divide-y-0 sm:divide-x divide-[#e7e4de] tabular-nums">
-          <div className="space-y-1.5 pt-1 sm:pt-0">
+        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] tabular-nums">
+          <div className="space-y-1.5 pb-4 sm:pb-0 sm:pr-6">
             <div className="text-[14px] font-medium text-[#52504c]">
               全年代理累计拦截（Q3 5,646.3 万* · Q4 3,245.0 万）
             </div>
@@ -311,7 +311,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
             </div>
           </div>
 
-          <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-7">
+          <div className="space-y-1.5 py-4 sm:py-0 sm:px-6">
             <div className="text-[14px] font-medium text-[#52504c]">核心拦截项（基础 + 额外佣金）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#1a365d] leading-none">66.90%</strong>
@@ -320,17 +320,17 @@ export const AuditOverviewAgentInterception: React.FC = () => {
             <div className="text-[13.5px] text-[#52504c] pt-0.5">额外 38.59% · 基础 28.31%</div>
           </div>
 
-          <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-7">
+          <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-6">
             <div className="text-[14px] font-medium text-[#52504c]">年内异常峰值（8 月单月）</div>
             <div className="flex items-baseline gap-3">
-              <strong className="text-2xl sm:text-[28px] font-bold text-[#8c2d19] leading-none">2,855.5 万</strong>
+              <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">2,855.5 万</strong>
               <span className="text-[14px] text-[#52504c]">占全年 16.10%</span>
             </div>
             <div className="text-[13.5px] text-[#52504c] pt-0.5">7 月人头费单月占全年 48.01%</div>
           </div>
         </div>
 
-        <p className="text-[15px] text-[#262523] leading-[1.72] border-t border-[#e7e4de] pt-3.5">
+        <p className="text-[15px] text-[#262523] leading-[1.72] border-t border-[#eeebe4] pt-3.5">
           {highlightNumbers("波动原因：8 月集中清查 [[MK 真人代理佣金]]，单月拦截升至 2,855.5 万；7 月杯赛拉新期间，[[人头费拦截升至 530.5 万]]；Q4 代理云盾及对倒模型上线后，拦截额逐月降至 1,015.0 万。")}
         </p>
       </div>
@@ -373,20 +373,20 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 tickFormatter={(v) => `${v}`}
               />
               <Tooltip
-                cursor={{ fill: "rgba(239, 236, 228, 0.7)" }}
+                cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
                 contentStyle={chartTooltipStyle}
                 itemStyle={chartTooltipItemStyle}
                 formatter={(val: any, name: any) => [`${Number(val).toFixed(1)} 万`, name]}
               />
               <ReferenceLine
                 y={1478.3}
-                stroke="#8c2d19"
+                stroke="#52504c"
                 strokeDasharray="4 3"
                 strokeWidth={1.2}
                 label={{
                   value: "月均 1,478.3",
                   position: "insideTopRight",
-                  fill: "#8c2d19",
+                  fill: "#52504c",
                   fontSize: 12.5,
                   fontWeight: 600,
                 }}
@@ -424,7 +424,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                         x={Number(x) + Number(width) / 2}
                         y={Number(y) - 7}
                         textAnchor="middle"
-                        fill={isMax ? "#8c2d19" : isQ4Tail ? "#1a365d" : chartColors.ink}
+                        fill={isMax ? "#141413" : isQ4Tail ? "#1a365d" : chartColors.ink}
                         fontSize={13}
                         fontWeight={isMax || isQ4Tail ? 700 : 600}
                         fontFamily="var(--font-sans, sans-serif)"
@@ -441,7 +441,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       </ReportChartCard>
 
       {/* 七大类作弊结构：按「佣金类 / 活动与存款类 / 人头费及其他」三群收束呈现 */}
-      <div className="bg-transparent border-t border-t-[#141413] p-5 sm:p-6 space-y-4">
+      <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#d6d3cc]">
           <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">
             七大类金额结构分布（1–12 月 · 三域归类）

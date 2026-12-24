@@ -223,11 +223,11 @@ const HarveyBall: React.FC<{ status: CoverageStatus; size?: number }> = ({
       </svg>
     );
   }
-  return <span className="text-[14px] text-[#787570] select-none">—</span>;
+  return <span className="text-[14px] text-[#9c968c] select-none">—</span>;
 };
 
 const MatrixLegend: React.FC<{ summaryText: React.ReactNode }> = ({ summaryText }) => (
-  <div className="flex flex-wrap items-center justify-between gap-3 py-2.5 border-b border-[#c7c4bc] text-[13.5px]">
+  <div className="flex flex-wrap items-center justify-between gap-3 py-2.5 border-b border-[#141413] text-[13.5px]">
     <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-medium text-[#262523]">
       <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
         <HarveyBall status={2} size={14} />
@@ -237,7 +237,7 @@ const MatrixLegend: React.FC<{ summaryText: React.ReactNode }> = ({ summaryText 
         <HarveyBall status={1} size={14} />
         <span>支持待优（优）</span>
       </span>
-      <span className="inline-flex items-center gap-1.5 text-[#8c2d19]">
+      <span className="inline-flex items-center gap-1.5 text-[#52504c]">
         <HarveyBall status="pending" size={14} />
         <span>暂未覆盖（待）</span>
       </span>
@@ -255,7 +255,7 @@ const MatrixLegend: React.FC<{ summaryText: React.ReactNode }> = ({ summaryText 
 const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = false) => {
   if (status === "none") {
     return (
-      <div className="h-full w-full flex items-center justify-center text-[#787570]">
+      <div className="h-full w-full flex items-center justify-center text-[#9c968c]">
         <span className="text-[14px] select-none">—</span>
       </div>
     );
@@ -263,7 +263,7 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
 
   if (status === "pending") {
     return (
-      <div className="h-full w-full bg-transparent border border-dashed border-[#8c2d19] text-[#8c2d19] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
+      <div className="h-full w-full bg-transparent border border-dashed border-[#52504c] text-[#141413] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
         <HarveyBall status="pending" size={isPillar ? 20 : 15} />
         <span className="text-[12px] font-bold leading-none">待</span>
       </div>
@@ -330,11 +330,11 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         }}
       />
 
-      {/* ===================== 分页/分块矩阵 A：01–09 玩法专项维度 ===================== */}
+      {/* ===================== 全景矩阵：8 类游戏 × 16 维风控规则（01–09 玩法专项 + 10–16 通用及财务） ===================== */}
       <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] pt-3.5 pb-4 space-y-3 bg-[#fcfcfb]">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h4 className="text-[16px] font-bold text-[#141413]">
-            表 2.2-A · 玩法专项覆盖矩阵（01–09 维度 · 分游戏独立校验）
+            表 2.2 · 8 类游戏 × 16 维规则全景覆盖矩阵（01–09 玩法专项 · 10–16 通用及财务）
           </h4>
           <span className="text-[12.5px] text-[#52504c]">
             Harvey Ball 形状 + 文字双重编码 · 黑白打印可辨
@@ -344,106 +344,87 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         <MatrixLegend
           summaryText={
             <>
-              <span className="font-semibold text-[#141413]">玩法格（01–09）：</span>
+              <span className="font-semibold text-[#141413]">玩法（01–09）：</span>
               <span className="font-bold text-[#1a365d]">稳定 {stableCount}</span>
-              <span className="mx-1.5 text-[#c7c4bc]">·</span>
+              <span className="mx-1 text-[#c7c4bc]">·</span>
               <span>待优 {tuningCount}</span>
-              <span className="mx-1.5 text-[#c7c4bc]">·</span>
-              <span className="font-bold text-[#8c2d19]">待补 {pendingCount}</span>
-            </>
-          }
-        />
-
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[700px] border-collapse table-fixed tabular-nums">
-            <thead>
-              <tr className="border-b border-[#d6d3cc] bg-transparent">
-                <th className="w-[104px] py-2.5 px-2.5 text-left text-[13px] font-bold text-[#52504c]">
-                  游戏 ╲ 玩法
-                </th>
-                {GAME_TECH_COLS.map((col) => (
-                  <th key={col.key} className="py-2.5 px-1 text-center">
-                    <div className="text-[11.5px] font-semibold text-[#66635e] leading-none">
-                      {col.num}
-                    </div>
-                    <div className="text-[15px] font-bold text-[#141413] mt-1 leading-tight">
-                      {col.name}
-                    </div>
-                  </th>
-                ))}
-                <th className="w-[82px] py-2.5 px-2 text-right text-[12.5px] font-bold text-[#52504c]">
-                  已覆盖
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#e7e4de]">
-              {GAME_ROWS.map((row) => {
-                const cells = Object.values(row.coverage);
-                const applicable = cells.filter((c) => c.status !== "none").length;
-                const covered = cells.filter((c) => c.status === 1 || c.status === 2).length;
-                return (
-                  <tr key={`a-${row.id}`}>
-                    <td className="py-1.5 px-2.5 font-bold text-[15.5px] text-[#141413] whitespace-nowrap">
-                      {row.name}
-                    </td>
-                    {GAME_TECH_COLS.map((col) => {
-                      const cell = row.coverage[col.key];
-                      return (
-                        <td key={`${row.id}-${col.key}`} className="p-1 h-[54px] align-middle">
-                          {renderStatusCell(cell.status, cell.degree)}
-                        </td>
-                      );
-                    })}
-                    <td className="py-1.5 px-2 text-right font-semibold text-[13.5px] text-[#52504c] whitespace-nowrap">
-                      {covered}/{applicable}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* ===================== 分页/分块矩阵 B：10–16 通用及财务维度 ===================== */}
-      <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] pt-3.5 pb-4 space-y-3 bg-[#fcfcfb]">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h4 className="text-[16px] font-bold text-[#141413]">
-            表 2.2-B · 通用及财务覆盖矩阵（10–16 维度 · 全游戏贯通立柱）
-          </h4>
-          <span className="text-[12.5px] text-[#52504c]">
-            同一规则贯通全部 8 类游戏，行序与表 2.2-A 保持一致
-          </span>
-        </div>
-
-        <MatrixLegend
-          summaryText={
-            <>
-              <span className="font-semibold text-[#141413]">通用列（10–16）：</span>
+              <span className="mx-1 text-[#c7c4bc]">·</span>
+              <span className="font-bold text-[#141413]">待补 {pendingCount}</span>
+              <span className="mx-2.5 text-[#c7c4bc]">|</span>
+              <span className="font-semibold text-[#141413]">通用（10–16）：</span>
               <span className="font-bold text-[#1a365d]">稳定 {globalStable}</span>
-              <span className="mx-1.5 text-[#c7c4bc]">·</span>
+              <span className="mx-1 text-[#c7c4bc]">·</span>
               <span>待优 {globalTuning}</span>
             </>
           }
         />
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[680px] border-collapse table-fixed tabular-nums">
+          <table className="w-full min-w-[1040px] border-collapse table-fixed tabular-nums">
+            <colgroup>
+              <col className="w-[74px]" />
+              {GAME_TECH_COLS.map((col) => (
+                <col key={`cg-${col.key}`} />
+              ))}
+              <col className="w-[62px]" />
+              {GLOBAL_COLS.map((col) => (
+                <col key={`cg-${col.num}`} />
+              ))}
+            </colgroup>
             <thead>
-              <tr className="border-b border-[#d6d3cc] bg-transparent">
-                <th className="w-[104px] py-2.5 px-2.5 text-left text-[13px] font-bold text-[#52504c]">
+              <tr className="bg-transparent">
+                <th
+                  rowSpan={2}
+                  className="py-2 pl-0 pr-3 align-bottom text-left text-[13px] font-bold text-[#52504c] border-b border-[#141413] border-r border-r-[#ebe8e1]"
+                >
                   游戏 ╲ 维度
                 </th>
-                {GLOBAL_COLS.map((col) => (
-                  <th key={col.num} className="py-2.5 px-1 text-center">
+                <th
+                  colSpan={GAME_TECH_COLS.length + 1}
+                  className="pt-1 pb-1.5 pl-2 pr-4 text-left text-[12px] font-bold text-[#141413] tracking-wide border-b border-[#d6d3cc]"
+                >
+                  01–09 玩法专项维度（分游戏独立校验）
+                </th>
+                <th
+                  colSpan={GLOBAL_COLS.length}
+                  className="pt-1 pb-1.5 pl-3.5 text-left text-[12px] font-bold text-[#1a365d] tracking-wide border-b border-[#d6d3cc] border-l border-l-[#d6d3cc]"
+                >
+                  10–16 通用及财务维度（全游戏贯通立柱）
+                </th>
+              </tr>
+              <tr className="border-b border-[#141413] bg-transparent">
+                {GAME_TECH_COLS.map((col, idx) => (
+                  <th key={col.key} className={`py-2 ${idx === 0 ? "pl-2 pr-0.5" : "px-0.5"} text-center`}>
+                    <div className="text-[11px] font-semibold text-[#66635e] leading-none">
+                      {col.num}
+                    </div>
+                    <div className="text-[14px] font-bold text-[#141413] mt-1 leading-tight">
+                      {col.name}
+                    </div>
+                  </th>
+                ))}
+                <th className="py-2 pl-1.5 pr-4 text-right text-[12px] font-bold text-[#52504c] whitespace-nowrap">
+                  已覆盖
+                </th>
+                {GLOBAL_COLS.map((col, cIdx) => (
+                  <th
+                    key={col.num}
+                    className={`py-2 ${
+                      cIdx === 0
+                        ? "pl-3.5 pr-0.5 border-l border-l-[#d6d3cc]"
+                        : cIdx === GLOBAL_COLS.length - 1
+                        ? "pl-0.5 pr-0"
+                        : "px-0.5"
+                    } text-center`}
+                  >
                     <div
-                      className={`text-[11.5px] font-semibold leading-none ${
+                      className={`text-[11px] font-semibold leading-none ${
                         col.tag === "通用" ? "text-[#1a365d]" : "text-[#52504c]"
                       }`}
                     >
-                      {col.num} · {col.tag}
+                      {col.num}·{col.tag}
                     </div>
-                    <div className="text-[15px] font-bold text-[#141413] mt-1 leading-tight">
+                    <div className="text-[14px] font-bold text-[#141413] mt-1 leading-tight">
                       {col.name}
                     </div>
                   </th>
@@ -451,25 +432,55 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
               </tr>
             </thead>
             <tbody>
-              {GAME_ROWS.map((row, rIdx) => (
-                <tr key={`b-${row.id}`} className={rIdx < GAME_ROWS.length - 1 ? "border-b border-[#e7e4de]" : ""}>
-                  <td className="py-2.5 px-2.5 font-bold text-[15px] text-[#141413] whitespace-nowrap">
-                    {row.name}
-                  </td>
-                  {rIdx === 0 &&
-                    GLOBAL_COLS.map((col) => (
-                      <td
-                        key={`pillar-${col.num}`}
-                        rowSpan={GAME_ROWS.length}
-                        className="p-1.5 align-stretch"
-                      >
-                        <div className="h-[280px] sm:h-[300px]">
-                          {renderStatusCell(col.status, col.degree, true)}
-                        </div>
-                      </td>
-                    ))}
-                </tr>
-              ))}
+              {GAME_ROWS.map((row, rIdx) => {
+                const cells = Object.values(row.coverage);
+                const applicable = cells.filter((c) => c.status !== "none").length;
+                const covered = cells.filter((c) => c.status === 1 || c.status === 2).length;
+                const rowDivider = rIdx < GAME_ROWS.length - 1 ? "border-b border-[#eeebe4]" : "";
+                return (
+                  <tr key={row.id} className="h-[52px]">
+                    <td
+                      className={`py-1 pl-0 pr-3 font-bold text-[15px] text-[#141413] whitespace-nowrap border-r border-r-[#ebe8e1] ${rowDivider}`}
+                    >
+                      {row.name}
+                    </td>
+                    {GAME_TECH_COLS.map((col, idx) => {
+                      const cell = row.coverage[col.key];
+                      return (
+                        <td
+                          key={`${row.id}-${col.key}`}
+                          className={`py-1 ${idx === 0 ? "pl-2 pr-1" : "px-1"} h-[52px] align-middle ${rowDivider}`}
+                        >
+                          {renderStatusCell(cell.status, cell.degree)}
+                        </td>
+                      );
+                    })}
+                    <td
+                      className={`py-1 pl-1.5 pr-4 text-right font-semibold text-[13px] text-[#52504c] whitespace-nowrap ${rowDivider}`}
+                    >
+                      {covered}/{applicable}
+                    </td>
+                    {rIdx === 0 &&
+                      GLOBAL_COLS.map((col, cIdx) => (
+                        <td
+                          key={`pillar-${col.num}`}
+                          rowSpan={GAME_ROWS.length}
+                          className={`py-1 ${
+                            cIdx === 0
+                              ? "pl-3.5 pr-1 border-l border-l-[#d6d3cc]"
+                              : cIdx === GLOBAL_COLS.length - 1
+                              ? "pl-1 pr-0"
+                              : "px-1"
+                          } align-stretch`}
+                        >
+                          <div className="h-[404px]">
+                            {renderStatusCell(col.status, col.degree, true)}
+                          </div>
+                        </td>
+                      ))}
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

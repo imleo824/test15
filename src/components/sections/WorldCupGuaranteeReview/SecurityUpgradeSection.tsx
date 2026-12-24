@@ -58,24 +58,24 @@ export const SecurityUpgradeSection: React.FC = () => {
       <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 grid grid-cols-1 lg:grid-cols-[1fr_44px_1fr] gap-y-5 lg:gap-y-0 items-stretch">
         {/* 左：当前分散态 */}
         <div className="flex flex-col justify-between gap-3.5">
-          <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#d6d3cc]">
-            <span className="text-[15.5px] font-bold text-[#8c2d19]">当前分散态</span>
+          <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#141413]">
+            <span className="text-[15.5px] font-bold text-[#141413]">当前分散态</span>
             <span className="text-[13px] text-[#52504c]">口径不一 · 易漏管</span>
           </div>
-          <div className="grid grid-cols-2 border-t border-t-[#141413] border-b border-[#d6d3cc] divide-x divide-[#e7e4de] text-[13.5px]">
-            <div className="divide-y divide-[#e7e4de]">
-              <div className="bg-[#fcfcfb] px-3 py-3 text-center font-semibold text-[#8c2d19]">
+          <div className="grid grid-cols-2 divide-x divide-[#ebe8e1] border-t border-t-[#141413] border-b border-[#d6d3cc] text-[13.5px]">
+            <div className="divide-y divide-[#eeebe4] pr-3">
+              <div className="bg-[#fcfcfb] py-3 text-center font-semibold text-[#141413]">
                 多个业务页面分散
               </div>
-              <div className="bg-[#fcfcfb] px-3 py-3 text-center text-[#52504c]">
+              <div className="bg-[#fcfcfb] py-3 text-center text-[#52504c]">
                 非核心岗位可直查
               </div>
             </div>
-            <div className="divide-y divide-[#e7e4de]">
-              <div className="bg-[#fcfcfb] px-3 py-3 text-center font-semibold text-[#8c2d19]">
+            <div className="divide-y divide-[#eeebe4] pl-3">
+              <div className="bg-[#fcfcfb] py-3 text-center font-semibold text-[#141413]">
                 财务中台独立维护
               </div>
-              <div className="bg-[#fcfcfb] px-3 py-3 text-center text-[#52504c]">
+              <div className="bg-[#fcfcfb] py-3 text-center text-[#52504c]">
                 各系统各自授权
               </div>
             </div>
@@ -97,11 +97,11 @@ export const SecurityUpgradeSection: React.FC = () => {
             <div className="bg-[#1a365d] text-[#fcfcfb] px-4 py-3 text-center font-bold text-[13.5px]">
               统一敏感字段标准与同步规则（含财务中台）
             </div>
-            <div className="grid grid-cols-2 divide-x divide-[#e7e4de] text-[13.5px]">
-              <div className="bg-[#fcfcfb] px-3 py-3 text-center font-semibold text-[#1a365d]">
+            <div className="grid grid-cols-2 divide-x divide-[#ebe8e1] text-[13.5px]">
+              <div className="bg-[#fcfcfb] py-3 pr-3 text-center font-semibold text-[#1a365d]">
                 仅核心专岗保留权限
               </div>
-              <div className="bg-[#fcfcfb] px-3 py-3 text-center font-semibold text-[#1a365d]">
+              <div className="bg-[#fcfcfb] py-3 pl-3 text-center font-semibold text-[#1a365d]">
                 全量日志 + 定期清理
               </div>
             </div>
@@ -142,7 +142,7 @@ export const SecurityUpgradeSection: React.FC = () => {
                   </td>
                   <td
                     className={`align-top whitespace-nowrap font-semibold ${
-                      row.status === "执行中" ? "text-[#1a365d]" : "text-[#8c2d19]"
+                      row.status === "执行中" ? "text-[#1a365d]" : "text-[#52504c]"
                     }`}
                   >
                     {row.status}

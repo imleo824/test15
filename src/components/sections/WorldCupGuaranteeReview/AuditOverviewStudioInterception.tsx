@@ -174,15 +174,15 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       </div>
 
       {/* 开放纸面顶线三栏判据带 */}
-      <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-4 divide-y sm:divide-y-0 sm:divide-x divide-[#e7e4de] tabular-nums">
-        <div className="space-y-1">
+      <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] tabular-nums">
+        <div className="space-y-1 pb-4 sm:pb-0 sm:pr-6">
           <div className="text-[14px] font-medium text-[#52504c]">7–9 月工作室拦截总额</div>
           <div className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">4,504.27 万</div>
           <div className="text-[13.5px] text-[#52504c] pt-0.5">
             {highlightNumbers("Q1–Q2 月均约 1,380 万；Q4 全季降至约 3,920 万（较 Q3 下降 13.0%）")}
           </div>
         </div>
-        <div className="space-y-1 pt-4 sm:pt-0 sm:pl-7">
+        <div className="space-y-1 py-4 sm:py-0 sm:px-6">
           <div className="text-[14px] font-medium text-[#52504c]">最集中站点（Y4 站）</div>
           <div className="flex items-baseline gap-2.5">
             <strong className="text-2xl sm:text-[28px] font-bold text-[#1a365d] leading-none">35.92%</strong>
@@ -190,7 +190,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
           </div>
           <div className="text-[13.5px] text-[#52504c] pt-0.5">前 3 站（Y4/Y6+Y9/BD+XK）占 56.60%</div>
         </div>
-        <div className="space-y-1 pt-4 sm:pt-0 sm:pl-7">
+        <div className="space-y-1 pt-4 sm:pt-0 sm:pl-6">
           <div className="text-[14px] font-medium text-[#52504c]">三大批量套利集中度</div>
           <div className="flex items-baseline gap-2.5">
             <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">73.82%</strong>
@@ -224,7 +224,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                   tickLine={false}
                 />
                 <Tooltip
-                  cursor={{ fill: "rgba(239, 236, 228, 0.7)" }}
+                  cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
                   contentStyle={chartTooltipStyle}
                   itemStyle={chartTooltipItemStyle}
                   formatter={(val: any, _n: any, props: any) => [
@@ -265,7 +265,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
           </ReportChartCard>
         </div>
 
-        <div className="lg:col-span-5 bg-transparent p-5 sm:p-6 flex flex-col justify-between gap-3">
+        <div className="lg:col-span-5 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 flex flex-col justify-between gap-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#d6d3cc]">
             <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">
               六类作弊结构与头部站集中度

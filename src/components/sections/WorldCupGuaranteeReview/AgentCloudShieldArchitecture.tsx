@@ -5,7 +5,7 @@ const agentProcessNodes = [
   { step: "01", name: "系统派单", status: "已解决", statusClass: "text-[#1a365d]" },
   { step: "02", name: "系统审核", status: "需完善", statusClass: "text-[#1a365d]" },
   { step: "03", name: "人工审核", status: "已解决", statusClass: "text-[#1a365d]" },
-  { step: "04", name: "违规预警", status: "未解决", statusClass: "text-[#8c2d19]" },
+  { step: "04", name: "违规预警", status: "未解决", statusClass: "text-[#52504c]" },
 ];
 
 const agentStrategyPillars = [
@@ -76,20 +76,18 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
 
         <div className="space-y-3.5">
           <p className="text-[14.5px] leading-[1.68] text-[#262523]">
-            <span className="font-semibold text-[#8c2d19] mr-2">改造前问题：</span>
+            <span className="font-semibold text-[#141413] mr-2">改造前问题：</span>
             {highlightNumbers(
               "线下人工分配、逐个记录下级风控明细并依赖人工汇总，[[缺少机审人审比对预警]]，全链路人为违规风险高。"
             )}
           </p>
 
           <div className="space-y-1.5">
-            <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 sm:divide-x divide-[#e7e4de] tabular-nums">
+            <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] tabular-nums">
               {agentProcessNodes.map((node, idx) => (
                 <div
                   key={node.step}
-                  className={`py-3 flex items-center justify-between gap-2 ${
-                    idx === 0 ? "pr-4" : idx === agentProcessNodes.length - 1 ? "pl-4" : "px-4"
-                  }`}
+                  className="py-3 lg:px-4 first:lg:pl-0 last:lg:pr-0 flex items-center justify-between gap-2"
                 >
                   <div className="min-w-0">
                     <div className="flex items-baseline gap-2">
@@ -105,7 +103,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
                     </div>
                   </div>
                   {idx < agentProcessNodes.length - 1 && (
-                    <span className="text-[13px] text-[#787570] shrink-0 hidden sm:inline" aria-hidden="true">
+                    <span className="text-[13px] text-[#9c968c] shrink-0 hidden sm:inline" aria-hidden="true">
                       →
                     </span>
                   )}
@@ -144,19 +142,17 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
 
           <div className="space-y-3.5">
             <p className="text-[14.5px] leading-[1.68] text-[#262523]">
-              <span className="font-semibold text-[#8c2d19] mr-2">改造前问题：</span>
+              <span className="font-semibold text-[#141413] mr-2">改造前问题：</span>
               {highlightNumbers(
                 "佣金审核依赖[[人工逐条核对且尺度不一]]，跨站[[重复凑数与隐蔽代理打负]]识别难度大。"
               )}
             </p>
 
-            <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#e7e4de] items-stretch tabular-nums">
-              {agentStrategyPillars.map((item, idx) => (
+            <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch tabular-nums">
+              {agentStrategyPillars.map((item) => (
                 <div
                   key={item.ref}
-                  className={`py-3.5 flex flex-col gap-1.5 ${
-                    idx === 0 ? "lg:pr-4" : idx === agentStrategyPillars.length - 1 ? "lg:pl-4" : "lg:px-4"
-                  }`}
+                  className="py-3.5 lg:px-5 first:lg:pl-0 last:lg:pr-0 flex flex-col gap-1.5"
                 >
                   <div className="text-[15.5px] font-bold text-[#141413] whitespace-nowrap">
                     <span className="text-[#141413] font-semibold text-[13px] mr-1.5">{item.ref}</span>
@@ -180,19 +176,17 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
 
           <div className="space-y-3.5">
             <p className="text-[14.5px] leading-[1.68] text-[#262523]">
-              <span className="font-semibold text-[#8c2d19] mr-2">改造前问题：</span>
+              <span className="font-semibold text-[#141413] mr-2">改造前问题：</span>
               {highlightNumbers(
                 "下级风控明细依赖[[线下记录与月底人工汇总]]，线上审核原始数据不全，需另用 [[Excel 导表补数]]。"
               )}
             </p>
 
-            <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#e7e4de] items-stretch tabular-nums">
-              {agentGovernancePillars.map((item, idx) => (
+            <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch tabular-nums">
+              {agentGovernancePillars.map((item) => (
                 <div
                   key={item.index}
-                  className={`py-3.5 flex flex-col gap-1.5 ${
-                    idx === 0 ? "lg:pr-4" : idx === agentGovernancePillars.length - 1 ? "lg:pl-4" : "lg:px-4"
-                  }`}
+                  className="py-3.5 lg:px-5 first:lg:pl-0 last:lg:pr-0 flex flex-col gap-1.5"
                 >
                   <div className="text-[15.5px] font-bold text-[#141413] whitespace-nowrap">
                     <span className="text-[#52504c] font-semibold text-[13px] mr-1.5">{item.index}</span>

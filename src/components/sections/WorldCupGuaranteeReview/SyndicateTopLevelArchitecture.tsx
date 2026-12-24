@@ -19,7 +19,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
             <span className="text-[15px] font-bold text-[#141413]">会员提交提款申请</span>
           </div>
 
-          <div className="hidden md:flex items-center justify-center px-3 text-[#787570] text-[15px]" aria-hidden="true">
+          <div className="hidden md:flex items-center justify-center px-3 text-[#9c968c] text-[15px]" aria-hidden="true">
             →
           </div>
 
@@ -28,7 +28,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
             <span className="text-[15px] font-bold text-[#141413]">自动筛查直接或隐形关联风险</span>
           </div>
 
-          <div className="hidden md:flex items-center justify-center px-3 text-[#787570] text-[15px]" aria-hidden="true">
+          <div className="hidden md:flex items-center justify-center px-3 text-[#9c968c] text-[15px]" aria-hidden="true">
             →
           </div>
 
@@ -87,7 +87,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 <text x="73" y="133" textAnchor="middle" fill="#fcfcfb" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   站点 A · 账号 1
                 </text>
-                <text x="73" y="156" textAnchor="middle" fill="#e7e2d8" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+                <text x="73" y="156" textAnchor="middle" fill="#c7c4bc" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
                   异常触发首报
                 </text>
               </g>
@@ -212,7 +212,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 <span className="text-[#1a365d] font-semibold text-[14.5px] mr-2">02</span>
                 无直接关联团伙：四维同手法归类
               </h5>
-              <span className="text-[13.5px] font-semibold text-[#8c2d19] shrink-0">
+              <span className="text-[13.5px] font-semibold text-[#52504c] shrink-0">
                 已有但仍需优化
               </span>
             </div>

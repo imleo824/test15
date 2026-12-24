@@ -79,8 +79,8 @@ export const SafetyArchitectureDiagram: React.FC = () => {
         </div>
         <div className="flex items-center gap-5 text-[13.5px] font-medium text-[#52504c]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 bg-[#8c2d19] inline-block" />
-            <span className="text-[#8c2d19] font-semibold">可加强（持续加固）</span>
+            <span className="w-2.5 h-2.5 bg-[#52504c] inline-block" />
+            <span className="text-[#52504c] font-semibold">可加强（持续加固）</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 bg-[#1a365d] inline-block" />
@@ -93,7 +93,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
       <div className="space-y-3 flex flex-col items-center">
         {DEFENSE_LAYERS.map((layer, idx) => {
           const isExecuting = layer.status === "执行中";
-          const accentText = isExecuting ? "text-[#1a365d]" : "text-[#8c2d19]";
+          const accentText = isExecuting ? "text-[#1a365d]" : "text-[#52504c]";
           const widthClass = apertureWidths[idx];
 
           return (

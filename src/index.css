@@ -18,10 +18,10 @@
 
 @layer base {
   :root {
-    /* 顶级出版级单纸底色系统（BIS / NBIM / FT Annual Report discipline）：
-       纯白档案纸面 + 炭黑墨色 + 单一普鲁士蓝重点色 + 仅用于风险/负向文字的暗氧化红 */
+    /* 顶级出版级单纸底色系统（BIS / NBIM / The Economist discipline）：
+       单一纯白档案纸面 + 炭黑墨色 + 单一普鲁士蓝重点色 */
     --report-paper: #fcfcfb;
-    --report-surface: #f7f6f3;
+    --report-surface: #fcfcfb;
     --report-ink: #141413;
     --report-ink-deep: #111110;
     --report-body: #262523;
@@ -29,10 +29,11 @@
     --report-subtle: #66635e;
     --report-accent: #1a365d;
     --report-teal: #1a365d;
-    --report-alert: #8c2d19;
+    --report-alert: #141413;
     --report-line: #d6d3cc;
     --report-line-strong: #141413;
-    --report-line-subtle: #e7e4de;
+    --report-line-subtle: #eeebe4;
+    --report-hairline-v: #ebe8e1;
 
     --report-font-emphasis: 21px;
     --report-font-section-title: 25px;
@@ -357,10 +358,14 @@
   }
 
   .report-shell .report-tbd {
-    color: var(--report-alert);
+    color: var(--report-ink-deep);
     font-weight: 600;
     font-size: 0.94em;
     letter-spacing: 0.01em;
+    text-decoration: underline;
+    text-decoration-color: var(--report-muted);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
     white-space: nowrap;
   }
 
@@ -440,17 +445,24 @@
     font-weight: 700;
     letter-spacing: 0.02em;
     padding: 11px 14px;
-    border-bottom: 1px solid var(--report-ink);
     vertical-align: bottom;
   }
 
+  .report-standard-table thead tr:last-child th {
+    border-bottom: 1px solid var(--report-ink);
+  }
+
   .report-standard-table thead th:first-child,
-  .report-standard-table tbody td:first-child {
+  .report-standard-table tbody td:first-child,
+  .report-standard-table tfoot td:first-child,
+  .report-standard-table tfoot th:first-child {
     padding-left: 0;
   }
 
   .report-standard-table thead th:last-child,
-  .report-standard-table tbody td:last-child {
+  .report-standard-table tbody td:last-child,
+  .report-standard-table tfoot td:last-child,
+  .report-standard-table tfoot th:last-child {
     padding-right: 0;
   }
 
@@ -459,6 +471,14 @@
     border-bottom: 1px solid var(--report-line-subtle);
     vertical-align: top;
     color: var(--report-body);
+  }
+
+  .report-standard-table tfoot td,
+  .report-standard-table tfoot th {
+    padding: 11px 14px;
+    border-top: 1px solid var(--report-ink);
+    border-bottom: 0;
+    color: var(--report-ink-deep);
   }
 
   .report-standard-table--compact {
@@ -471,17 +491,23 @@
     padding: 9px 12px;
   }
 
-  .report-standard-table--compact td {
+  .report-standard-table--compact td,
+  .report-standard-table--compact tfoot td,
+  .report-standard-table--compact tfoot th {
     padding: 11px 12px;
   }
 
   .report-standard-table--compact thead th:first-child,
-  .report-standard-table--compact tbody td:first-child {
+  .report-standard-table--compact tbody td:first-child,
+  .report-standard-table--compact tfoot td:first-child,
+  .report-standard-table--compact tfoot th:first-child {
     padding-left: 0;
   }
 
   .report-standard-table--compact thead th:last-child,
-  .report-standard-table--compact tbody td:last-child {
+  .report-standard-table--compact tbody td:last-child,
+  .report-standard-table--compact tfoot td:last-child,
+  .report-standard-table--compact tfoot th:last-child {
     padding-right: 0;
   }
 
@@ -490,7 +516,9 @@
     padding-bottom: 8px;
   }
 
-  .report-standard-table--dense td {
+  .report-standard-table--dense td,
+  .report-standard-table--dense tfoot td,
+  .report-standard-table--dense tfoot th {
     padding-top: 8px;
     padding-bottom: 8px;
   }
@@ -499,7 +527,7 @@
     border-bottom: 0;
   }
 
-  /* 密数据多级矩阵表（2.2 - 2.6） */
+  /* 密数据多级矩阵表（2.2 - 2.6）：严格遵循 Booktabs 1px 三线表结构，无竖框线 */
   .report-data-table {
     width: 100%;
     border-collapse: collapse;
@@ -518,7 +546,24 @@
   .report-data-table thead th {
     color: var(--report-ink-deep);
     font-weight: 700;
+  }
+
+  .report-data-table thead tr:last-child th {
     border-bottom: 1px solid var(--report-ink);
+  }
+
+  .report-data-table thead tr:first-child th:first-child,
+  .report-data-table tbody td:first-child,
+  .report-data-table tfoot td:first-child,
+  .report-data-table tfoot th:first-child {
+    padding-left: 0;
+  }
+
+  .report-data-table thead th:last-child,
+  .report-data-table tbody td:last-child,
+  .report-data-table tfoot td:last-child,
+  .report-data-table tfoot th:last-child {
+    padding-right: 0;
   }
 
   .report-data-table tbody td {
@@ -526,6 +571,12 @@
   }
 
   .report-data-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .report-data-table tfoot td,
+  .report-data-table tfoot th {
+    border-top: 1px solid var(--report-ink);
     border-bottom: 0;
   }
 

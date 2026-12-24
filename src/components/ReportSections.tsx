@@ -12,13 +12,13 @@ export const ChapterTitle: React.FC<{
       <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2.5">
         <h2>{children}</h2>
         {rightContent ? (
-          <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[14px] text-[#423e3a]">
+          <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[14px] text-[#52504c]">
             {rightContent}
           </div>
         ) : null}
       </div>
       {lead && (
-        <p className="mt-3 text-[16px] sm:text-[17.5px] text-[#292524] leading-[1.78] font-normal">
+        <p className="mt-3 text-[16px] sm:text-[17.5px] text-[#262523] leading-[1.78] font-normal">
           {lead}
         </p>
       )}
@@ -39,7 +39,7 @@ export const ReportSectionHeader: React.FC<{
         {title}
       </h3>
       {rightContent ? (
-        <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[14px] text-[#423e3a]">
+        <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[14px] text-[#52504c]">
           {rightContent}
         </div>
       ) : null}
@@ -58,7 +58,7 @@ export const ReportSubsectionHeader: React.FC<{
         {title}
       </h4>
       {rightContent ? (
-        <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[14px] text-[#423e3a]">
+        <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[14px] text-[#52504c]">
           {rightContent}
         </div>
       ) : null}
@@ -104,7 +104,7 @@ export const SectionTrail: React.FC<{
         ) : (
           <span
             className={`whitespace-nowrap ${
-              isPast ? "text-[#4f4a45] font-normal" : "text-[#423e3a] font-medium"
+              isPast ? "text-[#66635e] font-normal" : "text-[#52504c] font-medium"
             }`}
           >
             {node.label}
@@ -114,7 +114,7 @@ export const SectionTrail: React.FC<{
         return (
           <React.Fragment key={node.label}>
             {idx > 0 && (
-              <span className="mx-1.5 text-[#bfb7a8] select-none" aria-hidden="true">
+              <span className="mx-1.5 text-[#c7c4bc] select-none" aria-hidden="true">
                 ›
               </span>
             )}
@@ -136,7 +136,7 @@ export const ReportSubmoduleHeader: React.FC<{
       <h5 className="text-[18px] sm:text-[19px] font-semibold text-[#141413] tracking-tight tabular-nums">
         {title}
       </h5>
-      {rightContent ? <div className="shrink-0 text-[14px] text-[#423e3a]">{rightContent}</div> : null}
+      {rightContent ? <div className="shrink-0 text-[14px] text-[#52504c]">{rightContent}</div> : null}
     </div>
   );
 };
@@ -167,11 +167,11 @@ export const ReportKeyMetrics: React.FC<{
   className?: string;
 }> = ({ items, className = "" }) => {
   return (
-    <div className={`border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5 grid grid-cols-1 md:grid-cols-3 gap-y-6 gap-x-10 items-start ${className}`}>
+    <div className={`border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-start ${className}`}>
       {items.map((item, idx) => (
         <div
           key={idx}
-          className="flex flex-col gap-1 min-w-0"
+          className="py-3 md:py-0 md:px-6 first:md:pl-0 last:md:pr-0 first:pt-0 last:pb-0 flex flex-col gap-1 min-w-0"
         >
           <div className="text-[13px] font-medium text-[#52504c]">
             {item.label}
@@ -294,7 +294,7 @@ export interface PipelineStep {
   statusType?: "success" | "pending" | "neutral";
 }
 
-/* 开放式序号流程带：纯白底色 + 1px 细竖线分栏，去掉厚重灰卡 */
+/* 开放式序号流程带：纯白纸面 + 1px 上下横线留白分栏 */
 export const ReportStepPipeline: React.FC<{
   steps: PipelineStep[];
   className?: string;
@@ -308,7 +308,7 @@ export const ReportStepPipeline: React.FC<{
       : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6";
 
   return (
-    <div className={`border-t border-t-[#141413] border-b border-b-[#d6d3cc] grid ${colClass} divide-y sm:divide-y-0 sm:divide-x divide-[#e7e4de] items-stretch ${className}`}>
+    <div className={`border-t border-t-[#141413] border-b border-b-[#d6d3cc] grid ${colClass} divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] items-stretch ${className}`}>
       {steps.map((st, idx) => {
         const isSuccess =
           st.statusType === "success" || st.status === "改造完成";

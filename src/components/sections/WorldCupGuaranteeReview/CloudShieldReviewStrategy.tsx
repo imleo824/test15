@@ -92,7 +92,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             </div>
           </div>
 
-          <p className="lg:col-span-6 text-[15px] text-[#262523] leading-[1.7] pt-3 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[#d6d3cc] lg:pl-7">
+          <p className="lg:col-span-6 text-[15px] text-[#262523] leading-[1.7] pt-3 lg:pt-0 border-t lg:border-t-0 border-[#d6d3cc]">
             {highlightNumbers(
               "将处置节点由「出款后追责」前移至[[「放款前拦截」]]，在 [[03 初审]]通过、资金出款前完成异常单拦截。"
             )}
@@ -112,11 +112,11 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </span>
         </div>
 
-        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#e7e4de]">
-          {triggerTracks.map((track, idx) => (
+        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
+          {triggerTracks.map((track) => (
             <div
               key={track.index}
-              className={`py-5 flex flex-col gap-3.5 ${idx === 0 ? "md:pr-6" : "md:pl-6"}`}
+              className="py-5 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col gap-3.5"
             >
               <div className="flex flex-wrap items-baseline gap-2 pb-2 border-b border-[#d6d3cc]">
                 <span className="text-[13.5px] font-bold text-[#1a365d]">{track.index}</span>
@@ -246,16 +246,16 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </div>
 
           {/* 移动端极简步骤条 */}
-          <div className="lg:hidden bg-[#fcfcfb] border-t border-b border-[#d6d3cc] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#e7e4de] text-[14px]">
-            <div className="p-4 space-y-1">
+          <div className="lg:hidden bg-[#fcfcfb] border-t border-b border-[#d6d3cc] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] text-[14px]">
+            <div className="py-4 sm:pr-5 space-y-1">
               <div className="font-bold text-[#141413]">03 初审通过 → 策略网关</div>
               <div className="text-[#52504c]">绝大多数无需复审直放；仅极低比例触发 04 复审。</div>
             </div>
-            <div className="p-4 space-y-1">
+            <div className="py-4 sm:px-5 space-y-1">
               <div className="font-bold text-[#1a365d]">04 复审 · 双人背靠背</div>
               <div className="text-[#52504c]">初审人 ≠ 复审人，后台工单 100% 留痕核验。</div>
             </div>
-            <div className="p-4 space-y-1">
+            <div className="py-4 sm:pl-5 space-y-1">
               <div className="font-bold text-[#141413]">终局 · 放行或截停降损</div>
               <div className="text-[#52504c]">确认无误出款；驳回则在放款前直接降损并同步复盘。</div>
             </div>
@@ -277,20 +277,20 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
         <div className="space-y-0">
           {/* 上半区：三阶段演进主轴（开放纸面，去嵌叠） */}
-          <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e7e4de]">
+          <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
             {/* 阶段 01 */}
             <div className="py-5 md:pr-6 flex flex-col justify-between gap-3">
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-[#52504c]">
                   <span>阶段 01 · 过去</span>
-                  <span className="text-[#8c2d19]">已经损失</span>
+                  <span className="text-[#52504c]">已经损失</span>
                 </div>
                 <div className="text-[20px] font-bold text-[#52504c] tracking-tight">事后质检</div>
                 <p className="text-[14px] text-[#52504c] leading-relaxed">
                   放款后再追查异常
                 </p>
               </div>
-              <div className="pt-2.5 border-t border-[#e7e4de] flex items-baseline justify-between text-[13.5px]">
+              <div className="pt-2.5 border-t border-[#eeebe4] flex items-baseline justify-between text-[13.5px]">
                 <span className="text-[#66635e]">驱动主体</span>
                 <strong className="font-semibold text-[#52504c]">靠人</strong>
               </div>
@@ -308,7 +308,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   放款前人工复核拦截
                 </p>
               </div>
-              <div className="pt-2.5 border-t border-[#e7e4de] flex items-baseline justify-between text-[13.5px]">
+              <div className="pt-2.5 border-t border-[#eeebe4] flex items-baseline justify-between text-[13.5px]">
                 <span className="text-[#66635e]">驱动主体</span>
                 <strong className="font-bold text-[#1a365d]">靠人（达标切换 →）</strong>
               </div>
@@ -336,7 +336,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           {/* 下半区：单一阈值锚点 + 两项终局变更 */}
           <div className="bg-transparent py-6 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start border-b border-[#d6d3cc]">
             {/* 左列：核心切换门槛 */}
-            <div className="lg:col-span-4 space-y-2.5 lg:pr-6 lg:border-r lg:border-[#d6d3cc]">
+            <div className="lg:col-span-4 space-y-2.5">
               <div className="text-[13.5px] font-semibold text-[#52504c]">
                 切换门槛 · 阶段 02 → 03
               </div>

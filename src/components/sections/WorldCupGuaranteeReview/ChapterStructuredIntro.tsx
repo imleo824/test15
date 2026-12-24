@@ -66,7 +66,7 @@ const StageBlock: React.FC<{
             <span
               className={
                 isProblem
-                  ? "text-[#8c2d19]"
+                  ? "text-[#141413]"
                   : isOutcome
                     ? "text-[#1a365d]"
                     : "text-[#141413]"
@@ -116,7 +116,7 @@ const StageBlock: React.FC<{
         <div
           className={`border-t border-t-[#141413] border-b border-b-[#d6d3cc] grid grid-cols-1 items-stretch ${
             block.points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
-          } divide-y md:divide-y-0 md:divide-x divide-[#e7e4de]`}
+          } divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]`}
         >
           {block.points.map((pt, idx) => (
             <div
@@ -228,7 +228,7 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
                   <a
                     key={link.href}
                     href={link.href}
-                    className="text-[#1a365d] hover:text-[#141413] border-b border-[#b7c4d6] hover:border-[#141413] pb-0.5 no-underline whitespace-nowrap"
+                    className="text-[#1a365d] hover:text-[#141413] border-b border-[#1a365d]/35 hover:border-[#141413] pb-0.5 no-underline whitespace-nowrap"
                   >
                     {link.label}
                   </a>
@@ -266,7 +266,7 @@ export const ChapterNextFocusSection: React.FC<ChapterNextFocusSectionProps> = (
       <ReportSectionHeader
         title={
           <span className="inline-flex items-baseline gap-2.5 tabular-nums">
-            <span className="text-[#8c2d19]">05</span>
+            <span className="text-[#141413]">05</span>
             <span>后续重点</span>
           </span>
         }
@@ -283,12 +283,12 @@ export const ChapterNextFocusSection: React.FC<ChapterNextFocusSectionProps> = (
         <div
           className={`border-t border-t-[#141413] border-b border-b-[#d6d3cc] grid grid-cols-1 items-stretch ${
             points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
-          } divide-y md:divide-y-0 md:divide-x divide-[#e7e4de]`}
+          } divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]`}
         >
           {points.map((pt, idx) => (
             <div key={pt.label} className="py-4 sm:py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col gap-1.5">
               <div className="text-[15.5px] sm:text-[16px] font-bold text-[#141413] leading-snug">
-                <span className="text-[#8c2d19] font-medium text-[13px] mr-2 tabular-nums">
+                <span className="text-[#52504c] font-medium text-[13px] mr-2 tabular-nums">
                   0{idx + 1}
                 </span>
                 {pt.label}
@@ -335,7 +335,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
     {
       key: "problem",
       label: "面临问题",
-      labelClass: "text-[#8c2d19]",
+      labelClass: "text-[#141413]",
       rowClass: "py-4 px-0 bg-[#fcfcfb]",
       block: problems,
     },
@@ -367,8 +367,8 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
               {label}
             </div>
 
-            {/* 统一右侧内容纵轴：先主结论句，后对齐子要点 */}
-            <div className="space-y-3 min-w-0">
+            {/* 统一右侧内容纵轴：先主结论句，后对齐子要点（去掉多余内横线，改用极弱竖线分隔各列） */}
+            <div className="space-y-2.5 min-w-0 md:border-l md:border-[#ebe8e1] md:pl-6">
               <p
                 className={`leading-[1.58] ${
                   isOutcome
@@ -381,12 +381,10 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
 
               {block.points.length > 0 && (
                 <div
-                  className={`grid grid-cols-1 ${gridCols} gap-x-8 gap-y-2.5 pt-2.5 border-t ${
-                    isOutcome ? "border-[#d8e0ea]" : "border-[#e7e4de]"
-                  }`}
+                  className={`grid grid-cols-1 ${gridCols} divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] pt-1`}
                 >
                   {block.points.map((pt, idx) => (
-                    <div key={pt.label} className="space-y-0.5 min-w-0">
+                    <div key={pt.label} className="py-2 md:py-0.5 md:px-5 first:md:pl-0 last:md:pr-0 space-y-0.5 min-w-0">
                       <div
                         className={`text-[13px] font-bold leading-snug ${
                           isOutcome ? "text-[#1a365d]" : "text-[#262523]"

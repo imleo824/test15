@@ -256,7 +256,7 @@ const renderCustomLegend = () => (
       <span>全盘总差错率</span>
     </div>
     <div className="flex items-center gap-1.5 font-semibold text-[#1a365d]">
-      <span className="w-4 border-t border-[#e7e4de] inline-block my-auto shrink-0" />
+      <span className="w-4 border-t-2 border-dashed border-[#1a365d] inline-block my-auto shrink-0" />
       <span>系统总差错率</span>
     </div>
   </div>

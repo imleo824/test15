@@ -73,7 +73,7 @@ interface ProcessTableRow {
 const STATUS_STYLE: Record<ProcessStatus, { text: string }> = {
   已解决: { text: "text-[#1a365d]" },
   需完善: { text: "text-[#52504c]" },
-  待补充: { text: "text-[#8c2d19]" },
+  待补充: { text: "text-[#141413]" },
 };
 
 const processRows: ProcessTableRow[] = [
@@ -228,7 +228,7 @@ const commissionLanes: {
     key: "hard",
     title: "难点专项",
     count: "1 项",
-    accent: "text-[#8c2d19]",
+    accent: "text-[#141413]",
     subtitle: "逻辑较复杂，单独开展建模",
     items: [
       {
@@ -246,12 +246,12 @@ const negativePlayScenarios = [
     id: "场景一",
     title: "站内站外之间",
     tag: "跨平台隐蔽度高",
-    accent: "text-[#8c2d19]",
+    accent: "text-[#52504c]",
     topBorder: "border-t border-t-[#141413]",
     memberNode: "内部站点赢钱",
     agentNode: "外部站点拿佣金",
-    agentTone: "text-[#8c2d19]",
-    arrowColor: "bg-[#8c2d19]",
+    agentTone: "text-[#141413]",
+    arrowColor: "bg-[#52504c]",
     boundary: "外部佣金流向不可直视 · 需靠站内关联与异动反推",
     desc: "涉及外部站点佣金流向，跨平台取证受限，识别隐蔽度高。",
   },
@@ -345,8 +345,8 @@ export const AgentCloudShieldSection: React.FC = () => {
                 <span className="w-3 h-3 border-[1.5px] border-[#1a365d] bg-[#fcfcfb] rotate-45 inline-block scale-75" />
                 <span>比对判定网关</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[#8c2d19]">
-                <span className="w-4 border-t-[1.5px] border-dashed border-[#8c2d19] inline-block" />
+              <span className="inline-flex items-center gap-1.5 text-[#52504c]">
+                <span className="w-4 border-t-[1.5px] border-dashed border-[#52504c] inline-block" />
                 <span>待 02 达标后启用</span>
               </span>
             </div>
@@ -460,28 +460,28 @@ export const AgentCloudShieldSection: React.FC = () => {
               </g>
 
               {/* 网关(系统高危 / 人工放行) -> 04 违规预警 (虚线，待 02 达标启用) */}
-              <line x1="930" y1="146" x2="996" y2="146" stroke="#8c2d19" strokeWidth="1.35" strokeDasharray="5 3" />
-              <polygon points="995.5,143 1002,146 995.5,149" fill="#8c2d19" />
-              <text x="963" y="135" textAnchor="middle" fill="#8c2d19" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <line x1="930" y1="146" x2="996" y2="146" stroke="#52504c" strokeWidth="1.35" strokeDasharray="5 3" />
+              <polygon points="995.5,143 1002,146 995.5,149" fill="#52504c" />
+              <text x="963" y="135" textAnchor="middle" fill="#52504c" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 偏差
               </text>
 
               <g>
-                <rect x="1002" y="96" width="234" height="100" fill="#fcfcfb" stroke="#8c2d19" strokeWidth="1.3" strokeDasharray="5 3" />
-                <text x="1119" y="128" textAnchor="middle" fill="#8c2d19" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <rect x="1002" y="96" width="234" height="100" fill="#fcfcfb" stroke="#52504c" strokeWidth="1.3" strokeDasharray="5 3" />
+                <text x="1119" y="128" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   04 · 未解决（待解锁）
                 </text>
                 <text x="1119" y="155" textAnchor="middle" fill="#141413" fontSize="16.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   违规预警
                 </text>
-                <text x="1119" y="178" textAnchor="middle" fill="#8c2d19" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+                <text x="1119" y="178" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                   系统高危 · 人工放行 → 复核
                 </text>
               </g>
 
               {/* 底部反馈闭环：校准 02 系统审核规则 & 联动 2.0 */}
               <path d="M 1119 196 V 230 H 365 V 202" fill="none" stroke="#c7c4bc" strokeWidth="1.1" strokeDasharray="4 3" />
-              <polygon points="362,203 365,196 368,203" fill="#787570" />
+              <polygon points="362,203 365,196 368,203" fill="#9c968c" />
               <g>
                 <rect x="24" y="256" width="1212" height="68" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
                 <text x="46" y="295" textAnchor="start" fill="#1a365d" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
@@ -490,7 +490,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 <text x="232" y="295" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   接入 2.0 会员云盾下级违规结果 → 持续校准 02 规则权重与特征维度
                 </text>
-                <text x="760" y="295" textAnchor="start" fill="#8c2d19" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <text x="760" y="295" textAnchor="start" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   → 准确率达标后解锁 04 违规预警
                 </text>
               </g>
@@ -648,9 +648,8 @@ export const AgentCloudShieldSection: React.FC = () => {
         />
 
         {/* 上半部分：6 大核心维度按成熟度分层横向展开 */}
-        <div className="border-y border-[#d6d3cc] divide-y divide-[#d6d3cc] tabular-nums">
+        <div className="border-t border-t-[#141413] border-b border-b-[#141413] divide-y divide-[#d6d3cc] tabular-nums">
           {commissionLanes.map((lane) => {
-            const isHard = lane.key === "hard";
             const itemGridClass =
               lane.items.length === 3
                 ? "grid-cols-1 md:grid-cols-3"
@@ -661,9 +660,9 @@ export const AgentCloudShieldSection: React.FC = () => {
             return (
               <div
                 key={lane.key}
-                className="bg-transparent grid grid-cols-1 lg:grid-cols-[180px_minmax(0,1fr)]"
+                className="bg-transparent grid grid-cols-1 lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-x-8"
               >
-                <div className="py-4.5 lg:py-5 lg:pr-5 border-b lg:border-b-0 lg:border-r border-[#e7e4de] flex flex-row lg:flex-col items-baseline lg:items-start justify-between gap-2">
+                <div className="py-4.5 lg:py-5 border-b lg:border-b-0 border-[#e7e4de] flex flex-row lg:flex-col items-baseline lg:items-start justify-between gap-2">
                   <div className="space-y-0.5">
                     <div className={`text-[16px] font-bold ${lane.accent}`}>
                       {lane.title}
@@ -679,20 +678,12 @@ export const AgentCloudShieldSection: React.FC = () => {
 
                 <div className="flex flex-col">
                   <div
-                    className={`grid ${itemGridClass} divide-y md:divide-y-0 md:divide-x divide-[#e7e4de]`}
+                    className={`grid ${itemGridClass} divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]`}
                   >
-                    {lane.items.map((dim, idx) => (
+                    {lane.items.map((dim) => (
                       <div
                         key={dim.step}
-                        className={`py-4.5 lg:py-5 flex flex-col gap-1.5 ${
-                          lane.items.length === 1
-                            ? "lg:pl-5"
-                            : idx === 0
-                              ? "md:pr-5 lg:pl-5"
-                              : idx === lane.items.length - 1
-                                ? "md:pl-5"
-                                : "md:px-5"
-                        }`}
+                        className="py-4.5 lg:py-5 md:px-5 first:md:pl-0 last:md:pr-0 flex flex-col gap-1.5"
                       >
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
                           <div className="text-[15.5px] font-bold text-[#141413] leading-snug">
@@ -709,7 +700,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                     ))}
                   </div>
                   {lane.footnote && (
-                    <div className="lg:pl-5 py-2.5 border-t border-[#e7e4de] bg-transparent text-[13.5px] text-[#52504c]">
+                    <div className="py-2.5 border-t border-[#e7e4de] bg-transparent text-[13.5px] text-[#52504c]">
                       {lane.footnote}
                     </div>
                   )}
@@ -724,7 +715,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           <ReportSubmoduleHeader
             title={
               <span className="inline-flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                <span className="text-[#8c2d19] font-bold">维度 06 专项</span>
+                <span className="text-[#141413] font-bold">维度 06 专项</span>
                 <span>研究「代理打负」识别模型</span>
               </span>
             }
@@ -739,11 +730,11 @@ export const AgentCloudShieldSection: React.FC = () => {
             <div className="text-[14px] font-semibold text-[#52504c]">
               两类重点研究场景
             </div>
-            <div className="border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#e7e4de] items-stretch">
+            <div className="border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
               {negativePlayScenarios.map((sc) => (
                 <div
                   key={sc.id}
-                  className={`${sc.topBorder} py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-3.5`}
+                  className={`${sc.topBorder} py-5 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-3.5`}
                 >
                   <div className="space-y-3.5">
                     <div className="flex items-baseline justify-between gap-2">
@@ -760,7 +751,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                       </span>
                     </div>
 
-                    <div className="bg-transparent border-y border-[#e7e4de] py-3 flex items-center justify-between gap-3 text-[14.5px]">
+                    <div className="bg-transparent py-2 flex items-center justify-between gap-3 text-[14.5px]">
                       <div className="min-w-0">
                         <div className="text-[12.5px] text-[#52504c]">会员端 · 赢利侧</div>
                         <div className="font-bold text-[#141413] mt-0.5 leading-snug">
@@ -810,15 +801,15 @@ export const AgentCloudShieldSection: React.FC = () => {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_248px] items-stretch border-t border-t-[#141413] border-b border-[#d6d3cc] bg-transparent">
-              <div className="divide-y divide-[#e7e4de]">
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_264px] items-stretch border-t border-t-[#141413] border-b border-[#d6d3cc] bg-transparent">
+              <div className="divide-y divide-[#eeebe4] lg:pr-7">
                 {negativePlayDimensions.map((dim) => (
                   <div
                     key={dim.step}
-                    className="grid grid-cols-1 sm:grid-cols-[204px_minmax(0,1fr)] gap-x-4 gap-y-1 py-3 lg:pr-5 items-baseline"
+                    className="grid grid-cols-1 sm:grid-cols-[204px_minmax(0,1fr)] gap-x-4 gap-y-1 py-3 items-baseline"
                   >
                     <div className="flex items-baseline gap-2 whitespace-nowrap">
-                      <span className="text-[#8c2d19] font-bold text-[13px]">
+                      <span className="text-[#141413] font-bold text-[13px]">
                         {dim.step}
                       </span>
                       <span className="text-[14.5px] font-bold text-[#141413]">
@@ -835,8 +826,8 @@ export const AgentCloudShieldSection: React.FC = () => {
                 ))}
               </div>
 
-              <div className="bg-transparent py-5 lg:pl-5 flex flex-col justify-center gap-2.5 border-t lg:border-t-0 lg:border-l border-[#d6d3cc]">
-                <div className="flex items-center justify-between text-[13px] font-bold text-[#8c2d19]">
+              <div className="bg-transparent py-5 lg:pl-7 flex flex-col justify-center gap-2.5 border-t lg:border-t-0 lg:border-l lg:border-[#ebe8e1] border-[#d6d3cc]">
+                <div className="flex items-center justify-between text-[13px] font-bold text-[#141413]">
                   <span>五维汇聚 → 交叉判定</span>
                 </div>
                 <div className="text-[17px] font-bold text-[#141413] leading-snug">
@@ -920,23 +911,23 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
         />
 
-        <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e7e4de] tabular-nums">
-          <div className="py-4.5 md:pr-5 space-y-1">
+        <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] tabular-nums">
+          <div className="py-4.5 md:pr-6 space-y-1">
             <div className="text-[12.5px] font-bold text-[#1a365d]">输入一 · 系统侧</div>
             <div className="text-[16px] font-bold text-[#141413]">02 系统审核判定</div>
             <p className="text-[13.5px] text-[#52504c] leading-[1.65]">
               输出每笔代理佣金单的机审风险结论（含 6 维识别与打负评分）。
             </p>
           </div>
-          <div className="py-4.5 md:px-5 space-y-1">
+          <div className="py-4.5 md:px-6 space-y-1">
             <div className="text-[12.5px] font-bold text-[#1a365d]">输入二 · 人工侧</div>
             <div className="text-[16px] font-bold text-[#141413]">03 人工审核结果</div>
             <p className="text-[13.5px] text-[#52504c] leading-[1.65]">
               与系统结论逐单比对，识别「系统判高危、人工选择放行」的偏差单。
             </p>
           </div>
-          <div className="py-4.5 md:pl-5 space-y-1">
-            <div className="text-[12.5px] font-bold text-[#8c2d19]">启用门控 · 待解锁</div>
+          <div className="py-4.5 md:pl-6 space-y-1">
+            <div className="text-[12.5px] font-bold text-[#52504c]">启用门控 · 待解锁</div>
             <div className="text-[16px] font-bold text-[#141413]">标记预警并复核</div>
             <p className="text-[13.5px] text-[#52504c] leading-[1.65]">
               待「02 系统审核」准确率提升至高精度标准后正式启用，防止漏审与人为违规放行。

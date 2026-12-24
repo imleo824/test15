@@ -439,13 +439,13 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#e7e4de] text-[14px]">
-            <div className="p-4 space-y-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:gap-x-6 divide-[#e7e4de] text-[14px]">
+            <div className="py-4 sm:pr-2 space-y-1">
               <div className="font-bold text-[#1a365d]">05 违规监测（放行后）</div>
               <div className="text-[#141413] font-semibold">违规策略 → 违规预警 / 警告记档</div>
               <div className="text-[#52504c]">确认套利或违规放行：接口扣款</div>
             </div>
-            <div className="p-4 space-y-1">
+            <div className="py-4 sm:pl-2 space-y-1">
               <div className="font-bold text-[#141413]">06 每周复盘更新</div>
               <div className="text-[#262523]">每周 500+ 线上样本回溯校准</div>
               <div className="text-[#1a365d] font-semibold">同步写回更新 01–05 规则</div>
@@ -454,8 +454,8 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
         </div>
       </div>
 
-      {/* 体系规则保密与动态校准机制：独立于流程图画布外，四列细线分隔 */}
-      <div className="border-y border-[#d6d3cc] py-4 space-y-3">
+      {/* 体系规则保密与动态校准机制：独立于流程图画布外，四列无竖线齐头排版 */}
+      <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-4 space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="text-[15.5px] font-bold text-[#141413] tracking-tight">
             体系运行保障 · 规则保密与动态微调
@@ -465,11 +465,11 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#e7e4de]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#ebe8e1]">
           {confidentialityNotes.map((item) => (
             <div
               key={item.id}
-              className="py-2 sm:py-1 lg:px-4 first:lg:pl-0 last:lg:pr-0 space-y-1 text-[14px] leading-[1.68]"
+              className="py-2 sm:py-1 lg:px-5 first:lg:pl-0 last:lg:pr-0 space-y-1 text-[14px] leading-[1.68]"
             >
               <div className="font-bold text-[#141413] tabular-nums">
                 <span className="text-[#1a365d] font-semibold mr-1.5">{item.id}</span>

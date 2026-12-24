@@ -239,7 +239,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                   tickLine={false}
                 />
                 <Tooltip
-                  cursor={{ fill: "rgba(239, 236, 228, 0.7)" }}
+                  cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
                   contentStyle={chartTooltipStyle}
                   itemStyle={chartTooltipItemStyle}
                   formatter={(val: any, _n: any, props: any) => [
@@ -277,7 +277,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           </ReportChartCard>
         </div>
 
-        <div className="lg:col-span-5 bg-transparent border-t border-t-[#141413] p-5 sm:p-6 flex flex-col justify-between gap-5 tabular-nums">
+        <div className="lg:col-span-5 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 flex flex-col justify-between gap-5 tabular-nums">
           <div className="space-y-4">
             <div className="pb-3.5 border-b border-[#d6d3cc]">
               <div className="text-[14px] font-medium text-[#52504c]">Q3 全平台总拦截（Q2 为 27,233.47 万）</div>

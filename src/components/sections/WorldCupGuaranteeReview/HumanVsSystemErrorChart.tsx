@@ -19,7 +19,7 @@ const novemberExampleData: GroupItem[] = [
     key: "system",
     label: "系统",
     colorTotal: "#1a365d",
-    colorArbitrage: "#7b93c4",
+    colorArbitrage: "#647fa6",
     totalRate: 0.071,
     totalLabel: "0.071%",
     totalErrors: 2124,
@@ -31,8 +31,8 @@ const novemberExampleData: GroupItem[] = [
   {
     key: "human",
     label: "人工",
-    colorTotal: "#8c2d19",
-    colorArbitrage: "#d68c72",
+    colorTotal: "#141413",
+    colorArbitrage: "#9c968c",
     totalRate: 0.764,
     totalLabel: "0.764%",
     totalErrors: 12852,
@@ -84,16 +84,16 @@ export const HumanVsSystemErrorChart: React.FC = () => {
             <span className="h-2.5 w-2.5 bg-[#1a365d] shrink-0" />
             <span>系统 · 含流水</span>
           </div>
-          <div className="flex items-center gap-1.5 font-semibold text-[#355594]">
-            <span className="h-2.5 w-2.5 bg-[#7b93c4] shrink-0" />
+          <div className="flex items-center gap-1.5 font-semibold text-[#4a6b94]">
+            <span className="h-2.5 w-2.5 bg-[#647fa6] shrink-0" />
             <span>系统 · 不含流水</span>
           </div>
-          <div className="flex items-center gap-1.5 font-semibold text-[#8c2d19]">
-            <span className="h-2.5 w-2.5 bg-[#8c2d19] shrink-0" />
+          <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
+            <span className="h-2.5 w-2.5 bg-[#141413] shrink-0" />
             <span>人工 · 含流水</span>
           </div>
-          <div className="flex items-center gap-1.5 font-semibold text-[#8c2d19]">
-            <span className="h-2.5 w-2.5 bg-[#d68c72] shrink-0" />
+          <div className="flex items-center gap-1.5 font-semibold text-[#52504c]">
+            <span className="h-2.5 w-2.5 bg-[#9c968c] shrink-0" />
             <span>人工 · 不含流水</span>
           </div>
         </div>
@@ -161,7 +161,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   fontWeight={700}
                   fontFamily="var(--font-sans, sans-serif)"
                   paintOrder="stroke fill"
-                  stroke="#efece4"
+                  stroke="#fcfcfb"
                   strokeWidth={3.5}
                   strokeLinejoin="round"
                 >
@@ -185,12 +185,12 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   x={bar2X + BAR_W / 2}
                   y={bar2Y - 9}
                   textAnchor="middle"
-                  fill={group.key === "system" ? "#355594" : "#8c2d19"}
+                  fill={group.key === "system" ? "#4a6b94" : "#52504c"}
                   fontSize={14.5}
                   fontWeight={700}
                   fontFamily="var(--font-sans, sans-serif)"
                   paintOrder="stroke fill"
-                  stroke="#efece4"
+                  stroke="#fcfcfb"
                   strokeWidth={3.5}
                   strokeLinejoin="round"
                 >

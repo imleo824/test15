@@ -517,13 +517,13 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#e7e4de] text-[14.5px]">
-            <div className="py-3.5 sm:pr-4 space-y-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:gap-x-8 divide-[#e7e4de] text-[14.5px]">
+            <div className="py-3.5 space-y-1">
               <div className="font-bold text-[#1a365d]">05 分级处置</div>
               <div className="text-[#141413] font-semibold">通过：体验放行 · 巡检</div>
               <div className="text-[#52504c]">拒绝：降水延迟放款 / 扣盈利封号</div>
             </div>
-            <div className="py-3.5 sm:pl-4 space-y-1">
+            <div className="py-3.5 space-y-1">
               <div className="font-bold text-[#141413]">06 当天操盘复盘</div>
               <div className="text-[#262523]">早盘抽水 8/10 · 每天复查误漏单</div>
               <div className="text-[#1a365d] font-semibold">当天写回 01–03 规则</div>

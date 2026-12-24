@@ -13,7 +13,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
           </p>
         </div>
 
-        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e7e4de] tabular-nums">
+        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] tabular-nums">
           <div className="py-5 md:pr-6 space-y-2">
             <div className="text-[14.5px] font-bold text-[#1a365d]">近期目标 75.0%（+10.0pp）</div>
             <p className="text-[14.5px] text-[#262523] leading-[1.68]">
@@ -27,7 +27,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
             </p>
           </div>
           <div className="py-5 md:pl-6 space-y-2">
-            <div className="text-[14.5px] font-bold text-[#8c2d19]">推进约束 · 控制误放风险</div>
+            <div className="text-[14.5px] font-bold text-[#141413]">推进约束 · 控制误放风险</div>
             <p className="text-[14.5px] text-[#262523] leading-[1.68]">
               {highlightNumbers("剩余订单多涉及灰产边缘场景，每提升 [[1 个百分点]]均伴随资金损失风险，需配合[[每周抽检控制误放]]。")}
             </p>
@@ -210,8 +210,8 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
 
                   {/* 阶段 4：目标（远期）— 系统与人工柱体均采用虚线轮廓展示远期目标态 */}
                   <g>
-                    <rect x="843.75" y="204.75" width="70.5" height="33.75" fill="rgba(27, 59, 130, 0.14)" />
-                    <rect x="843.75" y="238.5" width="70.5" height="148.75" fill="rgba(27, 59, 130, 0.05)" />
+                    <rect x="843.75" y="204.75" width="70.5" height="33.75" fill="rgba(26, 54, 93, 0.14)" />
+                    <rect x="843.75" y="238.5" width="70.5" height="148.75" fill="rgba(26, 54, 93, 0.05)" />
                     <line x1="843.75" y1="238.5" x2="914.25" y2="238.5" stroke="#1a365d" strokeWidth="1.2" strokeDasharray="3.5 3" />
                     <rect
                       x="843.75"
@@ -336,8 +336,8 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                   <text x="414" y="270" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">→</text>
 
                   {/* 目标（远期）— 系统与人工均采用虚线轮廓 */}
-                  <rect x="436.6" y="70.6" width="36.8" height="29.4" fill="rgba(27, 59, 130, 0.14)" />
-                  <rect x="436.6" y="100" width="36.8" height="129.4" fill="rgba(27, 59, 130, 0.05)" />
+                  <rect x="436.6" y="70.6" width="36.8" height="29.4" fill="rgba(26, 54, 93, 0.14)" />
+                  <rect x="436.6" y="100" width="36.8" height="129.4" fill="rgba(26, 54, 93, 0.05)" />
                   <line x1="436.6" y1="100" x2="473.4" y2="100" stroke="#1a365d" strokeWidth="1" strokeDasharray="3 2.5" />
                   <rect
                     x="436.6"

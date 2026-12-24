@@ -199,7 +199,7 @@ export const SmartDispatchOrderStructure: React.FC = () => {
                 axisLine={false}
                 tickLine={false}
               />
-              <Tooltip cursor={{ fill: "rgba(239, 236, 228, 0.7)" }} content={<CustomTooltip />} />
+              <Tooltip cursor={{ fill: "rgba(20, 20, 19, 0.04)" }} content={<CustomTooltip />} />
               <Legend content={renderStackedLegend} />
 
               <Bar

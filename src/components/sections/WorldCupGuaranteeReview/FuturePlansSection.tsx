@@ -161,34 +161,34 @@ export const FuturePlansSection: React.FC = () => {
         </div>
 
         {/* 1. 推进节奏（直接列示 27 Q1 / Q2 / Q3 / Q4 明确达成目标） */}
-        <div className="report-exhibit-band space-y-3 tabular-nums">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1.5 border-b border-[#141413]">
-            <span className="text-[16px] font-bold text-[#141413]">
+        <div className="report-exhibit-band space-y-2.5 tabular-nums">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h4 className="text-[16px] font-bold text-[#141413]">
               表 5.2-A · 推进节奏
-            </span>
+            </h4>
           </div>
 
-          <div className="overflow-x-auto border-b border-[#141413]">
-            <table className="w-full min-w-[840px] border-collapse text-left bg-[#fcfcfb]">
+          <ReportTableFrame>
+            <table className="report-standard-table report-standard-table--compact w-full min-w-[840px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#c7c4bc] bg-transparent text-[13px] font-bold text-[#52504c]">
-                  <th className="w-[16%] px-4 py-2.5">事项</th>
-                  <th className="w-[21%] px-4 py-2.5 border-l border-[#e7e4de]">27 Q1 目标</th>
-                  <th className="w-[21%] px-4 py-2.5 border-l border-[#e7e4de]">27 Q2 目标</th>
-                  <th className="w-[21%] px-4 py-2.5 border-l border-[#e7e4de]">27 Q3 目标</th>
-                  <th className="w-[21%] px-4 py-2.5 border-l border-[#e7e4de]">27 Q4 目标</th>
+                <tr>
+                  <th className="w-[16%]">事项</th>
+                  <th className="w-[21%]">27 Q1 目标</th>
+                  <th className="w-[21%]">27 Q2 目标</th>
+                  <th className="w-[21%]">27 Q3 目标</th>
+                  <th className="w-[21%]">27 Q4 目标</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e4de]">
+              <tbody>
                 {roadmapTargets.map((row) => (
                   <tr key={row.item}>
-                    <td className="px-4 py-3.5 text-[15px] font-bold text-[#141413] whitespace-nowrap">
+                    <td className="text-[15px] font-bold text-[#141413] whitespace-nowrap">
                       <span className="text-[#1a365d] text-[13px] font-semibold mr-2">
                         {row.index}
                       </span>
                       {row.item}
                     </td>
-                    <td className="px-4 py-3.5 border-l border-[#e7e4de]">
+                    <td>
                       <div className="flex flex-wrap items-baseline gap-2">
                         <span
                           className={
@@ -204,14 +204,14 @@ export const FuturePlansSection: React.FC = () => {
                         )}
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 border-l border-[#e7e4de]">
+                    <td>
                       <div className="flex flex-wrap items-baseline gap-2">
                         <span
                           className={
                             row.q2Highlight
                               ? "text-[22px] font-bold text-[#1a365d] leading-none"
                               : row.q2 === "—"
-                                ? "text-[14.5px] text-[#787570]"
+                                ? "text-[14.5px] text-[#9c968c]"
                                 : "text-[14.5px] font-semibold text-[#141413]"
                           }
                         >
@@ -222,14 +222,14 @@ export const FuturePlansSection: React.FC = () => {
                         )}
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 border-l border-[#e7e4de]">
+                    <td>
                       <div className="flex flex-wrap items-baseline gap-2">
                         <span
                           className={
                             row.q3Highlight
                               ? "text-[22px] font-bold text-[#1a365d] leading-none"
                               : row.q3 === "—"
-                                ? "text-[14.5px] text-[#787570]"
+                                ? "text-[14.5px] text-[#9c968c]"
                                 : "text-[14.5px] font-semibold text-[#141413]"
                           }
                         >
@@ -240,7 +240,7 @@ export const FuturePlansSection: React.FC = () => {
                         )}
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 border-l border-[#e7e4de]">
+                    <td>
                       <div className="flex flex-wrap items-baseline gap-2">
                         {row.q4Prefix && (
                           <span className="text-[13px] font-medium text-[#52504c]">
@@ -252,7 +252,7 @@ export const FuturePlansSection: React.FC = () => {
                             row.q4Highlight
                               ? "text-[22px] font-bold text-[#1a365d] leading-none"
                               : row.q4 === "—"
-                                ? "text-[14.5px] text-[#787570]"
+                                ? "text-[14.5px] text-[#9c968c]"
                                 : "text-[14.5px] font-semibold text-[#141413]"
                           }
                         >
@@ -264,12 +264,12 @@ export const FuturePlansSection: React.FC = () => {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ReportTableFrame>
         </div>
 
         {/* 2. 轨道一：既定落地主线（01–03，已纳入排期推进） */}
-        <div className="report-exhibit-band space-y-3">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1.5 border-b border-[#141413]">
+        <div className="report-exhibit-band space-y-2.5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h4 className="text-[16px] font-bold text-[#141413]">
               表 5.2-B · 既定落地主线（01–03）
             </h4>
@@ -300,7 +300,7 @@ export const FuturePlansSection: React.FC = () => {
                       <td className="font-bold text-[#141413] align-top pr-3 whitespace-nowrap">
                         <span
                           className={`text-[13px] font-bold mr-1.5 ${
-                            isPending ? "text-[#8c2d19]" : "text-[#1a365d]"
+                            isPending ? "text-[#52504c]" : "text-[#1a365d]"
                           }`}
                         >
                           {trackNum}
@@ -313,7 +313,7 @@ export const FuturePlansSection: React.FC = () => {
                       <td className="align-top whitespace-nowrap">
                         <span
                           className={`font-semibold ${
-                            row.statusTone === "active" ? "text-[#1a365d]" : "text-[#8c2d19]"
+                            row.statusTone === "active" ? "text-[#1a365d]" : "text-[#52504c]"
                           }`}
                         >
                           {row.status}
@@ -336,52 +336,52 @@ export const FuturePlansSection: React.FC = () => {
           </ReportTableFrame>
         </div>
 
-        {/* 3. 轨道二：前瞻风险雷达（IIA / Deloitte 独立观察池，与既定排期彻底隔离） */}
-        <div className="report-exhibit-band pt-2 space-y-3">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1.5 border-b border-[#8c2d19]">
-            <h4 className="text-[16px] font-bold text-[#8c2d19]">
+        {/* 3. 轨道二：前瞻风险雷达（独立观察池，与既定排期隔离） */}
+        <div className="report-exhibit-band pt-2 space-y-2.5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h4 className="text-[16px] font-bold text-[#141413]">
               表 5.2-C · 前瞻风险雷达（04 新型 AI 对抗手段）
             </h4>
-            <span className="text-[12.5px] font-bold text-[#8c2d19] bg-transparent border border-[#8c2d19] px-2 py-0.5 whitespace-nowrap">
+            <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap">
               待专题立项 · 非既定排期
             </span>
           </div>
 
-          <div className="overflow-x-auto border-b border-[#8c2d19]">
-            <table className="w-full min-w-[740px] border-collapse text-left bg-[#fcfcfb] tabular-nums">
+          <ReportTableFrame>
+            <table className="report-standard-table report-standard-table--compact w-full min-w-[740px] border-collapse text-left tabular-nums">
               <thead>
-                <tr className="border-b border-[#8c2d19] bg-transparent text-[13px] font-bold text-[#8c2d19]">
-                  <th className="w-[20%] px-4 py-2.5">风险类型</th>
-                  <th className="w-[37%] px-4 py-2.5">威胁机制与研判</th>
-                  <th className="w-[25%] px-4 py-2.5">防范目标</th>
-                  <th className="w-[18%] px-4 py-2.5">协同与跟进状态</th>
+                <tr>
+                  <th className="w-[20%]">风险类型</th>
+                  <th className="w-[37%]">威胁机制与研判</th>
+                  <th className="w-[25%]">防范目标</th>
+                  <th className="w-[18%]">协同与跟进状态</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e8dcd5]">
+              <tbody>
                 {emergingAiRisks.map((risk) => (
                   <tr key={risk.code}>
-                    <td className="px-4 py-4 align-top">
-                      <div className="text-[12px] font-bold text-[#8c2d19] mb-1">
+                    <td className="align-top">
+                      <div className="text-[12px] font-semibold text-[#52504c] mb-1">
                         {risk.code} · {risk.status}
                       </div>
                       <div className="text-[15px] font-bold text-[#141413] leading-snug">
                         {risk.title}
                       </div>
                     </td>
-                    <td className="px-4 py-4 align-top text-[14.5px] text-[#262523] leading-[1.68]">
+                    <td className="align-top text-[14.5px] text-[#262523] leading-[1.68]">
                       {highlightNumbers(risk.mechanism)}
                     </td>
-                    <td className="px-4 py-4 align-top text-[14.5px] text-[#141413] leading-[1.68]">
+                    <td className="align-top text-[14.5px] text-[#141413] leading-[1.68]">
                       {highlightNumbers(risk.defenseGoal)}
                     </td>
-                    <td className="px-4 py-4 align-top text-[14px] font-semibold text-[#8c2d19] leading-relaxed">
+                    <td className="align-top text-[14px] font-semibold text-[#52504c] leading-relaxed">
                       {risk.coordination}
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
-          </div>
+          </ReportTableFrame>
         </div>
       </div>
     </div>
