@@ -127,10 +127,10 @@ const workplaceBreakdown = [
 
 const HeadcountWaterfallChart: React.FC = () => {
   const maxVal = 600;
-  const chartLeft = 44;
-  const chartRight = 560;
-  const chartTop = 30;
-  const chartBottom = 236;
+  const chartLeft = 42;
+  const chartRight = 582;
+  const chartTop = 26;
+  const chartBottom = 216;
   const chartHeight = chartBottom - chartTop;
   const yOf = (v: number) => chartBottom - (v / maxVal) * chartHeight;
   const peakY = yOf(524);
@@ -140,7 +140,7 @@ const HeadcountWaterfallChart: React.FC = () => {
 
   return (
     <svg
-      viewBox="0 0 580 284"
+      viewBox="0 0 600 264"
       className="w-full h-auto block select-none"
       role="img"
       aria-label="Q1 至 Q4 人数变化瀑布桥图：515 人经清退外包 131 人、远程 19 人、低效 9 人后降至 356 人；年初峰值 524 人作为独立基准线单独标示。"
@@ -262,7 +262,7 @@ const HeadcountWaterfallChart: React.FC = () => {
             {step.sublabel && (
               <text
                 x={centerX}
-                y={chartBottom + 37}
+                y={chartBottom + 36}
                 textAnchor="middle"
                 fill="#52504c"
                 fontSize={12}
@@ -442,40 +442,49 @@ export const PersonnelDistribution: React.FC = () => {
           />
 
           <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            {/* 左列：图表口径与变动说明 */}
-            <div className="lg:col-span-4 py-5 lg:pr-8 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-between gap-4 tabular-nums">
-              <div className="space-y-1.5">
-                <div className="text-[12.5px] font-semibold text-[#52504c]">
-                  Q1 → Q4 净变动口径
+            {/* 左列：图表口径与净变动拆解 */}
+            <div className="lg:col-span-5 py-4 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-center gap-3.5 tabular-nums">
+              <div className="pb-3 border-b border-[#ebe8e1]">
+                <div className="text-[12.5px] font-medium text-[#52504c]">
+                  Q1 → Q4 在职人数净变动（期初 515 → 期末 356）
                 </div>
-                <div className="flex items-baseline gap-2.5">
-                  <span className="text-[28px] font-bold text-[#1a365d] leading-none tracking-tight">
+                <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
+                  <strong className="text-[28px] font-bold text-[#1a365d] leading-none tracking-tight">
                     -159 人
-                  </span>
-                  <span className="text-[13px] text-[#52504c]">
-                    515 → 356 人
-                  </span>
+                  </strong>
+                  <span className="text-[13.5px] font-semibold text-[#141413]">-30.9%</span>
+                  <span className="text-[13px] text-[#52504c]">较峰值 524 人减 168 人</span>
                 </div>
               </div>
 
-              <div className="space-y-3 text-[13.5px] leading-[1.68] text-[#262523]">
-                <p>
-                  <strong className="text-[#141413] font-semibold">主变动链：</strong>
-                  {highlightNumbers(
-                    "26 Q1 期初在职 [[515 人]]，年内依次清退外包 [[131 人]]（占净减 82.4%）、远程 [[19 人]]（Q2 收口）与低效 [[9 人]]（Q3 淘汰），Q4 稳定为 [[356 人]]全职。"
-                  )}
-                </p>
-                <p className="pt-2.5 border-t border-[#f0ede6] text-[#52504c]">
-                  <strong className="text-[#141413] font-semibold">基准隔离：</strong>
-                  {highlightNumbers(
-                    "年初峰值 [[524 人]]（Q4 云盾启动后全面清退起点）单列于链外虚线，对应较峰值减员 [[168 人]]（-32.1%），不混入 Q1→Q4 加减序列。"
-                  )}
-                </p>
+              <div className="divide-y divide-[#ebe8e1] text-[13.5px]">
+                <div className="flex items-baseline justify-between gap-3 py-2 first:pt-0">
+                  <span className="font-semibold text-[#141413]">
+                    清退外包 <span className="font-normal text-[#66635e] ml-1">占净减 82.4%</span>
+                  </span>
+                  <span className="font-bold text-[#141413] whitespace-nowrap">-131 人</span>
+                </div>
+                <div className="flex items-baseline justify-between gap-3 py-2">
+                  <span className="font-medium text-[#262523]">
+                    清退远程 <span className="font-normal text-[#66635e] ml-1">Q2 收口</span>
+                  </span>
+                  <span className="font-semibold text-[#141413] whitespace-nowrap">-19 人</span>
+                </div>
+                <div className="flex items-baseline justify-between gap-3 py-2 last:pb-0">
+                  <span className="font-medium text-[#262523]">
+                    清退低效 <span className="font-normal text-[#66635e] ml-1">Q3 淘汰</span>
+                  </span>
+                  <span className="font-semibold text-[#141413] whitespace-nowrap">-9 人</span>
+                </div>
               </div>
+
+              <p className="pt-2.5 border-t border-[#ebe8e1] text-[12.5px] leading-[1.6] text-[#52504c]">
+                基准隔离：524 人为年初历史峰值（Q4 云盾启动后全面清退起点），单列于链外虚线，不混入 Q1→Q4 加减序列。
+              </p>
             </div>
 
             {/* 右列：瀑布桥图 */}
-            <div className="lg:col-span-8 py-4 lg:pl-8 flex flex-col justify-center min-w-0">
+            <div className="lg:col-span-7 py-3 lg:pl-7 flex flex-col justify-center min-w-0">
               <div className="w-full bg-transparent">
                 <HeadcountWaterfallChart />
               </div>
@@ -492,39 +501,48 @@ export const PersonnelDistribution: React.FC = () => {
 
           <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-12 items-stretch">
             {/* 左列：场地结构与编制说明 */}
-            <div className="lg:col-span-4 py-5 lg:pr-8 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-between gap-4 tabular-nums">
-              <div className="space-y-1.5">
-                <div className="text-[12.5px] font-semibold text-[#52504c]">
-                  S+D 主力场地集中度
+            <div className="lg:col-span-5 py-4 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-center gap-3.5 tabular-nums">
+              <div className="pb-3 border-b border-[#ebe8e1]">
+                <div className="text-[12.5px] font-medium text-[#52504c]">
+                  26 Q4 全职场地总编制（S+D 主力集中度）
                 </div>
-                <div className="flex items-baseline gap-2.5">
-                  <span className="text-[28px] font-bold text-[#1a365d] leading-none tracking-tight">
-                    91.6%
-                  </span>
-                  <span className="text-[13px] text-[#52504c]">
-                    326 / 356 人
-                  </span>
+                <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
+                  <strong className="text-[28px] font-bold text-[#1a365d] leading-none tracking-tight">
+                    356 人
+                  </strong>
+                  <span className="text-[13.5px] font-semibold text-[#1a365d]">主力占 91.6%</span>
+                  <span className="text-[13px] text-[#52504c]">100% 场地全职</span>
                 </div>
               </div>
 
-              <div className="space-y-3 text-[13.5px] leading-[1.68] text-[#262523]">
-                <p>
-                  <strong className="text-[#141413] font-semibold">主力与辅助分布：</strong>
-                  {highlightNumbers(
-                    "S 场地（[[211 人]] / 59.3%）与 D 场地（[[115 人]] / 32.3%）构成核心作业底座；F 辅助场地（24 人 / 6.7%）与 T 机动点位（6 人 / 1.7%）全年配置稳定。"
-                  )}
-                </p>
-                <p className="pt-2.5 border-t border-[#f0ede6] text-[#52504c]">
-                  <strong className="text-[#141413] font-semibold">全职场地口径：</strong>
-                  {highlightNumbers(
-                    "表头合计列示四类场地全职编制季度演进（Q1 [[365]] → Q2 [[366]] → Q3 [[356]] → Q4 [[356 人]]），不含前期清退的外包及远程口径。"
-                  )}
-                </p>
+              <div className="divide-y divide-[#ebe8e1] text-[13.5px]">
+                <div className="flex items-baseline justify-between gap-3 py-2 first:pt-0">
+                  <span className="font-semibold text-[#141413]">
+                    主力场地（S + D） <span className="font-normal text-[#66635e] ml-1">211 + 115 人</span>
+                  </span>
+                  <span className="font-bold text-[#1a365d] whitespace-nowrap">326 人 · 91.6%</span>
+                </div>
+                <div className="flex items-baseline justify-between gap-3 py-2">
+                  <span className="font-medium text-[#262523]">
+                    辅助与机动（F + T） <span className="font-normal text-[#66635e] ml-1">24 + 6 人</span>
+                  </span>
+                  <span className="font-semibold text-[#141413] whitespace-nowrap">30 人 · 8.4%</span>
+                </div>
+                <div className="flex items-baseline justify-between gap-3 py-2 last:pb-0">
+                  <span className="font-medium text-[#262523]">
+                    全职编制趋势 <span className="font-normal text-[#66635e] ml-1">Q1 365 → Q4 356</span>
+                  </span>
+                  <span className="font-semibold text-[#141413] whitespace-nowrap">净收口 -9 人</span>
+                </div>
               </div>
+
+              <p className="pt-2.5 border-t border-[#ebe8e1] text-[12.5px] leading-[1.6] text-[#52504c]">
+                全职场地口径：仅统计四类线下场地全职编制（Q1 365 → Q2 366 → Q3 356 → Q4 356），不含前期清退的外包及远程口径。
+              </p>
             </div>
 
             {/* 右列：季度编制与场地分布表 */}
-            <div className="lg:col-span-8 lg:pl-8 overflow-x-auto tabular-nums min-w-0">
+            <div className="lg:col-span-7 lg:pl-7 overflow-x-auto tabular-nums min-w-0">
               <table className="w-full lg:h-full border-collapse text-[14.5px] tabular-nums">
                 <thead>
                   <tr className="h-[58px] border-b border-b-[#141413] text-[#52504c]">
@@ -559,7 +577,7 @@ export const PersonnelDistribution: React.FC = () => {
                 <tbody className="divide-y divide-[#eeebe4]">
                   {workplaceBreakdown.map((site) => (
                     <tr key={site.name}>
-                      <td className="py-4 pl-0 pr-2.5 text-left">
+                      <td className="py-3.5 pl-0 pr-2.5 text-left">
                         <div className="flex items-center gap-2">
                           <span
                             className="w-2.5 h-2.5 shrink-0 inline-block"
@@ -571,15 +589,15 @@ export const PersonnelDistribution: React.FC = () => {
                           </span>
                         </div>
                       </td>
-                      <td className="py-4 px-2 text-right text-[#52504c]">{site.q1}</td>
-                      <td className="py-4 px-2 text-right text-[#52504c]">{site.q2}</td>
-                      <td className="py-4 px-2 text-right text-[#262523]">{site.q3}</td>
-                      <td className="py-4 px-2.5 text-right font-bold text-[#1a365d] text-[15px] whitespace-nowrap">
+                      <td className="py-3.5 px-2 text-right text-[#52504c]">{site.q1}</td>
+                      <td className="py-3.5 px-2 text-right text-[#52504c]">{site.q2}</td>
+                      <td className="py-3.5 px-2 text-right text-[#262523]">{site.q3}</td>
+                      <td className="py-3.5 px-2.5 text-right font-bold text-[#1a365d] text-[15px] whitespace-nowrap">
                         {site.q4} 人
                       </td>
-                      <td className="py-4 pl-2.5 pr-0 text-right">
+                      <td className="py-3.5 pl-2.5 pr-0 text-right">
                         <div className="flex items-center justify-end gap-2">
-                          <div className="w-16 h-1.5 bg-transparent hidden sm:block overflow-hidden">
+                          <div className="w-14 h-1.5 bg-transparent hidden sm:block overflow-hidden">
                             <div
                               className="h-full"
                               style={{ width: `${Math.min(100, (site.pct / 60) * 100)}%`, backgroundColor: site.color }}
