@@ -49,15 +49,15 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
         <div className="flex flex-col gap-4 min-w-0">
           <div className="space-y-2">
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-              <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413] tabular-nums tracking-tight">
-                <span className="text-[#1a365d] font-semibold text-[14.5px] mr-2">01</span>
+              <h5 className="report-exhibit-title tabular-nums">
+                <span className="text-[#1a365d] font-semibold text-[13.5px] sm:text-[14px] mr-2">01</span>
                 有关联团伙：硬证据跨站串查
               </h5>
-              <span className="text-[13.5px] font-semibold text-[#1a365d] shrink-0">
+              <span className="text-[13px] sm:text-[13.5px] font-semibold text-[#1a365d] shrink-0">
                 已有且稳定运行
               </span>
             </div>
-            <p className="text-[15px] text-[#262523] leading-[1.72]">
+            <p className="text-[14.5px] sm:text-[15px] text-[#262523] leading-[1.72]">
               {highlightNumbers(
                 "以[[强关联]]（同设备、卡、USDT 址、手机）为主、[[弱关联]]（同 C 段 IP、操作习惯）为辅向外串查，找出各站主控、对打、包号与归集账号；再核对同局对打、全包与移分行为，[[关系与行为双命中后整批封控]]。"
               )}
@@ -208,15 +208,15 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
         <div className="flex flex-col gap-4 min-w-0">
           <div className="space-y-2">
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-              <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413] tabular-nums tracking-tight">
-                <span className="text-[#1a365d] font-semibold text-[14.5px] mr-2">02</span>
+              <h5 className="report-exhibit-title tabular-nums">
+                <span className="text-[#1a365d] font-semibold text-[13.5px] sm:text-[14px] mr-2">02</span>
                 无直接关联团伙：四维同手法归类
               </h5>
-              <span className="text-[13.5px] font-semibold text-[#52504c] shrink-0">
+              <span className="text-[13px] sm:text-[13.5px] font-semibold text-[#52504c] shrink-0">
                 已有但仍需优化
               </span>
             </div>
-            <p className="text-[15px] text-[#262523] leading-[1.72]">
+            <p className="text-[14.5px] sm:text-[15px] text-[#262523] leading-[1.72]">
               {highlightNumbers(
                 "不依赖硬件比对，改看[[注册域名、存款节奏、游戏时段、红利申提]]四项习惯；若多号入口、节奏与冷门玩法一致，且出现[[同秒集注]]或[[定向移分]]，即并入同一团伙。"
               )}

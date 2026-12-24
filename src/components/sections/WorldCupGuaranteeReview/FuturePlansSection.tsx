@@ -153,7 +153,7 @@ export const FuturePlansSection: React.FC = () => {
         />
 
         <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
+          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
               "云盾与信息安全主干框架已建立，后续重点是在既有框架下[[完善细节、补齐短板]]并跟踪新型风险。"
             )}
@@ -163,9 +163,9 @@ export const FuturePlansSection: React.FC = () => {
         {/* 1. 推进节奏（直接列示 27 Q1 / Q2 / Q3 / Q4 明确达成目标） */}
         <div className="report-exhibit-band space-y-2.5 tabular-nums">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 className="text-[16px] font-bold text-[#141413]">
+            <h5 className="report-exhibit-title">
               表 5.2-A · 推进节奏
-            </h4>
+            </h5>
           </div>
 
           <ReportTableFrame>
@@ -270,9 +270,9 @@ export const FuturePlansSection: React.FC = () => {
         {/* 2. 轨道一：既定落地主线（01–03，已纳入排期推进） */}
         <div className="report-exhibit-band space-y-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 className="text-[16px] font-bold text-[#141413]">
+            <h5 className="report-exhibit-title">
               表 5.2-B · 既定落地主线（01–03）
-            </h4>
+            </h5>
             <span className="text-[13px] text-[#1a365d] font-medium">
               在建与待收口事项 · 有明确交付节点
             </span>
@@ -339,9 +339,9 @@ export const FuturePlansSection: React.FC = () => {
         {/* 3. 轨道二：前瞻风险雷达（独立观察池，与既定排期隔离） */}
         <div className="report-exhibit-band space-y-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 className="text-[16px] font-bold text-[#141413]">
+            <h5 className="report-exhibit-title">
               表 5.2-C · 新型风险观察（04 新型 AI 对抗手段）
-            </h4>
+            </h5>
             <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap">
               待专题立项 · 非既定排期
             </span>

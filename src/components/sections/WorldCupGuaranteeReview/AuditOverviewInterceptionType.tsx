@@ -196,11 +196,11 @@ export const AuditOverviewInterceptionType: React.FC = () => {
     <div id="section-audit-interception-type" className="report-module-stack scroll-mt-18">
       <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-[14px] font-bold text-[#1a365d] tabular-nums">02</span>
-          <h4 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tracking-tight">
+          <span className="text-[13.5px] sm:text-[14px] font-bold text-[#1a365d] tabular-nums">02</span>
+          <h4>
             拦截类型与站点分布
           </h4>
-          <span className="text-[14px] font-medium text-[#52504c]">
+          <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
             26 Q2 vs Q3 对比 · 万元（29,765.92 万 ≈ 2.98 亿）
           </span>
         </div>
@@ -208,7 +208,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       </div>
 
       <div className="report-thesis-rule">
-        <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
+        <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
           {highlightNumbers(
             "[[拦截集中于头部]]：Q3 前 3 站（4 / 8 / 6+9）占全网 [[58.87%]]，体育类（[[46.60%]]）和代理类（[[19.67%]]）合占约三分之二；Q4 随赛事高峰回落及头部防控收紧降至约 [[2.48 亿]]（12 月暂估）。"
           )}

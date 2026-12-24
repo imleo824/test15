@@ -323,9 +323,9 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
       {/* ===================== 全景矩阵：8 类游戏 × 16 维风控规则（01–09 玩法专项 + 10–16 通用及财务） ===================== */}
       <div className="report-exhibit-band space-y-2.5 bg-[#fcfcfb]">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h4 className="text-[16px] font-bold text-[#141413]">
+          <h5 className="report-exhibit-title">
             表 2.2 · 提款审核能力覆盖矩阵
-          </h4>
+          </h5>
         </div>
 
         <div className="border-t border-t-[#141413] border-b border-b-[#141413] pb-4 space-y-3">
@@ -454,14 +454,14 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
       {/* 提升系统出单（独立分割为「目标规划」子模块，与上方现状矩阵区分） */}
       <div className="space-y-3.5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-2">
           <div className="flex items-baseline gap-2.5">
             <span className="text-[13.5px] font-bold text-[#1a365d]">目标规划</span>
-            <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">
+            <h4>
               提升系统直出比例
             </h4>
           </div>
-          <span className="text-[14px] text-[#52504c]">
+          <span className="text-[13px] sm:text-[14px] text-[#52504c]">
             近期目标 75.0% · 远期目标 80.0%
           </span>
         </div>

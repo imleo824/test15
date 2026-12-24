@@ -82,11 +82,11 @@ const StageBlock: React.FC<{
 
       {/* 导语主旨句 */}
       <div className="report-thesis-rule space-y-2">
-        <p className="text-[16.5px] sm:text-[17.5px] text-[#141413] leading-relaxed font-medium">
+        <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
           {highlightNumbers(block.summary)}
         </p>
         {block.note && (
-          <p className="text-[14.5px] sm:text-[15px] text-[#52504c] leading-[1.68]">
+          <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.68]">
             {highlightNumbers(block.note)}
           </p>
         )}
@@ -98,15 +98,15 @@ const StageBlock: React.FC<{
           {block.points.map((pt, idx) => (
             <div
               key={pt.label}
-              className="py-4 grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-x-8 gap-y-1.5 items-baseline"
+              className="py-4 sm:py-4.5 grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-x-8 gap-y-1.5 items-baseline"
             >
-              <div className="text-[15.5px] font-bold text-[#141413] leading-snug">
-                <span className="text-[#66635e] font-medium text-[13px] mr-2.5 tabular-nums">
+              <div className="text-[15px] sm:text-[15.5px] font-bold text-[#141413] leading-snug">
+                <span className="text-[#66635e] font-medium text-[12.5px] sm:text-[13px] mr-2.5 tabular-nums">
                   0{idx + 1}
                 </span>
                 {pt.label}
               </div>
-              <p className="text-[15px] sm:text-[15.5px] text-[#262523] leading-[1.72]">
+              <p className="text-[14.5px] sm:text-[15.5px] text-[#262523] leading-[1.74]">
                 {highlightNumbers(pt.text)}
               </p>
             </div>
@@ -217,17 +217,17 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
         {(detailSummary || (detailLinks && detailLinks.length > 0)) && (
           <div className="report-thesis-rule space-y-2.5">
             {detailSummary && (
-              <p className="text-[16px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
+              <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
                 {highlightNumbers(detailSummary)}
               </p>
             )}
 
             {detailLinks && detailLinks.length > 0 && (
-              <nav aria-label="本章详细说明导航" className="flex flex-wrap items-baseline gap-y-1.5 text-[14px] font-medium tabular-nums">
+              <nav aria-label="本章详细说明导航" className="flex flex-wrap items-baseline gap-y-1.5 text-[13.5px] sm:text-[14px] font-medium tabular-nums">
                 {detailLinks.map((link, idx) => (
                   <React.Fragment key={link.href}>
                     {idx > 0 && (
-                      <span className="mx-2.5 text-[#8a857d] select-none" aria-hidden="true">
+                      <span className="mx-2 sm:mx-2.5 text-[#8a857d] select-none" aria-hidden="true">
                         ·
                       </span>
                     )}
@@ -280,7 +280,7 @@ export const ChapterNextFocusSection: React.FC<ChapterNextFocusSectionProps> = (
       />
 
       <div className="report-thesis-rule">
-        <p className="text-[16px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
+        <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
           {highlightNumbers(summary)}
         </p>
       </div>
@@ -335,7 +335,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
       key: "outcome",
       label: "本节结论",
       labelClass: "text-[#1a365d]",
-      rowClass: "border-t border-t-[#1a365d] bg-[#fcfcfb] py-4.5 px-0",
+      rowClass: "border-t border-t-[#1a365d] bg-[#fcfcfb] py-4 sm:py-4.5 px-0",
       block: outcomes,
     },
     {
@@ -376,10 +376,10 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
             {/* 统一右侧内容纵轴：先主结论句，后对齐子要点（去掉多余内横线，改用极弱竖线分隔各列） */}
             <div className="space-y-2.5 min-w-0 md:border-l md:border-[#ebe8e1] md:pl-6">
               <p
-                className={`leading-[1.58] ${
+                className={`leading-[1.64] ${
                   isOutcome
-                    ? "text-[16px] sm:text-[16.5px] font-semibold text-[#141413]"
-                    : "text-[15px] font-semibold text-[#141413]"
+                    ? "text-[15.5px] sm:text-[16.5px] font-semibold text-[#141413]"
+                    : "text-[14.5px] sm:text-[15px] font-semibold text-[#141413]"
                 }`}
               >
                 {highlightNumbers(block.summary)}
@@ -390,9 +390,9 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
                   className={`grid grid-cols-1 ${gridCols} divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] pt-1`}
                 >
                   {block.points.map((pt, idx) => (
-                    <div key={pt.label} className="py-2 md:py-0.5 md:px-5 first:md:pl-0 last:md:pr-0 space-y-0.5 min-w-0">
+                    <div key={pt.label} className="py-2.5 md:py-0.5 md:px-5 first:md:pl-0 last:md:pr-0 space-y-1 min-w-0">
                       <div
-                        className={`text-[13px] font-bold leading-snug ${
+                        className={`text-[13.5px] sm:text-[13px] font-bold leading-snug ${
                           isOutcome ? "text-[#1a365d]" : "text-[#262523]"
                         }`}
                       >
@@ -401,7 +401,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
                         </span>
                         {pt.label}
                       </div>
-                      <p className="text-[13.5px] text-[#52504c] leading-[1.64]">
+                      <p className="text-[14px] sm:text-[13.5px] text-[#52504c] leading-[1.68]">
                         {highlightNumbers(pt.text)}
                       </p>
                     </div>

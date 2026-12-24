@@ -277,11 +277,11 @@ export const AuditOverviewAgentInterception: React.FC = () => {
     <div id="section-audit-agent-interception" className="report-module-stack scroll-mt-18">
       <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-[14px] font-bold text-[#1a365d] tabular-nums">04</span>
-          <h4 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tracking-tight">
+          <span className="text-[13.5px] sm:text-[14px] font-bold text-[#1a365d] tabular-nums">04</span>
+          <h4>
             代理拦截分析
           </h4>
-          <span className="text-[14px] font-medium text-[#52504c]">
+          <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
             1–12 月全口径 · 万元
           </span>
         </div>
@@ -289,7 +289,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       </div>
 
       <div className="report-thesis-rule">
-        <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
+        <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
           {highlightNumbers(
             "[[佣金套利占比最高]]：全年代理累计拦截 [[17,739.2 万]]（基础与额外佣金占 [[66.90%]]）；7–8 月集中清查达峰后，Q4 逐月降至 [[1,015.0 万]]。"
           )}
@@ -443,14 +443,14 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       {/* 七大类作弊结构：按「佣金类 / 活动与存款类 / 人头费及其他」三群收束呈现 */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">
+          <h5 className="report-exhibit-title">
             七大类金额结构分布（1–12 月 · 三域归类）
           </h5>
-          <span className="text-[13.5px] text-[#52504c] tabular-nums">
+          <span className="text-[13px] sm:text-[13.5px] text-[#52504c] tabular-nums">
             佣金 66.90% · 活动拉新 26.86% · 人头费及其他 6.33%
           </span>
         </div>
-        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 space-y-3">
+        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 space-y-3.5 sm:space-y-3">
           {CATEGORY_STRUCTURE_23.map((cat) => {
             const barColor =
               cat.tone === "blue"
@@ -461,7 +461,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
             return (
               <div
                 key={cat.name}
-                className="grid grid-cols-[136px_minmax(0,1fr)_148px] sm:grid-cols-[164px_minmax(0,1fr)_172px] items-center gap-3 sm:gap-5 tabular-nums text-[14px]"
+                className="grid grid-cols-1 sm:grid-cols-[164px_minmax(0,1fr)_172px] items-center gap-1.5 sm:gap-5 tabular-nums text-[14px]"
               >
                 <span className="font-semibold text-[#141413] truncate">{cat.name}</span>
                 <div className="h-2.5 w-full bg-[#d6d3cc]">

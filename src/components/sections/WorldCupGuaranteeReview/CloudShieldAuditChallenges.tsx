@@ -202,7 +202,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
             <div className="text-[13px] font-bold tracking-[0.04em] text-[#1a365d]">
               图 2.0-B · 主要原因 · 流水核算偏差
             </div>
-            <h5 className="text-[18px] sm:text-[19px] font-bold text-[#141413] leading-snug">
+            <h5 className="report-exhibit-title">
               人工差错中 77.6% 与流水核算偏差有关
             </h5>
           </div>

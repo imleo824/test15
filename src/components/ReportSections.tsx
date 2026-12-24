@@ -12,13 +12,13 @@ export const ChapterTitle: React.FC<{
       <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2.5">
         <h2>{children}</h2>
         {rightContent ? (
-          <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[14px] text-[#52504c]">
+          <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[13px] sm:text-[14px] text-[#52504c]">
             {rightContent}
           </div>
         ) : null}
       </div>
       {lead && (
-        <p className="mt-2.5 text-[16px] sm:text-[17.5px] text-[#262523] leading-[1.72] font-normal">
+        <p className="mt-2.5 sm:mt-3 text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.74] font-normal">
           {lead}
         </p>
       )}
@@ -33,13 +33,13 @@ export const ReportSectionHeader: React.FC<{
 }> = ({ title, rightContent, className = "" }) => {
   return (
     <div
-      className={`report-section-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2.5 ${className}`}
+      className={`report-section-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 ${className}`}
     >
       <h3 className="font-bold text-[#141413] tracking-tight text-balance">
         {title}
       </h3>
       {rightContent ? (
-        <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[14px] text-[#52504c]">
+        <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[13px] sm:text-[14px] text-[#52504c]">
           {rightContent}
         </div>
       ) : null}
@@ -53,12 +53,12 @@ export const ReportSubsectionHeader: React.FC<{
   className?: string;
 }> = ({ title, rightContent, className = "" }) => {
   return (
-    <div className={`report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 ${className}`}>
-      <h4 className="font-semibold text-[#141413] tracking-tight">
+    <div className={`report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-1.5 sm:gap-2 ${className}`}>
+      <h4 className="font-bold text-[#141413] tracking-tight">
         {title}
       </h4>
       {rightContent ? (
-        <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[14px] text-[#52504c]">
+        <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[13px] sm:text-[14px] text-[#52504c]">
           {rightContent}
         </div>
       ) : null}
@@ -79,7 +79,7 @@ export const SectionTrail: React.FC<{
   return (
     <nav
       aria-label="章节节点进度"
-      className={`flex flex-wrap items-baseline gap-y-1 text-[14px] tabular-nums ${className}`}
+      className={`flex flex-wrap items-baseline gap-y-1 text-[13px] sm:text-[14px] tabular-nums ${className}`}
     >
       {nodes.map((node, idx) => {
         const isCurrent = idx === currentIndex;
@@ -133,10 +133,10 @@ export const ReportSubmoduleHeader: React.FC<{
 }> = ({ title, rightContent, className = "" }) => {
   return (
     <div className={`report-submodule-header ${className}`}>
-      <h5 className="text-[18px] sm:text-[19px] font-semibold text-[#141413] tracking-tight tabular-nums">
+      <h5 className="font-bold text-[#141413] tracking-tight tabular-nums">
         {title}
       </h5>
-      {rightContent ? <div className="shrink-0 text-[14px] text-[#52504c]">{rightContent}</div> : null}
+      {rightContent ? <div className="shrink-0 text-[13px] sm:text-[14px] text-[#52504c]">{rightContent}</div> : null}
     </div>
   );
 };
@@ -167,7 +167,7 @@ export const ReportKeyMetrics: React.FC<{
   className?: string;
 }> = ({ items, className = "" }) => {
   return (
-    <div className={`border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-start ${className}`}>
+    <div className={`border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-4 sm:py-5 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-start ${className}`}>
       {items.map((item, idx) => (
         <div
           key={idx}
@@ -177,14 +177,14 @@ export const ReportKeyMetrics: React.FC<{
             {item.label}
           </div>
           <div
-            className={`text-2xl sm:text-[26px] font-bold tracking-tight tabular-nums leading-tight ${
+            className={`text-[22px] sm:text-[26px] font-bold tracking-tight tabular-nums leading-tight ${
               item.emphasis ? "text-[#1a365d]" : "text-[#141413]"
             }`}
           >
             {item.value}
           </div>
           {item.note && (
-            <div className="text-[13px] text-[#52504c] tabular-nums leading-snug">
+            <div className="text-[12.5px] sm:text-[13px] text-[#52504c] tabular-nums leading-snug">
               {item.note}
             </div>
           )}
@@ -253,19 +253,19 @@ export const ReportChartCard: React.FC<{
   return (
     <div className={`report-chart-card flex flex-col justify-between h-full ${hideTopRule ? "border-t-0 pt-0" : ""} ${className}`}>
       <div className="flex-1 flex flex-col min-h-0">
-        <div className="report-chart-card-head flex items-baseline justify-between gap-4">
+        <div className="report-chart-card-head">
           <div className="min-w-0">
-            <span className="text-[16.5px] sm:text-[18px] font-bold text-[#141413] block">{title}</span>
-            {subtitle && <p className="report-no-underline text-[13.5px] text-[#52504c] font-normal mt-0.5">{subtitle}</p>}
+            <span className="text-[16px] sm:text-[17.5px] font-bold text-[#141413] leading-snug block">{title}</span>
+            {subtitle && <p className="report-no-underline text-[13px] sm:text-[13.5px] text-[#52504c] font-normal mt-0.5">{subtitle}</p>}
           </div>
           <div className="flex items-baseline gap-2.5 shrink-0">
             {badge}
-            {value && <strong className="text-xl sm:text-[26px] text-[#141413] font-bold tabular-nums tracking-tight">{value}</strong>}
+            {value && <strong className="text-xl sm:text-[24px] text-[#141413] font-bold tabular-nums tracking-tight">{value}</strong>}
           </div>
         </div>
 
         {description && (
-          <div className="text-[14.5px] text-[#262523] font-normal leading-relaxed pb-3 mb-1 block w-full">
+          <div className="text-[14px] sm:text-[14.5px] text-[#262523] font-normal leading-relaxed pb-3 mb-1 block w-full">
             {description}
           </div>
         )}
@@ -280,7 +280,7 @@ export const ReportChartCard: React.FC<{
       </div>
 
       {footnote && (
-        <div className="mt-3 pt-2 border-t border-[#f0ede6] text-[13px] text-[#52504c] font-normal leading-relaxed">
+        <div className="mt-3 pt-2.5 border-t border-[#f0ede6] text-[12.5px] sm:text-[13px] text-[#52504c] font-normal leading-[1.66]">
           <span>{footnote}</span>
         </div>
       )}
@@ -318,18 +318,18 @@ export const ReportStepPipeline: React.FC<{
         return (
           <div
             key={idx}
-            className="py-4 sm:px-4 first:sm:pl-0 last:sm:pr-0 flex flex-col justify-between gap-2.5 text-left"
+            className="py-3.5 sm:py-4 sm:px-4 first:sm:pl-0 last:sm:pr-0 flex flex-col justify-between gap-2 text-left"
           >
             <div className="space-y-1">
-              <div className="font-bold text-[#141413] text-[15px] sm:text-[15.5px] tabular-nums">
-                <span className="text-[#66635e] font-semibold text-[13px] mr-1.5">
+              <div className="font-bold text-[#141413] text-[14.5px] sm:text-[15.5px] tabular-nums">
+                <span className="text-[#66635e] font-semibold text-[12.5px] sm:text-[13px] mr-1.5">
                   {typeof st.index === "number" ? String(st.index).padStart(2, "0") : st.index}
                 </span>
                 {st.title}
               </div>
 
               {st.subtitle && (
-                <span className="block text-[13.5px] text-[#52504c] font-normal leading-snug">
+                <span className="block text-[13px] sm:text-[13.5px] text-[#52504c] font-normal leading-[1.55]">
                   {st.subtitle}
                 </span>
               )}

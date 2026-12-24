@@ -66,12 +66,12 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
       {/* 01 · 为什么增加复审 */}
       <div className="space-y-3.5 tabular-nums">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
+        <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-2">
           <div className="flex items-baseline gap-2.5">
-            <span className="text-[14px] font-bold text-[#1a365d]">01</span>
-            <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">为什么增加复审</h4>
+            <span className="text-[13.5px] sm:text-[14px] font-bold text-[#1a365d]">01</span>
+            <h4>为什么增加复审</h4>
           </div>
-          <span className="text-[14px] text-[#52504c]">
+          <span className="text-[13px] sm:text-[14px] text-[#52504c]">
             放款前直接拦截，避免出款后再追责
           </span>
         </div>
@@ -102,12 +102,12 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
       {/* 02 · 哪些订单可能进入复审 */}
       <div className="space-y-3.5 tabular-nums">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
+        <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-2">
           <div className="flex items-baseline gap-2.5">
-            <span className="text-[14px] font-bold text-[#1a365d]">02</span>
-            <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">哪些订单被复审</h4>
+            <span className="text-[13.5px] sm:text-[14px] font-bold text-[#1a365d]">02</span>
+            <h4>哪些订单被复审</h4>
           </div>
-          <span className="text-[14px] font-medium text-[#1a365d]">
+          <span className="text-[13px] sm:text-[14px] font-medium text-[#1a365d]">
             双维策略筛单 · 动态控制复审范围
           </span>
         </div>
@@ -141,12 +141,12 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
       {/* 03 · 复审流程 */}
       <div className="space-y-3.5 tabular-nums">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
+        <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-2">
           <div className="flex items-baseline gap-2.5">
-            <span className="text-[14px] font-bold text-[#1a365d]">03</span>
-            <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">复审流程</h4>
+            <span className="text-[13.5px] sm:text-[14px] font-bold text-[#1a365d]">03</span>
+            <h4>复审流程</h4>
           </div>
-          <span className="text-[14px] text-[#52504c]">
+          <span className="text-[13px] sm:text-[14px] text-[#52504c]">
             {highlightNumbers("承接 03 初审通过 → 复审策略网关 → 双人交叉核验（Q4 复审触发占比 [[3.2%]]，高危拦截挽损率 [[18.6%]]）")}
           </span>
         </div>
@@ -266,12 +266,12 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
       {/* 04 · 长期目标 */}
       <div className="space-y-4 tabular-nums">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
+        <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-2">
           <div className="flex items-baseline gap-2.5">
-            <span className="text-[14px] font-bold text-[#1a365d]">04</span>
-            <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">长期目标</h4>
+            <span className="text-[13.5px] sm:text-[14px] font-bold text-[#1a365d]">04</span>
+            <h4>长期目标</h4>
           </div>
-          <span className="text-[14px] text-[#52504c]">
+          <span className="text-[13px] sm:text-[14px] text-[#52504c]">
             由人工复核逐步转向系统拦截与自动质检
           </span>
         </div>

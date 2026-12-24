@@ -777,10 +777,10 @@ export const AgentCloudShieldSection: React.FC = () => {
         {/* 派单前后对比示例 */}
         <div className="space-y-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="text-[15.5px] font-bold text-[#141413]">
+            <h5 className="report-exhibit-title">
               派单机制前后对比示例
-            </span>
-            <span className="text-[13.5px] text-[#52504c]">
+            </h5>
+            <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">
               脱敏示意 · 对比「线下人工分单」与「系统随机 + 权限留痕」
             </span>
           </div>
@@ -849,9 +849,9 @@ export const AgentCloudShieldSection: React.FC = () => {
         {/* 上半部分：3×5 交叉矩阵（纵轴：3 类定性结果 × 横轴：01–05 识别过程） */}
             <div className="report-exhibit-band space-y-2.5 bg-[#fcfcfb] tabular-nums">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h4 className="text-[16px] font-bold text-[#141413]">
+                <h5 className="report-exhibit-title">
                   表 3.3 · 佣金审核能力覆盖矩阵
-                </h4>
+                </h5>
               </div>
 
               <div className="border-t border-t-[#141413] border-b border-b-[#141413] pb-4 space-y-3">

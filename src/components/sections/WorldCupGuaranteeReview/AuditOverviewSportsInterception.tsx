@@ -37,8 +37,8 @@ export const AuditOverviewSportsInterception: React.FC = () => {
   const renderRateTrackBlock = (title: string, items: RateShiftItem[]) => (
     <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">{title}</h5>
-        <div className="flex items-center gap-4 text-[13.5px] text-[#52504c] tabular-nums">
+        <h5 className="report-exhibit-title">{title}</h5>
+        <div className="flex items-center gap-4 text-[13px] sm:text-[13.5px] text-[#52504c] tabular-nums">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full border border-[#66635e] bg-[#fcfcfb]" />
             <span>Q2</span>
@@ -257,11 +257,11 @@ export const AuditOverviewSportsInterception: React.FC = () => {
     <div id="section-audit-sports-interception" className="report-module-stack scroll-mt-18">
       <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-[14px] font-bold text-[#1a365d] tabular-nums">03</span>
-          <h4 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tracking-tight">
+          <span className="text-[13.5px] sm:text-[14px] font-bold text-[#1a365d] tabular-nums">03</span>
+          <h4>
             体育拦截分析
           </h4>
-          <span className="text-[14px] font-medium text-[#52504c]">
+          <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
             26 Q3 基准明细 · 万元 / %
           </span>
         </div>
@@ -269,7 +269,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       </div>
 
       <div className="report-thesis-rule">
-        <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
+        <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
           {highlightNumbers(
             "[[批量打水为主]]：Q3 体育拦截 [[13,870.01 万]]中，批量打水占 [[83.44%]]；结合先 C 后 B 与降赔联动，Q4 综合体育拦截率由 6.60% 降至 [[6.32%]]。"
           )}

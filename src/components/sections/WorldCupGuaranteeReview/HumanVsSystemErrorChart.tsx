@@ -70,10 +70,10 @@ export const HumanVsSystemErrorChart: React.FC = () => {
       {/* 标题与图例 */}
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h4 className="text-[17.5px] sm:text-[19px] font-bold text-[#141413] leading-snug">
+          <h5 className="report-exhibit-title">
             系统与人工差错率
-          </h4>
-          <p className="text-[14px] text-[#52504c]">
+          </h5>
+          <p className="text-[13px] sm:text-[14px] text-[#52504c]">
             以 11 月实测为例 · 含流水 vs 不含流水（%）
           </p>
         </div>

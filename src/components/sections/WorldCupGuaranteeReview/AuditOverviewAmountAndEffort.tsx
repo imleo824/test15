@@ -73,17 +73,17 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
     <div id="section-audit-amount-effort" className="report-module-stack scroll-mt-18">
       <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-[14px] font-bold text-[#1a365d] tabular-nums">01</span>
-          <h4 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tracking-tight">
+          <span className="text-[13.5px] sm:text-[14px] font-bold text-[#1a365d] tabular-nums">01</span>
+          <h4>
             拦截金额与处理时效
           </h4>
-          <span className="text-[14px] font-medium text-[#52504c]">1–12 月全口径 · 亿元 / 万单</span>
+          <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">1–12 月全口径 · 亿元 / 万单</span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={0} />
       </div>
 
       <div className="report-thesis-rule">
-        <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
+        <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
           {highlightNumbers(
             "人工审单「[[量减、难度升高]]」：世界杯后系统识别订单风险程度，[[低风险直接出、高风险给到人复核]]，人工审单量从 7 月 329.37 万降至 12 月 [[160.48 万]]（[[-51.3%]]，12 月暂估）；平均时长仍控制在 [[10 分钟]]以内。"
           )}

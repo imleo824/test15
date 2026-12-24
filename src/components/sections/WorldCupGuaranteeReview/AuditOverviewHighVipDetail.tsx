@@ -99,11 +99,11 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
     <div id="section-audit-high-vip-detail" className="report-module-stack scroll-mt-18">
       <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-[14px] font-bold text-[#1a365d] tabular-nums">06</span>
-          <h4 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tracking-tight">
+          <span className="text-[13.5px] sm:text-[14px] font-bold text-[#1a365d] tabular-nums">06</span>
+          <h4>
             高等级会员拦截
           </h4>
-          <span className="text-[14px] font-medium text-[#52504c]">
+          <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
             2026 全年 VIP 6–10 口径 · 人 / 万元
           </span>
         </div>
@@ -111,7 +111,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       </div>
 
       <div className="report-thesis-rule">
-        <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
+        <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
           {highlightNumbers(
             "[[集中于 V6 与 V7]]：全年 VIP 6–10 共禁用 [[490 人]]（涉案 [[3,921.41 万]]），其中 VIP 6+7 占 [[87.14%]]；观察超过 7 天 / 15 天[[须升级复核]]，防范拖延放损。"
           )}
@@ -255,10 +255,10 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
 
         <div className="xl:col-span-7 bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-5 flex flex-col justify-between gap-3 tabular-nums">
           <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2">
-            <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">
+            <h5 className="report-exhibit-title">
               五类违规涉案人数、金额与占比
             </h5>
-            <span className="text-[13.5px] text-[#52504c]">全盘均涉案 8.00 万/人</span>
+            <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">全盘均涉案 8.00 万/人</span>
           </div>
 
           <div className="overflow-x-auto flex-1 flex flex-col justify-center">

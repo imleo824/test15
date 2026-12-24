@@ -71,18 +71,18 @@ export const ReportChapterNav: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-30 bg-[#fcfcfb] border-b border-[#d6d3cc] print:hidden">
-      <div className="report-nav-inner max-w-[1320px] mx-auto px-5 sm:px-10 lg:px-14 h-11 flex items-center justify-between gap-6 lg:gap-8">
+      <div className="report-nav-inner max-w-[1320px] mx-auto px-4 sm:px-10 lg:px-14 h-11 flex items-center justify-between gap-4 sm:gap-6 lg:gap-8">
         <a
           href="#cover"
           onClick={(e) => scrollToTarget(e, "cover", "cover")}
-          className="font-display text-[14px] font-bold text-[#141413] tracking-[0.02em] whitespace-nowrap shrink-0 no-underline"
+          className="font-display text-[13.5px] sm:text-[14px] font-bold text-[#141413] tracking-[0.02em] whitespace-nowrap shrink-0 no-underline"
         >
           {FA.reportTitle}
         </a>
 
         <nav
           aria-label="报告章节导航"
-          className="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar h-full"
+          className="flex items-center gap-4 sm:gap-7 overflow-x-auto no-scrollbar h-full"
         >
           {NAV_CHAPTERS.map((chapter) => {
             const isActive = activeId === chapter.id;

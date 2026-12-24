@@ -297,7 +297,7 @@ export const AnnualSummarySection: React.FC = () => {
         />
 
         <div className="report-thesis-rule">
-          <p className="text-[16px] sm:text-[16.5px] text-[#262523] leading-[1.75] font-normal">
+          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.74] font-normal">
             {highlightNumbers(
               "推进考核、系统与安全改造前，先明确评估口径与分工边界，[[避免方向偏差带来无效投入]]。"
             )}
@@ -335,7 +335,7 @@ export const AnnualSummarySection: React.FC = () => {
                   <span className="text-[12.5px] font-bold tracking-[0.06em] text-[#1a365d] tabular-nums">
                     理念 {concept.index}
                   </span>
-                  <h4 className="font-display text-[17px] font-bold text-[#141413] leading-[1.42] lg:whitespace-nowrap">
+                  <h4 className="font-display text-[17.5px] sm:text-[18px] font-bold text-[#141413] leading-[1.42] lg:whitespace-nowrap">
                     {concept.name}
                   </h4>
                 </div>
@@ -355,7 +355,7 @@ export const AnnualSummarySection: React.FC = () => {
                   <span className="lg:hidden text-[12px] font-bold tracking-[0.04em] text-[#52504c]">
                     为什么变
                   </span>
-                  <ol className="space-y-3 text-[13.5px] leading-[1.62] tabular-nums">
+                  <ol className="space-y-3 text-[14px] lg:text-[13.5px] leading-[1.66] tabular-nums">
                     {concept.whyPoints.map((pt) => (
                       <li
                         key={`${concept.index}-${pt.label}`}
@@ -383,7 +383,7 @@ export const AnnualSummarySection: React.FC = () => {
                   <div className="text-[15.5px] font-bold text-[#1a365d] leading-[1.4]">
                     {concept.nowTitle}
                   </div>
-                  <p className="text-[13.5px] text-[#262523] leading-[1.68]">
+                  <p className="text-[14px] lg:text-[13.5px] text-[#262523] leading-[1.68]">
                     {highlightNumbers(concept.nowDesc)}
                   </p>
                 </div>
@@ -402,10 +402,10 @@ export const AnnualSummarySection: React.FC = () => {
         />
 
         <div className="report-thesis-rule space-y-1.5">
-          <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
+          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers("年度人力、全盘时效与质检差错率均较年初改善，同时形成[[规则、特征与线上流程]]等可复用资产；指标改善主要集中在 Q3 至 Q4，与[[云盾上线并扩大直出范围]]同步。")}
           </p>
-          <p className="text-[15.5px] sm:text-[16px] text-[#52504c] leading-relaxed font-normal">
+          <p className="text-[14.5px] sm:text-[15.5px] text-[#52504c] leading-[1.7] font-normal">
             {highlightNumbers("待改进项：[[人工审核差错率]]仍具优化空间。")}
           </p>
         </div>
@@ -413,9 +413,9 @@ export const AnnualSummarySection: React.FC = () => {
         {/* 图版 A：年度核心指标总览账本（Q1–Q4 与变化幅度合一，Q2–Q4 标注环比向好/承压箭头） */}
         <div className="report-exhibit-band space-y-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 className="text-[16px] font-bold text-[#141413]">
+            <h5 className="report-exhibit-title">
               表 0.2-A · 年度核心指标总览
-            </h4>         
+            </h5>
           </div>
 
           <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413]">

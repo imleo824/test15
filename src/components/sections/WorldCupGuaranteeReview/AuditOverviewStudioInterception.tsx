@@ -154,11 +154,11 @@ export const AuditOverviewStudioInterception: React.FC = () => {
     <div id="section-audit-studio-interception" className="report-module-stack scroll-mt-18">
       <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-[14px] font-bold text-[#1a365d] tabular-nums">05</span>
-          <h4 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tracking-tight">
+          <span className="text-[13.5px] sm:text-[14px] font-bold text-[#1a365d] tabular-nums">05</span>
+          <h4>
             工作室拦截明细
           </h4>
-          <span className="text-[14px] font-medium text-[#52504c]">
+          <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
             7–9 月单季详表 · 万元（Q4 回落至约 3,920 万）
           </span>
         </div>
@@ -166,7 +166,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       </div>
 
       <div className="report-thesis-rule">
-        <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
+        <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
           {highlightNumbers(
             "[[集中于头部站点]]：7–9 月工作室拦截 [[4,504.27 万]]（Y4 单站占 [[35.92%]]，体育/真人/彩票占 [[73.82%]]）；团伙模型上线后，Q4 降至约 [[3,920 万]]。"
           )}
@@ -267,7 +267,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
 
         <div className="lg:col-span-5 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 flex flex-col justify-between gap-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#ebe8e1]">
-            <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">
+            <h5 className="report-exhibit-title">
               六类作弊结构与头部站集中度
             </h5>
             <span className="text-[13px] font-semibold text-[#1a365d]">突出 Y4 占比</span>
