@@ -150,6 +150,27 @@ const dispatchComparisonRows = [
   },
 ];
 
+const dispatchBeforeAfterExamples = [
+  {
+    scene: "例 1 · 固定代理线月度佣金",
+    context: "代理 AG_102（月佣金 28.5 万）连续 3 个结算期提交佣金审核",
+    before: "由专岗甲连续 3 期固定对接审核，易形成熟人对应关系，存在放松审核尺度的隐患。",
+    now: "系统在专岗池（甲/乙/丙/丁）内[[随机分配]]并屏蔽上期经办人，3 期依次派至[[甲 → 丙 → 乙]]，打断固定对应。",
+  },
+  {
+    scene: "例 2 · 同代理短时连续申审",
+    context: "代理 AG_215 15 分钟内连续提交 2 笔佣金/奖励单，第 1 笔刚由专岗甲审结",
+    before: "按原对接范围或人工顺延继续分给专岗甲连续处理，同人连审缺乏交叉制约。",
+    now: "第 2 笔触发[[同代理不连审]]规则，系统自动跳过甲，在其余合格在岗人员中随机派给[[专岗丙]]独立核验。",
+  },
+  {
+    scene: "例 3 · 月初集中出单分流",
+    context: "月初结算高峰 6 人在线，代理 AG_309 涉及跨站成员关联复核",
+    before: "线下群聊或表格点名派单，易集中派向个别熟手或原对接人，流转与经办记录难追溯。",
+    now: "取消群内点名，由系统从合格池随机派单并[[跳过上轮审核人丁]]，派单轨迹与经办记录[[线上全程留痕]]。",
+  },
+];
+
 const manualAuditComparisonRows = [
   {
     id: "01",
@@ -734,6 +755,49 @@ export const AgentCloudShieldSection: React.FC = () => {
             </tbody>
           </table>
         </ReportTableFrame>
+
+        {/* 派单前后对比示例 */}
+        <div className="space-y-3 pt-1">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <span className="text-[15.5px] font-bold text-[#141413]">
+              派单机制前后对比示例
+            </span>
+            <span className="text-[13.5px] text-[#52504c]">
+              脱敏示意 · 对比「人工指定分单」与「系统随机 + 同代理不连审」
+            </span>
+          </div>
+
+          <ReportTableFrame>
+            <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[820px] tabular-nums">
+              <thead>
+                <tr>
+                  <th className="w-[18%]">对比场景</th>
+                  <th className="w-[24%]">代理与审核情境</th>
+                  <th className="w-[27%]">原来做法（线下人工分配）</th>
+                  <th className="w-[31%]">现在机制（系统随机 + 不连审）</th>
+                </tr>
+              </thead>
+              <tbody>
+                {dispatchBeforeAfterExamples.map((ex) => (
+                  <tr key={ex.scene}>
+                    <td className="align-top font-bold text-[#141413] whitespace-nowrap">
+                      {ex.scene}
+                    </td>
+                    <td className="align-top text-[#262523] leading-[1.65]">
+                      {highlightNumbers(ex.context)}
+                    </td>
+                    <td className="align-top text-[#52504c] leading-[1.65]">
+                      {highlightNumbers(ex.before)}
+                    </td>
+                    <td className="align-top text-[#141413] leading-[1.65]">
+                      {highlightNumbers(ex.now)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </ReportTableFrame>
+        </div>
       </section>
 
       {/* ==================== 3.3 系统审核（含 3×5 结果×过程矩阵 + 代理打负专项） ==================== */}
