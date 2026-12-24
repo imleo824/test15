@@ -193,7 +193,7 @@ const HeadcountWaterfallChart: React.FC = () => {
         fontWeight={600}
         fontFamily="var(--font-sans, sans-serif)"
       >
-        年初峰值 524 人（独立基准 · 不在 Q1→Q4 变动链内）
+        年初峰值 524 人（Q4云盾启动后开始全面清退）
       </text>
 
       {/* 瀑布步骤与连接细线 */}
@@ -395,7 +395,7 @@ export const PersonnelDistribution: React.FC = () => {
                   按组考质效
                 </span>
                 <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap">
-                  取代单人拦截
+                  优化经验不传
                 </span>
               </div>
             </div>
