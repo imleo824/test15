@@ -17,18 +17,16 @@ type GameTechKey =
   | "kuaguan";
 
 /**
- * 覆盖与成熟度状态（4 态颜色区分）：
- * - "none": 暂不涉及（该游戏类别不存在此类风险形态）
- * - "pending": 暂未覆盖（规划待补齐，尚未点亮覆盖）
- * - 1: 支持待优（已覆盖，准确度仍待优化）
- * - 2: 稳定可用（已覆盖，准确度较稳定）
+ * 覆盖与成熟度状态（Harvey Ball 形状 + 文字双重编码，黑白打印与 Zoom 压缩均清晰可辨）：
+ * - "none": 暂不涉及（—）
+ * - "pending": 暂未覆盖（○ 待）
+ * - 1: 支持待优（◐ 优）
+ * - 2: 稳定可用（● 稳）
  */
 type CoverageStatus = "none" | "pending" | 1 | 2;
-type CoveredTier = 1 | 2;
 
 interface CellCoverage {
   status: CoverageStatus;
-  /** 预留准确度数值字段，待填入真实程度数字 */
   degree?: number;
 }
 
@@ -191,115 +189,116 @@ const GAME_ROWS: GameRowDef[] = [
   },
 ];
 
-const TIER_STYLES: Record<
-  CoveredTier,
-  {
-    label: string;
-    container: string;
-    swatch: string;
+const HarveyBall: React.FC<{ status: CoverageStatus; size?: number }> = ({
+  status,
+  size = 16,
+}) => {
+  if (status === 2) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
+        <circle cx="8" cy="8" r="6" fill="currentColor" />
+      </svg>
+    );
   }
-> = {
-  2: {
-    label: "稳定可用",
-    container: "bg-[#1b3b82] text-[#faf9f6]",
-    swatch: "bg-[#1b3b82]",
-  },
-  1: {
-    label: "支持待优",
-    container: "bg-[#b8c5df] text-[#141413]",
-    swatch: "bg-[#b8c5df]",
-  },
+  if (status === 1) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
+        <circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M8 2.5 A5.5 5.5 0 0 1 8 13.5 Z" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (status === "pending") {
+    return (
+      <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
+        <circle
+          cx="8"
+          cy="8"
+          r="5.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeDasharray="2.8 2"
+        />
+      </svg>
+    );
+  }
+  return <span className="text-[14px] text-[#787570] select-none">—</span>;
 };
 
-const PENDING_STYLE = {
-  label: "暂未覆盖",
-  container: "bg-[#f9e7dc] border-[1.5px] border-dashed border-[#c25e2b] text-[#9a3412]",
-  swatch: "bg-[#f9e7dc] border-[1.5px] border-dashed border-[#c25e2b]",
-};
-
-const COL_START = [
-  "col-start-1",
-  "col-start-2",
-  "col-start-3",
-  "col-start-4",
-  "col-start-5",
-  "col-start-6",
-  "col-start-7",
-  "col-start-8",
-  "col-start-9",
-  "col-start-10",
-  "col-start-11",
-  "col-start-12",
-  "col-start-13",
-  "col-start-14",
-  "col-start-15",
-  "col-start-16",
-  "col-start-17",
-] as const;
-
-const ROW_START = [
-  "row-start-1",
-  "row-start-2",
-  "row-start-3",
-  "row-start-4",
-  "row-start-5",
-  "row-start-6",
-  "row-start-7",
-  "row-start-8",
-  "row-start-9",
-  "row-start-10",
-] as const;
-
-const CheckMark: React.FC<{ size?: "sm" | "lg" }> = ({ size = "sm" }) => (
-  <svg
-    viewBox="0 0 16 16"
-    fill="none"
-    className={size === "lg" ? "w-7 h-7 sm:w-8 sm:h-8" : "w-5 h-5 sm:w-6 sm:h-6"}
-    aria-label="已覆盖"
-  >
-    <path
-      d="M3.2 8.4L6.4 11.5L12.8 4.8"
-      stroke="currentColor"
-      strokeWidth={2.2}
-      strokeLinecap="square"
-      strokeLinejoin="miter"
-    />
-  </svg>
-);
-
-const PendingMark: React.FC<{ size?: "sm" | "lg" }> = ({ size = "sm" }) => (
-  <svg
-    viewBox="0 0 16 16"
-    fill="none"
-    className={size === "lg" ? "w-6 h-6 sm:w-7 sm:h-7" : "w-4 h-4 sm:w-5 sm:h-5"}
-    aria-label="暂未覆盖"
-  >
-    <circle
-      cx="8"
-      cy="8"
-      r="4.5"
-      stroke="currentColor"
-      strokeWidth={1.7}
-      strokeDasharray="2.4 1.8"
-    />
-  </svg>
-);
-
-const CoveredMark: React.FC<{
-  degree?: number;
-  size?: "sm" | "lg";
-}> = ({ degree, size = "sm" }) => (
-  <div className="flex items-center justify-center gap-1.5">
-    <CheckMark size={size} />
-    {typeof degree === "number" && (
-      <span className="text-[13.5px] sm:text-sm font-bold tabular-nums leading-none">
-        {degree}%
+const MatrixLegend: React.FC<{ summaryText: React.ReactNode }> = ({ summaryText }) => (
+  <div className="flex flex-wrap items-center justify-between gap-3 py-2.5 border-b border-[#c7c4bc] text-[13.5px]">
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-medium text-[#262523]">
+      <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
+        <HarveyBall status={2} size={14} />
+        <span>稳定可用（稳）</span>
       </span>
-    )}
+      <span className="inline-flex items-center gap-1.5 text-[#141413]">
+        <HarveyBall status={1} size={14} />
+        <span>支持待优（优）</span>
+      </span>
+      <span className="inline-flex items-center gap-1.5 text-[#8c2d19]">
+        <HarveyBall status="pending" size={14} />
+        <span>暂未覆盖（待）</span>
+      </span>
+      <span className="inline-flex items-center gap-1.5 text-[#66635e]">
+        <span>—</span>
+        <span>暂不涉及</span>
+      </span>
+    </div>
+    <div className="text-[13px] text-[#52504c] tabular-nums whitespace-nowrap">
+      {summaryText}
+    </div>
   </div>
 );
 
+const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = false) => {
+  if (status === "none") {
+    return (
+      <div className="h-full w-full flex items-center justify-center text-[#787570]">
+        <span className="text-[14px] select-none">—</span>
+      </div>
+    );
+  }
+
+  if (status === "pending") {
+    return (
+      <div className="h-full w-full bg-transparent border border-dashed border-[#8c2d19] text-[#8c2d19] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
+        <HarveyBall status="pending" size={isPillar ? 20 : 15} />
+        <span className="text-[12px] font-bold leading-none">待</span>
+      </div>
+    );
+  }
+
+  if (status === 1) {
+    return (
+      <div className="h-full w-full bg-transparent text-[#141413] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
+        <HarveyBall status={1} size={isPillar ? 20 : 15} />
+        <span className="text-[12px] font-semibold leading-none tabular-nums">
+          {typeof degree === "number" ? `${degree}%` : "优"}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="h-full w-full bg-[#1a365d] text-[#fcfcfb] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
+      <HarveyBall status={2} size={isPillar ? 20 : 15} />
+      <span className="text-[12px] font-semibold leading-none tabular-nums">
+        {typeof degree === "number" ? `${degree}%` : "稳"}
+      </span>
+    </div>
+  );
+};
+
 export const CloudShieldCoverageMatrix: React.FC = () => {
+  const allGameCells = GAME_ROWS.flatMap((row) => Object.values(row.coverage));
+  const stableCount = allGameCells.filter((c) => c.status === 2).length;
+  const tuningCount = allGameCells.filter((c) => c.status === 1).length;
+  const pendingCount = allGameCells.filter((c) => c.status === "pending").length;
+  const globalStable = GLOBAL_COLS.filter((c) => c.status === 2).length;
+  const globalTuning = GLOBAL_COLS.filter((c) => c.status === 1).length;
+
   return (
     <section id="section-2.2" className="scroll-mt-18 report-module-stack">
       <ReportSectionHeader
@@ -331,210 +330,172 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         }}
       />
 
-      {/* ===================== 4 色态覆盖矩阵 ===================== */}
-      <div className="w-full bg-[#efece4] border-t-2 border-t-[#141413] p-5 sm:p-6 lg:p-7 lg:min-h-[calc(100vh-88px)] flex flex-col gap-5 print:min-h-0">
-        {/* 顶部图例 + 实时汇总统计（由矩阵数据自动计算，避免口径遗漏） */}
-        {(() => {
-          const allGameCells = GAME_ROWS.flatMap((row) => Object.values(row.coverage));
-          const stableCount = allGameCells.filter((c) => c.status === 2).length;
-          const tuningCount = allGameCells.filter((c) => c.status === 1).length;
-          const pendingCount = allGameCells.filter((c) => c.status === "pending").length;
-          const globalStable = GLOBAL_COLS.filter((c) => c.status === 2).length;
-          const globalTuning = GLOBAL_COLS.filter((c) => c.status === 1).length;
-          return (
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#d9d2c5] shrink-0">
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14.5px] sm:text-[15px] text-[#292524] font-medium">
-                {([2, 1] as const).map((tier) => (
-                  <span key={tier} className="inline-flex items-center gap-2">
-                    <span className={`w-4 h-4 inline-block shrink-0 ${TIER_STYLES[tier].swatch}`} />
-                    <span>{TIER_STYLES[tier].label}</span>
-                  </span>
-                ))}
-                <span className="inline-flex items-center gap-2 text-[#9a3412]">
-                  <span className={`w-4 h-4 inline-block shrink-0 ${PENDING_STYLE.swatch}`} />
-                  <span>{PENDING_STYLE.label}</span>
-                </span>
-                <span className="inline-flex items-center gap-2 text-[#4f4a45]">
-                  <span className="w-4 h-4 bg-[#e6e0d5] text-[#4f4a45] inline-flex items-center justify-center shrink-0 text-[13px]">
-                    —
-                  </span>
-                  <span>暂不涉及</span>
-                </span>
-              </div>
-              <div className="text-[13.5px] sm:text-[14px] text-[#423e3a] tabular-nums whitespace-nowrap">
-                <span className="font-semibold text-[#141413]">玩法格（01–09）：</span>
-                <span className="font-bold text-[#1b3b82]">稳定 {stableCount}</span>
-                <span className="mx-1.5 text-[#bfb7a8]">·</span>
-                <span>待优 {tuningCount}</span>
-                <span className="mx-1.5 text-[#bfb7a8]">·</span>
-                <span className="font-bold text-[#9a3412]">待补 {pendingCount}</span>
-                <span className="mx-2.5 text-[#d9d2c5]">|</span>
-                <span className="font-semibold text-[#141413]">通用列（10–16）：</span>
-                <span className="font-bold text-[#1b3b82]">稳定 {globalStable}</span>
-                <span className="mx-1.5 text-[#bfb7a8]">·</span>
-                <span>待优 {globalTuning}</span>
-              </div>
-            </div>
-          );
-        })()}
+      {/* ===================== 分页/分块矩阵 A：01–09 玩法专项维度 ===================== */}
+      <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] pt-3.5 pb-4 space-y-3 bg-[#fcfcfb]">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h4 className="text-[16px] font-bold text-[#141413]">
+            表 2.2-A · 玩法专项覆盖矩阵（01–09 维度 · 分游戏独立校验）
+          </h4>
+          <span className="text-[12.5px] text-[#52504c]">
+            Harvey Ball 形状 + 文字双重编码 · 黑白打印可辨
+          </span>
+        </div>
 
-        {/* 17 列统一矩阵（宽度与全局版心一致，新增分组顶标区分 01–09 分游戏格与 10–16 全游戏立柱） */}
-        <div className="flex-1 flex flex-col overflow-x-auto">
-          <div className="flex-1 w-full min-w-[980px] lg:min-w-0 grid grid-cols-[88px_repeat(16,minmax(0,1fr))] xl:grid-cols-[104px_repeat(16,minmax(0,1fr))] grid-rows-[auto_auto_repeat(8,minmax(56px,1fr))] lg:grid-rows-[auto_auto_repeat(8,minmax(62px,1fr))] gap-1.5 xl:gap-2 items-stretch">
-            {/* 顶分组标头（Row 1） */}
-            <div className="col-start-1 row-start-1 bg-[#faf9f6] border-t-2 border-t-[#4f4a45] px-2 py-2 flex items-center justify-center text-[13px] font-bold text-[#423e3a] whitespace-nowrap">
-              覆盖结构
-            </div>
-            <div className="col-start-2 col-span-9 row-start-1 bg-[#faf9f6] border-t-2 border-t-[#141413] px-3 py-2 flex items-center justify-between gap-2 text-[13.5px] font-bold text-[#141413]">
-              <span>01–09 玩法专项维度</span>
-              <span className="text-[12.5px] font-medium text-[#4f4a45]">分游戏独立校验 · 逐格判定</span>
-            </div>
-            <div className="col-start-11 col-span-7 row-start-1 bg-[#eff2f7] border-t-2 border-t-[#1b3b82] px-3 py-2 flex items-center justify-between gap-2 text-[13.5px] font-bold text-[#1b3b82]">
-              <span>10–16 通用及财务维度</span>
-              <span className="text-[12.5px] font-medium text-[#1b3b82]">全游戏贯通立柱</span>
-            </div>
+        <MatrixLegend
+          summaryText={
+            <>
+              <span className="font-semibold text-[#141413]">玩法格（01–09）：</span>
+              <span className="font-bold text-[#1a365d]">稳定 {stableCount}</span>
+              <span className="mx-1.5 text-[#c7c4bc]">·</span>
+              <span>待优 {tuningCount}</span>
+              <span className="mx-1.5 text-[#c7c4bc]">·</span>
+              <span className="font-bold text-[#8c2d19]">待补 {pendingCount}</span>
+            </>
+          }
+        />
 
-            {/* 列名表头行（Row 2） */}
-            <div className="col-start-1 row-start-2 bg-[#faf9f6] px-2 py-3 flex items-center justify-center text-[14px] xl:text-base font-bold text-[#423e3a] whitespace-nowrap">
-              游戏 ╲ 类别
-            </div>
-
-            {GAME_TECH_COLS.map((col, cIdx) => (
-              <div
-                key={col.key}
-                className={`${COL_START[cIdx + 1]} row-start-2 bg-[#faf9f6] px-0.5 py-2.5 text-center flex flex-col justify-between gap-1.5`}
-              >
-                <div className="text-[13px] text-[#4f4a45] font-semibold tabular-nums leading-none whitespace-nowrap">
-                  {col.num}
-                </div>
-                <div className="text-sm sm:text-base xl:text-[18px] font-bold text-[#141413] leading-tight whitespace-nowrap">
-                  {col.name}
-                </div>
-              </div>
-            ))}
-
-            {GLOBAL_COLS.map((col, gIdx) => (
-              <div
-                key={col.num}
-                className={`${COL_START[gIdx + 10]} row-start-2 bg-[#faf9f6] px-0.5 py-2.5 text-center flex flex-col justify-between gap-1.5`}
-              >
-                <div
-                  className={`text-[13px] font-semibold tabular-nums leading-none whitespace-nowrap ${
-                    col.tag === "通用" ? "text-[#1b3b82]" : "text-[#423e3a]"
-                  }`}
-                >
-                  {col.num} · {col.tag}
-                </div>
-                <div className="text-sm sm:text-base xl:text-[18px] font-bold text-[#141413] leading-tight whitespace-nowrap">
-                  {col.name}
-                </div>
-              </div>
-            ))}
-
-            {/* 第 3–10 行：8 个游戏 + 01–09 覆盖状态格 */}
-            {GAME_ROWS.map((row, rIdx) => {
-              const cells = Object.values(row.coverage);
-              const applicable = cells.filter((c) => c.status !== "none").length;
-              const covered = cells.filter((c) => c.status === 1 || c.status === 2).length;
-              return (
-              <React.Fragment key={row.id}>
-                <div
-                  className={`col-start-1 ${ROW_START[rIdx + 2]} bg-[#faf9f6] px-2 flex flex-col items-center justify-center gap-0.5 whitespace-nowrap`}
-                >
-                  <span className="text-base sm:text-lg xl:text-[19px] font-bold text-[#141413] tracking-wide leading-tight">
-                    {row.name}
-                  </span>
-                  <span className="text-[12px] font-medium text-[#4f4a45] tabular-nums leading-none">
-                    已覆盖 {covered}/{applicable}
-                  </span>
-                </div>
-
-                {GAME_TECH_COLS.map((col, cIdx) => {
-                  const cell = row.coverage[col.key];
-                  if (cell.status === "none") {
-                    return (
-                      <div
-                        key={`${row.id}-${col.key}`}
-                        className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 2]} bg-[#e6e0d5] border border-[#d9d2c5] text-[#7a736a] flex items-center justify-center`}
-                      >
-                        <span className="text-sm select-none">—</span>
-                      </div>
-                    );
-                  }
-
-                  if (cell.status === "pending") {
-                    return (
-                      <div
-                        key={`${row.id}-${col.key}`}
-                        className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 2]} flex items-center justify-center ${PENDING_STYLE.container}`}
-                      >
-                        <PendingMark />
-                      </div>
-                    );
-                  }
-
-                  const tierStyle = TIER_STYLES[cell.status];
-                  return (
-                    <div
-                      key={`${row.id}-${col.key}`}
-                      className={`${COL_START[cIdx + 1]} ${ROW_START[rIdx + 2]} flex items-center justify-center ${tierStyle.container}`}
-                    >
-                      <CoveredMark degree={cell.degree} />
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[700px] border-collapse table-fixed tabular-nums">
+            <thead>
+              <tr className="border-b border-[#d6d3cc] bg-transparent">
+                <th className="w-[104px] py-2.5 px-2.5 text-left text-[13px] font-bold text-[#52504c]">
+                  游戏 ╲ 玩法
+                </th>
+                {GAME_TECH_COLS.map((col) => (
+                  <th key={col.key} className="py-2.5 px-1 text-center">
+                    <div className="text-[11.5px] font-semibold text-[#66635e] leading-none">
+                      {col.num}
                     </div>
-                  );
-                })}
-              </React.Fragment>
-              );
-            })}
-
-            {/* 10–16 列：跨全部 8 行游戏的纵向贯通立柱 */}
-            {GLOBAL_COLS.map((col, gIdx) => {
-              if (col.status === "pending") {
+                    <div className="text-[15px] font-bold text-[#141413] mt-1 leading-tight">
+                      {col.name}
+                    </div>
+                  </th>
+                ))}
+                <th className="w-[82px] py-2.5 px-2 text-right text-[12.5px] font-bold text-[#52504c]">
+                  已覆盖
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#e7e4de]">
+              {GAME_ROWS.map((row) => {
+                const cells = Object.values(row.coverage);
+                const applicable = cells.filter((c) => c.status !== "none").length;
+                const covered = cells.filter((c) => c.status === 1 || c.status === 2).length;
                 return (
-                  <div
-                    key={col.num}
-                    className={`${COL_START[gIdx + 10]} row-start-3 row-span-8 flex items-center justify-center ${PENDING_STYLE.container}`}
-                  >
-                    <PendingMark size="lg" />
-                  </div>
+                  <tr key={`a-${row.id}`}>
+                    <td className="py-1.5 px-2.5 font-bold text-[15.5px] text-[#141413] whitespace-nowrap">
+                      {row.name}
+                    </td>
+                    {GAME_TECH_COLS.map((col) => {
+                      const cell = row.coverage[col.key];
+                      return (
+                        <td key={`${row.id}-${col.key}`} className="p-1 h-[54px] align-middle">
+                          {renderStatusCell(cell.status, cell.degree)}
+                        </td>
+                      );
+                    })}
+                    <td className="py-1.5 px-2 text-right font-semibold text-[13.5px] text-[#52504c] whitespace-nowrap">
+                      {covered}/{applicable}
+                    </td>
+                  </tr>
                 );
-              }
-
-              const tierStyle = TIER_STYLES[col.status];
-              return (
-                <div
-                  key={col.num}
-                  className={`${COL_START[gIdx + 10]} row-start-3 row-span-8 flex items-center justify-center ${tierStyle.container}`}
-                >
-                  <CoveredMark degree={col.degree} size="lg" />
-                </div>
-              );
-            })}
-          </div>
+              })}
+            </tbody>
+          </table>
         </div>
       </div>
 
-      <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
+      {/* ===================== 分页/分块矩阵 B：10–16 通用及财务维度 ===================== */}
+      <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] pt-3.5 pb-4 space-y-3 bg-[#fcfcfb]">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h4 className="text-[16px] font-bold text-[#141413]">
+            表 2.2-B · 通用及财务覆盖矩阵（10–16 维度 · 全游戏贯通立柱）
+          </h4>
+          <span className="text-[12.5px] text-[#52504c]">
+            同一规则贯通全部 8 类游戏，行序与表 2.2-A 保持一致
+          </span>
+        </div>
+
+        <MatrixLegend
+          summaryText={
+            <>
+              <span className="font-semibold text-[#141413]">通用列（10–16）：</span>
+              <span className="font-bold text-[#1a365d]">稳定 {globalStable}</span>
+              <span className="mx-1.5 text-[#c7c4bc]">·</span>
+              <span>待优 {globalTuning}</span>
+            </>
+          }
+        />
+
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[680px] border-collapse table-fixed tabular-nums">
+            <thead>
+              <tr className="border-b border-[#d6d3cc] bg-transparent">
+                <th className="w-[104px] py-2.5 px-2.5 text-left text-[13px] font-bold text-[#52504c]">
+                  游戏 ╲ 维度
+                </th>
+                {GLOBAL_COLS.map((col) => (
+                  <th key={col.num} className="py-2.5 px-1 text-center">
+                    <div
+                      className={`text-[11.5px] font-semibold leading-none ${
+                        col.tag === "通用" ? "text-[#1a365d]" : "text-[#52504c]"
+                      }`}
+                    >
+                      {col.num} · {col.tag}
+                    </div>
+                    <div className="text-[15px] font-bold text-[#141413] mt-1 leading-tight">
+                      {col.name}
+                    </div>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {GAME_ROWS.map((row, rIdx) => (
+                <tr key={`b-${row.id}`} className={rIdx < GAME_ROWS.length - 1 ? "border-b border-[#e7e4de]" : ""}>
+                  <td className="py-2.5 px-2.5 font-bold text-[15px] text-[#141413] whitespace-nowrap">
+                    {row.name}
+                  </td>
+                  {rIdx === 0 &&
+                    GLOBAL_COLS.map((col) => (
+                      <td
+                        key={`pillar-${col.num}`}
+                        rowSpan={GAME_ROWS.length}
+                        className="p-1.5 align-stretch"
+                      >
+                        <div className="h-[280px] sm:h-[300px]">
+                          {renderStatusCell(col.status, col.degree, true)}
+                        </div>
+                      </td>
+                    ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p className="report-no-underline text-[13.5px] text-[#52504c] leading-relaxed tabular-nums">
         {highlightNumbers(
-          "注：12 关联包含有关联和无关联场景，15 随机主要用于组合补充拦截；「质检无差错率 = 1 − 质检差错率」，和需要完整正负样本计算的模型识别准确率/召回率不是一回事。表中两类主要盲区（无关联跨平台场馆对打、场馆多钱）已纳入 5.2 排期开发。"
+          "注：12 关联含有关联与无关联场景，15 随机用于组合补充拦截；两类盲区（无关联跨平台场馆对打、场馆多钱）已纳入 5.2 排期。"
         )}
       </p>
 
       {/* 系统出单占比与月度质检差错率趋势 */}
-      <div className="pt-7 mt-2 border-t border-[#d9d2c5]">
+      <div className="pt-7 mt-2 border-t border-[#d6d3cc]">
         <SystemAuditMonthlyTrendChart />
       </div>
 
       {/* 提升系统出单（独立分割为「目标规划」子模块，与上方现状矩阵区分） */}
-      <div className="pt-7 mt-2 border-t border-[#d9d2c5] space-y-4">
+      <div className="pt-7 mt-2 border-t border-[#d6d3cc] space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
           <div className="flex items-baseline gap-2.5">
-            <span className="text-[13.5px] font-bold text-[#0f766e]">目标规划</span>
+            <span className="text-[13.5px] font-bold text-[#1a365d]">目标规划</span>
             <h4 className="text-[18px] sm:text-[19px] font-bold text-[#141413]">
               提升系统直出比例
             </h4>
           </div>
-          <span className="text-[14px] text-[#423e3a]">
+          <span className="text-[14px] text-[#52504c]">
             近期目标 75.0% · 远期目标 80.0%
           </span>
         </div>

@@ -37,20 +37,7 @@ const cloudShieldProblems: ConciseStageBlock = {
 const cloudShieldStrategies: ConciseStageBlock = {
   summary:
     "围绕[[数据治理、流程线上化、规则替代经验]]三件事推进，减少人工重复审单（人工审单较峰值 [[-51.3%]]）。",
-  points: [
-    {
-      label: "流程线上化",
-      text: "将「上标 → 算分 → 派单 → 复审 → 违规 → 复盘」六步流程接入线上，减少群聊报备和手工流转。",
-    },
-    {
-      label: "规则替代经验",
-      text: "上线 [[8 类游戏 × 16 维]]规则表和 5 项条件实时派单，[[低风险单自动放行]]，高危单交由人工细审。",
-    },
-    {
-      label: "推进数据治理",
-      text: "将线下记录转为标准字段，重点保障数据的[[时效性、丰富性和准确性]]，支撑规则判定准确度。",
-    },
-  ],
+  points: [],
 };
 
 const cloudShieldOutcomes: ConciseStageBlock = {
@@ -80,7 +67,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
   {
     index: "01",
     title: "成本（精简人力）",
-    accentClass: "text-[#1b3b82]",
+    accentClass: "text-[#1a365d]",
     headline: "-217 人",
     headlineLabel: "年度累计清退外包与远程",
     rows: [
@@ -92,7 +79,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
   {
     index: "02",
     title: "时效（客户体验提升）",
-    accentClass: "text-[#0f766e]",
+    accentClass: "text-[#1a365d]",
     headline: "-96.9%",
     headlineLabel: "优质单（65%）平均耗时",
     rows: [
@@ -104,7 +91,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
   {
     index: "03",
     title: "质量（差错率与差错额）",
-    accentClass: "text-[#1b3b82]",
+    accentClass: "text-[#1a365d]",
     headline: "-44.2%",
     headlineLabel: "整体差错比例下降（同 0.2 口径）",
     rows: [
@@ -148,13 +135,14 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         sectionIdPrefix="2.0"
         problems={cloudShieldProblems}
         strategies={cloudShieldStrategies}
+        strategyChildren={<CloudShieldLogicArchitecture />}
         outcomes={cloudShieldOutcomes}
         outcomeChildren={
           <section id="section-2.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
             {/* 两层式成果记分卡：上排 3 项量化经营指标（宽幅聚焦），下排 2 项底层能力建设（横向收口） */}
-            <div className="border-t-2 border-t-[#1b3b82] bg-[#efece4] divide-y divide-[#d9d2c5] tabular-nums">
+            <div className="border-t border-t-[#141413] bg-transparent divide-y divide-[#d6d3cc] tabular-nums">
               {/* 第一层：成本 / 时效 / 质量（三项核心量化指标） */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#d9d2c5]">
+              <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#d6d3cc]">
                 {outcomeScorecards.slice(0, 3).map((card) => (
                   <div
                     key={card.index}
@@ -174,15 +162,15 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                         >
                           {card.headline}
                         </div>
-                        <div className="text-[13.5px] text-[#423e3a]">
+                        <div className="text-[13.5px] text-[#52504c]">
                           {card.headlineLabel}
                         </div>
                       </div>
 
-                      <div className="border-t border-[#d9d2c5] pt-3.5 space-y-2.5">
+                      <div className="border-t border-[#d6d3cc] pt-3.5 space-y-2.5">
                         {card.rows.map((row) => (
                           <div key={`${card.index}-${row.label}`} className="flex items-baseline justify-between gap-3 text-[14px]">
-                            <span className="font-medium text-[#423e3a] whitespace-nowrap">{row.label}</span>
+                            <span className="font-medium text-[#52504c] whitespace-nowrap">{row.label}</span>
                             <div className="text-right min-w-0">
                               <span className="font-bold text-[#141413] whitespace-nowrap mr-2">
                                 {row.value}
@@ -196,7 +184,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                       </div>
                     </div>
 
-                    <p className="text-[13.5px] text-[#423e3a] leading-[1.64] pt-3 border-t border-[#d9d2c5]">
+                    <p className="text-[13.5px] text-[#52504c] leading-[1.64] pt-3 border-t border-[#d6d3cc]">
                       {highlightNumbers(card.note)}
                     </p>
                   </div>
@@ -204,13 +192,13 @@ export const SystemAuditEvolutionSection: React.FC = () => {
               </div>
 
               {/* 第二层：资产 / 灵活度（两项底层体系能力） */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#d9d2c5] bg-[#f3f0e8]">
+              <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#d6d3cc] bg-transparent">
                 {outcomeScorecards.slice(3).map((card) => (
                   <div
                     key={card.index}
                     className="p-5 sm:p-6 flex flex-col gap-3.5 min-w-0"
                   >
-                    <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#d9d2c5]">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#d6d3cc]">
                       <div className="text-[15.5px] font-bold text-[#141413] flex items-baseline">
                         <span className={`${card.accentClass} text-[13.5px] font-bold mr-1.5 shrink-0`}>
                           {card.index}
@@ -221,7 +209,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                         <span className={`text-[18px] font-bold ${card.accentClass}`}>
                           {card.headline}
                         </span>
-                        <span className="text-[13px] text-[#423e3a]">· {card.headlineLabel}</span>
+                        <span className="text-[13px] text-[#52504c]">· {card.headlineLabel}</span>
                       </div>
                     </div>
 
@@ -229,7 +217,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                       {card.rows.map((row) => (
                         <div key={`${card.index}-${row.label}`} className="flex flex-col gap-0.5">
                           <div className="flex items-baseline justify-between gap-2">
-                            <span className="text-[13px] font-medium text-[#423e3a]">{row.label}</span>
+                            <span className="text-[13px] font-medium text-[#52504c]">{row.label}</span>
                             <span className={`text-[13px] font-semibold ${card.accentClass}`}>
                               {row.delta}
                             </span>
@@ -239,7 +227,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                       ))}
                     </div>
 
-                    <p className="text-[13.5px] text-[#423e3a] leading-[1.62]">
+                    <p className="text-[13.5px] text-[#52504c] leading-[1.62]">
                       {highlightNumbers(card.note)}
                     </p>
                   </div>
@@ -253,7 +241,6 @@ export const SystemAuditEvolutionSection: React.FC = () => {
             </div>
           </section>
         }
-        detailSummary="按流程、策略与数据三层说明云盾运行方式，以下依次呈现[[三层逻辑架构]]与 2.1–2.6 各环节情况。"
         detailLinks={[
           { label: "2.1 审核流程", href: "#section-2.1" },
           { label: "2.2 系统审核", href: "#section-2.2" },
@@ -262,7 +249,6 @@ export const SystemAuditEvolutionSection: React.FC = () => {
           { label: "2.5 人工复审", href: "#section-2.5" },
           { label: "2.6 重点专项", href: "#section-2.6" },
         ]}
-        detailChildren={<CloudShieldLogicArchitecture />}
       />
 
       {/* 2.1 云盾体系：审核流程 */}

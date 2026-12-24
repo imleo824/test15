@@ -99,11 +99,11 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
     <div id="section-audit-high-vip-detail" className="report-module-stack scroll-mt-18">
       <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-1">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-[14px] font-bold text-[#1b3b82] tabular-nums">06</span>
+          <span className="text-[14px] font-bold text-[#1a365d] tabular-nums">06</span>
           <h4 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tracking-tight">
             高等级会员拦截
           </h4>
-          <span className="text-[14px] font-medium text-[#423e3a]">
+          <span className="text-[14px] font-medium text-[#52504c]">
             2026 全年 VIP 6–10 口径 · 人 / 万元
           </span>
         </div>
@@ -120,33 +120,33 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
 
       {/* 开放纸面顶线三栏指标带 + 独立高 V 升级裁决红线带（消除嵌套卡片） */}
       <div className="space-y-5 tabular-nums">
-        <div className="border-t-2 border-t-[#141413] border-b border-[#d9d2c5] py-5 grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-5 divide-y sm:divide-y-0 sm:divide-x divide-[#e5dfd4]">
+        <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-5 divide-y sm:divide-y-0 sm:divide-x divide-[#e7e4de]">
           <div className="space-y-1.5">
-            <div className="text-[14px] font-medium text-[#423e3a]">VIP 6–10 累计禁用（2026 全年口径）</div>
-            <div className="text-3xl sm:text-[32px] font-bold text-[#1b3b82] tracking-tight leading-none">
+            <div className="text-[14px] font-medium text-[#52504c]">VIP 6–10 累计禁用（2026 全年口径）</div>
+            <div className="text-3xl sm:text-[32px] font-bold text-[#1a365d] tracking-tight leading-none">
               490 人
             </div>
-            <div className="text-[13.5px] text-[#423e3a] pt-0.5">
+            <div className="text-[13.5px] text-[#52504c] pt-0.5">
               总涉案 3,921.41 万 · 人均 8.00 万
             </div>
           </div>
 
           <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-7">
-            <div className="text-[14px] font-medium text-[#423e3a]">主要集中区间（V6 + V7）</div>
+            <div className="text-[14px] font-medium text-[#52504c]">主要集中区间（V6 + V7）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">87.14%</strong>
-              <span className="text-[14px] text-[#423e3a]">合计 427 人</span>
+              <span className="text-[14px] text-[#52504c]">合计 427 人</span>
             </div>
-            <div className="text-[13.5px] text-[#423e3a] pt-0.5">VIP 6（254 人）· VIP 7（173 人）</div>
+            <div className="text-[13.5px] text-[#52504c] pt-0.5">VIP 6（254 人）· VIP 7（173 人）</div>
           </div>
 
           <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-7">
-            <div className="text-[14px] font-medium text-[#423e3a]">主要类型（体育 + 彩金）</div>
+            <div className="text-[14px] font-medium text-[#52504c]">主要类型（体育 + 彩金）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">70.41%</strong>
-              <span className="text-[14px] text-[#423e3a]">2,761.14 万</span>
+              <span className="text-[14px] text-[#52504c]">2,761.14 万</span>
             </div>
-            <div className="text-[13.5px] text-[#423e3a] pt-0.5">VIP 8 电竞单类达 307.47 万</div>
+            <div className="text-[13.5px] text-[#52504c] pt-0.5">VIP 8 电竞单类达 307.47 万</div>
           </div>
         </div>
 
@@ -154,19 +154,19 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="text-[15px] font-bold text-[#141413]">高 V 升级复核时间线</span>
-            <span className="text-[13.5px] text-[#423e3a]">防范长期挂单拖延放损</span>
+            <span className="text-[13.5px] text-[#52504c]">防范长期挂单拖延放损</span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-[#d9d2c5] divide-y sm:divide-y-0 sm:divide-x divide-[#d9d2c5] text-[14px]">
-            <div className="bg-[#efece4]/55 border-t-2 border-t-[#9c968c] px-4 py-3 flex items-baseline justify-between gap-2">
-              <span className="font-semibold text-[#4f4a45] whitespace-nowrap">0–7 天观察期</span>
-              <span className="text-[#423e3a]">常规跟踪排查</span>
+          <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-t-[#141413] border-b border-[#d6d3cc] divide-y sm:divide-y-0 sm:divide-x divide-[#e7e4de] text-[14px]">
+            <div className="py-3 sm:pr-5 flex items-baseline justify-between gap-2">
+              <span className="font-semibold text-[#52504c] whitespace-nowrap">0–7 天观察期</span>
+              <span className="text-[#52504c]">常规跟踪排查</span>
             </div>
-            <div className="bg-[#eff2f7]/65 border-t-2 border-t-[#1b3b82] px-4 py-3 flex items-baseline justify-between gap-2">
-              <span className="font-bold text-[#1b3b82] whitespace-nowrap">观察超 7 天 →</span>
+            <div className="py-3 sm:px-5 flex items-baseline justify-between gap-2">
+              <span className="font-bold text-[#1a365d] whitespace-nowrap">观察超 7 天 →</span>
               <span className="font-medium text-[#141413]">交组长加密复核</span>
             </div>
-            <div className="bg-[#f9e7dc]/65 border-t-2 border-t-[#9a3412] px-4 py-3 flex items-baseline justify-between gap-2">
-              <span className="font-bold text-[#9a3412] whitespace-nowrap">观察超 15 天 →</span>
+            <div className="py-3 sm:pl-5 flex items-baseline justify-between gap-2">
+              <span className="font-bold text-[#8c2d19] whitespace-nowrap">观察超 15 天 →</span>
               <span className="font-semibold text-[#141413]">升级主管决定</span>
             </div>
           </div>
@@ -210,7 +210,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                     domain={[0, 300]}
                   />
                   <Tooltip
-                    cursor={{ fill: "rgba(239, 236, 228, 0.7)" }}
+                    cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
                     contentStyle={chartTooltipStyle}
                     itemStyle={chartTooltipItemStyle}
                     formatter={(val: any, _name: any, props: any) => [
@@ -253,18 +253,18 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           </ReportChartCard>
         </div>
 
-        <div className="xl:col-span-7 bg-[#efece4] border-t-2 border-t-[#141413] px-5 sm:px-6 py-5 flex flex-col justify-between gap-3 tabular-nums">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#d9d2c5]">
+        <div className="xl:col-span-7 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 flex flex-col justify-between gap-3 tabular-nums">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#e7e4de]">
             <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">
               五大作弊类型涉案强度与占比
             </h5>
-            <span className="text-[13.5px] text-[#423e3a]">全盘均涉案 8.00 万/人</span>
+            <span className="text-[13.5px] text-[#52504c]">全盘均涉案 8.00 万/人</span>
           </div>
 
           <div className="overflow-x-auto flex-1 flex flex-col justify-center">
             <table className="w-full border-collapse text-[14px]">
               <thead>
-                <tr className="border-b border-[#d9d2c5] text-[#423e3a] text-[13px]">
+                <tr className="border-b border-[#d6d3cc] text-[#52504c] text-[13px]">
                   <th className="py-2 text-left font-bold">作弊类型</th>
                   <th className="py-2 text-right font-semibold">人数</th>
                   <th className="py-2 text-right font-semibold">人均涉案</th>
@@ -272,15 +272,15 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                   <th className="py-2 text-right font-bold">占比</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#d9d2c5]">
+              <tbody className="divide-y divide-[#d6d3cc]">
                 {VIP_CHEAT_CATEGORIES.map((cat) => (
                   <tr key={cat.name}>
                     <td className="py-2.5 text-left font-bold text-[#141413]">{cat.name}</td>
-                    <td className="py-2.5 text-right text-[#292524]">{cat.people} 人</td>
-                    <td className="py-2.5 text-right text-[#423e3a]">{cat.perCapita}</td>
+                    <td className="py-2.5 text-right text-[#262523]">{cat.people} 人</td>
+                    <td className="py-2.5 text-right text-[#52504c]">{cat.perCapita}</td>
                     <td className="py-2.5 text-right font-semibold text-[#141413]">{cat.amount}</td>
                     <td className="py-2.5 text-right">
-                      <span className={`font-bold ${cat.tone === "blue" ? "text-[#1b3b82]" : "text-[#423e3a]"}`}>
+                      <span className={`font-bold ${cat.tone === "blue" ? "text-[#1a365d]" : "text-[#52504c]"}`}>
                         {cat.share.toFixed(2)}%
                       </span>
                     </td>
@@ -292,7 +292,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         </div>
       </div>
 
-      <div className="report-module-stack pt-4 border-t border-[#d9d2c5]">
+      <div className="report-module-stack pt-4 border-t border-[#d6d3cc]">
         <ReportSubmoduleHeader
           title="附表 · 高等级会员禁用与拦截明细（VIP 6 – VIP 10 · 人 / 万元）"
           rightContent="明细核对 · 5 档 / 490 人 / 3,921.41 万"
@@ -310,7 +310,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                 <th colSpan={3} className="py-2 px-1.5 text-center">彩金</th>
                 <th colSpan={3} className="py-2 px-1.5 text-center">软件</th>
               </tr>
-              <tr className="text-[#423e3a] font-medium text-[13.5px]">
+              <tr className="text-[#52504c] font-medium text-[13.5px]">
                 <th className="px-1.5 py-1.5 text-right text-[#141413]">人数</th>
                 <th className="pl-1.5 pr-4 py-1.5 text-right text-[#141413]">占比</th>
 
@@ -343,57 +343,57 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                     <td className="px-3 py-2.5 text-left font-semibold text-[#141413]">
                       {row.vip_level}
                     </td>
-                    <td className={`px-1.5 py-2.5 text-right ${isHighDensity ? "text-[#141413] font-semibold" : "text-[#292524]"}`}>{row.total_people}</td>
-                    <td className={`pl-1.5 pr-4 py-2.5 text-right ${isHighDensity ? "text-[#141413] font-semibold" : "text-[#423e3a]"}`}>{row.vip_people_pct}</td>
+                    <td className={`px-1.5 py-2.5 text-right ${isHighDensity ? "text-[#141413] font-semibold" : "text-[#262523]"}`}>{row.total_people}</td>
+                    <td className={`pl-1.5 pr-4 py-2.5 text-right ${isHighDensity ? "text-[#141413] font-semibold" : "text-[#52504c]"}`}>{row.vip_people_pct}</td>
 
-                    <td className="px-1.5 py-2.5 text-right text-[#292524]">{row.sports_people}</td>
-                    <td className={`px-1.5 py-2.5 text-right ${isHighDensity ? "text-[#141413] font-semibold" : "text-[#292524]"}`}>{row.sports_amt}</td>
-                    <td className={`pl-1.5 pr-4 py-2.5 text-right ${isHighDensity ? "text-[#141413] font-semibold" : "text-[#423e3a]"}`}>{row.sports_pct}</td>
+                    <td className="px-1.5 py-2.5 text-right text-[#262523]">{row.sports_people}</td>
+                    <td className={`px-1.5 py-2.5 text-right ${isHighDensity ? "text-[#141413] font-semibold" : "text-[#262523]"}`}>{row.sports_amt}</td>
+                    <td className={`pl-1.5 pr-4 py-2.5 text-right ${isHighDensity ? "text-[#141413] font-semibold" : "text-[#52504c]"}`}>{row.sports_pct}</td>
 
-                    <td className="px-1.5 py-2.5 text-right text-[#292524]">{row.esports_people}</td>
-                    <td className="px-1.5 py-2.5 text-right text-[#292524]">{row.esports_amt}</td>
-                    <td className="pl-1.5 pr-4 py-2.5 text-right text-[#423e3a]">{row.esports_pct}</td>
+                    <td className="px-1.5 py-2.5 text-right text-[#262523]">{row.esports_people}</td>
+                    <td className="px-1.5 py-2.5 text-right text-[#262523]">{row.esports_amt}</td>
+                    <td className="pl-1.5 pr-4 py-2.5 text-right text-[#52504c]">{row.esports_pct}</td>
 
-                    <td className="px-1.5 py-2.5 text-right text-[#292524]">{row.agent_people}</td>
-                    <td className="px-1.5 py-2.5 text-right text-[#292524]">{row.agent_amt}</td>
-                    <td className="pl-1.5 pr-4 py-2.5 text-right text-[#423e3a]">{row.agent_pct}</td>
+                    <td className="px-1.5 py-2.5 text-right text-[#262523]">{row.agent_people}</td>
+                    <td className="px-1.5 py-2.5 text-right text-[#262523]">{row.agent_amt}</td>
+                    <td className="pl-1.5 pr-4 py-2.5 text-right text-[#52504c]">{row.agent_pct}</td>
 
-                    <td className="px-1.5 py-2.5 text-right text-[#292524]">{row.bonus_people}</td>
-                    <td className="px-1.5 py-2.5 text-right text-[#292524]">{row.bonus_amt}</td>
-                    <td className="pl-1.5 pr-4 py-2.5 text-right text-[#423e3a]">{row.bonus_pct}</td>
+                    <td className="px-1.5 py-2.5 text-right text-[#262523]">{row.bonus_people}</td>
+                    <td className="px-1.5 py-2.5 text-right text-[#262523]">{row.bonus_amt}</td>
+                    <td className="pl-1.5 pr-4 py-2.5 text-right text-[#52504c]">{row.bonus_pct}</td>
 
-                    <td className="px-1.5 py-2.5 text-right text-[#292524]">{row.software_people}</td>
-                    <td className="px-1.5 py-2.5 text-right text-[#292524]">{row.software_amt}</td>
-                    <td className="pl-1.5 pr-3 py-2.5 text-right text-[#423e3a]">{row.software_pct}</td>
+                    <td className="px-1.5 py-2.5 text-right text-[#262523]">{row.software_people}</td>
+                    <td className="px-1.5 py-2.5 text-right text-[#262523]">{row.software_amt}</td>
+                    <td className="pl-1.5 pr-3 py-2.5 text-right text-[#52504c]">{row.software_pct}</td>
                   </tr>
                 );
               })}
             </tbody>
-            <tfoot className="bg-[#efece4] font-semibold tabular-nums text-[#141413]">
+            <tfoot className="bg-transparent font-semibold tabular-nums text-[#141413]">
               <tr>
                 <td className="px-3 py-2.5 text-left font-semibold text-[#141413]">总计</td>
-                <td className="px-1.5 py-2.5 text-right text-[#1b3b82] font-semibold">490</td>
+                <td className="px-1.5 py-2.5 text-right text-[#1a365d] font-semibold">490</td>
                 <td className="pl-1.5 pr-4 py-2.5 text-right text-[#141413] font-semibold">100.00%</td>
 
                 <td className="px-1.5 py-2.5 text-right text-[#141413]">233</td>
-                <td className="px-1.5 py-2.5 text-right text-[#1b3b82] font-semibold">2,093.12</td>
+                <td className="px-1.5 py-2.5 text-right text-[#1a365d] font-semibold">2,093.12</td>
                 <td className="pl-1.5 pr-4 py-2.5 text-right text-[#141413] font-semibold">100.00%</td>
 
                 <td className="px-1.5 py-2.5 text-right">85</td>
-                <td className="px-1.5 py-2.5 text-right text-[#292524]">652.43</td>
-                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#423e3a]">100.00%</td>
+                <td className="px-1.5 py-2.5 text-right text-[#262523]">652.43</td>
+                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#52504c]">100.00%</td>
 
                 <td className="px-1.5 py-2.5 text-right">46</td>
-                <td className="px-1.5 py-2.5 text-right text-[#292524]">399.26</td>
-                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#423e3a]">100.00%</td>
+                <td className="px-1.5 py-2.5 text-right text-[#262523]">399.26</td>
+                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#52504c]">100.00%</td>
 
                 <td className="px-1.5 py-2.5 text-right">106</td>
-                <td className="px-1.5 py-2.5 text-right text-[#292524]">668.02</td>
-                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#423e3a]">100.00%</td>
+                <td className="px-1.5 py-2.5 text-right text-[#262523]">668.02</td>
+                <td className="pl-1.5 pr-4 py-2.5 text-right text-[#52504c]">100.00%</td>
 
                 <td className="px-1.5 py-2.5 text-right">20</td>
                 <td className="px-1.5 py-2.5 text-right text-[#141413]">108.58</td>
-                <td className="pl-1.5 pr-3 py-2.5 text-right text-[#423e3a]">100.00%</td>
+                <td className="pl-1.5 pr-3 py-2.5 text-right text-[#52504c]">100.00%</td>
               </tr>
             </tfoot>
           </table>

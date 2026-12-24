@@ -88,15 +88,15 @@ export const SectionTrail: React.FC<{
         const nodeContent = isCurrent ? (
           <span
             aria-current="step"
-            className="font-bold text-[#1b3b82] whitespace-nowrap"
+            className="font-bold text-[#1a365d] whitespace-nowrap"
           >
             {node.label}
           </span>
         ) : node.href ? (
           <a
             href={node.href}
-            className={`whitespace-nowrap no-underline hover:text-[#1b3b82] ${
-              isPast ? "text-[#4f4a45] font-normal" : "text-[#423e3a] font-medium"
+            className={`whitespace-nowrap no-underline hover:text-[#1a365d] ${
+              isPast ? "text-[#66635e] font-normal" : "text-[#52504c] font-medium"
             }`}
           >
             {node.label}
@@ -161,30 +161,30 @@ export interface KeyMetricItem {
   emphasis?: boolean;
 }
 
-/* 静谧色块指标带：无上下横线框死，靠浅暖底色与留白建立信息区隔 */
+/* 极简书线指标带：直接排布于白纸上，1px 黑墨上下线收口 */
 export const ReportKeyMetrics: React.FC<{
   items: KeyMetricItem[];
   className?: string;
 }> = ({ items, className = "" }) => {
   return (
-    <div className={`bg-[var(--report-surface)] px-6 sm:px-8 py-6 grid grid-cols-1 md:grid-cols-3 gap-y-6 gap-x-10 items-start ${className}`}>
+    <div className={`border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5 grid grid-cols-1 md:grid-cols-3 gap-y-6 gap-x-10 items-start ${className}`}>
       {items.map((item, idx) => (
         <div
           key={idx}
-          className="flex flex-col gap-1.5 min-w-0"
+          className="flex flex-col gap-1 min-w-0"
         >
-          <div className="text-[14.5px] font-medium text-[#423e3a]">
+          <div className="text-[13px] font-medium text-[#52504c]">
             {item.label}
           </div>
           <div
-            className={`text-2xl sm:text-[28px] font-bold tracking-tight tabular-nums leading-tight ${
-              item.emphasis ? "text-[#1b3b82]" : "text-[#141413]"
+            className={`text-2xl sm:text-[26px] font-bold tracking-tight tabular-nums leading-tight ${
+              item.emphasis ? "text-[#1a365d]" : "text-[#141413]"
             }`}
           >
             {item.value}
           </div>
           {item.note && (
-            <div className="text-[14px] text-[#423e3a] tabular-nums leading-snug">
+            <div className="text-[13px] text-[#52504c] tabular-nums leading-snug">
               {item.note}
             </div>
           )}
@@ -208,8 +208,8 @@ export const ReportChartLegend: React.FC<{
   return (
     <div
       className={`flex flex-wrap items-center ${
-        compact ? "gap-x-3.5 gap-y-1 text-[14px]" : "gap-x-5 gap-y-1 text-[14.5px]"
-      } text-[#292524] font-medium ${className}`}
+        compact ? "gap-x-3.5 gap-y-1 text-[13px]" : "gap-x-5 gap-y-1 text-[13.5px]"
+      } text-[#262523] font-medium ${className}`}
     >
       {items.map((item, idx) => (
         <span key={idx} className="inline-flex items-center gap-1.5">
@@ -253,17 +253,17 @@ export const ReportChartCard: React.FC<{
       <div className="flex-1 flex flex-col min-h-0">
         <div className="report-chart-card-head flex items-baseline justify-between gap-4">
           <div className="min-w-0">
-            <span className="text-[18px] sm:text-[20px] font-bold text-[#141413] block">{title}</span>
-            {subtitle && <p className="report-no-underline text-[14.5px] text-[#4f4a45] font-normal mt-1">{subtitle}</p>}
+            <span className="text-[16.5px] sm:text-[18px] font-bold text-[#141413] block">{title}</span>
+            {subtitle && <p className="report-no-underline text-[13.5px] text-[#52504c] font-normal mt-0.5">{subtitle}</p>}
           </div>
           <div className="flex items-baseline gap-2.5 shrink-0">
             {badge}
-            {value && <strong className="text-2xl sm:text-[28px] text-[#141413] font-bold tabular-nums tracking-tight">{value}</strong>}
+            {value && <strong className="text-xl sm:text-[26px] text-[#141413] font-bold tabular-nums tracking-tight">{value}</strong>}
           </div>
         </div>
 
         {description && (
-          <div className="text-[15.5px] text-[#292524] font-normal leading-relaxed pb-3 mb-1.5 block w-full">
+          <div className="text-[14.5px] text-[#262523] font-normal leading-relaxed pb-3 mb-1 block w-full">
             {description}
           </div>
         )}
@@ -278,7 +278,7 @@ export const ReportChartCard: React.FC<{
       </div>
 
       {footnote && (
-        <div className="mt-4 pt-2 text-[14px] text-[#423e3a] font-normal leading-relaxed">
+        <div className="mt-3 pt-2 border-t border-[#e7e4de] text-[12.5px] text-[#52504c] font-normal leading-relaxed">
           <span>{footnote}</span>
         </div>
       )}
@@ -294,7 +294,7 @@ export interface PipelineStep {
   statusType?: "success" | "pending" | "neutral";
 }
 
-/* 无边框流程模块：取消每列顶部漂浮横线，以暖灰纸块与字重区分节点 */
+/* 开放式序号流程带：纯白底色 + 1px 细竖线分栏，去掉厚重灰卡 */
 export const ReportStepPipeline: React.FC<{
   steps: PipelineStep[];
   className?: string;
@@ -308,7 +308,7 @@ export const ReportStepPipeline: React.FC<{
       : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6";
 
   return (
-    <div className={`grid ${colClass} gap-4 sm:gap-5 items-stretch ${className}`}>
+    <div className={`border-t border-t-[#141413] border-b border-b-[#d6d3cc] grid ${colClass} divide-y sm:divide-y-0 sm:divide-x divide-[#e7e4de] items-stretch ${className}`}>
       {steps.map((st, idx) => {
         const isSuccess =
           st.statusType === "success" || st.status === "改造完成";
@@ -316,32 +316,32 @@ export const ReportStepPipeline: React.FC<{
         return (
           <div
             key={idx}
-            className="bg-[var(--report-surface)] px-5 py-4 flex flex-col justify-between gap-3 text-left"
+            className="py-4 sm:px-4 first:sm:pl-0 last:sm:pr-0 flex flex-col justify-between gap-2.5 text-left"
           >
-            <div className="space-y-1.5">
-              <div className="font-bold text-[#141413] text-[16px] sm:text-[17px] tabular-nums">
-                <span className="text-[#4f4a45] font-semibold mr-1.5">
+            <div className="space-y-1">
+              <div className="font-bold text-[#141413] text-[15px] sm:text-[15.5px] tabular-nums">
+                <span className="text-[#66635e] font-semibold text-[13px] mr-1.5">
                   {typeof st.index === "number" ? String(st.index).padStart(2, "0") : st.index}
                 </span>
                 {st.title}
               </div>
 
               {st.subtitle && (
-                <span className="block text-[14.5px] text-[#423e3a] font-normal leading-snug">
+                <span className="block text-[13.5px] text-[#52504c] font-normal leading-snug">
                   {st.subtitle}
                 </span>
               )}
             </div>
 
             {st.status && (
-              <div className="pt-0.5 flex items-center gap-1 text-[14px] font-medium">
+              <div className="pt-0.5 flex items-center gap-1 text-[13px] font-medium">
                 {isSuccess ? (
                   <>
-                    <Check className="w-4 h-4 text-[#1b3b82] stroke-[2.25]" />
-                    <span className="text-[#1b3b82] font-semibold">{st.status}</span>
+                    <Check className="w-3.5 h-3.5 text-[#1a365d] stroke-[2.25]" />
+                    <span className="text-[#1a365d] font-semibold">{st.status}</span>
                   </>
                 ) : (
-                  <span className="text-[#4f4a45]">{st.status}</span>
+                  <span className="text-[#52504c]">{st.status}</span>
                 )}
               </div>
             )}

@@ -5,16 +5,20 @@ import { highlightNumbers } from "./utils";
 
 interface ChallengeItem {
   id: string;
+  domain: "系统审核" | "人工审核" | "共性问题";
+  domainColor: string;
   title: string;
-  difficulty: "大" | "中" | "小";
+  difficulty: "小" | "中" | "大";
   frequency: "高" | "低";
   status: string;
   detail: string;
 }
 
-const systemSpecificItems: ChallengeItem[] = [
+const allChallenges: ChallengeItem[] = [
   {
     id: "01",
+    domain: "系统审核",
+    domainColor: "#1a365d",
     title: "无关联跨平台对打",
     difficulty: "大",
     frequency: "高",
@@ -23,17 +27,18 @@ const systemSpecificItems: ChallengeItem[] = [
   },
   {
     id: "02",
+    domain: "系统审核",
+    domainColor: "#1a365d",
     title: "场馆多钱问题",
     difficulty: "大",
     frequency: "低",
     status: "开发中",
     detail: "三方场馆偶发异常派彩或余额异常增加，对账接口尚缺前置校验与拦截。",
   },
-];
-
-const manualSpecificItems: ChallengeItem[] = [
   {
     id: "01",
+    domain: "人工审核",
+    domainColor: "#8c2d19",
     title: "审核时长考核过重",
     difficulty: "小",
     frequency: "高",
@@ -42,17 +47,18 @@ const manualSpecificItems: ChallengeItem[] = [
   },
   {
     id: "02",
+    domain: "人工审核",
+    domainColor: "#8c2d19",
     title: "审核质量追责偏轻",
     difficulty: "中",
     frequency: "高",
     status: "待制度执行",
     detail: "质检差错缺少对应的分级处罚与淘汰机制，管理约束不足。",
   },
-];
-
-const sharedProblemItems: ChallengeItem[] = [
   {
     id: "01",
+    domain: "共性问题",
+    domainColor: "#52504c",
     title: "线下特殊规则太多",
     difficulty: "大",
     frequency: "高",
@@ -61,6 +67,8 @@ const sharedProblemItems: ChallengeItem[] = [
   },
   {
     id: "02",
+    domain: "共性问题",
+    domainColor: "#52504c",
     title: "系统流水计算错误",
     difficulty: "大",
     frequency: "高",
@@ -69,109 +77,139 @@ const sharedProblemItems: ChallengeItem[] = [
   },
 ];
 
-interface CategoryColumn {
-  title: string;
-  titleColorClass: string;
-  borderClass: string;
-  items: ChallengeItem[];
-}
-
-const categoryColumns: CategoryColumn[] = [
-  {
-    title: "01 系统审核",
-    titleColorClass: "text-[#1b3b82]",
-    borderClass: "border-[#1b3b82]",
-    items: systemSpecificItems,
-  },
-  {
-    title: "02 人工审核",
-    titleColorClass: "text-[#9a3412]",
-    borderClass: "border-[#9a3412]",
-    items: manualSpecificItems,
-  },
-  {
-    title: "03 共性问题",
-    titleColorClass: "text-[#0f766e]",
-    borderClass: "border-[#0f766e]",
-    items: sharedProblemItems,
-  },
-];
+const FREQ_ROWS: ReadonlyArray<ChallengeItem["frequency"]> = ["高", "低"];
+const DIFF_COLS: ReadonlyArray<ChallengeItem["difficulty"]> = ["小", "中", "大"];
 
 export const CloudShieldAuditChallenges: React.FC = () => {
   return (
-    <div id="section-2.0-challenges" className="scroll-mt-18 space-y-6">
-      <div className="space-y-4">
+    <div id="section-2.0-challenges" className="scroll-mt-18 space-y-7">
+      {/* 图版 A：二维笛卡尔分布矩阵（发生频率 × 实施难度） */}
+      <div className="report-exhibit-band space-y-3">
         <ReportSubsectionHeader
-          title="问题成因梳理"
+          title="图 2.6-A · 问题成因分布矩阵（发生频率 × 实施难度）"
           rightContent="系统 2 项 · 人工 2 项 · 共性 2 项"
         />
 
-        {/* 统一 3 列诊断矩阵（以 1px 纵横细线构成严谨对比，避免 9 张零散浮卡） */}
-        <div className="bg-[#efece4] border-t-2 border-t-[#141413] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#d9d2c5] tabular-nums">
-          {categoryColumns.map((col) => (
-            <div key={col.title} className="flex flex-col divide-y divide-[#d9d2c5]">
-              {/* 列头 */}
-              <div className="px-5 sm:px-6 pt-4 pb-3 flex items-baseline justify-between gap-2">
-                <h5 className={`text-[16.5px] font-bold ${col.titleColorClass}`}>
-                  {col.title}
-                </h5>
-                <span className="text-[13px] text-[#4f4a45] tabular-nums">
-                  {col.items.length} 项成因
-                </span>
-              </div>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px] text-[#52504c]">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 bg-[#1a365d] inline-block" aria-hidden="true" />
+            <span>系统审核</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 bg-[#8c2d19] inline-block" aria-hidden="true" />
+            <span>人工审核</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 bg-[#52504c] inline-block" aria-hidden="true" />
+            <span>共性问题</span>
+          </span>
+        </div>
 
-              {/* 问题明细行 */}
-              {col.items.map((row) => (
-                <div
-                  key={`${col.title}-${row.id}`}
-                  className="px-5 sm:px-6 py-4.5 flex-1 flex flex-col gap-2"
-                >
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <div className="font-bold text-[#141413] text-[15.5px]">
-                        <span className="text-[#4f4a45] font-semibold mr-1.5">{row.id}</span>
-                        {row.title}
-                      </div>
-                      <div className="text-[13.5px] text-[#423e3a] whitespace-nowrap">
-                        难度{" "}
-                        <strong className={row.difficulty === "大" ? "text-[#9a3412]" : "text-[#292524]"}>
-                          {row.difficulty}
-                        </strong>{" "}
-                        · 频率{" "}
-                        <strong className={row.frequency === "高" ? "text-[#9a3412]" : "text-[#292524]"}>
-                          {row.frequency}
-                        </strong>
-                      </div>
+        <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413]">
+          <table className="w-full min-w-[780px] border-collapse table-fixed bg-[#fcfcfb] tabular-nums">
+            <thead>
+              <tr className="border-b border-[#c7c4bc] bg-transparent text-[13px] font-bold text-[#52504c]">
+                <th className="w-[104px] py-2.5 px-3 text-left border-r border-[#d6d3cc]">
+                  频率 ╲ 难度
+                </th>
+                <th className="w-[26%] py-2.5 px-4 text-left border-r border-[#d6d3cc]">
+                  难度 · 小
+                </th>
+                <th className="w-[26%] py-2.5 px-4 text-left border-r border-[#d6d3cc]">
+                  难度 · 中
+                </th>
+                <th className="w-[36%] py-2.5 px-4 text-left">
+                  难度 · 大
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#d6d3cc]">
+              {FREQ_ROWS.map((freq) => (
+                <tr key={freq}>
+                  <th
+                    scope="row"
+                    className="py-5 px-3 text-left align-top border-r border-[#d6d3cc] bg-[#fcfcfb]"
+                  >
+                    <div
+                      className={`text-[15px] font-bold ${
+                        freq === "高" ? "text-[#8c2d19]" : "text-[#52504c]"
+                      }`}
+                    >
+                      {freq}频率
                     </div>
-                    <div className={`text-[13.5px] font-semibold ${col.titleColorClass}`}>{row.status}</div>
-                  </div>
-                  <p className="text-[14.5px] text-[#292524] leading-[1.7]">
-                    {highlightNumbers(row.detail)}
-                  </p>
-                </div>
+                  </th>
+                  {DIFF_COLS.map((diff, cIdx) => {
+                    const items = allChallenges.filter(
+                      (item) => item.frequency === freq && item.difficulty === diff
+                    );
+                    const isHotCell = freq === "高" && diff === "大";
+                    return (
+                      <td
+                        key={`${freq}-${diff}`}
+                        className={`p-4 align-top ${
+                          cIdx < DIFF_COLS.length - 1 ? "border-r border-[#e7e4de]" : ""
+                        } bg-[#fcfcfb]`}
+                      >
+                        {items.length === 0 ? (
+                          <div className="py-4 text-[13.5px] text-[#787570] select-none">—</div>
+                        ) : (
+                          <div className="divide-y divide-[#d6d3cc]">
+                            {items.map((row) => (
+                              <div
+                                key={`${row.domain}-${row.id}`}
+                                className="py-3 first:pt-0 last:pb-0 space-y-1.5"
+                              >
+                                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                                  <span
+                                    className="text-[12px] font-bold tracking-wide"
+                                    style={{ color: row.domainColor }}
+                                  >
+                                    {row.domain} {row.id}
+                                  </span>
+                                  <span
+                                    className="text-[12px] font-semibold whitespace-nowrap"
+                                    style={{ color: row.domainColor }}
+                                  >
+                                    {row.status}
+                                  </span>
+                                </div>
+                                <div className="text-[15px] font-bold text-[#141413] leading-snug">
+                                  {row.title}
+                                </div>
+                                <p className="text-[13.5px] text-[#262523] leading-[1.64]">
+                                  {highlightNumbers(row.detail)}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
               ))}
-            </div>
-          ))}
+            </tbody>
+          </table>
         </div>
       </div>
 
-      {/* 下方：质检差错率对比图 + 核心解读 */}
-      <div className="bg-[#efece4] border-t border-[#d9d2c5] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
-        <div className="lg:col-span-7 w-full">
+      {/* 图版 B：质检差错率实测对比（独立于上方二维分布矩阵） */}
+      <div className="report-exhibit-band border-t border-[#141413] border-b border-[#d6d3cc] py-6 sm:py-7 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center bg-[#fcfcfb]">
+        <div className="lg:col-span-7 w-full bg-transparent py-2">
           <HumanVsSystemErrorChart />
         </div>
 
-        <div className="lg:col-span-5 pt-5 lg:pt-0 lg:border-l lg:border-[#d9d2c5] lg:pl-8 space-y-4 tabular-nums">
+        <div className="lg:col-span-5 pt-4 lg:pt-0 lg:border-l lg:border-[#d6d3cc] lg:pl-8 space-y-4 tabular-nums">
           <div className="space-y-1.5">
-            <div className="text-[13.5px] font-bold tracking-[0.04em] text-[#1b3b82]">
-              主要原因 · 流水核算偏差
+            <div className="text-[13px] font-bold tracking-[0.04em] text-[#1a365d]">
+              图 2.6-B · 主要原因 · 流水核算偏差
             </div>
-            <h5 className="text-[17.5px] sm:text-[19px] font-bold text-[#141413] leading-snug">
+            <h5 className="text-[18px] sm:text-[19px] font-bold text-[#141413] leading-snug">
               人工差错中近八成源自流水核算偏差
             </h5>
           </div>
 
-          <div className="space-y-3 text-[14.5px] sm:text-[15px] text-[#292524] leading-[1.72]">
+          <div className="space-y-3 text-[14.5px] sm:text-[15px] text-[#262523] leading-[1.72]">
             <p>
               {highlightNumbers(
                 "以 11 月实测质检数据为例：人工含流水差错率为 [[0.764%]]（12,852 错 / 168.3 万单），剔除流水差错后降至 [[0.171%]]，[[下降 77.6%（不足原来的 1/4）]]。"

@@ -70,9 +70,9 @@ const l2l3ControlGaps: SecurityChallengeItem[] = [
 
 export const SafetyComplianceChallenges: React.FC = () => {
   const allItems = [
-    ...l0AuthorityGaps.map((i) => ({ ...i, layer: "L0 源头权限", color: "text-[#1b3b82]" })),
-    ...l1ConvergenceGaps.map((i) => ({ ...i, layer: "L1 信息管理", color: "text-[#9a3412]" })),
-    ...l2l3ControlGaps.map((i) => ({ ...i, layer: "L2/L3 工单与校验", color: "text-[#0f766e]" })),
+    ...l0AuthorityGaps.map((i) => ({ ...i, layer: "L0 源头权限", color: "text-[#1a365d]" })),
+    ...l1ConvergenceGaps.map((i) => ({ ...i, layer: "L1 信息管理", color: "text-[#8c2d19]" })),
+    ...l2l3ControlGaps.map((i) => ({ ...i, layer: "L2/L3 工单与校验", color: "text-[#1a365d]" })),
   ];
 
   const qHighHardHighFreq = allItems.filter((i) => i.difficulty === "大" && i.frequency === "高");
@@ -88,8 +88,8 @@ export const SafetyComplianceChallenges: React.FC = () => {
           {item.layer}
         </span>
       </div>
-      <div className="text-[13px] font-semibold text-[#4f4a45]">{item.status}</div>
-      <p className="text-[13.5px] text-[#292524] leading-[1.6]">{highlightNumbers(item.detail)}</p>
+      <div className="text-[13px] font-semibold text-[#52504c]">{item.status}</div>
+      <p className="text-[13.5px] text-[#262523] leading-[1.6]">{highlightNumbers(item.detail)}</p>
     </div>
   );
 
@@ -100,70 +100,70 @@ export const SafetyComplianceChallenges: React.FC = () => {
         rightContent="共 6 项：L0 2 项 · L1 2 项 · L2/L3 2 项"
       />
 
-      {/* 2×2 优先级矩阵（象限内采用单层细线清单，取消卡片套象限嵌套） */}
-      <div className="grid grid-cols-1 lg:grid-cols-[72px_1fr_1fr] gap-px bg-[#d9d2c5] border-y border-[#d9d2c5]">
+      {/* 2×2 优先级矩阵（纯白档案纸面 + 1px 细线分隔） */}
+      <div className="grid grid-cols-1 lg:grid-cols-[72px_1fr_1fr] gap-px bg-[#d6d3cc] border-t border-t-[#141413] border-b border-[#d6d3cc]">
         {/* 左上占位 */}
-        <div className="hidden lg:flex items-center justify-center bg-[#efece4] text-[12.5px] font-semibold text-[#4f4a45] p-2">
+        <div className="hidden lg:flex items-center justify-center bg-[#fcfcfb] text-[12.5px] font-semibold text-[#52504c] p-2">
           难度 / 频率
         </div>
         {/* 顶部列头 */}
-        <div className="bg-[#efece4] px-5 py-2.5 flex items-baseline justify-between">
+        <div className="bg-[#fcfcfb] px-5 py-2.5 flex items-baseline justify-between">
           <span className="text-[14px] font-bold text-[#141413]">发生频率：高</span>
-          <span className="text-[12.5px] text-[#9a3412] font-semibold">优先处理区</span>
+          <span className="text-[12.5px] text-[#8c2d19] font-semibold">优先处理区</span>
         </div>
-        <div className="bg-[#efece4] px-5 py-2.5 flex items-baseline justify-between">
+        <div className="bg-[#fcfcfb] px-5 py-2.5 flex items-baseline justify-between">
           <span className="text-[14px] font-bold text-[#141413]">发生频率：中</span>
-          <span className="text-[12.5px] text-[#4f4a45] font-medium">稳步推进区</span>
+          <span className="text-[12.5px] text-[#52504c] font-medium">稳步推进区</span>
         </div>
 
         {/* 第一行：难度大 */}
-        <div className="bg-[#efece4] px-3 py-3 lg:py-4 flex lg:flex-col items-center justify-center gap-1 text-[13.5px] font-bold text-[#9a3412]">
+        <div className="bg-[#fcfcfb] px-3 py-3 lg:py-4 flex lg:flex-col items-center justify-center gap-1 text-[13.5px] font-bold text-[#8c2d19]">
           <span>实施难度</span>
           <span>大</span>
         </div>
-        <div className="bg-[#f9f1ec] px-5 py-4 space-y-2">
-          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#9a3412] pb-1.5 border-b border-[#e5d2c7]">
+        <div className="bg-[#fcfcfb] px-5 py-4 space-y-2">
+          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#8c2d19] pb-1.5 border-b border-[#e7e4de]">
             <span>P0 重点攻坚</span>
             <span>{qHighHardHighFreq.length} 项</span>
           </div>
-          <div className="divide-y divide-[#e5d2c7]">
+          <div className="divide-y divide-[#e7e4de]">
             {qHighHardHighFreq.map(renderItem)}
           </div>
         </div>
-        <div className="bg-[#faf9f6] px-5 py-4 space-y-2">
-          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#4f4a45] pb-1.5 border-b border-[#e5dfd4]">
+        <div className="bg-[#fcfcfb] px-5 py-4 space-y-2">
+          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#52504c] pb-1.5 border-b border-[#e7e4de]">
             <span>中长期专项</span>
             <span>{qHighHardMedFreq.length} 项</span>
           </div>
           {qHighHardMedFreq.length > 0 ? (
-            <div className="divide-y divide-[#e5dfd4]">
+            <div className="divide-y divide-[#e7e4de]">
               {qHighHardMedFreq.map(renderItem)}
             </div>
           ) : (
-            <div className="py-5 text-center text-[13.5px] text-[#6e675e]">当前无此类事项</div>
+            <div className="py-5 text-center text-[13.5px] text-[#66635e]">当前无此类事项</div>
           )}
         </div>
 
         {/* 第二行：难度中 */}
-        <div className="bg-[#efece4] px-3 py-3 lg:py-4 flex lg:flex-col items-center justify-center gap-1 text-[13.5px] font-bold text-[#1b3b82]">
+        <div className="bg-[#fcfcfb] px-3 py-3 lg:py-4 flex lg:flex-col items-center justify-center gap-1 text-[13.5px] font-bold text-[#1a365d]">
           <span>实施难度</span>
           <span>中</span>
         </div>
-        <div className="bg-[#eff2f7] px-5 py-4 space-y-2">
-          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#1b3b82] pb-1.5 border-b border-[#d4dce8]">
+        <div className="bg-[#fcfcfb] px-5 py-4 space-y-2">
+          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#1a365d] pb-1.5 border-b border-[#e7e4de]">
             <span>P1 快速推进</span>
             <span>{qMedHardHighFreq.length} 项</span>
           </div>
-          <div className="divide-y divide-[#d4dce8]">
+          <div className="divide-y divide-[#e7e4de]">
             {qMedHardHighFreq.map(renderItem)}
           </div>
         </div>
-        <div className="bg-[#faf9f6] px-5 py-4 space-y-2">
-          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#0f766e] pb-1.5 border-b border-[#e5dfd4]">
+        <div className="bg-[#fcfcfb] px-5 py-4 space-y-2">
+          <div className="flex items-baseline justify-between text-[13px] font-bold text-[#1a365d] pb-1.5 border-b border-[#e7e4de]">
             <span>日常收口</span>
             <span>{qMedHardMedFreq.length} 项</span>
           </div>
-          <div className="divide-y divide-[#e5dfd4]">
+          <div className="divide-y divide-[#e7e4de]">
             {qMedHardMedFreq.map(renderItem)}
           </div>
         </div>

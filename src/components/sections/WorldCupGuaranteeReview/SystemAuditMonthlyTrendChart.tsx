@@ -146,12 +146,12 @@ const renderBarLabel = ({ x, y, width, value, index }: any) => {
       x={centerX}
       y={y + 20}
       textAnchor="middle"
-      fill={isQ4 ? "#faf9f6" : "#141413"}
+      fill={isQ4 ? "#fcfcfb" : "#141413"}
       fontSize={13}
       fontFamily="var(--font-sans, sans-serif)"
       fontWeight={600}
       paintOrder="stroke fill"
-      stroke={isQ4 ? "#1b3b82" : "#faf9f6"}
+      stroke={isQ4 ? "#1a365d" : "#fcfcfb"}
       strokeWidth={isQ4 ? 1 : 2.5}
       strokeLinejoin="round"
     >
@@ -177,7 +177,7 @@ const renderLineLabel = ({ x, y, value, index }: any) => {
       fontFamily="var(--font-sans, sans-serif)"
       fontWeight={isFirst || isLast ? 700 : 600}
       paintOrder="stroke fill"
-      stroke="#faf9f6"
+      stroke="#fcfcfb"
       strokeWidth={4}
       strokeLinejoin="round"
     >
@@ -197,7 +197,7 @@ const renderCustomDot = (props: any) => {
         cy={cy}
         r={5.5}
         fill="#141413"
-        stroke="#faf9f6"
+        stroke="#fcfcfb"
         strokeWidth={2}
       />
     );
@@ -208,7 +208,7 @@ const renderCustomDot = (props: any) => {
       cx={cx}
       cy={cy}
       r={4.2}
-      fill="#faf9f6"
+      fill="#fcfcfb"
       stroke="#141413"
       strokeWidth={2.2}
     />
@@ -216,21 +216,21 @@ const renderCustomDot = (props: any) => {
 };
 
 const renderCustomLegend = () => (
-  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14.5px] text-[#292524]">
-    <div className="flex items-center gap-1.5 font-medium text-[#423e3a]">
-      <span className="h-2.5 w-2.5 bg-[#bfb7a8]" />
+  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14.5px] text-[#262523]">
+    <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
+      <span className="h-2.5 w-2.5 bg-[#c7c4bc]" />
       <span>1–9 月出单比例 (%)</span>
     </div>
     <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
-      <span className="h-2.5 w-2.5 bg-[#1b3b82]" />
+      <span className="h-2.5 w-2.5 bg-[#1a365d]" />
       <span>Q4 出单比例（10–12 月）</span>
     </div>
     <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
       <span className="h-0.5 w-4 bg-[#141413] inline-block my-auto" />
       <span>月度质检差错率</span>
     </div>
-    <div className="flex items-center gap-1.5 font-medium text-[#423e3a]">
-      <span className="w-4 border-t-2 border-dashed border-[#4f4a45] inline-block my-auto" />
+    <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
+      <span className="w-4 border-t border-[#e7e4de] inline-block my-auto" />
       <span>差错基线（1–8 月加权 0.146% / Q4 季口径 0.070%）</span>
     </div>
   </div>
@@ -244,7 +244,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
         "随着系统出单比例提升及流程、工具完善，[[系统质量与总体质量均持续向好]]。"
       )}
       bodyHeight="h-auto"
-      footnote="注：9 月云盾上线后系统直出逐步提升。折线为各月质检值（10–12 月平均 0.068%）；Q4 虚线 0.070% 为季度加权口径（6,468 / 9,184,250 = 0.070%）。12 月为暂估口径（质量较 11 月提升 10%），待月底结束后更新。"
+      footnote="注：10–12 月月均 0.068%，Q4 加权 0.070%；12 月按质量较 11 月提升 10% 暂估。"
     >
       <div className="flex flex-col h-full justify-between">
         <div className="h-[340px] pt-1">
@@ -265,7 +265,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 yAxisId="left"
                 width={54}
                 stroke={chartColors.blue}
-                tick={{ ...chartAxisTick, fill: "#1b3b82", fontSize: 14, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
+                tick={{ ...chartAxisTick, fill: "#1a365d", fontSize: 14, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
                 tickFormatter={(val) => `${val}%`}
                 domain={[0, 75]}
                 ticks={[0, 15, 30, 45, 60, 75]}
@@ -304,7 +304,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 {monthlyTrendData.map((entry, index) => (
                   <Cell
                     key={`cell-${index}`}
-                    fill={entry.isSeptember ? "#1b3b82" : "#bfb7a8"}
+                    fill={entry.isSeptember ? "#1a365d" : "#c7c4bc"}
                   />
                 ))}
                 <LabelList dataKey="autoRateLabel" content={renderBarLabel} />
@@ -313,7 +313,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               <ReferenceLine
                 y={0.146}
                 yAxisId="right"
-                stroke="#bfb7a8"
+                stroke="#c7c4bc"
                 strokeDasharray="3 3"
                 strokeWidth={1.5}
                 isFront={true}
@@ -322,7 +322,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               <ReferenceLine
                 y={0.070}
                 yAxisId="right"
-                stroke="#4f4a45"
+                stroke="#52504c"
                 strokeDasharray="4 3"
                 strokeWidth={1.5}
                 isFront={true}

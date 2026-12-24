@@ -1,37 +1,37 @@
 export const chartColors = {
   ink: "#141413",
-  blue: "#1b3b82",
-  line: "#bfb7a8",
-  grid: "#e5dfd4",
+  blue: "#1a365d",
+  line: "#d6d3cc",
+  grid: "#e7e4de",
 };
 
 export const chartSeriesColors = {
   primary: "#141413",
-  secondary: "#1b3b82",
-  tertiary: "#4f4a45",
+  secondary: "#1a365d",
+  tertiary: "#66635e",
   trend: "#141413",
 };
 
 export const chartAxisTick = {
-  fill: "#292524",
+  fill: "#52504c",
   fontWeight: 500,
-  fontSize: 14.5,
+  fontSize: 12.5,
 };
 
 const chartLabelStyle = {
-  fill: "#141413",
+  fill: "#262523",
   fontWeight: 600,
-  fontSize: 15,
+  fontSize: 12.5,
   fontFamily: "var(--font-sans, sans-serif)",
   paintOrder: "stroke fill",
-  stroke: "#faf9f6",
-  strokeWidth: 4.5,
+  stroke: "#fcfcfb",
+  strokeWidth: 3.5,
   strokeLinejoin: "round",
 };
 
 const chartLabelEmphasisStyle = {
   ...chartLabelStyle,
-  fill: "#1b3b82",
+  fill: "#1a365d",
   fontWeight: 700,
 };
 
@@ -54,13 +54,13 @@ export const getChartLabelStyle = (
 };
 
 export const chartTooltipStyle = {
-  backgroundColor: "#faf9f6",
+  backgroundColor: "#fcfcfb",
   color: chartColors.ink,
   borderRadius: "0px",
-  border: `1px solid ${chartColors.line}`,
+  border: `1px solid ${chartColors.ink}`,
   boxShadow: "none",
   fontWeight: 500,
-  fontSize: "15px",
+  fontSize: "13.5px",
 };
 
 export const chartTooltipItemStyle = {
@@ -68,11 +68,11 @@ export const chartTooltipItemStyle = {
 };
 
 export const chartMargins = {
-  compact: { top: 40, right: 24, left: 12, bottom: 10 },
+  compact: { top: 32, right: 20, left: 8, bottom: 8 },
 };
 
 export const chartBarSize = {
-  grouped: 32,
+  grouped: 28,
 };
 
 export const chartBarRadius = {

@@ -1,11 +1,11 @@
 import React from "react";
 
 const summaryNumberClass =
-  "report-number text-[#141413] font-semibold tabular-nums";
+  "report-number font-semibold tabular-nums";
 const summaryExplicitNumberClass =
-  "font-bold text-[#1b3b82] tabular-nums whitespace-nowrap";
+  "font-semibold text-[#111110] tabular-nums whitespace-nowrap";
 const summaryCoreClass =
-  "report-core-underline font-semibold text-[#141413]";
+  "report-core-underline font-semibold text-[#111110]";
 
 const numericPattern =
   String.raw`[<>≤≥~～]?\s*[+\-]?\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|万/月|万单|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?(?:\s*[-–~～]\s*\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|万/月|万单|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?)?`;
@@ -160,7 +160,10 @@ export const SPECIAL_PROJECT_NODES = [
 
 export const AGENT_CLOUD_SHIELD_NODES = [
   { label: "3.1 代理审核流程", href: "#section-3.1" },
-  { label: "3.2 佣金机审", href: "#section-3.2" },
+  { label: "3.2 系统派单", href: "#section-3.2" },
+  { label: "3.3 系统审核", href: "#section-3.3" },
+  { label: "3.4 人工审核", href: "#section-3.4" },
+  { label: "3.5 违规预警", href: "#section-3.5" },
 ];
 
 export const SAFETY_COMPLIANCE_NODES = [
@@ -200,7 +203,7 @@ export const SummaryBox = ({
     >
       <div className="report-note-content report-summary-copy w-full space-y-2">
         {lead && (
-          <p className="text-[15.5px] sm:text-[16.5px] font-normal text-[#292524] leading-[1.78]">
+          <p className="text-[15.5px] sm:text-[16.5px] font-normal text-[#262523] leading-[1.78]">
             {typeof lead === "string" ? highlightNumbers(lead) : lead}
           </p>
         )}

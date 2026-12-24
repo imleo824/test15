@@ -149,7 +149,7 @@ const renderStackedTotalLabel = ({ x, y, width, value, index }: any) => {
       x={cx}
       y={y + 20}
       textAnchor="middle"
-      fill={isPeak ? "#faf9f6" : "#141413"}
+      fill={isPeak ? "#fcfcfb" : "#141413"}
       fontSize={13.5}
       fontWeight={isPeak || isLast ? 700 : 600}
       fontFamily="var(--font-sans, sans-serif)"
@@ -168,7 +168,7 @@ const renderQuarterTick = ({ x, y, payload }: any) => {
         y={0}
         dy={15}
         textAnchor="middle"
-        fill={isQ3 ? "#1b3b82" : "#292524"}
+        fill={isQ3 ? "#1a365d" : "#262523"}
         fontSize={14.5}
         fontWeight={isQ3 ? 700 : 600}
         fontFamily="var(--font-sans, sans-serif)"
@@ -181,7 +181,7 @@ const renderQuarterTick = ({ x, y, payload }: any) => {
           y={0}
           dy={32}
           textAnchor="middle"
-          fill="#1b3b82"
+          fill="#1a365d"
           fontSize={13}
           fontWeight={600}
           fontFamily="var(--font-sans, sans-serif)"
@@ -207,7 +207,7 @@ const renderOverallLineLabel = ({ x, y, value, index }: any) => {
       fontWeight={isFirst || isLast ? 700 : 600}
       fontFamily="var(--font-sans, sans-serif)"
       paintOrder="stroke fill"
-      stroke="#faf9f6"
+      stroke="#fcfcfb"
       strokeWidth={3.5}
       strokeLinejoin="round"
     >
@@ -227,12 +227,12 @@ const renderSystemLineLabel =
         x={x}
         y={position === "below" ? y + 20 : y - 12}
         textAnchor="middle"
-        fill="#1b3b82"
+        fill="#1a365d"
         fontSize={isFirst || isLast ? 13.5 : 13}
         fontWeight={isFirst || isLast ? 700 : 600}
         fontFamily="var(--font-sans, sans-serif)"
         paintOrder="stroke fill"
-        stroke="#faf9f6"
+        stroke="#fcfcfb"
         strokeWidth={3.5}
         strokeLinejoin="round"
       >
@@ -242,21 +242,21 @@ const renderSystemLineLabel =
   };
 
 const renderCustomLegend = () => (
-  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14.5px] text-[#292524]">
-    <div className="flex items-center gap-1.5 font-medium text-[#423e3a]">
-      <span className="h-2.5 w-2.5 bg-[#bfb7a8] shrink-0" />
+  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14.5px] text-[#262523]">
+    <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
+      <span className="h-2.5 w-2.5 bg-[#c7c4bc] shrink-0" />
       <span>总部差错金额（百万）</span>
     </div>
-    <div className="flex items-center gap-1.5 font-semibold text-[#1b3b82]">
-      <span className="h-2.5 w-2.5 bg-[#1b3b82] shrink-0" />
+    <div className="flex items-center gap-1.5 font-semibold text-[#1a365d]">
+      <span className="h-2.5 w-2.5 bg-[#1a365d] shrink-0" />
       <span>系统差错金额（百万）</span>
     </div>
     <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
       <span className="h-0.5 w-4 bg-[#141413] inline-block my-auto shrink-0" />
       <span>全盘总差错率</span>
     </div>
-    <div className="flex items-center gap-1.5 font-semibold text-[#1b3b82]">
-      <span className="w-4 border-t-2 border-dashed border-[#1b3b82] inline-block my-auto shrink-0" />
+    <div className="flex items-center gap-1.5 font-semibold text-[#1a365d]">
+      <span className="w-4 border-t border-[#e7e4de] inline-block my-auto shrink-0" />
       <span>系统总差错率</span>
     </div>
   </div>
@@ -281,7 +281,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
         "除 Q3 受世界杯影响阶段性反弹外，全年[[差错额与差错率整体呈下降趋势]]，审核质量持续向好。"
       )}
       bodyHeight="h-auto"
-      footnote="注：差错金额单位为百万。Q3 含世界杯期；Q4 为 10–12 月合计（外包清退完毕，系统直出占比 62.97%，12 月达 65.00%），其中 12 月差错金额暂按较 11 月总单量 -10%、差错率 -10%（11 月 × 0.81）测算，待月底结束后更新。"
+      footnote="注：差错金额单位为百万；12 月差错金额按较 11 月总单量 -10%、差错率 -10%（11 月 × 0.81）暂估。"
     >
       <div className="flex flex-col h-full justify-between">
         <div className="h-[340px] pt-1">
@@ -303,7 +303,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
                 yAxisId="left"
                 width={68}
                 stroke={chartColors.line}
-                tick={{ ...chartAxisTick, fill: "#423e3a", fontSize: 13.5, fontFamily: "var(--font-sans, sans-serif)" }}
+                tick={{ ...chartAxisTick, fill: "#52504c", fontSize: 13.5, fontFamily: "var(--font-sans, sans-serif)" }}
                 tickFormatter={(val) => `${val}`}
                 domain={[0, 24]}
                 ticks={[0, 6, 12, 18, 24]}
@@ -331,7 +331,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
                 dataKey="systemErrorMillion"
                 name="系统差错金额"
                 stackId="amount"
-                fill="#1b3b82"
+                fill="#1a365d"
                 radius={chartBarRadius.standard}
                 isAnimationActive={false}
               />
@@ -340,14 +340,14 @@ export const MonthlyQualityTrendChart: React.FC = () => {
                 dataKey="hqErrorMillion"
                 name="总部差错金额"
                 stackId="amount"
-                fill="#bfb7a8"
+                fill="#c7c4bc"
                 radius={chartBarRadius.standard}
                 isAnimationActive={false}
               >
                 {chartData.map((entry) => (
                   <Cell
                     key={`hq-cell-${entry.quarter}`}
-                    fill={entry.quarter === "26 Q3" ? "#6e675e" : "#bfb7a8"}
+                    fill={entry.quarter === "26 Q3" ? "#66635e" : "#c7c4bc"}
                   />
                 ))}
                 <LabelList dataKey="totalAmountLabel" content={renderStackedTotalLabel} />
@@ -360,7 +360,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
                 name="全盘总差错率"
                 stroke="#141413"
                 strokeWidth={2.5}
-                dot={{ r: 4.5, fill: "#faf9f6", stroke: "#141413", strokeWidth: 2.2 }}
+                dot={{ r: 4.5, fill: "#fcfcfb", stroke: "#141413", strokeWidth: 2.2 }}
                 activeDot={false}
                 isAnimationActive={false}
               >
@@ -372,10 +372,10 @@ export const MonthlyQualityTrendChart: React.FC = () => {
                 type="monotone"
                 dataKey="systemRate"
                 name="系统总差错率"
-                stroke="#1b3b82"
+                stroke="#1a365d"
                 strokeWidth={2.25}
                 strokeDasharray="5 3"
-                dot={{ r: 4, fill: "#faf9f6", stroke: "#1b3b82", strokeWidth: 2.2 }}
+                dot={{ r: 4, fill: "#fcfcfb", stroke: "#1a365d", strokeWidth: 2.2 }}
                 activeDot={false}
                 isAnimationActive={false}
               >

@@ -50,53 +50,57 @@ export const ReportCover: React.FC = () => {
   ];
 
   return (
-    <div className="report-cover-page pt-5 sm:pt-8 lg:pb-4 lg:min-h-[calc(100svh-112px)] print:min-h-0 flex flex-col justify-between gap-7">
-      {/* 上部：主标题 */}
-      <div className="pt-1">
-        <div className="flex flex-wrap items-baseline justify-between gap-4 pb-5 border-b-2 border-[#141413]">
-          <div className="report-cover-title-block">
-            <h1>{FA.reportTitle}</h1>
-          </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[15px] sm:text-[15.5px] text-[#423e3a] tabular-nums">
+    <div className="report-cover-page pt-8 sm:pt-12 lg:pb-6 lg:min-h-[calc(100svh-112px)] print:min-h-0 flex flex-col justify-between gap-12">
+      {/* 上部：经典出版物封面头（单一纯白纸面 + 1px 黑墨通栏线） */}
+      <div className="space-y-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 pb-3 border-b border-[#141413] text-[13.5px] text-[#52504c] tabular-nums">
+          <span className="tracking-[0.06em] uppercase font-semibold text-[#141413]">
+            年度风控治理报告
+          </span>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span>
-              统计周期 <strong className="font-semibold text-[#141413] ml-1.5">{FA.navTitle}（1–12月，12月暂估）</strong>
+              统计周期 <strong className="font-semibold text-[#141413] ml-1">{FA.navTitle}（1–12月，12月暂估）</strong>
             </span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true" className="text-[#d6d3cc]">|</span>
             <span>
-              报告日期 <strong className="font-semibold text-[#141413] ml-1.5">{FA.reportDate}</strong>
+              报告日期 <strong className="font-semibold text-[#141413] ml-1">{FA.reportDate}</strong>
             </span>
           </div>
         </div>
+
+        <div className="report-cover-title-block pt-4 pb-6">
+          <h1>{FA.reportTitle}</h1>
+        </div>
       </div>
 
-      {/* 下部：目录 */}
-      <div className="bg-[#efece4] border-t border-[#d9d2c5] px-6 sm:px-10 py-7 flex-1 flex flex-col justify-between gap-3">
-        <div className="flex items-baseline justify-between gap-4 pb-2 border-b border-[#d9d2c5]">
-          <span className="font-display text-[20px] font-bold tracking-[0.06em] text-[#141413]">
+      {/* 中部：无底色开放目录（靠排版比例、字距与 1px 水平细线构成书页感） */}
+      <div className="flex-1 flex flex-col justify-center">
+        <div className="flex items-baseline justify-between gap-4 pb-3 border-b border-[#141413]">
+          <span className="font-display text-[17px] font-bold tracking-[0.08em] text-[#141413]">
             目录
           </span>
-          <span className="text-[13.5px] text-[#4f4a45] tracking-[0.04em] hidden sm:inline tabular-nums">
+          <span className="text-[12.5px] text-[#66635e] tracking-[0.04em] hidden sm:inline tabular-nums">
             原则基准 · 组织支撑 · 系统承接 · 安全防线 · 演进目标
           </span>
         </div>
 
-        <div className="flex-1 flex flex-col justify-between divide-y divide-[#e5dfd4]">
+        <div className="divide-y divide-[#e7e4de] border-b border-[#141413]">
           {sections.map((section) => (
             <a
               key={section.id}
               href={`#section-${section.id}`}
-              className="group grid grid-cols-[52px_1fr] sm:grid-cols-[58px_86px_152px_1fr] items-baseline gap-x-4 sm:gap-x-6 py-5 sm:py-5.5 px-3 -mx-3 hover:bg-[#faf9f6] no-underline"
+              className="group grid grid-cols-[48px_1fr] sm:grid-cols-[56px_88px_156px_1fr] items-baseline gap-x-4 sm:gap-x-6 py-4.5 sm:py-5 no-underline"
             >
-              <span className="text-[15px] font-semibold text-[#4f4a45] group-hover:text-[#1b3b82] tabular-nums">
+              <span className="text-[14px] font-semibold text-[#52504c] group-hover:text-[#1a365d] tabular-nums">
                 {section.id}
               </span>
-              <span className="hidden sm:inline text-[13.5px] font-medium text-[#6e675e] whitespace-nowrap">
+              <span className="hidden sm:inline text-[12.5px] font-medium text-[#66635e] whitespace-nowrap">
                 {section.role}
               </span>
-              <span className="font-display text-[20px] sm:text-[21.5px] font-bold text-[#141413] group-hover:text-[#1b3b82] tracking-[-0.01em] leading-snug">
+              <span className="font-display text-[19px] sm:text-[20.5px] font-bold text-[#141413] group-hover:text-[#1a365d] tracking-[-0.01em] leading-snug">
                 {section.title}
               </span>
-              <span className="col-start-2 sm:col-start-auto text-[16px] sm:text-[17px] text-[#292524] leading-[1.68] mt-0.5 sm:mt-0">
+              <span className="col-start-2 sm:col-start-auto text-[15.5px] sm:text-[16px] text-[#262523] leading-[1.68] mt-0.5 sm:mt-0">
                 {highlightNumbers(section.thesis)}
               </span>
             </a>
@@ -104,13 +108,13 @@ export const ReportCover: React.FC = () => {
         </div>
       </div>
 
-      {/* 全局汇报口径与阅读提示（收敛分散声明，方便投屏前统一预期） */}
-      <div className="pt-3 border-t border-[#d9d2c5] flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 text-[14px] text-[#423e3a] tabular-nums">
+      {/* 底部：极简阅读提示页脚 */}
+      <div className="pt-4 border-t border-[#d6d3cc] flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 text-[13px] text-[#52504c] tabular-nums">
         <p className="report-no-underline leading-relaxed">
           <strong className="font-semibold text-[#141413] mr-2">汇报主线</strong>
           先纠偏考核与风控理念（0.1），再落到组织精简（1.0）、系统承接（2.0–3.0）与四层安全防线（4.0），最后明确后续补短板与防 AI 新手段排期（5.0）。
         </p>
-        <span className="shrink-0 whitespace-nowrap text-[#4f4a45]">
+        <span className="shrink-0 whitespace-nowrap text-[#66635e]">
           12 月数据为暂估口径 · 【待补充】项保留待定
         </span>
       </div>

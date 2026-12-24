@@ -16,10 +16,10 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-0.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "年度目标：在提升[[信息安全]]的前提下，以[[更少人力、更低差错、更短耗时]]完成审核。围绕改考核、上系统、管安全三项工作，从「人力堆叠」转向[[「低风险直接出、高风险人复核、分层管控安全」]]。"
+            "年度目标：在提升[[信息安全]]的前提下，以[[更少人力、更低差错、更短耗时]]完成审核。围绕改考核、上系统、管安全三项工作，从「人力堆叠」转向「系统主导」的[[「低风险直接出、高风险人复核、分层管控安全」]]。"
           )}
         >
-          <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">0.0</span>年度总结
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">0.0</span>年度总结
         </ChapterTitle>
         <AnnualSummarySection />
       </section>
@@ -35,7 +35,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
             "清退外包 [[131 人]]、远程 [[19 人]]、低效 [[9 人]]（Q1 → Q4 净减 [[159 人]]），调整为[[按组考核质量和效率]]；系统识别订单风险程度，[[低风险直接出，高风险交由场地全职复核]]。"
           )}
         >
-          <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">1.0</span>组织升级
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">1.0</span>组织升级
         </ChapterTitle>
         <PersonnelDistribution />
       </section>
@@ -47,7 +47,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
             "针对人工管理难、差错高和尺度波动的问题，今年[[从系统切入]]，完善流程并补充策略，提升系统出单比例，[[人力集中处理高危与疑难单]]。"
           )}
         >
-          <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">2.0</span>会员云盾审核
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">2.0</span>会员云盾审核
         </ChapterTitle>
         <SystemAuditEvolutionSection />
       </section>
@@ -59,7 +59,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
             "针对人工对接和线下汇总带来的违规审核与信息安全风险，今年先[[完成随机派单、线上留痕与数据补齐]]；下一步提升机审准确率，[[达标后启用违规预警]]。"
           )}
         >
-          <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">3.0</span>代理云盾审核
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">3.0</span>代理云盾审核
         </ChapterTitle>
         <AgentCloudShieldSection />
       </section>
@@ -71,7 +71,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
             "针对跨部门权限过宽、字段分散和线下流转风险，今年[[按四层架构梳理权限、字段与工单]]，L2/L3 已日常运行，L0/L1 按计划推进，[[减少高敏信息暴露与无痕流转]]。"
           )}
         >
-          <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">4.0</span>信息安全
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">4.0</span>信息安全
         </ChapterTitle>
         <SafetyComplianceSection />
       </section>
@@ -83,7 +83,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
             "云盾与信息安全主干框架已建立，后续[[在既有框架下补齐短板]]，跟踪 AI 实时套利等新型手段，[[向「稳定期」推进]]。"
           )}
         >
-          <span className="text-[#1b3b82] mr-2.5 tabular-nums font-sans">5.0</span>后续计划
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">5.0</span>后续计划
         </ChapterTitle>
         <FuturePlansSection />
       </section>

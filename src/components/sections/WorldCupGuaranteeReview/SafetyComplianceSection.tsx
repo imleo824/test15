@@ -37,20 +37,7 @@ const safetyProblems: ConciseStageBlock = {
 const safetyStrategies: ConciseStageBlock = {
   summary:
     "按[[「L0 源头权限 — L1 信息管理 — L2 工单流转 — L3 独立巡检」]]四层推进，实现敏感信息与高敏流转的统一管控。",
-  points: [
-    {
-      label: "权限分层、字段统一",
-      text: "将 [[L0 权限划分为三档]]（长期/绑定/凭单），收回非核心岗位查看权，统一跨系统敏感字段。",
-    },
-    {
-      label: "关群走单、源头减单",
-      text: "关闭[[非必要对接群]]，高敏业务转入后台工单留痕，并从源头减少无效咨询单。",
-    },
-    {
-      label: "专人巡检、违纪必究",
-      text: "设立[[专职敏感组与稽查组]]，每日巡检日志、聊天记录与钓鱼风险，查实即追责处置。",
-    },
-  ],
+  points: [],
 };
 
 const safetyOutcomes: ConciseStageBlock = {
@@ -91,7 +78,7 @@ const safetyScorecards: SafetyScorecard[] = [
   {
     index: "02",
     title: "信息防护（收敛防漏）",
-    accentClass: "text-[#1b3b82]",
+    accentClass: "text-[#1a365d]",
     headline: "-98%+",
     headlineLabel: "明文回显日均降幅",
     rows: [
@@ -103,7 +90,7 @@ const safetyScorecards: SafetyScorecard[] = [
   {
     index: "03",
     title: "操作纠偏（错派压降）",
-    accentClass: "text-[#0f766e]",
+    accentClass: "text-[#1a365d]",
     headline: "-92.8%",
     headlineLabel: "红利类型错派下降",
     rows: [
@@ -115,7 +102,7 @@ const safetyScorecards: SafetyScorecard[] = [
   {
     index: "04",
     title: "独立稽查（挽损止损）",
-    accentClass: "text-[#9a3412]",
+    accentClass: "text-[#8c2d19]",
     headline: "63,423 U",
     headlineLabel: "全年累计挽损与罚没",
     rows: [
@@ -137,12 +124,16 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
   {
     index: "01",
     title: "全站后台数据导出频次",
-    accentClass: "text-[#1b3b82]",
+    accentClass: "text-[#1a365d]",
     quarterlyTrend: {
       unit: "次",
       chartType: "bar",
-      seriesLabel: "全站后台数据导出频次（监测内未发现泄露）",
+      seriesLabel: "导出频次（次）",
+      caveat: "监测范围内未发现泄露",
       yDomain: [0, 68000],
+      yTickFormatter: (v: number) => (v === 0 ? "0" : `${(v / 10000).toFixed(1)}万`),
+      showYAxis: true,
+      accentTone: "blue",
       data: [
         { quarter: "26 Q2", value: 55017, displayValue: "55,017次" },
         { quarter: "26 Q3", value: 43087, displayValue: "43,087次" },
@@ -152,14 +143,16 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
   },
   {
     index: "02",
-    title: "红利错派金额走势",
-    accentClass: "text-[#0f766e]",
+    title: "红利错派金额走势（同轴万元）",
+    accentClass: "text-[#1a365d]",
     quarterlyTrend: {
       unit: "万元",
-      chartType: "barLine",
+      chartType: "groupedBar",
       seriesLabels: ["红利类型错派(万)", "红利流水错派(万)"],
-      yDomain: [0, 82],
-      secondaryYDomain: [-18, 22],
+      caveat: "共享 0–44 万纵轴",
+      yDomain: [0, 44],
+      yTickFormatter: (v: number) => `${v}`,
+      showYAxis: true,
       data: [
         { quarter: "26 Q2", value: 36.69, displayValue: "36.69万", secondaryValue: 6.79, secondaryDisplayValue: "6.79万" },
         { quarter: "26 Q3", value: 3.73, displayValue: "3.73万", secondaryValue: 17.13, secondaryDisplayValue: "17.13万" },
@@ -170,12 +163,16 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
   {
     index: "03",
     title: "L3 稽查处置挽损构成",
-    accentClass: "text-[#9a3412]",
+    accentClass: "text-[#8c2d19]",
     quarterlyTrend: {
       unit: "U",
       chartType: "bar",
-      seriesLabel: "L3 稽查处置挽损构成（U）",
-      yDomain: [0, 78000],
+      seriesLabel: "挽损与罚没（U）",
+      caveat: "全年合计 192 人",
+      yDomain: [0, 76000],
+      yTickFormatter: (v: number) => (v === 0 ? "0" : `${(v / 10000).toFixed(1)}万`),
+      showYAxis: true,
+      accentTone: "alert",
       data: [
         { quarter: "严重违规(16人)", value: 32799, displayValue: "32,799 U" },
         { quarter: "纪律罚没(176人)", value: 30624, displayValue: "30,624 U" },
@@ -193,43 +190,50 @@ export const SafetyComplianceSection: React.FC = () => {
         sectionIdPrefix="4.0"
         problems={safetyProblems}
         strategies={safetyStrategies}
+        strategyChildren={<SafetyArchitectureDiagram />}
         outcomes={safetyOutcomes}
         outcomeChildren={
           <section id="section-4.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
-            {/* 四栏成果记分卡（统一暖纸面分栏带，细线分隔消除独立小框堆叠） */}
-            <div className="border-t-2 border-t-[#1b3b82] bg-[#efece4] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#d9d2c5] items-stretch tabular-nums">
-              {safetyScorecards.map((card) => (
+            {/* 四栏成果账本（极简开放纸面分栏，仅用上下细规则线与竖线分界） */}
+            <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#d6d3cc] bg-[#fcfcfb] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#e7e4de] items-stretch tabular-nums">
+              {safetyScorecards.map((card, idx) => (
                 <div
                   key={card.index}
-                  className="p-5 flex flex-col justify-between gap-4 min-w-0"
+                  className={`py-5 ${
+                    idx === 0
+                      ? "xl:pr-5 md:pr-5"
+                      : idx === 3
+                        ? "xl:pl-5 md:pl-5"
+                        : "xl:px-5 md:px-5"
+                  } flex flex-col justify-between gap-4 min-w-0`}
                 >
                   <div className="space-y-4">
-                    <div className="text-[15px] font-bold text-[#141413] flex items-baseline whitespace-nowrap">
-                      <span className={`${card.accentClass} text-[13.5px] font-bold mr-1.5 shrink-0`}>
+                    <div className="text-[14.5px] font-bold text-[#141413] flex items-baseline whitespace-nowrap">
+                      <span className={`${card.accentClass} text-[13px] font-bold mr-1.5 shrink-0`}>
                         {card.index}
                       </span>
                       <span>{card.title}</span>
                     </div>
 
                     <div className="space-y-1">
-                      <div className={`text-[30px] sm:text-[32px] font-bold leading-none tracking-tight whitespace-nowrap ${card.accentClass}`}>
+                      <div className={`text-[28px] sm:text-[30px] font-bold leading-none tracking-tight whitespace-nowrap ${card.accentClass}`}>
                         {card.headline}
                       </div>
-                      <div className="text-[13.5px] text-[#423e3a]">
+                      <div className="text-[13px] text-[#52504c]">
                         {card.headlineLabel}
                       </div>
                     </div>
 
-                    <div className="border-t border-[#d9d2c5] pt-3.5 space-y-3">
+                    <div className="border-t border-[#e7e4de] pt-3 space-y-2.5">
                       {card.rows.map((row) => (
                         <div key={`${card.index}-${row.label}`} className="space-y-0.5">
-                          <div className="flex items-baseline justify-between gap-2 text-[13.5px]">
-                            <span className="font-medium text-[#423e3a]">{row.label}</span>
+                          <div className="flex items-baseline justify-between gap-2 text-[13px]">
+                            <span className="font-medium text-[#52504c]">{row.label}</span>
                             <span className={`font-semibold whitespace-nowrap ${card.accentClass}`}>
                               {row.delta}
                             </span>
                           </div>
-                          <div className="text-[15px] font-bold text-[#141413] whitespace-nowrap">
+                          <div className="text-[14.5px] font-bold text-[#141413] whitespace-nowrap">
                             {row.value}
                           </div>
                         </div>
@@ -237,27 +241,36 @@ export const SafetyComplianceSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <p className="text-[13.5px] text-[#423e3a] leading-[1.62] pt-3 border-t border-[#d9d2c5]">
+                  <p className="text-[13px] text-[#52504c] leading-[1.6] pt-3 border-t border-[#e7e4de]">
                     {highlightNumbers(card.note)}
                   </p>
                 </div>
               ))}
             </div>
 
-            {/* 三项核心趋势与构成图（统一三栏细线带，与上方成果带对齐） */}
-            <div className="bg-[#efece4] border-t-2 border-t-[#141413] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#d9d2c5]">
-              {safetyTrendPanels.map((panel) => (
-                <div key={panel.index} className="p-4 sm:p-5 flex flex-col gap-3 min-w-0">
-                  <div className="text-[15.5px] font-bold text-[#141413] flex items-baseline">
-                    <span className={`${panel.accentClass} text-[13.5px] font-bold mr-1.5 tabular-nums`}>
+            {/* 三项核心趋势与构成图（独立单轴/同轴零起点图表，消除双轴失真） */}
+            <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5 grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#e7e4de]">
+              {safetyTrendPanels.map((panel, idx) => (
+                <div
+                  key={panel.index}
+                  className={`py-4 lg:py-0 ${
+                    idx === 0
+                      ? "lg:pr-5"
+                      : idx === 2
+                        ? "lg:pl-5"
+                        : "lg:px-5"
+                  } flex flex-col gap-3 min-w-0`}
+                >
+                  <div className="text-[15px] font-bold text-[#141413] flex items-baseline">
+                    <span className={`${panel.accentClass} text-[13px] font-bold mr-1.5 tabular-nums`}>
                       {panel.index}
                     </span>
                     <span>{panel.title}</span>
                   </div>
-                  <div className="min-w-0">
+                  <div className="min-w-0 bg-transparent pt-2">
                     <QuarterlyTrendChart
                       config={panel.quarterlyTrend}
-                      heightClass="h-[180px] sm:h-[192px]"
+                      heightClass="h-[190px] sm:h-[202px]"
                     />
                   </div>
                 </div>
@@ -271,8 +284,6 @@ export const SafetyComplianceSection: React.FC = () => {
           { label: "4.3 L2 流转管控", href: "#section-4.3" },
           { label: "4.4 L3 独立监督", href: "#section-4.4" },
         ]}
-        detailSummary="按[[「L0 源头控制 — L1 信息管理 — L2 流转管控 — L3 独立监督」]]四层说明安全防线总览及 4.1–4.4 明细。"
-        detailChildren={<SafetyArchitectureDiagram />}
       />
 
       {/* 4.1 L0 源头控制 · 权限模式升级 */}

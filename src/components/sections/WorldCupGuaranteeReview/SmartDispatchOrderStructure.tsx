@@ -45,20 +45,20 @@ const CustomTooltip = ({ active, payload, label }: any) => {
     const ordered = [...payload].reverse();
     return (
       <div style={chartTooltipStyle} className="p-3.5 space-y-2 min-w-[220px]">
-        <div className="border-b border-[#d9d2c5] pb-1.5 font-semibold text-[#141413] text-[15px]">
+        <div className="border-b border-[#d6d3cc] pb-1.5 font-semibold text-[#141413] text-[15px]">
           {label} · 审单主体结构
         </div>
         <div className="space-y-1 text-[14px] tabular-nums">
           {ordered.map((item: any) => (
             <div key={item.dataKey} className="flex items-center justify-between gap-4">
-              <span className="flex items-center gap-1.5 text-[#292524]">
+              <span className="flex items-center gap-1.5 text-[#262523]">
                 <span
                   className="w-2.5 h-2.5 shrink-0"
                   style={{ backgroundColor: item.color }}
                 />
                 <span>{item.name}</span>
               </span>
-              <span className={`font-semibold ${item.dataKey === "system" ? "text-[#1b3b82]" : "text-[#141413]"}`}>
+              <span className={`font-semibold ${item.dataKey === "system" ? "text-[#1a365d]" : "text-[#141413]"}`}>
                 {Number(item.value).toFixed(2)}%
               </span>
             </div>
@@ -138,7 +138,7 @@ const renderOutsourceTopLabel = (props: any) => {
       x={centerX}
       y={y + height / 2 + 4.5}
       textAnchor="middle"
-      fill="#292524"
+      fill="#262523"
       fontSize={13}
       fontWeight={600}
       fontFamily="var(--font-sans, sans-serif)"
@@ -149,17 +149,17 @@ const renderOutsourceTopLabel = (props: any) => {
 };
 
 const renderStackedLegend = () => (
-  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14.5px] text-[#292524]">
+  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14.5px] text-[#262523]">
     <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
-      <span className="h-2.5 w-2.5 bg-[#1b3b82] shrink-0" />
+      <span className="h-2.5 w-2.5 bg-[#1a365d] shrink-0" />
       <span>系统审核（1–8 月加权均值 47.56% → 12 月 65.00%）</span>
     </div>
-    <div className="flex items-center gap-1.5 font-medium text-[#423e3a]">
-      <span className="h-2.5 w-2.5 bg-[#4f4a45] shrink-0" />
+    <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
+      <span className="h-2.5 w-2.5 bg-[#52504c] shrink-0" />
       <span>总部审核（1–8 月加权均值 42.11% → 12 月 35.00%）</span>
     </div>
-    <div className="flex items-center gap-1.5 font-medium text-[#423e3a]">
-      <span className="h-2.5 w-2.5 bg-[#bfb7a8] shrink-0" />
+    <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
+      <span className="h-2.5 w-2.5 bg-[#c7c4bc] shrink-0" />
       <span>外包审核（1–8 月加权均值 10.33% → 12 月 0.00%）</span>
     </div>
   </div>
@@ -206,25 +206,25 @@ export const SmartDispatchOrderStructure: React.FC = () => {
                 dataKey="system"
                 name="系统审核"
                 stackId="share"
-                fill="#1b3b82"
+                fill="#1a365d"
                 isAnimationActive={false}
               >
-                <LabelList dataKey="system" content={renderInnerStackLabel(28, "#faf9f6")} />
+                <LabelList dataKey="system" content={renderInnerStackLabel(28, "#fcfcfb")} />
               </Bar>
               <Bar
                 dataKey="hq"
                 name="总部审核"
                 stackId="share"
-                fill="#4f4a45"
+                fill="#52504c"
                 isAnimationActive={false}
               >
-                <LabelList dataKey="hq" content={renderInnerStackLabel(28, "#faf9f6")} />
+                <LabelList dataKey="hq" content={renderInnerStackLabel(28, "#fcfcfb")} />
               </Bar>
               <Bar
                 dataKey="outsource"
                 name="外包审核"
                 stackId="share"
-                fill="#bfb7a8"
+                fill="#c7c4bc"
                 isAnimationActive={false}
               >
                 <LabelList dataKey="outsource" content={renderOutsourceTopLabel} />

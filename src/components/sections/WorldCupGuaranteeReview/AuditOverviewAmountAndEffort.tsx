@@ -48,8 +48,8 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
 
   const getQuarterFill = (quarter: string) => {
     if (quarter === "q4") return chartColors.blue;
-    if (quarter === "q3") return "#4f4a45";
-    return "#bfb7a8";
+    if (quarter === "q3") return "#52504c";
+    return "#c7c4bc";
   };
 
   const renderTopLabel =
@@ -73,11 +73,11 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
     <div id="section-audit-amount-effort" className="report-module-stack scroll-mt-18">
       <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-1">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-[14px] font-bold text-[#1b3b82] tabular-nums">01</span>
+          <span className="text-[14px] font-bold text-[#1a365d] tabular-nums">01</span>
           <h4 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tracking-tight">
             拦截金额与处理时效
           </h4>
-          <span className="text-[14px] font-medium text-[#423e3a]">1–12 月全口径 · 亿元 / 万单</span>
+          <span className="text-[14px] font-medium text-[#52504c]">1–12 月全口径 · 亿元 / 万单</span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={0} />
       </div>
@@ -91,52 +91,52 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       </div>
 
       {/* 三项关键锚点（先看起止幅度，再看月度走势） */}
-      <div className="bg-[#efece4] border-t-2 border-t-[#141413] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#d9d2c5] tabular-nums">
+      <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#d6d3cc] tabular-nums">
         <div className="px-6 py-4.5 space-y-1">
-          <div className="text-[13.5px] font-medium text-[#423e3a]">季度拦截金额（Q3 峰值 → Q4）</div>
+          <div className="text-[13.5px] font-medium text-[#52504c]">季度拦截金额（Q3 峰值 → Q4）</div>
           <div className="flex items-baseline gap-2">
-            <span className="text-[17px] font-semibold text-[#4f4a45]">2.98 亿</span>
-            <span className="text-[14px] text-[#4f4a45]">→</span>
-            <strong className="text-[22px] sm:text-[24px] font-bold text-[#1b3b82] leading-none">2.48 亿</strong>
+            <span className="text-[17px] font-semibold text-[#52504c]">2.98 亿</span>
+            <span className="text-[14px] text-[#52504c]">→</span>
+            <strong className="text-[22px] sm:text-[24px] font-bold text-[#1a365d] leading-none">2.48 亿</strong>
           </div>
-          <div className="text-[13px] text-[#423e3a]">Q1 2.41 亿 · Q2 2.72 亿 · 12 月暂估</div>
+          <div className="text-[13px] text-[#52504c]">Q1 2.41 亿 · Q2 2.72 亿 · 12 月暂估</div>
         </div>
 
         <div className="px-6 py-4.5 space-y-1">
-          <div className="text-[13.5px] font-medium text-[#423e3a]">人工审单量（7 月峰值 → 12 月）</div>
+          <div className="text-[13.5px] font-medium text-[#52504c]">人工审单量（7 月峰值 → 12 月）</div>
           <div className="flex items-baseline gap-2">
-            <span className="text-[17px] font-semibold text-[#4f4a45]">329.37 万</span>
-            <span className="text-[14px] text-[#4f4a45]">→</span>
-            <strong className="text-[22px] sm:text-[24px] font-bold text-[#1b3b82] leading-none">160.48 万</strong>
+            <span className="text-[17px] font-semibold text-[#52504c]">329.37 万</span>
+            <span className="text-[14px] text-[#52504c]">→</span>
+            <strong className="text-[22px] sm:text-[24px] font-bold text-[#1a365d] leading-none">160.48 万</strong>
           </div>
-          <div className="text-[13px] text-[#423e3a]">降幅 -51.3%（占 12 月总单量 35.0%）</div>
+          <div className="text-[13px] text-[#52504c]">降幅 -51.3%（占 12 月总单量 35.0%）</div>
         </div>
 
         <div className="px-6 py-4.5 space-y-1">
-          <div className="text-[13.5px] font-medium text-[#423e3a]">人工单均处理时长（12 月）</div>
+          <div className="text-[13.5px] font-medium text-[#52504c]">人工单均处理时长（12 月）</div>
           <div className="flex items-baseline gap-2">
             <strong className="text-[22px] sm:text-[24px] font-bold text-[#141413] leading-none">09:45</strong>
-            <span className="text-[13.5px] font-semibold text-[#0f766e]">≤ 10 分钟目标</span>
+            <span className="text-[13.5px] font-semibold text-[#1a365d]">≤ 10 分钟目标</span>
           </div>
-          <div className="text-[13px] text-[#423e3a]">26 Q4 季均 9.97 分（高危疑难单为主）</div>
+          <div className="text-[13px] text-[#52504c]">26 Q4 季均 9.97 分（高危疑难单为主）</div>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-1">
         <ReportChartCard
           title="拦截金额（亿元）"
-          value={<span className="text-[#1b3b82]">26 Q4 2.48 亿</span>}
+          value={<span className="text-[#1a365d]">26 Q4 2.48 亿</span>}
           bodyHeight="h-[320px]"
           legend={
             <ReportChartLegend
               items={[
-                { label: "Q1–Q2（2.41 亿 / 2.72 亿）", color: "#bfb7a8", shape: "rect" },
-                { label: "Q3 峰值（2.98 亿）", color: "#4f4a45", shape: "rect" },
+                { label: "Q1–Q2（2.41 亿 / 2.72 亿）", color: "#c7c4bc", shape: "rect" },
+                { label: "Q3 峰值（2.98 亿）", color: "#52504c", shape: "rect" },
                 { label: "Q4 回落（2.48 亿）", color: chartColors.blue, shape: "rect" },
               ]}
             />
           }
-          footnote="注：26 Q1（2.410 亿）→ Q2（2.724 亿）→ Q3（2.977 亿）到峰后，Q4 回落至 2.476 亿（图显约 2.48 亿）；12 月按较 11 月总单量 -10% 暂估，待月底结束后更新。"
+          footnote="注：12 月按较 11 月总单量 -10% 暂估。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={amountData} margin={{ top: 38, right: 12, left: 12, bottom: 10 }}>
@@ -174,19 +174,19 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
 
         <ReportChartCard
           title="人工审单量与单均时长（万单 / 分:秒）"
-          value={<span className="text-[#1b3b82]">12月 09:45</span>}
+          value={<span className="text-[#1a365d]">12月 09:45</span>}
           bodyHeight="h-[320px]"
           legend={
             <ReportChartLegend
               items={[
-                { label: "Q1–Q2 审单量", color: "#bfb7a8", shape: "rect" },
-                { label: "Q3 审单量", color: "#4f4a45", shape: "rect" },
+                { label: "Q1–Q2 审单量", color: "#c7c4bc", shape: "rect" },
+                { label: "Q3 审单量", color: "#52504c", shape: "rect" },
                 { label: "Q4 审单量", color: chartColors.blue, shape: "rect" },
                 { label: "人工单均时长", color: chartSeriesColors.trend, shape: "line" },
               ]}
             />
           }
-          footnote="注：12 月人工审单降至 160.48 万单（占总单量 35.0%，12 月按较 11 月总单量 -10% 暂估，月底结束后更新）；专审高危单均长 09:45，26 Q4 季均 9.97 分。"
+          footnote="注：12 月按较 11 月总单量 -10% 暂估。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={effortData} margin={{ top: 46, right: 12, left: 12, bottom: 10 }}>
@@ -230,7 +230,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 stroke={chartSeriesColors.trend}
                 strokeWidth={2.5}
                 isAnimationActive={false}
-                dot={{ r: 3.5, fill: "#faf9f6", stroke: chartSeriesColors.trend, strokeWidth: 2 }}
+                dot={{ r: 3.5, fill: "#fcfcfb", stroke: chartSeriesColors.trend, strokeWidth: 2 }}
                 label={({ x, y, index }) => (
                   <text
                     x={x}

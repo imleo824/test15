@@ -13,7 +13,7 @@ interface ActionPlanRow {
   milestone: string;
 }
 
-const actionPlanRows: ActionPlanRow[] = [
+const committedPlanRows: ActionPlanRow[] = [
   {
     track: "01 会员云盾调优",
     task: "校准规则并补盲区",
@@ -26,23 +26,14 @@ const actionPlanRows: ActionPlanRow[] = [
   {
     track: "02 代理云盾调优",
     task: "自动佣金审核准确率提升",
-    status: "1.0 运行中",
+    status: "运行中",
     statusTone: "active",
-    action: "已完成随机派单、线下数据全量上云及自动审核 1.0 上线；下阶段继续优化佣金审核策略并交叉比对人工审核。",
+    action: "已完成随机派单、线下数据全量上云及自动审核上线；下阶段继续优化佣金审核策略并交叉比对人工审核。",
     closureTarget: "系统自动审核准确率[[稳定达到高精度标准]]，减少人力依赖并据此启用违规预警。",
     milestone: "待会员云盾稳定后接入结果",
   },
   {
-    track: "03 流水与规则清理",
-    task: "修准流水并清理线下规则",
-    status: "待技术/规则清理",
-    statusTone: "pending",
-    action: "联合研发校准系统「已完成流水」计算偏差（历史遗留问题），同时清理[[口头/线下特殊规则]]（如代存算红利、额外流水等）。",
-    closureTarget: "减少因流水口径偏差造成的无效人工核对与误判（11 月人工剔除流水差错率为 [[0.171%]]，含流水为 [[0.764%]]）。",
-    milestone: "[[27 Q1]] 完成",
-  },
-  {
-    track: "04 信息安全加固",
+    track: "03 信息安全加固",
     task: "推广 L0 权限与统一 L1 字段",
     status: "试点已上线 · 待扩面",
     statusTone: "pending",
@@ -50,23 +41,37 @@ const actionPlanRows: ActionPlanRow[] = [
     closureTarget: "执行[[「按绑定、按单开权限、完结即收回」]]，减少跨系统漏管。",
     milestone: "WH 已上线 · [[27 Q1]] 扩面",
   },
+];
+
+interface EmergingRiskRow {
+  code: string;
+  title: string;
+  status: string;
+  mechanism: string;
+  defenseGoal: string;
+  coordination: string;
+}
+
+const emergingAiRisks: EmergingRiskRow[] = [
   {
-    track: "05 新型违规手段",
-    task: "应对 AI 实时动态算率套利",
+    code: "04-A",
+    title: "应对 AI 实时动态算率套利",
     status: "前瞻预警 · 待协同",
-    statusTone: "pending",
-    action: "重点关注 AI 新型手段：针对并非提前固定结果、存在操作空间的实时局（如[[轮盘、21 点]]等），AI 可基于实时数据与状态[[动态计算概率]]，比传统外挂更难发现；需联合 [[B 端游戏侧]]评估应对措施。",
-    closureTarget: "补齐对[[实时动态策略型违规]]的识别能力，推动 B 端游戏本身建立风控前置与反制机制。",
-    milestone: "待专题立项 · 协同 B 端",
+    mechanism:
+      "重点关注 AI 新型手段：针对并非提前固定结果、存在操作空间的实时局（如[[轮盘、21 点]]等），AI 可基于实时数据与状态[[动态计算概率]]，比传统外挂更难发现；需联合 [[B 端游戏侧]]评估应对措施。",
+    defenseGoal:
+      "补齐对[[实时动态策略型违规]]的识别能力，推动 B 端游戏本身建立风控前置与反制机制。",
+    coordination: "待专题立项 · 协同 B 端",
   },
   {
-    track: "05 新型违规手段",
-    task: "防范 AI 直接接管电脑操作",
+    code: "04-B",
+    title: "防范 AI 直接接管电脑操作",
     status: "前瞻预警 · 待评估",
-    statusTone: "pending",
-    action: "类似 [[OpenAI Skydive]] 这类实时看屏并接管键鼠的 AI 能力，可直接操控电脑完成多步骤真实操作，[[行为更接近真人、传统脚本特征难识别]]，是后续需要重点防范的新场景。",
-    closureTarget: "提前研究针对[[AI 接管式操作]]的行为识别与反制思路，降低传统脚本检测失效的风险。",
-    milestone: "待专题立项 · 持续跟进",
+    mechanism:
+      "类似 [[OpenAI Skydive]] 这类实时看屏并接管键鼠的 AI 能力，可直接操控电脑完成多步骤真实操作，[[行为更接近真人、传统脚本特征难识别]]，是后续需要重点防范的新场景。",
+    defenseGoal:
+      "提前研究针对[[AI 接管式操作]]的行为识别与反制思路，降低传统脚本检测失效的风险。",
+    coordination: "待专题立项 · 持续跟进",
   },
 ];
 
@@ -118,10 +123,10 @@ export const FuturePlansSection: React.FC = () => {
         <InterceptionScissorValidation />
       </div>
 
-      {/* 5.2 近期重点：季度泳道路线图（去重整合原 5 栏卡片与总表） */}
+      {/* 5.2 近期重点：双轨分离（既定落地排期 vs 新兴风险雷达） */}
       <div id="section-5.2" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="5.2 近期重点：规则调优、短板清理与安全加固"
+          title="5.2 近期重点"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={1} />}
         />
 
@@ -133,76 +138,73 @@ export const FuturePlansSection: React.FC = () => {
           </p>
         </div>
 
-        {/* 推进节奏（直接列示 27 Q1 / Q2 / Q3 目标） */}
-        <div className="border-t-2 border-t-[#1b3b82] pt-4 space-y-3.5 tabular-nums">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="text-[15.5px] font-bold text-[#141413]">
-              推进节奏
-            </span>
-            <span className="text-[13.5px] text-[#423e3a]">
-              27 Q1–Q3 分阶段明确达成目标
-            </span>
+        {/* 1. 推进节奏（直接列示 27 Q1 / Q2 / Q3 明确达成目标） */}
+        <div className="report-exhibit-band space-y-3 tabular-nums">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1.5 border-b border-[#141413]">
+            <span className="text-[16px] font-bold text-[#141413]">
+              表 5.2-A · 推进节奏
+            </span>        
           </div>
 
-          <div className="overflow-x-auto border-y border-[#d9d2c5]">
-            <table className="w-full min-w-[760px] border-collapse text-left bg-[#faf9f6]">
+          <div className="overflow-x-auto border-b border-[#141413]">
+            <table className="w-full min-w-[740px] border-collapse text-left bg-[#fcfcfb]">
               <thead>
-                <tr className="border-b border-[#d9d2c5] bg-[#efece4] text-[13.5px] font-bold text-[#423e3a]">
+                <tr className="border-b border-[#c7c4bc] bg-transparent text-[13px] font-bold text-[#52504c]">
                   <th className="w-[19%] px-4 py-2.5">事项</th>
-                  <th className="w-[27%] px-4 py-2.5 border-l border-[#d9d2c5]">27 Q1 目标</th>
-                  <th className="w-[27%] px-4 py-2.5 border-l border-[#d9d2c5]">27 Q2 目标</th>
-                  <th className="w-[27%] px-4 py-2.5 border-l border-[#d9d2c5]">27 Q3 目标</th>
+                  <th className="w-[27%] px-4 py-2.5 border-l border-[#e7e4de]">27 Q1 目标</th>
+                  <th className="w-[27%] px-4 py-2.5 border-l border-[#e7e4de]">27 Q2 目标</th>
+                  <th className="w-[27%] px-4 py-2.5 border-l border-[#e7e4de]">27 Q3 目标</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e5dfd4]">
+              <tbody className="divide-y divide-[#e7e4de]">
                 {roadmapTargets.map((row) => (
                   <tr key={row.item}>
                     <td className="px-4 py-3.5 text-[15px] font-bold text-[#141413] whitespace-nowrap">
-                      <span className="text-[#1b3b82] text-[13.5px] font-semibold mr-2">
+                      <span className="text-[#1a365d] text-[13px] font-semibold mr-2">
                         {row.index}
                       </span>
                       {row.item}
                     </td>
-                    <td className="px-4 py-3.5 border-l border-[#e5dfd4]">
+                    <td className="px-4 py-3.5 border-l border-[#e7e4de]">
                       <div className="flex flex-wrap items-baseline gap-2">
                         <span
                           className={
                             row.q1Highlight
-                              ? "text-[22px] font-bold text-[#1b3b82] leading-none"
-                              : "text-[15px] font-semibold text-[#141413]"
+                              ? "text-[22px] font-bold text-[#1a365d] leading-none"
+                              : "text-[14.5px] font-semibold text-[#141413]"
                           }
                         >
                           {row.q1}
                         </span>
                         {row.q1Sub && (
-                          <span className="text-[13px] text-[#423e3a]">{row.q1Sub}</span>
+                          <span className="text-[12.5px] text-[#52504c]">{row.q1Sub}</span>
                         )}
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 border-l border-[#e5dfd4]">
+                    <td className="px-4 py-3.5 border-l border-[#e7e4de]">
                       <div className="flex flex-wrap items-baseline gap-2">
                         <span
                           className={
                             row.q2Highlight
-                              ? "text-[22px] font-bold text-[#0f766e] leading-none"
+                              ? "text-[22px] font-bold text-[#1a365d] leading-none"
                               : row.q2 === "—"
-                                ? "text-[15px] text-[#8a8275]"
-                                : "text-[15px] font-semibold text-[#141413]"
+                                ? "text-[14.5px] text-[#787570]"
+                                : "text-[14.5px] font-semibold text-[#141413]"
                           }
                         >
                           {row.q2}
                         </span>
                         {row.q2Sub && (
-                          <span className="text-[13px] text-[#423e3a]">{row.q2Sub}</span>
+                          <span className="text-[12.5px] text-[#52504c]">{row.q2Sub}</span>
                         )}
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 border-l border-[#e5dfd4]">
+                    <td className="px-4 py-3.5 border-l border-[#e7e4de]">
                       <span
                         className={
                           row.q3 === "—"
-                            ? "text-[15px] text-[#8a8275]"
-                            : "text-[15px] font-semibold text-[#141413]"
+                            ? "text-[14.5px] text-[#787570]"
+                            : "text-[14.5px] font-semibold text-[#141413]"
                         }
                       >
                         {row.q3}
@@ -215,87 +217,123 @@ export const FuturePlansSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 执行明细表（明确分层：01–04 既定落地主线 vs 05 AI 新型手段前瞻预警） */}
-        <ReportTableFrame>
-          <table className="report-standard-table w-full text-left border-collapse min-w-[780px]">
-            <thead>
-              <tr>
-                <th className="w-[15%]">主线方向</th>
-                <th className="w-[17%]">核心动作</th>
-                <th className="w-[11%]">当前状态</th>
-                <th className="w-[26%]">主要措施</th>
-                <th className="w-[18%]">阶段目标</th>
-                <th className="w-[13%]">推进节点 / 依赖</th>
-              </tr>
-            </thead>
-            <tbody className="tabular-nums">
-              {actionPlanRows.map((row, idx) => {
-                const isFirstInTrack = idx === 0 || actionPlanRows[idx - 1].track !== row.track;
-                let trackSpan = 1;
-                if (isFirstInTrack) {
-                  for (let j = idx + 1; j < actionPlanRows.length && actionPlanRows[j].track === row.track; j++) {
-                    trackSpan += 1;
-                  }
-                }
-                const isPending = row.statusTone === "pending";
-                const trackNum = row.track.slice(0, 2);
-                const trackLabel = row.track.slice(3);
-                const showAiRadarHeader = isFirstInTrack && trackNum === "05";
-                return (
-                  <React.Fragment key={row.task}>
-                    {showAiRadarHeader && (
-                      <tr className="bg-[#f9f1ec] border-t-2 border-t-[#9a3412]">
-                        <td colSpan={6} className="py-2.5 px-3 text-[13.5px] font-bold text-[#9a3412]">
-                          前瞻风险预警 · 新型 AI 对抗手段
-                        </td>
-                      </tr>
-                    )}
-                    <tr className={isPending ? "bg-[#f3f0e8]" : undefined}>
-                      {isFirstInTrack && (
-                        <td
-                          rowSpan={trackSpan}
-                          className="font-bold text-[#141413] align-top pr-3 whitespace-nowrap bg-[#faf9f6]"
+        {/* 2. 轨道一：既定落地主线（01–03，已纳入排期推进） */}
+        <div className="report-exhibit-band space-y-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1.5 border-b border-[#141413]">
+            <h4 className="text-[16px] font-bold text-[#141413]">
+              表 5.2-B · 既定落地主线（01–03）
+            </h4>
+            <span className="text-[13px] text-[#1a365d] font-medium">
+              在建与待收口事项 · 有明确交付节点
+            </span>
+          </div>
+
+          <ReportTableFrame>
+            <table className="report-standard-table w-full text-left border-collapse min-w-[780px]">
+              <thead>
+                <tr>
+                  <th className="w-[15%]">主线方向</th>
+                  <th className="w-[17%]">核心动作</th>
+                  <th className="w-[12%]">当前状态</th>
+                  <th className="w-[25%]">主要措施</th>
+                  <th className="w-[18%]">阶段目标</th>
+                  <th className="w-[13%]">推进节点 / 依赖</th>
+                </tr>
+              </thead>
+              <tbody className="tabular-nums">
+                {committedPlanRows.map((row) => {
+                  const isPending = row.statusTone === "pending";
+                  const trackNum = row.track.slice(0, 2);
+                  const trackLabel = row.track.slice(3);
+                  return (
+                    <tr key={row.task}>
+                      <td className="font-bold text-[#141413] align-top pr-3 whitespace-nowrap">
+                        <span
+                          className={`text-[13px] font-bold mr-1.5 ${
+                            isPending ? "text-[#8c2d19]" : "text-[#1a365d]"
+                          }`}
                         >
-                          <span
-                            className={`text-[13.5px] font-bold mr-1.5 ${
-                              isPending ? "text-[#9a3412]" : "text-[#1b3b82]"
-                            }`}
-                          >
-                            {trackNum}
-                          </span>
-                          {trackLabel}
-                        </td>
-                      )}
+                          {trackNum}
+                        </span>
+                        {trackLabel}
+                      </td>
                       <td className="font-semibold text-[#141413] align-top">
                         {row.task}
                       </td>
                       <td className="align-top whitespace-nowrap">
                         <span
                           className={`font-semibold ${
-                            row.statusTone === "active" ? "text-[#1b3b82]" : "text-[#9a3412]"
+                            row.statusTone === "active" ? "text-[#1a365d]" : "text-[#8c2d19]"
                           }`}
                         >
                           {row.status}
                         </span>
                       </td>
-                      <td className="text-[#292524] leading-relaxed align-top">
+                      <td className="text-[#262523] leading-relaxed align-top">
                         {highlightNumbers(row.action)}
                       </td>
                       <td className="text-[#141413] leading-relaxed align-top">
                         {highlightNumbers(row.closureTarget)}
                       </td>
-                      <td className="text-[#423e3a] leading-relaxed align-top">
+                      <td className="text-[#52504c] leading-relaxed align-top">
                         {highlightNumbers(row.milestone)}
                       </td>
                     </tr>
-                  </React.Fragment>
-                );
-              })}
-            </tbody>
-          </table>
-        </ReportTableFrame>
-      </div>
+                  );
+                })}
+              </tbody>
+            </table>
+          </ReportTableFrame>
+        </div>
 
+        {/* 3. 轨道二：前瞻风险雷达（IIA / Deloitte 独立观察池，与既定排期彻底隔离） */}
+        <div className="report-exhibit-band pt-2 space-y-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1.5 border-b border-[#8c2d19]">
+            <h4 className="text-[16px] font-bold text-[#8c2d19]">
+              表 5.2-C · 前瞻风险雷达（04 新型 AI 对抗手段）
+            </h4>
+            <span className="text-[12.5px] font-bold text-[#8c2d19] bg-transparent border border-[#8c2d19] px-2 py-0.5 whitespace-nowrap">
+              待专题立项 · 非既定排期
+            </span>
+          </div>
+
+          <div className="overflow-x-auto border-b border-[#8c2d19]">
+            <table className="w-full min-w-[740px] border-collapse text-left bg-[#fcfcfb] tabular-nums">
+              <thead>
+                <tr className="border-b border-[#8c2d19] bg-transparent text-[13px] font-bold text-[#8c2d19]">
+                  <th className="w-[20%] px-4 py-2.5">风险类型</th>
+                  <th className="w-[37%] px-4 py-2.5">威胁机制与研判</th>
+                  <th className="w-[25%] px-4 py-2.5">防范目标</th>
+                  <th className="w-[18%] px-4 py-2.5">协同与跟进状态</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#e8dcd5]">
+                {emergingAiRisks.map((risk) => (
+                  <tr key={risk.code}>
+                    <td className="px-4 py-4 align-top">
+                      <div className="text-[12px] font-bold text-[#8c2d19] mb-1">
+                        {risk.code} · {risk.status}
+                      </div>
+                      <div className="text-[15px] font-bold text-[#141413] leading-snug">
+                        {risk.title}
+                      </div>
+                    </td>
+                    <td className="px-4 py-4 align-top text-[14.5px] text-[#262523] leading-[1.68]">
+                      {highlightNumbers(risk.mechanism)}
+                    </td>
+                    <td className="px-4 py-4 align-top text-[14.5px] text-[#141413] leading-[1.68]">
+                      {highlightNumbers(risk.defenseGoal)}
+                    </td>
+                    <td className="px-4 py-4 align-top text-[14px] font-semibold text-[#8c2d19] leading-relaxed">
+                      {risk.coordination}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

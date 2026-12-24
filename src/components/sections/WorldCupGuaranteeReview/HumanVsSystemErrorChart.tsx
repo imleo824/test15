@@ -18,7 +18,7 @@ const novemberExampleData: GroupItem[] = [
   {
     key: "system",
     label: "系统",
-    colorTotal: "#1b3b82",
+    colorTotal: "#1a365d",
     colorArbitrage: "#7b93c4",
     totalRate: 0.071,
     totalLabel: "0.071%",
@@ -31,7 +31,7 @@ const novemberExampleData: GroupItem[] = [
   {
     key: "human",
     label: "人工",
-    colorTotal: "#9a3412",
+    colorTotal: "#8c2d19",
     colorArbitrage: "#d68c72",
     totalRate: 0.764,
     totalLabel: "0.764%",
@@ -73,26 +73,26 @@ export const HumanVsSystemErrorChart: React.FC = () => {
           <h4 className="text-[17.5px] sm:text-[19px] font-bold text-[#141413] leading-snug">
             系统与人工差错率
           </h4>
-          <p className="text-[14px] text-[#423e3a]">
+          <p className="text-[14px] text-[#52504c]">
             以 11 月实测为例 · 含流水 vs 不含流水（%）
           </p>
         </div>
 
         {/* 紧凑单行图例 */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[14px] text-[#292524]">
-          <div className="flex items-center gap-1.5 font-semibold text-[#1b3b82]">
-            <span className="h-2.5 w-2.5 bg-[#1b3b82] shrink-0" />
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[14px] text-[#262523]">
+          <div className="flex items-center gap-1.5 font-semibold text-[#1a365d]">
+            <span className="h-2.5 w-2.5 bg-[#1a365d] shrink-0" />
             <span>系统 · 含流水</span>
           </div>
           <div className="flex items-center gap-1.5 font-semibold text-[#355594]">
             <span className="h-2.5 w-2.5 bg-[#7b93c4] shrink-0" />
             <span>系统 · 不含流水</span>
           </div>
-          <div className="flex items-center gap-1.5 font-semibold text-[#9a3412]">
-            <span className="h-2.5 w-2.5 bg-[#9a3412] shrink-0" />
+          <div className="flex items-center gap-1.5 font-semibold text-[#8c2d19]">
+            <span className="h-2.5 w-2.5 bg-[#8c2d19] shrink-0" />
             <span>人工 · 含流水</span>
           </div>
-          <div className="flex items-center gap-1.5 font-semibold text-[#9a3412]">
+          <div className="flex items-center gap-1.5 font-semibold text-[#8c2d19]">
             <span className="h-2.5 w-2.5 bg-[#d68c72] shrink-0" />
             <span>人工 · 不含流水</span>
           </div>
@@ -118,7 +118,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y1={y}
                   x2={RIGHT_X}
                   y2={y}
-                  stroke={isZero ? "#bfb7a8" : "#e5dfd4"}
+                  stroke={isZero ? "#c7c4bc" : "#e7e4de"}
                   strokeWidth={1}
                   strokeDasharray={isZero ? undefined : "3 3"}
                 />
@@ -126,7 +126,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   x={LEFT_X - 8}
                   y={y + 4}
                   textAnchor="end"
-                  fill="#423e3a"
+                  fill="#52504c"
                   fontSize={14}
                   fontWeight={500}
                   fontFamily="var(--font-sans, sans-serif)"
@@ -171,7 +171,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   x={bar1X + BAR_W / 2}
                   y={BASE_Y + 18}
                   textAnchor="middle"
-                  fill="#423e3a"
+                  fill="#52504c"
                   fontSize={14}
                   fontWeight={500}
                   fontFamily="var(--font-sans, sans-serif)"
@@ -185,7 +185,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   x={bar2X + BAR_W / 2}
                   y={bar2Y - 9}
                   textAnchor="middle"
-                  fill={group.key === "system" ? "#355594" : "#9a3412"}
+                  fill={group.key === "system" ? "#355594" : "#8c2d19"}
                   fontSize={14.5}
                   fontWeight={700}
                   fontFamily="var(--font-sans, sans-serif)"
@@ -200,7 +200,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   x={bar2X + BAR_W / 2}
                   y={BASE_Y + 18}
                   textAnchor="middle"
-                  fill="#423e3a"
+                  fill="#52504c"
                   fontSize={14}
                   fontWeight={500}
                   fontFamily="var(--font-sans, sans-serif)"
@@ -235,7 +235,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
         </svg>
 
         {/* 实测样本笔数直列展示（便于投屏汇报直接读取） */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 pt-2 border-t border-[#d9d2c5] text-[13.5px] text-[#423e3a] tabular-nums">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 pt-2 border-t border-[#d6d3cc] text-[13.5px] text-[#52504c] tabular-nums">
           {novemberExampleData.map((group) => (
             <div key={`sample-${group.key}`} className="flex flex-wrap items-baseline justify-between gap-x-2">
               <span className="font-semibold" style={{ color: group.colorTotal }}>

@@ -55,27 +55,27 @@ export const SecurityUpgradeSection: React.FC = () => {
   return (
     <div id="section-security-upgrade" className="report-module-stack">
       {/* 治理结构示意：分散维护态 → 集中收口态（纯纸面双侧对照，零盒中嵌盒） */}
-      <div className="border-t-2 border-t-[#141413] border-b border-[#d9d2c5] py-5 grid grid-cols-1 lg:grid-cols-[1fr_44px_1fr] gap-y-5 lg:gap-y-0 items-stretch">
+      <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 grid grid-cols-1 lg:grid-cols-[1fr_44px_1fr] gap-y-5 lg:gap-y-0 items-stretch">
         {/* 左：当前分散态 */}
         <div className="flex flex-col justify-between gap-3.5">
-          <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#d9d2c5]">
-            <span className="text-[15.5px] font-bold text-[#9a3412]">当前分散态</span>
-            <span className="text-[13px] text-[#4f4a45]">口径不一 · 易漏管</span>
+          <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#d6d3cc]">
+            <span className="text-[15.5px] font-bold text-[#8c2d19]">当前分散态</span>
+            <span className="text-[13px] text-[#52504c]">口径不一 · 易漏管</span>
           </div>
-          <div className="grid grid-cols-2 border-t-2 border-t-[#c25e2b] border-b border-[#e5dfd4] divide-x divide-[#e5dfd4] text-[13.5px]">
-            <div className="divide-y divide-[#e5dfd4]">
-              <div className="bg-[#f9e7dc]/45 px-3 py-3 text-center font-semibold text-[#141413]">
+          <div className="grid grid-cols-2 border-t border-t-[#141413] border-b border-[#d6d3cc] divide-x divide-[#e7e4de] text-[13.5px]">
+            <div className="divide-y divide-[#e7e4de]">
+              <div className="bg-[#fcfcfb] px-3 py-3 text-center font-semibold text-[#8c2d19]">
                 多个业务页面分散
               </div>
-              <div className="bg-[#faf9f6] px-3 py-3 text-center text-[#423e3a]">
+              <div className="bg-[#fcfcfb] px-3 py-3 text-center text-[#52504c]">
                 非核心岗位可直查
               </div>
             </div>
-            <div className="divide-y divide-[#e5dfd4]">
-              <div className="bg-[#f9e7dc]/45 px-3 py-3 text-center font-semibold text-[#141413]">
+            <div className="divide-y divide-[#e7e4de]">
+              <div className="bg-[#fcfcfb] px-3 py-3 text-center font-semibold text-[#8c2d19]">
                 财务中台独立维护
               </div>
-              <div className="bg-[#faf9f6] px-3 py-3 text-center text-[#423e3a]">
+              <div className="bg-[#fcfcfb] px-3 py-3 text-center text-[#52504c]">
                 各系统各自授权
               </div>
             </div>
@@ -83,25 +83,25 @@ export const SecurityUpgradeSection: React.FC = () => {
         </div>
 
         {/* 箭头 */}
-        <div className="hidden lg:flex items-center justify-center text-[#1b3b82] font-bold text-[18px]" aria-hidden="true">
+        <div className="hidden lg:flex items-center justify-center text-[#1a365d] font-bold text-[18px]" aria-hidden="true">
           →
         </div>
 
         {/* 右：目标收口态 */}
         <div className="flex flex-col justify-between gap-3.5">
-          <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#1b3b82]">
-            <span className="text-[15.5px] font-bold text-[#1b3b82]">目标收口态</span>
-            <span className="text-[13px] text-[#4f4a45]">统一标准 · 最小权限</span>
+          <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#1a365d]">
+            <span className="text-[15.5px] font-bold text-[#1a365d]">目标收口态</span>
+            <span className="text-[13px] text-[#52504c]">统一标准 · 最小权限</span>
           </div>
-          <div className="border-t-2 border-t-[#1b3b82] border-b border-[#d9d2c5]">
-            <div className="bg-[#1b3b82] text-[#faf9f6] px-4 py-3 text-center font-bold text-[13.5px]">
+          <div className="border-t border-t-[#141413] border-b border-[#d6d3cc]">
+            <div className="bg-[#1a365d] text-[#fcfcfb] px-4 py-3 text-center font-bold text-[13.5px]">
               统一敏感字段标准与同步规则（含财务中台）
             </div>
-            <div className="grid grid-cols-2 divide-x divide-[#d9d2c5] text-[13.5px]">
-              <div className="bg-[#eff2f7]/65 px-3 py-3 text-center font-semibold text-[#0f766e]">
+            <div className="grid grid-cols-2 divide-x divide-[#e7e4de] text-[13.5px]">
+              <div className="bg-[#fcfcfb] px-3 py-3 text-center font-semibold text-[#1a365d]">
                 仅核心专岗保留权限
               </div>
-              <div className="bg-[#eff2f7]/65 px-3 py-3 text-center font-semibold text-[#0f766e]">
+              <div className="bg-[#fcfcfb] px-3 py-3 text-center font-semibold text-[#1a365d]">
                 全量日志 + 定期清理
               </div>
             </div>
@@ -127,7 +127,7 @@ export const SecurityUpgradeSection: React.FC = () => {
               return (
                 <tr
                   key={row.name}
-                  className={row.categoryKey === "permission" ? "bg-[#f3f0e8]" : ""}
+                  className={row.categoryKey === "permission" ? "bg-transparent" : ""}
                 >
                   {isFirstInGroup && (
                     <td
@@ -142,15 +142,15 @@ export const SecurityUpgradeSection: React.FC = () => {
                   </td>
                   <td
                     className={`align-top whitespace-nowrap font-semibold ${
-                      row.status === "执行中" ? "text-[#1b3b82]" : "text-[#9a3412]"
+                      row.status === "执行中" ? "text-[#1a365d]" : "text-[#8c2d19]"
                     }`}
                   >
                     {row.status}
                   </td>
-                  <td className="text-[#423e3a] leading-relaxed align-top">
+                  <td className="text-[#52504c] leading-relaxed align-top">
                     {highlightNumbers(row.risk)}
                   </td>
-                  <td className="text-[#292524] leading-relaxed align-top">
+                  <td className="text-[#262523] leading-relaxed align-top">
                     {highlightNumbers(row.measure)}
                   </td>
                 </tr>

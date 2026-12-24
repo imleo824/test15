@@ -31,6 +31,7 @@ export interface ChapterStructuredIntroProps {
   problems: ConciseStageBlock;
   strategies: ConciseStageBlock;
   outcomes: ConciseStageBlock;
+  strategyChildren?: React.ReactNode;
   outcomeChildren?: React.ReactNode;
   detailLinks?: DetailLinkItem[];
   detailSummary?: string;
@@ -59,9 +60,9 @@ const StageBlock: React.FC<{
             <span
               className={
                 isProblem
-                  ? "text-[#9a3412]"
+                  ? "text-[#8c2d19]"
                   : isOutcome
-                    ? "text-[#1b3b82]"
+                    ? "text-[#1a365d]"
                     : "text-[#141413]"
               }
             >
@@ -79,50 +80,27 @@ const StageBlock: React.FC<{
           {highlightNumbers(block.summary)}
         </p>
         {block.note && (
-          <p className="text-[14.5px] sm:text-[15px] text-[#423e3a] leading-[1.68]">
+          <p className="text-[14.5px] sm:text-[15px] text-[#52504c] leading-[1.68]">
             {highlightNumbers(block.note)}
           </p>
         )}
       </div>
 
-      {/* 01 面临问题：暖棕细线清单；02 解决策略：白纸分栏立柱；03 阶段成果：暖纸底色锚定带 */}
+      {/* 01 / 02 / 03 统一极简书线排版：纯白纸面 + 1px 水平/垂直细线，杜绝彩条与大色块 */}
       {block.points.length > 0 && isProblem ? (
-        <div className="border-y border-[#d9d2c5] divide-y divide-[#e5dfd4]">
+        <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] divide-y divide-[#e7e4de]">
           {block.points.map((pt, idx) => (
             <div
               key={pt.label}
-              className="py-4 sm:py-4.5 grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-x-8 gap-y-1.5 items-baseline"
+              className="py-4 grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-x-8 gap-y-1.5 items-baseline"
             >
-              <div className="text-[16px] sm:text-[16.5px] font-bold text-[#9a3412] leading-snug">
-                <span className="text-[#6e675e] font-semibold text-[14px] mr-2.5 tabular-nums">
+              <div className="text-[15.5px] font-bold text-[#141413] leading-snug">
+                <span className="text-[#66635e] font-medium text-[13px] mr-2.5 tabular-nums">
                   0{idx + 1}
                 </span>
                 {pt.label}
               </div>
-              <p className="text-[15.5px] sm:text-[16px] text-[#292524] leading-[1.72]">
-                {highlightNumbers(pt.text)}
-              </p>
-            </div>
-          ))}
-        </div>
-      ) : block.points.length > 0 && !isOutcome ? (
-        <div
-          className={`border-t-2 border-t-[#141413] border-b border-[#d9d2c5] grid grid-cols-1 items-stretch ${
-            block.points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
-          } divide-y md:divide-y-0 md:divide-x divide-[#e5dfd4]`}
-        >
-          {block.points.map((pt, idx) => (
-            <div
-              key={pt.label}
-              className="py-4 sm:py-5 md:px-5 first:md:pl-0 last:md:pr-0 flex flex-col gap-2"
-            >
-              <div className="text-[16.5px] sm:text-[17px] font-bold leading-snug text-[#141413]">
-                <span className="text-[#1b3b82] font-semibold text-[14px] mr-2 tabular-nums">
-                  0{idx + 1}
-                </span>
-                {pt.label}
-              </div>
-              <p className="text-[15px] sm:text-[15.5px] text-[#292524] leading-[1.72]">
+              <p className="text-[15px] sm:text-[15.5px] text-[#262523] leading-[1.72]">
                 {highlightNumbers(pt.text)}
               </p>
             </div>
@@ -130,22 +108,26 @@ const StageBlock: React.FC<{
         </div>
       ) : block.points.length > 0 ? (
         <div
-          className={`bg-[#efece4] border-t-2 border-t-[#1b3b82] grid grid-cols-1 items-stretch ${
+          className={`border-t border-t-[#141413] border-b border-b-[#d6d3cc] grid grid-cols-1 items-stretch ${
             block.points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
-          } divide-y md:divide-y-0 md:divide-x divide-[#d9d2c5]`}
+          } divide-y md:divide-y-0 md:divide-x divide-[#e7e4de]`}
         >
           {block.points.map((pt, idx) => (
             <div
               key={pt.label}
-              className="p-5 sm:p-6 flex flex-col gap-2"
+              className="py-4 sm:py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col gap-1.5"
             >
-              <div className="text-[16.5px] sm:text-[17px] font-bold leading-snug text-[#1b3b82]">
-                <span className="text-[#6e675e] font-semibold text-[14px] mr-2 tabular-nums">
+              <div
+                className={`text-[15.5px] sm:text-[16px] font-bold leading-snug ${
+                  isOutcome ? "text-[#1a365d]" : "text-[#141413]"
+                }`}
+              >
+                <span className="text-[#66635e] font-medium text-[13px] mr-2 tabular-nums">
                   0{idx + 1}
                 </span>
                 {pt.label}
               </div>
-              <p className="text-[15px] sm:text-[15.5px] text-[#292524] leading-[1.72]">
+              <p className="text-[14.5px] sm:text-[15px] text-[#262523] leading-[1.72]">
                 {highlightNumbers(pt.text)}
               </p>
             </div>
@@ -163,6 +145,7 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
   problems,
   strategies,
   outcomes,
+  strategyChildren,
   outcomeChildren,
   detailLinks,
   detailSummary,
@@ -192,7 +175,9 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
         block={strategies}
         trailNodes={stageTrailNodes}
         currentIndex={1}
-      />
+      >
+        {strategyChildren}
+      </StageBlock>
 
       {/* 03 阶段成果 */}
       <StageBlock
@@ -225,18 +210,18 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
         {(detailSummary || (detailLinks && detailLinks.length > 0)) && (
           <div className="report-thesis-rule space-y-2.5">
             {detailSummary && (
-              <p className="text-[16.5px] sm:text-[17.5px] text-[#141413] leading-relaxed font-medium">
+              <p className="text-[16px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
                 {highlightNumbers(detailSummary)}
               </p>
             )}
 
             {detailLinks && detailLinks.length > 0 && (
-              <nav aria-label="本章详细说明导航" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] font-medium">
+              <nav aria-label="本章详细说明导航" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] font-medium">
                 {detailLinks.map((link) => (
                   <a
                     key={link.href}
                     href={link.href}
-                    className="text-[#1b3b82] hover:text-[#141413] border-b border-[#9cb0d4] hover:border-[#141413] pb-0.5 no-underline whitespace-nowrap"
+                    className="text-[#1a365d] hover:text-[#141413] border-b border-[#b7c4d6] hover:border-[#141413] pb-0.5 no-underline whitespace-nowrap"
                   >
                     {link.label}
                   </a>
@@ -274,7 +259,7 @@ export const ChapterNextFocusSection: React.FC<ChapterNextFocusSectionProps> = (
       <ReportSectionHeader
         title={
           <span className="inline-flex items-baseline gap-2.5 tabular-nums">
-            <span className="text-[#9a3412]">05</span>
+            <span className="text-[#8c2d19]">05</span>
             <span>后续重点</span>
           </span>
         }
@@ -282,26 +267,26 @@ export const ChapterNextFocusSection: React.FC<ChapterNextFocusSectionProps> = (
       />
 
       <div className="report-thesis-rule">
-        <p className="text-[16.5px] sm:text-[17.5px] text-[#141413] leading-relaxed font-medium">
+        <p className="text-[16px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
           {highlightNumbers(summary)}
         </p>
       </div>
 
       {points && points.length > 0 && (
         <div
-          className={`bg-[#efece4] border-t-2 border-t-[#9a3412] grid grid-cols-1 items-stretch ${
+          className={`border-t border-t-[#141413] border-b border-b-[#d6d3cc] grid grid-cols-1 items-stretch ${
             points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
-          } divide-y md:divide-y-0 md:divide-x divide-[#d9d2c5]`}
+          } divide-y md:divide-y-0 md:divide-x divide-[#e7e4de]`}
         >
           {points.map((pt, idx) => (
-            <div key={pt.label} className="p-5 sm:p-6 flex flex-col gap-2">
-              <div className="text-[16.5px] sm:text-[17px] font-bold text-[#9a3412] leading-snug">
-                <span className="text-[#6e675e] font-semibold text-[14px] mr-2 tabular-nums">
+            <div key={pt.label} className="py-4 sm:py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col gap-1.5">
+              <div className="text-[15.5px] sm:text-[16px] font-bold text-[#141413] leading-snug">
+                <span className="text-[#8c2d19] font-medium text-[13px] mr-2 tabular-nums">
                   0{idx + 1}
                 </span>
                 {pt.label}
               </div>
-              <p className="text-[15px] sm:text-[15.5px] text-[#292524] leading-[1.72]">
+              <p className="text-[14.5px] sm:text-[15px] text-[#262523] leading-[1.72]">
                 {highlightNumbers(pt.text)}
               </p>
             </div>
@@ -326,71 +311,96 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
   strategies,
   outcomes,
 }) => {
+  const rows: Array<{
+    key: "outcome" | "problem" | "strategy";
+    label: string;
+    labelClass: string;
+    rowClass: string;
+    block: ConciseStageBlock;
+  }> = [
+    {
+      key: "outcome",
+      label: "本节结论",
+      labelClass: "text-[#1a365d]",
+      rowClass: "border-t border-t-[#1a365d] bg-[#fcfcfb] py-4.5 px-0",
+      block: outcomes,
+    },
+    {
+      key: "problem",
+      label: "面临问题",
+      labelClass: "text-[#8c2d19]",
+      rowClass: "py-4 px-0 bg-[#fcfcfb]",
+      block: problems,
+    },
+    {
+      key: "strategy",
+      label: "解决策略",
+      labelClass: "text-[#141413]",
+      rowClass: "py-4 px-0 bg-[#fcfcfb]",
+      block: strategies,
+    },
+  ];
+
   return (
-    <div className="border-t-2 border-t-[#1b3b82] border-b border-[#d9d2c5] tabular-nums divide-y divide-[#e5dfd4]">
-      {/* 主结论行：开放纸面排版 + 细线分层，消除连续 10 节厚重嵌套框感 */}
-      <div className="py-4 sm:py-5 space-y-2.5">
-        <div className="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3.5">
-          <span className="text-[13.5px] font-bold text-[#1b3b82] tracking-wide whitespace-nowrap shrink-0">
-            本节结论
-          </span>
-          <p className="text-[16.5px] sm:text-[17.5px] font-bold text-[#141413] leading-[1.52]">
-            {highlightNumbers(outcomes.summary)}
-          </p>
-        </div>
+    <div className="border-b border-b-[#141413] divide-y divide-[#d6d3cc] tabular-nums bg-[#fcfcfb]">
+      {rows.map(({ key, label, labelClass, rowClass, block }) => {
+        const isOutcome = key === "outcome";
+        const gridCols =
+          block.points.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2";
 
-        {outcomes.points.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 pt-2.5 border-t border-dashed border-[#e5dfd4] text-[14.5px] leading-[1.68]">
-            {outcomes.points.map((pt) => (
-              <div key={pt.label} className="text-[#292524]">
-                <strong className="text-[#1b3b82] font-semibold">{pt.label}：</strong>
-                <span>{highlightNumbers(pt.text)}</span>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* 因果对照行：问题与策略单层并置，中间以 1px 竖线隔断 */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#e5dfd4]">
-        <div className="py-3.5 sm:py-4 lg:pr-6 flex flex-col gap-1.5">
-          <div className="flex items-baseline gap-2.5 text-[14.5px] leading-[1.6]">
-            <span className="text-[13.5px] font-bold text-[#9a3412] whitespace-nowrap shrink-0">
-              问题
-            </span>
-            <span className="font-semibold text-[#141413]">{highlightNumbers(problems.summary)}</span>
-          </div>
-          {problems.points.length > 0 && (
-            <div className="flex flex-col gap-1 text-[14px] text-[#423e3a] leading-[1.65]">
-              {problems.points.map((pt) => (
-                <div key={pt.label}>
-                  <strong className="font-semibold text-[#292524]">{pt.label}：</strong>
-                  <span>{highlightNumbers(pt.text)}</span>
-                </div>
-              ))}
+        return (
+          <div
+            key={key}
+            className={`${rowClass} grid grid-cols-1 md:grid-cols-[100px_minmax(0,1fr)] gap-y-2 md:gap-x-6 items-baseline`}
+          >
+            {/* 统一左侧标签纵轴 */}
+            <div
+              className={`text-[13px] font-bold tracking-[0.06em] whitespace-nowrap ${labelClass}`}
+            >
+              {label}
             </div>
-          )}
-        </div>
 
-        <div className="py-3.5 sm:py-4 lg:pl-6 flex flex-col gap-1.5">
-          <div className="flex items-baseline gap-2.5 text-[14.5px] leading-[1.6]">
-            <span className="text-[13.5px] font-bold text-[#141413] whitespace-nowrap shrink-0">
-              策略
-            </span>
-            <span className="font-semibold text-[#141413]">{highlightNumbers(strategies.summary)}</span>
-          </div>
-          {strategies.points.length > 0 && (
-            <div className="flex flex-col gap-1 text-[14px] text-[#423e3a] leading-[1.65]">
-              {strategies.points.map((pt) => (
-                <div key={pt.label}>
-                  <strong className="font-semibold text-[#292524]">{pt.label}：</strong>
-                  <span>{highlightNumbers(pt.text)}</span>
+            {/* 统一右侧内容纵轴：先主结论句，后对齐子要点 */}
+            <div className="space-y-3 min-w-0">
+              <p
+                className={`leading-[1.58] ${
+                  isOutcome
+                    ? "text-[16px] sm:text-[16.5px] font-semibold text-[#141413]"
+                    : "text-[15px] font-semibold text-[#141413]"
+                }`}
+              >
+                {highlightNumbers(block.summary)}
+              </p>
+
+              {block.points.length > 0 && (
+                <div
+                  className={`grid grid-cols-1 ${gridCols} gap-x-8 gap-y-2.5 pt-2.5 border-t ${
+                    isOutcome ? "border-[#d8e0ea]" : "border-[#e7e4de]"
+                  }`}
+                >
+                  {block.points.map((pt, idx) => (
+                    <div key={pt.label} className="space-y-0.5 min-w-0">
+                      <div
+                        className={`text-[13px] font-bold leading-snug ${
+                          isOutcome ? "text-[#1a365d]" : "text-[#262523]"
+                        }`}
+                      >
+                        <span className="text-[#66635e] font-semibold mr-1.5 tabular-nums">
+                          0{idx + 1}
+                        </span>
+                        {pt.label}
+                      </div>
+                      <p className="text-[13.5px] text-[#52504c] leading-[1.64]">
+                        {highlightNumbers(pt.text)}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              )}
             </div>
-          )}
-        </div>
-      </div>
+          </div>
+        );
+      })}
     </div>
   );
 };
@@ -402,7 +412,6 @@ export interface OutcomeMetricRowData {
   delta: string;
   change: string;
   accentChange?: boolean;
-  /** True when the row represents a structural/composition milestone rather than a before-after numeric diff */
   milestoneMode?: boolean;
 }
 
@@ -422,24 +431,24 @@ export const OutcomeMetricRow: React.FC<{
 
   return (
     <div
-      className={isSecondary ? "pt-3 mt-3 border-t border-dashed border-[#d9d2c5]" : ""}
+      className={isSecondary ? "pt-3 mt-3 border-t border-[#e7e4de]" : ""}
     >
       {/* 移动端：diff 模式 4 列 / milestone 模式 3 列 */}
       <div className="sm:hidden">
-        <div className="text-[14.5px] font-medium text-[#423e3a] mb-2">{item.target}</div>
+        <div className="text-[14.5px] font-medium text-[#52504c] mb-2">{item.target}</div>
         {item.milestoneMode ? (
           <div className="grid grid-cols-3 gap-2 tabular-nums">
             <div>
-              <div className="text-[13px] text-[#4f4a45] mb-0.5">{beforeLabel}</div>
-              <div className="text-[15px] font-normal text-[#4f4a45] leading-none">{item.before}</div>
+              <div className="text-[13px] text-[#52504c] mb-0.5">{beforeLabel}</div>
+              <div className="text-[15px] font-normal text-[#52504c] leading-none">{item.before}</div>
             </div>
             <div>
-              <div className="text-[13px] text-[#4f4a45] mb-0.5">{afterLabel}</div>
+              <div className="text-[13px] text-[#52504c] mb-0.5">{afterLabel}</div>
               <div className="text-[16px] font-bold text-[#141413] leading-none">{item.after}</div>
             </div>
             <div>
-              <div className="text-[13px] text-[#4f4a45] mb-0.5">状态 / 构成</div>
-              <div className={`text-[14.5px] font-bold leading-tight ${item.accentChange !== false ? "text-[#1b3b82]" : "text-[#141413]"}`}>
+              <div className="text-[13px] text-[#52504c] mb-0.5">状态 / 构成</div>
+              <div className={`text-[14.5px] font-bold leading-tight ${item.accentChange !== false ? "text-[#1a365d]" : "text-[#141413]"}`}>
                 {item.delta ? `${item.delta} · ${item.change}` : item.change}
               </div>
             </div>
@@ -447,24 +456,24 @@ export const OutcomeMetricRow: React.FC<{
         ) : (
           <div className="grid grid-cols-4 gap-2 tabular-nums">
             <div>
-              <div className="text-[13px] text-[#4f4a45] mb-0.5">{beforeLabel}</div>
-              <div className="text-[15px] font-normal text-[#4f4a45] leading-none">{item.before}</div>
+              <div className="text-[13px] text-[#52504c] mb-0.5">{beforeLabel}</div>
+              <div className="text-[15px] font-normal text-[#52504c] leading-none">{item.before}</div>
             </div>
             <div>
-              <div className="text-[13px] text-[#4f4a45] mb-0.5">{afterLabel}</div>
+              <div className="text-[13px] text-[#52504c] mb-0.5">{afterLabel}</div>
               <div className="text-[16px] font-bold text-[#141413] leading-none">{item.after}</div>
             </div>
             <div>
-              <div className="text-[13px] text-[#4f4a45] mb-0.5">变化</div>
-              <div className="text-[15px] font-medium text-[#292524] leading-none">{item.delta}</div>
+              <div className="text-[13px] text-[#52504c] mb-0.5">变化</div>
+              <div className="text-[15px] font-medium text-[#262523] leading-none">{item.delta}</div>
             </div>
             <div>
-              <div className="text-[13px] text-[#4f4a45] mb-0.5">幅度</div>
+              <div className="text-[13px] text-[#52504c] mb-0.5">幅度</div>
               <div className="leading-none">
                 <span
                   className={`font-bold ${
                     isTextualChange ? "text-[14px]" : "text-[15.5px]"
-                  } ${item.accentChange !== false ? "text-[#1b3b82]" : "text-[#141413]"}`}
+                  } ${item.accentChange !== false ? "text-[#1a365d]" : "text-[#141413]"}`}
                 >
                   {item.change}
                 </span>
@@ -476,11 +485,11 @@ export const OutcomeMetricRow: React.FC<{
 
       {/* 平板 / 桌面端：左文右数等宽对齐、统一字号层级与基线 */}
       <div className={`hidden sm:grid ${METRIC_SUBGRID_CLASS} items-baseline py-0.5`}>
-        <div className="text-[14.5px] font-medium text-[#423e3a] text-left whitespace-nowrap">
+        <div className="text-[14.5px] font-medium text-[#52504c] text-left whitespace-nowrap">
           {item.target}
         </div>
 
-        <div className="text-right text-[15.5px] xl:text-[16px] font-normal text-[#4f4a45] tabular-nums tracking-tight leading-none whitespace-nowrap">
+        <div className="text-right text-[15.5px] xl:text-[16px] font-normal text-[#52504c] tabular-nums tracking-tight leading-none whitespace-nowrap">
           {item.before}
         </div>
 
@@ -493,13 +502,13 @@ export const OutcomeMetricRow: React.FC<{
         {item.milestoneMode ? (
           <div className="col-span-2 text-right leading-none whitespace-nowrap tabular-nums">
             {item.delta && (
-              <span className="text-[14px] font-normal text-[#423e3a] mr-2">
+              <span className="text-[14px] font-normal text-[#52504c] mr-2">
                 {item.delta}
               </span>
             )}
             <span
               className={`text-[14.5px] font-bold ${
-                item.accentChange !== false ? "text-[#1b3b82]" : "text-[#141413]"
+                item.accentChange !== false ? "text-[#1a365d]" : "text-[#141413]"
               }`}
             >
               {item.change}
@@ -507,7 +516,7 @@ export const OutcomeMetricRow: React.FC<{
           </div>
         ) : (
           <>
-            <div className="text-right text-[15.5px] xl:text-[16px] font-medium text-[#292524] tabular-nums tracking-tight leading-none whitespace-nowrap">
+            <div className="text-right text-[15.5px] xl:text-[16px] font-medium text-[#262523] tabular-nums tracking-tight leading-none whitespace-nowrap">
               {item.delta}
             </div>
 
@@ -517,7 +526,7 @@ export const OutcomeMetricRow: React.FC<{
                   isTextualChange
                     ? "text-[14px] xl:text-[14.5px]"
                     : "text-[16px] xl:text-[17px]"
-                } ${item.accentChange !== false ? "text-[#1b3b82]" : "text-[#141413]"}`}
+                } ${item.accentChange !== false ? "text-[#1a365d]" : "text-[#141413]"}`}
               >
                 {item.change}
               </span>

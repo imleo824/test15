@@ -116,10 +116,10 @@ export const InternalControlSection: React.FC = () => {
             </thead>
             <tbody className="tabular-nums">
               {sensitiveMonitorRows.map((row) => (
-                <tr key={row.item} className={row.tone === "alert" ? "bg-[#f9f1ec]" : ""}>
+                <tr key={row.item}>
                   <td
                     className={`align-top font-semibold ${
-                      row.tone === "alert" ? "text-[#9a3412]" : "text-[#141413]"
+                      row.tone === "alert" ? "text-[#8c2d19]" : "text-[#141413]"
                     }`}
                   >
                     {row.item}
@@ -127,9 +127,9 @@ export const InternalControlSection: React.FC = () => {
                   <td
                     className={`text-right pr-5 font-semibold align-top whitespace-nowrap ${
                       row.tone === "good"
-                        ? "text-[#1b3b82]"
+                        ? "text-[#1a365d]"
                         : row.tone === "alert"
-                          ? "text-[#9a3412]"
+                          ? "text-[#8c2d19]"
                           : "text-[#141413]"
                     }`}
                   >
@@ -137,12 +137,12 @@ export const InternalControlSection: React.FC = () => {
                   </td>
                   <td
                     className={`pl-5 align-top ${
-                      row.tone === "alert" ? "font-semibold text-[#9a3412]" : "text-[#292524]"
+                      row.tone === "alert" ? "font-semibold text-[#8c2d19]" : "text-[#262523]"
                     }`}
                   >
                     {row.trend}
                   </td>
-                  <td className="text-[#292524] leading-relaxed align-top">
+                  <td className="text-[#262523] leading-relaxed align-top">
                     {highlightNumbers(row.detail)}
                   </td>
                 </tr>
@@ -150,7 +150,7 @@ export const InternalControlSection: React.FC = () => {
             </tbody>
           </table>
         </ReportTableFrame>
-        <p className="report-no-underline text-[14px] text-[#423e3a] leading-relaxed tabular-nums">
+        <p className="report-no-underline text-[14px] text-[#52504c] leading-relaxed tabular-nums">
           {highlightNumbers(
             "注：以上为 Q3 基准监测数据；Q4 复核较 Q3 有所回落——全站明文回显降至日均 [[0–2 条]]、红利类型错派降至 118 人（[[2.65 万]]）、红利流水错派环比下降 [[28.2%]] 至 822 人（12.30 万），数据导出降至 [[38,400 次]]（[[监测内未发现泄露]]）。"
           )}
@@ -165,39 +165,39 @@ export const InternalControlSection: React.FC = () => {
         />
 
         {/* 挽损总计与构成比例 */}
-        <div className="bg-[#efece4] px-6 sm:px-7 py-5.5 space-y-4">
+        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-3 tabular-nums">
-            <div className="text-[14.5px] font-semibold text-[#423e3a]">
+            <div className="text-[14.5px] font-semibold text-[#52504c]">
               2026 全年稽查处理与挽回（U 计价）
             </div>
-            <strong className="text-2xl sm:text-[28px] font-bold text-[#1b3b82] tracking-tight leading-none">
+            <strong className="text-2xl sm:text-[28px] font-bold text-[#1a365d] tracking-tight leading-none">
               192 人 · 63,423 U
             </strong>
           </div>
 
           <div className="space-y-3">
-            <div className="flex w-full h-2 overflow-hidden bg-[#d9d2c5]">
-              <div style={{ width: "51.7%" }} className="bg-[#1b3b82]" title="严重违规追责 32,799 U" />
+            <div className="flex w-full h-2 overflow-hidden bg-[#d6d3cc]">
+              <div style={{ width: "51.7%" }} className="bg-[#1a365d]" title="严重违规追责 32,799 U" />
               <div style={{ width: "48.3%" }} className="bg-[#141413]" title="纪律惩戒罚款 30,624 U" />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3 tabular-nums">
               <div>
-                <div className="flex items-center gap-1.5 text-[13.5px] text-[#423e3a]">
-                  <span className="w-2 h-2 bg-[#1b3b82] shrink-0" />
+                <div className="flex items-center gap-1.5 text-[13.5px] text-[#52504c]">
+                  <span className="w-2 h-2 bg-[#1a365d] shrink-0" />
                   <span>严重违规追责 · 资产挽损</span>
                 </div>
                 <div className="text-xl font-bold text-[#141413] mt-1">16 人 · 32,799 U</div>
-                <div className="text-[13.5px] text-[#423e3a] mt-0.5">严重违规清退并追回损失（占金额 51.7%）</div>
+                <div className="text-[13.5px] text-[#52504c] mt-0.5">严重违规清退并追回损失（占金额 51.7%）</div>
               </div>
 
               <div>
-                <div className="flex items-center gap-1.5 text-[13.5px] text-[#423e3a]">
+                <div className="flex items-center gap-1.5 text-[13.5px] text-[#52504c]">
                   <span className="w-2 h-2 bg-[#141413] shrink-0" />
                   <span>纪律惩戒罚款 · 依规罚没</span>
                 </div>
                 <div className="text-xl font-bold text-[#141413] mt-1">176 人 · 30,624 U</div>
-                <div className="text-[13.5px] text-[#423e3a] mt-0.5">纪律处分并按规罚款（占金额 48.3%）</div>
+                <div className="text-[13.5px] text-[#52504c] mt-0.5">纪律处分并按规罚款（占金额 48.3%）</div>
               </div>
             </div>
           </div>
@@ -220,17 +220,17 @@ export const InternalControlSection: React.FC = () => {
               </thead>
               <tbody>
                 {newAuditRows.map((row) => (
-                  <tr key={row.title} className="bg-[#eff2f7]">
-                    <td className="font-semibold text-[#1b3b82] whitespace-nowrap">年内新增</td>
+                  <tr key={row.title}>
+                    <td className="font-semibold text-[#1a365d] whitespace-nowrap">年内新增</td>
                     <td className="font-semibold text-[#141413]">{row.title}</td>
                     <td className="text-[#141413] leading-relaxed">{highlightNumbers(row.content)}</td>
                   </tr>
                 ))}
                 {baselineAuditRows.map((row) => (
                   <tr key={row.title}>
-                    <td className="font-medium text-[#423e3a] whitespace-nowrap">常规巡检</td>
+                    <td className="font-medium text-[#52504c] whitespace-nowrap">常规巡检</td>
                     <td className="font-semibold text-[#141413]">{row.title}</td>
-                    <td className="text-[#423e3a] leading-relaxed">{highlightNumbers(row.content)}</td>
+                    <td className="text-[#52504c] leading-relaxed">{highlightNumbers(row.content)}</td>
                   </tr>
                 ))}
               </tbody>

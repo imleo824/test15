@@ -156,35 +156,35 @@ export const TgGovernanceSection: React.FC = () => {
 
         <div className="space-y-5">
           {/* 上：线下群分类处置（开放纸面顶线账本，与下方暖石源头减单形成清晰明暗对比） */}
-          <div className="bg-[#faf9f6] border-t-2 border-t-[#141413] border-b border-[#d9d2c5] py-4 space-y-3.5">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#e5dfd4]">
+          <div className="bg-[#fcfcfb] border-t border-t-[#141413] border-b border-[#d6d3cc] py-4 space-y-3.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#e7e4de]">
               <span className="text-[16px] font-bold text-[#141413]">
                 线下群分类处置
               </span>
-              <span className="text-[13.5px] text-[#423e3a] tabular-nums">
+              <span className="text-[13.5px] text-[#52504c] tabular-nums">
                 3 类已完成 · 1 类待配合切换（27 年 1 月）
               </span>
             </div>
-            <div className="divide-y divide-[#e5dfd4]">
+            <div className="divide-y divide-[#e7e4de]">
               {governanceCategories.map((cat) => (
                 <div
                   key={cat.id}
                   className="py-3 first:pt-1 last:pb-0 grid grid-cols-1 sm:grid-cols-[148px_124px_minmax(0,1fr)] gap-1.5 sm:gap-4 items-baseline text-[14.5px]"
                 >
                   <span className="font-semibold text-[#141413] whitespace-nowrap">
-                    <span className="text-[#4f4a45] font-medium text-[13.5px] mr-1.5 tabular-nums">
+                    <span className="text-[#52504c] font-medium text-[13.5px] mr-1.5 tabular-nums">
                       {cat.id}
                     </span>
                     {cat.name}
                   </span>
                   <span
                     className={`font-semibold whitespace-nowrap ${
-                      cat.isDone ? "text-[#1b3b82]" : "text-[#9a3412]"
+                      cat.isDone ? "text-[#1a365d]" : "text-[#8c2d19]"
                     }`}
                   >
                     {cat.status}
                   </span>
-                  <span className="text-[#292524] leading-relaxed">
+                  <span className="text-[#262523] leading-relaxed">
                     {highlightNumbers(cat.measure)}
                   </span>
                 </div>
@@ -197,33 +197,33 @@ export const TgGovernanceSection: React.FC = () => {
             <div className="text-[15.5px] font-bold text-[#141413]">
               从源头减少单量，避免新增冗余工单
             </div>
-            <div className="bg-[#efece4] border-t-2 border-t-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#d9d2c5] items-stretch">
+            <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#d6d3cc] items-stretch">
               {sourceFixes.map((item) => (
                 <div
                   key={item.id}
                   className="p-5 flex flex-col gap-2.5"
                 >
-                  <div className="flex items-baseline justify-between gap-2 pb-1.5 border-b border-[#d9d2c5]">
+                  <div className="flex items-baseline justify-between gap-2 pb-1.5 border-b border-[#d6d3cc]">
                     <span className="text-[15.5px] font-bold text-[#141413]">
-                      <span className="text-[#4f4a45] font-medium text-[13.5px] mr-1.5 tabular-nums">
+                      <span className="text-[#52504c] font-medium text-[13.5px] mr-1.5 tabular-nums">
                         {item.id}
                       </span>
                       {item.title}
                     </span>
                     <span
                       className={`text-[13.5px] font-semibold shrink-0 ${
-                        item.isDone ? "text-[#1b3b82]" : "text-[#9a3412]"
+                        item.isDone ? "text-[#1a365d]" : "text-[#8c2d19]"
                       }`}
                     >
                       {item.status}
                     </span>
                   </div>
-                  <p className="text-[14.5px] text-[#423e3a] leading-relaxed">
+                  <p className="text-[14.5px] text-[#52504c] leading-relaxed">
                     <strong className="text-[#141413] font-semibold">问题：</strong>
                     {item.problem}
                   </p>
                   <p className="text-[14.5px] text-[#141413] leading-relaxed tabular-nums">
-                    <strong className="text-[#1b3b82] font-semibold">方案：</strong>
+                    <strong className="text-[#1a365d] font-semibold">方案：</strong>
                     {highlightNumbers(item.fix)}
                   </p>
                 </div>
@@ -260,43 +260,63 @@ export const TgGovernanceSection: React.FC = () => {
               </tr>
             </thead>
             <tbody className="tabular-nums">
-              {governanceItems.map((item) => {
+              {governanceItems.map((item, idx) => {
                 const isCancelled = item.method === "已取消";
                 const isHighRisk = item.riskLevel === "高风险";
+                let groupHeader: string | null = null;
+                if (idx === 0) {
+                  groupHeader = "一、支付核对替代并取消（3 项）";
+                } else if (idx === 3) {
+                  groupHeader = "二、系统自动替代（1 项）";
+                } else if (idx === 4) {
+                  groupHeader = "三、高敏业务转入后台工单留痕审批（7 项）";
+                }
                 return (
-                  <tr key={item.id} className={isCancelled ? "bg-[#f3f0e8]" : ""}>
-                    <td className="font-medium text-[#4f4a45]">{item.id}</td>
-                    <td className="font-semibold text-[#141413] whitespace-nowrap">
-                      {item.name}
-                    </td>
-                    <td className="whitespace-nowrap">
-                      <span
-                        className={
-                          isHighRisk
-                            ? "font-semibold text-[#141413]"
-                            : "font-medium text-[#423e3a]"
-                        }
-                      >
-                        {item.riskLevel}
-                      </span>
-                    </td>
-                    <td className="whitespace-nowrap">
-                      <span
-                        className={
-                          isCancelled
-                            ? "text-[#4f4a45] font-medium"
-                            : isHighRisk
-                              ? "text-[#1b3b82] font-semibold"
-                              : "text-[#141413] font-medium"
-                        }
-                      >
-                        {item.method}
-                      </span>
-                    </td>
-                    <td className="text-[#292524] leading-relaxed font-normal">
-                      {highlightNumbers(item.actionDetails)}
-                    </td>
-                  </tr>
+                  <React.Fragment key={item.id}>
+                    {groupHeader && (
+                      <tr className="bg-transparent border-t border-t-[#141413] border-b border-b-[#d6d3cc]">
+                        <td
+                          colSpan={5}
+                          className="py-2 px-3 text-[13px] font-bold text-[#141413] tracking-wide"
+                        >
+                          {groupHeader}
+                        </td>
+                      </tr>
+                    )}
+                    <tr>
+                      <td className="font-medium text-[#52504c]">{item.id}</td>
+                      <td className="font-semibold text-[#141413] whitespace-nowrap">
+                        {item.name}
+                      </td>
+                      <td className="whitespace-nowrap">
+                        <span
+                          className={
+                            isHighRisk
+                              ? "font-semibold text-[#141413]"
+                              : "font-medium text-[#52504c]"
+                          }
+                        >
+                          {item.riskLevel}
+                        </span>
+                      </td>
+                      <td className="whitespace-nowrap">
+                        <span
+                          className={
+                            isCancelled
+                              ? "text-[#52504c] font-medium"
+                              : isHighRisk
+                                ? "text-[#1a365d] font-semibold"
+                                : "text-[#141413] font-medium"
+                          }
+                        >
+                          {item.method}
+                        </span>
+                      </td>
+                      <td className="text-[#262523] leading-relaxed font-normal">
+                        {highlightNumbers(item.actionDetails)}
+                      </td>
+                    </tr>
+                  </React.Fragment>
                 );
               })}
             </tbody>

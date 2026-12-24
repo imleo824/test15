@@ -70,12 +70,12 @@ export const ReportChapterNav: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-[#faf9f6] border-b border-[#d9d2c5] print:hidden">
-      <div className="report-nav-inner max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-14 h-14 flex items-center justify-between gap-6 lg:gap-8">
+    <header className="sticky top-0 z-30 bg-[#fcfcfb] border-b border-[#d6d3cc] print:hidden">
+      <div className="report-nav-inner max-w-[1320px] mx-auto px-5 sm:px-10 lg:px-14 h-13 flex items-center justify-between gap-6 lg:gap-8">
         <a
           href="#cover"
           onClick={(e) => scrollToTarget(e, "cover", "cover")}
-          className="text-[16px] font-bold text-[#141413] tracking-tight whitespace-nowrap shrink-0 no-underline"
+          className="text-[14.5px] font-bold text-[#141413] tracking-tight whitespace-nowrap shrink-0 no-underline"
         >
           {FA.reportTitle}
         </a>
@@ -92,10 +92,10 @@ export const ReportChapterNav: React.FC = () => {
                 href={`#${chapter.targetId}`}
                 onClick={(e) => scrollToTarget(e, chapter.targetId, chapter.id)}
                 aria-current={isActive ? "location" : undefined}
-                className={`text-[15px] whitespace-nowrap shrink-0 no-underline h-full inline-flex items-center border-b-2 ${
+                className={`text-[13.5px] whitespace-nowrap shrink-0 no-underline h-full inline-flex items-center border-b ${
                   isActive
-                    ? "border-[#1b3b82] text-[#1b3b82] font-bold"
-                    : "border-transparent text-[#423e3a] font-medium hover:text-[#141413]"
+                    ? "border-[#141413] text-[#141413] font-bold"
+                    : "border-transparent text-[#52504c] font-medium hover:text-[#141413]"
                 }`}
               >
                 {chapter.label}
@@ -104,15 +104,15 @@ export const ReportChapterNav: React.FC = () => {
           })}
         </nav>
 
-        <span className="hidden lg:inline text-[14px] font-medium text-[#423e3a] tabular-nums whitespace-nowrap shrink-0">
+        <span className="hidden lg:inline text-[13px] font-medium text-[#66635e] tabular-nums whitespace-nowrap shrink-0">
           {FA.reportDate}
         </span>
       </div>
 
-      {/* 极细底部进度条：便于老板投屏时掌握汇报进度 */}
+      {/* 1px 阅读位置指示线 */}
       <div
         aria-hidden="true"
-        className="absolute bottom-[-1px] left-0 h-[2px] bg-[#1b3b82] pointer-events-none"
+        className="absolute bottom-[-1px] left-0 h-[1px] bg-[#1a365d] pointer-events-none"
         style={{ width: `${scrollProgress}%` }}
       />
     </header>

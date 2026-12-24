@@ -137,12 +137,12 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       />
 
       {/* 派单分流比例示意（进单 100% → 系统直出 / 人工复核池 → 专审队列随机派发） */}
-      <div className="bg-[#efece4] px-5 py-4.5 sm:px-6 sm:py-5 border-t-2 border-t-[#141413] space-y-3 tabular-nums">
+      <div className="bg-transparent py-5 border-t border-t-[#141413] border-b border-[#d6d3cc] space-y-3.5 tabular-nums">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="text-[15.5px] sm:text-[16px] font-bold text-[#141413]">
             进单分流路径示意（以 26 年 12 月结构计）
           </span>
-          <span className="text-[13.5px] text-[#423e3a]">
+          <span className="text-[13.5px] text-[#52504c]">
             清退全部外包后，人工池 100% 为场地全职专岗
           </span>
         </div>
@@ -154,70 +154,68 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           aria-label="进单分流示意：100%进单经过云盾规则初筛后，65%进入系统自动直出放行，35%进入人工复核池，通过五维匹配随机派发给专审与常规全职队列，在途上限6单且规避连审"
         >
           {/* 节点 1：100% 进单 */}
-          <rect x="8" y="24" width="144" height="68" fill="#4f4a45" />
-          <text x="80" y="51" textAnchor="middle" fill="#e5dfd4" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+          <rect x="2" y="24" width="144" height="68" fill="#fcfcfb" stroke="#141413" strokeWidth="1.2" />
+          <text x="74" y="51" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
             提款审单入口
           </text>
-          <text x="80" y="75" textAnchor="middle" fill="#faf9f6" fontSize="18" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          <text x="74" y="75" textAnchor="middle" fill="#141413" fontSize="18" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             100.0%
           </text>
 
-          {/* 分流带：65% 上路 / 35% 下路 */}
-          <path d="M 152 44 C 214 44, 214 34, 276 34" fill="none" stroke="#1b3b82" strokeWidth="18" strokeOpacity="0.88" />
-          <path d="M 152 74 C 214 74, 214 84, 276 84" fill="none" stroke="#9a3412" strokeWidth="10" strokeOpacity="0.72" />
-          <text x="214" y="22" textAnchor="middle" fill="#1b3b82" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          {/* 分流带：65% 上路 / 35% 下路（比例线宽克制表达） */}
+          <path d="M 146 46 C 210 46, 210 34, 274 34" fill="none" stroke="#1a365d" strokeWidth="7" strokeOpacity="0.88" />
+          <path d="M 146 72 C 210 72, 210 85, 274 85" fill="none" stroke="#8c2d19" strokeWidth="3.8" strokeOpacity="0.82" />
+          <text x="210" y="22" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             65.0% 低风险
           </text>
-          <text x="214" y="106" textAnchor="middle" fill="#9a3412" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          <text x="210" y="106" textAnchor="middle" fill="#8c2d19" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             35.0% 疑难 / 高危
           </text>
 
           {/* 上路终点：系统直出 */}
-          <rect x="276" y="12" width="236" height="44" fill="#1b3b82" />
-          <text x="394" y="39" textAnchor="middle" fill="#faf9f6" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          <rect x="274" y="12" width="236" height="44" fill="#1a365d" />
+          <text x="392" y="39" textAnchor="middle" fill="#fcfcfb" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             系统自动直出放行 · 0.25 分均长
           </text>
 
           {/* 下路中间：五维动态匹配引擎 */}
-          <rect x="276" y="64" width="236" height="42" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1.2" />
-          <text x="394" y="89" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          <rect x="274" y="64" width="236" height="42" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+          <text x="392" y="89" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             订单 3 维 × 人员 2 维实时匹配
           </text>
 
           {/* 连接至专审与常规队列 */}
-          <path d="M 512 85 L 552 85 L 552 44 L 580 44" fill="none" stroke="#0f766e" strokeWidth="1.8" />
-          <polygon points="576,40 584,44 576,48" fill="#0f766e" />
-          <path d="M 512 85 L 580 85" fill="none" stroke="#4f4a45" strokeWidth="1.8" />
-          <polygon points="576,81 584,85 576,89" fill="#4f4a45" />
+          <path d="M 510 85 L 550 85 L 550 40 L 578 40" fill="none" stroke="#141413" strokeWidth="1.2" />
+          <polygon points="574,36.5 582,40 574,43.5" fill="#141413" />
+          <path d="M 510 85 L 578 85" fill="none" stroke="#52504c" strokeWidth="1.2" />
+          <polygon points="574,81.5 582,85 574,88.5" fill="#52504c" />
 
           {/* 专审队列 */}
-          <rect x="584" y="18" width="208" height="44" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1.2" />
-          <line x1="584" y1="18" x2="792" y2="18" stroke="#0f766e" strokeWidth="2.2" />
-          <text x="598" y="37" fill="#0f766e" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          <rect x="582" y="18" width="208" height="44" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+          <text x="596" y="37" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             体育 / 电竞 / 代理专审组
           </text>
-          <text x="598" y="54" fill="#423e3a" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+          <text x="596" y="54" fill="#52504c" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
             100% 定向 · 跳过同人连审
           </text>
 
           {/* 常规复核队列 */}
-          <rect x="584" y="68" width="208" height="40" fill="#faf9f6" stroke="#d9d2c5" strokeWidth="1.2" />
-          <line x1="584" y1="68" x2="792" y2="68" stroke="#4f4a45" strokeWidth="2.2" />
-          <text x="598" y="86" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          <rect x="582" y="68" width="208" height="40" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
+          <text x="596" y="86" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             常规全职快速复核池
           </text>
-          <text x="598" y="102" fill="#423e3a" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+          <text x="596" y="102" fill="#52504c" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
             合格池内随机派单
           </text>
 
           {/* 终态保障 */}
-          <line x1="792" y1="40" x2="818" y2="58" stroke="#bfb7a8" strokeWidth="1.4" />
-          <line x1="792" y1="88" x2="818" y2="66" stroke="#bfb7a8" strokeWidth="1.4" />
-          <rect x="818" y="30" width="134" height="62" fill="#e4eeec" stroke="#0f766e" strokeWidth="1.2" />
-          <text x="885" y="56" textAnchor="middle" fill="#0f766e" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          <line x1="790" y1="40" x2="820" y2="57" stroke="#c7c4bc" strokeWidth="1.1" />
+          <line x1="790" y1="88" x2="820" y2="67" stroke="#c7c4bc" strokeWidth="1.1" />
+          <rect x="820" y="30" width="136" height="62" fill="#fcfcfb" stroke="#141413" strokeWidth="1.2" />
+          <text x="888" y="56" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             在途均 ≤ 3 单
           </text>
-          <text x="885" y="77" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+          <text x="888" y="77" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
             10 分钟内完结
           </text>
         </svg>
@@ -230,13 +228,13 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             <span className="text-[16.5px] font-bold text-[#141413]">
               五维实时派单因子（订单侧需求 × 人员侧适配）
             </span>
-            <span className="text-[14px] text-[#423e3a] tabular-nums">
-              <span className="text-[#1b3b82] font-semibold">01–03 订单侧</span>
-              <span className="mx-2 text-[#d9d2c5]">/</span>
-              <span className="text-[#0f766e] font-semibold">04–05 人员侧</span>
+            <span className="text-[14px] text-[#52504c] tabular-nums">
+              <span className="text-[#1a365d] font-semibold">01–03 订单侧</span>
+              <span className="mx-2 text-[#d6d3cc]">/</span>
+              <span className="text-[#141413] font-semibold">04–05 人员侧</span>
             </span>
           </div>
-          <p className="text-[15px] text-[#292524] leading-[1.72]">
+          <p className="text-[15px] text-[#262523] leading-[1.72]">
             {highlightNumbers(
               "派单逻辑：综合评估订单金额、风险等级和专长要求，结合审核员实时负载与历史准确率——[[高危单派骨干保障质量，其余人工单派空闲全职保障效率]]，并在合格池内随机派单，防范固定对接风险。"
             )}
@@ -244,28 +242,33 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         </div>
 
         {/* 对称双侧匹配账本：订单侧 3 维 × 人员侧 2 维 */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_auto_minmax(0,2fr)] gap-4 items-stretch tabular-nums">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_auto_minmax(0,2fr)] gap-5 items-stretch tabular-nums">
           {/* 订单侧 01-03 */}
-          <div className="bg-[#efece4] border-t-2 border-t-[#1b3b82] flex flex-col">
-            <div className="px-4.5 py-3 border-b border-[#d9d2c5] flex items-baseline justify-between gap-2">
-              <span className="text-[14px] font-bold text-[#1b3b82]">订单侧特征需求（01–03）</span>
-              <span className="text-[13px] text-[#4f4a45]">识别订单复杂度与专审归属</span>
+          <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] flex flex-col">
+            <div className="py-3 border-b border-[#d6d3cc] flex items-baseline justify-between gap-2">
+              <span className="text-[14px] font-bold text-[#1a365d]">订单侧特征需求（01–03）</span>
+              <span className="text-[13px] text-[#52504c]">识别订单复杂度与专审归属</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#d9d2c5] flex-1">
+            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#e7e4de] flex-1">
               {dispatchDimensions
                 .filter((d) => d.side === "订单侧")
-                .map((dim) => (
-                  <div key={dim.index} className="p-4 flex flex-col justify-between gap-2.5">
+                .map((dim, idx) => (
+                  <div
+                    key={dim.index}
+                    className={`py-4 flex flex-col justify-between gap-2.5 ${
+                      idx === 0 ? "sm:pr-4" : idx === 2 ? "sm:pl-4" : "sm:px-4"
+                    }`}
+                  >
                     <div className="space-y-1.5">
                       <div className="flex items-baseline gap-1.5">
-                        <span className="text-[13px] font-bold text-[#1b3b82]">{dim.index}</span>
+                        <span className="text-[13px] font-bold text-[#1a365d]">{dim.index}</span>
                         <span className="text-[15.5px] font-bold text-[#141413]">{dim.name}</span>
                       </div>
-                      <p className="text-[13.5px] text-[#292524] leading-[1.64]">
+                      <p className="text-[13.5px] text-[#262523] leading-[1.64]">
                         {highlightNumbers(dim.rule)}
                       </p>
                     </div>
-                    <div className="pt-2 border-t border-[#d9d2c5] text-[13px] font-semibold text-[#1b3b82]">
+                    <div className="pt-2 border-t border-[#e7e4de] text-[13px] font-semibold text-[#1a365d]">
                       {highlightNumbers(dim.weightNote)}
                     </div>
                   </div>
@@ -274,31 +277,36 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           </div>
 
           {/* 实时匹配算子 */}
-          <div className="flex items-center justify-center px-1 py-0.5 text-[22px] font-bold text-[#4f4a45] select-none" aria-hidden="true">
+          <div className="flex items-center justify-center px-1 py-0.5 text-[20px] font-medium text-[#787570] select-none" aria-hidden="true">
             ×
           </div>
 
           {/* 人员侧 04-05 */}
-          <div className="bg-[#efece4] border-t-2 border-t-[#0f766e] flex flex-col">
-            <div className="px-4.5 py-3 border-b border-[#d9d2c5] flex items-baseline justify-between gap-2">
-              <span className="text-[14px] font-bold text-[#0f766e]">人员侧供给状态（04–05）</span>
-              <span className="text-[13px] text-[#4f4a45]">合格池内随机匹配</span>
+          <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] flex flex-col">
+            <div className="py-3 border-b border-[#d6d3cc] flex items-baseline justify-between gap-2">
+              <span className="text-[14px] font-bold text-[#141413]">人员侧供给状态（04–05）</span>
+              <span className="text-[13px] text-[#52504c]">合格池内随机匹配</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#d9d2c5] flex-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#e7e4de] flex-1">
               {dispatchDimensions
                 .filter((d) => d.side === "人员侧")
-                .map((dim) => (
-                  <div key={dim.index} className="p-4 flex flex-col justify-between gap-2.5">
+                .map((dim, idx) => (
+                  <div
+                    key={dim.index}
+                    className={`py-4 flex flex-col justify-between gap-2.5 ${
+                      idx === 0 ? "sm:pr-4" : "sm:pl-4"
+                    }`}
+                  >
                     <div className="space-y-1.5">
                       <div className="flex items-baseline gap-1.5">
-                        <span className="text-[13px] font-bold text-[#0f766e]">{dim.index}</span>
+                        <span className="text-[13px] font-bold text-[#141413]">{dim.index}</span>
                         <span className="text-[15.5px] font-bold text-[#141413]">{dim.name}</span>
                       </div>
-                      <p className="text-[13.5px] text-[#292524] leading-[1.64]">
+                      <p className="text-[13.5px] text-[#262523] leading-[1.64]">
                         {highlightNumbers(dim.rule)}
                       </p>
                     </div>
-                    <div className="pt-2 border-t border-[#d9d2c5] text-[13px] font-semibold text-[#0f766e]">
+                    <div className="pt-2 border-t border-[#e7e4de] text-[13px] font-semibold text-[#141413]">
                       {highlightNumbers(dim.weightNote)}
                     </div>
                   </div>
@@ -314,7 +322,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           <span className="text-[16.5px] font-bold text-[#141413]">
             派单场景示例
           </span>
-          <span className="text-[14px] text-[#423e3a]">
+          <span className="text-[14px] text-[#52504c]">
             模拟演算示例 · 表中「准确率」为历史质检无差错率示例值
           </span>
         </div>
@@ -332,10 +340,10 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             </thead>
             <tbody className="tabular-nums">
               {dispatchExampleRows.map((row) => (
-                <tr key={row.scene} className={row.emphasis ? "bg-[#eff2f7]" : undefined}>
+                <tr key={row.scene}>
                   <td
-                    className={`font-bold align-top whitespace-nowrap ${
-                      row.emphasis ? "text-[#1b3b82]" : "text-[#141413]"
+                    className={`font-semibold align-top whitespace-nowrap ${
+                      row.emphasis ? "text-[#1a365d]" : "text-[#141413]"
                     }`}
                   >
                     {row.scene}
@@ -343,18 +351,18 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                   <td className="text-[#141413] align-top leading-snug">
                     {highlightNumbers(row.orderInfo)}
                   </td>
-                  <td className="text-[#423e3a] align-top leading-snug space-y-1">
+                  <td className="text-[#52504c] align-top leading-snug space-y-1">
                     <div>{highlightNumbers(row.reviewerA)}</div>
                     <div>{highlightNumbers(row.reviewerB)}</div>
                   </td>
                   <td
                     className={`font-bold align-top whitespace-nowrap ${
-                      row.emphasis ? "text-[#1b3b82]" : "text-[#0f766e]"
+                      row.emphasis ? "text-[#1a365d]" : "text-[#141413]"
                     }`}
                   >
                     {row.dispatchedTo}
                   </td>
-                  <td className="text-[#292524] align-top leading-snug">
+                  <td className="text-[#262523] align-top leading-snug">
                     {highlightNumbers(row.rationale)}
                   </td>
                 </tr>

@@ -66,25 +66,25 @@ export const SafetyArchitectureDiagram: React.FC = () => {
   const apertureWidths = ["lg:w-full", "lg:w-[94%]", "lg:w-[88%]", "lg:w-[82%]"];
 
   return (
-    <div id="section-4.0-arch" className="border-t-2 border-t-[#141413] border-b border-[#d9d2c5] py-5 space-y-5 scroll-mt-18">
+    <div id="section-4.0-arch" className="border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 space-y-5 scroll-mt-18">
       {/* 标题与图例 */}
-      <div className="flex flex-wrap items-baseline justify-between gap-3 pb-3 border-b border-[#d9d2c5]">
+      <div className="flex flex-wrap items-baseline justify-between gap-3 pb-3 border-b border-[#d6d3cc]">
         <div className="flex flex-wrap items-baseline gap-2.5">
           <span className="text-[16.5px] font-bold text-[#141413] tracking-tight">
             L0–L3 纵深防御屏障
           </span>
-          <span className="text-[13.5px] text-[#423e3a]">
+          <span className="text-[13.5px] text-[#52504c]">
             自外向内逐层收窄高敏信息暴露面，单一防线失守仍由下层兜底
           </span>
         </div>
-        <div className="flex items-center gap-5 text-[13.5px] font-medium text-[#423e3a]">
+        <div className="flex items-center gap-5 text-[13.5px] font-medium text-[#52504c]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 bg-[#9a3412] inline-block" />
-            <span className="text-[#9a3412] font-semibold">可加强（持续加固）</span>
+            <span className="w-2.5 h-2.5 bg-[#8c2d19] inline-block" />
+            <span className="text-[#8c2d19] font-semibold">可加强（持续加固）</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 bg-[#1b3b82] inline-block" />
-            <span className="text-[#1b3b82] font-semibold">执行中（日常运行）</span>
+            <span className="w-2.5 h-2.5 bg-[#1a365d] inline-block" />
+            <span className="text-[#1a365d] font-semibold">执行中（日常运行）</span>
           </span>
         </div>
       </div>
@@ -93,40 +93,39 @@ export const SafetyArchitectureDiagram: React.FC = () => {
       <div className="space-y-3 flex flex-col items-center">
         {DEFENSE_LAYERS.map((layer, idx) => {
           const isExecuting = layer.status === "执行中";
-          const accentText = isExecuting ? "text-[#1b3b82]" : "text-[#9a3412]";
-          const accentBorder = isExecuting ? "border-t-[#1b3b82]" : "border-t-[#9a3412]";
+          const accentText = isExecuting ? "text-[#1a365d]" : "text-[#8c2d19]";
           const widthClass = apertureWidths[idx];
 
           return (
             <div
               key={layer.level}
-              className={`w-full ${widthClass} bg-[#efece4] border-b border-[#d9d2c5] border-t-2 ${accentBorder} px-4 sm:px-5 py-4 space-y-2.5`}
+              className={`w-full ${widthClass} bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-4 space-y-2.5`}
             >
               {/* 层级头部 + 跳转锚点 + 状态 */}
-              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#d9d2c5]">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#d6d3cc]">
                 <a href={layer.anchor} className="group inline-flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 no-underline">
                   <span className={`text-[14px] font-bold tabular-nums ${accentText}`}>
                     {layer.level} 防线
                   </span>
-                  <span className="font-display text-[17px] font-bold text-[#141413] group-hover:text-[#1b3b82]">
+                  <span className="font-display text-[17px] font-bold text-[#141413] group-hover:text-[#1a365d]">
                     {layer.name}
                   </span>
-                  <span className="text-[13.5px] font-medium text-[#423e3a]">
-                    · {layer.focus} <span className="text-[#1b3b82]">↘</span>
+                  <span className="text-[13.5px] font-medium text-[#52504c]">
+                    · {layer.focus} <span className="text-[#1a365d]">↘</span>
                   </span>
                 </a>
 
                 <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-[13.5px]">
                   <span className={`font-bold ${accentText}`}>{layer.status}</span>
-                  <span className="text-[#4f4a45]">{layer.statusDetail}</span>
+                  <span className="text-[#52504c]">{layer.statusDetail}</span>
                 </div>
               </div>
 
               {/* 层内三列因果摘要 */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-x-5 gap-y-2 text-[14px] leading-[1.62]">
                 <div>
-                  <span className="text-[12.5px] font-bold text-[#4f4a45] block mb-0.5">改造前缺口</span>
-                  <p className="text-[#423e3a]">{highlightNumbers(layer.problem)}</p>
+                  <span className="text-[12.5px] font-bold text-[#52504c] block mb-0.5">改造前缺口</span>
+                  <p className="text-[#52504c]">{highlightNumbers(layer.problem)}</p>
                 </div>
                 <div>
                   <span className="text-[12.5px] font-bold text-[#141413] block mb-0.5">防御措施</span>
@@ -134,7 +133,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                 </div>
                 <div>
                   <span className={`text-[12.5px] font-bold block mb-0.5 ${accentText}`}>收敛效果</span>
-                  <p className="text-[#292524]">{highlightNumbers(layer.outcome)}</p>
+                  <p className="text-[#262523]">{highlightNumbers(layer.outcome)}</p>
                 </div>
               </div>
             </div>
@@ -143,12 +142,12 @@ export const SafetyArchitectureDiagram: React.FC = () => {
       </div>
 
       {/* 底部收敛终点提示 */}
-      <div className="pt-1 flex items-center justify-center gap-3 text-[13.5px] text-[#423e3a] tabular-nums">
-        <span className="h-[1px] w-10 bg-[#bfb7a8]" aria-hidden="true" />
+      <div className="pt-1 flex items-center justify-center gap-3 text-[13.5px] text-[#52504c] tabular-nums">
+        <span className="h-[1px] w-10 bg-[#c7c4bc]" aria-hidden="true" />
         <span>
-          最终收口目标：<strong className="text-[#1b3b82] font-semibold">明文查看日均 0–2 条</strong> · 高敏审核 <strong className="text-[#1b3b82] font-semibold">100% 线上留痕</strong>
+          最终收口目标：<strong className="text-[#1a365d] font-semibold">明文查看日均 0–2 条</strong> · 高敏审核 <strong className="text-[#1a365d] font-semibold">100% 线上留痕</strong>
         </span>
-        <span className="h-[1px] w-10 bg-[#bfb7a8]" aria-hidden="true" />
+        <span className="h-[1px] w-10 bg-[#c7c4bc]" aria-hidden="true" />
       </div>
     </div>
   );

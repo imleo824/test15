@@ -35,20 +35,20 @@ export const AuditOverviewSportsInterception: React.FC = () => {
   const benchmarkQ3 = toPercent(6.60);
 
   const renderRateTrackBlock = (title: string, items: RateShiftItem[]) => (
-    <div className="bg-[#efece4] p-5 sm:p-6 space-y-5">
+    <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h5 className="text-[17.5px] sm:text-[18.5px] font-bold text-[#141413]">{title}</h5>
-        <div className="flex items-center gap-4 text-[13.5px] text-[#423e3a] tabular-nums">
+        <div className="flex items-center gap-4 text-[13.5px] text-[#52504c] tabular-nums">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full border-2 border-[#6e675e] bg-[#faf9f6]" />
+            <span className="w-2.5 h-2.5 rounded-full border-2 border-[#66635e] bg-[#fcfcfb]" />
             <span>Q2</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#1b3b82]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#1a365d]" />
             <span>Q3</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-3 border-t border-dashed border-[#141413]" />
+            <span className="w-3 border-t border-dashed border-[#66635e]" />
             <span>Q3 综合 6.60%</span>
           </span>
         </div>
@@ -67,24 +67,24 @@ export const AuditOverviewSportsInterception: React.FC = () => {
               </div>
 
               <div className="col-span-5 sm:col-span-6 relative h-7 flex items-center">
-                <div className="w-full h-[1px] bg-[#d9d2c5]" />
+                <div className="w-full h-[1px] bg-[#d6d3cc]" />
                 <div
-                  className="absolute top-0.5 bottom-0.5 border-l border-dashed border-[#6e675e]"
+                  className="absolute top-0.5 bottom-0.5 border-l border-dashed border-[#66635e]"
                   style={{ left: `${benchmarkQ3}%` }}
                   title="Q3 综合基准 6.60%"
                 />
                 <div
-                  className={`absolute h-[2.5px] ${item.positive ? "bg-[#1b3b82]" : "bg-[#9a3412]"}`}
+                  className={`absolute h-[2.5px] ${item.positive ? "bg-[#1a365d]" : "bg-[#8c2d19]"}`}
                   style={{ left: `${leftPos}%`, width: `${widthPos}%` }}
                 />
                 <span
-                  className="absolute w-2.5 h-2.5 rounded-full border-2 border-[#6e675e] bg-[#faf9f6] -translate-x-1/2"
+                  className="absolute w-2.5 h-2.5 rounded-full border-2 border-[#66635e] bg-[#fcfcfb] -translate-x-1/2"
                   style={{ left: `${q2Pos}%` }}
                   title={`Q2: ${item.q2.toFixed(2)}%`}
                 />
                 <span
                   className={`absolute w-3 h-3 rounded-full -translate-x-1/2 ${
-                    item.positive ? "bg-[#1b3b82]" : "bg-[#9a3412]"
+                    item.positive ? "bg-[#1a365d]" : "bg-[#8c2d19]"
                   }`}
                   style={{ left: `${q3Pos}%` }}
                   title={`Q3: ${item.q3.toFixed(2)}%`}
@@ -92,12 +92,12 @@ export const AuditOverviewSportsInterception: React.FC = () => {
               </div>
 
               <div className="col-span-5 sm:col-span-4 text-right text-[14px] whitespace-nowrap">
-                <span className="text-[#423e3a]">{item.q2.toFixed(2)}%</span>
-                <span className="mx-1 text-[#4f4a45]">→</span>
+                <span className="text-[#52504c]">{item.q2.toFixed(2)}%</span>
+                <span className="mx-1 text-[#52504c]">→</span>
                 <strong className="font-semibold text-[#141413]">{item.q3.toFixed(2)}%</strong>
                 <span
                   className={`ml-2 font-semibold ${
-                    item.positive ? "text-[#1b3b82]" : "text-[#9a3412]"
+                    item.positive ? "text-[#1a365d]" : "text-[#8c2d19]"
                   }`}
                 >
                   {item.deltaLabel}
@@ -108,7 +108,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         })}
       </div>
 
-      <div className="grid grid-cols-12 items-center gap-3 text-[13.5px] text-[#4f4a45] tabular-nums pt-1">
+      <div className="grid grid-cols-12 items-center gap-3 text-[13.5px] text-[#52504c] tabular-nums pt-1">
         <div className="col-span-2">区间标尺</div>
         <div className="col-span-5 sm:col-span-6 flex justify-between">
           <span>5.4%</span>
@@ -257,11 +257,11 @@ export const AuditOverviewSportsInterception: React.FC = () => {
     <div id="section-audit-sports-interception" className="report-module-stack scroll-mt-18">
       <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 pb-1">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-[14px] font-bold text-[#1b3b82] tabular-nums">03</span>
+          <span className="text-[14px] font-bold text-[#1a365d] tabular-nums">03</span>
           <h4 className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] tracking-tight">
             体育拦截分析
           </h4>
-          <span className="text-[14px] font-medium text-[#423e3a]">
+          <span className="text-[14px] font-medium text-[#52504c]">
             26 Q3 基准明细 · 万元 / %
           </span>
         </div>
@@ -276,32 +276,32 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         </p>
       </div>
 
-      {/* 精简指标与判据带：替代重复的 SummaryBox + 3 栏卡片叠层 */}
-      <div className="bg-[#efece4] px-6 sm:px-8 py-5.5 space-y-4">
+      {/* 精简指标与判据带 */}
+      <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-4 tabular-nums">
           <div className="space-y-1">
-            <div className="text-[14px] font-medium text-[#423e3a]">Q3 批量打水主导占比（11,573.25 万）</div>
+            <div className="text-[14px] font-medium text-[#52504c]">Q3 批量打水主导占比（11,573.25 万）</div>
             <div className="flex items-baseline gap-2.5">
-              <strong className="text-2xl sm:text-[28px] font-bold text-[#1b3b82] leading-none">83.44%</strong>
-              <span className="text-[13.5px] text-[#423e3a]">+ 打负/租卖号 9.56% = 93.00%</span>
+              <strong className="text-2xl sm:text-[28px] font-bold text-[#1a365d] leading-none">83.44%</strong>
+              <span className="text-[13.5px] text-[#52504c]">+ 打负/租卖号 9.56% = 93.00%</span>
             </div>
           </div>
           <div className="space-y-1">
-            <div className="text-[14px] font-medium text-[#423e3a]">Q3 Top 3 站点集中度（4 / 6+9 / 8 站）</div>
+            <div className="text-[14px] font-medium text-[#52504c]">Q3 Top 3 站点集中度（4 / 6+9 / 8 站）</div>
             <div className="flex items-baseline gap-2.5">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">59.89%</strong>
-              <span className="text-[13.5px] text-[#423e3a]">8,306.82 万 · 仅 4 站 37.94%</span>
+              <span className="text-[13.5px] text-[#52504c]">8,306.82 万 · 仅 4 站 37.94%</span>
             </div>
           </div>
           <div className="space-y-1">
-            <div className="text-[14px] font-medium text-[#423e3a]">Q3 综合体育拦截率（Q2 为 6.50%）</div>
+            <div className="text-[14px] font-medium text-[#52504c]">Q3 综合体育拦截率（Q2 为 6.50%）</div>
             <div className="flex items-baseline gap-2.5">
-              <strong className="text-2xl sm:text-[28px] font-bold text-[#1b3b82] leading-none">6.60%</strong>
-              <span className="text-[13.5px] text-[#423e3a]">环比 +0.10pp</span>
+              <strong className="text-2xl sm:text-[28px] font-bold text-[#1a365d] leading-none">6.60%</strong>
+              <span className="text-[13.5px] text-[#52504c]">环比 +0.10pp</span>
             </div>
           </div>
         </div>
-        <p className="text-[15px] text-[#292524] leading-[1.7] border-t border-[#d9d2c5] pt-3.5">
+        <p className="text-[15px] text-[#262523] leading-[1.7] border-t border-[#d6d3cc] pt-3.5">
           {highlightNumbers("套利主要集中于盘口赔率差和小联赛，经团伙排查并采取[[降水、延迟放款、扣盈利封号]]后，各系别与场馆拦截率保持平稳；综合体育拦截率由 Q1 [[6.38%]]、Q3 赛事高峰 [[6.60%]]，在 Q4 先 C 后 B 上线运行后回落至 [[6.32%]]。")}
         </p>
       </div>
@@ -317,7 +317,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         )}
       </div>
 
-      <div className="report-module-stack pt-4 border-t border-[#d9d2c5]">
+      <div className="report-module-stack pt-4 border-t border-[#d6d3cc]">
         <ReportSubmoduleHeader
           title="附表 · 体育拦截分类与站点明细（Q3 · 万元）"
           rightContent="明细核对 · 10 站 / 13,870.01 万"
@@ -334,7 +334,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                 <th colSpan={2} className="text-center py-2 px-1.5">快咨询</th>
                 <th colSpan={2} className="text-center py-2 px-1.5">其他</th>
               </tr>
-              <tr className="font-semibold text-[#292524] text-[13.5px]">
+              <tr className="font-semibold text-[#262523] text-[13.5px]">
                 <th colSpan={2} className="text-center py-1 px-1">批量打水</th>
                 <th colSpan={2} className="text-center py-1 px-1">打负、租卖号</th>
                 <th colSpan={2} className="text-center py-1 px-1">其他打水</th>
@@ -343,7 +343,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                 <th colSpan={2} className="text-center py-1 px-1">夹盘、卡进球</th>
                 <th colSpan={2} className="text-center py-1 px-1">其他</th>
               </tr>
-              <tr className="text-[#423e3a] font-medium text-[13.5px]">
+              <tr className="text-[#52504c] font-medium text-[13.5px]">
                 {categoryDetailColumns.flatMap((_, index) => {
                   const isLastCol = index === categoryDetailColumns.length - 1;
                   return [
@@ -366,8 +366,8 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                       const isLastCol = columnIndex === categoryDetailColumns.length - 1;
 
                       return [
-                        <td key={`${row.site}-${key}-amount`} className={`text-right tabular-nums py-2.5 px-1 ${isCol1 && isMain ? "font-semibold text-[#141413]" : "text-[#292524]"}`}>{row[`${key}_amt` as keyof typeof row]}</td>,
-                        <td key={`${row.site}-${key}-pct`} className={`text-right tabular-nums py-2.5 pl-1 ${!isLastCol ? "pr-4" : "pr-3"} ${isCol1 && isMain ? "font-semibold text-[#141413]" : "text-[#423e3a]"}`}>{row[`${key}_pct` as keyof typeof row]}</td>,
+                        <td key={`${row.site}-${key}-amount`} className={`text-right tabular-nums py-2.5 px-1 ${isCol1 && isMain ? "font-semibold text-[#141413]" : "text-[#262523]"}`}>{row[`${key}_amt` as keyof typeof row]}</td>,
+                        <td key={`${row.site}-${key}-pct`} className={`text-right tabular-nums py-2.5 pl-1 ${!isLastCol ? "pr-4" : "pr-3"} ${isCol1 && isMain ? "font-semibold text-[#141413]" : "text-[#52504c]"}`}>{row[`${key}_pct` as keyof typeof row]}</td>,
                       ];
                     })}
                   </tr>
@@ -375,24 +375,24 @@ export const AuditOverviewSportsInterception: React.FC = () => {
               })}
             </tbody>
             <tfoot className="tabular-nums text-[#141413] font-semibold">
-              <tr className="bg-[#f3f0e8]">
+              <tr className="bg-transparent">
                 <td className="text-left font-semibold py-2.5 px-3">合计</td>
                 <td className="text-right tabular-nums text-[#141413] font-semibold py-2.5 pl-2 pr-4">{categoryDetailSubtotal.total}</td>
                 {categoryDetailSubtotal.columns.flatMap((amount, index) => {
                   const isLastCol = index === categoryDetailSubtotal.columns.length - 1;
                   return [
-                    <td key={`subtotal-${index}-amount`} className="text-right tabular-nums text-[#292524] py-2.5 px-1">{amount}</td>,
-                    <td key={`subtotal-${index}-pct`} className={`text-right tabular-nums text-[#423e3a] py-2.5 pl-1 ${!isLastCol ? "pr-4" : "pr-3"}`}>100%</td>,
+                    <td key={`subtotal-${index}-amount`} className="text-right tabular-nums text-[#262523] py-2.5 px-1">{amount}</td>,
+                    <td key={`subtotal-${index}-pct`} className={`text-right tabular-nums text-[#52504c] py-2.5 pl-1 ${!isLastCol ? "pr-4" : "pr-3"}`}>100%</td>,
                   ];
                 })}
               </tr>
-              <tr className="bg-[#efece4] font-semibold">
+              <tr className="bg-transparent font-semibold">
                 <td className="text-left font-semibold py-2.5 px-3 text-[#141413]">占总计比</td>
-                <td className="text-right tabular-nums font-semibold text-[#1b3b82] py-2.5 pl-2 pr-4">{categoryDetailTotalPct.total}</td>
+                <td className="text-right tabular-nums font-semibold text-[#1a365d] py-2.5 pl-2 pr-4">{categoryDetailTotalPct.total}</td>
                 {categoryDetailTotalPct.columns.map((pct, index) => {
                   const isLastCol = index === categoryDetailTotalPct.columns.length - 1;
                   return (
-                    <td key={`total-${index}`} colSpan={2} className={`text-right tabular-nums py-2.5 pl-1 ${!isLastCol ? "pr-4" : "pr-3"} ${index === 0 ? "font-bold text-[#1b3b82]" : "text-[#292524]"}`}>{pct}</td>
+                    <td key={`total-${index}`} colSpan={2} className={`text-right tabular-nums py-2.5 pl-1 ${!isLastCol ? "pr-4" : "pr-3"} ${index === 0 ? "font-bold text-[#1a365d]" : "text-[#262523]"}`}>{pct}</td>
                   );
                 })}
               </tr>
