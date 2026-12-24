@@ -90,7 +90,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
         strategies={{
           summary: "补齐缺失环节，将「01 上标 → 06 复盘」六步流程[[全部转入线上]]并衔接。",
           points: [
-            { label: "全流程线上化", text: "取消群聊报备与手工交接，六步流转[[100% 走工单]]并留痕。" },
+            { label: "全流程线上化", text: "取消群聊报备与手工交接，六步流转[[全部纳入系统与后台工单]]留痕。" },
             { label: "前后环节衔接", text: "补齐[[复审、违规监测与复盘]]，按固定周期迭代前序规则。" },
           ],
         }}

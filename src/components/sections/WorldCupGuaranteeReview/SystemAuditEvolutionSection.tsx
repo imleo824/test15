@@ -36,7 +36,7 @@ const cloudShieldProblems: ConciseStageBlock = {
 
 const cloudShieldStrategies: ConciseStageBlock = {
   summary:
-    "围绕[[数据治理]]、[[流程线上化]]、[[规则替代经验]]推进，减少人工重复审单（人工审单较峰值 [[-51.3%]]）。",
+    "围绕[[数据治理]]、[[流程线上化]]、[[规则替代经验]]推进，减少人工重复审单（人工审单量较 7 月峰值 [[-51.3%]]）。",
   points: [],
 };
 
@@ -123,7 +123,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "风控尺度", delta: "动态可调", value: "适配不同阶段目标" },
       { label: "出单比例", delta: "参数切换", value: "调整后实时生效" },
     ],
-    note: "风控尺度与出单比例按阶段目标实时动态调整。",
+    note: "规则参数在线调整后即时生效，无需人工逐单切换。",
   },
 ];
 
@@ -234,7 +234,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
       {/* 05 后续重点（现存问题梳理） */}
       <ChapterNextFocusSection
         sectionId="section-2.0-next-focus"
-        summary="针对云盾还存在的「系统盲区、人工约束、共性规则」[[6 项]]短板，其中核心系统与流水规则项已纳入 5.2 排期推进，持续提升系统覆盖与审单准度。"
+        summary="针对云盾还存在的「系统盲区、人工约束、共性规则」[[6 项]]短板，其中核心系统盲区已纳入 5.2 排期推进，持续提升系统覆盖与审单准度。"
       >
         <CloudShieldAuditChallenges />
       </ChapterNextFocusSection>

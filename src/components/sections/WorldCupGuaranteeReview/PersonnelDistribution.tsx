@@ -461,7 +461,7 @@ export const PersonnelDistribution: React.FC = () => {
               <table className="w-full h-full border-collapse text-[14.5px] tabular-nums">
                 <thead>
                   <tr className="border-b border-b-[#141413] text-[#52504c] text-[13px]">
-                    <th className="py-3 pl-0 pr-2.5 text-left font-bold">职场</th>
+                    <th className="py-3 pl-0 pr-2.5 text-left font-bold">场地</th>
                     <th className="py-3 px-2 text-right font-semibold">Q1</th>
                     <th className="py-3 px-2 text-right font-semibold">Q2</th>
                     <th className="py-3 px-2 text-right font-semibold">Q3</th>

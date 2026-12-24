@@ -331,7 +331,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         </div>
 
         <p className="text-[15px] text-[#262523] leading-[1.72] border-t border-[#f0ede6] pt-3">
-          {highlightNumbers("波动原因：8 月集中清查 MK 真人代理佣金，单月拦截升至 [[2,855.5 万]]；7 月杯赛拉新期间，人头费拦截升至 [[530.5 万]]；Q4 代理云盾及对倒模型上线后，拦截额逐月降至 [[1,015.0 万]]。")}
+          {highlightNumbers("波动原因：8 月集中清查 MK 真人代理佣金，单月拦截升至 [[2,855.5 万]]；7 月杯赛拉新期间，人头费拦截升至 [[530.5 万]]；Q4 代理云盾（随机派单、留痕与刷子规则）上线后，拦截额逐月降至 [[1,015.0 万]]。")}
         </p>
       </div>
 
@@ -339,7 +339,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       <ReportChartCard
         title="1–12 月代理拦截月度构成趋势（万元）"
         bodyHeight="h-[285px]"
-        footnote="注：02 结算口径 Q3 代理类为 5,854.86 万，本表月度子项口径 7–9 月合计 5,646.3 万（差异 208.56 万 / 3.6%，源自跨期结算与口径尾差）；Q4 合计 3,245.0 万，较 02 结算口径回落 44.6%（较本表子项口径回落 42.5%）。"
+        footnote="注：* 02 结算口径 Q3 代理类为 5,854.86 万，本表月度子项口径 7–9 月合计 5,646.3 万（差异 208.56 万 / 3.6%，源自跨期结算与口径尾差）；Q4 合计 3,245.0 万，较 02 结算口径回落 44.6%（较本表子项口径回落 42.5%）。"
         legend={
           <ReportChartLegend
             items={[

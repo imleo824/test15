@@ -58,7 +58,7 @@ const agentOutcomes: ConciseStageBlock = {
   ],
 };
 
-type ProcessStatus = "已解决" | "需完善" | "待补充";
+type ProcessStatus = "已解决" | "需完善" | "未解决";
 
 interface ProcessTableRow {
   step: string;
@@ -73,7 +73,7 @@ interface ProcessTableRow {
 const STATUS_STYLE: Record<ProcessStatus, { text: string }> = {
   已解决: { text: "text-[#1a365d]" },
   需完善: { text: "text-[#52504c]" },
-  待补充: { text: "text-[#141413]" },
+  未解决: { text: "text-[#52504c]" },
 };
 
 const processRows: ProcessTableRow[] = [
@@ -122,7 +122,7 @@ const processRows: ProcessTableRow[] = [
   {
     step: "04",
     stage: "违规预警",
-    status: "待补充",
+    status: "未解决",
     shortNote: "依赖 02 达标后启用",
     problems: [
       "漏审、错放或人为违规放行等问题，仅依赖人工抽查难以及时发现。",
@@ -765,14 +765,6 @@ export const AgentCloudShieldSection: React.FC = () => {
         />
 
         {/* 上半部分：3×5 交叉矩阵（纵轴：3 类定性结果 × 横轴：01–05 识别过程） */}
-        {(() => {
-          const allAgentCells = agentOutcomeMatrixRows.flatMap((r) => Object.values(r.cells));
-          const agentStableCount = allAgentCells.filter((s) => s === 2).length;
-          const agentTuningCount = allAgentCells.filter((s) => s === 1).length;
-          const agentPendingCount = allAgentCells.filter((s) => s === "pending").length;
-          const agentNoneCount = allAgentCells.filter((s) => s === "none").length;
-
-          return (
             <div className="report-exhibit-band space-y-2.5 bg-[#fcfcfb] tabular-nums">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h4 className="text-[16px] font-bold text-[#141413]">
@@ -799,16 +791,6 @@ export const AgentCloudShieldSection: React.FC = () => {
                     <span>—</span>
                     <span>暂不涉及</span>
                   </span>
-                </div>
-                <div className="text-[13px] text-[#52504c] whitespace-nowrap">
-                  <span className="font-semibold text-[#141413]">3 × 5 交叉项：</span>
-                  <span className="font-bold text-[#1a365d]">稳定 {agentStableCount}</span>
-                  <span className="mx-1.5 text-[#8a857d]">·</span>
-                  <span>待优 {agentTuningCount}</span>
-                  <span className="mx-1.5 text-[#8a857d]">·</span>
-                  <span className="font-bold text-[#141413]">待补 {agentPendingCount}</span>
-                  <span className="mx-1.5 text-[#8a857d]">·</span>
-                  <span>不涉及 {agentNoneCount}</span>
                 </div>
               </div>
 
@@ -941,8 +923,6 @@ export const AgentCloudShieldSection: React.FC = () => {
               </div>
               </div>
             </div>
-          );
-        })()}
 
         <p className="report-no-underline text-[13.5px] text-[#52504c] leading-relaxed tabular-nums">
           {highlightNumbers(

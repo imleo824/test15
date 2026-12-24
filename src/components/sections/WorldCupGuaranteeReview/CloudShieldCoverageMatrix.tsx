@@ -226,7 +226,7 @@ const HarveyBall: React.FC<{ status: CoverageStatus; size?: number }> = ({
   return <span className="text-[14px] text-[#9c968c] select-none">—</span>;
 };
 
-const MatrixLegend: React.FC<{ summaryText: React.ReactNode }> = ({ summaryText }) => (
+const MatrixLegend: React.FC = () => (
   <div className="flex flex-wrap items-center justify-between gap-3 py-2.5 border-b border-[#e7e4de] text-[13.5px]">
     <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-medium text-[#262523]">
       <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
@@ -245,9 +245,6 @@ const MatrixLegend: React.FC<{ summaryText: React.ReactNode }> = ({ summaryText 
         <span>—</span>
         <span>暂不涉及</span>
       </span>
-    </div>
-    <div className="text-[13px] text-[#52504c] tabular-nums whitespace-nowrap">
-      {summaryText}
     </div>
   </div>
 );
@@ -292,13 +289,6 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
 };
 
 export const CloudShieldCoverageMatrix: React.FC = () => {
-  const allGameCells = GAME_ROWS.flatMap((row) => Object.values(row.coverage));
-  const stableCount = allGameCells.filter((c) => c.status === 2).length;
-  const tuningCount = allGameCells.filter((c) => c.status === 1).length;
-  const pendingCount = allGameCells.filter((c) => c.status === "pending").length;
-  const globalStable = GLOBAL_COLS.filter((c) => c.status === 2).length;
-  const globalTuning = GLOBAL_COLS.filter((c) => c.status === 1).length;
-
   return (
     <section id="section-2.2" className="scroll-mt-18 report-module-stack">
       <ReportSectionHeader
@@ -339,23 +329,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         </div>
 
         <div className="border-t border-t-[#141413] border-b border-b-[#141413] pb-4 space-y-3">
-        <MatrixLegend
-          summaryText={
-            <>
-              <span className="font-semibold text-[#141413]">玩法（01–09）：</span>
-              <span className="font-bold text-[#1a365d]">稳定 {stableCount}</span>
-              <span className="mx-1 text-[#c7c4bc]">·</span>
-              <span>待优 {tuningCount}</span>
-              <span className="mx-1 text-[#c7c4bc]">·</span>
-              <span className="font-bold text-[#141413]">待补 {pendingCount}</span>
-              <span className="mx-2.5 text-[#c7c4bc]">|</span>
-              <span className="font-semibold text-[#141413]">通用（10–16）：</span>
-              <span className="font-bold text-[#1a365d]">稳定 {globalStable}</span>
-              <span className="mx-1 text-[#c7c4bc]">·</span>
-              <span>待优 {globalTuning}</span>
-            </>
-          }
-        />
+        <MatrixLegend />
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1040px] border-collapse table-fixed tabular-nums">

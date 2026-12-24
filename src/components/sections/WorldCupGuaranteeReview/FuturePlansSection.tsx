@@ -112,7 +112,7 @@ const roadmapTargets: RoadmapTargetRow[] = [
   {
     index: "02",
     item: "代理云盾",
-    q1: "系统审核和人工审标准拉齐",
+    q1: "系统审核和人工审核标准拉齐",
     q1Sub: "",
     q2: "系统审核为主 + 人工复核模式 + 人工违规预警",
     q2Sub: "",

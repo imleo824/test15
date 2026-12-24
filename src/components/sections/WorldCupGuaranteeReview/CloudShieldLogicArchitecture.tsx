@@ -3,7 +3,7 @@ import { highlightNumbers } from "./utils";
 
 const processNodes = [
   { step: "01", name: "预警上标" },
-  { step: "02", name: "风险风流" },
+  { step: "02", name: "风险分流" },
   { step: "03", name: "派单初审" },
   { step: "04", name: "触发复审" },
   { step: "05", name: "违规预警" },

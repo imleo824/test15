@@ -37,7 +37,7 @@ const sportsProcessRows = [
     id: "06",
     stage: "案例复盘",
     before: "操盘调限额与审核脱节，误拦漏拦发现滞后、规则调整周期长",
-    now: "每日对照操盘复查误拦与漏拦（兼顾体验与杀率），[[当日将新特征回写]]至 01–03 预警及 C/B 端规则",
+    now: "每日对照操盘复查误拦与漏拦（兼顾体验与风险拦截），[[当日将新特征回写]]至 01–03 预警及 C/B 端规则",
   },
 ];
 
@@ -481,7 +481,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
                 → 核验百家赔差与危险球延迟窗口
               </text>
               <text x="828" y="388" textAnchor="start" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                → 当天写回 01–03 预警及 C/B 端策略（兼顾体验与杀率）
+                → 当天写回 01–03 预警及 C/B 端策略（兼顾体验与风险拦截）
               </text>
             </g>
           </svg>

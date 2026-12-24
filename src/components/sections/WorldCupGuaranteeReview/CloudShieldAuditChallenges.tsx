@@ -86,7 +86,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
       {/* 图版 A：二维笛卡尔分布矩阵（发生频率 × 实施难度） */}
       <div className="report-exhibit-band space-y-3">
         <ReportSubsectionHeader
-          title="图 2.6-A · 问题成因分布矩阵（发生频率 × 实施难度）"
+          title="图 2.0-A · 问题成因分布矩阵（发生频率 × 实施难度）"
           rightContent="系统 2 项 · 人工 2 项 · 共性 2 项"
         />
 
@@ -200,7 +200,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
         <div className="lg:col-span-5 pt-4 lg:pt-0 space-y-4 tabular-nums">
           <div className="space-y-1.5">
             <div className="text-[13px] font-bold tracking-[0.04em] text-[#1a365d]">
-              图 2.6-B · 主要原因 · 流水核算偏差
+              图 2.0-B · 主要原因 · 流水核算偏差
             </div>
             <h5 className="text-[18px] sm:text-[19px] font-bold text-[#141413] leading-snug">
               人工差错中 77.6% 与流水核算偏差有关
