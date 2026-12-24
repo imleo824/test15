@@ -15,14 +15,6 @@ interface PermissionItem {
 const permissionItems: PermissionItem[] = [
   {
     id: 1,
-    name: "长期权限",
-    status: "已支持",
-    statusTone: "supported",
-    applicableScope: "核心专岗日常工作（风控）",
-    rule: "仅向少数专岗开放；每次查看与操作 [[100% 记日志]] 并纳入日巡。",
-  },
-  {
-    id: 2,
     name: "绑定关系权限",
     status: "试点已上线（WH）",
     statusTone: "pilot",
@@ -30,7 +22,7 @@ const permissionItems: PermissionItem[] = [
     rule: "配置标签并启用后[[仅查绑定玩家]]，非绑定会员系统直接拦截。",
   },
   {
-    id: 3,
+    id: 2,
     name: "凭单查询",
     status: "待支持（27 Q1）",
     statusTone: "pending",
@@ -64,31 +56,23 @@ const STATUS_TONE_CLASS: Record<PermissionItem["statusTone"], string> = {
 export const PermissionStructureSection: React.FC = () => {
   return (
     <div id="section-permission-structure" className="report-module-stack">
-      {/* 权限收窄递进带：独立模块标题 + 三档递进细线分栏 */}
+      {/* 对象级权限模式升级带：独立模块标题 + 两档递进收窄细线分栏 */}
       <div className="space-y-3.5">
         <ReportSubsectionHeader
-          title="三档权限范围递进收窄"
-          rightContent="长期权限（全站） → 绑定关系（归属玩家） → 凭单查询（单笔工单）"
+          title="对象级权限模式升级（控「能查谁」）"
+          rightContent="绑定关系（归属玩家） → 凭单查询（单笔工单）"
         />
 
-        <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
+        <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
           {permissionItems.map((item, idx) => {
             const scopeBarClass =
-              idx === 0
-                ? "w-full bg-[#1a365d]"
-                : idx === 1
-                  ? "w-3/5 bg-[#1a365d]"
-                  : "w-1/4 bg-[#52504c]";
+              idx === 0 ? "w-3/5 bg-[#1a365d]" : "w-1/4 bg-[#52504c]";
             const scopeLabel =
-              idx === 0
-                ? "范围：全站（少数专岗）"
-                : idx === 1
-                  ? "范围：仅绑定玩家"
-                  : "范围：仅单张工单";
+              idx === 0 ? "范围：仅绑定归属玩家" : "范围：仅单张工单期间";
             return (
               <div
                 key={item.id}
-                className="py-4 sm:py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-3.5"
+                className="py-4 sm:py-5 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-3.5"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-baseline justify-between gap-2">
@@ -226,7 +210,7 @@ export const PermissionStructureSection: React.FC = () => {
               </table>
 
               <p className="py-2.5 border-t border-[#ebe8e1] text-[12.5px] text-[#52504c] leading-[1.6]">
-                配置规则：启用状态为「是」的维护账号仅可查询所绑标签对应会员（如 wh_03 可查两组）；风控专岗账号（否）走 01 长期权限并全量记日志。
+                配置规则：启用状态为「是」的维护账号仅可查询所绑标签对应会员（如 wh_03 可查两组）；风控专岗账号（否）不受绑定标签限制，查看操作全量记日志。
               </p>
             </div>
           </div>
