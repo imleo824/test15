@@ -21,7 +21,7 @@ const cloudShieldProblems: ConciseStageBlock = {
   points: [
     {
       label: "依赖堆砌人工审核",
-      text: "低风险订单和高危单均依赖人工逐笔审核，其中外包和远程差错率高（[[1.861%]]），且存在信息泄露风险。",
+      text: "低风险订单和高危单均依赖人工逐笔审核，其中外包和远程差错率更是高达（[[1.861%]]），且存在信息泄露风险。",
     },
     {
       label: "依赖经验、难复用",
@@ -29,20 +29,20 @@ const cloudShieldProblems: ConciseStageBlock = {
     },
     {
       label: "数据和系统基础薄弱",
-      text: "[[数据分散]]、口径不一，核心流程仍依赖[[群聊和表格]]等线下方式。",
+      text: "[[数据分散]]、[[口径不一]]、[[策略缺失]]，核心流程仍依赖[[群聊和表格]]等线下方式。",
     },
   ],
 };
 
 const cloudShieldStrategies: ConciseStageBlock = {
   summary:
-    "围绕[[数据治理]]、[[流程线上化]]、[[规则替代经验]]推进，减少人工重复审单（人工审单量较 7 月峰值 [[-51.3%]]）。",
+    "围绕[[数据治理]]、[[流程线上化]]、[[规则替代经验]]推进，从0到1构建全新的风控体系[[云盾]]。",
   points: [],
 };
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "年内提报需求【待补充】个、上线【待补充】个；云盾体系[[已投入日常运行]]，人效、时效、质量、资产与灵活度[[五项指标与能力均有进展]]。",
+    "年内提报需求【待补充】个、上线【待补充】个；云盾体系于Q4[[已投入日常运行]]，人效、时效、质量、资产与灵活度[[五项指标与能力均有进展]]。",
   points: [],
 };
 
@@ -74,7 +74,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "人均单量", delta: "+4,400单", value: "9,323 → 13,723 单" },
       { label: "在职人数", delta: "-168人 · -32.1%", value: "524 → 356 人" },
     ],
-    note: "月均 488.5 万总单口径，12 月暂估待月底更新。",
+    note: "系统分流低风险单叠加减员，直接推高单人日均承载。",
   },
   {
     index: "02",
@@ -86,7 +86,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "优质单耗时", delta: "-7.75分", value: "8.00分 → 0.25分" },
       { label: "折合秒数", delta: "自动放行", value: "480秒 → 15秒" },
     ],
-    note: "仅含系统直出单（65%）；人工高危均长 9.97 分。",
+    note: "云盾自动校验低风险单直放，省去人工排队与核验耗时。",
   },
   {
     index: "03",
@@ -98,7 +98,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "差错比例", delta: "-0.285pp · -44.2%", value: "0.645% → 0.360%" },
       { label: "差错金额", delta: "-2.47 · -23.4%", value: "10.57 → 8.10 百万" },
     ],
-    note: "同 0.2 全盘口径，12 月差错按暂估测算。",
+    note: "清退高差错外包与远程，机审统一尺度减少人为漏误判。",
   },
   {
     index: "04",
@@ -111,7 +111,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "流程改造", delta: "线上流转", value: "6 环节线上审核流程" },
       { label: "规则特征", delta: "+162.3%", value: "52 规则 / 108 特征" },
     ],
-    note: "规则特征 Q1 合计 61 增至 160 项，已转入线上配置。",
+    note: "流程全面线上化，将个人经验拆解沉淀为可复用规则特征。",
   },
   {
     index: "05",
@@ -123,7 +123,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "风控尺度", delta: "动态可调", value: "适配不同阶段目标" },
       { label: "出单比例", delta: "参数切换", value: "调整后实时生效" },
     ],
-    note: "规则参数在线调整后即时生效，无需人工逐单切换。",
+    note: "风控目标变化仅需后台调参，无需停线改码即可全量切换。",
   },
 ];
 
@@ -189,7 +189,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                       </div>
                     </div>
 
-                    <p className="text-[13px] text-[#52504c] leading-[1.6] pt-2.5 border-t border-[#f0ede6]">
+                    <p className="text-[12.5px] text-[#52504c] leading-[1.58] pt-2.5 border-t border-[#f0ede6]">
                       {highlightNumbers(card.note)}
                     </p>
                   </div>

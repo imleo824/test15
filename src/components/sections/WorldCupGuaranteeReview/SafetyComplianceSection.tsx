@@ -71,7 +71,7 @@ const safetyScorecards: SafetyScorecard[] = [
       { label: "高敏后台工单", delta: "100% 留痕", value: "7 项日常运行" },
       { label: "冗余对接群", delta: "分类清理", value: "关停 20+ 个群" },
     ],
-    note: "L2/L3 与巡检追责已日常运行，L0/L1 按计划推进。",
+    note: "以后台工单替代群聊对接，实现流转留痕并压降派生单。",
   },
   {
     index: "02",
@@ -83,7 +83,7 @@ const safetyScorecards: SafetyScorecard[] = [
       { label: "明文回显", delta: "100% 复核", value: "9,020次 → 0–2条/日" },
       { label: "数据导出", delta: "-30.2%", value: "55,017 → 38,400次" },
     ],
-    note: "用户信息错漏 Q3 较 Q2 降 22.6%（248→192 条）；监测内未见泄露。",
+    note: "页面字段脱敏叠加导出收紧，从展示与导出两端收窄暴露。",
   },
   {
     index: "03",
@@ -95,7 +95,7 @@ const safetyScorecards: SafetyScorecard[] = [
       { label: "类型错派（Q2→Q4）", delta: "-34.04万", value: "36.69万 → 2.65万" },
       { label: "流水错派（Q3→Q4）", delta: "-28.2%", value: "17.13万 → 12.30万" },
     ],
-    note: "类型错派降至 2.65 万；流水错派较 Q3 回落，仍缺前置校验。",
+    note: "红利工单统一字段压降类型错派；流水错派仍待前置校验。",
   },
   {
     index: "04",
@@ -107,7 +107,7 @@ const safetyScorecards: SafetyScorecard[] = [
       { label: "严重违规", delta: "占 51.7%", value: "16 人 / 32,799 U" },
       { label: "纪律惩戒", delta: "占 48.3%", value: "176 人 / 30,624 U" },
     ],
-    note: "全年合计处置 192 人；需持续保持日常巡检。",
+    note: "敏感与稽查组每日巡检日志外发，把处置前置到日常拦截。",
   },
 ];
 
@@ -233,7 +233,7 @@ export const SafetyComplianceSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <p className="text-[13px] text-[#52504c] leading-[1.6] pt-2.5 border-t border-[#f0ede6]">
+                  <p className="text-[12.5px] text-[#52504c] leading-[1.58] pt-2.5 border-t border-[#f0ede6]">
                     {highlightNumbers(card.note)}
                   </p>
                 </div>
