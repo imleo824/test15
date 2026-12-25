@@ -401,7 +401,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       key: "manual",
       index: "02",
       title: "人工",
-      subnote: "含总部/外包/远程",
+      subnote: "含场地/外包/远程",
       summary: "率 -25.3% · 额 -44.5%",
       accentColor: "#52504c",
       barColor: "#dbd7cf",
@@ -454,7 +454,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       title="差错额与差错率趋势"
       hideTopRule
       description={highlightNumbers(
-        "整体差错率与差错额均在变好，但[[人工对比系统仍高出很多]]（Q4 差错率为系统的 [[11.5 倍]]），[[仍有较大提升空间]]。"
+        "整体差错率与差错额同步向好，但[[人工对比系统仍高出很多]]（Q4 差错率为系统的 [[11.5 倍]]），[[仍有较大提升空间]]。"
       )}
       bodyHeight="h-auto"
       footnote="注：系统差错属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 40%。"

@@ -16,7 +16,7 @@ const coreProcessRows = [
     stage: "审核",
     status: "重构" as const,
     before: "仅按金额门槛转人工、无风险评分，人工跨多个三方后台逐笔核查",
-    now: "52 条规则和 108 项特征[[自动算分]]并直连场馆，[[低风险自动放行]]，超线或高危转人审（10 分钟内完结）",
+    now: "52 条规则和 108 项特征[[自动算分]]并直连场馆，[[低风险自动放行]]，超线或高危转人工（10 分钟内完结）",
   },
   {
     id: "03",
@@ -177,7 +177,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             <line x1="356" y1="194" x2="394" y2="194" stroke="#52504c" strokeWidth="1" />
             <polygon points="393.5,191 400,194 393.5,197" fill="#52504c" />
             <text x="378" y="182" textAnchor="middle" fill="#262523" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              转人
+              转人工
             </text>
 
             {/* ==================== 第三步：03 派单 + 初审 (x=400..556, cy=194) ==================== */}
@@ -391,7 +391,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
         {/* 移动端 / 平板端：01–06 统一细线纵向流程清单（取消多块套叠） */}
         <div className="lg:hidden bg-[#fcfcfb] divide-y divide-[#ebe8e1]">
           <div className="p-4">
-            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">01 前置上标</div>
+            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">01 预警上标</div>
             <div className="text-[15px] font-bold text-[#141413] mt-0.5">提款前自动扫描打标 · 跨站标出同伙</div>
           </div>
 

@@ -71,7 +71,7 @@ const confidentialityNotes = [
   {
     id: "02",
     title: "四段权限隔离",
-    desc: "规则、分数等，[[无人掌握全部规则]]。",
+    desc: "策略规则、权重分值等分段管理，[[无人掌握全部规则]]。",
   },
   {
     id: "03",
@@ -185,7 +185,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
             <p className="text-[13px] leading-[1.64] text-[#52504c]">
               <span className="font-semibold text-[#141413] mr-2">改造前问题</span>
               {highlightNumbers(
-                "过去以[[线下审核为主]]，上标与违规处理依赖[[飞机群对接]]，且缺少[[复审与复盘]]，流程断节难追溯。"
+                "过去以[[线下审核为主]]，上标与违规处理依赖[[TG 群聊对接]]，且缺少[[复审与复盘]]，流程断节难追溯。"
               )}
             </p>
           </div>

@@ -84,54 +84,49 @@ const StageBlock: React.FC<{
         )}
       </div>
 
-      {/* 01 / 02 / 03 统一极简书线排版：纯白纸面 + 1px 水平/垂直细线，杜绝彩条与大色块 */}
-      {block.points.length > 0 && isProblem ? (
-        <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] divide-y divide-[#eeebe4]">
-          {block.points.map((pt, idx) => (
-            <div
-              key={pt.label}
-              className="py-4 sm:py-4.5 grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-x-8 gap-y-1.5 items-baseline"
-            >
-              <div className="text-[15px] sm:text-[15.5px] font-bold text-[#141413] leading-snug">
-                <span className="text-[#66635e] font-medium text-[12.5px] sm:text-[13px] mr-2.5 tabular-nums">
-                  0{idx + 1}
-                </span>
-                {pt.label}
-              </div>
-              <p className="text-[14.5px] sm:text-[15.5px] text-[#262523] leading-[1.74]">
-                {highlightNumbers(pt.text)}
-              </p>
-            </div>
-          ))}
-        </div>
-      ) : block.points.length > 0 ? (
+      {/* 01 / 02 / 03 统一极简书线多栏排版：纯白纸面 + 1px 水平/垂直细线，杜绝彩条与大色块 */}
+      {block.points.length > 0 && (
         <div
-          className={`border-t border-t-[#141413] grid grid-cols-1 items-stretch ${
+          className={`border-t border-t-[#141413] ${
+            isProblem ? "border-b border-b-[#d6d3cc]" : ""
+          } grid grid-cols-1 items-stretch ${
             block.points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
           } divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]`}
         >
           {block.points.map((pt, idx) => (
             <div
               key={pt.label}
-              className="py-4 sm:py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col gap-1.5"
+              className="py-4 sm:py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col gap-2"
             >
               <div
                 className={`text-[15.5px] sm:text-[16px] font-bold leading-snug ${
                   isOutcome ? "text-[#1a365d]" : "text-[#141413]"
                 }`}
               >
-                <span className="text-[#66635e] font-medium text-[13px] mr-2 tabular-nums">
+                <span
+                  className={`font-semibold text-[12.5px] sm:text-[13px] mr-2 tabular-nums ${
+                    isProblem
+                      ? "text-[#66635e]"
+                      : isOutcome
+                        ? "text-[#1a365d]"
+                        : "text-[#52504c]"
+                  }`}
+                >
                   0{idx + 1}
                 </span>
                 {pt.label}
               </div>
-              <p className="text-[14.5px] sm:text-[15px] text-[#262523] leading-[1.72]">
+              <p
+                className={`text-[14.5px] sm:text-[15px] leading-[1.7] ${
+                  isProblem ? "text-[#52504c]" : "text-[#262523]"
+                }`}
+              >
                 {highlightNumbers(pt.text)}
               </p>
             </div>
           ))}
         </div>
-      ) : null}
+      )}
 
       {children ?? null}
     </section>
@@ -269,91 +264,98 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
   strategies,
   outcomes,
 }) => {
-  const rows: Array<{
-    key: "outcome" | "problem" | "strategy";
-    label: string;
-    labelClass: string;
-    rowClass: string;
-    block: ConciseStageBlock;
-  }> = [
-    {
-      key: "outcome",
-      label: "本节结论",
-      labelClass: "text-[#1a365d]",
-      rowClass: "border-t border-t-[#1a365d] bg-[#fcfcfb] py-4 sm:py-4.5 px-0",
-      block: outcomes,
-    },
-    {
-      key: "problem",
-      label: "面临问题",
-      labelClass: "text-[#141413]",
-      rowClass: "py-4 px-0 bg-[#fcfcfb]",
-      block: problems,
-    },
-    {
-      key: "strategy",
-      label: "解决策略",
-      labelClass: "text-[#141413]",
-      rowClass: "py-4 px-0 bg-[#fcfcfb]",
-      block: strategies,
-    },
-  ];
-
   return (
-    <div className="border-b border-b-[#d6d3cc] divide-y divide-[#eeebe4] tabular-nums bg-[#fcfcfb]">
-      {rows.map(({ key, label, labelClass, rowClass, block }) => {
-        const isOutcome = key === "outcome";
+    <div className="border-t border-t-[#1a365d] border-b border-b-[#d6d3cc] tabular-nums bg-[#fcfcfb]">
+      {/* 1. 本节结论（顶部通栏主结论） */}
+      <div className="py-4 sm:py-4.5 border-b border-[#ebe8e1] grid grid-cols-1 md:grid-cols-[100px_minmax(0,1fr)] gap-y-2 md:gap-x-6 items-baseline">
+        <div className="text-[13px] font-bold tracking-[0.06em] whitespace-nowrap text-[#1a365d]">
+          本节结论
+        </div>
 
-        return (
-          <div
-            key={key}
-            className={`${rowClass} grid grid-cols-1 md:grid-cols-[100px_minmax(0,1fr)] gap-y-2 md:gap-x-6 items-baseline`}
-          >
-            {/* 统一左侧标签纵轴 */}
-            <div
-              className={`text-[13px] font-bold tracking-[0.06em] whitespace-nowrap ${labelClass}`}
-            >
-              {label}
+        <div className="space-y-2.5 min-w-0 md:border-l md:border-[#ebe8e1] md:pl-6">
+          <p className="text-[15.5px] sm:text-[16.5px] font-semibold text-[#141413] leading-[1.64]">
+            {highlightNumbers(outcomes.summary)}
+          </p>
+
+          {outcomes.points.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 pt-1">
+              {outcomes.points.map((pt, idx) => (
+                <p
+                  key={pt.label}
+                  className="text-[13.5px] text-[#52504c] leading-[1.64]"
+                >
+                  <span className="font-bold text-[#1a365d] mr-1 tabular-nums">
+                    <span className="text-[#66635e] font-semibold mr-1.5">
+                      0{idx + 1}
+                    </span>
+                    {pt.label}：
+                  </span>
+                  {highlightNumbers(pt.text)}
+                </p>
+              ))}
             </div>
+          )}
+        </div>
+      </div>
 
-            {/* 统一右侧内容纵轴：先主结论句，后逐行单行要点（01 标题：正文） */}
-            <div className="space-y-2 min-w-0 md:border-l md:border-[#ebe8e1] md:pl-6">
-              <p
-                className={`leading-[1.64] ${
-                  isOutcome
-                    ? "text-[15.5px] sm:text-[16.5px] font-semibold text-[#141413]"
-                    : "text-[14.5px] sm:text-[15px] font-semibold text-[#141413]"
-                }`}
-              >
-                {highlightNumbers(block.summary)}
-              </p>
-
-              {block.points.length > 0 && (
-                <div className="space-y-1.5 pt-1">
-                  {block.points.map((pt, idx) => (
-                    <p
-                      key={pt.label}
-                      className="text-[14px] sm:text-[13.5px] text-[#52504c] leading-[1.66]"
-                    >
-                      <span
-                        className={`font-bold mr-1 tabular-nums ${
-                          isOutcome ? "text-[#1a365d]" : "text-[#262523]"
-                        }`}
-                      >
-                        <span className="text-[#66635e] font-semibold mr-1.5">
-                          0{idx + 1}
-                        </span>
-                        {pt.label}：
-                      </span>
-                      {highlightNumbers(pt.text)}
-                    </p>
-                  ))}
-                </div>
-              )}
-            </div>
+      {/* 2. 面临问题 × 解决策略（双栏并置对照） */}
+      <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
+        {/* 左栏：面临问题 */}
+        <div className="py-4 md:pr-6 flex flex-col gap-2 min-w-0">
+          <div className="text-[12.5px] font-bold tracking-[0.06em] text-[#52504c]">
+            面临问题
           </div>
-        );
-      })}
+          <p className="text-[14px] sm:text-[14.5px] text-[#52504c] leading-[1.68]">
+            {highlightNumbers(problems.summary)}
+          </p>
+          {problems.points.length > 0 && (
+            <div className="space-y-1.5 pt-1">
+              {problems.points.map((pt, idx) => (
+                <p
+                  key={pt.label}
+                  className="text-[13.5px] text-[#52504c] leading-[1.64]"
+                >
+                  <span className="font-bold text-[#262523] mr-1 tabular-nums">
+                    <span className="text-[#66635e] font-semibold mr-1.5">
+                      0{idx + 1}
+                    </span>
+                    {pt.label}：
+                  </span>
+                  {highlightNumbers(pt.text)}
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* 右栏：解决策略 */}
+        <div className="py-4 md:pl-6 flex flex-col gap-2 min-w-0">
+          <div className="text-[12.5px] font-bold tracking-[0.06em] text-[#1a365d]">
+            解决策略
+          </div>
+          <p className="text-[14px] sm:text-[14.5px] text-[#141413] font-medium leading-[1.68]">
+            {highlightNumbers(strategies.summary)}
+          </p>
+          {strategies.points.length > 0 && (
+            <div className="space-y-1.5 pt-1">
+              {strategies.points.map((pt, idx) => (
+                <p
+                  key={pt.label}
+                  className="text-[13.5px] text-[#262523] leading-[1.64]"
+                >
+                  <span className="font-bold text-[#1a365d] mr-1 tabular-nums">
+                    <span className="text-[#66635e] font-semibold mr-1.5">
+                      0{idx + 1}
+                    </span>
+                    {pt.label}：
+                  </span>
+                  {highlightNumbers(pt.text)}
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 };

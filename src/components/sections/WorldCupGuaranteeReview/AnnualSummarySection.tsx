@@ -29,7 +29,7 @@ const dimensions: DimensionBlock[] = [
   {
     index: "01",
     title: "人效",
-    statusLabel: "变好",
+    statusLabel: "向好",
     metrics: [
       {
         metricName: "在职人数",
@@ -60,7 +60,7 @@ const dimensions: DimensionBlock[] = [
   {
     index: "02",
     title: "时效",
-    statusLabel: "变好",
+    statusLabel: "向好",
     metrics: [
       {
         metricName: "单均时长",
@@ -91,7 +91,7 @@ const dimensions: DimensionBlock[] = [
   {
     index: "03",
     title: "质量",
-    statusLabel: "变好",
+    statusLabel: "向好",
     metrics: [
       {
         metricName: "差错比例",
@@ -125,7 +125,7 @@ const dimensions: DimensionBlock[] = [
   {
     index: "04",
     title: "资产",
-    statusLabel: "变好",
+    statusLabel: "向好",
     metrics: [
       {
         metricName: "流程规则",
@@ -418,7 +418,7 @@ const coreConcepts: ConceptShiftItem[] = [
       },
       {
         num: "02",
-        label: "环境变化，成本偏高",
+        label: "环境变化，迁移难度高",
         text: "遇环境或政策变化需调整办公时，大团队难快速迁移，[[易影响日常审核]]。",
       },
       {
@@ -436,7 +436,7 @@ const coreConcepts: ConceptShiftItem[] = [
     name: "从管审核，改为平台安全",
     fromLabel: "管审核",
     toLabel: "平台安全",
-    problemTitle: "仅覆盖审核部门[[存在盲区]]，过往安全措施分散且偏重事后补救。",
+    problemTitle: "仅盯审核单个部门[[存在跨边界盲区]]，过往安全措施分散且偏重事后补救。",
     whyPoints: [
       {
         num: "01",
@@ -619,9 +619,12 @@ export const AnnualSummarySection: React.FC = () => {
       <div id="section-0.2" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader title="0.2 全年：核心指标完成情况" />
 
-        <div className="report-thesis-rule">
+        <div className="report-thesis-rule space-y-2">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers("全年[[并未为压降人力而牺牲质量]]，而是依托 Q4 云盾扩大直出带动[[人效、时效与质量同步改善]]并沉淀[[规则与流程资产]]，后续仍需重点优化[[人工差错率]]。")}
+            {highlightNumbers("全年[[并未为清退人力而牺牲质量]]，而是依托 Q4 云盾扩大直出带动[[人效、时效与质量同步改善]]，并沉淀[[规则与流程等资产]]。")}
+          </p>
+          <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-relaxed">
+            {highlightNumbers("注：后续仍需重点优化[[人工差错率]]。")}
           </p>
         </div>
 
@@ -803,7 +806,7 @@ export const AnnualSummarySection: React.FC = () => {
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">人数口径</dt>
               <dd className="text-[#52504c]">
-                单位：人。公式：期末在职人数 = 总部全职人数 + 外包在岗人数 + 远程在岗人数（变化与幅度列为期末较年初峰值 524 人对比）。
+                单位：人。公式：期末在职人数 = 场地全职人数 + 外包在岗人数 + 远程在岗人数（变化与幅度列为期末较年初峰值 524 人对比）。
               </dd>
             </div>
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
@@ -821,7 +824,7 @@ export const AnnualSummarySection: React.FC = () => {
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">质量口径</dt>
               <dd className="text-[#52504c]">
-                单位：差错比例为 %、差错金额为百万。公式：差错比例 = 质检差错单数 ÷ 同期审核总单数 × 100%；差错金额 = 同期质检差错涉及总金额（均按系统与人工合并全口径统计，含总部、外包及远程）。
+                单位：差错比例为 %、差错金额为百万。公式：差错比例 = 质检差错单数 ÷ 同期审核总单数 × 100%；差错金额 = 同期质检差错涉及总金额（均按系统与人工合并全口径统计，含场地全职、外包及远程）。
               </dd>
             </div>
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">

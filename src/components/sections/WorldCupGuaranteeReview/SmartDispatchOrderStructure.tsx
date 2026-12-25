@@ -156,7 +156,7 @@ const renderStackedLegend = () => (
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
       <span className="h-2.5 w-2.5 bg-[#52504c] shrink-0" />
-      <span>总部审核（1–8 月加权均值 42.11% → 12 月 35.00%）</span>
+      <span>场地全职审核（1–8 月加权均值 42.11% → 12 月 35.00%）</span>
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
       <span className="h-2.5 w-2.5 bg-[#c7c4bc] shrink-0" />
@@ -168,7 +168,7 @@ const renderStackedLegend = () => (
 export const SmartDispatchOrderStructure: React.FC = () => {
   return (
     <ReportChartCard
-      title="审单主体结构变化（系统 / 总部 / 外包）"
+      title="审单主体结构变化（系统 / 场地全职 / 外包）"
       description={highlightNumbers(
         "9 月起上线云盾并分批清退外包，[[10 月起外包清零]]，12 月人工审单占比降至 [[35.00%]]。"
       )}
@@ -213,7 +213,7 @@ export const SmartDispatchOrderStructure: React.FC = () => {
               </Bar>
               <Bar
                 dataKey="hq"
-                name="总部审核"
+                name="场地全职审核"
                 stackId="share"
                 fill="#52504c"
                 isAnimationActive={false}
