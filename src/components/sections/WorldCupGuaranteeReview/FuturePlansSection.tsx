@@ -152,7 +152,7 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-thesis-rule space-y-3">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "紧扣 5.1「[[目标方向]]」（由成熟期加速迈向[[稳定期]]），拆解为[[三条推进主线]]同步收口，推动[[人效、时效与质量]]延续 Q4 趋势继续向好，并对[[新型 AI 风险]]提前储备。"
+              "紧扣 5.1「[[目标方向]]」（由成熟期加速迈向[[稳定期]]），拆解为[[三条推进主线]]，推动[[人效、时效与质量]]延续 Q4 趋势继续向好，并对[[新型 AI 风险]]提前储备。"
             )}
           </p>
 

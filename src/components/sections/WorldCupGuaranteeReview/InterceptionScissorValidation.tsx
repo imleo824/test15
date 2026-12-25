@@ -159,23 +159,23 @@ export const InterceptionScissorValidation: React.FC = () => {
           />
 
           {/* 峰值左侧（发展期）：初期差值最大、逐步收窄标注 */}
-          <line x1="142" y1="173" x2="142" y2="224" stroke="#52504c" strokeWidth="1" />
-          <line x1="137" y1="173" x2="147" y2="173" stroke="#52504c" strokeWidth="1" />
-          <line x1="137" y1="224" x2="147" y2="224" stroke="#52504c" strokeWidth="1" />
+          <line x1="152" y1="171" x2="152" y2="221" stroke="#52504c" strokeWidth="1" />
+          <line x1="147" y1="171" x2="157" y2="171" stroke="#52504c" strokeWidth="1" />
+          <line x1="147" y1="221" x2="157" y2="221" stroke="#52504c" strokeWidth="1" />
           <text
-            x="132"
-            y="196"
+            x="144"
+            y="201"
             textAnchor="end"
             fill="#52504c"
-            fontSize="12.5"
+            fontSize="12"
             fontWeight="700"
             fontFamily="var(--font-sans, sans-serif)"
           >
             差值较宽
           </text>
           <text
-            x="132"
-            y="212"
+            x="144"
+            y="216"
             textAnchor="end"
             fill="#66635e"
             fontSize="11"
