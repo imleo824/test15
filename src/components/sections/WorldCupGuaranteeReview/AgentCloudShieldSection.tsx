@@ -7,7 +7,6 @@ import {
 } from "../../ReportSections";
 import {
   ChapterStructuredIntro,
-  ChapterNextFocusSection,
   SubsectionBriefStrip,
   ConciseStageBlock,
 } from "./ChapterStructuredIntro";
@@ -481,6 +480,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           { label: "3.4 人工审核", href: "#section-3.4" },
           { label: "3.5 违规预警", href: "#section-3.5" },
         ]}
+        includeNextFocus={false}
       />
 
       {/* ==================== 3.1 代理审核流程（流程图 + 四环节对照表） ==================== */}
@@ -1241,12 +1241,6 @@ export const AgentCloudShieldSection: React.FC = () => {
           </div>
         </div>
       </section>
-
-      {/* 05 后续重点 */}
-      <ChapterNextFocusSection
-        sectionId="section-3.0-next-focus"
-        summary="下一阶段重点聚焦 02 系统审核[[准确率提升与口径对齐]]：补齐跨站成员与代理关联特征，推进「[[代理打负]]」专项建模；达标后正式解锁 [[04 违规预警]]。"
-      />
     </div>
   );
 };

@@ -6,12 +6,10 @@ import { CloudShieldCoverageMatrix } from "./CloudShieldCoverageMatrix";
 import { CloudShieldDispatchStrategy } from "./CloudShieldDispatchStrategy";
 import { AuditOverviewSection } from "./AuditOverviewSection";
 import { CloudShieldReviewStrategy } from "./CloudShieldReviewStrategy";
-import { CloudShieldAuditChallenges } from "./CloudShieldAuditChallenges";
 import { CloudShieldLogicArchitecture } from "./CloudShieldLogicArchitecture";
 import { SpecialProjectsSection } from "./SpecialProjectsSection";
 import {
   ChapterStructuredIntro,
-  ChapterNextFocusSection,
   ConciseStageBlock,
 } from "./ChapterStructuredIntro";
 
@@ -209,6 +207,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
           { label: "2.5 人工复审", href: "#section-2.5" },
           { label: "2.6 重点专项", href: "#section-2.6" },
         ]}
+        includeNextFocus={false}
       />
 
       {/* 2.1 云盾体系：审核流程 */}
@@ -228,14 +227,6 @@ export const SystemAuditEvolutionSection: React.FC = () => {
 
       {/* 2.6 云盾体系：专项升级 */}
       <SpecialProjectsSection />
-
-      {/* 05 后续重点（现存问题梳理） */}
-      <ChapterNextFocusSection
-        sectionId="section-2.0-next-focus"
-        summary="针对云盾现存「系统盲区、人工约束、共性规则」[[6 项]]短板，其中核心系统盲区已全部纳入 5.2 排期推进，持续补齐规则覆盖并稳步提升审单准度与直出上限。"
-      >
-        <CloudShieldAuditChallenges />
-      </ChapterNextFocusSection>
     </div>
   );
 };
