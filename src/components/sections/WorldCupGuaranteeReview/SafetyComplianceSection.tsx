@@ -183,7 +183,7 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
 export const SafetyComplianceSection: React.FC = () => {
   return (
     <div id="section-safety-compliance" className="report-chapter-content">
-      {/* 4.0 章节开头结构：01 面临问题 → 02 解决策略 → 03 阶段成果 → 04 详细说明 */}
+      {/* 4.0 章节开头结构：01 面临问题 → 02 解决策略 → 03 阶段成果 → 4.1–4.4 细项 */}
       <ChapterStructuredIntro
         sectionIdPrefix="4.0"
         problems={safetyProblems}
@@ -329,7 +329,7 @@ export const SafetyComplianceSection: React.FC = () => {
             ],
           }}
           strategies={{
-            summary: "聚焦「[[跨系统字段统一收口]]」与「[[冗余查看权限全面回收]]」双向推进：盘清字段并关闭冗余页，非必要权限全部收回并仅保留核心专岗留痕。",
+            summary: "聚焦「[[跨系统字段统一收口]]」与「[[冗余查看权限回收]]」双向推进：盘清字段并关闭冗余页，非必要权限分批收回并仅保留核心专岗留痕。",
             points: [
               { label: "跨系统统一管理", text: "盘清字段位置、关闭冗余页面，[[统一业务模块与财务中台]]的字段标准。" },
               { label: "回收多余权限", text: "收回非必要岗位的高敏查看权，[[仅保留核心专岗]]，并清理闲置账号。" },
@@ -370,7 +370,7 @@ export const SafetyComplianceSection: React.FC = () => {
             ],
           }}
           outcomes={{
-            summary: "已关停 [[20+ 个]]冗余外部群，[[11 项]]线下流程全部完成系统替代或后台工单留痕审批，有效消除线下传图泄密隐患并大幅压缩无效工单。",
+            summary: "已关停 [[20+ 个]]冗余外部群，[[11 项]]线下流程全部完成系统替代或后台工单留痕审批，收窄线下传图泄密风险并压降无效工单。",
             points: [
               { label: "高敏流程有记录", text: "实名、绑卡、红利和禁封 7 项流程转入后台工单，关停 [[20+ 个]]冗余群。" },
               { label: "无效咨询减少", text: "自动解锁已减少无效单；流水校准后预计可再降约 [[30%]] 无效单。" },

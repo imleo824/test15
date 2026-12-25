@@ -51,7 +51,7 @@ const committedTracks: CommittedTrack[] = [
     goalHeadline: "系统主导 + 人工复核 · 打负可用",
     milestones: [
       { quarter: "27 Q1", text: "系统审核与人工审核标准拉齐" },
-      { quarter: "27 Q2", text: "系统主导 + 人工复核 + 人工违规预警" },
+      { quarter: "27 Q2", text: "系统主导 + 人工复核 + 违规预警" },
       { quarter: "27 Q3", text: "打负识别模型投入可用" },
     ],
   },
@@ -111,7 +111,7 @@ const coreTargets: CoreMetricTarget[] = [
     metricName: "在职人数",
     q4Value: "356 人",
     target27: "≤ 325 人",
-    vsQ4: "较 Q4 -8.7%+",
+    vsQ4: "较 Q4 降 ≥8.7%",
   },
   {
     dimension: "时效",
@@ -151,7 +151,7 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-thesis-rule space-y-3">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "紧扣 5.1「[[目标方向]]」（由成熟期加速迈向[[稳定期]]），拆解为[[三条推进主线]]，推动[[人效、时效与质量]]延续 Q4 趋势继续向好，并对[[新型 AI 风险]]提前储备。"
+              "紧扣 5.1 由成熟期迈向[[稳定期]]的目标，拆解为[[三条推进主线]]，延续 Q4 [[人效、时效与质量]]改善趋势，并对[[新型 AI 风险]]保持跟进。"
             )}
           </p>
 

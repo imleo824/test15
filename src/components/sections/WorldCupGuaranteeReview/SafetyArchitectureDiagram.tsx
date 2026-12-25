@@ -142,11 +142,11 @@ export const SafetyArchitectureDiagram: React.FC = () => {
         <div className="flex items-center gap-5 text-[13px] font-medium text-[#52504c]">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 bg-[#52504c] inline-block" />
-            <span>可加强（持续加固）</span>
+            <span>可加强</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 bg-[#1a365d] inline-block" />
-            <span className="text-[#1a365d] font-semibold">执行中（日常运行）</span>
+            <span className="text-[#1a365d] font-semibold">执行中</span>
           </span>
         </div>
       </div>

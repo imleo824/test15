@@ -407,7 +407,7 @@ const negativePlayDimensions = [
 export const AgentCloudShieldSection: React.FC = () => {
   return (
     <div id="section-agent-cloud-shield" className="report-chapter-content">
-      {/* 3.0 章节开头结构：01 面临问题 → 02 解决策略（含三层架构图）→ 03 阶段成果 → 04 详细说明 */}
+      {/* 3.0 章节开头结构：01 面临问题 → 02 解决策略（含三层架构图）→ 03 阶段成果 → 3.1–3.5 细项 */}
       <ChapterStructuredIntro
         sectionIdPrefix="3.0"
         problems={agentProblems}
@@ -694,7 +694,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: "[[已解决]]：系统随机分单、同代理不连审、改派权限收敛及操作留痕均已上线日常运行，彻底消除固定对接并实现全程可追溯。",
+            summary: "[[已解决]]：系统随机分单、同代理不连审、改派权限收敛及操作留痕均已上线日常运行，消除固定对接并实现全程可追溯。",
             points: [],
           }}
         />
@@ -1038,7 +1038,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           strategies={{
-            summary: "推进[[风控明细线上结构化留痕]]与[[审核原始数据全量补齐]]双线改造，将记录动作直接嵌入系统审单页面，彻底消除线下导表补数与手工汇总环节。",
+            summary: "推进[[风控明细线上结构化留痕]]与[[审核原始数据全量补齐]]双线改造，将记录动作直接嵌入系统审单页面，消除线下导表补数与手工汇总环节。",
             points: [],
           }}
           outcomes={{

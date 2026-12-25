@@ -276,7 +276,7 @@ export const PermissionStructureSection: React.FC = () => {
             </div>
 
             <p className="text-[12.5px] text-[#52504c] leading-[1.6] mt-auto">
-              阻断效果：系统提示「无权限查询该会员」并清空列表回显，彻底杜绝同一页面内的跨客户越权查询。
+              阻断效果：系统提示「无权限查询该会员」并清空列表回显，阻断同一页面内的跨客户越权查询。
             </p>
           </div>
         </div>

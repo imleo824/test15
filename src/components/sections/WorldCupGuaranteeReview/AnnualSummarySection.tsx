@@ -469,7 +469,7 @@ export const AnnualSummarySection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.74] font-normal">
             {highlightNumbers(
-              "在全面推进考核重构、系统建设与信息安全改造之前，必须先统一核心风控治理理念与评价口径，否则方向偏差将导致后续全部工作[[成为无效投入]]。"
+              "在推进考核重构、系统建设与信息安全改造之前，必须先统一核心风控治理理念与评价口径，否则方向偏差将导致后续全部工作[[成为无效投入]]。"
             )}
           </p>
         </div>
@@ -646,13 +646,13 @@ export const AnnualSummarySection: React.FC = () => {
                   <th className="py-2.5 px-3 text-right align-bottom font-bold text-[#1a365d] text-[13.5px] w-[10%]">
                     <span>变化</span>
                     <span className="block text-[11px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      Q1 → Q4
+                      年初 → Q4*
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-bold text-[#1a365d] text-[13.5px] w-[11%]">
                     <span>幅度</span>
                     <span className="block text-[11px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      Q1 → Q4
+                      年初 → Q4*
                     </span>
                   </th>
                   <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#52504c] w-[10%]">
@@ -797,7 +797,7 @@ export const AnnualSummarySection: React.FC = () => {
         {/* 统计口径说明账本（仅保留单位与公式定义） */}
         <div className="report-exhibit-band space-y-2 bg-[#fcfcfb] tabular-nums">
           <div className="text-[13px] font-bold tracking-[0.04em] text-[#52504c]">
-            统计口径说明（0.2 全盘指标基准）
+            * 统计口径说明（0.2 全盘指标基准）
           </div>
           <dl className="border-t border-[#d6d3cc] divide-y divide-[#f0ede6] text-[13.5px] leading-[1.68]">
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">

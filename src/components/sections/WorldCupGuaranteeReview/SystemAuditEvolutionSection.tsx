@@ -19,7 +19,7 @@ const cloudShieldProblems: ConciseStageBlock = {
   points: [
     {
       label: "依赖堆砌人工审核",
-      text: "低风险订单和高危单均依赖人工逐笔审核，其中外包和远程差错率高达（[[1.831%]]），远高于同期系统，且存在信息泄露风险。",
+      text: "低风险订单和高危单均依赖人工逐笔审核，其中外包和远程差错率高达 [[1.831%]]，远高于同期系统，且存在信息泄露风险。",
     },
     {
       label: "依赖经验、难复用",
@@ -100,7 +100,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
   },
   {
     index: "04",
-    title: "资产（彻底规则流程）",
+    title: "资产（规则与流程）",
     accentClass: "text-[#141413]",
     headline: "流程与策略线上化",
     headlineSizeClass: "text-[16px] xl:text-[18px]",
@@ -109,7 +109,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "流程改造", delta: "线上流转", value: "6 环节线上审核流程" },
       { label: "规则特征", delta: "+162.3%", value: "52 规则 / 108 特征" },
     ],
-    note: "流程全面线上化，将个人经验拆解沉淀为可复用规则特征。",
+    note: "流程线上运行，将个人经验拆解为可复用规则与特征。",
   },
   {
     index: "05",
@@ -128,7 +128,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
 export const SystemAuditEvolutionSection: React.FC = () => {
   return (
     <div id="section-system-audit-evolution" className="report-chapter-content">
-      {/* 2.0 章节开头结构：01 面临问题 → 02 解决策略 → 03 阶段成果 → 04 详细说明 */}
+      {/* 2.0 章节开头结构：01 面临问题 → 02 解决策略 → 03 阶段成果 → 2.1–2.6 细项 */}
       <ChapterStructuredIntro
         sectionIdPrefix="2.0"
         problems={cloudShieldProblems}

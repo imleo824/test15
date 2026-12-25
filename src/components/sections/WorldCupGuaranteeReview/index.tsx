@@ -16,7 +16,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-0.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "围绕[[改考核、上系统、管安全]]三项主线，在保障[[信息安全]]前提下以[[更少人力、更低差错、更短耗时]]完成审核，全面转向「[[低风险直出、高风险人复核]]」。"
+            "围绕[[改考核、上系统、管安全]]三项主线，在保障[[信息安全]]前提下以[[更少人力、更低差错、更短耗时]]完成审核，转向「[[低风险直出、高风险人复核]]」。"
           )}
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">0.0</span>年度总结
@@ -43,7 +43,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-2.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "针对人工风险高、差错偏高与尺度波动痛点，今年全面[[从系统切入]]，打通线上流程并补齐风控策略，持续[[提升系统直出比例]]、人力集中处理高危疑难单。"
+            "针对人工风险高、差错偏高与尺度波动痛点，今年[[从系统切入]]，打通线上流程并补齐风控策略，持续[[提升系统直出比例]]、人力集中处理高危疑难单。"
           )}
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">2.0</span>会员云盾
@@ -79,7 +79,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-5.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "云盾与信息安全主干框架已全面建立，后续拆解[[三条主线]]补齐底层短板、延续 Q4 质效向好设定[[量化收口目标]]，并跟踪 [[AI 套利]]等新型手段向「[[稳定期]]」推进。"
+            "云盾与信息安全主干框架已建立，后续拆解[[三条主线]]补齐底层短板、延续 Q4 质效向好设定[[量化收口目标]]，并跟踪 [[AI 套利]]等新型手段向「[[稳定期]]」推进。"
           )}
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">5.0</span>后续计划
