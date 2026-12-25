@@ -416,7 +416,7 @@ export const PersonnelDistribution: React.FC = () => {
                   <span className="text-[#1a365d] font-semibold mr-1.5">03</span>绩效改革
                 </div>
                 <span className="text-[12.5px] font-medium text-[#52504c] whitespace-nowrap">
-                  末位淘汰
+                  全职协同
                 </span>
               </div>
               <div className="flex items-baseline gap-2.5 min-h-[38px]">
@@ -424,7 +424,7 @@ export const PersonnelDistribution: React.FC = () => {
                   按组考质效
                 </span>
                 <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap">
-                  优化经验不传
+                  打破单兵壁垒
                 </span>
               </div>
             </div>

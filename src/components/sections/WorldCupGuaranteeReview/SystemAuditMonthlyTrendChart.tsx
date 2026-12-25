@@ -245,7 +245,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
         "系统出单比例升至 12 月 [[65.00%]]，同期系统月度质检差错率由 1 月 0.351% 降至 12 月 [[0.064%]]。"
       )}
       bodyHeight="h-auto"
-      footnote="注：10–12 月月均 0.068%，Q4 加权 0.068%。"
+      footnote="注：10–12 月月均与 Q4 加权差错率均为 0.068%（含人工操作不规范连带差错约 40%）。"
     >
       <div className="flex flex-col h-full justify-between">
         <div className="h-[340px] pt-1">

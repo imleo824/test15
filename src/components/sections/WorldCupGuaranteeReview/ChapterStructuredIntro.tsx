@@ -25,11 +25,6 @@ export interface ConciseStageBlock {
   points: ConcisePointItem[];
 }
 
-export interface DetailLinkItem {
-  label: string;
-  href: string;
-}
-
 export interface ChapterStructuredIntroProps {
   sectionIdPrefix: string;
   problems: ConciseStageBlock;
@@ -37,8 +32,6 @@ export interface ChapterStructuredIntroProps {
   outcomes: ConciseStageBlock;
   strategyChildren?: React.ReactNode;
   outcomeChildren?: React.ReactNode;
-  detailLinks?: DetailLinkItem[];
-  detailSummary?: string;
   detailChildren?: React.ReactNode;
   includeNextFocus?: boolean;
 }

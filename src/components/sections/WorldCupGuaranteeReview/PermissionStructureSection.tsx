@@ -115,51 +115,11 @@ export const PermissionStructureSection: React.FC = () => {
           rightContent="核心突破 · 从「控模块」跨入「控对象（能查谁）」"
         />
 
-        {/* 核心突破说明带：解释为何绑定关系鉴权是从 0 到 1 的架构突破 */}
-        <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-4 sm:py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start tabular-nums">
-          <div className="lg:col-span-4 lg:pr-6 lg:border-r lg:border-[#ebe8e1] space-y-2">
-            <div className="text-[12.5px] font-bold text-[#1a365d] tracking-wide">
-              核心突破 · 数据行级鉴权闭环
-            </div>
-            <div className="text-[18px] sm:text-[19.5px] font-bold text-[#141413] leading-snug">
-              补齐「能查谁」的归属校验
-            </div>
-            <p className="text-[13.5px] text-[#52504c] leading-[1.68]">
-              {highlightNumbers(
-                "以往权限仅能控制功能菜单与字段可见性；维护试点首次在后台查询链路引入[[账号标签 ↔ 会员归属标签]]强制比对，实现从「控功能」向「控对象」的底层跃迁。"
-              )}
-            </p>
-          </div>
-
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1]">
-            <div className="pt-3 sm:pt-0 first:pt-0 sm:pr-4 space-y-1.5">
-              <div className="text-[13px] font-bold text-[#141413]">
-                <span className="text-[#1a365d] mr-1.5">01</span>范式切换
-              </div>
-              <p className="text-[13.5px] text-[#262523] leading-[1.64]">
-                旧模式开通列表即查全站；新模式在模块权限之上叠加<strong className="font-semibold text-[#141413]">归属标签鉴权</strong>，未绑定一律拒查。
-              </p>
-            </div>
-
-            <div className="pt-3 sm:pt-0 sm:px-4 space-y-1.5">
-              <div className="text-[13px] font-bold text-[#141413]">
-                <span className="text-[#1a365d] mr-1.5">02</span>实时阻断机制
-              </div>
-              <p className="text-[13.5px] text-[#262523] leading-[1.64]">
-                账号启用鉴权后（如 <span className="font-semibold text-[#1a365d]">WH1011</span>），查询非绑定会员直接<strong className="font-semibold text-[#141413]">阻断并置空返回</strong>，不暴露任何字段。
-              </p>
-            </div>
-
-            <div className="pt-3 sm:pt-0 sm:pl-4 space-y-1.5">
-              <div className="text-[13px] font-bold text-[#141413]">
-                <span className="text-[#1a365d] mr-1.5">03</span>全站复用底座
-              </div>
-              <p className="text-[13.5px] text-[#262523] leading-[1.64]">
-                跑通「打标绑定 + 实时拦截」能力后，27 Q1 可平滑复用至<strong className="font-semibold text-[#141413]">全部沟通岗与凭单查询</strong>，无需逐页重改。
-              </p>
-            </div>
-          </div>
-        </div>
+        <p className="text-[14.5px] text-[#262523] leading-[1.68]">
+          {highlightNumbers(
+            "维护试点首次在后台查询链路引入「[[账号标签 ↔ 会员归属]]」实时比对：已绑定放行，未绑定阻断并置空返回，为 27 Q1 推全全站沟通岗与凭单查询提供复用底座。"
+          )}
+        </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] tabular-nums">
           {/* 左：用户维度鉴权配置示意 */}

@@ -31,11 +31,12 @@ const committedTracks: CommittedTrack[] = [
       "落地[[人工审核标准流程云盾报告]]，稳固人工尺度",
       "补齐[[无关联跨平台对打]]与[[场馆多钱]]盲区规则",
     ],
-    goalHeadline: "系统直出 67% → 80% · 差错率 -50%",
+    goalHeadline: "系统直出 65% → 80% · 差错率 -50%",
     milestones: [
       { quarter: "27 Q1", metric: "70%", text: "系统直出" },
       { quarter: "27 Q2", metric: "75%", text: "系统直出" },
       { quarter: "27 Q3", metric: "80%", text: "系统直出" },
+      { quarter: "27 Q4", metric: "-50%", text: "差错率" },
     ],
   },
   {
@@ -67,7 +68,7 @@ const committedTracks: CommittedTrack[] = [
     ],
     goalHeadline: "按绑定查客户 · 按单开权、完结收回",
     milestones: [
-      { quarter: "27 Q1", text: "全站点推全（完成绑定关系扩面并上线按单开权）" },
+      { quarter: "27 Q1", text: "全站点沟通岗绑定扩面，并上线按单开权" },
     ],
   },
 ];

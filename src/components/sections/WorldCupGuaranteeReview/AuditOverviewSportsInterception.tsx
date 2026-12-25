@@ -335,7 +335,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                 <th rowSpan={3} className="py-2.5 pl-2 pr-4 text-right text-[#141413]">合计</th>
                 <th colSpan={6} className="text-center py-2 px-1.5">体育打水</th>
                 <th colSpan={4} className="text-center py-2 px-1.5">出货</th>
-                <th colSpan={2} className="text-center py-2 px-1.5">快咨询</th>
+                <th colSpan={2} className="text-center py-2 px-1.5">快资讯</th>
                 <th colSpan={2} className="text-center py-2 px-1.5">其他</th>
               </tr>
               <tr className="font-semibold text-[#262523] text-[13.5px]">

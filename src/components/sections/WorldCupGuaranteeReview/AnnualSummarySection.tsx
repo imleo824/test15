@@ -406,8 +406,8 @@ const coreConcepts: ConceptShiftItem[] = [
   {
     index: "02",
     anchorId: "section-0.1-concept-2",
-    name: "从靠人工，转为系统为主",
-    fromLabel: "靠人工",
+    name: "从人工主导，转为系统为主",
+    fromLabel: "人工主导",
     toLabel: "系统为主",
     problemTitle: "过度依赖人数和个人经验，[[标准不统一、风险大、成本高]]。",
     whyPoints: [
@@ -428,7 +428,7 @@ const coreConcepts: ConceptShiftItem[] = [
       },
     ],
     nowPractice:
-      "系统按风险分级处理，实现[[低风险直接出、高风险给人复核]]，并将人工经验[[转化为线上规则]]。",
+      "系统按风险分级处理，实现[[低风险直出放行、高风险转人工复核]]，并将人工经验[[转化为线上规则]]。",
   },
   {
     index: "03",
@@ -455,7 +455,7 @@ const coreConcepts: ConceptShiftItem[] = [
       },
     ],
     nowPractice:
-      "按 L0 [[源头分权]]、L1 [[信息管理]]、L2 [[工单留痕]]、L3 [[独立巡检]]四层共建平台安全防线。",
+      "按 L0 源头分权、L1 信息管理、L2 工单留痕、L3 独立巡检四层[[共建平台安全防线]]。",
   },
 ];
 
@@ -469,7 +469,7 @@ export const AnnualSummarySection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.74] font-normal">
             {highlightNumbers(
-              "在推进考核重构、系统建设与信息安全改造之前，必须先统一核心风控治理理念与评价口径，否则方向偏差将导致后续全部工作[[成为无效投入]]。"
+              "在推进考核重构、系统建设与信息安全改造之前，必须先统一核心风控治理理念与评价口径，否则方向偏差将导致后续投入[[偏离主线、难见实效]]。"
             )}
           </p>
         </div>
@@ -567,8 +567,8 @@ export const AnnualSummarySection: React.FC = () => {
                           </h4>
                         </div>
 
-                        {/* 现在做法：整合为一句完整陈述，不再拆分标题换行 */}
-                        <div className="border-l-[2.5px] border-[#1a365d] bg-[#f4f7fb]/90 pl-4 pr-4 py-3">
+                        {/* 现在做法：开放细线排印，去除侧边彩框与底色 */}
+                        <div className="border-t border-[#ebe8e1] pt-3">
                           <p className="text-[15px] text-[#262523] leading-[1.7]">
                             <span className="font-bold text-[#1a365d] mr-1">现在做法：</span>
                             {highlightNumbers(concept.nowPractice)}
@@ -646,13 +646,13 @@ export const AnnualSummarySection: React.FC = () => {
                   <th className="py-2.5 px-3 text-right align-bottom font-bold text-[#1a365d] text-[13.5px] w-[10%]">
                     <span>变化</span>
                     <span className="block text-[11px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      年初 → Q4*
+                      基期 → Q4*
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-bold text-[#1a365d] text-[13.5px] w-[11%]">
                     <span>幅度</span>
                     <span className="block text-[11px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      年初 → Q4*
+                      基期 → Q4*
                     </span>
                   </th>
                   <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#52504c] w-[10%]">
@@ -694,7 +694,7 @@ export const AnnualSummarySection: React.FC = () => {
                                   {dim.index}
                                 </span>
                                 <span>{dim.title}</span>
-                                <span className="col-start-2 mt-2 inline-flex items-center gap-1 w-fit border-l-2 border-[#1a365d] bg-[#f3f6fa] px-1.5 py-0.5 text-[11.5px] font-bold tracking-[0.05em] text-[#1a365d] leading-tight">
+                                <span className="col-start-2 mt-1.5 inline-flex items-center gap-1 text-[12px] font-semibold tracking-[0.03em] text-[#1a365d] leading-tight">
                                   <svg
                                     viewBox="0 0 12 12"
                                     className="w-2.5 h-2.5 shrink-0"
@@ -797,13 +797,13 @@ export const AnnualSummarySection: React.FC = () => {
         {/* 统计口径说明账本（仅保留单位与公式定义） */}
         <div className="report-exhibit-band space-y-2 bg-[#fcfcfb] tabular-nums">
           <div className="text-[13px] font-bold tracking-[0.04em] text-[#52504c]">
-            * 统计口径说明（0.2 全盘指标基准）
+            * 统计口径说明（变化与幅度列：01 人效为 Q4 较年初峰值 524 人 / 9,323 单对比，02–04 维度为 Q4 较 Q1 对比）
           </div>
           <dl className="border-t border-[#d6d3cc] divide-y divide-[#f0ede6] text-[13.5px] leading-[1.68]">
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">人数口径</dt>
               <dd className="text-[#52504c]">
-                单位：人。公式：期末在职人数 = 总部全职人数 + 外包在岗人数 + 远程在岗人数（变化与幅度列为期末较年初峰值对比）。
+                单位：人。公式：期末在职人数 = 总部全职人数 + 外包在岗人数 + 远程在岗人数（变化与幅度列为期末较年初峰值 524 人对比）。
               </dd>
             </div>
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">

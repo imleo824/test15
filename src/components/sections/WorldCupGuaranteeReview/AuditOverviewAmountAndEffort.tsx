@@ -85,7 +85,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
           {highlightNumbers(
-            "人工审单「[[量减、难度升]]」：系统实现[[低风险直出、高风险人复核]]，审单量从 7 月 329.37 万降至 12 月 [[160.48 万]]（[[-51.3%]]），高危时长稳在 [[10 分钟]]内。"
+            "人工审单「[[量减、难度升]]」：系统实现[[低风险直出、高风险人工复核]]，审单量从 7 月 329.37 万降至 12 月 [[160.48 万]]（[[-51.3%]]），高危时长稳在 [[10 分钟]]内。"
           )}
         </p>
       </div>
@@ -118,7 +118,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
             <strong className="text-[22px] sm:text-[24px] font-bold text-[#141413] leading-none">09:45</strong>
             <span className="text-[13.5px] font-semibold text-[#1a365d]">≤ 10 分钟目标</span>
           </div>
-          <div className="text-[13px] text-[#52504c]">26 Q4 季均 9.97 分（高危疑难单为主）</div>
+          <div className="text-[13px] text-[#52504c]">26 Q4 季均 9.97 分（约 09:58，高危疑难单为主）</div>
         </div>
       </div>
 

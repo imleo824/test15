@@ -512,7 +512,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
                 <div className="font-bold text-[#1a365d] mt-0.5">→ 低风险体验直放</div>
               </div>
               <div>
-                <span className="text-[#52504c]">给人核查</span>
+                <span className="text-[#52504c]">转人工核查</span>
                 <div className="font-bold text-[#141413] mt-0.5">→ 优先体育专审组 (TY 20+10)</div>
               </div>
             </div>

@@ -42,25 +42,16 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去提款审核链路[[缺少二次复审与随机稽查]]，初审单边通过后即直达财务出款，高危大额漏放及员工违规行为均仅能在[[出款后被动追查]]。",
-          points: [
-            { label: "缺少出款前止损", text: "初审单边放行直达出款，高危大额或高红利单[[缺少二次拦截]]。" },
-            { label: "缺少随机稽查", text: "无随机抽查环节，难以及时发现违规出款及[[高频差错人员]]。" },
-          ],
+          summary: "过去提款审核链路[[缺少二次复审与随机稽查]]，初审单边通过后直达财务出款，高危漏放与员工违规仅能在[[出款后被动追查]]。",
+          points: [],
         }}
         strategies={{
-          summary: "新增[[出款前独立复审环节]]，围绕「高危二次止损 + 随机违规稽查」双目标推进，强制执行「[[初审 ≠ 复审]]」并规定[[复审通过方可出款]]。",
-          points: [
-            { label: "高危二次审核止损", text: "初审通过后，高危且盈利或红利偏高订单转复审，异常[[挂起转二审]]。" },
-            { label: "随机抽查违规稽查", text: "疑似违规单随机抽查，强制「[[初审 ≠ 复审]]」，追踪高频差错人员。" },
-          ],
+          summary: "新增[[出款前独立复审环节]]，围绕「高危二次止损 + 随机违规稽查」双目标推进，强制「[[初审 ≠ 复审]]」且[[复审通过方可出款]]。",
+          points: [],
         }}
         outcomes={{
-          summary: "26 Q4 仅抽取 [[3.2%]] 订单进入复审即实现高危挽损率 [[18.6%]]，既在[[放款前直接拦截]]风险又不拖慢出款，结果同步纳入周复盘。",
-          points: [
-            { label: "低抽检放款前拦截", text: "Q4 复审占比仅 [[3.2%]]，高危拦截挽损率 [[18.6%]]，不拖慢出款。" },
-            { label: "结果纳入考核", text: "驳回在[[放款前直接拦截]]，结果同步质检考核与周度 500+ 复盘。" },
-          ],
+          summary: "26 Q4 仅抽取 [[3.2%]] 订单进入复审即实现高危挽损率 [[18.6%]]，驳回单在[[放款前直接拦截]]并同步纳入质检考核与周度复盘。",
+          points: [],
         }}
       />
 
@@ -293,7 +284,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               </div>
               <div className="pt-1 flex items-baseline justify-between text-[13.5px]">
                 <span className="text-[#66635e]">驱动主体</span>
-                <strong className="font-semibold text-[#52504c]">靠人</strong>
+                <strong className="font-semibold text-[#52504c]">人工复核</strong>
               </div>
             </div>
 
@@ -311,7 +302,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               </div>
               <div className="pt-1 flex items-baseline justify-between text-[13.5px]">
                 <span className="text-[#66635e]">驱动主体</span>
-                <strong className="font-bold text-[#1a365d]">靠人（达标切换 →）</strong>
+                <strong className="font-bold text-[#1a365d]">人工复核（达标切换 →）</strong>
               </div>
             </div>
 
@@ -329,7 +320,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               </div>
               <div className="pt-1 flex items-baseline justify-between text-[13.5px]">
                 <span className="text-[#52504c]">驱动主体</span>
-                <strong className="font-bold text-[#1a365d]">靠系统</strong>
+                <strong className="font-bold text-[#1a365d]">系统拦截</strong>
               </div>
             </div>
           </div>

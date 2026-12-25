@@ -27,7 +27,7 @@ export const ReportCover: React.FC = () => {
       id: "2.0",
       role: "会员审核",
       title: "会员云盾",
-      thesis: "识别订单风险程度，低风险直接出，高风险给到人复核。",
+      thesis: "识别订单风险程度，低风险直出放行，高风险转人工复核。",
     },
     {
       id: "3.0",

@@ -499,7 +499,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 <th rowSpan={2} className="py-2.5 pl-0 pr-3 text-left">时间</th>
                 <th rowSpan={2} className="py-2.5 pl-2 pr-4 text-right text-[#141413]">合计</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">基础拦截</th>
-                <th colSpan={2} className="py-2 px-1.5 text-center">额外拦截金额</th>
+                <th colSpan={2} className="py-2 px-1.5 text-center">额外拦截</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">人头费拦截</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">首复存</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">奖励活动1</th>

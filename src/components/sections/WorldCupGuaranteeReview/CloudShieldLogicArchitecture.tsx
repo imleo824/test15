@@ -18,17 +18,17 @@ const strategyPillars = [
     detail: "提款前[[自动打标]]，跨站提前标出关联同伙",
   },
   {
-    ref: "2.2",
+    ref: "02",
     name: "系统审核",
     detail: "[[8×16]] 规则表（52 条规则），自动放行或转审",
   },
   {
-    ref: "2.3",
+    ref: "03",
     name: "系统派单",
     detail: "按订单与人员 5 项条件[[动态匹配]]最优人员",
   },
   {
-    ref: "2.5",
+    ref: "05",
     name: "人工复审",
     detail: "筛选高危与异常初审单，[[放款前拦截]]",
   },
@@ -140,9 +140,6 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
             自底向上支撑 · 自顶向下执行
           </span>
         </div>
-        <span className="text-[13.5px] text-[#52504c]">
-          顶层审核流程 · 中层策略引擎 · 底层数据治理
-        </span>
       </div>
 
       {/* 出版级三层架构栈：微妙纸色阶梯 + 1px 细框 + 3px 左侧层级脊线（克制不浮夸） */}
@@ -220,7 +217,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
             {/* 五列 Booktabs 开放模块 */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-5 gap-y-4 items-stretch">
               {strategyPillars.map((item) => {
-                const isCore = item.ref === "2.2";
+                const isCore = item.ref === "02";
                 return (
                   <div
                     key={item.ref}

@@ -457,7 +457,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
         "整体差错率与差错额均在变好，但[[人工对比系统仍高出很多]]（Q4 差错率为系统的 [[11.5 倍]]），[[仍有较大提升空间]]。"
       )}
       bodyHeight="h-auto"
-      footnote="注：系统差错属于属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 40%。"
+      footnote="注：系统差错属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 40%。"
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 divide-y divide-[#ebe8e1] lg:divide-y-0 lg:divide-x lg:divide-[#ebe8e1] pt-1">
         {panels.map((config) => (

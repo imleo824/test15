@@ -258,27 +258,23 @@ export const CloudShieldReportSection: React.FC = () => {
     <div id="section-cloud-shield-report" className="report-module-stack">
       {/* 解决的两个核心问题：效率 + 标准化（统一双栏细线带） */}
       <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
-        <div className="py-5 md:pr-8 space-y-2">
-          <div className="text-[14px] font-semibold text-[#1a365d] tabular-nums">
-            01 审核效率 · 单页替代反复查表
-          </div>
-          <div className="text-[16.5px] font-bold text-[#141413]">
-            输入账号直接展示云盾报告，减少跨页面查询汇总
+        <div className="py-5 md:pr-8 space-y-1.5">
+          <div className="text-[15.5px] font-bold text-[#141413] tabular-nums">
+            <span className="text-[#1a365d] font-semibold text-[13.5px] mr-2">01</span>
+            审核效率 · 单页替代跨页查表
           </div>
           <p className="text-[14.5px] text-[#262523] leading-[1.7]">
-            {highlightNumbers("替代过去在会员、输赢、关联、红利、风控标签等多模块反复切换汇总的方式，单账号一页呈现[[主要判定依据]]。")}
+            {highlightNumbers("输入账号即生成一页云盾报告，替代过去在会员、输赢、关联、红利与风控标签等多模块间反复切换汇总，直观呈现[[主要判定依据]]。")}
           </p>
         </div>
 
-        <div className="py-5 md:pl-8 space-y-2">
-          <div className="text-[14px] font-semibold text-[#1a365d] tabular-nums">
-            02 审核标准化 · 减少结论因人而异
-          </div>
-          <div className="text-[16.5px] font-bold text-[#141413]">
-            默认查阅同一份报告，统一判定尺度
+        <div className="py-5 md:pl-8 space-y-1.5">
+          <div className="text-[15.5px] font-bold text-[#141413] tabular-nums">
+            <span className="text-[#1a365d] font-semibold text-[13.5px] mr-2">02</span>
+            审核标准化 · 统一判定尺度
           </div>
           <p className="text-[14.5px] text-[#262523] leading-[1.7]">
-            {highlightNumbers("统一报告模板与风险指标，按[[同一事实与口径]]判定，减少主观差异。")}
+            {highlightNumbers("全体审核员默认查阅同一报告模板与风险指标，按[[同一事实与口径]]判定，减少结论因人而异的主观差异。")}
           </p>
         </div>
       </div>
@@ -288,11 +284,8 @@ export const CloudShieldReportSection: React.FC = () => {
         {/* 顶栏 + 样张声明 + 风险判定摘要 */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex flex-wrap items-baseline gap-2.5">
-            <span className="text-[12px] font-semibold tracking-wide text-[#52504c]">
-              [样张示例]
-            </span>
             <span className="text-[16.5px] font-bold text-[#141413]">会员云盾单账号报告</span>
-            <span className="text-[13.5px] text-[#52504c]">模拟数据 · 非本年实绩统计</span>
+            <span className="text-[13.5px] text-[#52504c]">样张示例（模拟数据 · 非本年实绩，各模块支持下钻明细）</span>
           </div>
           <div className="flex flex-wrap items-baseline gap-4 text-[14px]">
             <span>
@@ -365,9 +358,8 @@ export const CloudShieldReportSection: React.FC = () => {
 
         {/* 2. 输赢信息 */}
         <div className="pt-2.5">
-          <div className="bg-transparent py-1.5 flex items-center justify-between text-[14.5px] font-bold text-[#141413]">
+          <div className="bg-transparent py-1.5 text-[14.5px] font-bold text-[#141413]">
             <span>02 · 输赢信息</span>
-            <span className="text-[13.5px] font-normal text-[#52504c]">支持下钻明细</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-[14px]">
@@ -409,9 +401,8 @@ export const CloudShieldReportSection: React.FC = () => {
 
         {/* 3. 关联信息 */}
         <div className="pt-2.5">
-          <div className="bg-transparent py-1.5 flex items-center justify-between text-[14.5px] font-bold text-[#141413]">
+          <div className="bg-transparent py-1.5 text-[14.5px] font-bold text-[#141413]">
             <span>03 · 关联信息</span>
-            <span className="text-[13.5px] font-normal text-[#52504c]">支持下钻明细</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-[14px]">
@@ -453,9 +444,8 @@ export const CloudShieldReportSection: React.FC = () => {
 
         {/* 4. 红利信息 */}
         <div className="pt-2.5">
-          <div className="bg-transparent py-1.5 flex items-center justify-between text-[14.5px] font-bold text-[#141413]">
+          <div className="bg-transparent py-1.5 text-[14.5px] font-bold text-[#141413]">
             <span>04 · 红利信息</span>
-            <span className="text-[13.5px] font-normal text-[#52504c]">支持下钻明细</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-[14px]">

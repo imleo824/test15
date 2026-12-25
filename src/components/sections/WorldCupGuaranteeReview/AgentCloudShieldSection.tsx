@@ -24,7 +24,7 @@ const agentProblems: ConciseStageBlock = {
   points: [
     {
       label: "依赖人工线下操作",
-      text: "几乎所有环节都是靠人，且大量操作都是在线下完成，[[违规风险高]]。",
+      text: "过去几乎完全依赖人工线下核对，[[违规与操作风险偏高]]。",
     },
     {
       label: "多站重复凑数",
@@ -333,41 +333,35 @@ const negativePlayScenarios = [
   {
     id: "场景一",
     title: "站内站外之间",
-    tag: "跨平台隐蔽度高",
     accent: "text-[#52504c]",
-    topBorder: "border-t border-t-[#141413]",
     memberNode: "内部站点赢钱",
     agentNode: "外部站点拿佣金",
     agentTone: "text-[#141413]",
     arrowColor: "bg-[#52504c]",
-    boundary: "外部佣金流向不可直视 · 需靠站内关联与异动反推",
-    desc: "涉及外部站点佣金流向，跨平台取证受限，识别隐蔽度高。",
+    boundary: "外部佣金流向不可直视，需依托站内关联与异动反推。",
+    desc: "赢钱发生于内部站点、返佣在外部站点结算，跨平台资金与账号链路呈割裂态。",
   },
   {
     id: "场景二",
     title: "站内站点之间",
-    tag: "跨站可关联溯源",
     accent: "text-[#1a365d]",
-    topBorder: "border-t border-t-[#141413]",
     memberNode: "内部 A 站赢钱",
     agentNode: "内部 B 站拿佣金",
     agentTone: "text-[#1a365d]",
     arrowColor: "bg-[#1a365d]",
-    boundary: "A/B 两站同属内部体系 · 可关联设备/IP/资金核查",
-    desc: "赢钱与拿佣均发生于内部不同站点，可依托跨站全量数据溯源。",
+    boundary: "A/B 两站同属内部体系，支持跨站设备、IP 与资金关联溯源。",
+    desc: "赢钱会员与获佣代理分处内部不同站点，通过跨站对敲制造负盈利套佣。",
   },
   {
     id: "场景三",
     title: "同站两条代理线",
-    tag: "单站可全量直查",
     accent: "text-[#1a365d]",
-    topBorder: "border-t border-t-[#141413]",
     memberNode: "同站 A 线赢钱",
     agentNode: "同站 B 线拿佣金",
     agentTone: "text-[#1a365d]",
     arrowColor: "bg-[#1a365d]",
-    boundary: "双代理线同处单站内 · 可直接比对同场对打与关联",
-    desc: "同一站点内借由两条代理线分别承接赢钱与负盈利套佣，账变与注单口径完全一致。",
+    boundary: "双代理线同处单站内，可直接全量比对同场对打与账户关联。",
+    desc: "同一站点内借由两条代理线分别承接赢钱与套佣，账变与注单口径完全一致。",
   },
 ];
 
@@ -414,14 +408,6 @@ export const AgentCloudShieldSection: React.FC = () => {
         strategies={agentStrategies}
         strategyChildren={<AgentCloudShieldArchitecture />}
         outcomes={agentOutcomes}
-        detailSummary="围绕「01 系统派单 → 02 系统审核 → 03 人工审核 → 04 违规预警」四环节链路，下面分节详述 [[3.1–3.5]] 的改造对比、矩阵覆盖与当前推进状态。"
-        detailLinks={[
-          { label: "3.1 代理审核流程", href: "#section-3.1" },
-          { label: "3.2 系统派单", href: "#section-3.2" },
-          { label: "3.3 系统审核", href: "#section-3.3" },
-          { label: "3.4 人工审核", href: "#section-3.4" },
-          { label: "3.5 违规预警", href: "#section-3.5" },
-        ]}
         includeNextFocus={false}
       />
 
@@ -920,17 +906,12 @@ export const AgentCloudShieldSection: React.FC = () => {
                   className="py-5 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between gap-3.5"
                 >
                   <div className="space-y-3.5">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <div className="flex items-baseline gap-2">
-                        <span className={`text-[13.5px] font-bold ${sc.accent}`}>
-                          {sc.id}
-                        </span>
-                        <span className="text-[17px] font-bold text-[#141413]">
-                          {sc.title}
-                        </span>
-                      </div>
-                      <span className={`text-[13px] font-semibold ${sc.accent}`}>
-                        {sc.tag}
+                    <div className="flex items-baseline gap-2">
+                      <span className={`text-[13.5px] font-bold ${sc.accent}`}>
+                        {sc.id}
+                      </span>
+                      <span className="text-[17px] font-bold text-[#141413]">
+                        {sc.title}
                       </span>
                     </div>
 

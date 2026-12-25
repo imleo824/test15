@@ -27,7 +27,7 @@ const cloudShieldProblems: ConciseStageBlock = {
     },
     {
       label: "数据和系统基础薄弱",
-      text: "[[数据分散]]、[[口径不一]]、[[策略缺失]]，核心流程仍依赖[[群聊和表格]]等线下方式。",
+      text: "[[数据分散、口径不一]]与[[策略缺失]]，核心流程仍依赖群聊和表格等线下方式。",
     },
   ],
 };
@@ -199,14 +199,6 @@ export const SystemAuditEvolutionSection: React.FC = () => {
             <MonthlyQualityTrendChart />
           </section>
         }
-        detailLinks={[
-          { label: "2.1 审核流程", href: "#section-2.1" },
-          { label: "2.2 系统审核", href: "#section-2.2" },
-          { label: "2.3 系统派单", href: "#section-2.3" },
-          { label: "2.4 人工初审", href: "#section-2.4" },
-          { label: "2.5 人工复审", href: "#section-2.5" },
-          { label: "2.6 重点专项", href: "#section-2.6" },
-        ]}
         includeNextFocus={false}
       />
 
