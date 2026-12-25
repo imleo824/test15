@@ -113,7 +113,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
           {highlightNumbers(
-            "[[集中于 V6 与 V7]]：全年 VIP 6–10 共禁用 [[490 人]]（涉案 [[3,921.41 万]]），其中 VIP 6+7 占 [[87.14%]]；观察超过 7 天 / 15 天[[须升级复核]]，防范拖延放损。"
+            "[[集中 V6 与 V7]]：全年 VIP 6–10 禁用 [[490 人]]（涉案 [[3,921.41 万]]），VIP 6+7 占 [[87.14%]]；观察超 7 / 15 天[[须升级复核]]，严防拖延放损。"
           )}
         </p>
       </div>

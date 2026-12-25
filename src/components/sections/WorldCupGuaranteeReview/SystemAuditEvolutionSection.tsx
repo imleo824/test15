@@ -17,7 +17,7 @@ import {
 
 const cloudShieldProblems: ConciseStageBlock = {
   summary:
-    "过去审核依赖[[人工逐笔排查]]和远程及外包混审，存在[[泄露隐患]]、标准不统一及[[差错率偏高]]等问题。",
+    "过去提款审核高度依赖[[人工逐笔排查]]并混用远程与外包人力，不仅敏感信息存在[[泄露隐患]]、把握尺度难统一，且整体[[差错率偏高]]。",
   points: [
     {
       label: "依赖堆砌人工审核",
@@ -36,13 +36,13 @@ const cloudShieldProblems: ConciseStageBlock = {
 
 const cloudShieldStrategies: ConciseStageBlock = {
   summary:
-    "围绕[[数据治理]]、[[流程线上化]]、[[规则替代经验]]推进，从0到1构建全新的风控体系[[云盾]]。",
+    "围绕[[数据口径治理]]、[[审核流程线上化]]与[[策略规则替代人工经验]]三条路径协同推进，从 0 到 1 构建以自动算分和分流为核心的[[会员云盾]]。",
   points: [],
 };
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "年内提报需求【待补充】个、上线【待补充】个；云盾体系于Q4[[已正式投入使用]]，人效、时效、质量、资产与灵活度[[五项指标与能力均有进展]]。",
+    "年内提报需求【待补充】个、上线【待补充】个；云盾体系于 Q4 [[已正式投入使用]]，人效、时效、质量、系统资产与灵活度[[五项能力均有突破]]。",
   points: [],
 };
 
@@ -232,7 +232,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
       {/* 05 后续重点（现存问题梳理） */}
       <ChapterNextFocusSection
         sectionId="section-2.0-next-focus"
-        summary="针对云盾还存在的「系统盲区、人工约束、共性规则」[[6 项]]短板，其中核心系统盲区已纳入 5.2 排期推进，持续提升系统覆盖与审单准度。"
+        summary="针对云盾现存「系统盲区、人工约束、共性规则」[[6 项]]短板，其中核心系统盲区已全部纳入 5.2 排期推进，持续补齐规则覆盖并稳步提升审单准度与直出上限。"
       >
         <CloudShieldAuditChallenges />
       </ChapterNextFocusSection>

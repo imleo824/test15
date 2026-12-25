@@ -68,9 +68,9 @@ export const ReportCover: React.FC = () => {
           </div>
         </div>
 
-        <p className="report-no-underline text-[14.5px] sm:text-[16px] text-[#52504c] leading-[1.7] max-w-[78ch]">
+        <p className="report-no-underline text-[14.5px] sm:text-[16px] text-[#52504c] leading-[1.7] w-full">
           <strong className="font-semibold text-[#141413] mr-2">汇报主线</strong>
-          先明确考核、人机与安全口径（0.1），再落到组织精简（1.0）、系统承接（2.0–3.0）与四层安全防线（4.0），最后明确后续补短板与新型风险观察方向（5.0）。
+          先明确考核、人机与安全口径（0.1）并汇总全年质效（0.2），再展开组织升级（1.0）、系统承接（2.0–3.0）与四层防线（4.0），最后明确后续主线与收口目标（5.0）。
         </p>
       </div>
 

@@ -400,7 +400,6 @@
     line-height: 1.76;
     font-size: inherit;
     max-width: none;
-    text-wrap: pretty;
   }
 
   .report-note strong,
@@ -448,7 +447,6 @@
 
   .report-thesis-rule > p {
     max-width: none;
-    text-wrap: pretty;
   }
 
   /* ==========================================================================

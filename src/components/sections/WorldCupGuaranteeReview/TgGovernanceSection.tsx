@@ -243,7 +243,7 @@ export const TgGovernanceSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "11 项线下流程已调整到位：[[3 项]]由支付核对替代并取消，[[1 项]]改为系统自动解锁，其余 [[7 项高敏业务]]转入后台工单留痕审批。"
+              "原依赖外部群的 11 项线下流程已全部治理到位：[[3 项]]由支付核对替代并取消，[[1 项]]改为系统自动解锁，其余 [[7 项高敏业务]]全部转入后台工单留痕审批。"
             )}
           </p>
         </div>

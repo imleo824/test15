@@ -360,10 +360,11 @@ interface ConceptShiftItem {
   index: string;
   anchorId: string;
   name: string;
+  fromLabel: string;
+  toLabel: string;
   problemTitle: string;
   whyPoints: ConceptWhyPoint[];
-  nowTitle: string;
-  nowDesc: string;
+  nowPractice: string;
 }
 
 const coreConcepts: ConceptShiftItem[] = [
@@ -371,6 +372,8 @@ const coreConcepts: ConceptShiftItem[] = [
     index: "01",
     anchorId: "section-0.1-concept-1",
     name: "从盯拦截，改为看质效",
+    fromLabel: "盯拦截",
+    toLabel: "每单质效",
     problemTitle: "以拦截为核心或压缩人工时长，[[指标失真且偏离目标]]。",
     whyPoints: [
       {
@@ -382,8 +385,7 @@ const coreConcepts: ConceptShiftItem[] = [
               拦截额 = (提款 + 红利) × <span className="text-[#52504c]">套利规模↓</span> ×{" "}
               <span className="text-[#1a365d]">风控质量↑</span>
             </strong>
-            <br />
-            前两项不可控，质量高时套利会减少，[[单看拦截额易失真]]。
+            ；{highlightNumbers("前两项不可控，质量高时套利会减少，[[单看拦截额易失真]]。")}
           </>
         ),
       },
@@ -398,14 +400,15 @@ const coreConcepts: ConceptShiftItem[] = [
         text: "唯拦截额易导向先放后拦、[[指标虚高]]；[[质量高了，拦截是自然结果]]。",
       },
     ],
-    nowTitle: "看单笔质量和整体时效",
-    nowDesc:
-      "不再只比拦截额和人工速度：以[[差错率]]为核心考核指标，以[[系统自动放行]]缩短整体时效。",
+    nowPractice:
+      "不再只比拦截额和人工速度，改以[[差错率]]考核单笔质量、以[[系统自动放行]]缩短整体时效。",
   },
   {
     index: "02",
     anchorId: "section-0.1-concept-2",
     name: "从靠人工，转为系统为主",
+    fromLabel: "靠人工",
+    toLabel: "系统为主",
     problemTitle: "过度依赖人数和个人经验，[[标准不统一、风险大、成本高]]。",
     whyPoints: [
       {
@@ -424,14 +427,15 @@ const coreConcepts: ConceptShiftItem[] = [
         text: "人力属长期固定支出且伴随管理风险，[[难转为可复用规则]]。",
       },
     ],
-    nowTitle: "低风险直接出，高风险给人复核",
-    nowDesc:
-      "系统按风险分级：[[低风险直出、高风险人审]]，并将经验[[转化为线上规则]]。",
+    nowPractice:
+      "系统按风险分级处理，实现[[低风险直接出、高风险给人复核]]，并将人工经验[[转化为线上规则]]。",
   },
   {
     index: "03",
     anchorId: "section-0.1-concept-3",
     name: "从管审核，改为平台安全",
+    fromLabel: "管审核",
+    toLabel: "平台安全",
     problemTitle: "仅覆盖审核部门[[存在盲区]]，过往安全措施分散且偏重事后补救。",
     whyPoints: [
       {
@@ -450,16 +454,15 @@ const coreConcepts: ConceptShiftItem[] = [
         text: "缺少[[独立日常巡检]]和越权拦截，通常[[事后才追责]]。",
       },
     ],
-    nowTitle: "共建 L0–L3 四层安全防线",
-    nowDesc:
-      "按 L0 [[源头分权]]、L1 [[信息管理]]、L2 [[工单留痕]]、L3 [[独立巡检]]四层推进。",
+    nowPractice:
+      "按 L0 [[源头分权]]、L1 [[信息管理]]、L2 [[工单留痕]]、L3 [[独立巡检]]四层共建平台安全防线。",
   },
 ];
 
 export const AnnualSummarySection: React.FC = () => {
   return (
     <div id="section-annual-summary" className="report-chapter-content">
-      {/* 0.1 年初：推动三个理念变化 — 统一四列转型对照账本（去碎框、对齐 0.2 视觉语法） */}
+      {/* 0.1 年初：推动三个理念变化 — 两栏转型过渡账本（理念转型与现在做法合一 | 为什么变） */}
       <div id="section-0.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
           title="0.1 年初：推动三个理念变化"
@@ -469,26 +472,20 @@ export const AnnualSummarySection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.74] font-normal">
             {highlightNumbers(
-              "推进考核、系统与安全改造前，先明确全新的风控理念，否则方向不对[[都是无效投入]]。"
+              "在全面推进考核重构、系统建设与信息安全改造之前，必须先统一核心风控治理理念与评价口径，否则方向偏差将导致后续全部工作[[成为无效投入]]。"
             )}
           </p>
         </div>
 
-        {/* 统一理念转型对照矩阵：Booktabs 纯水平三线结构，靠字号层级与列间留白分隔 */}
+        {/* 统一理念转型对照矩阵：两栏 Booktabs 结构（理念转型与现在做法 | 为什么变） */}
         <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
           {/* 桌面端统一表头 */}
-          <div className="hidden lg:grid lg:grid-cols-4 lg:divide-x lg:divide-[#ebe8e1] border-b border-b-[#141413] text-[13px] font-bold tracking-[0.04em]">
-            <div className="py-2.5 pr-4 text-[#52504c] whitespace-nowrap">
-              理念转型
+          <div className="hidden lg:grid lg:grid-cols-[440px_minmax(0,1fr)] lg:divide-x lg:divide-[#e5e2da] border-b border-b-[#141413] text-[13px] font-bold tracking-[0.04em]">
+            <div className="py-2.5 pr-7 text-[#1a365d]">
+              理念转型与现在做法
             </div>
-            <div className="py-2.5 px-4 text-[#141413]">
-              原有问题
-            </div>
-            <div className="py-2.5 px-4 text-[#52504c]">
+            <div className="py-2.5 pl-7 text-[#52504c]">
               为什么变
-            </div>
-            <div className="py-2.5 pl-4 text-[#1a365d]">
-              现在做法
             </div>
           </div>
 
@@ -498,44 +495,114 @@ export const AnnualSummarySection: React.FC = () => {
               <article
                 key={concept.index}
                 id={concept.anchorId}
-                className="grid grid-cols-1 lg:grid-cols-4 lg:divide-x lg:divide-[#ebe8e1] items-stretch scroll-mt-18"
+                aria-label={`理念 ${concept.index}：${concept.name}`}
+                className="grid grid-cols-1 lg:grid-cols-[440px_minmax(0,1fr)] lg:divide-x lg:divide-[#e5e2da] items-stretch scroll-mt-18"
               >
-                {/* 1. 理念转型标题 */}
-                <div className="py-4 lg:py-5 lg:pr-4 flex flex-col justify-start gap-1.5 border-b border-[#eeebe4] lg:border-b-0">
-                  <span className="text-[12.5px] font-bold tracking-[0.06em] text-[#1a365d] tabular-nums">
+                {/* 1. 合并列：纵向范式演进轴（□ 原重心 ──▶ ■ 新理念 · 现在做法） */}
+                <div className="py-5 lg:py-6 lg:pr-7 flex flex-col justify-start gap-2.5 border-b border-[#eeebe4] lg:border-b-0">
+                  <div className="text-[12px] font-bold tracking-[0.06em] text-[#1a365d] tabular-nums">
                     理念 {concept.index}
-                  </span>
-                  <h4 className="font-display text-[17.5px] sm:text-[18px] font-bold text-[#141413] leading-[1.42] lg:whitespace-nowrap">
-                    {concept.name}
-                  </h4>
-                </div>
+                  </div>
 
-                {/* 2. 原有问题判断 */}
-                <div className="py-3.5 lg:py-5 lg:px-4 flex flex-col justify-start gap-1 border-b border-[#eeebe4] lg:border-b-0">
-                  <span className="lg:hidden text-[12px] font-bold tracking-[0.04em] text-[#141413]">
-                    原有问题
-                  </span>
-                  <div className="text-[14.5px] text-[#262523] leading-[1.7]">
-                    {highlightNumbers(concept.problemTitle)}
+                  {/* 纵向两段演进结构 */}
+                  <div className="flex flex-col">
+                    {/* 阶段一：原重心（退后灰阶基准） */}
+                    <div className="grid grid-cols-[18px_minmax(0,1fr)] gap-x-3">
+                      <div className="flex flex-col items-center">
+                        <span
+                          className="mt-1.5 h-2 w-2 border-[1.5px] border-[#8a857d] bg-[#fcfcfb] shrink-0"
+                          aria-hidden="true"
+                        />
+                        <svg
+                          viewBox="0 0 10 26"
+                          className="w-2.5 h-6.5 my-0.5 overflow-visible shrink-0"
+                          aria-hidden="true"
+                        >
+                          <line
+                            x1="5"
+                            y1="0"
+                            x2="5"
+                            y2="21"
+                            stroke="#1a365d"
+                            strokeWidth="1.35"
+                            strokeDasharray="2.5 2"
+                          />
+                          <polyline
+                            points="2,18 5,22.5 8,18"
+                            fill="none"
+                            stroke="#1a365d"
+                            strokeWidth="1.4"
+                            strokeLinecap="square"
+                            strokeLinejoin="miter"
+                          />
+                        </svg>
+                      </div>
+                      <div className="pb-2 flex items-baseline gap-2.5 min-w-0">
+                        <span className="text-[11.5px] font-semibold tracking-[0.04em] text-[#7c7870] shrink-0">
+                          原重心
+                        </span>
+                        <span className="text-[15px] font-medium text-[#66635e] leading-snug">
+                          {concept.fromLabel}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* 阶段二：新理念 + 现在做法（普鲁士蓝主锚点） */}
+                    <div className="grid grid-cols-[18px_minmax(0,1fr)] gap-x-3">
+                      <div className="flex flex-col items-center">
+                        <span
+                          className="mt-1.5 h-2.5 w-2.5 bg-[#1a365d] shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span
+                          className="w-[1.5px] flex-1 mt-1 bg-[#1a365d]/25"
+                          aria-hidden="true"
+                        />
+                      </div>
+
+                      <div className="space-y-2.5 min-w-0">
+                        <div className="flex items-baseline gap-2.5">
+                          <span className="text-[11.5px] font-bold tracking-[0.04em] text-[#1a365d] shrink-0">
+                            新理念
+                          </span>
+                          <h4 className="font-display text-[18px] font-bold text-[#141413] leading-none">
+                            {concept.toLabel}
+                          </h4>
+                        </div>
+
+                        {/* 现在做法：整合为一句完整陈述，不再拆分标题换行 */}
+                        <div className="border-l-2 border-[#1a365d] bg-[#f4f7fb]/85 pl-3.5 pr-3 py-2.5">
+                          <p className="text-[13.5px] text-[#262523] leading-[1.68]">
+                            <span className="font-bold text-[#1a365d] mr-1">现在做法：</span>
+                            {highlightNumbers(concept.nowPractice)}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                {/* 3. 三条核心依据 */}
-                <div className="py-3.5 lg:py-5 lg:px-4 flex flex-col justify-start gap-2.5 border-b border-[#eeebe4] lg:border-b-0">
+                {/* 2. 为什么变（一句导语 + 三个维度说明） */}
+                <div className="py-5 lg:py-6 lg:pl-7 flex flex-col justify-start gap-3.5">
                   <span className="lg:hidden text-[12px] font-bold tracking-[0.04em] text-[#52504c]">
                     为什么变
                   </span>
-                  <ol className="space-y-3 text-[14px] lg:text-[13.5px] leading-[1.66] tabular-nums">
+                  <p className="text-[15.5px] font-semibold text-[#141413] leading-[1.55]">
+                    {highlightNumbers(concept.problemTitle)}
+                  </p>
+                  <ol className="space-y-3 text-[13.5px] leading-[1.66] tabular-nums">
                     {concept.whyPoints.map((pt) => (
                       <li
                         key={`${concept.index}-${pt.label}`}
-                        className="grid grid-cols-[20px_minmax(0,1fr)] gap-x-2 items-baseline"
+                        className="grid grid-cols-[20px_minmax(0,1fr)] gap-x-2.5 items-baseline"
                       >
                         <span className="text-[12px] font-bold text-[#66635e] tabular-nums">
                           {pt.num}
                         </span>
                         <div className="space-y-0.5 min-w-0">
-                          <div className="font-bold text-[#141413]">{pt.label}</div>
+                          <div className="text-[14px] font-bold text-[#141413] leading-[1.45]">
+                            {pt.label}
+                          </div>
                           <p className="text-[#52504c]">
                             {typeof pt.text === "string" ? highlightNumbers(pt.text) : pt.text}
                           </p>
@@ -543,19 +610,6 @@ export const AnnualSummarySection: React.FC = () => {
                       </li>
                     ))}
                   </ol>
-                </div>
-
-                {/* 4. 现在做法（单一普鲁士蓝重点色与极弱竖线区分层级） */}
-                <div className="py-4 lg:py-5 lg:pl-4 flex flex-col justify-start gap-1.5">
-                  <span className="lg:hidden text-[12px] font-bold tracking-[0.04em] text-[#1a365d]">
-                    现在做法
-                  </span>
-                  <div className="text-[15.5px] font-bold text-[#1a365d] leading-[1.4]">
-                    {concept.nowTitle}
-                  </div>
-                  <p className="text-[14px] lg:text-[13.5px] text-[#262523] leading-[1.68]">
-                    {highlightNumbers(concept.nowDesc)}
-                  </p>
                 </div>
               </article>
             ))}
@@ -571,26 +625,14 @@ export const AnnualSummarySection: React.FC = () => {
           rightContent={<SectionTrail nodes={ANNUAL_SUMMARY_NODES} currentIndex={1} />}
         />
 
-        <div className="report-thesis-rule space-y-1.5">
+        <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers("年度人效、时效与质量均较年初有明显改善，同时形成[[规则、特征与线上流程]]等可复用云盾资产；[[云盾Q4上线并扩大直出范围]]后，指标大幅度改善。")}
-          </p>
-          <p className="text-[14.5px] sm:text-[15.5px] text-[#52504c] leading-[1.7] font-normal">
-            {highlightNumbers("待改进项：[[人工审核差错率]]仍具优化空间。")}
+            {highlightNumbers("全年人效、时效与质量较年初明显改善并沉淀[[规则、特征与线上流程]]资产，Q4 云盾扩大直出后指标大幅跃升，后续仍需重点压降[[人工差错率]]。")}
           </p>
         </div>
 
         {/* 图版 A：年度核心指标总览账本（Q1–Q4 与变化幅度合一，附独立缩放走势线与季度环比箭头） */}
-        <div className="report-exhibit-band space-y-2.5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h5 className="report-exhibit-title">
-              表 0.2-A · 年度核心指标总览
-            </h5>
-            <span className="text-[12.5px] text-[#66635e]">
-              走势线按各指标 Q1–Q4 区间独立缩放，虚线为 Q1 基准
-            </span>
-          </div>
-
+        <div className="report-exhibit-band space-y-2.5">      
           <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413]">
             <table className="w-full min-w-[900px] border-collapse tabular-nums bg-[#fcfcfb] text-[15px]">
               <thead>
@@ -658,9 +700,22 @@ export const AnnualSummarySection: React.FC = () => {
                                   {dim.index}
                                 </span>
                                 <span>{dim.title}</span>
-                                <span className="col-start-2 mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#1a365d] leading-none">
-                                  <span className="h-1.5 w-1.5 rounded-full bg-[#1a365d] shrink-0" />
-                                  {dim.statusLabel}
+                                <span className="col-start-2 mt-2 inline-flex items-center gap-1 w-fit border-l-2 border-[#1a365d] bg-[#f3f6fa] px-1.5 py-0.5 text-[11.5px] font-bold tracking-[0.05em] text-[#1a365d] leading-tight">
+                                  <svg
+                                    viewBox="0 0 12 12"
+                                    className="w-2.5 h-2.5 shrink-0"
+                                    fill="none"
+                                    aria-hidden="true"
+                                  >
+                                    <polyline
+                                      points="2.2,6.4 4.9,9 9.8,3.2"
+                                      stroke="currentColor"
+                                      strokeWidth="1.75"
+                                      strokeLinecap="square"
+                                      strokeLinejoin="miter"
+                                    />
+                                  </svg>
+                                  <span>{dim.statusLabel}</span>
                                 </span>
                               </div>
                             </td>
@@ -745,7 +800,7 @@ export const AnnualSummarySection: React.FC = () => {
           </div>
         </div>
 
-        {/* 统计口径说明账本（100% 保留原文，直接落于档案纸面） */}
+        {/* 统计口径说明账本（仅保留单位与公式定义） */}
         <div className="report-exhibit-band space-y-2 bg-[#fcfcfb] tabular-nums">
           <div className="text-[13px] font-bold tracking-[0.04em] text-[#52504c]">
             统计口径说明（0.2 全盘指标基准）
@@ -753,34 +808,32 @@ export const AnnualSummarySection: React.FC = () => {
           <dl className="border-t border-[#d6d3cc] divide-y divide-[#f0ede6] text-[13.5px] leading-[1.68]">
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">人数口径</dt>
-              <dd className="text-[#52504c] report-no-underline">
-                {highlightNumbers(
-                  "单位：人。2026 年度对比；年初峰值 524 人净减至 356 人（净减 168 人）。Q1 → Q4 净减 159 人（515 → 356 人），其中清退外包 131 人、远程 19 人、低效 9 人（年度累计清退外包 133 人、远程 84 人）。"
-                )}
+              <dd className="text-[#52504c]">
+                单位：人。公式：期末在职人数 = 总部全职人数 + 外包在岗人数 + 远程在岗人数（变化与幅度列为期末较年初峰值对比）。
               </dd>
             </div>
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">人效口径</dt>
               <dd className="text-[#52504c]">
-                单位：单。按 1–12 月月均 488.5 万总单 ÷ 总在职人数计算（全年 5,862.6 万单），包含系统分流拉动，反映整体人均承载。
+                单位：单。公式：人均单量 = 月均审核总单量 ÷ 期末在职总人数（分子含系统直出与人工审核单量，分母含全职、外包及远程人员）。
               </dd>
             </div>
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">时效口径</dt>
               <dd className="text-[#52504c]">
-                单位：分。按系统 0.25 分、原人工 8.0 分加权计算（直出 50% → 65% 对应 4.13 分 → 2.96 分）；表中同时列示 2.4 人工初审实测均长（9.43 → 9.97 分），供与全盘加权时效对照。
+                单位：分。公式：单均时长 = 系统直出占比 × 系统单均耗时 + 人工审核占比 × 人工基准耗时；人工均长 = 人工初审环节单笔实测平均耗时（不含系统直出）。
               </dd>
             </div>
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">质量口径</dt>
               <dd className="text-[#52504c]">
-                单位：差错比例为 %、差错金额为百万。均为全盘整体口径（不拆分系统与人工，仅在 2.2 系统模块中单独列示系统指标）。差错比例为 26 Q1 0.644% → Q4 0.337%；差错金额涵盖系统与人工（含总部、外包、远程）。
+                单位：差错比例为 %、差错金额为百万。公式：差错比例 = 质检差错单数 ÷ 同期审核总单数 × 100%；差错金额 = 同期质检差错涉及总金额（均按系统与人工合并全口径统计，含总部、外包及远程）。
               </dd>
             </div>
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">资产口径</dt>
               <dd className="text-[#52504c]">
-                单位：项。指可复用的系统与管理能力，包括流程规则（21 → 52 项）、风控特征（40 → 108 项），以及线上审核流程、判定标准与信息安全机制。
+                单位：项。公式：流程规则 = 已上线运行的风控策略与流程规则总数；风控特征 = 已接入风控模型的风险识别特征维度总数。
               </dd>
             </div>
           </dl>

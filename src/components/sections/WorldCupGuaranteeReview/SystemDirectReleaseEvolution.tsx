@@ -8,7 +8,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
             {highlightNumbers(
-              "系统直出已由 1–8 月加权均值 47.6%（下图按 50.0% 示意）提升至 [[65.0%]]：[[低风险直接出，高风险人复核]]。继续提高占比后，每增 1 个百分点，[[漏放风险与调优难度均会上升]]。"
+              "系统直出由 1–8 月均值 47.6%（按 50.0% 示意）升至 [[65.0%]]：[[低风险直出、高风险人复核]]。再往上每增 1 个百分点，[[漏放风险与调优难度均显著上升]]。"
             )}
           </p>
         </div>

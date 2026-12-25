@@ -210,7 +210,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
           {highlightNumbers(
-            "[[拦截集中于头部]]：Q3 前 3 站（4 / 8 / 6+9）占全网 [[58.87%]]，体育类（[[46.60%]]）和代理类（[[19.67%]]）合占约三分之二；Q4 随赛事高峰回落及头部防控收紧降至约 [[2.48 亿]]。"
+            "[[拦截集中头部]]：Q3 前 3 站（4 / 8 / 6+9）占 [[58.87%]]，体育（[[46.60%]]）与代理（[[19.67%]]）合占近三分之二；Q4 随高峰回落与防控收紧降至约 [[2.48 亿]]。"
           )}
         </p>
       </div>

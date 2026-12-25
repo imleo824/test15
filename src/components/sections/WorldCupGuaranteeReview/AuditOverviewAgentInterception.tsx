@@ -291,7 +291,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
           {highlightNumbers(
-            "[[佣金套利占比最高]]：全年代理累计拦截 [[17,739.2 万]]（基础与额外佣金占 [[66.90%]]）；7–8 月集中清查达峰后，Q4 逐月降至 [[1,015.0 万]]。"
+            "[[佣金套利占比最高]]：全年代理累计拦截 [[17,739.2 万]]（基础与额外佣金占 [[66.90%]]）；7–8 月集中清查达峰后，Q4 逐月持续收窄至 [[1,015.0 万]]。"
           )}
         </p>
       </div>
