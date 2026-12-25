@@ -11,6 +11,11 @@ import {
   ConciseStageBlock,
 } from "./ChapterStructuredIntro";
 import { AgentCloudShieldArchitecture } from "./AgentCloudShieldArchitecture";
+import {
+  AgentDispatchExhibit,
+  AgentManualAuditExhibit,
+  AgentWarningGateExhibit,
+} from "./AgentSubmoduleExhibits";
 import { highlightNumbers, AGENT_CLOUD_SHIELD_NODES } from "./utils";
 
 const agentProblems: ConciseStageBlock = {
@@ -131,69 +136,6 @@ const processRows: ProcessTableRow[] = [
     ],
     currentAndNext:
       "当前系统审核准确率尚不足以直接定性违规审核，待「02 系统审核」[[与人工口径对齐]]后正式启用。",
-  },
-];
-
-const dispatchComparisonRows = [
-  {
-    id: "01",
-    item: "分单方式",
-    before: "线下人工分配，容易出现固定人员长期对接固定代理线的情况",
-    now: "全部改为[[系统随机分配]]，取消人工指定与线下分单",
-  },
-  {
-    id: "02",
-    item: "连审隔离",
-    before: "无连续派单限制，存在熟人照顾与廉洁隐患",
-    now: "强制执行[[同代理不连审]]规则（同一代理不连续派给同一个人审核），打断固定对应关系",
-  },
-  {
-    id: "03",
-    item: "修改留痕",
-    before: "派单调整、更换审核人或状态修改多在群聊口头处理，缺少统一权限限制与依据记录，事后难溯源",
-    now: "[[严格控制修改审核人权限]]（仅限授权管理角色），所有派单调整、改派与参数修改[[线上全程留痕]]，强制记录原/新审核人、修改人、时间及原因",
-  },
-];
-
-const dispatchBeforeAfterExamples = [
-  {
-    scene: "例 1 · 固定代理线月度佣金",
-    context: "代理 AG_102（月佣金 28.5 万）连续 3 个结算期提交佣金审核",
-    before: "由专岗甲连续 3 期固定对接审核，易形成熟人对应关系，存在放松审核尺度的隐患。",
-    now: "系统在专岗池（甲/乙/丙/丁）内[[随机分配]]并屏蔽上期经办人，3 期依次派至[[甲 → 丙 → 乙]]，打断固定对应。",
-  },
-  {
-    scene: "例 2 · 同代理短时连续申审",
-    context: "代理 AG_215 15 分钟内连续提交 2 笔佣金/奖励单，第 1 笔刚由专岗甲审结",
-    before: "按原对接范围或人工顺延继续分给专岗甲连续处理，同人连审缺乏交叉制约。",
-    now: "第 2 笔触发[[同代理不连审]]规则，系统自动跳过甲，在其余合格在岗人员中随机派给[[专岗丙]]独立核验。",
-  },
-  {
-    scene: "例 3 · 月初集中出单分流",
-    context: "月初结算高峰 6 人在线，代理 AG_309 涉及跨站成员关联复核",
-    before: "线下群聊或表格点名派单，易集中派向个别熟手或原对接人，流转与经办记录难追溯。",
-    now: "取消群内点名，由系统从合格池随机派单并[[跳过上轮审核人丁]]，派单轨迹与经办记录[[线上全程留痕]]。",
-  },
-  {
-    scene: "例 4 · 异常离岗改派审核人",
-    context: "专岗丙突发离岗，需将其名下待审代理单 AG_418 变更审核人",
-    before: "组内私下在群里转单或随意口头更换审核人，无权限校验，变更轨迹无留痕可查。",
-    now: "普通岗位无权更改审核人；由授权管理岗在后台提交改派并填写原因，系统重派并[[同步留痕原/新审核人及修改人]]。",
-  },
-];
-
-const manualAuditComparisonRows = [
-  {
-    id: "01",
-    item: "下级风控明细",
-    before: "线下逐个记录每个代理下级的风控明细，月底依赖人工汇总，耗时长且难回查",
-    now: "改由[[线上系统直接记录与留痕]]，取消月底人工汇总，支持随时回查",
-  },
-  {
-    id: "02",
-    item: "核验原始数据",
-    before: "线上已有审核数据不全，需另用 Excel 补充核验所需的原始数据",
-    now: "补齐审核所需原始数据并[[统一接入线上页面]]，不再依赖 Excel 导表补数",
   },
 ];
 
@@ -757,72 +699,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
         />
 
-        <ReportTableFrame>
-          <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[680px] tabular-nums">
-            <thead>
-              <tr>
-                <th className="w-[18%]">改造项</th>
-                <th className="w-[38%]">原来做法</th>
-                <th className="w-[44%]">现在机制</th>
-              </tr>
-            </thead>
-            <tbody>
-              {dispatchComparisonRows.map((row) => (
-                <tr key={row.id}>
-                  <td className="align-top font-bold text-[#141413] whitespace-nowrap">
-                    <span className="text-[#1a365d] text-[13px] font-bold mr-1.5">{row.id}</span>
-                    {row.item}
-                  </td>
-                  <td className="align-top text-[#52504c] leading-[1.65]">{row.before}</td>
-                  <td className="align-top text-[#141413] leading-[1.65]">{highlightNumbers(row.now)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </ReportTableFrame>
-
-        {/* 派单前后对比示例 */}
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h5 className="report-exhibit-title">
-              派单机制前后对比示例
-            </h5>
-            <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">
-              脱敏示意 · 对比「线下人工分单」与「系统随机 + 权限留痕」
-            </span>
-          </div>
-
-          <ReportTableFrame>
-            <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[820px] tabular-nums">
-              <thead>
-                <tr>
-                  <th className="w-[18%]">对比场景</th>
-                  <th className="w-[24%]">代理与审核情境</th>
-                  <th className="w-[27%]">原来做法（线下人工分配）</th>
-                  <th className="w-[31%]">现在机制（系统随机 + 不连审）</th>
-                </tr>
-              </thead>
-              <tbody>
-                {dispatchBeforeAfterExamples.map((ex) => (
-                  <tr key={ex.scene}>
-                    <td className="align-top font-bold text-[#141413] whitespace-nowrap">
-                      {ex.scene}
-                    </td>
-                    <td className="align-top text-[#262523] leading-[1.65]">
-                      {highlightNumbers(ex.context)}
-                    </td>
-                    <td className="align-top text-[#52504c] leading-[1.65]">
-                      {highlightNumbers(ex.before)}
-                    </td>
-                    <td className="align-top text-[#141413] leading-[1.65]">
-                      {highlightNumbers(ex.now)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </ReportTableFrame>
-        </div>
+        <AgentDispatchExhibit />
       </section>
 
       {/* ==================== 3.3 系统审核（含 3×5 结果×过程矩阵 + 代理打负专项） ==================== */}
@@ -1170,29 +1047,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
         />
 
-        <ReportTableFrame>
-          <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[680px] tabular-nums">
-            <thead>
-              <tr>
-                <th className="w-[18%]">改造项</th>
-                <th className="w-[38%]">原来做法</th>
-                <th className="w-[44%]">现在机制</th>
-              </tr>
-            </thead>
-            <tbody>
-              {manualAuditComparisonRows.map((row) => (
-                <tr key={row.id}>
-                  <td className="align-top font-bold text-[#141413] whitespace-nowrap">
-                    <span className="text-[#1a365d] text-[13px] font-bold mr-1.5">{row.id}</span>
-                    {row.item}
-                  </td>
-                  <td className="align-top text-[#52504c] leading-[1.65]">{row.before}</td>
-                  <td className="align-top text-[#141413] leading-[1.65]">{highlightNumbers(row.now)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </ReportTableFrame>
+        <AgentManualAuditExhibit />
       </section>
 
       {/* ==================== 3.5 违规预警 ==================== */}
@@ -1217,29 +1072,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
         />
 
-        <div className="border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] tabular-nums">
-          <div className="py-4.5 md:pr-6 space-y-1">
-            <div className="text-[12.5px] font-bold text-[#1a365d]">输入一 · 系统侧</div>
-            <div className="text-[16px] font-bold text-[#141413]">02 系统审核判定</div>
-            <p className="text-[13.5px] text-[#52504c] leading-[1.65]">
-              输出每笔佣金单机审结论，覆盖 5 项过程与 3 类结果。
-            </p>
-          </div>
-          <div className="py-4.5 md:px-6 space-y-1">
-            <div className="text-[12.5px] font-bold text-[#1a365d]">输入二 · 人工侧</div>
-            <div className="text-[16px] font-bold text-[#141413]">03 人工审核结果</div>
-            <p className="text-[13.5px] text-[#52504c] leading-[1.65]">
-              与系统结论逐单比对，识别「判高危却放行」的偏差单。
-            </p>
-          </div>
-          <div className="py-4.5 md:pl-6 space-y-1">
-            <div className="text-[12.5px] font-bold text-[#52504c]">启用门控 · 待解锁</div>
-            <div className="text-[16px] font-bold text-[#141413]">标记预警并复核</div>
-            <p className="text-[13.5px] text-[#52504c] leading-[1.65]">
-              待 02 系统审核达标后正式启用，防范漏审与违规放行。
-            </p>
-          </div>
-        </div>
+        <AgentWarningGateExhibit />
       </section>
     </div>
   );
