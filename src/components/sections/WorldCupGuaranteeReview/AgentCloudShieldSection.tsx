@@ -374,7 +374,7 @@ const renderAgentMatrixCell = (status: AgentCoverageStatus) => {
     return (
       <div className="h-full w-full bg-[#fcfcfb] border border-dashed border-[#66635e] text-[#141413] flex items-center justify-center gap-1.5 py-1.5 px-2">
         <AgentHarveyBall status="pending" size={14} />
-        <span className="text-[12.5px] font-bold leading-none">待</span>
+        <span className="text-[12.5px] font-bold leading-none whitespace-nowrap">待增</span>
       </div>
     );
   }
@@ -382,14 +382,14 @@ const renderAgentMatrixCell = (status: AgentCoverageStatus) => {
     return (
       <div className="h-full w-full bg-[#fcfcfb] border border-[#1a365d] text-[#1a365d] flex items-center justify-center gap-1.5 py-1.5 px-2">
         <AgentHarveyBall status={1} size={14} />
-        <span className="text-[12.5px] font-semibold leading-none">优</span>
+        <span className="text-[12.5px] font-semibold leading-none whitespace-nowrap">可优</span>
       </div>
     );
   }
   return (
     <div className="h-full w-full bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb] flex items-center justify-center gap-1.5 py-1.5 px-2">
       <AgentHarveyBall status={2} size={14} />
-      <span className="text-[12.5px] font-semibold leading-none">稳</span>
+      <span className="text-[12.5px] font-semibold leading-none whitespace-nowrap">极佳</span>
     </div>
   );
 };
@@ -856,15 +856,15 @@ export const AgentCloudShieldSection: React.FC = () => {
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#262523]">
                     <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
                       <AgentHarveyBall status={2} size={13} />
-                      <span>稳定可用（稳）</span>
+                      <span>极佳</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-[#141413]">
                       <AgentHarveyBall status={1} size={13} />
-                      <span>支持待优（优）</span>
+                      <span>可优</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-[#52504c]">
                       <AgentHarveyBall status="pending" size={13} />
-                      <span>暂未覆盖（待）</span>
+                      <span>待增</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-[#66635e]">
                       <span>—</span>
@@ -874,7 +874,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 </div>
                 <p className="text-[14px] text-[#52504c] leading-[1.6]">
                   {highlightNumbers(
-                    "「业绩刷子、奖励刷子」已依托 01–03 项识别过程稳定自动判定，04–05 关联规则与「[[代理打负]]」仍在补齐建模。"
+                    "3 × 5 矩阵已上线 [[11 项]]能力（极佳 6 / 可优 5），「业绩刷子、奖励刷子」已依托 01–03 极佳判定、[[常规刷量手法难以穿透绕过]]，剩余 [[2 处]]待增集中于关联特征与「[[代理打负]]」，是保障代理审核[[人效、时效与质量]]的核心基础。"
                   )}
                 </p>
               </div>
@@ -884,11 +884,10 @@ export const AgentCloudShieldSection: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[900px] border-collapse table-fixed tabular-nums">
                   <colgroup>
-                    <col className="w-[192px]" />
+                    <col className="w-[216px]" />
                     {agentProcessCols.map((col) => (
                       <col key={`ag-cg-${col.step}`} />
                     ))}
-                    <col className="w-[62px]" />
                   </colgroup>
                   <thead>
                     <tr className="border-b border-[#141413] bg-transparent">
@@ -903,6 +902,8 @@ export const AgentCloudShieldSection: React.FC = () => {
                             ? "pl-2.5 pr-1.5"
                             : idx === 3
                             ? "pl-3 pr-1.5 border-l border-l-[#d6d3cc]"
+                            : idx === agentProcessCols.length - 1
+                            ? "pl-1.5 pr-0"
                             : "px-1.5";
                         return (
                           <th key={col.step} className={`py-2.5 ${padClass} text-center`}>
@@ -919,11 +920,6 @@ export const AgentCloudShieldSection: React.FC = () => {
                           </th>
                         );
                       })}
-                      <th
-                        className="py-2.5 pl-2 pr-0 align-bottom text-right text-[12px] font-bold text-[#52504c] whitespace-nowrap border-l border-l-[#ebe8e1]"
-                      >
-                        已稳
-                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -932,25 +928,30 @@ export const AgentCloudShieldSection: React.FC = () => {
                       const applicable = rowVals.filter((s) => s !== "none").length;
                       const stable = rowVals.filter((s) => s === 2).length;
                       const rowDivider =
-                        rIdx < agentOutcomeMatrixRows.length - 1
-                          ? "border-b border-[#eeebe4]"
-                          : "border-b border-[#d6d3cc]";
+                        rIdx === agentOutcomeMatrixRows.length - 1
+                          ? "border-b border-[#d6d3cc]"
+                          : "";
 
                       return (
                         <tr key={row.id} className="h-[58px]">
                           <td
                             className={`py-2 pl-0 pr-3 border-r border-r-[#ebe8e1] align-middle ${rowDivider}`}
                           >
-                            <div className="flex items-baseline gap-2 whitespace-nowrap">
-                              <span
-                                className={`text-[12px] font-bold ${
-                                  row.statusTone === "active" ? "text-[#1a365d]" : "text-[#52504c]"
-                                }`}
-                              >
-                                {row.step}
-                              </span>
-                              <span className="text-[15px] font-bold text-[#141413]">
-                                {row.label}
+                            <div className="flex items-baseline justify-between gap-2 whitespace-nowrap">
+                              <div className="flex items-baseline gap-2">
+                                <span
+                                  className={`text-[12px] font-bold ${
+                                    row.statusTone === "active" ? "text-[#1a365d]" : "text-[#52504c]"
+                                  }`}
+                                >
+                                  {row.step}
+                                </span>
+                                <span className="text-[15px] font-bold text-[#141413]">
+                                  {row.label}
+                                </span>
+                              </div>
+                              <span className="text-[11.5px] font-semibold text-[#52504c] tabular-nums">
+                                极佳 {stable}/{applicable}
                               </span>
                             </div>
                             <div className="text-[12px] text-[#52504c] leading-tight mt-0.5 whitespace-nowrap">
@@ -963,6 +964,8 @@ export const AgentCloudShieldSection: React.FC = () => {
                                 ? "pl-2.5 pr-1.5"
                                 : idx === 3
                                 ? "pl-3 pr-1.5 border-l border-l-[#d6d3cc]"
+                                : idx === agentProcessCols.length - 1
+                                ? "pl-1.5 pr-0"
                                 : "px-1.5";
                             return (
                               <td
@@ -973,11 +976,6 @@ export const AgentCloudShieldSection: React.FC = () => {
                               </td>
                             );
                           })}
-                          <td
-                            className={`py-1.5 pl-2 pr-0 text-right font-semibold text-[13px] text-[#52504c] whitespace-nowrap border-l border-l-[#ebe8e1] align-middle ${rowDivider}`}
-                          >
-                            {stable}/{applicable}
-                          </td>
                         </tr>
                       );
                     })}
@@ -991,6 +989,8 @@ export const AgentCloudShieldSection: React.FC = () => {
                             ? "pl-2.5 pr-2"
                             : idx === 3
                             ? "pl-3 pr-2 border-l border-l-[#d6d3cc]"
+                            : idx === agentProcessCols.length - 1
+                            ? "pl-2 pr-0 border-l border-l-[#ebe8e1]"
                             : "px-2 border-l border-l-[#ebe8e1]";
                         return (
                           <td
@@ -1001,9 +1001,6 @@ export const AgentCloudShieldSection: React.FC = () => {
                           </td>
                         );
                       })}
-                      <td className="py-3 pl-2 pr-0 text-right text-[12px] text-[#66635e] border-l border-l-[#ebe8e1] align-top">
-                        —
-                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -1036,7 +1033,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             <div className="text-[14px] font-semibold text-[#52504c]">
               两类重点研究场景
             </div>
-            <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
+            <div className="border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
               {negativePlayScenarios.map((sc) => (
                 <div
                   key={sc.id}
@@ -1088,7 +1085,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="pt-2.5 border-t border-[#f0ede6] text-[13px] text-[#52504c]">
+                  <div className="pt-1 text-[13px] text-[#52504c]">
                     <span className={`font-semibold mr-1.5 ${sc.accent}`}>取证边界</span>
                     <span>{sc.boundary}</span>
                   </div>
@@ -1217,7 +1214,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
         />
 
-        <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] tabular-nums">
+        <div className="border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] tabular-nums">
           <div className="py-4.5 md:pr-6 space-y-1">
             <div className="text-[12.5px] font-bold text-[#1a365d]">输入一 · 系统侧</div>
             <div className="text-[16px] font-bold text-[#141413]">02 系统审核判定</div>

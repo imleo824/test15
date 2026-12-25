@@ -114,7 +114,7 @@ const StageBlock: React.FC<{
         </div>
       ) : block.points.length > 0 ? (
         <div
-          className={`border-t border-t-[#141413] border-b border-b-[#d6d3cc] grid grid-cols-1 items-stretch ${
+          className={`border-t border-t-[#141413] grid grid-cols-1 items-stretch ${
             block.points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
           } divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]`}
         >
@@ -205,6 +205,7 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
         className="scroll-mt-18 report-module-stack"
       >
         <ReportSectionHeader
+          className="pb-2.5 border-b border-[#d6d3cc]"
           title={
             <span className="inline-flex items-baseline gap-2.5 tabular-nums">
               <span className="text-[#141413]">04</span>
@@ -287,7 +288,7 @@ export const ChapterNextFocusSection: React.FC<ChapterNextFocusSectionProps> = (
 
       {points && points.length > 0 && (
         <div
-          className={`border-t border-t-[#141413] border-b border-b-[#d6d3cc] grid grid-cols-1 items-stretch ${
+          className={`border-t border-t-[#141413] grid grid-cols-1 items-stretch ${
             points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
           } divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]`}
         >
@@ -384,11 +385,11 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
               </p>
 
               {block.points.length > 0 && (
-                <div className="divide-y divide-[#eeebe4] pt-0.5">
+                <div className="space-y-1.5 pt-1">
                   {block.points.map((pt, idx) => (
                     <p
                       key={pt.label}
-                      className="py-2 md:py-1.5 first:pt-1 last:pb-0 text-[14px] sm:text-[13.5px] text-[#52504c] leading-[1.68]"
+                      className="text-[14px] sm:text-[13.5px] text-[#52504c] leading-[1.66]"
                     >
                       <span
                         className={`font-bold mr-1 tabular-nums ${
@@ -439,7 +440,7 @@ export const OutcomeMetricRow: React.FC<{
 
   return (
     <div
-      className={isSecondary ? "pt-2.5 mt-2.5 border-t border-[#f0ede6]" : ""}
+      className={isSecondary ? "pt-2.5 mt-2.5" : ""}
     >
       {/* 移动端：diff 模式 4 列 / milestone 模式 3 列 */}
       <div className="sm:hidden">

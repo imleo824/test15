@@ -76,7 +76,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </span>
         </div>
 
-        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+        <div className="bg-transparent border-t border-t-[#141413] pt-5 pb-2 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
           <div className="lg:col-span-6 space-y-1.5">
             <div className="text-[13.5px] font-semibold text-[#52504c]">
               风控节点前移 · 放款前拦截
@@ -112,13 +112,13 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </span>
         </div>
 
-        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
+        <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
           {triggerTracks.map((track) => (
             <div
               key={track.index}
               className="py-5 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col gap-3.5"
             >
-              <div className="flex flex-wrap items-baseline gap-2 pb-2 border-b border-[#ebe8e1]">
+              <div className="flex flex-wrap items-baseline gap-2">
                 <span className="text-[13.5px] font-bold text-[#1a365d]">{track.index}</span>
                 <span className="text-[17px] font-bold text-[#141413]">{track.title}</span>
                 <span className="text-[13.5px] text-[#52504c]">· {track.subtitle}</span>
@@ -291,7 +291,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   放款后再追查异常
                 </p>
               </div>
-              <div className="pt-2.5 border-t border-[#f0ede6] flex items-baseline justify-between text-[13.5px]">
+              <div className="pt-1 flex items-baseline justify-between text-[13.5px]">
                 <span className="text-[#66635e]">驱动主体</span>
                 <strong className="font-semibold text-[#52504c]">靠人</strong>
               </div>
@@ -309,7 +309,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   放款前人工复核拦截
                 </p>
               </div>
-              <div className="pt-2.5 border-t border-[#f0ede6] flex items-baseline justify-between text-[13.5px]">
+              <div className="pt-1 flex items-baseline justify-between text-[13.5px]">
                 <span className="text-[#66635e]">驱动主体</span>
                 <strong className="font-bold text-[#1a365d]">靠人（达标切换 →）</strong>
               </div>
@@ -327,7 +327,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   命中后直接强制挂起
                 </p>
               </div>
-              <div className="pt-2.5 border-t border-[#f0ede6] flex items-baseline justify-between text-[13.5px]">
+              <div className="pt-1 flex items-baseline justify-between text-[13.5px]">
                 <span className="text-[#52504c]">驱动主体</span>
                 <strong className="font-bold text-[#1a365d]">靠系统</strong>
               </div>
@@ -335,7 +335,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </div>
 
           {/* 下半区：单一阈值锚点 + 两项终局变更 */}
-          <div className="bg-transparent py-6 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start border-b border-[#e7e4de]">
+          <div className="bg-transparent pt-6 pb-2 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
             {/* 左列：核心切换门槛 */}
             <div className="lg:col-span-4 space-y-2.5">
               <div className="text-[13.5px] font-semibold text-[#52504c]">
@@ -353,7 +353,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             </div>
 
             {/* 右列：达标后的两项变化 */}
-            <div className="lg:col-span-8 divide-y divide-[#d6d3cc]">
+            <div className="lg:col-span-8 divide-y divide-[#ebe8e1]">
               <div className="pb-5 grid grid-cols-1 sm:grid-cols-[112px_minmax(0,1fr)] gap-2 sm:gap-6 items-baseline">
                 <div className="flex items-baseline gap-2">
                   <span className="text-[13.5px] font-bold text-[#1a365d]">01</span>

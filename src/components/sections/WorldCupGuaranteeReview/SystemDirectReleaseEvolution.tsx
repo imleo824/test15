@@ -13,7 +13,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
           </p>
         </div>
 
-        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] tabular-nums">
+        <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] tabular-nums">
           <div className="py-5 md:pr-6 space-y-2">
             <div className="text-[14.5px] font-bold text-[#1a365d]">近期目标 75.0%（+10.0pp）</div>
             <p className="text-[14.5px] text-[#262523] leading-[1.68]">

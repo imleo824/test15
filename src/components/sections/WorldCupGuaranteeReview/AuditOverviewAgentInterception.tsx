@@ -297,7 +297,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       </div>
 
       {/* 结构结论先行 + 三项核心指标（开放纸面顶线带，避免与下方构成区叠成双层重色块） */}
-      <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 space-y-4">
+      <div className="border-t border-t-[#141413] pt-5 pb-2 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] tabular-nums">
           <div className="space-y-1.5 pb-4 sm:pb-0 sm:pr-6">
             <div className="text-[14px] font-medium text-[#52504c]">
@@ -330,7 +330,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
           </div>
         </div>
 
-        <p className="text-[15px] text-[#262523] leading-[1.72] border-t border-[#f0ede6] pt-3">
+        <p className="text-[15px] text-[#262523] leading-[1.72] pt-1">
           {highlightNumbers("波动原因：8 月集中清查 MK 真人代理佣金，单月拦截升至 [[2,855.5 万]]；7 月杯赛拉新期间，人头费拦截升至 [[530.5 万]]；Q4 代理云盾（随机派单、留痕与刷子规则）上线后，拦截额逐月降至 [[1,015.0 万]]。")}
         </p>
       </div>

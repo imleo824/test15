@@ -174,7 +174,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       </div>
 
       {/* 开放纸面顶线三栏判据带 */}
-      <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] tabular-nums">
+      <div className="border-t border-t-[#141413] pt-5 pb-2 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] tabular-nums">
         <div className="space-y-1 pb-4 sm:pb-0 sm:pr-6">
           <div className="text-[14px] font-medium text-[#52504c]">7–9 月工作室拦截总额</div>
           <div className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">4,504.27 万</div>
@@ -266,7 +266,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
         </div>
 
         <div className="lg:col-span-5 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 flex flex-col justify-between gap-3">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#ebe8e1]">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
             <h5 className="report-exhibit-title">
               六类作弊结构与头部站集中度
             </h5>

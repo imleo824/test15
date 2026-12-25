@@ -315,8 +315,7 @@
   }
 
   .report-section-header {
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--report-hairline-v);
+    padding-bottom: 2px;
     margin-bottom: 0;
   }
 
@@ -368,7 +367,7 @@
       padding-bottom: 10px;
     }
     .report-section-header {
-      padding-bottom: 8px;
+      padding-bottom: 2px;
     }
   }
 
@@ -453,12 +452,11 @@
   }
 
   /* ==========================================================================
-     6. 图表容器（直接落于纯白档案纸面，以极细淡线轻度界定信息块边界）
+     6. 图表容器（直接落于纯白档案纸面，依靠留白与标题排版界定边界）
      ========================================================================== */
   .report-chart-card {
     background: transparent;
-    border-top: 1px solid var(--report-hairline-v);
-    padding: 14px 0 10px;
+    padding: 6px 0 10px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -478,7 +476,7 @@
 
   @media (max-width: 640px) {
     .report-chart-card {
-      padding: 12px 0 8px;
+      padding: 4px 0 8px;
     }
     .report-chart-card-head {
       gap: 4px 12px;

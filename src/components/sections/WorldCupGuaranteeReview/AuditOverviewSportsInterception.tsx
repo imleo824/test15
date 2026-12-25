@@ -277,7 +277,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       </div>
 
       {/* 精简指标与判据带 */}
-      <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 space-y-4">
+      <div className="bg-transparent border-t border-t-[#141413] pt-5 pb-2 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] tabular-nums">
           <div className="pb-4 md:pb-0 md:pr-6 space-y-1">
             <div className="text-[14px] font-medium text-[#52504c]">Q3 批量打水主导占比（11,573.25 万）</div>
@@ -301,7 +301,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             </div>
           </div>
         </div>
-        <p className="text-[15px] text-[#262523] leading-[1.7] border-t border-[#f0ede6] pt-3">
+        <p className="text-[15px] text-[#262523] leading-[1.7] pt-1">
           {highlightNumbers("套利主要集中于盘口赔率差和小联赛，经团伙排查并采取[[降水、延迟放款、扣盈利封号]]后，各系别与场馆拦截率波动均在 ±0.13pp 以内；综合体育拦截率由 Q1 6.38%、Q3 赛事高峰 6.60%，在 Q4 先 C 后 B 上线运行后回落至 [[6.32%]]。")}
         </p>
       </div>

@@ -14,31 +14,24 @@ const difficultyFactors = [
     dimension: "多站点运营",
     tag: "结构更复杂",
     highlight: "跨站多账号并行，关联识别难度更高",
-    body: "多站同时运营，同一主体的行为分散在不同站点与账号之间。相比单站只需核查站内流水，这里需要额外解决[[跨站关联、数据割裂与规则口径统一]]的问题。",
+    body: "多站同时运营，同一主体的行为分散在不同站点与账号之间。相比单站风控在难度和时效都指数上升，需要额外解决[[跨站关联、数据割裂与规则口径统一]]的问题。",
   },
   {
     index: "03",
     dimension: "红利种类杂",
     tag: "约束更多",
     highlight: "多渠道规则叠加，判定边界更难把握",
-    body: "红利覆盖线上线下多条渠道，前置、后置与超额限制并存，活动调整频率高于单一规则站点。[[阈值过严影响体验，过松放大套利]]，策略调整余地更小。",
+    body: "红利覆盖线上线下多条渠道，前置、后置与超额限制并存，对套利核查难度和时效都指数上升。[[阈值过严影响体验，过松放大套利]]，策略调整余地更小。",
   },
 ];
 
 export const InterceptionScissorValidation: React.FC = () => {
   return (
     <div className="space-y-6">
-      {/* 1. 核心判断 + 三项环境挑战（克制开放纸面三栏） */}
-      <div className="report-exhibit-band space-y-4">
-        <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
-            {highlightNumbers(
-              "受[[高体量、多站点与多轨红利]]叠加影响，我们面对的风控复杂度与风险敞口明显高于一般站点；在此前提下仍能精简人力并保持较低差错，[[当前人机分工模式已见成效]]。"
-            )}
-          </p>
-        </div>
+      {/* 1. 三项环境挑战（克制开放纸面三栏） */}
+      <div className="report-exhibit-band">
 
-        <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch">
+        <div className="border-t border-t-[#141413] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch">
           {difficultyFactors.map((item) => (
             <div
               key={item.index}
@@ -73,11 +66,18 @@ export const InterceptionScissorValidation: React.FC = () => {
       {/* 2. 定性阶段演进示意图（纯白档案纸面 + 单一普鲁士蓝重点） */}
       <div className="report-exhibit-band flex flex-col gap-4 border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5 sm:py-6 bg-[#fcfcfb]">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-6">
-          <p className="text-[15px] sm:text-[15.5px] text-[#262523] leading-relaxed">
-            {highlightNumbers(
-              "按当前阶段走势判断，整体处于「[[成熟期]]」向「[[稳定期]]」过渡区间：主干机制已运行，[[阶段高点已过]]，常见套利的操作成本明显抬升；后续仍需补齐底层短板并跟进新型隐蔽手段。"
-            )}
-          </p>
+          <div className="space-y-2 min-w-0">
+            <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
+              {highlightNumbers(
+                "受[[高体量、多站点与多轨红利]]叠加影响，我们面对的风控复杂度与风险敞口明显高于一般站点；在此前提下仍能精简人力并保持较低差错，[[当前云盾模式已见成效]]。"
+              )}
+            </p>
+            <p className="text-[15px] sm:text-[15.5px] text-[#262523] leading-relaxed">
+              {highlightNumbers(
+                "按当前阶段走势判断，整体处于「[[成熟期]]」向「[[稳定期]]」过渡区间：主干机制已运行，[[阶段高点已过]]，常见套利的操作成本明显抬升；后续仍需补齐底层短板并跟进新型隐蔽手段。"
+              )}
+            </p>
+          </div>
           <span className="shrink-0 text-[13px] font-medium text-[#52504c] whitespace-nowrap sm:mt-0.5">
             定性示意 · 非实测数值刻度
           </span>
@@ -89,9 +89,13 @@ export const InterceptionScissorValidation: React.FC = () => {
           role="img"
           aria-label="风控阶段收敛定性示意图：不含实测数值刻度，分发展期、成熟期、稳定期三个阶段，展示原来位置、当前位置与目标方向的相对演进关系。"
         >
-          {/* 三阶段极细纵向分带线（纯白单一纸面，无底色矩形块） */}
-          <line x1="334" y1="48" x2="334" y2="250" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 4" />
-          <line x1="624" y1="48" x2="624" y2="250" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 4" />
+          <defs>
+            <linearGradient id="scissorGapGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#52504c" stopOpacity="0.16" />
+              <stop offset="48%" stopColor="#1a365d" stopOpacity="0.12" />
+              <stop offset="100%" stopColor="#1a365d" stopOpacity="0.06" />
+            </linearGradient>
+          </defs>
 
           {/* 顶部三处阶段定位锚标 */}
           <line x1="189" y1="30" x2="479" y2="30" stroke="#66635e" strokeWidth="1" strokeDasharray="3 3" />
@@ -122,9 +126,15 @@ export const InterceptionScissorValidation: React.FC = () => {
           {/* 水平底基准轴（无 Y 轴数值刻度） */}
           <line x1="44" y1="250" x2="860" y2="250" stroke="#141413" strokeWidth="1" />
 
+          {/* 客观套利与实际拦截之间的漏控差值带：初期最宽，过峰后逐步收窄贴合 */}
+          <polygon
+            points="64,190 189,162 390,124 479,152 624,186 848,214 848,220 624,198 479,170 390,154 290,184 189,212 64,244"
+            fill="url(#scissorGapGrad)"
+          />
+
           {/* 1. 业务规模方向线（折线示意，高位平稳） */}
           <polyline
-            points="64,178 240,124 390,92 848,92"
+            points="64,174 240,118 390,90 848,90"
             fill="none"
             stroke="#9c968c"
             strokeWidth="1.4"
@@ -133,33 +143,52 @@ export const InterceptionScissorValidation: React.FC = () => {
 
           {/* 2. 客观套利方向线（潜在风险折线） */}
           <polyline
-            points="64,218 240,174 390,128 624,186 848,214"
+            points="64,190 189,162 390,124 479,152 624,186 848,214"
             fill="none"
             stroke="#141413"
             strokeWidth="1.6"
             strokeDasharray="5 4"
           />
 
-          {/* 3. 实际拦截方向线（单一普鲁士蓝重点线，右端收窄贴近） */}
+          {/* 3. 实际拦截方向线（单一普鲁士蓝重点线，由初期低位逐步追近贴合） */}
           <polyline
-            points="64,242 240,210 390,154 624,198 848,220"
+            points="64,244 189,212 290,184 390,154 479,170 624,198 848,220"
             fill="none"
             stroke="#1a365d"
             strokeWidth="2.2"
           />
 
-          {/* 发展期：差值较宽括号标注 */}
-          <line x1="189" y1="187" x2="189" y2="220" stroke="#52504c" strokeWidth="1" />
-          <line x1="183" y1="187" x2="195" y2="187" stroke="#52504c" strokeWidth="1" />
-          <line x1="183" y1="220" x2="195" y2="220" stroke="#52504c" strokeWidth="1" />
-          <text x="174" y="208" textAnchor="end" fill="#52504c" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          {/* 峰值左侧（发展期）：初期差值最大、逐步收窄标注 */}
+          <line x1="142" y1="173" x2="142" y2="224" stroke="#52504c" strokeWidth="1" />
+          <line x1="137" y1="173" x2="147" y2="173" stroke="#52504c" strokeWidth="1" />
+          <line x1="137" y1="224" x2="147" y2="224" stroke="#52504c" strokeWidth="1" />
+          <text
+            x="132"
+            y="196"
+            textAnchor="end"
+            fill="#52504c"
+            fontSize="12.5"
+            fontWeight="700"
+            fontFamily="var(--font-sans, sans-serif)"
+          >
             差值较宽
+          </text>
+          <text
+            x="132"
+            y="212"
+            textAnchor="end"
+            fill="#66635e"
+            fontSize="11"
+            fontWeight="600"
+            fontFamily="var(--font-sans, sans-serif)"
+          >
+            逐步收窄 →
           </text>
 
           {/* 峰值关键拐点（明确标注已跨过） */}
-          <circle cx="390" cy="128" r="4.5" fill="#141413" stroke="#fcfcfb" strokeWidth="1.5" />
-          <line x1="390" y1="133" x2="390" y2="198" stroke="#52504c" strokeWidth="1" strokeDasharray="2.5 2.5" />
-          <rect x="304" y="198" width="172" height="42" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
+          <circle cx="390" cy="124" r="4.5" fill="#141413" stroke="#fcfcfb" strokeWidth="1.5" />
+          <line x1="390" y1="129" x2="390" y2="198" stroke="#52504c" strokeWidth="1" strokeDasharray="2.5 2.5" />
+          <rect x="309" y="198" width="162" height="42" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
           <text x="390" y="216" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             阶段高点 · 已回落
           </text>
@@ -168,11 +197,13 @@ export const InterceptionScissorValidation: React.FC = () => {
           </text>
 
           {/* 当前位置节点 */}
-          <circle cx="479" cy="167" r="5" fill="#1a365d" stroke="#fcfcfb" strokeWidth="1.5" />
+          <circle cx="479" cy="170" r="5" fill="#1a365d" stroke="#fcfcfb" strokeWidth="1.5" />
 
           {/* 稳定期：差值明显收窄标注 */}
-          <line x1="780" y1="205" x2="780" y2="213" stroke="#1a365d" strokeWidth="1" />
-          <line x1="780" y1="204" x2="780" y2="188" stroke="#1a365d" strokeWidth="1" strokeDasharray="2 2" />
+          <line x1="780" y1="205.5" x2="780" y2="213.5" stroke="#1a365d" strokeWidth="1" />
+          <line x1="776" y1="205.5" x2="784" y2="205.5" stroke="#1a365d" strokeWidth="1" />
+          <line x1="776" y1="213.5" x2="784" y2="213.5" stroke="#1a365d" strokeWidth="1" />
+          <line x1="780" y1="205" x2="780" y2="188" stroke="#1a365d" strokeWidth="1" strokeDasharray="2 2" />
           <text x="780" y="182" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             差值明显收窄
           </text>

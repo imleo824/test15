@@ -55,7 +55,7 @@ export const SecurityUpgradeSection: React.FC = () => {
   return (
     <div id="section-security-upgrade" className="report-module-stack">
       {/* 治理结构示意：分散维护态 → 集中收口态（纯纸面双侧对照，零盒中嵌盒） */}
-      <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 grid grid-cols-1 lg:grid-cols-[1fr_44px_1fr] gap-y-5 lg:gap-y-0 items-stretch">
+      <div className="border-t border-t-[#141413] pt-5 pb-2 grid grid-cols-1 lg:grid-cols-[1fr_44px_1fr] gap-y-5 lg:gap-y-0 items-stretch">
         {/* 左：当前分散态 */}
         <div className="flex flex-col justify-between gap-3">
           <div className="flex items-baseline justify-between gap-2">
@@ -63,19 +63,19 @@ export const SecurityUpgradeSection: React.FC = () => {
             <span className="text-[13px] text-[#52504c]">口径不一 · 易漏管</span>
           </div>
           <div className="grid grid-cols-2 divide-x divide-[#ebe8e1] text-[13.5px]">
-            <div className="divide-y divide-[#f0ede6] pr-3">
-              <div className="bg-[#fcfcfb] py-2.5 text-center font-semibold text-[#141413]">
+            <div className="space-y-1 pr-3 py-1">
+              <div className="bg-[#fcfcfb] text-center font-semibold text-[#141413]">
                 多个业务页面分散
               </div>
-              <div className="bg-[#fcfcfb] py-2.5 text-center text-[#52504c]">
+              <div className="bg-[#fcfcfb] text-center text-[#52504c]">
                 非核心岗位可直查
               </div>
             </div>
-            <div className="divide-y divide-[#f0ede6] pl-3">
-              <div className="bg-[#fcfcfb] py-2.5 text-center font-semibold text-[#141413]">
+            <div className="space-y-1 pl-3 py-1">
+              <div className="bg-[#fcfcfb] text-center font-semibold text-[#141413]">
                 财务中台独立维护
               </div>
-              <div className="bg-[#fcfcfb] py-2.5 text-center text-[#52504c]">
+              <div className="bg-[#fcfcfb] text-center text-[#52504c]">
                 各系统各自授权
               </div>
             </div>

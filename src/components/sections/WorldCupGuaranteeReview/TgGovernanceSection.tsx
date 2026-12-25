@@ -197,13 +197,13 @@ export const TgGovernanceSection: React.FC = () => {
             <div className="text-[15.5px] font-bold text-[#141413]">
               从源头减少单量，避免新增冗余工单
             </div>
-            <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
+            <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
               {sourceFixes.map((item) => (
                 <div
                   key={item.id}
                   className="py-5 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col gap-2.5"
                 >
-                  <div className="flex items-baseline justify-between gap-2 pb-1.5 border-b border-[#ebe8e1]">
+                  <div className="flex items-baseline justify-between gap-2">
                     <span className="text-[15.5px] font-bold text-[#141413]">
                       <span className="text-[#52504c] font-medium text-[13.5px] mr-1.5 tabular-nums">
                         {item.id}
@@ -274,7 +274,11 @@ export const TgGovernanceSection: React.FC = () => {
                 return (
                   <React.Fragment key={item.id}>
                     {groupHeader && (
-                      <tr className="bg-transparent border-t border-t-[#141413] border-b border-b-[#d6d3cc]">
+                      <tr
+                        className={`bg-transparent border-b border-b-[#eeebe4] ${
+                          idx > 0 ? "border-t border-t-[#d6d3cc]" : ""
+                        }`}
+                      >
                         <td
                           colSpan={5}
                           className="py-2 pl-0 pr-3 text-[13px] font-bold text-[#141413] tracking-wide"

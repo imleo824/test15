@@ -353,7 +353,7 @@ export const PersonnelDistribution: React.FC = () => {
             </div>
 
             {/* 第三层：口径说明 */}
-            <p className="pt-3 border-t border-[#f0ede6] text-[13px] text-[#52504c] leading-[1.64] flex-1">
+            <p className="pt-2.5 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
                 "Q1→Q4 净减 [[159 人]]（外包 131、远程 19、低效 9）；较峰值减 [[168 人]]，现 [[100%]] 场地全职。"
               )}
@@ -400,7 +400,7 @@ export const PersonnelDistribution: React.FC = () => {
             </div>
 
             {/* 第三层：口径说明 */}
-            <p className="pt-3 border-t border-[#f0ede6] text-[13px] text-[#52504c] leading-[1.64] flex-1">
+            <p className="pt-2.5 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
                 "按月均 488.5 万总单 ÷ 总人数计（含系统直出分流）；人数减 168，人均升至 [[13,723 单]]。"
               )}
@@ -447,7 +447,7 @@ export const PersonnelDistribution: React.FC = () => {
             </div>
 
             {/* 第三层：口径说明 */}
-            <p className="pt-3 border-t border-[#f0ede6] text-[13px] text-[#52504c] leading-[1.64] flex-1">
+            <p className="pt-2.5 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
                 "取消单一拦截额考核，改为[[按组考质效]]，实行组内质效排名与[[末位淘汰]]。"
               )}
@@ -487,20 +487,20 @@ export const PersonnelDistribution: React.FC = () => {
                 </div>
               </div>
 
-              <div className="divide-y divide-[#ebe8e1] text-[13.5px]">
-                <div className="flex items-baseline justify-between gap-3 py-2 first:pt-0">
+              <div className="space-y-2 text-[13.5px]">
+                <div className="flex items-baseline justify-between gap-3">
                   <span className="font-medium text-[#262523]">
                     Q1 → Q2 <span className="font-normal text-[#66635e] ml-1">515 → 487 人 · 占净减 17.6%</span>
                   </span>
                   <span className="font-semibold text-[#141413] whitespace-nowrap">-28 人</span>
                 </div>
-                <div className="flex items-baseline justify-between gap-3 py-2">
+                <div className="flex items-baseline justify-between gap-3">
                   <span className="font-medium text-[#262523]">
                     Q2 → Q3 <span className="font-normal text-[#66635e] ml-1">487 → 456 人 · 占净减 19.5%</span>
                   </span>
                   <span className="font-semibold text-[#141413] whitespace-nowrap">-31 人</span>
                 </div>
-                <div className="flex items-baseline justify-between gap-3 py-2 last:pb-0">
+                <div className="flex items-baseline justify-between gap-3">
                   <span className="font-semibold text-[#141413]">
                     Q3 → Q4 <span className="font-normal text-[#66635e] ml-1">456 → 356 人 · 占净减 62.9%</span>
                   </span>
@@ -508,7 +508,7 @@ export const PersonnelDistribution: React.FC = () => {
                 </div>
               </div>
 
-              <p className="pt-2.5 border-t border-[#ebe8e1] text-[12.5px] leading-[1.6] text-[#52504c]">
+              <p className="pt-1 text-[12.5px] leading-[1.6] text-[#52504c]">
                 结构与基准：按人员类型拆解为清退外包 131 人（82.4%）、远程 19 人、低效 9 人；524 人年初峰值单列链外虚线，不混入加减序列。
               </p>
             </div>
@@ -545,20 +545,20 @@ export const PersonnelDistribution: React.FC = () => {
                 </div>
               </div>
 
-              <div className="divide-y divide-[#ebe8e1] text-[13.5px]">
-                <div className="flex items-baseline justify-between gap-3 py-2 first:pt-0">
+              <div className="space-y-2 text-[13.5px]">
+                <div className="flex items-baseline justify-between gap-3">
                   <span className="font-semibold text-[#141413]">
                     主力场地（S + D） <span className="font-normal text-[#66635e] ml-1">211 + 115 人</span>
                   </span>
                   <span className="font-bold text-[#1a365d] whitespace-nowrap">326 人 · 91.6%</span>
                 </div>
-                <div className="flex items-baseline justify-between gap-3 py-2">
+                <div className="flex items-baseline justify-between gap-3">
                   <span className="font-medium text-[#262523]">
                     辅助与机动（F + T） <span className="font-normal text-[#66635e] ml-1">24 + 6 人</span>
                   </span>
                   <span className="font-semibold text-[#141413] whitespace-nowrap">30 人 · 8.4%</span>
                 </div>
-                <div className="flex items-baseline justify-between gap-3 py-2 last:pb-0">
+                <div className="flex items-baseline justify-between gap-3">
                   <span className="font-medium text-[#262523]">
                     全职编制趋势 <span className="font-normal text-[#66635e] ml-1">Q1 365 → Q4 356</span>
                   </span>
@@ -566,7 +566,7 @@ export const PersonnelDistribution: React.FC = () => {
                 </div>
               </div>
 
-              <p className="pt-2.5 border-t border-[#ebe8e1] text-[12.5px] leading-[1.6] text-[#52504c]">
+              <p className="pt-1 text-[12.5px] leading-[1.6] text-[#52504c]">
                 全职场地口径：仅统计四类线下场地全职编制（Q1 365 → Q2 366 → Q3 356 → Q4 356），不含前期清退的外包及远程口径。
               </p>
             </div>

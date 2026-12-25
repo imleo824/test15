@@ -99,7 +99,7 @@ export const PermissionStructureSection: React.FC = () => {
                   </div>
                 </div>
 
-                <p className="text-[14.5px] text-[#262523] leading-[1.68] pt-2.5 border-t border-[#f0ede6]">
+                <p className="text-[14.5px] text-[#262523] leading-[1.68] pt-1">
                   {highlightNumbers(item.rule)}
                 </p>
               </div>
@@ -171,8 +171,8 @@ export const PermissionStructureSection: React.FC = () => {
               <span className="text-[13px] text-[#52504c]">绑标签 + 启用状态生效</span>
             </div>
 
-            <div className="border-t border-[#141413] border-b border-[#141413] overflow-x-auto flex-1 flex flex-col justify-between">
-              <table className="w-full text-left border-collapse text-[13.5px]">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse border-t border-[#141413] border-b border-[#141413] text-[13.5px]">
                 <thead>
                   <tr className="bg-transparent border-b border-[#141413] text-[#52504c]">
                     <th className="py-2.5 pl-0 pr-3 font-semibold">账号</th>
@@ -208,11 +208,11 @@ export const PermissionStructureSection: React.FC = () => {
                   ))}
                 </tbody>
               </table>
-
-              <p className="py-2.5 border-t border-[#ebe8e1] text-[12.5px] text-[#52504c] leading-[1.6]">
-                配置规则：启用状态为「是」的维护账号仅可查询所绑标签对应会员（如 wh_03 可查两组）；风控专岗账号（否）不受绑定标签限制，查看操作全量记日志。
-              </p>
             </div>
+
+            <p className="text-[12.5px] text-[#52504c] leading-[1.6] mt-auto">
+              配置规则：启用状态为「是」的维护账号仅可查询所绑标签对应会员（如 wh_03 可查两组）；风控专岗账号（否）不受绑定标签限制，查看操作全量记日志。
+            </p>
           </div>
 
           {/* 右：会员列表查询校验示意 */}
@@ -224,66 +224,60 @@ export const PermissionStructureSection: React.FC = () => {
               <span className="text-[13px] font-semibold text-[#1a365d]">命中放行 · 越权即拦</span>
             </div>
 
-            <div className="border-t border-[#141413] border-b border-[#141413] flex flex-col flex-1 justify-between">
-              <div>
-                <div className="py-2.5 border-b border-[#ebe8e1] bg-transparent flex flex-wrap items-center justify-between gap-2 text-[13.5px]">
-                  <span className="text-[#141413]">
-                    当前操作账号：<strong className="text-[#1a365d]">wh_01</strong>（绑定标签：WH1011 · 已启用）
-                  </span>
-                  <span className="text-[#52504c]">
-                    同一列表模块执行查询
-                  </span>
-                </div>
-
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left border-collapse text-[13.5px]">
-                    <thead>
-                      <tr className="border-b border-[#141413] text-[#52504c]">
-                        <th className="py-2.5 pl-0 pr-3 font-semibold">查询目标</th>
-                        <th className="py-2.5 px-3 font-semibold">目标标签</th>
-                        <th className="py-2.5 px-3 font-semibold">
-                          <span className="inline-flex items-center gap-1">
-                            返回结果
-                            <EyeOff className="w-3.5 h-3.5 text-[#52504c]" />
-                          </span>
-                        </th>
-                        <th className="py-2.5 pl-3 pr-0 font-semibold text-right">鉴权判定</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#eeebe4]">
-                      <tr>
-                        <td className="py-3 pl-0 pr-3 font-medium text-[#141413]">player_01</td>
-                        <td className="py-3 px-3 font-semibold text-[#1a365d]">WH1011</td>
-                        <td className="py-3 px-3 text-[#262523]">正常展示受控字段</td>
-                        <td className="py-3 pl-3 pr-0 text-right font-semibold text-[#1a365d] whitespace-nowrap">
-                          标签匹配 · 放行
-                        </td>
-                      </tr>
-                      <tr>
-                        <td className="py-3 pl-0 pr-3 font-medium text-[#141413]">player_02</td>
-                        <td className="py-3 px-3 text-[#52504c]">WH3075（非 WH1011）</td>
-                        <td className="py-3 px-3 text-[#52504c]">
-                          <span className="inline-flex items-center gap-1.5">
-                            <Lock className="w-3.5 h-3.5 text-[#52504c]" />
-                            <span>无数据返回</span>
-                          </span>
-                        </td>
-                        <td className="py-3 pl-3 pr-0 text-right font-bold text-[#141413] whitespace-nowrap">
-                          <span className="inline-flex items-center justify-end gap-1">
-                            <XCircle className="w-3.5 h-3.5 text-[#141413]" />
-                            <span>未绑定 · 拦截</span>
-                          </span>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <p className="py-2.5 border-t border-[#ebe8e1] text-[12.5px] text-[#52504c] leading-[1.6]">
-                阻断效果：系统提示「无权限查询该会员」并清空列表回显，彻底杜绝同一页面内的跨客户越权查询。
-              </p>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-[#52504c]">
+              <span>
+                操作账号：<strong className="text-[#1a365d]">wh_01</strong>（绑定标签：WH1011 · 已启用）
+              </span>
+              <span>同一列表模块执行查询</span>
             </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse border-t border-[#141413] border-b border-[#141413] text-[13.5px]">
+                <thead>
+                  <tr className="border-b border-[#141413] text-[#52504c]">
+                    <th className="py-2.5 pl-0 pr-3 font-semibold">查询目标</th>
+                    <th className="py-2.5 px-3 font-semibold">目标标签</th>
+                    <th className="py-2.5 px-3 font-semibold">
+                      <span className="inline-flex items-center gap-1">
+                        返回结果
+                        <EyeOff className="w-3.5 h-3.5 text-[#52504c]" />
+                      </span>
+                    </th>
+                    <th className="py-2.5 pl-3 pr-0 font-semibold text-right">鉴权判定</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#eeebe4]">
+                  <tr>
+                    <td className="py-3 pl-0 pr-3 font-medium text-[#141413]">player_01</td>
+                    <td className="py-3 px-3 font-semibold text-[#1a365d]">WH1011</td>
+                    <td className="py-3 px-3 text-[#262523]">正常展示受控字段</td>
+                    <td className="py-3 pl-3 pr-0 text-right font-semibold text-[#1a365d] whitespace-nowrap">
+                      标签匹配 · 放行
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 pl-0 pr-3 font-medium text-[#141413]">player_02</td>
+                    <td className="py-3 px-3 text-[#52504c]">WH3075（非 WH1011）</td>
+                    <td className="py-3 px-3 text-[#52504c]">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Lock className="w-3.5 h-3.5 text-[#52504c]" />
+                        <span>无数据返回</span>
+                      </span>
+                    </td>
+                    <td className="py-3 pl-3 pr-0 text-right font-bold text-[#141413] whitespace-nowrap">
+                      <span className="inline-flex items-center justify-end gap-1">
+                        <XCircle className="w-3.5 h-3.5 text-[#141413]" />
+                        <span>未绑定 · 拦截</span>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p className="text-[12.5px] text-[#52504c] leading-[1.6] mt-auto">
+              阻断效果：系统提示「无权限查询该会员」并清空列表回显，彻底杜绝同一页面内的跨客户越权查询。
+            </p>
           </div>
         </div>
       </div>

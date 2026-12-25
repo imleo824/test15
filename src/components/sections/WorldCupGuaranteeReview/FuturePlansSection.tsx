@@ -3,98 +3,80 @@ import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
 import { highlightNumbers, FUTURE_PLAN_NODES } from "./utils";
 import { InterceptionScissorValidation } from "./InterceptionScissorValidation";
 
-interface QuarterMetric {
+interface TrackMilestone {
   quarter: string;
-  value: string;
-  sub?: string;
-  accent?: boolean;
+  text: string;
+  metric?: string;
 }
 
 interface CommittedTrack {
   index: string;
   name: string;
+  positioning: string;
   status: string;
   statusTone: "active" | "pending";
-  headlineMetric: string;
-  headlineSub: string;
-  focusLabel: string;
   actions: string[];
-  target: string;
-  quarters?: QuarterMetric[];
-  milestones?: Array<{ quarter: string; text: string }>;
-  cadenceSummary: string;
+  goalHeadline: string;
+  milestones: TrackMilestone[];
 }
 
 const committedTracks: CommittedTrack[] = [
   {
     index: "01",
     name: "会员云盾",
+    positioning: "校准策略 · 补齐两类盲区",
     status: "持续优化",
     statusTone: "active",
-    headlineMetric: "67% → 80%",
-    headlineSub: "Q1–Q3 系统直出 · Q4 差错率 -50%",
-    focusLabel: "校准规则并补齐两类盲区",
     actions: [
-      "重点建设[[人工审核标准流程云盾报告]]来提升人工审核稳定性",
-      "完善：[[无关联跨平台对打]]与[[场馆多钱]]规则",
+      "落地[[人工审核标准流程云盾报告]]，稳固人工尺度",
+      "补齐[[无关联跨平台对打]]与[[场馆多钱]]盲区规则",
     ],
-    target:
-      "按季稳步提升系统直出占比，同步压缩全盘质检差错率，继续减少人工重复审单。",
-    quarters: [
-      { quarter: "27 Q1", value: "70%", sub: "系统直出", accent: true },
-      { quarter: "27 Q2", value: "75%", sub: "系统直出", accent: true },
-      { quarter: "27 Q3", value: "80%", sub: "系统直出", accent: true },
-      { quarter: "27 Q4", value: "-50%", sub: "差错率", accent: true },
+    goalHeadline: "系统直出 67% → 80% · 差错率 -50%",
+    milestones: [
+      { quarter: "27 Q1", metric: "70%", text: "系统直出" },
+      { quarter: "27 Q2", metric: "75%", text: "系统直出" },
+      { quarter: "27 Q3", metric: "80%", text: "系统直出" },
+      { quarter: "27 Q4", metric: "-50%", text: "全盘质检差错率" },
     ],
-    cadenceSummary: "每周固定校准 · 四季连续交付",
   },
   {
     index: "02",
     name: "代理云盾",
+    positioning: "拉齐口径 · 转向系统主导",
     status: "持续优化",
     statusTone: "active",
-    headlineMetric: "拉齐 → 预警 → 打负",
-    headlineSub: "27 Q1–Q3 逐步替代常规机审外耗",
-    focusLabel: "提升自动佣金审核准确率",
     actions: [
-      "在已完成随机派单与线上留痕基础上，持续调优[[佣金审核策略]]权重并与人工审核交叉比对",
-      "上线[[人工违规预警]]机制",
+      "调优[[佣金审核策略权重]]，并与人工交叉比对校准",
+      "上线[[人工违规预警]]与[[打负识别]]机制",
     ],
-    target:
-      "系统审核与人工口径对齐后转为「系统主导 + 人工复核」，解锁违规预警并落地打负识别。",
+    goalHeadline: "系统主导 + 人工复核 · 打负可用",
     milestones: [
-      { quarter: "27 Q1", text: "系统审核和人工审核标准拉齐" },
-      { quarter: "27 Q2", text: "系统审核为主 + 人工复核模式 + 人工违规预警" },
+      { quarter: "27 Q1", text: "系统审核与人工审核标准拉齐" },
+      { quarter: "27 Q2", text: "系统主导 + 人工复核 + 人工违规预警" },
       { quarter: "27 Q3", text: "打负识别模型投入可用" },
     ],
-    cadenceSummary: "Q1 对齐口径 · Q2–Q3 预警与打负上线",
   },
   {
     index: "03",
     name: "信息安全",
-    status: "试点已上线 · 待扩面",
+    positioning: "L0 扩面 · L1 字段统一",
+    status: "试点上线 · 待推全",
     statusTone: "pending",
-    headlineMetric: "27 Q1 全站推全",
-    headlineSub: "L0 扩面 + L1 敏感字段统一",
-    focusLabel: "全站点推广 L0 权限并盘清 L1 字段",
     actions: [
-      "将 L0「[[绑定关系权限]]」由维护部（WH）试点推至全部沟通岗，上线「[[凭单查询]]」",
-      "联合财务中台盘清敏感字段",
+      "WH 试点「[[绑定权限 + 凭单查询]]」推至全站沟通岗",
+      "联合财务中台盘清 [[L1 敏感字段]]统一标准",
     ],
-    target:
-      "全面执行「[[按绑定、按单开权、完结即收回]]」及统一字段标准，消除跨系统漏管。",
+    goalHeadline: "按绑定、按单开权、完结收回 · 消除漏管",
     milestones: [
-      { quarter: "27 Q1", text: "全部站点推全（接 WH 试点扩面并统一字段标准）" },
+      { quarter: "27 Q1", text: "全站点推全（完成 WH 扩面并统一 L1 字段标准）" },
     ],
-    cadenceSummary: "WH 已上线 · 27 Q1 集中收口",
   },
 ];
 
 interface EmergingRiskRow {
   code: string;
   title: string;
-  status: string;
-  mechanism: string;
+  riskFeature: string;
   defenseGoal: string;
   coordination: string;
 }
@@ -102,23 +84,49 @@ interface EmergingRiskRow {
 const emergingAiRisks: EmergingRiskRow[] = [
   {
     code: "04-A",
-    title: "应对 AI 实时动态算率套利",
-    status: "风险观察 · 待协同 B 端",
-    mechanism:
-      "针对并非提前固定结果、存在操作空间的实时局（如轮盘、21 点等），AI 可基于实时数据与状态[[动态计算概率]]，比传统外挂更难发现；需联合 B 端游戏侧评估应对措施。",
-    defenseGoal:
-      "补齐对[[实时动态策略型违规]]的识别能力，推动 B 端游戏本身建立风控前置与反制机制。",
-    coordination: "待专题立项 · 协同 B 端",
+    title: "AI 实时动态算率套利",
+    riskFeature: "针对轮盘、21 点等实时操作局[[动态计算概率]]，比传统外挂更隐蔽。",
+    defenseGoal: "协同 B 端游戏侧推进[[风控前置与策略型反制]]。",
+    coordination: "待立项 · 协同 B 端",
   },
   {
     code: "04-B",
-    title: "防范 AI 直接接管电脑操作",
-    status: "风险观察 · 持续跟进",
-    mechanism:
-      "类似 [[OpenAI Skydive]] 这类实时看屏并接管键鼠的 AI 能力，可直接操控电脑完成多步骤真实操作，[[行为更接近真人]]、传统脚本难识别，是后续需重点防范的新场景。",
-    defenseGoal:
-      "提前研究针对[[AI 接管式操作]]的行为识别与反制思路，降低传统脚本检测失效的风险。",
-    coordination: "待专题立项 · 待评估",
+    title: "AI 直接接管电脑操作",
+    riskFeature: "如 [[OpenAI Skydive]] 实时看屏操控键鼠，[[行为近真人]]、传统脚本易失效。",
+    defenseGoal: "研究针对[[接管式操作]]的行为序列识别与反制思路。",
+    coordination: "待立项 · 持续跟进",
+  },
+];
+
+interface CoreMetricTarget {
+  dimension: string;
+  metricName: string;
+  q4Value: string;
+  target27: string;
+  vsQ4: string;
+}
+
+const coreTargets: CoreMetricTarget[] = [
+  {
+    dimension: "人效",
+    metricName: "在职人数",
+    q4Value: "356 人",
+    target27: "≤ 325 人",
+    vsQ4: "较 Q4 -8.7%+",
+  },
+  {
+    dimension: "时效",
+    metricName: "单均时长",
+    q4Value: "2.96 分",
+    target27: "≤ 1.80 分",
+    vsQ4: "较 Q4 -39.2%",
+  },
+  {
+    dimension: "质量",
+    metricName: "差错比例",
+    q4Value: "0.337%",
+    target27: "≤ 0.170%",
+    vsQ4: "较 Q4 约 -50%",
   },
 ];
 
@@ -134,39 +142,68 @@ export const FuturePlansSection: React.FC = () => {
         <InterceptionScissorValidation />
       </div>
 
-      {/* 5.2 近期重点：01 既定落地主线（目标+措施+节奏合一） vs 02 新型 AI 风险观察 */}
+      {/* 5.2 近期重点：承接 5.1 目标方向，拆解为 3 条核心主线 + 前瞻 AI 风险观察 */}
       <div id="section-5.2" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
           title="5.2 近期重点"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={1} />}
         />
 
-        <div className="report-thesis-rule">
+        <div className="report-thesis-rule space-y-3">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "云盾与信息安全主干框架已建立，后续分两线推进：[[01–03 聚焦既定短板按 2027 年季度节点收口]]，[[04 跟踪新型 AI 对抗风险]]。"
+              "围绕「[[目标方向]]」（由成熟期迈向[[稳定期]]），拆解为[[三条推进主线]]同步收口，推动[[人效、时效、质量]]持续向好；并[[新型风险]]保持前瞻储备。"
             )}
           </p>
+
+          {/* 延续 0.2 年度总结 Q4 口径：人效 · 时效 · 质量三项核心收口目标（直接置于 5.2 标题导语下） */}
+          <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] bg-[#fcfcfb] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] tabular-nums">
+            {coreTargets.map((item) => (
+              <div
+                key={item.dimension}
+                className="py-3.5 md:px-5 first:md:pl-0 last:md:pr-0 flex flex-col gap-1.5 min-w-0"
+              >
+                <div className="flex items-baseline justify-between gap-2 text-[13px]">
+                  <span className="font-bold text-[#141413]">
+                    {item.dimension}
+                    <span className="mx-1.5 text-[#8a857d] font-normal">·</span>
+                    <span className="font-semibold text-[#52504c]">{item.metricName}</span>
+                  </span>
+                  <span className="font-bold text-[#1a365d] whitespace-nowrap">
+                    {item.vsQ4}
+                  </span>
+                </div>
+                <div className="flex items-baseline gap-2.5 flex-wrap">
+                  <span className="text-[13.5px] text-[#52504c] whitespace-nowrap">
+                    26 Q4 {item.q4Value}
+                  </span>
+                  <span className="text-[#8a857d] text-[13px]" aria-hidden="true">
+                    →
+                  </span>
+                  <span className="text-[19px] sm:text-[20px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
+                    {item.target27}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* 一、既定落地主线（01–03：核心目标 · 关键动作 · 推进节奏合一） */}
+        {/* 一、三条落地主线（主线 · 关键动作 · 推进节奏与目标） */}
         <div className="report-exhibit-band space-y-3 tabular-nums">
           <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-2">
             <div className="flex items-baseline gap-2.5">
               <span className="text-[13.5px] sm:text-[14px] font-bold text-[#1a365d]">01</span>
-              <h4>既定落地主线（会员云盾 · 代理云盾 · 信息安全）</h4>
-            </div>
-            <span className="text-[13px] sm:text-[14px] font-medium text-[#1a365d]">
-              已纳入排期 · 按 2027 年季度节点收口
-            </span>
+              <h4>三条推进主线</h4>
+            </div>         
           </div>
 
           <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
-            {/* 桌面端统一表头 */}
-            <div className="hidden lg:grid lg:grid-cols-[270px_minmax(0,1.05fr)_minmax(0,1fr)] lg:divide-x lg:divide-[#ebe8e1] border-b border-b-[#141413] text-[13px] font-bold tracking-[0.04em]">
-              <div className="py-2.5 pr-5 text-[#141413]">主线与核心目标</div>
-              <div className="py-2.5 px-6 text-[#52504c]">重点动作</div>
-              <div className="py-2.5 pl-6 text-[#1a365d]">2027 推进节奏</div>
+            {/* 桌面端三栏表头：主线 / 关键动作 / 推进节奏与目标 */}
+            <div className="hidden lg:grid lg:grid-cols-[240px_minmax(0,1fr)_minmax(0,1.08fr)] lg:divide-x lg:divide-[#ebe8e1] border-b border-b-[#141413] text-[13px] font-bold tracking-[0.04em]">
+              <div className="py-2.5 pr-5 text-[#141413]">主线</div>
+              <div className="py-2.5 px-6 text-[#52504c]">关键动作</div>
+              <div className="py-2.5 pl-6 text-[#1a365d]">推进目标</div>
             </div>
 
             <div className="divide-y divide-[#d6d3cc]">
@@ -175,12 +212,12 @@ export const FuturePlansSection: React.FC = () => {
                 return (
                   <article
                     key={track.index}
-                    className="grid grid-cols-1 lg:grid-cols-[270px_minmax(0,1.05fr)_minmax(0,1fr)] lg:divide-x lg:divide-[#ebe8e1] items-stretch"
+                    className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_minmax(0,1.08fr)] lg:divide-x lg:divide-[#ebe8e1] items-stretch"
                   >
-                    {/* 1. 左栏：主线名称、核心指标与收口要求 */}
-                    <div className="py-4 sm:py-5 lg:pr-5 flex flex-col justify-start gap-2.5 border-b border-[#eeebe4] lg:border-b-0">
+                    {/* 1. 主线定位 */}
+                    <div className="py-4 sm:py-5 lg:pr-5 flex flex-col justify-start gap-1.5">
                       <div className="flex items-baseline justify-between gap-2">
-                        <div className="text-[15.5px] sm:text-[16px] font-bold text-[#141413]">
+                        <div className="text-[16px] sm:text-[16.5px] font-bold text-[#141413]">
                           <span
                             className={`text-[13px] font-bold mr-2 ${
                               isPending ? "text-[#52504c]" : "text-[#1a365d]"
@@ -199,25 +236,21 @@ export const FuturePlansSection: React.FC = () => {
                         </span>
                       </div>
 
-                      <div className="text-[20px] sm:text-[22px] font-bold text-[#1a365d] leading-tight tracking-tight">
-                        {track.headlineMetric}
+                      <div className="text-[13.5px] font-medium text-[#52504c] leading-snug">
+                        {track.positioning}
                       </div>
-
-                      <p className="text-[13.5px] text-[#52504c] leading-[1.66]">
-                        {highlightNumbers(track.target)}
-                      </p>
                     </div>
 
-                    {/* 2. 中栏：重点动作 */}
-                    <div className="py-4 sm:py-5 lg:px-6 flex flex-col justify-start gap-2.5 border-b border-[#eeebe4] lg:border-b-0">
-                      <div className="text-[15px] sm:text-[15.5px] font-bold text-[#141413] leading-snug">
-                        {track.focusLabel}
+                    {/* 2. 关键动作 */}
+                    <div className="py-4 sm:py-5 lg:px-6 flex flex-col justify-center">
+                      <div className="lg:hidden text-[12px] font-bold tracking-[0.04em] text-[#52504c] mb-2">
+                        关键动作
                       </div>
-                      <ul className="space-y-2 text-[14.5px] text-[#262523] leading-[1.68]">
+                      <ul className="space-y-2 text-[14.5px] text-[#262523] leading-[1.64]">
                         {track.actions.map((item, idx) => (
                           <li key={idx} className="flex items-start gap-2.5">
                             <span
-                              className={`mt-[10px] h-1.5 w-1.5 rounded-full shrink-0 ${
+                              className={`mt-[9px] h-1.5 w-1.5 rounded-full shrink-0 ${
                                 isPending ? "bg-[#52504c]" : "bg-[#1a365d]"
                               }`}
                               aria-hidden="true"
@@ -228,56 +261,37 @@ export const FuturePlansSection: React.FC = () => {
                       </ul>
                     </div>
 
-                    {/* 3. 右栏：2027 季度推进节奏（统一一行一季度列表） */}
-                    <div className="py-4 sm:py-5 lg:pl-6 flex flex-col justify-center">
-                      <div className="lg:hidden text-[12px] font-bold tracking-[0.04em] text-[#1a365d] mb-2.5">
-                        2027 推进节奏
+                    {/* 3. 推进节奏与目标 */}
+                    <div className="py-4 sm:py-5 lg:pl-6 flex flex-col justify-center gap-2.5">
+                      <div className="lg:hidden text-[12px] font-bold tracking-[0.04em] text-[#1a365d]">
+                        推进目标
                       </div>
 
-                      {track.quarters ? (
-                        <ol className="divide-y divide-[#eeebe4] border-t border-b border-[#eeebe4]">
-                          {track.quarters.map((q) => (
-                            <li
-                              key={q.quarter}
-                              className="py-2.5 grid grid-cols-[54px_minmax(0,1fr)] gap-3 items-baseline text-[14px] leading-[1.58]"
-                            >
-                              <span className="text-[12.5px] font-bold text-[#1a365d] whitespace-nowrap">
-                                {q.quarter}
-                              </span>
-                              <span className="flex items-baseline gap-2">
-                                <span
-                                  className={`font-bold tabular-nums ${
-                                    q.accent ? "text-[#1a365d]" : "text-[#141413]"
-                                  }`}
-                                >
-                                  {q.value}
+                      <div className="text-[14.5px] sm:text-[15px] font-bold text-[#1a365d] leading-snug">
+                        <span className="text-[12px] font-bold text-[#52504c] mr-2">目标</span>
+                        {track.goalHeadline}
+                      </div>
+
+                      <ol className="space-y-1.5">
+                        {track.milestones.map((m) => (
+                          <li
+                            key={m.quarter}
+                            className="grid grid-cols-[54px_minmax(0,1fr)] gap-3 items-baseline text-[13.5px] sm:text-[14px] leading-[1.52]"
+                          >
+                            <span className="text-[12.5px] font-bold text-[#1a365d] whitespace-nowrap">
+                              {m.quarter}
+                            </span>
+                            <span className="flex items-baseline gap-2 text-[#141413]">
+                              {m.metric && (
+                                <span className="font-bold text-[#1a365d] tabular-nums">
+                                  {m.metric}
                                 </span>
-                                {q.sub && (
-                                  <span className="font-medium text-[#141413]">
-                                    {q.sub}
-                                  </span>
-                                )}
-                              </span>
-                            </li>
-                          ))}
-                        </ol>
-                      ) : track.milestones ? (
-                        <ol className="divide-y divide-[#eeebe4] border-t border-b border-[#eeebe4]">
-                          {track.milestones.map((m) => (
-                            <li
-                              key={m.quarter}
-                              className="py-2.5 grid grid-cols-[54px_minmax(0,1fr)] gap-3 items-baseline text-[14px] leading-[1.58]"
-                            >
-                              <span className="text-[12.5px] font-bold text-[#1a365d] whitespace-nowrap">
-                                {m.quarter}
-                              </span>
-                              <span className="font-medium text-[#141413]">
-                                {m.text}
-                              </span>
-                            </li>
-                          ))}
-                        </ol>
-                      ) : null}
+                              )}
+                              <span className="font-medium">{m.text}</span>
+                            </span>
+                          </li>
+                        ))}
+                      </ol>
                     </div>
                   </article>
                 );
@@ -286,71 +300,49 @@ export const FuturePlansSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 二、前瞻风险观察（04 新型 AI 对抗手段，与既定排期明确隔离） */}
+        {/* 二、前瞻观察（新型 AI 对抗手段，独立于三条主线排期） */}
         <div className="report-exhibit-band space-y-3 pt-2 tabular-nums">
           <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-2">
             <div className="flex items-baseline gap-2.5">
               <span className="text-[13.5px] sm:text-[14px] font-bold text-[#52504c]">02</span>
-              <h4>前瞻风险观察（04 新型 AI 对抗手段）</h4>
+              <h4>前瞻观察</h4>
             </div>
             <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
-              待专题立项 · 独立于既定排期
+              独立于三条主线排期 · 保持风险跟进
             </span>
           </div>
 
-          <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
-            {/* 桌面端统一表头（与 01 既定落地主线保持同栅格对齐） */}
-            <div className="hidden lg:grid lg:grid-cols-[270px_minmax(0,1.05fr)_minmax(0,1fr)] lg:divide-x lg:divide-[#ebe8e1] border-b border-b-[#141413] text-[13px] font-bold tracking-[0.04em]">
-              <div className="py-2.5 pr-5 text-[#141413]">风险方向与状态</div>
-              <div className="py-2.5 px-6 text-[#52504c]">威胁机制与防范方向</div>
-              <div className="py-2.5 pl-6 text-[#52504c]">协同与跟进状态</div>
-            </div>
-
-            <div className="divide-y divide-[#d6d3cc]">
-              {emergingAiRisks.map((risk) => (
-                <article
-                  key={risk.code}
-                  className="grid grid-cols-1 lg:grid-cols-[270px_minmax(0,1.05fr)_minmax(0,1fr)] lg:divide-x lg:divide-[#ebe8e1] items-stretch"
-                >
-                  {/* 1. 左栏：风险编号、标题与当前状态 */}
-                  <div className="py-4 sm:py-5 lg:pr-5 flex flex-col justify-between gap-2 border-b border-[#eeebe4] lg:border-b-0">
-                    <div className="space-y-1.5">
-                      <div className="text-[15.5px] sm:text-[16px] font-bold text-[#141413] leading-snug">
-                        <span className="text-[13px] font-bold mr-2 text-[#52504c]">
-                          {risk.code}
-                        </span>
-                        {risk.title}
-                      </div>
-                      <div className="text-[13px] font-medium text-[#52504c] leading-snug">
-                        {risk.status}
-                      </div>
-                    </div>
+          <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] bg-[#fcfcfb] divide-y divide-[#eeebe4]">
+            {emergingAiRisks.map((risk) => (
+              <article
+                key={risk.code}
+                className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_160px] lg:divide-x lg:divide-[#ebe8e1] items-center"
+              >
+                <div className="py-3.5 sm:py-4 lg:pr-5">
+                  <div className="text-[15px] sm:text-[15.5px] font-bold text-[#141413] leading-snug">
+                    <span className="text-[13px] font-bold mr-2 text-[#52504c]">
+                      {risk.code}
+                    </span>
+                    {risk.title}
                   </div>
+                </div>
 
-                  {/* 2. 中栏：威胁机制与防范方向 */}
-                  <div className="py-4 sm:py-5 lg:px-6 flex flex-col justify-start gap-2.5 border-b border-[#eeebe4] lg:border-b-0">
-                    <p className="text-[14.5px] text-[#262523] leading-[1.7]">
-                      <span className="font-semibold text-[#52504c] mr-1.5">威胁机制</span>
-                      {highlightNumbers(risk.mechanism)}
-                    </p>
-                    <p className="text-[13.5px] text-[#141413] font-medium leading-[1.66] pt-2 border-t border-[#f0ede6]">
-                      <span className="font-semibold text-[#1a365d] mr-1.5">防范方向</span>
-                      {highlightNumbers(risk.defenseGoal)}
-                    </p>
-                  </div>
+                <div className="py-3.5 sm:py-4 lg:px-6 space-y-1 text-[14px] leading-[1.6]">
+                  <p className="text-[#262523]">
+                    <span className="font-semibold text-[#52504c] mr-1.5">机制</span>
+                    {highlightNumbers(risk.riskFeature)}
+                  </p>
+                  <p className="text-[#141413] font-medium">
+                    <span className="font-semibold text-[#1a365d] mr-1.5">应对</span>
+                    {highlightNumbers(risk.defenseGoal)}
+                  </p>
+                </div>
 
-                  {/* 3. 右栏：协同与跟进状态 */}
-                  <div className="py-4 sm:py-5 lg:pl-6 flex flex-col justify-center">
-                    <div className="lg:hidden text-[12px] font-bold tracking-[0.04em] text-[#52504c] mb-2">
-                      协同与跟进状态
-                    </div>
-                    <div className="border-t border-b border-[#eeebe4] py-3 text-[14px] font-semibold text-[#52504c]">
-                      {risk.coordination}
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
+                <div className="py-3.5 sm:py-4 lg:pl-6 text-[13.5px] font-semibold text-[#52504c] whitespace-nowrap">
+                  {risk.coordination}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </div>

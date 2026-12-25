@@ -257,7 +257,7 @@ export const CloudShieldReportSection: React.FC = () => {
   return (
     <div id="section-cloud-shield-report" className="report-module-stack">
       {/* 解决的两个核心问题：效率 + 标准化（统一双栏细线带） */}
-      <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
+      <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
         <div className="py-5 md:pr-8 space-y-2">
           <div className="text-[14px] font-semibold text-[#1a365d] tabular-nums">
             01 审核效率 · 单页替代反复查表
@@ -340,23 +340,23 @@ export const CloudShieldReportSection: React.FC = () => {
               <div className="text-[#52504c] mb-0.5">主玩游戏</div>
               <div className="font-semibold text-[#141413]">体育</div>
             </div>
-            <div className="col-span-2 sm:col-span-1 lg:col-span-2 pt-2.5 border-t border-[#f0ede6]">
+            <div className="col-span-2 sm:col-span-1 lg:col-span-2 pt-0.5">
               <div className="text-[#52504c] mb-0.5">
                 账号注册时间 <span className="text-[#1a365d] ml-1">1年11月26天</span>
               </div>
               <div className="text-[#141413]">2024-12-10 14:32:18</div>
             </div>
-            <div className="pt-2.5 border-t border-[#f0ede6]">
+            <div className="pt-0.5">
               <div className="text-[#52504c] mb-0.5">
                 最近登录时间 <span className="text-[#52504c] font-semibold ml-1">5天未登录</span>
               </div>
               <div className="text-[#141413]">2026-12-01 12:45:36</div>
             </div>
-            <div className="pt-2.5 border-t border-[#f0ede6]">
+            <div className="pt-0.5">
               <div className="text-[#52504c] mb-0.5">最近存款时间</div>
               <div className="text-[#141413]">2026-11-30 19:28:42</div>
             </div>
-            <div className="pt-2.5 border-t border-[#f0ede6]">
+            <div className="pt-0.5">
               <div className="text-[#52504c] mb-0.5">最近提款时间</div>
               <div className="text-[#141413]">2026-12-01 12:18:56</div>
             </div>
@@ -515,7 +515,7 @@ export const CloudShieldReportSection: React.FC = () => {
                 <div className="text-[13px] font-bold text-[#52504c]">风险标签</div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
-                    <tbody className="divide-y divide-[#eeebe4]">
+                    <tbody>
                       {riskTags.map((item) => (
                         <tr key={`${item.name}-${item.time}`}>
                           <td className="py-1.5 pl-0 pr-2 font-semibold text-[#141413]">{item.name}</td>
@@ -532,7 +532,7 @@ export const CloudShieldReportSection: React.FC = () => {
                 <div className="text-[13px] font-bold text-[#52504c]">扣款记录</div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
-                    <tbody className="divide-y divide-[#e7e4de]">
+                    <tbody>
                       {deductionRows.map((item) => (
                         <tr key={`${item.type}-${item.time}`}>
                           <td className="py-1.5 pl-0 pr-2 text-[#141413] font-medium whitespace-nowrap">{item.type}</td>
@@ -551,7 +551,7 @@ export const CloudShieldReportSection: React.FC = () => {
               <div className="text-[13px] font-bold text-[#52504c]">重要备注</div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
-                  <tbody className="divide-y divide-[#e7e4de]">
+                  <tbody>
                     {riskNotes.map((item) => (
                       <tr key={`${item.note}-${item.time}`}>
                         <td className="py-1.5 pl-0 pr-3 text-[#141413] font-medium">{item.note}</td>

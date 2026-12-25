@@ -48,29 +48,6 @@ const coreProcessRows = [
   },
 ];
 
-const confidentialityNotes = [
-  {
-    id: "01",
-    title: "最小范围知晓",
-    desc: "规则与权重严控知晓范围，[[禁止外传]]并离线备份。",
-  },
-  {
-    id: "02",
-    title: "四段权限隔离",
-    desc: "特征、规则、算分、派单隔离，[[无人掌握全部规则]]。",
-  },
-  {
-    id: "03",
-    title: "特征每周微调",
-    desc: "对照每周线上复盘结果，对 108 项特征[[定期微调]]。",
-  },
-  {
-    id: "04",
-    title: "规则动态更新",
-    desc: "持续跟踪新型套利手法，按周抽查结果[[动态更新]]。",
-  },
-];
-
 export const CloudShieldTopLevelFramework: React.FC = () => {
   return (
     <div id="section-2.1" className="scroll-mt-18 report-module-stack">
@@ -496,35 +473,6 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </div>
         </div>
       </div>
-      </div>
-
-      {/* 体系规则保密与动态校准机制：标题落于纸面，四列无竖线齐头排版 */}
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <span className="text-[15.5px] font-bold text-[#141413] tracking-tight">
-            体系运行保障 · 规则保密与动态微调
-          </span>
-          <span className="text-[13.5px] text-[#52504c]">
-            四段隔离 · 定期校准
-          </span>
-        </div>
-
-        <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#ebe8e1]">
-          {confidentialityNotes.map((item) => (
-            <div
-              key={item.id}
-              className="py-2 sm:py-1 lg:px-5 first:lg:pl-0 last:lg:pr-0 space-y-1 text-[14px] leading-[1.68]"
-            >
-              <div className="font-bold text-[#141413] tabular-nums">
-                <span className="text-[#1a365d] font-semibold mr-1.5">{item.id}</span>
-                {item.title}
-              </div>
-              <p className="text-[#52504c]">
-                {highlightNumbers(item.desc)}
-              </p>
-            </div>
-          ))}
-        </div>
       </div>
 
         {/* 六步流程改造明细对照表 */}

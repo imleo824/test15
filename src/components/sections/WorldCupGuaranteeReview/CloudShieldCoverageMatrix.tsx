@@ -17,11 +17,11 @@ type GameTechKey =
   | "kuaguan";
 
 /**
- * 覆盖与成熟度状态（Harvey Ball 形状 + 文字双重编码，黑白打印与 Zoom 压缩均清晰可辨）：
+ * 覆盖与成熟度状态（图形 + 文字双重标识，打印清晰可辨）：
  * - "none": 暂不涉及（—）
- * - "pending": 暂未覆盖（○ 待）
- * - 1: 支持待优（◐ 优）
- * - 2: 稳定可用（● 稳）
+ * - "pending": 暂未覆盖（○ 待增）
+ * - 1: 支持可优（◐ 可优）
+ * - 2: 极佳可用（● 极佳）
  */
 type CoverageStatus = "none" | "pending" | 1 | 2;
 
@@ -230,15 +230,15 @@ const MatrixLegend: React.FC = () => (
   <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#262523]">
     <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
       <HarveyBall status={2} size={13} />
-      <span>稳定可用（稳）</span>
+      <span>极佳</span>
     </span>
     <span className="inline-flex items-center gap-1.5 text-[#141413]">
       <HarveyBall status={1} size={13} />
-      <span>支持待优（优）</span>
+      <span>可优</span>
     </span>
     <span className="inline-flex items-center gap-1.5 text-[#52504c]">
       <HarveyBall status="pending" size={13} />
-      <span>暂未覆盖（待）</span>
+      <span>待增</span>
     </span>
     <span className="inline-flex items-center gap-1.5 text-[#66635e]">
       <span>—</span>
@@ -260,7 +260,7 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
     return (
       <div className="h-full w-full bg-[#fcfcfb] border border-dashed border-[#66635e] text-[#141413] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
         <HarveyBall status="pending" size={isPillar ? 20 : 15} />
-        <span className="text-[12px] font-bold leading-none">待</span>
+        <span className="text-[12px] font-bold leading-none whitespace-nowrap">待增</span>
       </div>
     );
   }
@@ -269,8 +269,8 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
     return (
       <div className="h-full w-full bg-[#fcfcfb] border border-[#1a365d] text-[#1a365d] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
         <HarveyBall status={1} size={isPillar ? 20 : 15} />
-        <span className="text-[12px] font-semibold leading-none tabular-nums">
-          {typeof degree === "number" ? `${degree}%` : "优"}
+        <span className="text-[12px] font-semibold leading-none tabular-nums whitespace-nowrap">
+          {typeof degree === "number" ? `${degree}%` : "可优"}
         </span>
       </div>
     );
@@ -279,8 +279,8 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
   return (
     <div className="h-full w-full bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
       <HarveyBall status={2} size={isPillar ? 20 : 15} />
-      <span className="text-[12px] font-semibold leading-none tabular-nums">
-        {typeof degree === "number" ? `${degree}%` : "稳"}
+      <span className="text-[12px] font-semibold leading-none tabular-nums whitespace-nowrap">
+        {typeof degree === "number" ? `${degree}%` : "极佳"}
       </span>
     </div>
   );
@@ -299,13 +299,13 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           summary: "过去依赖[[人工经验]]和几十条口头规则查作弊，覆盖有限，[[执行标准不统一]]。",
           points: [
             { label: "隐蔽套利难发现", text: "对打、藏分、打水、协议等手法变化多，人工[[难完成跨站识别]]。" },
-            { label: "数据和系统基础薄弱", text: "原始数据分散、口径不一，部分业务仍停留在群聊和表格，[[规则难直接执行]]。" },
+            { label: "数据和系统薄弱", text: "原始数据分散、口径不一，部分业务仍停留在群聊和表格，[[规则难直接执行]]。" },
           ],
         }}
         strategies={{
           summary: "建立 [[8 类 × 16 维]]规则表（52 项策略 + 108 项特征），[[自动拦截和分流]]。",
           points: [
-            { label: "玩法与通用并行校验", text: "同时覆盖 01–09 玩法作弊和 10–16 通用风险，[[提升已知手法覆盖]]。" },
+            { label: "典型手法全覆盖", text: "同时覆盖 01–09 玩法作弊和 10–16 通用风险，[[提升已知手法覆盖]]。" },
             { label: "按风险分流处置", text: "识别订单风险程度，[[低风险直出]]、[[高风险复核]]，异常和强关联单[[自动拦截]]。" },
           ],
         }}
@@ -329,7 +329,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           </div>
           <p className="text-[14px] text-[#52504c] leading-[1.6]">
             {highlightNumbers(
-              "8 类游戏 × 16 维风险已上线 [[36 项]]能力（稳 17 / 优 19），6 项通用规则全部稳定可用，剩余 [[9 处]]待补齐集中于多钱、跨站与跨馆。"
+              "8 类游戏 × 16 维风险已上线 [[36 项]]能力（极佳 17 / 可优 19），6 项通用规则全部极佳可用，剩余 [[9 处]]待增集中于多钱、跨站与跨馆；多维规则叠加下[[作弊极难穿透绕过]]，该体系是保障[[人效、时效与质量]]的核心基础。"
             )}
           </p>
         </div>
@@ -339,11 +339,10 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1040px] border-collapse table-fixed tabular-nums">
             <colgroup>
-              <col className="w-[74px]" />
+              <col className="w-[92px]" />
               {GAME_TECH_COLS.map((col) => (
                 <col key={`cg-${col.key}`} />
               ))}
-              <col className="w-[62px]" />
               {GLOBAL_COLS.map((col) => (
                 <col key={`cg-${col.num}`} />
               ))}
@@ -356,7 +355,16 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                   游戏 ╲ 维度
                 </th>
                 {GAME_TECH_COLS.map((col, idx) => (
-                  <th key={col.key} className={`py-2 ${idx === 0 ? "pl-2 pr-0.5" : "px-0.5"} text-center`}>
+                  <th
+                    key={col.key}
+                    className={`py-2 ${
+                      idx === 0
+                        ? "pl-2.5 pr-0.5"
+                        : idx === GAME_TECH_COLS.length - 1
+                        ? "pl-0.5 pr-3"
+                        : "px-0.5"
+                    } text-center`}
+                  >
                     <div className="text-[12px] font-semibold text-[#66635e] leading-none">
                       {col.num}
                     </div>
@@ -365,9 +373,6 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                     </div>
                   </th>
                 ))}
-                <th className="py-2 pl-1.5 pr-4 text-right text-[12px] font-bold text-[#52504c] whitespace-nowrap">
-                  已覆盖
-                </th>
                 {GLOBAL_COLS.map((col, cIdx) => (
                   <th
                     key={col.num}
@@ -398,30 +403,35 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                 const cells = Object.values(row.coverage);
                 const applicable = cells.filter((c) => c.status !== "none").length;
                 const covered = cells.filter((c) => c.status === 1 || c.status === 2).length;
-                const rowDivider = rIdx < GAME_ROWS.length - 1 ? "border-b border-[#eeebe4]" : "";
                 return (
                   <tr key={row.id} className="h-[52px]">
                     <td
-                      className={`py-1 pl-0 pr-3 font-bold text-[15px] text-[#141413] whitespace-nowrap border-r border-r-[#ebe8e1] ${rowDivider}`}
+                      className="py-1 pl-0 pr-3 border-r border-r-[#ebe8e1] align-middle"
                     >
-                      {row.name}
+                      <div className="font-bold text-[15px] text-[#141413] leading-tight whitespace-nowrap">
+                        {row.name}
+                      </div>
+                      <div className="text-[11.5px] font-medium text-[#52504c] mt-0.5 leading-none whitespace-nowrap">
+                        已覆盖 {covered}/{applicable}
+                      </div>
                     </td>
                     {GAME_TECH_COLS.map((col, idx) => {
                       const cell = row.coverage[col.key];
                       return (
                         <td
                           key={`${row.id}-${col.key}`}
-                          className={`py-1 ${idx === 0 ? "pl-2 pr-1" : "px-1"} h-[52px] align-middle ${rowDivider}`}
+                          className={`py-1 ${
+                            idx === 0
+                              ? "pl-2.5 pr-1"
+                              : idx === GAME_TECH_COLS.length - 1
+                              ? "pl-1 pr-3"
+                              : "px-1"
+                          } h-[52px] align-middle`}
                         >
                           {renderStatusCell(cell.status, cell.degree)}
                         </td>
                       );
                     })}
-                    <td
-                      className={`py-1 pl-1.5 pr-4 text-right font-semibold text-[13px] text-[#52504c] whitespace-nowrap ${rowDivider}`}
-                    >
-                      {covered}/{applicable}
-                    </td>
                     {rIdx === 0 &&
                       GLOBAL_COLS.map((col, cIdx) => (
                         <td

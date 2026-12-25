@@ -91,7 +91,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       </div>
 
       {/* 三项关键锚点（先看起止幅度，再看月度走势） */}
-      <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] tabular-nums">
+      <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] tabular-nums">
         <div className="py-4.5 sm:pr-6 space-y-1">
           <div className="text-[13.5px] font-medium text-[#52504c]">季度拦截金额（Q3 峰值 → Q4）</div>
           <div className="flex items-baseline gap-2">

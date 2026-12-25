@@ -247,7 +247,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         {/* 对称双侧匹配账本：订单侧 3 维 × 人员侧 2 维 */}
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_auto_minmax(0,2fr)] gap-5 items-stretch tabular-nums">
           {/* 订单侧 01-03 */}
-          <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] flex flex-col">
+          <div className="bg-transparent border-t border-t-[#141413] flex flex-col">
             <div className="py-2.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
               <span className="text-[14px] font-bold text-[#1a365d]">订单侧特征需求（01–03）</span>
               <span className="text-[13px] text-[#52504c]">识别订单复杂度与专审归属</span>
@@ -283,7 +283,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           </div>
 
           {/* 人员侧 04-05 */}
-          <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] flex flex-col">
+          <div className="bg-transparent border-t border-t-[#141413] flex flex-col">
             <div className="py-2.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
               <span className="text-[14px] font-bold text-[#141413]">人员侧供给状态（04–05）</span>
               <span className="text-[13px] text-[#52504c]">合格池内随机匹配</span>

@@ -100,7 +100,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
       </div>
 
       {/* 自外向内四层 Booktabs 横行防线 */}
-      <div className="divide-y divide-[#d6d3cc]">
+      <div className="divide-y divide-[#eeebe4]">
         {DEFENSE_LAYERS.map((layer, idx) => {
           const isExecuting = layer.status === "执行中";
           const accentText = isExecuting ? "text-[#1a365d]" : "text-[#52504c]";
@@ -163,15 +163,16 @@ export const SafetyArchitectureDiagram: React.FC = () => {
         })}
       </div>
 
+      </div>
+
       {/* 底部收敛终点提示 */}
-      <div className="pt-3 border-t border-[#f0ede6] flex flex-wrap items-center justify-between gap-2 text-[13.5px] text-[#52504c]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[13.5px] text-[#52504c]">
         <span>四层防护目标</span>
         <span>
           <strong className="text-[#1a365d] font-semibold">明文查看日均 0–2 条</strong>
           <span className="mx-2 text-[#8a857d]" aria-hidden="true">·</span>
           高敏审核 <strong className="text-[#1a365d] font-semibold">100% 线上留痕</strong>
         </span>
-      </div>
       </div>
     </div>
   );

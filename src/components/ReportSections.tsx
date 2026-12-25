@@ -167,7 +167,7 @@ export const ReportKeyMetrics: React.FC<{
   className?: string;
 }> = ({ items, className = "" }) => {
   return (
-    <div className={`border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-4 sm:py-5 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-start ${className}`}>
+    <div className={`border-t border-t-[#141413] py-4 sm:py-5 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-start ${className}`}>
       {items.map((item, idx) => (
         <div
           key={idx}
@@ -280,7 +280,7 @@ export const ReportChartCard: React.FC<{
       </div>
 
       {footnote && (
-        <div className="mt-3 pt-2.5 border-t border-[#f0ede6] text-[12.5px] sm:text-[13px] text-[#52504c] font-normal leading-[1.66]">
+        <div className="mt-2.5 text-[12.5px] sm:text-[13px] text-[#52504c] font-normal leading-[1.66]">
           <span>{footnote}</span>
         </div>
       )}
@@ -310,7 +310,7 @@ export const ReportStepPipeline: React.FC<{
       : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6";
 
   return (
-    <div className={`border-t border-t-[#141413] border-b border-b-[#d6d3cc] grid ${colClass} divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] items-stretch ${className}`}>
+    <div className={`border-t border-t-[#141413] grid ${colClass} divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] items-stretch ${className}`}>
       {steps.map((st, idx) => {
         const isSuccess =
           st.statusType === "success" || st.status === "改造完成";

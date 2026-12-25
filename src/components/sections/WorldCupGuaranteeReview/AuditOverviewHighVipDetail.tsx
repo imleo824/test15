@@ -120,7 +120,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
 
       {/* 开放纸面顶线三栏指标带 + 独立高 V 升级裁决红线带（消除嵌套卡片） */}
       <div className="space-y-5 tabular-nums">
-        <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1]">
+        <div className="border-t border-t-[#141413] pt-5 pb-2 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1]">
           <div className="space-y-1.5 pb-4 sm:pb-0 sm:pr-6">
             <div className="text-[14px] font-medium text-[#52504c]">VIP 6–10 累计禁用（2026 全年口径）</div>
             <div className="text-3xl sm:text-[32px] font-bold text-[#1a365d] tracking-tight leading-none">

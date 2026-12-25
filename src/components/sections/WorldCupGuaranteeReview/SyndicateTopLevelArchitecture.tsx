@@ -13,7 +13,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
         </p>
 
         {/* 简化 3 步核验流程 */}
-        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch tabular-nums">
+        <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch tabular-nums">
           <div className="py-3.5 md:pr-4 flex flex-col justify-center gap-0.5">
             <span className="text-[13px] font-semibold text-[#1a365d]">01 提款发起</span>
             <span className="text-[15px] font-bold text-[#141413]">会员提交提款申请</span>

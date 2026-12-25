@@ -42,7 +42,7 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "年内提报需求【待补充】个、上线【待补充】个；云盾体系于Q4[[已投入日常运行]]，人效、时效、质量、资产与灵活度[[五项指标与能力均有进展]]。",
+    "年内提报需求【待补充】个、上线【待补充】个；云盾体系于Q4[[已正式投入使用]]，人效、时效、质量、资产与灵活度[[五项指标与能力均有进展]]。",
   points: [],
 };
 
@@ -189,7 +189,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                       </div>
                     </div>
 
-                    <p className="text-[12.5px] text-[#52504c] leading-[1.58] pt-2.5 border-t border-[#f0ede6]">
+                    <p className="text-[12.5px] text-[#52504c] leading-[1.58] pt-1">
                       {highlightNumbers(card.note)}
                     </p>
                   </div>

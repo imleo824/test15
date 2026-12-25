@@ -233,7 +233,7 @@ export const SafetyComplianceSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <p className="text-[12.5px] text-[#52504c] leading-[1.58] pt-2.5 border-t border-[#f0ede6]">
+                  <p className="text-[12.5px] text-[#52504c] leading-[1.58] pt-1">
                     {highlightNumbers(card.note)}
                   </p>
                 </div>
@@ -241,7 +241,7 @@ export const SafetyComplianceSection: React.FC = () => {
             </div>
 
             {/* 三项核心趋势与构成图（独立单轴/同轴零起点图表，消除双轴失真） */}
-            <div className="report-exhibit-band border-t border-t-[#e7e4de] border-b border-b-[#d6d3cc] py-5 grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1]">
+            <div className="report-exhibit-band pt-2 grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1]">
               {safetyTrendPanels.map((panel) => (
                 <div
                   key={panel.index}

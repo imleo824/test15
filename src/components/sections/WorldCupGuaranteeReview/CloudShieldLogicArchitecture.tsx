@@ -3,11 +3,12 @@ import { highlightNumbers } from "./utils";
 
 const processNodes = [
   { step: "01", name: "预警上标" },
-  { step: "02", name: "风险分流" },
-  { step: "03", name: "派单初审" },
-  { step: "04", name: "触发复审" },
-  { step: "05", name: "违规预警" },
-  { step: "06", name: "案例复盘" },
+  { step: "02", name: "系统审核" },
+  { step: "03", name: "系统派单" },
+  { step: "04", name: "人工初审" },
+  { step: "05", name: "人工复审" },
+  { step: "06", name: "违规预警" },
+  { step: "07", name: "案例复盘" },
 ];
 
 const strategyPillars = [
@@ -32,7 +33,7 @@ const strategyPillars = [
     detail: "筛选高危与异常初审单，[[放款前拦截]]",
   },
   {
-    ref: "05",
+    ref: "06",
     name: "违规策略",
     detail: "放行后持续扫描，按等级[[预警或自动扣款]]",
   },
@@ -61,6 +62,29 @@ const governancePillars = [
   },
 ];
 
+const confidentialityNotes = [
+  {
+    id: "01",
+    title: "最小范围知晓",
+    desc: "规则严控知晓范围，[[禁止外传]]并存档。",
+  },
+  {
+    id: "02",
+    title: "四段权限隔离",
+    desc: "规则、分数等，[[无人掌握全部规则]]。",
+  },
+  {
+    id: "03",
+    title: "特征每周微调",
+    desc: "对照每周线上复盘结果，参数[[定期微调]]。",
+  },
+  {
+    id: "04",
+    title: "规则动态更新",
+    desc: "跟踪新型套利手法，按周[[动态更新]]。",
+  },
+];
+
 const TierElevationMark: React.FC<{ active: "top" | "mid" | "bot" }> = ({ active }) => (
   <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" className="shrink-0">
     <rect x="0" y="0" width="20" height="2.5" fill={active === "top" ? "#1a365d" : "#d6d3cc"} />
@@ -70,7 +94,7 @@ const TierElevationMark: React.FC<{ active: "top" | "mid" | "bot" }> = ({ active
 );
 
 const FlowArrow: React.FC = () => (
-  <div className="hidden lg:flex items-center justify-center w-4 shrink-0 text-[#1a365d]" aria-hidden="true">
+  <div className="hidden lg:flex items-center justify-center w-3 xl:w-4 shrink-0 text-[#1a365d]" aria-hidden="true">
     <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
       <line x1="0" y1="5" x2="12" y2="5" stroke="currentColor" strokeWidth="1" />
       <path d="M9 1.5L13 5L9 8.5" stroke="currentColor" strokeWidth="1" fill="none" />
@@ -104,9 +128,10 @@ const SupportBridge: React.FC<{ label: string; tone?: "accent" | "ink" }> = ({
 
 export const CloudShieldLogicArchitecture: React.FC = () => {
   return (
-    <div id="section-2.0-arch" className="space-y-2.5 scroll-mt-18">
-      {/* 标题行：直接落于 #fcfcfb 档案纸面，位于 1px 顶线之外 */}
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
+    <div id="section-2.0-arch" className="report-module-stack scroll-mt-18">
+      <div className="space-y-2.5">
+        {/* 标题行：直接落于 #fcfcfb 档案纸面，位于 1px 顶线之外 */}
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div className="flex flex-wrap items-baseline gap-2.5">
           <span className="text-[17px] font-bold text-[#141413] tracking-tight">
             云盾审核三层架构
@@ -137,20 +162,20 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
               </div>
             </div>
             <div className="text-[12.5px] text-[#52504c] lg:pt-2">
-              六步衔接 · 全程留痕
+              七步衔接 · 全程留痕
             </div>
           </div>
 
           <div className="lg:pl-6 flex flex-col justify-between gap-4">
-            {/* 六步 1px 白底线框流水节点 + 1px 箭头（从淡蓝灰底面微微浮出） */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr] gap-2.5 lg:gap-1 items-stretch">
+            {/* 七步 1px 白底线框流水节点 + 1px 箭头（从淡蓝灰底面微微浮出） */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr] gap-2.5 lg:gap-1 items-stretch">
               {processNodes.map((node, idx) => (
                 <React.Fragment key={node.step}>
-                  <div className="bg-[#fcfcfb] border border-[#cfd7e3] border-t border-t-[#1a365d] px-3 py-3 flex flex-col justify-center items-start min-w-0">
+                  <div className="bg-[#fcfcfb] border border-[#cfd7e3] border-t border-t-[#1a365d] px-2.5 xl:px-3 py-3 flex flex-col justify-center items-start min-w-0">
                     <span className="text-[12px] font-bold text-[#1a365d] leading-none">
                       {node.step}
                     </span>
-                    <span className="text-[15.5px] font-bold text-[#141413] mt-1.5 leading-tight whitespace-nowrap">
+                    <span className="text-[15px] xl:text-[15.5px] font-bold text-[#141413] mt-1.5 leading-tight whitespace-nowrap">
                       {node.name}
                     </span>
                   </div>
@@ -163,7 +188,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
             <p className="text-[13px] leading-[1.64] text-[#52504c]">
               <span className="font-semibold text-[#141413] mr-2">改造前问题</span>
               {highlightNumbers(
-                "上标与违规处理依赖[[群聊报备]]、人工切换后台，且缺少[[前置打标、复审与复盘]]，流程断节难追溯。"
+                "过去以[[线下审核为主]]，上标与违规处理依赖[[飞机群对接]]，且缺少[[复审与复盘]]，流程断节难追溯。"
               )}
             </p>
           </div>
@@ -288,6 +313,36 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
               )}
             </p>
           </div>
+        </div>
+      </div>
+      </div>
+
+      {/* 体系规则保密与动态校准机制：位于云盾审核三层架构下方 */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <span className="text-[15.5px] font-bold text-[#141413] tracking-tight">
+            体系运行保障 · 规则保密与动态微调
+          </span>
+          <span className="text-[13.5px] text-[#52504c]">
+            四段隔离 · 定期校准
+          </span>
+        </div>
+
+        <div className="border-t border-t-[#141413] pt-4 pb-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#ebe8e1]">
+          {confidentialityNotes.map((item) => (
+            <div
+              key={item.id}
+              className="py-2 sm:py-1 lg:px-5 first:lg:pl-0 last:lg:pr-0 space-y-1 text-[14px] leading-[1.68]"
+            >
+              <div className="font-bold text-[#141413] tabular-nums">
+                <span className="text-[#1a365d] font-semibold mr-1.5">{item.id}</span>
+                {item.title}
+              </div>
+              <p className="text-[#52504c]">
+                {highlightNumbers(item.desc)}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </div>

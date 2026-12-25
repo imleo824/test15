@@ -469,7 +469,7 @@ export const AnnualSummarySection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.74] font-normal">
             {highlightNumbers(
-              "推进考核、系统与安全改造前，先明确评估口径与分工边界，[[避免方向偏差带来无效投入]]。"
+              "推进考核、系统与安全改造前，先明确全新的风控理念，否则方向不对[[都是无效投入]]。"
             )}
           </p>
         </div>
@@ -750,7 +750,7 @@ export const AnnualSummarySection: React.FC = () => {
           <div className="text-[13px] font-bold tracking-[0.04em] text-[#52504c]">
             统计口径说明（0.2 全盘指标基准）
           </div>
-          <dl className="border-t border-b border-[#e7e4de] divide-y divide-[#f0ede6] text-[13.5px] leading-[1.68]">
+          <dl className="border-t border-[#d6d3cc] divide-y divide-[#f0ede6] text-[13.5px] leading-[1.68]">
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">人数口径</dt>
               <dd className="text-[#52504c] report-no-underline">

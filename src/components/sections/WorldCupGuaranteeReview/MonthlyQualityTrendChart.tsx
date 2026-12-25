@@ -459,7 +459,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       bodyHeight="h-auto"
       footnote="注：系统差错属于属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 40%。"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-3 divide-y divide-[#ebe8e1] lg:divide-y-0 lg:divide-x lg:divide-[#ebe8e1] border-t border-b border-[#e7e4de]">
+      <div className="grid grid-cols-1 lg:grid-cols-3 divide-y divide-[#ebe8e1] lg:divide-y-0 lg:divide-x lg:divide-[#ebe8e1] pt-1">
         {panels.map((config) => (
           <DimensionComboPanel key={config.key} config={config} />
         ))}
