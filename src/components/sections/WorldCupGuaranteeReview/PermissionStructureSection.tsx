@@ -16,9 +16,9 @@ const permissionItems: PermissionItem[] = [
   {
     id: 1,
     name: "绑定关系权限",
-    status: "试点已上线（WH）",
+    status: "试点已上线（维护）",
     statusTone: "pilot",
-    applicableScope: "维护部（WH）及特定沟通岗",
+    applicableScope: "维护部门及特定沟通岗",
     rule: "配置标签并启用后[[仅查绑定玩家]]，非绑定会员系统直接拦截。",
   },
   {
@@ -108,10 +108,10 @@ export const PermissionStructureSection: React.FC = () => {
         </div>
       </div>
 
-      {/* 首个试点示意图：维护部门用户维度鉴权（WH）——核心突破专项说明 + 双账本对照 */}
+      {/* 首个试点示意图：维护部门用户维度鉴权——核心突破专项说明 + 双账本对照 */}
       <div id="section-4.1-pilot" className="scroll-mt-18 space-y-4">
         <ReportSubsectionHeader
-          title="试点示意 · 维护部门（WH）绑定关系鉴权"
+          title="试点示意 · 维护部门绑定关系鉴权"
           rightContent="核心突破 · 从「控模块」跨入「控对象（能查谁）」"
         />
 
@@ -126,7 +126,7 @@ export const PermissionStructureSection: React.FC = () => {
             </div>
             <p className="text-[13.5px] text-[#52504c] leading-[1.68]">
               {highlightNumbers(
-                "以往权限仅能控制功能菜单与字段可见性；WH 试点首次在后台查询链路引入[[账号标签 ↔ 会员归属标签]]强制比对，实现从「控功能」向「控对象」的底层跃迁。"
+                "以往权限仅能控制功能菜单与字段可见性；维护试点首次在后台查询链路引入[[账号标签 ↔ 会员归属标签]]强制比对，实现从「控功能」向「控对象」的底层跃迁。"
               )}
             </p>
           </div>

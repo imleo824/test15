@@ -1,6 +1,6 @@
 import React from "react";
-import { highlightNumbers, ANNUAL_SUMMARY_NODES } from "./utils";
-import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
+import { highlightNumbers } from "./utils";
+import { ReportSectionHeader } from "../../ReportSections";
 
 interface MetricLedgerRow {
   metricName: string;
@@ -464,10 +464,7 @@ export const AnnualSummarySection: React.FC = () => {
     <div id="section-annual-summary" className="report-chapter-content">
       {/* 0.1 年初：推动三个理念变化 — 两栏转型过渡账本（理念转型与现在做法合一 | 为什么变） */}
       <div id="section-0.1" className="report-module-stack scroll-mt-18">
-        <ReportSectionHeader
-          title="0.1 年初：推动三个理念变化"
-          rightContent={<SectionTrail nodes={ANNUAL_SUMMARY_NODES} currentIndex={0} />}
-        />
+        <ReportSectionHeader title="0.1 年初：推动三个理念变化" />
 
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.74] font-normal">
@@ -480,11 +477,11 @@ export const AnnualSummarySection: React.FC = () => {
         {/* 统一理念转型对照矩阵：两栏 Booktabs 结构（理念转型与现在做法 | 为什么变） */}
         <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
           {/* 桌面端统一表头 */}
-          <div className="hidden lg:grid lg:grid-cols-[440px_minmax(0,1fr)] lg:divide-x lg:divide-[#e5e2da] border-b border-b-[#141413] text-[13px] font-bold tracking-[0.04em]">
-            <div className="py-2.5 pr-7 text-[#1a365d]">
+          <div className="hidden lg:grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:divide-x lg:divide-[#e5e2da] border-b border-b-[#141413] text-[13.5px] font-bold tracking-[0.04em]">
+            <div className="py-3 pr-8 text-[#1a365d]">
               理念转型与现在做法
             </div>
-            <div className="py-2.5 pl-7 text-[#52504c]">
+            <div className="py-3 pl-8 text-[#52504c]">
               为什么变
             </div>
           </div>
@@ -496,83 +493,83 @@ export const AnnualSummarySection: React.FC = () => {
                 key={concept.index}
                 id={concept.anchorId}
                 aria-label={`理念 ${concept.index}：${concept.name}`}
-                className="grid grid-cols-1 lg:grid-cols-[440px_minmax(0,1fr)] lg:divide-x lg:divide-[#e5e2da] items-stretch scroll-mt-18"
+                className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:divide-x lg:divide-[#e5e2da] items-stretch scroll-mt-18"
               >
                 {/* 1. 合并列：纵向范式演进轴（□ 原重心 ──▶ ■ 新理念 · 现在做法） */}
-                <div className="py-5 lg:py-6 lg:pr-7 flex flex-col justify-start gap-2.5 border-b border-[#eeebe4] lg:border-b-0">
-                  <div className="text-[12px] font-bold tracking-[0.06em] text-[#1a365d] tabular-nums">
+                <div className="py-6 lg:py-7 lg:pr-8 flex flex-col justify-start gap-3.5 border-b border-[#eeebe4] lg:border-b-0">
+                  <div className="text-[13px] font-bold tracking-[0.06em] text-[#1a365d] tabular-nums">
                     理念 {concept.index}
                   </div>
 
                   {/* 纵向两段演进结构 */}
                   <div className="flex flex-col">
                     {/* 阶段一：原重心（退后灰阶基准） */}
-                    <div className="grid grid-cols-[18px_minmax(0,1fr)] gap-x-3">
+                    <div className="grid grid-cols-[22px_minmax(0,1fr)] gap-x-3.5">
                       <div className="flex flex-col items-center">
                         <span
-                          className="mt-1.5 h-2 w-2 border-[1.5px] border-[#8a857d] bg-[#fcfcfb] shrink-0"
+                          className="mt-1.5 h-2.5 w-2.5 border-[1.5px] border-[#8a857d] bg-[#fcfcfb] shrink-0"
                           aria-hidden="true"
                         />
                         <svg
-                          viewBox="0 0 10 26"
-                          className="w-2.5 h-6.5 my-0.5 overflow-visible shrink-0"
+                          viewBox="0 0 12 30"
+                          className="w-3 h-7.5 my-1 overflow-visible shrink-0"
                           aria-hidden="true"
                         >
                           <line
-                            x1="5"
+                            x1="6"
                             y1="0"
-                            x2="5"
-                            y2="21"
+                            x2="6"
+                            y2="24"
                             stroke="#1a365d"
-                            strokeWidth="1.35"
-                            strokeDasharray="2.5 2"
+                            strokeWidth="1.5"
+                            strokeDasharray="3 2.2"
                           />
                           <polyline
-                            points="2,18 5,22.5 8,18"
+                            points="2.5,20.5 6,25.5 9.5,20.5"
                             fill="none"
                             stroke="#1a365d"
-                            strokeWidth="1.4"
+                            strokeWidth="1.5"
                             strokeLinecap="square"
                             strokeLinejoin="miter"
                           />
                         </svg>
                       </div>
-                      <div className="pb-2 flex items-baseline gap-2.5 min-w-0">
-                        <span className="text-[11.5px] font-semibold tracking-[0.04em] text-[#7c7870] shrink-0">
+                      <div className="pb-2.5 flex items-baseline gap-3 min-w-0">
+                        <span className="text-[12.5px] font-semibold tracking-[0.04em] text-[#7c7870] shrink-0">
                           原重心
                         </span>
-                        <span className="text-[15px] font-medium text-[#66635e] leading-snug">
+                        <span className="text-[17px] font-medium text-[#66635e] leading-snug">
                           {concept.fromLabel}
                         </span>
                       </div>
                     </div>
 
                     {/* 阶段二：新理念 + 现在做法（普鲁士蓝主锚点） */}
-                    <div className="grid grid-cols-[18px_minmax(0,1fr)] gap-x-3">
+                    <div className="grid grid-cols-[22px_minmax(0,1fr)] gap-x-3.5">
                       <div className="flex flex-col items-center">
                         <span
-                          className="mt-1.5 h-2.5 w-2.5 bg-[#1a365d] shrink-0"
+                          className="mt-2 h-3 w-3 bg-[#1a365d] shrink-0"
                           aria-hidden="true"
                         />
                         <span
-                          className="w-[1.5px] flex-1 mt-1 bg-[#1a365d]/25"
+                          className="w-[1.5px] flex-1 mt-1.5 bg-[#1a365d]/25"
                           aria-hidden="true"
                         />
                       </div>
 
-                      <div className="space-y-2.5 min-w-0">
-                        <div className="flex items-baseline gap-2.5">
-                          <span className="text-[11.5px] font-bold tracking-[0.04em] text-[#1a365d] shrink-0">
+                      <div className="space-y-3.5 min-w-0">
+                        <div className="flex items-baseline gap-3">
+                          <span className="text-[13px] font-bold tracking-[0.04em] text-[#1a365d] shrink-0">
                             新理念
                           </span>
-                          <h4 className="font-display text-[18px] font-bold text-[#141413] leading-none">
+                          <h4 className="font-display text-[22px] sm:text-[24px] font-bold text-[#141413] leading-none tracking-tight">
                             {concept.toLabel}
                           </h4>
                         </div>
 
                         {/* 现在做法：整合为一句完整陈述，不再拆分标题换行 */}
-                        <div className="border-l-2 border-[#1a365d] bg-[#f4f7fb]/85 pl-3.5 pr-3 py-2.5">
-                          <p className="text-[13.5px] text-[#262523] leading-[1.68]">
+                        <div className="border-l-[2.5px] border-[#1a365d] bg-[#f4f7fb]/90 pl-4 pr-4 py-3">
+                          <p className="text-[15px] text-[#262523] leading-[1.7]">
                             <span className="font-bold text-[#1a365d] mr-1">现在做法：</span>
                             {highlightNumbers(concept.nowPractice)}
                           </p>
@@ -583,24 +580,24 @@ export const AnnualSummarySection: React.FC = () => {
                 </div>
 
                 {/* 2. 为什么变（一句导语 + 三个维度说明） */}
-                <div className="py-5 lg:py-6 lg:pl-7 flex flex-col justify-start gap-3.5">
-                  <span className="lg:hidden text-[12px] font-bold tracking-[0.04em] text-[#52504c]">
+                <div className="py-6 lg:py-7 lg:pl-8 flex flex-col justify-start gap-3.5">
+                  <span className="lg:hidden text-[12.5px] font-bold tracking-[0.04em] text-[#52504c]">
                     为什么变
                   </span>
-                  <p className="text-[15.5px] font-semibold text-[#141413] leading-[1.55]">
+                  <p className="text-[16px] font-semibold text-[#141413] leading-[1.55]">
                     {highlightNumbers(concept.problemTitle)}
                   </p>
-                  <ol className="space-y-3 text-[13.5px] leading-[1.66] tabular-nums">
+                  <ol className="space-y-3 text-[14px] leading-[1.68] tabular-nums">
                     {concept.whyPoints.map((pt) => (
                       <li
                         key={`${concept.index}-${pt.label}`}
                         className="grid grid-cols-[20px_minmax(0,1fr)] gap-x-2.5 items-baseline"
                       >
-                        <span className="text-[12px] font-bold text-[#66635e] tabular-nums">
+                        <span className="text-[12.5px] font-bold text-[#66635e] tabular-nums">
                           {pt.num}
                         </span>
                         <div className="space-y-0.5 min-w-0">
-                          <div className="text-[14px] font-bold text-[#141413] leading-[1.45]">
+                          <div className="text-[14.5px] font-bold text-[#141413] leading-[1.45]">
                             {pt.label}
                           </div>
                           <p className="text-[#52504c]">
@@ -620,10 +617,7 @@ export const AnnualSummarySection: React.FC = () => {
 
       {/* 0.2 全年：核心指标完成情况 — Q1–Q4 单表合一账本（含环比好坏箭头） */}
       <div id="section-0.2" className="report-module-stack scroll-mt-18">
-        <ReportSectionHeader
-          title="0.2 全年：核心指标完成情况"
-          rightContent={<SectionTrail nodes={ANNUAL_SUMMARY_NODES} currentIndex={1} />}
-        />
+        <ReportSectionHeader title="0.2 全年：核心指标完成情况" />
 
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">

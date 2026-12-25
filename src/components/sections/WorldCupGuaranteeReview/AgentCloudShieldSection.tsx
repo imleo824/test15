@@ -151,14 +151,8 @@ const dispatchComparisonRows = [
   {
     id: "03",
     item: "修改留痕",
-    before: "派单调整或状态修改多在群聊口头处理，过程无记录，事后难以溯源核查",
-    now: "所有派单调整与参数修改[[线上全程留痕]]，自动记录修改前后内容、操作人与修改时间",
-  },
-  {
-    id: "04",
-    item: "修改审核人",
-    before: "更换审核人缺少统一权限限制，转派随意且未留存调整依据",
-    now: "[[严格控制修改审核人权限]]（仅限授权管理角色），每次改派[[强制记录原/新审核人、修改人及原因并留痕]]",
+    before: "派单调整、更换审核人或状态修改多在群聊口头处理，缺少统一权限限制与依据记录，事后难溯源",
+    now: "[[严格控制修改审核人权限]]（仅限授权管理角色），所有派单调整、改派与参数修改[[线上全程留痕]]，强制记录原/新审核人、修改人、时间及原因",
   },
 ];
 
@@ -389,7 +383,7 @@ const renderAgentMatrixCell = (status: AgentCoverageStatus) => {
   return (
     <div className="h-full w-full bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb] flex items-center justify-center gap-1.5 py-1.5 px-2">
       <AgentHarveyBall status={2} size={14} />
-      <span className="text-[12.5px] font-semibold leading-none whitespace-nowrap">极佳</span>
+      <span className="text-[12.5px] font-semibold leading-none whitespace-nowrap">支持</span>
     </div>
   );
 };
@@ -411,15 +405,28 @@ const negativePlayScenarios = [
   {
     id: "场景二",
     title: "站内站点之间",
-    tag: "同平台可完整溯源",
+    tag: "跨站可关联溯源",
     accent: "text-[#1a365d]",
     topBorder: "border-t border-t-[#141413]",
-    memberNode: "内部 A 站点赢钱",
-    agentNode: "内部 B 站点拿佣金",
+    memberNode: "内部 A 站赢钱",
+    agentNode: "内部 B 站拿佣金",
     agentTone: "text-[#1a365d]",
     arrowColor: "bg-[#1a365d]",
-    boundary: "A/B 两站同属内部体系 · 可直接关联设备/IP/资金核查",
-    desc: "赢钱与拿佣均发生于内部站点，可依托站内全量数据完整溯源。",
+    boundary: "A/B 两站同属内部体系 · 可关联设备/IP/资金核查",
+    desc: "赢钱与拿佣均发生于内部不同站点，可依托跨站全量数据溯源。",
+  },
+  {
+    id: "场景三",
+    title: "同站两条代理线",
+    tag: "单站可全量直查",
+    accent: "text-[#1a365d]",
+    topBorder: "border-t border-t-[#141413]",
+    memberNode: "同站 A 线赢钱",
+    agentNode: "同站 B 线拿佣金",
+    agentTone: "text-[#1a365d]",
+    arrowColor: "bg-[#1a365d]",
+    boundary: "双代理线同处单站内 · 可直接比对同场对打与关联",
+    desc: "同一站点内借由两条代理线分别承接赢钱与负盈利套佣，账变与注单口径完全一致。",
   },
 ];
 
@@ -856,7 +863,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#262523]">
                     <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
                       <AgentHarveyBall status={2} size={13} />
-                      <span>极佳</span>
+                      <span>支持</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-[#141413]">
                       <AgentHarveyBall status={1} size={13} />
@@ -874,7 +881,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 </div>
                 <p className="text-[14px] text-[#52504c] leading-[1.6]">
                   {highlightNumbers(
-                    "3 × 5 矩阵已上线 [[11 项]]能力（极佳 6 / 可优 5），两类刷子可依托 01–03 特征自动识别、[[常规刷量难绕过]]，剩余 [[2 处]]待增聚焦关联特征与「[[代理打负]]」，是提质增效的核心底座。"
+                    "3 × 5 矩阵已上线 [[11 项]]能力（支持 6 / 可优 5），两类刷子可依托 01–03 特征自动识别、[[常规刷量难绕过]]，剩余 [[2 处]]待增聚焦关联特征与「[[代理打负]]」，是提质增效的核心底座。"
                   )}
                 </p>
               </div>
@@ -907,12 +914,8 @@ export const AgentCloudShieldSection: React.FC = () => {
                             : "px-1.5";
                         return (
                           <th key={col.step} className={`py-2.5 ${padClass} text-center`}>
-                            <div
-                              className={`text-[12px] font-semibold leading-none ${
-                                col.status === 2 ? "text-[#1a365d]" : "text-[#52504c]"
-                              }`}
-                            >
-                              {col.step}·{col.statusTag}
+                            <div className="text-[12px] font-semibold text-[#66635e] leading-none">
+                              {col.step}
                             </div>
                             <div className="text-[15px] font-bold text-[#141413] mt-1 leading-tight whitespace-nowrap">
                               {col.title}
@@ -951,7 +954,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                                 </span>
                               </div>
                               <span className="text-[11.5px] font-semibold text-[#52504c] tabular-nums">
-                                极佳 {stable}/{applicable}
+                                支持 {stable}/{applicable}
                               </span>
                             </div>
                             <div className="text-[12px] text-[#52504c] leading-tight mt-0.5 whitespace-nowrap">
@@ -1031,13 +1034,13 @@ export const AgentCloudShieldSection: React.FC = () => {
 
           <div className="space-y-2.5">
             <div className="text-[14px] font-semibold text-[#52504c]">
-              两类重点研究场景
+              三类重点研究场景
             </div>
-            <div className="border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
+            <div className="border-t border-t-[#141413] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch">
               {negativePlayScenarios.map((sc) => (
                 <div
                   key={sc.id}
-                  className="py-5 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-3.5"
+                  className="py-5 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between gap-3.5"
                 >
                   <div className="space-y-3.5">
                     <div className="flex items-baseline justify-between gap-2">

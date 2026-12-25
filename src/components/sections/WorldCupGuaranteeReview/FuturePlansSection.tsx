@@ -62,7 +62,7 @@ const committedTracks: CommittedTrack[] = [
     status: "试点上线 · 待推全",
     statusTone: "pending",
     actions: [
-      "WH 试点「[[绑定关系]]」推至全站沟通岗",
+      "维护试点「[[绑定关系]]」推至全站沟通岗",
       "建设「[[按单开权]]」能力（接单临时开通、完结即收回）",
     ],
     goalHeadline: "按绑定查客户 · 按单开权、完结收回",

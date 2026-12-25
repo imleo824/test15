@@ -21,7 +21,7 @@ type GameTechKey =
  * - "none": 暂不涉及（—）
  * - "pending": 暂未覆盖（○ 待增）
  * - 1: 支持可优（◐ 可优）
- * - 2: 极佳可用（● 极佳）
+ * - 2: 支持可用（● 支持）
  */
 type CoverageStatus = "none" | "pending" | 1 | 2;
 
@@ -230,7 +230,7 @@ const MatrixLegend: React.FC = () => (
   <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#262523]">
     <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
       <HarveyBall status={2} size={13} />
-      <span>极佳</span>
+      <span>支持</span>
     </span>
     <span className="inline-flex items-center gap-1.5 text-[#141413]">
       <HarveyBall status={1} size={13} />
@@ -280,7 +280,7 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
     <div className="h-full w-full bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
       <HarveyBall status={2} size={isPillar ? 20 : 15} />
       <span className="text-[12px] font-semibold leading-none tabular-nums whitespace-nowrap">
-        {typeof degree === "number" ? `${degree}%` : "极佳"}
+        {typeof degree === "number" ? `${degree}%` : "支持"}
       </span>
     </div>
   );
@@ -329,7 +329,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           </div>
           <p className="text-[14px] text-[#52504c] leading-[1.6]">
             {highlightNumbers(
-              "8 类游戏 × 16 维风险已上线 [[36 项]]能力（极佳 17 / 可优 19），6 项通用规则全部极佳可用，剩余 [[9 处]]待增集中于多钱与跨站跨馆；多维叠加下[[作弊极难绕过]]，是保障[[人效、时效与质量]]的核心底座。"
+              "8 类游戏 × 16 维风险已上线 [[36 项]]能力（支持 17 / 可优 19），6 项通用规则全部支持，剩余 [[9 处]]待增集中于多钱与跨站跨馆；多维叠加下[[作弊极难绕过]]，是保障[[人效、时效与质量]]的核心底座。"
             )}
           </p>
         </div>

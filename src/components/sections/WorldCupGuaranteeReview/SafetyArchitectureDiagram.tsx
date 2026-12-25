@@ -22,9 +22,9 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     anchor: "#section-4.1",
     problem: "原权限仅对应「[[具体信息与模块]]」，未限制「[[能查谁]]」，开通模块即可查全站会员。",
     change: "新增「[[绑定关系、凭单查询]]」两档对象级鉴权，按绑定查客户、接单临时开通。",
-    outcome: "WH 试点跑通「[[按绑定查会员]]」对象级拦截，从源头收窄敏感资料接触面。",
+    outcome: "维护试点跑通「[[按绑定查会员]]」对象级拦截，从源头收窄敏感资料接触面。",
     status: "可加强",
-    statusDetail: "WH 绑定试点已上线 · 凭单待上线（27 Q1）",
+    statusDetail: "维护绑定试点已上线 · 凭单待上线（27 Q1）",
   },
   {
     level: "L1",

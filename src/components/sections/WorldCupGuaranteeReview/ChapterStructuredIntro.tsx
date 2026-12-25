@@ -7,10 +7,9 @@ const getChapterStageNodes = (prefix: string, includeNextFocus = true): SectionT
     { label: "01 面临问题", href: `#section-${prefix}-problems` },
     { label: "02 解决策略", href: `#section-${prefix}-strategies` },
     { label: "03 阶段成果", href: `#section-${prefix}-outcomes` },
-    { label: "04 详细说明", href: `#section-${prefix}-details` },
   ];
   if (includeNextFocus) {
-    nodes.push({ label: "05 后续重点", href: `#section-${prefix}-next-focus` });
+    nodes.push({ label: "04 后续重点", href: `#section-${prefix}-next-focus` });
   }
   return nodes;
 };
@@ -153,8 +152,6 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
   outcomes,
   strategyChildren,
   outcomeChildren,
-  detailLinks,
-  detailSummary,
   detailChildren,
   includeNextFocus = true,
 }) => {
@@ -199,54 +196,8 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
         {outcomeChildren}
       </StageBlock>
 
-      {/* 04 详细说明 */}
-      <section
-        id={`section-${sectionIdPrefix}-details`}
-        className="scroll-mt-18 report-module-stack"
-      >
-        <ReportSectionHeader
-          className="pb-2.5 border-b border-[#d6d3cc]"
-          title={
-            <span className="inline-flex items-baseline gap-2.5 tabular-nums">
-              <span className="text-[#141413]">04</span>
-              <span>详细说明</span>
-            </span>
-          }
-          rightContent={<SectionTrail nodes={stageTrailNodes} currentIndex={3} />}
-        />
-
-        {(detailSummary || (detailLinks && detailLinks.length > 0)) && (
-          <div className="report-thesis-rule space-y-2.5">
-            {detailSummary && (
-              <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-                {highlightNumbers(detailSummary)}
-              </p>
-            )}
-
-            {detailLinks && detailLinks.length > 0 && (
-              <nav aria-label="本章详细说明导航" className="flex flex-wrap items-baseline gap-y-1.5 text-[13.5px] sm:text-[14px] font-medium tabular-nums">
-                {detailLinks.map((link, idx) => (
-                  <React.Fragment key={link.href}>
-                    {idx > 0 && (
-                      <span className="mx-2 sm:mx-2.5 text-[#8a857d] select-none" aria-hidden="true">
-                        ·
-                      </span>
-                    )}
-                    <a
-                      href={link.href}
-                      className="text-[#1a365d] hover:text-[#141413] no-underline whitespace-nowrap"
-                    >
-                      {link.label}
-                    </a>
-                  </React.Fragment>
-                ))}
-              </nav>
-            )}
-          </div>
-        )}
-
-        {detailChildren && <div>{detailChildren}</div>}
-      </section>
+      {/* 直接衔接本章具体小节内容（移除 04 详细说明过渡标题与导语） */}
+      {detailChildren ? <div>{detailChildren}</div> : null}
     </div>
   );
 };
@@ -269,15 +220,15 @@ export const ChapterNextFocusSection: React.FC<ChapterNextFocusSectionProps> = (
 
   return (
     <section id={sectionId} className="scroll-mt-18 report-module-stack tabular-nums">
-      {/* 05 后续重点 */}
+      {/* 04 后续重点 */}
       <ReportSectionHeader
         title={
           <span className="inline-flex items-baseline gap-2.5 tabular-nums">
-            <span className="text-[#141413]">05</span>
+            <span className="text-[#141413]">04</span>
             <span>后续重点</span>
           </span>
         }
-        rightContent={<SectionTrail nodes={stageTrailNodes} currentIndex={4} />}
+        rightContent={<SectionTrail nodes={stageTrailNodes} currentIndex={3} />}
       />
 
       <div className="report-thesis-rule">
