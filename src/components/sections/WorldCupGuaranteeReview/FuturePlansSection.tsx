@@ -165,7 +165,7 @@ export const FuturePlansSection: React.FC = () => {
             {/* 桌面端统一表头 */}
             <div className="hidden lg:grid lg:grid-cols-[270px_minmax(0,1.05fr)_minmax(0,1fr)] lg:divide-x lg:divide-[#ebe8e1] border-b border-b-[#141413] text-[13px] font-bold tracking-[0.04em]">
               <div className="py-2.5 pr-5 text-[#141413]">主线与核心目标</div>
-              <div className="py-2.5 px-6 text-[#52504c]">重点动作与收口要求</div>
+              <div className="py-2.5 px-6 text-[#52504c]">重点动作</div>
               <div className="py-2.5 pl-6 text-[#1a365d]">2027 推进节奏</div>
             </div>
 
@@ -177,43 +177,38 @@ export const FuturePlansSection: React.FC = () => {
                     key={track.index}
                     className="grid grid-cols-1 lg:grid-cols-[270px_minmax(0,1.05fr)_minmax(0,1fr)] lg:divide-x lg:divide-[#ebe8e1] items-stretch"
                   >
-                    {/* 1. 左栏：主线识别 + 视觉锚点目标 */}
-                    <div className="py-4 sm:py-5 lg:pr-5 flex flex-col justify-between gap-3 border-b border-[#eeebe4] lg:border-b-0">
-                      <div className="space-y-1.5">
-                        <div className="flex items-baseline justify-between gap-2">
-                          <div className="text-[15.5px] sm:text-[16px] font-bold text-[#141413]">
-                            <span
-                              className={`text-[13px] font-bold mr-2 ${
-                                isPending ? "text-[#52504c]" : "text-[#1a365d]"
-                              }`}
-                            >
-                              {track.index}
-                            </span>
-                            {track.name}
-                          </div>
+                    {/* 1. 左栏：主线名称、核心指标与收口要求 */}
+                    <div className="py-4 sm:py-5 lg:pr-5 flex flex-col justify-start gap-2.5 border-b border-[#eeebe4] lg:border-b-0">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <div className="text-[15.5px] sm:text-[16px] font-bold text-[#141413]">
                           <span
-                            className={`text-[12.5px] font-semibold whitespace-nowrap ${
+                            className={`text-[13px] font-bold mr-2 ${
                               isPending ? "text-[#52504c]" : "text-[#1a365d]"
                             }`}
                           >
-                            {track.status}
+                            {track.index}
                           </span>
+                          {track.name}
                         </div>
-
-                        <div className="text-[20px] sm:text-[22px] font-bold text-[#1a365d] leading-tight tracking-tight pt-1">
-                          {track.headlineMetric}
-                        </div>
-                        <div className="text-[13px] text-[#52504c] leading-snug">
-                          {track.headlineSub}
-                        </div>
+                        <span
+                          className={`text-[12.5px] font-semibold whitespace-nowrap ${
+                            isPending ? "text-[#52504c]" : "text-[#1a365d]"
+                          }`}
+                        >
+                          {track.status}
+                        </span>
                       </div>
 
-                      <div className="text-[12.5px] text-[#66635e] pt-1 lg:pt-2 border-t border-[#f0ede6] lg:border-t-0">
-                        {track.cadenceSummary}
+                      <div className="text-[20px] sm:text-[22px] font-bold text-[#1a365d] leading-tight tracking-tight">
+                        {track.headlineMetric}
                       </div>
+
+                      <p className="text-[13.5px] text-[#52504c] leading-[1.66]">
+                        {highlightNumbers(track.target)}
+                      </p>
                     </div>
 
-                    {/* 2. 中栏：重点动作与收口要求 */}
+                    {/* 2. 中栏：重点动作 */}
                     <div className="py-4 sm:py-5 lg:px-6 flex flex-col justify-start gap-2.5 border-b border-[#eeebe4] lg:border-b-0">
                       <div className="text-[15px] sm:text-[15.5px] font-bold text-[#141413] leading-snug">
                         {track.focusLabel}
@@ -231,10 +226,6 @@ export const FuturePlansSection: React.FC = () => {
                           </li>
                         ))}
                       </ul>
-                      <p className="text-[13.5px] text-[#52504c] leading-[1.66] pt-1 border-t border-[#f0ede6]">
-                        <span className="font-semibold text-[#141413] mr-1.5">收口要求</span>
-                        {highlightNumbers(track.target)}
-                      </p>
                     </div>
 
                     {/* 3. 右栏：2027 季度推进节奏（统一一行一季度列表） */}

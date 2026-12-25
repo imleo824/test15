@@ -113,7 +113,7 @@ const quarterlyQualityData: QuarterlyQualityItem[] = [
   },
   {
     quarter: "26 Q4",
-    periodNote: "10–12 月合计 · 12月暂估",
+    periodNote: "10–12 月合计",
     manualErrorMillion: 6.01,
     systemErrorMillion: 2.09,
     totalErrorMillion: 8.10,

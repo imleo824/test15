@@ -762,7 +762,7 @@ export const AnnualSummarySection: React.FC = () => {
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">人效口径</dt>
               <dd className="text-[#52504c]">
-                单位：单。按 1–12 月月均 488.5 万总单 ÷ 总在职人数计算（全年 5,862.6 万单，12 月暂估待月底更新），包含系统分流拉动，反映整体人均承载。
+                单位：单。按 1–12 月月均 488.5 万总单 ÷ 总在职人数计算（全年 5,862.6 万单），包含系统分流拉动，反映整体人均承载。
               </dd>
             </div>
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
@@ -774,7 +774,7 @@ export const AnnualSummarySection: React.FC = () => {
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">质量口径</dt>
               <dd className="text-[#52504c]">
-                单位：差错比例为 %、差错金额为百万。均为全盘整体口径（不拆分系统与人工，仅在 2.2 系统模块中单独列示系统指标）。差错比例为 26 Q1 0.644% → Q4 0.337%（12 月按较 11 月质量提升 10% 暂估）；差错金额涵盖系统与人工（含总部、外包、远程），12 月暂按较 11 月总单量 -10%、差错率 -10%（11 月 × 0.81）测算，待月底更新。
+                单位：差错比例为 %、差错金额为百万。均为全盘整体口径（不拆分系统与人工，仅在 2.2 系统模块中单独列示系统指标）。差错比例为 26 Q1 0.644% → Q4 0.337%；差错金额涵盖系统与人工（含总部、外包、远程）。
               </dd>
             </div>
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">

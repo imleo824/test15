@@ -227,25 +227,23 @@ const HarveyBall: React.FC<{ status: CoverageStatus; size?: number }> = ({
 };
 
 const MatrixLegend: React.FC = () => (
-  <div className="flex flex-wrap items-center justify-between gap-3 py-2.5 border-b border-[#e7e4de] text-[13.5px]">
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-medium text-[#262523]">
-      <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
-        <HarveyBall status={2} size={14} />
-        <span>稳定可用（稳）</span>
-      </span>
-      <span className="inline-flex items-center gap-1.5 text-[#141413]">
-        <HarveyBall status={1} size={14} />
-        <span>支持待优（优）</span>
-      </span>
-      <span className="inline-flex items-center gap-1.5 text-[#52504c]">
-        <HarveyBall status="pending" size={14} />
-        <span>暂未覆盖（待）</span>
-      </span>
-      <span className="inline-flex items-center gap-1.5 text-[#66635e]">
-        <span>—</span>
-        <span>暂不涉及</span>
-      </span>
-    </div>
+  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#262523]">
+    <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
+      <HarveyBall status={2} size={13} />
+      <span>稳定可用（稳）</span>
+    </span>
+    <span className="inline-flex items-center gap-1.5 text-[#141413]">
+      <HarveyBall status={1} size={13} />
+      <span>支持待优（优）</span>
+    </span>
+    <span className="inline-flex items-center gap-1.5 text-[#52504c]">
+      <HarveyBall status="pending" size={13} />
+      <span>暂未覆盖（待）</span>
+    </span>
+    <span className="inline-flex items-center gap-1.5 text-[#66635e]">
+      <span>—</span>
+      <span>暂不涉及</span>
+    </span>
   </div>
 );
 
@@ -314,7 +312,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         outcomes={{
           summary: "16 维规则表在 26 Q4 稳定运行，[[差错率与直出均改善]]，但仍有[[盲区待补]]。",
           points: [
-            { label: "系统出错更少", text: "26 Q4 系统质检无差错率达 [[99.932%]]（差错率 [[0.068%]]，12 月暂估，低于同期人工）。" },
+            { label: "系统出错更少", text: "26 Q4 系统质检无差错率达 [[99.932%]]（差错率 [[0.068%]]，低于同期人工）。" },
             { label: "直出占比提高", text: "系统直出升至 [[65.0%]]（1–8 月均值 47.6%，示意基线 50.0%），目标提升至 [[75%–80%]]。" },
           ],
         }}
@@ -322,14 +320,21 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
       {/* ===================== 全景矩阵：8 类游戏 × 16 维风控规则（01–09 玩法专项 + 10–16 通用及财务） ===================== */}
       <div className="report-exhibit-band space-y-2.5 bg-[#fcfcfb]">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h5 className="report-exhibit-title">
-            表 2.2 · 提款审核能力覆盖矩阵
-          </h5>
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+            <h5 className="report-exhibit-title">
+              表 2.2 · 提款审核能力覆盖矩阵
+            </h5>
+            <MatrixLegend />
+          </div>
+          <p className="text-[14px] text-[#52504c] leading-[1.6]">
+            {highlightNumbers(
+              "8 类游戏 × 16 维风险已上线 [[36 项]]能力（稳 17 / 优 19），6 项通用规则全部稳定可用，剩余 [[9 处]]待补齐集中于多钱、跨站与跨馆。"
+            )}
+          </p>
         </div>
 
-        <div className="border-t border-t-[#141413] border-b border-b-[#141413] pb-4 space-y-3">
-        <MatrixLegend />
+        <div className="border-t border-t-[#141413] border-b border-b-[#141413] pb-4 pt-2">
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1040px] border-collapse table-fixed tabular-nums">

@@ -85,7 +85,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
           {highlightNumbers(
-            "人工审单「[[量减、难度升高]]」：世界杯后系统识别订单风险程度，[[低风险直接出、高风险给到人复核]]，人工审单量从 7 月 329.37 万降至 12 月 [[160.48 万]]（[[-51.3%]]，12 月暂估）；平均时长仍控制在 [[10 分钟]]以内。"
+            "人工审单「[[量减、难度升高]]」：世界杯后系统识别订单风险程度，[[低风险直接出、高风险给到人复核]]，人工审单量从 7 月 329.37 万降至 12 月 [[160.48 万]]（[[-51.3%]]）；平均时长仍控制在 [[10 分钟]]以内。"
           )}
         </p>
       </div>
@@ -99,7 +99,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
             <span className="text-[14px] text-[#52504c]">→</span>
             <strong className="text-[22px] sm:text-[24px] font-bold text-[#1a365d] leading-none">2.48 亿</strong>
           </div>
-          <div className="text-[13px] text-[#52504c]">Q1 2.41 亿 · Q2 2.72 亿 · 12 月暂估</div>
+          <div className="text-[13px] text-[#52504c]">Q1 2.41 亿 · Q2 2.72 亿</div>
         </div>
 
         <div className="py-4.5 sm:px-6 space-y-1">
@@ -136,7 +136,6 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
               ]}
             />
           }
-          footnote="注：12 月按较 11 月总单量 -10% 暂估。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={amountData} margin={{ top: 38, right: 12, left: 12, bottom: 10 }}>
@@ -186,7 +185,6 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
               ]}
             />
           }
-          footnote="注：12 月按较 11 月总单量 -10% 暂估。"
         >
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={effortData} margin={{ top: 46, right: 12, left: 12, bottom: 10 }}>

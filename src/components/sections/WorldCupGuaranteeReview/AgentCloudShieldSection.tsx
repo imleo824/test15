@@ -848,33 +848,38 @@ export const AgentCloudShieldSection: React.FC = () => {
 
         {/* 上半部分：3×5 交叉矩阵（纵轴：3 类定性结果 × 横轴：01–05 识别过程） */}
             <div className="report-exhibit-band space-y-2.5 bg-[#fcfcfb] tabular-nums">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h5 className="report-exhibit-title">
-                  表 3.3 · 佣金审核能力覆盖矩阵
-                </h5>
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+                  <h5 className="report-exhibit-title">
+                    表 3.3 · 佣金审核能力覆盖矩阵
+                  </h5>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#262523]">
+                    <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
+                      <AgentHarveyBall status={2} size={13} />
+                      <span>稳定可用（稳）</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-[#141413]">
+                      <AgentHarveyBall status={1} size={13} />
+                      <span>支持待优（优）</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-[#52504c]">
+                      <AgentHarveyBall status="pending" size={13} />
+                      <span>暂未覆盖（待）</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-[#66635e]">
+                      <span>—</span>
+                      <span>暂不涉及</span>
+                    </span>
+                  </div>
+                </div>
+                <p className="text-[14px] text-[#52504c] leading-[1.6]">
+                  {highlightNumbers(
+                    "「业绩刷子、奖励刷子」已依托 01–03 项识别过程稳定自动判定，04–05 关联规则与「[[代理打负]]」仍在补齐建模。"
+                  )}
+                </p>
               </div>
 
-              <div className="border-t border-t-[#141413] border-b border-b-[#141413] pb-4 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-3 py-2.5 border-b border-[#e7e4de] text-[13.5px]">
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-medium text-[#262523]">
-                  <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
-                    <AgentHarveyBall status={2} size={14} />
-                    <span>稳定可用（稳）</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-[#141413]">
-                    <AgentHarveyBall status={1} size={14} />
-                    <span>支持待优（优）</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-[#52504c]">
-                    <AgentHarveyBall status="pending" size={14} />
-                    <span>暂未覆盖（待）</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-[#66635e]">
-                    <span>—</span>
-                    <span>暂不涉及</span>
-                  </span>
-                </div>
-              </div>
+              <div className="border-t border-t-[#141413] border-b border-b-[#141413] pb-4 pt-2">
 
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[900px] border-collapse table-fixed tabular-nums">

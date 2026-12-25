@@ -51,15 +51,15 @@ export const ReportCover: React.FC = () => {
 
   return (
     <div className="report-cover-page pt-2 sm:pt-7 lg:pb-4 lg:min-h-[calc(100svh-104px)] print:min-h-0 print:py-0 print:gap-6 flex flex-col justify-between gap-7 sm:gap-10">
-      {/* 上部：经典出版物封面头（单一纯白纸面 + 1px 黑墨通栏线） */}
-      <div className="space-y-3.5 sm:space-y-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 pb-3 border-b border-[#111110] text-[12.5px] sm:text-[13.5px] text-[#52504c] tabular-nums">
-          <span className="tracking-[0.12em] font-semibold text-[#141413]">
-            年度风控治理报告
-          </span>
-          <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1">
+      {/* 上部：经典出版物封面头（标题与时间同行，主线摘要位于标题下方） */}
+      <div className="space-y-4 sm:space-y-5 pb-5 sm:pb-6 border-b border-[#111110]">
+        <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-x-6 gap-y-2.5 pt-2 sm:pt-4">
+          <div className="report-cover-title-block">
+            <h1>{FA.reportTitle}</h1>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1 text-[12.5px] sm:text-[13.5px] text-[#52504c] tabular-nums shrink-0">
             <span>
-              统计周期 <strong className="font-semibold text-[#141413] ml-1">{FA.navTitle}（1–12月，12月暂估）</strong>
+              统计周期 <strong className="font-semibold text-[#141413] ml-1">{FA.navTitle}</strong>
             </span>
             <span aria-hidden="true" className="text-[#8a857d]">|</span>
             <span>
@@ -68,9 +68,10 @@ export const ReportCover: React.FC = () => {
           </div>
         </div>
 
-        <div className="report-cover-title-block pt-2 sm:pt-4 pb-2 sm:pb-4">
-          <h1>{FA.reportTitle}</h1>
-        </div>
+        <p className="report-no-underline text-[14.5px] sm:text-[16px] text-[#52504c] leading-[1.7] max-w-[78ch]">
+          <strong className="font-semibold text-[#141413] mr-2">汇报主线</strong>
+          先明确考核、人机与安全口径（0.1），再落到组织精简（1.0）、系统承接（2.0–3.0）与四层安全防线（4.0），最后明确后续补短板与新型风险观察方向（5.0）。
+        </p>
       </div>
 
       {/* 中部：无底色开放目录（靠排版比例、字距与 1px 水平细线构成书页感） */}
@@ -106,17 +107,6 @@ export const ReportCover: React.FC = () => {
             </a>
           ))}
         </div>
-      </div>
-
-      {/* 底部：极简阅读提示页脚 */}
-      <div className="pt-3.5 sm:pt-4 border-t border-[#d6d3cc] flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 text-[12.5px] sm:text-[13.5px] text-[#52504c] tabular-nums">
-        <p className="report-no-underline leading-relaxed">
-          <strong className="font-semibold text-[#141413] mr-2">汇报主线</strong>
-          先明确考核、人机与安全口径（0.1），再落到组织精简（1.0）、系统承接（2.0–3.0）与四层安全防线（4.0），最后明确后续补短板与新型风险观察方向（5.0）。
-        </p>
-        <span className="shrink-0 whitespace-nowrap text-[#52504c]">
-          12 月数据为暂估口径 · 【待补充】项保留待定
-        </span>
       </div>
     </div>
   );
