@@ -36,7 +36,6 @@ const committedTracks: CommittedTrack[] = [
       { quarter: "27 Q1", metric: "70%", text: "系统直出" },
       { quarter: "27 Q2", metric: "75%", text: "系统直出" },
       { quarter: "27 Q3", metric: "80%", text: "系统直出" },
-      { quarter: "27 Q4", metric: "-50%", text: "全盘质检差错率" },
     ],
   },
   {
@@ -59,16 +58,16 @@ const committedTracks: CommittedTrack[] = [
   {
     index: "03",
     name: "信息安全",
-    positioning: "L0 扩面 · L1 字段统一",
+    positioning: "绑定关系扩面 · 按单开权",
     status: "试点上线 · 待推全",
     statusTone: "pending",
     actions: [
-      "WH 试点「[[绑定权限 + 凭单查询]]」推至全站沟通岗",
-      "联合财务中台盘清 [[L1 敏感字段]]统一标准",
+      "WH 试点「[[绑定关系]]」推至全站沟通岗",
+      "建设「[[按单开权]]」能力（接单临时开通、完结即收回）",
     ],
-    goalHeadline: "按绑定、按单开权、完结收回 · 消除漏管",
+    goalHeadline: "按绑定查客户 · 按单开权、完结收回",
     milestones: [
-      { quarter: "27 Q1", text: "全站点推全（完成 WH 扩面并统一 L1 字段标准）" },
+      { quarter: "27 Q1", text: "全站点推全（完成绑定关系扩面并上线按单开权）" },
     ],
   },
 ];
