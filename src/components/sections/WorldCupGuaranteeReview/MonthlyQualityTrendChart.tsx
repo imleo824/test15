@@ -6,7 +6,6 @@ import {
   XAxis,
   YAxis,
   CartesianGrid,
-  Legend,
   ResponsiveContainer,
   LabelList,
   Cell,
@@ -22,13 +21,13 @@ import {
 
 interface RoleMetrics {
   system: { orders: number; errors: number; rate: number; rateLabel: string };
-  hq: { orders: number; errors: number; rate: number; rateLabel: string };
+  manual: { orders: number; errors: number; rate: number; rateLabel: string };
 }
 
 interface QuarterlyQualityItem {
   quarter: string;
   periodNote: string;
-  hqErrorMillion: number; // 总部差错金额（百万）
+  manualErrorMillion: number; // 人工差错金额（百万，涵盖总部/外包/远程）
   systemErrorMillion: number; // 系统差错金额（百万）
   totalErrorMillion: number; // 合计差错金额（百万）
   totalAmountLabel: string; // 柱顶金额文案（百万）
@@ -49,191 +48,166 @@ const quarterlyQualityData: QuarterlyQualityItem[] = [
   {
     quarter: "26 Q1",
     periodNote: "1–3 月合计",
-    hqErrorMillion: 7.48,
+    manualErrorMillion: 10.83,
     systemErrorMillion: 3.09,
-    totalErrorMillion: 10.57,
-    totalAmountLabel: "10.57",
+    totalErrorMillion: 13.92,
+    totalAmountLabel: "13.92",
     totalChangeLabel: "基线",
     systemChangeVsQ1: "基线",
-    totalOrders: 13187564,
+    totalOrders: 13202176,
     total: {
-      overallErrors: 85080,
-      overallRate: 0.645,
-      overallRateLabel: "0.645%",
+      overallErrors: 85081,
+      overallRate: 0.644,
+      overallRateLabel: "0.644%",
       systemRate: 0.217,
       systemRateLabel: "0.217%",
       roles: {
         system: { orders: 6469188, errors: 14027, rate: 0.217, rateLabel: "0.217%" },
-        hq: { orders: 4594276, errors: 34888, rate: 0.759, rateLabel: "0.759%" },
+        manual: { orders: 6732988, errors: 71054, rate: 1.055, rateLabel: "1.055%" },
       },
     },
   },
   {
     quarter: "26 Q2",
     periodNote: "4–6 月合计",
-    hqErrorMillion: 6.21,
+    manualErrorMillion: 7.40,
     systemErrorMillion: 2.72,
-    totalErrorMillion: 8.93,
-    totalAmountLabel: "8.93",
-    totalChangeLabel: "-15.5%",
+    totalErrorMillion: 10.12,
+    totalAmountLabel: "10.12",
+    totalChangeLabel: "-27.3%",
     systemChangeVsQ1: "-12.1%",
-    totalOrders: 15653503,
+    totalOrders: 15075436,
     total: {
-      overallErrors: 82393,
-      overallRate: 0.526,
-      overallRateLabel: "0.526%",
-      systemRate: 0.103,
-      systemRateLabel: "0.103%",
+      overallErrors: 82868,
+      overallRate: 0.550,
+      overallRateLabel: "0.550%",
+      systemRate: 0.104,
+      systemRateLabel: "0.104%",
       roles: {
-        system: { orders: 7647948, errors: 7896, rate: 0.103, rateLabel: "0.103%" },
-        hq: { orders: 6506378, errors: 46387, rate: 0.713, rateLabel: "0.713%" },
+        system: { orders: 7647948, errors: 7988, rate: 0.104, rateLabel: "0.104%" },
+        manual: { orders: 7427488, errors: 74880, rate: 1.008, rateLabel: "1.008%" },
       },
     },
   },
   {
     quarter: "26 Q3",
     periodNote: "7–9 月合计",
-    hqErrorMillion: 11.52,
+    manualErrorMillion: 12.63,
     systemErrorMillion: 1.86,
-    totalErrorMillion: 13.38,
-    totalAmountLabel: "13.38",
-    totalChangeLabel: "+26.6%",
+    totalErrorMillion: 14.48,
+    totalAmountLabel: "14.48",
+    totalChangeLabel: "+4.1%",
     systemChangeVsQ1: "-39.9%",
     totalOrders: 15199846,
     total: {
-      overallErrors: 96848,
+      overallErrors: 96854,
       overallRate: 0.637,
       overallRateLabel: "0.637%",
       systemRate: 0.102,
       systemRateLabel: "0.102%",
       roles: {
         system: { orders: 7195604, errors: 7334, rate: 0.102, rateLabel: "0.102%" },
-        hq: { orders: 6486908, errors: 60759, rate: 0.937, rateLabel: "0.937%" },
+        manual: { orders: 8004242, errors: 89520, rate: 1.118, rateLabel: "1.118%" },
       },
     },
   },
   {
     quarter: "26 Q4",
     periodNote: "10–12 月合计 · 12月暂估",
-    hqErrorMillion: 6.01,
+    manualErrorMillion: 6.01,
     systemErrorMillion: 2.09,
     totalErrorMillion: 8.10,
     totalAmountLabel: "8.10",
-    totalChangeLabel: "-23.4%",
+    totalChangeLabel: "-41.8%",
     systemChangeVsQ1: "-32.4%",
-    totalOrders: 14585000,
+    totalOrders: 13673116,
     total: {
-      overallErrors: 52493,
-      overallRate: 0.360,
-      overallRateLabel: "0.360%",
-      systemRate: 0.070,
-      systemRateLabel: "0.070%",
+      overallErrors: 46101,
+      overallRate: 0.337,
+      overallRateLabel: "0.337%",
+      systemRate: 0.068,
+      systemRateLabel: "0.068%",
       roles: {
-        system: { orders: 9184250, errors: 6468, rate: 0.070, rateLabel: "0.070%" },
-        hq: { orders: 5400750, errors: 46025, rate: 0.852, rateLabel: "0.852%" },
+        system: { orders: 8563216, errors: 5847, rate: 0.068, rateLabel: "0.068%" },
+        manual: { orders: 5109900, errors: 40254, rate: 0.788, rateLabel: "0.788%" },
       },
     },
   },
 ];
 
 
-const renderStackedTotalLabel = ({ x, y, width, value, index }: any) => {
-  if (typeof x !== "number" || typeof y !== "number" || typeof width !== "number" || !value) {
-    return null;
-  }
-  const cx = x + width / 2;
-  const isPeak = index === 2; // Q3 13.38
-  const isLast = index === quarterlyQualityData.length - 1;
-  return (
-    <text
-      x={cx}
-      y={y + 20}
-      textAnchor="middle"
-      fill={isPeak ? "#fcfcfb" : "#141413"}
-      fontSize={13.5}
-      fontWeight={isPeak || isLast ? 700 : 600}
-      fontFamily="var(--font-sans, sans-serif)"
-    >
-      {value}
-    </text>
-  );
-};
+interface PanelConfig {
+  key: "system" | "manual" | "total";
+  index: string;
+  title: string;
+  summary: string;
+  subnote?: string;
+  accentColor: string;
+  barColor: string;
+  q3BarColor?: string;
+  barTextColor: string;
+  q3BarTextColor?: string;
+  amountDomain: [number, number];
+  amountTicks: number[];
+  rateDomain: [number, number];
+  rateTicks: number[];
+  rateTickFormatter: (val: number) => string;
+  showWorldCupOnQ3: boolean;
+  data: {
+    quarter: string;
+    shortQuarter: string;
+    amount: number;
+    amountLabel: string;
+    rate: number;
+    rateLabel: string;
+  }[];
+}
 
-const renderQuarterTick = ({ x, y, payload }: any) => {
-  const isQ3 = payload?.value === "26 Q3";
-  return (
-    <g transform={`translate(${x},${y})`}>
+const renderBottomBarLabel =
+  (barTextColor: string, q3BarTextColor?: string) =>
+  ({ x, y, width, height, value, index }: any) => {
+    if (
+      typeof x !== "number" ||
+      typeof y !== "number" ||
+      typeof width !== "number" ||
+      typeof height !== "number" ||
+      value === undefined
+    ) {
+      return null;
+    }
+    const isQ3 = index === 2;
+    return (
       <text
-        x={0}
-        y={0}
-        dy={15}
+        x={x + width / 2}
+        y={y + height - 7}
         textAnchor="middle"
-        fill={isQ3 ? "#1a365d" : "#262523"}
-        fontSize={14.5}
-        fontWeight={isQ3 ? 700 : 600}
+        fill={isQ3 && q3BarTextColor ? q3BarTextColor : barTextColor}
+        fontSize={11}
+        fontWeight={600}
         fontFamily="var(--font-sans, sans-serif)"
       >
-        {payload?.value}
+        {value}
       </text>
-      {isQ3 && (
-        <text
-          x={0}
-          y={0}
-          dy={32}
-          textAnchor="middle"
-          fill="#1a365d"
-          fontSize={13}
-          fontWeight={600}
-          fontFamily="var(--font-sans, sans-serif)"
-        >
-          世界杯期间
-        </text>
-      )}
-    </g>
-  );
-};
+    );
+  };
 
-const renderOverallLineLabel = ({ x, y, value, index }: any) => {
-  if (typeof x !== "number" || typeof y !== "number" || value === undefined) return null;
-  const isFirst = index === 0;
-  const isLast = index === quarterlyQualityData.length - 1;
-  return (
-    <text
-      x={x}
-      y={y - 12}
-      textAnchor="middle"
-      fill="#141413"
-      fontSize={isFirst || isLast ? 14 : 13.5}
-      fontWeight={isFirst || isLast ? 700 : 600}
-      fontFamily="var(--font-sans, sans-serif)"
-      paintOrder="stroke fill"
-      stroke="#fcfcfb"
-      strokeWidth={3.5}
-      strokeLinejoin="round"
-    >
-      {value}
-    </text>
-  );
-};
-
-const renderSystemLineLabel =
-  (position: "above" | "below") =>
+const renderRateLineLabel =
+  (accentColor: string) =>
   ({ x, y, value, index }: any) => {
     if (typeof x !== "number" || typeof y !== "number" || value === undefined) return null;
-    const isFirst = index === 0;
-    const isLast = index === quarterlyQualityData.length - 1;
+    const isEnd = index === 0 || index === 3;
     return (
       <text
         x={x}
-        y={position === "below" ? y + 20 : y - 12}
+        y={y - 10}
         textAnchor="middle"
-        fill="#1a365d"
-        fontSize={isFirst || isLast ? 13.5 : 13}
-        fontWeight={isFirst || isLast ? 700 : 600}
+        fill={accentColor}
+        fontSize={isEnd ? 11.5 : 11}
+        fontWeight={isEnd ? 700 : 600}
         fontFamily="var(--font-sans, sans-serif)"
         paintOrder="stroke fill"
         stroke="#fcfcfb"
-        strokeWidth={3.5}
+        strokeWidth={3}
         strokeLinejoin="round"
       >
         {value}
@@ -241,153 +215,254 @@ const renderSystemLineLabel =
     );
   };
 
-const renderCustomLegend = () => (
-  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14.5px] text-[#262523]">
-    <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
-      <span className="h-2.5 w-2.5 bg-[#c7c4bc] shrink-0" />
-      <span>总部差错金额（百万）</span>
+const renderCompactQuarterTick =
+  (showWorldCupOnQ3: boolean) =>
+  ({ x, y, payload }: any) => {
+    const isQ3 = payload?.value === "Q3";
+    return (
+      <g transform={`translate(${x},${y})`}>
+        <text
+          x={0}
+          y={0}
+          dy={14}
+          textAnchor="middle"
+          fill={isQ3 && showWorldCupOnQ3 ? "#141413" : "#52504c"}
+          fontSize={12}
+          fontWeight={isQ3 && showWorldCupOnQ3 ? 700 : 600}
+          fontFamily="var(--font-sans, sans-serif)"
+        >
+          {payload?.value}
+        </text>
+        {isQ3 && showWorldCupOnQ3 && (
+          <text
+            x={0}
+            y={0}
+            dy={28}
+            textAnchor="middle"
+            fill="#52504c"
+            fontSize={10.5}
+            fontWeight={500}
+            fontFamily="var(--font-sans, sans-serif)"
+          >
+            世界杯
+          </text>
+        )}
+      </g>
+    );
+  };
+
+const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
+  <div className="flex flex-col py-3.5 lg:py-4 lg:px-4 first:lg:pl-0 last:lg:pr-0 min-w-0">
+    {/* 面板标题与变动摘要 */}
+    <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 mb-2">
+      <div className="flex items-baseline gap-1.5">
+        <span className="text-[12px] font-bold tabular-nums" style={{ color: config.accentColor }}>
+          {config.index}
+        </span>
+        <h6 className="text-[15px] font-bold text-[#141413] leading-snug">
+          {config.title}
+        </h6>
+        {config.subnote && (
+          <span className="text-[11px] text-[#66635e]">{config.subnote}</span>
+        )}
+      </div>
+      <span
+        className="text-[11.5px] font-semibold tabular-nums whitespace-nowrap"
+        style={{ color: config.accentColor }}
+      >
+        {config.summary}
+      </span>
     </div>
-    <div className="flex items-center gap-1.5 font-semibold text-[#1a365d]">
-      <span className="h-2.5 w-2.5 bg-[#1a365d] shrink-0" />
-      <span>系统差错金额（百万）</span>
+
+    {/* 面板图例（柱 = 差错额，折线 = 差错率） */}
+    <div className="flex items-center justify-between text-[11px] text-[#66635e] mb-1">
+      <div className="flex items-center gap-1.5">
+        <span className="h-2 w-2 shrink-0" style={{ backgroundColor: config.barColor }} />
+        <span>差错额（百万）</span>
+      </div>
+      <div className="flex items-center gap-1.5" style={{ color: config.accentColor }}>
+        <span className="h-0.5 w-3 inline-block shrink-0" style={{ backgroundColor: config.accentColor }} />
+        <span>差错率（%）</span>
+      </div>
     </div>
-    <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
-      <span className="h-0.5 w-4 bg-[#141413] inline-block my-auto shrink-0" />
-      <span>全盘总差错率</span>
-    </div>
-    <div className="flex items-center gap-1.5 font-semibold text-[#1a365d]">
-      <span className="w-4 border-t border-dashed border-[#1a365d] inline-block my-auto shrink-0" />
-      <span>系统总差错率</span>
+
+    {/* 柱状 + 折线组合图（各图独立刻度避免折线与柱子交集） */}
+    <div className="h-[268px]">
+      <ResponsiveContainer width="100%" height="100%">
+        <ComposedChart
+          data={config.data}
+          barSize={32}
+          margin={{ top: 24, right: 4, left: 2, bottom: 28 }}
+        >
+          <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
+          <XAxis
+            dataKey="shortQuarter"
+            scale="band"
+            stroke={chartColors.line}
+            tick={renderCompactQuarterTick(config.showWorldCupOnQ3)}
+            tickLine={false}
+          />
+          <YAxis
+            yAxisId="left"
+            width={28}
+            stroke={chartColors.line}
+            tick={{ ...chartAxisTick, fill: "#66635e", fontSize: 11, fontFamily: "var(--font-sans, sans-serif)" }}
+            tickFormatter={(val) => `${val}`}
+            domain={config.amountDomain}
+            ticks={config.amountTicks}
+            axisLine={false}
+            tickLine={false}
+          />
+          <YAxis
+            yAxisId="right"
+            orientation="right"
+            width={40}
+            stroke={config.accentColor}
+            tick={{ ...chartAxisTick, fill: config.accentColor, fontSize: 11, fontFamily: "var(--font-sans, sans-serif)" }}
+            tickFormatter={config.rateTickFormatter}
+            domain={config.rateDomain}
+            ticks={config.rateTicks}
+            axisLine={false}
+            tickLine={false}
+          />
+          <Bar
+            yAxisId="left"
+            dataKey="amount"
+            name="差错额"
+            fill={config.barColor}
+            radius={chartBarRadius.standard}
+            isAnimationActive={false}
+          >
+            {config.data.map((entry) => (
+              <Cell
+                key={`${config.key}-bar-${entry.shortQuarter}`}
+                fill={
+                  entry.shortQuarter === "Q3" && config.q3BarColor
+                    ? config.q3BarColor
+                    : config.barColor
+                }
+              />
+            ))}
+            <LabelList
+              dataKey="amountLabel"
+              content={renderBottomBarLabel(config.barTextColor, config.q3BarTextColor)}
+            />
+          </Bar>
+          <Line
+            yAxisId="right"
+            type="monotone"
+            dataKey="rate"
+            name="差错率"
+            stroke={config.accentColor}
+            strokeWidth={2.2}
+            dot={{ r: 3.5, fill: "#fcfcfb", stroke: config.accentColor, strokeWidth: 2 }}
+            activeDot={false}
+            isAnimationActive={false}
+          >
+            <LabelList
+              dataKey="rateLabel"
+              content={renderRateLineLabel(config.accentColor)}
+            />
+          </Line>
+        </ComposedChart>
+      </ResponsiveContainer>
     </div>
   </div>
 );
 
 export const MonthlyQualityTrendChart: React.FC = () => {
-  const chartData = quarterlyQualityData.map((d) => ({
-    ...d,
-    overallRate: d.total.overallRate,
-    overallRateLabel: d.total.overallRateLabel,
-    systemRate: d.total.systemRate,
-    systemRateLabel: d.total.systemRateLabel,
-  }));
-
-  const rightDomain: [number, number] = [0, 0.75];
-  const rightTicks = [0, 0.25, 0.5, 0.75];
+  const panels: PanelConfig[] = [
+    {
+      key: "total",
+      index: "01",
+      title: "全盘（合计）",
+      summary: "率 -47.7% · 额 -41.8%",
+      accentColor: "#141413",
+      barColor: "#c7c4bc",
+      q3BarColor: "#8f8a80",
+      barTextColor: "#141413",
+      q3BarTextColor: "#fcfcfb",
+      amountDomain: [0, 45],
+      amountTicks: [0, 15, 30, 45],
+      rateDomain: [0, 0.8],
+      rateTicks: [0, 0.4, 0.8],
+      rateTickFormatter: (val) => `${Number(val).toFixed(1)}%`,
+      showWorldCupOnQ3: true,
+      data: quarterlyQualityData.map((d) => ({
+        quarter: d.quarter,
+        shortQuarter: d.quarter.replace("26 ", ""),
+        amount: d.totalErrorMillion,
+        amountLabel: d.totalAmountLabel,
+        rate: d.total.overallRate,
+        rateLabel: d.total.overallRateLabel,
+      })),
+    },
+    {
+      key: "manual",
+      index: "02",
+      title: "人工",
+      subnote: "含总部/外包/远程",
+      summary: "率 -25.3% · 额 -44.5%",
+      accentColor: "#52504c",
+      barColor: "#dbd7cf",
+      q3BarColor: "#b8b3a8",
+      barTextColor: "#262523",
+      q3BarTextColor: "#141413",
+      amountDomain: [0, 36],
+      amountTicks: [0, 12, 24, 36],
+      rateDomain: [0, 1.4],
+      rateTicks: [0, 0.7, 1.4],
+      rateTickFormatter: (val) => `${Number(val).toFixed(1)}%`,
+      showWorldCupOnQ3: true,
+      data: quarterlyQualityData.map((d) => ({
+        quarter: d.quarter,
+        shortQuarter: d.quarter.replace("26 ", ""),
+        amount: d.manualErrorMillion,
+        amountLabel: d.manualErrorMillion.toFixed(2),
+        rate: d.total.roles.manual.rate,
+        rateLabel: d.total.roles.manual.rateLabel,
+      })),
+    },
+    {
+      key: "system",
+      index: "03",
+      title: "系统",
+      subnote: "粗口径",
+      summary: "率 -68.7% · 额 -32.4%",
+      accentColor: "#1a365d",
+      barColor: "#b8c8dc",
+      barTextColor: "#142a4a",
+      amountDomain: [0, 15],
+      amountTicks: [0, 5, 10, 15],
+      rateDomain: [0, 0.24],
+      rateTicks: [0, 0.12, 0.24],
+      rateTickFormatter: (val) => `${Number(val).toFixed(2)}%`,
+      showWorldCupOnQ3: false,
+      data: quarterlyQualityData.map((d) => ({
+        quarter: d.quarter,
+        shortQuarter: d.quarter.replace("26 ", ""),
+        amount: d.systemErrorMillion,
+        amountLabel: d.systemErrorMillion.toFixed(2),
+        rate: d.total.systemRate,
+        rateLabel: d.total.systemRateLabel,
+      })),
+    },
+  ];
 
   return (
     <ReportChartCard
       title="差错额与差错率趋势"
       hideTopRule
       description={highlightNumbers(
-        "除 Q3 受世界杯影响阶段性反弹外，全年差错额与差错率[[整体回落]]。"
+        "整体差错率与差错额均在变好，但[[人工对比系统仍高出很多]]（Q4 差错率为系统的 [[11.5 倍]]），[[仍有较大提升空间]]。"
       )}
       bodyHeight="h-auto"
-      footnote="注：差错金额单位为百万；12 月差错金额按较 11 月总单量 -10%、差错率 -10%（11 月 × 0.81）暂估。"
+      footnote="注：系统差错属于属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 40%。"
     >
-      <div className="flex flex-col h-full justify-between">
-        <div className="h-[340px] pt-1">
-          <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart
-              data={chartData}
-              barSize={64}
-              margin={{ top: 52, right: 24, left: 10, bottom: 20 }}
-            >
-              <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
-              <XAxis
-                dataKey="quarter"
-                stroke={chartColors.line}
-                tick={renderQuarterTick}
-                tickLine={false}
-              />
-
-              <YAxis
-                yAxisId="left"
-                width={68}
-                stroke={chartColors.line}
-                tick={{ ...chartAxisTick, fill: "#52504c", fontSize: 13.5, fontFamily: "var(--font-sans, sans-serif)" }}
-                tickFormatter={(val) => `${val}`}
-                domain={[0, 24]}
-                ticks={[0, 6, 12, 18, 24]}
-                axisLine={false}
-                tickLine={false}
-              />
-
-              <YAxis
-                yAxisId="right"
-                orientation="right"
-                width={64}
-                stroke="#141413"
-                tick={{ ...chartAxisTick, fill: "#141413", fontSize: 13.5, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
-                tickFormatter={(val) => `${Number(val).toFixed(2)}%`}
-                domain={rightDomain}
-                ticks={rightTicks}
-                axisLine={false}
-                tickLine={false}
-              />
-
-              <Legend content={renderCustomLegend} />
-
-              <Bar
-                yAxisId="left"
-                dataKey="systemErrorMillion"
-                name="系统差错金额"
-                stackId="amount"
-                fill="#1a365d"
-                radius={chartBarRadius.standard}
-                isAnimationActive={false}
-              />
-              <Bar
-                yAxisId="left"
-                dataKey="hqErrorMillion"
-                name="总部差错金额"
-                stackId="amount"
-                fill="#c7c4bc"
-                radius={chartBarRadius.standard}
-                isAnimationActive={false}
-              >
-                {chartData.map((entry) => (
-                  <Cell
-                    key={`hq-cell-${entry.quarter}`}
-                    fill={entry.quarter === "26 Q3" ? "#66635e" : "#c7c4bc"}
-                  />
-                ))}
-                <LabelList dataKey="totalAmountLabel" content={renderStackedTotalLabel} />
-              </Bar>
-
-              <Line
-                yAxisId="right"
-                type="monotone"
-                dataKey="overallRate"
-                name="全盘总差错率"
-                stroke="#141413"
-                strokeWidth={2.5}
-                dot={{ r: 4.5, fill: "#fcfcfb", stroke: "#141413", strokeWidth: 2.2 }}
-                activeDot={false}
-                isAnimationActive={false}
-              >
-                <LabelList dataKey="overallRateLabel" content={renderOverallLineLabel} />
-              </Line>
-
-              <Line
-                yAxisId="right"
-                type="monotone"
-                dataKey="systemRate"
-                name="系统总差错率"
-                stroke="#1a365d"
-                strokeWidth={2.25}
-                strokeDasharray="5 3"
-                dot={{ r: 4, fill: "#fcfcfb", stroke: "#1a365d", strokeWidth: 2.2 }}
-                activeDot={false}
-                isAnimationActive={false}
-              >
-                <LabelList
-                  dataKey="systemRateLabel"
-                  content={renderSystemLineLabel("above")}
-                />
-              </Line>
-            </ComposedChart>
-          </ResponsiveContainer>
-        </div>
+      <div className="grid grid-cols-1 lg:grid-cols-3 divide-y divide-[#ebe8e1] lg:divide-y-0 lg:divide-x lg:divide-[#ebe8e1] border-t border-b border-[#e7e4de]">
+        {panels.map((config) => (
+          <DimensionComboPanel key={config.key} config={config} />
+        ))}
       </div>
     </ReportChartCard>
   );

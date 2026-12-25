@@ -21,7 +21,7 @@ const cloudShieldProblems: ConciseStageBlock = {
   points: [
     {
       label: "依赖堆砌人工审核",
-      text: "低风险订单和高危单均依赖人工逐笔审核，其中外包和远程差错率更是高达（[[1.861%]]），且存在信息泄露风险。",
+      text: "低风险订单和高危单均依赖人工逐笔审核，其中外包和远程差错率高达（[[1.831%]]），远高于同期系统，且存在信息泄露风险。",
     },
     {
       label: "依赖经验、难复用",
@@ -92,11 +92,11 @@ const outcomeScorecards: OutcomeScorecard[] = [
     index: "03",
     title: "质量（差错整体下降）",
     accentClass: "text-[#1a365d]",
-    headline: "-44.2%",
+    headline: "-47.7%",
     headlineLabel: "整体差错比例下降（同 0.2 口径）",
     rows: [
-      { label: "差错比例", delta: "-0.285pp · -44.2%", value: "0.645% → 0.360%" },
-      { label: "差错金额", delta: "-2.47 · -23.4%", value: "10.57 → 8.10 百万" },
+      { label: "差错比例", delta: "-0.307pp · -47.7%", value: "0.644% → 0.337%" },
+      { label: "差错金额", delta: "-5.82 · -41.8%", value: "13.92 → 8.10 百万" },
     ],
     note: "清退高差错外包与远程，机审统一尺度减少人为漏误判。",
   },

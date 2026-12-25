@@ -5,12 +5,13 @@ import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
 interface MetricLedgerRow {
   metricName: string;
   q1Value: string;
-  q1Note?: string;
   q2Value: string;
   q3Value: string;
   q3SubLabel?: string;
+  q3LabelPos?: "above" | "below";
+  q3LabelOffset?: number;
   q4Value: string;
-  q4Note?: string;
+  q4SubLabel?: string;
   changeValue: string;
   deltaValue: string;
   values: [number, number, number, number];
@@ -20,6 +21,7 @@ interface MetricLedgerRow {
 interface DimensionBlock {
   index: string;
   title: string;
+  statusLabel: string;
   metrics: MetricLedgerRow[];
 }
 
@@ -27,27 +29,27 @@ const dimensions: DimensionBlock[] = [
   {
     index: "01",
     title: "人效",
+    statusLabel: "变好",
     metrics: [
       {
-        metricName: "在职人数/人",
+        metricName: "在职人数",
         q1Value: "515",
-        q1Note: "‡",
         q2Value: "487",
         q3Value: "456",
         q4Value: "356",
+        q4SubLabel: "云盾",
         deltaValue: "-168",
         changeValue: "-32.1%",
         values: [515, 487, 456, 356],
         goodWhen: "down",
       },
       {
-        metricName: "人均单量/单",
+        metricName: "人均单量",
         q1Value: "9,486",
-        q1Note: "‡",
         q2Value: "10,032",
         q3Value: "10,714",
         q4Value: "13,723",
-        q4Note: "†",
+        q4SubLabel: "云盾",
         deltaValue: "+4,400",
         changeValue: "+47.2%",
         values: [9486, 10032, 10714, 13723],
@@ -58,25 +60,27 @@ const dimensions: DimensionBlock[] = [
   {
     index: "02",
     title: "时效",
+    statusLabel: "变好",
     metrics: [
       {
-        metricName: "单均时长/分",
+        metricName: "单均时长",
         q1Value: "4.16",
-        q1Note: "§",
         q2Value: "4.05",
         q3Value: "4.07",
         q4Value: "2.96",
+        q4SubLabel: "云盾",
         deltaValue: "-1.17",
         changeValue: "-28.2%",
         values: [4.16, 4.05, 4.07, 2.96],
         goodWhen: "down",
       },
       {
-        metricName: "人工均长/分",
+        metricName: "人工均长",
         q1Value: "9.43",
         q2Value: "8.75",
         q3Value: "9.26",
         q4Value: "9.97",
+        q4SubLabel: "云盾",
         deltaValue: "+0.54",
         changeValue: "+5.7%",
         values: [9.43, 8.75, 9.26, 9.97],
@@ -87,31 +91,33 @@ const dimensions: DimensionBlock[] = [
   {
     index: "03",
     title: "质量",
+    statusLabel: "变好",
     metrics: [
       {
-        metricName: "差错比例/%",
-        q1Value: "0.645",
-        q2Value: "0.526",
+        metricName: "差错比例",
+        q1Value: "0.644",
+        q2Value: "0.550",
         q3Value: "0.637",
         q3SubLabel: "世界杯",
-        q4Value: "0.360",
-        q4Note: "†",
-        deltaValue: "-0.285",
-        changeValue: "-44.2%",
-        values: [0.645, 0.526, 0.637, 0.360],
+        q3LabelPos: "above",
+        q4Value: "0.337",
+        deltaValue: "-0.307",
+        changeValue: "-47.7%",
+        values: [0.644, 0.550, 0.637, 0.337],
         goodWhen: "down",
       },
       {
-        metricName: "差错金额/百万",
-        q1Value: "10.57",
-        q2Value: "8.93",
-        q3Value: "13.38",
+        metricName: "差错金额",
+        q1Value: "13.92",
+        q2Value: "10.12",
+        q3Value: "14.48",
         q3SubLabel: "世界杯",
+        q3LabelPos: "below",
+        q3LabelOffset: 20,
         q4Value: "8.10",
-        q4Note: "†",
-        deltaValue: "-2.47",
-        changeValue: "-23.4%",
-        values: [10.57, 8.93, 13.38, 8.10],
+        deltaValue: "-5.82",
+        changeValue: "-41.8%",
+        values: [13.92, 10.12, 14.48, 8.10],
         goodWhen: "down",
       },
     ],
@@ -119,9 +125,10 @@ const dimensions: DimensionBlock[] = [
   {
     index: "04",
     title: "资产",
+    statusLabel: "变好",
     metrics: [
       {
-        metricName: "流程规则/项",
+        metricName: "流程规则",
         q1Value: "21",
         q2Value: "33",
         q3Value: "46",
@@ -132,7 +139,7 @@ const dimensions: DimensionBlock[] = [
         goodWhen: "up",
       },
       {
-        metricName: "风控特征/项",
+        metricName: "风控特征",
         q1Value: "40",
         q2Value: "62",
         q3Value: "94",
@@ -177,6 +184,169 @@ const QoqArrow: React.FC<{
     >
       {isUp ? "↑" : "↓"}
     </span>
+  );
+};
+
+const TrendSparkline: React.FC<{
+  values: [number, number, number, number];
+  goodWhen: "up" | "down";
+  metricName: string;
+  q3Label?: string;
+  q3LabelPos?: "above" | "below";
+  q3LabelOffset?: number;
+  q4Label?: string;
+}> = ({ values, goodWhen, metricName, q3Label, q3LabelPos = "above", q3LabelOffset, q4Label }) => {
+  const width = 124;
+  const height = 46;
+  const padX = 7;
+  const padY = 4;
+  const plotW = width - padX * 2;
+  const plotH = height - padY * 2;
+
+  const isOverallUp = values[3] > values[0];
+  const isOverallGood = goodWhen === "up" ? isOverallUp : !isOverallUp;
+
+  const minVal = Math.min(...values);
+  const maxVal = Math.max(...values);
+  const rawSpan = maxVal - minVal || 1;
+  // 向好指标直接贴合 [min, max] 满幅拉伸，最大程度拉开 Q1→Q4 视觉落差；反向指标保留温和留白
+  const marginRatio = isOverallGood ? 0 : 0.35;
+  const domainMin = minVal - rawSpan * marginRatio;
+  const domainMax = maxVal + rawSpan * marginRatio;
+  const domainSpan = domainMax - domainMin || 1;
+
+  const points = values.map((v, i) => ({
+    x: padX + (i / (values.length - 1)) * plotW,
+    y: padY + (1 - (v - domainMin) / domainSpan) * plotH,
+    v,
+  }));
+
+  const q1BaselineY = points[0].y;
+  const linePath = points
+    .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+    .join(" ");
+
+  // 填充折线与 Q1 基准虚线之间的差值区域，突出变动幅度
+  const deltaAreaPath = `${linePath} L ${points[3].x.toFixed(1)} ${q1BaselineY.toFixed(1)} L ${points[0].x.toFixed(1)} ${q1BaselineY.toFixed(1)} Z`;
+
+  const strokeColor = isOverallGood ? "#1a365d" : "#7c7870";
+  const fillColor = isOverallGood ? "rgba(26, 54, 93, 0.14)" : "rgba(124, 120, 112, 0.1)";
+  const formatVal = (n: number) =>
+    Number.isInteger(n) ? n.toLocaleString("en-US") : String(n);
+
+  return (
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      className="inline-block w-[124px] h-[46px] align-middle overflow-visible"
+      role="img"
+      aria-label={`${metricName} Q1至Q4走势`}
+    >
+      <title>
+        {`${metricName}：Q1 ${formatVal(values[0])} → Q2 ${formatVal(values[1])} → Q3 ${formatVal(values[2])} → Q4 ${formatVal(values[3])}（纵轴区间 ${formatVal(Number(domainMin.toFixed(2)))}–${formatVal(Number(domainMax.toFixed(2)))}）`}
+      </title>
+      <line
+        x1={padX}
+        y1={padY}
+        x2={width - padX}
+        y2={padY}
+        stroke="#efede7"
+        strokeWidth={1}
+      />
+      <line
+        x1={padX}
+        y1={height - padY}
+        x2={width - padX}
+        y2={height - padY}
+        stroke="#efede7"
+        strokeWidth={1}
+      />
+      <path d={deltaAreaPath} fill={fillColor} />
+      <line
+        x1={padX}
+        y1={q1BaselineY}
+        x2={width - padX}
+        y2={q1BaselineY}
+        stroke="#b8b3a8"
+        strokeWidth={1}
+        strokeDasharray="2.5 2.5"
+      />
+      <path
+        d={linePath}
+        fill="none"
+        stroke={strokeColor}
+        strokeWidth={2.25}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle
+        cx={points[0].x}
+        cy={points[0].y}
+        r={2.4}
+        fill="#fcfcfb"
+        stroke={strokeColor}
+        strokeWidth={1.6}
+      />
+      <circle
+        cx={points[1].x}
+        cy={points[1].y}
+        r={2.2}
+        fill="#fcfcfb"
+        stroke={strokeColor}
+        strokeWidth={1.5}
+      />
+      <circle
+        cx={points[2].x}
+        cy={points[2].y}
+        r={2.4}
+        fill="#fcfcfb"
+        stroke={q3Label === "世界杯" ? "#52504c" : strokeColor}
+        strokeWidth={1.6}
+      />
+      {q3Label && (
+        <text
+          x={points[2].x}
+          y={
+            q3LabelPos === "below"
+              ? points[2].y + (q3LabelOffset ?? 13)
+              : points[2].y - (q3LabelOffset ?? 6.5)
+          }
+          textAnchor="middle"
+          fill="#52504c"
+          fontSize={9}
+          fontWeight={600}
+          fontFamily="var(--font-sans, sans-serif)"
+          paintOrder="stroke fill"
+          stroke="#fcfcfb"
+          strokeWidth={2.5}
+          strokeLinejoin="round"
+        >
+          {q3Label}
+        </text>
+      )}
+      {q4Label && (
+        <text
+          x={points[3].x - 6}
+          y={points[3].y + 3}
+          textAnchor="end"
+          fill="#1a365d"
+          fontSize={9}
+          fontWeight={600}
+          fontFamily="var(--font-sans, sans-serif)"
+          paintOrder="stroke fill"
+          stroke="#fcfcfb"
+          strokeWidth={2.5}
+          strokeLinejoin="round"
+        >
+          {q4Label}
+        </text>
+      )}
+      <circle
+        cx={points[3].x}
+        cy={points[3].y}
+        r={3.5}
+        fill={strokeColor}
+      />
+    </svg>
   );
 };
 
@@ -403,48 +573,63 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-1.5">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers("年度人力、全盘时效与质检差错率均较年初改善，同时形成[[规则、特征与线上流程]]等可复用资产；指标改善主要集中在 Q3 至 Q4，与[[云盾上线并扩大直出范围]]同步。")}
+            {highlightNumbers("年度人效、时效与质量均较年初有明显改善，同时形成[[规则、特征与线上流程]]等可复用云盾资产；[[云盾Q4上线并扩大直出范围]]后，指标大幅度改善。")}
           </p>
           <p className="text-[14.5px] sm:text-[15.5px] text-[#52504c] leading-[1.7] font-normal">
             {highlightNumbers("待改进项：[[人工审核差错率]]仍具优化空间。")}
           </p>
         </div>
 
-        {/* 图版 A：年度核心指标总览账本（Q1–Q4 与变化幅度合一，Q2–Q4 标注环比向好/承压箭头） */}
+        {/* 图版 A：年度核心指标总览账本（Q1–Q4 与变化幅度合一，附独立缩放走势线与季度环比箭头） */}
         <div className="report-exhibit-band space-y-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h5 className="report-exhibit-title">
               表 0.2-A · 年度核心指标总览
             </h5>
+            <span className="text-[12.5px] text-[#66635e]">
+              走势线按各指标 Q1–Q4 区间独立缩放，虚线为 Q1 基准
+            </span>
           </div>
 
           <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413]">
-            <table className="w-full min-w-[780px] border-collapse tabular-nums bg-[#fcfcfb] text-[15px]">
+            <table className="w-full min-w-[900px] border-collapse tabular-nums bg-[#fcfcfb] text-[15px]">
               <thead>
                 <tr className="border-b border-[#141413] text-[13px] tracking-wide">
                   <th className="py-2.5 pl-0 pr-3 text-left align-bottom font-bold text-[#52504c] w-[10%]">
                     维度
                   </th>
-                  <th className="py-2.5 px-3 text-left align-bottom font-bold text-[#52504c] w-[17%]">
+                  <th className="py-2.5 px-3 text-left align-bottom font-bold text-[#52504c] w-[14%]">
                     指标名称
                   </th>
-                  <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-bold text-[#1a365d] text-[13.5px] w-[12%]">
-                    变化
+                  <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-center align-bottom font-bold text-[#1a365d] w-[14%]">
+                    <span>走势</span>
+                    <span className="block text-[11px] font-medium text-[#66635e] leading-tight mt-0.5">
+                      Q1 → Q4
+                    </span>
                   </th>
-                  <th className="py-2.5 px-3 text-right align-bottom font-bold text-[#1a365d] text-[13.5px] w-[13%]">
-                    幅度
+                  <th className="py-2.5 px-3 text-right align-bottom font-bold text-[#1a365d] text-[13.5px] w-[10%]">
+                    <span>变化</span>
+                    <span className="block text-[11px] font-medium text-[#66635e] leading-tight mt-0.5">
+                      Q1 → Q4
+                    </span>
                   </th>
-                  <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#141413] w-[13%]">
-                    Q4（年末）
+                  <th className="py-2.5 px-3 text-right align-bottom font-bold text-[#1a365d] text-[13.5px] w-[11%]">
+                    <span>幅度</span>
+                    <span className="block text-[11px] font-medium text-[#66635e] leading-tight mt-0.5">
+                      Q1 → Q4
+                    </span>
                   </th>
-                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[12%]">
-                    Q3
+                  <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#52504c] w-[10%]">
+                    Q1
                   </th>
-                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[12%]">
+                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[10%]">
                     Q2
                   </th>
-                  <th className="py-2.5 pl-3 pr-0 text-right align-bottom font-semibold text-[#52504c] w-[11%]">
-                    Q1（年初）
+                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[10%]">
+                    Q3
+                  </th>
+                  <th className="py-2.5 pl-3 pr-0 text-right align-bottom font-semibold text-[#141413] w-[11%]">
+                    Q4
                   </th>
                 </tr>
               </thead>
@@ -468,16 +653,33 @@ export const AnnualSummarySection: React.FC = () => {
                               rowSpan={dim.metrics.length}
                               className="py-3 pl-0 pr-3 align-top text-left font-bold text-[#141413] whitespace-nowrap"
                             >
-                              <span className="text-[#1a365d] text-[13px] font-bold mr-2 tabular-nums">
-                                {dim.index}
-                              </span>
-                              <span>{dim.title}</span>
+                              <div className="grid grid-cols-[20px_auto] gap-x-1.5 items-baseline">
+                                <span className="text-[#1a365d] text-[13px] font-bold tabular-nums">
+                                  {dim.index}
+                                </span>
+                                <span>{dim.title}</span>
+                                <span className="col-start-2 mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#1a365d] leading-none">
+                                  <span className="h-1.5 w-1.5 rounded-full bg-[#1a365d] shrink-0" />
+                                  {dim.statusLabel}
+                                </span>
+                              </div>
                             </td>
                           )}
                           <td className="py-3 px-3 text-left text-[#262523] font-medium whitespace-nowrap">
                             {m.metricName}
                           </td>
-                          <td className="border-l border-l-[#ebe8e1] py-3 pl-4 pr-3 text-right text-[#141413] font-semibold text-[15.5px] whitespace-nowrap">
+                          <td className="border-l border-l-[#ebe8e1] py-2 pl-4 pr-3 text-center whitespace-nowrap">
+                            <TrendSparkline
+                              values={m.values}
+                              goodWhen={m.goodWhen}
+                              metricName={m.metricName}
+                              q3Label={m.q3SubLabel}
+                              q3LabelPos={m.q3LabelPos}
+                              q3LabelOffset={m.q3LabelOffset}
+                              q4Label={m.q4SubLabel}
+                            />
+                          </td>
+                          <td className="py-3 px-3 text-right text-[#141413] font-semibold text-[15.5px] whitespace-nowrap">
                             {m.deltaValue}
                           </td>
                           <td
@@ -487,39 +689,8 @@ export const AnnualSummarySection: React.FC = () => {
                           >
                             {m.changeValue}
                           </td>
-                          <td className="border-l border-l-[#ebe8e1] py-3 pl-4 pr-3 text-right font-semibold text-[#141413] whitespace-nowrap">
-                            <span>
-                              {m.q4Value}
-                              {m.q4Note && (
-                                <sup className="ml-0.5 text-[12px] font-bold text-[#141413]">
-                                  {m.q4Note}
-                                </sup>
-                              )}
-                            </span>
-                            <QoqArrow
-                              prev={m.values[2]}
-                              curr={m.values[3]}
-                              goodWhen={m.goodWhen}
-                              prevLabel="Q3"
-                            />
-                          </td>
-                          <td className="py-3 px-3 text-right text-[#52504c] whitespace-nowrap align-middle">
-                            <span className="inline-flex items-baseline justify-end">
-                              <span className={m.q3SubLabel ? "text-[#141413] font-semibold" : undefined}>
-                                {m.q3Value}
-                              </span>
-                              <QoqArrow
-                                prev={m.values[1]}
-                                curr={m.values[2]}
-                                goodWhen={m.goodWhen}
-                                prevLabel="Q2"
-                              />
-                            </span>
-                            {m.q3SubLabel && (
-                              <span className="block text-[12px] leading-tight text-[#52504c] mt-0.5 pr-[1.2em]">
-                                {m.q3SubLabel}
-                              </span>
-                            )}
+                          <td className="border-l border-l-[#ebe8e1] py-3 pl-4 pr-3 text-right text-[#52504c] whitespace-nowrap">
+                            {m.q1Value}
                           </td>
                           <td className="py-3 px-3 text-right text-[#52504c] whitespace-nowrap">
                             <span>{m.q2Value}</span>
@@ -530,13 +701,39 @@ export const AnnualSummarySection: React.FC = () => {
                               prevLabel="Q1"
                             />
                           </td>
-                          <td className="py-3 pl-3 pr-0 text-right text-[#52504c] whitespace-nowrap">
-                            {m.q1Value}
-                            {m.q1Note && (
-                              <sup className="ml-0.5 text-[12px] font-bold text-[#141413]">
-                                {m.q1Note}
-                              </sup>
-                            )}
+                          <td className="py-3 px-3 text-right text-[#52504c] whitespace-nowrap">
+                            <span className="relative inline-flex items-baseline justify-end">
+                              <span className={m.q3SubLabel ? "text-[#141413] font-semibold" : undefined}>
+                                {m.q3Value}
+                              </span>
+                              <QoqArrow
+                                prev={m.values[1]}
+                                curr={m.values[2]}
+                                goodWhen={m.goodWhen}
+                                prevLabel="Q2"
+                              />
+                              {m.q3SubLabel && (
+                                <span className="absolute right-0 top-full mt-0.5 pr-[1.2em] text-[10.5px] font-medium leading-none text-[#52504c] whitespace-nowrap pointer-events-none">
+                                  {m.q3SubLabel}
+                                </span>
+                              )}
+                            </span>
+                          </td>
+                          <td className="py-3 pl-3 pr-0 text-right font-semibold text-[#141413] whitespace-nowrap">
+                            <span className="relative inline-flex items-baseline justify-end">
+                              <span>{m.q4Value}</span>
+                              <QoqArrow
+                                prev={m.values[2]}
+                                curr={m.values[3]}
+                                goodWhen={m.goodWhen}
+                                prevLabel="Q3"
+                              />
+                              {m.q4SubLabel && (
+                                <span className="absolute right-0 top-full mt-0.5 pr-[1.2em] text-[10.5px] font-semibold leading-none text-[#1a365d] whitespace-nowrap pointer-events-none">
+                                  {m.q4SubLabel}
+                                </span>
+                              )}
+                            </span>
                           </td>
                         </tr>
                       );
@@ -558,32 +755,32 @@ export const AnnualSummarySection: React.FC = () => {
               <dt className="font-bold text-[#141413]">人数口径</dt>
               <dd className="text-[#52504c] report-no-underline">
                 {highlightNumbers(
-                  "2026 年度对比；年初峰值 524 人净减至 356 人（净减 168 人）。Q1 → Q4 净减 159 人（515 → 356 人），其中清退外包 131 人、远程 19 人、低效 9 人（年度累计清退外包 133 人、远程 84 人）。"
+                  "单位：人。2026 年度对比；年初峰值 524 人净减至 356 人（净减 168 人）。Q1 → Q4 净减 159 人（515 → 356 人），其中清退外包 131 人、远程 19 人、低效 9 人（年度累计清退外包 133 人、远程 84 人）。"
                 )}
               </dd>
             </div>
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">人效口径</dt>
               <dd className="text-[#52504c]">
-                按 1–12 月月均 488.5 万总单 ÷ 总在职人数计算（全年 5,862.6 万单，12 月暂估待月底更新），包含系统分流拉动，反映整体人均承载。
+                单位：单。按 1–12 月月均 488.5 万总单 ÷ 总在职人数计算（全年 5,862.6 万单，12 月暂估待月底更新），包含系统分流拉动，反映整体人均承载。
               </dd>
             </div>
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">时效口径</dt>
               <dd className="text-[#52504c]">
-                按系统 0.25 分、原人工 8.0 分加权计算（直出 50% → 65% 对应 4.13 分 → 2.96 分）；表中同时列示 2.4 人工初审实测均长（9.43 → 9.97 分），供与全盘加权时效对照。
+                单位：分。按系统 0.25 分、原人工 8.0 分加权计算（直出 50% → 65% 对应 4.13 分 → 2.96 分）；表中同时列示 2.4 人工初审实测均长（9.43 → 9.97 分），供与全盘加权时效对照。
               </dd>
             </div>
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">质量口径</dt>
               <dd className="text-[#52504c]">
-                均为全盘整体口径（不拆分系统与人工，仅在 2.2 系统模块中单独列示系统指标）。差错比例为 26 Q1 0.645% → Q4 0.360%（12 月按较 11 月质量提升 10% 暂估）；差错金额单位为百万，12 月暂按较 11 月总单量 -10%、差错率 -10%（11 月 × 0.81）测算，待月底更新。
+                单位：差错比例为 %、差错金额为百万。均为全盘整体口径（不拆分系统与人工，仅在 2.2 系统模块中单独列示系统指标）。差错比例为 26 Q1 0.644% → Q4 0.337%（12 月按较 11 月质量提升 10% 暂估）；差错金额涵盖系统与人工（含总部、外包、远程），12 月暂按较 11 月总单量 -10%、差错率 -10%（11 月 × 0.81）测算，待月底更新。
               </dd>
             </div>
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">资产口径</dt>
               <dd className="text-[#52504c]">
-                指可复用的系统与管理能力，包括系统规则（21 → 52 项）、风控特征（40 → 108 项），以及线上审核流程、判定标准与信息安全机制。
+                单位：项。指可复用的系统与管理能力，包括流程规则（21 → 52 项）、风控特征（40 → 108 项），以及线上审核流程、判定标准与信息安全机制。
               </dd>
             </div>
           </dl>

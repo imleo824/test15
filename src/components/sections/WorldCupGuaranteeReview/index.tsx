@@ -31,7 +31,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       >
         <ChapterTitle
           lead={highlightNumbers(
-            "[[清退外包、远程与低效]]（净减 [[159 人]]：外包 131、远程 19、低效 9），调整为[[按组考核]]质量和效率；系统识别风险程度，[[低风险直接出]]，高风险交由[[场地全职]]复核。"
+            "[[清退绩效差、高风险人员]]，调整为[[按组考核]]质量和效率；系统识别风险程度，[[低风险直接出]]，高风险交由[[场地全职]]复核。"
           )}
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">1.0</span>组织升级

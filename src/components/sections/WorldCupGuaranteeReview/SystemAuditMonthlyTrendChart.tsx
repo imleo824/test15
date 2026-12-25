@@ -55,8 +55,8 @@ const monthlyTrendData = [
     monthLabel: "4月",
     autoRate: 49.87,
     autoRateLabel: "49.87%",
-    errorRate: 0.120,
-    errorRateLabel: "0.120%",
+    errorRate: 0.122,
+    errorRateLabel: "0.122%",
     isSeptember: false,
   },
   {
@@ -64,8 +64,8 @@ const monthlyTrendData = [
     monthLabel: "5月",
     autoRate: 53.87,
     autoRateLabel: "53.87%",
-    errorRate: 0.080,
-    errorRateLabel: "0.080%",
+    errorRate: 0.082,
+    errorRateLabel: "0.082%",
     isSeptember: false,
   },
   {
@@ -231,7 +231,7 @@ const renderCustomLegend = () => (
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
       <span className="w-4 border-t border-dashed border-[#52504c] inline-block my-auto" />
-      <span>差错基线（1–8 月加权 0.146% / Q4 季口径 0.070%）</span>
+      <span>差错基线（1–8 月加权 0.147% / Q4 季口径 0.068%）</span>
     </div>
   </div>
 );
@@ -245,7 +245,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
         "系统出单比例升至 12 月 [[65.00%]]，同期系统月度质检差错率由 1 月 0.351% 降至 12 月 [[0.064%]]（暂估）。"
       )}
       bodyHeight="h-auto"
-      footnote="注：10–12 月月均 0.068%，Q4 加权 0.070%；12 月按质量较 11 月提升 10% 暂估。"
+      footnote="注：10–12 月月均 0.068%，Q4 加权 0.068%；12 月按质量较 11 月提升 10% 暂估。"
     >
       <div className="flex flex-col h-full justify-between">
         <div className="h-[340px] pt-1">
@@ -315,7 +315,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               </Bar>
 
               <ReferenceLine
-                y={0.146}
+                y={0.147}
                 yAxisId="right"
                 stroke="#c7c4bc"
                 strokeDasharray="3 3"
@@ -324,7 +324,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               />
 
               <ReferenceLine
-                y={0.070}
+                y={0.068}
                 yAxisId="right"
                 stroke="#52504c"
                 strokeDasharray="4 3"
