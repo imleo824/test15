@@ -281,9 +281,17 @@
   }
 
   .report-end-page {
-    padding: 36px 0 24px;
     background: var(--report-paper);
-    border-top: 1px solid var(--report-ink);
+  }
+
+  .report-end-title {
+    font-family: var(--font-display);
+    color: var(--report-ink-deep);
+    font-size: var(--report-font-cover-title);
+    line-height: 1.16;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 
   /* ==========================================================================
@@ -754,6 +762,13 @@
     break-after: page;
     page-break-after: always;
     border-bottom: 0 !important;
+  }
+  .report-end-page {
+    min-height: 240mm !important;
+    padding: 8pt 0 4pt !important;
+    border-top: 0 !important;
+    break-before: page;
+    page-break-before: always;
   }
   .report-section-stack {
     gap: 0 !important;

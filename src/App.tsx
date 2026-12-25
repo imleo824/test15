@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { FA } from "./types";
 import { ReportCover } from "./components/ReportCover";
+import { ReportEndCover } from "./components/ReportEndCover";
 import { ReportChapterNav } from "./components/ReportChapterNav";
 import { WorldCupGuaranteeReview } from "./components/sections/WorldCupGuaranteeReview";
 
@@ -25,27 +26,8 @@ export default function App() {
             <WorldCupGuaranteeReview />
           </div>
 
-          {/* 极简封底 */}
-          <footer className="report-end-page print:hidden border-t border-[#111110]">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 sm:gap-4">
-              <div>
-                <h2 className="font-display text-[19px] sm:text-2xl font-bold text-[#141413] tracking-tight">
-                  汇报结束 · 感谢审阅
-                </h2>
-                <p className="text-[13.5px] sm:text-[15px] text-[#52504c] mt-1.5">
-                  {FA.reportTitle}
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-x-5 sm:gap-x-6 gap-y-1 text-[13.5px] sm:text-[15px] text-[#52504c] tabular-nums">
-                <span>
-                  数据周期 <strong className="text-[#141413] font-semibold ml-1">{FA.navTitle}</strong>
-                </span>
-                <span>
-                  归档日期 <strong className="text-[#141413] font-semibold ml-1">{FA.reportDate}</strong>
-                </span>
-              </div>
-            </div>
-          </footer>
+          {/* 独立封底 */}
+          <ReportEndCover />
         </main>
       </div>
     </div>

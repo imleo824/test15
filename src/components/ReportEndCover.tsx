@@ -1,0 +1,36 @@
+import React from "react";
+import { FA } from "../types";
+
+export const ReportEndCover: React.FC = () => {
+  return (
+    <footer
+      id="end-cover"
+      className="report-end-page scroll-mt-16 border-t border-[#111110] pt-5 sm:pt-6 pb-6 sm:pb-8 lg:min-h-[calc(100svh-104px)] flex flex-col justify-between gap-12 sm:gap-16"
+    >
+      {/* 顶部栏：呼应封面页头比例 */}
+      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 text-[12.5px] sm:text-[13.5px] text-[#52504c] tabular-nums">
+        <span className="font-display text-[15px] sm:text-[16px] font-bold tracking-[0.02em] text-[#141413]">
+          {FA.reportTitle}
+        </span>
+        <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1">
+          <span>
+            统计周期 <strong className="font-semibold text-[#141413] ml-1">{FA.navTitle}</strong>
+          </span>
+          <span aria-hidden="true" className="text-[#8a857d]">|</span>
+          <span>
+            归档日期 <strong className="font-semibold text-[#141413] ml-1">{FA.reportDate}</strong>
+          </span>
+        </div>
+      </div>
+
+      {/* 中部主视觉：极简留白与封面同级大标题 */}
+      <div className="flex-1 flex flex-col justify-center py-12 sm:py-16">
+        <h2 className="report-end-title">感谢审阅</h2>
+        <div aria-hidden="true" className="w-12 h-[1px] bg-[#1a365d] mt-6 sm:mt-8 mb-6 sm:mb-7" />
+        <p className="text-[16px] sm:text-[18.5px] text-[#262523] leading-[1.78] tracking-[0.01em]">
+          感谢协同部门支持，尤其感谢技术侧支持。
+        </p>
+      </div>
+    </footer>
+  );
+};
