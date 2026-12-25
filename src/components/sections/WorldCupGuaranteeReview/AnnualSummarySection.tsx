@@ -627,7 +627,7 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers("全年人效、时效与质量较年初明显改善并沉淀[[规则、特征与线上流程]]资产，Q4 云盾扩大直出后指标大幅跃升，后续仍需重点压降[[人工差错率]]。")}
+            {highlightNumbers("全年[[并未为压降人力而牺牲质量]]，而是依托 Q4 云盾扩大直出带动[[人效、时效与质量同步改善]]并沉淀[[规则与流程资产]]，后续仍需重点优化[[人工差错率]]。")}
           </p>
         </div>
 
