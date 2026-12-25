@@ -1,5 +1,5 @@
 import React from "react";
-import { Check, ChevronRight } from "lucide-react";
+import { Check, ChevronRight, X } from "lucide-react";
 import { highlightNumbers } from "./utils";
 
 const winLossRows = [
@@ -293,56 +293,20 @@ const WIN_LOSS_TONE: Record<"neg" | "pos" | "base", string> = {
   base: "text-[#262523]",
 };
 
-interface CheckItem {
-  sub: string;
-  note: string;
-  flagged?: boolean;
-}
-
 const MarginCallout: React.FC<{
   title: string;
   hint: string;
-  items: CheckItem[];
   compactTop?: boolean;
-  footer?: React.ReactNode;
-}> = ({ title, hint, items, compactTop = false, footer }) => (
+}> = ({ title, hint, compactTop = false }) => (
   <div className={`pt-1.5 pb-3 ${compactTop ? "lg:pt-2.5" : "lg:pt-3"} lg:pb-2.5 flex items-start gap-0`}>
     {/* 由左侧报告维度边缘引出的水平引导线 */}
-    <div className="hidden lg:flex items-center w-9 shrink-0 mt-[8px]" aria-hidden="true">
+    <div className="hidden lg:flex items-center w-7 shrink-0 mt-[8px]" aria-hidden="true">
       <span className="h-[1px] w-full bg-[#1a365d]/75" />
     </div>
 
-    <div className="flex-1 min-w-0 lg:pl-2.5 space-y-1.5">
-      <div>
-        <div className="text-[12.5px] font-bold text-[#1a365d] leading-[1.35]">{title}</div>
-        <div className="text-[11.5px] text-[#52504c] leading-[1.4]">{hint}</div>
-      </div>
-
-      <div className="space-y-1 border-t border-[#e7e4de] pt-1.5">
-        {items.map((item) => (
-          <div key={item.sub} className="flex items-start gap-2 text-[12px] leading-[1.4]">
-            <span
-              aria-hidden="true"
-              className={`mt-0.5 w-[13px] h-[13px] shrink-0 border flex items-center justify-center ${
-                item.flagged
-                  ? "bg-[#1a365d] border-[#1a365d] text-[#fcfcfb]"
-                  : "bg-[#fcfcfb] border-[#1a365d] text-[#1a365d]"
-              }`}
-            >
-              <Check className="w-2.5 h-2.5" strokeWidth={2.5} />
-            </span>
-            <div className="min-w-0">
-              <span className="font-semibold text-[#141413]">{item.sub}</span>
-              <span className="text-[#d6d3cc] mx-1">·</span>
-              <span className={item.flagged ? "text-[#141413] font-medium" : "text-[#52504c]"}>
-                {item.note}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {footer}
+    <div className="flex-1 min-w-0 lg:pl-2">
+      <div className="text-[12.5px] font-bold text-[#1a365d] leading-[1.35]">{title}</div>
+      <div className="mt-0.5 text-[11.5px] text-[#52504c] leading-[1.45]">{hint}</div>
     </div>
   </div>
 );
@@ -406,9 +370,9 @@ export const CloudShieldReportSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 统一网格：Row 0 页眉 + Row 1..7 各检查维度与对应引出检查说明 */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.88fr)_minmax(285px,1fr)] gap-0">
-          {/* Row 0：左侧单页纸报告页眉 / 右侧引出栏题头 */}
+        {/* 统一三栏网格：第一列云盾报告 + 第二列核验说明 + 第三列核验通过确认弹窗 */}
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.72fr)_minmax(195px,0.62fr)_minmax(240px,0.74fr)] gap-0">
+          {/* Row 0：左侧单页纸报告页眉 / 中右两栏占位 */}
           <div className="border-t border-x border-[#c6c1b8] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
             <div className="pb-2 border-b border-[#141413] flex flex-wrap items-baseline justify-between gap-2">
               <div className="flex items-baseline gap-2">
@@ -427,6 +391,8 @@ export const CloudShieldReportSection: React.FC = () => {
               </div>
             </div>
           </div>
+          <div className="hidden lg:block" aria-hidden="true" />
+          <div className="hidden lg:block" aria-hidden="true" />
 
           {/* Row 1：01 基本信息 */}
           <div className="border-x border-[#c6c1b8] bg-[#ffffff] px-4 sm:px-5 pt-2.5 pb-2">
@@ -487,11 +453,6 @@ export const CloudShieldReportSection: React.FC = () => {
             compactTop
             title="核查 01 · 基本信息"
             hint="核对身份资质、KYC 状态与近期存提登录异常"
-            items={[
-              { sub: "身份与等级", note: "cntest289 启用 · VIP2 · agent008" },
-              { sub: "KYC 认证", note: "银行卡认证不通过", flagged: true },
-              { sub: "账龄与活跃", note: "5天未登录 · 提款后未复登", flagged: true },
-            ]}
           />
 
           {/* Row 2：02 账变信息 */}
@@ -528,11 +489,6 @@ export const CloudShieldReportSection: React.FC = () => {
           <MarginCallout
             title="核查 02 · 账变信息"
             hint="排查中心钱包负数、转账退回与场馆疑似多钱"
-            items={[
-              { sub: "中心钱包负数", note: "提款前触发负余额 -120.50", flagged: true },
-              { sub: "转账失败退回", note: "场馆转出退回 2 笔（1,800.00）", flagged: true },
-              { sub: "场馆疑似多钱", note: "体育场馆账变差额 +680.00 待核", flagged: true },
-            ]}
           />
 
           {/* Row 3：03 租卖信息 */}
@@ -569,13 +525,6 @@ export const CloudShieldReportSection: React.FC = () => {
           <MarginCallout
             title="核查 03 · 租卖信息"
             hint="比对环境设备、收付账户、改密与行为突变"
-            items={[
-              { sub: "设备IP", note: "异地新设备与 IP 跨省突变", flagged: true },
-              { sub: "提款账户", note: "新增外部提款账户待核", flagged: true },
-              { sub: "存款账户", note: "近 7 天换用 3 个分散来源" },
-              { sub: "敏感信息", note: "提款前修改密码及设备授权", flagged: true },
-              { sub: "游戏行为", note: "突变为高频体育套利投注", flagged: true },
-            ]}
           />
 
           {/* Row 4：04 输赢信息 */}
@@ -635,10 +584,6 @@ export const CloudShieldReportSection: React.FC = () => {
           <MarginCallout
             title="核查 04 · 输赢信息"
             hint="核对近 7/14/30 天及历史净游戏输赢与存提差"
-            items={[
-              { sub: "游戏输赢", note: "历史净盈利 +3,286.60", flagged: true },
-              { sub: "整体存提差", note: "累计净输赢 -1,325.40（存 48,600）" },
-            ]}
           />
 
           {/* Row 5：05 关联信息 */}
@@ -682,10 +627,6 @@ export const CloudShieldReportSection: React.FC = () => {
           <MarginCallout
             title="核查 05 · 关联信息"
             hint="排查同设备、银行卡、实名与 IP 团伙关联"
-            items={[
-              { sub: "禁用账号关联", note: "设备 2 / 卡 1 / 姓名 1 / IP 3", flagged: true },
-              { sub: "高危与低VIP", note: "5类高危关联 13次 · 低VIP 36次", flagged: true },
-            ]}
           />
 
           {/* Row 6：06 红利信息 */}
@@ -751,10 +692,6 @@ export const CloudShieldReportSection: React.FC = () => {
           <MarginCallout
             title="核查 06 · 红利信息"
             hint="核算红利与返水占存款及投注盈利比例"
-            items={[
-              { sub: "红利占比存款", note: "历史 23.83%（含返水 30.96%）" },
-              { sub: "红利占比盈利", note: "红利 77.89% · 含返水 82.07%", flagged: true },
-            ]}
           />
 
           {/* Row 7：07 风控信息 */}
@@ -835,28 +772,56 @@ export const CloudShieldReportSection: React.FC = () => {
           <MarginCallout
             title="核查 07 · 风控信息"
             hint="复核历史风险标签、人工扣款与严查备注"
-            items={[
-              { sub: "风险标签", note: "命中系统预警 · 套利会员", flagged: true },
-              { sub: "扣款记录", note: "既往人工调整扣款 2 笔（-1,050）" },
-              { sub: "重要备注", note: "体育对打 · 批量红利刷子严查", flagged: true },
-            ]}
-            footer={
-              <div className="pt-2 mt-2 border-t border-[#141413]">
-                <div className="flex items-center justify-between gap-2 text-[12px] font-bold text-[#141413]">
-                  <span>核验收口</span>
-                  <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
-                    <span
-                      aria-hidden="true"
-                      className="w-[13px] h-[13px] bg-[#1a365d] text-[#fcfcfb] flex items-center justify-center"
-                    >
-                      <Check className="w-2.5 h-2.5" strokeWidth={2.5} />
-                    </span>
-                    <span>七项核验完成 · 转复审拦截</span>
+          />
+
+          {/* 第三列：全部核验未发现异常，确认通过弹窗 */}
+          <div className="pt-2 lg:pt-0 lg:col-start-3 lg:row-start-2 lg:row-span-7 lg:pl-5 flex items-center">
+            <div className="w-full border border-[#141413] bg-[#ffffff] shadow-[0_12px_30px_-14px_rgba(20,20,19,0.18)]">
+              <div className="px-4 py-2.5 border-b border-[#e7e4de] bg-[#faf9f6] flex items-center justify-between gap-2">
+                <span className="text-[12.5px] font-bold text-[#141413]">核验确认</span>
+                <X className="w-3.5 h-3.5 text-[#52504c]" aria-hidden="true" />
+              </div>
+
+              <div className="px-4 py-4 space-y-3">
+                <div className="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-0.5 w-[18px] h-[18px] shrink-0 bg-[#1a365d] text-[#fcfcfb] flex items-center justify-center"
+                  >
+                    <Check className="w-3 h-3" strokeWidth={2.5} />
                   </span>
+                  <div className="min-w-0">
+                    <div className="text-[13.5px] font-bold text-[#141413] leading-[1.35]">
+                      全部核验未发现异常
+                    </div>
+                    <p className="mt-1 text-[12px] text-[#52504c] leading-[1.5]">
+                      已完成 01–07 全部维度逐项核验，均未发现风险异常，是否确认审核通过？
+                    </p>
+                  </div>
+                </div>
+
+                <div className="border-t border-[#ebe8e1] pt-2.5 space-y-1 text-[11.5px] leading-[1.4]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#52504c]">核验维度</span>
+                    <span className="font-semibold text-[#141413]">7 / 7 项已核</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#52504c]">异常记录</span>
+                    <span className="font-semibold text-[#1a365d]">0 项异常</span>
+                  </div>
                 </div>
               </div>
-            }
-          />
+
+              <div className="px-4 py-2.5 border-t border-[#e7e4de] bg-[#faf9f6] flex items-center justify-end gap-2">
+                <span className="px-3 py-1 text-[11.5px] font-medium text-[#52504c] border border-[#c6c1b8] bg-[#ffffff] whitespace-nowrap">
+                  取消
+                </span>
+                <span className="px-3.5 py-1 text-[11.5px] font-semibold text-[#fcfcfb] bg-[#1a365d] whitespace-nowrap">
+                  确认通过
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
