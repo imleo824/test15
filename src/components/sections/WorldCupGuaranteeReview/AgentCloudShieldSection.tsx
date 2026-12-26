@@ -20,7 +20,7 @@ import { highlightNumbers, AGENT_CLOUD_SHIELD_NODES } from "./utils";
 
 const agentProblems: ConciseStageBlock = {
   summary:
-    "过去代理佣金审核各环节主要依赖[[人工逐条核对与线下表格汇总]]，审核非随机派单、多站重复凑数及隐蔽代理打负等问题交织，[[廉洁与违规风险突出]]。",
+    "过去代理佣金审核各环节主要依赖[[人工逐条核对与线下表格汇总]]，审核非随机派单、多站重复凑数刷子及隐蔽代理打负等问题交织，[[廉洁与违规风险突出]]。",
   points: [
     {
       label: "依赖人工线下操作",
@@ -31,7 +31,7 @@ const agentProblems: ConciseStageBlock = {
       text: "人工分单易形成固定对接与私下改派，[[存在熟人照顾与违规风险]]。",
     },
     {
-      label: "多站重复凑数",
+      label: "多站重复凑数刷子",
       text: "多站运营下，同一人可在多站被[[反复用来凑数]]（如凑新增、凑活跃）。",
     },
     {
@@ -43,25 +43,37 @@ const agentProblems: ConciseStageBlock = {
 
 const agentStrategies: ConciseStageBlock = {
   summary:
-    "同步推进[[系统随机派单]]、[[五维机审建模]]、[[审核留痕线上化]]三项改造，并单列[[代理打负重点专项]]攻坚，先规范分单与留痕，再由系统逐步替代常规人工审核。",
+    "围绕[[审核流程线上化]]、[[系统随机派单]]、[[刷子规则机审]]与[[打负专项识别]]协同推进，从 0 到 1 构建[[代理云盾体系]]，彻底解决线下人工操作、非随机派单、多站凑数刷子及隐蔽代理打负问题。",
   points: [],
 };
 
 const agentOutcomes: ConciseStageBlock = {
   summary:
-    "「01 系统派单」与「03 人工审核」已完成改造并日常运行，02 机审已上线 [[3 项维度]]并支持识别[[业绩刷子、奖励刷子]]；跨站关联、[[代理打负专项]]与 [[04 违规预警]]仍在推进。",
+    "对照上述四项问题：[[线下留痕补数]]与[[系统随机派单]]已解决，[[凑数刷子识别]]已支持；[[隐蔽代理打负]]与违规预警仍在推进中。",
   points: [
     {
-      label: "派单机制线上化",
-      text: "[[系统随机分单]]、[[同代理不连审]]与改派权限留痕已上线运行，消除固定对接。",
+      label: "线下操作转线上",
+      status: "已解决",
+      statusTone: "done",
+      text: "风控明细与原始数据[[全部接入页面]]，告别 [[Excel]] 补数与月底汇总。",
     },
     {
-      label: "基础机审能力上线",
-      text: "已上线[[成员风控、转代与拼凑数据]]，支持两类刷子自动筛选。",
+      label: "系统随机派单",
+      status: "已解决",
+      statusTone: "done",
+      text: "实现[[随机分单]]与[[同代理不连审]]，改派限权并全程留痕。",
     },
     {
-      label: "留痕与数据补齐",
-      text: "下级风控明细实现[[线上留痕]]，核验原始数据已接入页面，告别 [[Excel]] 补数与月底汇总。",
+      label: "凑数刷子识别",
+      status: "已支持",
+      statusTone: "done",
+      text: "已支持自动识别[[业绩刷子与奖励刷子]]，关联维度持续补齐。",
+    },
+    {
+      label: "隐蔽代理打负",
+      status: "待解决",
+      statusTone: "pending",
+      text: "已明确三类场景与识别维度，当前[[尚不支持]]自动识别。",
     },
   ],
 };
@@ -104,13 +116,13 @@ const processRows: ProcessTableRow[] = [
     status: "需完善",
     shortNote: "基础上线 · 需继续优化",
     problems: [
-      "过去佣金审核依赖人工逐条核对，耗时且不同人员的把握尺度不一致。",
+      "原来没有系统审核，全靠人工逐条核对，耗时且尺度不一。",
     ],
     actions: [
-      "已具备基础机审能力，当前持续优化规则权重与特征维度，提升判定准确率。",
+      "从 0 到 1 建立机审能力，围绕五个维度自动识别风险，持续提升准确率。",
     ],
     currentAndNext:
-      "继续校准规则权重与特征维度，提升机审判定准确率；待与人工审核口径对齐后，逐步替代常规人工审核。",
+      "已支持识别两类刷子；继续校准提升准确率，达标后逐步替代常规人工审核。",
   },
   {
     step: "03",
@@ -118,7 +130,7 @@ const processRows: ProcessTableRow[] = [
     status: "已解决",
     shortNote: "线上留痕 · 补齐数据",
     problems: [
-      "① 线下逐个记录每个代理下级的风控明细，月底依赖人工汇总，耗时长且难回查；",
+      "① 线下逐个记录每个代理下级的风控明细，月底人工汇总，耗时长且难回查；",
       "② 线上已有审核数据不全，需另用 Excel 补充核验所需的原始数据。",
     ],
     actions: [
@@ -158,7 +170,6 @@ interface AgentProcessCol {
   title: string;
   group: "supported" | "pending";
   status: AgentCoverageStatus;
-  statusTag: string;
   desc: string;
 }
 
@@ -169,7 +180,6 @@ const agentProcessCols: AgentProcessCol[] = [
     title: "成员风控",
     group: "supported",
     status: 2,
-    statusTag: "已上线",
     desc: "接入下级会员风控结果，剔除套利及违规成员异常数据。",
   },
   {
@@ -178,7 +188,6 @@ const agentProcessCols: AgentProcessCol[] = [
     title: "成员转代",
     group: "supported",
     status: 2,
-    statusTag: "已上线",
     desc: "排查老会员或异常账号转入代理线的虚增业绩与奖励。",
   },
   {
@@ -187,7 +196,6 @@ const agentProcessCols: AgentProcessCol[] = [
     title: "拼凑数据",
     group: "supported",
     status: 2,
-    statusTag: "已上线",
     desc: "识别小额凑单、突击注册及跨站重复凑数等拼凑行为。",
   },
   {
@@ -196,7 +204,6 @@ const agentProcessCols: AgentProcessCol[] = [
     title: "成员关联",
     group: "pending",
     status: 1,
-    statusTag: "补齐中",
     desc: "排查下级设备、IP、收款及行为关联特征，定位团伙串联。",
   },
   {
@@ -205,7 +212,6 @@ const agentProcessCols: AgentProcessCol[] = [
     title: "代理关联",
     group: "pending",
     status: 1,
-    statusTag: "补齐中",
     desc: "排查代理间及上下级隐性关联链路，防范多线利益输送。",
   },
 ];
@@ -215,7 +221,6 @@ interface AgentIdentifiedOutcome {
   step: string;
   label: string;
   supportState: string;
-  basis: string;
   statusTone: "active" | "hard";
 }
 
@@ -225,7 +230,6 @@ const agentIdentifiedOutcomes: AgentIdentifiedOutcome[] = [
     step: "01",
     label: "业绩刷子",
     supportState: "已支持识别",
-    basis: "由 01–05 五项识别维度共同支撑，当前已支持识别",
     statusTone: "active",
   },
   {
@@ -233,7 +237,6 @@ const agentIdentifiedOutcomes: AgentIdentifiedOutcome[] = [
     step: "02",
     label: "奖励刷子",
     supportState: "已支持识别",
-    basis: "由 01–05 五项识别维度共同支撑，当前已支持识别",
     statusTone: "active",
   },
   {
@@ -241,7 +244,6 @@ const agentIdentifiedOutcomes: AgentIdentifiedOutcome[] = [
     step: "03",
     label: "代理打负",
     supportState: "暂不支持",
-    basis: "同样由 01–05 五项识别维度共同支撑，目前尚不支持识别",
     statusTone: "hard",
   },
 ];
@@ -360,20 +362,6 @@ export const AgentCloudShieldSection: React.FC = () => {
             <span className="text-[16px] font-bold text-[#141413] tracking-tight">
               代理审核流程图（01 系统派单 → 04 违规预警）
             </span>
-            <div className="hidden lg:flex items-center gap-5 text-[14px] text-[#52504c] font-medium">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-4 h-[1px] bg-[#52504c] inline-block" />
-                <span>业务主流程</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
-                <span className="w-3 h-3 border border-[#1a365d] bg-[#fcfcfb] rotate-45 inline-block scale-75" />
-                <span>比对判定网关</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[#52504c]">
-                <span className="w-4 border-t border-dashed border-[#52504c] inline-block" />
-                <span>待 02 达标后启用</span>
-              </span>
-            </div>
           </div>
 
           <div className="w-full flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-4 lg:py-5 gap-3">
@@ -633,21 +621,15 @@ export const AgentCloudShieldSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "过去代理佣金全靠[[人工逐条核对]]，耗时极长且[[不同审核员把握尺度不一致]]；同时面对多站凑数等跨站关联行为，人工极难识破。",
-            points: [
-              { label: "多站拼凑数据", text: "同一人可在多个站点被反复拼凑新增与活跃数据（如小额凑单、突击注册）。" },
-              { label: "隐蔽代理打负", text: "跨站关联复杂、隐蔽度高，传统人工难识破，已单列 [[3.6 重点专项]]深入攻坚。" },
-            ],
+            summary: "过去[[完全没有系统审核]]，代理佣金全靠人工逐条核对，耗时且标准不统一。",
+            points: [],
           }}
           strategies={{
-            summary: "围绕 [[01–05 五项识别维度]]构建机审能力（已上线 3 项、持续优化 2 项），共同支撑三类业务场景的识别判定；其中「[[代理打负]]」单列 [[3.6 重点专项]]推进五维建模。",
-            points: [
-              { label: "已上线维度与场景", text: "已上线成员风控、成员转代、拼凑数据 3 项维度，当前已支持识别[[业绩刷子、奖励刷子]]。" },
-              { label: "关联维度与打负补齐", text: "持续完善成员关联、代理关联 2 项维度，并在 [[3.6 重点专项]]推进代理打负识别模型。" },
-            ],
+            summary: "从 0 到 1 搭建[[系统佣金审核]]，围绕 01–05 五个维度自动识别风险，逐步替代人工核对。",
+            points: [],
           }}
           outcomes={{
-            summary: "[[需完善（持续校准）]]：已上线 [[11 项]]识别能力可稳定支持「[[业绩刷子、奖励刷子]]」识别；待准确率与人审口径对齐后，逐步替代人审并启动 [[3.5 违规预警]]。",
+            summary: "[[需完善]]：已支持识别「[[业绩刷子]]」与「[[奖励刷子]]」；「[[代理打负]]」尚不支持，详见 [[3.6 重点专项]]。",
             points: [],
           }}
         />
@@ -684,10 +666,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 <div className="py-2.5 pr-4 border-b border-[#141413] flex items-baseline justify-between gap-2">
                   <span className="text-[13px] font-bold text-[#141413] tracking-[0.02em]">
                     识别维度（01–05）
-                  </span>
-                  <span className="text-[12px] font-medium text-[#52504c]">
-                    五项共同支撑右侧全部场景
-                  </span>
+                  </span>              
                 </div>
 
                 <div className="flex-1 flex flex-col divide-y divide-[#ebe8e1]">
@@ -709,13 +688,6 @@ export const AgentCloudShieldSection: React.FC = () => {
                             </span>
                             <span className="text-[15.5px] font-bold text-[#141413]">
                               {col.title}
-                            </span>
-                            <span
-                              className={`text-[11.5px] font-semibold ${
-                                isSupported ? "text-[#1a365d]" : "text-[#52504c]"
-                              }`}
-                            >
-                              · {col.statusTag}
                             </span>
                           </div>
                           <p className="text-[13px] text-[#52504c] leading-[1.55]">
@@ -799,10 +771,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 <div className="py-2.5 lg:pl-4 border-b border-[#141413] flex items-baseline justify-between gap-2">
                   <span className="text-[13px] font-bold text-[#1a365d] tracking-[0.02em]">
                     三类识别场景
-                  </span>
-                  <span className="text-[12px] font-medium text-[#52504c]">
-                    当前支持情况
-                  </span>
+                  </span>             
                 </div>
 
                 <div className="flex-1 flex flex-col divide-y divide-[#ebe8e1]">
@@ -834,10 +803,6 @@ export const AgentCloudShieldSection: React.FC = () => {
                             {item.supportState}
                           </span>
                         </div>
-
-                        <p className="text-[13px] text-[#52504c] leading-[1.6]">
-                          {item.basis}
-                        </p>
                       </div>
                     );
                   })}
@@ -911,11 +876,11 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           strategies={{
-            summary: "参照会员云盾重点专项模式单列攻坚：围绕[[历史佣金、成员结构、成员关联、成员对打、代理成员关联]]五维特征交叉印证，构建打负异常评分模型。",
+            summary: "围绕[[历史佣金、成员结构、成员关联、成员对打、代理成员关联]]特征交叉印证，构建打负异常模型。",
             points: [],
           }}
           outcomes={{
-            summary: "[[专项建模中]]：已完成三类场景取证边界梳理与五维信号模型框架设计；高置信组合转入人工专审复核并校准权重，达标后联动 [[3.5 违规预警]]。",
+            summary: "[[专项建模中]]。",
             points: [],
           }}
         />
@@ -926,7 +891,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               title="3.6.1 打负专项：研究「代理打负」识别模型"
               rightContent={
                 <span className="text-[13.5px] text-[#52504c]">
-                  高隐蔽跨站套佣 · 依托五维特征信号单独建模
+                  高隐蔽跨站套佣 · 特征信号单独建模
                 </span>
               }
             />

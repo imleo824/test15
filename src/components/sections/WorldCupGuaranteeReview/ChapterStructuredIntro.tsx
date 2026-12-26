@@ -17,6 +17,8 @@ const getChapterStageNodes = (prefix: string, includeNextFocus = true): SectionT
 export interface ConcisePointItem {
   label: string;
   text: string;
+  status?: string;
+  statusTone?: "done" | "pending";
 }
 
 export interface ConciseStageBlock {
@@ -106,23 +108,34 @@ const StageBlock: React.FC<{
                   : "py-4 sm:py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col gap-2"
               }
             >
-              <div
-                className={`text-[15.5px] sm:text-[16px] font-bold leading-snug ${
-                  isOutcome ? "text-[#1a365d]" : "text-[#141413]"
-                }`}
-              >
-                <span
-                  className={`font-semibold text-[12.5px] sm:text-[13px] mr-2 tabular-nums ${
-                    isProblem
-                      ? "text-[#66635e]"
-                      : isOutcome
-                        ? "text-[#1a365d]"
-                        : "text-[#52504c]"
+              <div className="flex items-baseline justify-between gap-2">
+                <div
+                  className={`text-[15.5px] sm:text-[16px] font-bold leading-snug ${
+                    isOutcome && pt.statusTone !== "pending" ? "text-[#1a365d]" : "text-[#141413]"
                   }`}
                 >
-                  0{idx + 1}
-                </span>
-                {pt.label}
+                  <span
+                    className={`font-semibold text-[12.5px] sm:text-[13px] mr-2 tabular-nums ${
+                      isProblem
+                        ? "text-[#66635e]"
+                        : isOutcome && pt.statusTone !== "pending"
+                          ? "text-[#1a365d]"
+                          : "text-[#52504c]"
+                    }`}
+                  >
+                    0{idx + 1}
+                  </span>
+                  {pt.label}
+                </div>
+                {pt.status && (
+                  <span
+                    className={`text-[12px] font-bold whitespace-nowrap shrink-0 tabular-nums ${
+                      pt.statusTone === "pending" ? "text-[#52504c]" : "text-[#1a365d]"
+                    }`}
+                  >
+                    {pt.status}
+                  </span>
+                )}
               </div>
               <p
                 className={`text-[14.5px] sm:text-[15px] leading-[1.7] ${
@@ -272,98 +285,77 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
   strategies,
   outcomes,
 }) => {
+  const rows: Array<{
+    label: string;
+    labelClass: string;
+    summaryClass: string;
+    pointLabelClass: string;
+    pointTextClass: string;
+    block: ConciseStageBlock;
+  }> = [
+    {
+      label: "本节结论",
+      labelClass: "text-[#1a365d]",
+      summaryClass: "text-[15.5px] sm:text-[16.5px] font-semibold text-[#141413] leading-[1.64]",
+      pointLabelClass: "text-[#1a365d]",
+      pointTextClass: "text-[#52504c]",
+      block: outcomes,
+    },
+    {
+      label: "面临问题",
+      labelClass: "text-[#52504c]",
+      summaryClass: "text-[14.5px] sm:text-[15px] text-[#52504c] leading-[1.68]",
+      pointLabelClass: "text-[#262523]",
+      pointTextClass: "text-[#52504c]",
+      block: problems,
+    },
+    {
+      label: "解决策略",
+      labelClass: "text-[#1a365d]",
+      summaryClass: "text-[14.5px] sm:text-[15px] text-[#141413] font-medium leading-[1.68]",
+      pointLabelClass: "text-[#1a365d]",
+      pointTextClass: "text-[#262523]",
+      block: strategies,
+    },
+  ];
+
   return (
-    <div className="border-t border-t-[#1a365d] border-b border-b-[#d6d3cc] tabular-nums bg-[#fcfcfb]">
-      {/* 1. 本节结论（顶部通栏主结论） */}
-      <div className="py-4 sm:py-4.5 border-b border-[#ebe8e1] grid grid-cols-1 md:grid-cols-[100px_minmax(0,1fr)] gap-y-2 md:gap-x-6 items-baseline">
-        <div className="text-[13px] font-bold tracking-[0.06em] whitespace-nowrap text-[#1a365d]">
-          本节结论
-        </div>
-
-        <div className="space-y-2.5 min-w-0 md:border-l md:border-[#ebe8e1] md:pl-6">
-          <p className="text-[15.5px] sm:text-[16.5px] font-semibold text-[#141413] leading-[1.64]">
-            {highlightNumbers(outcomes.summary)}
-          </p>
-
-          {outcomes.points.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 pt-1">
-              {outcomes.points.map((pt, idx) => (
-                <p
-                  key={pt.label}
-                  className="text-[13.5px] text-[#52504c] leading-[1.64]"
-                >
-                  <span className="font-bold text-[#1a365d] mr-1 tabular-nums">
-                    <span className="text-[#66635e] font-semibold mr-1.5">
-                      0{idx + 1}
-                    </span>
-                    {pt.label}：
-                  </span>
-                  {highlightNumbers(pt.text)}
-                </p>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* 2. 面临问题 × 解决策略（双栏并置对照） */}
-      <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
-        {/* 左栏：面临问题 */}
-        <div className="py-4 md:pr-6 flex flex-col gap-2 min-w-0">
-          <div className="text-[12.5px] font-bold tracking-[0.06em] text-[#52504c]">
-            面临问题
+    <div className="border-t border-t-[#1a365d] border-b border-b-[#d6d3cc] divide-y divide-[#ebe8e1] tabular-nums bg-[#fcfcfb]">
+      {rows.map((row) => (
+        <div
+          key={row.label}
+          className="py-3.5 sm:py-4 grid grid-cols-1 md:grid-cols-[100px_minmax(0,1fr)] gap-y-1.5 md:gap-x-6 items-baseline"
+        >
+          <div className={`text-[13px] font-bold tracking-[0.06em] whitespace-nowrap ${row.labelClass}`}>
+            {row.label}
           </div>
-          <p className="text-[14px] sm:text-[14.5px] text-[#52504c] leading-[1.68]">
-            {highlightNumbers(problems.summary)}
-          </p>
-          {problems.points.length > 0 && (
-            <div className="space-y-1.5 pt-1">
-              {problems.points.map((pt, idx) => (
-                <p
-                  key={pt.label}
-                  className="text-[13.5px] text-[#52504c] leading-[1.64]"
-                >
-                  <span className="font-bold text-[#262523] mr-1 tabular-nums">
-                    <span className="text-[#66635e] font-semibold mr-1.5">
-                      0{idx + 1}
-                    </span>
-                    {pt.label}：
-                  </span>
-                  {highlightNumbers(pt.text)}
-                </p>
-              ))}
-            </div>
-          )}
-        </div>
 
-        {/* 右栏：解决策略 */}
-        <div className="py-4 md:pl-6 flex flex-col gap-2 min-w-0">
-          <div className="text-[12.5px] font-bold tracking-[0.06em] text-[#1a365d]">
-            解决策略
-          </div>
-          <p className="text-[14px] sm:text-[14.5px] text-[#141413] font-medium leading-[1.68]">
-            {highlightNumbers(strategies.summary)}
-          </p>
-          {strategies.points.length > 0 && (
-            <div className="space-y-1.5 pt-1">
-              {strategies.points.map((pt, idx) => (
-                <p
-                  key={pt.label}
-                  className="text-[13.5px] text-[#262523] leading-[1.64]"
-                >
-                  <span className="font-bold text-[#1a365d] mr-1 tabular-nums">
-                    <span className="text-[#66635e] font-semibold mr-1.5">
-                      0{idx + 1}
+          <div className="space-y-2 min-w-0 md:border-l md:border-[#ebe8e1] md:pl-6">
+            <p className={row.summaryClass}>
+              {highlightNumbers(row.block.summary)}
+            </p>
+
+            {row.block.points.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 pt-0.5">
+                {row.block.points.map((pt, idx) => (
+                  <p
+                    key={pt.label}
+                    className={`text-[13.5px] leading-[1.64] ${row.pointTextClass}`}
+                  >
+                    <span className={`font-bold mr-1 tabular-nums ${row.pointLabelClass}`}>
+                      <span className="text-[#66635e] font-semibold mr-1.5">
+                        0{idx + 1}
+                      </span>
+                      {pt.label}：
                     </span>
-                    {pt.label}：
-                  </span>
-                  {highlightNumbers(pt.text)}
-                </p>
-              ))}
-            </div>
-          )}
+                    {highlightNumbers(pt.text)}
+                  </p>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
-      </div>
+      ))}
     </div>
   );
 };

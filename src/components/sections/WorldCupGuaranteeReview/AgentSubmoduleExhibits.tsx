@@ -32,7 +32,7 @@ const dispatchPillars: DispatchPillar[] = [
     id: "03",
     item: "修改留痕",
     tag: "限权可溯",
-    before: "派单调整、更换审核人或状态修改多在群聊口头处理，缺少统一权限限制与依据记录，事后难溯源。",
+    before: "派单调整、更换审核人或状态修改多在线下口头安排，缺少统一权限限制与依据记录，事后难溯源。",
     now: "[[仅限授权管理修改审核人]]，所有改派[[线上全程留痕]]，记录原/新审核人、时间及原因。",
   },
 ];
@@ -454,26 +454,6 @@ export const AgentWarningGateExhibit: React.FC = () => {
               偏差样本持续回流，校准系统佣金审核特征权重与阈值
             </text>
           </svg>
-        </div>
-      </div>
-
-      {/* 二、当前状态与启动条件底栏 */}
-      <div className="border-t border-t-[#d6d3cc] border-b border-b-[#141413] py-4 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
-        <div className="pb-3 md:pb-0 md:pr-6">
-          <div className="text-[12px] font-semibold text-[#66635e]">当前状态</div>
-          <div className="text-[14.5px] font-bold text-[#141413] mt-1">机制已预留 · 暂未启动</div>
-        </div>
-        <div className="py-3 md:py-0 md:px-6">
-          <div className="text-[12px] font-semibold text-[#66635e]">启动条件</div>
-          <div className="text-[14.5px] font-bold text-[#1a365d] mt-1">
-            等到系统佣金审核达标后即可启动
-          </div>
-        </div>
-        <div className="pt-3 md:pt-0 md:pl-6">
-          <div className="text-[12px] font-semibold text-[#66635e]">预期价值</div>
-          <div className="text-[14.5px] font-semibold text-[#262523] mt-1">
-            从有限人工抽查升级为全量偏差监测
-          </div>
         </div>
       </div>
     </div>

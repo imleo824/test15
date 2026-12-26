@@ -77,20 +77,6 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           <span className="text-[16px] font-bold text-[#141413] tracking-tight">
             云盾审核流程图（01 上标 → 06 复盘）
           </span>
-          <div className="hidden lg:flex items-center gap-5 text-[14px] text-[#52504c] font-medium">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-4 h-[1px] bg-[#52504c] inline-block" />
-              <span>业务主流程</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
-              <span className="w-3 h-3 border border-[#1a365d] bg-[#fcfcfb] rotate-45 inline-block scale-75" />
-              <span>策略判定网关</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
-              <span className="w-4 border-t border-dashed border-[#1a365d] inline-block" />
-              <span>违规策略扫描</span>
-            </span>
-          </div>
         </div>
 
         <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-4 lg:py-5">
