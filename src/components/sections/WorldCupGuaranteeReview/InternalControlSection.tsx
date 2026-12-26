@@ -11,7 +11,7 @@ const sensitiveMonitorRows = [
   {
     item: "全站点明文回显",
     metric: "9,020 次",
-    trend: "日均降至 0–4 条",
+    trend: "Q3 起日均降至 0–4 条",
     detail: "已回收高敏姓名查看权，9 月 16 日起日均降至 [[0–4 条]]并逐笔复核无异常。",
     tone: "good" as const,
   },

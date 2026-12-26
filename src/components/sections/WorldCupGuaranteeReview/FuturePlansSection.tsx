@@ -68,7 +68,7 @@ const committedTracks: CommittedTrack[] = [
     ],
     goalHeadline: "按绑定查客户 · 按单开权、完结收回",
     milestones: [
-      { quarter: "27 Q1", text: "全站点沟通岗绑定扩面，并上线按单开权" },
+      { quarter: "27 Q1", text: "全站点沟通岗绑定扩面；按单开权待工单全面运行后启用" },
     ],
   },
 ];

@@ -44,8 +44,8 @@ const agentGovernancePillars = [
   },
   {
     index: "03",
-    name: "跨站数据打通",
-    detail: "[[打通多站点]]设备、IP、资金与行为数据，支撑关联识别",
+    name: "跨站数据关联",
+    detail: "[[汇总多站点]]设备、IP、资金与行为数据，支撑关联识别",
   },
   {
     index: "04",

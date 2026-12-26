@@ -3,159 +3,81 @@ import { ReportTableFrame } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 interface SecurityMatrixRow {
-  categoryKey: string;
+  index: string;
   categoryTitle: string;
   name: string;
-  status: string;
+  status: "已完成" | "开发中";
   risk: string;
   measure: string;
 }
 
 const securityMatrixRows: SecurityMatrixRow[] = [
   {
-    categoryKey: "maintenance",
-    categoryTitle: "01 跨系统字段统一",
-    name: "不同模块页面分散",
-    status: "待处理",
-    risk: "敏感字段[[分散在多页面]]，统一管控易遗漏，维护成本高。",
-    measure: "盘清字段分布、下线冗余页面，将敏感信息[[集中管控]]。",
+    index: "01",
+    categoryTitle: "风控信息隔离",
+    name: "风控敏感信息与业务混放",
+    status: "已完成",
+    risk: "风控相关敏感信息与普通业务混在一起，非相关岗位容易直接接触查看。",
+    measure: "[[风控敏感信息已全部隔离]]，与普通业务查看范围明确分开。",
   },
   {
-    categoryKey: "maintenance",
-    categoryTitle: "01 跨系统字段统一",
-    name: "独立系统（财务中台等）脱节",
-    status: "待处理",
-    risk: "部分敏感字段位于[[财务中台]]等独立系统，分开维护易出现口径偏差与漏管。",
-    measure: "统一业务模块与财务中台等独立系统的[[字段标准]]与同步规则。",
+    index: "02",
+    categoryTitle: "分散页面梳理与调权",
+    name: "多模块页面分散且权限乱",
+    status: "已完成",
+    risk: "敏感信息散落在不同模块与页面，既漏配必要权限，又残留不少多余查看权。",
+    measure: "已完成分散页面梳理优化，[[补充缺失权限并收回多余查看权]]，保留专岗全程记日志。",
   },
   {
-    categoryKey: "permission",
-    categoryTitle: "02 敏感信息权限收紧",
-    name: "非必要岗位查看权回收",
-    status: "执行中",
-    risk: "较多非核心岗位持有高敏字段查看权，可跨页面及独立系统直接查询。",
-    measure: "回收非必要岗位的[[高敏查看权限]]，仅保留核心专岗，并全程记录日志。",
-  },
-  {
-    categoryKey: "permission",
-    categoryTitle: "02 敏感信息权限收紧",
-    name: "跨系统权限标准统一",
-    status: "待处理",
-    risk: "各模块与财务中台分别授权，标准松紧不一，易出现过度授权或回收滞后。",
-    measure: "按[[职责需要]]收紧查看范围，同步清理冗余授权与闲置账号。",
+    index: "03",
+    categoryTitle: "独立系统统一",
+    name: "财务中台等独立系统脱节",
+    status: "开发中",
+    risk: "财务中台等独立系统分开维护、各自授权，标准不一且容易漏管。",
+    measure: "统一业务模块与财务中台等独立系统的[[字段标准与授权规则]]，清理闲置授权。",
   },
 ];
 
 export const SecurityUpgradeSection: React.FC = () => {
-  const categorySpans: Record<string, number> = {
-    maintenance: 2,
-    permission: 2,
-  };
 
   return (
     <div id="section-security-upgrade" className="report-module-stack">
-      {/* 治理结构示意：分散维护态 → 集中收口态（纯纸面双侧对照，零盒中嵌盒） */}
-      <div className="border-t border-t-[#141413] pt-5 pb-2 grid grid-cols-1 lg:grid-cols-[1fr_44px_1fr] gap-y-5 lg:gap-y-0 items-stretch">
-        {/* 左：当前分散态 */}
-        <div className="flex flex-col justify-between gap-3">
-          <div className="flex items-baseline justify-between gap-2">
-            <span className="text-[15.5px] font-bold text-[#141413]">当前分散态</span>
-            <span className="text-[13px] text-[#52504c]">口径不一 · 易漏管</span>
-          </div>
-          <div className="grid grid-cols-2 divide-x divide-[#ebe8e1] text-[13.5px]">
-            <div className="space-y-1 pr-3 py-1">
-              <div className="bg-[#fcfcfb] text-center font-semibold text-[#141413]">
-                多个业务页面分散
-              </div>
-              <div className="bg-[#fcfcfb] text-center text-[#52504c]">
-                非核心岗位可直查
-              </div>
-            </div>
-            <div className="space-y-1 pl-3 py-1">
-              <div className="bg-[#fcfcfb] text-center font-semibold text-[#141413]">
-                财务中台独立维护
-              </div>
-              <div className="bg-[#fcfcfb] text-center text-[#52504c]">
-                各系统各自授权
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 箭头 */}
-        <div className="hidden lg:flex items-center justify-center text-[#1a365d] font-bold text-[18px]" aria-hidden="true">
-          →
-        </div>
-
-        {/* 右：目标收口态 */}
-        <div className="flex flex-col justify-between gap-3">
-          <div className="flex items-baseline justify-between gap-2">
-            <span className="text-[15.5px] font-bold text-[#1a365d]">目标收口态</span>
-            <span className="text-[13px] text-[#52504c]">统一标准 · 最小权限</span>
-          </div>
-          <div>
-            <div className="bg-[#fcfcfb] border-b border-[#ebe8e1] text-[#1a365d] px-4 py-2.5 text-center font-bold text-[13.5px]">
-              统一敏感字段标准与同步规则（含财务中台）
-            </div>
-            <div className="grid grid-cols-2 divide-x divide-[#ebe8e1] text-[13.5px]">
-              <div className="bg-[#fcfcfb] py-2.5 pr-3 text-center font-semibold text-[#1a365d]">
-                仅核心专岗保留权限
-              </div>
-              <div className="bg-[#fcfcfb] py-2.5 pl-3 text-center font-semibold text-[#1a365d]">
-                全量日志 + 定期清理
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <ReportTableFrame>
         <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[740px]">
           <thead>
             <tr>
-              <th className="w-[18%]">治理事项</th>
+              <th className="w-[18%]">问题类别</th>
               <th className="w-[19%] pl-3.5">具体场景</th>
               <th className="w-[9%]">状态</th>
-              <th className="w-[27%]">存在问题</th>
-              <th className="w-[27%]">治理措施</th>
+              <th className="w-[27%]">面临问题</th>
+              <th className="w-[27%]">解决措施与结果</th>
             </tr>
           </thead>
           <tbody>
-            {securityMatrixRows.map((row, idx) => {
-              const isFirstInGroup =
-                idx === 0 || securityMatrixRows[idx - 1].categoryKey !== row.categoryKey;
-              return (
-                <tr
-                  key={row.name}
-                  className={row.categoryKey === "permission" ? "bg-transparent" : ""}
+            {securityMatrixRows.map((row) => (
+              <tr key={row.index}>
+                <td className="align-top pr-4 font-semibold text-[#141413] whitespace-nowrap">
+                  <span className="text-[#52504c] mr-1.5 tabular-nums">{row.index}</span>
+                  {row.categoryTitle}
+                </td>
+                <td className="pl-3.5 font-semibold text-[#141413] align-top">
+                  {row.name}
+                </td>
+                <td
+                  className={`align-top whitespace-nowrap font-semibold ${
+                    row.status === "已完成" ? "text-[#1a365d]" : "text-[#52504c]"
+                  }`}
                 >
-                  {isFirstInGroup && (
-                    <td
-                      rowSpan={categorySpans[row.categoryKey]}
-                      className="align-top pr-4 font-semibold text-[#141413]"
-                    >
-                      {row.categoryTitle}
-                    </td>
-                  )}
-                  <td className="pl-3.5 font-semibold text-[#141413] align-top">
-                    {row.name}
-                  </td>
-                  <td
-                    className={`align-top whitespace-nowrap font-semibold ${
-                      row.status === "执行中" ? "text-[#1a365d]" : "text-[#52504c]"
-                    }`}
-                  >
-                    {row.status}
-                  </td>
-                  <td className="text-[#52504c] leading-relaxed align-top">
-                    {highlightNumbers(row.risk)}
-                  </td>
-                  <td className="text-[#262523] leading-relaxed align-top">
-                    {highlightNumbers(row.measure)}
-                  </td>
-                </tr>
-              );
-            })}
+                  {row.status}
+                </td>
+                <td className="text-[#52504c] leading-relaxed align-top">
+                  {highlightNumbers(row.risk)}
+                </td>
+                <td className="text-[#262523] leading-relaxed align-top">
+                  {highlightNumbers(row.measure)}
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </ReportTableFrame>

@@ -363,7 +363,7 @@ export const CloudShieldReportSection: React.FC = () => {
             审核标准化 · 逐项核验统一尺度
           </div>
           <p className="text-[14.5px] text-[#262523] leading-[1.7]">
-            {highlightNumbers("全体审核员依托同一份单页云盾报告逐维对照核查，按[[同一事实与口径]]勾选收口，减少审单遗漏与主观差异。")}
+            {highlightNumbers("全体审核员依托同一份单页云盾报告逐维对照核查，按[[同一事实与口径]]逐项勾选确认，减少审单遗漏与主观差异。")}
           </p>
         </div>
       </div>

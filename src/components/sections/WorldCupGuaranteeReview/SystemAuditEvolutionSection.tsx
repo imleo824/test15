@@ -34,7 +34,7 @@ const cloudShieldProblems: ConciseStageBlock = {
 
 const cloudShieldStrategies: ConciseStageBlock = {
   summary:
-    "围绕[[数据口径治理]]、[[审核流程线上化]]与[[策略规则替代人工经验]]三条路径协同推进，从 0 到 1 构建以自动算分和分流为核心的[[会员云盾]]。",
+    "围绕[[数据口径治理]]、[[审核流程线上化]]与[[策略规则替代人工经验]]三条路径同步推进，从 0 到 1 构建以自动算分和分流为核心的[[会员云盾]]。",
   points: [],
 };
 
@@ -66,11 +66,11 @@ const outcomeScorecards: OutcomeScorecard[] = [
     index: "01",
     title: "人效（人均承载提升）",
     accentClass: "text-[#1a365d]",
-    headline: "+47.2%",
-    headlineLabel: "人均单量较年初提升（同 0.2 口径）",
+    headline: "+44.7%",
+    headlineLabel: "人均单量较 Q1 提升（同 0.2 口径）",
     rows: [
-      { label: "人均单量", delta: "+4,400单", value: "9,323 → 13,723 单" },
-      { label: "在职人数", delta: "-168人 · -32.1%", value: "524 → 356 人" },
+      { label: "人均单量", delta: "+4,237单", value: "9,486 → 13,723 单" },
+      { label: "在职人数", delta: "-159人 · -30.9%", value: "515 → 356 人" },
     ],
     note: "系统分流低风险单叠加减员，直接推高单人日均承载。",
   },

@@ -38,8 +38,8 @@ const dimensions: DimensionBlock[] = [
         q3Value: "456",
         q4Value: "356",
         q4SubLabel: "云盾",
-        deltaValue: "-168",
-        changeValue: "-32.1%",
+        deltaValue: "-159",
+        changeValue: "-30.9%",
         values: [515, 487, 456, 356],
         goodWhen: "down",
       },
@@ -50,8 +50,8 @@ const dimensions: DimensionBlock[] = [
         q3Value: "10,714",
         q4Value: "13,723",
         q4SubLabel: "云盾",
-        deltaValue: "+4,400",
-        changeValue: "+47.2%",
+        deltaValue: "+4,237",
+        changeValue: "+44.7%",
         values: [9486, 10032, 10714, 13723],
         goodWhen: "up",
       },
@@ -428,20 +428,20 @@ const coreConcepts: ConceptShiftItem[] = [
       },
     ],
     nowPractice:
-      "系统按风险分级处理，实现[[低风险直出放行、高风险转人工复核]]，并将人工经验[[转化为线上规则]]。",
+      "系统自动识别风险等级，实现[[低风险直出放行、高风险转人工复核]]，并将人工经验[[转化为线上规则]]。",
   },
   {
     index: "03",
     anchorId: "section-0.1-concept-3",
-    name: "从管审核，改为平台安全",
-    fromLabel: "管审核",
+    name: "从盯审核，改为平台安全",
+    fromLabel: "盯审核",
     toLabel: "平台安全",
     problemTitle: "仅盯审核单个部门[[存在跨边界盲区]]，过往安全措施分散且偏重事后补救。",
     whyPoints: [
       {
         num: "01",
         label: "跨部门存在盲区",
-        text: "原管理范围仅限审核部门，各系统各自维护，[[跨边界缺少统筹]]。",
+        text: "原管理范围仅限审核部门，各部门各自维护，[[跨边界缺少统筹]]。",
       },
       {
         num: "02",
@@ -621,7 +621,7 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-2">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers("全年[[并未为清退人力而牺牲质量]]，而是依托 Q4 云盾扩大直出带动[[人效、时效与质量同步改善]]，并沉淀[[规则与流程等资产]]。")}
+            {highlightNumbers("全年[[并未为清退人力而牺牲质量]]，而是依托 Q4 云盾扩大直出带动[[人效、时效与质量同步改善]]，并积累下[[规则与流程等资产]]。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-relaxed">
             {highlightNumbers("注：后续仍需从继续针对**低效人员进行末位淘汰**、**出款前增加复审策略**、**系统强制统一审核流程**等优化[[人工审核质量]]。")}
@@ -649,13 +649,13 @@ export const AnnualSummarySection: React.FC = () => {
                   <th className="py-2.5 px-3 text-right align-bottom font-bold text-[#1a365d] text-[13.5px] w-[10%]">
                     <span>变化</span>
                     <span className="block text-[11px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      Q1 → Q4*
+                      Q1 → Q4
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-bold text-[#1a365d] text-[13.5px] w-[11%]">
                     <span>幅度</span>
                     <span className="block text-[11px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      Q1 → Q4*
+                      Q1 → Q4
                     </span>
                   </th>
                   <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#52504c] w-[10%]">
@@ -800,13 +800,13 @@ export const AnnualSummarySection: React.FC = () => {
         {/* 统计口径说明账本（仅保留单位与公式定义） */}
         <div className="report-exhibit-band space-y-2 bg-[#fcfcfb] tabular-nums">
           <div className="text-[13px] font-bold tracking-[0.04em] text-[#52504c]">
-            * 统计口径说明（变化与幅度列：01 人效为 Q4 较年初峰值 524 人 / 9,323 单对比，02–04 维度为 Q4 较 Q1 对比）
+            统计口径说明（变化与幅度列均为 Q4 较 Q1 对比）
           </div>
           <dl className="border-t border-[#d6d3cc] divide-y divide-[#f0ede6] text-[13.5px] leading-[1.68]">
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">人数口径</dt>
               <dd className="text-[#52504c]">
-                单位：人。公式：期末在职人数 = 场地全职人数 + 外包在岗人数 + 远程在岗人数（变化与幅度列为期末较年初峰值 524 人对比）。
+                单位：人。公式：期末在职人数 = 场地全职人数 + 外包在岗人数 + 远程在岗人数（统一按 Q1 期末 515 人 → Q4 期末 356 人统计，净减 159 人；年初峰值曾达 524 人）。
               </dd>
             </div>
             <div className="py-2 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">

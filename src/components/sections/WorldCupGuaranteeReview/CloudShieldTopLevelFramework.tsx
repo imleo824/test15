@@ -141,7 +141,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             <g>
               <rect x="184" y="148" width="172" height="92" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
               <text x="270" y="178" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                02 审核 · 风险算分
+                02 系统初审
               </text>
               <text x="270" y="202" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 52 条规则 / 场馆直连
@@ -170,16 +170,16 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             <g>
               <rect x="400" y="148" width="156" height="92" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
               <text x="478" y="176" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                03 派单 → 初审
+                03 人工初审
               </text>
               {/* 极简人像图标 */}
               <circle cx="432" cy="196" r="6" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
               <path d="M 423 211 C 423 205, 441 205, 441 211" fill="none" stroke="#141413" strokeWidth="1" strokeLinecap="round" />
               <text x="492" y="203" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                五维动态派审
+                系统动态派审
               </text>
               <text x="478" y="226" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                随机隔离 · 10 分内核验
+                随机隔离
               </text>
             </g>
 

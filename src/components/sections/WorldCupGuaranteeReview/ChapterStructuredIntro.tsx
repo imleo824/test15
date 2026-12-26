@@ -336,7 +336,13 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
             </p>
 
             {row.block.points.length > 0 && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 pt-0.5">
+              <div
+                className={`grid grid-cols-1 gap-x-6 gap-y-2 pt-0.5 ${
+                  row.block.points.length === 3
+                    ? "md:grid-cols-3"
+                    : "sm:grid-cols-2"
+                }`}
+              >
                 {row.block.points.map((pt, idx) => (
                   <p
                     key={pt.label}

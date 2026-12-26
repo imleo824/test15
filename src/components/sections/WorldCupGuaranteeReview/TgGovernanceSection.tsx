@@ -236,7 +236,7 @@ export const TgGovernanceSection: React.FC = () => {
       {/* L2.2 高频业务线上工单改造清单 */}
       <div id="section-l2.2" className="report-module-stack scroll-mt-18">
         <ReportSubsectionHeader
-          title="L2.2 线上工单改造清单（11 项已切换）"
+          title="L2.2 线下流程改造清单（11 项已治理）"
           rightContent={<SectionTrail nodes={L2_GOVERNANCE_NODES} currentIndex={1} />}
         />
 

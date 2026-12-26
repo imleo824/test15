@@ -253,7 +253,7 @@ export const AgentManualAuditExhibit: React.FC = () => {
             人工审单作业链路前后对比
           </span>
           <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">
-            将「导表补数 + 线下抄录 + 月底汇总」收口为线上单页闭环
+            将「导表补数 + 线下抄录 + 月底汇总」改为同一线上页面完成
           </span>
         </div>
 
@@ -290,7 +290,7 @@ export const AgentManualAuditExhibit: React.FC = () => {
           <div className="py-4 sm:py-5 grid grid-cols-1 lg:grid-cols-[120px_minmax(0,1fr)] gap-4 items-center">
             <div>
               <div className="text-[13.5px] font-bold text-[#1a365d]">改造后</div>
-              <div className="text-[12px] text-[#52504c] mt-0.5">线上闭环 · 直查</div>
+              <div className="text-[12px] text-[#52504c] mt-0.5">线上完成 · 直查</div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-[1.25fr_auto_1fr] gap-2.5 items-center">
               <div className="border border-[#1a365d] bg-[#f6f8fb] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
