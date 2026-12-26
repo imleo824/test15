@@ -97,9 +97,9 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
 
   return (
     <div id="section-audit-high-vip-detail" className="report-module-stack scroll-mt-18">
-      <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2">
+      <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-x-6 gap-y-1.5 sm:gap-y-2">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-[13.5px] sm:text-[14px] font-bold text-[#1a365d] tabular-nums">06</span>
+          <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">06</span>
           <h4>
             高等级会员拦截
           </h4>
@@ -119,7 +119,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       </div>
 
       {/* 开放纸面顶线三栏指标带 + 独立高 V 升级裁决红线带（消除嵌套卡片） */}
-      <div className="space-y-5 tabular-nums">
+      <div className="space-y-6 tabular-nums">
         <div className="border-t border-t-[#141413] pt-5 pb-2 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1]">
           <div className="space-y-1.5 pb-4 sm:pb-0 sm:pr-6">
             <div className="text-[14px] font-medium text-[#52504c]">VIP 6–10 累计禁用（2026 全年口径）</div>
@@ -162,11 +162,11 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
               <span className="text-[#52504c]">常规跟踪排查</span>
             </div>
             <div className="py-3 sm:px-6 flex items-baseline justify-between gap-2">
-              <span className="font-bold text-[#1a365d] whitespace-nowrap">观察超 7 天 →</span>
+              <span className="font-bold text-[#1a365d] whitespace-nowrap">观察超 7 天</span>
               <span className="font-medium text-[#141413]">交组长加密复核</span>
             </div>
             <div className="py-3 sm:pl-6 flex items-baseline justify-between gap-2">
-              <span className="font-bold text-[#141413] whitespace-nowrap">观察超 15 天 →</span>
+              <span className="font-bold text-[#141413] whitespace-nowrap">观察超 15 天</span>
               <span className="font-semibold text-[#141413]">升级主管决定</span>
             </div>
           </div>
@@ -265,21 +265,21 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
             <table className="w-full border-collapse text-[14px]">
               <thead>
                 <tr className="border-b border-b-[#141413] text-[#52504c] text-[13px]">
-                  <th className="py-2 text-left font-bold">作弊类型</th>
+                  <th className="py-2 text-left font-semibold">作弊类型</th>
                   <th className="py-2 text-right font-semibold">人数</th>
                   <th className="py-2 text-right font-semibold">人均涉案</th>
                   <th className="py-2 text-right font-semibold">涉案金额</th>
-                  <th className="py-2 text-right font-bold">占比</th>
+                  <th className="py-2 text-right font-semibold">占比</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#eeebe4]">
                 {VIP_CHEAT_CATEGORIES.map((cat) => (
                   <tr key={cat.name}>
-                    <td className="py-2.5 text-left font-bold text-[#141413]">{cat.name}</td>
-                    <td className="py-2.5 text-right text-[#262523]">{cat.people} 人</td>
-                    <td className="py-2.5 text-right text-[#52504c]">{cat.perCapita}</td>
-                    <td className="py-2.5 text-right font-semibold text-[#141413]">{cat.amount}</td>
-                    <td className="py-2.5 text-right">
+                    <td className="py-3 text-left font-semibold text-[#141413]">{cat.name}</td>
+                    <td className="py-3 text-right text-[#262523]">{cat.people} 人</td>
+                    <td className="py-3 text-right text-[#52504c]">{cat.perCapita}</td>
+                    <td className="py-3 text-right font-semibold text-[#141413]">{cat.amount}</td>
+                    <td className="py-3 text-right">
                       <span className={`font-bold ${cat.tone === "blue" ? "text-[#1a365d]" : "text-[#52504c]"}`}>
                         {cat.share.toFixed(2)}%
                       </span>
@@ -287,6 +287,15 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                   </tr>
                 ))}
               </tbody>
+              <tfoot>
+                <tr className="border-t border-t-[#141413] font-bold text-[#141413]">
+                  <td className="py-3 text-left">合计</td>
+                  <td className="py-3 text-right">490 人</td>
+                  <td className="py-3 text-right text-[#52504c] font-semibold">8.00 万/人</td>
+                  <td className="py-3 text-right">3,921.41 万</td>
+                  <td className="py-3 text-right text-[#1a365d]">100.00%</td>
+                </tr>
+              </tfoot>
             </table>
           </div>
         </div>

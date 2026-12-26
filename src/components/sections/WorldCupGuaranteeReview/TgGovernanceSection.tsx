@@ -2,16 +2,13 @@ import React from "react";
 import { highlightNumbers, L2_GOVERNANCE_NODES } from "./utils";
 import {
   ReportSubsectionHeader,
-  ReportTableFrame,
   SectionTrail,
 } from "../../ReportSections";
 
-interface GovernanceItem {
+interface GroupedGovernanceItem {
   id: string;
   name: string;
-  riskLevel: "高风险" | "低风险";
-  method: "系统替代" | "已取消";
-  actionDetails: string;
+  action: string;
 }
 
 const governanceCategories = [
@@ -41,7 +38,7 @@ const governanceCategories = [
     name: "低敏咨询群",
     status: "待配合切换",
     isDone: false,
-    measure: "不含敏感信息的催单核对，待对接方工单上线后迁出并关群（排期 27 年 1 月）。",
+    measure: "不含敏感信息的催单核对，[[待对接方工单上线后迁出并关群]]（排期 [[27 年 1 月]]）。",
   },
 ];
 
@@ -51,97 +48,37 @@ const sourceFixes = [
     title: "体育内嵌玩非体育输光解锁",
     status: "已解决",
     isDone: true,
-    problem: "输光后未自动解锁，产生大量人工解锁申请。",
-    fix: "系统识别输光后自动解锁，压降约 [[15%–20%]] 无效单。",
+    problem: "[[输光后未自动解锁]]，产生大量人工解锁申请。",
+    fix: "[[系统识别输光后自动解锁]]，压降约 [[15%–20%]] 无效单。",
   },
   {
     id: "02",
     title: "提款流水咨询与校准",
     status: "待解决",
     isDone: false,
-    problem: "流水口径存在差异，引发大量客服咨询与核对。",
-    fix: "校准口径并在前端展示，预计压降约 [[30%]] 无效单（27 Q1）。",
+    problem: "[[流水口径存在差异]]，引发大量客服咨询与核对。",
+    fix: "[[校准口径并在前端展示]]，预计压降约 [[30%]] 无效单（27 Q1）。",
   },
 ];
 
-const governanceItems: GovernanceItem[] = [
-  {
-    id: "01",
-    name: "到账核实流程",
-    riskLevel: "低风险",
-    method: "已取消",
-    actionDetails: "入款由支付系统自动核对，取消风控与财务跨岗二次确认。",
-  },
-  {
-    id: "02",
-    name: "大额代存核实",
-    riskLevel: "低风险",
-    method: "已取消",
-    actionDetails: "代存真伪改在入款前与代理端核对，取消拉群确认。",
-  },
-  {
-    id: "03",
-    name: "代存性质核实",
-    riskLevel: "低风险",
-    method: "已取消",
-    actionDetails: "统一代理端与系统的存款口径，不再拉群核实。",
-  },
-  {
-    id: "04",
-    name: "场馆解锁流程",
-    riskLevel: "低风险",
-    method: "系统替代",
-    actionDetails: "内嵌游戏输光后系统自动解锁，取消线下渠道申请解锁。",
-  },
-  {
-    id: "05",
-    name: "红利审核流程",
-    riskLevel: "高风险",
-    method: "系统替代",
-    actionDetails: "关停线下核对红利，全部转入后台工单处理。",
-  },
-  {
-    id: "06",
-    name: "审核扣款流程",
-    riskLevel: "高风险",
-    method: "系统替代",
-    actionDetails: "扣款由[[系统接口自动执行]]，禁止于群内下发扣款指令。",
-  },
-  {
-    id: "07",
-    name: "审核复审流程",
-    riskLevel: "高风险",
-    method: "系统替代",
-    actionDetails: "出款复审全部走[[后台复审工单]]，100% 留档可查。",
-  },
-  {
-    id: "08",
-    name: "上标下标流程",
-    riskLevel: "高风险",
-    method: "系统替代",
-    actionDetails: "上标、下标转入[[后台工单审批]]，通过后系统自动打标。",
-  },
-  {
-    id: "09",
-    name: "备注审核流程",
-    riskLevel: "高风险",
-    method: "系统替代",
-    actionDetails: "自动识别[[高风险备注并标红]]提醒，防止漏看。",
-  },
-  {
-    id: "10",
-    name: "资料审核流程",
-    riskLevel: "高风险",
-    method: "系统替代",
-    actionDetails: "实名及隐私资料转入[[后台工单分级审批]]，全程留痕。",
-  },
-  {
-    id: "11",
-    name: "会员禁用流程",
-    riskLevel: "高风险",
-    method: "系统替代",
-    actionDetails: "封号禁用必须走[[后台工单审批]]，防止单人私下操作。",
-  },
+const highRiskTicketItems: GroupedGovernanceItem[] = [
+  { id: "01", name: "红利审核", action: "关停线下核对红利，[[全部转入后台工单处理]]。" },
+  { id: "02", name: "审核扣款", action: "扣款由[[系统接口自动执行]]，禁止于群内下发扣款指令。" },
+  { id: "03", name: "审核复审", action: "出款复审全部走[[后台复审工单]]，100% 留档可查。" },
+  { id: "04", name: "上标下标", action: "上标、下标转入[[后台工单审批]]，通过后系统自动打标。" },
+  { id: "05", name: "备注审核", action: "自动识别[[高风险备注并标红]]提醒，防止漏看。" },
+  { id: "06", name: "资料审核", action: "实名及隐私资料转入[[后台工单分级审批]]，全程留痕。" },
+  { id: "07", name: "会员禁用", action: "封号禁用必须走[[后台工单审批]]，防止单人私下操作。" },
+];
+
+const cancelledItems: GroupedGovernanceItem[] = [
+  { id: "01", name: "到账核实", action: "入款由[[支付系统自动核对]]，取消风控与财务跨岗二次确认。" },
+  { id: "02", name: "大额代存核实", action: "代存真伪改在[[入款前与代理端核对]]，取消拉群确认。" },
+  { id: "03", name: "代存性质核实", action: "[[统一代理端与系统的存款口径]]，不再拉群核实。" },
+];
+
+const autoUnlockItems: GroupedGovernanceItem[] = [
+  { id: "01", name: "场馆解锁", action: "内嵌游戏输光后[[系统自动解锁]]，取消线下渠道申请解锁。" },
 ];
 
 export const TgGovernanceSection: React.FC = () => {
@@ -154,7 +91,7 @@ export const TgGovernanceSection: React.FC = () => {
           rightContent={<SectionTrail nodes={L2_GOVERNANCE_NODES} currentIndex={0} />}
         />
 
-        <div className="space-y-5">
+        <div className="space-y-7">
           {/* 上：线下群分类处置（标题落于纸面，与下方源头减单视觉统一） */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -169,10 +106,10 @@ export const TgGovernanceSection: React.FC = () => {
               {governanceCategories.map((cat) => (
                 <div
                   key={cat.id}
-                  className="py-3 grid grid-cols-1 sm:grid-cols-[148px_124px_minmax(0,1fr)] gap-1.5 sm:gap-4 items-baseline text-[14.5px]"
+                  className="py-3.5 grid grid-cols-1 sm:grid-cols-[148px_124px_minmax(0,1fr)] gap-1.5 sm:gap-4 items-baseline text-[14.5px]"
                 >
                   <span className="font-semibold text-[#141413] whitespace-nowrap">
-                    <span className="text-[#52504c] font-medium text-[13.5px] mr-1.5 tabular-nums">
+                    <span className="text-[#66635e] font-semibold text-[13px] mr-1.5 tabular-nums">
                       {cat.id}
                     </span>
                     {cat.name}
@@ -184,7 +121,7 @@ export const TgGovernanceSection: React.FC = () => {
                   >
                     {cat.status}
                   </span>
-                  <span className="text-[#262523] leading-relaxed">
+                  <span className="text-[#262523] leading-[1.64]">
                     {highlightNumbers(cat.measure)}
                   </span>
                 </div>
@@ -194,7 +131,7 @@ export const TgGovernanceSection: React.FC = () => {
 
           {/* 下：从源头减少单量（等高双栏对照） */}
           <div className="space-y-3">
-            <div className="text-[15.5px] font-bold text-[#141413]">
+            <div className="text-[16px] font-bold text-[#141413]">
               从源头减少单量，避免新增冗余工单
             </div>
             <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
@@ -205,7 +142,7 @@ export const TgGovernanceSection: React.FC = () => {
                 >
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="text-[15.5px] font-bold text-[#141413]">
-                      <span className="text-[#52504c] font-medium text-[13.5px] mr-1.5 tabular-nums">
+                      <span className="text-[#66635e] font-semibold text-[13px] mr-1.5 tabular-nums">
                         {item.id}
                       </span>
                       {item.title}
@@ -218,12 +155,12 @@ export const TgGovernanceSection: React.FC = () => {
                       {item.status}
                     </span>
                   </div>
-                  <p className="text-[14.5px] text-[#52504c] leading-relaxed">
-                    <strong className="text-[#141413] font-semibold">问题：</strong>
-                    {item.problem}
+                  <p className="text-[14.5px] text-[#52504c] leading-[1.68]">
+                    <strong className="text-[#141413] font-bold">问题：</strong>
+                    {highlightNumbers(item.problem)}
                   </p>
-                  <p className="text-[14.5px] text-[#141413] leading-relaxed tabular-nums">
-                    <strong className="text-[#1a365d] font-semibold">方案：</strong>
+                  <p className="text-[14.5px] text-[#141413] leading-[1.68] tabular-nums">
+                    <strong className="text-[#1a365d] font-bold">方案：</strong>
                     {highlightNumbers(item.fix)}
                   </p>
                 </div>
@@ -241,91 +178,138 @@ export const TgGovernanceSection: React.FC = () => {
         />
 
         <div className="report-thesis-rule">
-          <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
+          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
               "原依赖外部群的 11 项线下流程已全部治理到位：[[3 项]]由支付核对替代并取消，[[1 项]]改为系统自动解锁，其余 [[7 项高敏业务]]全部转入后台工单留痕审批。"
             )}
           </p>
         </div>
 
-        <ReportTableFrame>
-          <table className="w-full text-left border-collapse report-standard-table report-standard-table--compact">
-            <thead>
-              <tr>
-                <th className="w-[8%]">序号</th>
-                <th className="w-[20%]">流程</th>
-                <th className="w-[12%]">等级</th>
-                <th className="w-[14%]">处理方式</th>
-                <th className="w-[46%]">具体做法</th>
-              </tr>
-            </thead>
-            <tbody className="tabular-nums">
-              {governanceItems.map((item, idx) => {
-                const isCancelled = item.method === "已取消";
-                const isHighRisk = item.riskLevel === "高风险";
-                let groupHeader: string | null = null;
-                if (idx === 0) {
-                  groupHeader = "一、支付核对替代并取消（3 项）";
-                } else if (idx === 3) {
-                  groupHeader = "二、系统自动替代（1 项）";
-                } else if (idx === 4) {
-                  groupHeader = "三、高敏业务转入后台工单留痕审批（7 项）";
-                }
-                return (
-                  <React.Fragment key={item.id}>
-                    {groupHeader && (
-                      <tr
-                        className={`bg-transparent border-b border-b-[#eeebe4] ${
-                          idx > 0 ? "border-t border-t-[#d6d3cc]" : ""
-                        }`}
-                      >
-                        <td
-                          colSpan={5}
-                          className="py-2 pl-0 pr-3 text-[13px] font-bold text-[#141413] tracking-wide"
-                        >
-                          {groupHeader}
-                        </td>
-                      </tr>
-                    )}
-                    <tr>
-                      <td className="font-medium text-[#52504c]">{item.id}</td>
-                      <td className="font-semibold text-[#141413] whitespace-nowrap">
+        {/* 11 项治理结构比例条 */}
+        <div className="space-y-2 tabular-nums">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5 text-[13.5px]">
+            <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+              <span className="inline-flex items-baseline gap-1.5">
+                <span className="w-2.5 h-2.5 bg-[#1a365d] inline-block shrink-0 translate-y-[1px]" aria-hidden="true" />
+                <strong className="text-[#1a365d] font-bold">7 项</strong>
+                <span className="text-[#141413] font-medium">高风险转后台工单</span>
+              </span>
+              <span className="inline-flex items-baseline gap-1.5">
+                <span className="w-2.5 h-2.5 bg-[#8a857d] inline-block shrink-0 translate-y-[1px]" aria-hidden="true" />
+                <strong className="text-[#141413] font-bold">3 项</strong>
+                <span className="text-[#52504c]">低风险核对后取消</span>
+              </span>
+              <span className="inline-flex items-baseline gap-1.5">
+                <span className="w-2.5 h-2.5 bg-[#52504c] inline-block shrink-0 translate-y-[1px]" aria-hidden="true" />
+                <strong className="text-[#141413] font-bold">1 项</strong>
+                <span className="text-[#52504c]">低风险系统自动解锁</span>
+              </span>
+            </div>
+            <span className="text-[12.5px] font-medium text-[#52504c]">共 11 项 · 已全部治理</span>
+          </div>
+
+          <div className="w-full h-2 flex overflow-hidden bg-[#eeebe4]" aria-hidden="true">
+            <div className="bg-[#1a365d]" style={{ width: "63.64%" }} />
+            <div className="bg-[#8a857d]" style={{ width: "27.27%" }} />
+            <div className="bg-[#52504c]" style={{ width: "9.09%" }} />
+          </div>
+        </div>
+
+        {/* 双栏分组账本：左栏聚焦 7 项高风险核心工单，右栏收拢 4 项低风险减负 */}
+        <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-12 items-stretch tabular-nums">
+          {/* 左栏：高风险 · 转后台工单留痕（7 项） */}
+          <div className="lg:col-span-7 py-5 lg:pr-8 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col">
+            <div className="pb-2.5 mb-1 border-b border-[#1a365d]/25 flex items-baseline justify-between gap-2">
+              <div className="flex items-baseline gap-2">
+                <span className="text-[12.5px] font-bold text-[#1a365d]">高风险</span>
+                <h5 className="text-[15.5px] font-bold text-[#141413]">转后台工单留痕</h5>
+              </div>
+              <span className="text-[13px] font-bold text-[#1a365d]">7 项</span>
+            </div>
+
+            <div className="divide-y divide-[#eeebe4] flex-1">
+              {highRiskTicketItems.map((item) => (
+                <div
+                  key={item.id}
+                  className="py-3 grid grid-cols-[26px_98px_minmax(0,1fr)] gap-x-2.5 items-baseline"
+                >
+                  <span className="text-[12.5px] font-semibold text-[#1a365d]">{item.id}</span>
+                  <span className="text-[14.5px] font-semibold text-[#141413] whitespace-nowrap">
+                    {item.name}
+                  </span>
+                  <span className="text-[14px] text-[#262523] leading-[1.58]">
+                    {highlightNumbers(item.action)}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 右栏：低风险 · 核对取消（3 项）+ 系统自动解锁（1 项） */}
+          <div className="lg:col-span-5 py-5 lg:pl-8 flex flex-col justify-between gap-6">
+            <div className="space-y-6">
+              {/* 低风险组 A：核对替代并取消 */}
+              <div>
+                <div className="pb-2.5 mb-1 border-b border-[#d6d3cc] flex items-baseline justify-between gap-2">
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-[12.5px] font-semibold text-[#66635e]">低风险</span>
+                    <h5 className="text-[15.5px] font-bold text-[#141413]">核对替代并取消</h5>
+                  </div>
+                  <span className="text-[13px] font-semibold text-[#52504c]">3 项</span>
+                </div>
+
+                <div className="divide-y divide-[#eeebe4]">
+                  {cancelledItems.map((item) => (
+                    <div
+                      key={item.id}
+                      className="py-3 grid grid-cols-[26px_98px_minmax(0,1fr)] gap-x-2.5 items-baseline"
+                    >
+                      <span className="text-[12.5px] font-semibold text-[#66635e]">{item.id}</span>
+                      <span className="text-[14.5px] font-semibold text-[#141413] whitespace-nowrap">
                         {item.name}
-                      </td>
-                      <td className="whitespace-nowrap">
-                        <span
-                          className={
-                            isHighRisk
-                              ? "font-semibold text-[#141413]"
-                              : "font-medium text-[#52504c]"
-                          }
-                        >
-                          {item.riskLevel}
-                        </span>
-                      </td>
-                      <td className="whitespace-nowrap">
-                        <span
-                          className={
-                            isCancelled
-                              ? "text-[#52504c] font-medium"
-                              : isHighRisk
-                                ? "text-[#1a365d] font-semibold"
-                                : "text-[#141413] font-medium"
-                          }
-                        >
-                          {item.method}
-                        </span>
-                      </td>
-                      <td className="text-[#262523] leading-relaxed font-normal">
-                        {highlightNumbers(item.actionDetails)}
-                      </td>
-                    </tr>
-                  </React.Fragment>
-                );
-              })}
-            </tbody>
-          </table>
-        </ReportTableFrame>
+                      </span>
+                      <span className="text-[14px] text-[#52504c] leading-[1.58]">
+                        {highlightNumbers(item.action)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 低风险组 B：系统自动解锁 */}
+              <div>
+                <div className="pb-2.5 mb-1 border-b border-[#d6d3cc] flex items-baseline justify-between gap-2">
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-[12.5px] font-semibold text-[#66635e]">低风险</span>
+                    <h5 className="text-[15.5px] font-bold text-[#141413]">系统自动解锁</h5>
+                  </div>
+                  <span className="text-[13px] font-semibold text-[#52504c]">1 项</span>
+                </div>
+
+                <div className="divide-y divide-[#eeebe4]">
+                  {autoUnlockItems.map((item) => (
+                    <div
+                      key={item.id}
+                      className="py-3 grid grid-cols-[26px_98px_minmax(0,1fr)] gap-x-2.5 items-baseline"
+                    >
+                      <span className="text-[12.5px] font-semibold text-[#66635e]">{item.id}</span>
+                      <span className="text-[14.5px] font-semibold text-[#141413] whitespace-nowrap">
+                        {item.name}
+                      </span>
+                      <span className="text-[14px] text-[#52504c] leading-[1.58]">
+                        {highlightNumbers(item.action)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-[#eeebe4] text-[13px] text-[#52504c] leading-[1.6]">
+              {highlightNumbers("治理结论：[[取消或自动消化低频核对单]]，[[高敏操作全部收口]]为可回查的后台工单。")}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

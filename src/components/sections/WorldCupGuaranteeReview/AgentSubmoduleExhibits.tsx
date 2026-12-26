@@ -18,28 +18,28 @@ const dispatchPillars: DispatchPillar[] = [
     id: "01",
     item: "分单方式",
     tag: "随机打散",
-    before: "线下人工分配，容易出现固定人员长期对接固定代理线的情况。",
-    now: "全部改为[[系统随机分配]]，取消人工指定与线下分单。",
+    before: "线下人工分配，容易出现[[固定人员长期对接固定代理线]]的情况。",
+    now: "全部改为[[系统随机分配]]，[[取消人工指定与线下分单]]。",
   },
   {
     id: "02",
     item: "连审隔离",
     tag: "回避关联",
-    before: "无连续派单限制，存在熟人照顾与廉洁隐患。",
-    now: "强制执行[[同代理不连审]]规则（同一代理不连续派给同一个人审核），打断固定对应关系。",
+    before: "无连续派单限制，[[存在熟人照顾与廉洁隐患]]。",
+    now: "强制执行[[同代理不连审]]规则（同一代理不连续派给同一个人审核），[[打断固定对应关系]]。",
   },
   {
     id: "03",
     item: "修改留痕",
     tag: "限权可溯",
-    before: "派单调整、更换审核人或状态修改多在线下口头安排，缺少统一权限限制与依据记录，事后难溯源。",
-    now: "[[仅限授权管理修改审核人]]，所有改派[[线上全程留痕]]，记录原/新审核人、时间及原因。",
+    before: "派单调整、更换审核人或状态修改多在线下口头安排，[[缺少统一权限限制与依据记录]]，事后难溯源。",
+    now: "[[仅限授权管理修改审核人]]，所有改派[[线上全程留痕]]，记录[[原/新审核人、时间及原因]]。",
   },
 ];
 
 export const AgentDispatchExhibit: React.FC = () => {
   return (
-    <div className="space-y-6 tabular-nums">
+    <div className="space-y-7 tabular-nums">
       {/* 一、机制示意图 */}
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -82,10 +82,10 @@ export const AgentDispatchExhibit: React.FC = () => {
             {/* 迷你示意：跳过甲 */}
             <rect x="225" y="73" width="54" height="22" fill="#fcfcfb" stroke="#8a857d" strokeWidth="1" strokeDasharray="3 2" />
             <line x1="229" y1="92" x2="275" y2="76" stroke="#66635e" strokeWidth="1" />
-            <text x="252" y="88" textAnchor="middle" fill="#66635e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+            <text x="252" y="88" textAnchor="middle" fill="#66635e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
               甲 跳过
             </text>
-            <text x="296" y="88" fill="#52504c" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+            <text x="296" y="88" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
               保留 → 乙 / 丙 / 丁
             </text>
 
@@ -103,15 +103,15 @@ export const AgentDispatchExhibit: React.FC = () => {
             </text>
             {/* 三个候选节点 */}
             <rect x="484" y="73" width="52" height="22" fill="#fcfcfb" stroke="#8a857d" strokeWidth="1" />
-            <text x="510" y="88" textAnchor="middle" fill="#52504c" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+            <text x="510" y="88" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
               专岗乙
             </text>
             <rect x="552" y="73" width="52" height="22" fill="#1a365d" stroke="#1a365d" strokeWidth="1" />
-            <text x="578" y="88" textAnchor="middle" fill="#fcfcfb" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="578" y="88" textAnchor="middle" fill="#fcfcfb" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               专岗丙
             </text>
             <rect x="620" y="73" width="52" height="22" fill="#fcfcfb" stroke="#8a857d" strokeWidth="1" />
-            <text x="646" y="88" textAnchor="middle" fill="#52504c" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+            <text x="646" y="88" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
               专岗丁
             </text>
 
@@ -131,7 +131,7 @@ export const AgentDispatchExhibit: React.FC = () => {
             {/* 下方异常改派支路 */}
             <path d="M 849.5 96 V 158 H 768" fill="none" stroke="#52504c" strokeWidth="1" strokeDasharray="4 3" />
             <polygon points="771,154.5 763,158 771,161.5" fill="#52504c" />
-            <text x="849.5" y="130" textAnchor="end" dx="-10" fill="#52504c" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+            <text x="849.5" y="130" textAnchor="end" dx="-10" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
               离岗 / 异常需改派
             </text>
 
@@ -144,7 +144,7 @@ export const AgentDispatchExhibit: React.FC = () => {
               仅限授权管理角色改派 · 强制填写原因 · 同步留痕：原审核人 / 新审核人 / 修改人 / 时间
             </text>
             <line x1="201" y1="158" x2="80" y2="158" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 3" />
-            <text x="140" y="150" textAnchor="middle" fill="#66635e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+            <text x="140" y="150" textAnchor="middle" fill="#66635e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
               全程可追溯
             </text>
             <path d="M 80 158 V 102" fill="none" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 3" />
@@ -174,12 +174,12 @@ export const AgentDispatchExhibit: React.FC = () => {
         {dispatchPillars.map((pillar) => (
           <div
             key={pillar.id}
-            className="py-5 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col"
+            className="py-5 sm:py-6 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col"
           >
             <div className="space-y-3.5">
               <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#eeebe4]">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-[13px] font-bold text-[#1a365d]">{pillar.id}</span>
+                  <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums">{pillar.id}</span>
                   <span className="text-[16.5px] font-bold text-[#141413]">{pillar.item}</span>
                 </div>
                 <span className="text-[12.5px] font-medium text-[#52504c]">{pillar.tag}</span>
@@ -189,7 +189,7 @@ export const AgentDispatchExhibit: React.FC = () => {
                 <div>
                   <div className="text-[12px] font-semibold text-[#66635e] mb-1">原来做法</div>
                   <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.64]">
-                    {pillar.before}
+                    {highlightNumbers(pillar.before)}
                   </p>
                 </div>
 
@@ -201,7 +201,7 @@ export const AgentDispatchExhibit: React.FC = () => {
 
                 <div>
                   <div className="text-[12px] font-semibold text-[#1a365d] mb-1">现在机制</div>
-                  <p className="text-[14px] sm:text-[14.5px] text-[#141413] leading-[1.66]">
+                  <p className="text-[14px] sm:text-[14.5px] text-[#141413] leading-[1.64]">
                     {highlightNumbers(pillar.now)}
                   </p>
                 </div>
@@ -231,21 +231,21 @@ const manualPillars: ManualPillar[] = [
     id: "01",
     item: "下级风控明细",
     tag: "线上留痕",
-    before: "线下逐个记录每个代理下级的风控明细，月底依赖人工汇总，耗时长且难回查。",
-    now: "改由[[线上系统直接记录与留痕]]，取消月底人工汇总，支持随时回查。",
+    before: "线下逐个记录每个代理下级的风控明细，[[月底依赖人工汇总]]，耗时长且难回查。",
+    now: "改由[[线上系统直接记录与留痕]]，[[取消月底人工汇总]]，支持[[随时回查]]。",
   },
   {
     id: "02",
     item: "核验原始数据",
     tag: "同屏直查",
-    before: "线上已有审核数据不全，需另用 Excel 补充核验所需的原始数据。",
-    now: "补齐审核所需原始数据并[[统一接入线上页面]]，不再依赖 Excel 导表补数。",
+    before: "线上已有审核数据不全，需另用 [[Excel]] 补充核验所需的[[原始数据]]。",
+    now: "补齐审核所需原始数据并[[统一接入线上页面]]，不再依赖 [[Excel]] 导表补数。",
   },
 ];
 
 export const AgentManualAuditExhibit: React.FC = () => {
   return (
-    <div className="space-y-6 tabular-nums">
+    <div className="space-y-7 tabular-nums">
       {/* 一、作业链路前后对照示意 */}
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -259,9 +259,9 @@ export const AgentManualAuditExhibit: React.FC = () => {
 
         <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] divide-y divide-[#ebe8e1]">
           {/* 改造前 */}
-          <div className="py-4 sm:py-5 grid grid-cols-1 lg:grid-cols-[120px_minmax(0,1fr)] gap-4 items-center">
+          <div className="py-4 sm:py-5 grid grid-cols-1 lg:grid-cols-[136px_minmax(0,1fr)] gap-4 lg:gap-6 items-center">
             <div>
-              <div className="text-[13.5px] font-bold text-[#52504c]">改造前</div>
+              <div className="text-[13.5px] font-semibold text-[#52504c]">改造前</div>
               <div className="text-[12px] text-[#66635e] mt-0.5">线下拼接 · 导表</div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] gap-2 sm:gap-2.5 items-center">
@@ -287,9 +287,9 @@ export const AgentManualAuditExhibit: React.FC = () => {
           </div>
 
           {/* 改造后 */}
-          <div className="py-4 sm:py-5 grid grid-cols-1 lg:grid-cols-[120px_minmax(0,1fr)] gap-4 items-center">
+          <div className="py-4 sm:py-5 grid grid-cols-1 lg:grid-cols-[136px_minmax(0,1fr)] gap-4 lg:gap-6 items-center">
             <div>
-              <div className="text-[13.5px] font-bold text-[#1a365d]">改造后</div>
+              <div className="text-[13.5px] font-semibold text-[#1a365d]">改造后</div>
               <div className="text-[12px] text-[#52504c] mt-0.5">线上完成 · 直查</div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-[1.25fr_auto_1fr] gap-2.5 items-center">
@@ -325,12 +325,12 @@ export const AgentManualAuditExhibit: React.FC = () => {
         {manualPillars.map((pillar) => (
           <div
             key={pillar.id}
-            className="py-5 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col"
+            className="py-5 sm:py-6 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col"
           >
             <div className="space-y-4">
               <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#eeebe4]">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-[13.5px] font-bold text-[#1a365d]">{pillar.id}</span>
+                  <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums">{pillar.id}</span>
                   <span className="text-[17px] font-bold text-[#141413]">{pillar.item}</span>
                 </div>
                 <span className="text-[12.5px] font-medium text-[#52504c]">{pillar.tag}</span>
@@ -339,8 +339,8 @@ export const AgentManualAuditExhibit: React.FC = () => {
               <div className="space-y-3">
                 <div>
                   <div className="text-[12px] font-semibold text-[#66635e] mb-1">原来做法</div>
-                  <p className="text-[14px] sm:text-[14.5px] text-[#52504c] leading-[1.66]">
-                    {pillar.before}
+                  <p className="text-[14px] sm:text-[14.5px] text-[#52504c] leading-[1.64]">
+                    {highlightNumbers(pillar.before)}
                   </p>
                 </div>
 
@@ -371,7 +371,7 @@ export const AgentManualAuditExhibit: React.FC = () => {
 
 export const AgentWarningGateExhibit: React.FC = () => {
   return (
-    <div className="space-y-6 tabular-nums">
+    <div className="space-y-7 tabular-nums">
       {/* 一、双轨比对与预警机制图 */}
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -425,7 +425,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
             {/* 出口 1：触发预警（待系统佣金审核达标后启动） */}
             <path d="M 544 85 H 596 V 53 H 647" fill="none" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
             <polygon points="644,49.5 652,53 644,56.5" fill="#1a365d" />
-            <text x="622" y="44" textAnchor="middle" fill="#1a365d" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <text x="622" y="44" textAnchor="middle" fill="#1a365d" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               高危放行
             </text>
             <rect x="652" y="22" width="304" height="62" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" strokeDasharray="5 3" />
@@ -439,7 +439,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
             {/* 出口 2：一致结案 */}
             <path d="M 544 85 H 596 V 121 H 647" fill="none" stroke="#8a857d" strokeWidth="1" />
             <polygon points="644,117.5 652,121 644,124.5" fill="#8a857d" />
-            <text x="622" y="137" textAnchor="middle" fill="#52504c" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <text x="622" y="137" textAnchor="middle" fill="#52504c" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               判定一致
             </text>
             <rect x="652" y="96" width="304" height="50" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
@@ -450,10 +450,30 @@ export const AgentWarningGateExhibit: React.FC = () => {
             {/* 底部反馈闭环 */}
             <path d="M 442 121 V 176 H 126 V 80" fill="none" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 3" />
             <polygon points="122.5,82 126,74 129.5,82" fill="#8a857d" />
-            <text x="284" y="170" textAnchor="middle" fill="#52504c" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+            <text x="284" y="170" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
               偏差样本持续回流，校准系统佣金审核特征权重与阈值
             </text>
           </svg>
+        </div>
+
+        {/* 移动端简洁步骤 */}
+        <div className="md:hidden border-t border-t-[#141413] border-b border-b-[#d6d3cc] divide-y divide-[#eeebe4] text-[13.5px]">
+          <div className="py-3 flex justify-between gap-3">
+            <span className="font-bold text-[#141413]">1. 双轨输入</span>
+            <span className="text-[#52504c] text-right">机审判定与人审结果并行接入</span>
+          </div>
+          <div className="py-3 flex justify-between gap-3">
+            <span className="font-bold text-[#141413]">2. 逐单比对</span>
+            <span className="text-[#52504c] text-right">识别「判高危却放行」偏差单</span>
+          </div>
+          <div className="py-3 flex justify-between gap-3">
+            <span className="font-bold text-[#1a365d]">3. 分流处置</span>
+            <span className="text-[#52504c] text-right">高危放行标记预警；一致则归档</span>
+          </div>
+          <div className="py-3 flex justify-between gap-3">
+            <span className="font-bold text-[#52504c]">4. 样本回流</span>
+            <span className="text-[#52504c] text-right">校准系统佣金审核权重与阈值</span>
+          </div>
         </div>
       </div>
     </div>

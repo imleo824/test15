@@ -15,7 +15,7 @@ import {
 
 const safetyProblems: ConciseStageBlock = {
   summary:
-    "仅靠审核单部门难以管住全部信息安全风险；改造前在权限、字段、流转与监督四个环节均存在明显缺口。",
+    "仅靠审核单部门难以管住全部信息安全风险；改造前在[[权限、字段、流转与监督]]四个环节均存在明显缺口。",
   points: [
     {
       label: "权限不管「能查谁」",
@@ -23,15 +23,15 @@ const safetyProblems: ConciseStageBlock = {
     },
     {
       label: "信息混放且分散",
-      text: "风控敏感信息未隔离，多页面分散且[[财务中台等独立系统]]各自维护。",
+      text: "[[风控敏感信息未隔离]]，多页面分散且[[财务中台等独立系统]]各自维护。",
     },
     {
       label: "群聊传资料难留痕",
-      text: "高敏审批依赖群聊、截图等线下方式，[[有泄密风险]]且难以溯源。",
+      text: "高敏审批依赖群聊、截图等线下方式，[[有泄密风险]]且[[难以溯源]]。",
     },
     {
       label: "缺少日常巡检",
-      text: "[[缺少独立巡检]]，越权查数与违规操作常在出事后才发现。",
+      text: "[[缺少独立巡检]]，越权查数与违规操作常在[[出事后才发现]]。",
     },
   ],
 };
@@ -44,7 +44,7 @@ const safetyStrategies: ConciseStageBlock = {
 
 const safetyOutcomes: ConciseStageBlock = {
   summary:
-    "[[L2/L3 已日常运行]]；[[L1]] 风控隔离与分散页面调权已完成、财务中台等跨系统统一开发中；[[L0]] 维护试点已上线，其余部门待评估、凭单待工单全面运行后启用。",
+    "[[L2/L3 已日常运行]]；[[L1]] 风控隔离与分散页面调权已完成、[[财务中台等跨系统统一开发中]]；[[L0]] [[维护试点已上线]]，其余部门待评估、凭单待工单全面运行后启用。",
   points: [],
 };
 
@@ -75,7 +75,7 @@ const safetyScorecards: SafetyScorecard[] = [
       { label: "高敏后台工单", delta: "100% 留痕", value: "7 项日常运行" },
       { label: "冗余对接群", delta: "分类清理", value: "关停 20+ 个群" },
     ],
-    note: "3 项取消、1 项自动解锁、7 项转后台工单，群聊对接全面收缩。",
+    note: "[[3 项取消]]、[[1 项自动解锁]]、[[7 项转后台工单]]，群聊对接持续收缩。",
   },
   {
     index: "02",
@@ -87,7 +87,7 @@ const safetyScorecards: SafetyScorecard[] = [
       { label: "明文回显", delta: "100% 复核", value: "Q3 9,020次 → Q4 0–2条/日" },
       { label: "数据导出（Q2→Q4）", delta: "-30.2%", value: "55,017 → 38,400次" },
     ],
-    note: "页面脱敏叠加导出收紧，减少展示与导出两端暴露。",
+    note: "[[页面脱敏]]叠加[[导出收紧]]，减少展示与导出两端暴露。",
   },
   {
     index: "03",
@@ -99,7 +99,7 @@ const safetyScorecards: SafetyScorecard[] = [
       { label: "类型错派（Q2→Q4）", delta: "-34.04万", value: "36.69万 → 2.65万" },
       { label: "流水错派（Q3→Q4）", delta: "-28.2%", value: "17.13万 → 12.30万" },
     ],
-    note: "红利工单统一字段减少类型错派；流水错派待增设发前二次校验。",
+    note: "红利工单统一字段减少类型错派；流水错派待增设[[发前二次校验]]。",
   },
   {
     index: "04",
@@ -111,7 +111,7 @@ const safetyScorecards: SafetyScorecard[] = [
       { label: "严重违规", delta: "占 51.7%", value: "16 人 / 32,799 U" },
       { label: "纪律惩戒", delta: "占 48.3%", value: "176 人 / 30,624 U" },
     ],
-    note: "敏感组与稽查组每日巡检异常操作与聊天外发，及时发现并按规处理。",
+    note: "敏感组与稽查组[[每日巡检]]异常操作与聊天外发，及时发现并[[按规处理]]。",
   },
 ];
 
@@ -197,11 +197,21 @@ export const SafetyComplianceSection: React.FC = () => {
         outcomeChildren={
           <section id="section-4.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
             {/* 四栏成果账本（极简开放纸面分栏，靠留白与 1px 水平规则分隔） */}
-            <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#d6d3cc] bg-[#fcfcfb] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 divide-y md:divide-y-0 xl:divide-x divide-[#ebe8e1] items-stretch tabular-nums">
-              {safetyScorecards.map((card) => (
+            <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#d6d3cc] bg-[#fcfcfb] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 items-stretch tabular-nums">
+              {safetyScorecards.map((card, idx) => (
                 <div
                   key={card.index}
-                  className="py-5 xl:px-6 first:xl:pl-0 last:xl:pr-0 flex flex-col justify-between gap-4 min-w-0"
+                  className={`py-5 sm:py-6 flex flex-col justify-between gap-4 min-w-0 ${
+                    idx > 0 ? "border-t border-[#ebe8e1]" : ""
+                  } ${
+                    idx >= 2 ? "md:border-t md:border-t-[#ebe8e1]" : "md:border-t-0"
+                  } ${
+                    idx % 2 === 1
+                      ? "md:border-l md:border-l-[#ebe8e1] md:pl-6 md:pr-0"
+                      : "md:pl-0 md:pr-6"
+                  } xl:border-t-0 ${
+                    idx > 0 ? "xl:border-l xl:border-l-[#ebe8e1]" : "xl:border-l-0"
+                  } xl:px-6 xl:first:pl-0 xl:last:pr-0`}
                 >
                   <div className="space-y-4">
                     <div className="text-[14.5px] font-bold text-[#141413] flex items-baseline whitespace-nowrap">
@@ -212,7 +222,7 @@ export const SafetyComplianceSection: React.FC = () => {
                     </div>
 
                     <div className="space-y-1">
-                      <div className={`text-[28px] sm:text-[30px] font-bold leading-none tracking-tight whitespace-nowrap ${card.accentClass}`}>
+                      <div className={`text-[28px] font-bold leading-none tracking-tight whitespace-nowrap ${card.accentClass}`}>
                         {card.headline}
                       </div>
                       <div className="text-[13px] text-[#52504c]">
@@ -220,7 +230,7 @@ export const SafetyComplianceSection: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="border-t border-[#f0ede6] pt-3 space-y-2.5">
+                    <div className="border-t border-[#eeebe4] pt-3 space-y-2.5">
                       {card.rows.map((row) => (
                         <div key={`${card.index}-${row.label}`} className="space-y-0.5">
                           <div className="flex items-baseline justify-between gap-2 text-[13px]">
@@ -245,7 +255,7 @@ export const SafetyComplianceSection: React.FC = () => {
             </div>
 
             {/* 三项核心趋势与构成图（独立单轴/同轴零起点图表，消除双轴失真） */}
-            <div className="report-exhibit-band pt-2 grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1]">
+            <div className="report-exhibit-band pt-3 grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1]">
               {safetyTrendPanels.map((panel) => (
                 <div
                   key={panel.index}
@@ -286,12 +296,12 @@ export const SafetyComplianceSection: React.FC = () => {
           strategies={{
             summary: "将权限管控从「只管模块」升级为「严管[[能查谁]]」，按岗位差异采用以下两档规则。",
             points: [
-              { label: "绑定关系鉴权", text: "沟通与对接岗按[[账号标签 ↔ 会员归属]]实时校验，仅可查阅名下绑定玩家，非绑定请求自动拦截。" },
-              { label: "凭单临时查询", text: "客服等角色按[[单据临时授权]]，平时无查询权，接单临时开通、完结即收回（待工单全面运行后支持）。" },
+              { label: "绑定关系鉴权", text: "沟通与对接岗按[[账号标签 ↔ 会员归属]]实时校验，仅可查阅名下绑定玩家，[[非绑定请求自动拦截]]。" },
+              { label: "凭单临时查询", text: "客服等角色按[[单据临时授权]]，平时无查询权，[[接单临时开通、完结即收回]]（待工单全面运行后支持）。" },
             ],
           }}
           outcomes={{
-            summary: "维护部门[[绑定关系鉴权试点已上线]]，按账号标签实时校验「[[能否查该会员]]」，已实现仅能查绑定会员、非绑定直接拦截置空。",
+            summary: "维护部门[[绑定关系鉴权试点已上线]]，按账号标签实时校验「[[能否查该会员]]」，已实现[[仅能查绑定会员、非绑定直接拦截置空]]。",
             points: [],
           }}
         />
@@ -312,15 +322,15 @@ export const SafetyComplianceSection: React.FC = () => {
             points: [
               {
                 label: "风控信息未隔离",
-                text: "风控相关敏感信息与普通业务混在一起，非相关岗位容易直接接触查看。",
+                text: "[[风控相关敏感信息与普通业务混在一起]]，非相关岗位容易直接接触查看。",
               },
               {
                 label: "多页面分散且权限乱",
-                text: "敏感信息散落在不同模块和页面，既漏配必要权限，又残留不少多余查看权。",
+                text: "敏感信息散落在不同模块和页面，既[[漏配必要权限]]，又[[残留不少多余查看权]]。",
               },
               {
                 label: "独立系统未统一",
-                text: "财务中台等独立系统分开维护、各自授权，标准不一且容易漏管。",
+                text: "财务中台等独立系统[[分开维护、各自授权]]，标准不一且容易漏管。",
               },
             ],
           }}
@@ -329,7 +339,7 @@ export const SafetyComplianceSection: React.FC = () => {
             points: [
               {
                 label: "隔离风控敏感信息",
-                text: "将风控相关敏感信息单独隔离，与普通业务查看范围明确分开。",
+                text: "将风控相关敏感信息[[单独隔离]]，与普通业务查看范围[[明确分开]]。",
               },
               {
                 label: "梳理页面并调权",
@@ -372,15 +382,15 @@ export const SafetyComplianceSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "红利、扣款、复审、资料及禁用等高敏审批原高度依赖 TG 群聊与截图等[[线下渠道处理]]，既衍生大量无效群单，又存在泄密风险且难以溯源。",
+            summary: "红利、扣款、复审、资料及禁用等高敏审批原高度依赖 TG 群聊与截图等[[线下渠道处理]]，既衍生大量[[无效群单]]，又存在[[泄密风险且难以溯源]]。",
             points: [],
           }}
           strategies={{
-            summary: "按「[[外部群聊分类关停]] + [[源头修口径减单]] + [[11 项线下流程治理]]」同步推进，关停冗余群并将高敏审批全部转入后台工单。",
+            summary: "按「[[外部群聊分类关停]] + [[源头修口径减单]] + [[11 项线下流程治理]]」同步推进，关停冗余群并将[[高敏审批全部转入后台工单]]。",
             points: [],
           }}
           outcomes={{
-            summary: "已关停 [[20+ 个]]冗余群，[[11 项]]线下流程全部治理到位（3 项取消、1 项自动解锁、7 项转后台工单）；自动解锁压降约 [[15%–20%]] 无效单，流水校准后预计再降约 [[30%]]。",
+            summary: "已关停 [[20+ 个]]冗余群，[[11 项]]线下流程全部治理到位（[[3 项取消]]、[[1 项自动解锁]]、[[7 项转后台工单]]）；自动解锁压降约 [[15%–20%]] 无效单，流水校准后预计再降约 [[30%]]。",
             points: [],
           }}
         />
@@ -397,23 +407,23 @@ export const SafetyComplianceSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "仅靠权限与工单无法覆盖全部内控风险，仍需防范业务部门难自查的内部违规与错派反弹隐患。",
+            summary: "仅靠权限与工单无法覆盖全部内控风险，仍需防范业务部门[[难自查的内部违规与错派反弹隐患]]。",
             points: [
-              { label: "内部操作难自查", text: "虚拟机办公、聊天软件外发文件和外部钓鱼，仅靠业务部门自查难以发现。" },
-              { label: "错派与导出需持续巡检", text: "红利流水错派曾反弹（Q3 涉 [[17.13 万]]，+152%），高频导出需保持日巡。" },
+              { label: "内部操作难自查", text: "虚拟机办公、聊天软件外发文件和外部钓鱼，仅靠业务部门[[自查难以发现]]。" },
+              { label: "错派与导出需持续巡检", text: "红利流水错派曾反弹（Q3 涉 [[17.13 万]]，[[+152%]]），高频导出需保持日巡。" },
             ],
           }}
           strategies={{
-            summary: "设立独立于审核之外的专职内控团队，每日开展敏感操作巡检与违规专项稽查。",
+            summary: "设立[[独立于审核之外的专职内控团队]]，每日开展[[敏感操作巡检]]与[[违规专项稽查]]。",
             points: [
-              { label: "7 项敏感日巡", text: "每日核查明文查看、红利错派、参数修改、异常 IP 与[[数据导出]]。" },
-              { label: "5 项稽查与追责", text: "含忠诚度测试和聊天敏感词告警等 5 项稽查，查实即[[按规清退追损]]。" },
+              { label: "7 项敏感日巡", text: "每日核查[[明文查看]]、[[红利错派]]、[[参数修改]]、[[异常 IP]] 与[[数据导出]]。" },
+              { label: "5 项稽查与追责", text: "含[[忠诚度测试]]和[[聊天敏感词告警]]等 5 项稽查，查实即[[按规清退追损]]。" },
             ],
           }}
           outcomes={{
-            summary: "敏感操作已纳入[[每日独立巡检]]，各项高敏指标明显回落，全年稽查追损落地。",
+            summary: "敏感操作已纳入[[每日独立巡检]]，各项高敏指标[[明显回落]]，[[全年稽查追损落地]]。",
             points: [
-              { label: "关键风险指标回落", text: "Q4 明文降至日均 [[0–2 条]]、导出 [[38,400 次]]监测内未发现泄露、类型错派降 [[92.8%]]。" },
+              { label: "关键风险指标回落", text: "Q4 明文降至日均 [[0–2 条]]、导出 [[38,400 次]][[监测内未发现泄露]]、类型错派降 [[92.8%]]。" },
               { label: "稽查挽损 6.34万U", text: "全年处分 [[192 人]]、追损罚没 [[63,423 U]]（严重违规 16 人 + 纪律处分 176 人）。" },
             ],
           }}

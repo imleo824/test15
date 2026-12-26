@@ -132,7 +132,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y1={y}
                   x2={RIGHT_X}
                   y2={y}
-                  stroke={isZero ? "#c7c4bc" : "#e7e4de"}
+                  stroke={isZero ? "#c7c4bc" : "#ebe8e1"}
                   strokeWidth={1}
                   strokeDasharray={isZero ? undefined : "3 3"}
                 />
@@ -141,7 +141,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y={y + 4}
                   textAnchor="end"
                   fill="#52504c"
-                  fontSize={14}
+                  fontSize={12.5}
                   fontWeight={500}
                   fontFamily="var(--font-sans, sans-serif)"
                 >
@@ -171,7 +171,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y={bar1Y - 9}
                   textAnchor="middle"
                   fill={group.colorTotal}
-                  fontSize={14.5}
+                  fontSize={13}
                   fontWeight={700}
                   fontFamily="var(--font-sans, sans-serif)"
                   paintOrder="stroke fill"
@@ -186,7 +186,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y={BASE_Y + 18}
                   textAnchor="middle"
                   fill="#52504c"
-                  fontSize={14}
+                  fontSize={12.5}
                   fontWeight={500}
                   fontFamily="var(--font-sans, sans-serif)"
                 >
@@ -208,7 +208,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y={bar2Y - 9}
                   textAnchor="middle"
                   fill={group.key === "system" ? "#1a365d" : "#52504c"}
-                  fontSize={14.5}
+                  fontSize={13}
                   fontWeight={700}
                   fontFamily="var(--font-sans, sans-serif)"
                   paintOrder="stroke fill"
@@ -223,7 +223,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y={BASE_Y + 18}
                   textAnchor="middle"
                   fill="#52504c"
-                  fontSize={14}
+                  fontSize={12.5}
                   fontWeight={500}
                   fontFamily="var(--font-sans, sans-serif)"
                 >
@@ -244,7 +244,7 @@ export const HumanVsSystemErrorChart: React.FC = () => {
                   y={BASE_Y + 52}
                   textAnchor="middle"
                   fill={group.colorTotal}
-                  fontSize={15.5}
+                  fontSize={14}
                   fontWeight={700}
                   fontFamily="var(--font-sans, sans-serif)"
                 >

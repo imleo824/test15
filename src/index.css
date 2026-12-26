@@ -160,47 +160,47 @@
   }
 
   /* ==========================================================================
-     2. 垂直节奏留白（章间 112px → 章节导语 36px → 节间 72px → 子节 48px → 模块 28px）
+     2. 垂直节奏留白（章间 120px → 章节导语 40px → 节间 80px → 子节 52px → 模块 30px）
         严格遵循出版级格式塔邻近原则：标题与所引导内容紧贴，同级模块留白清晰拉开
      ========================================================================== */
   .report-section-stack {
     display: flex;
     flex-direction: column;
-    gap: 112px;
+    gap: 120px;
   }
 
   .report-chapter-block {
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: 40px;
   }
 
   .report-chapter-content {
     display: flex;
     flex-direction: column;
-    gap: 72px;
+    gap: 80px;
   }
 
   .report-subsection-stack {
     display: flex;
     flex-direction: column;
-    gap: 48px;
+    gap: 52px;
   }
 
   .report-module-stack {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 30px;
   }
 
   /* 标题紧贴所导引正文/摘要/图表（邻近率小于兄弟模块间距） */
   .report-module-stack > .report-section-header + * {
-    margin-top: -10px;
+    margin-top: -12px;
   }
 
   .report-module-stack > .report-subsection-header + *,
   .report-module-stack > .report-submodule-header + * {
-    margin-top: -12px;
+    margin-top: -14px;
   }
 
   .report-module-stack > .report-thesis-rule + * {
@@ -209,26 +209,26 @@
 
   @media (max-width: 1024px) {
     .report-section-stack {
-      gap: 80px;
+      gap: 88px;
     }
     .report-chapter-block {
-      gap: 28px;
+      gap: 32px;
     }
     .report-chapter-content {
-      gap: 52px;
+      gap: 56px;
     }
     .report-subsection-stack {
-      gap: 36px;
+      gap: 40px;
     }
     .report-module-stack {
-      gap: 22px;
+      gap: 24px;
     }
     .report-module-stack > .report-section-header + * {
-      margin-top: -8px;
+      margin-top: -10px;
     }
     .report-module-stack > .report-subsection-header + *,
     .report-module-stack > .report-submodule-header + * {
-      margin-top: -9px;
+      margin-top: -10px;
     }
     .report-module-stack > .report-thesis-rule + * {
       margin-top: -4px;
@@ -237,16 +237,16 @@
 
   @media (max-width: 640px) {
     .report-section-stack {
-      gap: 64px;
+      gap: 68px;
     }
     .report-chapter-block {
-      gap: 24px;
+      gap: 26px;
     }
     .report-chapter-content {
-      gap: 44px;
+      gap: 46px;
     }
     .report-subsection-stack {
-      gap: 32px;
+      gap: 34px;
     }
     .report-module-stack {
       gap: 20px;
@@ -412,7 +412,7 @@
 
   .report-note strong,
   .report-summary-copy strong {
-    font-weight: 600;
+    font-weight: 700;
     color: var(--report-ink-deep);
   }
 
@@ -420,7 +420,7 @@
   .report-shell .report-core-underline,
   .report-core-underline {
     color: var(--report-ink-deep);
-    font-weight: 600;
+    font-weight: 700;
     display: inline;
     text-decoration: none;
   }
@@ -462,7 +462,7 @@
      ========================================================================== */
   .report-chart-card {
     background: transparent;
-    padding: 6px 0 10px;
+    padding: 4px 0 6px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -476,7 +476,7 @@
     justify-content: space-between;
     gap: 6px 16px;
     padding-bottom: 4px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     min-height: 30px;
   }
 
@@ -521,8 +521,8 @@
     background: transparent;
     color: var(--report-ink-deep);
     font-size: 13.5px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
+    font-weight: 600;
+    letter-spacing: 0.03em;
     padding: 11px 14px;
     vertical-align: bottom;
   }
@@ -546,7 +546,7 @@
   }
 
   .report-standard-table td {
-    padding: 14px 14px;
+    padding: 15px 14px;
     border-bottom: 1px solid var(--report-line-subtle);
     vertical-align: top;
     color: var(--report-body);
@@ -554,7 +554,7 @@
 
   .report-standard-table tfoot td,
   .report-standard-table tfoot th {
-    padding: 11px 14px;
+    padding: 12px 14px;
     border-top: 1px solid var(--report-ink);
     border-bottom: 0;
     color: var(--report-ink-deep);
@@ -567,13 +567,13 @@
 
   .report-standard-table--compact thead th {
     font-size: 13px;
-    padding: 9px 12px;
+    padding: 10px 12px;
   }
 
   .report-standard-table--compact td,
   .report-standard-table--compact tfoot td,
   .report-standard-table--compact tfoot th {
-    padding: 11px 12px;
+    padding: 12px 12px;
   }
 
   .report-standard-table--compact thead th:first-child,
@@ -624,7 +624,7 @@
 
   .report-data-table thead th {
     color: var(--report-ink-deep);
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .report-data-table thead tr:last-child th {

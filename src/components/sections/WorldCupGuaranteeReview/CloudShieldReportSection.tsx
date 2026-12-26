@@ -309,7 +309,7 @@ const MarginCallout: React.FC<{
         aria-hidden="true"
         className="hidden lg:block w-2 h-2 shrink-0 mt-[14.5px] -mr-[4.5px] rotate-45 bg-[#ffffff] border-l border-b border-[#1a365d]/40 z-10"
       />
-      <div className="flex-1 min-w-0 rounded-md border border-[#1a365d]/40 bg-[#ffffff] px-3.5 py-2 shadow-[0_4px_14px_-10px_rgba(26,54,93,0.22)]">
+      <div className="flex-1 min-w-0 border border-[#1a365d]/40 bg-[#ffffff] px-3.5 py-2">
         <div className="text-[14px] font-bold text-[#1a365d] leading-[1.35]">{title}</div>
         <div className="mt-0.5 text-[13px] font-medium text-[#141413] leading-[1.45]">{hint}</div>
       </div>
@@ -383,46 +383,46 @@ export const CloudShieldReportSection: React.FC = () => {
               <div className="border-t border-[#141413] border-b border-[#d6d3cc] divide-y divide-[#ebe8e1] text-[13px] leading-[1.42]">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-3.5 gap-y-1.5 py-2">
                   <div className="space-y-0.5">
-                    <div className="text-[#52504c] text-[11.5px]">会员账号</div>
+                    <div className="text-[#52504c] text-[12px]">会员账号</div>
                     <div className="font-semibold text-[#141413] whitespace-nowrap">
                       cntest289 <span className="text-[#1a365d] font-semibold ml-1">VIP2</span>
                     </div>
                   </div>
                   <div className="space-y-0.5">
-                    <div className="text-[#52504c] text-[11.5px]">KYC</div>
+                    <div className="text-[#52504c] text-[12px]">KYC</div>
                     <div className="font-medium whitespace-nowrap">
                       <span className="text-[#1a365d]">手机通过</span>{" "}
                       <span className="text-[#141413] font-semibold">银行卡不通过</span>
                     </div>
                   </div>
                   <div className="space-y-0.5">
-                    <div className="text-[#52504c] text-[11.5px]">代理</div>
+                    <div className="text-[#52504c] text-[12px]">代理</div>
                     <div className="font-semibold text-[#141413]">agent008</div>
                   </div>
                   <div className="space-y-0.5">
-                    <div className="text-[#52504c] text-[11.5px]">主玩游戏</div>
+                    <div className="text-[#52504c] text-[12px]">主玩游戏</div>
                     <div className="font-semibold text-[#141413]">体育</div>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-3.5 gap-y-1.5 py-2">
                   <div className="space-y-0.5">
-                    <div className="text-[#52504c] text-[11.5px]">
+                    <div className="text-[#52504c] text-[12px]">
                       注册时间 <span className="text-[#1a365d] ml-0.5">1年11月26天</span>
                     </div>
                     <div className="text-[#141413]">2024-12-10 14:32:18</div>
                   </div>
                   <div className="space-y-0.5">
-                    <div className="text-[#52504c] text-[11.5px]">
+                    <div className="text-[#52504c] text-[12px]">
                       最近登录 <span className="text-[#141413] font-semibold ml-0.5">5天未登录</span>
                     </div>
                     <div className="text-[#141413]">2026-12-01 12:45:36</div>
                   </div>
                   <div className="space-y-0.5">
-                    <div className="text-[#52504c] text-[11.5px]">最近存款时间</div>
+                    <div className="text-[#52504c] text-[12px]">最近存款时间</div>
                     <div className="text-[#141413]">2026-11-30 19:28:42</div>
                   </div>
                   <div className="space-y-0.5">
-                    <div className="text-[#52504c] text-[11.5px]">最近提款时间</div>
+                    <div className="text-[#52504c] text-[12px]">最近提款时间</div>
                     <div className="text-[#141413]">2026-12-01 12:18:56</div>
                   </div>
                 </div>
@@ -614,7 +614,7 @@ export const CloudShieldReportSection: React.FC = () => {
             <div>
               <DimensionTitleRow index="06" title="红利信息" />
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.35]">
+                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.38]">
                   <colgroup>
                     <col className="w-[126px]" />
                     <col />
@@ -625,8 +625,8 @@ export const CloudShieldReportSection: React.FC = () => {
                   </colgroup>
                   <thead>
                     <tr className="border-t border-b border-[#141413] bg-[#faf9f6] text-[#52504c] text-[12px]">
-                      <th className="py-1.5 pl-0 pr-2 font-semibold">指标</th>
-                      <th className="py-1.5 px-2.5 font-semibold">指标内容</th>
+                      <th className="py-1.5 pl-0 pr-2 font-semibold">类别</th>
+                      <th className="py-1.5 px-2.5 font-semibold">指标</th>
                       <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近7天</th>
                       <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近14天</th>
                       <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近30天</th>
@@ -651,16 +651,16 @@ export const CloudShieldReportSection: React.FC = () => {
                           {row.rowSpan > 0 && (
                             <td
                               rowSpan={row.rowSpan}
-                              className={`py-[3.5px] pl-0 pr-2 font-semibold text-[#141413] align-middle whitespace-nowrap bg-[#ffffff] ${groupBorder}`}
+                              className={`py-1 pl-0 pr-2 font-semibold text-[#141413] align-middle whitespace-nowrap bg-[#ffffff] ${groupBorder}`}
                             >
                               {row.group}
                             </td>
                           )}
-                          <td className={`py-[3.5px] px-2.5 text-[#262523] whitespace-nowrap ${groupBorder}`}>{row.metric}</td>
-                          <td className={`py-[3.5px] px-1.5 text-right ${ratioColor} ${groupBorder}`}>{row.d7}</td>
-                          <td className={`py-[3.5px] px-1.5 text-right ${ratioColor} ${groupBorder}`}>{row.d14}</td>
-                          <td className={`py-[3.5px] px-1.5 text-right ${ratioColor} ${groupBorder}`}>{row.d30}</td>
-                          <td className={`py-[3.5px] pl-1.5 pr-0 text-right ${ratioColor} ${groupBorder}`}>{row.all}</td>
+                          <td className={`py-1 px-2.5 text-[#262523] whitespace-nowrap ${groupBorder}`}>{row.metric}</td>
+                          <td className={`py-1 px-1.5 text-right ${ratioColor} ${groupBorder}`}>{row.d7}</td>
+                          <td className={`py-1 px-1.5 text-right ${ratioColor} ${groupBorder}`}>{row.d14}</td>
+                          <td className={`py-1 px-1.5 text-right ${ratioColor} ${groupBorder}`}>{row.d30}</td>
+                          <td className={`py-1 pl-1.5 pr-0 text-right ${ratioColor} ${groupBorder}`}>{row.all}</td>
                         </tr>
                       );
                     })}
@@ -756,7 +756,7 @@ export const CloudShieldReportSection: React.FC = () => {
 
           {/* 报告下方：确认通过弹窗 */}
           <div className="pt-4 lg:col-start-1 flex justify-center">
-            <div className="w-full max-w-[380px] border border-[#141413] bg-[#ffffff] shadow-[0_10px_24px_-14px_rgba(20,20,19,0.18)]">
+            <div className="w-full max-w-[380px] border border-[#141413] bg-[#ffffff]">
               <div className="px-4 py-2.5 border-b border-[#e7e4de] bg-[#faf9f6] flex items-center justify-between gap-2">
                 <span className="text-[13px] font-bold text-[#141413]">核验确认</span>
                 <X className="w-4 h-4 text-[#52504c]" aria-hidden="true" />

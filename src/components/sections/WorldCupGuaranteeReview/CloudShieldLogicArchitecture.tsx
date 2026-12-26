@@ -262,8 +262,8 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
         <SupportBridge label="统一数据口径 · 支撑规则计算与判定" tone="ink" />
 
         {/* ==================== 底层：数据治理 ==================== */}
-        <div className="bg-[#f5f3ef] border border-[#dcd7ce] border-l-[3px] border-l-[#66635e] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
-          <div className="lg:pr-5 lg:border-r lg:border-[#e3dfd7] flex flex-row lg:flex-col justify-between items-baseline lg:items-start gap-2">
+        <div className="bg-[#f5f3ef] border border-[#d6d3cc] border-l-[3px] border-l-[#66635e] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
+          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-row lg:flex-col justify-between items-baseline lg:items-start gap-2">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2">
                 <TierElevationMark active="bot" />
@@ -325,11 +325,21 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           </span>
         </div>
 
-        <div className="border-t border-t-[#141413] pt-4 pb-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#ebe8e1]">
-          {confidentialityNotes.map((item) => (
+        <div className="border-t border-t-[#141413] pt-4 pb-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+          {confidentialityNotes.map((item, idx) => (
             <div
               key={item.id}
-              className="py-2 sm:py-1 lg:px-5 first:lg:pl-0 last:lg:pr-0 space-y-1 text-[14px] leading-[1.68]"
+              className={`py-3.5 sm:py-4 lg:py-1 space-y-1 text-[14px] leading-[1.68] ${
+                idx > 0 ? "border-t border-[#ebe8e1]" : ""
+              } ${
+                idx >= 2 ? "sm:border-t sm:border-t-[#ebe8e1]" : "sm:border-t-0"
+              } ${
+                idx % 2 === 1
+                  ? "sm:border-l sm:border-l-[#ebe8e1] sm:pl-5 sm:pr-0"
+                  : "sm:pl-0 sm:pr-5"
+              } lg:border-t-0 ${
+                idx > 0 ? "lg:border-l lg:border-l-[#ebe8e1]" : "lg:border-l-0"
+              } lg:px-5 lg:first:pl-0 lg:last:pr-0`}
             >
               <div className="font-bold text-[#141413] tabular-nums">
                 <span className="text-[#1a365d] font-semibold mr-1.5">{item.id}</span>

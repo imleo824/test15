@@ -194,9 +194,9 @@ export const AuditOverviewInterceptionType: React.FC = () => {
 
   return (
     <div id="section-audit-interception-type" className="report-module-stack scroll-mt-18">
-      <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2">
+      <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-x-6 gap-y-1.5 sm:gap-y-2">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-[13.5px] sm:text-[14px] font-bold text-[#1a365d] tabular-nums">02</span>
+          <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">02</span>
           <h4>
             拦截类型与站点分布
           </h4>
@@ -216,7 +216,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       </div>
 
       {/* 非对称帕累托拆分：左 7 栏全网 10 站拦截排行 + 右 5 栏四大类别与浓度结论 */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         <div className="lg:col-span-7">
           <ReportChartCard
             title="Q3 各站点拦截金额排行（万元）"
@@ -296,7 +296,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
             <div className="space-y-3">
               <div className="text-[14.5px] font-semibold text-[#141413]">Q3 四大作弊域结构</div>
 
-              <div className="flex w-full h-3 overflow-hidden bg-[#d6d3cc]">
+              <div className="flex w-full h-2.5 overflow-hidden bg-[#eeebe4]">
                 <div style={{ width: "46.60%" }} className="bg-[#1a365d]" title="体育类 46.60%" />
                 <div style={{ width: "21.25%" }} className="bg-[#141413]" title="其他类 21.25%" />
                 <div style={{ width: "19.67%" }} className="bg-[#52504c]" title="代理类 19.67%" />
@@ -304,25 +304,25 @@ export const AuditOverviewInterceptionType: React.FC = () => {
               </div>
 
               <div className="divide-y divide-[#d6d3cc] text-[14px]">
-                <div className="flex items-baseline justify-between gap-3 py-2 first:pt-1">
+                <div className="flex items-baseline justify-between gap-3 py-2.5 first:pt-1">
                   <span className="inline-flex items-center gap-2 text-[#141413] font-semibold">
                     <span className="w-2.5 h-2.5 bg-[#1a365d] shrink-0" />体育类
                   </span>
                   <span className="font-bold text-[#1a365d] whitespace-nowrap">46.60% · 13,870.01 万</span>
                 </div>
-                <div className="flex items-baseline justify-between gap-3 py-2">
+                <div className="flex items-baseline justify-between gap-3 py-2.5">
                   <span className="inline-flex items-center gap-2 text-[#262523] font-medium">
                     <span className="w-2.5 h-2.5 bg-[#141413] shrink-0" />其他类
                   </span>
                   <span className="font-semibold text-[#141413] whitespace-nowrap">21.25% · 6,323.78 万</span>
                 </div>
-                <div className="flex items-baseline justify-between gap-3 py-2">
+                <div className="flex items-baseline justify-between gap-3 py-2.5">
                   <span className="inline-flex items-center gap-2 text-[#262523] font-medium">
                     <span className="w-2.5 h-2.5 bg-[#52504c] shrink-0" />代理类
                   </span>
                   <span className="font-semibold text-[#141413] whitespace-nowrap">19.67% · 5,854.86 万</span>
                 </div>
-                <div className="flex items-baseline justify-between gap-3 py-2 last:pb-0">
+                <div className="flex items-baseline justify-between gap-3 py-2.5 last:pb-0">
                   <span className="inline-flex items-center gap-2 text-[#262523] font-medium">
                     <span className="w-2.5 h-2.5 bg-[#c7c4bc] shrink-0" />红利类
                   </span>
@@ -332,8 +332,8 @@ export const AuditOverviewInterceptionType: React.FC = () => {
             </div>
           </div>
 
-          <p className="text-[14.5px] text-[#52504c] leading-relaxed">
-            {highlightNumbers("8 站占 Q3 代理拦截 [[36.31%]]，红利类以首存与投注豪礼为主（[[64%]]）；Q4 随赛事高峰回落及防控收紧降至 [[2.48 亿]]，Top 3 集中度稳定在 58% 左右。")}
+          <p className="text-[14.5px] text-[#52504c] leading-[1.68]">
+            {highlightNumbers("8 站占 Q3 代理拦截 [[36.31%]]，红利类以首存与投注豪礼为主（[[64%]]）；Q4 随赛事高峰回落及防控收紧降至 [[2.48 亿]]，Top 3 集中度稳定在 [[58% 左右]]。")}
           </p>
         </div>
       </div>
@@ -411,10 +411,8 @@ export const AuditOverviewInterceptionType: React.FC = () => {
               </tr>
               <tr className="bg-transparent font-semibold">
                 <td className="py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">占总计比</td>
-                <td className="py-2.5 px-1.5 text-right text-[#141413]">27,233.47</td>
-                <td className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">100%</td>
-                <td className="py-2.5 px-1.5 text-right font-semibold text-[#1a365d]">29,765.92</td>
-                <td className="py-2.5 pl-1.5 pr-4 text-right font-semibold text-[#141413]">100%</td>
+                <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">100%</td>
+                <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right font-semibold text-[#1a365d]">100%</td>
                 <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right text-[#262523]">19.67%</td>
                 <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right font-bold text-[#1a365d]">46.60%</td>
                 <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right text-[#262523]">12.49%</td>

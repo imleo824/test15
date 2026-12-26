@@ -7,38 +7,38 @@ const sportsProcessRows = [
   {
     id: "01",
     stage: "预警上标",
-    before: "缺少赛前预警和跨站自动打标，依赖人工在群内零散报备",
-    now: "早盘/滚球抽水 8/10、限额提前分级；赛前 5/3/1h 盘口预警，提款前[[自动打标]]",
+    before: "[[缺少赛前预警和跨站自动打标]]，依赖人工在群内零散报备",
+    now: "早盘/滚球抽水 [[8/10]]、限额提前分级；赛前 [[5/3/1h]] 盘口预警，提款前[[自动打标]]",
   },
   {
     id: "02",
     stage: "C端策略",
-    before: "体育规则未细分，缺少跨站同场关联下注排查工具，难以识别关联套利",
-    now: "拆出 [[13 项]]体育规则并上线「同局关联下注工具」：按同设备/IP/币址/手机/银行卡批量查跨站同场同玩法下注，识别[[跨站对冲]]（如同一设备 2 秒对投 10 万）与[[多号拆单集注]]",
+    before: "体育规则未细分，[[缺少跨站同场关联下注排查工具]]，难以识别关联套利",
+    now: "拆出 [[13 项]]体育规则并上线「[[同局关联下注工具]]」：按同设备/IP/币址/手机/银行卡批量查跨站同场同玩法下注，识别[[跨站对冲]]（如同一设备 2 秒对投 10 万）与[[多号拆单集注]]",
   },
   {
     id: "03",
     stage: "B端策略",
-    before: "缺实时百家赔比对与危险球延迟工具，赔率差和信号抢投难以捕获",
-    now: "直连 B 端接口加双工具核验：「[[优势赔率]]」每 3–5 秒比对百家赔识别赔率差套利（如 IM 1.98 vs B体育 1.95）；「[[卡危险球]]」按 5–10 秒延迟识别进球、红牌、点球及危险任意球抢投（进球危险球占 [[79.06%]]）",
+    before: "[[缺实时百家赔比对与危险球延迟工具]]，赔率差和信号抢投难以捕获",
+    now: "直连 B 端接口加双工具核验：「[[优势赔率]]」每 [[3–5 秒]]比对百家赔识别赔率差套利（如 IM 1.98 vs B体育 1.95）；「[[卡危险球]]」按 [[5–10 秒]]延迟识别进球、红牌、点球及危险任意球抢投（进球危险球占 [[79.06%]]）",
   },
   {
     id: "04",
     stage: "派单专审",
-    before: "体育与电竞单随机分派给普通审核员，专业度不足导致误判与返工偏高",
-    now: "C+B 合并算分后定向派给体育专审组（TY 一审 20 / 二审 10 人）；体育与电竞单 [[100% 专人审核]]，压降跨组转单与误判返工",
+    before: "体育与电竞单[[随机分派给普通审核员]]，专业度不足导致[[误判与返工偏高]]",
+    now: "C+B 合并算分后定向派给体育专审组（[[TY 一审 20 / 二审 10 人]]）；体育与电竞单 [[100% 专人审核]]，压降跨组转单与误判返工",
   },
   {
     id: "05",
     stage: "分级处置",
-    before: "仅做通过或拒绝二元处置，未区分正常体验与赔率/限额分级",
-    now: "低风险正常单直接放行并定期查赔率；疑难与套利单按轻重[[降水、延迟放款]]或[[扣盈利封号]]",
+    before: "仅做[[通过或拒绝二元处置]]，未区分正常体验与赔率/限额分级",
+    now: "[[低风险正常单直接放行]]并定期查赔率；疑难与套利单按轻重[[降水、延迟放款]]或[[扣盈利封号]]",
   },
   {
     id: "06",
     stage: "案例复盘",
-    before: "操盘调限额与审核脱节，误拦漏拦发现滞后、规则调整周期长",
-    now: "每日对照操盘复查误拦与漏拦（兼顾体验与风险拦截），[[当日将新特征回写]]至 01–03 预警及 C/B 端规则",
+    before: "[[操盘调限额与审核脱节]]，误拦漏拦发现滞后、规则调整周期长",
+    now: "[[每日对照操盘复查误拦与漏拦]]（兼顾体验与风险拦截），[[当日将新特征回写]]至 01–03 预警及 C/B 端规则",
   },
 ];
 
@@ -53,18 +53,18 @@ export const SportsTopLevelArchitecture: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "体育占 Q3 全网拦截额 [[46.60%]]（批量打水占体育拦截 [[83.44%]]），但缺少赛前预警、跨站同场排查、实时赔率差与危险球识别工具，且随机派单误判返工高。",
+            summary: "体育占 Q3 全网拦截额 [[46.60%]]（批量打水占体育拦截 [[83.44%]]），但缺少[[赛前预警]]、[[跨站同场排查]]、[[实时赔率差与危险球识别工具]]，且[[随机派单误判返工高]]。",
             points: [],
           }}
           strategies={{
-            summary: "建立「[[01 预警上标 → 02 C 端 13 项规则与同局关联 → 03 B 端百家赔与卡危险球 → 04 TY 专审组 → 05 分级处置 → 06 操盘复盘]]」流程，当日写回规则。",
+            summary: "建立「[[01 预警上标]] → [[02 C 端 13 项规则与同局关联]] → [[03 B 端百家赔与卡危险球]] → [[04 TY 专审组]] → [[05 分级处置]] → [[06 操盘复盘]]」流程，[[当日写回规则]]。",
             points: [],
           }}
           strategiesExtra={
             <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#d6d3cc]">
               <table className="w-full min-w-[720px] text-left border-collapse text-[13.5px]">
                 <thead>
-                  <tr className="border-b border-b-[#141413] text-[12px] font-bold tracking-[0.04em] text-[#52504c]">
+                  <tr className="border-b border-b-[#141413] text-[13px] font-semibold tracking-[0.04em] text-[#52504c]">
                     <th className="py-2 pl-0 pr-3 w-[15%] whitespace-nowrap">核心流程</th>
                     <th className="py-2 px-3 w-[30%]">原来做法</th>
                     <th className="py-2 pl-3 pr-0 w-[55%]">现在机制（含已上线规则与工具）</th>
@@ -73,16 +73,16 @@ export const SportsTopLevelArchitecture: React.FC = () => {
                 <tbody className="divide-y divide-[#ebe8e1] tabular-nums">
                   {sportsProcessRows.map((row) => (
                     <tr key={row.id}>
-                      <td className="py-2.5 pl-0 pr-3 align-top font-bold text-[#141413] whitespace-nowrap">
+                      <td className="py-3 pl-0 pr-3 align-top font-bold text-[#141413] whitespace-nowrap">
                         <span className="text-[#1a365d] font-semibold text-[12.5px] mr-1.5">
                           {row.id}
                         </span>
                         {row.stage}
                       </td>
-                      <td className="py-2.5 px-3 text-[#52504c] align-top leading-[1.6]">
-                        {row.before}
+                      <td className="py-3 px-3 text-[#52504c] align-top leading-[1.6]">
+                        {highlightNumbers(row.before)}
                       </td>
-                      <td className="py-2.5 pl-3 pr-0 text-[#141413] align-top leading-[1.6]">
+                      <td className="py-3 pl-3 pr-0 text-[#141413] align-top leading-[1.6]">
                         {highlightNumbers(row.now)}
                       </td>
                     </tr>
@@ -97,8 +97,8 @@ export const SportsTopLevelArchitecture: React.FC = () => {
           }}
         />
 
-        <p className="report-no-underline text-[14px] text-[#52504c] leading-relaxed tabular-nums">
-          {highlightNumbers("注：体育占全网 Q3 拦截额 [[46.60%]]（02 口径，占整体审核单量约 [[40%+]]）；Q4「先 C 后 B」全量运行下，C 端本地规则拦截占比 [[68.4%]]、B 端 API 策略拦截占比 [[31.6%]]。")}
+        <p className="report-no-underline text-[14px] text-[#52504c] leading-[1.6] tabular-nums">
+          {highlightNumbers("注：体育占全网 Q3 拦截额 [[46.60%]]（02 口径，占整体审核单量约 [[40%+]]）。")}
         </p>
       </div>
 
@@ -348,7 +348,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
         </div>
 
         {/* 移动端 / 平板端：01–06 体育先 C 后 B 纵向细线流程清单 */}
-        <div className="lg:hidden divide-y divide-[#e7e4de]">
+        <div className="lg:hidden divide-y divide-[#ebe8e1]">
           <div className="py-3.5">
             <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">01 预警上标</div>
             <div className="text-[15.5px] font-bold text-[#141413] mt-1">赛前 5/3/1h 盘口预警 · 提款前自动打标</div>
@@ -378,7 +378,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:gap-x-8 divide-[#e7e4de] text-[14.5px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:gap-x-8 divide-[#ebe8e1] text-[14.5px]">
             <div className="py-3.5 space-y-1">
               <div className="font-bold text-[#1a365d]">05 分级处置</div>
               <div className="text-[#141413] font-semibold">通过：正常放行</div>

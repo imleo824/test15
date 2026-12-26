@@ -6,7 +6,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
     <div className="space-y-6">
       <div className="space-y-4">
         <div className="report-thesis-rule">
-          <p className="text-[16px] sm:text-[17px] text-[#141413] leading-relaxed font-medium">
+          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
               "系统直出由 1–8 月均值 47.6%（按 50.0% 示意）升至 [[65.0%]]：[[低风险直出、高风险人复核]]。再往上每增 1 个百分点，[[漏放风险与调优难度均显著上升]]。"
             )}
@@ -348,7 +348,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
 
                   {/* 目标（近期） */}
                   <rect x="312" y="80" width="38" height="20" fill="url(#evo-hatch-blue-m)" stroke="#1a365d" strokeWidth="1" />
-                  <text x="331" y="94" textAnchor="middle" fill="#1a365d" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)" paintOrder="stroke fill" stroke="#fcfcfb" strokeWidth="2.5" strokeLinejoin="round">+10pp</text>
+                  <text x="331" y="94" textAnchor="middle" fill="#1a365d" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)" paintOrder="stroke fill" stroke="#fcfcfb" strokeWidth="2.5" strokeLinejoin="round">+10pp</text>
                   <rect x="312" y="100" width="38" height="130" fill="#1a365d" />
                   <text x="331" y="168" textAnchor="middle" fill="#fcfcfb" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
                   <text x="331" y="72" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">近期 75.0%</text>
@@ -375,7 +375,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                     strokeWidth="1"
                     strokeDasharray="4 3"
                   />
-                  <text x="455" y="89" textAnchor="middle" fill="#1a365d" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)" paintOrder="stroke fill" stroke="#fcfcfb" strokeWidth="2.5" strokeLinejoin="round">+15pp</text>
+                  <text x="455" y="89" textAnchor="middle" fill="#1a365d" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)" paintOrder="stroke fill" stroke="#fcfcfb" strokeWidth="2.5" strokeLinejoin="round">+15pp</text>
                   <text x="455" y="168" textAnchor="middle" fill="#1a365d" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">65.0%</text>
                   <text x="455" y="62" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">远期 80.0%</text>
                   <text x="455" y="247" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">系统</text>

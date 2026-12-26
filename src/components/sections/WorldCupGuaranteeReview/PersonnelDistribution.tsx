@@ -212,14 +212,14 @@ const HeadcountWaterfallChart: React.FC = () => {
         y={peakY - 8}
         textAnchor="end"
         fill="#52504c"
-        fontSize={11.5}
+        fontSize={12}
         fontWeight={600}
         fontFamily="var(--font-sans, sans-serif)"
         stroke="#fcfcfb"
         strokeWidth={3}
         paintOrder="stroke"
       >
-        云盾启动
+        年初峰值 524 人
       </text>
 
       {/* 瀑布步骤与连接细线 */}
@@ -312,7 +312,7 @@ export const PersonnelDistribution: React.FC = () => {
     <div className="report-chapter-content">
       <div id="section-1.1" className="scroll-mt-18 report-module-stack">
         {/* 1. 三项核心组织重构指标（每列严格三段分层：核心结论 → 前后对照 → 口径说明） */}
-        <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e4e0d8] items-stretch tabular-nums shrink-0">
+        <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch tabular-nums shrink-0">
           {/* 01 减少人力 */}
           <div className="py-5 md:pr-7 flex flex-col justify-between">
             {/* 第一层：维度标题 + 视觉焦点主结果 */}
@@ -339,14 +339,14 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="py-3.5 border-t border-[#ebe8e1] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 min-h-[68px]">
               <div className="min-w-0">
                 <div className="text-[12px] text-[#66635e] mb-0.5">26 Q1</div>
-                <div className="text-[16.5px] xl:text-[17.5px] font-medium text-[#52504c] leading-none whitespace-nowrap">
+                <div className="text-[16px] xl:text-[17px] font-medium text-[#52504c] leading-none whitespace-nowrap">
                   515 人
                 </div>
               </div>
               <span className="text-[#9c968c] text-[14px]" aria-hidden="true">→</span>
               <div className="min-w-0 text-right">
                 <div className="text-[12px] font-medium text-[#1a365d] mb-0.5">26 Q4</div>
-                <div className="text-[17.5px] xl:text-[18.5px] font-semibold text-[#141413] leading-none whitespace-nowrap">
+                <div className="text-[17px] xl:text-[18px] font-semibold text-[#141413] leading-none whitespace-nowrap">
                   356 人
                 </div>
               </div>
@@ -355,7 +355,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="pt-2.5 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                "Q1→Q4 净减 [[159 人]]（外包 131、远程 19、低效 9），现 [[100%]] 全职在职。"
+                "Q1→Q4 净减 [[159 人]]（外包 [[131]]、远程 [[19]]、低效 [[9]]），现 [[100%]] [[全职在职]]。"
               )}
             </p>
           </div>
@@ -386,14 +386,14 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="py-3.5 border-t border-[#ebe8e1] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 min-h-[68px]">
               <div className="min-w-0">
                 <div className="text-[12px] text-[#66635e] mb-0.5">26 Q1 人均</div>
-                <div className="text-[16.5px] xl:text-[17.5px] font-medium text-[#52504c] leading-none whitespace-nowrap">
+                <div className="text-[16px] xl:text-[17px] font-medium text-[#52504c] leading-none whitespace-nowrap">
                   9,486 单
                 </div>
               </div>
               <span className="text-[#9c968c] text-[14px]" aria-hidden="true">→</span>
               <div className="min-w-0 text-right">
                 <div className="text-[12px] font-medium text-[#1a365d] mb-0.5">26 Q4 人均</div>
-                <div className="text-[17.5px] xl:text-[18.5px] font-semibold text-[#141413] leading-none whitespace-nowrap">
+                <div className="text-[17px] xl:text-[18px] font-semibold text-[#141413] leading-none whitespace-nowrap">
                   13,723 单
                 </div>
               </div>
@@ -402,7 +402,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="pt-2.5 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                "按月均 488.5 万总单 ÷ 总人数计（含系统直出分流）；人数减 159，人均升至 [[13,723 单]]。"
+                "按月均 [[488.5 万]]总单 ÷ 总人数计（含[[系统直出分流]]）；人数减 [[159]]，人均升至 [[13,723 单]]。"
               )}
             </p>
           </div>
@@ -420,7 +420,7 @@ export const PersonnelDistribution: React.FC = () => {
                 </span>
               </div>
               <div className="flex items-baseline gap-2.5 min-h-[38px]">
-                <span className="text-[26px] xl:text-[29px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
+                <span className="text-[26px] xl:text-[28px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
                   按组考质效
                 </span>
                 <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap">
@@ -433,14 +433,14 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="py-3.5 border-t border-[#ebe8e1] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 min-h-[68px]">
               <div className="min-w-0">
                 <div className="text-[12px] text-[#66635e] mb-0.5">原考核规则</div>
-                <div className="text-[15.5px] xl:text-[16.5px] font-medium text-[#66635e] leading-none whitespace-nowrap line-through decoration-[#9c968c]">
+                <div className="text-[16px] xl:text-[17px] font-medium text-[#66635e] leading-none whitespace-nowrap line-through decoration-[#9c968c]">
                   单人 · 拦截额
                 </div>
               </div>
               <span className="text-[#9c968c] text-[14px]" aria-hidden="true">→</span>
               <div className="min-w-0 text-right">
                 <div className="text-[12px] font-medium text-[#1a365d] mb-0.5">新考核机制</div>
-                <div className="text-[16px] xl:text-[17px] font-semibold text-[#141413] leading-none whitespace-nowrap">
+                <div className="text-[17px] xl:text-[18px] font-semibold text-[#141413] leading-none whitespace-nowrap">
                   组内排名 · 淘汰
                 </div>
               </div>
@@ -449,7 +449,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="pt-2.5 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                "取消单一拦截额考核，改为[[按组考质效]]，实行组内质效排名与[[末位淘汰]]。"
+                "[[取消单一拦截额考核]]，改为[[按组考质效]]，实行[[组内质效排名]]与[[末位淘汰]]。"
               )}
             </p>
           </div>
@@ -473,7 +473,7 @@ export const PersonnelDistribution: React.FC = () => {
 
           <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-12 items-stretch">
             {/* 左列：图表口径与季度变动拆解 */}
-            <div className="lg:col-span-5 py-4 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-center gap-3.5 tabular-nums">
+            <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-center gap-3.5 tabular-nums">
               <div className="pb-3 border-b border-[#ebe8e1]">
                 <div className="text-[12.5px] font-medium text-[#52504c]">
                   Q1 → Q4 在职人数净变动（期初 515 → 期末 356）
@@ -509,7 +509,7 @@ export const PersonnelDistribution: React.FC = () => {
             </div>
 
             {/* 右列：瀑布桥图 */}
-            <div className="lg:col-span-7 py-3 lg:pl-7 flex flex-col justify-center min-w-0">
+            <div className="lg:col-span-7 py-5 lg:py-6 lg:pl-7 flex flex-col justify-center min-w-0">
               <div className="w-full bg-transparent">
                 <HeadcountWaterfallChart />
               </div>
@@ -526,7 +526,7 @@ export const PersonnelDistribution: React.FC = () => {
 
           <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-12 items-stretch">
             {/* 左列：场地与非场地分布说明 */}
-            <div className="lg:col-span-5 py-4 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-center gap-3.5 tabular-nums">
+            <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-center gap-3.5 tabular-nums">
               <div className="pb-3 border-b border-[#ebe8e1]">
                 <div className="text-[12.5px] font-medium text-[#52504c]">
                   26 Q4 在职分布（场地 / 非场地）
@@ -597,7 +597,7 @@ export const PersonnelDistribution: React.FC = () => {
                 <tbody className="divide-y divide-[#eeebe4]">
                   {workplaceBreakdown.map((site) => (
                     <tr key={site.name}>
-                      <td className="py-3.5 pl-0 pr-2.5 text-left">
+                      <td className="py-4 pl-0 pr-2.5 text-left">
                         <div className="flex items-center gap-2">
                           <span
                             className="w-2.5 h-2.5 shrink-0 inline-block"
@@ -609,13 +609,13 @@ export const PersonnelDistribution: React.FC = () => {
                           </span>
                         </div>
                       </td>
-                      <td className="py-3.5 px-2 text-right text-[#52504c]">{site.q1}</td>
-                      <td className="py-3.5 px-2 text-right text-[#52504c]">{site.q2}</td>
-                      <td className="py-3.5 px-2 text-right text-[#262523]">{site.q3}</td>
-                      <td className="py-3.5 px-2.5 text-right font-bold text-[#1a365d] text-[15px] whitespace-nowrap">
+                      <td className="py-4 px-2 text-right text-[#52504c]">{site.q1}</td>
+                      <td className="py-4 px-2 text-right text-[#52504c]">{site.q2}</td>
+                      <td className="py-4 px-2 text-right text-[#262523]">{site.q3}</td>
+                      <td className="py-4 px-2.5 text-right font-bold text-[#1a365d] text-[15px] whitespace-nowrap">
                         {site.q4} 人
                       </td>
-                      <td className="py-3.5 pl-2.5 pr-0 text-right">
+                      <td className="py-4 pl-2.5 pr-0 text-right">
                         <div className="flex items-center justify-end gap-2">
                           <div className="w-14 h-1.5 bg-transparent hidden sm:block overflow-hidden">
                             <div

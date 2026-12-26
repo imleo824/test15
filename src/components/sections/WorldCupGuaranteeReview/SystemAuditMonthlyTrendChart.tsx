@@ -30,7 +30,7 @@ const monthlyTrendData = [
     autoRateLabel: "50.71%",
     errorRate: 0.351,
     errorRateLabel: "0.351%",
-    isSeptember: false,
+    isQ4: false,
   },
   {
     month: "2026-02",
@@ -39,7 +39,7 @@ const monthlyTrendData = [
     autoRateLabel: "45.63%",
     errorRate: 0.157,
     errorRateLabel: "0.157%",
-    isSeptember: false,
+    isQ4: false,
   },
   {
     month: "2026-03",
@@ -48,7 +48,7 @@ const monthlyTrendData = [
     autoRateLabel: "50.47%",
     errorRate: 0.135,
     errorRateLabel: "0.135%",
-    isSeptember: false,
+    isQ4: false,
   },
   {
     month: "2026-04",
@@ -57,7 +57,7 @@ const monthlyTrendData = [
     autoRateLabel: "49.87%",
     errorRate: 0.122,
     errorRateLabel: "0.122%",
-    isSeptember: false,
+    isQ4: false,
   },
   {
     month: "2026-05",
@@ -66,7 +66,7 @@ const monthlyTrendData = [
     autoRateLabel: "53.87%",
     errorRate: 0.082,
     errorRateLabel: "0.082%",
-    isSeptember: false,
+    isQ4: false,
   },
   {
     month: "2026-06",
@@ -75,7 +75,7 @@ const monthlyTrendData = [
     autoRateLabel: "44.37%",
     errorRate: 0.111,
     errorRateLabel: "0.111%",
-    isSeptember: false,
+    isQ4: false,
   },
   {
     month: "2026-07",
@@ -84,7 +84,7 @@ const monthlyTrendData = [
     autoRateLabel: "43.17%",
     errorRate: 0.115,
     errorRateLabel: "0.115%",
-    isSeptember: false,
+    isQ4: false,
   },
   {
     month: "2026-08",
@@ -93,7 +93,7 @@ const monthlyTrendData = [
     autoRateLabel: "44.55%",
     errorRate: 0.122,
     errorRateLabel: "0.122%",
-    isSeptember: false,
+    isQ4: false,
   },
   {
     month: "2026-09",
@@ -102,7 +102,7 @@ const monthlyTrendData = [
     autoRateLabel: "55.59%",
     errorRate: 0.072,
     errorRateLabel: "0.072%",
-    isSeptember: false,
+    isQ4: false,
   },
   {
     month: "2026-10",
@@ -111,7 +111,7 @@ const monthlyTrendData = [
     autoRateLabel: "59.97%",
     errorRate: 0.070,
     errorRateLabel: "0.070%",
-    isSeptember: true,
+    isQ4: true,
   },
   {
     month: "2026-11",
@@ -120,7 +120,7 @@ const monthlyTrendData = [
     autoRateLabel: "64.06%",
     errorRate: 0.071,
     errorRateLabel: "0.071%",
-    isSeptember: true,
+    isQ4: true,
   },
   {
     month: "2026-12",
@@ -129,7 +129,7 @@ const monthlyTrendData = [
     autoRateLabel: "65.00%",
     errorRate: 0.064,
     errorRateLabel: "0.064%",
-    isSeptember: true,
+    isQ4: true,
   },
 ];
 
@@ -216,7 +216,7 @@ const renderCustomDot = (props: any) => {
 };
 
 const renderCustomLegend = () => (
-  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14.5px] text-[#262523]">
+  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[13px] sm:text-[13.5px] text-[#262523]">
     <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
       <span className="h-2.5 w-2.5 bg-[#c7c4bc]" />
       <span>1–9 月出单比例 (%)</span>
@@ -308,7 +308,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 {monthlyTrendData.map((entry, index) => (
                   <Cell
                     key={`cell-${index}`}
-                    fill={entry.isSeptember ? "#1a365d" : "#c7c4bc"}
+                    fill={entry.isQ4 ? "#1a365d" : "#c7c4bc"}
                   />
                 ))}
                 <LabelList dataKey="autoRateLabel" content={renderBarLabel} />

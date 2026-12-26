@@ -27,7 +27,7 @@ const difficultyFactors = [
 
 export const InterceptionScissorValidation: React.FC = () => {
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       {/* 1. 三项环境挑战（克制开放纸面三栏） */}
       <div className="report-exhibit-band">
 
@@ -67,12 +67,12 @@ export const InterceptionScissorValidation: React.FC = () => {
       <div className="report-exhibit-band flex flex-col gap-4 border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5 sm:py-6 bg-[#fcfcfb]">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-6">
           <div className="space-y-2 min-w-0">
-            <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-relaxed font-medium">
+            <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-[1.72] font-medium">
               {highlightNumbers(
                 "受[[高体量、多站点与多轨红利]]叠加影响，我们面对的风控复杂度与风险敞口明显高于一般站点；在此前提下仍能精简人力并保持较低差错，[[当前云盾模式已见成效]]。"
               )}
             </p>
-            <p className="text-[15px] sm:text-[15.5px] text-[#262523] leading-relaxed">
+            <p className="text-[15px] sm:text-[15.5px] text-[#262523] leading-[1.68]">
               {highlightNumbers(
                 "按当前阶段走势判断，整体处于「[[成熟期]]」向「[[稳定期]]」过渡区间：主干机制已运行，[[阶段高点已过]]，常见套利的操作成本明显抬升；后续仍需补齐底层短板并跟进新型隐蔽手段。"
               )}
@@ -178,7 +178,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             y="216"
             textAnchor="end"
             fill="#66635e"
-            fontSize="11"
+            fontSize="12"
             fontWeight="600"
             fontFamily="var(--font-sans, sans-serif)"
           >

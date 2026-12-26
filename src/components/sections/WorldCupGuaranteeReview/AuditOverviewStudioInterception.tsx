@@ -152,9 +152,9 @@ export const AuditOverviewStudioInterception: React.FC = () => {
 
   return (
     <div id="section-audit-studio-interception" className="report-module-stack scroll-mt-18">
-      <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2">
+      <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-x-6 gap-y-1.5 sm:gap-y-2">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-[13.5px] sm:text-[14px] font-bold text-[#1a365d] tabular-nums">05</span>
+          <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">05</span>
           <h4>
             工作室拦截明细
           </h4>
@@ -179,7 +179,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
           <div className="text-[14px] font-medium text-[#52504c]">7–9 月工作室拦截总额</div>
           <div className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">4,504.27 万</div>
           <div className="text-[13.5px] text-[#52504c] pt-0.5">
-            {highlightNumbers("Q1–Q2 月均约 1,380 万；Q4 全季降至约 3,920 万（较 Q3 下降 13.0%）")}
+            {highlightNumbers("Q1–Q2 月均约 1,380 万；Q4 全季降至约 [[3,920 万]]（较 Q3 下降 [[13.0%]]）")}
           </div>
         </div>
         <div className="space-y-1 py-4 sm:py-0 sm:px-6">
@@ -285,7 +285,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                   </span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <div className="h-2 flex-1 bg-[#d6d3cc]">
+                  <div className="h-2.5 flex-1 bg-[#eeebe4]">
                     <div className={`h-full ${cat.color}`} style={{ width: `${Math.max(cat.share, 2)}%` }} />
                   </div>
                   <span className="text-[12px] text-[#52504c] shrink-0">{cat.y4Share}</span>
@@ -377,7 +377,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
               <tr className="bg-transparent font-semibold">
                 <td className="pl-0 pr-3 py-2.5 text-left font-semibold text-[#141413]">占总计比</td>
                 <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#1a365d] font-semibold">
-                  4,504.27
+                  100%
                 </td>
                 <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#1a365d] font-bold">40.39%</td>
                 <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#262523]">18.13%</td>

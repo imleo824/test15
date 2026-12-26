@@ -19,7 +19,7 @@ const permissionItems: PermissionItem[] = [
     status: "试点已上线（维护）",
     statusTone: "pilot",
     applicableScope: "维护部门及特定沟通岗",
-    rule: "配置标签并启用后[[仅查绑定玩家]]，非绑定会员系统直接拦截。",
+    rule: "配置标签并启用后[[仅查绑定玩家]]，[[非绑定会员系统直接拦截]]。",
   },
   {
     id: 2,
@@ -27,7 +27,7 @@ const permissionItems: PermissionItem[] = [
     status: "待工单全面运行后支持",
     statusTone: "pending",
     applicableScope: "一线客服、常规审核、经办",
-    rule: "平时无查看权；仅受理具体工单时临时开放，[[完结即收回]]。",
+    rule: "[[平时无查看权]]；仅受理具体工单时临时开放，[[完结即收回]]。",
   },
 ];
 
@@ -148,15 +148,15 @@ export const PermissionStructureSection: React.FC = () => {
           rightContent="从「控模块」改为「控能查谁」"
         />
 
-        <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_auto_minmax(0,0.9fr)] gap-y-5 lg:gap-y-0 items-center tabular-nums">
+        <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-7 grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_auto_minmax(0,0.9fr)] gap-y-5 lg:gap-y-0 items-center tabular-nums">
           {/* 左：核心视觉 — 模拟后台会员列表 + 虚化背景 + 居中「暂无权限」弹窗 */}
           <div className="min-w-0">
-            <div className="border border-[#cfcbc2] bg-[#fcfcfb] overflow-hidden">
+            <div className="border border-[#d6d3cc] bg-[#fcfcfb] overflow-hidden">
               {/* 简化后台顶栏 */}
-              <div className="px-4 py-2.5 border-b border-[#e5e1d8] bg-[#f5f3ef] flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
+              <div className="px-4 py-2.5 border-b border-[#ebe8e1] bg-[#f5f3ef] flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
                 <div className="flex items-center gap-2 text-[#52504c]">
                   <span className="font-semibold text-[#141413]">会员列表</span>
-                  <span className="text-[#c5c0b6]">|</span>
+                  <span className="text-[#d6d3cc]">|</span>
                   <span>
                     当前账号 <strong className="text-[#1a365d]">wh_01</strong>（WH1011）
                   </span>
@@ -189,7 +189,7 @@ export const PermissionStructureSection: React.FC = () => {
               </div>
 
               {/* 后台主体视口 */}
-              <div className="relative min-h-[280px] bg-[#f8f7f4] overflow-hidden flex items-center justify-center p-4 sm:p-5">
+              <div className="relative min-h-[280px] bg-[#f5f3ef] overflow-hidden flex items-center justify-center p-4 sm:p-5">
                 {/* 后台内容层：未绑定时绝对定位虚化作背景，已绑定时清晰展示放行结果 */}
                 <div
                   aria-hidden={isBlocked}
@@ -205,7 +205,7 @@ export const PermissionStructureSection: React.FC = () => {
                       <Search className="w-3.5 h-3.5 text-[#66635e] shrink-0" />
                       <span>{isBlocked ? "player_02" : "player_01"}</span>
                     </div>
-                    <div className="border border-[#d6d3cc] bg-[#f2efe9] px-3 py-1.5 text-[#52504c] font-medium">
+                    <div className="border border-[#d6d3cc] bg-[#f5f3ef] px-3 py-1.5 text-[#52504c] font-medium">
                       查询
                     </div>
                     <div className="hidden sm:block ml-auto text-[12px] text-[#52504c]">
@@ -255,7 +255,7 @@ export const PermissionStructureSection: React.FC = () => {
                   <div
                     role="dialog"
                     aria-label="暂无权限提示弹窗"
-                    className="relative z-10 w-full max-w-[288px] bg-[#fcfcfb] border border-[#141413] px-6 py-5 text-center shadow-[0_14px_34px_rgba(20,20,19,0.14)]"
+                    className="relative z-10 w-full max-w-[288px] bg-[#fcfcfb] border border-[#141413] px-6 py-5 text-center"
                   >
                     <div className="mx-auto w-9 h-9 border border-[#d6d3cc] bg-[#f5f3ef] flex items-center justify-center mb-3">
                       <Lock className="w-4 h-4 text-[#141413]" />
@@ -300,22 +300,22 @@ export const PermissionStructureSection: React.FC = () => {
               <div className="pb-2.5 flex items-baseline gap-2.5">
                 <span className="text-[12.5px] font-bold text-[#1a365d] shrink-0">01</span>
                 <p className="text-[#262523]">
-                  <strong className="text-[#141413]">绑定标签：</strong>
-                  给账号配置负责的归属标签，并开启鉴权开关。
+                  <strong className="font-bold text-[#141413]">绑定标签：</strong>
+                  给账号配置负责的归属标签，并<strong className="font-bold text-[#141413]">开启鉴权开关</strong>。
                 </p>
               </div>
               <div className="py-2.5 flex items-baseline gap-2.5">
                 <span className="text-[12.5px] font-bold text-[#1a365d] shrink-0">02</span>
                 <p className="text-[#262523]">
-                  <strong className="text-[#141413]">实时核对：</strong>
-                  查询时自动比对「账号标签」与「会员标签」。
+                  <strong className="font-bold text-[#141413]">实时核对：</strong>
+                  查询时自动比对<strong className="font-bold text-[#141413]">「账号标签」</strong>与<strong className="font-bold text-[#141413]">「会员标签」</strong>。
                 </p>
               </div>
               <div className="pt-2.5 flex items-baseline gap-2.5">
                 <span className="text-[12.5px] font-bold text-[#1a365d] shrink-0">03</span>
                 <p className="text-[#262523]">
-                  <strong className="text-[#141413]">生效结果：</strong>
-                  相同放行；不同直接弹窗<span className="text-[#141413] font-semibold">「暂无权限」</span>并清空返回。
+                  <strong className="font-bold text-[#141413]">生效结果：</strong>
+                  <strong className="font-bold text-[#141413]">相同放行</strong>；不同直接弹窗<span className="text-[#141413] font-bold">「暂无权限」</span>并清空返回。
                 </p>
               </div>
             </div>
@@ -394,7 +394,7 @@ export const PermissionStructureSection: React.FC = () => {
         </div>
 
         <p className="text-[12.5px] text-[#52504c] leading-[1.6]">
-          说明：以上「客服工单」与「不同 VIP 等级」仅用于说明绑定思路，并不代表最终上线方案；风控稽查、信息安全等确需全站排查的专岗不套用此限制，保留权限并全程记日志、纳入每日巡检。
+          {highlightNumbers("说明：以上「客服工单」与「不同 VIP 等级」[[仅用于说明绑定思路]]，[[并不代表最终上线方案]]；[[风控稽查、信息安全]]等确需全站排查的专岗[[不套用此限制]]，[[保留权限并全程记日志、纳入每日巡检]]。")}
         </p>
       </div>
     </div>

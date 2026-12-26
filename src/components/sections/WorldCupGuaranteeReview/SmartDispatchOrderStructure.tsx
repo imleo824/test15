@@ -149,7 +149,7 @@ const renderOutsourceTopLabel = (props: any) => {
 };
 
 const renderStackedLegend = () => (
-  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[14.5px] text-[#262523]">
+  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[13px] sm:text-[13.5px] text-[#262523]">
     <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
       <span className="h-2.5 w-2.5 bg-[#1a365d] shrink-0" />
       <span>系统审核（1–8 月加权均值 47.56% → 12 月 65.00%）</span>

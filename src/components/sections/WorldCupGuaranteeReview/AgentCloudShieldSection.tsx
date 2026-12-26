@@ -28,7 +28,7 @@ const agentProblems: ConciseStageBlock = {
     },
     {
       label: "审核非随机派单",
-      text: "人工分单易形成固定对接与私下改派，[[存在熟人照顾与违规风险]]。",
+      text: "人工分单易形成[[固定对接与私下改派]]，[[存在熟人照顾与违规风险]]。",
     },
     {
       label: "多站重复凑数刷子",
@@ -36,14 +36,14 @@ const agentProblems: ConciseStageBlock = {
     },
     {
       label: "隐蔽代理打负",
-      text: "存在更加隐蔽的[[代理打负行为]]，跨站关联复杂、识别难度大。",
+      text: "存在更加隐蔽的[[代理打负行为]]，[[跨站关联复杂、识别难度大]]。",
     },
   ],
 };
 
 const agentStrategies: ConciseStageBlock = {
   summary:
-    "围绕[[审核流程线上化]]、[[系统随机派单]]、[[刷子规则机审]]与[[打负专项识别]]同步推进，从 0 到 1 构建[[代理云盾体系]]，彻底解决线下人工操作、非随机派单、多站凑数刷子及隐蔽代理打负问题。",
+    "围绕[[审核流程线上化]]、[[系统随机派单]]、[[刷子规则机审]]与[[打负专项识别]]分步推进，从 0 到 1 构建[[代理云盾体系]]，治理线下人工操作与非随机派单，支持多站凑数刷子识别并持续推进隐蔽代理打负建模。",
   points: [],
 };
 
@@ -55,25 +55,25 @@ const agentOutcomes: ConciseStageBlock = {
       label: "线下操作转线上",
       status: "已解决",
       statusTone: "done",
-      text: "风控明细与原始数据[[全部接入页面]]，告别 [[Excel]] 补数与月底汇总。",
+      text: "风控明细与原始数据[[全部接入页面]]，告别 [[Excel]] [[补数与月底汇总]]。",
     },
     {
       label: "系统随机派单",
       status: "已解决",
       statusTone: "done",
-      text: "实现[[随机分单]]与[[同代理不连审]]，改派限权并全程留痕。",
+      text: "实现[[随机分单]]与[[同代理不连审]]，[[改派限权并全程留痕]]。",
     },
     {
       label: "凑数刷子识别",
       status: "已支持",
       statusTone: "done",
-      text: "已支持自动识别[[业绩刷子与奖励刷子]]，关联维度持续补齐。",
+      text: "已支持自动识别[[业绩刷子与奖励刷子]]，[[关联维度持续补齐]]。",
     },
     {
       label: "隐蔽代理打负",
       status: "待解决",
       statusTone: "pending",
-      text: "已明确三类场景与识别维度，当前[[尚不支持]]自动识别。",
+      text: "已明确[[三类场景与识别维度]]，当前[[尚不支持]]自动识别。",
     },
   ],
 };
@@ -103,12 +103,12 @@ const processRows: ProcessTableRow[] = [
     status: "已解决",
     shortNote: "系统随机 · 限权留痕",
     problems: [
-      "线下人工分配易形成固定人员长期对接固定代理线，且改派缺少留痕与权限约束，存在熟人照顾与廉洁风险。",
+      "线下人工分配易形成[[固定人员长期对接固定代理线]]，且改派缺少留痕与权限约束，存在[[熟人照顾与廉洁风险]]。",
     ],
     actions: [
       "全部改为[[系统随机分配]]并执行[[同代理不连审]]规则，严格控制[[修改审核人权限]]，派单及修改操作[[线上全程留痕]]。",
     ],
-    currentAndNext: "系统派单、权限控制与修改留痕均已上线，按现有规则日常运行。",
+    currentAndNext: "系统派单、权限控制与修改留痕[[均已上线]]，按现有规则[[日常运行]]。",
   },
   {
     step: "02",
@@ -116,13 +116,13 @@ const processRows: ProcessTableRow[] = [
     status: "需完善",
     shortNote: "基础上线 · 需继续优化",
     problems: [
-      "原来没有系统审核，全靠人工逐条核对，耗时且尺度不一。",
+      "原来[[没有系统审核]]，全靠人工逐条核对，[[耗时且尺度不一]]。",
     ],
     actions: [
-      "从 0 到 1 建立机审能力，围绕五个维度自动识别风险，持续提升准确率。",
+      "从 0 到 1 建立机审能力，围绕[[五个维度自动识别风险]]，[[持续提升准确率]]。",
     ],
     currentAndNext:
-      "已支持识别两类刷子；继续校准提升准确率，达标后逐步替代常规人工审核。",
+      "已支持识别[[两类刷子]]；继续校准提升准确率，达标后[[逐步替代常规人工审核]]。",
   },
   {
     step: "03",
@@ -130,14 +130,14 @@ const processRows: ProcessTableRow[] = [
     status: "已解决",
     shortNote: "线上留痕 · 补齐数据",
     problems: [
-      "① 线下逐个记录每个代理下级的风控明细，月底人工汇总，耗时长且难回查；",
-      "② 线上已有审核数据不全，需另用 Excel 补充核验所需的原始数据。",
+      "① 线下逐个记录每个代理下级的风控明细，月底人工汇总，[[耗时长且难回查]]；",
+      "② 线上已有审核数据不全，需另用 [[Excel]] 补充核验所需的原始数据。",
     ],
     actions: [
-      "① 下级风控明细改由[[线上系统直接记录与留痕]]，取消月底人工汇总；",
-      "② 补齐审核所需原始数据并[[统一接入线上页面]]，不再依赖 Excel 导表补数。",
+      "① 下级风控明细改由[[线上系统直接记录与留痕]]，[[取消月底人工汇总]]；",
+      "② 补齐审核所需原始数据并[[统一接入线上页面]]，不再依赖 [[Excel]] 导表补数。",
     ],
-    currentAndNext: "明细记录与基础数据缺失两项问题已完成改造。",
+    currentAndNext: "明细记录与基础数据缺失两项问题[[已完成改造]]。",
   },
   {
     step: "04",
@@ -145,13 +145,13 @@ const processRows: ProcessTableRow[] = [
     status: "未解决",
     shortNote: "依赖 02 达标后启用",
     problems: [
-      "漏审、错放或人为违规放行等问题，仅依赖人工抽查难以及时发现。",
+      "漏审、错放或人为违规放行等问题，仅依赖人工抽查[[难以及时发现]]。",
     ],
     actions: [
-      "预留[[机审与人审比对机制]]：将系统判定结论与人工实际结果逐单比对，系统判高危而人工放行的标记预警并复核。",
+      "预留[[机审与人审比对机制]]：将系统判定结论与人工实际结果逐单比对，系统判高危而人工放行的[[标记预警并复核]]。",
     ],
     currentAndNext:
-      "当前系统审核准确率尚不足以直接定性违规审核，待「02 系统审核」[[与人工判断标准一致]]后正式启用。",
+      "当前系统审核准确率尚不足以直接定性违规审核，待「02 系统审核」[[与人工判断标准一致]]后[[正式启用]]。",
   },
 ];
 
@@ -180,7 +180,7 @@ const agentProcessCols: AgentProcessCol[] = [
     title: "成员风控",
     group: "supported",
     status: 2,
-    desc: "接入下级会员风控结果，剔除套利及违规成员异常数据。",
+    desc: "接入下级会员风控结果，[[剔除套利及违规成员]]异常数据。",
   },
   {
     key: "transfer",
@@ -188,7 +188,7 @@ const agentProcessCols: AgentProcessCol[] = [
     title: "成员转代",
     group: "supported",
     status: 2,
-    desc: "排查老会员或异常账号转入代理线的虚增业绩与奖励。",
+    desc: "排查老会员或异常账号转入代理线的[[虚增业绩与奖励]]。",
   },
   {
     key: "dataStitching",
@@ -196,7 +196,7 @@ const agentProcessCols: AgentProcessCol[] = [
     title: "拼凑数据",
     group: "supported",
     status: 2,
-    desc: "识别小额凑单、突击注册及跨站重复凑数等拼凑行为。",
+    desc: "识别[[小额凑单、突击注册及跨站重复凑数]]等拼凑行为。",
   },
   {
     key: "memberLink",
@@ -204,7 +204,7 @@ const agentProcessCols: AgentProcessCol[] = [
     title: "成员关联",
     group: "pending",
     status: 1,
-    desc: "排查下级设备、IP、收款及行为关联特征，定位团伙串联。",
+    desc: "排查下级[[设备、IP、收款及行为关联特征]]，定位团伙串联。",
   },
   {
     key: "agentLink",
@@ -212,7 +212,7 @@ const agentProcessCols: AgentProcessCol[] = [
     title: "代理关联",
     group: "pending",
     status: 1,
-    desc: "排查代理间及上下级隐性关联链路，防范多线利益输送。",
+    desc: "排查代理间及上下级[[隐性关联链路]]，防范[[多线利益输送]]。",
   },
 ];
 
@@ -276,8 +276,8 @@ const negativePlayScenarios = [
     agentNode: "外部站点拿佣金",
     agentTone: "text-[#141413]",
     arrowColor: "bg-[#52504c]",
-    boundary: "外部佣金流向无法直接查看，需依托站内关联与异动反推。",
-    desc: "赢钱发生于内部站点、返佣在外部站点结算，跨平台资金与账号信息互不联通。",
+    boundary: "[[外部佣金流向无法直接查看]]，需依托站内关联与异动反推。",
+    desc: "赢钱发生于内部站点、返佣在外部站点结算，[[跨平台资金与账号信息互不联通]]。",
   },
   {
     id: "场景二",
@@ -287,8 +287,8 @@ const negativePlayScenarios = [
     agentNode: "内部 B 站拿佣金",
     agentTone: "text-[#1a365d]",
     arrowColor: "bg-[#1a365d]",
-    boundary: "A/B 两站同属内部体系，支持跨站设备、IP 与资金关联溯源。",
-    desc: "赢钱会员与获佣代理分处内部不同站点，通过跨站对敲制造负盈利套佣。",
+    boundary: "A/B 两站同属内部体系，[[支持跨站设备、IP 与资金关联溯源]]。",
+    desc: "赢钱会员与获佣代理分处内部不同站点，通过[[跨站对敲制造负盈利套佣]]。",
   },
   {
     id: "场景三",
@@ -298,8 +298,8 @@ const negativePlayScenarios = [
     agentNode: "同站 B 线拿佣金",
     agentTone: "text-[#1a365d]",
     arrowColor: "bg-[#1a365d]",
-    boundary: "双代理线同处单站内，可直接全量比对同场对打与账户关联。",
-    desc: "同一站点内借由两条代理线分别承接赢钱与套佣，账变与注单口径完全一致。",
+    boundary: "双代理线同处单站内，[[可直接全量比对同场对打与账户关联]]。",
+    desc: "同一站点内借由两条代理线分别承接赢钱与套佣，[[账变与注单口径完全一致]]。",
   },
 ];
 
@@ -308,31 +308,31 @@ const negativePlayDimensions = [
     step: "01",
     role: "趋势基线",
     title: "历史佣金",
-    desc: "对比代理过往佣金走势、负盈利波动与结转节奏，识别突增或长期反常特征。",
+    desc: "对比代理过往佣金走势、负盈利波动与结转节奏，[[识别突增或长期反常特征]]。",
   },
   {
     step: "02",
     role: "线体画像",
     title: "成员结构",
-    desc: "分析有效会员数、充值分布、大额占比及新老客结构，识别异常代理线组成。",
+    desc: "分析有效会员数、充值分布、大额占比及新老客结构，[[识别异常代理线组成]]。",
   },
   {
     step: "03",
     role: "同伙聚类",
     title: "成员关联情况",
-    desc: "排查下级会员及跨站账号的设备、IP、资金与行为重合度，定位同一团伙痕迹。",
+    desc: "排查下级会员及跨站账号的设备、IP、资金与行为重合度，[[定位同一团伙痕迹]]。",
   },
   {
     step: "04",
     role: "对冲特征",
     title: "成员对打行为",
-    desc: "结合下注时机、盘口与反向投注特征，识别同场或跨站对打制造负盈利的行为。",
+    desc: "结合下注时机、盘口与反向投注特征，[[识别同场或跨站对打]]制造负盈利的行为。",
   },
   {
     step: "05",
     role: "自建关联",
     title: "代理成员关联",
-    desc: "排查代理本人及其关联账号与赢钱会员之间的设备、IP、资金或身份关联，识别自建号对打套佣。",
+    desc: "排查代理本人及其关联账号与赢钱会员之间的设备、IP、资金或身份关联，[[识别自建号对打套佣]]。",
   },
 ];
 
@@ -659,12 +659,12 @@ export const AgentCloudShieldSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="max-w-[960px] mx-auto space-y-2.5">
+          <div className="max-w-[960px] mx-auto space-y-3">
             <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-[minmax(0,1.24fr)_76px_minmax(0,0.92fr)] items-stretch">
               {/* 左栏：01–05 五项识别维度（共同作用于右侧三个场景） */}
               <div className="flex flex-col">
                 <div className="py-2.5 pr-4 border-b border-[#141413] flex items-baseline justify-between gap-2">
-                  <span className="text-[13px] font-bold text-[#141413] tracking-[0.02em]">
+                  <span className="text-[13px] font-semibold text-[#141413] tracking-[0.04em]">
                     识别维度（01–05）
                   </span>              
                 </div>
@@ -675,7 +675,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                     return (
                       <div
                         key={col.key}
-                        className="flex-1 py-3.5 lg:pr-4 flex items-center justify-between gap-4"
+                        className="flex-1 py-4 lg:pr-4 flex items-center justify-between gap-4"
                       >
                         <div className="min-w-0 space-y-1">
                           <div className="flex items-baseline gap-2">
@@ -691,7 +691,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                             </span>
                           </div>
                           <p className="text-[13px] text-[#52504c] leading-[1.55]">
-                            {col.desc}
+                            {highlightNumbers(col.desc)}
                           </p>
                         </div>
 
@@ -716,7 +716,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               {/* 中栏：桌面端 SVG 统一汇聚桥接（01–05 统一汇聚后支撑右侧 3 类场景） */}
               <div className="hidden lg:flex flex-col" aria-hidden="true">
                 <div className="py-2.5 border-b border-[#141413] text-center">
-                  <span className="text-[11.5px] font-bold text-[#1a365d] whitespace-nowrap">
+                  <span className="text-[12px] font-bold text-[#1a365d] whitespace-nowrap">
                     综合支撑
                   </span>
                 </div>
@@ -760,16 +760,16 @@ export const AgentCloudShieldSection: React.FC = () => {
               </div>
 
               {/* 移动端过渡提示 */}
-              <div className="lg:hidden border-t border-[#d6d3cc] bg-[#faf9f6] px-3 py-2 flex items-center justify-center gap-2 text-[12.5px]">
+              <div className="lg:hidden border-t border-[#d6d3cc] bg-[#f5f3ef] px-3 py-2 flex items-center justify-center gap-2 text-[12.5px]">
                 <span className="font-bold text-[#1a365d]">01–05 维度共同支撑</span>
-                <span className="text-[#c6c1b8]" aria-hidden="true">→</span>
+                <span className="text-[#d6d3cc]" aria-hidden="true">→</span>
                 <span className="font-semibold text-[#141413]">以下三类识别场景</span>
               </div>
 
               {/* 右栏：三类识别场景及当前支持情况 */}
               <div className="flex flex-col border-t lg:border-t-0 border-[#ebe8e1]">
                 <div className="py-2.5 lg:pl-4 border-b border-[#141413] flex items-baseline justify-between gap-2">
-                  <span className="text-[13px] font-bold text-[#1a365d] tracking-[0.02em]">
+                  <span className="text-[13px] font-semibold text-[#1a365d] tracking-[0.04em]">
                     三类识别场景
                   </span>             
                 </div>
@@ -855,7 +855,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: "[[未解决 · 机制已预留]]：当前系统佣金审核准确率尚不足以直接定性人审违规，等到[[系统佣金审核]]达标后即可启动。",
+            summary: "[[未解决 · 机制已预留]]：当前系统佣金审核准确率尚不足以直接定性人审违规，待[[系统佣金审核]]达标后即可启动。",
             points: [],
           }}
         />
@@ -872,15 +872,15 @@ export const AgentCloudShieldSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "[[代理打负]]隐蔽性强且常规单点规则难以识别，集中体现为[[站内站外之间、站内站点之间、同站两条代理线]]三类跨站/跨线对冲套佣场景。",
+            summary: "[[代理打负]]隐蔽性强且常规单点规则难以识别，集中体现为[[站内站外之间]]、[[站内站点之间]]、[[同站两条代理线]]三类跨站/跨线对冲套佣场景。",
             points: [],
           }}
           strategies={{
-            summary: "围绕[[历史佣金、成员结构、成员关联、成员对打、代理成员关联]]特征交叉印证，构建打负异常模型。",
+            summary: "围绕[[历史佣金]]、[[成员结构]]、[[成员关联]]、[[成员对打]]、[[代理成员关联]]特征交叉印证，构建打负异常模型。",
             points: [],
           }}
           outcomes={{
-            summary: "[[专项建模中]]。",
+            summary: "已明确[[三类异常场景]]与[[五维特征维度]]，[[专项建模中]]，自动识别能力待后续验证落地。",
             points: [],
           }}
         />
@@ -896,15 +896,15 @@ export const AgentCloudShieldSection: React.FC = () => {
               }
             />
 
-            <div className="space-y-2.5">
-              <div className="text-[14px] font-semibold text-[#52504c]">
+            <div className="space-y-3">
+              <div className="text-[14.5px] font-bold text-[#141413]">
                 三类重点研究场景
               </div>
               <div className="border-t border-t-[#141413] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch">
                 {negativePlayScenarios.map((sc) => (
                   <div
                     key={sc.id}
-                    className="py-5 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between gap-3.5"
+                    className="py-5 sm:py-6 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between gap-3.5"
                   >
                     <div className="space-y-3.5">
                       <div className="flex items-baseline gap-2">
@@ -943,20 +943,20 @@ export const AgentCloudShieldSection: React.FC = () => {
                       </div>
 
                       <p className="text-[14px] text-[#262523] leading-[1.64]">
-                        {sc.desc}
+                        {highlightNumbers(sc.desc)}
                       </p>
                     </div>
 
                     <div className="pt-1 text-[13px] text-[#52504c]">
                       <span className={`font-semibold mr-1.5 ${sc.accent}`}>取证边界</span>
-                      <span>{sc.boundary}</span>
+                      <span>{highlightNumbers(sc.boundary)}</span>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="space-y-2.5 tabular-nums">
+            <div className="space-y-3 tabular-nums">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="text-[14.5px] font-bold text-[#141413]">
                   打负识别模型的核心维度（五维信号汇聚判定）
@@ -971,7 +971,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                   {negativePlayDimensions.map((dim) => (
                     <div
                       key={dim.step}
-                      className="grid grid-cols-1 sm:grid-cols-[204px_minmax(0,1fr)] gap-x-4 gap-y-1 py-3 items-baseline"
+                      className="grid grid-cols-1 sm:grid-cols-[204px_minmax(0,1fr)] gap-x-4 gap-y-1 py-3.5 items-baseline"
                     >
                       <div className="flex items-baseline gap-2 whitespace-nowrap">
                         <span className="text-[#141413] font-bold text-[13px]">
@@ -985,7 +985,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                         </span>
                       </div>
                       <p className="text-[14px] text-[#262523] leading-[1.6]">
-                        {dim.desc}
+                        {highlightNumbers(dim.desc)}
                       </p>
                     </div>
                   ))}
@@ -999,7 +999,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                     代理打负异常评分
                   </div>
                   <p className="text-[13.5px] text-[#52504c] leading-[1.64]">
-                    高度可疑组合转入人工专审复核，并用于特征权重校准，达标后启用违规预警。
+                    {highlightNumbers("高度可疑组合[[转入人工专审复核]]，并用于[[特征权重校准]]，达标后启用违规预警。")}
                   </p>
                 </div>
               </div>

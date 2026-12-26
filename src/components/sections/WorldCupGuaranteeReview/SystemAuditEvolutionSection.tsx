@@ -19,28 +19,28 @@ const cloudShieldProblems: ConciseStageBlock = {
   points: [
     {
       label: "依赖人海逐笔审核",
-      text: "低风险订单与高危单均靠人工逐笔审核，外包和远程差错率达 [[1.831%]]，远高于同期系统且存在信息泄露风险。",
+      text: "低风险订单与高危单均靠人工逐笔审核，外包和远程差错率达 [[1.831%]]，远高于同期系统且存在[[信息泄露风险]]。",
     },
     {
       label: "依赖经验、难复用",
-      text: "主要依据个人经验和口头规则，[[判断标准因人而异]]，经验难以固化复用。",
+      text: "主要依据个人经验和口头规则，[[判断标准因人而异]]，[[经验难以固化复用]]。",
     },
     {
       label: "数据和系统基础薄弱",
-      text: "[[数据分散、口径不一]]与[[策略缺失]]，核心流程仍依赖群聊和表格等线下方式。",
+      text: "[[数据分散、口径不一]]与[[策略缺失]]，核心流程仍依赖[[群聊和表格]]等线下方式。",
     },
   ],
 };
 
 const cloudShieldStrategies: ConciseStageBlock = {
   summary:
-    "围绕[[数据口径治理]]、[[审核流程线上化]]与[[策略规则替代人工经验]]三条路径同步推进，从 0 到 1 构建以自动算分和分流为核心的[[会员云盾]]。",
+    "围绕[[数据口径治理]]、[[审核流程线上化]]与[[策略规则替代人工经验]]三条路径同步推进，从 0 到 1 构建以[[自动算分和分流]]为核心的[[会员云盾]]。",
   points: [],
 };
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "年内提报需求【待补充】个、上线【待补充】个；云盾体系于 Q4 [[已正式投入使用]]，人效、时效、质量、系统资产与灵活度[[五项能力均有突破]]。",
+    "年内提报需求【待补充】个、上线【待补充】个；云盾体系于 Q4 [[已正式投入使用]]，[[人效、时效、质量、系统资产与灵活度]][[五项能力均有突破]]。",
   points: [],
 };
 
@@ -72,7 +72,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "人均单量", delta: "+4,237单", value: "9,486 → 13,723 单" },
       { label: "在职人数", delta: "-159人 · -30.9%", value: "515 → 356 人" },
     ],
-    note: "系统分流低风险单叠加减员，直接推高单人日均承载。",
+    note: "[[系统分流低风险单]]叠加减员，直接推高[[单人日均承载]]。",
   },
   {
     index: "02",
@@ -84,7 +84,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "优质单耗时", delta: "-7.75分", value: "8.00分 → 0.25分" },
       { label: "折合秒数", delta: "自动放行", value: "480秒 → 15秒" },
     ],
-    note: "云盾自动校验低风险单直放，省去人工排队与核验耗时。",
+    note: "云盾[[自动校验低风险单直放]]，省去[[人工排队与核验耗时]]。",
   },
   {
     index: "03",
@@ -96,7 +96,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "差错比例", delta: "-0.307pp · -47.7%", value: "0.644% → 0.337%" },
       { label: "差错金额", delta: "-5.82 · -41.8%", value: "13.92 → 8.10 百万" },
     ],
-    note: "清退高差错外包与远程，机审统一尺度减少人为漏误判。",
+    note: "[[清退高差错外包与远程]]，机审统一尺度减少[[人为漏误判]]。",
   },
   {
     index: "04",
@@ -109,7 +109,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "流程改造", delta: "线上流转", value: "6 环节线上审核流程" },
       { label: "规则特征", delta: "+162.3%", value: "52 规则 / 108 特征" },
     ],
-    note: "流程线上运行，将个人经验拆解为可复用规则与特征。",
+    note: "[[流程线上运行]]，将个人经验拆解为[[可复用规则与特征]]。",
   },
   {
     index: "05",
@@ -121,7 +121,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "风控尺度", delta: "动态可调", value: "适配不同阶段目标" },
       { label: "出单比例", delta: "参数切换", value: "调整后实时生效" },
     ],
-    note: "风控目标变化仅需后台调参，无需停线改码即可全量切换。",
+    note: "风控目标变化仅需[[后台调参]]，[[无需停线改码]]即可全量切换。",
   },
 ];
 
@@ -139,11 +139,21 @@ export const SystemAuditEvolutionSection: React.FC = () => {
           <section id="section-2.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
             {/* 五列统一成果记分卡：直接落于档案纸面，上下 1px 书线收口 */}
             <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-transparent tabular-nums">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-[#ebe8e1]">
-                {outcomeScorecards.map((card) => (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
+                {outcomeScorecards.map((card, idx) => (
                   <div
                     key={card.index}
-                    className="py-5 sm:py-6 sm:px-3.5 xl:px-4 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between gap-4 min-w-0"
+                    className={`py-5 sm:py-6 flex flex-col justify-between gap-4 min-w-0 ${
+                      idx > 0 ? "border-t border-[#ebe8e1]" : ""
+                    } ${
+                      idx >= 2 ? "sm:border-t sm:border-t-[#ebe8e1]" : "sm:border-t-0"
+                    } ${
+                      idx % 2 === 1
+                        ? "sm:border-l sm:border-l-[#ebe8e1] sm:pl-5 sm:pr-0"
+                        : "sm:pl-0 sm:pr-5"
+                    } lg:border-t-0 ${
+                      idx > 0 ? "lg:border-l lg:border-l-[#ebe8e1]" : "lg:border-l-0"
+                    } lg:px-3.5 xl:px-4 lg:first:pl-0 lg:last:pr-0`}
                   >
                     <div className="space-y-4">
                       <div className="text-[13.5px] xl:text-[14px] font-bold text-[#141413] flex items-baseline min-h-[40px] xl:min-h-[24px]">
@@ -154,12 +164,12 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                       </div>
 
                       <div className="space-y-1.5">
-                        <div className="min-h-[30px] flex items-end">
+                        <div className="min-h-[34px] flex items-end">
                           <span
                             className={`font-bold leading-none tracking-tight ${
                               card.headlineSizeClass
                                 ? `${card.headlineSizeClass} xl:whitespace-nowrap`
-                                : "text-[23px] xl:text-[26px] whitespace-nowrap"
+                                : "text-[24px] xl:text-[26px] whitespace-nowrap"
                             } ${card.accentClass}`}
                           >
                             {card.headline}
@@ -170,7 +180,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="border-t border-[#f0ede6] pt-3 space-y-2.5">
+                      <div className="border-t border-[#eeebe4] pt-3 space-y-2.5">
                         {card.rows.map((row) => (
                           <div key={`${card.index}-${row.label}`} className="flex flex-col gap-0.5">
                             <div className="flex items-baseline justify-between gap-1.5 text-[12px]">

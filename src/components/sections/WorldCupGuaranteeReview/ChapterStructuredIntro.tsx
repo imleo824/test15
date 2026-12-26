@@ -95,7 +95,7 @@ const StageBlock: React.FC<{
             block.points.length === 2
               ? "md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]"
               : block.points.length === 4
-                ? "md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 lg:divide-x divide-[#ebe8e1]"
+                ? "md:grid-cols-2 lg:grid-cols-4"
                 : "md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]"
           }`}
         >
@@ -104,16 +104,22 @@ const StageBlock: React.FC<{
               key={pt.label}
               className={
                 block.points.length === 4
-                  ? "py-4 sm:py-5 md:px-4 lg:px-5 first:lg:pl-0 last:lg:pr-0 flex flex-col gap-2"
-                  : "py-4 sm:py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col gap-2"
+                  ? `py-5 sm:py-6 flex flex-col gap-2 ${
+                      idx > 0 ? "border-t border-[#ebe8e1]" : ""
+                    } ${
+                      idx >= 2 ? "md:border-t md:border-t-[#ebe8e1]" : "md:border-t-0"
+                    } ${
+                      idx % 2 === 1
+                        ? "md:border-l md:border-l-[#ebe8e1] md:pl-6 md:pr-0"
+                        : "md:pl-0 md:pr-6"
+                    } lg:border-t-0 ${
+                      idx > 0 ? "lg:border-l lg:border-l-[#ebe8e1]" : "lg:border-l-0"
+                    } lg:px-5 lg:first:pl-0 lg:last:pr-0`
+                  : "py-5 sm:py-6 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col gap-2"
               }
             >
               <div className="flex items-baseline justify-between gap-2">
-                <div
-                  className={`text-[15.5px] sm:text-[16px] font-bold leading-snug ${
-                    isOutcome && pt.statusTone !== "pending" ? "text-[#1a365d]" : "text-[#141413]"
-                  }`}
-                >
+                <div className="text-[15.5px] sm:text-[16px] font-bold leading-snug text-[#141413]">
                   <span
                     className={`font-semibold text-[12.5px] sm:text-[13px] mr-2 tabular-nums ${
                       isProblem
@@ -129,7 +135,7 @@ const StageBlock: React.FC<{
                 </div>
                 {pt.status && (
                   <span
-                    className={`text-[12px] font-bold whitespace-nowrap shrink-0 tabular-nums ${
+                    className={`text-[12.5px] font-semibold whitespace-nowrap shrink-0 tabular-nums ${
                       pt.statusTone === "pending" ? "text-[#52504c]" : "text-[#1a365d]"
                     }`}
                   >
@@ -138,7 +144,7 @@ const StageBlock: React.FC<{
                 )}
               </div>
               <p
-                className={`text-[14.5px] sm:text-[15px] leading-[1.7] ${
+                className={`text-[14.5px] sm:text-[15px] leading-[1.68] ${
                   isProblem ? "text-[#52504c]" : "text-[#262523]"
                 }`}
               >
@@ -255,12 +261,12 @@ export const ChapterNextFocusSection: React.FC<ChapterNextFocusSectionProps> = (
           {points.map((pt, idx) => (
             <div key={pt.label} className="py-4 sm:py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col gap-1.5">
               <div className="text-[15.5px] sm:text-[16px] font-bold text-[#141413] leading-snug">
-                <span className="text-[#52504c] font-medium text-[13px] mr-2 tabular-nums">
+                <span className="text-[#66635e] font-semibold text-[12.5px] sm:text-[13px] mr-2 tabular-nums">
                   0{idx + 1}
                 </span>
                 {pt.label}
               </div>
-              <p className="text-[14.5px] sm:text-[15px] text-[#262523] leading-[1.72]">
+              <p className="text-[14.5px] sm:text-[15px] text-[#262523] leading-[1.68]">
                 {highlightNumbers(pt.text)}
               </p>
             </div>
@@ -328,13 +334,13 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
       {rows.map((row) => (
         <div
           key={row.label}
-          className="py-3.5 sm:py-4 grid grid-cols-1 md:grid-cols-[100px_minmax(0,1fr)] gap-y-1.5 md:gap-x-6 items-baseline"
+          className="py-4 sm:py-[18px] grid grid-cols-1 md:grid-cols-[88px_minmax(0,1fr)] gap-y-1.5 md:gap-x-5 items-baseline"
         >
-          <div className={`text-[13px] font-bold tracking-[0.06em] whitespace-nowrap ${row.labelClass}`}>
+          <div className={`text-[13px] font-bold tracking-[0.04em] whitespace-nowrap ${row.labelClass}`}>
             {row.label}
           </div>
 
-          <div className="space-y-2 min-w-0 md:border-l md:border-[#ebe8e1] md:pl-6">
+          <div className="space-y-2.5 min-w-0 md:border-l md:border-[#ebe8e1] md:pl-6">
             <p className={row.summaryClass}>
               {highlightNumbers(row.block.summary)}
             </p>

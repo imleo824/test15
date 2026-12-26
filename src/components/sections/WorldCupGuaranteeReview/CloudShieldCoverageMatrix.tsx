@@ -300,20 +300,20 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           points: [],
         }}
         strategies={{
-          summary: "建立 [[8 类 × 16 维]]规则矩阵（52 项策略与 108 项特征），同步覆盖 01–09 玩法作弊与 10–16 通用风险，实现[[低风险直出、高风险复核、强关联自动拦截]]。",
+          summary: "建立 [[8 类 × 16 维]]规则矩阵（[[52 项策略与 108 项特征]]），同步覆盖 [[01–09 玩法作弊]]与 [[10–16 通用风险]]，实现[[低风险直出]]、[[高风险复核]]、[[强关联自动拦截]]。",
           points: [],
         }}
         outcomes={{
-          summary: "16 维规则表在 26 Q4 稳定运行，系统[[质效同步改善]]，剩余盲区集中于多钱与跨站跨馆。",
+          summary: "16 维规则表在 26 Q4 [[稳定运行]]，系统[[质效同步改善]]，剩余盲区集中于[[多钱与跨站跨馆]]。",
           points: [
-            { label: "系统出错更少", text: "26 Q4 系统质检无差错率达 [[99.932%]]（差错率 [[0.068%]]，低于同期人工）。" },
-            { label: "直出占比提高", text: "系统直出升至 [[65.0%]]（1–8 月均值 47.6%），目标稳步提升至 [[75%–80%]]。" },
+            { label: "系统出错更少", text: "26 Q4 系统质检无差错率达 [[99.932%]]（差错率 [[0.068%]]，[[低于同期人工]]）。" },
+            { label: "直出占比提高", text: "系统直出升至 [[65.0%]]（1–8 月均值 [[47.6%]]），目标稳步提升至 [[75%–80%]]。" },
           ],
         }}
       />
 
       {/* ===================== 全景矩阵：8 类游戏 × 16 维风控规则（01–09 玩法专项 + 10–16 通用及财务） ===================== */}
-      <div className="report-exhibit-band space-y-2.5 bg-[#fcfcfb]">
+      <div className="report-exhibit-band space-y-3 bg-[#fcfcfb]">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
             <h5 className="report-exhibit-title">
@@ -323,12 +323,12 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           </div>
           <p className="text-[14px] text-[#52504c] leading-[1.6]">
             {highlightNumbers(
-              "8 类游戏 × 16 维风险已上线 [[36 项]]能力（支持 17 / 可优 19），6 项通用规则全部支持，剩余 [[9 处]]待增集中于多钱与跨站跨馆；多维叠加下[[作弊极难绕过]]，是保障[[人效、时效与质量]]的关键基础。"
+              "8 类游戏 × 16 维风险已上线 [[36 项]]能力（支持 [[17]] / 可优 [[19]]），[[6 项通用规则全部支持]]，剩余 [[9 处]]待增集中于[[多钱与跨站跨馆]]；多维叠加下[[作弊极难绕过]]，是保障[[人效、时效与质量]]的关键基础。"
             )}
           </p>
         </div>
 
-        <div className="border-t border-t-[#141413] border-b border-b-[#141413] pb-4 pt-2">
+        <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-3">
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1040px] border-collapse table-fixed tabular-nums">
@@ -405,7 +405,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                       <div className="font-bold text-[15px] text-[#141413] leading-tight whitespace-nowrap">
                         {row.name}
                       </div>
-                      <div className="text-[11.5px] font-medium text-[#52504c] mt-0.5 leading-none whitespace-nowrap">
+                      <div className="text-[12px] font-medium text-[#52504c] mt-0.5 leading-none whitespace-nowrap">
                         已覆盖 {covered}/{applicable}
                       </div>
                     </td>
@@ -451,7 +451,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           </table>
         </div>
         </div>
-        <p className="report-no-underline text-[13.5px] text-[#52504c] leading-relaxed tabular-nums">
+        <p className="report-no-underline text-[13.5px] text-[#52504c] leading-[1.6] tabular-nums">
           {highlightNumbers(
             "注：12 关联含有关联与无关联场景，15 随机用于组合补充拦截；两类盲区（[[无关联跨平台对打]]、[[场馆多钱]]）已纳入 5.2 排期。"
           )}
@@ -462,10 +462,10 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
       <SystemAuditMonthlyTrendChart />
 
       {/* 提升系统出单（独立分割为「目标规划」子模块，与上方现状矩阵区分） */}
-      <div className="space-y-3.5">
-        <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-2">
+      <div className="space-y-4">
+        <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div className="flex items-baseline gap-2.5">
-            <span className="text-[13.5px] font-bold text-[#1a365d]">目标规划</span>
+            <span className="text-[13px] font-semibold tracking-[0.04em] text-[#1a365d]">目标规划</span>
             <h4>
               提升系统直出比例
             </h4>

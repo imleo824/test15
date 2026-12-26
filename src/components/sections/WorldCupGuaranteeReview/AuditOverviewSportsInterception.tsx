@@ -94,7 +94,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
               <div className="col-span-5 sm:col-span-4 text-right text-[14px] whitespace-nowrap">
                 <span className="text-[#52504c]">{item.q2.toFixed(2)}%</span>
                 <span className="mx-1 text-[#52504c]">→</span>
-                <strong className="font-semibold text-[#141413]">{item.q3.toFixed(2)}%</strong>
+                <strong className="font-bold text-[#141413]">{item.q3.toFixed(2)}%</strong>
                 <span
                   className={`ml-2 font-semibold ${
                     item.positive ? "text-[#1a365d]" : "text-[#52504c]"
@@ -108,7 +108,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         })}
       </div>
 
-      <div className="grid grid-cols-12 items-center gap-3 text-[13.5px] text-[#52504c] tabular-nums pt-1">
+      <div className="grid grid-cols-12 items-center gap-3 text-[12.5px] text-[#52504c] tabular-nums pt-1">
         <div className="col-span-2">区间标尺</div>
         <div className="col-span-5 sm:col-span-6 flex justify-between">
           <span>5.4%</span>
@@ -255,9 +255,9 @@ export const AuditOverviewSportsInterception: React.FC = () => {
 
   return (
     <div id="section-audit-sports-interception" className="report-module-stack scroll-mt-18">
-      <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2">
+      <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-x-6 gap-y-1.5 sm:gap-y-2">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-[13.5px] sm:text-[14px] font-bold text-[#1a365d] tabular-nums">03</span>
+          <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">03</span>
           <h4>
             体育拦截分析
           </h4>
@@ -301,19 +301,19 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             </div>
           </div>
         </div>
-        <p className="text-[15px] text-[#262523] leading-[1.7] pt-1">
-          {highlightNumbers("套利主要集中于盘口赔率差和小联赛，经团伙排查并采取[[降水、延迟放款、扣盈利封号]]后，各系别与场馆拦截率波动均在 ±0.13pp 以内；综合体育拦截率由 Q1 6.38%、Q3 赛事高峰 6.60%，在 Q4 先 C 后 B 上线运行后回落至 [[6.32%]]。")}
+        <p className="text-[15px] text-[#262523] leading-[1.72] pt-1">
+          {highlightNumbers("套利主要集中于盘口赔率差和小联赛，经团伙排查并采取[[降水、延迟放款、扣盈利封号]]后，各系别与场馆拦截率波动均在 [[±0.13pp 以内]]；综合体育拦截率由 Q1 6.38%、Q3 赛事高峰 6.60%，在 Q4 先 C 后 B 上线运行后回落至 [[6.32%]]。")}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] pt-1">
-        <div className="pb-5 lg:pb-0 lg:pr-7">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-0 lg:divide-x lg:divide-[#ebe8e1] pt-2">
+        <div className="lg:pr-7">
           {renderRateTrackBlock(
             "各系别体育拦截率迁移（Q2 → Q3）",
             SYSTEM_RATE_SHIFTS,
           )}
         </div>
-        <div className="pt-5 lg:pt-0 lg:pl-7">
+        <div className="lg:pl-7">
           {renderRateTrackBlock(
             "各场馆体育拦截率迁移（Q2 → Q3）",
             VENUE_RATE_SHIFTS,
@@ -339,13 +339,13 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                 <th colSpan={2} className="text-center py-2 px-1.5">其他</th>
               </tr>
               <tr className="font-semibold text-[#262523] text-[13.5px]">
-                <th colSpan={2} className="text-center py-1 px-1">批量打水</th>
-                <th colSpan={2} className="text-center py-1 px-1">打负、租卖号</th>
-                <th colSpan={2} className="text-center py-1 px-1">其他打水</th>
-                <th colSpan={2} className="text-center py-1 px-1">野鸡、协议球</th>
-                <th colSpan={2} className="text-center py-1 px-1">其他出货</th>
-                <th colSpan={2} className="text-center py-1 px-1">夹盘、卡进球</th>
-                <th colSpan={2} className="text-center py-1 px-1">其他</th>
+                <th colSpan={2} className="text-center py-1.5 px-1">批量打水</th>
+                <th colSpan={2} className="text-center py-1.5 px-1">打负、租卖号</th>
+                <th colSpan={2} className="text-center py-1.5 px-1">其他打水</th>
+                <th colSpan={2} className="text-center py-1.5 px-1">野鸡、协议球</th>
+                <th colSpan={2} className="text-center py-1.5 px-1">其他出货</th>
+                <th colSpan={2} className="text-center py-1.5 px-1">夹盘、卡进球</th>
+                <th colSpan={2} className="text-center py-1.5 px-1">其他</th>
               </tr>
               <tr className="text-[#52504c] font-medium text-[13.5px]">
                 {categoryDetailColumns.flatMap((_, index) => {

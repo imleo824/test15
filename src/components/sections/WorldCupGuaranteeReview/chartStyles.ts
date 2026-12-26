@@ -2,7 +2,7 @@ export const chartColors = {
   ink: "#141413",
   blue: "#1a365d",
   line: "#d6d3cc",
-  grid: "#e7e4de",
+  grid: "#ebe8e1",
 };
 
 export const chartSeriesColors = {

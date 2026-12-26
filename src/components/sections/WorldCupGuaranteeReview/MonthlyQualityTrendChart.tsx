@@ -182,7 +182,7 @@ const renderBottomBarLabel =
         y={y + height - 7}
         textAnchor="middle"
         fill={isQ3 && q3BarTextColor ? q3BarTextColor : barTextColor}
-        fontSize={11}
+        fontSize={12}
         fontWeight={600}
         fontFamily="var(--font-sans, sans-serif)"
       >
@@ -202,7 +202,7 @@ const renderRateLineLabel =
         y={y - 10}
         textAnchor="middle"
         fill={accentColor}
-        fontSize={isEnd ? 11.5 : 11}
+        fontSize={12}
         fontWeight={isEnd ? 700 : 600}
         fontFamily="var(--font-sans, sans-serif)"
         paintOrder="stroke fill"
@@ -240,7 +240,7 @@ const renderCompactQuarterTick =
             dy={28}
             textAnchor="middle"
             fill="#52504c"
-            fontSize={10.5}
+            fontSize={12}
             fontWeight={500}
             fontFamily="var(--font-sans, sans-serif)"
           >
@@ -252,7 +252,7 @@ const renderCompactQuarterTick =
   };
 
 const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
-  <div className="flex flex-col py-3.5 lg:py-4 lg:px-4 first:lg:pl-0 last:lg:pr-0 min-w-0">
+  <div className="flex flex-col py-4 lg:py-5 lg:px-4 first:lg:pl-0 last:lg:pr-0 min-w-0">
     {/* 面板标题与变动摘要 */}
     <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 mb-2">
       <div className="flex items-baseline gap-1.5">
@@ -263,11 +263,11 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
           {config.title}
         </h6>
         {config.subnote && (
-          <span className="text-[11px] text-[#66635e]">{config.subnote}</span>
+          <span className="text-[12px] text-[#66635e]">{config.subnote}</span>
         )}
       </div>
       <span
-        className="text-[11.5px] font-semibold tabular-nums whitespace-nowrap"
+        className="text-[12px] font-semibold tabular-nums whitespace-nowrap"
         style={{ color: config.accentColor }}
       >
         {config.summary}
@@ -275,7 +275,7 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
     </div>
 
     {/* 面板图例（柱 = 差错额，折线 = 差错率） */}
-    <div className="flex items-center justify-between text-[11px] text-[#66635e] mb-1">
+    <div className="flex items-center justify-between text-[12px] text-[#66635e] mb-1">
       <div className="flex items-center gap-1.5">
         <span className="h-2 w-2 shrink-0" style={{ backgroundColor: config.barColor }} />
         <span>差错额（百万）</span>
@@ -306,7 +306,7 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
             yAxisId="left"
             width={28}
             stroke={chartColors.line}
-            tick={{ ...chartAxisTick, fill: "#66635e", fontSize: 11, fontFamily: "var(--font-sans, sans-serif)" }}
+            tick={{ ...chartAxisTick, fill: "#66635e", fontSize: 12, fontFamily: "var(--font-sans, sans-serif)" }}
             tickFormatter={(val) => `${val}`}
             domain={config.amountDomain}
             ticks={config.amountTicks}
@@ -318,7 +318,7 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
             orientation="right"
             width={40}
             stroke={config.accentColor}
-            tick={{ ...chartAxisTick, fill: config.accentColor, fontSize: 11, fontFamily: "var(--font-sans, sans-serif)" }}
+            tick={{ ...chartAxisTick, fill: config.accentColor, fontSize: 12, fontFamily: "var(--font-sans, sans-serif)" }}
             tickFormatter={config.rateTickFormatter}
             domain={config.rateDomain}
             ticks={config.rateTicks}
@@ -459,7 +459,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       bodyHeight="h-auto"
       footnote="注：系统差错属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 40%。"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-3 divide-y divide-[#ebe8e1] lg:divide-y-0 lg:divide-x lg:divide-[#ebe8e1] pt-1">
+      <div className="grid grid-cols-1 lg:grid-cols-3 divide-y divide-[#ebe8e1] lg:divide-y-0 lg:divide-x lg:divide-[#ebe8e1] pt-2">
         {panels.map((config) => (
           <DimensionComboPanel key={config.key} config={config} />
         ))}

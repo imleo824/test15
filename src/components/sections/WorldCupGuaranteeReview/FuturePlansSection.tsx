@@ -51,9 +51,9 @@ const committedTracks: CommittedTrack[] = [
     ],
     goalHeadline: "系统主导 + 人工复核 · 打负可用",
     milestones: [
-      { quarter: "27 Q1", text: "系统审核与人工审核标准拉齐" },
-      { quarter: "27 Q2", text: "系统主导 + 人工复核 + 违规预警" },
-      { quarter: "27 Q3", text: "打负识别模型投入可用" },
+      { quarter: "27 Q1", text: "[[系统审核与人工审核标准拉齐]]" },
+      { quarter: "27 Q2", text: "[[系统主导]] + [[人工复核]] + [[违规预警]]" },
+      { quarter: "27 Q3", text: "[[打负识别模型]]投入可用" },
     ],
   },
   {
@@ -68,7 +68,7 @@ const committedTracks: CommittedTrack[] = [
     ],
     goalHeadline: "按绑定查客户 · 按单开权、完结收回",
     milestones: [
-      { quarter: "27 Q1", text: "全站点沟通岗绑定扩面；按单开权待工单全面运行后启用" },
+      { quarter: "27 Q1", text: "[[全站点沟通岗绑定扩面]]；按单开权[[待工单全面运行后启用]]" },
     ],
   },
 ];
@@ -161,7 +161,7 @@ export const FuturePlansSection: React.FC = () => {
             {coreTargets.map((item) => (
               <div
                 key={item.dimension}
-                className="py-3.5 md:px-5 first:md:pl-0 last:md:pr-0 flex flex-col gap-1.5 min-w-0"
+                className="py-4 md:px-5 first:md:pl-0 last:md:pr-0 flex flex-col gap-1.5 min-w-0"
               >
                 <div className="flex items-baseline justify-between gap-2 text-[13px]">
                   <span className="font-bold text-[#141413]">
@@ -180,7 +180,7 @@ export const FuturePlansSection: React.FC = () => {
                   <span className="text-[#8a857d] text-[13px]" aria-hidden="true">
                     →
                   </span>
-                  <span className="text-[19px] sm:text-[20px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
+                  <span className="text-[20px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
                     {item.target27}
                   </span>
                 </div>
@@ -191,16 +191,16 @@ export const FuturePlansSection: React.FC = () => {
 
         {/* 一、三条落地主线（主线 · 关键动作 · 推进节奏与目标） */}
         <div className="report-exhibit-band space-y-3 tabular-nums">
-          <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-2">
+          <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <div className="flex items-baseline gap-2.5">
-              <span className="text-[13.5px] sm:text-[14px] font-bold text-[#1a365d]">01</span>
+              <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
               <h4>三条推进主线</h4>
             </div>         
           </div>
 
           <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
             {/* 桌面端三栏表头：主线 / 关键动作 / 推进节奏与目标 */}
-            <div className="hidden lg:grid lg:grid-cols-[240px_minmax(0,1fr)_minmax(0,1.08fr)] lg:divide-x lg:divide-[#ebe8e1] border-b border-b-[#141413] text-[13px] font-bold tracking-[0.04em]">
+            <div className="hidden lg:grid lg:grid-cols-[240px_minmax(0,1fr)_minmax(0,1.08fr)] lg:divide-x lg:divide-[#ebe8e1] border-b border-b-[#141413] text-[13px] font-semibold tracking-[0.04em]">
               <div className="py-2.5 pr-5 text-[#141413]">主线</div>
               <div className="py-2.5 px-6 text-[#52504c]">关键动作</div>
               <div className="py-2.5 pl-6 text-[#1a365d]">推进目标</div>
@@ -215,11 +215,11 @@ export const FuturePlansSection: React.FC = () => {
                     className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_minmax(0,1.08fr)] lg:divide-x lg:divide-[#ebe8e1] items-stretch"
                   >
                     {/* 1. 主线定位 */}
-                    <div className="py-4 sm:py-5 lg:pr-5 flex flex-col justify-start gap-1.5">
+                    <div className="py-5 sm:py-6 lg:pr-5 flex flex-col justify-start gap-1.5">
                       <div className="flex items-baseline justify-between gap-2">
                         <div className="text-[16px] sm:text-[16.5px] font-bold text-[#141413]">
                           <span
-                            className={`text-[13px] font-bold mr-2 ${
+                            className={`text-[13px] font-semibold mr-2 tabular-nums ${
                               isPending ? "text-[#52504c]" : "text-[#1a365d]"
                             }`}
                           >
@@ -242,8 +242,8 @@ export const FuturePlansSection: React.FC = () => {
                     </div>
 
                     {/* 2. 关键动作 */}
-                    <div className="py-4 sm:py-5 lg:px-6 flex flex-col justify-center">
-                      <div className="lg:hidden text-[12px] font-bold tracking-[0.04em] text-[#52504c] mb-2">
+                    <div className="py-5 sm:py-6 lg:px-6 flex flex-col justify-center">
+                      <div className="lg:hidden text-[12px] font-semibold tracking-[0.04em] text-[#52504c] mb-2">
                         关键动作
                       </div>
                       <ul className="space-y-2 text-[14.5px] text-[#262523] leading-[1.64]">
@@ -262,13 +262,13 @@ export const FuturePlansSection: React.FC = () => {
                     </div>
 
                     {/* 3. 推进节奏与目标 */}
-                    <div className="py-4 sm:py-5 lg:pl-6 flex flex-col justify-center gap-2.5">
-                      <div className="lg:hidden text-[12px] font-bold tracking-[0.04em] text-[#1a365d]">
+                    <div className="py-5 sm:py-6 lg:pl-6 flex flex-col justify-center gap-2.5">
+                      <div className="lg:hidden text-[12px] font-semibold tracking-[0.04em] text-[#1a365d]">
                         推进目标
                       </div>
 
                       <div className="text-[14.5px] sm:text-[15px] font-bold text-[#1a365d] leading-snug">
-                        <span className="text-[12px] font-bold text-[#52504c] mr-2">目标</span>
+                        <span className="text-[12px] font-semibold tracking-[0.04em] text-[#52504c] mr-2">目标</span>
                         {track.goalHeadline}
                       </div>
 
@@ -276,9 +276,9 @@ export const FuturePlansSection: React.FC = () => {
                         {track.milestones.map((m) => (
                           <li
                             key={m.quarter}
-                            className="grid grid-cols-[54px_minmax(0,1fr)] gap-3 items-baseline text-[13.5px] sm:text-[14px] leading-[1.52]"
+                            className="grid grid-cols-[54px_minmax(0,1fr)] gap-3 items-baseline text-[13.5px] sm:text-[14px] leading-[1.58]"
                           >
-                            <span className="text-[12.5px] font-bold text-[#1a365d] whitespace-nowrap">
+                            <span className="text-[12.5px] font-semibold text-[#1a365d] whitespace-nowrap">
                               {m.quarter}
                             </span>
                             <span className="flex items-baseline gap-2 text-[#141413]">
@@ -287,7 +287,7 @@ export const FuturePlansSection: React.FC = () => {
                                   {m.metric}
                                 </span>
                               )}
-                              <span className="font-medium">{m.text}</span>
+                              <span className="font-medium">{highlightNumbers(m.text)}</span>
                             </span>
                           </li>
                         ))}
@@ -301,10 +301,10 @@ export const FuturePlansSection: React.FC = () => {
         </div>
 
         {/* 二、前瞻观察（新型 AI 对抗手段，独立于三条主线排期） */}
-        <div className="report-exhibit-band space-y-3 pt-2 tabular-nums">
-          <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-2">
+        <div className="report-exhibit-band space-y-3 pt-3 tabular-nums">
+          <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <div className="flex items-baseline gap-2.5">
-              <span className="text-[13.5px] sm:text-[14px] font-bold text-[#52504c]">02</span>
+              <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#52504c] tabular-nums">02</span>
               <h4>前瞻观察</h4>
             </div>
             <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
@@ -316,18 +316,18 @@ export const FuturePlansSection: React.FC = () => {
             {emergingAiRisks.map((risk) => (
               <article
                 key={risk.code}
-                className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_160px] lg:divide-x lg:divide-[#ebe8e1] items-center"
+                className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_160px] lg:divide-x lg:divide-[#ebe8e1] items-baseline"
               >
-                <div className="py-3.5 sm:py-4 lg:pr-5">
+                <div className="py-4 sm:py-5 lg:pr-5">
                   <div className="text-[15px] sm:text-[15.5px] font-bold text-[#141413] leading-snug">
-                    <span className="text-[13px] font-bold mr-2 text-[#52504c]">
+                    <span className="text-[13px] font-semibold mr-2 text-[#52504c] tabular-nums">
                       {risk.code}
                     </span>
                     {risk.title}
                   </div>
                 </div>
 
-                <div className="py-3.5 sm:py-4 lg:px-6 space-y-1 text-[14px] leading-[1.6]">
+                <div className="py-4 sm:py-5 lg:px-6 space-y-1 text-[14px] leading-[1.6]">
                   <p className="text-[#262523]">
                     <span className="font-semibold text-[#52504c] mr-1.5">机制</span>
                     {highlightNumbers(risk.riskFeature)}
@@ -338,7 +338,7 @@ export const FuturePlansSection: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="py-3.5 sm:py-4 lg:pl-6 text-[13.5px] font-semibold text-[#52504c] whitespace-nowrap">
+                <div className="py-4 sm:py-5 lg:pl-6 text-[13.5px] font-semibold text-[#52504c] whitespace-nowrap">
                   {risk.coordination}
                 </div>
               </article>

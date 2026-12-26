@@ -275,9 +275,9 @@ export const AuditOverviewAgentInterception: React.FC = () => {
 
   return (
     <div id="section-audit-agent-interception" className="report-module-stack scroll-mt-18">
-      <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2">
+      <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-x-6 gap-y-1.5 sm:gap-y-2">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-[13.5px] sm:text-[14px] font-bold text-[#1a365d] tabular-nums">04</span>
+          <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">04</span>
           <h4>
             代理拦截分析
           </h4>
@@ -450,7 +450,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
             佣金 66.90% · 活动拉新 26.86% · 人头费及其他 6.33%
           </span>
         </div>
-        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 space-y-3.5 sm:space-y-3">
+        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 sm:py-6 space-y-4 sm:space-y-3.5">
           {CATEGORY_STRUCTURE_23.map((cat) => {
             const barColor =
               cat.tone === "blue"
@@ -464,14 +464,14 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 className="grid grid-cols-1 sm:grid-cols-[164px_minmax(0,1fr)_172px] items-center gap-1.5 sm:gap-5 tabular-nums text-[14px]"
               >
                 <span className="font-semibold text-[#141413] truncate">{cat.name}</span>
-                <div className="h-2.5 w-full bg-[#d6d3cc]">
+                <div className="h-2.5 w-full bg-[#eeebe4]">
                   <div
                     className={`h-full ${barColor}`}
                     style={{ width: `${Math.max(cat.share, 1.5)}%` }}
                   />
                 </div>
                 <span className="text-right whitespace-nowrap">
-                  <strong className="text-[#141413] font-semibold">{cat.amount}</strong>
+                  <strong className="text-[#141413] font-bold">{cat.amount}</strong>
                   <span
                     className={`ml-2 inline-block w-[58px] text-right font-semibold ${
                       cat.tone === "blue" ? "text-[#1a365d]" : "text-[#52504c]"
@@ -570,7 +570,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
               </tr>
               <tr className="bg-transparent font-semibold">
                 <td className="pl-0 pr-3 py-2.5 text-left font-semibold text-[#141413]">占总计比</td>
-                <td className="pl-2 pr-4 py-2.5 text-right font-semibold text-[#1a365d]">17,739.2</td>
+                <td className="pl-2 pr-4 py-2.5 text-right font-semibold text-[#1a365d]">100.00%</td>
                 <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">28.31%</td>
                 <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right font-bold text-[#1a365d]">38.59%</td>
                 <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#141413]">6.23%</td>

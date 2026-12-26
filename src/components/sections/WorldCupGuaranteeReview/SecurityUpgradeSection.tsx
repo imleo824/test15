@@ -17,7 +17,7 @@ const securityMatrixRows: SecurityMatrixRow[] = [
     categoryTitle: "风控信息隔离",
     name: "风控敏感信息与业务混放",
     status: "已完成",
-    risk: "风控相关敏感信息与普通业务混在一起，非相关岗位容易直接接触查看。",
+    risk: "风控相关敏感信息与普通业务混在一起，[[非相关岗位容易直接接触查看]]。",
     measure: "[[风控敏感信息已全部隔离]]，与普通业务查看范围明确分开。",
   },
   {
@@ -25,7 +25,7 @@ const securityMatrixRows: SecurityMatrixRow[] = [
     categoryTitle: "分散页面梳理与调权",
     name: "多模块页面分散且权限乱",
     status: "已完成",
-    risk: "敏感信息散落在不同模块与页面，既漏配必要权限，又残留不少多余查看权。",
+    risk: "敏感信息散落在不同模块与页面，既[[漏配必要权限]]，又[[残留不少多余查看权]]。",
     measure: "已完成分散页面梳理优化，[[补充缺失权限并收回多余查看权]]，保留专岗全程记日志。",
   },
   {
@@ -33,7 +33,7 @@ const securityMatrixRows: SecurityMatrixRow[] = [
     categoryTitle: "独立系统统一",
     name: "财务中台等独立系统脱节",
     status: "开发中",
-    risk: "财务中台等独立系统分开维护、各自授权，标准不一且容易漏管。",
+    risk: "财务中台等独立系统[[分开维护、各自授权]]，标准不一且容易漏管。",
     measure: "统一业务模块与财务中台等独立系统的[[字段标准与授权规则]]，清理闲置授权。",
   },
 ];
@@ -57,7 +57,7 @@ export const SecurityUpgradeSection: React.FC = () => {
             {securityMatrixRows.map((row) => (
               <tr key={row.index}>
                 <td className="align-top pr-4 font-semibold text-[#141413] whitespace-nowrap">
-                  <span className="text-[#52504c] mr-1.5 tabular-nums">{row.index}</span>
+                  <span className="text-[#66635e] font-semibold text-[13px] mr-1.5 tabular-nums">{row.index}</span>
                   {row.categoryTitle}
                 </td>
                 <td className="pl-3.5 font-semibold text-[#141413] align-top">
@@ -70,10 +70,10 @@ export const SecurityUpgradeSection: React.FC = () => {
                 >
                   {row.status}
                 </td>
-                <td className="text-[#52504c] leading-relaxed align-top">
+                <td className="text-[#52504c] leading-[1.64] align-top">
                   {highlightNumbers(row.risk)}
                 </td>
-                <td className="text-[#262523] leading-relaxed align-top">
+                <td className="text-[#262523] leading-[1.64] align-top">
                   {highlightNumbers(row.measure)}
                 </td>
               </tr>

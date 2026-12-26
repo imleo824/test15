@@ -125,12 +125,20 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
       <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-5 tabular-nums space-y-0">
         {/* ==================== 顶层：审核流程 ==================== */}
         <div className="bg-[#f6f8fb] border border-[#d6dde8] border-l-[3px] border-l-[#1a365d] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
-          <div className="lg:pr-5 lg:border-r lg:border-[#dde3ec] flex items-center lg:items-start">
-            <div className="flex items-center gap-2.5 lg:flex-col lg:items-start lg:gap-2">
-              <AgentTierElevationMark active="top" />
+          <div className="lg:pr-5 lg:border-r lg:border-[#dde3ec] flex flex-row lg:flex-col justify-between items-baseline lg:items-start gap-2">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2">
+                <AgentTierElevationMark active="top" />
+                <span className="text-[12px] font-semibold text-[#1a365d]">
+                  顶层 · 线上步骤
+                </span>
+              </div>
               <div className="text-[19px] font-bold text-[#1a365d] leading-tight tracking-tight">
                 审核流程
               </div>
+            </div>
+            <div className="text-[12.5px] text-[#52504c] lg:pt-2">
+              四步衔接 · 预留预警
             </div>
           </div>
 
@@ -176,12 +184,20 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
 
         {/* ==================== 中层：策略制定 ==================== */}
         <div className="bg-[#fcfcfb] border border-[#d6d3cc] border-l-[3px] border-l-[#141413] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
-          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex items-center lg:items-start">
-            <div className="flex items-center gap-2.5 lg:flex-col lg:items-start lg:gap-2">
-              <AgentTierElevationMark active="mid" />
+          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-row lg:flex-col justify-between items-baseline lg:items-start gap-2">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2">
+                <AgentTierElevationMark active="mid" />
+                <span className="text-[12px] font-semibold text-[#52504c]">
+                  中层 · 规则决策
+                </span>
+              </div>
               <div className="text-[19px] font-bold text-[#141413] leading-tight tracking-tight">
                 策略制定
               </div>
+            </div>
+            <div className="text-[12.5px] text-[#52504c] lg:pt-2">
+              四类策略 · 协同判定
             </div>
           </div>
 
@@ -237,13 +253,21 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
         <AgentSupportBridge label="统一数据口径 · 支撑跨站关联与规则校准" tone="ink" />
 
         {/* ==================== 底层：数据治理 ==================== */}
-        <div className="bg-[#f5f3ef] border border-[#dcd7ce] border-l-[3px] border-l-[#66635e] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
-          <div className="lg:pr-5 lg:border-r lg:border-[#e3dfd7] flex items-center lg:items-start">
-            <div className="flex items-center gap-2.5 lg:flex-col lg:items-start lg:gap-2">
-              <AgentTierElevationMark active="bot" />
+        <div className="bg-[#f5f3ef] border border-[#d6d3cc] border-l-[3px] border-l-[#66635e] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
+          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-row lg:flex-col justify-between items-baseline lg:items-start gap-2">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2">
+                <AgentTierElevationMark active="bot" />
+                <span className="text-[12px] font-semibold text-[#52504c]">
+                  底层 · 基础支撑
+                </span>
+              </div>
               <div className="text-[19px] font-bold text-[#52504c] leading-tight tracking-tight">
                 数据治理
               </div>
+            </div>
+            <div className="text-[12.5px] text-[#52504c] lg:pt-2">
+              四项基础 · 统一口径
             </div>
           </div>
 

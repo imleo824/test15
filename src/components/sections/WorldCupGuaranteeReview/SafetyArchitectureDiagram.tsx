@@ -31,8 +31,8 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     status: "可加强",
     statusDetail: "维护试点已上线 · 其余部门待评估 · 凭单待工单全面运行后",
     apertureWidth: "100%",
-    surfaceClass: "bg-[#f5f3ef] border-[#dcd7ce] border-l-[3px] border-l-[#66635e]",
-    dividerClass: "lg:border-[#e3dfd7]",
+    surfaceClass: "bg-[#f5f3ef] border-[#d6d3cc] border-l-[3px] border-l-[#66635e]",
+    dividerClass: "lg:border-[#ebe8e1]",
     pillarBorderClass: "border-t-[#66635e]",
   },
   {
@@ -110,7 +110,7 @@ const LayerBridge: React.FC<{ label: string; tone: "accent" | "ink" }> = ({ labe
   const textColor = tone === "accent" ? "text-[#1a365d]" : "text-[#52504c]";
 
   return (
-    <div className="px-4 sm:px-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] items-center py-2">
+    <div className="px-4 sm:px-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] items-center py-2.5">
       <div className="hidden lg:flex justify-center" aria-hidden="true">
         <svg width="10" height="18" viewBox="0 0 10 18" fill="none">
           <line x1="5" y1="0" x2="5" y2="14" stroke={strokeColor} strokeWidth="1" strokeDasharray="2 2" />
@@ -161,7 +161,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
           return (
             <React.Fragment key={layer.level}>
               <div
-                className={`${layer.surfaceClass} border px-4 sm:px-5 py-4 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch`}
+                className={`${layer.surfaceClass} border px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch`}
               >
                 {/* 左侧层级脊柱 */}
                 <div
@@ -175,7 +175,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                       </span>
                     </div>
                     <div
-                      className={`text-[18.5px] font-bold leading-tight tracking-tight group-hover:text-[#1a365d] ${
+                      className={`text-[19px] font-bold leading-tight tracking-tight group-hover:text-[#1a365d] ${
                         isExecuting ? "text-[#1a365d]" : "text-[#141413]"
                       }`}
                     >
@@ -189,11 +189,11 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                   <div className="shrink-0 text-right lg:text-left lg:pt-1 space-y-1 min-w-[96px] lg:w-full">
                     <div className="flex items-center justify-end lg:justify-between gap-2 text-[12px] font-bold">
                       <span className={accentText}>{layer.status}</span>
-                      <span className="hidden lg:inline text-[11.5px] font-medium text-[#66635e]">
+                      <span className="hidden lg:inline text-[12px] font-medium text-[#66635e]">
                         接触面 {layer.apertureWidth}
                       </span>
                     </div>
-                    <div className="h-1.5 w-full bg-[#e6e2da] overflow-hidden">
+                    <div className="h-1.5 w-full bg-[#ebe8e1] overflow-hidden">
                       <div
                         className={`h-full ${barColor}`}
                         style={{ width: layer.apertureWidth }}
@@ -206,7 +206,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                 <div className="lg:pl-6 flex flex-col justify-between gap-3">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-x-5 gap-y-3 items-stretch">
                     <div className={`border-t ${layer.pillarBorderClass} pt-2.5 flex flex-col gap-1 min-w-0`}>
-                      <span className="text-[12px] font-bold text-[#52504c] tracking-[0.03em]">
+                      <span className="text-[12px] font-bold text-[#52504c] tracking-[0.04em]">
                         改造前缺口
                       </span>
                       <p className="text-[13.5px] text-[#52504c] leading-[1.6]">
@@ -215,7 +215,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                     </div>
 
                     <div className={`border-t ${isExecuting ? "border-t-[#1a365d]" : "border-t-[#141413]"} pt-2.5 flex flex-col gap-1 min-w-0`}>
-                      <span className="text-[12px] font-bold text-[#141413] tracking-[0.03em]">
+                      <span className="text-[12px] font-bold text-[#141413] tracking-[0.04em]">
                         防御措施
                       </span>
                       <p className="text-[13.5px] text-[#141413] font-medium leading-[1.6]">
@@ -224,7 +224,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                     </div>
 
                     <div className={`border-t ${layer.pillarBorderClass} pt-2.5 flex flex-col gap-1 min-w-0`}>
-                      <span className={`text-[12px] font-bold tracking-[0.03em] ${accentText}`}>
+                      <span className={`text-[12px] font-bold tracking-[0.04em] ${accentText}`}>
                         阶段效果
                       </span>
                       <p className="text-[13.5px] text-[#262523] leading-[1.6]">

@@ -23,7 +23,7 @@ const allChallenges: ChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "开发中",
-    detail: "更换身份跨平台联合对打较为隐蔽，[[仅依赖单平台数据难以识别]]。",
+    detail: "[[更换身份跨平台联合对打]]较为隐蔽，[[仅依赖单平台数据难以识别]]。",
   },
   {
     id: "02",
@@ -33,7 +33,7 @@ const allChallenges: ChallengeItem[] = [
     difficulty: "大",
     frequency: "低",
     status: "开发中",
-    detail: "三方场馆偶发异常派彩或余额异常增加，对账接口尚缺[[前置校验与拦截]]。",
+    detail: "三方场馆偶发[[异常派彩或余额异常增加]]，对账接口尚缺[[前置校验与拦截]]。",
   },
   {
     id: "01",
@@ -43,7 +43,7 @@ const allChallenges: ChallengeItem[] = [
     difficulty: "小",
     frequency: "高",
     status: "待调整考核",
-    detail: "转入人工的均为高危复杂单，[[压缩耗时易导致漏放]]；整体处理时长已因系统自动放行缩短。",
+    detail: "转入人工的均为高危复杂单，[[压缩耗时易导致漏放]]；整体处理时长已因[[系统自动放行缩短]]。",
   },
   {
     id: "02",
@@ -53,7 +53,7 @@ const allChallenges: ChallengeItem[] = [
     difficulty: "中",
     frequency: "高",
     status: "待制度执行",
-    detail: "质检差错缺少对应的[[分级处罚与淘汰机制]]，管理约束不足。",
+    detail: "质检差错缺少对应的[[分级处罚与淘汰机制]]，[[管理约束不足]]。",
   },
   {
     id: "01",
@@ -63,7 +63,7 @@ const allChallenges: ChallengeItem[] = [
     difficulty: "大",
     frequency: "高",
     status: "待规则清理",
-    detail: "[[数十条口头规则]]（如代存算红利、额外流水）系统无法识别，拖慢人工核对并易遗漏出错。",
+    detail: "[[数十条口头规则]]（如代存算红利、额外流水）[[系统无法识别]]，拖慢人工核对并易遗漏出错。",
   },
   {
     id: "02",
@@ -108,7 +108,7 @@ export const CloudShieldAuditChallenges: React.FC = () => {
         <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413]">
           <table className="w-full min-w-[780px] border-collapse table-fixed bg-[#fcfcfb] tabular-nums">
             <thead>
-              <tr className="border-b border-[#141413] bg-transparent text-[13px] font-bold text-[#52504c]">
+              <tr className="border-b border-[#141413] bg-transparent text-[13px] font-semibold tracking-[0.04em] text-[#52504c]">
                 <th className="w-[104px] py-2.5 pl-0 pr-3 text-left">
                   频率 ╲ 难度
                 </th>
@@ -210,12 +210,12 @@ export const CloudShieldAuditChallenges: React.FC = () => {
           <div className="space-y-3 text-[14.5px] sm:text-[15px] text-[#262523] leading-[1.72]">
             <p>
               {highlightNumbers(
-                "以 11 月实测质检数据为例：人工含流水差错率为 0.764%（12,852 错 / 168.3 万单），剔除流水差错后降至 [[0.171%]]，[[下降 77.6%]]（不足原来的 1/4）。"
+                "以 11 月实测质检数据为例：人工含流水差错率为 [[0.764%]]（12,852 错 / 168.3 万单），剔除流水差错后降至 [[0.171%]]，[[下降 77.6%]]（[[不足原来的 1/4]]）。"
               )}
             </p>
             <p>
               {highlightNumbers(
-                "同期云盾系统含流水差错率为 [[0.071%]]（约为人工 1/11）、剔除流水后为 [[0.051%]]（不足人工 1/3）；[[校准系统流水]]是当前降低人工差错率的首要措施。"
+                "同期云盾系统含流水差错率为 [[0.071%]]（约为人工 [[1/11]]）、剔除流水后为 [[0.051%]]（不足人工 [[1/3]]）；[[校准系统流水]]是当前降低人工差错率的[[首要措施]]。"
               )}
             </p>
           </div>

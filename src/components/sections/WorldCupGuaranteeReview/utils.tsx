@@ -3,9 +3,9 @@ import React from "react";
 const summaryNumberClass =
   "report-number tabular-nums";
 const summaryExplicitNumberClass =
-  "font-semibold text-[#111110] tabular-nums whitespace-nowrap";
+  "font-bold text-[#111110] tabular-nums whitespace-nowrap";
 const summaryCoreClass =
-  "report-core-underline font-semibold text-[#111110]";
+  "report-core-underline font-bold text-[#111110]";
 
 const numericPattern =
   String.raw`[<>≤≥~～]?\s*[+\-]?\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|万/月|万单|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?(?:\s*[-–~～]\s*\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|万/月|万单|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?)?`;
@@ -204,7 +204,7 @@ export const SummaryBox = ({
     >
       <div className="report-note-content report-summary-copy w-full space-y-2">
         {lead && (
-          <p className="text-[15.5px] sm:text-[16.5px] font-normal text-[#262523] leading-[1.78]">
+          <p className="text-[15.5px] sm:text-[16px] font-normal text-[#262523] leading-[1.72]">
             {typeof lead === "string" ? highlightNumbers(lead) : lead}
           </p>
         )}

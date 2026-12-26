@@ -19,7 +19,7 @@ const sensitiveMonitorRows = [
     item: "红利类型错派",
     metric: "161 人",
     trend: "涉及 3.73 万（环比 -89.83%）",
-    detail: "日复核退回（Q2 基线 36.69 万）。",
+    detail: "[[日复核退回]]（Q2 基线 36.69 万）。",
     tone: "good" as const,
   },
   {
@@ -33,14 +33,14 @@ const sensitiveMonitorRows = [
     item: "平台参数修改",
     metric: "52 条",
     trend: "核验未见异常",
-    detail: "覆盖返水比例、财务费率、代理分红与存提配置变更，核验未见异常。",
+    detail: "覆盖返水比例、财务费率、代理分红与存提配置变更，[[核验未见异常]]。",
     tone: "neutral" as const,
   },
   {
     item: "用户信息修改",
     metric: "15,135 条",
     trend: "错漏 192 条（环比 -22.58%）",
-    detail: "核查漏记/错记条目（Q2 基线 248 条）。",
+    detail: "[[核查漏记/错记条目]]（Q2 基线 248 条）。",
     tone: "neutral" as const,
   },
   {
@@ -54,7 +54,7 @@ const sensitiveMonitorRows = [
     item: "数据导出监测",
     metric: "43,087 次",
     trend: "环比 -21.68% · 监测内未发现泄露",
-    detail: "人工与系统双向复核（Q2 基线 55,017 次）。",
+    detail: "[[人工与系统双向复核]]（Q2 基线 55,017 次）。",
     tone: "good" as const,
   },
 ];
@@ -62,11 +62,11 @@ const sensitiveMonitorRows = [
 const baselineAuditRows = [
   {
     title: "日常监控",
-    content: "监控虚拟机办公操作，防范违规违纪。",
+    content: "[[监控虚拟机办公操作]]，防范违规违纪。",
   },
   {
     title: "审核预警群",
-    content: "抽查预警功能，排查审核关键节点风险。",
+    content: "[[抽查预警功能]]，排查审核关键节点风险。",
   },
   {
     title: "外部钓鱼",
@@ -99,7 +99,7 @@ export const InternalControlSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "Q4 姓名明文查看降至日均 [[0–2 条]]、导出未见泄露且异常 IP 全封禁；[[红利流水错派]]较 Q3 高点回落至 [[12.30 万]]（-28.2%），仍需优先增设发前二次校验。"
+              "Q4 姓名明文查看降至日均 [[0–2 条]]、导出未见泄露且异常 IP 全封禁；[[红利流水错派]]较 Q3 高点回落至 [[12.30 万]]（-28.2%），仍需优先增设[[发前二次校验]]。"
             )}
           </p>
         </div>
@@ -118,19 +118,19 @@ export const InternalControlSection: React.FC = () => {
               {sensitiveMonitorRows.map((row) => (
                 <tr key={row.item}>
                   <td
-                    className={`align-top font-semibold ${
-                      row.tone === "alert" ? "text-[#141413] font-bold" : "text-[#141413]"
+                    className={`align-top text-[#141413] ${
+                      row.tone === "alert" ? "font-bold" : "font-semibold"
                     }`}
                   >
                     {row.item}
                   </td>
                   <td
-                    className={`text-right pr-5 font-semibold align-top whitespace-nowrap ${
+                    className={`text-right pr-5 align-top whitespace-nowrap ${
                       row.tone === "good"
-                        ? "text-[#1a365d]"
+                        ? "font-semibold text-[#1a365d]"
                         : row.tone === "alert"
-                          ? "text-[#141413] font-bold"
-                          : "text-[#141413]"
+                          ? "font-bold text-[#141413]"
+                          : "font-semibold text-[#141413]"
                     }`}
                   >
                     {row.metric}
@@ -142,7 +142,7 @@ export const InternalControlSection: React.FC = () => {
                   >
                     {row.trend}
                   </td>
-                  <td className="text-[#262523] leading-relaxed align-top">
+                  <td className="text-[#262523] leading-[1.64] align-top">
                     {highlightNumbers(row.detail)}
                   </td>
                 </tr>
@@ -150,7 +150,7 @@ export const InternalControlSection: React.FC = () => {
             </tbody>
           </table>
         </ReportTableFrame>
-        <p className="report-no-underline text-[14px] text-[#52504c] leading-relaxed tabular-nums">
+        <p className="report-no-underline text-[14px] text-[#52504c] leading-[1.6] tabular-nums">
           {highlightNumbers(
             "注：以上为 Q3 基准监测数据；Q4 复核较 Q3 有所回落——全站明文回显降至日均 [[0–2 条]]、红利类型错派降至 118 人（2.65 万）、红利流水错派环比降 [[28.2%]] 至 822 人（12.30 万），数据导出降至 38,400 次（[[监测内未发现泄露]]）。"
           )}
@@ -165,7 +165,7 @@ export const InternalControlSection: React.FC = () => {
         />
 
         {/* 挽损总计与构成比例 */}
-        <div className="bg-transparent border-t border-t-[#141413] pt-5 pb-2 space-y-4">
+        <div className="bg-transparent border-t border-t-[#141413] py-5 sm:py-6 space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-3 tabular-nums">
             <div className="text-[14.5px] font-semibold text-[#52504c]">
               2026 全年稽查处理与挽回（U 计价）
@@ -175,8 +175,8 @@ export const InternalControlSection: React.FC = () => {
             </strong>
           </div>
 
-          <div className="space-y-3">
-            <div className="flex w-full h-2 overflow-hidden bg-[#d6d3cc]">
+          <div className="space-y-3.5">
+            <div className="flex w-full h-2.5 overflow-hidden bg-[#eeebe4]">
               <div style={{ width: "51.7%" }} className="bg-[#1a365d]" title="严重违规追责 32,799 U" />
               <div style={{ width: "48.3%" }} className="bg-[#141413]" title="纪律惩戒罚款 30,624 U" />
             </div>
@@ -223,14 +223,14 @@ export const InternalControlSection: React.FC = () => {
                   <tr key={row.title}>
                     <td className="font-semibold text-[#1a365d] whitespace-nowrap">年内新增</td>
                     <td className="font-semibold text-[#141413]">{row.title}</td>
-                    <td className="text-[#141413] leading-relaxed">{highlightNumbers(row.content)}</td>
+                    <td className="text-[#141413] leading-[1.64]">{highlightNumbers(row.content)}</td>
                   </tr>
                 ))}
                 {baselineAuditRows.map((row) => (
                   <tr key={row.title}>
                     <td className="font-medium text-[#52504c] whitespace-nowrap">常规巡检</td>
                     <td className="font-semibold text-[#141413]">{row.title}</td>
-                    <td className="text-[#52504c] leading-relaxed">{highlightNumbers(row.content)}</td>
+                    <td className="text-[#52504c] leading-[1.64]">{highlightNumbers(row.content)}</td>
                   </tr>
                 ))}
               </tbody>

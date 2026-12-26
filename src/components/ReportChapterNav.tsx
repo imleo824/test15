@@ -92,10 +92,10 @@ export const ReportChapterNav: React.FC = () => {
                 href={`#${chapter.targetId}`}
                 onClick={(e) => scrollToTarget(e, chapter.targetId, chapter.id)}
                 aria-current={isActive ? "location" : undefined}
-                className={`text-[13px] whitespace-nowrap shrink-0 no-underline h-full inline-flex items-center border-b tabular-nums ${
+                className={`text-[13px] whitespace-nowrap shrink-0 no-underline h-full inline-flex items-center -mb-px relative z-10 tabular-nums ${
                   isActive
-                    ? "border-[#1a365d] text-[#1a365d] font-bold"
-                    : "border-transparent text-[#52504c] font-medium hover:text-[#141413]"
+                    ? "border-b-[1.5px] border-[#1a365d] text-[#1a365d] font-bold"
+                    : "border-b border-transparent text-[#52504c] font-medium hover:text-[#141413]"
                 }`}
               >
                 {chapter.label}

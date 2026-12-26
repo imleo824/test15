@@ -8,43 +8,43 @@ const coreProcessRows = [
     id: "01",
     stage: "上标",
     status: "重构" as const,
-    before: "提款到门槛才查，不跨站比对，群里手动报备上下标",
+    before: "提款到门槛才查，[[不跨站比对]]，[[群里手动报备上下标]]",
     now: "提款前[[自动打标]]并标出[[跨站同伙]]，全部转入[[后台工单]]审批",
   },
   {
     id: "02",
     stage: "审核",
     status: "重构" as const,
-    before: "仅按金额门槛转人工、无风险评分，人工跨多个三方后台逐笔核查",
-    now: "52 条规则和 108 项特征[[自动算分]]并直连场馆，[[低风险自动放行]]，超线或高危转人工（10 分钟内完结）",
+    before: "仅按金额门槛转人工、[[无风险评分]]，人工[[跨多个三方后台逐笔核查]]",
+    now: "[[52 条规则和 108 项特征]][[自动算分]]并[[直连场馆]]，[[低风险自动放行]]，超线或高危转人工（[[10 分钟内完结]]）",
   },
   {
     id: "03",
     stage: "派单",
     status: "重构" as const,
-    before: "机械轮流分单，外包混审且高低风险权限未隔离",
-    now: "取消轮流分单与远程及外包混审，按[[金额、风险、专长、负载与绩效]]动态匹配",
+    before: "[[机械轮流分单]]，[[外包混审且高低风险权限未隔离]]",
+    now: "[[取消轮流分单与远程及外包混审]]，按[[金额、风险、专长、负载与绩效]]动态匹配",
   },
   {
     id: "04",
     stage: "复审",
     status: "新增" as const,
-    before: "无复审环节，初审通过即进入财务出款",
-    now: "新增复审：初审通过后将「高风险且盈利多/红利高」或抽查单转入复审列表，[[通过方可出款]]，异常挂起交二审处理",
+    before: "[[无复审环节]]，初审通过即进入财务出款",
+    now: "新增复审：初审通过后将「[[高风险且盈利多/红利高]]」或抽查单转入复审列表，[[通过方可出款]]，[[异常挂起交二审处理]]",
   },
   {
     id: "05",
     stage: "违规",
     status: "新增" as const,
-    before: "出款后无持续监测，群内口头报单、处罚缺少记录",
-    now: "放行后持续扫描，发现违规按等级[[警告记档]]或调接口[[自动扣款]]",
+    before: "出款后[[无持续监测]]，[[群内口头报单、处罚缺少记录]]",
+    now: "[[放行后持续扫描]]，发现违规按等级[[警告记档]]或调接口[[自动扣款]]",
   },
   {
     id: "06",
     stage: "复盘",
     status: "新增" as const,
-    before: "规则配置后长期固化，漏放与误拦发现滞后",
-    now: "[[每周抽查 500+ 订单]]复盘原因，按结果调整 01–05 的规则和阈值",
+    before: "规则配置后[[长期固化]]，[[漏放与误拦发现滞后]]",
+    now: "[[每周抽查 500+ 订单]]复盘原因，按结果调整 [[01–05 的规则和阈值]]",
   },
 ];
 
@@ -62,7 +62,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           points: [],
         }}
         strategies={{
-          summary: "补齐缺失的前后置审核环节，取消群聊报备与手工交接，将「01 上标 → 06 复盘」六步全流程[[全部转入系统与工单]]并实现[[前后衔接与周期迭代]]。",
+          summary: "[[补齐缺失的前后置审核环节]]，[[取消群聊报备与手工交接]]，将「01 上标 → 06 复盘」六大主环节（派单与人工初审归入 03）[[全部转入系统与工单]]并实现[[前后衔接与周期迭代]]。",
           points: [],
         }}
         outcomes={{
@@ -436,7 +436,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:gap-x-6 divide-[#e7e4de] text-[14px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:gap-x-6 divide-[#ebe8e1] text-[14px]">
             <div className="py-4 sm:pr-2 space-y-1">
               <div className="font-bold text-[#1a365d]">05 违规监测（放行后）</div>
               <div className="text-[#141413] font-semibold">违规策略 → 违规预警 / 警告记档</div>
@@ -481,10 +481,10 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                   >
                     {row.status}
                   </td>
-                  <td className="text-[#52504c] align-top leading-snug">
-                    {row.before}
+                  <td className="text-[#52504c] align-top leading-[1.6]">
+                    {highlightNumbers(row.before)}
                   </td>
-                  <td className="text-[#141413] align-top leading-snug">
+                  <td className="text-[#141413] align-top leading-[1.6]">
                     {highlightNumbers(row.now)}
                   </td>
                 </tr>

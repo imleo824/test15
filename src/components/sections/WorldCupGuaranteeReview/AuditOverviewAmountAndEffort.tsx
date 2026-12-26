@@ -71,9 +71,9 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
 
   return (
     <div id="section-audit-amount-effort" className="report-module-stack scroll-mt-18">
-      <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2">
+      <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-x-6 gap-y-1.5 sm:gap-y-2">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-[13.5px] sm:text-[14px] font-bold text-[#1a365d] tabular-nums">01</span>
+          <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
           <h4>
             拦截金额与处理时效
           </h4>
@@ -92,7 +92,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
 
       {/* 三项关键锚点（先看起止幅度，再看月度走势） */}
       <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] tabular-nums">
-        <div className="py-4.5 sm:pr-6 space-y-1">
+        <div className="py-5 sm:pr-6 space-y-1">
           <div className="text-[13.5px] font-medium text-[#52504c]">季度拦截金额（Q3 峰值 → Q4）</div>
           <div className="flex items-baseline gap-2">
             <span className="text-[17px] font-semibold text-[#52504c]">2.98 亿</span>
@@ -102,7 +102,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
           <div className="text-[13px] text-[#52504c]">Q1 2.41 亿 · Q2 2.72 亿</div>
         </div>
 
-        <div className="py-4.5 sm:px-6 space-y-1">
+        <div className="py-5 sm:px-6 space-y-1">
           <div className="text-[13.5px] font-medium text-[#52504c]">人工审单量（7 月峰值 → 12 月）</div>
           <div className="flex items-baseline gap-2">
             <span className="text-[17px] font-semibold text-[#52504c]">329.37 万</span>
@@ -112,7 +112,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
           <div className="text-[13px] text-[#52504c]">降幅 -51.3%（占 12 月总单量 35.0%）</div>
         </div>
 
-        <div className="py-4.5 sm:pl-6 space-y-1">
+        <div className="py-5 sm:pl-6 space-y-1">
           <div className="text-[13.5px] font-medium text-[#52504c]">人工单均处理时长（12 月）</div>
           <div className="flex items-baseline gap-2">
             <strong className="text-[22px] sm:text-[24px] font-bold text-[#141413] leading-none">09:45</strong>
@@ -122,7 +122,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-1">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-2">
         <ReportChartCard
           title="拦截金额（亿元）"
           value={<span className="text-[#1a365d]">26 Q4 2.48 亿</span>}

@@ -27,7 +27,7 @@ export const ReportEndCover: React.FC = () => {
       <div className="flex-1 flex flex-col justify-center py-12 sm:py-16">
         <h2 className="report-end-title">感谢审阅</h2>
         <div aria-hidden="true" className="w-12 h-[1px] bg-[#1a365d] mt-6 sm:mt-8 mb-6 sm:mb-7" />
-        <p className="text-[16px] sm:text-[18.5px] text-[#262523] leading-[1.78] tracking-[0.01em]">
+        <p className="text-[16px] sm:text-[18px] text-[#262523] leading-[1.72]">
           感谢协同部门支持，尤其感谢技术侧支持。
         </p>
       </div>

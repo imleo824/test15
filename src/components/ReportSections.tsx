@@ -18,7 +18,7 @@ export const ChapterTitle: React.FC<{
         ) : null}
       </div>
       {lead && (
-        <p className="mt-2.5 sm:mt-3 text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.74] font-normal">
+        <p className="mt-2.5 sm:mt-3 text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {lead}
         </p>
       )}
@@ -33,7 +33,7 @@ export const ReportSectionHeader: React.FC<{
 }> = ({ title, rightContent, className = "" }) => {
   return (
     <div
-      className={`report-section-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 ${className}`}
+      className={`report-section-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-x-6 gap-y-2 ${className}`}
     >
       <h3 className="font-bold text-[#141413] tracking-tight text-balance">
         {title}
@@ -53,7 +53,7 @@ export const ReportSubsectionHeader: React.FC<{
   className?: string;
 }> = ({ title, rightContent, className = "" }) => {
   return (
-    <div className={`report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-1.5 sm:gap-2 ${className}`}>
+    <div className={`report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-x-6 gap-y-1.5 sm:gap-y-2 ${className}`}>
       <h4 className="font-bold text-[#141413] tracking-tight">
         {title}
       </h4>
@@ -251,7 +251,7 @@ export const ReportChartCard: React.FC<{
   hideTopRule = false,
 }) => {
   return (
-    <div className={`report-chart-card flex flex-col justify-between h-full ${hideTopRule ? "border-t-0 pt-0" : ""} ${className}`}>
+    <div className={`report-chart-card flex flex-col justify-between h-full ${hideTopRule ? "border-t-0" : ""} ${className}`}>
       <div className="flex-1 flex flex-col min-h-0">
         <div className="report-chart-card-head">
           <div className="min-w-0">
@@ -265,13 +265,13 @@ export const ReportChartCard: React.FC<{
         </div>
 
         {description && (
-          <div className="text-[14px] sm:text-[14.5px] text-[#262523] font-normal leading-relaxed pb-3 mb-1 block w-full">
+          <div className="text-[14px] sm:text-[14.5px] text-[#262523] font-normal leading-[1.64] pb-3 mb-1 block w-full">
             {description}
           </div>
         )}
 
         {legend && (
-          <div className="flex items-center justify-end pb-2 mb-1">
+          <div className="flex items-center justify-end pb-2.5 mb-1">
             {legend}
           </div>
         )}
@@ -280,7 +280,7 @@ export const ReportChartCard: React.FC<{
       </div>
 
       {footnote && (
-        <div className="mt-2.5 text-[12.5px] sm:text-[13px] text-[#52504c] font-normal leading-[1.66]">
+        <div className="mt-3 text-[12.5px] sm:text-[13px] text-[#52504c] font-normal leading-[1.6]">
           <span>{footnote}</span>
         </div>
       )}
@@ -322,21 +322,21 @@ export const ReportStepPipeline: React.FC<{
           >
             <div className="space-y-1">
               <div className="font-bold text-[#141413] text-[14.5px] sm:text-[15.5px] tabular-nums">
-                <span className="text-[#66635e] font-semibold text-[12.5px] sm:text-[13px] mr-1.5">
+                <span className="text-[#66635e] font-semibold text-[13px] mr-1.5">
                   {typeof st.index === "number" ? String(st.index).padStart(2, "0") : st.index}
                 </span>
                 {st.title}
               </div>
 
               {st.subtitle && (
-                <span className="block text-[13px] sm:text-[13.5px] text-[#52504c] font-normal leading-[1.55]">
+                <span className="block text-[13px] sm:text-[13.5px] text-[#52504c] font-normal leading-[1.58]">
                   {st.subtitle}
                 </span>
               )}
             </div>
 
             {st.status && (
-              <div className="pt-0.5 flex items-center gap-1 text-[13px] font-medium">
+              <div className="pt-0.5 flex items-center gap-1 text-[12.5px] font-medium">
                 {isSuccess ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-[#1a365d] stroke-[2.25]" />

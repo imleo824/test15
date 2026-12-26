@@ -8,7 +8,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
       <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413]">
         <table className="w-full min-w-[880px] border-collapse text-left align-middle">
           <thead>
-            <tr className="border-b border-b-[#141413] text-[12.5px] font-bold tracking-[0.04em] text-[#52504c]">
+            <tr className="border-b border-b-[#141413] text-[13px] font-semibold tracking-[0.04em] text-[#52504c]">
               <th className="py-3 pl-0 pr-5 w-[21%]">识别类型</th>
               <th className="py-3 px-5 w-[31%]">识别方法</th>
               <th className="py-3 pl-5 pr-0 w-[48%]">识别示意</th>
@@ -19,7 +19,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
             <tr>
               <td className="py-6 pl-0 pr-5 align-middle">
                 <div className="space-y-1.5">
-                  <div className="text-[15px] font-bold text-[#141413] leading-[1.45] tabular-nums">
+                  <div className="text-[15px] font-bold text-[#141413] leading-[1.5] tabular-nums">
                     <span className="text-[#1a365d] font-semibold mr-1.5">01</span>
                     有关联团伙：硬证据跨站串查
                   </div>
@@ -30,7 +30,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
               </td>
 
               <td className="py-6 px-5 align-middle border-l border-[#ebe8e1]">
-                <p className="text-[14px] text-[#262523] leading-[1.72]">
+                <p className="text-[14.5px] text-[#262523] leading-[1.64]">
                   {highlightNumbers(
                     "以[[强关联]]（同设备、卡、USDT 址、手机）为主、[[弱关联]]（同 C 段 IP、操作习惯）为辅向外串查，找出各站主控、对打、包号与归集账号；再核对同局对打、全包与移分行为，[[关系与行为双命中后整批封控]]。"
                   )}
@@ -171,7 +171,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
             <tr>
               <td className="py-6 pl-0 pr-5 align-middle">
                 <div className="space-y-1.5">
-                  <div className="text-[15px] font-bold text-[#141413] leading-[1.45] tabular-nums">
+                  <div className="text-[15px] font-bold text-[#141413] leading-[1.5] tabular-nums">
                     <span className="text-[#1a365d] font-semibold mr-1.5">02</span>
                     无直接关联团伙：四维同手法归类
                   </div>
@@ -182,9 +182,9 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
               </td>
 
               <td className="py-6 px-5 align-middle border-l border-[#ebe8e1]">
-                <p className="text-[14px] text-[#262523] leading-[1.72]">
+                <p className="text-[14.5px] text-[#262523] leading-[1.64]">
                   {highlightNumbers(
-                    "不依赖硬件比对，改看[[注册域名、存款节奏、游戏时段、红利申提]]四项习惯；若多号入口、节奏与冷门玩法一致，且出现[[同秒集注]]或[[定向移分]]，即并入同一团伙。"
+                    "不依赖硬件比对，改看[[注册域名]]、[[存款节奏]]、[[游戏时段]]、[[红利申提]]四项习惯；若多号入口、节奏与冷门玩法一致，且出现[[同秒集注]]或[[定向移分]]，即并入同一团伙。"
                   )}
                 </p>
               </td>

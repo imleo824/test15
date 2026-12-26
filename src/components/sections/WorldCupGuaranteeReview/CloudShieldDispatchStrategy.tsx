@@ -27,35 +27,35 @@ const dispatchDimensions: DispatchDimension[] = [
     side: "订单侧",
     name: "金额分层",
     weightNote: "权重占比 [[20%]]",
-    rule: "按提款金额分层，大额派高权限人员，小额进快速队列。",
+    rule: "按提款金额分层，[[大额派高权限人员]]，[[小额进快速队列]]。",
   },
   {
     index: "02",
     side: "订单侧",
     name: "风险分档",
     weightNote: "权重占比 [[30%]]",
-    rule: "按风险分与高危标签，高危复杂单优先派骨干处理。",
+    rule: "按风险分与高危标签，[[高危复杂单优先派骨干处理]]。",
   },
   {
     index: "03",
     side: "订单侧",
     name: "专长定向",
     weightNote: "体育/电竞 100% 专审",
-    rule: "体育、电竞及代理套利单定向派专审组，减少误判。",
+    rule: "体育、电竞及代理套利单[[定向派专审组]]，[[减少误判]]。",
   },
   {
     index: "04",
     side: "人员侧",
     name: "实时负载",
     weightNote: "在途上限 [[6 单]]（均 ≤3）",
-    rule: "实时监测在途单量，避开高负载，保障 [[10 分钟]]内完结。",
+    rule: "实时监测在途单量，[[避开高负载]]，保障 [[10 分钟]]内完结。",
   },
   {
     index: "05",
     side: "人员侧",
     name: "历史绩效",
     weightNote: "准确率 [[70%]] × 时效 [[30%]]",
-    rule: "综合准确率与时效，高危单优先派稳定性高的人员。",
+    rule: "综合准确率与时效，高危单[[优先派稳定性高的人员]]。",
   },
 ];
 
@@ -66,7 +66,7 @@ const dispatchExampleRows: DispatchExampleRow[] = [
     reviewerA: "A（体育骨干）：有专审认证，准确率 99.2%，在途 3 单",
     reviewerB: "B（常规全职）：无体育资质，准确率 94.5%，在途 0 单",
     dispatchedTo: "→ 派给 A",
-    rationale: "[[质量优先]]：B 虽空闲但无体育专审资质且准度偏低；A 兼备专审能力、高准度且未满载，大额高危单优先派给 A。",
+    rationale: "[[质量优先]]：B 虽空闲但无体育专审资质且准度偏低；A 兼备[[专审能力、高准度且未满载]]，大额高危单优先派给 A。",
     emphasis: true,
   },
   {
@@ -75,7 +75,7 @@ const dispatchExampleRows: DispatchExampleRow[] = [
     reviewerA: "A（资深骨干）：准确率 99.2%，在途 4 单（高负载）",
     reviewerB: "B（常规全职）：准确率 94.5% · 均单 3.1 分钟，在途 0 单",
     dispatchedTo: "→ 派给 B",
-    rationale: "[[效率优先]]：常规复核单复杂度低、B 可稳定处置，直接派给空闲的 B 消化，避免挤压资深骨干高危队列。",
+    rationale: "[[效率优先]]：常规复核单复杂度低、B 可稳定处置，直接派给空闲的 B 消化，[[避免挤压资深骨干高危队列]]。",
   },
   {
     scene: "例 3 · 高危强关联骗分",
@@ -83,7 +83,7 @@ const dispatchExampleRows: DispatchExampleRow[] = [
     reviewerA: "C（绩优骨干）：准确率 98.8% · 挽损前 10%，在途 2 单",
     reviewerB: "D（新转正）：准确率 91.0% · 均单 6.5 分钟，在途 1 单",
     dispatchedTo: "→ 派给 C",
-    rationale: "[[绩效择优]]：强关联套利隐蔽性强，D 历史差错偏高，系统按历史绩效优先派给稳定性更高的 C。",
+    rationale: "[[绩效择优]]：强关联套利隐蔽性强，D 历史差错偏高，系统按历史绩效[[优先派给稳定性更高的 C]]。",
     emphasis: true,
   },
   {
@@ -92,7 +92,7 @@ const dispatchExampleRows: DispatchExampleRow[] = [
     reviewerA: "E（体育专审）：准确率 98.5%，在途 6 单（临近上限）",
     reviewerB: "F（体育专审）：准确率 97.8%，在途 1 单（低负载）",
     dispatchedTo: "→ 派给 F",
-    rationale: "[[负载分流]]：E 与 F 专审资质相近，系统避开临近在途上限的 E，派给负载仅 1 单的 F 以守住 10 分钟内完结。",
+    rationale: "[[负载分流]]：E 与 F 专审资质相近，系统[[避开临近在途上限的 E]]，派给负载仅 1 单的 F 以守住 [[10 分钟内完结]]。",
   },
   {
     scene: "例 5 · 代理连续提款",
@@ -100,7 +100,7 @@ const dispatchExampleRows: DispatchExampleRow[] = [
     reviewerA: "G（代理专岗）：刚审过该代理上一笔，准确率 98.0%，在途 1 单",
     reviewerB: "H（代理专岗）：绩效达标，准确率 97.6%，在途 2 单",
     dispatchedTo: "→ 派给 H",
-    rationale: "[[回避关联]]：G 虽在途更少，但刚审过同一代理上一笔；系统自动跳过 G 派给 H，避免同人连审与固定对接。",
+    rationale: "[[回避关联]]：G 虽在途更少，但刚审过同一代理上一笔；系统[[自动跳过 G 派给 H]]，[[避免同人连审与固定对接]]。",
   },
 ];
 
@@ -130,7 +130,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       {/* 派单分流比例示意（进单 100% → 系统直出 / 人工复核池 → 专审队列随机派发） */}
       <div className="space-y-3 tabular-nums">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <span className="text-[15.5px] sm:text-[16px] font-bold text-[#141413]">
+          <span className="text-[16px] sm:text-[16.5px] font-bold text-[#141413]">
             进单分流路径示意（以 26 年 12 月结构计）
           </span>
           <span className="text-[13.5px] text-[#52504c]">
@@ -216,10 +216,10 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       </div>
 
       {/* 五维动态匹配核心因子（订单侧 3 维 + 人员侧 2 维） */}
-      <div className="space-y-4">
+      <div className="space-y-5">
         <div className="space-y-1.5 pb-1">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="text-[16.5px] font-bold text-[#141413]">
+            <span className="text-[16px] font-bold text-[#141413]">
               五维实时派单因子（订单侧需求 × 人员侧适配）
             </span>
             <span className="text-[14px] text-[#52504c] tabular-nums">
@@ -230,7 +230,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           </div>
           <p className="text-[15px] text-[#262523] leading-[1.72]">
             {highlightNumbers(
-              "派单逻辑：综合评估订单金额、风险等级和专长要求，结合审核员实时负载与历史准确率——高危单派[[骨干保质量]]，其余人工单派[[空闲全职保效率]]，并在合格池内[[随机派单]]，防范固定对接风险。"
+              "派单逻辑：综合评估[[订单金额、风险等级和专长要求]]，结合审核员[[实时负载与历史准确率]]——高危单派[[骨干保质量]]，其余人工单派[[空闲全职保效率]]，并在合格池内[[随机派单]]，[[防范固定对接风险]]。"
             )}
           </p>
         </div>
@@ -249,7 +249,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                 .map((dim) => (
                   <div
                     key={dim.index}
-                    className="py-4 sm:px-4 first:sm:pl-0 last:sm:pr-0 flex flex-col justify-between gap-2.5"
+                    className="py-5 sm:px-4 first:sm:pl-0 last:sm:pr-0 flex flex-col justify-between gap-2.5"
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-baseline gap-1.5">
@@ -285,7 +285,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                 .map((dim) => (
                   <div
                     key={dim.index}
-                    className="py-4 sm:px-4 first:sm:pl-0 last:sm:pr-0 flex flex-col justify-between gap-2.5"
+                    className="py-5 sm:px-4 first:sm:pl-0 last:sm:pr-0 flex flex-col justify-between gap-2.5"
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-baseline gap-1.5">
@@ -309,7 +309,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       {/* 极简派单举例表格：覆盖 5 类典型场景 */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <span className="text-[16.5px] font-bold text-[#141413]">
+          <span className="text-[16px] font-bold text-[#141413]">
             派单场景示例
           </span>
           <span className="text-[14px] text-[#52504c]">
@@ -338,10 +338,10 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                   >
                     {row.scene}
                   </td>
-                  <td className="text-[#141413] align-top leading-snug">
+                  <td className="text-[#141413] align-top leading-[1.58]">
                     {highlightNumbers(row.orderInfo)}
                   </td>
-                  <td className="text-[#52504c] align-top leading-snug space-y-1">
+                  <td className="text-[#52504c] align-top leading-[1.58] space-y-1">
                     <div>{highlightNumbers(row.reviewerA)}</div>
                     <div>{highlightNumbers(row.reviewerB)}</div>
                   </td>
@@ -352,7 +352,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                   >
                     {row.dispatchedTo}
                   </td>
-                  <td className="text-[#262523] align-top leading-snug">
+                  <td className="text-[#262523] align-top leading-[1.58]">
                     {highlightNumbers(row.rationale)}
                   </td>
                 </tr>
