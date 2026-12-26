@@ -298,15 +298,22 @@ const MarginCallout: React.FC<{
   hint: string;
   compactTop?: boolean;
 }> = ({ title, hint, compactTop = false }) => (
-  <div className={`pt-1.5 pb-3 ${compactTop ? "lg:pt-2.5" : "lg:pt-3"} lg:pb-2.5 flex items-start gap-0`}>
+  <div className={`pt-1.5 pb-3 ${compactTop ? "lg:pt-0" : "lg:pt-0.5"} lg:pb-2.5 flex items-start gap-0`}>
     {/* 由左侧报告维度边缘引出的水平引导线 */}
-    <div className="hidden lg:flex items-center w-7 shrink-0 mt-[8px]" aria-hidden="true">
+    <div className="hidden lg:flex items-center w-7 shrink-0 mt-[18.5px] -mr-[2px]" aria-hidden="true">
       <span className="h-[1px] w-full bg-[#1a365d]/75" />
     </div>
 
-    <div className="flex-1 min-w-0 lg:pl-2">
-      <div className="text-[12.5px] font-bold text-[#1a365d] leading-[1.35]">{title}</div>
-      <div className="mt-0.5 text-[11.5px] text-[#52504c] leading-[1.45]">{hint}</div>
+    <div className="flex-1 min-w-0 relative flex items-start">
+      {/* 气泡左侧尖角 */}
+      <span
+        aria-hidden="true"
+        className="hidden lg:block w-2.5 h-2.5 shrink-0 mt-[14px] -mr-[5.5px] rotate-45 bg-[#ffffff] border-l border-b border-[#1a365d]/40 z-10"
+      />
+      <div className="flex-1 min-w-0 rounded-md border border-[#1a365d]/40 bg-[#ffffff] px-3.5 py-2.5 shadow-[0_6px_18px_-10px_rgba(26,54,93,0.22)]">
+        <div className="text-[14px] font-bold text-[#1a365d] leading-[1.35]">{title}</div>
+        <div className="mt-1 text-[13.5px] font-medium text-[#141413] leading-[1.5]">{hint}</div>
+      </div>
     </div>
   </div>
 );
@@ -370,9 +377,9 @@ export const CloudShieldReportSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 统一三栏网格：第一列云盾报告 + 第二列核验说明 + 第三列核验通过确认弹窗 */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.72fr)_minmax(195px,0.62fr)_minmax(240px,0.74fr)] gap-0">
-          {/* Row 0：左侧单页纸报告页眉 / 中右两栏占位 */}
+        {/* 统一双栏网格：左侧云盾报告 + 右侧核验说明，报告下方附核验确认弹窗 */}
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.88fr)_minmax(265px,0.9fr)] gap-0">
+          {/* Row 0：左侧单页纸报告页眉 / 右侧占位 */}
           <div className="border-t border-x border-[#c6c1b8] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
             <div className="pb-2 border-b border-[#141413] flex flex-wrap items-baseline justify-between gap-2">
               <div className="flex items-baseline gap-2">
@@ -391,7 +398,6 @@ export const CloudShieldReportSection: React.FC = () => {
               </div>
             </div>
           </div>
-          <div className="hidden lg:block" aria-hidden="true" />
           <div className="hidden lg:block" aria-hidden="true" />
 
           {/* Row 1：01 基本信息 */}
@@ -774,42 +780,18 @@ export const CloudShieldReportSection: React.FC = () => {
             hint="复核历史风险标签、人工扣款与严查备注"
           />
 
-          {/* 第三列：全部核验未发现异常，确认通过弹窗 */}
-          <div className="pt-2 lg:pt-0 lg:col-start-3 lg:row-start-2 lg:row-span-7 lg:pl-5 flex items-center">
-            <div className="w-full border border-[#141413] bg-[#ffffff] shadow-[0_12px_30px_-14px_rgba(20,20,19,0.18)]">
+          {/* 报告下方：确认通过弹窗 */}
+          <div className="pt-4 lg:col-start-1 flex justify-center">
+            <div className="w-full max-w-[380px] border border-[#141413] bg-[#ffffff] shadow-[0_12px_30px_-14px_rgba(20,20,19,0.18)]">
               <div className="px-4 py-2.5 border-b border-[#e7e4de] bg-[#faf9f6] flex items-center justify-between gap-2">
                 <span className="text-[12.5px] font-bold text-[#141413]">核验确认</span>
                 <X className="w-3.5 h-3.5 text-[#52504c]" aria-hidden="true" />
               </div>
 
-              <div className="px-4 py-4 space-y-3">
-                <div className="flex items-start gap-2.5">
-                  <span
-                    aria-hidden="true"
-                    className="mt-0.5 w-[18px] h-[18px] shrink-0 bg-[#1a365d] text-[#fcfcfb] flex items-center justify-center"
-                  >
-                    <Check className="w-3 h-3" strokeWidth={2.5} />
-                  </span>
-                  <div className="min-w-0">
-                    <div className="text-[13.5px] font-bold text-[#141413] leading-[1.35]">
-                      全部核验未发现异常
-                    </div>
-                    <p className="mt-1 text-[12px] text-[#52504c] leading-[1.5]">
-                      已完成 01–07 全部维度逐项核验，均未发现风险异常，是否确认审核通过？
-                    </p>
-                  </div>
-                </div>
-
-                <div className="border-t border-[#ebe8e1] pt-2.5 space-y-1 text-[11.5px] leading-[1.4]">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[#52504c]">核验维度</span>
-                    <span className="font-semibold text-[#141413]">7 / 7 项已核</span>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[#52504c]">异常记录</span>
-                    <span className="font-semibold text-[#1a365d]">0 项异常</span>
-                  </div>
-                </div>
+              <div className="px-4 py-4">
+                <p className="text-[13.5px] font-medium text-[#141413] leading-[1.5]">
+                  是否确认审核通过？
+                </p>
               </div>
 
               <div className="px-4 py-2.5 border-t border-[#e7e4de] bg-[#faf9f6] flex items-center justify-end gap-2">

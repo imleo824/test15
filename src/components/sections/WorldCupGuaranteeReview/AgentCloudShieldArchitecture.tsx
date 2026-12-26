@@ -26,8 +26,8 @@ const agentStrategyPillars = [
   },
   {
     ref: "04",
-    name: "打负建模（结果专项）",
-    detail: "针对高隐蔽[[代理打负]]结果，围绕 5 维特征在两类场景交叉印证",
+    name: "打负建模（重点专项）",
+    detail: "针对高隐蔽[[代理打负]]场景，围绕 5 维特征在两类关键场景交叉印证",
   },
 ];
 
@@ -212,7 +212,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
               </div>
             </div>
             <div className="text-[12.5px] text-[#52504c] lg:pt-2">
-              3 类结果 × 5 项过程
+              5 项维度 → 3 类场景
             </div>
           </div>
 

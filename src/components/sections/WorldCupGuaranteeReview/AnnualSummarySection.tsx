@@ -624,7 +624,7 @@ export const AnnualSummarySection: React.FC = () => {
             {highlightNumbers("全年[[并未为清退人力而牺牲质量]]，而是依托 Q4 云盾扩大直出带动[[人效、时效与质量同步改善]]，并沉淀[[规则与流程等资产]]。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-relaxed">
-            {highlightNumbers("注：后续仍需重点优化[[人工差错率]]。")}
+            {highlightNumbers("注：后续仍需从继续针对**低效人员进行末位淘汰**、**出款前增加复审策略**、**系统强制统一审核流程**等优化[[人工审核质量]]。")}
           </p>
         </div>
 
@@ -649,13 +649,13 @@ export const AnnualSummarySection: React.FC = () => {
                   <th className="py-2.5 px-3 text-right align-bottom font-bold text-[#1a365d] text-[13.5px] w-[10%]">
                     <span>变化</span>
                     <span className="block text-[11px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      基期 → Q4*
+                      Q1 → Q4*
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-bold text-[#1a365d] text-[13.5px] w-[11%]">
                     <span>幅度</span>
                     <span className="block text-[11px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      基期 → Q4*
+                      Q1 → Q4*
                     </span>
                   </th>
                   <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#52504c] w-[10%]">

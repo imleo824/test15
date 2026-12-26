@@ -1,7 +1,7 @@
 import React from "react";
 import {
   ReportSectionHeader,
-  ReportSubmoduleHeader,
+  ReportSubsectionHeader,
   ReportTableFrame,
   SectionTrail,
 } from "../../ReportSections";
@@ -20,11 +20,15 @@ import { highlightNumbers, AGENT_CLOUD_SHIELD_NODES } from "./utils";
 
 const agentProblems: ConciseStageBlock = {
   summary:
-    "过去代理佣金审核各环节主要依赖[[人工逐条核对与线下表格汇总]]，多站重复凑数及隐蔽代理打负等跨站关联行为难以识破，[[廉洁与违规风险突出]]。",
+    "过去代理佣金审核各环节主要依赖[[人工逐条核对与线下表格汇总]]，审核非随机派单、多站重复凑数及隐蔽代理打负等问题交织，[[廉洁与违规风险突出]]。",
   points: [
     {
       label: "依赖人工线下操作",
       text: "过去几乎完全依赖人工线下核对，[[违规与操作风险偏高]]。",
+    },
+    {
+      label: "审核非随机派单",
+      text: "人工分单易形成固定对接与私下改派，[[存在熟人照顾与违规风险]]。",
     },
     {
       label: "多站重复凑数",
@@ -39,13 +43,13 @@ const agentProblems: ConciseStageBlock = {
 
 const agentStrategies: ConciseStageBlock = {
   summary:
-    "同步推进[[系统随机派单]]、[[3 × 5 机审建模]]、[[审核留痕线上化]]三项改造，先从机制上规范分单与留痕，再由系统能力逐步替代常规人工审核。",
+    "同步推进[[系统随机派单]]、[[五维机审建模]]、[[审核留痕线上化]]三项改造，并单列[[代理打负重点专项]]攻坚，先规范分单与留痕，再由系统逐步替代常规人工审核。",
   points: [],
 };
 
 const agentOutcomes: ConciseStageBlock = {
   summary:
-    "「01 系统派单」与「03 人工审核」已完成改造并日常运行，02 机审已上线 [[11 项识别能力]]（支持 [[3 项过程 / 2 类刷子结果]]）；跨站关联、代理打负与 [[04 违规预警]]尚未完成。",
+    "「01 系统派单」与「03 人工审核」已完成改造并日常运行，02 机审已上线 [[3 项维度]]并支持识别[[业绩刷子、奖励刷子]]；跨站关联、[[代理打负专项]]与 [[04 违规预警]]仍在推进。",
   points: [
     {
       label: "派单机制线上化",
@@ -53,7 +57,7 @@ const agentOutcomes: ConciseStageBlock = {
     },
     {
       label: "基础机审能力上线",
-      text: "已上线[[成员风控、转代与拼凑数据]]，共 [[11 项]]能力支持两类刷子自动筛选。",
+      text: "已上线[[成员风控、转代与拼凑数据]]，支持两类刷子自动筛选。",
     },
     {
       label: "留痕与数据补齐",
@@ -139,7 +143,7 @@ const processRows: ProcessTableRow[] = [
   },
 ];
 
-type AgentCoverageStatus = "none" | "pending" | 1 | 2;
+type AgentCoverageStatus = 1 | 2;
 
 type AgentProcessKey =
   | "risk"
@@ -153,7 +157,7 @@ interface AgentProcessCol {
   step: string;
   title: string;
   group: "supported" | "pending";
-  status: Exclude<AgentCoverageStatus, "none">;
+  status: AgentCoverageStatus;
   statusTag: string;
   desc: string;
 }
@@ -206,57 +210,39 @@ const agentProcessCols: AgentProcessCol[] = [
   },
 ];
 
-interface AgentOutcomeRow {
+interface AgentIdentifiedOutcome {
   id: string;
   step: string;
   label: string;
-  statusTag: string;
+  supportState: string;
+  basis: string;
   statusTone: "active" | "hard";
-  cells: Record<AgentProcessKey, AgentCoverageStatus>;
 }
 
-const agentOutcomeMatrixRows: AgentOutcomeRow[] = [
+const agentIdentifiedOutcomes: AgentIdentifiedOutcome[] = [
   {
     id: "brushing",
     step: "01",
     label: "业绩刷子",
-    statusTag: "已上线 · 剔除虚假新增与活跃",
+    supportState: "已支持识别",
+    basis: "由 01–05 五项识别维度共同支撑，当前已支持识别",
     statusTone: "active",
-    cells: {
-      risk: 2,
-      transfer: 2,
-      dataStitching: 2,
-      memberLink: 1,
-      agentLink: 1,
-    },
   },
   {
     id: "reward_brushing",
     step: "02",
     label: "奖励刷子",
-    statusTag: "已上线 · 拦截刷奖与人头费",
+    supportState: "已支持识别",
+    basis: "由 01–05 五项识别维度共同支撑，当前已支持识别",
     statusTone: "active",
-    cells: {
-      risk: 2,
-      transfer: 2,
-      dataStitching: 2,
-      memberLink: 1,
-      agentLink: 1,
-    },
   },
   {
     id: "negative_play",
     step: "03",
     label: "代理打负",
-    statusTag: "专项建模 · 跨站对冲套佣",
+    supportState: "暂不支持",
+    basis: "同样由 01–05 五项识别维度共同支撑，目前尚不支持识别",
     statusTone: "hard",
-    cells: {
-      risk: 1,
-      transfer: "none",
-      dataStitching: "none",
-      memberLink: "pending",
-      agentLink: "pending",
-    },
   },
 ];
 
@@ -271,61 +257,11 @@ const AgentHarveyBall: React.FC<{ status: AgentCoverageStatus; size?: number }> 
       </svg>
     );
   }
-  if (status === 1) {
-    return (
-      <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
-        <circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M8 2.5 A5.5 5.5 0 0 1 8 13.5 Z" fill="currentColor" />
-      </svg>
-    );
-  }
-  if (status === "pending") {
-    return (
-      <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
-        <circle
-          cx="8"
-          cy="8"
-          r="5.5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeDasharray="2.8 2"
-        />
-      </svg>
-    );
-  }
-  return <span className="text-[14px] text-[#66635e] select-none">—</span>;
-};
-
-const renderAgentMatrixCell = (status: AgentCoverageStatus) => {
-  if (status === "none") {
-    return (
-      <div className="h-full w-full flex items-center justify-center text-[#66635e]">
-        <span className="text-[14px] select-none">—</span>
-      </div>
-    );
-  }
-  if (status === "pending") {
-    return (
-      <div className="h-full w-full bg-[#fcfcfb] border border-dashed border-[#66635e] text-[#141413] flex items-center justify-center gap-1.5 py-1.5 px-2">
-        <AgentHarveyBall status="pending" size={14} />
-        <span className="text-[12.5px] font-bold leading-none whitespace-nowrap">待增</span>
-      </div>
-    );
-  }
-  if (status === 1) {
-    return (
-      <div className="h-full w-full bg-[#fcfcfb] border border-[#1a365d] text-[#1a365d] flex items-center justify-center gap-1.5 py-1.5 px-2">
-        <AgentHarveyBall status={1} size={14} />
-        <span className="text-[12.5px] font-semibold leading-none whitespace-nowrap">可优</span>
-      </div>
-    );
-  }
   return (
-    <div className="h-full w-full bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb] flex items-center justify-center gap-1.5 py-1.5 px-2">
-      <AgentHarveyBall status={2} size={14} />
-      <span className="text-[12.5px] font-semibold leading-none whitespace-nowrap">支持</span>
-    </div>
+    <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
+      <circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M8 2.5 A5.5 5.5 0 0 1 8 13.5 Z" fill="currentColor" />
+    </svg>
   );
 };
 
@@ -414,7 +350,7 @@ export const AgentCloudShieldSection: React.FC = () => {
       {/* ==================== 3.1 代理审核流程（流程图 + 四环节对照表） ==================== */}
       <section id="section-3.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="3.1 代理审核流程"
+          title="3.1 审核流程"
           rightContent={<SectionTrail nodes={AGENT_CLOUD_SHIELD_NODES} currentIndex={0} />}
         />
 
@@ -473,13 +409,13 @@ export const AgentCloudShieldSection: React.FC = () => {
               <g>
                 <rect x="260" y="96" width="210" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                 <text x="365" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  02 · 需完善（核心门控）
+                  02 · 需完善（持续校准）
                 </text>
                 <text x="365" y="155" textAnchor="middle" fill="#141413" fontSize="16.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   系统审核
                 </text>
                 <text x="365" y="178" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                  3 类结果 × 5 项过程矩阵
+                  5 项维度 → 3 类场景
                 </text>
               </g>
 
@@ -559,7 +495,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               <g>
                 <rect x="1002" y="96" width="234" height="100" fill="#fcfcfb" stroke="#52504c" strokeWidth="1" strokeDasharray="5 3" />
                 <text x="1119" y="128" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  04 · 未解决（待解锁）
+                  04 · 未解决（待启动）
                 </text>
                 <text x="1119" y="155" textAnchor="middle" fill="#141413" fontSize="16.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   违规预警
@@ -581,7 +517,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                   比对偏差样本用于特征调优 → 持续校准 02 规则权重与特征维度
                 </text>
                 <text x="760" y="295" textAnchor="start" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  → 准确率达标后解锁 04 违规预警
+                  → 准确率达标后启动 04 违规预警
                 </text>
               </g>
             </svg>
@@ -688,7 +624,7 @@ export const AgentCloudShieldSection: React.FC = () => {
         <AgentDispatchExhibit />
       </section>
 
-      {/* ==================== 3.3 系统审核（含 3×5 结果×过程矩阵 + 代理打负专项） ==================== */}
+      {/* ==================== 3.3 系统审核 ==================== */}
       <section id="section-3.3" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
           title="3.3 系统审核"
@@ -697,309 +633,215 @@ export const AgentCloudShieldSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "过去代理佣金全靠[[人工逐条核对]]，耗时极长且[[不同审核员把握尺度不一致]]；同时面对多站凑数与隐蔽代理打负等跨站关联行为，人工极难识破。",
+            summary: "过去代理佣金全靠[[人工逐条核对]]，耗时极长且[[不同审核员把握尺度不一致]]；同时面对多站凑数等跨站关联行为，人工极难识破。",
             points: [
               { label: "多站拼凑数据", text: "同一人可在多个站点被反复拼凑新增与活跃数据（如小额凑单、突击注册）。" },
-              { label: "隐蔽代理打负", text: "跨站关联复杂、隐蔽度高，传统人工方式识别难度大。" },
+              { label: "隐蔽代理打负", text: "跨站关联复杂、隐蔽度高，传统人工难识破，已单列 [[3.6 重点专项]]深入攻坚。" },
             ],
           }}
           strategies={{
-            summary: "围绕「[[3 类定性结果]] × [[5 项识别过程]]」搭建交叉能力矩阵，先行上线 3 项过程特征自动判定刷子，并持续补充跨站关联规则与打负模型。",
+            summary: "围绕 [[01–05 五项识别维度]]构建机审能力（已上线 3 项、持续优化 2 项），共同支撑三类业务场景的识别判定；其中「[[代理打负]]」单列 [[3.6 重点专项]]推进五维建模。",
             points: [
-              { label: "过程与结果已上线", text: "过程端已上线成员风控、成员转代、拼凑数据 3 项，自动判定[[业绩刷子、奖励刷子]]。" },
-              { label: "关联与打负补齐", text: "过程端补齐成员关联、代理关联 2 项规则，结果端推进[[代理打负]]专项建模。" },
+              { label: "已上线维度与场景", text: "已上线成员风控、成员转代、拼凑数据 3 项维度，当前已支持识别[[业绩刷子、奖励刷子]]。" },
+              { label: "关联维度与打负补齐", text: "持续完善成员关联、代理关联 2 项维度，并在 [[3.6 重点专项]]推进代理打负识别模型。" },
             ],
           }}
           outcomes={{
-            summary: "[[需完善（核心门控）]]：已上线 [[11 项]]识别能力可自动筛出两类刷子，待与人审口径对齐并补齐打负后，逐步替代人审并解锁 [[04 预警]]。",
+            summary: "[[需完善（持续校准）]]：已上线 [[11 项]]识别能力可稳定支持「[[业绩刷子、奖励刷子]]」识别；待准确率与人审口径对齐后，逐步替代人审并启动 [[3.5 违规预警]]。",
             points: [],
           }}
         />
 
-        {/* 上半部分：3×5 交叉矩阵（纵轴：3 类定性结果 × 横轴：01–05 识别过程） */}
-            <div className="report-exhibit-band space-y-2.5 bg-[#fcfcfb] tabular-nums">
-              <div className="space-y-1.5">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-                  <h5 className="report-exhibit-title">
-                    表 3.3 · 佣金审核能力覆盖矩阵
-                  </h5>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#262523]">
-                    <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
-                      <AgentHarveyBall status={2} size={13} />
-                      <span>支持</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-[#141413]">
-                      <AgentHarveyBall status={1} size={13} />
-                      <span>可优</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-[#52504c]">
-                      <AgentHarveyBall status="pending" size={13} />
-                      <span>待增</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-[#66635e]">
-                      <span>—</span>
-                      <span>暂不涉及</span>
-                    </span>
-                  </div>
+        {/* 上半部分：01–05 识别过程能力矩阵 ──▶ 识别出三类定性结果 */}
+        <div className="report-exhibit-band space-y-3 bg-[#fcfcfb] tabular-nums">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+              <h5 className="report-exhibit-title">
+                表 3.3 · 佣金审核能力覆盖矩阵
+              </h5>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#262523]">
+                <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
+                  <AgentHarveyBall status={2} size={13} />
+                  <span>支持（已上线）</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[#141413]">
+                  <AgentHarveyBall status={1} size={13} />
+                  <span>可优（补齐中）</span>
+                </span>
+              </div>
+            </div>
+            <p className="text-[14px] text-[#52504c] leading-[1.6]">
+              {highlightNumbers(
+                "基于 01–05 五个识别维度，目前已支持识别「[[业绩刷子]]」与「[[奖励刷子]]」，「[[代理打负]]」暂不支持。"
+              )}
+            </p>
+          </div>
+
+          <div className="max-w-[960px] mx-auto space-y-2.5">
+            <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-[minmax(0,1.24fr)_76px_minmax(0,0.92fr)] items-stretch">
+              {/* 左栏：01–05 五项识别维度（共同作用于右侧三个场景） */}
+              <div className="flex flex-col">
+                <div className="py-2.5 pr-4 border-b border-[#141413] flex items-baseline justify-between gap-2">
+                  <span className="text-[13px] font-bold text-[#141413] tracking-[0.02em]">
+                    识别维度（01–05）
+                  </span>
+                  <span className="text-[12px] font-medium text-[#52504c]">
+                    五项共同支撑右侧全部场景
+                  </span>
                 </div>
-                <p className="text-[14px] text-[#52504c] leading-[1.6]">
-                  {highlightNumbers(
-                    "3 × 5 矩阵已上线 [[11 项]]能力（支持 6 / 可优 5），两类刷子可依托 01–03 特征自动识别、[[常规刷量难绕过]]，剩余 [[2 处]]待增聚焦关联特征与「[[代理打负]]」，是提质增效的核心底座。"
-                  )}
-                </p>
-              </div>
 
-              <div className="border-t border-t-[#141413] border-b border-b-[#141413] pb-4 pt-2">
-
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[900px] border-collapse table-fixed tabular-nums">
-                  <colgroup>
-                    <col className="w-[216px]" />
-                    {agentProcessCols.map((col) => (
-                      <col key={`ag-cg-${col.step}`} />
-                    ))}
-                  </colgroup>
-                  <thead>
-                    <tr className="border-b border-[#141413] bg-transparent">
-                      <th
-                        className="py-2 pl-0 pr-3 align-bottom text-left text-[13px] font-bold text-[#52504c] border-r border-r-[#ebe8e1]"
+                <div className="flex-1 flex flex-col divide-y divide-[#ebe8e1]">
+                  {agentProcessCols.map((col) => {
+                    const isSupported = col.status === 2;
+                    return (
+                      <div
+                        key={col.key}
+                        className="flex-1 py-3.5 lg:pr-4 flex items-center justify-between gap-4"
                       >
-                        定性结果 ╲ 识别过程
-                      </th>
-                      {agentProcessCols.map((col, idx) => {
-                        const padClass =
-                          idx === 0
-                            ? "pl-2.5 pr-1.5"
-                            : idx === 3
-                            ? "pl-3 pr-1.5 border-l border-l-[#d6d3cc]"
-                            : idx === agentProcessCols.length - 1
-                            ? "pl-1.5 pr-0"
-                            : "px-1.5";
-                        return (
-                          <th key={col.step} className={`py-2.5 ${padClass} text-center`}>
-                            <div className="text-[12px] font-semibold text-[#66635e] leading-none">
+                        <div className="min-w-0 space-y-1">
+                          <div className="flex items-baseline gap-2">
+                            <span
+                              className={`text-[12.5px] font-bold ${
+                                isSupported ? "text-[#1a365d]" : "text-[#52504c]"
+                              }`}
+                            >
                               {col.step}
-                            </div>
-                            <div className="text-[15px] font-bold text-[#141413] mt-1 leading-tight whitespace-nowrap">
+                            </span>
+                            <span className="text-[15.5px] font-bold text-[#141413]">
                               {col.title}
-                            </div>
-                          </th>
-                        );
-                      })}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {agentOutcomeMatrixRows.map((row, rIdx) => {
-                      const rowVals = Object.values(row.cells);
-                      const applicable = rowVals.filter((s) => s !== "none").length;
-                      const stable = rowVals.filter((s) => s === 2).length;
-                      const rowDivider =
-                        rIdx === agentOutcomeMatrixRows.length - 1
-                          ? "border-b border-[#d6d3cc]"
-                          : "";
-
-                      return (
-                        <tr key={row.id} className="h-[58px]">
-                          <td
-                            className={`py-2 pl-0 pr-3 border-r border-r-[#ebe8e1] align-middle ${rowDivider}`}
-                          >
-                            <div className="flex items-baseline justify-between gap-2 whitespace-nowrap">
-                              <div className="flex items-baseline gap-2">
-                                <span
-                                  className={`text-[12px] font-bold ${
-                                    row.statusTone === "active" ? "text-[#1a365d]" : "text-[#52504c]"
-                                  }`}
-                                >
-                                  {row.step}
-                                </span>
-                                <span className="text-[15px] font-bold text-[#141413]">
-                                  {row.label}
-                                </span>
-                              </div>
-                              <span className="text-[11.5px] font-semibold text-[#52504c] tabular-nums">
-                                支持 {stable}/{applicable}
-                              </span>
-                            </div>
-                            <div className="text-[12px] text-[#52504c] leading-tight mt-0.5 whitespace-nowrap">
-                              {row.statusTag}
-                            </div>
-                          </td>
-                          {agentProcessCols.map((col, idx) => {
-                            const padClass =
-                              idx === 0
-                                ? "pl-2.5 pr-1.5"
-                                : idx === 3
-                                ? "pl-3 pr-1.5 border-l border-l-[#d6d3cc]"
-                                : idx === agentProcessCols.length - 1
-                                ? "pl-1.5 pr-0"
-                                : "px-1.5";
-                            return (
-                              <td
-                                key={`${row.id}-${col.key}`}
-                                className={`py-1.5 ${padClass} h-[58px] align-middle ${rowDivider}`}
-                              >
-                                {renderAgentMatrixCell(row.cells[col.key])}
-                              </td>
-                            );
-                          })}
-                        </tr>
-                      );
-                    })}
-                    <tr>
-                      <td className="py-3 pl-0 pr-3 font-bold text-[13.5px] text-[#52504c] whitespace-nowrap border-r border-r-[#ebe8e1] align-top">
-                        过程口径
-                      </td>
-                      {agentProcessCols.map((col, idx) => {
-                        const padClass =
-                          idx === 0
-                            ? "pl-2.5 pr-2"
-                            : idx === 3
-                            ? "pl-3 pr-2 border-l border-l-[#d6d3cc]"
-                            : idx === agentProcessCols.length - 1
-                            ? "pl-2 pr-0 border-l border-l-[#ebe8e1]"
-                            : "px-2 border-l border-l-[#ebe8e1]";
-                        return (
-                          <td
-                            key={`desc-${col.step}`}
-                            className={`py-3 ${padClass} align-top text-[12.5px] text-[#52504c] leading-[1.58]`}
-                          >
+                            </span>
+                            <span
+                              className={`text-[11.5px] font-semibold ${
+                                isSupported ? "text-[#1a365d]" : "text-[#52504c]"
+                              }`}
+                            >
+                              · {col.statusTag}
+                            </span>
+                          </div>
+                          <p className="text-[13px] text-[#52504c] leading-[1.55]">
                             {col.desc}
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              </div>
-              <p className="report-no-underline text-[13.5px] text-[#52504c] leading-relaxed tabular-nums">
-                {highlightNumbers(
-                  "注：横轴 01–05 为识别过程信号，纵轴为三类最终定性结果；「业绩刷子、奖励刷子」已依托 01–03 过程稳定自动判定，04–05 关联特征补齐中；「代理打负」隐蔽性强，已转入下方五维专项建模。"
-                )}
-              </p>
-            </div>
-
-        {/* 下半部分：结果 03「代理打负」专项展开 */}
-        <div className="report-module-stack">
-          <ReportSubmoduleHeader
-            title={
-              <span className="inline-flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                <span className="text-[#141413] font-bold">结果专项</span>
-                <span>研究「代理打负」识别模型</span>
-              </span>
-            }
-            rightContent={
-              <span className="text-[13.5px] text-[#52504c]">
-                定性结果最隐蔽项 · 依托前置过程信号单独建模
-              </span>
-            }
-          />
-
-          <div className="space-y-2.5">
-            <div className="text-[14px] font-semibold text-[#52504c]">
-              三类重点研究场景
-            </div>
-            <div className="border-t border-t-[#141413] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch">
-              {negativePlayScenarios.map((sc) => (
-                <div
-                  key={sc.id}
-                  className="py-5 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between gap-3.5"
-                >
-                  <div className="space-y-3.5">
-                    <div className="flex items-baseline gap-2">
-                      <span className={`text-[13.5px] font-bold ${sc.accent}`}>
-                        {sc.id}
-                      </span>
-                      <span className="text-[17px] font-bold text-[#141413]">
-                        {sc.title}
-                      </span>
-                    </div>
-
-                    <div className="bg-transparent py-2 flex items-center justify-between gap-3 text-[14.5px]">
-                      <div className="min-w-0">
-                        <div className="text-[12.5px] text-[#52504c]">会员端 · 赢利侧</div>
-                        <div className="font-bold text-[#141413] mt-0.5 leading-snug">
-                          {sc.memberNode}
+                          </p>
                         </div>
-                      </div>
 
-                      <div className="flex-1 flex flex-col items-center gap-0.5 min-w-[44px] max-w-[100px]" aria-hidden="true">
-                        <span className={`text-[12px] font-semibold ${sc.accent}`}>对冲流向</span>
-                        <div className="w-full flex items-center gap-1">
-                          <span className={`h-[1px] flex-1 ${sc.arrowColor}`} />
-                          <span className={`text-[14px] leading-none font-bold ${sc.accent}`}>
-                            ›
+                        <div
+                          className={`w-[86px] h-[34px] shrink-0 flex items-center justify-center gap-1.5 border ${
+                            isSupported
+                              ? "bg-[#1a365d] border-[#1a365d] text-[#fcfcfb]"
+                              : "bg-[#fcfcfb] border-[#1a365d] text-[#1a365d]"
+                          }`}
+                        >
+                          <AgentHarveyBall status={col.status} size={13} />
+                          <span className="text-[12.5px] font-semibold leading-none whitespace-nowrap">
+                            {isSupported ? "支持" : "可优"}
                           </span>
                         </div>
                       </div>
-
-                      <div className="min-w-0 text-right">
-                        <div className="text-[12.5px] text-[#52504c]">代理端 · 佣金侧</div>
-                        <div className={`font-bold mt-0.5 leading-snug ${sc.agentTone}`}>
-                          {sc.agentNode}
-                        </div>
-                      </div>
-                    </div>
-
-                    <p className="text-[14px] text-[#262523] leading-[1.64]">
-                      {sc.desc}
-                    </p>
-                  </div>
-
-                  <div className="pt-1 text-[13px] text-[#52504c]">
-                    <span className={`font-semibold mr-1.5 ${sc.accent}`}>取证边界</span>
-                    <span>{sc.boundary}</span>
-                  </div>
+                    );
+                  })}
                 </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-2.5 tabular-nums">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="text-[14.5px] font-bold text-[#141413]">
-                打负识别模型的核心维度（五维信号汇聚判定）
-              </span>
-              <span className="text-[13.5px] text-[#52504c]">
-                单一特征易误杀，须五维特征交叉印证
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_264px] items-stretch border-t border-t-[#141413] border-b border-[#d6d3cc] bg-transparent">
-              <div className="divide-y divide-[#eeebe4] lg:pr-7">
-                {negativePlayDimensions.map((dim) => (
-                  <div
-                    key={dim.step}
-                    className="grid grid-cols-1 sm:grid-cols-[204px_minmax(0,1fr)] gap-x-4 gap-y-1 py-3 items-baseline"
-                  >
-                    <div className="flex items-baseline gap-2 whitespace-nowrap">
-                      <span className="text-[#141413] font-bold text-[13px]">
-                        {dim.step}
-                      </span>
-                      <span className="text-[14.5px] font-bold text-[#141413]">
-                        {dim.title}
-                      </span>
-                      <span className="text-[12.5px] font-medium text-[#66635e]">
-                        · {dim.role}
-                      </span>
-                    </div>
-                    <p className="text-[14px] text-[#262523] leading-[1.6]">
-                      {dim.desc}
-                    </p>
-                  </div>
-                ))}
               </div>
 
-              <div className="bg-transparent py-5 lg:pl-7 flex flex-col justify-center gap-2.5 border-t lg:border-t-0 lg:border-l lg:border-[#ebe8e1] border-[#d6d3cc]">
-                <div className="flex items-center justify-between text-[13px] font-bold text-[#141413]">
-                  <span>五维汇聚 → 交叉判定</span>
+              {/* 中栏：桌面端 SVG 统一汇聚桥接（01–05 统一汇聚后支撑右侧 3 类场景） */}
+              <div className="hidden lg:flex flex-col" aria-hidden="true">
+                <div className="py-2.5 border-b border-[#141413] text-center">
+                  <span className="text-[11.5px] font-bold text-[#1a365d] whitespace-nowrap">
+                    综合支撑
+                  </span>
                 </div>
-                <div className="text-[17px] font-bold text-[#141413] leading-snug">
-                  代理打负异常评分
+
+                <div className="relative flex-1">
+                  <svg
+                    viewBox="0 0 76 360"
+                    preserveAspectRatio="none"
+                    className="w-full h-full block"
+                  >
+                    {/* 01–05 五项维度统一汇聚成主干，并连向已支持的 01 业绩刷子、02 奖励刷子 */}
+                    <path
+                      d="M 0 36 H 24 M 0 108 H 24 M 0 180 H 24 M 0 252 H 24 M 0 324 H 24 M 24 36 V 324 M 24 180 H 48 M 48 180 V 60 H 71 M 48 180 H 71"
+                      fill="none"
+                      stroke="#1a365d"
+                      strokeWidth="1.25"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                    {/* 主干延伸至暂不支持的 03 代理打负（虚线标识当前还不行） */}
+                    <path
+                      d="M 48 180 V 300 H 71"
+                      fill="none"
+                      stroke="#8a857d"
+                      strokeWidth="1.15"
+                      strokeDasharray="3.5 3"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  </svg>
+
+                  {/* 精准落点箭头（不随容器高度拉伸变形） */}
+                  <span className="absolute right-0 top-[16.67%] -translate-y-1/2 text-[#1a365d] text-[13px] font-bold leading-none">
+                    ›
+                  </span>
+                  <span className="absolute right-0 top-[50%] -translate-y-1/2 text-[#1a365d] text-[13px] font-bold leading-none">
+                    ›
+                  </span>
+                  <span className="absolute right-0 top-[83.33%] -translate-y-1/2 text-[#66635e] text-[13px] font-bold leading-none">
+                    ›
+                  </span>
                 </div>
-                <p className="text-[13.5px] text-[#52504c] leading-[1.64]">
-                  高置信组合转入人工专审复核，并用于特征权重校准，达标后启用违规预警。
-                </p>
+              </div>
+
+              {/* 移动端过渡提示 */}
+              <div className="lg:hidden border-t border-[#d6d3cc] bg-[#faf9f6] px-3 py-2 flex items-center justify-center gap-2 text-[12.5px]">
+                <span className="font-bold text-[#1a365d]">01–05 维度共同支撑</span>
+                <span className="text-[#c6c1b8]" aria-hidden="true">→</span>
+                <span className="font-semibold text-[#141413]">以下三类识别场景</span>
+              </div>
+
+              {/* 右栏：三类识别场景及当前支持情况 */}
+              <div className="flex flex-col border-t lg:border-t-0 border-[#ebe8e1]">
+                <div className="py-2.5 lg:pl-4 border-b border-[#141413] flex items-baseline justify-between gap-2">
+                  <span className="text-[13px] font-bold text-[#1a365d] tracking-[0.02em]">
+                    三类识别场景
+                  </span>
+                  <span className="text-[12px] font-medium text-[#52504c]">
+                    当前支持情况
+                  </span>
+                </div>
+
+                <div className="flex-1 flex flex-col divide-y divide-[#ebe8e1]">
+                  {agentIdentifiedOutcomes.map((item) => {
+                    const isActive = item.statusTone === "active";
+                    return (
+                      <div
+                        key={item.id}
+                        className="flex-1 py-4 lg:pl-4 flex flex-col justify-center gap-1.5"
+                      >
+                        <div className="flex items-baseline justify-between gap-2">
+                          <div className="flex items-baseline gap-2">
+                            <span
+                              className={`text-[12.5px] font-bold ${
+                                isActive ? "text-[#1a365d]" : "text-[#52504c]"
+                              }`}
+                            >
+                              {item.step}
+                            </span>
+                            <span className="text-[16px] font-bold text-[#141413]">
+                              {item.label}
+                            </span>
+                          </div>
+                          <span
+                            className={`text-[12px] font-bold whitespace-nowrap ${
+                              isActive ? "text-[#1a365d]" : "text-[#52504c]"
+                            }`}
+                          >
+                            {item.supportState}
+                          </span>
+                        </div>
+
+                        <p className="text-[13px] text-[#52504c] leading-[1.6]">
+                          {item.basis}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
@@ -1048,12 +890,157 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: "[[未解决 · 前置锁定]]：因当前 02 系统审核准确率尚不足以直接定性人审违规，已设定门控条件，待 [[02 机审]]达标后正式解锁启用。",
+            summary: "[[未解决 · 机制已预留]]：当前系统佣金审核准确率尚不足以直接定性人审违规，等到[[系统佣金审核]]达标后即可启动。",
             points: [],
           }}
         />
 
         <AgentWarningGateExhibit />
+      </section>
+
+      {/* ==================== 3.6 代理云盾：重点专项 ==================== */}
+      <section id="section-3.6" className="report-module-stack scroll-mt-18">
+        <ReportSectionHeader
+          title="3.6 代理云盾：重点专项"
+          rightContent={<SectionTrail nodes={AGENT_CLOUD_SHIELD_NODES} currentIndex={5} />}
+        />
+
+        <SubsectionBriefStrip
+          problems={{
+            summary: "[[代理打负]]隐蔽性强且常规单点规则难以识别，集中体现为[[站内站外之间、站内站点之间、同站两条代理线]]三类跨站/跨线对冲套佣场景。",
+            points: [],
+          }}
+          strategies={{
+            summary: "参照会员云盾重点专项模式单列攻坚：围绕[[历史佣金、成员结构、成员关联、成员对打、代理成员关联]]五维特征交叉印证，构建打负异常评分模型。",
+            points: [],
+          }}
+          outcomes={{
+            summary: "[[专项建模中]]：已完成三类场景取证边界梳理与五维信号模型框架设计；高置信组合转入人工专审复核并校准权重，达标后联动 [[3.5 违规预警]]。",
+            points: [],
+          }}
+        />
+
+        <div className="report-subsection-stack">
+          <section id="section-3.6.1" className="scroll-mt-18 report-module-stack">
+            <ReportSubsectionHeader
+              title="3.6.1 打负专项：研究「代理打负」识别模型"
+              rightContent={
+                <span className="text-[13.5px] text-[#52504c]">
+                  高隐蔽跨站套佣 · 依托五维特征信号单独建模
+                </span>
+              }
+            />
+
+            <div className="space-y-2.5">
+              <div className="text-[14px] font-semibold text-[#52504c]">
+                三类重点研究场景
+              </div>
+              <div className="border-t border-t-[#141413] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch">
+                {negativePlayScenarios.map((sc) => (
+                  <div
+                    key={sc.id}
+                    className="py-5 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between gap-3.5"
+                  >
+                    <div className="space-y-3.5">
+                      <div className="flex items-baseline gap-2">
+                        <span className={`text-[13.5px] font-bold ${sc.accent}`}>
+                          {sc.id}
+                        </span>
+                        <span className="text-[17px] font-bold text-[#141413]">
+                          {sc.title}
+                        </span>
+                      </div>
+
+                      <div className="bg-transparent py-2 flex items-center justify-between gap-3 text-[14.5px]">
+                        <div className="min-w-0">
+                          <div className="text-[12.5px] text-[#52504c]">会员端 · 赢利侧</div>
+                          <div className="font-bold text-[#141413] mt-0.5 leading-snug">
+                            {sc.memberNode}
+                          </div>
+                        </div>
+
+                        <div className="flex-1 flex flex-col items-center gap-0.5 min-w-[44px] max-w-[100px]" aria-hidden="true">
+                          <span className={`text-[12px] font-semibold ${sc.accent}`}>对冲流向</span>
+                          <div className="w-full flex items-center gap-1">
+                            <span className={`h-[1px] flex-1 ${sc.arrowColor}`} />
+                            <span className={`text-[14px] leading-none font-bold ${sc.accent}`}>
+                              ›
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="min-w-0 text-right">
+                          <div className="text-[12.5px] text-[#52504c]">代理端 · 佣金侧</div>
+                          <div className={`font-bold mt-0.5 leading-snug ${sc.agentTone}`}>
+                            {sc.agentNode}
+                          </div>
+                        </div>
+                      </div>
+
+                      <p className="text-[14px] text-[#262523] leading-[1.64]">
+                        {sc.desc}
+                      </p>
+                    </div>
+
+                    <div className="pt-1 text-[13px] text-[#52504c]">
+                      <span className={`font-semibold mr-1.5 ${sc.accent}`}>取证边界</span>
+                      <span>{sc.boundary}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2.5 tabular-nums">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="text-[14.5px] font-bold text-[#141413]">
+                  打负识别模型的核心维度（五维信号汇聚判定）
+                </span>
+                <span className="text-[13.5px] text-[#52504c]">
+                  单一特征易误杀，须五维特征交叉印证
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_264px] items-stretch border-t border-t-[#141413] border-b border-[#d6d3cc] bg-transparent">
+                <div className="divide-y divide-[#eeebe4] lg:pr-7">
+                  {negativePlayDimensions.map((dim) => (
+                    <div
+                      key={dim.step}
+                      className="grid grid-cols-1 sm:grid-cols-[204px_minmax(0,1fr)] gap-x-4 gap-y-1 py-3 items-baseline"
+                    >
+                      <div className="flex items-baseline gap-2 whitespace-nowrap">
+                        <span className="text-[#141413] font-bold text-[13px]">
+                          {dim.step}
+                        </span>
+                        <span className="text-[14.5px] font-bold text-[#141413]">
+                          {dim.title}
+                        </span>
+                        <span className="text-[12.5px] font-medium text-[#66635e]">
+                          · {dim.role}
+                        </span>
+                      </div>
+                      <p className="text-[14px] text-[#262523] leading-[1.6]">
+                        {dim.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="bg-transparent py-5 lg:pl-7 flex flex-col justify-center gap-2.5 border-t lg:border-t-0 lg:border-l lg:border-[#ebe8e1] border-[#d6d3cc]">
+                  <div className="flex items-center justify-between text-[13px] font-bold text-[#141413]">
+                    <span>五维汇聚 → 交叉判定</span>
+                  </div>
+                  <div className="text-[17px] font-bold text-[#141413] leading-snug">
+                    代理打负异常评分
+                  </div>
+                  <p className="text-[13.5px] text-[#52504c] leading-[1.64]">
+                    高置信组合转入人工专审复核，并用于特征权重校准，达标后启用违规预警。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
       </section>
     </div>
   );

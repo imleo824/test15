@@ -1,5 +1,4 @@
 import React from "react";
-import { ReportTableFrame } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 /* -------------------------------------------------------------------------- */
@@ -12,7 +11,6 @@ interface DispatchPillar {
   tag: string;
   before: string;
   now: string;
-  meta: string[];
 }
 
 const dispatchPillars: DispatchPillar[] = [
@@ -22,7 +20,6 @@ const dispatchPillars: DispatchPillar[] = [
     tag: "随机打散",
     before: "线下人工分配，容易出现固定人员长期对接固定代理线的情况。",
     now: "全部改为[[系统随机分配]]，取消人工指定与线下分单。",
-    meta: ["派单入口：系统统一分配", "取消项：群内点名与表格分单"],
   },
   {
     id: "02",
@@ -30,57 +27,13 @@ const dispatchPillars: DispatchPillar[] = [
     tag: "回避关联",
     before: "无连续派单限制，存在熟人照顾与廉洁隐患。",
     now: "强制执行[[同代理不连审]]规则（同一代理不连续派给同一个人审核），打断固定对应关系。",
-    meta: ["约束口径：自动屏蔽上期经办人", "目标：打破固定一对一对接"],
   },
   {
     id: "03",
     item: "修改留痕",
     tag: "限权可溯",
     before: "派单调整、更换审核人或状态修改多在群聊口头处理，缺少统一权限限制与依据记录，事后难溯源。",
-    now: "[[严格控制修改审核人权限]]（仅限授权管理角色），所有派单调整、改派与参数修改[[线上全程留痕]]，强制记录原/新审核人、修改人、时间及原因。",
-    meta: ["权限：仅授权管理角色", "留痕：原/新审核人 · 修改人 · 时间 · 原因"],
-  },
-];
-
-interface DispatchExample {
-  scene: string;
-  context: string;
-  before: string;
-  now: string;
-  trace: string;
-  highlight?: boolean;
-}
-
-const dispatchExamples: DispatchExample[] = [
-  {
-    scene: "例 1 · 固定代理线月度佣金",
-    context: "代理 AG_102（月佣金 28.5 万）连续 3 个结算期提交佣金审核",
-    before: "由专岗甲连续 3 期固定对接审核，易形成熟人对应关系，存在放松审核尺度的隐患。",
-    now: "系统在专岗池（甲/乙/丙/丁）内[[随机分配]]并屏蔽上期经办人，打断固定对应。",
-    trace: "甲 → 丙 → 乙",
-    highlight: true,
-  },
-  {
-    scene: "例 2 · 同代理短时连续申审",
-    context: "代理 AG_215 15 分钟内连续提交 2 笔佣金/奖励单，第 1 笔刚由专岗甲审结",
-    before: "按原对接范围或人工顺延继续分给专岗甲连续处理，同人连审缺乏交叉制约。",
-    now: "第 2 笔触发[[同代理不连审]]规则，系统自动跳过甲，在其余合格在岗人员中随机派给[[专岗丙]]独立核验。",
-    trace: "跳过甲 → 丙",
-    highlight: true,
-  },
-  {
-    scene: "例 3 · 月初集中出单分流",
-    context: "月初结算高峰 6 人在线，代理 AG_309 涉及跨站成员关联复核",
-    before: "线下群聊或表格点名派单，易集中派向个别熟手或原对接人，流转与经办记录难追溯。",
-    now: "取消群内点名，由系统从合格池随机派单并[[跳过上轮审核人丁]]，派单轨迹与经办记录[[线上全程留痕]]。",
-    trace: "跳过丁 → 随机",
-  },
-  {
-    scene: "例 4 · 异常离岗改派审核人",
-    context: "专岗丙突发离岗，需将其名下待审代理单 AG_418 变更审核人",
-    before: "组内私下在群里转单或随意口头更换审核人，无权限校验，变更轨迹无留痕可查。",
-    now: "普通岗位无权更改审核人；由授权管理岗在后台提交改派并填写原因，系统重派并[[同步留痕原/新审核人及修改人]]。",
-    trace: "授权改派 · 全留痕",
+    now: "[[仅限授权管理修改审核人]]，所有改派[[线上全程留痕]]，记录原/新审核人、时间及原因。",
   },
 ];
 
@@ -221,7 +174,7 @@ export const AgentDispatchExhibit: React.FC = () => {
         {dispatchPillars.map((pillar) => (
           <div
             key={pillar.id}
-            className="py-5 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between gap-4"
+            className="py-5 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col"
           >
             <div className="space-y-3.5">
               <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#eeebe4]">
@@ -254,61 +207,8 @@ export const AgentDispatchExhibit: React.FC = () => {
                 </div>
               </div>
             </div>
-
-            <div className="pt-2.5 border-t border-[#eeebe4] space-y-1 text-[12.5px] text-[#52504c] leading-[1.55]">
-              {pillar.meta.map((line) => (
-                <div key={line}>{line}</div>
-              ))}
-            </div>
           </div>
         ))}
-      </div>
-
-      {/* 三、派单前后对比示例（增加路径摘要列） */}
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h5 className="report-exhibit-title">派单机制前后对比示例</h5>
-          <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">
-            脱敏示意 · 对比「线下人工分单」与「系统随机 + 权限留痕」
-          </span>
-        </div>
-
-        <ReportTableFrame>
-          <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[880px] tabular-nums">
-            <thead>
-              <tr>
-                <th className="w-[17%]">对比场景</th>
-                <th className="w-[22%]">代理与审核情境</th>
-                <th className="w-[23%]">原来做法</th>
-                <th className="w-[26%]">现在机制</th>
-                <th className="w-[12%] text-right">流转轨迹</th>
-              </tr>
-            </thead>
-            <tbody>
-              {dispatchExamples.map((ex) => (
-                <tr key={ex.scene}>
-                  <td className={`align-top font-bold whitespace-nowrap ${ex.highlight ? "text-[#1a365d]" : "text-[#141413]"}`}>
-                    {ex.scene}
-                  </td>
-                  <td className="align-top text-[#262523] leading-[1.62]">
-                    {highlightNumbers(ex.context)}
-                  </td>
-                  <td className="align-top text-[#52504c] leading-[1.62]">
-                    {highlightNumbers(ex.before)}
-                  </td>
-                  <td className="align-top text-[#141413] leading-[1.62]">
-                    {highlightNumbers(ex.now)}
-                  </td>
-                  <td className="align-top text-right whitespace-nowrap">
-                    <span className={`text-[13px] font-bold ${ex.highlight ? "text-[#1a365d]" : "text-[#141413]"}`}>
-                      {ex.trace}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </ReportTableFrame>
       </div>
     </div>
   );
@@ -324,7 +224,6 @@ interface ManualPillar {
   tag: string;
   before: string;
   now: string;
-  details: Array<{ label: string; value: string }>;
 }
 
 const manualPillars: ManualPillar[] = [
@@ -334,11 +233,6 @@ const manualPillars: ManualPillar[] = [
     tag: "线上留痕",
     before: "线下逐个记录每个代理下级的风控明细，月底依赖人工汇总，耗时长且难回查。",
     now: "改由[[线上系统直接记录与留痕]]，取消月底人工汇总，支持随时回查。",
-    details: [
-      { label: "记录位置", value: "审单页面内嵌录入" },
-      { label: "汇总方式", value: "取消月底手工汇总" },
-      { label: "历史回查", value: "按代理随时线上追溯" },
-    ],
   },
   {
     id: "02",
@@ -346,11 +240,6 @@ const manualPillars: ManualPillar[] = [
     tag: "同屏直查",
     before: "线上已有审核数据不全，需另用 Excel 补充核验所需的原始数据。",
     now: "补齐审核所需原始数据并[[统一接入线上页面]]，不再依赖 Excel 导表补数。",
-    details: [
-      { label: "数据供给", value: "核验原始数据全量接入" },
-      { label: "退出工具", value: "告别 Excel 导表补数" },
-      { label: "作业体验", value: "单页内完成核验与留痕" },
-    ],
   },
 ];
 
@@ -436,7 +325,7 @@ export const AgentManualAuditExhibit: React.FC = () => {
         {manualPillars.map((pillar) => (
           <div
             key={pillar.id}
-            className="py-5 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-5"
+            className="py-5 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col"
           >
             <div className="space-y-4">
               <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#eeebe4]">
@@ -469,17 +358,6 @@ export const AgentManualAuditExhibit: React.FC = () => {
                 </div>
               </div>
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-2 pt-3 border-t border-[#eeebe4]">
-              {pillar.details.map((d) => (
-                <div key={d.label}>
-                  <div className="text-[11.5px] text-[#66635e]">{d.label}</div>
-                  <div className="text-[13px] font-semibold text-[#141413] mt-0.5 leading-snug">
-                    {d.value}
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         ))}
       </div>
@@ -494,14 +372,14 @@ export const AgentManualAuditExhibit: React.FC = () => {
 export const AgentWarningGateExhibit: React.FC = () => {
   return (
     <div className="space-y-6 tabular-nums">
-      {/* 一、双轨比对与启用门控机制图 */}
+      {/* 一、双轨比对与预警机制图 */}
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="text-[15.5px] sm:text-[16px] font-bold text-[#141413]">
             机审与人审逐单比对预警机制（预留）
           </span>
           <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">
-            当前处于前置锁定状态 · 待 02 机审与人审口径对齐达标后启用
+            机制已预留 · 等到系统佣金审核达标后即可启动
           </span>
         </div>
 
@@ -510,179 +388,85 @@ export const AgentWarningGateExhibit: React.FC = () => {
             viewBox="0 0 960 198"
             className="w-full h-auto block select-none"
             role="img"
-            aria-label="违规预警机制图：02系统审核判定与03人工审核结果并行输入后逐单比对；经过启用门控（02机审准确率达标且口径对齐）后，对判定高危却人工放行的订单自动标记预警并转入独立复核，结论一致的正常归档，偏差样本回流用于校准02规则。"
+            aria-label="违规预警机制图：系统佣金审核判定与人工审核结果并行输入后逐单比对；等到系统佣金审核达标后即可启动，对判定高危却人工放行的订单自动标记预警并转入独立复核，结论一致的正常归档，偏差样本回流用于校准规则。"
           >
             {/* 输入一 */}
-            <rect x="4" y="16" width="232" height="58" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" />
-            <text x="120" y="39" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <rect x="4" y="16" width="244" height="58" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" />
+            <text x="126" y="39" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               输入一 · 系统侧
             </text>
-            <text x="120" y="60" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              02 系统审核（5 过程 / 3 结果）
+            <text x="126" y="60" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              系统佣金审核判定
             </text>
 
             {/* 输入二 */}
-            <rect x="4" y="96" width="232" height="58" fill="#f5f3ef" stroke="#141413" strokeWidth="1" />
-            <text x="120" y="119" textAnchor="middle" fill="#52504c" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <rect x="4" y="96" width="244" height="58" fill="#f5f3ef" stroke="#141413" strokeWidth="1" />
+            <text x="126" y="119" textAnchor="middle" fill="#52504c" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               输入二 · 人工侧
             </text>
-            <text x="120" y="140" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="126" y="140" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               03 人工审核实际结果
             </text>
 
             {/* 汇入连线 */}
-            <path d="M 236 45 H 274 V 85 H 302" fill="none" stroke="#1a365d" strokeWidth="1" />
-            <path d="M 236 125 H 274 V 85" fill="none" stroke="#141413" strokeWidth="1" />
-            <polygon points="299,81.5 307,85 299,88.5" fill="#141413" />
+            <path d="M 248 45 H 294 V 85 H 335" fill="none" stroke="#1a365d" strokeWidth="1" />
+            <path d="M 248 125 H 294 V 85" fill="none" stroke="#141413" strokeWidth="1" />
+            <polygon points="332,81.5 340,85 332,88.5" fill="#141413" />
 
             {/* 逐单比对节点 */}
-            <rect x="307" y="51" width="168" height="68" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-            <text x="391" y="79" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <rect x="340" y="49" width="204" height="72" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+            <text x="442" y="79" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               逐单偏差比对
             </text>
-            <text x="391" y="101" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+            <text x="442" y="102" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
               识别「判高危却放行」
             </text>
 
-            {/* 虚线进入门控 */}
-            <line x1="475" y1="85" x2="520" y2="85" stroke="#52504c" strokeWidth="1" strokeDasharray="4 3" />
-            <polygon points="517,81.5 525,85 517,88.5" fill="#52504c" />
-
-            {/* 启用门控 */}
-            <rect x="525" y="24" width="128" height="122" fill="#f5f3ef" stroke="#52504c" strokeWidth="1" strokeDasharray="5 3" />
-            <text x="589" y="56" textAnchor="middle" fill="#52504c" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              启用门控
+            {/* 出口 1：触发预警（待系统佣金审核达标后启动） */}
+            <path d="M 544 85 H 596 V 53 H 647" fill="none" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
+            <polygon points="644,49.5 652,53 644,56.5" fill="#1a365d" />
+            <text x="622" y="44" textAnchor="middle" fill="#1a365d" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              高危放行
             </text>
-            <line x1="549" y1="68" x2="629" y2="68" stroke="#d6d3cc" strokeWidth="1" />
-            <text x="589" y="88" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              02 机审达标
-            </text>
-            <text x="589" y="107" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
-              与人审口径对齐
-            </text>
-            <text x="589" y="129" textAnchor="middle" fill="#66635e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
-              （当前锁定中）
-            </text>
-
-            {/* 出口 1：触发预警 */}
-            <path d="M 653 56 H 704" fill="none" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
-            <polygon points="701,52.5 709,56 701,59.5" fill="#1a365d" />
-            <rect x="709" y="24" width="247" height="58" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" strokeDasharray="5 3" />
-            <text x="832.5" y="48" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <rect x="652" y="22" width="304" height="62" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" strokeDasharray="5 3" />
+            <text x="804" y="48" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               标记预警 → 独立复核队列
             </text>
-            <text x="832.5" y="68" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
-              拦截漏审、错放或人为违规放行
+            <text x="804" y="69" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+              系统佣金审核达标后即可启动复核拦截
             </text>
 
             {/* 出口 2：一致结案 */}
-            <path d="M 653 118 H 704" fill="none" stroke="#8a857d" strokeWidth="1" />
-            <polygon points="701,114.5 709,118 701,121.5" fill="#8a857d" />
-            <rect x="709" y="96" width="247" height="50" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
-            <text x="832.5" y="126" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <path d="M 544 85 H 596 V 121 H 647" fill="none" stroke="#8a857d" strokeWidth="1" />
+            <polygon points="644,117.5 652,121 644,124.5" fill="#8a857d" />
+            <text x="622" y="137" textAnchor="middle" fill="#52504c" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              判定一致
+            </text>
+            <rect x="652" y="96" width="304" height="50" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
+            <text x="804" y="126" textAnchor="middle" fill="#52504c" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               结论一致 → 正常归档结案
             </text>
 
             {/* 底部反馈闭环 */}
-            <path d="M 391 119 V 176 H 120 V 80" fill="none" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 3" />
-            <polygon points="116.5,82 120,74 123.5,82" fill="#8a857d" />
-            <text x="255" y="170" textAnchor="middle" fill="#52504c" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
-              偏差样本持续回流，校准 02 系统审核特征权重与阈值
+            <path d="M 442 121 V 176 H 126 V 80" fill="none" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 3" />
+            <polygon points="122.5,82 126,74 129.5,82" fill="#8a857d" />
+            <text x="284" y="170" textAnchor="middle" fill="#52504c" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+              偏差样本持续回流，校准系统佣金审核特征权重与阈值
             </text>
           </svg>
         </div>
       </div>
 
-      {/* 二、机审 × 人审 2×2 判定矩阵 */}
-      <div className="space-y-2.5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <span className="text-[14.5px] sm:text-[15px] font-bold text-[#141413]">
-            比对触发判定矩阵（02 机审结论 × 03 人审结果）
-          </span>
-          <span className="text-[13px] text-[#52504c]">
-            仅「判高危却人工放行」触发预警，避免噪音打扰
-          </span>
-        </div>
-
-        <ReportTableFrame>
-          <table className="w-full min-w-[640px] border-collapse table-fixed border-t border-t-[#141413] border-b border-b-[#141413] tabular-nums">
-            <colgroup>
-              <col className="w-[26%]" />
-              <col className="w-[37%]" />
-              <col className="w-[37%]" />
-            </colgroup>
-            <thead>
-              <tr className="border-b border-b-[#141413]">
-                <th className="py-2.5 pl-0 pr-3 text-left text-[13px] font-bold text-[#52504c] border-r border-r-[#ebe8e1]">
-                  02 机审 ╲ 03 人审
-                </th>
-                <th className="py-2.5 px-4 text-left text-[13.5px] font-bold text-[#141413] border-r border-r-[#ebe8e1]">
-                  人审拦截 / 扣佣
-                </th>
-                <th className="py-2.5 pl-4 pr-0 text-left text-[13.5px] font-bold text-[#141413]">
-                  人审直接放行
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-b border-b-[#eeebe4]">
-                <td className="py-4 pl-0 pr-3 align-middle border-r border-r-[#ebe8e1]">
-                  <div className="text-[14.5px] font-bold text-[#1a365d]">机审判定高危</div>
-                  <div className="text-[12.5px] text-[#52504c] mt-0.5">疑似刷子 / 代理打负</div>
-                </td>
-                <td className="py-4 px-4 align-middle border-r border-r-[#ebe8e1]">
-                  <div className="text-[14px] font-semibold text-[#141413]">结论一致 · 正常结案</div>
-                  <div className="text-[12.5px] text-[#52504c] mt-1">
-                    机审与人审同时命中风险，作为正向有效样本沉淀。
-                  </div>
-                </td>
-                <td className="py-4 pl-4 pr-3 align-middle bg-[#f6f8fb] border border-dashed border-[#1a365d]">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="text-[14.5px] font-bold text-[#1a365d]">
-                      触发预警 · 转独立复核
-                    </span>
-                    <span className="text-[12px] font-semibold text-[#1a365d]">
-                      待解锁后生效
-                    </span>
-                  </div>
-                  <div className="text-[12.5px] text-[#262523] mt-1 leading-[1.6]">
-                    自动打标并推送复核队列，排查漏审、错放或人为违规放行。
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td className="py-4 pl-0 pr-3 align-middle border-r border-r-[#ebe8e1]">
-                  <div className="text-[14.5px] font-bold text-[#141413]">机审常规无异常</div>
-                  <div className="text-[12.5px] text-[#52504c] mt-0.5">未触发高危特征</div>
-                </td>
-                <td className="py-4 px-4 align-middle border-r border-r-[#ebe8e1]">
-                  <div className="text-[14px] font-semibold text-[#141413]">人审从严 · 回流校准</div>
-                  <div className="text-[12.5px] text-[#52504c] mt-1">
-                    不判定违规，作为盲区样本回流优化 02 特征维度与权重。
-                  </div>
-                </td>
-                <td className="py-4 pl-4 pr-0 align-middle">
-                  <div className="text-[14px] font-semibold text-[#52504c]">结论一致 · 正常结案</div>
-                  <div className="text-[12.5px] text-[#66635e] mt-1">
-                    双方均无风险预警信号，按常规结算流程放行归档。
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </ReportTableFrame>
-      </div>
-
-      {/* 三、当前状态与解锁条件底栏 */}
+      {/* 二、当前状态与启动条件底栏 */}
       <div className="border-t border-t-[#d6d3cc] border-b border-b-[#141413] py-4 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
         <div className="pb-3 md:pb-0 md:pr-6">
           <div className="text-[12px] font-semibold text-[#66635e]">当前状态</div>
-          <div className="text-[14.5px] font-bold text-[#141413] mt-1">前置锁定 · 机制已预留</div>
+          <div className="text-[14.5px] font-bold text-[#141413] mt-1">机制已预留 · 暂未启动</div>
         </div>
         <div className="py-3 md:py-0 md:px-6">
-          <div className="text-[12px] font-semibold text-[#66635e]">解锁前提</div>
+          <div className="text-[12px] font-semibold text-[#66635e]">启动条件</div>
           <div className="text-[14.5px] font-bold text-[#1a365d] mt-1">
-            02 系统审核达标并与人审口径对齐
+            等到系统佣金审核达标后即可启动
           </div>
         </div>
         <div className="pt-3 md:pt-0 md:pl-6">

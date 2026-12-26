@@ -90,13 +90,21 @@ const StageBlock: React.FC<{
           className={`border-t border-t-[#141413] ${
             isProblem ? "border-b border-b-[#d6d3cc]" : ""
           } grid grid-cols-1 items-stretch ${
-            block.points.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
-          } divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]`}
+            block.points.length === 2
+              ? "md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]"
+              : block.points.length === 4
+                ? "md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 lg:divide-x divide-[#ebe8e1]"
+                : "md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]"
+          }`}
         >
           {block.points.map((pt, idx) => (
             <div
               key={pt.label}
-              className="py-4 sm:py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col gap-2"
+              className={
+                block.points.length === 4
+                  ? "py-4 sm:py-5 md:px-4 lg:px-5 first:lg:pl-0 last:lg:pr-0 flex flex-col gap-2"
+                  : "py-4 sm:py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col gap-2"
+              }
             >
               <div
                 className={`text-[15.5px] sm:text-[16px] font-bold leading-snug ${
