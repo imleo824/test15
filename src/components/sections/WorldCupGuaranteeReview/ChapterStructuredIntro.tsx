@@ -278,12 +278,14 @@ export interface SubsectionBriefStripProps {
   problems: ConciseStageBlock;
   strategies: ConciseStageBlock;
   outcomes: ConciseStageBlock;
+  strategiesExtra?: React.ReactNode;
 }
 
 export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
   problems,
   strategies,
   outcomes,
+  strategiesExtra,
 }) => {
   const rows: Array<{
     label: string;
@@ -292,6 +294,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
     pointLabelClass: string;
     pointTextClass: string;
     block: ConciseStageBlock;
+    extra?: React.ReactNode;
   }> = [
     {
       label: "本节结论",
@@ -316,6 +319,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
       pointLabelClass: "text-[#1a365d]",
       pointTextClass: "text-[#262523]",
       block: strategies,
+      extra: strategiesExtra,
     },
   ];
 
@@ -357,6 +361,12 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
                     {highlightNumbers(pt.text)}
                   </p>
                 ))}
+              </div>
+            )}
+
+            {row.extra && (
+              <div className="pt-1.5">
+                {row.extra}
               </div>
             )}
           </div>

@@ -209,9 +209,6 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               <text x="842" y="85" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 确认无误 → 放行出款
               </text>
-              <text x="842" y="103" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
-                （进入 05 巡检）
-              </text>
 
               {/* 04 复审 -> 放款前截停（文字分置 y=164 线上下，居中于 x=726..958 空白带） */}
               <path d="M 690 126 H 726 V 164 H 952" fill="none" stroke="#141413" strokeWidth="1" />
@@ -267,111 +264,128 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </span>
         </div>
 
-        <div className="space-y-0">
-          {/* 上半区：三阶段演进主轴（开放纸面，去嵌叠） */}
-          <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
-            {/* 阶段 01 */}
-            <div className="py-5 md:pr-6 flex flex-col justify-between gap-3">
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-[#52504c]">
+        <p className="text-[14.5px] text-[#262523] leading-[1.68]">
+          {highlightNumbers(
+            "这一演进的核心目标始终是[[降低损失]]与[[提升人效]]——当系统能够准确识别后，不仅[[取消事后质检]]，连[[事前复审]]也不再需要；命中订单直接强制挂起，交由[[高级别角色]]处理。"
+          )}
+        </p>
+
+        <div className="border-t border-t-[#141413] border-b border-b-[#141413] pt-7 pb-0">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)_168px_minmax(0,1fr)] items-end gap-0">
+            {/* 柱 01：事后质检（最矮 · 过去） */}
+            <div className="lg:min-h-[178px] bg-[#f4f2ee] border-t-2 border-t-[#9c968c] border-x border-x-[#d6d3cc] p-5 flex flex-col justify-between gap-4">
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2 text-[12px] font-semibold text-[#52504c]">
                   <span>阶段 01 · 过去</span>
-                  <span className="text-[#52504c]">已经损失</span>
+                  <span>已经损失</span>
                 </div>
-                <div className="text-[20px] font-bold text-[#52504c] tracking-tight">事后质检</div>
-                <p className="text-[14px] text-[#52504c] leading-relaxed">
+                <div className="text-[21px] font-bold text-[#52504c] tracking-tight leading-tight pt-0.5">
+                  事后质检
+                </div>
+                <p className="text-[13.5px] text-[#52504c] leading-[1.55]">
                   放款后再追查异常
                 </p>
               </div>
-              <div className="pt-1 flex items-baseline justify-between text-[13.5px]">
-                <span className="text-[#66635e]">驱动主体</span>
-                <strong className="font-semibold text-[#52504c]">人工复核</strong>
+              <div className="pt-2.5 border-t border-[#d6d3cc] space-y-1.5 text-[12.5px]">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[#66635e]">人力环节</span>
+                  <span className="font-medium text-[#52504c]">事后抽查</span>
+                </div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[#66635e]">驱动主体</span>
+                  <strong className="font-semibold text-[#52504c]">人工复核</strong>
+                </div>
               </div>
             </div>
 
-            {/* 阶段 02（当前） */}
-            <div className="py-5 md:px-6 flex flex-col justify-between gap-3">
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2 text-[13px] font-bold text-[#1a365d]">
+            {/* 过渡 01 → 02 */}
+            <div className="py-3 lg:py-0 lg:px-1.5 lg:pb-16 flex flex-col items-center justify-center">
+              <div className="hidden lg:flex items-center w-full" aria-hidden="true">
+                <span className="h-[1px] flex-1 bg-[#9c968c]" />
+                <span className="w-0 h-0 border-y-[4px] border-y-transparent border-l-[6px] border-l-[#9c968c]" />
+              </div>
+              <div className="flex lg:hidden flex-col items-center" aria-hidden="true">
+                <span className="w-[1px] h-5 bg-[#9c968c]" />
+                <span className="w-0 h-0 border-x-[4px] border-x-transparent border-t-[6px] border-t-[#9c968c]" />
+              </div>
+            </div>
+
+            {/* 柱 02：事前复审（居中 · 当前） */}
+            <div className="lg:min-h-[228px] bg-[#fcfcfb] border-t-2 border-t-[#1a365d] border-x border-x-[#1a365d]/45 p-5 flex flex-col justify-between gap-4">
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2 text-[12px] font-bold text-[#1a365d]">
                   <span>阶段 02 · 当前</span>
                   <span>降低损失</span>
                 </div>
-                <div className="text-[20px] font-bold text-[#141413] tracking-tight">事前复审</div>
-                <p className="text-[14px] text-[#262523] leading-relaxed">
-                  放款前人工复核拦截
-                </p>
-              </div>
-              <div className="pt-1 flex items-baseline justify-between text-[13.5px]">
-                <span className="text-[#66635e]">驱动主体</span>
-                <strong className="font-bold text-[#1a365d]">人工复核（达标切换 →）</strong>
-              </div>
-            </div>
-
-            {/* 阶段 03（目标） */}
-            <div className="py-5 md:pl-6 flex flex-col justify-between gap-3">
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2 text-[13px] font-bold text-[#1a365d]">
-                  <span>阶段 03 · 长期目标</span>
-                  <span>降低损失</span>
+                <div className="text-[22px] font-bold text-[#141413] tracking-tight leading-tight pt-0.5">
+                  事前复审
                 </div>
-                <div className="text-[20px] font-bold text-[#1a365d] tracking-tight">事前拦截</div>
-                <p className="text-[14px] text-[#141413] font-medium leading-relaxed">
-                  命中后直接强制挂起
+                <p className="text-[13.5px] text-[#262523] leading-[1.55]">
+                  放款前二次人工复核拦截
                 </p>
               </div>
-              <div className="pt-1 flex items-baseline justify-between text-[13.5px]">
-                <span className="text-[#52504c]">驱动主体</span>
-                <strong className="font-bold text-[#1a365d]">系统拦截</strong>
+              <div className="pt-2.5 border-t border-[#d6d3cc] space-y-1.5 text-[12.5px]">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[#52504c]">人力环节</span>
+                  <span className="font-semibold text-[#141413]">仍需事前复审</span>
+                </div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[#52504c]">驱动主体</span>
+                  <strong className="font-bold text-[#1a365d]">系统策略+人工复审</strong>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* 下半区：单一阈值锚点 + 两项终局变更 */}
-          <div className="bg-transparent pt-6 pb-2 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
-            {/* 左列：核心切换门槛 */}
-            <div className="lg:col-span-4 space-y-2.5">
-              <div className="text-[13.5px] font-semibold text-[#52504c]">
-                切换门槛 · 阶段 02 → 03
-              </div>
-              <div className="text-[40px] sm:text-[44px] font-bold text-[#1a365d] leading-none tracking-tight">
+            {/* 过渡 02 → 03（核心切换门槛：违规确认准确率 ≥ 70%） */}
+            <div className="py-4 lg:py-0 lg:px-3 lg:pb-12 flex flex-col items-center justify-center text-center gap-1">
+              <span className="text-[11.5px] font-bold tracking-[0.04em] text-[#1a365d]">
+                02 → 03 切换条件
+              </span>
+              <div className="text-[30px] sm:text-[32px] font-bold text-[#1a365d] leading-none tracking-tight pt-0.5">
                 ≥ 70%
               </div>
-              <div className="text-[15px] font-bold text-[#141413] pt-0.5">
+              <div className="text-[13px] font-bold text-[#141413] leading-snug">
                 违规确认准确率
               </div>
-              <p className="text-[14px] text-[#52504c] leading-[1.65]">
-                持续校准复审命中质量；指标稳定达标后，切换至系统前置拦截。
-              </p>
+              <div className="text-[11.5px] text-[#52504c] leading-[1.35]">
+                持续校准稳定达标
+              </div>
+              <div className="hidden lg:flex items-center w-full pt-2" aria-hidden="true">
+                <span className="h-[1.5px] flex-1 bg-[#1a365d]" />
+                <span className="w-0 h-0 border-y-[4.5px] border-y-transparent border-l-[7px] border-l-[#1a365d]" />
+              </div>
+              <div className="flex lg:hidden flex-col items-center pt-1" aria-hidden="true">
+                <span className="w-[1.5px] h-5 bg-[#1a365d]" />
+                <span className="w-0 h-0 border-x-[4.5px] border-x-transparent border-t-[7px] border-t-[#1a365d]" />
+              </div>
             </div>
 
-            {/* 右列：达标后的两项变化 */}
-            <div className="lg:col-span-8 divide-y divide-[#ebe8e1]">
-              <div className="pb-5 grid grid-cols-1 sm:grid-cols-[112px_minmax(0,1fr)] gap-2 sm:gap-6 items-baseline">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-[13.5px] font-bold text-[#1a365d]">01</span>
-                  <span className="text-[15.5px] font-bold text-[#141413]">流程调整</span>
+            {/* 柱 03：事前拦截（最高 · 长期目标） */}
+            <div className="lg:min-h-[282px] bg-[#1a365d] border-t-2 border-t-[#141413] border-x border-x-[#1a365d] p-5 text-[#fcfcfb] flex flex-col justify-between gap-4">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2 text-[12px] font-semibold text-[#dbe4f0]">
+                  <span>阶段 03 · 长期目标</span>
+                  <span>降损 · 提效</span>
                 </div>
-                <div className="space-y-1">
-                  <div className="text-[15px] font-semibold text-[#1a365d]">
-                    不再转入人工复审，直接强制挂起
-                  </div>
-                  <p className="text-[14.5px] text-[#262523] leading-[1.7]">
-                    同类命中订单由系统直接挂起处置，减少重复人工复核。
-                  </p>
+                <div className="text-[23px] font-bold text-[#fcfcfb] tracking-tight leading-tight pt-0.5">
+                  事前拦截
                 </div>
+                <p className="text-[13.5px] text-[#edf2f7] leading-[1.6]">
+                  命中后系统直接强制挂起，直转高级别角色处理。
+                </p>
               </div>
-
-              <div className="pt-5 grid grid-cols-1 sm:grid-cols-[112px_minmax(0,1fr)] gap-2 sm:gap-6 items-baseline">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-[13.5px] font-bold text-[#1a365d]">02</span>
-                  <span className="text-[15.5px] font-bold text-[#141413]">自动质检</span>
+              <div className="pt-2.5 border-t border-[#fcfcfb]/25 space-y-1.5 text-[12.5px]">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[#dbe4f0]">不再需要</span>
+                  <span className="font-semibold text-[#fcfcfb]">事后质检 · 事前复审</span>
                 </div>
-                <div className="space-y-1">
-                  <div className="text-[15px] font-semibold text-[#1a365d]">
-                    由人工抽样转为系统自动全量质检
-                  </div>
-                  <p className="text-[14.5px] text-[#262523] leading-[1.7]">
-                    按既定规则全量运行，减少人工参与；前提是规则准确且无重大盲区。
-                  </p>
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[#dbe4f0]">处置流向</span>
+                  <span className="font-semibold text-[#fcfcfb]">高级别角色处理</span>
+                </div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[#dbe4f0]">驱动主体</span>
+                  <strong className="font-bold text-[#fcfcfb]">系统策略</strong>
                 </div>
               </div>
             </div>
