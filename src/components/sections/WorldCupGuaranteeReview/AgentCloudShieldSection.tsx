@@ -196,7 +196,7 @@ const agentProcessCols: AgentProcessCol[] = [
     title: "拼凑数据",
     group: "supported",
     status: 2,
-    desc: "识别[[小额凑单、突击注册及跨站重复凑数]]等拼凑行为。",
+    desc: "识别[[小额凑单]]、[[突击注册]]及[[跨站重复凑数]]等拼凑行为。",
   },
   {
     key: "memberLink",
@@ -204,7 +204,7 @@ const agentProcessCols: AgentProcessCol[] = [
     title: "成员关联",
     group: "pending",
     status: 1,
-    desc: "排查下级[[设备、IP、收款及行为关联特征]]，定位团伙串联。",
+    desc: "排查下级[[设备]]、[[IP]]、[[收款]]及[[行为关联特征]]，定位团伙串联。",
   },
   {
     key: "agentLink",
@@ -287,7 +287,7 @@ const negativePlayScenarios = [
     agentNode: "内部 B 站拿佣金",
     agentTone: "text-[#1a365d]",
     arrowColor: "bg-[#1a365d]",
-    boundary: "A/B 两站同属内部体系，[[支持跨站设备、IP 与资金关联溯源]]。",
+    boundary: "A/B 两站同属内部体系，支持跨站[[设备]]、[[IP]] 与[[资金关联溯源]]。",
     desc: "赢钱会员与获佣代理分处内部不同站点，通过[[跨站对敲制造负盈利套佣]]。",
   },
   {

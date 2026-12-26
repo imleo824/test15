@@ -46,7 +46,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           points: [],
         }}
         strategies={{
-          summary: "新增[[出款前独立复审环节]]，围绕「[[高危二次止损 + 随机违规稽查]]」双目标推进，强制「[[初审 ≠ 复审]]」且[[复审通过方可出款]]。",
+          summary: "新增[[出款前独立复审环节]]，围绕「[[高危二次止损]] + [[随机违规稽查]]」双目标推进，强制「[[初审 ≠ 复审]]」且[[复审通过方可出款]]。",
           points: [],
         }}
         outcomes={{
@@ -371,7 +371,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   事前拦截
                 </div>
                 <p className="text-[13.5px] text-[#edf2f7] leading-[1.58]">
-                  命中后系统直接强制挂起，直转高级别角色处理。
+                  命中后系统直接<strong className="font-bold text-[#fcfcfb]">强制挂起</strong>，直转<strong className="font-bold text-[#fcfcfb]">高级别角色处理</strong>。
                 </p>
               </div>
               <div className="pt-2.5 border-t border-[#fcfcfb]/25 space-y-1.5 text-[12.5px]">

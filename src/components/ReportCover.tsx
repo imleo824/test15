@@ -21,7 +21,7 @@ export const ReportCover: React.FC = () => {
       id: "1.0",
       role: "组织支撑",
       title: "组织升级",
-      thesis: "[[清退外包、远程与低效人员]]，转为[[场地全职]]并[[按组考核质效]]。",
+      thesis: "[[清退外包]]、[[远程与低效人员]]，转为[[场地全职]]并[[按组考核质效]]。",
     },
     {
       id: "2.0",
@@ -39,7 +39,7 @@ export const ReportCover: React.FC = () => {
       id: "4.0",
       role: "安全底线",
       title: "信息安全",
-      thesis: "按[[四层架构]]管理[[权限、字段与流转]]，[[L0/L1 按计划补齐中]]。",
+      thesis: "按[[四层架构]]管理[[权限]]、[[字段]]与[[流转]]，[[L0/L1 按计划补齐中]]。",
     },
     {
       id: "5.0",
@@ -69,7 +69,7 @@ export const ReportCover: React.FC = () => {
         </div>
 
         <p className="report-no-underline text-[14.5px] sm:text-[16px] text-[#52504c] leading-[1.72] w-full">
-          <strong className="font-semibold text-[#141413] mr-2">汇报主线</strong>
+          <strong className="font-bold text-[#141413] mr-2">汇报主线</strong>
           先明确<strong className="font-bold text-[#141413]">风控理念</strong>（0.1）并汇总<strong className="font-bold text-[#141413]">全年质效</strong>（0.2），再展开<strong className="font-bold text-[#141413]">组织升级</strong>（1.0）、<strong className="font-bold text-[#141413]">云盾审核</strong>（2.0–3.0）与<strong className="font-bold text-[#141413]">安全防线</strong>（4.0），最后明确<strong className="font-bold text-[#141413]">后续主线与目标</strong>（5.0）。
         </p>
       </div>

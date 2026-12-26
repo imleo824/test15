@@ -40,7 +40,7 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "年内提报需求【待补充】个、上线【待补充】个；云盾体系于 Q4 [[已正式投入使用]]，[[人效、时效、质量、系统资产与灵活度]][[五项能力均有突破]]。",
+    "年内提报需求【待补充】个、上线【待补充】个；云盾体系于 Q4 [[已正式投入使用]]，[[人效]]、[[时效]]、[[质量]]、[[系统资产]]与[[灵活度]][[五项能力均有突破]]。",
   points: [],
 };
 

@@ -409,7 +409,7 @@ const coreConcepts: ConceptShiftItem[] = [
     name: "从人工主导，转为系统为主",
     fromLabel: "人工主导",
     toLabel: "系统为主",
-    problemTitle: "过度依赖人数和个人经验，[[标准不统一、风险大、成本高]]。",
+    problemTitle: "过度依赖人数和个人经验，[[标准不统一]]、[[风险大]]、[[成本高]]。",
     whyPoints: [
       {
         num: "01",
@@ -428,7 +428,7 @@ const coreConcepts: ConceptShiftItem[] = [
       },
     ],
     nowPractice:
-      "系统自动识别风险等级，实现[[低风险直出放行、高风险转人工复核]]，并将人工经验[[转化为线上规则]]。",
+      "系统自动识别风险等级，实现[[低风险直出放行]]、[[高风险转人工复核]]，并将人工经验[[转化为线上规则]]。",
   },
   {
     index: "03",

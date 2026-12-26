@@ -28,7 +28,7 @@ export const SpecialProjectsSection: React.FC = () => {
           />
           <SubsectionBriefStrip
             problems={{
-              summary: "团伙跨站作案[[隐蔽性强]]，部分工作室会[[隔离设备、IP 与收款特征]]，[[仅靠单账号或硬关联难以识别]]。",
+              summary: "团伙跨站作案[[隐蔽性强]]，部分工作室会隔离[[设备]]、[[IP]] 与[[收款特征]]，[[仅靠单账号或硬关联难以识别]]。",
               points: [],
             }}
             strategies={{
