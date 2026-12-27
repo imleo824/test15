@@ -14,10 +14,10 @@ interface DefenseLayerRow {
   tierTag: string;
   name: string;
   focus: string;
+  valueStatement: string;
   anchor: string;
   isAccent?: boolean;
   pillars: DefensePillar[];
-  beforeProblem: string;
   surfaceClass: string;
   dividerClass: string;
 }
@@ -25,109 +25,105 @@ interface DefenseLayerRow {
 const DEFENSE_LAYERS: DefenseLayerRow[] = [
   {
     level: "L0",
-    tierTag: "入口 · 源头",
+    tierTag: "源头",
     name: "源头控制",
-    focus: "权限分级管控",
+    focus: "源头不让查",
+    valueStatement: "基于[[实际工作内容]]定范围，在源头[[直接不让查]]无关客户。",
     anchor: "#section-4.1",
     pillars: [
       {
         ref: "01",
         name: "绑定关系鉴权",
-        detail: "按账号标签校验会员归属，仅查名下[[绑定会员]]，非绑定直接拦截",
+        detail: "按岗位标签校验归属，非绑定会员[[系统直接拦截]]。",
         isCore: true,
       },
       {
         ref: "02",
         name: "凭单临时查询",
-        detail: "平时无查询权，[[接单临时开通、完结即收回]]（待工单全面运行后启用）",
+        detail: "平时无权，[[接单临时开通、完结即收回]]（待工单全覆盖后启用）。",
         isPending: true,
       },
     ],
-    beforeProblem:
-      "原权限仅管控「[[具体信息与模块]]」，未限制「[[能查谁]]」，开通模块即可查全站任意会员。",
     surfaceClass: "bg-[#f5f3ef] border-[#d6d3cc] border-l-[3px] border-l-[#66635e]",
     dividerClass: "lg:border-[#ebe8e1]",
   },
   {
     level: "L1",
-    tierTag: "数据 · 口径",
+    tierTag: "集中",
     name: "信息管理",
-    focus: "隔离信息与调权",
+    focus: "集中防漏管",
+    valueStatement: "解决权限与敏感信息[[分散难管、容易漏管]]的问题，集中收口权限与字段。",
     anchor: "#section-4.2",
     pillars: [
       {
         ref: "01",
         name: "敏感信息隔离",
-        detail: "隔离风控等敏感信息与普通业务视图，并统一财务中台等[[跨系统字段与授权标准]]",
+        detail: "[[隔离风控敏感信息]]，并统一财务中台等独立系统的字段与授权标准。",
         isCore: true,
       },
       {
         ref: "02",
-        name: "页面梳理调权",
-        detail: "梳理分散在各模块页面的敏感字段，[[按需补充权限并收回多余查看权]]",
+        name: "分散页面调权",
+        detail: "梳理各模块散落字段，[[补齐漏配权限并收回多余查看权]]。",
       },
     ],
-    beforeProblem:
-      "[[风控信息未隔离]]、多页面分散且权限混乱，财务中台等[[独立系统各自授权维护]]。",
     surfaceClass: "bg-[#fcfcfb] border-[#d6d3cc] border-l-[3px] border-l-[#52504c]",
     dividerClass: "lg:border-[#ebe8e1]",
   },
   {
     level: "L2",
-    tierTag: "过程 · 流转",
+    tierTag: "流转",
     name: "流转管控",
-    focus: "群聊与工单规范",
+    focus: "严防外传泄露",
+    valueStatement: "管住流转渠道，[[不让敏感信息随便传输和外泄]]。",
     anchor: "#section-4.3",
     isAccent: true,
     pillars: [
       {
         ref: "01",
-        name: "冗余群清理",
-        detail: "分类关停 [[20+ 个]]冗余对接群，严格管控群聊敏感截图外发",
+        name: "关停冗余群聊",
+        detail: "分类关停 [[20+ 个]]冗余群，[[禁止在群内传输敏感截图与资料]]。",
       },
       {
         ref: "02",
-        name: "高敏转工单",
-        detail: "[[7 项高敏审批流程]]全面转入后台工单，审核与放行[[全程线上留痕]]",
+        name: "高敏转后台工单",
+        detail: "[[7 项高敏审批]]全部转入后台工单，[[全程线上留痕]]。",
         isCore: true,
       },
     ],
-    beforeProblem:
-      "高敏审批长期依赖[[群聊发送截图与口头核对]]，既衍生无效群单又[[缺少隔离与留痕]]。",
     surfaceClass: "bg-[#f6f8fb] border-[#d6dde8] border-l-[3px] border-l-[#1a365d]",
     dividerClass: "lg:border-[#dde3ec]",
   },
   {
     level: "L3",
-    tierTag: "日常 · 监督",
+    tierTag: "震慑",
     name: "独立监督",
-    focus: "专人日常巡检",
+    focus: "巡检盯防持权人",
+    valueStatement: "靠专人巡检形成[[震慑]]，重点盯防[[工作必须有权限、但可能利用职务之便违规]]的人。",
     anchor: "#section-4.4",
     isAccent: true,
     pillars: [
       {
         ref: "01",
         name: "敏感操作日巡",
-        detail: "敏感组每日核查[[明文查看]]、异常导出、规则改参及[[异常 IP 访问]]",
+        detail: "每日核查持权岗位[[明文查看、异常导出、改参及异常 IP]]。",
         isCore: true,
       },
       {
         ref: "02",
-        name: "专项违规稽查",
-        detail: "稽查组复核错派与违规放行，覆盖[[忠诚度测试]]与[[敏感词告警]]",
+        name: "违规稽查追责",
+        detail: "复核错派与违规放行，结合[[忠诚度测试与敏感词告警]]追责。",
       },
     ],
-    beforeProblem:
-      "[[缺少独立日常巡检]]，越权查数、错派反弹与内部违规操作难以及时发现。",
     surfaceClass: "bg-[#f6f8fb] border-[#cfd7e3] border-l-[3px] border-l-[#1a365d]",
     dividerClass: "lg:border-[#d6dde8]",
   },
 ];
 
 const LAYER_BRIDGES = [
-  { label: "限制能查谁 → 隔离并理清敏感字段", tone: "ink" as const },
-  { label: "收紧多余权限 → 规范线上工单流转", tone: "accent" as const },
-  { label: "全程线上留痕 → 支撑每日独立巡检", tone: "accent" as const },
+  { label: "源头卡死能查谁 → 再把分散的权限与敏感信息集中管起来", tone: "ink" as const },
+  { label: "后台集中收口 → 再严控流转渠道，杜绝群聊外泄", tone: "accent" as const },
+  { label: "流转全程留痕 → 支撑专人巡检，震慑利用职务之便的持权人", tone: "accent" as const },
 ];
 
 const TierElevationMark4: React.FC<{ activeIndex: number }> = ({ activeIndex }) => (
@@ -174,7 +170,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
           L0–L3 分层防护架构
         </span>
         <span className="text-[13px] font-semibold text-[#1a365d]">
-          逐层管控 · 独立巡检
+          源头不让查 · 集中防漏 · 严防外泄 · 巡检震慑
         </span>
       </div>
 
@@ -213,13 +209,20 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                       {layer.name}
                     </div>
                   </div>
-                  <div className="text-[12.5px] text-[#52504c] lg:pt-2">
+                  <div className={`text-[12.5px] font-semibold lg:pt-2 ${isAccent ? "text-[#1a365d]" : "text-[#52504c]"}`}>
                     {layer.focus}
                   </div>
                 </a>
 
-                {/* 右侧模块化管控点 + 单行改造前问题 */}
-                <div className="lg:pl-6 flex flex-col justify-between gap-4">
+                {/* 右侧核心价值一句话 + 模块化管控点 */}
+                <div className="lg:pl-6 flex flex-col justify-between gap-3.5">
+                  <p className="text-[14.5px] font-medium leading-[1.6] text-[#141413]">
+                    <span className={`font-bold mr-2 ${isAccent ? "text-[#1a365d]" : "text-[#52504c]"}`}>
+                      核心价值
+                    </span>
+                    {highlightNumbers(layer.valueStatement)}
+                  </p>
+
                   <div className={`grid ${gridColsClass} gap-x-6 gap-y-4 items-stretch`}>
                     {layer.pillars.map((item) => {
                       const topRuleClass = item.isPending
@@ -245,28 +248,23 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                       return (
                         <div
                           key={`${layer.level}-${item.ref}`}
-                          className={`border-t pt-3 flex flex-col gap-1.5 min-w-0 ${topRuleClass}`}
+                          className={`border-t pt-2.5 flex flex-col gap-1 min-w-0 ${topRuleClass}`}
                         >
                           <div className="flex items-baseline justify-between gap-1.5">
-                            <span className={`text-[15.5px] font-bold whitespace-nowrap ${titleColorClass}`}>
+                            <span className={`text-[15px] font-bold whitespace-nowrap ${titleColorClass}`}>
                               {item.name}
                             </span>
                             <span className={`text-[12px] font-semibold shrink-0 ${refColorClass}`}>
                               {item.ref}
                             </span>
                           </div>
-                          <p className="text-[13.5px] text-[#262523] leading-[1.64]">
+                          <p className="text-[13.5px] text-[#52504c] leading-[1.6]">
                             {highlightNumbers(item.detail)}
                           </p>
                         </div>
                       );
                     })}
                   </div>
-
-                  <p className="text-[13px] leading-[1.64] text-[#52504c]">
-                    <span className="font-semibold text-[#141413] mr-2">改造前问题</span>
-                    {highlightNumbers(layer.beforeProblem)}
-                  </p>
                 </div>
               </div>
 

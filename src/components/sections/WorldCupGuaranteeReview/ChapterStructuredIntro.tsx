@@ -15,6 +15,7 @@ const getChapterStageNodes = (prefix: string, includeNextFocus = true): SectionT
 };
 
 export interface ConcisePointItem {
+  code?: string;
   label: string;
   text: string;
   status?: string;
@@ -25,6 +26,7 @@ export interface ConciseStageBlock {
   summary: string;
   note?: string;
   points: ConcisePointItem[];
+  pointsLayout?: "grid" | "rows";
 }
 
 export interface ChapterStructuredIntroProps {
@@ -86,74 +88,114 @@ const StageBlock: React.FC<{
         )}
       </div>
 
-      {/* 01 / 02 / 03 统一极简书线多栏排版：纯白纸面 + 1px 水平/垂直细线，杜绝彩条与大色块 */}
-      {block.points.length > 0 && (
-        <div
-          className={`border-t border-t-[#141413] ${
-            isProblem ? "border-b border-b-[#d6d3cc]" : ""
-          } grid grid-cols-1 items-stretch ${
-            block.points.length === 2
-              ? "md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]"
-              : block.points.length === 4
-                ? "md:grid-cols-2 lg:grid-cols-4"
-                : "md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]"
-          }`}
-        >
-          {block.points.map((pt, idx) => (
-            <div
-              key={pt.label}
-              className={
-                block.points.length === 4
-                  ? `py-5 sm:py-6 flex flex-col gap-2 ${
-                      idx > 0 ? "border-t border-[#ebe8e1]" : ""
-                    } ${
-                      idx >= 2 ? "md:border-t md:border-t-[#ebe8e1]" : "md:border-t-0"
-                    } ${
-                      idx % 2 === 1
-                        ? "md:border-l md:border-l-[#ebe8e1] md:pl-6 md:pr-0"
-                        : "md:pl-0 md:pr-6"
-                    } lg:border-t-0 ${
-                      idx > 0 ? "lg:border-l lg:border-l-[#ebe8e1]" : "lg:border-l-0"
-                    } lg:px-5 lg:first:pl-0 lg:last:pr-0`
-                  : "py-5 sm:py-6 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col gap-2"
-              }
-            >
-              <div className="flex items-baseline justify-between gap-2">
-                <div className="text-[15.5px] sm:text-[16px] font-bold leading-snug text-[#141413]">
-                  <span
-                    className={`font-semibold text-[12.5px] sm:text-[13px] mr-2 tabular-nums ${
-                      isProblem
-                        ? "text-[#66635e]"
-                        : isOutcome && pt.statusTone !== "pending"
-                          ? "text-[#1a365d]"
-                          : "text-[#52504c]"
-                    }`}
-                  >
-                    0{idx + 1}
-                  </span>
-                  {pt.label}
+      {/* 01 / 02 / 03 统一极简书线多栏或 4 行卡片排版 */}
+      {block.points.length > 0 &&
+        (block.pointsLayout === "rows" ? (
+          <div className="space-y-2.5">
+            {block.points.map((pt, idx) => {
+              const isDone = pt.statusTone !== "pending";
+              return (
+                <div
+                  key={pt.label}
+                  className={`border px-4 py-3.5 grid grid-cols-1 sm:grid-cols-[136px_96px_minmax(0,1fr)] gap-1.5 sm:gap-4 items-baseline ${
+                    isDone
+                      ? "bg-[#f6f8fb] border-[#d6dde8] border-l-[3px] border-l-[#1a365d]"
+                      : "bg-[#f5f3ef] border-[#d6d3cc] border-l-[3px] border-l-[#66635e]"
+                  }`}
+                >
+                  <div className="text-[14.5px] sm:text-[15px] font-bold text-[#141413] whitespace-nowrap">
+                    <span
+                      className={`font-semibold text-[12.5px] mr-2 tabular-nums ${
+                        isDone ? "text-[#1a365d]" : "text-[#52504c]"
+                      }`}
+                    >
+                      {pt.code ?? `0${idx + 1}`}
+                    </span>
+                    {pt.label}
+                  </div>
+                  {pt.status && (
+                    <div
+                      className={`text-[12.5px] font-semibold whitespace-nowrap tabular-nums ${
+                        isDone ? "text-[#1a365d]" : "text-[#52504c]"
+                      }`}
+                    >
+                      {pt.status}
+                    </div>
+                  )}
+                  <p className="text-[14px] sm:text-[14.5px] text-[#262523] leading-[1.6]">
+                    {highlightNumbers(pt.text)}
+                  </p>
                 </div>
-                {pt.status && (
-                  <span
-                    className={`text-[12.5px] font-semibold whitespace-nowrap shrink-0 tabular-nums ${
-                      pt.statusTone === "pending" ? "text-[#52504c]" : "text-[#1a365d]"
-                    }`}
-                  >
-                    {pt.status}
-                  </span>
-                )}
-              </div>
-              <p
-                className={`text-[14.5px] sm:text-[15px] leading-[1.68] ${
-                  isProblem ? "text-[#52504c]" : "text-[#262523]"
-                }`}
+              );
+            })}
+          </div>
+        ) : (
+          <div
+            className={`border-t border-t-[#141413] ${
+              isProblem ? "border-b border-b-[#d6d3cc]" : ""
+            } grid grid-cols-1 items-stretch ${
+              block.points.length === 2
+                ? "md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]"
+                : block.points.length === 4
+                  ? "md:grid-cols-2 lg:grid-cols-4"
+                  : "md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]"
+            }`}
+          >
+            {block.points.map((pt, idx) => (
+              <div
+                key={pt.label}
+                className={
+                  block.points.length === 4
+                    ? `py-5 sm:py-6 flex flex-col gap-2 ${
+                        idx > 0 ? "border-t border-[#ebe8e1]" : ""
+                      } ${
+                        idx >= 2 ? "md:border-t md:border-t-[#ebe8e1]" : "md:border-t-0"
+                      } ${
+                        idx % 2 === 1
+                          ? "md:border-l md:border-l-[#ebe8e1] md:pl-6 md:pr-0"
+                          : "md:pl-0 md:pr-6"
+                      } lg:border-t-0 ${
+                        idx > 0 ? "lg:border-l lg:border-l-[#ebe8e1]" : "lg:border-l-0"
+                      } lg:px-5 lg:first:pl-0 lg:last:pr-0`
+                    : "py-5 sm:py-6 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col gap-2"
+                }
               >
-                {highlightNumbers(pt.text)}
-              </p>
-            </div>
-          ))}
-        </div>
-      )}
+                <div className="flex items-baseline justify-between gap-2">
+                  <div className="text-[15.5px] sm:text-[16px] font-bold leading-snug text-[#141413]">
+                    <span
+                      className={`font-semibold text-[12.5px] sm:text-[13px] mr-2 tabular-nums ${
+                        isProblem
+                          ? "text-[#66635e]"
+                          : isOutcome && pt.statusTone !== "pending"
+                            ? "text-[#1a365d]"
+                            : "text-[#52504c]"
+                      }`}
+                    >
+                      {pt.code ?? `0${idx + 1}`}
+                    </span>
+                    {pt.label}
+                  </div>
+                  {pt.status && (
+                    <span
+                      className={`text-[12.5px] font-semibold whitespace-nowrap shrink-0 tabular-nums ${
+                        pt.statusTone === "pending" ? "text-[#52504c]" : "text-[#1a365d]"
+                      }`}
+                    >
+                      {pt.status}
+                    </span>
+                  )}
+                </div>
+                <p
+                  className={`text-[14.5px] sm:text-[15px] leading-[1.68] ${
+                    isProblem ? "text-[#52504c]" : "text-[#262523]"
+                  }`}
+                >
+                  {highlightNumbers(pt.text)}
+                </p>
+              </div>
+            ))}
+          </div>
+        ))}
 
       {children ?? null}
     </section>
