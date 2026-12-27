@@ -31,7 +31,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       >
         <ChapterTitle
           lead={highlightNumbers(
-            "得益于系统可[[主动识别风险程度]]，实现[[低风险直出]]、[[高风险交由人工复核]]；同步[[清退外包]]、[[远程]]与[[低效高风险人员]]，转为[[场地全职]]并[[按组考核]]质量与效率。"
+            "得益于云盾系统可[[主动识别风险程度]]，实现[[低风险直出]]、[[高风险交由人工复核]]；同步[[清退外包]]、[[远程]]与[[低效高风险人员]]，转为[[场地全职]]并[[按组考核]]质量与效率。"
           )}
           note={highlightNumbers(
             "注：非必要情况下[[不招中国籍]]，尽量优先招聘[[马来西亚]]、[[台湾]]等[[中文沟通良好的华裔等]]。"
@@ -82,7 +82,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-5.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "云盾与信息安全基本框架已建立，后续按[[三条主线]]补齐短板、结合 Q4 表现设定[[量化目标]]，并跟踪 [[AI 套利]]等新型手段向「[[稳定期]]」推进。"
+            "云盾与信息安全基本框架已建立：[[长期目标]]持续抬升套利成本，推动整体迈向「[[稳定期]]」，以实现资源给到潜在与优质客户；[[近期目标]]围绕[[三条主线]]迭代优化，对照 Q4 落实[[人效]]、[[时效]]、[[质量]]三项 [[27 量化目标]]并持续[[沉淀风控资产]]，同时保持对 [[AI 套利]]等新型手段的跟踪应对。"
           )}
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">5.0</span>后续计划

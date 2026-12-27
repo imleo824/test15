@@ -14,7 +14,7 @@ const difficultyFactors = [
     dimension: "多站点运营",
     tag: "结构更复杂",
     highlight: "跨站多账号并行，关联识别难度更高",
-    body: "多站同时运营，同一主体的行为分散在不同站点与账号之间。相比单站模式，[[跨站核查难度与时效压力成倍上升]]，需额外解决跨站关联、数据割裂与规则口径统一问题。",
+    body: "多站同时运营，同人在不同站点与账号之间进行套利。相比单站模式，[[跨站核查难度与时效压力成倍上升]]，需额外解决跨站关联、数据割裂与规则口径统一问题。",
   },
   {
     index: "03",
@@ -65,22 +65,13 @@ export const InterceptionScissorValidation: React.FC = () => {
 
       {/* 2. 定性阶段演进示意图（纯白档案纸面 + 单一普鲁士蓝重点） */}
       <div className="report-exhibit-band flex flex-col gap-4 border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5 sm:py-6 bg-[#fcfcfb]">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-6">
-          <div className="space-y-2 min-w-0">
-            <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-[1.72] font-medium">
-              {highlightNumbers(
-                "受[[高体量]]、[[多站点]]与[[多轨红利]]叠加影响，我们面对的风控复杂度与风险敞口明显高于一般站点；在此前提下仍能精简人力并保持较低差错，[[当前云盾模式已见成效]]。"
-              )}
-            </p>
-            <p className="text-[15px] sm:text-[15.5px] text-[#262523] leading-[1.68]">
-              {highlightNumbers(
-                "按当前阶段走势判断，整体处于「[[成熟期]]」向「[[稳定期]]」过渡区间：主干机制已运行，[[阶段高点已过]]，[[常见套利的操作成本明显抬升]]；后续仍需补齐底层短板并跟进新型隐蔽手段。"
-              )}
-            </p>
-          </div>
-          <span className="shrink-0 text-[13px] font-medium text-[#52504c] whitespace-nowrap sm:mt-0.5">
-            定性示意 · 非实测数值刻度
-          </span>
+        <div>
+          <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-[1.74] font-medium">
+            {highlightNumbers(
+              "受[[高体量]]、[[多站点]]与[[多轨红利]]叠加影响，风控复杂度明显高于一般站点；在此前提下仍同时实现[[人效提升]]与[[质量提升]]，[[云盾模式已得到验证]]。[[常见套利的操作成本明显抬升，高点阶段已过]]，继续推动整体由「[[成熟期]]」迈向"
+            )}
+            「<span className="font-bold text-[#b45309]">稳定期：套利者不敢来了，来的几乎都能被发现</span>」，{highlightNumbers("将平台资源更多给到[[潜在客户]]与[[优质客户]]。")}
+          </p>
         </div>
 
         <svg
@@ -99,7 +90,7 @@ export const InterceptionScissorValidation: React.FC = () => {
 
           {/* 顶部三处阶段定位锚标 */}
           <line x1="189" y1="30" x2="479" y2="30" stroke="#66635e" strokeWidth="1" strokeDasharray="3 3" />
-          <line x1="479" y1="30" x2="742" y2="30" stroke="#1a365d" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="529" y1="29" x2="690" y2="29" stroke="#b45309" strokeWidth="1" strokeDasharray="3 3" />
 
           {/* 原来位置 */}
           <line x1="189" y1="44" x2="189" y2="250" stroke="#66635e" strokeWidth="1" strokeDasharray="3 3" />
@@ -116,10 +107,24 @@ export const InterceptionScissorValidation: React.FC = () => {
             当前位置
           </text>
 
-          {/* 目标方向 */}
-          <line x1="742" y1="44" x2="742" y2="250" stroke="#1a365d" strokeWidth="1" strokeDasharray="3 3" />
-          <rect x="696" y="16" width="92" height="26" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-          <text x="742" y="33.5" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          {/* 目标方向（特殊高亮 + 灯泡指引图标） */}
+          <line x1="742" y1="43" x2="742" y2="250" stroke="#b45309" strokeWidth="1.2" strokeDasharray="3 3" />
+          <rect x="690" y="15" width="104" height="28" fill="#fffbeb" stroke="#b45309" strokeWidth="1.2" />
+          <g aria-hidden="true">
+            <line x1="713" y1="19.5" x2="713" y2="21.2" stroke="#b45309" strokeWidth="1.2" strokeLinecap="round" />
+            <line x1="706.8" y1="22.1" x2="708" y2="23.3" stroke="#b45309" strokeWidth="1.2" strokeLinecap="round" />
+            <line x1="719.2" y1="22.1" x2="718" y2="23.3" stroke="#b45309" strokeWidth="1.2" strokeLinecap="round" />
+            <path
+              d="M709.4 29.3a4.3 4.3 0 1 1 7.2 0c-.7.8-1.2 1.6-1.3 2.5h-4.6c-.1-.9-.6-1.7-1.3-2.5z"
+              fill="#fde68a"
+              stroke="#b45309"
+              strokeWidth="1.25"
+              strokeLinejoin="round"
+            />
+            <line x1="711" y1="33.8" x2="715" y2="33.8" stroke="#b45309" strokeWidth="1.2" strokeLinecap="round" />
+            <line x1="711.7" y1="35.6" x2="714.3" y2="35.6" stroke="#b45309" strokeWidth="1.2" strokeLinecap="round" />
+          </g>
+          <text x="726" y="33.5" textAnchor="start" fill="#b45309" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             目标方向
           </text>
 
@@ -252,6 +257,12 @@ export const InterceptionScissorValidation: React.FC = () => {
             </text>
           </g>
         </svg>
+
+        <div className="flex justify-end pt-1">
+          <span className="text-[12.5px] font-medium text-[#52504c]">
+            定性示意 · 非实测数值刻度
+          </span>
+        </div>
       </div>
     </div>
   );

@@ -185,8 +185,8 @@ export const L3_CONTROL_NODES = [
 ];
 
 export const FUTURE_PLAN_NODES = [
-  { label: "5.1 阶段演进目标", href: "#section-5.1" },
-  { label: "5.2 近期重点", href: "#section-5.2" },
+  { label: "5.1 长期目标", href: "#section-5.1" },
+  { label: "5.2 近期目标", href: "#section-5.2" },
 ];
 
 export const SummaryBox = ({

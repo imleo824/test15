@@ -165,7 +165,7 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "拆解为[[三条推进主线]]，延续 Q4 [[人效]]、[[时效]]与[[质量]]改善趋势，并对[[新型 AI 风险]]保持跟进。"
+              "拆解为[[三条推进主线]]，对照 26 Q4 延续[[人效]]、[[时效]]与[[质量]]改善趋势并持续[[沉淀风控策略、模型与安全资产]]，同时对[[新型 AI 风险]]保持跟进。"
             )}
           </p>
         </div>
@@ -253,7 +253,7 @@ export const FuturePlansSection: React.FC = () => {
             </table>
           </div>
           <p className="text-[13px] text-[#52504c] leading-[1.6]">
-            {highlightNumbers("口径说明：以上三项均以 [[26 Q4]] 实绩为参照基准（同 [[0.2]] 全口径统计）；[[27 目标]]列为预期控制上限（即 [[≤ 325 人]]、[[≤ 1.80 分]]、[[≤ 0.170%]]，差错比例压降约 [[50%]]）。")}
+            {highlightNumbers("口径说明：以上三项均以 [[26 Q4]] 实绩为参照基准（同 [[0.2]] 全口径统计）；[[27 目标]]列为预期控制上限（即 [[≤ 325 人]]、[[≤ 1.80 分]]、[[≤ 0.170%]]，差错比例压降约 [[50%]]），同期通过三条主线持续[[沉淀策略规则、识别模型与安全能力资产]]（对应 [[0.2]] 资产维度）。")}
           </p>
         </div>
 

@@ -266,7 +266,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
         <p className="text-[14.5px] text-[#262523] leading-[1.68]">
           {highlightNumbers(
-            "这一演进的核心目标始终是[[降低损失]]与[[提升人效]]——当前处于[[事前复审 + 事后质检并行]]阶段；待系统能够准确识别后，不仅[[取消事后质检]]，连[[事前复审]]也不再需要，命中订单直接强制挂起并交由[[高级别角色]]处理。"
+            "这一演进的核心目标始终是[[降低损失]]与[[提升人效]]——当前处于[[事前复审 + 事后质检并行]]阶段；待系统能够准确识别后，不仅[[降低事后质检]]投入，甚至[[事前复审]]也不再需要，命中订单直接强制挂起并交由[[高级别角色]]处理。"
           )}
         </p>
 
@@ -345,11 +345,8 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                 ≥ 70%
               </div>
               <div className="text-[13px] font-semibold text-[#141413] leading-snug">
-                违规确认准确率
-              </div>
-              <div className="text-[12px] text-[#52504c] leading-[1.35]">
-                持续校准稳定达标
-              </div>
+                识别出错准确率
+              </div>        
               <div className="hidden lg:flex items-center w-full pt-2" aria-hidden="true">
                 <span className="h-[1.5px] flex-1 bg-[#1a365d]" />
                 <span className="w-0 h-0 border-y-[4.5px] border-y-transparent border-l-[7px] border-l-[#1a365d]" />
