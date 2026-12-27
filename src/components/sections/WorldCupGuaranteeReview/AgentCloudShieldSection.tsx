@@ -36,7 +36,7 @@ const agentProblems: ConciseStageBlock = {
     },
     {
       label: "隐蔽代理打负",
-      text: "存在更加隐蔽的[[代理打负行为]]，[[跨站关联复杂、识别难度大]]。",
+      text: "存在更加隐蔽的[[代理打负行为]]，[[跨站关联复杂]]、[[识别难度大]]。",
     },
   ],
 };
@@ -55,7 +55,7 @@ const agentOutcomes: ConciseStageBlock = {
       label: "线下操作转线上",
       status: "已解决",
       statusTone: "done",
-      text: "风控明细与原始数据[[全部接入页面]]，告别 [[Excel]] [[补数与月底汇总]]。",
+      text: "风控明细与原始数据[[全部接入页面]]，告别 [[Excel]] 补数与[[月底汇总]]。",
     },
     {
       label: "系统随机派单",
@@ -830,7 +830,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: "[[已解决]]：下级风控明细线上留痕与核验原始数据补齐两项改造均已落地运行，实现审单过程[[系统直查、留痕可查]]，告别手工汇总。",
+            summary: "[[已解决]]：下级风控明细线上留痕与核验原始数据补齐两项改造均已落地运行，实现审单过程[[系统直查]]、[[留痕可查]]，告别手工汇总。",
             points: [],
           }}
         />
@@ -847,7 +847,7 @@ export const AgentCloudShieldSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "佣金审核中潜在的[[漏审、错放或人为违规放行]]等问题较为隐蔽，仅依赖事后有限的人工抽查[[难以全面核查与及时发现]]，存在滞后性。",
+            summary: "佣金审核中潜在的[[漏审]]、[[错放]]或[[人为违规放行]]等问题较为隐蔽，仅依赖事后有限的人工抽查[[难以全面核查与及时发现]]，存在滞后性。",
             points: [],
           }}
           strategies={{

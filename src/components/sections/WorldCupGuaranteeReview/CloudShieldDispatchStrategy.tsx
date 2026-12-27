@@ -66,7 +66,7 @@ const dispatchExampleRows: DispatchExampleRow[] = [
     reviewerA: "A（体育骨干）：有专审认证，准确率 99.2%，在途 3 单",
     reviewerB: "B（常规全职）：无体育资质，准确率 94.5%，在途 0 单",
     dispatchedTo: "→ 派给 A",
-    rationale: "[[质量优先]]：B 虽空闲但无体育专审资质且准度偏低；A 兼备[[专审能力、高准度且未满载]]，大额高危单优先派给 A。",
+    rationale: "[[质量优先]]：B 虽空闲但无体育专审资质且准度偏低；A 兼备[[专审能力]]、[[高准度]]且[[未满载]]，大额高危单优先派给 A。",
     emphasis: true,
   },
   {

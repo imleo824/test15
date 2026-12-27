@@ -7,6 +7,7 @@ import { SystemAuditMonthlyTrendChart } from "./SystemAuditMonthlyTrendChart";
 
 type GameTechKey =
   | "duida"
+  | "quanbao"
   | "yifen"
   | "cangfen"
   | "dashui"
@@ -46,24 +47,25 @@ interface GlobalColDef {
 
 const GAME_TECH_COLS: ReadonlyArray<{ key: GameTechKey; num: string; name: string }> = [
   { key: "duida", num: "01", name: "对打" },
-  { key: "yifen", num: "02", name: "移分" },
-  { key: "cangfen", num: "03", name: "藏分" },
-  { key: "dashui", num: "04", name: "打水" },
-  { key: "chuhuo", num: "05", name: "出货" },
-  { key: "xieyi", num: "06", name: "协议" },
-  { key: "duoqian", num: "07", name: "多钱" },
-  { key: "kuazhan", num: "08", name: "跨站" },
-  { key: "kuaguan", num: "09", name: "跨馆" },
+  { key: "quanbao", num: "02", name: "全包" },
+  { key: "yifen", num: "03", name: "移分" },
+  { key: "cangfen", num: "04", name: "藏分" },
+  { key: "dashui", num: "05", name: "打水" },
+  { key: "chuhuo", num: "06", name: "出货" },
+  { key: "xieyi", num: "07", name: "协议" },
+  { key: "duoqian", num: "08", name: "多钱" },
+  { key: "kuazhan", num: "09", name: "跨站" },
+  { key: "kuaguan", num: "10", name: "跨馆" },
 ];
 
 const GLOBAL_COLS: ReadonlyArray<GlobalColDef> = [
-  { num: "10", name: "机器", tag: "通用", status: 2 },
-  { num: "11", name: "批量", tag: "通用", status: 2 },
-  { num: "12", name: "关联", tag: "通用", status: 2 },
-  { num: "13", name: "租卖", tag: "通用", status: 2 },
-  { num: "14", name: "刷水", tag: "通用", status: 2 },
-  { num: "15", name: "随机", tag: "通用", status: 2 },
-  { num: "16", name: "骗分", tag: "财务", status: 1 },
+  { num: "11", name: "机器", tag: "通用", status: 2 },
+  { num: "12", name: "批量", tag: "通用", status: 2 },
+  { num: "13", name: "关联", tag: "通用", status: 2 },
+  { num: "14", name: "租卖", tag: "通用", status: 2 },
+  { num: "15", name: "刷水", tag: "通用", status: 2 },
+  { num: "16", name: "随机", tag: "通用", status: 2 },
+  { num: "17", name: "骗分", tag: "财务", status: 1 },
 ];
 
 const GAME_ROWS: GameRowDef[] = [
@@ -72,6 +74,7 @@ const GAME_ROWS: GameRowDef[] = [
     name: "体育",
     coverage: {
       duida: { status: 2 },
+      quanbao: { status: 2 },
       yifen: { status: "none" },
       cangfen: { status: "pending" },
       dashui: { status: 2 },
@@ -87,6 +90,7 @@ const GAME_ROWS: GameRowDef[] = [
     name: "真人",
     coverage: {
       duida: { status: 2 },
+      quanbao: { status: 2 },
       yifen: { status: "none" },
       cangfen: { status: "none" },
       dashui: { status: "none" },
@@ -102,6 +106,7 @@ const GAME_ROWS: GameRowDef[] = [
     name: "彩票",
     coverage: {
       duida: { status: 2 },
+      quanbao: { status: 2 },
       yifen: { status: "none" },
       cangfen: { status: 1 },
       dashui: { status: "none" },
@@ -117,6 +122,7 @@ const GAME_ROWS: GameRowDef[] = [
     name: "棋牌",
     coverage: {
       duida: { status: 2 },
+      quanbao: { status: "none" },
       yifen: { status: 1 },
       cangfen: { status: "none" },
       dashui: { status: "none" },
@@ -132,6 +138,7 @@ const GAME_ROWS: GameRowDef[] = [
     name: "牌坊",
     coverage: {
       duida: { status: "none" },
+      quanbao: { status: "none" },
       yifen: { status: 2 },
       cangfen: { status: "none" },
       dashui: { status: "none" },
@@ -147,6 +154,7 @@ const GAME_ROWS: GameRowDef[] = [
     name: "电子",
     coverage: {
       duida: { status: "none" },
+      quanbao: { status: "none" },
       yifen: { status: "none" },
       cangfen: { status: 2 },
       dashui: { status: "none" },
@@ -162,6 +170,7 @@ const GAME_ROWS: GameRowDef[] = [
     name: "电竞",
     coverage: {
       duida: { status: 2 },
+      quanbao: { status: 2 },
       yifen: { status: "none" },
       cangfen: { status: "none" },
       dashui: { status: 2 },
@@ -177,6 +186,7 @@ const GAME_ROWS: GameRowDef[] = [
     name: "哈希",
     coverage: {
       duida: { status: 2 },
+      quanbao: { status: 2 },
       yifen: { status: "none" },
       cangfen: { status: "none" },
       dashui: { status: "none" },
@@ -300,11 +310,11 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           points: [],
         }}
         strategies={{
-          summary: "建立 [[8 类 × 16 维]]规则矩阵（[[52 项策略与 108 项特征]]），同步覆盖 [[01–09 玩法作弊]]与 [[10–16 通用风险]]，实现[[低风险直出]]、[[高风险复核]]、[[强关联自动拦截]]。",
+          summary: "建立 [[8 类 × 17 维]]规则矩阵（[[52 项策略与 108 项特征]]），同步覆盖 [[01–10 玩法作弊]]与 [[11–17 通用风险]]，实现[[低风险直出]]、[[高风险复核]]、[[强关联自动拦截]]。",
           points: [],
         }}
         outcomes={{
-          summary: "16 维规则表在 26 Q4 [[稳定运行]]，系统[[质效同步改善]]，剩余盲区集中于[[多钱与跨站跨馆]]。",
+          summary: "17 维规则表在 26 Q4 [[稳定运行]]，系统[[质效同步改善]]，剩余盲区集中于[[多钱与跨站跨馆]]。",
           points: [
             { label: "系统出错更少", text: "26 Q4 系统质检无差错率达 [[99.932%]]（差错率 [[0.068%]]，[[低于同期人工]]）。" },
             { label: "直出占比提高", text: "系统直出升至 [[65.0%]]（1–8 月均值 [[47.6%]]），目标稳步提升至 [[75%–80%]]。" },
@@ -312,7 +322,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         }}
       />
 
-      {/* ===================== 全景矩阵：8 类游戏 × 16 维风控规则（01–09 玩法专项 + 10–16 通用及财务） ===================== */}
+      {/* ===================== 全景矩阵：8 类游戏 × 17 维风控规则（01–10 玩法专项 + 11–17 通用及财务） ===================== */}
       <div className="report-exhibit-band space-y-3 bg-[#fcfcfb]">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
@@ -323,7 +333,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           </div>
           <p className="text-[14px] text-[#52504c] leading-[1.6]">
             {highlightNumbers(
-              "8 类游戏 × 16 维风险已上线 [[36 项]]能力（支持 [[17]] / 可优 [[19]]），[[6 项通用规则全部支持]]，剩余 [[9 处]]待增集中于[[多钱与跨站跨馆]]；多维叠加下[[作弊极难绕过]]，是保障[[人效、时效与质量]]的关键基础。"
+              "8 类游戏 × 17 维风险已上线 [[41 项]]能力（支持 [[22]] / 可优 [[19]]），[[6 项通用规则全部支持]]，剩余 [[9 处]]待增集中于[[多钱与跨站跨馆]]；多维叠加下[[作弊极难绕过]]，是保障[[人效]]、[[时效]]与[[质量]]的关键基础。"
             )}
           </p>
         </div>
@@ -331,7 +341,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-3">
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[1040px] border-collapse table-fixed tabular-nums">
+          <table className="w-full min-w-[1080px] border-collapse table-fixed tabular-nums">
             <colgroup>
               <col className="w-[92px]" />
               {GAME_TECH_COLS.map((col) => (
@@ -453,7 +463,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         </div>
         <p className="report-no-underline text-[13.5px] text-[#52504c] leading-[1.6] tabular-nums">
           {highlightNumbers(
-            "注：12 关联含有关联与无关联场景，15 随机用于组合补充拦截；两类盲区（[[无关联跨平台对打]]、[[场馆多钱]]）已纳入 5.2 排期。"
+            "注：13 关联含有关联与无关联场景，16 随机用于组合补充拦截；两类盲区（[[无关联跨平台对打]]、[[场馆多钱]]）已纳入 5.2 排期。"
           )}
         </p>
       </div>

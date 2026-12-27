@@ -339,7 +339,9 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       <ReportChartCard
         title="1–12 月代理拦截月度构成趋势（万元）"
         bodyHeight="h-[285px]"
-        footnote="注：* 02 结算口径 Q3 代理类为 5,854.86 万，本表月度子项口径 7–9 月合计 5,646.3 万（差异 208.56 万 / 3.6%，源自跨期结算与口径尾差）；Q4 合计 3,245.0 万，较 02 结算口径回落 44.6%（较本表子项口径回落 42.5%）。"
+        footnote={highlightNumbers(
+          "注：* 02 结算口径 Q3 代理类为 [[5,854.86 万]]，本表月度子项口径 7–9 月合计 [[5,646.3 万]]（差异 208.56 万 / 3.6%，源自跨期结算与口径尾差）；Q4 合计 [[3,245.0 万]]，较 02 结算口径回落 [[44.6%]]（较本表子项口径回落 [[42.5%]]）。"
+        )}
         legend={
           <ReportChartLegend
             items={[

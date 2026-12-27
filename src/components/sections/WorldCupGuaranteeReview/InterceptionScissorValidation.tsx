@@ -69,7 +69,7 @@ export const InterceptionScissorValidation: React.FC = () => {
           <div className="space-y-2 min-w-0">
             <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-[1.72] font-medium">
               {highlightNumbers(
-                "受[[高体量、多站点与多轨红利]]叠加影响，我们面对的风控复杂度与风险敞口明显高于一般站点；在此前提下仍能精简人力并保持较低差错，[[当前云盾模式已见成效]]。"
+                "受[[高体量]]、[[多站点]]与[[多轨红利]]叠加影响，我们面对的风控复杂度与风险敞口明显高于一般站点；在此前提下仍能精简人力并保持较低差错，[[当前云盾模式已见成效]]。"
               )}
             </p>
             <p className="text-[15px] sm:text-[15.5px] text-[#262523] leading-[1.68]">

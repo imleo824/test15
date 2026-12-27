@@ -397,7 +397,7 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "03",
         label: "拦截容易带偏动作",
-        text: "唯拦截额易导向[[先放后拦]]、[[指标虚高]]；[[质量高了，拦截是自然结果]]。",
+        text: "唯拦截额易导向[[先放后拦]]、[[指标虚高]]；[[质量高了]]，[[拦截是自然结果]]。",
       },
     ],
     nowPractice:
@@ -446,7 +446,7 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "02",
         label: "敏感信息分散漏管",
-        text: "[[敏感信息分散]]在各模块和独立系统中，[[标准不一，容易遗漏]]。",
+        text: "[[敏感信息分散]]在各模块和独立系统中，[[标准不一]]，[[容易遗漏]]。",
       },
       {
         num: "03",
@@ -469,7 +469,7 @@ export const AnnualSummarySection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
-              "在推进考核重构、系统建设与信息安全改造之前，必须先统一[[核心风控治理理念]]与[[评价口径]]，否则方向偏差将导致后续投入[[偏离主线、难见实效]]。"
+              "在推进考核重构、系统建设与信息安全改造之前，必须先统一[[核心风控治理理念]]与[[评价口径]]，否则方向偏差将导致后续投入[[偏离主线]]、[[难见实效]]。"
             )}
           </p>
         </div>
@@ -621,10 +621,10 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-2">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers("全年[[并未为清退人力而牺牲质量]]，而是依托 [[Q4 云盾扩大直出]]带动[[人效、时效与质量同步改善]]，并积累下[[规则与流程等资产]]。")}
+            {highlightNumbers("全年[[并未为清退人力而牺牲质量]]，而是依托 [[Q4 云盾扩大直出]]带动[[人效]]、[[时效]]与[[质量]]同步改善，并积累下[[规则与流程等资产]]。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
-            {highlightNumbers("注：后续仍需针对**低效人员进行末位淘汰**、**出款前增加复审策略**、**系统强制统一审核流程**等优化[[人工审核质量]]。")}
+            {highlightNumbers("注：后续仍需针对[[低效人员进行末位淘汰]]、[[出款前增加复审策略]]、[[系统强制统一审核流程]]等优化[[人工审核质量]]。")}
           </p>
         </div>
 

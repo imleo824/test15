@@ -346,7 +346,7 @@ export const PersonnelDistribution: React.FC = () => {
               <span className="text-[#9c968c] text-[14px]" aria-hidden="true">→</span>
               <div className="min-w-0 text-right">
                 <div className="text-[12px] font-medium text-[#1a365d] mb-0.5">26 Q4</div>
-                <div className="text-[17px] xl:text-[18px] font-semibold text-[#141413] leading-none whitespace-nowrap">
+                <div className="text-[17px] xl:text-[18px] font-bold text-[#141413] leading-none whitespace-nowrap">
                   356 人
                 </div>
               </div>
@@ -355,7 +355,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="pt-2.5 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                "Q1→Q4 净减 [[159 人]]（外包 [[131]]、远程 [[19]]、低效 [[9]]），现 [[100%]] [[全职在职]]。"
+                "Q1→Q4 净减 [[159 人]]（外包 [[131]]、远程 [[19]]、低效 [[9]]），现 [[100% 全职在职]]。"
               )}
             </p>
           </div>
@@ -393,7 +393,7 @@ export const PersonnelDistribution: React.FC = () => {
               <span className="text-[#9c968c] text-[14px]" aria-hidden="true">→</span>
               <div className="min-w-0 text-right">
                 <div className="text-[12px] font-medium text-[#1a365d] mb-0.5">26 Q4 人均</div>
-                <div className="text-[17px] xl:text-[18px] font-semibold text-[#141413] leading-none whitespace-nowrap">
+                <div className="text-[17px] xl:text-[18px] font-bold text-[#141413] leading-none whitespace-nowrap">
                   13,723 单
                 </div>
               </div>
@@ -440,7 +440,7 @@ export const PersonnelDistribution: React.FC = () => {
               <span className="text-[#9c968c] text-[14px]" aria-hidden="true">→</span>
               <div className="min-w-0 text-right">
                 <div className="text-[12px] font-medium text-[#1a365d] mb-0.5">新考核机制</div>
-                <div className="text-[17px] xl:text-[18px] font-semibold text-[#141413] leading-none whitespace-nowrap">
+                <div className="text-[17px] xl:text-[18px] font-bold text-[#141413] leading-none whitespace-nowrap">
                   组内排名 · 淘汰
                 </div>
               </div>

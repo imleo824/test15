@@ -33,7 +33,7 @@ const securityMatrixRows: SecurityMatrixRow[] = [
     categoryTitle: "独立系统统一",
     name: "财务中台等独立系统脱节",
     status: "开发中",
-    risk: "财务中台等独立系统[[分开维护、各自授权]]，标准不一且容易漏管。",
+    risk: "财务中台等独立系统[[分开维护]]、[[各自授权]]，标准不一且容易漏管。",
     measure: "统一业务模块与财务中台等独立系统的[[字段标准与授权规则]]，清理闲置授权。",
   },
 ];

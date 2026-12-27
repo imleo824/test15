@@ -28,7 +28,7 @@ export const ReportEndCover: React.FC = () => {
         <h2 className="report-end-title">感谢审阅</h2>
         <div aria-hidden="true" className="w-12 h-[1px] bg-[#1a365d] mt-6 sm:mt-8 mb-6 sm:mb-7" />
         <p className="text-[16px] sm:text-[18px] text-[#262523] leading-[1.72]">
-          感谢协同部门支持，尤其感谢技术侧支持。
+          感谢协同部门支持，尤其感谢<strong className="font-bold text-[#141413]">技术侧支持</strong>。
         </p>
       </div>
     </footer>

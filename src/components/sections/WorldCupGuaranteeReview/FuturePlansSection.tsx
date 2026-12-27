@@ -28,7 +28,7 @@ const committedTracks: CommittedTrack[] = [
     status: "持续优化",
     statusTone: "active",
     actions: [
-      "落地[[人工审核标准流程云盾报告]]，稳固人工尺度",
+      "落地[[人工审核标准流程云盾报告]]，稳固人工尺度并拓展为[[全平台玩家风险评估工具]]（甄别[[优质客户]]与[[风险客户]]）",
       "补齐[[无关联跨平台对打]]与[[场馆多钱]]盲区规则",
     ],
     goalHeadline: "系统直出 65% → 80% · 差错率 -50%",
@@ -152,7 +152,7 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-thesis-rule space-y-3">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "紧扣 5.1 由成熟期迈向[[稳定期]]的目标，拆解为[[三条推进主线]]，延续 Q4 [[人效、时效与质量]]改善趋势，并对[[新型 AI 风险]]保持跟进。"
+              "紧扣 5.1 由成熟期迈向[[稳定期]]的目标，拆解为[[三条推进主线]]，延续 Q4 [[人效]]、[[时效]]与[[质量]]改善趋势，并对[[新型 AI 风险]]保持跟进。"
             )}
           </p>
 
