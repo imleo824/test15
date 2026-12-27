@@ -49,7 +49,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
                   label: "能力导向",
                   tone: "accent",
                   content: highlightNumbers(
-                    "着重[[培养和引入系统策略逻辑强]]的人才，持续支撑风控规则梳理与系统策略迭代。"
+                    "着重[[培养和引入系统、策略、逻辑、分析]]类型的人才，持续支撑风控规则梳理与系统策略迭代。"
                   ),
                 },
               ]}
