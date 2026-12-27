@@ -100,9 +100,29 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 5.0 后续计划 */}
       <section id="section-5.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
-          lead={highlightNumbers(
-            "云盾与信息安全基本框架已建立：[[长期目标]]持续抬升套利成本，推动整体迈向「[[稳定期]]」，将平台资源集中倾斜至潜力与优质客户；[[近期目标]]围绕[[三条主线]]迭代优化，持续对[[人效]]、[[时效]]、[[质量]]等三项 [[指标提升]]，并持续[[沉淀公司资产]]，同时保持对 [[AI 套利]]等新型手段的跟踪应对。"
-          )}
+          lead="云盾与信息安全基本框架已建立。"
+          note={
+            <ReportBubbleList
+              items={[
+                {
+                  code: "01",
+                  label: "长期目标",
+                  tone: "accent",
+                  content: highlightNumbers(
+                    "持续抬升套利成本，推动整体迈向「[[稳定期]]」，将平台资源集中倾斜至[[潜力与优质客户]]。"
+                  ),
+                },
+                {
+                  code: "02",
+                  label: "近期目标",
+                  tone: "accent",
+                  content: highlightNumbers(
+                    "围绕[[三条主线]]迭代优化，持续对[[人效]]、[[时效]]、[[质量]]等三项[[指标提升]]，并持续[[沉淀公司资产]]，同时保持对 [[AI 套利]]等新型手段的跟踪应对。"
+                  ),
+                },
+              ]}
+            />
+          }
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">5.0</span>后续计划
         </ChapterTitle>
