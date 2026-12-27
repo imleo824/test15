@@ -1,74 +1,15 @@
 import React from "react";
 import { highlightNumbers } from "./utils";
 
-const difficultyFactors = [
-  {
-    index: "01",
-    dimension: "业务规模大",
-    tag: "体量更大",
-    highlight: "规模处于头部区间，单一人工模式难以承接",
-    body: "按行业常规配置，同等体量通常需要 [[1,000 人以上]]承接。量级放大后，[[人员管理]]、[[判定一致性]]与[[泄密风险]]同步上升，中小站点依赖人工逐笔审核的做法在这里难以持续。",
-  },
-  {
-    index: "02",
-    dimension: "多站点运营",
-    tag: "结构更复杂",
-    highlight: "跨站多账号并行，关联识别难度更高",
-    body: "多站同时运营，同人在不同站点与账号之间进行套利。相比单站模式，[[跨站核查难度与时效压力成倍上升]]，需额外解决跨站关联、数据割裂与规则口径统一问题。",
-  },
-  {
-    index: "03",
-    dimension: "红利种类杂",
-    tag: "约束更多",
-    highlight: "多渠道规则叠加，判定边界更难把握",
-    body: "红利覆盖线上线下多条渠道，前置、后置与超额限制并存，[[核查边界与时效压力同步放大]]。[[阈值过严影响体验]]，[[过松放大套利]]，策略调整余地更小。",
-  },
-];
-
 export const InterceptionScissorValidation: React.FC = () => {
   return (
     <div className="report-module-stack">
-      {/* 1. 三项环境挑战（克制开放纸面三栏） */}
-      <div className="report-exhibit-band">
-
-        <div className="border-t border-t-[#141413] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch">
-          {difficultyFactors.map((item) => (
-            <div
-              key={item.index}
-              className="py-5 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col gap-3 tabular-nums"
-            >
-              <div className="space-y-1.5">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="inline-flex items-baseline gap-1.5 text-[14px] font-semibold text-[#52504c]">
-                    <span className="font-bold text-[#66635e]">
-                      {item.index}
-                    </span>
-                    <span>{item.dimension}</span>
-                  </span>
-                  <span className="text-[12.5px] font-medium text-[#52504c]">
-                    {item.tag}
-                  </span>
-                </div>
-
-                <div className="text-[16px] font-bold text-[#141413] leading-snug">
-                  {item.highlight}
-                </div>
-              </div>
-
-              <p className="text-[14.5px] text-[#262523] leading-[1.72]">
-                {highlightNumbers(item.body)}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* 2. 定性阶段演进示意图（纯白档案纸面 + 单一普鲁士蓝重点） */}
+      {/* 定性阶段演进示意图（纯白档案纸面 + 单一普鲁士蓝重点） */}
       <div className="report-exhibit-band flex flex-col gap-4 border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5 sm:py-6 bg-[#fcfcfb]">
         <div>
           <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-[1.74] font-medium">
             {highlightNumbers(
-              "受[[高体量]]、[[多站点]]与[[多轨红利]]叠加影响，风控复杂度明显高于一般站点；在此前提下仍同时实现[[人效提升]]与[[质量提升]]，[[云盾模式已得到验证]]。[[常见套利的操作成本明显抬升，高点阶段已过]]，继续推动整体由「[[成熟期]]」迈向"
+              "[[常见套利的操作成本明显抬升，高点阶段已过]]，继续推动整体由「[[成熟期]]」迈向"
             )}
             「<span className="font-bold text-[#1a365d]">稳定期：套利者不敢来了，来的几乎都能被发现</span>」，{highlightNumbers("将平台资源更多给到[[潜力客户]]与[[优质客户]]。")}
           </p>

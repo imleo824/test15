@@ -503,7 +503,7 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-center gap-3.5 tabular-nums">
               <p className="pb-3 border-b border-[#ebe8e1] text-[13.5px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers(
-                  "不仅[[成本大幅降低]]，[[信息安全风险同步大幅压降]]，审核[[质量也明显提升]]。"
+                  "不仅[[综合成本大幅降低粗估500w/月]]，[[信息泄露风险同步大幅压降]]，审核[[效率及质量也均有提升]]。"
                 )}
               </p>
 

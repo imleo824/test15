@@ -79,10 +79,7 @@ export const ReportCover: React.FC = () => {
         <div className="flex items-baseline justify-between gap-4 pb-2.5 sm:pb-3 border-b border-[#141413]">
           <span className="font-display text-[16px] sm:text-[18px] font-bold tracking-[0.06em] text-[#141413]">
             目录
-          </span>
-          <span className="text-[13px] text-[#52504c] tracking-[0.04em] hidden sm:inline tabular-nums">
-            原则基准 · 组织支撑 · 系统承接 · 安全防线 · 演进目标
-          </span>
+          </span>      
         </div>
 
         <div className="divide-y divide-[#eeebe4] border-b border-[#141413]">

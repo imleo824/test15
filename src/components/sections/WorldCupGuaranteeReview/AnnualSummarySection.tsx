@@ -459,6 +459,30 @@ const coreConcepts: ConceptShiftItem[] = [
   },
 ];
 
+const difficultyFactors = [
+  {
+    index: "01",
+    dimension: "业务规模大",
+    tag: "体量更大",
+    highlight: "规模处于头部区间，单一人工模式难以承接",
+    body: "按行业常规配置，同等体量通常需要 [[1,000 人以上]]承接。量级放大后，[[人员管理]]、[[判定一致性]]与[[泄密风险]]同步上升，中小站点依赖人工逐笔审核的做法在这里难以持续。",
+  },
+  {
+    index: "02",
+    dimension: "多站点运营",
+    tag: "识别更难",
+    highlight: "跨站多账号并行，关联识别难度更高",
+    body: "多站同时运营，同人在不同站点与账号之间进行套利。相比单站模式，[[跨站核查难度与时效压力成倍上升]]，需额外解决跨站关联、数据割裂与规则口径统一问题。",
+  },
+  {
+    index: "03",
+    dimension: "红利多且杂",
+    tag: "约束更多",
+    highlight: "多渠道规则叠加，判定边界更难把握",
+    body: "红利覆盖线上线下多条渠道，前置、后置与超额限制并存，[[核查边界与时效压力同步放大]]。[[阈值过严影响体验]]，[[过松放大套利]]，策略调整余地更小。",
+  },
+];
+
 export const AnnualSummarySection: React.FC = () => {
   return (
     <div id="section-annual-summary" className="report-chapter-content">
@@ -621,11 +645,45 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-2.5">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers("全年[[并未为清退人力而牺牲质量]]，而是依托 [[Q4 云盾扩大直出]]带动[[人效]]、[[时效]]与[[质量]]同步改善，并持续积累[[规则与流程等资产]]。")}
+            {highlightNumbers("受[[高体量]]、[[多站点]]与[[多轨红利]]叠加影响，风控复杂度明显高于一般平台；在此前提下，全年[[并未为清退人力而牺牲质量]]，而是依托 [[Q4 云盾扩大直出]]带动[[人效]]、[[时效]]与[[质量]]同步改善，并持续积累[[规则与流程等资产]]，[[云盾模式已得到验证]]。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
             {highlightNumbers("注：后续仍需落实[[低效人员末位淘汰]]、[[出款前增设复审策略]]及[[系统强制统一审核流程]]，持续优化[[人工审核质量]]。")}
           </p>
+        </div>
+
+        {/* 外部环境与风控难度背景（验证云盾模式的复杂度前提） */}
+        <div className="report-exhibit-band">
+          <div className="border-t border-t-[#141413] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch">
+            {difficultyFactors.map((item) => (
+              <div
+                key={item.index}
+                className="py-5 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col gap-3 tabular-nums"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="inline-flex items-baseline gap-1.5 text-[14px] font-semibold text-[#52504c]">
+                      <span className="font-bold text-[#66635e]">
+                        {item.index}
+                      </span>
+                      <span>{item.dimension}</span>
+                    </span>
+                    <span className="text-[12.5px] font-medium text-[#52504c]">
+                      {item.tag}
+                    </span>
+                  </div>
+
+                  <div className="text-[16px] font-bold text-[#141413] leading-snug">
+                    {item.highlight}
+                  </div>
+                </div>
+
+                <p className="text-[14.5px] text-[#262523] leading-[1.72]">
+                  {highlightNumbers(item.body)}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* 图版 A：年度核心指标总览账本（Q1–Q4 与变化幅度合一，附独立缩放走势线与季度环比箭头） */}
