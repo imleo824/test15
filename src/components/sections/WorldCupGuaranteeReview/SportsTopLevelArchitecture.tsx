@@ -92,7 +92,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             </div>
           }
           outcomes={{
-            summary: "Q4「先 C 后 B」全量运行下，C 端本地规则拦截占比 [[68.4%]]、B 端 API 策略占比 [[31.6%]]，体育与电竞单 [[100% 专人审核]]；Q4 体育拦截率由 [[6.60%]] 降至 [[6.32%]]。",
+            summary: "Q4「C+B」全量运行下，C 端本地规则拦截占比 [[68.4%]]、B 端 API 策略占比 [[31.6%]]，体育与电竞单 [[100% 专人审核]]；Q4 体育拦截率由 [[6.60%]] 降至 [[6.32%]]。",
             points: [],
           }}
         />
@@ -106,7 +106,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3 shrink-0">
           <span className="text-[15.5px] font-bold text-[#141413] tracking-tight">
-            体育先 C 后 B 审核流程图（01 预警上标 → 06 操盘复盘）
+            体育 C+B 审核流程图（01 预警上标 → 06 操盘复盘）
           </span>
         </div>
 
@@ -119,7 +119,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             className="w-full h-full select-none block"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="体育先C后B审核流程图：01预警上标前置打标，提款后进入02 C端本地策略与03 B端API直连策略串联校验，经综合判断与派单策略优先分派至04体育专审组，输出通过（正常放行）或拒绝及05分级处置（降水延迟放款、扣盈利封号）；主流程下方独立设置06操盘复盘节点，每日复查误漏单并当天写回策略"
+            aria-label="体育C+B审核流程图：01预警上标前置打标，提款后进入02 C端本地策略与03 B端风控策略联合校验，经综合判断与派单策略优先分派至04体育专审组，输出通过（正常放行）或拒绝及05分级处置（降水延迟放款、扣盈利封号）；主流程下方独立设置06操盘复盘节点，每日复查误漏单并当天写回策略"
           >
             {/* ==================== 第一步：01 预警上标 (x=24..148, cy=188) ==================== */}
             <g>
@@ -153,11 +153,11 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               </text>
             </g>
 
-            {/* 先 C 后 B：02 -> 03 */}
+            {/* C+B 联动：02 -> 03 */}
             <line x1="338" y1="188" x2="368" y2="188" stroke="#1a365d" strokeWidth="1" />
             <polygon points="367.5,185 374,188 367.5,191" fill="#1a365d" />
             <text x="356" y="177" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              串联
+              联动
             </text>
 
             {/* ==================== 第三步：03 B 端 API 直连策略 (x=374..542, cy=188) ==================== */}
@@ -347,7 +347,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
           </svg>
         </div>
 
-        {/* 移动端 / 平板端：01–06 体育先 C 后 B 纵向细线流程清单 */}
+        {/* 移动端 / 平板端：01–06 体育 C+B 纵向细线流程清单 */}
         <div className="lg:hidden divide-y divide-[#ebe8e1]">
           <div className="py-3.5">
             <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">01 预警上标</div>
@@ -355,12 +355,12 @@ export const SportsTopLevelArchitecture: React.FC = () => {
           </div>
 
           <div className="py-3.5">
-            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">02 C 端本地策略（先 C）</div>
+            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">02 C 端本地策略</div>
             <div className="text-[15.5px] font-bold text-[#141413] mt-1">13 项体育异常规则 · 跨站同局关联排查</div>
           </div>
 
           <div className="py-3.5">
-            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">03 B 端 API 策略（后 B）</div>
+            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">03 B 端风控策略</div>
             <div className="text-[15.5px] font-bold text-[#141413] mt-1">B 端直连 + 百家赔 (3–5s) · 卡危险球延迟匹配</div>
           </div>
 
