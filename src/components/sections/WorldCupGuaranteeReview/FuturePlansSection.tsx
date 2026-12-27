@@ -1,6 +1,6 @@
 import React from "react";
-import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
-import { highlightNumbers, FUTURE_PLAN_NODES } from "./utils";
+import { ReportSectionHeader } from "../../ReportSections";
+import { highlightNumbers } from "./utils";
 import { InterceptionScissorValidation } from "./InterceptionScissorValidation";
 
 interface TrackMilestone {
@@ -12,7 +12,6 @@ interface TrackMilestone {
 interface CommittedTrack {
   index: string;
   name: string;
-  positioning: string;
   dimensions: string[];
   status: string;
   statusTone: "active" | "pending";
@@ -26,7 +25,6 @@ const committedTracks: CommittedTrack[] = [
   {
     index: "01",
     name: "会员云盾",
-    positioning: "风险评估 · 策略迭代提准",
     dimensions: ["人效", "时效", "质量"],
     status: "持续优化",
     statusTone: "active",
@@ -46,7 +44,6 @@ const committedTracks: CommittedTrack[] = [
   {
     index: "02",
     name: "代理云盾",
-    positioning: "拉齐口径 · 转向系统主导",
     dimensions: ["人效", "质量"],
     status: "持续优化",
     statusTone: "active",
@@ -55,7 +52,7 @@ const committedTracks: CommittedTrack[] = [
       "[[打负模型]]：建设并上线[[打负识别模型]]，提升异常代理识别能力",
       "[[违规预警]]：上线[[人工违规预警机制]]，实现审核异常实时监控",
     ],
-    goalHeadline: "系统主导 + 人工复核 · 打负可用",
+    goalHeadline: "系统主导 + 人工复核 + 打负可用",
     milestones: [
       { quarter: "27 Q1", text: "[[系统审核与人工审核标准拉齐]]" },
       { quarter: "27 Q2", text: "[[系统主导]] + [[人工复核]] + [[违规预警]]" },
@@ -65,7 +62,6 @@ const committedTracks: CommittedTrack[] = [
   {
     index: "03",
     name: "信息安全",
-    positioning: "绑定关系扩面 · 按单开权",
     dimensions: ["安全"],
     status: "试点上线",
     statusTone: "pending",
@@ -73,9 +69,11 @@ const committedTracks: CommittedTrack[] = [
       "[[更多角色]]：将维护试点「[[绑定关系]]」推至全站，并逐一梳理其他部门适用同一模式的岗位角色",
       "[[按单开权]]：建设「[[按单开权]]」能力（接单临时开通、完结即收回）",
     ],
-    goalHeadline: "按绑定查客户 · 按单开权、完结收回",
+    goalHeadline: "按绑定查客户 · 按工单自动授权",
     milestones: [
-      { quarter: "27 Q1", text: "[[全站点沟通岗绑定扩面]]；按单开权[[待工单全面运行后启用]]" },
+      { quarter: "27 Q1", text: "[[全站点沟通岗绑定扩面]]" },
+      { quarter: "27 Q2", text: "[[其他部门适用角色开启]]" },
+      { quarter: "27 Q3", text: "按单开权[[待工单全面运行后启用]]" },
     ],
   },
 ];
@@ -154,19 +152,13 @@ export const FuturePlansSection: React.FC = () => {
     <div id="section-future-plans" className="report-chapter-content">
       {/* 5.1 长期目标 */}
       <div id="section-5.1" className="report-module-stack scroll-mt-18">
-        <ReportSectionHeader
-          title="5.1 长期目标"
-          rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={0} />}
-        />
+        <ReportSectionHeader title="5.1 长期目标" />
         <InterceptionScissorValidation />
       </div>
 
       {/* 5.2 近期目标：承接 5.1 目标方向，拆解为 3 条核心主线 + 前瞻 AI 风险观察 */}
       <div id="section-5.2" className="report-module-stack scroll-mt-18">
-        <ReportSectionHeader
-          title="5.2 近期目标"
-          rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={1} />}
-        />
+        <ReportSectionHeader title="5.2 近期目标" />
 
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
@@ -308,10 +300,6 @@ export const FuturePlansSection: React.FC = () => {
                         >
                           {track.status}
                         </span>
-                      </div>
-
-                      <div className="text-[13.5px] font-medium text-[#52504c] leading-snug">
-                        {track.positioning}
                       </div>
 
                       <div className="pt-1 text-[12.5px] font-medium text-[#52504c] tracking-[0.02em]">

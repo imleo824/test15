@@ -100,7 +100,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 5.0 后续计划 */}
       <section id="section-5.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
-          lead="云盾与信息安全基本框架已建立。"
+          lead="云盾体系与信息安全基本框架已建立。"
           note={
             <ReportBubbleList
               items={[
