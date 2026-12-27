@@ -1,5 +1,5 @@
-import React from "react";
-import { Check, ChevronRight, X } from "lucide-react";
+import React, { useState } from "react";
+import { Check, ChevronRight, RotateCcw, X } from "lucide-react";
 
 const winLossRows = [
   {
@@ -317,7 +317,14 @@ const MarginCallout: React.FC<{
   </div>
 );
 
-const DimensionTitleRow: React.FC<{ index: string; title: string }> = ({ index, title }) => (
+const DIMENSION_IDS = ["01", "02", "03", "04", "05", "06", "07"] as const;
+
+const DimensionTitleRow: React.FC<{
+  index: string;
+  title: string;
+  checked: boolean;
+  onToggle: (index: string) => void;
+}> = ({ index, title, checked, onToggle }) => (
   <div className="mb-1.5 flex items-center justify-between gap-2 text-[13.5px] font-bold text-[#141413] leading-[1.35]">
     <div className="flex items-center gap-2.5 min-w-0">
       <span>
@@ -332,16 +339,57 @@ const DimensionTitleRow: React.FC<{ index: string; title: string }> = ({ index, 
         <ChevronRight className="w-3 h-3" strokeWidth={2} />
       </span>
     </div>
-    <span
-      aria-hidden="true"
-      className="w-[15px] h-[15px] shrink-0 bg-[#1a365d] text-[#fcfcfb] flex items-center justify-center"
+    <button
+      type="button"
+      onClick={() => onToggle(index)}
+      aria-pressed={checked}
+      aria-label={`${title}${checked ? "已核对，点击取消" : "未核对，点击确认"}`}
+      className={`w-[17px] h-[17px] shrink-0 flex items-center justify-center transition-colors cursor-pointer ${
+        checked
+          ? "bg-[#1a365d] text-[#fcfcfb]"
+          : "border border-[#9c968c] bg-[#ffffff] text-transparent hover:border-[#1a365d]"
+      }`}
     >
       <Check className="w-3 h-3" strokeWidth={2.5} />
-    </span>
+    </button>
   </div>
 );
 
 export const CloudShieldReportSection: React.FC = () => {
+  const [checkedDims, setCheckedDims] = useState<Record<string, boolean>>({
+    "01": true,
+    "02": true,
+    "03": true,
+    "04": true,
+    "05": true,
+    "06": true,
+    "07": true,
+  });
+  const [reviewState, setReviewState] = useState<"pending" | "approved" | "cancelled">("pending");
+
+  const checkedCount = DIMENSION_IDS.filter((id) => checkedDims[id]).length;
+  const allChecked = checkedCount === DIMENSION_IDS.length;
+
+  const handleToggleDim = (index: string) => {
+    setCheckedDims((prev) => ({ ...prev, [index]: !prev[index] }));
+    if (reviewState !== "pending") {
+      setReviewState("pending");
+    }
+  };
+
+  const handleToggleAll = () => {
+    const nextValue = !allChecked;
+    setCheckedDims(
+      DIMENSION_IDS.reduce<Record<string, boolean>>((acc, id) => {
+        acc[id] = nextValue;
+        return acc;
+      }, {})
+    );
+    if (reviewState !== "pending") {
+      setReviewState("pending");
+    }
+  };
+
   return (
     <div id="section-cloud-shield-report" className="report-module-stack">
       {/* 左侧一页纸报告 + 由各维度直接引出的右侧 Check 检查说明（整体水平居中） */}
@@ -349,11 +397,21 @@ export const CloudShieldReportSection: React.FC = () => {
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div className="flex flex-wrap items-baseline gap-2.5">
             <span className="text-[17px] font-bold text-[#141413]">云盾报告与核查说明</span>
-            <span className="text-[13.5px] text-[#52504c]">样张示例</span>
+            <span className="text-[13.5px] text-[#52504c]">样张示例（可点击右侧勾选框试操作）</span>
           </div>
-          <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">
-            左侧 <strong className="font-bold text-[#141413]">7 大维度</strong>同页汇总 · 右侧 <strong className="font-bold text-[#1a365d]">Check 逐项核验</strong>确认
-          </span>
+          <div className="flex flex-wrap items-center gap-3 text-[13px] sm:text-[13.5px] text-[#52504c]">
+            <span>
+              左侧 <strong className="font-bold text-[#141413]">7 大维度</strong>同页汇总 · 已核验{" "}
+              <strong className="font-bold text-[#1a365d]">{checkedCount}/7</strong> 项
+            </span>
+            <button
+              type="button"
+              onClick={handleToggleAll}
+              className="text-[12.5px] font-semibold text-[#1a365d] underline underline-offset-4 cursor-pointer hover:text-[#141413]"
+            >
+              {allChecked ? "清空勾选" : "全部勾选"}
+            </button>
+          </div>
         </div>
 
         {/* 统一双栏网格：适度放大整体宽度与字号，保持单页紧凑感 */}
@@ -382,7 +440,7 @@ export const CloudShieldReportSection: React.FC = () => {
           {/* Row 1：01 基本信息 */}
           <div className="border-x border-[#c6c1b8] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
             <div>
-              <DimensionTitleRow index="01" title="基本信息" />
+              <DimensionTitleRow index="01" title="基本信息" checked={checkedDims["01"]} onToggle={handleToggleDim} />
               <div className="border-t border-[#141413] border-b border-[#d6d3cc] divide-y divide-[#ebe8e1] text-[13px] leading-[1.42]">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-3.5 gap-y-1.5 py-2">
                   <div className="space-y-0.5">
@@ -441,7 +499,7 @@ export const CloudShieldReportSection: React.FC = () => {
           {/* Row 2：02 账变信息 */}
           <div className="border-x border-[#c6c1b8] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
             <div>
-              <DimensionTitleRow index="02" title="账变信息" />
+              <DimensionTitleRow index="02" title="账变信息" checked={checkedDims["02"]} onToggle={handleToggleDim} />
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.42]">
                   <colgroup>
@@ -477,7 +535,7 @@ export const CloudShieldReportSection: React.FC = () => {
           {/* Row 3：03 租卖信息 */}
           <div className="border-x border-[#c6c1b8] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
             <div>
-              <DimensionTitleRow index="03" title="租卖信息" />
+              <DimensionTitleRow index="03" title="租卖信息" checked={checkedDims["03"]} onToggle={handleToggleDim} />
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.42]">
                   <colgroup>
@@ -513,7 +571,7 @@ export const CloudShieldReportSection: React.FC = () => {
           {/* Row 4：04 输赢信息 */}
           <div className="border-x border-[#c6c1b8] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
             <div>
-              <DimensionTitleRow index="04" title="输赢信息" />
+              <DimensionTitleRow index="04" title="输赢信息" checked={checkedDims["04"]} onToggle={handleToggleDim} />
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.38]">
                   <colgroup>
@@ -572,7 +630,7 @@ export const CloudShieldReportSection: React.FC = () => {
           {/* Row 5：05 关联信息 */}
           <div className="border-x border-[#c6c1b8] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
             <div>
-              <DimensionTitleRow index="05" title="关联信息" />
+              <DimensionTitleRow index="05" title="关联信息" checked={checkedDims["05"]} onToggle={handleToggleDim} />
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.38]">
                   <colgroup>
@@ -615,7 +673,7 @@ export const CloudShieldReportSection: React.FC = () => {
           {/* Row 6：06 红利信息 */}
           <div className="border-x border-[#c6c1b8] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
             <div>
-              <DimensionTitleRow index="06" title="红利信息" />
+              <DimensionTitleRow index="06" title="红利信息" checked={checkedDims["06"]} onToggle={handleToggleDim} />
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.38]">
                   <colgroup>
@@ -680,7 +738,7 @@ export const CloudShieldReportSection: React.FC = () => {
           {/* Row 7：07 风控信息 */}
           <div className="border-x border-b border-[#c6c1b8] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-3.5">
             <div>
-              <DimensionTitleRow index="07" title="风控信息" />
+              <DimensionTitleRow index="07" title="风控信息" checked={checkedDims["07"]} onToggle={handleToggleDim} />
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.38]">
                   <colgroup>
@@ -759,27 +817,74 @@ export const CloudShieldReportSection: React.FC = () => {
 
           {/* 报告下方：确认通过弹窗 */}
           <div className="pt-4 lg:col-start-1 flex justify-center">
-            <div className="w-full max-w-[380px] border border-[#141413] bg-[#ffffff]">
-              <div className="px-4 py-2.5 border-b border-[#e7e4de] bg-[#faf9f6] flex items-center justify-between gap-2">
-                <span className="text-[13px] font-bold text-[#141413]">核验确认</span>
-                <X className="w-4 h-4 text-[#52504c]" aria-hidden="true" />
-              </div>
+            {reviewState === "pending" ? (
+              <div className="w-full max-w-[380px] border border-[#141413] bg-[#ffffff]">
+                <div className="px-4 py-2.5 border-b border-[#e7e4de] bg-[#faf9f6] flex items-center justify-between gap-2">
+                  <span className="text-[13px] font-bold text-[#141413]">
+                    核验确认（已勾 {checkedCount}/7）
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setReviewState("cancelled")}
+                    aria-label="关闭核验确认弹窗"
+                    className="p-0.5 text-[#52504c] hover:text-[#141413] cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
 
-              <div className="px-4 py-3.5">
-                <p className="text-[14px] font-medium text-[#141413] leading-[1.45]">
-                  是否确认审核通过？
-                </p>
-              </div>
+                <div className="px-4 py-3.5 space-y-1">
+                  <p className="text-[14px] font-medium text-[#141413] leading-[1.45]">
+                    是否确认审核通过？
+                  </p>
+                  {!allChecked && (
+                    <p className="text-[12.5px] text-[#52504c]">
+                      当前尚有 {DIMENSION_IDS.length - checkedCount} 项维度未勾选核对
+                    </p>
+                  )}
+                </div>
 
-              <div className="px-4 py-2.5 border-t border-[#e7e4de] bg-[#faf9f6] flex items-center justify-end gap-2">
-                <span className="px-3 py-1.5 text-[12px] font-medium text-[#52504c] border border-[#c6c1b8] bg-[#ffffff] whitespace-nowrap">
-                  取消
-                </span>
-                <span className="px-3.5 py-1.5 text-[12px] font-semibold text-[#fcfcfb] bg-[#1a365d] whitespace-nowrap">
-                  确认通过
-                </span>
+                <div className="px-4 py-2.5 border-t border-[#e7e4de] bg-[#faf9f6] flex items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setReviewState("cancelled")}
+                    className="px-3 py-1.5 text-[12px] font-medium text-[#52504c] border border-[#c6c1b8] bg-[#ffffff] whitespace-nowrap cursor-pointer hover:border-[#141413] hover:text-[#141413]"
+                  >
+                    取消
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setReviewState("approved")}
+                    className="px-3.5 py-1.5 text-[12px] font-semibold text-[#fcfcfb] bg-[#1a365d] whitespace-nowrap cursor-pointer hover:bg-[#142a4a]"
+                  >
+                    确认通过
+                  </button>
+                </div>
               </div>
-            </div>
+            ) : (
+              <div className="w-full max-w-[380px] border border-[#141413] bg-[#faf9f6] px-4 py-3 flex items-center justify-between gap-3">
+                <div className="space-y-0.5">
+                  <div className="text-[13px] font-bold text-[#141413]">
+                    {reviewState === "approved"
+                      ? `已确认审核通过（核验 ${checkedCount}/7 项）`
+                      : "已取消本次核验确认"}
+                  </div>
+                  <div className="text-[12px] text-[#52504c]">
+                    {reviewState === "approved"
+                      ? "样张流程已完成留痕放行"
+                      : "订单保持待复核状态"}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setReviewState("pending")}
+                  className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#1a365d] underline underline-offset-4 whitespace-nowrap cursor-pointer hover:text-[#141413]"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  <span>恢复弹窗</span>
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>

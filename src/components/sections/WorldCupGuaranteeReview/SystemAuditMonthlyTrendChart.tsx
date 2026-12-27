@@ -21,6 +21,7 @@ import {
   chartBarRadius,
   chartTooltipStyle,
 } from "./chartStyles";
+import { QUALITY_METRICS } from "./reportMetrics";
 
 const monthlyTrendData = [
   {
@@ -231,7 +232,7 @@ const renderCustomLegend = () => (
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
       <span className="w-4 border-t border-dashed border-[#52504c] inline-block my-auto" />
-      <span>差错基线（1–8 月加权 0.147% / Q4 季口径 0.068%）</span>
+      <span>差错基线（1–8 月加权 0.147% / Q4 季口径 {QUALITY_METRICS.sysRateQ4.toFixed(3)}%）</span>
     </div>
   </div>
 );
@@ -246,7 +247,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
       )}
       bodyHeight="h-auto"
       footnote={highlightNumbers(
-        "注：10–12 月月均与 Q4 加权差错率均为 [[0.068%]]（含人工操作不规范连带差错约 [[40%]]）。"
+        `注：10–12 月月均与 Q4 加权差错率均为 [[${QUALITY_METRICS.sysRateQ4.toFixed(3)}%]]（含人工操作不规范连带差错约 [[40%]]）。`
       )}
     >
       <div className="flex flex-col h-full justify-between">
@@ -255,7 +256,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
             <ComposedChart
               data={monthlyTrendData}
               barSize={36}
-              margin={{ top: 42, right: 20, left: 10, bottom: 8 }}
+              margin={{ top: 48, right: 20, left: 10, bottom: 8 }}
             >
               <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
               <XAxis
@@ -272,8 +273,8 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 tickLine={false}
                 tick={{ ...chartAxisTick, fill: "#1a365d", fontSize: 13.5, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
                 tickFormatter={(val) => `${val}%`}
-                domain={[0, 75]}
-                ticks={[0, 15, 30, 45, 60, 75]}
+                domain={[0, 80]}
+                ticks={[0, 20, 40, 60, 80]}
               />
 
               <YAxis
@@ -284,8 +285,8 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 tickLine={false}
                 tick={{ ...chartAxisTick, fill: "#141413", fontSize: 13.5, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
                 tickFormatter={(val) => `${Number(val).toFixed(2)}%`}
-                domain={[0, 0.40]}
-                ticks={[0, 0.08, 0.16, 0.24, 0.32, 0.40]}
+                domain={[0, 0.42]}
+                ticks={[0, 0.14, 0.28, 0.42]}
               />
 
               <Tooltip
@@ -326,7 +327,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               />
 
               <ReferenceLine
-                y={0.068}
+                y={QUALITY_METRICS.sysRateQ4}
                 yAxisId="right"
                 stroke="#52504c"
                 strokeDasharray="4 3"

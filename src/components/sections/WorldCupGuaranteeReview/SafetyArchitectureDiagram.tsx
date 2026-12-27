@@ -1,5 +1,6 @@
 import React from "react";
 import { highlightNumbers } from "./utils";
+import { SECURITY_METRICS } from "./reportMetrics";
 
 interface DefensePillar {
   ref: string;
@@ -78,12 +79,12 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       {
         ref: "01",
         name: "关停冗余群聊",
-        detail: "分类关停 [[20+ 个]]冗余群，[[禁止在群内传输敏感截图与资料]]。",
+        detail: `分类关停 [[${SECURITY_METRICS.l2RedundantGroups}]]冗余群，[[禁止在群内传输敏感截图与资料]]。`,
       },
       {
         ref: "02",
         name: "高敏转后台工单",
-        detail: "[[7 项高敏审批]]全部转入后台工单，[[全程线上留痕]]。",
+        detail: `[[${SECURITY_METRICS.l2TotalWorkflows} 项]]线下流程全治理：[[${SECURITY_METRICS.l2TicketCount} 项高敏]]转后台工单，[[${SECURITY_METRICS.l2CancelCount} 项取消]]、[[${SECURITY_METRICS.l2AutoUnlockCount} 项自动解锁]]。`,
         isCore: true,
       },
     ],
@@ -148,7 +149,7 @@ const LayerBridge: React.FC<{ label: string; tone: "accent" | "ink" }> = ({ labe
         </svg>
       </div>
       <div className="flex items-center justify-center lg:pl-6">
-        <span className={`text-[12.5px] font-medium whitespace-nowrap ${textColor}`}>
+        <span className={`text-[12.5px] font-medium whitespace-normal sm:whitespace-nowrap text-center ${textColor}`}>
           {label}
         </span>
       </div>

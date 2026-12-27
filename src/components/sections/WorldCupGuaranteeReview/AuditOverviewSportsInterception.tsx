@@ -327,11 +327,11 @@ export const AuditOverviewSportsInterception: React.FC = () => {
           rightContent="明细核对 · 10 站 / 13,870.01 万"
         />
         <div>
-          <ReportTableFrame>
+          <ReportTableFrame scrollHint>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
             <thead>
               <tr className="font-semibold text-[#141413]">
-                <th rowSpan={3} className="py-2.5 pl-0 pr-3 text-left">站点</th>
+                <th rowSpan={3} className="report-sticky-col py-2.5 pl-0 pr-3 text-left">站点</th>
                 <th rowSpan={3} className="py-2.5 pl-2 pr-4 text-right text-[#141413]">合计</th>
                 <th colSpan={6} className="text-center py-2 px-1.5">体育打水</th>
                 <th colSpan={4} className="text-center py-2 px-1.5">出货</th>
@@ -362,7 +362,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                 const isMain = row.col1_pct && parseFloat(row.col1_pct) > 30;
                 return (
                   <tr key={idx}>
-                    <td className="text-left font-semibold text-[#141413] py-2.5 pl-0 pr-3">{row.site}</td>
+                    <td className="report-sticky-col text-left font-semibold text-[#141413] py-2.5 pl-0 pr-3">{row.site}</td>
                     <td className="text-right tabular-nums font-semibold text-[#141413] py-2.5 pl-2 pr-4">{getCategoryDetailRowTotal(row)}</td>
                     {categoryDetailColumns.flatMap((_, columnIndex) => {
                       const key = `col${columnIndex + 1}`;
@@ -380,7 +380,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             </tbody>
             <tfoot className="tabular-nums text-[#141413] font-semibold">
               <tr className="bg-transparent">
-                <td className="text-left font-semibold py-2.5 pl-0 pr-3">合计</td>
+                <td className="report-sticky-col text-left font-semibold py-2.5 pl-0 pr-3">合计</td>
                 <td className="text-right tabular-nums text-[#141413] font-semibold py-2.5 pl-2 pr-4">{categoryDetailSubtotal.total}</td>
                 {categoryDetailSubtotal.columns.flatMap((amount, index) => {
                   const isLastCol = index === categoryDetailSubtotal.columns.length - 1;
@@ -391,7 +391,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                 })}
               </tr>
               <tr className="bg-transparent font-semibold">
-                <td className="text-left font-semibold py-2.5 pl-0 pr-3 text-[#141413]">占总计比</td>
+                <td className="report-sticky-col text-left font-semibold py-2.5 pl-0 pr-3 text-[#141413]">占总计比</td>
                 <td className="text-right tabular-nums font-semibold text-[#1a365d] py-2.5 pl-2 pr-4">{categoryDetailTotalPct.total}</td>
                 {categoryDetailTotalPct.columns.map((pct, index) => {
                   const isLastCol = index === categoryDetailTotalPct.columns.length - 1;

@@ -1,15 +1,15 @@
 import React from "react";
 import { ReportBubbleList } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
+import { ASSETS } from "./reportMetrics";
 
 const processNodes = [
   { step: "01", name: "预警上标" },
   { step: "02", name: "系统审核" },
-  { step: "03", name: "系统派单" },
-  { step: "04", name: "人工初审" },
-  { step: "05", name: "人工复审" },
-  { step: "06", name: "违规预警" },
-  { step: "07", name: "案例复盘" },
+  { step: "03", name: "派单与初审" },
+  { step: "04", name: "人工复审" },
+  { step: "05", name: "违规预警" },
+  { step: "06", name: "复盘校准" },
 ];
 
 const strategyPillars = [
@@ -21,7 +21,7 @@ const strategyPillars = [
   {
     ref: "02",
     name: "系统审核",
-    detail: "[[8×17]] 规则表（52 条规则），自动放行或转审",
+    detail: `[[8×17]] 规则表（${ASSETS.rulesQ4} 条规则），自动放行或转审`,
   },
   {
     ref: "03",
@@ -29,12 +29,12 @@ const strategyPillars = [
     detail: "按订单与人员 5 项条件[[动态匹配]]最优人员",
   },
   {
-    ref: "05",
+    ref: "04",
     name: "人工复审",
     detail: "筛选高危与异常初审单，[[放款前拦截]]",
   },
   {
-    ref: "06",
+    ref: "05",
     name: "违规策略",
     detail: "放行后持续扫描，按等级[[预警或自动扣款]]",
   },
@@ -119,7 +119,7 @@ const SupportBridge: React.FC<{ label: string; tone?: "accent" | "ink" }> = ({
         </svg>
       </div>
       <div className="flex items-center justify-center lg:pl-6">
-        <span className={`text-[12.5px] font-medium whitespace-nowrap ${textColor}`}>
+        <span className={`text-[12.5px] font-medium whitespace-normal sm:whitespace-nowrap text-center ${textColor}`}>
           {label}
         </span>
       </div>
@@ -160,13 +160,13 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
               </div>
             </div>
             <div className="text-[12.5px] text-[#52504c] lg:pt-2">
-              七步衔接 · 全程留痕
+              六步衔接 · 全程留痕
             </div>
           </div>
 
           <div className="lg:pl-6 flex flex-col justify-between gap-4">
-            {/* 七步 1px 白底线框流水节点 + 1px 箭头（从淡蓝灰底面微微浮出） */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr] gap-2.5 lg:gap-1 items-stretch">
+            {/* 六步 1px 白底线框流水节点 + 1px 箭头（从淡蓝灰底面微微浮出） */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr] gap-2.5 lg:gap-1 items-stretch">
               {processNodes.map((node, idx) => (
                 <React.Fragment key={node.step}>
                   <div className="bg-[#fcfcfb] border border-[#cfd7e3] border-t border-t-[#1a365d] px-2.5 xl:px-3 py-3 flex flex-col justify-center items-start min-w-0">
@@ -210,7 +210,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
               </div>
             </div>
             <div className="text-[12.5px] text-[#52504c] lg:pt-2">
-              52 条规则 · 动态决策
+              {ASSETS.rulesQ4} 条规则 · 动态决策
             </div>
           </div>
 

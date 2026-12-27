@@ -1,5 +1,6 @@
 import React from "react";
 import { highlightNumbers } from "./utils";
+import { SYSTEM_RELEASE } from "./reportMetrics";
 
 export const SystemDirectReleaseEvolution: React.FC = () => {
   return (
@@ -8,22 +9,22 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "系统直出由 1–8 月均值 47.6%（按 50.0% 示意）升至 [[65.0%]]：[[低风险直出]]、[[高风险转人工复核]]。再往上每增 1 个百分点，[[漏放风险与调优难度均显著上升]]。"
+              `系统直出由 1–8 月均值 ${SYSTEM_RELEASE.janToAugAvgPct}（按 50.0% 示意）升至 [[${SYSTEM_RELEASE.currentPct}]]：[[低风险直出]]、[[高风险转人工复核]]。再往上每增 1 个百分点，[[漏放风险与调优难度均显著上升]]。`
             )}
           </p>
         </div>
 
         <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] tabular-nums">
           <div className="py-5 md:pr-6 space-y-2">
-            <div className="text-[14.5px] font-bold text-[#1a365d]">近期目标 75.0%（+10.0pp）</div>
+            <div className="text-[14.5px] font-bold text-[#1a365d]">近期目标 {SYSTEM_RELEASE.nearTargetPct}（+10.0pp）</div>
             <p className="text-[14.5px] text-[#262523] leading-[1.68]">
               {highlightNumbers("[[强关联与其他风险单误拦]]各释放 [[5pp]]（合计 10pp），人工复核占比降至 25%（含 15% 存量风控标签）。")}
             </p>
           </div>
           <div className="py-5 md:px-6 space-y-2">
-            <div className="text-[14.5px] font-bold text-[#1a365d]">远期目标 80.0%（+15.0pp）</div>
+            <div className="text-[14.5px] font-bold text-[#1a365d]">远期目标 {SYSTEM_RELEASE.farTargetPct}（+15.0pp）</div>
             <p className="text-[14.5px] text-[#262523] leading-[1.68]">
-              {highlightNumbers("待 [[5.2 所列短板补齐]]后再释放 [[5pp]]，全盘仍保留 [[20%]] 交由人工处理高风险单。")}
+              {highlightNumbers("待 [[5.2 会员云盾风险策略补齐]]后再释放 [[5pp]]，全盘仍保留 [[20%]] 交由人工处理高风险单。")}
             </p>
           </div>
           <div className="py-5 md:pl-6 space-y-2">

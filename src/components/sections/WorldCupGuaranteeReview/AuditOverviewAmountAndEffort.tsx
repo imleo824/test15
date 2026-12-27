@@ -11,6 +11,7 @@ import {
   chartTooltipItemStyle,
   chartTooltipStyle,
 } from "./chartStyles";
+import { TIMING_METRICS } from "./reportMetrics";
 
 export const AuditOverviewAmountAndEffort: React.FC = () => {
   const amountData = [
@@ -118,7 +119,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
             <strong className="text-[22px] sm:text-[24px] font-bold text-[#141413] leading-none">09:45</strong>
             <span className="text-[13.5px] font-semibold text-[#1a365d]">≤ 10 分钟目标</span>
           </div>
-          <div className="text-[13px] text-[#52504c]">26 Q4 季均 9.97 分（约 09:58，以人工复审为主）</div>
+          <div className="text-[13px] text-[#52504c]">{`26 Q4 季均 ${TIMING_METRICS.manualQ4.toFixed(2)} 分（约 09:58，以人工复审为主）`}</div>
         </div>
       </div>
 
@@ -138,17 +139,25 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
           }
         >
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={amountData} margin={{ top: 38, right: 12, left: 12, bottom: 10 }}>
+            <BarChart data={amountData} margin={{ top: 34, right: 10, left: 2, bottom: 10 }}>
               <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
               <XAxis
                 dataKey="month"
                 interval={0}
-                padding={{ left: 8, right: 8 }}
+                padding={{ left: 6, right: 6 }}
                 tick={{ ...chartAxisTick, fontSize: 13.5, fontFamily: "var(--font-sans, sans-serif)" }}
                 axisLine={{ stroke: chartColors.line }}
                 tickLine={false}
               />
-              <YAxis hide domain={[0, 1.35]} />
+              <YAxis
+                width={38}
+                domain={[0, 1.3]}
+                ticks={[0, 0.4, 0.8, 1.2]}
+                tick={{ ...chartAxisTick, fontSize: 12, fontFamily: "var(--font-sans, sans-serif)" }}
+                tickFormatter={(val) => `${Number(val).toFixed(1)}`}
+                axisLine={false}
+                tickLine={false}
+              />
               <Tooltip
                 cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
                 contentStyle={chartTooltipStyle}
@@ -159,7 +168,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
               <Bar
                 dataKey="amount"
                 radius={chartBarRadius.standard}
-                barSize={24}
+                barSize={22}
                 isAnimationActive={false}
                 label={renderTopLabel(amountValues, (value) => value.toFixed(2))}
               >
@@ -187,18 +196,36 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
           }
         >
           <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={effortData} margin={{ top: 46, right: 12, left: 12, bottom: 10 }}>
+            <ComposedChart data={effortData} margin={{ top: 40, right: 6, left: 2, bottom: 10 }}>
               <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
               <XAxis
                 dataKey="month"
                 interval={0}
-                padding={{ left: 8, right: 8 }}
+                padding={{ left: 6, right: 6 }}
                 tick={{ ...chartAxisTick, fontSize: 13.5, fontFamily: "var(--font-sans, sans-serif)" }}
                 axisLine={{ stroke: chartColors.line }}
                 tickLine={false}
               />
-              <YAxis yAxisId="volume" hide domain={[0, 760]} />
-              <YAxis yAxisId="duration" hide domain={[0, 13]} />
+              <YAxis
+                yAxisId="volume"
+                width={36}
+                domain={[0, 680]}
+                ticks={[0, 150, 300, 450]}
+                tick={{ ...chartAxisTick, fontSize: 12, fontFamily: "var(--font-sans, sans-serif)" }}
+                axisLine={false}
+                tickLine={false}
+              />
+              <YAxis
+                yAxisId="duration"
+                orientation="right"
+                width={40}
+                domain={[0, 12.5]}
+                ticks={[0, 4, 8, 12]}
+                tickFormatter={(val) => `${val}分`}
+                tick={{ ...chartAxisTick, fill: chartSeriesColors.trend, fontSize: 12, fontFamily: "var(--font-sans, sans-serif)" }}
+                axisLine={false}
+                tickLine={false}
+              />
               <Tooltip
                 cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
                 contentStyle={chartTooltipStyle}
@@ -213,7 +240,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 yAxisId="volume"
                 dataKey="volume"
                 radius={chartBarRadius.standard}
-                barSize={24}
+                barSize={22}
                 isAnimationActive={false}
                 label={renderTopLabel(volumeValues, (value) => value.toFixed(0))}
               >
@@ -235,7 +262,11 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                     y={y - 10}
                     textAnchor="middle"
                     {...getChartLabelStyle(effortData[index].durationVal, durationValues, { highlight: "min" })}
-                    fontSize={13}
+                    fontSize={12.5}
+                    paintOrder="stroke fill"
+                    stroke="#fcfcfb"
+                    strokeWidth={3}
+                    strokeLinejoin="round"
                   >
                     {effortData[index].duration}
                   </text>

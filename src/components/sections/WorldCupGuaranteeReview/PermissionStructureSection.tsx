@@ -22,7 +22,7 @@ const permissionItems: PermissionItem[] = [
   {
     id: 2,
     name: "凭单查询",
-    status: "待工单全面运行后支持",
+    status: "待工单全面运行后推动开发",
     statusTone: "pending",
     rule: "[[平时无查看权]]；仅受理具体工单时临时开放，[[完结即收回]]。",
   },
@@ -154,7 +154,7 @@ export const PermissionStructureSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setQueryMode("blocked")}
-                    className={`cursor-pointer transition-colors pb-0.5 border-b ${
+                    className={`cursor-pointer pb-0.5 border-b ${
                       isBlocked
                         ? "border-[#141413] font-semibold text-[#141413]"
                         : "border-transparent text-[#66635e] hover:text-[#141413]"
@@ -165,7 +165,7 @@ export const PermissionStructureSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setQueryMode("allowed")}
-                    className={`cursor-pointer transition-colors pb-0.5 border-b ${
+                    className={`cursor-pointer pb-0.5 border-b ${
                       !isBlocked
                         ? "border-[#1a365d] font-semibold text-[#1a365d]"
                         : "border-transparent text-[#66635e] hover:text-[#1a365d]"
@@ -181,7 +181,7 @@ export const PermissionStructureSection: React.FC = () => {
                 {/* 后台内容层：未绑定时绝对定位虚化作背景，已绑定时清晰展示放行结果 */}
                 <div
                   aria-hidden={isBlocked}
-                  className={`flex flex-col gap-3.5 transition-all duration-200 ${
+                  className={`flex flex-col gap-3.5 ${
                     isBlocked
                       ? "absolute inset-0 p-4 sm:p-5 justify-center blur-[2.5px] opacity-40 select-none pointer-events-none"
                       : "relative w-full opacity-100"
@@ -238,12 +238,12 @@ export const PermissionStructureSection: React.FC = () => {
                   </div>
                 </div>
 
-                {/* 居中「暂无权限」弹窗 */}
+                {/* 居中「暂无权限」弹窗（静态示意） */}
                 {isBlocked && (
                   <div
                     role="dialog"
                     aria-label="暂无权限提示弹窗"
-                    className="relative z-10 w-full max-w-[288px] bg-[#fcfcfb] border border-[#141413] px-6 py-5 text-center"
+                    className="relative z-10 w-full max-w-[288px] bg-[#fcfcfb] border border-[#141413] px-6 py-5 text-center select-none pointer-events-none"
                   >
                     <div className="mx-auto w-9 h-9 border border-[#d6d3cc] bg-[#f5f3ef] flex items-center justify-center mb-3">
                       <Lock className="w-4 h-4 text-[#141413]" />
@@ -251,10 +251,8 @@ export const PermissionStructureSection: React.FC = () => {
                     <div className="text-[20px] font-bold text-[#141413] tracking-tight leading-none">
                       暂无权限
                     </div>
-                    <div className="mt-3.5">
-                      <span className="inline-block w-full py-1.5 bg-[#141413] text-[#fcfcfb] text-[12.5px] font-semibold tracking-wide">
-                        我知道了
-                      </span>
+                    <div className="mt-3.5 py-1.5 bg-[#141413] text-[#fcfcfb] text-[12.5px] font-semibold tracking-wide">
+                      我知道了
                     </div>
                   </div>
                 )}

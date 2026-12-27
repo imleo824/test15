@@ -1,6 +1,7 @@
 import React from "react";
 import { ReportSubmoduleHeader, ReportChartLegend } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
+import { HEADCOUNT, PER_CAPITA_ORDERS } from "./reportMetrics";
 
 interface WaterfallStep {
   key: string;
@@ -103,7 +104,7 @@ const workplaceBreakdown = [
     q1: 215,
     q2: 216,
     q3: 212,
-    q4: 211,
+    q4: HEADCOUNT.siteQ4.S,
     share: "59.3%",
     pct: 59.3,
     emphasis: true,
@@ -114,7 +115,7 @@ const workplaceBreakdown = [
     q1: 118,
     q2: 119,
     q3: 114,
-    q4: 115,
+    q4: HEADCOUNT.siteQ4.D,
     share: "32.3%",
     pct: 32.3,
     emphasis: false,
@@ -125,7 +126,7 @@ const workplaceBreakdown = [
     q1: 25,
     q2: 25,
     q3: 24,
-    q4: 24,
+    q4: HEADCOUNT.siteQ4.F,
     share: "6.7%",
     pct: 6.7,
     emphasis: false,
@@ -136,7 +137,7 @@ const workplaceBreakdown = [
     q1: 7,
     q2: 6,
     q3: 6,
-    q4: 6,
+    q4: HEADCOUNT.siteQ4.T,
     share: "1.7%",
     pct: 1.7,
     emphasis: false,
@@ -349,12 +350,12 @@ export const PersonnelDistribution: React.FC = () => {
                   <span className="text-[#1a365d] font-semibold mr-1.5">01</span>减少人力
                 </div>
                 <span className="text-[12.5px] font-medium text-[#52504c] whitespace-nowrap">
-                  净减 159 人
+                  净减 {Math.abs(HEADCOUNT.netDelta)} 人
                 </span>
               </div>
               <div className="flex items-baseline gap-2.5 min-h-[38px]">
                 <span className="text-[32px] xl:text-[36px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
-                  -30.9%
+                  {HEADCOUNT.netPct}
                 </span>
                 <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap">
                   Q1 → Q4
@@ -367,14 +368,14 @@ export const PersonnelDistribution: React.FC = () => {
               <div className="min-w-0">
                 <div className="text-[12px] text-[#66635e] mb-0.5">26 Q1</div>
                 <div className="text-[16px] xl:text-[17px] font-medium text-[#52504c] leading-none whitespace-nowrap">
-                  515 人
+                  {HEADCOUNT.q1} 人
                 </div>
               </div>
               <span className="text-[#9c968c] text-[14px]" aria-hidden="true">→</span>
               <div className="min-w-0 text-right">
                 <div className="text-[12px] font-medium text-[#1a365d] mb-0.5">26 Q4</div>
                 <div className="text-[17px] xl:text-[18px] font-bold text-[#141413] leading-none whitespace-nowrap">
-                  356 人
+                  {HEADCOUNT.q4} 人
                 </div>
               </div>
             </div>
@@ -382,7 +383,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="pt-2.5 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                "Q1→Q4 净减 [[159 人]]（外包 [[131]]、远程 [[19]]、低效 [[9]]），现 [[100% 全职在职]]。"
+                `Q1→Q4 净减 [[${Math.abs(HEADCOUNT.netDelta)} 人]]（外包 [[131]]、远程 [[19]]、低效 [[9]]），现 [[100% 全职在职]]。`
               )}
             </p>
           </div>
@@ -396,12 +397,12 @@ export const PersonnelDistribution: React.FC = () => {
                   <span className="text-[#1a365d] font-semibold mr-1.5">02</span>提升人效
                 </div>
                 <span className="text-[12.5px] font-medium text-[#52504c] whitespace-nowrap">
-                  +4,237 单/人
+                  {PER_CAPITA_ORDERS.delta} 单/人
                 </span>
               </div>
               <div className="flex items-baseline gap-2.5 min-h-[38px]">
                 <span className="text-[32px] xl:text-[36px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
-                  +44.7%
+                  {PER_CAPITA_ORDERS.pct}
                 </span>
                 <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap">
                   人均单量提升
@@ -414,14 +415,14 @@ export const PersonnelDistribution: React.FC = () => {
               <div className="min-w-0">
                 <div className="text-[12px] text-[#66635e] mb-0.5">26 Q1 人均</div>
                 <div className="text-[16px] xl:text-[17px] font-medium text-[#52504c] leading-none whitespace-nowrap">
-                  9,486 单
+                  {PER_CAPITA_ORDERS.q1.toLocaleString("en-US")} 单
                 </div>
               </div>
               <span className="text-[#9c968c] text-[14px]" aria-hidden="true">→</span>
               <div className="min-w-0 text-right">
                 <div className="text-[12px] font-medium text-[#1a365d] mb-0.5">26 Q4 人均</div>
                 <div className="text-[17px] xl:text-[18px] font-bold text-[#141413] leading-none whitespace-nowrap">
-                  13,723 单
+                  {PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单
                 </div>
               </div>
             </div>
@@ -429,7 +430,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="pt-2.5 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                "按月均 [[488.5 万]]总单 ÷ 总人数计（含[[系统直出分流]]）；人数减 [[159]]，人均升至 [[13,723 单]]。"
+                `按月均 [[488.5 万]]总单 ÷ 总人数计（含[[系统直出分流]]）；人数减 [[${Math.abs(HEADCOUNT.netDelta)}]]，人均升至 [[${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]。`
               )}
             </p>
           </div>
@@ -509,13 +510,13 @@ export const PersonnelDistribution: React.FC = () => {
 
               <div className="pb-3 border-b border-[#ebe8e1]">
                 <div className="text-[12.5px] font-medium text-[#52504c]">
-                  Q1 → Q4 在职人数净变动（期初 515 → 期末 356）
+                  Q1 → Q4 在职人数净变动（期初 {HEADCOUNT.q1} → 期末 {HEADCOUNT.q4}）
                 </div>
                 <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
                   <strong className="text-[28px] font-bold text-[#1a365d] leading-none tracking-tight">
-                    -159 人
+                    {HEADCOUNT.netDelta} 人
                   </strong>
-                  <span className="text-[13.5px] font-semibold text-[#141413]">-30.9%</span>
+                  <span className="text-[13.5px] font-semibold text-[#141413]">{HEADCOUNT.netPct}</span>
                 </div>
               </div>
 
@@ -554,7 +555,7 @@ export const PersonnelDistribution: React.FC = () => {
         <div className="report-exhibit-band flex flex-col gap-3 min-w-0">
           <ReportSubmoduleHeader
             title="表 1.0-B · 26 Q4 在职分布（S / D / F / T）"
-            rightContent="S 211 人 · D 115 人 · F 24 人 · T 6 人"
+            rightContent={`S ${HEADCOUNT.siteQ4.S} 人 · D ${HEADCOUNT.siteQ4.D} 人 · F ${HEADCOUNT.siteQ4.F} 人 · T ${HEADCOUNT.siteQ4.T} 人`}
           />
 
           <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-12 items-stretch">
@@ -572,7 +573,7 @@ export const PersonnelDistribution: React.FC = () => {
                 </div>
                 <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
                   <strong className="text-[28px] font-bold text-[#1a365d] leading-none tracking-tight">
-                    356 人
+                    {HEADCOUNT.q4} 人
                   </strong>
                   <span className="text-[13px] text-[#52504c]">全职在职</span>
                 </div>

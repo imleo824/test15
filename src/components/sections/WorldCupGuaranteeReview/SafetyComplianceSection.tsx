@@ -1,6 +1,7 @@
 import React from "react";
 import { ReportSectionHeader, ReportBubbleList, SectionTrail } from "../../ReportSections";
 import { highlightNumbers, SAFETY_COMPLIANCE_NODES } from "./utils";
+import { SECURITY_METRICS } from "./reportMetrics";
 import { SafetyArchitectureDiagram } from "./SafetyArchitectureDiagram";
 import { PermissionStructureSection, PermissionModeStrategyBlock } from "./PermissionStructureSection";
 import { SecurityUpgradeSection } from "./SecurityUpgradeSection";
@@ -66,14 +67,14 @@ const safetyOutcomes: ConciseStageBlock = {
       label: "流转管控",
       status: "日常运行",
       statusTone: "done",
-      text: "已关停 [[20+ 个]]冗余群，[[11 项]]线下流程全治理，[[7 项高敏业务]]已转后台工单。",
+      text: `已关停 [[${SECURITY_METRICS.l2RedundantGroups}]]冗余群，[[${SECURITY_METRICS.l2TotalWorkflows} 项]]线下流程全治理（[[${SECURITY_METRICS.l2TicketCount} 项高敏转工单]]、[[${SECURITY_METRICS.l2CancelCount} 项取消]]、[[${SECURITY_METRICS.l2AutoUnlockCount} 项自动解锁]]）。`,
     },
     {
       code: "L3",
       label: "独立监督",
       status: "日常运行",
       statusTone: "done",
-      text: "专人每日巡检高敏操作并开展稽查追责，全年处分 [[192 人]]、追损罚没 [[63,423 U]]。",
+      text: `专人每日巡检高敏操作并开展稽查追责，全年处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损罚没 [[${SECURITY_METRICS.totalRecoveryU}]]。`,
     },
   ],
 };
@@ -99,10 +100,14 @@ const safetyScorecards: SafetyScorecard[] = [
     index: "01",
     title: "信息防护（收敛防漏）",
     accentClass: "text-[#1a365d]",
-    headline: "-30.2%",
+    headline: SECURITY_METRICS.exportDeltaPct,
     headlineLabel: "后台数据导出降幅（Q2→Q4）",
     rows: [
-      { label: "数据导出（Q2→Q4）", delta: "-16,617次", value: "55,017 → 38,400次" },
+      {
+        label: "数据导出（Q2→Q4）",
+        delta: `${(SECURITY_METRICS.exportQ4 - SECURITY_METRICS.exportQ2).toLocaleString("en-US")}次`,
+        value: `${SECURITY_METRICS.exportQ2.toLocaleString("en-US")} → ${SECURITY_METRICS.exportQ4.toLocaleString("en-US")}次`,
+      },
       { label: "明文与导出核查", delta: "100% 复核", value: "监测内未发现泄露" },
     ],
     note: "[[半脱敏全面收紧]]叠加[[导出管控]]，减少展示与导出两端暴露。",
@@ -111,23 +116,39 @@ const safetyScorecards: SafetyScorecard[] = [
     index: "02",
     title: "操作控制（错派压降）",
     accentClass: "text-[#1a365d]",
-    headline: "-92.8%",
+    headline: SECURITY_METRICS.bonusTypeDeltaPct,
     headlineLabel: "红利类型错派下降（Q2→Q4）",
     rows: [
-      { label: "类型错派（Q2→Q4）", delta: "-34.04万", value: "36.69万 → 2.65万" },
-      { label: "流水错派（Q3→Q4）", delta: "-28.2%", value: "17.13万 → 12.30万" },
+      {
+        label: "类型错派（Q2→Q4）",
+        delta: "-34.04万",
+        value: `${SECURITY_METRICS.bonusTypeQ2} → ${SECURITY_METRICS.bonusTypeQ4}`,
+      },
+      {
+        label: "流水错派（Q3→Q4）",
+        delta: SECURITY_METRICS.bonusFlowDeltaPct,
+        value: `${SECURITY_METRICS.bonusFlowQ3} → ${SECURITY_METRICS.bonusFlowQ4}`,
+      },
     ],
     note: "红利工单统一字段减少类型错派；流水错派待增设[[发前二次校验]]。",
   },
   {
     index: "03",
-    title: "独立稽查（追损止损）",
+    title: "独立稽查（挽损止损）",
     accentClass: "text-[#141413]",
-    headline: "63,423 U",
-    headlineLabel: "全年累计追损与罚没",
+    headline: SECURITY_METRICS.totalRecoveryU,
+    headlineLabel: "全年累计挽损与罚没",
     rows: [
-      { label: "严重违规", delta: "占 51.7%", value: "16 人 / 32,799 U" },
-      { label: "纪律惩戒", delta: "占 48.3%", value: "176 人 / 30,624 U" },
+      {
+        label: "严重违规",
+        delta: "占 51.7%",
+        value: `${SECURITY_METRICS.severePeople} 人 / ${SECURITY_METRICS.severeU}`,
+      },
+      {
+        label: "纪律惩戒",
+        delta: "占 48.3%",
+        value: `${SECURITY_METRICS.disciplinePeople} 人 / ${SECURITY_METRICS.disciplineU}`,
+      },
     ],
     note: "敏感组日巡高敏操作，稽查组覆盖办公监控、忠诚度测试与 IM 告警，发现即[[按规处理]]。",
   },
@@ -155,9 +176,9 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
       showYAxis: true,
       accentTone: "blue",
       data: [
-        { quarter: "26 Q2", value: 55017, displayValue: "55,017次" },
-        { quarter: "26 Q3", value: 43087, displayValue: "43,087次" },
-        { quarter: "26 Q4", value: 38400, displayValue: "38,400次" },
+        { quarter: "26 Q2", value: SECURITY_METRICS.exportQ2, displayValue: "55,017次" },
+        { quarter: "26 Q3", value: SECURITY_METRICS.exportQ3, displayValue: "43,087次" },
+        { quarter: "26 Q4", value: SECURITY_METRICS.exportQ4, displayValue: "38,400次" },
       ],
     },
   },
@@ -174,29 +195,29 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
       yTickFormatter: (v: number) => `${v}`,
       showYAxis: true,
       data: [
-        { quarter: "26 Q2", value: 36.69, displayValue: "36.69万", secondaryValue: 6.79, secondaryDisplayValue: "6.79万" },
-        { quarter: "26 Q3", value: 3.73, displayValue: "3.73万", secondaryValue: 17.13, secondaryDisplayValue: "17.13万" },
-        { quarter: "26 Q4", value: 2.65, displayValue: "2.65万", secondaryValue: 12.3, secondaryDisplayValue: "12.30万" },
+        { quarter: "26 Q2", value: 36.69, displayValue: SECURITY_METRICS.bonusTypeQ2, secondaryValue: 6.79, secondaryDisplayValue: "6.79万" },
+        { quarter: "26 Q3", value: 3.73, displayValue: "3.73万", secondaryValue: 17.13, secondaryDisplayValue: SECURITY_METRICS.bonusFlowQ3 },
+        { quarter: "26 Q4", value: 2.65, displayValue: SECURITY_METRICS.bonusTypeQ4, secondaryValue: 12.3, secondaryDisplayValue: SECURITY_METRICS.bonusFlowQ4 },
       ],
     },
   },
   {
     index: "03",
-    title: "L3 稽查处置追损构成",
+    title: "L3 稽查处置挽损构成",
     accentClass: "text-[#141413]",
     quarterlyTrend: {
       unit: "U",
       chartType: "bar",
-      seriesLabel: "追损与罚没（U）",
-      caveat: "全年合计 192 人",
+      seriesLabel: "挽损与罚没（U）",
+      caveat: `全年合计 ${SECURITY_METRICS.totalPunishedPeople} 人`,
       yDomain: [0, 76000],
       yTickFormatter: (v: number) => (v === 0 ? "0" : `${(v / 10000).toFixed(1)}万`),
       showYAxis: true,
       accentTone: "ink",
       data: [
-        { quarter: "严重违规(16人)", value: 32799, displayValue: "32,799 U" },
-        { quarter: "纪律罚没(176人)", value: 30624, displayValue: "30,624 U" },
-        { quarter: "合计追损(192人)", value: 63423, displayValue: "63,423 U" },
+        { quarter: `严重违规(${SECURITY_METRICS.severePeople}人)`, value: 32799, displayValue: SECURITY_METRICS.severeU },
+        { quarter: `纪律罚没(${SECURITY_METRICS.disciplinePeople}人)`, value: 30624, displayValue: SECURITY_METRICS.disciplineU },
+        { quarter: `合计挽损(${SECURITY_METRICS.totalPunishedPeople}人)`, value: 63423, displayValue: SECURITY_METRICS.totalRecoveryU },
       ],
     },
   },
@@ -330,16 +351,16 @@ export const SafetyComplianceSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "过去只管「能看哪些模块」，不管「[[能查哪些人]]」，开通权限即可查全站任意会员。",
+            summary: "此前仅控「能看哪些功能模块」，未校验会员归属，开通权限即可查询全站会员。",
             points: [],
           }}
           strategies={{
-            summary: "权限模式升级（从「[[控信息模块]]」增加源头「[[控能查谁]]」）：",
+            summary: "权限模式从「[[控信息模块]]」向源头升级为「[[控能查谁]]」：",
             points: [],
           }}
           strategiesExtra={<PermissionModeStrategyBlock />}
           outcomes={{
-            summary: "维护部[[绑定鉴权已上线]]，非绑定会员[[系统直接拦截]]；凭单查询待工单全面运行后启用。",
+            summary: "维护部[[绑定鉴权已上线]]；[[凭单查询]]待工单全面运行后启用。",
             points: [],
           }}
         />
@@ -363,33 +384,15 @@ export const SafetyComplianceSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "改造前 L1 信息管理的问题主要集中在以下两个维度：",
-            points: [
-              {
-                label: "信息分散在很多地方",
-                text: "风控等敏感信息与普通业务混放，权限散落在多模块页面及[[财务中台等独立系统]]，标准不一且易漏管或多授。",
-              },
-              {
-                label: "部分敏感信息半脱敏",
-                text: "风控信息、手机、卡号、姓名等长期采用半脱敏外露；即使仅保留[[前几位或后几位]]，结合其他信息仍可被类似「[[开盒]]」的服务拼凑还原。",
-              },
-            ],
+            summary: "敏感字段与普通业务混放、跨系统权限散落，且存在局部半脱敏回显隐患。",
+            points: [],
           }}
           strategies={{
-            summary: "围绕上述两类问题同步推进「集中收口」与「全面收紧」：",
-            points: [
-              {
-                label: "分散信息集中收口",
-                text: "推进[[敏感信息隔离]]（风控已隔离），逐页清理多余或遗漏权限，并统一财务中台等独立系统授权规则。",
-              },
-              {
-                label: "半脱敏全面收紧",
-                text: "对风控信息、手机、卡号、姓名及各类半脱敏展示[[全面收紧]]，非授权场景停止局部位数回显，仅留专岗留痕查看。",
-              },
-            ],
+            summary: "按「集中收口 + 全面收紧」推进[[敏感信息隔离]]、页面调权、半脱敏停显及跨系统规则统一。",
+            points: [],
           }}
           outcomes={{
-            summary: "[[敏感信息隔离]]（风控已隔离）、[[分散页面调权]]与[[半脱敏全面收紧]]已完成；财务中台等跨系统统一[[开发中]]。",
+            summary: "[[敏感信息隔离]]（风控已隔离）、[[分散页面调权]]与[[半脱敏全面收紧]]已完成；[[财务中台]]等跨系统统一[[开发中]]。",
             points: [],
           }}
         />
@@ -413,15 +416,15 @@ export const SafetyComplianceSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "高敏审批原依赖 TG 群聊与截图等[[线下渠道流转]]，既多出无效群单，更容易[[随便传输与外泄]]。",
+            summary: "高敏审批原走群聊与截图流转，既多出无效群单，也容易传输外泄。",
             points: [],
           }}
           strategies={{
-            summary: "分类[[关停冗余群]]从源头减单，并将[[高敏审批全转后台工单]]，实现审批流转全程线上留痕。",
+            summary: "分类关停冗余群减单，并将高敏审批全量转入后台工单留痕。",
             points: [],
           }}
           outcomes={{
-            summary: "已关停 [[20+ 个]]冗余群，[[11 项]]线下流程全部治理（[[3 项取消]]、[[1 项自动解锁]]、[[7 项转后台工单]]），阻止敏感信息线下外传。",
+            summary: `已关停 [[${SECURITY_METRICS.l2RedundantGroups}]]冗余群、治理 [[${SECURITY_METRICS.l2TotalWorkflows} 项]]线下流程；仅余 [[1 类]]低敏群待 [[27 Q1]] 迁出。`,
             points: [],
           }}
         />
@@ -445,15 +448,15 @@ export const SafetyComplianceSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "部分岗位[[日常工作必须保留权限]]，单靠系统封堵无法防住[[少数人利用职务之便违规操作]]。",
+            summary: "必须保留权限的核心岗位仍存在利用职务之便违规操作风险。",
             points: [],
           }}
           strategies={{
-            summary: "设立[[独立专职内控团队]]，由[[敏感组]]每日巡检高敏操作、[[稽查组]]覆盖办公监控与忠诚度测试及告警追责。",
+            summary: "设立独立专职内控团队，拆分「[[敏感组日巡]]」与「[[稽查组追责/测试]]」双线监督。",
             points: [],
           }}
           outcomes={{
-            summary: "敏感操作全部纳入[[日巡]]，Q4 导出降 [[30.2%]] 未见泄露、类型错派降 [[92.8%]]；全年稽查处分 [[192 人]]、追损 [[63,423 U]]，[[震慑到位]]。",
+            summary: `敏感操作纳入日巡且监测未见泄露，全年稽查处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损 [[${SECURITY_METRICS.totalRecoveryU}]]；[[红利流水错派]]待增设[[发前二次校验]]。`,
             points: [],
           }}
         />

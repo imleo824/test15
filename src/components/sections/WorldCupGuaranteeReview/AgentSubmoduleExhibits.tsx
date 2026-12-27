@@ -218,28 +218,24 @@ export const AgentDispatchExhibit: React.FC = () => {
 /*  3.4 人工审核                                                               */
 /* -------------------------------------------------------------------------- */
 
-interface ManualPillar {
-  id: string;
-  item: string;
-  tag: string;
-  before: string;
-  now: string;
-}
-
-const manualPillars: ManualPillar[] = [
+const manualSpecs = [
   {
     id: "01",
-    item: "下级风控明细",
-    tag: "线上留痕",
-    before: "线下逐个记录每个代理下级的风控明细，[[月底依赖人工汇总]]，耗时长且难回查。",
-    now: "改由[[线上系统直接记录与留痕]]，[[取消月底人工汇总]]，支持[[随时回查]]。",
+    item: "下级风控明细线上直录",
+    tag: "结构化台账",
+    specLabel: "留痕要素",
+    specText: "在审单页直接关联[[代理 ID]]、[[下级会员]]、[[风控原因]]与[[处置结论]]并生成标准台账。",
+    effectLabel: "回查方式",
+    effectText: "按[[代理账号 / 经办人 / 日期]]随时检索，彻底替代[[月底人工汇总表]]。",
   },
   {
     id: "02",
-    item: "核验原始数据",
-    tag: "同屏直查",
-    before: "线上已有审核数据不全，需另用 [[Excel]] 补充核验所需的[[原始数据]]。",
-    now: "补齐审核所需原始数据并[[统一接入线上页面]]，不再依赖 [[Excel]] 导表补数。",
+    item: "核验原始数据同屏直查",
+    tag: "免导表补数",
+    specLabel: "接入范围",
+    specText: "将此前散落于外部表格的[[会员账变]]、[[红利领取]]与[[下级异常明细]]统一接入审核页。",
+    effectLabel: "作业变化",
+    effectText: "单屏一次完成核验与定性，取消[[Excel 导出与手工拼表]]动作。",
   },
 ];
 
@@ -320,42 +316,29 @@ export const AgentManualAuditExhibit: React.FC = () => {
         </div>
       </div>
 
-      {/* 二、双栏深化改造对照 */}
+      {/* 二、双项改造上线明细对照 */}
       <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
-        {manualPillars.map((pillar) => (
+        {manualSpecs.map((spec) => (
           <div
-            key={pillar.id}
-            className="py-5 sm:py-6 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col"
+            key={spec.id}
+            className="py-5 sm:py-6 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col gap-3.5"
           >
-            <div className="space-y-4">
-              <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#eeebe4]">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums">{pillar.id}</span>
-                  <span className="text-[17px] font-bold text-[#141413]">{pillar.item}</span>
-                </div>
-                <span className="text-[12.5px] font-medium text-[#52504c]">{pillar.tag}</span>
+            <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#eeebe4]">
+              <div className="flex items-baseline gap-2">
+                <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums">{spec.id}</span>
+                <span className="text-[17px] font-bold text-[#141413]">{spec.item}</span>
               </div>
+              <span className="text-[12.5px] font-medium text-[#52504c]">{spec.tag}</span>
+            </div>
 
-              <div className="space-y-3">
-                <div>
-                  <div className="text-[12px] font-semibold text-[#66635e] mb-1">原来做法</div>
-                  <p className="text-[14px] sm:text-[14.5px] text-[#52504c] leading-[1.64]">
-                    {highlightNumbers(pillar.before)}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2 text-[#8a857d]" aria-hidden="true">
-                  <span className="h-[1px] w-4 bg-[#d6d3cc]" />
-                  <span className="text-[12px] leading-none">↓</span>
-                  <span className="h-[1px] flex-1 bg-[#eeebe4]" />
-                </div>
-
-                <div>
-                  <div className="text-[12px] font-semibold text-[#1a365d] mb-1">现在机制</div>
-                  <p className="text-[14.5px] sm:text-[15px] text-[#141413] leading-[1.68]">
-                    {highlightNumbers(pillar.now)}
-                  </p>
-                </div>
+            <div className="space-y-2.5 text-[14px] leading-[1.64]">
+              <div className="grid grid-cols-[64px_minmax(0,1fr)] gap-2 items-baseline">
+                <span className="text-[12.5px] font-semibold text-[#52504c]">{spec.specLabel}</span>
+                <p className="text-[#262523]">{highlightNumbers(spec.specText)}</p>
+              </div>
+              <div className="grid grid-cols-[64px_minmax(0,1fr)] gap-2 items-baseline">
+                <span className="text-[12.5px] font-semibold text-[#1a365d]">{spec.effectLabel}</span>
+                <p className="text-[#141413]">{highlightNumbers(spec.effectText)}</p>
               </div>
             </div>
           </div>
@@ -379,7 +362,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
             机审与人审逐单比对预警机制（预留）
           </span>
           <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">
-            机制已预留 · 待 02 系统审核达标后即可启动
+            比对网关接口已就绪
           </span>
         </div>
 

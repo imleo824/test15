@@ -307,11 +307,11 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           rightContent="明细核对 · 5 档 / 490 人 / 3,921.41 万"
         />
         <div>
-          <ReportTableFrame>
+          <ReportTableFrame scrollHint>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
             <thead>
               <tr className="font-semibold text-[#141413]">
-                <th rowSpan={2} className="py-2.5 pl-0 pr-3 text-left">VIP等级</th>
+                <th rowSpan={2} className="report-sticky-col py-2.5 pl-0 pr-3 text-left">VIP等级</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center text-[#141413]">总人数</th>
                 <th colSpan={3} className="py-2 px-1.5 text-center">体育</th>
                 <th colSpan={3} className="py-2 px-1.5 text-center">电竞</th>
@@ -349,7 +349,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                 const isHighDensity = row.vip_level === "VIP 6" || row.vip_level === "VIP 7";
                 return (
                   <tr key={idx}>
-                    <td className="pl-0 pr-3 py-2.5 text-left font-semibold text-[#141413]">
+                    <td className="report-sticky-col pl-0 pr-3 py-2.5 text-left font-semibold text-[#141413]">
                       {row.vip_level}
                     </td>
                     <td className={`px-1.5 py-2.5 text-right ${isHighDensity ? "text-[#141413] font-semibold" : "text-[#262523]"}`}>{row.total_people}</td>
@@ -380,7 +380,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
             </tbody>
             <tfoot className="bg-transparent font-semibold tabular-nums text-[#141413]">
               <tr>
-                <td className="pl-0 pr-3 py-2.5 text-left font-semibold text-[#141413]">总计</td>
+                <td className="report-sticky-col pl-0 pr-3 py-2.5 text-left font-semibold text-[#141413]">总计</td>
                 <td className="px-1.5 py-2.5 text-right text-[#1a365d] font-semibold">490</td>
                 <td className="pl-1.5 pr-4 py-2.5 text-right text-[#141413] font-semibold">100.00%</td>
 

@@ -1,7 +1,8 @@
 import React from "react";
-import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
+import { ReportSectionHeader, ReportTableFrame, SectionTrail } from "../../ReportSections";
 import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
 import { highlightNumbers, CLOUD_SHIELD_NODES } from "./utils";
+import { ASSETS, QUALITY_METRICS, SYSTEM_RELEASE } from "./reportMetrics";
 import { SystemDirectReleaseEvolution } from "./SystemDirectReleaseEvolution";
 import { SystemAuditMonthlyTrendChart } from "./SystemAuditMonthlyTrendChart";
 
@@ -310,14 +311,20 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           points: [],
         }}
         strategies={{
-          summary: "建立 [[8 类 × 17 维]]规则矩阵（[[52 项策略与 108 项风控参数]]），同步覆盖 [[01–10 玩法作弊]]与 [[11–17 通用风险]]，实现[[低风险直出]]、[[高风险复核]]、[[强关联自动拦截]]。",
+          summary: `建立 [[8 类 × 17 维]]规则矩阵（[[${ASSETS.rulesQ4} 项策略与 ${ASSETS.paramsQ4} 项风控参数]]），同步覆盖 [[01–10 玩法作弊]]与 [[11–17 通用风险]]，实现[[低风险直出]]、[[高风险复核]]、[[强关联自动拦截]]。`,
           points: [],
         }}
         outcomes={{
           summary: "17 维规则表在 26 Q4 [[稳定运行]]，系统[[质效同步改善]]，剩余盲区集中于[[多钱与跨站跨馆]]。",
           points: [
-            { label: "系统出错更少", text: "26 Q4 系统质检无差错率达 [[99.932%]]（差错率 [[0.068%]]，[[低于同期人工]]）。" },
-            { label: "直出占比提高", text: "系统直出升至 [[65.0%]]（1–8 月均值 [[47.6%]]），目标稳步提升至 [[75%–80%]]。" },
+            {
+              label: "系统出错更少",
+              text: `26 Q4 系统质检无差错率达 [[99.932%]]（差错率 [[${QUALITY_METRICS.sysRateQ4.toFixed(3)}%]]，[[低于同期人工]]）。`,
+            },
+            {
+              label: "直出占比提高",
+              text: `系统直出升至 [[${SYSTEM_RELEASE.currentPct}]]（1–8 月均值 [[${SYSTEM_RELEASE.janToAugAvgPct}]]），目标稳步提升至 [[75%–80%]]。`,
+            },
           ],
         }}
       />
@@ -338,9 +345,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           </p>
         </div>
 
-        <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-3">
-
-        <div className="overflow-x-auto">
+        <ReportTableFrame scrollHint className="border-t border-t-[#141413] border-b border-b-[#141413] py-3">
           <table className="w-full min-w-[1080px] border-collapse table-fixed tabular-nums">
             <colgroup>
               <col className="w-[92px]" />
@@ -354,7 +359,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             <thead>
               <tr className="border-b border-[#141413] bg-transparent">
                 <th
-                  className="py-2 pl-0 pr-3 align-bottom text-left text-[13px] font-bold text-[#52504c] border-r border-r-[#ebe8e1]"
+                  className="report-sticky-col py-2 pl-0 pr-3 align-bottom text-left text-[13px] font-bold text-[#52504c] border-r border-r-[#ebe8e1]"
                 >
                   游戏 ╲ 维度
                 </th>
@@ -410,7 +415,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                 return (
                   <tr key={row.id} className="h-[52px]">
                     <td
-                      className="py-1 pl-0 pr-3 border-r border-r-[#ebe8e1] align-middle"
+                      className="report-sticky-col py-1 pl-0 pr-3 border-r border-r-[#ebe8e1] align-middle"
                     >
                       <div className="font-bold text-[15px] text-[#141413] leading-tight whitespace-nowrap">
                         {row.name}
@@ -459,11 +464,10 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
               })}
             </tbody>
           </table>
-        </div>
-        </div>
+        </ReportTableFrame>
         <p className="report-no-underline text-[13.5px] text-[#52504c] leading-[1.6] tabular-nums">
           {highlightNumbers(
-            "注：13 关联含有关联与无关联场景，16 随机用于组合补充拦截；两类盲区（[[无关联跨平台对打]]、[[场馆多钱]]）已纳入 [[5.2 风险策略持续迭代]]。"
+            "注：13 关联含有关联与无关联场景，16 随机用于组合补充拦截；两类盲区（[[无关联跨平台对打]]、[[场馆多钱]]）已纳入 [[5.2 近期目标 · 会员云盾主线]]。"
           )}
         </p>
       </div>
@@ -481,7 +485,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             </h4>
           </div>
           <span className="text-[13px] sm:text-[14px] text-[#52504c]">
-            近期目标 75.0% · 远期目标 80.0%
+            近期目标 {SYSTEM_RELEASE.nearTargetPct} · 远期目标 {SYSTEM_RELEASE.farTargetPct}
           </span>
         </div>
         <SystemDirectReleaseEvolution />

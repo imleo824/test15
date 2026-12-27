@@ -1,5 +1,6 @@
 import React from "react";
 import { highlightNumbers, L2_GOVERNANCE_NODES } from "./utils";
+import { SECURITY_METRICS } from "./reportMetrics";
 import {
   ReportSubsectionHeader,
   SectionTrail,
@@ -19,7 +20,7 @@ const governanceCategories = [
     name: "非必要群聊",
     status: "已关停",
     isDone: true,
-    measure: "关闭无业务需求或系统可替代群聊 [[20+ 个]]，减少私下无痕报单。",
+    measure: `关闭无业务需求或系统可替代群聊 [[${SECURITY_METRICS.l2RedundantGroups}]]，减少私下无痕报单。`,
   },
   {
     id: "02",
@@ -40,7 +41,7 @@ const governanceCategories = [
     name: "低敏咨询群",
     status: "待配合切换",
     isDone: false,
-    measure: "不含敏感信息的催单核对，[[待对接方工单上线后迁出并关群]]（排期 [[27 年 1 月]]）。",
+    measure: "不含敏感信息的催单核对，[[待对接方工单上线后迁出并关群]]（排期 [[27 Q1]]）。",
   },
 ];
 
@@ -176,7 +177,7 @@ export const TgGovernanceSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "原依赖外部群的 11 项线下流程已全部治理到位：[[3 项]]由系统或前置核对替代并取消，[[1 项]]改为系统自动解锁，其余 [[7 项高敏业务]]全部转入后台工单留痕审批。"
+              `原依赖外部群的 ${SECURITY_METRICS.l2TotalWorkflows} 项线下流程已全部治理到位：[[${SECURITY_METRICS.l2CancelCount} 项]]由系统或前置核对替代并取消，[[${SECURITY_METRICS.l2AutoUnlockCount} 项]]改为系统自动解锁，其余 [[${SECURITY_METRICS.l2TicketCount} 项高敏业务]]全部转入后台工单留痕审批。`
             )}
           </p>
         </div>
@@ -187,21 +188,23 @@ export const TgGovernanceSection: React.FC = () => {
             <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
               <span className="inline-flex items-baseline gap-1.5">
                 <span className="w-2.5 h-2.5 bg-[#1a365d] inline-block shrink-0 translate-y-[1px]" aria-hidden="true" />
-                <strong className="text-[#1a365d] font-bold">7 项</strong>
+                <strong className="text-[#1a365d] font-bold">{SECURITY_METRICS.l2TicketCount} 项</strong>
                 <span className="text-[#141413] font-medium">高风险转后台工单</span>
               </span>
               <span className="inline-flex items-baseline gap-1.5">
                 <span className="w-2.5 h-2.5 bg-[#8a857d] inline-block shrink-0 translate-y-[1px]" aria-hidden="true" />
-                <strong className="text-[#141413] font-bold">3 项</strong>
+                <strong className="text-[#141413] font-bold">{SECURITY_METRICS.l2CancelCount} 项</strong>
                 <span className="text-[#52504c]">低风险核对后取消</span>
               </span>
               <span className="inline-flex items-baseline gap-1.5">
                 <span className="w-2.5 h-2.5 bg-[#52504c] inline-block shrink-0 translate-y-[1px]" aria-hidden="true" />
-                <strong className="text-[#141413] font-bold">1 项</strong>
+                <strong className="text-[#141413] font-bold">{SECURITY_METRICS.l2AutoUnlockCount} 项</strong>
                 <span className="text-[#52504c]">低风险系统自动解锁</span>
               </span>
             </div>
-            <span className="text-[12.5px] font-medium text-[#52504c]">共 11 项 · 已全部治理</span>
+            <span className="text-[12.5px] font-medium text-[#52504c]">
+              共 {SECURITY_METRICS.l2TotalWorkflows} 项 · 已全部治理
+            </span>
           </div>
 
           <div className="w-full h-2 flex overflow-hidden bg-[#eeebe4]" aria-hidden="true">

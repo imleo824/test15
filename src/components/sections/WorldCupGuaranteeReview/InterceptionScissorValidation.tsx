@@ -16,7 +16,7 @@ export const InterceptionScissorValidation: React.FC = () => {
         </div>
 
         <svg
-          viewBox="0 0 1000 320"
+          viewBox="0 0 1000 330"
           className="w-full h-auto select-none block bg-[#fcfcfb]"
           role="img"
           aria-label="风控阶段收敛定性示意图：不含实测数值刻度，分发展期、成熟期、稳定期三个阶段，展示原来位置、当前位置与目标方向的相对演进关系。"
@@ -31,17 +31,17 @@ export const InterceptionScissorValidation: React.FC = () => {
 
           {/* 顶部三处阶段定位锚标 */}
           <line x1="189" y1="30" x2="479" y2="30" stroke="#66635e" strokeWidth="1" strokeDasharray="3 3" />
-          <line x1="529" y1="29" x2="690" y2="29" stroke="#1a365d" strokeWidth="1.2" strokeDasharray="3 3" />
+          <line x1="529" y1="29" x2="686" y2="29" stroke="#1a365d" strokeWidth="1.2" strokeDasharray="3 3" />
 
           {/* 原来位置 */}
-          <line x1="189" y1="44" x2="189" y2="250" stroke="#66635e" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="189" y1="44" x2="189" y2="258" stroke="#66635e" strokeWidth="1" strokeDasharray="3 3" />
           <rect x="143" y="16" width="92" height="26" fill="#fcfcfb" stroke="#66635e" strokeWidth="1" />
           <text x="189" y="33.5" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             原来位置
           </text>
 
           {/* 当前位置 */}
-          <line x1="479" y1="44" x2="479" y2="250" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
+          <line x1="479" y1="44" x2="479" y2="258" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
           <rect x="429" y="14" width="100" height="30" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
           <rect x="433" y="18" width="92" height="22" fill="none" stroke="#1a365d" strokeWidth="1" />
           <text x="479" y="33.5" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
@@ -49,9 +49,9 @@ export const InterceptionScissorValidation: React.FC = () => {
           </text>
 
           {/* 目标方向（普鲁士蓝实心框与同色系灯塔徽标） */}
-          <line x1="742" y1="43" x2="742" y2="250" stroke="#1a365d" strokeWidth="1.2" strokeDasharray="3 3" />
-          <rect x="690" y="15" width="104" height="28" fill="#1a365d" stroke="#1a365d" strokeWidth="1.2" />
-          <g aria-hidden="true">
+          <line x1="742" y1="43" x2="742" y2="258" stroke="#1a365d" strokeWidth="1.2" strokeDasharray="3 3" />
+          <rect x="686" y="15" width="112" height="28" fill="#1a365d" stroke="#1a365d" strokeWidth="1.2" />
+          <g transform="translate(-2, 0)" aria-hidden="true">
             <line x1="713" y1="19.5" x2="713" y2="21.2" stroke="#fcfcfb" strokeWidth="1.2" strokeLinecap="round" />
             <line x1="706.8" y1="22.1" x2="708" y2="23.3" stroke="#fcfcfb" strokeWidth="1.2" strokeLinecap="round" />
             <line x1="719.2" y1="22.1" x2="718" y2="23.3" stroke="#fcfcfb" strokeWidth="1.2" strokeLinecap="round" />
@@ -65,12 +65,12 @@ export const InterceptionScissorValidation: React.FC = () => {
             <line x1="711" y1="33.8" x2="715" y2="33.8" stroke="#fcfcfb" strokeWidth="1.2" strokeLinecap="round" />
             <line x1="711.7" y1="35.6" x2="714.3" y2="35.6" stroke="#fcfcfb" strokeWidth="1.2" strokeLinecap="round" />
           </g>
-          <text x="726" y="33.5" textAnchor="start" fill="#fcfcfb" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          <text x="725" y="33.5" textAnchor="start" fill="#fcfcfb" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             目标方向
           </text>
 
           {/* 水平底基准轴（无 Y 轴数值刻度） */}
-          <line x1="44" y1="250" x2="860" y2="250" stroke="#141413" strokeWidth="1" />
+          <line x1="44" y1="258" x2="860" y2="258" stroke="#141413" strokeWidth="1" />
 
           {/* 客观套利与实际拦截之间的漏控差值带：初期最宽，过峰后逐步收窄贴合 */}
           <polygon
@@ -105,11 +105,11 @@ export const InterceptionScissorValidation: React.FC = () => {
           />
 
           {/* 峰值左侧（发展期）：初期差值最大、逐步收窄标注 */}
-          <line x1="152" y1="171" x2="152" y2="221" stroke="#52504c" strokeWidth="1" />
-          <line x1="147" y1="171" x2="157" y2="171" stroke="#52504c" strokeWidth="1" />
-          <line x1="147" y1="221" x2="157" y2="221" stroke="#52504c" strokeWidth="1" />
+          <line x1="154" y1="171" x2="154" y2="221" stroke="#52504c" strokeWidth="1" />
+          <line x1="149" y1="171" x2="159" y2="171" stroke="#52504c" strokeWidth="1" />
+          <line x1="149" y1="221" x2="159" y2="221" stroke="#52504c" strokeWidth="1" />
           <text
-            x="144"
+            x="140"
             y="201"
             textAnchor="end"
             fill="#52504c"
@@ -120,7 +120,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             差值较宽
           </text>
           <text
-            x="144"
+            x="140"
             y="216"
             textAnchor="end"
             fill="#66635e"
@@ -176,24 +176,24 @@ export const InterceptionScissorValidation: React.FC = () => {
 
           {/* 底部三阶段标题与释义 */}
           <g fontFamily="var(--font-sans, sans-serif)">
-            <text x="189" y="276" textAnchor="middle" fill="#52504c" fontSize="14.5" fontWeight="700">
+            <text x="189" y="286" textAnchor="middle" fill="#52504c" fontSize="14.5" fontWeight="700">
               发展期 · 2025 及以前
             </text>
-            <text x="189" y="297" textAnchor="middle" fill="#66635e" fontSize="12.5">
+            <text x="189" y="308" textAnchor="middle" fill="#66635e" fontSize="12.5">
               人力逐笔追堵，漏控差值大
             </text>
 
-            <text x="479" y="276" textAnchor="middle" fill="#1a365d" fontSize="14.5" fontWeight="700">
+            <text x="479" y="286" textAnchor="middle" fill="#1a365d" fontSize="14.5" fontWeight="700">
               成熟期 · 2026 年内
             </text>
-            <text x="479" y="297" textAnchor="middle" fill="#52504c" fontSize="12.5">
+            <text x="479" y="308" textAnchor="middle" fill="#52504c" fontSize="12.5">
               阶段高点已过，差值逐步收窄
             </text>
 
-            <text x="742" y="276" textAnchor="middle" fill="#1a365d" fontSize="14.5" fontWeight="700">
+            <text x="742" y="286" textAnchor="middle" fill="#1a365d" fontSize="14.5" fontWeight="700">
               稳定期 · 2027 年起
             </text>
-            <text x="742" y="297" textAnchor="middle" fill="#66635e" fontSize="12.5">
+            <text x="742" y="308" textAnchor="middle" fill="#66635e" fontSize="12.5">
               贴近基准，低风险日常运行
             </text>
           </g>

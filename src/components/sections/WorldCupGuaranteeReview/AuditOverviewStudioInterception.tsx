@@ -302,11 +302,11 @@ export const AuditOverviewStudioInterception: React.FC = () => {
           rightContent="明细核对 · 10 站 / 4,504.27 万"
         />
         <div>
-          <ReportTableFrame>
+          <ReportTableFrame scrollHint>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
             <thead>
               <tr className="font-semibold text-[#141413]">
-                <th rowSpan={2} className="py-2.5 pl-0 pr-3 text-left">站点</th>
+                <th rowSpan={2} className="report-sticky-col py-2.5 pl-0 pr-3 text-left">站点</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center text-[#141413]">7–9 月总计</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">体育批量</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">真人批量</th>
@@ -337,7 +337,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                 const isSiteY4 = row.site === "Y4";
                 return (
                   <tr key={idx}>
-                    <td className="pl-0 pr-3 py-2.5 text-left font-semibold text-[#141413]">{row.site}</td>
+                    <td className="report-sticky-col pl-0 pr-3 py-2.5 text-left font-semibold text-[#141413]">{row.site}</td>
                     <td className={`px-1.5 py-2.5 text-right font-semibold ${isSiteY4 ? "text-[#141413]" : "text-[#262523]"}`}>{row.total_amt}</td>
                     <td className={`pl-1.5 pr-4 py-2.5 text-right ${isSiteY4 ? "text-[#141413] font-semibold" : "text-[#52504c]"}`}>{row.total_pct}</td>
                     <td className={`px-1.5 py-2.5 text-right ${isSiteY4 ? "text-[#141413] font-semibold" : "text-[#262523]"}`}>{row.sports_amt}</td>
@@ -358,7 +358,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
             </tbody>
             <tfoot className="tabular-nums text-[#141413] font-semibold">
               <tr className="bg-transparent">
-                <td className="pl-0 pr-3 py-2.5 text-left font-semibold">合计</td>
+                <td className="report-sticky-col pl-0 pr-3 py-2.5 text-left font-semibold">合计</td>
                 <td className="px-1.5 py-2.5 text-right font-semibold text-[#141413]">4,504.27</td>
                 <td className="pl-1.5 pr-4 py-2.5 text-right font-semibold text-[#141413]">100%</td>
                 <td className="px-1.5 py-2.5 text-right text-[#141413] font-semibold">1,819.29</td>
@@ -375,7 +375,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                 <td className="pl-1.5 pr-0 py-2.5 text-right text-[#52504c]">100%</td>
               </tr>
               <tr className="bg-transparent font-semibold">
-                <td className="pl-0 pr-3 py-2.5 text-left font-semibold text-[#141413]">占总计比</td>
+                <td className="report-sticky-col pl-0 pr-3 py-2.5 text-left font-semibold text-[#141413]">占总计比</td>
                 <td colSpan={2} className="pl-1.5 pr-4 py-2.5 text-right text-[#1a365d] font-semibold">
                   100%
                 </td>

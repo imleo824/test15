@@ -1,5 +1,6 @@
 import React from "react";
 import { highlightNumbers, L3_CONTROL_NODES } from "./utils";
+import { SECURITY_METRICS } from "./reportMetrics";
 import {
   ReportSubmoduleHeader,
   ReportSubsectionHeader,
@@ -152,7 +153,7 @@ export const InternalControlSection: React.FC = () => {
         </ReportTableFrame>
         <p className="report-no-underline text-[13.5px] text-[#52504c] leading-[1.6] tabular-nums">
           {highlightNumbers(
-            "注：表内为 Q3 全项基准监测；Q4 重点指标进一步回落——类型错派 118 人（[[2.65 万]]）、流水错派 822 人（[[12.30 万]]，环比 [[-28.2%]]）、数据导出 38,400 次（[[监测内未发现泄露]]）。"
+            `注：表内为 Q3 全项基准监测；Q4 重点指标进一步回落——类型错派 118 人（[[${SECURITY_METRICS.bonusTypeQ4}]]）、流水错派 822 人（[[${SECURITY_METRICS.bonusFlowQ4}]]，环比 [[${SECURITY_METRICS.bonusFlowDeltaPct}]]）、数据导出 ${SECURITY_METRICS.exportQ4.toLocaleString("en-US")} 次（[[监测内未发现泄露]]）。`
           )}
         </p>
       </div>
@@ -168,17 +169,17 @@ export const InternalControlSection: React.FC = () => {
         <div className="bg-transparent border-t border-t-[#141413] py-5 sm:py-6 space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-3 tabular-nums">
             <div className="text-[14.5px] font-semibold text-[#52504c]">
-              2026 全年稽查处理与挽回（U 计价）
+              2026 全年稽查处理与挽损（U 计价）
             </div>
             <strong className="text-2xl sm:text-[28px] font-bold text-[#1a365d] tracking-tight leading-none">
-              192 人 · 63,423 U
+              {SECURITY_METRICS.totalPunishedPeople} 人 · {SECURITY_METRICS.totalRecoveryU}
             </strong>
           </div>
 
           <div className="space-y-3.5">
             <div className="flex w-full h-2.5 overflow-hidden bg-[#eeebe4]">
-              <div style={{ width: "51.7%" }} className="bg-[#1a365d]" title="严重违规追责 32,799 U" />
-              <div style={{ width: "48.3%" }} className="bg-[#141413]" title="纪律惩戒罚款 30,624 U" />
+              <div style={{ width: "51.7%" }} className="bg-[#1a365d]" title={`严重违规追责 ${SECURITY_METRICS.severeU}`} />
+              <div style={{ width: "48.3%" }} className="bg-[#141413]" title={`纪律惩戒罚款 ${SECURITY_METRICS.disciplineU}`} />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3 tabular-nums">
@@ -187,7 +188,9 @@ export const InternalControlSection: React.FC = () => {
                   <span className="w-2 h-2 bg-[#1a365d] shrink-0" />
                   <span>严重违规追责 · 资产挽损</span>
                 </div>
-                <div className="text-xl font-bold text-[#141413] mt-1">16 人 · 32,799 U</div>
+                <div className="text-xl font-bold text-[#141413] mt-1">
+                  {SECURITY_METRICS.severePeople} 人 · {SECURITY_METRICS.severeU}
+                </div>
                 <div className="text-[13.5px] text-[#52504c] mt-0.5">严重违规清退并追回损失（占金额 51.7%）</div>
               </div>
 
@@ -196,7 +199,9 @@ export const InternalControlSection: React.FC = () => {
                   <span className="w-2 h-2 bg-[#141413] shrink-0" />
                   <span>纪律惩戒罚款 · 依规罚没</span>
                 </div>
-                <div className="text-xl font-bold text-[#141413] mt-1">176 人 · 30,624 U</div>
+                <div className="text-xl font-bold text-[#141413] mt-1">
+                  {SECURITY_METRICS.disciplinePeople} 人 · {SECURITY_METRICS.disciplineU}
+                </div>
                 <div className="text-[13.5px] text-[#52504c] mt-0.5">纪律处分并按规罚款（占金额 48.3%）</div>
               </div>
             </div>

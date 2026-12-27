@@ -150,13 +150,22 @@ export const ReportSubmoduleHeader: React.FC<{
 export const ReportTableFrame: React.FC<{
   children: React.ReactNode;
   className?: string;
-}> = ({ children, className = "" }) => {
+  scrollHint?: boolean | string;
+}> = ({ children, className = "", scrollHint = false }) => {
+  const hintText =
+    typeof scrollHint === "string" ? scrollHint : "← 左右滑动查看完整明细 →";
+
   return (
-    <div
-      className={`report-table-frame overflow-x-auto ${className}`}
-    >
-      {children}
-    </div>
+    <>
+      {scrollHint ? (
+        <div className="report-table-hint mb-1.5 flex items-center justify-end text-[12px] text-[#66635e] lg:hidden print:hidden">
+          {hintText}
+        </div>
+      ) : null}
+      <div className={`report-table-frame overflow-x-auto ${className}`}>
+        {children}
+      </div>
+    </>
   );
 };
 

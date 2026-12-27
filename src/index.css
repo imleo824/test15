@@ -684,6 +684,20 @@
     }
   }
 
+  @media (max-width: 1023px) {
+    .report-sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--report-paper);
+      border-right: 1px solid var(--report-line-subtle);
+    }
+    thead .report-sticky-col,
+    tfoot .report-sticky-col {
+      z-index: 3;
+    }
+  }
+
   /* ==========================================================================
      8. Recharts 图表字体与网线统一校准（极细灰线，沉稳墨色）
      ========================================================================== */
@@ -829,12 +843,29 @@
     break-inside: avoid;
     page-break-inside: avoid;
   }
+  .report-table-hint {
+    display: none !important;
+  }
   .report-table-frame {
     overflow-x: visible !important;
   }
-  .report-data-table {
-    font-size: 9pt !important;
+  .report-sticky-col {
+    position: static !important;
+    border-right: 0 !important;
+  }
+  .report-shell table,
+  .report-table-frame table {
     min-width: 0 !important;
+  }
+  .report-data-table {
+    font-size: 7.5pt !important;
+    line-height: 1.4 !important;
+    min-width: 0 !important;
+  }
+  .report-data-table th,
+  .report-data-table td {
+    padding-left: 3pt !important;
+    padding-right: 3pt !important;
   }
   .report-standard-table {
     font-size: 9.5pt !important;

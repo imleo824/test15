@@ -78,7 +78,7 @@ const agentOutcomes: ConciseStageBlock = {
   ],
 };
 
-type ProcessStatus = "已解决" | "需完善" | "未解决";
+type ProcessStatus = "已解决" | "需完善" | "待启动";
 
 interface ProcessTableRow {
   step: string;
@@ -93,7 +93,7 @@ interface ProcessTableRow {
 const STATUS_STYLE: Record<ProcessStatus, { text: string }> = {
   已解决: { text: "text-[#1a365d]" },
   需完善: { text: "text-[#52504c]" },
-  未解决: { text: "text-[#52504c]" },
+  待启动: { text: "text-[#52504c]" },
 };
 
 const processRows: ProcessTableRow[] = [
@@ -142,7 +142,7 @@ const processRows: ProcessTableRow[] = [
   {
     step: "04",
     stage: "违规预警",
-    status: "未解决",
+    status: "待启动",
     shortNote: "依赖 02 达标后启用",
     problems: [
       "漏审、错放或人为违规放行等问题，仅依赖人工抽查[[难以及时发现]]。",
@@ -483,7 +483,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               <g>
                 <rect x="1002" y="96" width="234" height="100" fill="#fcfcfb" stroke="#52504c" strokeWidth="1" strokeDasharray="5 3" />
                 <text x="1119" y="128" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  04 · 未解决（待启动）
+                  04 · 待启动（已预留）
                 </text>
                 <text x="1119" y="155" textAnchor="middle" fill="#141413" fontSize="16.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   违规预警
@@ -822,15 +822,15 @@ export const AgentCloudShieldSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "过去审核员需[[线下逐个记录下级风控明细]]并于月底手工汇总，且后台核验所需的[[会员与佣金原始数据不全]]，长期依赖导出 Excel 表格人工补数。",
+            summary: "线下手工抄录与 [[Excel]] 补数脱离线上台账，月底汇总低效难回查。",
             points: [],
           }}
           strategies={{
-            summary: "推进[[风控明细线上结构化留痕]]与[[审核原始数据全量补齐]]双线改造，将记录动作直接嵌入系统审单页面，消除线下导表补数与手工汇总环节。",
+            summary: "将风控明细直录与核验原始数据统一嵌入线上审单工作台。",
             points: [],
           }}
           outcomes={{
-            summary: "[[已解决]]：下级风控明细线上留痕与核验原始数据补齐两项改造均已落地运行，实现审单过程[[系统直查]]、[[留痕可查]]，告别手工汇总。",
+            summary: "[[已解决]]：审单、补数与留痕已合为一屏，告别导表与月底汇总。",
             points: [],
           }}
         />
@@ -847,15 +847,15 @@ export const AgentCloudShieldSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "佣金审核中潜在的[[漏审]]、[[错放]]或[[人为违规放行]]等问题较为隐蔽，仅依赖事后有限的人工抽查[[难以全面核查与及时发现]]，存在滞后性。",
+            summary: "人工漏审与违规放行隐蔽性强，事后抽查滞后且难覆盖全量。",
             points: [],
           }}
           strategies={{
-            summary: "提前预留[[机审与人审逐单比对预警机制]]：系统判定为高危刷子但人工选择直接放行的订单，将自动打标触发预警并流转至独立复核队列复查。",
+            summary: "预留机审与人审逐单偏差比对网关，命中「判高危却放行」即标记转复核。",
             points: [],
           }}
           outcomes={{
-            summary: "[[未解决 · 机制已预留]]：当前「[[02 系统审核]]」准确率尚不足以直接定性人审违规，待准确率达标后即可启动。",
+            summary: "[[待启动 · 机制已预留]]：待 [[02 系统审核]]准确率稳定对齐人工后正式启用。",
             points: [],
           }}
         />
@@ -863,10 +863,10 @@ export const AgentCloudShieldSection: React.FC = () => {
         <AgentWarningGateExhibit />
       </section>
 
-      {/* ==================== 3.6 代理云盾：重点专项 ==================== */}
+      {/* ==================== 3.6 重点专项 ==================== */}
       <section id="section-3.6" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="3.6 代理云盾：重点专项"
+          title="3.6 重点专项"
           rightContent={<SectionTrail nodes={AGENT_CLOUD_SHIELD_NODES} currentIndex={5} />}
         />
 

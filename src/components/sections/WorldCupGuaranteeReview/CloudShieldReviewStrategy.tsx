@@ -325,7 +325,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   <span>阶段 02 · 当前</span>
                   <span>挽回损失</span>
                 </div>
-                <div className="text-[19.5px] xl:text-[21px] font-bold text-[#141413] tracking-tight leading-tight pt-0.5 whitespace-nowrap">
+                <div className="text-[19.5px] xl:text-[21px] font-bold text-[#141413] tracking-tight leading-tight pt-0.5 whitespace-normal sm:whitespace-nowrap">
                   事前复审 + 事后质检
                 </div>
                 <p className="text-[13.5px] text-[#262523] leading-[1.58]">

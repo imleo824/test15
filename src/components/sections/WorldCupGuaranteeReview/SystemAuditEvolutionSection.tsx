@@ -1,5 +1,6 @@
 import React from "react";
 import { highlightNumbers } from "./utils";
+import { HEADCOUNT, PER_CAPITA_ORDERS, QUALITY_METRICS, ASSETS } from "./reportMetrics";
 import { MonthlyQualityTrendChart } from "./MonthlyQualityTrendChart";
 import { CloudShieldTopLevelFramework } from "./CloudShieldTopLevelFramework";
 import { CloudShieldCoverageMatrix } from "./CloudShieldCoverageMatrix";
@@ -66,11 +67,19 @@ const outcomeScorecards: OutcomeScorecard[] = [
     index: "01",
     title: "人效（人均承载提升）",
     accentClass: "text-[#1a365d]",
-    headline: "+44.7%",
+    headline: PER_CAPITA_ORDERS.pct,
     headlineLabel: "人均单量较 Q1 提升（同 0.2 口径）",
     rows: [
-      { label: "人均单量", delta: "+4,237单", value: "9,486 → 13,723 单" },
-      { label: "在职人数", delta: "-159人 · -30.9%", value: "515 → 356 人" },
+      {
+        label: "人均单量",
+        delta: `${PER_CAPITA_ORDERS.delta}单`,
+        value: `${PER_CAPITA_ORDERS.q1.toLocaleString("en-US")} → ${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单`,
+      },
+      {
+        label: "在职人数",
+        delta: `${HEADCOUNT.netDelta}人 · ${HEADCOUNT.netPct}`,
+        value: `${HEADCOUNT.q1} → ${HEADCOUNT.q4} 人`,
+      },
     ],
     note: "[[系统分流低风险单]]叠加减员，直接推高[[单人日均承载]]。",
   },
@@ -90,11 +99,19 @@ const outcomeScorecards: OutcomeScorecard[] = [
     index: "03",
     title: "质量（差错整体下降）",
     accentClass: "text-[#1a365d]",
-    headline: "-47.7%",
+    headline: QUALITY_METRICS.ratePct,
     headlineLabel: "整体差错比例下降（同 0.2 口径）",
     rows: [
-      { label: "差错比例", delta: "-0.307pp · -47.7%", value: "0.644% → 0.337%" },
-      { label: "差错金额", delta: "-5.82 · -41.8%", value: "13.92 → 8.10 百万" },
+      {
+        label: "差错比例",
+        delta: `${QUALITY_METRICS.rateDelta}pp · ${QUALITY_METRICS.ratePct}`,
+        value: `${QUALITY_METRICS.rateQ1.toFixed(3)}% → ${QUALITY_METRICS.rateQ4.toFixed(3)}%`,
+      },
+      {
+        label: "差错金额",
+        delta: `${QUALITY_METRICS.amountDelta} · ${QUALITY_METRICS.amountPct}`,
+        value: `${QUALITY_METRICS.amountQ1.toFixed(2)} → ${QUALITY_METRICS.amountQ4.toFixed(2)} 百万`,
+      },
     ],
     note: "[[清退高差错外包与远程]]，机审统一尺度减少[[人为漏误判]]。",
   },
@@ -107,7 +124,11 @@ const outcomeScorecards: OutcomeScorecard[] = [
     headlineLabel: "规则参数较 Q1 合计 +162.3%（同 0.2 口径）",
     rows: [
       { label: "流程改造", delta: "线上流转", value: "6 环节线上审核流程" },
-      { label: "规则参数", delta: "+162.3% · 61→160", value: "52 规则 / 108 参数" },
+      {
+        label: "规则参数",
+        delta: `+162.3% · ${ASSETS.rulesQ1 + ASSETS.paramsQ1}→${ASSETS.rulesQ4 + ASSETS.paramsQ4}`,
+        value: `${ASSETS.rulesQ4} 规则 / ${ASSETS.paramsQ4} 参数`,
+      },
     ],
     note: "[[流程线上运行]]并按周校准，将个人经验拆解为[[可复用规则与可调参数]]。",
   },

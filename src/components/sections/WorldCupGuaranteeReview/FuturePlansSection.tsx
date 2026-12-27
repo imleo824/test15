@@ -1,6 +1,7 @@
 import React from "react";
-import { ReportSectionHeader } from "../../ReportSections";
-import { highlightNumbers } from "./utils";
+import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
+import { highlightNumbers, FUTURE_PLAN_NODES } from "./utils";
+import { HEADCOUNT, TIMING_METRICS, QUALITY_METRICS } from "./reportMetrics";
 import { InterceptionScissorValidation } from "./InterceptionScissorValidation";
 
 interface TrackMilestone {
@@ -73,7 +74,7 @@ const committedTracks: CommittedTrack[] = [
     milestones: [
       { quarter: "27 Q1", text: "[[全站点沟通岗绑定扩面]]" },
       { quarter: "27 Q2", text: "[[其他部门适用角色开启]]" },
-      { quarter: "27 Q3", text: "按单开权[[待工单全面运行后启用]]" },
+      { quarter: "27 Q3", text: "按单开权[[待工单全面运行后推动开发]]" },
     ],
   },
 ];
@@ -120,18 +121,18 @@ const coreTargets: CoreMetricTarget[] = [
     dimension: "人效",
     directionLabel: "控规模",
     metricName: "在职人数",
-    q4Value: "356 人",
-    target27: "325 人",
-    deltaValue: "-31 人",
-    changeValue: "-8.7%",
+    q4Value: `${HEADCOUNT.q4} 人`,
+    target27: `${HEADCOUNT.target27} 人`,
+    deltaValue: `${HEADCOUNT.target27Delta} 人`,
+    changeValue: HEADCOUNT.target27Pct,
   },
   {
     index: "02",
     dimension: "时效",
     directionLabel: "提效率",
     metricName: "单均时长",
-    q4Value: "2.96 分",
-    target27: "1.80 分",
+    q4Value: `${TIMING_METRICS.overallQ4.toFixed(2)} 分`,
+    target27: TIMING_METRICS.target27,
     deltaValue: "-1.16 分",
     changeValue: "-39.2%",
   },
@@ -140,8 +141,8 @@ const coreTargets: CoreMetricTarget[] = [
     dimension: "质量",
     directionLabel: "压差错",
     metricName: "差错比例",
-    q4Value: "0.337%",
-    target27: "0.170%",
+    q4Value: `${QUALITY_METRICS.rateQ4.toFixed(3)}%`,
+    target27: QUALITY_METRICS.target27Rate,
     deltaValue: "-0.167 pp",
     changeValue: "-49.6%",
   },
@@ -152,13 +153,19 @@ export const FuturePlansSection: React.FC = () => {
     <div id="section-future-plans" className="report-chapter-content">
       {/* 5.1 长期目标 */}
       <div id="section-5.1" className="report-module-stack scroll-mt-18">
-        <ReportSectionHeader title="5.1 长期目标" />
+        <ReportSectionHeader
+          title="5.1 长期目标"
+          rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={0} />}
+        />
         <InterceptionScissorValidation />
       </div>
 
       {/* 5.2 近期目标：承接 5.1 目标方向，拆解为 3 条核心主线 + 前瞻 AI 风险观察 */}
       <div id="section-5.2" className="report-module-stack scroll-mt-18">
-        <ReportSectionHeader title="5.2 近期目标" />
+        <ReportSectionHeader
+          title="5.2 近期目标"
+          rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={1} />}
+        />
 
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
@@ -251,7 +258,9 @@ export const FuturePlansSection: React.FC = () => {
             </table>
           </div>
           <p className="text-[13px] text-[#52504c] leading-[1.6]">
-            {highlightNumbers("口径说明：以上三项均以 [[26 Q4]] 实绩为参照基准（同 [[0.2]] 全口径统计）；[[27 目标]]列为预期控制上限（即 [[≤ 325 人]]、[[≤ 1.80 分]]、[[≤ 0.170%]]，差错比例压降约 [[50%]]），同期通过三条主线持续[[沉淀策略规则、识别模型与安全能力资产]]（对应 [[0.2]] 资产维度）。")}
+            {highlightNumbers(
+              `口径说明：以上三项均以 [[26 Q4]] 实绩为参照基准（同 [[0.2]] 全口径统计）；[[27 目标]]列为预期控制上限（即 [[≤ ${HEADCOUNT.target27} 人]]、[[≤ ${TIMING_METRICS.target27}]]、[[≤ ${QUALITY_METRICS.target27Rate}]]，差错比例压降约 [[50%]]），同期通过三条主线持续[[沉淀策略规则、识别模型与安全能力资产]]（对应 [[0.2]] 资产维度）。`
+            )}
           </p>
         </div>
 

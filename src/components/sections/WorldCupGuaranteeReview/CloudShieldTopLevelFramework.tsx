@@ -2,6 +2,7 @@ import React from "react";
 import { ReportSectionHeader, ReportTableFrame, SectionTrail } from "../../ReportSections";
 import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
 import { highlightNumbers, CLOUD_SHIELD_NODES } from "./utils";
+import { ASSETS } from "./reportMetrics";
 
 const coreProcessRows = [
   {
@@ -16,7 +17,7 @@ const coreProcessRows = [
     stage: "系统审核",
     status: "重构" as const,
     before: "仅按金额门槛转人工、[[无风险评分]]，人工[[跨多个三方后台逐笔核查]]",
-    now: "[[52 条规则和 108 项风控参数]]自动算分并[[直连场馆]]，[[低风险自动放行]]，超线或高危转人工（[[10 分钟内完结]]）",
+    now: `[[${ASSETS.rulesQ4} 条规则和 ${ASSETS.paramsQ4} 项风控参数]]自动算分并[[直连场馆]]，[[低风险自动放行]]，超线或高危转人工（[[10 分钟内完结]]）`,
   },
   {
     id: "03",
@@ -144,7 +145,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 02 系统审核
               </text>
               <text x="270" y="202" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                52 条规则 / 场馆直连
+                {ASSETS.rulesQ4} 条规则 / 场馆直连
               </text>
               <text x="270" y="224" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 分值累加 + 高危组合判定
@@ -395,7 +396,9 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </div>
 
           <div className="p-4 space-y-2">
-            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">02 系统审核（52 条规则 / 场馆直连）</div>
+            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">
+              02 系统审核（{ASSETS.rulesQ4} 条规则 / 场馆直连）
+            </div>
             <div className="grid grid-cols-2 gap-3 text-[14px]">
               <div>
                 <span className="text-[#52504c]">未超线</span>
