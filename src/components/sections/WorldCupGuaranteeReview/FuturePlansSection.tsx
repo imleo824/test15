@@ -13,11 +13,13 @@ interface CommittedTrack {
   index: string;
   name: string;
   positioning: string;
+  dimensions: string[];
   status: string;
   statusTone: "active" | "pending";
   actions: string[];
   goalHeadline: string;
   milestones: TrackMilestone[];
+  goalNote?: string;
 }
 
 const committedTracks: CommittedTrack[] = [
@@ -25,30 +27,33 @@ const committedTracks: CommittedTrack[] = [
     index: "01",
     name: "会员云盾",
     positioning: "风险评估 · 策略迭代提准",
+    dimensions: ["人效", "时效", "质量"],
     status: "持续优化",
     statusTone: "active",
     actions: [
-      "落地[[人工审核标准流程云盾报告]]，稳固人工尺度并拓展为[[全平台玩家风险评估工具]]（甄别[[优质客户]]与[[风险客户]]）",
-      "[[策略持续迭代]]，不断[[提升策略识别精准度]]",
+      "[[云盾报告]]：落地[[人工审核标准流程云盾报告]]，稳固人工尺度和流程，并拓展为[[全平台玩家风险评估工具]]（甄别[[优质客户]]与[[风险客户]]）",
+      "[[风险策略]]：[[策略持续迭代]]，不断[[提升策略识别精准度]]",
     ],
-    goalHeadline: "系统直出 65% → 80% · 差错率 -50%",
+    goalHeadline: "系统直出 65% → 80%",
     milestones: [
       { quarter: "27 Q1", metric: "70%", text: "系统直出" },
       { quarter: "27 Q2", metric: "75%", text: "系统直出" },
       { quarter: "27 Q3", metric: "80%", text: "系统直出" },
-      { quarter: "27 Q4", metric: "-50%", text: "差错率" },
     ],
+    goalNote:
+      "说明：直出比例越往后推进，每提升 [[1 个百分点]]，风险都会急剧上升、识别难度更大，对系统策略识别精度与稳定性要求极高。",
   },
   {
     index: "02",
     name: "代理云盾",
     positioning: "拉齐口径 · 转向系统主导",
+    dimensions: ["人效", "质量"],
     status: "持续优化",
     statusTone: "active",
     actions: [
-      "[[系统佣金审核精准度]]：调优[[佣金审核策略权重]]，并与人工交叉比对校准",
+      "[[佣金策略]]：[[系统佣金审核精准度]]：调优[[佣金审核策略权重]]，并与人工交叉比对校准",
       "[[打负模型]]：建设并上线[[打负识别模型]]，提升异常代理识别能力",
-      "[[人工违规预警]]：上线[[人工违规预警机制]]，实现审核异常实时监控",
+      "[[违规预警]]：上线[[人工违规预警机制]]，实现审核异常实时监控",
     ],
     goalHeadline: "系统主导 + 人工复核 · 打负可用",
     milestones: [
@@ -61,11 +66,12 @@ const committedTracks: CommittedTrack[] = [
     index: "03",
     name: "信息安全",
     positioning: "绑定关系扩面 · 按单开权",
-    status: "试点上线 · 待推全",
+    dimensions: ["安全"],
+    status: "试点上线",
     statusTone: "pending",
     actions: [
-      "维护试点「[[绑定关系]]」推至全站沟通岗",
-      "建设「[[按单开权]]」能力（接单临时开通、完结即收回）",
+      "[[更多角色]]：维护试点「[[绑定关系]]」推至全站；以及其他部门角色梳理哪些需要同类模式",
+      "[[按单开全]]：建设「[[按单开权]]」能力（接单临时开通、完结即收回）",
     ],
     goalHeadline: "按绑定查客户 · 按单开权、完结收回",
     milestones: [
@@ -307,6 +313,21 @@ export const FuturePlansSection: React.FC = () => {
                       <div className="text-[13.5px] font-medium text-[#52504c] leading-snug">
                         {track.positioning}
                       </div>
+
+                      <div className="pt-1.5 flex flex-wrap items-center gap-1.5">
+                        {track.dimensions.map((dim) => (
+                          <span
+                            key={dim}
+                            className={`px-2 py-0.5 text-[11.5px] font-semibold tracking-[0.04em] border whitespace-nowrap ${
+                              dim === "安全"
+                                ? "border-[#c6c1b8] bg-[#f5f3ef]/80 text-[#141413]"
+                                : "border-[#1a365d]/30 bg-[#1a365d]/[0.04] text-[#1a365d]"
+                            }`}
+                          >
+                            {dim}
+                          </span>
+                        ))}
+                      </div>
                     </div>
 
                     {/* 2. 关键动作 */}
@@ -360,6 +381,12 @@ export const FuturePlansSection: React.FC = () => {
                           </li>
                         ))}
                       </ol>
+
+                      {track.goalNote && (
+                        <p className="pt-2.5 mt-0.5 border-t border-[#ebe8e1] text-[12.5px] text-[#52504c] leading-[1.6]">
+                          {highlightNumbers(track.goalNote)}
+                        </p>
+                      )}
                     </div>
                   </article>
                 );
