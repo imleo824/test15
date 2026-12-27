@@ -215,12 +215,12 @@ export const TgGovernanceSection: React.FC = () => {
         <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] tabular-nums">
           <table className="w-full min-w-[680px] text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#141413] bg-[#f5f3ef]/70 text-[12.5px] font-bold text-[#141413]">
-                <th className="py-2.5 pl-2 pr-3 w-[52px] whitespace-nowrap">序号</th>
+              <tr className="border-b border-[#141413] bg-transparent text-[13px] font-semibold text-[#141413] tracking-[0.03em]">
+                <th className="py-2.5 pl-0 pr-3 w-[52px] whitespace-nowrap">序号</th>
                 <th className="py-2.5 px-3 w-[76px] whitespace-nowrap">类型</th>
                 <th className="py-2.5 px-3 w-[124px] whitespace-nowrap">业务流程</th>
                 <th className="py-2.5 px-3 w-[136px] whitespace-nowrap">治理方式</th>
-                <th className="py-2.5 pl-3 pr-2">具体措施</th>
+                <th className="py-2.5 pl-3 pr-0">具体措施</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#eeebe4]">
@@ -233,7 +233,7 @@ export const TgGovernanceSection: React.FC = () => {
                     className={isGroupBoundary ? "border-t border-t-[#d6d3cc]" : undefined}
                   >
                     <td
-                      className={`py-3 pl-2 pr-3 text-[12.5px] font-semibold align-baseline whitespace-nowrap ${
+                      className={`py-3 pl-0 pr-3 text-[12.5px] font-semibold align-baseline whitespace-nowrap ${
                         isHighRisk ? "text-[#1a365d]" : "text-[#66635e]"
                       }`}
                     >
@@ -257,7 +257,7 @@ export const TgGovernanceSection: React.FC = () => {
                       {item.method}
                     </td>
                     <td
-                      className={`py-3 pl-3 pr-2 text-[14px] leading-[1.6] align-baseline ${
+                      className={`py-3 pl-3 pr-0 text-[14px] leading-[1.6] align-baseline ${
                         isHighRisk ? "text-[#262523]" : "text-[#52504c]"
                       }`}
                     >

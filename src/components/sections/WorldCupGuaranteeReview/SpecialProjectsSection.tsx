@@ -36,31 +36,29 @@ export const SpecialProjectsSection: React.FC = () => {
               points: [],
             }}
             strategiesExtra={
-              <div className="space-y-2.5 pt-0.5">
-                <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#ebe8e1] grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch tabular-nums">
-                  <div className="py-3.5 sm:py-4 md:pr-4 flex flex-col justify-center gap-0.5">
-                    <span className="text-[12.5px] font-semibold text-[#1a365d]">01 提款发起</span>
-                    <span className="text-[14px] font-bold text-[#141413]">会员提交提款申请</span>
-                  </div>
+              <div className="pt-0.5 bg-transparent border-t border-t-[#141413] border-b border-b-[#ebe8e1] grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch tabular-nums">
+                <div className="py-3.5 sm:py-4 md:pr-4 flex flex-col justify-center gap-0.5">
+                  <span className="text-[12.5px] font-semibold text-[#1a365d]">01 提款发起</span>
+                  <span className="text-[14px] font-bold text-[#141413]">会员提交提款申请</span>
+                </div>
 
-                  <div className="hidden md:flex items-center justify-center px-3 text-[#9c968c] text-[14px]" aria-hidden="true">
-                    →
-                  </div>
+                <div className="hidden md:flex items-center justify-center px-3 text-[#9c968c] text-[14px]" aria-hidden="true">
+                  →
+                </div>
 
-                  <div className="py-3.5 sm:py-4 md:px-4 border-t md:border-t-0 border-[#ebe8e1] flex flex-col justify-center gap-0.5">
-                    <span className="text-[12.5px] font-semibold text-[#1a365d]">02 系统自动扫描</span>
-                    <span className="text-[14px] font-bold text-[#141413]">自动筛查直接或隐形关联风险</span>
-                  </div>
+                <div className="py-3.5 sm:py-4 md:px-4 border-t md:border-t-0 border-[#ebe8e1] flex flex-col justify-center gap-0.5">
+                  <span className="text-[12.5px] font-semibold text-[#1a365d]">02 系统自动扫描</span>
+                  <span className="text-[14px] font-bold text-[#141413]">自动筛查直接或隐形关联风险</span>
+                </div>
 
-                  <div className="hidden md:flex items-center justify-center px-3 text-[#9c968c] text-[14px]" aria-hidden="true">
-                    →
-                  </div>
+                <div className="hidden md:flex items-center justify-center px-3 text-[#9c968c] text-[14px]" aria-hidden="true">
+                  →
+                </div>
 
-                  <div className="py-3.5 sm:py-4 md:pl-4 border-t md:border-t-0 border-[#ebe8e1] flex flex-col justify-center gap-0.5">
-                    <span className="text-[12.5px] font-semibold text-[#1a365d]">03 人工二次核验</span>
-                    <span className="text-[14px] font-bold text-[#141413]">转人工后调用关联关系查询工具复核</span>
-                  </div>
-                </div>         
+                <div className="py-3.5 sm:py-4 md:pl-4 border-t md:border-t-0 border-[#ebe8e1] flex flex-col justify-center gap-0.5">
+                  <span className="text-[12.5px] font-semibold text-[#1a365d]">03 人工二次核验</span>
+                  <span className="text-[14px] font-bold text-[#141413]">转人工后调用关联查询工具复核</span>
+                </div>
               </div>
             }
             outcomes={{

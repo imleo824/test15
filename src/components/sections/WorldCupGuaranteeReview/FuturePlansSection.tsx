@@ -31,7 +31,7 @@ const committedTracks: CommittedTrack[] = [
     status: "持续优化",
     statusTone: "active",
     actions: [
-      "[[云盾报告]]：落地[[人工审核标准流程云盾报告]]，稳固人工尺度和流程，并拓展为[[全平台玩家风险评估工具]]（甄别[[优质客户]]与[[风险客户]]）",
+      "[[云盾报告]]：落地[[会员云盾报告与标准化人工审单流程]]，稳固人工尺度和流程，并拓展为[[全平台玩家风险评估工具]]（甄别[[优质客户]]与[[风险客户]]）",
       "[[风险策略]]：[[策略持续迭代]]，不断[[提升策略识别精准度]]",
     ],
     goalHeadline: "系统直出 65% → 80%",
@@ -51,7 +51,7 @@ const committedTracks: CommittedTrack[] = [
     status: "持续优化",
     statusTone: "active",
     actions: [
-      "[[佣金策略]]：[[系统佣金审核精准度]]：调优[[佣金审核策略权重]]，并与人工交叉比对校准",
+      "[[佣金策略]]：提升[[系统审核精准度]]，调优[[佣金审核策略权重]]，并与人工交叉比对校准",
       "[[打负模型]]：建设并上线[[打负识别模型]]，提升异常代理识别能力",
       "[[违规预警]]：上线[[人工违规预警机制]]，实现审核异常实时监控",
     ],
@@ -70,8 +70,8 @@ const committedTracks: CommittedTrack[] = [
     status: "试点上线",
     statusTone: "pending",
     actions: [
-      "[[更多角色]]：维护试点「[[绑定关系]]」推至全站；以及其他部门角色梳理哪些需要同类模式",
-      "[[按单开全]]：建设「[[按单开权]]」能力（接单临时开通、完结即收回）",
+      "[[更多角色]]：将维护试点「[[绑定关系]]」推至全站，并逐一梳理其他部门适用同一模式的岗位角色",
+      "[[按单开权]]：建设「[[按单开权]]」能力（接单临时开通、完结即收回）",
     ],
     goalHeadline: "按绑定查客户 · 按单开权、完结收回",
     milestones: [
@@ -264,7 +264,7 @@ export const FuturePlansSection: React.FC = () => {
         </div>
 
         {/* 一、三条落地主线（主线 · 关键动作 · 推进节奏与目标） */}
-        <div className="report-exhibit-band space-y-3 tabular-nums">
+        <div className="report-module-stack tabular-nums">
           <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <div className="flex items-baseline gap-2.5">
               <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
@@ -314,19 +314,8 @@ export const FuturePlansSection: React.FC = () => {
                         {track.positioning}
                       </div>
 
-                      <div className="pt-1.5 flex flex-wrap items-center gap-1.5">
-                        {track.dimensions.map((dim) => (
-                          <span
-                            key={dim}
-                            className={`px-2 py-0.5 text-[11.5px] font-semibold tracking-[0.04em] border whitespace-nowrap ${
-                              dim === "安全"
-                                ? "border-[#c6c1b8] bg-[#f5f3ef]/80 text-[#141413]"
-                                : "border-[#1a365d]/30 bg-[#1a365d]/[0.04] text-[#1a365d]"
-                            }`}
-                          >
-                            {dim}
-                          </span>
-                        ))}
+                      <div className="pt-1 text-[12.5px] font-medium text-[#52504c] tracking-[0.02em]">
+                        {track.dimensions.join(" · ")}
                       </div>
                     </div>
 
@@ -339,7 +328,7 @@ export const FuturePlansSection: React.FC = () => {
                         {track.actions.map((item, idx) => (
                           <li key={idx} className="flex items-start gap-2.5">
                             <span
-                              className={`mt-[9px] h-1.5 w-1.5 rounded-full shrink-0 ${
+                              className={`mt-[9px] h-1.5 w-1.5 shrink-0 ${
                                 isPending ? "bg-[#52504c]" : "bg-[#1a365d]"
                               }`}
                               aria-hidden="true"
@@ -396,7 +385,7 @@ export const FuturePlansSection: React.FC = () => {
         </div>
 
         {/* 二、前瞻观察（新型 AI 对抗手段，独立于三条主线排期） */}
-        <div className="report-exhibit-band space-y-3 pt-3 tabular-nums">
+        <div className="report-module-stack pt-2 tabular-nums">
           <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <div className="flex items-baseline gap-2.5">
               <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#52504c] tabular-nums">02</span>

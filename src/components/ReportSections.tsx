@@ -24,7 +24,7 @@ export const ChapterTitle: React.FC<{
         </p>
       )}
       {note && (
-        <div className="mt-2.5 text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
+        <div className="mt-3.5 text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
           {note}
         </div>
       )}
@@ -386,24 +386,24 @@ export const ReportBubbleList: React.FC<{
   const gridCols =
     labelWidthClass ??
     (hasStatus
-      ? "sm:grid-cols-[132px_88px_minmax(0,1fr)]"
+      ? "sm:grid-cols-[128px_88px_minmax(0,1fr)]"
       : hasLabel
-        ? "sm:grid-cols-[136px_minmax(0,1fr)]"
-        : "sm:grid-cols-[56px_minmax(0,1fr)]");
+        ? "sm:grid-cols-[124px_minmax(0,1fr)]"
+        : "sm:grid-cols-[52px_minmax(0,1fr)]");
 
   return (
-    <div className={`space-y-1.5 tabular-nums ${className}`}>
+    <div className={`space-y-2 tabular-nums ${className}`}>
       {items.map((item, idx) => {
         const isAccent = item.tone === "accent";
         return (
           <div
             key={`${item.code ?? ""}-${item.label ?? idx}`}
-            className={`border grid grid-cols-1 ${gridCols} gap-1 sm:gap-4 items-baseline ${
-              compact ? "px-3.5 py-2" : "px-4 py-2.5 sm:py-3"
+            className={`border grid grid-cols-1 ${gridCols} gap-1.5 sm:gap-4 items-baseline ${
+              compact ? "px-3.5 py-2.5" : "px-4 py-3"
             } ${
               isAccent
-                ? "bg-[#f8f9fb] border-[#e3e7ee]"
-                : "bg-[#f8f7f4] border-[#e8e5de]"
+                ? "bg-[#f8f9fb]/80 border-[#e2e7ef]"
+                : "bg-[#f8f7f4]/85 border-[#e8e5de]"
             }`}
           >
             {(item.code || item.label) && (

@@ -472,7 +472,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
       <SystemAuditMonthlyTrendChart />
 
       {/* 提升系统出单（独立分割为「目标规划」子模块，与上方现状矩阵区分） */}
-      <div className="space-y-4">
+      <div className="report-module-stack">
         <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div className="flex items-baseline gap-2.5">
             <span className="text-[13px] font-semibold tracking-[0.04em] text-[#1a365d]">目标规划</span>

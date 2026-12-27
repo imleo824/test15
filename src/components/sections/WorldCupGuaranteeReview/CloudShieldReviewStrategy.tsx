@@ -55,9 +55,10 @@ export const CloudShieldReviewStrategy: React.FC = () => {
         }}
       />
 
-      {/* 01 · 为什么增加复审 */}
-      <div className="space-y-4 tabular-nums">
-        <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+      <div className="space-y-10">
+        {/* 01 · 为什么增加复审 */}
+        <div className="report-module-stack tabular-nums">
+          <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div className="flex items-baseline gap-2.5">
             <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
             <h4>为什么增加复审</h4>
@@ -91,9 +92,9 @@ export const CloudShieldReviewStrategy: React.FC = () => {
         </div>
       </div>
 
-      {/* 02 · 哪些订单可能进入复审 */}
-      <div className="space-y-4 tabular-nums">
-        <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        {/* 02 · 哪些订单可能进入复审 */}
+        <div className="report-module-stack tabular-nums">
+          <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div className="flex items-baseline gap-2.5">
             <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">02</span>
             <h4>哪些订单被复审</h4>
@@ -130,9 +131,9 @@ export const CloudShieldReviewStrategy: React.FC = () => {
         </div>
       </div>
 
-      {/* 03 · 复审流程 */}
-      <div className="space-y-4 tabular-nums">
-        <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        {/* 03 · 复审流程 */}
+        <div className="report-module-stack tabular-nums">
+          <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div className="flex items-baseline gap-2.5">
             <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">03</span>
             <h4>复审流程</h4>
@@ -252,9 +253,9 @@ export const CloudShieldReviewStrategy: React.FC = () => {
         </div>
       </div>
 
-      {/* 04 · 长期目标 */}
-      <div className="space-y-4 tabular-nums">
-        <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        {/* 04 · 长期目标 */}
+        <div className="report-module-stack tabular-nums">
+          <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div className="flex items-baseline gap-2.5">
             <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">04</span>
             <h4>长期目标</h4>
@@ -338,7 +339,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                 </div>
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[#52504c]">驱动主体</span>
-                  <strong className="font-bold text-[#1a365d]">系统策略+人工复审</strong>
+                  <strong className="font-bold text-[#1a365d]">系统策略 + 人工复审</strong>
                 </div>
               </div>
             </div>
@@ -394,6 +395,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>

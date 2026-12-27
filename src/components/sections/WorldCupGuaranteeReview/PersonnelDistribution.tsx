@@ -144,6 +144,37 @@ const workplaceBreakdown = [
   },
 ];
 
+const HeadcountQoqArrow: React.FC<{
+  prev: number;
+  curr: number;
+  prevLabel: string;
+}> = ({ prev, curr, prevLabel }) => {
+  if (curr === prev) {
+    return (
+      <span
+        className="ml-1 inline-block w-[0.9em] text-center text-[12px] font-bold leading-none text-[#66635e]"
+        title={`较${prevLabel}持平`}
+        aria-label={`较${prevLabel}持平`}
+      >
+        —
+      </span>
+    );
+  }
+  const isUp = curr > prev;
+  const label = `较${prevLabel}${isUp ? "增加" : "减少"}`;
+  return (
+    <span
+      className={`ml-1 inline-block w-[0.9em] text-center text-[12.5px] font-bold leading-none ${
+        isUp ? "text-[#52504c]" : "text-[#1a365d]"
+      }`}
+      title={label}
+      aria-label={label}
+    >
+      {isUp ? "↑" : "↓"}
+    </span>
+  );
+};
+
 const HeadcountWaterfallChart: React.FC = () => {
   const maxVal = 600;
   const chartLeft = 42;
@@ -454,7 +485,7 @@ export const PersonnelDistribution: React.FC = () => {
         {/* 2. 独立模块 A：图 1.0-A（左说明 + 右瀑布桥图） */}
         <div className="report-exhibit-band flex flex-col gap-3 min-w-0">
           <ReportSubmoduleHeader
-            title="图 1.0-A · 人数变动瀑布桥（Q1 → Q4）"
+            title="图 1.0-A · 人数变动（Q1 → Q4）"
             rightContent={
               <ReportChartLegend
                 compact
@@ -470,6 +501,12 @@ export const PersonnelDistribution: React.FC = () => {
           <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-12 items-stretch">
             {/* 左列：图表口径与季度变动拆解 */}
             <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-center gap-3.5 tabular-nums">
+              <p className="pb-3 border-b border-[#ebe8e1] text-[13.5px] text-[#52504c] leading-[1.6]">
+                {highlightNumbers(
+                  "不仅[[成本大幅降低]]，[[信息安全风险同步大幅压降]]，审核[[质量也明显提升]]。"
+                )}
+              </p>
+
               <div className="pb-3 border-b border-[#ebe8e1]">
                 <div className="text-[12.5px] font-medium text-[#52504c]">
                   Q1 → Q4 在职人数净变动（期初 515 → 期末 356）
@@ -502,12 +539,6 @@ export const PersonnelDistribution: React.FC = () => {
                   <span className="font-bold text-[#1a365d] whitespace-nowrap">-100 人</span>
                 </div>
               </div>
-
-              <p className="pt-3 border-t border-[#ebe8e1] text-[13px] text-[#52504c] leading-[1.6]">
-                {highlightNumbers(
-                  "不仅[[成本大幅降低]]，[[信息安全风险同步大幅压降]]，审核[[质量也明显提升]]。"
-                )}
-              </p>
             </div>
 
             {/* 右列：瀑布桥图 */}
@@ -529,9 +560,15 @@ export const PersonnelDistribution: React.FC = () => {
           <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-12 items-stretch">
             {/* 左列：S / D / F / T 在职分布说明 */}
             <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-center gap-3.5 tabular-nums">
+              <p className="pb-3 border-b border-[#ebe8e1] text-[13.5px] text-[#52504c] leading-[1.6]">
+                {highlightNumbers(
+                  "将非场地人员清退并转回场地，场地办公占比由 [[70.9%]] 升至 [[100%]]；目前以 [[S、D]] 场地为主（合占 [[91.6%]]），并在各场地内进一步分散至不同大楼办公。"
+                )}
+              </p>
+
               <div className="pb-3 border-b border-[#ebe8e1]">
                 <div className="text-[12.5px] font-medium text-[#52504c]">
-                  26 Q4 在职分布（S / D / F / T）
+                  26 Q4 地区分布（S / D / F / T）
                 </div>
                 <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
                   <strong className="text-[28px] font-bold text-[#1a365d] leading-none tracking-tight">
@@ -560,12 +597,6 @@ export const PersonnelDistribution: React.FC = () => {
                   </div>
                 ))}
               </div>
-
-              <p className="pt-3 border-t border-[#ebe8e1] text-[13px] text-[#52504c] leading-[1.6]">
-                {highlightNumbers(
-                  "将非场地人员清退并转回场地，场地率由 [[70.9%]] 升至 [[100%]]；以 [[S、D]] 场地为主（合占 [[91.6%]]），并在不同场地内进一步分散至不同大楼。"
-                )}
-              </p>
             </div>
 
             {/* 右列：季度编制分布表 */}
@@ -581,18 +612,25 @@ export const PersonnelDistribution: React.FC = () => {
                       <div className="text-[12.5px] font-semibold text-[#52504c] leading-tight">Q1</div>
                       <div className="mt-1 text-[14.5px] font-bold text-[#52504c] leading-tight">365</div>
                     </th>
-                    <th className="py-3 px-2 text-right align-bottom">
+                    <th className="py-3 px-2 text-right align-bottom whitespace-nowrap">
                       <div className="text-[12.5px] font-semibold text-[#52504c] leading-tight">Q2</div>
-                      <div className="mt-1 text-[14.5px] font-bold text-[#52504c] leading-tight">366</div>
+                      <div className="mt-1 text-[14.5px] font-bold text-[#52504c] leading-tight">
+                        <span>366</span>
+                        <HeadcountQoqArrow prev={365} curr={366} prevLabel="Q1" />
+                      </div>
                     </th>
-                    <th className="py-3 px-2 text-right align-bottom">
+                    <th className="py-3 px-2 text-right align-bottom whitespace-nowrap">
                       <div className="text-[12.5px] font-semibold text-[#52504c] leading-tight">Q3</div>
-                      <div className="mt-1 text-[14.5px] font-bold text-[#262523] leading-tight">356</div>
+                      <div className="mt-1 text-[14.5px] font-bold text-[#262523] leading-tight">
+                        <span>356</span>
+                        <HeadcountQoqArrow prev={366} curr={356} prevLabel="Q2" />
+                      </div>
                     </th>
-                    <th className="py-3 px-2.5 text-right align-bottom">
+                    <th className="py-3 px-2.5 text-right align-bottom whitespace-nowrap">
                       <div className="text-[12.5px] font-bold text-[#1a365d] leading-tight">Q4</div>
                       <div className="mt-1 text-[14.5px] font-bold text-[#1a365d] leading-tight whitespace-nowrap">
-                        356 人
+                        <span>356 人</span>
+                        <HeadcountQoqArrow prev={356} curr={356} prevLabel="Q3" />
                       </div>
                     </th>
                     <th className="py-3 pl-2.5 pr-0 text-right align-bottom">
@@ -613,11 +651,18 @@ export const PersonnelDistribution: React.FC = () => {
                           <span className="font-bold text-[#141413] text-[15px]">{site.name}</span>
                         </div>
                       </td>
-                      <td className="py-4 px-2 text-right text-[#52504c]">{site.q1}</td>
-                      <td className="py-4 px-2 text-right text-[#52504c]">{site.q2}</td>
-                      <td className="py-4 px-2 text-right text-[#262523]">{site.q3}</td>
+                      <td className="py-4 px-2 text-right text-[#52504c] whitespace-nowrap">{site.q1}</td>
+                      <td className="py-4 px-2 text-right text-[#52504c] whitespace-nowrap">
+                        <span>{site.q2}</span>
+                        <HeadcountQoqArrow prev={site.q1} curr={site.q2} prevLabel="Q1" />
+                      </td>
+                      <td className="py-4 px-2 text-right text-[#262523] whitespace-nowrap">
+                        <span>{site.q3}</span>
+                        <HeadcountQoqArrow prev={site.q2} curr={site.q3} prevLabel="Q2" />
+                      </td>
                       <td className="py-4 px-2.5 text-right font-bold text-[#1a365d] text-[15px] whitespace-nowrap">
-                        {site.q4} 人
+                        <span>{site.q4} 人</span>
+                        <HeadcountQoqArrow prev={site.q3} curr={site.q4} prevLabel="Q3" />
                       </td>
                       <td className="py-4 pl-2.5 pr-0 text-right">
                         <div className="flex items-center justify-end gap-2">

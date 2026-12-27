@@ -27,7 +27,7 @@ const difficultyFactors = [
 
 export const InterceptionScissorValidation: React.FC = () => {
   return (
-    <div className="space-y-7">
+    <div className="report-module-stack">
       {/* 1. 三项环境挑战（克制开放纸面三栏） */}
       <div className="report-exhibit-band">
 
@@ -70,7 +70,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             {highlightNumbers(
               "受[[高体量]]、[[多站点]]与[[多轨红利]]叠加影响，风控复杂度明显高于一般站点；在此前提下仍同时实现[[人效提升]]与[[质量提升]]，[[云盾模式已得到验证]]。[[常见套利的操作成本明显抬升，高点阶段已过]]，继续推动整体由「[[成熟期]]」迈向"
             )}
-            「<span className="font-bold text-[#b45309]">稳定期：套利者不敢来了，来的几乎都能被发现</span>」，{highlightNumbers("将平台资源更多给到[[潜力客户]]与[[优质客户]]。")}
+            「<span className="font-bold text-[#1a365d]">稳定期：套利者不敢来了，来的几乎都能被发现</span>」，{highlightNumbers("将平台资源更多给到[[潜力客户]]与[[优质客户]]。")}
           </p>
         </div>
 
@@ -90,7 +90,7 @@ export const InterceptionScissorValidation: React.FC = () => {
 
           {/* 顶部三处阶段定位锚标 */}
           <line x1="189" y1="30" x2="479" y2="30" stroke="#66635e" strokeWidth="1" strokeDasharray="3 3" />
-          <line x1="529" y1="29" x2="690" y2="29" stroke="#b45309" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="529" y1="29" x2="690" y2="29" stroke="#1a365d" strokeWidth="1.2" strokeDasharray="3 3" />
 
           {/* 原来位置 */}
           <line x1="189" y1="44" x2="189" y2="250" stroke="#66635e" strokeWidth="1" strokeDasharray="3 3" />
@@ -99,7 +99,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             原来位置
           </text>
 
-          {/* 当前位置（唯一强调） */}
+          {/* 当前位置 */}
           <line x1="479" y1="44" x2="479" y2="250" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
           <rect x="429" y="14" width="100" height="30" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
           <rect x="433" y="18" width="92" height="22" fill="none" stroke="#1a365d" strokeWidth="1" />
@@ -107,24 +107,24 @@ export const InterceptionScissorValidation: React.FC = () => {
             当前位置
           </text>
 
-          {/* 目标方向（特殊高亮 + 灯泡指引图标） */}
-          <line x1="742" y1="43" x2="742" y2="250" stroke="#b45309" strokeWidth="1.2" strokeDasharray="3 3" />
-          <rect x="690" y="15" width="104" height="28" fill="#fffbeb" stroke="#b45309" strokeWidth="1.2" />
+          {/* 目标方向（普鲁士蓝实心框与同色系灯塔徽标） */}
+          <line x1="742" y1="43" x2="742" y2="250" stroke="#1a365d" strokeWidth="1.2" strokeDasharray="3 3" />
+          <rect x="690" y="15" width="104" height="28" fill="#1a365d" stroke="#1a365d" strokeWidth="1.2" />
           <g aria-hidden="true">
-            <line x1="713" y1="19.5" x2="713" y2="21.2" stroke="#b45309" strokeWidth="1.2" strokeLinecap="round" />
-            <line x1="706.8" y1="22.1" x2="708" y2="23.3" stroke="#b45309" strokeWidth="1.2" strokeLinecap="round" />
-            <line x1="719.2" y1="22.1" x2="718" y2="23.3" stroke="#b45309" strokeWidth="1.2" strokeLinecap="round" />
+            <line x1="713" y1="19.5" x2="713" y2="21.2" stroke="#fcfcfb" strokeWidth="1.2" strokeLinecap="round" />
+            <line x1="706.8" y1="22.1" x2="708" y2="23.3" stroke="#fcfcfb" strokeWidth="1.2" strokeLinecap="round" />
+            <line x1="719.2" y1="22.1" x2="718" y2="23.3" stroke="#fcfcfb" strokeWidth="1.2" strokeLinecap="round" />
             <path
               d="M709.4 29.3a4.3 4.3 0 1 1 7.2 0c-.7.8-1.2 1.6-1.3 2.5h-4.6c-.1-.9-.6-1.7-1.3-2.5z"
-              fill="#fde68a"
-              stroke="#b45309"
-              strokeWidth="1.25"
+              fill="#fcfcfb"
+              stroke="#fcfcfb"
+              strokeWidth="1.1"
               strokeLinejoin="round"
             />
-            <line x1="711" y1="33.8" x2="715" y2="33.8" stroke="#b45309" strokeWidth="1.2" strokeLinecap="round" />
-            <line x1="711.7" y1="35.6" x2="714.3" y2="35.6" stroke="#b45309" strokeWidth="1.2" strokeLinecap="round" />
+            <line x1="711" y1="33.8" x2="715" y2="33.8" stroke="#fcfcfb" strokeWidth="1.2" strokeLinecap="round" />
+            <line x1="711.7" y1="35.6" x2="714.3" y2="35.6" stroke="#fcfcfb" strokeWidth="1.2" strokeLinecap="round" />
           </g>
-          <text x="726" y="33.5" textAnchor="start" fill="#b45309" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          <text x="726" y="33.5" textAnchor="start" fill="#fcfcfb" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             目标方向
           </text>
 

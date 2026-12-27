@@ -1,4 +1,5 @@
 import React from "react";
+import { ReportBubbleList } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 const processNodes = [
@@ -315,7 +316,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
       </div>
 
       {/* 体系规则保密与动态校准机制：位于云盾审核三层架构下方 */}
-      <div className="space-y-3">
+      <div className="space-y-2.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="text-[15.5px] font-bold text-[#141413] tracking-tight">
             体系运行保障 · 规则保密与动态微调
@@ -325,32 +326,16 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           </span>
         </div>
 
-        <div className="border-t border-t-[#141413] pt-4 pb-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-          {confidentialityNotes.map((item, idx) => (
-            <div
-              key={item.id}
-              className={`py-3.5 sm:py-4 lg:py-1 space-y-1 text-[14px] leading-[1.68] ${
-                idx > 0 ? "border-t border-[#ebe8e1]" : ""
-              } ${
-                idx >= 2 ? "sm:border-t sm:border-t-[#ebe8e1]" : "sm:border-t-0"
-              } ${
-                idx % 2 === 1
-                  ? "sm:border-l sm:border-l-[#ebe8e1] sm:pl-5 sm:pr-0"
-                  : "sm:pl-0 sm:pr-5"
-              } lg:border-t-0 ${
-                idx > 0 ? "lg:border-l lg:border-l-[#ebe8e1]" : "lg:border-l-0"
-              } lg:px-5 lg:first:pl-0 lg:last:pr-0`}
-            >
-              <div className="font-bold text-[#141413] tabular-nums">
-                <span className="text-[#1a365d] font-semibold mr-1.5">{item.id}</span>
-                {item.title}
-              </div>
-              <p className="text-[#52504c]">
-                {highlightNumbers(item.desc)}
-              </p>
-            </div>
-          ))}
-        </div>
+        <ReportBubbleList
+          compact
+          labelWidthClass="sm:grid-cols-[140px_minmax(0,1fr)]"
+          items={confidentialityNotes.map((item) => ({
+            code: item.id,
+            label: item.title,
+            tone: "accent" as const,
+            content: highlightNumbers(item.desc),
+          }))}
+        />
       </div>
     </div>
   );

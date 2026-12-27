@@ -3,12 +3,12 @@ import { highlightNumbers } from "./utils";
 
 export const SystemDirectReleaseEvolution: React.FC = () => {
   return (
-    <div className="space-y-6">
+    <div className="report-module-stack">
       <div className="space-y-4">
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "系统直出由 1–8 月均值 47.6%（按 50.0% 示意）升至 [[65.0%]]：[[低风险直出]]、[[高风险人复核]]。再往上每增 1 个百分点，[[漏放风险与调优难度均显著上升]]。"
+              "系统直出由 1–8 月均值 47.6%（按 50.0% 示意）升至 [[65.0%]]：[[低风险直出]]、[[高风险转人工复核]]。再往上每增 1 个百分点，[[漏放风险与调优难度均显著上升]]。"
             )}
           </p>
         </div>

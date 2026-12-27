@@ -885,7 +885,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
         />
 
-        <div className="report-subsection-stack">
+        <div className="report-subsection-stack pt-2">
           <section id="section-3.6.1" className="scroll-mt-18 report-module-stack">
             <ReportSubsectionHeader
               title="3.6.1 打负专项：研究「代理打负」识别模型"

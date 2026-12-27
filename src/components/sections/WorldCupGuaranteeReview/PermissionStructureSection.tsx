@@ -89,7 +89,7 @@ export const PermissionModeStrategyBlock: React.FC = () => (
       return (
         <div
           key={item.id}
-          className="py-4 sm:py-4.5 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-2.5"
+          className="py-4 sm:py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-2.5"
         >
           <div className="space-y-1.5">
             <div className="flex items-baseline justify-between gap-2">
@@ -349,7 +349,7 @@ export const PermissionStructureSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#d6d3cc] tabular-nums">
+        <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413] tabular-nums">
           <table className="w-full min-w-[700px] text-left border-collapse text-[13.5px]">
             <thead>
               <tr className="border-b border-[#141413] text-[#52504c] text-[12.5px]">
@@ -380,8 +380,8 @@ export const PermissionStructureSection: React.FC = () => {
           </table>
         </div>
 
-        <p className="text-[12.5px] text-[#52504c] leading-[1.6]">
-          {highlightNumbers("说明：以上「客服工单」与「不同 VIP 等级」[[仅用于说明绑定思路]]，[[并不代表最终上线方案]]；[[风控稽查]]、[[信息安全]]等确需全站排查的专岗[[不套用此限制]]，[[保留权限并全程记日志]]、[[纳入每日巡检]]。")}
+        <p className="text-[13px] text-[#52504c] leading-[1.6]">
+          {highlightNumbers("说明：以上「客服工单」与「不同 VIP 等级」[[仅用于说明绑定思路]]，[[不代表最终上线方案]]；[[风控稽查]]、[[信息安全]]等确需全站排查的专岗[[不套用此限制]]，[[保留权限并全程记日志]]、[[纳入每日巡检]]。")}
         </p>
       </div>
     </div>

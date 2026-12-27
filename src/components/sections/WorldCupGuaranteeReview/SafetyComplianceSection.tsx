@@ -211,7 +211,7 @@ export const SafetyComplianceSection: React.FC = () => {
         problems={safetyProblems}
         strategies={safetyStrategies}
         strategyChildren={
-          <div className="space-y-6">
+          <div className="space-y-7">
             <ReportBubbleList
               labelWidthClass="sm:grid-cols-[148px_minmax(0,1fr)]"
               items={[
@@ -240,7 +240,7 @@ export const SafetyComplianceSection: React.FC = () => {
         outcomeChildren={
           <section id="section-4.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
             {/* 三栏成果账本（极简开放纸面分栏，靠留白与 1px 水平规则分隔） */}
-            <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#d6d3cc] bg-[#fcfcfb] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch tabular-nums">
+            <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch tabular-nums">
               {safetyScorecards.map((card) => (
                 <div
                   key={card.index}
@@ -288,7 +288,7 @@ export const SafetyComplianceSection: React.FC = () => {
             </div>
 
             {/* 三项核心趋势与构成图（独立单轴/同轴零起点图表，消除双轴失真） */}
-            <div className="report-exhibit-band pt-3 grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1]">
+            <div className="report-exhibit-band grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1]">
               {safetyTrendPanels.map((panel) => (
                 <div
                   key={panel.index}

@@ -45,27 +45,25 @@ const sportsProcessRows = [
 export const SportsTopLevelArchitecture: React.FC = () => {
   return (
     <div className="report-module-stack print:min-h-0">
-      <div className="flex flex-col gap-3 shrink-0">
-        <ReportSubsectionHeader
-          title="2.6.1 体育专项：C+B 体育审核流程"
-          rightContent={<SectionTrail nodes={SPECIAL_PROJECT_NODES} currentIndex={0} />}
-        />
+      <ReportSubsectionHeader
+        title="2.6.1 体育专项：C+B 体育审核流程"
+        rightContent={<SectionTrail nodes={SPECIAL_PROJECT_NODES} currentIndex={0} />}
+      />
 
-        <SubsectionBriefStrip
-          problems={{
-            summary: "体育占 Q3 全网拦截额 [[46.60%]]（批量打水占体育拦截 [[83.44%]]），但缺少[[赛前预警]]、[[跨站同场排查]]、[[实时赔率差与危险球识别工具]]，且[[随机派单误判返工高]]。",
-            points: [],
-          }}
-          strategies={{
-            summary: "建立「[[01 预警上标]] → [[02 C 端 13 项规则与同局关联]] → [[03 B 端百家赔与卡危险球]] → [[04 TY 专审组]] → [[05 分级处置]] → [[06 操盘复盘]]」流程，[[当日写回规则]]。",
-            points: [],
-          }}
-          outcomes={{
-            summary: "Q4「C+B」全量运行下，C 端本地规则拦截占比 [[68.4%]]、B 端 API 策略占比 [[31.6%]]，体育与电竞单 [[100% 专人审核]]；体育综合拦截率由 Q3 [[6.60%]] 降至 Q4 [[6.32%]]。",
-            points: [],
-          }}
-        />
-      </div>
+      <SubsectionBriefStrip
+        problems={{
+          summary: "体育占 Q3 全网拦截额 [[46.60%]]（批量打水占体育拦截 [[83.44%]]），但缺少[[赛前预警]]、[[跨站同场排查]]、[[实时赔率差与危险球识别工具]]，且[[随机派单误判返工高]]。",
+          points: [],
+        }}
+        strategies={{
+          summary: "建立「[[01 预警上标]] → [[02 C 端 13 项规则与同局关联]] → [[03 B 端百家赔与卡危险球]] → [[04 TY 专审组]] → [[05 分级处置]] → [[06 操盘复盘]]」流程，[[当日写回规则]]。",
+          points: [],
+        }}
+        outcomes={{
+          summary: "Q4「C+B」全量运行下，C 端本地规则拦截占比 [[68.4%]]、B 端 API 策略占比 [[31.6%]]，体育与电竞单 [[100% 专人审核]]；体育综合拦截率由 Q3 [[6.60%]] 降至 Q4 [[6.32%]]。",
+          points: [],
+        }}
+      />
 
       {/* 流程图画幅（先看流程架构，再查下方对照表） */}
       <div className="space-y-3">

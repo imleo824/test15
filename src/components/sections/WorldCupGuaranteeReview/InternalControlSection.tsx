@@ -150,7 +150,7 @@ export const InternalControlSection: React.FC = () => {
             </tbody>
           </table>
         </ReportTableFrame>
-        <p className="report-no-underline text-[14px] text-[#52504c] leading-[1.6] tabular-nums">
+        <p className="report-no-underline text-[13.5px] text-[#52504c] leading-[1.6] tabular-nums">
           {highlightNumbers(
             "注：表内为 Q3 全项基准监测；Q4 重点指标进一步回落——类型错派 118 人（[[2.65 万]]）、流水错派 822 人（[[12.30 万]]，环比 [[-28.2%]]）、数据导出 38,400 次（[[监测内未发现泄露]]）。"
           )}

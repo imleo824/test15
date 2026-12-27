@@ -382,8 +382,8 @@ const coreConcepts: ConceptShiftItem[] = [
         text: (
           <>
             <strong className="font-bold text-[#141413]">
-              拦截额 = (提款 + 红利) × <span className="text-[#b91c1c] font-bold">套利规模↓</span> ×{" "}
-              <span className="text-[#1d4ed8] font-bold">风控质量↑</span>
+              拦截额 = (提款 + 红利) × <span className="text-[#52504c] font-bold">套利规模↓</span> ×{" "}
+              <span className="text-[#1a365d] font-bold">风控质量↑</span>
             </strong>
             ；{highlightNumbers("[[前两项不可控]]，质量高套利应减少，[[单看拦截额易失真]]。")}
           </>
@@ -479,7 +479,7 @@ export const AnnualSummarySection: React.FC = () => {
           {/* 桌面端统一表头 */}
           <div className="hidden lg:grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:divide-x lg:divide-[#ebe8e1] border-b border-b-[#141413] text-[13px] font-semibold tracking-[0.04em]">
             <div className="py-3 pr-8 text-[#1a365d]">
-              理念转型与现在做法
+              理念转变
             </div>
             <div className="py-3 pl-8 text-[#52504c]">
               为什么变
@@ -619,12 +619,12 @@ export const AnnualSummarySection: React.FC = () => {
       <div id="section-0.2" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader title="0.2 全年：核心指标完成情况" />
 
-        <div className="report-thesis-rule space-y-2">
+        <div className="report-thesis-rule space-y-2.5">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers("全年[[并未为清退人力而牺牲质量]]，而是依托 [[Q4 云盾扩大直出]]带动[[人效]]、[[时效]]与[[质量]]同步改善，并持续积累[[规则与流程等资产]]。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
-            {highlightNumbers("注：后续仍需针对[[低效人员进行末位淘汰]]、[[出款前增加复审策略]]、[[系统强制统一审核流程]]等优化[[人工审核质量]]。")}
+            {highlightNumbers("注：后续仍需落实[[低效人员末位淘汰]]、[[出款前增设复审策略]]及[[系统强制统一审核流程]]，持续优化[[人工审核质量]]。")}
           </p>
         </div>
 
@@ -798,7 +798,7 @@ export const AnnualSummarySection: React.FC = () => {
         </div>
 
         {/* 统计口径说明账本（仅保留单位与公式定义） */}
-        <div className="report-exhibit-band space-y-2 bg-[#fcfcfb] tabular-nums">
+        <div className="report-exhibit-band space-y-2.5 bg-[#fcfcfb] tabular-nums">
           <div className="text-[13px] font-bold tracking-[0.04em] text-[#52504c]">
             统计口径说明（变化与幅度列均为 Q4 较 Q1 对比）
           </div>
