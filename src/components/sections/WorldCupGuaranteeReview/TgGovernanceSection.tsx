@@ -33,7 +33,7 @@ const governanceCategories = [
     name: "高敏审核群",
     status: "已转工单",
     isDone: true,
-    measure: "红利、扣款、复审、上标、禁用等高敏业务[[全部转入后台工单]]。",
+    measure: "红利、扣款、复审、上标、备注、资料及禁用等高敏业务[[全部转入后台工单]]。",
   },
   {
     id: "04",
@@ -68,7 +68,7 @@ const governedWorkflowItems: GovernedWorkflowItem[] = [
   { id: "02", riskType: "高风险", name: "审核扣款", method: "转后台工单留痕", action: "扣款由[[系统接口自动执行]]，禁止于群内下发扣款指令。" },
   { id: "03", riskType: "高风险", name: "审核复审", method: "转后台工单留痕", action: "出款复审全部走[[后台复审工单]]，100% 留档可查。" },
   { id: "04", riskType: "高风险", name: "上标下标", method: "转后台工单留痕", action: "上标、下标转入[[后台工单审批]]，通过后系统自动打标。" },
-  { id: "05", riskType: "高风险", name: "备注审核", method: "转后台工单留痕", action: "自动识别[[高风险备注并标红]]提醒，防止漏看。" },
+  { id: "05", riskType: "高风险", name: "备注审核", method: "转后台工单留痕", action: "转入后台工单并自动识别[[高风险备注标红]]提醒，防止漏看。" },
   { id: "06", riskType: "高风险", name: "资料审核", method: "转后台工单留痕", action: "实名及隐私资料转入[[后台工单分级审批]]，全程留痕。" },
   { id: "07", riskType: "高风险", name: "会员禁用", method: "转后台工单留痕", action: "封号禁用必须走[[后台工单审批]]，防止单人私下操作。" },
   { id: "08", riskType: "低风险", name: "到账核实", method: "核对替代并取消", action: "入款由[[支付系统自动核对]]，取消风控与财务跨岗二次确认。" },
@@ -176,7 +176,7 @@ export const TgGovernanceSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "原依赖外部群的 11 项线下流程已全部治理到位：[[3 项]]由支付核对替代并取消，[[1 项]]改为系统自动解锁，其余 [[7 项高敏业务]]全部转入后台工单留痕审批。"
+              "原依赖外部群的 11 项线下流程已全部治理到位：[[3 项]]由系统或前置核对替代并取消，[[1 项]]改为系统自动解锁，其余 [[7 项高敏业务]]全部转入后台工单留痕审批。"
             )}
           </p>
         </div>

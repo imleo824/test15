@@ -824,7 +824,7 @@ export const AnnualSummarySection: React.FC = () => {
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">质量口径</dt>
               <dd className="text-[#52504c]">
-                {highlightNumbers("单位：差错比例为 %、差错金额为百万。公式：[[差错比例]] = 质检差错单数 ÷ 同期审核总单数 × 100%；[[差错金额]] = 同期质检差错涉及总金额（均按系统与人工合并全口径统计，含场地全职、外包及远程）。")}
+                {highlightNumbers("单位：差错比例为 %、差错金额为百万。公式：[[差错比例]] = 质检差错单数 ÷ 同期审核总单数 × 100%；[[差错金额]] = 同期质检差错涉及总金额（均按系统与人工合并全口径统计）。")}
               </dd>
             </div>
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">

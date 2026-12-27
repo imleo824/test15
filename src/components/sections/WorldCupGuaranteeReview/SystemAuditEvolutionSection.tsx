@@ -34,7 +34,7 @@ const cloudShieldProblems: ConciseStageBlock = {
 
 const cloudShieldStrategies: ConciseStageBlock = {
   summary:
-    "围绕[[数据口径治理]]、[[审核流程线上化]]与[[策略规则替代人工经验]]三条路径同步推进，从 0 到 1 构建以[[自动算分和分流]]为核心的[[会员云盾]]。",
+    "围绕[[数据口径治理]]、[[审核流程线上化]]与[[策略规则替代人工经验]]三条路径同步推进，从 0 到 1 构建以[[系统]]为核心的[[云盾体系]]。",
   points: [],
 };
 
@@ -104,12 +104,12 @@ const outcomeScorecards: OutcomeScorecard[] = [
     accentClass: "text-[#141413]",
     headline: "流程与策略线上化",
     headlineSizeClass: "text-[16px] xl:text-[18px]",
-    headlineLabel: "线上运行并按周校准",
+    headlineLabel: "规则参数较 Q1 合计 +162.3%（同 0.2 口径）",
     rows: [
       { label: "流程改造", delta: "线上流转", value: "6 环节线上审核流程" },
-      { label: "规则参数", delta: "+162.3%", value: "52 规则 / 108 参数" },
+      { label: "规则参数", delta: "+162.3% · 61→160", value: "52 规则 / 108 参数" },
     ],
-    note: "[[流程线上运行]]，将个人经验拆解为[[可复用规则与可调参数]]。",
+    note: "[[流程线上运行]]并按周校准，将个人经验拆解为[[可复用规则与可调参数]]。",
   },
   {
     index: "05",

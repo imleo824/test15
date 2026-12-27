@@ -24,7 +24,7 @@ const sportsProcessRows = [
   },
   {
     id: "04",
-    stage: "派单专审",
+    stage: "体育专审",
     before: "体育与电竞单[[随机分派给普通审核员]]，专业度不足导致[[误判与返工偏高]]",
     now: "C+B 合并算分后定向派给体育专审组（[[TY 一审 20 / 二审 10 人]]）；体育与电竞单 [[100% 专人审核]]，压降跨组转单与误判返工",
   },
@@ -36,7 +36,7 @@ const sportsProcessRows = [
   },
   {
     id: "06",
-    stage: "案例复盘",
+    stage: "操盘复盘",
     before: "[[操盘调限额与审核脱节]]，误拦漏拦发现滞后、规则调整周期长",
     now: "[[每日对照操盘复查误拦与漏拦]]（兼顾体验与风险拦截），[[当日将新特征回写]]至 01–03 预警及 C/B 端规则",
   },
@@ -47,7 +47,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
     <div className="report-module-stack print:min-h-0">
       <div className="flex flex-col gap-3 shrink-0">
         <ReportSubsectionHeader
-          title="2.6.1 体育专项： C + B 体育审核流程"
+          title="2.6.1 体育专项：C+B 体育审核流程"
           rightContent={<SectionTrail nodes={SPECIAL_PROJECT_NODES} currentIndex={0} />}
         />
 
@@ -60,46 +60,11 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             summary: "建立「[[01 预警上标]] → [[02 C 端 13 项规则与同局关联]] → [[03 B 端百家赔与卡危险球]] → [[04 TY 专审组]] → [[05 分级处置]] → [[06 操盘复盘]]」流程，[[当日写回规则]]。",
             points: [],
           }}
-          strategiesExtra={
-            <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#d6d3cc]">
-              <table className="w-full min-w-[720px] text-left border-collapse text-[13.5px]">
-                <thead>
-                  <tr className="border-b border-b-[#141413] text-[13px] font-semibold tracking-[0.04em] text-[#52504c]">
-                    <th className="py-2 pl-0 pr-3 w-[15%] whitespace-nowrap">核心流程</th>
-                    <th className="py-2 px-3 w-[30%]">原来做法</th>
-                    <th className="py-2 pl-3 pr-0 w-[55%]">现在机制（含已上线规则与工具）</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#ebe8e1] tabular-nums">
-                  {sportsProcessRows.map((row) => (
-                    <tr key={row.id}>
-                      <td className="py-3 pl-0 pr-3 align-top font-bold text-[#141413] whitespace-nowrap">
-                        <span className="text-[#1a365d] font-semibold text-[12.5px] mr-1.5">
-                          {row.id}
-                        </span>
-                        {row.stage}
-                      </td>
-                      <td className="py-3 px-3 text-[#52504c] align-top leading-[1.6]">
-                        {highlightNumbers(row.before)}
-                      </td>
-                      <td className="py-3 pl-3 pr-0 text-[#141413] align-top leading-[1.6]">
-                        {highlightNumbers(row.now)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          }
           outcomes={{
-            summary: "Q4「C+B」全量运行下，C 端本地规则拦截占比 [[68.4%]]、B 端 API 策略占比 [[31.6%]]，体育与电竞单 [[100% 专人审核]]；Q4 体育拦截率由 [[6.60%]] 降至 [[6.32%]]。",
+            summary: "Q4「C+B」全量运行下，C 端本地规则拦截占比 [[68.4%]]、B 端 API 策略占比 [[31.6%]]，体育与电竞单 [[100% 专人审核]]；体育综合拦截率由 Q3 [[6.60%]] 降至 Q4 [[6.32%]]。",
             points: [],
           }}
         />
-
-        <p className="report-no-underline text-[14px] text-[#52504c] leading-[1.6] tabular-nums">
-          {highlightNumbers("注：体育占全网 Q3 拦截额 [[46.60%]]（02 口径，占整体审核单量约 [[40%+]]）。")}
-        </p>
       </div>
 
       {/* 流程图画幅（先看流程架构，再查下方对照表） */}
@@ -385,13 +350,49 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               <div className="text-[#52504c]">拒绝：降水延迟放款 / 扣盈利封号</div>
             </div>
             <div className="py-3.5 space-y-1">
-              <div className="font-bold text-[#141413]">06 当天操盘复盘</div>
-              <div className="text-[#262523]">早盘抽水 8/10 · 每天复查误漏单</div>
+              <div className="font-bold text-[#141413]">06 操盘复盘（当日写回）</div>
+              <div className="text-[#262523]">早盘抽水 8/10 · 每日复查误漏单</div>
               <div className="text-[#1a365d] font-semibold">当天写回 01–03 规则</div>
             </div>
           </div>
         </div>
       </div>
+      </div>
+
+      {/* 体育 C+B 六步流程改造明细对照表 */}
+      <div className="space-y-2.5">
+        <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413]">
+          <table className="w-full min-w-[720px] text-left border-collapse text-[14px]">
+            <thead>
+              <tr className="border-b border-b-[#141413] text-[13px] font-semibold tracking-[0.04em] text-[#52504c]">
+                <th className="py-2.5 pl-0 pr-3 w-[15%] whitespace-nowrap">核心流程</th>
+                <th className="py-2.5 px-3 w-[30%]">原来做法</th>
+                <th className="py-2.5 pl-3 pr-0 w-[55%]">现在机制（含已上线规则与工具）</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#ebe8e1] tabular-nums">
+              {sportsProcessRows.map((row) => (
+                <tr key={row.id}>
+                  <td className="py-3.5 pl-0 pr-3 align-top font-bold text-[#141413] whitespace-nowrap">
+                    <span className="text-[#1a365d] font-semibold text-[13px] mr-1.5">
+                      {row.id}
+                    </span>
+                    {row.stage}
+                  </td>
+                  <td className="py-3.5 px-3 text-[#52504c] align-top leading-[1.64]">
+                    {highlightNumbers(row.before)}
+                  </td>
+                  <td className="py-3.5 pl-3 pr-0 text-[#141413] align-top leading-[1.64]">
+                    {highlightNumbers(row.now)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="report-no-underline text-[13.5px] text-[#52504c] leading-[1.6] tabular-nums">
+          {highlightNumbers("注：体育审核单量占整体审单量约 [[40%+]]，Q3 拦截额占全网 [[46.60%]]（同 2.4·02 口径）。")}
+        </p>
       </div>
     </div>
   );

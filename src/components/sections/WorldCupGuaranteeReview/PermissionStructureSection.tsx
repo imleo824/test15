@@ -81,60 +81,47 @@ const STATUS_TONE_CLASS: Record<PermissionItem["statusTone"], string> = {
   pending: "text-[#52504c]",
 };
 
+export const PermissionModeStrategyBlock: React.FC = () => (
+  <div className="border-t border-t-[#141413] border-b border-b-[#ebe8e1] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
+    {permissionItems.map((item, idx) => {
+      const scopeLabel =
+        idx === 0 ? "权限边界：仅绑定归属玩家" : "权限边界：仅单张工单处理期间";
+      return (
+        <div
+          key={item.id}
+          className="py-4 sm:py-4.5 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-2.5"
+        >
+          <div className="space-y-1.5">
+            <div className="flex items-baseline justify-between gap-2">
+              <div className="text-[15.5px] font-bold text-[#141413] tabular-nums">
+                <span className="text-[#52504c] font-semibold text-[13px] mr-1.5">0{item.id}</span>
+                {item.name}
+              </div>
+              <span className={`text-[12.5px] font-semibold shrink-0 ${STATUS_TONE_CLASS[item.statusTone]}`}>
+                {item.status}
+              </span>
+            </div>
+
+            <div className={`text-[12.5px] font-semibold ${idx === 0 ? "text-[#1a365d]" : "text-[#52504c]"}`}>
+              {scopeLabel}
+            </div>
+          </div>
+
+          <p className="text-[14px] text-[#262523] leading-[1.64]">
+            {highlightNumbers(item.rule)}
+          </p>
+        </div>
+      );
+    })}
+  </div>
+);
+
 export const PermissionStructureSection: React.FC = () => {
   const [queryMode, setQueryMode] = useState<"blocked" | "allowed">("blocked");
   const isBlocked = queryMode === "blocked";
 
   return (
     <div id="section-permission-structure" className="report-module-stack">
-      {/* 权限模式升级带：独立模块标题 + 两档递进收窄细线分栏 */}
-      <div className="space-y-3.5">
-        <ReportSubsectionHeader
-          title="权限模式升级（从「控信息模块」增加源头「控能查谁」）"
-        />
-
-        <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
-          {permissionItems.map((item, idx) => {
-            const scopeBarClass =
-              idx === 0 ? "w-3/5 bg-[#1a365d]" : "w-1/4 bg-[#52504c]";
-            const scopeLabel =
-              idx === 0 ? "范围：仅绑定归属玩家" : "范围：仅单张工单期间";
-            return (
-              <div
-                key={item.id}
-                className="py-4 sm:py-5 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-3.5"
-              >
-                <div className="space-y-2.5">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <div className="text-[16px] font-bold text-[#141413] tabular-nums">
-                      <span className="text-[#52504c] font-semibold text-[13.5px] mr-1.5">0{item.id}</span>
-                      {item.name}
-                    </div>
-                    <span className={`text-[13px] font-semibold shrink-0 ${STATUS_TONE_CLASS[item.statusTone]}`}>
-                      {item.status}
-                    </span>
-                  </div>
-
-                  <div className="space-y-1">
-                    <div className="h-1.5 w-full bg-[#eeebe4]">
-                      <div className={`h-full ${scopeBarClass}`} />
-                    </div>
-                    <div className="text-[12.5px] font-medium text-[#52504c]">
-                      {scopeLabel}
-                    </div>
-                  </div>
-
-                </div>
-
-                <p className="text-[14.5px] text-[#262523] leading-[1.68] pt-1">
-                  {highlightNumbers(item.rule)}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
       {/* 首个试点示意图：以「虚化后台 + 暂无权限弹窗」为核心，引出简洁的绑定与生效说明 */}
       <div id="section-4.1-pilot" className="report-module-stack scroll-mt-18">
         <ReportSubsectionHeader
@@ -378,9 +365,6 @@ export const PermissionStructureSection: React.FC = () => {
                 <tr key={row.roleGroup}>
                   <td className="py-3.5 pl-0 pr-3 font-bold text-[#141413] whitespace-nowrap">
                     {row.roleGroup}
-                    <span className="ml-1.5 text-[12px] font-normal text-[#66635e]">
-                      · 示意
-                    </span>
                   </td>
                   <td className="py-3.5 px-3 text-[#262523]">{row.scope}</td>
                   <td className="py-3.5 px-3 text-[#1a365d] font-medium">{row.linkKey}</td>

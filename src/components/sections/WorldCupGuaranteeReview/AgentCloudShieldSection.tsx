@@ -43,13 +43,13 @@ const agentProblems: ConciseStageBlock = {
 
 const agentStrategies: ConciseStageBlock = {
   summary:
-    "围绕[[审核流程线上化]]、[[系统随机派单]]、[[刷子规则机审]]与[[打负专项识别]]分步推进，从 0 到 1 构建[[代理云盾体系]]，治理线下人工操作与非随机派单，支持多站凑数刷子识别并持续推进隐蔽代理打负建模。",
+    "围绕[[系统随机派单]]、[[刷子规则机审]]、[[审核流程线上化]]与[[违规预警机制]]四步主链路分步推进，并同步开展[[打负专项识别]]，从 0 到 1 构建[[代理云盾体系]]。",
   points: [],
 };
 
 const agentOutcomes: ConciseStageBlock = {
   summary:
-    "对照上述四项问题：[[线下留痕补数]]与[[系统随机派单]]已解决，[[凑数刷子识别]]已支持；[[隐蔽代理打负]]与违规预警仍在推进中。",
+    "对照上述痛点与四步流程：[[系统随机派单]]与[[审核线上留痕补数]]已解决，[[凑数刷子识别]]已支持；[[违规预警机制]]已预留接口（待 02 系统审核准确率达标后启用），[[隐蔽代理打负]]正处专项建模阶段。",
   points: [
     {
       label: "线下操作转线上",
@@ -73,7 +73,7 @@ const agentOutcomes: ConciseStageBlock = {
       label: "隐蔽代理打负",
       status: "待解决",
       statusTone: "pending",
-      text: "已明确[[三类场景与识别维度]]，当前[[尚不支持]]自动识别。",
+      text: "已明确[[三类场景与五项维度]]，当前正处[[专项建模阶段]]。",
     },
   ],
 };
@@ -119,7 +119,7 @@ const processRows: ProcessTableRow[] = [
       "原来[[没有系统审核]]，全靠人工逐条核对，[[耗时且尺度不一]]。",
     ],
     actions: [
-      "从 0 到 1 建立机审能力，围绕[[五个维度自动识别风险]]，[[持续提升准确率]]。",
+      "从 0 到 1 建立机审能力，围绕[[五项识别维度]]自动排查风险，[[持续提升准确率]]。",
     ],
     currentAndNext:
       "已支持识别[[两类刷子]]；继续校准提升准确率，达标后[[逐步替代常规人工审核]]。",
@@ -403,7 +403,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                   系统审核
                 </text>
                 <text x="365" y="178" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                  5 项维度 → 3 类场景
+                  5 项维度 · 已支持 2 类刷子
                 </text>
               </g>
 
@@ -625,11 +625,11 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           strategies={{
-            summary: "从 0 到 1 搭建[[系统佣金审核]]，围绕 01–05 五个维度自动识别风险，逐步替代人工核对。",
+            summary: "从 0 到 1 搭建[[系统审核]]能力，围绕 01–05 五项维度自动识别风险，逐步替代人工核对。",
             points: [],
           }}
           outcomes={{
-            summary: "[[需完善]]：已支持识别「[[业绩刷子]]」与「[[奖励刷子]]」；「[[代理打负]]」尚不支持，详见 [[3.6 重点专项]]。",
+            summary: "[[需完善]]：已支持识别「[[业绩刷子]]」与「[[奖励刷子]]」；「[[代理打负]]」暂不支持，详见 [[3.6 重点专项]]。",
             points: [],
           }}
         />
@@ -654,12 +654,12 @@ export const AgentCloudShieldSection: React.FC = () => {
             </div>
             <p className="text-[14px] text-[#52504c] leading-[1.6]">
               {highlightNumbers(
-                "基于 01–05 五个识别维度，目前已支持识别「[[业绩刷子]]」与「[[奖励刷子]]」，「[[代理打负]]」暂不支持。"
+                "基于 01–05 五项维度交叉识别三类代理风险：两类刷子已支持，代理打负尚在专项建模。"
               )}
             </p>
           </div>
 
-          <div className="max-w-[960px] mx-auto space-y-3">
+          <div className="space-y-3">
             <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-[minmax(0,1.24fr)_76px_minmax(0,0.92fr)] items-stretch">
               {/* 左栏：01–05 五项识别维度（共同作用于右侧三个场景） */}
               <div className="flex flex-col">
@@ -855,7 +855,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: "[[未解决 · 机制已预留]]：当前系统佣金审核准确率尚不足以直接定性人审违规，待[[系统佣金审核]]达标后即可启动。",
+            summary: "[[未解决 · 机制已预留]]：当前「[[02 系统审核]]」准确率尚不足以直接定性人审违规，待准确率达标后即可启动。",
             points: [],
           }}
         />
@@ -872,15 +872,15 @@ export const AgentCloudShieldSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "[[代理打负]]隐蔽性强且常规单点规则难以识别，集中体现为[[站内站外之间]]、[[站内站点之间]]、[[同站两条代理线]]三类跨站/跨线对冲套佣场景。",
+            summary: "[[代理打负]]隐蔽性强且常规单点规则难以识别，集中体现为[[站内站外之间]]、[[站内站点之间]]、[[同站两条代理线]]三类跨站或跨线对冲套佣场景。",
             points: [],
           }}
           strategies={{
-            summary: "围绕[[历史佣金]]、[[成员结构]]、[[成员关联]]、[[成员对打]]、[[代理成员关联]]特征交叉印证，构建打负异常模型。",
+            summary: "围绕[[历史佣金]]、[[成员结构]]、[[成员关联]]、[[成员对打]]、[[代理成员关联]]五项维度交叉印证，构建打负异常识别模型。",
             points: [],
           }}
           outcomes={{
-            summary: "已明确[[三类异常场景]]与[[五维特征维度]]，[[专项建模中]]，自动识别能力待后续验证落地。",
+            summary: "已明确[[三类异常场景]]与[[五项识别维度]]，当前正处[[专项建模阶段]]，自动识别能力待后续验证落地。",
             points: [],
           }}
         />
@@ -959,10 +959,10 @@ export const AgentCloudShieldSection: React.FC = () => {
             <div className="space-y-3 tabular-nums">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="text-[14.5px] font-bold text-[#141413]">
-                  打负识别模型的核心维度（五维信号汇聚判定）
+                  打负识别核心维度（五维交叉印证）
                 </span>
                 <span className="text-[13.5px] text-[#52504c]">
-                  单一特征易误杀，须五维特征交叉印证
+                  单一特征易误杀，须五项维度交叉印证
                 </span>
               </div>
 
@@ -999,7 +999,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                     代理打负异常评分
                   </div>
                   <p className="text-[13.5px] text-[#52504c] leading-[1.64]">
-                    {highlightNumbers("高度可疑组合[[转入人工专审复核]]，并用于[[特征权重校准]]，达标后启用违规预警。")}
+                    {highlightNumbers("高度可疑组合[[转入人工专审复核]]，并用于[[特征权重校准]]，达标后纳入日常机审与预警。")}
                   </p>
                 </div>
               </div>

@@ -24,9 +24,9 @@ export const ChapterTitle: React.FC<{
         </p>
       )}
       {note && (
-        <p className="mt-2 text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
+        <div className="mt-2.5 text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
           {note}
-        </p>
+        </div>
       )}
     </div>
   );
@@ -353,6 +353,87 @@ export const ReportStepPipeline: React.FC<{
                 )}
               </div>
             )}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+export interface ReportBubbleItem {
+  code?: string;
+  label?: string;
+  status?: string;
+  tone?: "accent" | "neutral";
+  content: React.ReactNode;
+}
+
+/* 全局轻量条目气泡列表：淡雅纸底 + 极细边线，用于提示注记与分层要点 */
+export const ReportBubbleList: React.FC<{
+  items: ReportBubbleItem[];
+  compact?: boolean;
+  labelWidthClass?: string;
+  className?: string;
+}> = ({
+  items,
+  compact = false,
+  labelWidthClass,
+  className = "",
+}) => {
+  const hasStatus = items.some((item) => Boolean(item.status));
+  const hasLabel = items.some((item) => Boolean(item.label));
+
+  const gridCols =
+    labelWidthClass ??
+    (hasStatus
+      ? "sm:grid-cols-[132px_88px_minmax(0,1fr)]"
+      : hasLabel
+        ? "sm:grid-cols-[136px_minmax(0,1fr)]"
+        : "sm:grid-cols-[56px_minmax(0,1fr)]");
+
+  return (
+    <div className={`space-y-1.5 tabular-nums ${className}`}>
+      {items.map((item, idx) => {
+        const isAccent = item.tone === "accent";
+        return (
+          <div
+            key={`${item.code ?? ""}-${item.label ?? idx}`}
+            className={`border grid grid-cols-1 ${gridCols} gap-1 sm:gap-4 items-baseline ${
+              compact ? "px-3.5 py-2" : "px-4 py-2.5 sm:py-3"
+            } ${
+              isAccent
+                ? "bg-[#f8f9fb] border-[#e3e7ee]"
+                : "bg-[#f8f7f4] border-[#e8e5de]"
+            }`}
+          >
+            {(item.code || item.label) && (
+              <div className="text-[14px] sm:text-[14.5px] font-semibold text-[#141413] whitespace-nowrap">
+                {item.code && (
+                  <span
+                    className={`font-semibold text-[12.5px] tabular-nums ${
+                      item.label ? "mr-2" : ""
+                    } ${isAccent ? "text-[#1a365d]" : "text-[#66635e]"}`}
+                  >
+                    {item.code}
+                  </span>
+                )}
+                {item.label}
+              </div>
+            )}
+
+            {hasStatus && (
+              <div
+                className={`text-[12.5px] font-medium whitespace-nowrap tabular-nums ${
+                  isAccent ? "text-[#1a365d]" : "text-[#52504c]"
+                }`}
+              >
+                {item.status}
+              </div>
+            )}
+
+            <p className="text-[13.5px] sm:text-[14px] text-[#3a3835] font-normal leading-[1.6]">
+              {item.content}
+            </p>
           </div>
         );
       })}

@@ -442,14 +442,14 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         </div>
       </ReportChartCard>
 
-      {/* 七大类作弊结构：按「佣金类 / 活动与存款类 / 人头费及其他」三群收束呈现 */}
+      {/* 七大类作弊结构：按「佣金类 / 活动与存款类 / 人头费」三群收束呈现 */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h5 className="report-exhibit-title">
             七大类金额结构分布（1–12 月 · 三域归类）
           </h5>
           <span className="text-[13px] sm:text-[13.5px] text-[#52504c] tabular-nums">
-            佣金 66.90% · 活动拉新 26.86% · 人头费及其他 6.33%
+            佣金 66.90% · 活动与存款 26.86% · 人头费 6.23%
           </span>
         </div>
         <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 sm:py-6 space-y-4 sm:space-y-3.5">

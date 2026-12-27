@@ -6,42 +6,42 @@ import { highlightNumbers, CLOUD_SHIELD_NODES } from "./utils";
 const coreProcessRows = [
   {
     id: "01",
-    stage: "上标",
+    stage: "预警上标",
     status: "重构" as const,
     before: "提款到门槛才查，[[不跨站比对]]，[[群里手动报备上下标]]",
     now: "提款前[[自动打标]]并标出[[跨站同伙]]，全部转入[[后台工单]]审批",
   },
   {
     id: "02",
-    stage: "审核",
+    stage: "系统审核",
     status: "重构" as const,
     before: "仅按金额门槛转人工、[[无风险评分]]，人工[[跨多个三方后台逐笔核查]]",
     now: "[[52 条规则和 108 项风控参数]]自动算分并[[直连场馆]]，[[低风险自动放行]]，超线或高危转人工（[[10 分钟内完结]]）",
   },
   {
     id: "03",
-    stage: "派单",
+    stage: "派单与初审",
     status: "重构" as const,
     before: "[[机械轮流分单]]，[[外包混审且高低风险权限未隔离]]",
-    now: "[[取消轮流分单与远程及外包混审]]，按[[金额]]、[[风险]]、[[专长]]、[[负载]]与[[绩效]]动态匹配",
+    now: "[[取消轮流分单与远程及外包混审]]，按[[金额]]、[[风险]]、[[专长]]、[[负载]]与[[绩效]]动态匹配并派单给场地全职初审",
   },
   {
     id: "04",
-    stage: "复审",
+    stage: "人工复审",
     status: "新增" as const,
     before: "[[无复审环节]]，初审通过即进入财务出款",
     now: "新增复审：初审通过后将「[[高风险且盈利多/红利高]]」或抽查单转入复审列表，[[通过方可出款]]，[[异常挂起交二审处理]]",
   },
   {
     id: "05",
-    stage: "违规",
+    stage: "违规预警",
     status: "新增" as const,
     before: "出款后[[无持续监测]]，[[群内口头报单]]、[[处罚缺少记录]]",
-    now: "[[放行后持续扫描]]，发现违规按等级[[警告记档]]或调接口[[自动扣款]]",
+    now: "[[放行后持续扫描]]，发现违规按等级[[预警记档]]或调接口[[自动扣款]]",
   },
   {
     id: "06",
-    stage: "复盘",
+    stage: "复盘校准",
     status: "新增" as const,
     before: "规则配置后[[长期固化]]，[[漏放与误拦发现滞后]]",
     now: "[[每周抽查 500+ 订单]]复盘原因，按结果调整 [[01–05 的规则和阈值]]",
@@ -62,11 +62,11 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           points: [],
         }}
         strategies={{
-          summary: "[[补齐缺失的前后置审核环节]]，[[取消群聊报备与手工交接]]，将「01 上标 → 06 复盘」六大主环节（派单与人工初审归入 03）[[全部转入系统与工单]]并实现[[前后衔接与周期迭代]]。",
+          summary: "[[补齐缺失的前后置审核环节]]，[[取消群聊报备与手工交接]]，将「[[01 预警上标]] → [[02 系统审核]] → [[03 派单与初审]] → [[04 人工复审]] → [[05 违规预警]] → [[06 复盘校准]]」六大环节[[全部转入系统与工单]]并按周迭代。",
           points: [],
         }}
         outcomes={{
-          summary: "已衔接从提款前到放行后的「[[01 上标 → 06 复盘]]」六步线上流程，[[主要断点全部留痕可查]]，并依托周度复盘[[及时调整阈值]]。",
+          summary: "已衔接从提款前到放行后的「[[01 预警上标 → 06 复盘校准]]」六步线上流程，[[主要断点全部留痕可查]]，并依托周度复盘[[及时调整阈值]]。",
           points: [],
         }}
       />
@@ -75,7 +75,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3 shrink-0">
           <span className="text-[16px] font-bold text-[#141413] tracking-tight">
-            云盾审核流程图（01 上标 → 06 复盘）
+            云盾审核流程图（01 预警上标 → 06 复盘校准）
           </span>
         </div>
 
@@ -88,7 +88,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             className="w-full h-full select-none block"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="云盾审核流程图：01上标前置打标，会员发起提款后进入02审核风险算分（未超线低风险自动放行，转人工至03派单与初审），初审通过经复审策略判定（无需复审通过，转复审至04复审），通过或拒绝后衔接05违规策略扫描、预警、警告记档与接口扣款；主流程下方独立设置06复盘校准节点，每周回溯500+样本校准并同步更新策略"
+            aria-label="云盾审核流程图：01预警上标前置打标，会员发起提款后进入02系统审核风险算分（未超线低风险自动放行，转人工至03派单与初审），初审通过经复审策略判定（无需复审通过，转复审至04人工复审），通过或拒绝后衔接05违规预警扫描、预警、警告记档与接口扣款；主流程下方独立设置06复盘校准节点，每周回溯500+样本校准并同步更新策略"
           >
             {/* ==================== 第一步：01 上标 (x=24..152, cy=194) ==================== */}
             <g>
@@ -137,11 +137,11 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             <polygon points="289.5,191 296,194 289.5,197" fill="#52504c" />
 
             <g transform="translate(112, 0)">
-            {/* ==================== 第二步：02 审核（算分与直连网关, x=184..356, cy=194） ==================== */}
+            {/* ==================== 第二步：02 系统审核（算分与直连网关, x=184..356, cy=194） ==================== */}
             <g>
               <rect x="184" y="148" width="172" height="92" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
               <text x="270" y="178" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                02 系统初审
+                02 系统审核
               </text>
               <text x="270" y="202" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 52 条规则 / 场馆直连
@@ -159,24 +159,24 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               未超线（低风险自动放行）
             </text>
 
-            {/* 02 审核(转人工) -> 03 派单 */}
+            {/* 02 审核(转人工) -> 03 派单与初审 */}
             <line x1="356" y1="194" x2="394" y2="194" stroke="#52504c" strokeWidth="1" />
             <polygon points="393.5,191 400,194 393.5,197" fill="#52504c" />
             <text x="378" y="182" textAnchor="middle" fill="#262523" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               转人工
             </text>
 
-            {/* ==================== 第三步：03 派单 + 初审 (x=400..556, cy=194) ==================== */}
+            {/* ==================== 第三步：03 派单与初审 (x=400..556, cy=194) ==================== */}
             <g>
               <rect x="400" y="148" width="156" height="92" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
               <text x="478" y="176" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                03 人工初审
+                03 派单与初审
               </text>
               {/* 极简人像图标 */}
               <circle cx="432" cy="196" r="6" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
               <path d="M 423 211 C 423 205, 441 205, 441 211" fill="none" stroke="#141413" strokeWidth="1" strokeLinecap="round" />
               <text x="492" y="203" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                系统动态派审
+                动态派单专审
               </text>
               <text x="478" y="226" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 随机隔离
@@ -224,11 +224,11 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               转复审
             </text>
 
-            {/* ==================== 第四步：04 复审 (x=766..908, cy=194) ==================== */}
+            {/* ==================== 第四步：04 人工复审 (x=766..908, cy=194) ==================== */}
             <g>
               <rect x="766" y="148" width="142" height="92" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
               <text x="837" y="176" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                04 复审
+                04 人工复审
               </text>
               <circle cx="792" cy="196" r="6" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
               <path d="M 783 211 C 783 205, 801 205, 801 211" fill="none" stroke="#141413" strokeWidth="1" strokeLinecap="round" />
@@ -395,7 +395,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </div>
 
           <div className="p-4 space-y-2">
-            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">02 审核 · 风险算分（52 条规则 / 场馆直连）</div>
+            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">02 系统审核（52 条规则 / 场馆直连）</div>
             <div className="grid grid-cols-2 gap-3 text-[14px]">
               <div>
                 <span className="text-[#52504c]">未超线</span>
@@ -403,13 +403,13 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               </div>
               <div>
                 <span className="text-[#52504c]">超线 / 组合</span>
-                <div className="font-bold text-[#141413] mt-0.5">→ 转 03 动态派审</div>
+                <div className="font-bold text-[#141413] mt-0.5">→ 转 03 派单与初审</div>
               </div>
             </div>
           </div>
 
           <div className="p-4 space-y-2">
-            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">03 派单 → 初审（五维匹配 · 随机隔离）</div>
+            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">03 派单与初审（五维匹配 · 随机隔离）</div>
             <div className="grid grid-cols-2 gap-3 text-[14px]">
               <div>
                 <span className="text-[#52504c]">初审拒绝</span>
@@ -423,7 +423,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </div>
 
           <div className="p-4 space-y-2">
-            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">复审策略 → 04 复审（100% 工单留痕）</div>
+            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">复审策略 → 04 人工复审（100% 工单留痕）</div>
             <div className="grid grid-cols-2 gap-3 text-[14px]">
               <div>
                 <span className="text-[#52504c]">无需复审 / 复审通过</span>
@@ -438,12 +438,12 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:gap-x-6 divide-[#ebe8e1] text-[14px]">
             <div className="py-4 sm:pr-2 space-y-1">
-              <div className="font-bold text-[#1a365d]">05 违规监测（放行后）</div>
+              <div className="font-bold text-[#1a365d]">05 违规预警（放行后）</div>
               <div className="text-[#141413] font-semibold">违规策略 → 违规预警 / 警告记档</div>
               <div className="text-[#52504c]">确认套利或违规放行：接口扣款</div>
             </div>
             <div className="py-4 sm:pl-2 space-y-1">
-              <div className="font-bold text-[#141413]">06 每周复盘更新</div>
+              <div className="font-bold text-[#141413]">06 复盘校准（每周更新）</div>
               <div className="text-[#262523]">每周 500+ 线上样本回溯校准</div>
               <div className="text-[#1a365d] font-semibold">同步写回更新 01–05 规则</div>
             </div>

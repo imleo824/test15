@@ -1,5 +1,5 @@
 import React from "react";
-import { ChapterTitle } from "../../ReportSections";
+import { ChapterTitle, ReportBubbleList } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 import { AnnualSummarySection } from "./AnnualSummarySection";
@@ -33,9 +33,28 @@ export const WorldCupGuaranteeReview: React.FC = () => {
           lead={highlightNumbers(
             "得益于云盾系统可[[主动识别风险程度]]，实现[[低风险直出]]、[[高风险交由人工复核]]；同步[[清退外包]]、[[远程]]与[[低效高风险人员]]，转为[[场地全职]]并[[按组考核]]质量与效率。"
           )}
-          note={highlightNumbers(
-            "注：非必要情况下[[不招中国籍]]，尽量优先招聘[[马来西亚]]、[[台湾]]等[[中文沟通良好的华裔等]]。"
-          )}
+          note={
+            <ReportBubbleList
+              items={[
+                {
+                  code: "01",
+                  label: "地区倾向",
+                  tone: "accent",
+                  content: highlightNumbers(
+                    "非必要情况下[[不招中国籍]]，尽量优先招聘[[马来西亚]]、[[台湾]]等[[中文沟通良好的华裔等]]。"
+                  ),
+                },
+                {
+                  code: "02",
+                  label: "能力导向",
+                  tone: "accent",
+                  content: highlightNumbers(
+                    "着重[[培养和引入系统策略逻辑强]]的人才，持续支撑风控规则梳理与系统策略迭代。"
+                  ),
+                },
+              ]}
+            />
+          }
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">1.0</span>组织升级
         </ChapterTitle>
@@ -70,7 +89,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-4.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "针对[[权限过宽]]、[[敏感信息混放分散]]、[[线下传图]]与[[缺少巡检]]等风险，今年按 [[L0–L3 四层架构]]推进：[[L2/L3]] 已日常运行，[[L1]] 两项核心改造完成、[[跨系统统一开发中]]，[[L0]] 维护试点已上线。"
+            "针对[[权限过宽]]、[[敏感信息混放分散]]、[[线下传图]]与[[缺少巡检]]等风险，今年按 [[L0–L3 四层架构]]推进：[[L2/L3]] 已日常运行，[[L1]] 核心隔离与调权已完成、[[跨系统统一开发中]]，[[L0]] 维护试点已上线。"
           )}
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">4.0</span>信息安全

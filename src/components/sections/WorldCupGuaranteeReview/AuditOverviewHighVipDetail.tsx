@@ -163,7 +163,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
             </div>
             <div className="py-3 sm:px-6 flex items-baseline justify-between gap-2">
               <span className="font-bold text-[#1a365d] whitespace-nowrap">观察超 7 天</span>
-              <span className="font-medium text-[#141413]">交组长加密复核</span>
+              <span className="font-medium text-[#141413]">交组长加急复核</span>
             </div>
             <div className="py-3 sm:pl-6 flex items-baseline justify-between gap-2">
               <span className="font-bold text-[#141413] whitespace-nowrap">观察超 15 天</span>

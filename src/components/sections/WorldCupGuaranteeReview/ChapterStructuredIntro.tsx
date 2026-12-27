@@ -1,5 +1,5 @@
 import React from "react";
-import { ReportSectionHeader, SectionTrail, SectionTrailNode } from "../../ReportSections";
+import { ReportSectionHeader, ReportBubbleList, SectionTrail, SectionTrailNode } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 const getChapterStageNodes = (prefix: string, includeNextFocus = true): SectionTrailNode[] => {
@@ -91,44 +91,15 @@ const StageBlock: React.FC<{
       {/* 01 / 02 / 03 统一极简书线多栏或 4 行卡片排版 */}
       {block.points.length > 0 &&
         (block.pointsLayout === "rows" ? (
-          <div className="space-y-2.5">
-            {block.points.map((pt, idx) => {
-              const isDone = pt.statusTone !== "pending";
-              return (
-                <div
-                  key={pt.label}
-                  className={`border px-4 py-3.5 grid grid-cols-1 sm:grid-cols-[136px_96px_minmax(0,1fr)] gap-1.5 sm:gap-4 items-baseline ${
-                    isDone
-                      ? "bg-[#f6f8fb] border-[#d6dde8] border-l-[3px] border-l-[#1a365d]"
-                      : "bg-[#f5f3ef] border-[#d6d3cc] border-l-[3px] border-l-[#66635e]"
-                  }`}
-                >
-                  <div className="text-[14.5px] sm:text-[15px] font-bold text-[#141413] whitespace-nowrap">
-                    <span
-                      className={`font-semibold text-[12.5px] mr-2 tabular-nums ${
-                        isDone ? "text-[#1a365d]" : "text-[#52504c]"
-                      }`}
-                    >
-                      {pt.code ?? `0${idx + 1}`}
-                    </span>
-                    {pt.label}
-                  </div>
-                  {pt.status && (
-                    <div
-                      className={`text-[12.5px] font-semibold whitespace-nowrap tabular-nums ${
-                        isDone ? "text-[#1a365d]" : "text-[#52504c]"
-                      }`}
-                    >
-                      {pt.status}
-                    </div>
-                  )}
-                  <p className="text-[14px] sm:text-[14.5px] text-[#262523] leading-[1.6]">
-                    {highlightNumbers(pt.text)}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+          <ReportBubbleList
+            items={block.points.map((pt, idx) => ({
+              code: pt.code ?? `0${idx + 1}`,
+              label: pt.label,
+              status: pt.status,
+              tone: pt.statusTone === "pending" ? "neutral" : "accent",
+              content: highlightNumbers(pt.text),
+            }))}
+          />
         ) : (
           <div
             className={`border-t border-t-[#141413] ${

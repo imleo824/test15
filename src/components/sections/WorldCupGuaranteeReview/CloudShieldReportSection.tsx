@@ -352,7 +352,7 @@ export const CloudShieldReportSection: React.FC = () => {
             <span className="text-[13.5px] text-[#52504c]">样张示例</span>
           </div>
           <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">
-            既是<strong className="font-bold text-[#141413]">人工审核标准化</strong>重要手段，也将作为全平台任意玩家<strong className="font-bold text-[#1a365d]">优质客户 / 风险客户</strong>评估工具
+            左侧 <strong className="font-bold text-[#141413]">7 大维度</strong>同页汇总 · 右侧 <strong className="font-bold text-[#1a365d]">Check 逐项核验</strong>确认
           </span>
         </div>
 

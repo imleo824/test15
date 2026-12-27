@@ -1,8 +1,8 @@
 import React from "react";
-import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
+import { ReportSectionHeader, ReportBubbleList, SectionTrail } from "../../ReportSections";
 import { highlightNumbers, SAFETY_COMPLIANCE_NODES } from "./utils";
 import { SafetyArchitectureDiagram } from "./SafetyArchitectureDiagram";
-import { PermissionStructureSection } from "./PermissionStructureSection";
+import { PermissionStructureSection, PermissionModeStrategyBlock } from "./PermissionStructureSection";
 import { SecurityUpgradeSection } from "./SecurityUpgradeSection";
 import { TgGovernanceSection } from "./TgGovernanceSection";
 import { InternalControlSection } from "./InternalControlSection";
@@ -15,18 +15,18 @@ import {
 
 const safetyProblems: ConciseStageBlock = {
   summary:
-    "仅靠审核单部门难以管住全部信息安全风险；改造前在[[权限]]、[[字段]]、[[流转]]与[[监督]]四个环节均存在明显缺口。",
+    "仅靠审核单部门难以管住全部信息安全风险；改造前在[[权限]]、[[信息]]、[[流转]]与[[监督]]四个环节均存在明显缺口。",
   points: [
     {
       label: "权限不管「能查谁」",
       text: "只控功能模块未校验会员归属，开通后即可[[查全站任意会员]]。",
     },
     {
-      label: "信息混放且分散",
-      text: "[[敏感信息未隔离]]（含风控等核心信息），多页面分散且[[财务中台等独立系统]]各自维护。",
+      label: "信息分散且半脱敏外露",
+      text: "[[敏感信息未隔离]]，多页面及[[财务中台等独立系统]]各自维护，且部分敏感字段仍以半脱敏外露。",
     },
     {
-      label: "飞机易泄漏难留痕",
+      label: "飞机易泄露难留痕",
       text: "高敏审批依赖群聊、截图等线下方式，[[有泄密风险]]且[[难以溯源]]。",
     },
     {
@@ -59,7 +59,7 @@ const safetyOutcomes: ConciseStageBlock = {
       label: "信息管理",
       status: "主体完成",
       statusTone: "done",
-      text: "[[敏感信息隔离（风控信息已完成隔离）与分散页面调权已完成]]（明文降至日均 [[0–2 条]]）；财务中台等跨系统统一[[开发中]]。",
+      text: "[[敏感信息隔离]]（风控已隔离）、[[分散页面调权]]与[[半脱敏全面收紧]]已完成；财务中台等跨系统统一[[开发中]]。",
     },
     {
       code: "L2",
@@ -73,7 +73,7 @@ const safetyOutcomes: ConciseStageBlock = {
       label: "独立监督",
       status: "日常运行",
       statusTone: "done",
-      text: "专人每日巡检高敏操作并开展稽查追责，全年处分 [[192 人]]、挽损 [[63,423 U]]。",
+      text: "专人每日巡检高敏操作并开展稽查追责，全年处分 [[192 人]]、追损罚没 [[63,423 U]]。",
     },
   ],
 };
@@ -97,30 +97,18 @@ interface SafetyScorecard {
 const safetyScorecards: SafetyScorecard[] = [
   {
     index: "01",
-    title: "独立稽查（挽损止损）",
-    accentClass: "text-[#141413]",
-    headline: "63,423 U",
-    headlineLabel: "全年累计挽损与罚没",
+    title: "信息防护（收敛防漏）",
+    accentClass: "text-[#1a365d]",
+    headline: "-30.2%",
+    headlineLabel: "后台数据导出降幅（Q2→Q4）",
     rows: [
-      { label: "严重违规", delta: "占 51.7%", value: "16 人 / 32,799 U" },
-      { label: "纪律惩戒", delta: "占 48.3%", value: "176 人 / 30,624 U" },
+      { label: "数据导出（Q2→Q4）", delta: "-16,617次", value: "55,017 → 38,400次" },
+      { label: "明文与导出核查", delta: "100% 复核", value: "监测内未发现泄露" },
     ],
-    note: "敏感组与稽查组[[每日巡检]]异常操作与聊天外发，及时发现并[[按规处理]]。",
+    note: "[[半脱敏全面收紧]]叠加[[导出管控]]，减少展示与导出两端暴露。",
   },
   {
     index: "02",
-    title: "信息防护（收敛防漏）",
-    accentClass: "text-[#1a365d]",
-    headline: "-98%+",
-    headlineLabel: "明文回显日均降幅（Q3→Q4）",
-    rows: [
-      { label: "明文回显", delta: "100% 复核", value: "Q3 9,020次 → Q4 0–2条/日" },
-      { label: "数据导出（Q2→Q4）", delta: "-30.2%", value: "55,017 → 38,400次" },
-    ],
-    note: "[[页面脱敏]]叠加[[导出收紧]]，减少展示与导出两端暴露。",
-  },
-  {
-    index: "03",
     title: "操作控制（错派压降）",
     accentClass: "text-[#1a365d]",
     headline: "-92.8%",
@@ -130,6 +118,18 @@ const safetyScorecards: SafetyScorecard[] = [
       { label: "流水错派（Q3→Q4）", delta: "-28.2%", value: "17.13万 → 12.30万" },
     ],
     note: "红利工单统一字段减少类型错派；流水错派待增设[[发前二次校验]]。",
+  },
+  {
+    index: "03",
+    title: "独立稽查（追损止损）",
+    accentClass: "text-[#141413]",
+    headline: "63,423 U",
+    headlineLabel: "全年累计追损与罚没",
+    rows: [
+      { label: "严重违规", delta: "占 51.7%", value: "16 人 / 32,799 U" },
+      { label: "纪律惩戒", delta: "占 48.3%", value: "176 人 / 30,624 U" },
+    ],
+    note: "敏感组日巡高敏操作，稽查组覆盖办公监控、忠诚度测试与 IM 告警，发现即[[按规处理]]。",
   },
 ];
 
@@ -182,12 +182,12 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
   },
   {
     index: "03",
-    title: "L3 稽查处置挽损构成",
+    title: "L3 稽查处置追损构成",
     accentClass: "text-[#141413]",
     quarterlyTrend: {
       unit: "U",
       chartType: "bar",
-      seriesLabel: "挽损与罚没（U）",
+      seriesLabel: "追损与罚没（U）",
       caveat: "全年合计 192 人",
       yDomain: [0, 76000],
       yTickFormatter: (v: number) => (v === 0 ? "0" : `${(v / 10000).toFixed(1)}万`),
@@ -196,7 +196,7 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
       data: [
         { quarter: "严重违规(16人)", value: 32799, displayValue: "32,799 U" },
         { quarter: "纪律罚没(176人)", value: 30624, displayValue: "30,624 U" },
-        { quarter: "合计挽损(192人)", value: 63423, displayValue: "63,423 U" },
+        { quarter: "合计追损(192人)", value: 63423, displayValue: "63,423 U" },
       ],
     },
   },
@@ -210,7 +210,32 @@ export const SafetyComplianceSection: React.FC = () => {
         sectionIdPrefix="4.0"
         problems={safetyProblems}
         strategies={safetyStrategies}
-        strategyChildren={<SafetyArchitectureDiagram />}
+        strategyChildren={
+          <div className="space-y-6">
+            <ReportBubbleList
+              labelWidthClass="sm:grid-cols-[148px_minmax(0,1fr)]"
+              items={[
+                {
+                  code: "01",
+                  label: "不该有权限",
+                  tone: "accent",
+                  content: highlightNumbers(
+                    "让[[不该有权的人直接收回敏感权限]]，或收窄至[[仅限查看特定客户]]。"
+                  ),
+                },
+                {
+                  code: "02",
+                  label: "必须有权限",
+                  tone: "accent",
+                  content: highlightNumbers(
+                    "对[[必须保留权限的岗位]]，通过[[预警、举报、钓鱼]]等稽查手段持续监管与震慑。"
+                  ),
+                },
+              ]}
+            />
+            <SafetyArchitectureDiagram />
+          </div>
+        }
         outcomes={safetyOutcomes}
         outcomeChildren={
           <section id="section-4.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
@@ -292,7 +317,14 @@ export const SafetyComplianceSection: React.FC = () => {
       {/* 4.1 L0 源头控制 · 权限模式升级 */}
       <section id="section-4.1" className="scroll-mt-18 report-module-stack">
         <ReportSectionHeader
-          title="4.1 L0 源头控制 · 权限模式升级"
+          title={
+            <span className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span>4.1 L0 源头控制</span>
+              <span className="text-[14.5px] sm:text-[15.5px] font-medium text-[#52504c]">
+                基于实际工作内容定范围，在源头直接不让查无关客户
+              </span>
+            </span>
+          }
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={0} />}
         />
 
@@ -302,12 +334,10 @@ export const SafetyComplianceSection: React.FC = () => {
             points: [],
           }}
           strategies={{
-            summary: "按[[实际工作内容]]定边界，在源头[[直接不让查]]非本人负责的客户。",
-            points: [
-              { label: "绑定关系鉴权", text: "沟通与对接岗按[[账号标签]]校验归属，非绑定会员[[系统直接拦截]]。" },
-              { label: "凭单临时查询", text: "客服等岗位平时无查看权，[[接单临时开通、完结即收回]]（待工单全覆盖后启用）。" },
-            ],
+            summary: "权限模式升级（从「[[控信息模块]]」增加源头「[[控能查谁]]」）：",
+            points: [],
           }}
+          strategiesExtra={<PermissionModeStrategyBlock />}
           outcomes={{
             summary: "维护部[[绑定鉴权已上线]]，非绑定会员[[系统直接拦截]]；凭单查询待工单全面运行后启用。",
             points: [],
@@ -320,21 +350,46 @@ export const SafetyComplianceSection: React.FC = () => {
       {/* 4.2 L1 敏感信息治理 · 跨体系收口与权限收紧 */}
       <section id="section-4.2" className="scroll-mt-18 report-module-stack">
         <ReportSectionHeader
-          title="4.2 L1 信息管理 · 统一字段与收紧权限"
+          title={
+            <span className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span>4.2 L1 信息管理</span>
+              <span className="text-[14.5px] sm:text-[15.5px] font-medium text-[#52504c]">
+                针对信息分散与半脱敏两类问题，集中收口并全面收紧权限
+              </span>
+            </span>
+          }
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={1} />}
         />
 
         <SubsectionBriefStrip
           problems={{
-            summary: "权限与敏感信息[[分散在多页面及财务中台等独立系统]]，[[难统一管理，也容易漏管或多授]]。",
-            points: [],
+            summary: "改造前 L1 信息管理的问题主要集中在以下两个维度：",
+            points: [
+              {
+                label: "信息分散在很多地方",
+                text: "风控等敏感信息与普通业务混放，权限散落在多模块页面及[[财务中台等独立系统]]，标准不一且易漏管或多授。",
+              },
+              {
+                label: "部分敏感信息半脱敏",
+                text: "风控信息、手机、卡号、姓名等长期采用半脱敏外露；即使仅保留[[前几位或后几位]]，结合其他信息仍可被类似「[[开盒]]」的服务拼凑还原。",
+              },
+            ],
           }}
           strategies={{
-            summary: "集中收口解决分散难管问题：推进[[敏感信息隔离]]（优先完成风控等核心信息隔离），清理各页面[[多余与遗漏权限]]，并统一独立系统标准。",
-            points: [],
+            summary: "围绕上述两类问题同步推进「集中收口」与「全面收紧」：",
+            points: [
+              {
+                label: "分散信息集中收口",
+                text: "推进[[敏感信息隔离]]（风控已隔离），逐页清理多余或遗漏权限，并统一财务中台等独立系统授权规则。",
+              },
+              {
+                label: "半脱敏全面收紧",
+                text: "对风控信息、手机、卡号、姓名及各类半脱敏展示[[全面收紧]]，非授权场景停止局部位数回显，仅留专岗留痕查看。",
+              },
+            ],
           }}
           outcomes={{
-            summary: "[[敏感信息隔离]]（风控信息已完成隔离）与分散页面调权[[已完成]]（Q4 姓名明文降至日均 [[0–2 条]]）；财务中台等跨系统统一[[开发中]]。",
+            summary: "[[敏感信息隔离]]（风控已隔离）、[[分散页面调权]]与[[半脱敏全面收紧]]已完成；财务中台等跨系统统一[[开发中]]。",
             points: [],
           }}
         />
@@ -345,7 +400,14 @@ export const SafetyComplianceSection: React.FC = () => {
       {/* 4.3 L2 流转管控 · 风控工单治理 */}
       <section id="section-4.3" className="scroll-mt-18 report-module-stack">
         <ReportSectionHeader
-          title="4.3 L2 流转管控 · 群聊与工单规范"
+          title={
+            <span className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span>4.3 L2 流转管控</span>
+              <span className="text-[14.5px] sm:text-[15.5px] font-medium text-[#52504c]">
+                管住流转渠道，不让敏感信息随便传输和外泄
+              </span>
+            </span>
+          }
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={2} />}
         />
 
@@ -355,7 +417,7 @@ export const SafetyComplianceSection: React.FC = () => {
             points: [],
           }}
           strategies={{
-            summary: "严控流转渠道，[[不让敏感信息随便传输和外泄]]：[[关停冗余群]]、从源头减单，并将[[高敏审批全转后台工单]]。",
+            summary: "分类[[关停冗余群]]从源头减单，并将[[高敏审批全转后台工单]]，实现审批流转全程线上留痕。",
             points: [],
           }}
           outcomes={{
@@ -370,7 +432,14 @@ export const SafetyComplianceSection: React.FC = () => {
       {/* 4.4 L3 独立监督 · 专职角色巡检 */}
       <section id="section-4.4" className="scroll-mt-18 report-module-stack">
         <ReportSectionHeader
-          title="4.4 L3 独立监督 · 专人日常巡检"
+          title={
+            <span className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span>4.4 L3 独立监督</span>
+              <span className="text-[14.5px] sm:text-[15.5px] font-medium text-[#52504c]">
+                靠专人巡检形成震慑，重点盯防持权人员利用职务之便违规
+              </span>
+            </span>
+          }
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={3} />}
         />
 
@@ -380,11 +449,11 @@ export const SafetyComplianceSection: React.FC = () => {
             points: [],
           }}
           strategies={{
-            summary: "设立[[独立专职内控团队]]，靠专人每日巡检与稽查形成[[震慑]]，重点盯防[[持权人员的违规行为]]。",
+            summary: "设立[[独立专职内控团队]]，由[[敏感组]]每日巡检高敏操作、[[稽查组]]覆盖办公监控与忠诚度测试及告警追责。",
             points: [],
           }}
           outcomes={{
-            summary: "敏感操作全部纳入[[日巡]]，Q4 明文降至日均 [[0–2 条]]、类型错派降 [[92.8%]]；全年稽查处分 [[192 人]]、追损 [[63,423 U]]，[[震慑到位]]。",
+            summary: "敏感操作全部纳入[[日巡]]，Q4 导出降 [[30.2%]] 未见泄露、类型错派降 [[92.8%]]；全年稽查处分 [[192 人]]、追损 [[63,423 U]]，[[震慑到位]]。",
             points: [],
           }}
         />

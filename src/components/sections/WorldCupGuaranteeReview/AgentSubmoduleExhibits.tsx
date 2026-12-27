@@ -16,17 +16,17 @@ interface DispatchPillar {
 const dispatchPillars: DispatchPillar[] = [
   {
     id: "01",
-    item: "分单方式",
-    tag: "随机打散",
-    before: "线下人工分配，容易出现[[固定人员长期对接固定代理线]]的情况。",
-    now: "全部改为[[系统随机分配]]，[[取消人工指定与线下分单]]。",
-  },
-  {
-    id: "02",
     item: "连审隔离",
     tag: "回避关联",
     before: "无连续派单限制，[[存在熟人照顾与廉洁隐患]]。",
     now: "强制执行[[同代理不连审]]规则（同一代理不连续派给同一个人审核），[[打断固定对应关系]]。",
+  },
+  {
+    id: "02",
+    item: "随机派单",
+    tag: "随机打散",
+    before: "线下人工分配，容易出现[[固定人员长期对接固定代理线]]的情况。",
+    now: "全部改为[[系统随机分配]]，[[取消人工指定与线下分单]]。",
   },
   {
     id: "03",
@@ -47,7 +47,7 @@ export const AgentDispatchExhibit: React.FC = () => {
             随机派单与改派留痕机制示意
           </span>
           <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">
-            主路径：自动随机分单 + 连审隔离 · 异常路径：授权改派 + 全程留痕
+            主路径：连审隔离 + 随机分单 · 异常路径：授权改派 + 全程留痕
           </span>
         </div>
 
@@ -71,10 +71,10 @@ export const AgentDispatchExhibit: React.FC = () => {
             <line x1="156" y1="62" x2="196" y2="62" stroke="#141413" strokeWidth="1" />
             <polygon points="193,58.5 201,62 193,65.5" fill="#141413" />
 
-            {/* 节点 2：连审隔离 */}
+            {/* 节点 1：连审隔离 */}
             <rect x="201" y="16" width="214" height="92" fill="#f5f3ef" stroke="#141413" strokeWidth="1" />
             <text x="308" y="39" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              02 · 同代理不连审
+              01 · 连审隔离（不连审）
             </text>
             <text x="308" y="61" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               自动屏蔽上期经办人
@@ -93,10 +93,10 @@ export const AgentDispatchExhibit: React.FC = () => {
             <line x1="415" y1="62" x2="455" y2="62" stroke="#1a365d" strokeWidth="1.2" />
             <polygon points="452,58.5 460,62 452,65.5" fill="#1a365d" />
 
-            {/* 节点 3：合格池随机派单 */}
+            {/* 节点 2：合格池随机派单 */}
             <rect x="460" y="16" width="236" height="92" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" />
             <text x="578" y="39" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              01 · 系统随机分配
+              02 · 随机派单（系统分配）
             </text>
             <text x="578" y="61" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               合格在岗池随机抽取
@@ -297,7 +297,7 @@ export const AgentManualAuditExhibit: React.FC = () => {
                 <div>
                   <div className="text-[14px] font-bold text-[#1a365d]">线上统一审单工作台</div>
                   <div className="text-[12.5px] text-[#262523] mt-0.5">
-                    02 原始数据已补齐同屏直查 · 01 下级风控明细页内直录
+                    01 下级风控明细页内直录 · 02 核验原始数据同屏直查
                   </div>
                 </div>
                 <span className="text-[12px] font-semibold text-[#1a365d] whitespace-nowrap">
@@ -379,7 +379,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
             机审与人审逐单比对预警机制（预留）
           </span>
           <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">
-            机制已预留 · 等到系统佣金审核达标后即可启动
+            机制已预留 · 待 02 系统审核达标后即可启动
           </span>
         </div>
 
@@ -388,7 +388,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
             viewBox="0 0 960 198"
             className="w-full h-auto block select-none"
             role="img"
-            aria-label="违规预警机制图：系统佣金审核判定与人工审核结果并行输入后逐单比对；等到系统佣金审核达标后即可启动，对判定高危却人工放行的订单自动标记预警并转入独立复核，结论一致的正常归档，偏差样本回流用于校准规则。"
+            aria-label="违规预警机制图：02系统审核判定与03人工审核结果并行输入后逐单比对；待02系统审核达标后即可启动，对判定高危却人工放行的订单自动标记预警并转入独立复核，结论一致的正常归档，偏差样本回流用于校准规则。"
           >
             {/* 输入一 */}
             <rect x="4" y="16" width="244" height="58" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" />
@@ -396,7 +396,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
               输入一 · 系统侧
             </text>
             <text x="126" y="60" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              系统佣金审核判定
+              02 系统审核判定
             </text>
 
             {/* 输入二 */}
@@ -422,7 +422,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
               识别「判高危却放行」
             </text>
 
-            {/* 出口 1：触发预警（待系统佣金审核达标后启动） */}
+            {/* 出口 1：触发预警（待 02 系统审核达标后启动） */}
             <path d="M 544 85 H 596 V 53 H 647" fill="none" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
             <polygon points="644,49.5 652,53 644,56.5" fill="#1a365d" />
             <text x="622" y="44" textAnchor="middle" fill="#1a365d" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
@@ -433,7 +433,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
               标记预警 → 独立复核队列
             </text>
             <text x="804" y="69" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
-              系统佣金审核达标后即可启动复核拦截
+              02 系统审核达标后即可启动复核拦截
             </text>
 
             {/* 出口 2：一致结案 */}
@@ -451,7 +451,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
             <path d="M 442 121 V 176 H 126 V 80" fill="none" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 3" />
             <polygon points="122.5,82 126,74 129.5,82" fill="#8a857d" />
             <text x="284" y="170" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
-              偏差样本持续回流，校准系统佣金审核特征权重与阈值
+              偏差样本持续回流，校准 02 系统审核特征权重与阈值
             </text>
           </svg>
         </div>
@@ -460,7 +460,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
         <div className="md:hidden border-t border-t-[#141413] border-b border-b-[#d6d3cc] divide-y divide-[#eeebe4] text-[13.5px]">
           <div className="py-3 flex justify-between gap-3">
             <span className="font-bold text-[#141413]">1. 双轨输入</span>
-            <span className="text-[#52504c] text-right">机审判定与人审结果并行接入</span>
+            <span className="text-[#52504c] text-right">02 机审判定与 03 人审结果并行接入</span>
           </div>
           <div className="py-3 flex justify-between gap-3">
             <span className="font-bold text-[#141413]">2. 逐单比对</span>
@@ -472,7 +472,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
           </div>
           <div className="py-3 flex justify-between gap-3">
             <span className="font-bold text-[#52504c]">4. 样本回流</span>
-            <span className="text-[#52504c] text-right">校准系统佣金审核权重与阈值</span>
+            <span className="text-[#52504c] text-right">校准 02 系统审核权重与阈值</span>
           </div>
         </div>
       </div>

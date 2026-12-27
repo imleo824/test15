@@ -11,8 +11,8 @@ const sensitiveMonitorRows = [
   {
     item: "全站点明文回显",
     metric: "9,020 次",
-    trend: "Q3 起日均降至 0–4 条",
-    detail: "已回收高敏姓名查看权，9 月 16 日起日均降至 [[0–4 条]]并逐笔复核无异常。",
+    trend: "Q3 起全面收紧并逐笔复核",
+    detail: "已回收高敏字段查看权，保留专岗操作并[[逐笔复核未见异常]]。",
     tone: "good" as const,
   },
   {
@@ -99,7 +99,7 @@ export const InternalControlSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "Q4 姓名明文查看降至日均 [[0–2 条]]、导出未见泄露且异常 IP 全封禁；[[红利流水错派]]较 Q3 高点回落至 [[12.30 万]]（-28.2%），仍需优先增设[[发前二次校验]]。"
+              "Q4 高敏信息[[明文查看与导出均逐笔核查未见泄露]]、异常 IP 全封禁；[[红利流水错派]]较 Q3 高点回落至 [[12.30 万]]（-28.2%），仍需优先增设[[发前二次校验]]。"
             )}
           </p>
         </div>
@@ -152,7 +152,7 @@ export const InternalControlSection: React.FC = () => {
         </ReportTableFrame>
         <p className="report-no-underline text-[14px] text-[#52504c] leading-[1.6] tabular-nums">
           {highlightNumbers(
-            "注：以上为 Q3 基准监测数据；Q4 复核较 Q3 有所回落——全站明文回显降至日均 [[0–2 条]]、红利类型错派降至 118 人（2.65 万）、红利流水错派环比降 [[28.2%]] 至 822 人（12.30 万），数据导出降至 38,400 次（[[监测内未发现泄露]]）。"
+            "注：表内为 Q3 全项基准监测；Q4 重点指标进一步回落——类型错派 118 人（[[2.65 万]]）、流水错派 822 人（[[12.30 万]]，环比 [[-28.2%]]）、数据导出 38,400 次（[[监测内未发现泄露]]）。"
           )}
         </p>
       </div>

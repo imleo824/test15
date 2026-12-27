@@ -14,7 +14,6 @@ interface DefenseLayerRow {
   tierTag: string;
   name: string;
   focus: string;
-  valueStatement: string;
   anchor: string;
   isAccent?: boolean;
   pillars: DefensePillar[];
@@ -28,7 +27,6 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     tierTag: "源头",
     name: "源头控制",
     focus: "源头不让查",
-    valueStatement: "基于[[实际工作内容]]定范围，在源头[[直接不让查]]无关客户。",
     anchor: "#section-4.1",
     pillars: [
       {
@@ -52,19 +50,18 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     tierTag: "集中",
     name: "信息管理",
     focus: "集中防漏管",
-    valueStatement: "解决权限与敏感信息[[分散难管、容易漏管]]的问题，集中收口权限与字段。",
     anchor: "#section-4.2",
     pillars: [
       {
         ref: "01",
-        name: "敏感信息隔离",
-        detail: "推进[[敏感信息隔离]]（风控等核心敏感信息已完成隔离），并统一财务中台等独立系统标准。",
+        name: "分散信息集中收口",
+        detail: "推进[[敏感信息隔离]]（风控已隔离）、多页面调权，并统一财务中台等独立系统标准。",
         isCore: true,
       },
       {
         ref: "02",
-        name: "分散页面调权",
-        detail: "梳理各模块散落字段，[[补齐漏配权限并收回多余查看权]]。",
+        name: "半脱敏全面收紧",
+        detail: "对[[风控信息、手机、卡号、姓名]]等半脱敏展示全面收紧，杜绝结合线索被「[[开盒]]」拼凑。",
       },
     ],
     surfaceClass: "bg-[#fcfcfb] border-[#d6d3cc] border-l-[3px] border-l-[#52504c]",
@@ -75,7 +72,6 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     tierTag: "流转",
     name: "流转管控",
     focus: "严防外传泄露",
-    valueStatement: "管住流转渠道，[[不让敏感信息随便传输和外泄]]。",
     anchor: "#section-4.3",
     isAccent: true,
     pillars: [
@@ -99,14 +95,13 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     tierTag: "震慑",
     name: "独立监督",
     focus: "巡检盯防持权人",
-    valueStatement: "靠专人巡检形成[[震慑]]，重点盯防[[工作必须有权限、但可能利用职务之便违规]]的人。",
     anchor: "#section-4.4",
     isAccent: true,
     pillars: [
       {
         ref: "01",
         name: "敏感组",
-        detail: "每日核查持权岗位[[明文查看、异常导出、改参及异常 IP]]。",
+        detail: "每日核查持权岗位[[明文查看、红利错派、参数/信息修改、异常 IP 与导出]]。",
         isCore: true,
       },
       {
@@ -214,15 +209,8 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                   </div>
                 </a>
 
-                {/* 右侧核心价值一句话 + 模块化管控点 */}
-                <div className="lg:pl-6 flex flex-col justify-between gap-3.5">
-                  <p className="text-[14.5px] font-medium leading-[1.6] text-[#141413]">
-                    <span className={`font-bold mr-2 ${isAccent ? "text-[#1a365d]" : "text-[#52504c]"}`}>
-                      核心价值
-                    </span>
-                    {highlightNumbers(layer.valueStatement)}
-                  </p>
-
+                {/* 右侧模块化管控点 */}
+                <div className="lg:pl-6 flex flex-col justify-center">
                   <div className={`grid ${gridColsClass} gap-x-6 gap-y-4 items-stretch`}>
                     {layer.pillars.map((item) => {
                       const topRuleClass = item.isPending

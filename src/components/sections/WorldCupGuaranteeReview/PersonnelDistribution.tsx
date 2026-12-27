@@ -502,6 +502,12 @@ export const PersonnelDistribution: React.FC = () => {
                   <span className="font-bold text-[#1a365d] whitespace-nowrap">-100 人</span>
                 </div>
               </div>
+
+              <p className="pt-3 border-t border-[#ebe8e1] text-[13px] text-[#52504c] leading-[1.6]">
+                {highlightNumbers(
+                  "不仅[[成本大幅降低]]，[[信息安全风险同步大幅压降]]，审核[[质量也明显提升]]。"
+                )}
+              </p>
             </div>
 
             {/* 右列：瀑布桥图 */}
@@ -554,6 +560,12 @@ export const PersonnelDistribution: React.FC = () => {
                   </div>
                 ))}
               </div>
+
+              <p className="pt-3 border-t border-[#ebe8e1] text-[13px] text-[#52504c] leading-[1.6]">
+                {highlightNumbers(
+                  "将非场地人员清退并转回场地，场地率由 [[70.9%]] 升至 [[100%]]；以 [[S、D]] 场地为主（合占 [[91.6%]]），并在不同场地内进一步分散至不同大楼。"
+                )}
+              </p>
             </div>
 
             {/* 右列：季度编制分布表 */}
