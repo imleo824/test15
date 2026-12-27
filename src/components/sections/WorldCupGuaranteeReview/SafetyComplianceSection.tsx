@@ -67,15 +67,15 @@ interface SafetyScorecard {
 const safetyScorecards: SafetyScorecard[] = [
   {
     index: "01",
-    title: "资产（防线与流程）",
+    title: "独立稽查（挽损止损）",
     accentClass: "text-[#141413]",
-    headline: "11 项",
-    headlineLabel: "线下流程完成治理",
+    headline: "63,423 U",
+    headlineLabel: "全年累计挽损与罚没",
     rows: [
-      { label: "高敏后台工单", delta: "100% 留痕", value: "7 项日常运行" },
-      { label: "冗余对接群", delta: "分类清理", value: "关停 20+ 个群" },
+      { label: "严重违规", delta: "占 51.7%", value: "16 人 / 32,799 U" },
+      { label: "纪律惩戒", delta: "占 48.3%", value: "176 人 / 30,624 U" },
     ],
-    note: "[[3 项取消]]、[[1 项自动解锁]]、[[7 项转后台工单]]，群聊对接持续收缩。",
+    note: "敏感组与稽查组[[每日巡检]]异常操作与聊天外发，及时发现并[[按规处理]]。",
   },
   {
     index: "02",
@@ -100,18 +100,6 @@ const safetyScorecards: SafetyScorecard[] = [
       { label: "流水错派（Q3→Q4）", delta: "-28.2%", value: "17.13万 → 12.30万" },
     ],
     note: "红利工单统一字段减少类型错派；流水错派待增设[[发前二次校验]]。",
-  },
-  {
-    index: "04",
-    title: "独立稽查（挽损止损）",
-    accentClass: "text-[#141413]",
-    headline: "63,423 U",
-    headlineLabel: "全年累计挽损与罚没",
-    rows: [
-      { label: "严重违规", delta: "占 51.7%", value: "16 人 / 32,799 U" },
-      { label: "纪律惩戒", delta: "占 48.3%", value: "176 人 / 30,624 U" },
-    ],
-    note: "敏感组与稽查组[[每日巡检]]异常操作与聊天外发，及时发现并[[按规处理]]。",
   },
 ];
 
@@ -196,22 +184,12 @@ export const SafetyComplianceSection: React.FC = () => {
         outcomes={safetyOutcomes}
         outcomeChildren={
           <section id="section-4.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
-            {/* 四栏成果账本（极简开放纸面分栏，靠留白与 1px 水平规则分隔） */}
-            <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#d6d3cc] bg-[#fcfcfb] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 items-stretch tabular-nums">
-              {safetyScorecards.map((card, idx) => (
+            {/* 三栏成果账本（极简开放纸面分栏，靠留白与 1px 水平规则分隔） */}
+            <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#d6d3cc] bg-[#fcfcfb] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch tabular-nums">
+              {safetyScorecards.map((card) => (
                 <div
                   key={card.index}
-                  className={`py-5 sm:py-6 flex flex-col justify-between gap-4 min-w-0 ${
-                    idx > 0 ? "border-t border-[#ebe8e1]" : ""
-                  } ${
-                    idx >= 2 ? "md:border-t md:border-t-[#ebe8e1]" : "md:border-t-0"
-                  } ${
-                    idx % 2 === 1
-                      ? "md:border-l md:border-l-[#ebe8e1] md:pl-6 md:pr-0"
-                      : "md:pl-0 md:pr-6"
-                  } xl:border-t-0 ${
-                    idx > 0 ? "xl:border-l xl:border-l-[#ebe8e1]" : "xl:border-l-0"
-                  } xl:px-6 xl:first:pl-0 xl:last:pr-0`}
+                  className="py-5 sm:py-6 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between gap-4 min-w-0"
                 >
                   <div className="space-y-4">
                     <div className="text-[14.5px] font-bold text-[#141413] flex items-baseline whitespace-nowrap">
@@ -297,11 +275,11 @@ export const SafetyComplianceSection: React.FC = () => {
             summary: "将权限管控从「只管模块」升级为「严管[[能查谁]]」，按岗位差异采用以下两档规则。",
             points: [
               { label: "绑定关系鉴权", text: "沟通与对接岗按[[账号标签 ↔ 会员归属]]实时校验，仅可查阅名下绑定玩家，[[非绑定请求自动拦截]]。" },
-              { label: "凭单临时查询", text: "客服等角色按[[单据临时授权]]，平时无查询权，[[接单临时开通]]、[[完结即收回]]（待工单全面运行后支持）。" },
+              { label: "凭单临时查询", text: "客服等角色按[[单据临时授权]]，平时无查询权，[[接单临时开通]]、[[完结即收回]]（待工单全面运行后推动）。" },
             ],
           }}
           outcomes={{
-            summary: "维护部门[[绑定关系鉴权试点已上线]]，按账号标签实时校验「[[能否查该会员]]」，已实现[[仅能查绑定会员]]、[[非绑定直接拦截置空]]。",
+            summary: "维护部门[[绑定关系鉴权试点已上线]]，按账号标签实时校验「[[能否查该会员]]」，已实现[[仅能查绑定会员]]、[[非绑定直接拦截无法查询]]。",
             points: [],
           }}
         />

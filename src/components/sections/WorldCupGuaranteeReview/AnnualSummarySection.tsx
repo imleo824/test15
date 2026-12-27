@@ -382,8 +382,8 @@ const coreConcepts: ConceptShiftItem[] = [
         text: (
           <>
             <strong className="font-bold text-[#141413]">
-              拦截额 = (提款 + 红利) × <span className="text-[#52504c]">套利规模↓</span> ×{" "}
-              <span className="text-[#1a365d]">风控质量↑</span>
+              拦截额 = (提款 + 红利) × <span className="text-[#b91c1c] font-bold">套利规模↓</span> ×{" "}
+              <span className="text-[#1d4ed8] font-bold">风控质量↑</span>
             </strong>
             ；{highlightNumbers("[[前两项不可控]]，质量高套利应减少，[[单看拦截额易失真]]。")}
           </>

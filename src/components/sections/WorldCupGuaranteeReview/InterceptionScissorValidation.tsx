@@ -70,7 +70,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             {highlightNumbers(
               "受[[高体量]]、[[多站点]]与[[多轨红利]]叠加影响，风控复杂度明显高于一般站点；在此前提下仍同时实现[[人效提升]]与[[质量提升]]，[[云盾模式已得到验证]]。[[常见套利的操作成本明显抬升，高点阶段已过]]，继续推动整体由「[[成熟期]]」迈向"
             )}
-            「<span className="font-bold text-[#b45309]">稳定期：套利者不敢来了，来的几乎都能被发现</span>」，{highlightNumbers("将平台资源更多给到[[潜在客户]]与[[优质客户]]。")}
+            「<span className="font-bold text-[#b45309]">稳定期：套利者不敢来了，来的几乎都能被发现</span>」，{highlightNumbers("将平台资源更多给到[[潜力客户]]与[[优质客户]]。")}
           </p>
         </div>
 
