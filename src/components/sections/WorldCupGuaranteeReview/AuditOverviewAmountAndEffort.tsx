@@ -118,7 +118,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
             <strong className="text-[22px] sm:text-[24px] font-bold text-[#141413] leading-none">09:45</strong>
             <span className="text-[13.5px] font-semibold text-[#1a365d]">≤ 10 分钟目标</span>
           </div>
-          <div className="text-[13px] text-[#52504c]">26 Q4 季均 9.97 分（约 09:58，高危疑难单为主）</div>
+          <div className="text-[13px] text-[#52504c]">26 Q4 季均 9.97 分（约 09:58，以人工复审为主）</div>
         </div>
       </div>
 

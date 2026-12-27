@@ -4,9 +4,10 @@ import { Check } from "lucide-react";
 export const ChapterTitle: React.FC<{
   children: React.ReactNode;
   lead?: React.ReactNode;
+  note?: React.ReactNode;
   rightContent?: React.ReactNode;
   className?: string;
-}> = ({ children, lead, rightContent, className = "" }) => {
+}> = ({ children, lead, note, rightContent, className = "" }) => {
   return (
     <div className={`report-chapter-title ${className}`}>
       <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2.5">
@@ -20,6 +21,11 @@ export const ChapterTitle: React.FC<{
       {lead && (
         <p className="mt-2.5 sm:mt-3 text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {lead}
+        </p>
+      )}
+      {note && (
+        <p className="mt-2 text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
+          {note}
         </p>
       )}
     </div>

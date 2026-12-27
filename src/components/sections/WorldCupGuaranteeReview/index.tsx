@@ -31,7 +31,10 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       >
         <ChapterTitle
           lead={highlightNumbers(
-            "[[清退外包]]、[[远程]]与[[低效高风险人员]]，转为[[场地全职]]并[[按组考核]]质量与效率；得益于系统可[[主动识别风险程度]]，实现[[低风险直出]]、[[高风险交由场地全职复核]]。"
+            "得益于系统可[[主动识别风险程度]]，实现[[低风险直出]]、[[高风险交由人工复核]]；同步[[清退外包]]、[[远程]]与[[低效高风险人员]]，转为[[场地全职]]并[[按组考核]]质量与效率。"
+          )}
+          note={highlightNumbers(
+            "注：非必要情况下[[不招中国籍]]，尽量优先招聘[[马来西亚]]、[[台湾]]等[[中文沟通良好的华裔等]]。"
           )}
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">1.0</span>组织升级
@@ -43,7 +46,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-2.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "针对人工操作风险与[[差错率偏高]]、[[尺度波动]]问题，转向[[系统主导]]，完善线上流程并补齐风控策略，持续[[提升系统直出比例]]、[[集中人力复核高危疑难单]]。"
+            "针对人工操作风险与[[差错率偏高]]、[[尺度波动]]问题，转向[[系统主导]]，完善线上流程并补齐风控策略，持续[[提升系统直出比例]]、[[集中人力进行人工复审]]。"
           )}
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">2.0</span>会员云盾

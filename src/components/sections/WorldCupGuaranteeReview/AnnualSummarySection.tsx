@@ -385,7 +385,7 @@ const coreConcepts: ConceptShiftItem[] = [
               拦截额 = (提款 + 红利) × <span className="text-[#52504c]">套利规模↓</span> ×{" "}
               <span className="text-[#1a365d]">风控质量↑</span>
             </strong>
-            ；{highlightNumbers("[[前两项不可控]]，质量高时套利会减少，[[单看拦截额易失真]]。")}
+            ；{highlightNumbers("[[前两项不可控]]，质量高套利应减少，[[单看拦截额易失真]]。")}
           </>
         ),
       },
@@ -397,7 +397,7 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "03",
         label: "拦截容易带偏动作",
-        text: "唯拦截额易导向[[先放后拦]]、[[指标虚高]]；[[质量高了]]，[[拦截是自然结果]]。",
+        text: "唯拦截额易导向[[先放后拦]]、[[指标虚高]]，甚至存在[[移分风险]]；而[[质量高了]]，[[拦截就是自然结果]]。",
       },
     ],
     nowPractice:
@@ -621,7 +621,7 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-2">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers("全年[[并未为清退人力而牺牲质量]]，而是依托 [[Q4 云盾扩大直出]]带动[[人效]]、[[时效]]与[[质量]]同步改善，并积累下[[规则与流程等资产]]。")}
+            {highlightNumbers("全年[[并未为清退人力而牺牲质量]]，而是依托 [[Q4 云盾扩大直出]]带动[[人效]]、[[时效]]与[[质量]]同步改善，并持续积累[[规则与流程等资产]]。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
             {highlightNumbers("注：后续仍需针对[[低效人员进行末位淘汰]]、[[出款前增加复审策略]]、[[系统强制统一审核流程]]等优化[[人工审核质量]]。")}

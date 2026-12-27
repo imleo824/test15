@@ -53,7 +53,7 @@ const governancePillars = [
   {
     index: "03",
     name: "数据及时性",
-    detail: "提款前[[实时打标算分]]，减少跨表跨系统等待",
+    detail: "提款前[[实时打标]]并接入 [[B 端 API 直连]]，减少跨表跨系统等待",
   },
   {
     index: "04",

@@ -77,7 +77,7 @@ const waterfallSteps: WaterfallStep[] = [
   {
     key: "d34",
     label: "Q3→Q4",
-    sublabel: "云盾清退",
+    sublabel: "净减 100",
     start: 456,
     end: 356,
     deltaText: "−100",
@@ -100,7 +100,6 @@ const waterfallSteps: WaterfallStep[] = [
 const workplaceBreakdown = [
   {
     name: "S",
-    role: "场地",
     q1: 215,
     q2: 216,
     q3: 212,
@@ -112,7 +111,6 @@ const workplaceBreakdown = [
   },
   {
     name: "D",
-    role: "场地",
     q1: 118,
     q2: 119,
     q3: 114,
@@ -124,7 +122,6 @@ const workplaceBreakdown = [
   },
   {
     name: "F",
-    role: "非场地",
     q1: 25,
     q2: 25,
     q3: 24,
@@ -136,7 +133,6 @@ const workplaceBreakdown = [
   },
   {
     name: "T",
-    role: "非场地",
     q1: 7,
     q2: 6,
     q3: 6,
@@ -517,19 +513,19 @@ export const PersonnelDistribution: React.FC = () => {
           </div>
         </div>
 
-        {/* 3. 独立模块 B：表 1.0-B（左说明 + 右场地编制表） */}
+        {/* 3. 独立模块 B：表 1.0-B（左说明 + 右各序列在职分布表） */}
         <div className="report-exhibit-band flex flex-col gap-3 min-w-0">
           <ReportSubmoduleHeader
-            title="表 1.0-B · 场地与非场地分布"
-            rightContent="场地（S + D）326 人 · 非场地（F + T）30 人"
+            title="表 1.0-B · 26 Q4 在职分布（S / D / F / T）"
+            rightContent="S 211 人 · D 115 人 · F 24 人 · T 6 人"
           />
 
           <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            {/* 左列：场地与非场地分布说明 */}
+            {/* 左列：S / D / F / T 在职分布说明 */}
             <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-center gap-3.5 tabular-nums">
               <div className="pb-3 border-b border-[#ebe8e1]">
                 <div className="text-[12.5px] font-medium text-[#52504c]">
-                  26 Q4 在职分布（场地 / 非场地）
+                  26 Q4 在职分布（S / D / F / T）
                 </div>
                 <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
                   <strong className="text-[28px] font-bold text-[#1a365d] leading-none tracking-tight">
@@ -540,34 +536,33 @@ export const PersonnelDistribution: React.FC = () => {
               </div>
 
               <div className="space-y-2 text-[13.5px]">
-                <div className="flex items-baseline justify-between gap-3">
-                  <span className="font-semibold text-[#141413]">
-                    场地（S + D） <span className="font-normal text-[#66635e] ml-1">211 + 115 人</span>
-                  </span>
-                  <span className="font-bold text-[#1a365d] whitespace-nowrap">326 人 · 91.6%</span>
-                </div>
-                <div className="flex items-baseline justify-between gap-3">
-                  <span className="font-medium text-[#262523]">
-                    非场地（F + T） <span className="font-normal text-[#66635e] ml-1">24 + 6 人</span>
-                  </span>
-                  <span className="font-semibold text-[#141413] whitespace-nowrap">30 人 · 8.4%</span>
-                </div>
-                <div className="flex items-baseline justify-between gap-3">
-                  <span className="font-medium text-[#262523]">
-                    全职编制趋势 <span className="font-normal text-[#66635e] ml-1">Q1 365 → Q4 356</span>
-                  </span>
-                  <span className="font-semibold text-[#141413] whitespace-nowrap">净减少 -9 人</span>
-                </div>
+                {workplaceBreakdown.map((site) => (
+                  <div key={site.name} className="flex items-baseline justify-between gap-3">
+                    <span className={site.emphasis ? "font-semibold text-[#141413]" : "font-medium text-[#262523]"}>
+                      {site.name}{" "}
+                      <span className="font-normal text-[#66635e] ml-1">
+                        Q1 {site.q1} → Q4 {site.q4}
+                      </span>
+                    </span>
+                    <span
+                      className={`whitespace-nowrap ${
+                        site.emphasis ? "font-bold text-[#1a365d]" : "font-semibold text-[#141413]"
+                      }`}
+                    >
+                      {site.q4} 人 · {site.share}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* 右列：季度编制与场地分布表 */}
+            {/* 右列：季度编制分布表 */}
             <div className="lg:col-span-7 lg:pl-7 overflow-x-auto tabular-nums min-w-0">
               <table className="w-full lg:h-full border-collapse text-[14.5px] tabular-nums">
                 <thead>
                   <tr className="h-[58px] border-b border-b-[#141413] text-[#52504c]">
                     <th className="py-3 pl-0 pr-2.5 text-left align-bottom">
-                      <div className="text-[12.5px] font-bold text-[#52504c] leading-tight whitespace-nowrap">场地 / 非场地</div>
+                      <div className="text-[12.5px] font-bold text-[#52504c] leading-tight whitespace-nowrap">S / D / F / T</div>
                       <div className="mt-1 text-[14.5px] font-bold text-[#141413] leading-tight">合计</div>
                     </th>
                     <th className="py-3 px-2 text-right align-bottom">
@@ -604,9 +599,6 @@ export const PersonnelDistribution: React.FC = () => {
                             style={{ backgroundColor: site.color }}
                           />
                           <span className="font-bold text-[#141413] text-[15px]">{site.name}</span>
-                          <span className="text-[12.5px] text-[#66635e] hidden sm:inline">
-                            {site.role}
-                          </span>
                         </div>
                       </td>
                       <td className="py-4 px-2 text-right text-[#52504c]">{site.q1}</td>

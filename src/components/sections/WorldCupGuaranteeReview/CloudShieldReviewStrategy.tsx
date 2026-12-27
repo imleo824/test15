@@ -260,13 +260,13 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             <h4>长期目标</h4>
           </div>
           <span className="text-[13px] sm:text-[14px] text-[#52504c]">
-            由人工复核逐步转向系统拦截与自动质检
+            由「事前复审 + 事后质检」并行，逐步转向系统事前拦截
           </span>
         </div>
 
         <p className="text-[14.5px] text-[#262523] leading-[1.68]">
           {highlightNumbers(
-            "这一演进的核心目标始终是[[降低损失]]与[[提升人效]]——当系统能够准确识别后，不仅[[取消事后质检]]，连[[事前复审]]也不再需要；命中订单直接强制挂起，交由[[高级别角色]]处理。"
+            "这一演进的核心目标始终是[[降低损失]]与[[提升人效]]——当前处于[[事前复审 + 事后质检并行]]阶段；待系统能够准确识别后，不仅[[取消事后质检]]，连[[事前复审]]也不再需要，命中订单直接强制挂起并交由[[高级别角色]]处理。"
           )}
         </p>
 
@@ -279,11 +279,11 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   <span>阶段 01 · 过去</span>
                   <span>已经损失</span>
                 </div>
-                <div className="text-[22px] font-bold text-[#52504c] tracking-tight leading-tight pt-0.5">
-                  事后质检
+                <div className="text-[21px] font-bold text-[#52504c] tracking-tight leading-tight pt-0.5">
+                  单一事后质检
                 </div>
                 <p className="text-[13.5px] text-[#52504c] leading-[1.58]">
-                  放款后再追查异常
+                  仅放款后再追查异常
                 </p>
               </div>
               <div className="pt-2.5 border-t border-[#d6d3cc] space-y-1.5 text-[12.5px]">
@@ -310,24 +310,24 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               </div>
             </div>
 
-            {/* 柱 02：事前复审（居中 · 当前） */}
+            {/* 柱 02：事前复审 + 事后质检（居中 · 当前） */}
             <div className="lg:min-h-[228px] bg-[#fcfcfb] border-t-2 border-t-[#1a365d] border-x border-x-[#1a365d]/45 p-5 flex flex-col justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2 text-[12px] font-semibold text-[#1a365d]">
                   <span>阶段 02 · 当前</span>
                   <span>降低损失</span>
                 </div>
-                <div className="text-[22px] font-bold text-[#141413] tracking-tight leading-tight pt-0.5">
-                  事前复审
+                <div className="text-[19.5px] xl:text-[21px] font-bold text-[#141413] tracking-tight leading-tight pt-0.5 whitespace-nowrap">
+                  事前复审 + 事后质检
                 </div>
                 <p className="text-[13.5px] text-[#262523] leading-[1.58]">
-                  放款前二次人工复核拦截
+                  放款前二次复审拦截，放款后同步事后质检
                 </p>
               </div>
               <div className="pt-2.5 border-t border-[#d6d3cc] space-y-1.5 text-[12.5px]">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[#52504c]">人力环节</span>
-                  <span className="font-semibold text-[#141413]">仍需事前复审</span>
+                  <span className="text-[#52504c]">当前并行</span>
+                  <span className="font-bold text-[#141413]">事前复审 · 事后质检</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[#52504c]">驱动主体</span>
@@ -371,7 +371,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   事前拦截
                 </div>
                 <p className="text-[13.5px] text-[#edf2f7] leading-[1.58]">
-                  命中后系统直接<strong className="font-bold text-[#fcfcfb]">强制挂起</strong>，直转<strong className="font-bold text-[#fcfcfb]">高级别角色处理</strong>。
+                  系统直接<strong className="font-bold text-[#fcfcfb]">强制挂起</strong>，直转<strong className="font-bold text-[#fcfcfb]">高级别角色处理</strong>。
                 </p>
               </div>
               <div className="pt-2.5 border-t border-[#fcfcfb]/25 space-y-1.5 text-[12.5px]">

@@ -24,12 +24,12 @@ const committedTracks: CommittedTrack[] = [
   {
     index: "01",
     name: "会员云盾",
-    positioning: "校准策略 · 补齐两类盲区",
+    positioning: "风险评估 · 策略迭代提准",
     status: "持续优化",
     statusTone: "active",
     actions: [
       "落地[[人工审核标准流程云盾报告]]，稳固人工尺度并拓展为[[全平台玩家风险评估工具]]（甄别[[优质客户]]与[[风险客户]]）",
-      "补齐[[无关联跨平台对打]]与[[场馆多钱]]盲区规则",
+      "[[策略持续迭代]]，不断[[提升策略识别精准度]]",
     ],
     goalHeadline: "系统直出 65% → 80% · 差错率 -50%",
     milestones: [
@@ -46,8 +46,9 @@ const committedTracks: CommittedTrack[] = [
     status: "持续优化",
     statusTone: "active",
     actions: [
-      "调优[[佣金审核策略权重]]，并与人工交叉比对校准",
-      "上线[[人工违规预警]]与[[打负识别]]机制",
+      "[[系统佣金审核精准度]]：调优[[佣金审核策略权重]]，并与人工交叉比对校准",
+      "[[打负模型]]：建设并上线[[打负识别模型]]，提升异常代理识别能力",
+      "[[人工违规预警]]：上线[[人工违规预警机制]]，实现审核异常实时监控",
     ],
     goalHeadline: "系统主导 + 人工复核 · 打负可用",
     milestones: [
@@ -99,94 +100,161 @@ const emergingAiRisks: EmergingRiskRow[] = [
 ];
 
 interface CoreMetricTarget {
+  index: string;
   dimension: string;
+  directionLabel: string;
   metricName: string;
   q4Value: string;
   target27: string;
-  vsQ4: string;
+  deltaValue: string;
+  changeValue: string;
 }
 
 const coreTargets: CoreMetricTarget[] = [
   {
+    index: "01",
     dimension: "人效",
+    directionLabel: "控规模",
     metricName: "在职人数",
     q4Value: "356 人",
-    target27: "≤ 325 人",
-    vsQ4: "较 Q4 降 ≥8.7%",
+    target27: "325 人",
+    deltaValue: "-31 人",
+    changeValue: "-8.7%",
   },
   {
+    index: "02",
     dimension: "时效",
+    directionLabel: "提效率",
     metricName: "单均时长",
     q4Value: "2.96 分",
-    target27: "≤ 1.80 分",
-    vsQ4: "较 Q4 -39.2%",
+    target27: "1.80 分",
+    deltaValue: "-1.16 分",
+    changeValue: "-39.2%",
   },
   {
+    index: "03",
     dimension: "质量",
+    directionLabel: "压差错",
     metricName: "差错比例",
     q4Value: "0.337%",
-    target27: "≤ 0.170%",
-    vsQ4: "较 Q4 约 -50%",
+    target27: "0.170%",
+    deltaValue: "-0.167 pp",
+    changeValue: "-49.6%",
   },
 ];
 
 export const FuturePlansSection: React.FC = () => {
   return (
     <div id="section-future-plans" className="report-chapter-content">
-      {/* 5.1 风控阶段演进目标 */}
+      {/* 5.1 长期目标 */}
       <div id="section-5.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="5.1 风控阶段演进目标"
+          title="5.1 长期目标"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={0} />}
         />
         <InterceptionScissorValidation />
       </div>
 
-      {/* 5.2 近期重点：承接 5.1 目标方向，拆解为 3 条核心主线 + 前瞻 AI 风险观察 */}
+      {/* 5.2 近期目标：承接 5.1 目标方向，拆解为 3 条核心主线 + 前瞻 AI 风险观察 */}
       <div id="section-5.2" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="5.2 近期重点"
+          title="5.2 近期目标"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={1} />}
         />
 
-        <div className="report-thesis-rule space-y-3">
+        <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "紧扣 5.1 由成熟期迈向[[稳定期]]的目标，拆解为[[三条推进主线]]，延续 Q4 [[人效]]、[[时效]]与[[质量]]改善趋势，并对[[新型 AI 风险]]保持跟进。"
+              "拆解为[[三条推进主线]]，延续 Q4 [[人效]]、[[时效]]与[[质量]]改善趋势，并对[[新型 AI 风险]]保持跟进。"
             )}
           </p>
+        </div>
 
-          {/* 延续 0.2 年度总结 Q4 口径：人效 · 时效 · 质量三项核心收口目标（直接置于 5.2 标题导语下） */}
-          <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] bg-[#fcfcfb] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] tabular-nums">
-            {coreTargets.map((item) => (
-              <div
-                key={item.dimension}
-                className="py-4 md:px-5 first:md:pl-0 last:md:pr-0 flex flex-col gap-1.5 min-w-0"
-              >
-                <div className="flex items-baseline justify-between gap-2 text-[13px]">
-                  <span className="font-bold text-[#141413]">
-                    {item.dimension}
-                    <span className="mx-1.5 text-[#8a857d] font-normal">·</span>
-                    <span className="font-semibold text-[#52504c]">{item.metricName}</span>
-                  </span>
-                  <span className="font-bold text-[#1a365d] whitespace-nowrap">
-                    {item.vsQ4}
-                  </span>
-                </div>
-                <div className="flex items-baseline gap-2.5 flex-wrap">
-                  <span className="text-[13.5px] text-[#52504c] whitespace-nowrap">
-                    26 Q4 {item.q4Value}
-                  </span>
-                  <span className="text-[#8a857d] text-[13px]" aria-hidden="true">
-                    →
-                  </span>
-                  <span className="text-[20px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
-                    {item.target27}
-                  </span>
-                </div>
-              </div>
-            ))}
+        {/* 延续 0.2 年度总结表达形式：以 26 Q4 为唯一参照基线呈现人效 · 时效 · 质量三项核心目标 */}
+        <div className="report-exhibit-band space-y-2.5">
+          <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413]">
+            <table className="w-full min-w-[660px] border-collapse tabular-nums bg-[#fcfcfb] text-[15px]">
+              <thead>
+                <tr className="border-b border-[#141413] text-[13px] tracking-wide">
+                  <th className="py-2.5 pl-0 pr-3 text-left align-bottom font-semibold text-[#52504c] w-[16%]">
+                    维度
+                  </th>
+                  <th className="py-2.5 px-3 text-left align-bottom font-semibold text-[#52504c] w-[16%]">
+                    指标名称
+                  </th>
+                  <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#141413] w-[17%]">
+                    <span>27 目标</span>
+                    <span className="block text-[12px] font-medium text-[#1a365d] leading-tight mt-0.5">
+                      年度收口
+                    </span>
+                  </th>
+                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[17%]">
+                    <span>26 Q4</span>
+                    <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
+                      基准参照
+                    </span>
+                  </th>
+                  <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#1a365d] w-[17%]">
+                    <span>变化</span>
+                    <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
+                      较 26 Q4
+                    </span>
+                  </th>
+                  <th className="py-2.5 pl-3 pr-0 text-right align-bottom font-semibold text-[#1a365d] w-[17%]">
+                    <span>幅度</span>
+                    <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
+                      较 26 Q4
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {coreTargets.map((item, idx) => {
+                  const rowBorder = idx < coreTargets.length - 1 ? "border-b border-[#d6d3cc]" : "";
+                  return (
+                    <tr key={item.index} className={rowBorder}>
+                      <td className="py-3.5 pl-0 pr-3 text-left font-bold text-[#141413] whitespace-nowrap">
+                        <div className="grid grid-cols-[20px_auto] gap-x-1.5 items-baseline">
+                          <span className="text-[#1a365d] text-[13px] font-bold tabular-nums">
+                            {item.index}
+                          </span>
+                          <span>{item.dimension}</span>
+                          <span className="col-start-2 mt-1 text-[12px] font-semibold tracking-[0.04em] text-[#1a365d] leading-tight">
+                            {item.directionLabel}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="py-3.5 px-3 text-left text-[#262523] font-medium whitespace-nowrap">
+                        {item.metricName}
+                      </td>
+                      <td className="border-l border-l-[#ebe8e1] py-3.5 pl-4 pr-3 text-right font-bold text-[#141413] whitespace-nowrap">
+                        <span>{item.target27}</span>
+                        <span
+                          className="ml-1 inline-block w-[0.9em] text-center text-[12.5px] font-bold leading-none text-[#1a365d]"
+                          title={`较 26 Q4 下降（${item.changeValue}）`}
+                          aria-label={`较 26 Q4 下降（${item.changeValue}）`}
+                        >
+                          ↓
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-3 text-right text-[#52504c] whitespace-nowrap">
+                        {item.q4Value}
+                      </td>
+                      <td className="border-l border-l-[#ebe8e1] py-3.5 pl-4 pr-3 text-right text-[#141413] font-semibold text-[15.5px] whitespace-nowrap">
+                        {item.deltaValue}
+                      </td>
+                      <td className="py-3.5 pl-3 pr-0 text-right font-bold text-[16px] text-[#1a365d] whitespace-nowrap">
+                        {item.changeValue}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
+          <p className="text-[13px] text-[#52504c] leading-[1.6]">
+            {highlightNumbers("口径说明：以上三项均以 [[26 Q4]] 实绩为参照基准（同 [[0.2]] 全口径统计）；[[27 目标]]列为预期控制上限（即 [[≤ 325 人]]、[[≤ 1.80 分]]、[[≤ 0.170%]]，差错比例压降约 [[50%]]）。")}
+          </p>
         </div>
 
         {/* 一、三条落地主线（主线 · 关键动作 · 推进节奏与目标） */}
