@@ -107,9 +107,9 @@ const outcomeScorecards: OutcomeScorecard[] = [
     headlineLabel: "线上运行并按周校准",
     rows: [
       { label: "流程改造", delta: "线上流转", value: "6 环节线上审核流程" },
-      { label: "规则特征", delta: "+162.3%", value: "52 规则 / 108 特征" },
+      { label: "规则参数", delta: "+162.3%", value: "52 规则 / 108 参数" },
     ],
-    note: "[[流程线上运行]]，将个人经验拆解为[[可复用规则与特征]]。",
+    note: "[[流程线上运行]]，将个人经验拆解为[[可复用规则与可调参数]]。",
   },
   {
     index: "05",

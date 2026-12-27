@@ -75,7 +75,7 @@ const confidentialityNotes = [
   },
   {
     id: "03",
-    title: "特征每周微调",
+    title: "参数每周微调",
     desc: "对照每周线上复盘结果，参数[[定期微调]]。",
   },
   {

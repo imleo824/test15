@@ -139,7 +139,7 @@ const dimensions: DimensionBlock[] = [
         goodWhen: "up",
       },
       {
-        metricName: "风控特征",
+        metricName: "风控参数",
         q1Value: "40",
         q2Value: "62",
         q3Value: "94",
@@ -830,7 +830,7 @@ export const AnnualSummarySection: React.FC = () => {
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">资产口径</dt>
               <dd className="text-[#52504c]">
-                {highlightNumbers("单位：项。公式：[[流程规则]] = 已上线运行的风控策略与流程规则总数；[[风控特征]] = 已接入风控模型的风险识别特征维度总数。")}
+                {highlightNumbers("单位：项。公式：[[流程规则]] = 已上线运行的风控策略与流程规则总数；[[风控参数]] = 已接入风控系统、支持配置与调整的参数总数。")}
               </dd>
             </div>
           </dl>
