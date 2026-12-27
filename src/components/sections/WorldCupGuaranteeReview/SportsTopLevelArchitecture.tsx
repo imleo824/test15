@@ -47,7 +47,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
     <div className="report-module-stack print:min-h-0">
       <div className="flex flex-col gap-3 shrink-0">
         <ReportSubsectionHeader
-          title="2.6.1 体育专项：先 C 后 B 审核流程"
+          title="2.6.1 体育专项： C + B 体育审核流程"
           rightContent={<SectionTrail nodes={SPECIAL_PROJECT_NODES} currentIndex={0} />}
         />
 

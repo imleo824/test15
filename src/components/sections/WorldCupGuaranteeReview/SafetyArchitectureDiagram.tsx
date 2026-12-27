@@ -58,7 +58,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       {
         ref: "01",
         name: "敏感信息隔离",
-        detail: "[[隔离风控敏感信息]]，并统一财务中台等独立系统的字段与授权标准。",
+        detail: "推进[[敏感信息隔离]]（风控等核心敏感信息已完成隔离），并统一财务中台等独立系统标准。",
         isCore: true,
       },
       {
@@ -105,14 +105,14 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     pillars: [
       {
         ref: "01",
-        name: "敏感操作日巡",
+        name: "敏感组",
         detail: "每日核查持权岗位[[明文查看、异常导出、改参及异常 IP]]。",
         isCore: true,
       },
       {
         ref: "02",
-        name: "违规稽查追责",
-        detail: "复核错派与违规放行，结合[[忠诚度测试与敏感词告警]]追责。",
+        name: "稽查组",
+        detail: "负责[[日常办公监控、审核预警抽查与外部钓鱼]]排查，并开展[[忠诚度测试及 IM 敏感词告警]]。",
       },
     ],
     surfaceClass: "bg-[#f6f8fb] border-[#cfd7e3] border-l-[3px] border-l-[#1a365d]",

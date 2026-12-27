@@ -14,11 +14,11 @@ interface SecurityMatrixRow {
 const securityMatrixRows: SecurityMatrixRow[] = [
   {
     index: "01",
-    categoryTitle: "风控信息隔离",
-    name: "风控敏感信息与业务混放",
+    categoryTitle: "敏感信息隔离",
+    name: "敏感信息与普通业务混放",
     status: "已完成",
-    risk: "风控相关敏感信息与普通业务混在一起，[[非相关岗位容易直接接触查看]]。",
-    measure: "[[风控敏感信息已全部隔离]]，与普通业务查看范围明确分开。",
+    risk: "风控等核心敏感信息与普通业务混在一起，[[非相关岗位容易直接接触查看]]。",
+    measure: "推进[[敏感信息隔离]]，[[风控等核心敏感信息已完成隔离]]，与普通业务查看范围明确分开。",
   },
   {
     index: "02",

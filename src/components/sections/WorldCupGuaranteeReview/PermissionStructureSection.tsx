@@ -8,7 +8,6 @@ interface PermissionItem {
   name: string;
   status: string;
   statusTone: "supported" | "pilot" | "pending";
-  applicableScope: string;
   rule: string;
 }
 
@@ -16,9 +15,8 @@ const permissionItems: PermissionItem[] = [
   {
     id: 1,
     name: "绑定关系权限",
-    status: "试点已上线（维护）",
+    status: "维护试点已上线",
     statusTone: "pilot",
-    applicableScope: "维护部门及特定沟通岗",
     rule: "配置标签并启用后[[仅查绑定玩家]]，[[非绑定会员系统直接拦截]]。",
   },
   {
@@ -26,7 +24,6 @@ const permissionItems: PermissionItem[] = [
     name: "凭单查询",
     status: "待工单全面运行后支持",
     statusTone: "pending",
-    applicableScope: "一线客服、常规审核、经办",
     rule: "[[平时无查看权]]；仅受理具体工单时临时开放，[[完结即收回]]。",
   },
 ];
@@ -93,7 +90,7 @@ export const PermissionStructureSection: React.FC = () => {
       {/* 权限模式升级带：独立模块标题 + 两档递进收窄细线分栏 */}
       <div className="space-y-3.5">
         <ReportSubsectionHeader
-          title="权限模式升级（控「能查谁」）"
+          title="权限模式升级（从「控信息模块」增加源头「控能查谁」）"
         />
 
         <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
@@ -127,9 +124,6 @@ export const PermissionStructureSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="text-[13.5px] font-semibold text-[#52504c]">
-                    适用范围：{item.applicableScope}
-                  </div>
                 </div>
 
                 <p className="text-[14.5px] text-[#262523] leading-[1.68] pt-1">
@@ -142,11 +136,18 @@ export const PermissionStructureSection: React.FC = () => {
       </div>
 
       {/* 首个试点示意图：以「虚化后台 + 暂无权限弹窗」为核心，引出简洁的绑定与生效说明 */}
-      <div id="section-4.1-pilot" className="scroll-mt-18 space-y-4">
+      <div id="section-4.1-pilot" className="report-module-stack scroll-mt-18">
         <ReportSubsectionHeader
           title="试点示意 · 维护部门绑定关系鉴权"
-          rightContent="从「控模块」改为「控能查谁」"
         />
+
+        <div className="report-thesis-rule">
+          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium tabular-nums">
+            {highlightNumbers(
+              "优先选取维护部门试点：过往稽查记录中维护岗违规人员占比达【待补充】；先解决维护部门的信息安全问题，即相当于解决了 [[90% 以上]]的问题。"
+            )}
+          </p>
+        </div>
 
         <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-7 grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_auto_minmax(0,0.9fr)] gap-y-5 lg:gap-y-0 items-center tabular-nums">
           {/* 左：核心视觉 — 模拟后台会员列表 + 虚化背景 + 居中「暂无权限」弹窗 */}
@@ -347,17 +348,19 @@ export const PermissionStructureSection: React.FC = () => {
       </div>
 
       {/* 并列模块：其他部门适用角色梳理与推广评估 */}
-      <div id="section-4.1-rollout" className="scroll-mt-18 space-y-3.5">
+      <div id="section-4.1-rollout" className="report-module-stack scroll-mt-18">
         <ReportSubsectionHeader
           title="推广评估 · 其他部门适用角色梳理"
           rightContent="仅作示意举例 · 具体范围待各部门逐一确认"
         />
 
-        <p className="text-[14.5px] text-[#262523] leading-[1.68]">
-          {highlightNumbers(
-            "除维护部门外，其他所有部门均需按同一思路评估：凡是「[[有查询权限]]、但[[日常只需查部分人]]」的角色，均可套用此模式。以下两类仅为[[示意举例]]，实际关联方式按各部门业务核实。"
-          )}
-        </p>
+        <div className="report-thesis-rule">
+          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+            {highlightNumbers(
+              "除维护部门外，其他所有部门均需按同一思路评估：凡是「[[有查询权限]]、但[[日常只需查部分人]]」的角色，均可套用此模式。以下两类仅为[[示意举例]]，实际关联方式按各部门业务核实。"
+            )}
+          </p>
+        </div>
 
         <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#d6d3cc] tabular-nums">
           <table className="w-full min-w-[700px] text-left border-collapse text-[13.5px]">

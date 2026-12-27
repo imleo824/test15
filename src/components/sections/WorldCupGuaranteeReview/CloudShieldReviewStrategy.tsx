@@ -264,11 +264,18 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </span>
         </div>
 
-        <p className="text-[14.5px] text-[#262523] leading-[1.68]">
-          {highlightNumbers(
-            "这一演进的核心目标始终是[[降低损失]]与[[提升人效]]——当前处于[[事前复审 + 事后质检并行]]阶段；待系统能够准确识别后，不仅[[降低事后质检]]投入，甚至[[事前复审]]也不再需要，命中订单直接强制挂起并交由[[高级别角色]]处理。"
-          )}
-        </p>
+        <div className="report-thesis-rule space-y-2">
+          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+            {highlightNumbers(
+              "这一演进的核心目标始终是[[降低损失]]与[[提升人效]]——当前处于[[事前复审 + 事后质检并行]]阶段；待系统能够准确识别后，不仅[[降低事后质检]]投入，甚至[[事前复审]]也不再需要，命中订单直接强制挂起并交由[[高级别角色]]处理。"
+            )}
+          </p>
+          <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.64]">
+            {highlightNumbers(
+              "注：后续会持续复盘所有命中复审策略的订单，统计其中最终被证实存在问题的玩家占比（即[[识别出错准确率]]）并据此迭代优化；一旦准确率稳定达到较高水平（[[≥ 70%]]），即逐步跳过复审环节，由系统直接强制挂起。"
+            )}
+          </p>
+        </div>
 
         <div className="border-t border-t-[#141413] border-b border-b-[#141413] pt-7 pb-0">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)_168px_minmax(0,1fr)] items-end gap-0">
@@ -315,7 +322,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2 text-[12px] font-semibold text-[#1a365d]">
                   <span>阶段 02 · 当前</span>
-                  <span>降低损失</span>
+                  <span>挽回损失</span>
                 </div>
                 <div className="text-[19.5px] xl:text-[21px] font-bold text-[#141413] tracking-tight leading-tight pt-0.5 whitespace-nowrap">
                   事前复审 + 事后质检
@@ -362,7 +369,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2 text-[12px] font-semibold text-[#dbe4f0]">
                   <span>阶段 03 · 长期目标</span>
-                  <span>降损 · 提效</span>
+                  <span>挽回损失 · 提升人效</span>
                 </div>
                 <div className="text-[22px] font-bold text-[#fcfcfb] tracking-tight leading-tight pt-0.5">
                   事前拦截
