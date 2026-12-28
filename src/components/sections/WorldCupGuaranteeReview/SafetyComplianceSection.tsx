@@ -24,7 +24,7 @@ const safetyProblems: ConciseStageBlock = {
     },
     {
       label: "信息分散且半脱敏外露",
-      text: "[[敏感信息未隔离]]，多页面及财务中台等独立系统各自维护，且部分敏感字段仍以半脱敏外露。",
+      text: "[[敏感信息未充分隔离]]，多页面及财务中台等独立系统各自维护，且部分敏感字段仍以半脱敏外露。",
     },
     {
       label: "线下群易泄露难留痕",
@@ -53,7 +53,7 @@ const safetyOutcomes: ConciseStageBlock = {
       label: "源头控制",
       status: "试点上线",
       statusTone: "pending",
-      text: "维护部[[绑定鉴权已上线]]；其余部门待评估，凭单查询待工单全面运行后启用。",
+      text: "维护部[[绑定鉴权试点已上线]]；其余部门待评估，凭单查询待工单全面运行后启用。",
     },
     {
       code: "L1",

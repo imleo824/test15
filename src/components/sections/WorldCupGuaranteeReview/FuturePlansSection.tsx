@@ -445,7 +445,7 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "体系初成[[不代表一劳永逸]]，切忌盲目乐观；防御天然滞后于新手法，必须保持[[高频迭代]]。"
+              "体系初成[[不代表一劳永逸]]，防御天然滞后于新手法，必须保持[[高频迭代]]。"
             )}
           </p>
         </div>

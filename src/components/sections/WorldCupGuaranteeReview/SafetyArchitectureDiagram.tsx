@@ -33,7 +33,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       {
         ref: "01",
         name: "绑定关系鉴权",
-        detail: "按岗位标签校验归属，非绑定会员[[系统直接拦截]]。",
+        detail: "按岗位标签校验归属，非绑定会员[[系统直接拒绝查询]]。",
         isCore: true,
       },
       {
@@ -62,7 +62,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       {
         ref: "02",
         name: "半脱敏全面收紧",
-        detail: "对风控信息、手机、卡号、姓名等[[半脱敏展示全面收紧]]，杜绝结合线索被「开盒」拼凑。",
+        detail: "对风控信息、手机、卡号、姓名等[[半脱敏展示全面收紧]]，杜绝结合线索被[[「开盒」]]拼凑。",
       },
     ],
     surfaceClass: "bg-[#fcfcfb] border-[#d6d3cc] border-l-[3px] border-l-[#52504c]",
