@@ -3,7 +3,6 @@ import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
 import { highlightNumbers, FUTURE_PLAN_NODES } from "./utils";
 import { HEADCOUNT, TIMING_METRICS, QUALITY_METRICS } from "./reportMetrics";
 import { InterceptionScissorValidation } from "./InterceptionScissorValidation";
-import { StrategicPanoramaDiagram } from "./StrategicPanoramaDiagram";
 
 interface TrackMilestone {
   quarter: string;
@@ -152,9 +151,6 @@ const coreTargets: CoreMetricTarget[] = [
 export const FuturePlansSection: React.FC = () => {
   return (
     <div id="section-future-plans" className="report-chapter-content">
-      {/* 5.0 战略全链路总图 */}
-      <StrategicPanoramaDiagram />
-
       {/* 5.1 长期目标 */}
       <div id="section-5.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
@@ -174,7 +170,7 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "拆解为[[三条推进主线]]，对照 26 Q4 延续[[人效]]、[[时效]]与[[质量]]改善趋势并持续[[沉淀风控策略、模型与安全资产]]，同时对[[新型 AI 风险]]保持跟进。"
+              "拆解为[[三条推进主线]]，延续[[人效]]、[[时效]]与[[质量]]改善趋势并持续[[沉淀风控策略、模型与安全资产]]，同时对[[新型 AI 风险]]保持跟进。"
             )}
           </p>
         </div>
@@ -267,11 +263,6 @@ export const FuturePlansSection: React.FC = () => {
               </tbody>
             </table>
           </div>
-          <p className="text-[13px] text-[#52504c] leading-[1.6]">
-            {highlightNumbers(
-              `口径说明：以上三项均以 [[26 Q4]] 实绩为参照基准（同 [[0.2]] 全口径统计）；[[27 目标]]列为预期控制上限（即 [[≤ ${HEADCOUNT.target27} 人]]、[[≤ ${TIMING_METRICS.target27}]]、[[≤ ${QUALITY_METRICS.target27Rate}]]，差错比例压降约 [[50%]]），同期通过三条主线持续[[沉淀策略规则、识别模型与安全能力资产]]（对应 [[0.2]] 资产维度）。`
-            )}
-          </p>
         </div>
 
         {/* 一、三条落地主线（主线 · 关键动作 · 推进节奏与目标） */}
@@ -327,7 +318,7 @@ export const FuturePlansSection: React.FC = () => {
                     </div>
 
                     {/* 2. 关键动作 */}
-                    <div className="py-5 sm:py-6 lg:px-6 flex flex-col justify-center">
+                    <div className="py-5 sm:py-6 lg:px-6 flex flex-col justify-start">
                       <div className="lg:hidden text-[12px] font-semibold tracking-[0.04em] text-[#52504c] mb-2">
                         关键动作
                       </div>
@@ -347,7 +338,7 @@ export const FuturePlansSection: React.FC = () => {
                     </div>
 
                     {/* 3. 推进节奏与目标 */}
-                    <div className="py-5 sm:py-6 lg:pl-6 flex flex-col justify-center gap-2.5">
+                    <div className="py-5 sm:py-6 lg:pl-6 flex flex-col justify-start gap-2.5">
                       <div className="lg:hidden text-[12px] font-semibold tracking-[0.04em] text-[#1a365d]">
                         推进目标
                       </div>

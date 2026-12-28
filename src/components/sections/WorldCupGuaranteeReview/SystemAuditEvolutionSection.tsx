@@ -20,7 +20,7 @@ const cloudShieldProblems: ConciseStageBlock = {
   points: [
     {
       label: "依赖人海逐笔审核",
-      text: "低风险订单与高危单均靠人工逐笔审核，外包和远程差错率达 [[1.831%]]，远高于同期系统且存在[[信息泄露风险]]。",
+      text: "低风险订单与高危单均靠人工逐笔审核，外包和远程差错率达 [[1.831%]]，且存在[[信息泄露风险]]。",
     },
     {
       label: "依赖经验、难复用",
@@ -35,7 +35,7 @@ const cloudShieldProblems: ConciseStageBlock = {
 
 const cloudShieldStrategies: ConciseStageBlock = {
   summary:
-    "围绕[[数据口径治理]]、[[审核流程线上化]]与[[策略规则替代人工经验]]三条路径同步推进，从 0 到 1 构建以[[系统]]为核心的[[云盾体系]]。",
+    "转向[[系统主导]]，同步推进[[数据口径治理]]、[[审核流程线上化]]与[[策略规则替代人工经验]]，持续[[提升系统直出比例]]并集中人力负责[[人工复审]]。",
   points: [],
 };
 

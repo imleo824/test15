@@ -63,11 +63,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
 
       {/* 2.0 会员云盾审核 */}
       <section id="section-2.0" className="report-chapter-block scroll-mt-18">
-        <ChapterTitle
-          lead={highlightNumbers(
-            "针对人工操作风险与[[差错率偏高]]、[[尺度波动]]问题，转向[[系统主导]]，完善线上流程并补齐风控策略，持续[[提升系统直出比例]]、[[集中人力进行人工复审]]。"
-          )}
-        >
+        <ChapterTitle>
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">2.0</span>会员云盾
         </ChapterTitle>
         <SystemAuditEvolutionSection />
@@ -75,11 +71,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
 
       {/* 3.0 代理云盾审核 */}
       <section id="section-3.0" className="report-chapter-block scroll-mt-18">
-        <ChapterTitle
-          lead={highlightNumbers(
-            "针对人工对接和线下汇总带来的[[违规审核与信息安全风险]]，今年先完成[[随机派单]]、[[线上留痕]]与[[数据补齐]]；下一步[[提升机审准确率]]，达标后启用[[违规预警]]。"
-          )}
-        >
+        <ChapterTitle>
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">3.0</span>代理云盾
         </ChapterTitle>
         <AgentCloudShieldSection />
@@ -87,11 +79,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
 
       {/* 4.0 信息安全 */}
       <section id="section-4.0" className="report-chapter-block scroll-mt-18">
-        <ChapterTitle
-          lead={highlightNumbers(
-            "针对[[权限过宽]]、[[敏感信息混放分散]]、[[线下传图]]与[[缺少巡检]]等风险，今年按 [[L0–L3 四层架构]]推进：[[L2/L3]] 已日常运行，[[L1]] 核心隔离与调权已完成、[[跨系统统一开发中]]，[[L0]] 维护试点已上线。"
-          )}
-        >
+        <ChapterTitle>
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">4.0</span>信息安全
         </ChapterTitle>
         <SafetyComplianceSection />
@@ -109,7 +97,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
                   label: "长期目标",
                   tone: "accent",
                   content: highlightNumbers(
-                    "持续抬升套利成本，推动整体迈向「[[稳定期]]」，将平台资源集中倾斜至[[潜力与优质客户]]。"
+                    "持续抬升套利者的成本和风险，推动整体迈向「[[稳定期]]」，让套利者“不敢来”，将平台资源集中倾斜至[[潜力与优质客户]]。"
                   ),
                 },
                 {
@@ -117,7 +105,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
                   label: "近期目标",
                   tone: "accent",
                   content: highlightNumbers(
-                    "围绕[[三条主线]]迭代优化，持续对[[人效]]、[[时效]]、[[质量]]等三项[[指标提升]]，并持续[[沉淀公司资产]]，同时保持对 [[AI 套利]]等新型手段的跟踪应对。"
+                    "围绕[[三条主线]]迭代优化，持续对[[人效]]、[[时效]]、[[质量]]等三项[[指标提升]]，并持续[[沉淀成公司资产]]，同时保持对 [[AI 套利]]等新型手段的跟踪应对。"
                   ),
                 },
               ]}
