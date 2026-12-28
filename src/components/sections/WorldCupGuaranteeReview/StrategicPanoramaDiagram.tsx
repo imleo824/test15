@@ -36,7 +36,7 @@ const StageArrow: React.FC<{ accent?: boolean }> = ({ accent = false }) => {
 export const StrategicPanoramaDiagram: React.FC = () => {
   return (
     <div id="report-toc-panorama" className="flex-1 flex flex-col tabular-nums scroll-mt-18">
-      <div className="flex-1 flex flex-col justify-between gap-5 sm:gap-6 border-t border-t-[#141413] border-b border-b-[#141413] pt-5 pb-6 sm:pt-6 sm:pb-7 bg-[#fcfcfb]">
+      <div className="flex-1 flex flex-col justify-between gap-5 sm:gap-6 border-b border-b-[#141413] pt-0 pb-6 sm:pb-7 bg-[#fcfcfb]">
         {/* 顶部标题 */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-x-6 gap-y-2.5 pb-4 border-b border-[#d6d3cc]">
           <div className="space-y-1.5">
@@ -45,7 +45,7 @@ export const StrategicPanoramaDiagram: React.FC = () => {
             </h4>
             <p className="text-[14px] sm:text-[15px] text-[#262523] leading-[1.68]">
               {highlightNumbers(
-                "围绕[[改考核]]、[[上系统]]、[[管安全]]三项主线，以[[更少人力]]、[[更低差错]]、[[更短耗时]]守住[[风控与安全底线]]。"
+                "围绕[[改考核、上系统、管安全]]三项主线，以更少人力、更低差错、更短耗时守住[[风控与安全底线]]。"
               )}
             </p>
           </div>

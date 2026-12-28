@@ -61,14 +61,14 @@ interface DeptAssessmentRow {
 const DEPT_ASSESSMENT_ROWS: DeptAssessmentRow[] = [
   {
     roleGroup: "客服角色",
-    scope: "如客服 001 接到玩家 A 的工单，只能查玩家 A，其他玩家查不了",
+    scope: "如客服 001 受理玩家 A 工单时，仅可查看玩家 A，无法查看其他玩家",
     linkKey: "工单 ↔ 玩家账号（临时开权，完结收回）",
     mode: "凭单查询",
     status: "待工单全面运行后",
   },
   {
     roleGroup: "其他角色",
-    scope: "如账号 001 只负责 V0–V3 玩家，就只能查这个等级玩家，其他查不了",
+    scope: "如账号 001 仅负责 V0–V3 玩家，系统限制仅可查询对应等级",
     linkKey: "账号范围 ↔ VIP 等级（具体规则待业务确认）",
     mode: "绑定关系",
     status: "待梳理评估",

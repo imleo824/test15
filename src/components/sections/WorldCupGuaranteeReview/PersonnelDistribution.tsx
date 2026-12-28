@@ -20,7 +20,6 @@ interface WaterfallStep {
  * IBCS 季度瀑布桥图：完整呈现 Q1 → Q2 → Q3 → Q4 人数演进，并隔离年初峰值 524 口径
  * - 季度主链：Q1 515 → (-28) → Q2 487 → (-31) → Q3 456 → (-100) → Q4 356（净减 159 人）
  * - 清退构成：外包 131 人、远程 19 人、低效 9 人
- * - 独立基准线：年初峰值 524 人（虚线标注在链外，不混入 Q1→Q4 瀑布加减）
  */
 const waterfallSteps: WaterfallStep[] = [
   {
@@ -185,7 +184,6 @@ const HeadcountWaterfallChart: React.FC = () => {
   const chartBottom = 240;
   const chartHeight = chartBottom - chartTop;
   const yOf = (v: number) => chartBottom - (v / maxVal) * chartHeight;
-  const peakY = yOf(524);
   const ticks = [0, 150, 300, 450, 600];
   const slotWidth = (chartRight - chartLeft) / waterfallSteps.length;
   const barWidth = 42;
@@ -195,9 +193,9 @@ const HeadcountWaterfallChart: React.FC = () => {
   return (
     <svg
       viewBox="0 0 600 288"
-      className="w-full h-auto block select-none"
+      className="w-full h-auto lg:max-h-[288px] mx-auto block select-none"
       role="img"
-      aria-label="Q1 至 Q4 人数变化瀑布桥图：Q1 在职 515 人，经 Q2 降至 487 人（-28）、Q3 降至 456 人（-31）、Q4 云盾加速清退降至 356 人（-100），累计净减 159 人（-30.9%）；年初峰值 524 人作为独立基准线单独标示。"
+      aria-label="Q1 至 Q4 人数变化瀑布桥图：Q1 在职 515 人，经 Q2 降至 487 人（-28）、Q3 降至 456 人（-31）、Q4 云盾加速清退降至 356 人（-100），累计净减 159 人（-30.9%）。"
     >
       {/* 水平基准网格与真实 0 起点 Y 轴刻度 */}
       {ticks.map((t) => {
@@ -227,31 +225,6 @@ const HeadcountWaterfallChart: React.FC = () => {
           </g>
         );
       })}
-
-      {/* 独立基准线：年初峰值 524 人（明确隔离于 Q1→Q4 变动链之外） */}
-      <line
-        x1={chartLeft}
-        y1={peakY}
-        x2={chartRight}
-        y2={peakY}
-        stroke="#52504c"
-        strokeWidth={1}
-        strokeDasharray="5 4"
-      />
-      <text
-        x={q4CenterX - 22}
-        y={peakY - 8}
-        textAnchor="end"
-        fill="#52504c"
-        fontSize={12}
-        fontWeight={600}
-        fontFamily="var(--font-sans, sans-serif)"
-        stroke="#fcfcfb"
-        strokeWidth={3}
-        paintOrder="stroke"
-      >
-        年初峰值 524 人
-      </text>
 
       {/* IBCS Q1 → Q4 起止跨度变幅尺 */}
       <IbcsSpanCalloutSvg
@@ -398,7 +371,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="pt-2.5 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                `Q1→Q4 净减 [[${Math.abs(HEADCOUNT.netDelta)} 人]]（外包 [[131]]、远程 [[19]]、低效 [[9]]），现 [[100% 全职在职]]。`
+                `Q1→Q4 净减 [[${Math.abs(HEADCOUNT.netDelta)} 人]]（外包 131、远程 19、低效 9），现 [[100% 全职在职]]。`
               )}
             </p>
           </div>
@@ -445,7 +418,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="pt-2.5 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                `月均总单 [[488.5 万]] ÷ 期末总人数（含系统直出分流）；减员 [[${Math.abs(HEADCOUNT.netDelta)} 人]]后人均升至 [[${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]。`
+                `月均总单 488.5 万 ÷ 期末总人数（含系统直出分流）；净减 [[${Math.abs(HEADCOUNT.netDelta)} 人]]后人均升至 [[${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]。`
               )}
             </p>
           </div>
@@ -492,7 +465,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="pt-2.5 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                "[[取消单一拦截额考核]]，改为[[按组考质效]]，实行[[组内质效排名]]与[[末位淘汰]]。"
+                "取消单一拦截额考核，改为[[按组考质效]]，推行[[组内排名与末位淘汰]]。"
               )}
             </p>
           </div>
@@ -509,22 +482,21 @@ export const PersonnelDistribution: React.FC = () => {
                   { label: "季度在职（Q1–Q3）", color: "#141413" },
                   { label: "期末全职（Q4）", color: "#1a365d" },
                   { label: "季度净减", color: "#78736a" },
-                  { label: "年初峰值 524", color: "#52504c", shape: "dashed-line" },
                 ]}
               />
             }
           />
 
-          <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[336px]">
             {/* 左列：图表口径与季度变动拆解 */}
-            <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-center gap-3.5 tabular-nums">
-              <p className="pb-3 border-b border-[#ebe8e1] text-[13.5px] text-[#52504c] leading-[1.6]">
+            <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-start gap-3.5 tabular-nums">
+              <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[13.5px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers(
                   "综合成本预计下降约 [[500 万/月]]，[[信息泄露风险]]大幅压降，审核效率与质量同步提升。"
                 )}
               </p>
 
-              <div className="pb-3 border-b border-[#ebe8e1]">
+              <div className="pb-3 border-b border-[#ebe8e1] lg:min-h-[66px] flex flex-col justify-between">
                 <div className="text-[12.5px] font-medium text-[#52504c]">
                   Q1 → Q4 在职人数净变动（期初 {HEADCOUNT.q1} → 期末 {HEADCOUNT.q4}）
                 </div>
@@ -536,7 +508,7 @@ export const PersonnelDistribution: React.FC = () => {
                 </div>
               </div>
 
-              <div className="space-y-2 text-[13.5px]">
+              <div className="space-y-2.5 text-[13.5px]">
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="font-medium text-[#262523]">
                     Q1 → Q2 <span className="font-normal text-[#66635e] ml-1">515 → 487 人 · 占净减 17.6%</span>
@@ -555,6 +527,17 @@ export const PersonnelDistribution: React.FC = () => {
                   </span>
                   <span className="font-bold text-[#1a365d] whitespace-nowrap">-100 人</span>
                 </div>
+                <div className="pt-2 border-t border-[#ebe8e1] flex items-baseline justify-between gap-3">
+                  <span className="font-medium text-[#262523]">
+                    清退构成{" "}
+                    <span className="font-normal text-[#66635e] ml-1 whitespace-nowrap">
+                      外包 131 人 · 远程 19 人 · 低效 9 人
+                    </span>
+                  </span>
+                  <span className="font-bold text-[#1a365d] whitespace-nowrap">
+                    {HEADCOUNT.netDelta} 人
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -571,19 +554,23 @@ export const PersonnelDistribution: React.FC = () => {
         <div className="report-exhibit-band flex flex-col gap-3 min-w-0">
           <ReportSubmoduleHeader
             title="表 1.0-B · 26 Q4 在职分布：S、D 两场地合计占比 91.6%"
-            rightContent={`S ${HEADCOUNT.siteQ4.S} 人 · D ${HEADCOUNT.siteQ4.D} 人 · F ${HEADCOUNT.siteQ4.F} 人 · T ${HEADCOUNT.siteQ4.T} 人`}
+            rightContent={
+              <span className="tabular-nums whitespace-nowrap">
+                S {HEADCOUNT.siteQ4.S} 人 · D {HEADCOUNT.siteQ4.D} 人 · F {HEADCOUNT.siteQ4.F} 人 · T {HEADCOUNT.siteQ4.T} 人
+              </span>
+            }
           />
 
-          <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[336px]">
             {/* 左列：S / D / F / T 在职分布说明 */}
-            <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-center gap-3.5 tabular-nums">
-              <p className="pb-3 border-b border-[#ebe8e1] text-[13.5px] text-[#52504c] leading-[1.6]">
+            <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-start gap-3.5 tabular-nums">
+              <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[13.5px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers(
-                  "将非场地人员清退并转回场地，场地办公占比由 [[70.9%]] 升至 [[100%]]；目前以 [[S、D]] 场地为主（合占 [[91.6%]]），并在各场地内进一步分散至不同大楼办公。"
+                  "非场地人员已全部清退并转回场地，办公占比由 70.9% 升至 [[100%]]；以 [[S、D 场地]]为主（合占 91.6%），并进一步分散至不同大楼。"
                 )}
               </p>
 
-              <div className="pb-3 border-b border-[#ebe8e1]">
+              <div className="pb-3 border-b border-[#ebe8e1] lg:min-h-[66px] flex flex-col justify-between">
                 <div className="text-[12.5px] font-medium text-[#52504c]">
                   26 Q4 地区分布（S / D / F / T）
                 </div>
@@ -591,11 +578,11 @@ export const PersonnelDistribution: React.FC = () => {
                   <strong className="text-[28px] font-bold text-[#1a365d] leading-none tracking-tight">
                     {HEADCOUNT.q4} 人
                   </strong>
-                  <span className="text-[13px] text-[#52504c]">全职在职</span>
+                  <span className="text-[13.5px] font-semibold text-[#52504c]">全职在职</span>
                 </div>
               </div>
 
-              <div className="space-y-2 text-[13.5px]">
+              <div className="space-y-2.5 text-[13.5px]">
                 {workplaceBreakdown.map((site) => (
                   <div key={site.name} className="flex items-baseline justify-between gap-3">
                     <span className={site.emphasis ? "font-semibold text-[#141413]" : "font-medium text-[#262523]"}>
@@ -617,7 +604,7 @@ export const PersonnelDistribution: React.FC = () => {
             </div>
 
             {/* 右列：季度编制分布表 */}
-            <div className="lg:col-span-7 lg:pl-7 overflow-x-auto tabular-nums min-w-0">
+            <div className="lg:col-span-7 py-5 lg:py-6 lg:pl-7 overflow-x-auto tabular-nums min-w-0 flex flex-col justify-center">
               <table className="w-full lg:h-full border-collapse text-[14.5px] tabular-nums">
                 <thead>
                   <tr className="h-[58px] border-b border-b-[#141413] text-[#52504c]">

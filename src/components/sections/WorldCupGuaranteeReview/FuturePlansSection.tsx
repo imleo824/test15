@@ -53,7 +53,7 @@ const committedTracks: CommittedTrack[] = [
     goalHeadline: "系统主导 + 人工复核 + 打负可用",
     milestones: [
       { quarter: "27 Q1", text: "[[系统审核与人工审核标准拉齐]]" },
-      { quarter: "27 Q2", text: "[[系统主导]] + [[人工复核]] + [[违规预警]]" },
+      { quarter: "27 Q2", text: "[[系统主导 + 人工复核 + 违规预警]]" },
       { quarter: "27 Q3", text: "[[打负识别模型]]投入可用" },
     ],
   },
@@ -97,8 +97,8 @@ const emergingAiRisks: EmergingRiskRow[] = [
   {
     code: "例 03",
     title: "AI 自动化暴力破解与试探",
-    riskFeature: "借助 AI [[识别验证码与人机校验]]，自动化开展[[撞库爆破]]、[[账号盗刷]]及[[高频规则边界试探]]。",
-    defenseGoal: "强化[[动态人机对抗]]、[[异常频次熔断]]与[[登录/接口行为反制]]。",
+    riskFeature: "借助 AI 识别验证码与人机校验，自动化开展[[撞库爆破、账号盗刷及高频规则试探]]。",
+    defenseGoal: "强化[[动态人机对抗、异常频次熔断]]与登录/接口行为反制。",
   },
 ];
 
@@ -159,7 +159,7 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "拆解为[[三条推进主线]]，延续[[人效]]、[[时长]]与[[质量]]改善趋势并持续[[沉淀风控策略、模型与安全资产]]。"
+              "拆解为三条推进主线，延续[[人效、时长与质量]]改善趋势，持续沉淀风控策略、模型与安全资产。"
             )}
           </p>
         </div>
@@ -449,7 +449,7 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "阶段成效与体系初成[[不代表一劳永逸]]，切忌因此产生[[盲目乐观]]；面对全新套利手法与外部变量演化，防御天然慢半拍，唯一解法是保持[[长期、持续、一刻不能停的高速迭代]]。"
+              "体系初成[[不代表一劳永逸]]，切忌盲目乐观；防御天然滞后于新手法，必须保持[[持续高频迭代]]。"
             )}
           </p>
         </div>
@@ -463,11 +463,11 @@ export const FuturePlansSection: React.FC = () => {
                 <span className="text-[12px] font-medium text-[#66635e]">不存在一劳永逸</span>
               </div>
               <h4 className="text-[16px] font-bold text-[#141413] leading-snug">
-                防御天然滞后，规则永远慢半拍
+                防御天然滞后，规则总是慢半拍
               </h4>
             </div>
             <p className="text-[14px] sm:text-[14.5px] text-[#262523] leading-[1.68]">
-              {highlightNumbers("任何风控规则与模型均基于已知样本沉淀；面对全新作弊与套利手段，系统天然存在[[识别窗口期与响应滞后]]，无法指望一套策略[[一劳永逸]]。")}
+              {highlightNumbers("规则与模型基于已知样本沉淀；面对全新套利手法，系统天然存在[[识别窗口期]]，无法指望一套策略长期管用。")}
             </p>
           </div>
 
@@ -475,14 +475,14 @@ export const FuturePlansSection: React.FC = () => {
             <div className="space-y-1.5">
               <div className="flex items-baseline justify-between gap-2">
                 <span className="text-[12.5px] font-semibold text-[#52504c]">02 外部冲击</span>
-                <span className="text-[12px] font-medium text-[#66635e]">四类变量不停</span>
+                <span className="text-[12px] font-medium text-[#66635e]">四类变量持续变化</span>
               </div>
               <h4 className="text-[16px] font-bold text-[#141413] leading-snug">
                 攻击面随业务与环境持续漂移
               </h4>
             </div>
             <p className="text-[14px] sm:text-[14.5px] text-[#262523] leading-[1.68]">
-              {highlightNumbers("外部的[[新游戏]]、[[新人员]]、[[新技术]]、[[新政策]]持续动态变化；今天有效的阈值与特征，会随对手工具升级而[[迅速钝化失效]]。")}
+              {highlightNumbers("[[新游戏、新人员、新技术、新政策]]持续演化；当前有效的阈值与特征，会随对手工具升级而[[逐步钝化失效]]。")}
             </p>
           </div>
 
@@ -493,11 +493,11 @@ export const FuturePlansSection: React.FC = () => {
                 <span className="text-[12px] font-semibold text-[#1a365d]">停更即退化</span>
               </div>
               <h4 className="text-[16px] font-bold text-[#1a365d] leading-snug">
-                把高速更新固化为不停歇的常态
+                把高频校准固化为日常机制
               </h4>
             </div>
             <p className="text-[14px] sm:text-[14.5px] text-[#141413] leading-[1.68]">
-              {highlightNumbers("时刻[[保持警觉、居安思危]]，将策略校准、样本回流与系统升级作为[[长期高频常态]]，持续拔高[[综合防御能力与响应速度]]。")}
+              {highlightNumbers("将策略校准、样本回流与系统升级固化为[[常态节奏]]，持续抬高[[识别能力与响应速度]]。")}
             </p>
           </div>
         </div>
@@ -561,10 +561,10 @@ export const FuturePlansSection: React.FC = () => {
 
           <div className="px-4 sm:px-5 py-2.5 border-t border-dashed border-[#1a365d]/45 flex items-center justify-between gap-3 text-[12.5px]">
             <span className="font-semibold text-[#1a365d]">
-              ↺ 持续回环：一旦停止迭代，防御水位将迅速被外部新手段反超
+              ↺ 持续回环：停止迭代，防御水位将被新手法迅速反超
             </span>
             <span className="hidden sm:inline text-[#52504c] whitespace-nowrap">
-              长期 · 持续 · 不停歇
+              高频校准 · 持续演进
             </span>
           </div>
         </div>

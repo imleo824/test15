@@ -241,7 +241,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                             fontWeight={row.highlight ? 700 : 600}
                             fontFamily="var(--font-sans, sans-serif)"
                           >
-                            {row.people}人
+                            {row.people} 人
                           </text>
                         );
                       }}

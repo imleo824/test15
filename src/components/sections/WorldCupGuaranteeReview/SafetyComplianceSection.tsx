@@ -16,7 +16,7 @@ import {
 
 const safetyProblems: ConciseStageBlock = {
   summary:
-    "仅盯审核过程难以管住全部信息安全风险；改造前在[[权限]]、[[信息]]、[[流转]]与[[监督]]四个环节均存在可提升空间。",
+    "仅盯审核过程难以管住全部信息安全风险；改造前在[[权限、信息、流转与监督]]四个环节均存在明显短板。",
   points: [
     {
       label: "权限不管「能查谁」",
@@ -39,7 +39,7 @@ const safetyProblems: ConciseStageBlock = {
 
 const safetyStrategies: ConciseStageBlock = {
   summary:
-    "由事后追责转向[[体系化源头治理]]，按 [[L0 源头控制]]（试点已上线）、[[L1 信息管理]]（隔离调权完成、跨系统开发中）、[[L2 流转管控]]与[[L3 独立监督]]（均已日常运行）四层同步推进。",
+    "由事后追责转向[[体系化源头治理]]，按 [[L0 源头控制]]、[[L1 信息管理]]、[[L2 流转管控]]、[[L3 独立监督]]四层同步推进。",
   points: [],
 };
 
@@ -60,14 +60,14 @@ const safetyOutcomes: ConciseStageBlock = {
       label: "信息管理",
       status: "主体完成",
       statusTone: "done",
-      text: "[[敏感信息隔离]]（风控已隔离）、[[分散页面调权]]与[[半脱敏全面收紧]]已完成；财务中台等跨系统统一[[开发中]]。",
+      text: "敏感信息隔离（风控已隔离）、分散页面调权与半脱敏收紧已完成；[[财务中台等跨系统统一开发中]]。",
     },
     {
       code: "L2",
       label: "流转管控",
       status: "日常运行",
       statusTone: "done",
-      text: `已关停 [[${SECURITY_METRICS.l2RedundantGroups}]]冗余群，[[${SECURITY_METRICS.l2TotalWorkflows} 项]]线下流程全治理（[[${SECURITY_METRICS.l2TicketCount} 项高敏转工单]]、[[${SECURITY_METRICS.l2CancelCount} 项取消]]、[[${SECURITY_METRICS.l2AutoUnlockCount} 项自动解锁]]）。`,
+      text: `已关停 [[${SECURITY_METRICS.l2RedundantGroups}]]冗余群，[[${SECURITY_METRICS.l2TotalWorkflows} 项]]线下流程全治理（${SECURITY_METRICS.l2TicketCount} 项高敏转工单、${SECURITY_METRICS.l2CancelCount} 项取消、${SECURITY_METRICS.l2AutoUnlockCount} 项自动解锁）。`,
     },
     {
       code: "L3",
@@ -103,8 +103,8 @@ const safetyScorecards: SafetyScorecard[] = [
     rows: [
       {
         label: "数据导出（Q2→Q4）",
-        delta: `${(SECURITY_METRICS.exportQ4 - SECURITY_METRICS.exportQ2).toLocaleString("en-US")}次`,
-        value: `${SECURITY_METRICS.exportQ2.toLocaleString("en-US")} → ${SECURITY_METRICS.exportQ4.toLocaleString("en-US")}次`,
+        delta: `${(SECURITY_METRICS.exportQ4 - SECURITY_METRICS.exportQ2).toLocaleString("en-US")} 次`,
+        value: `${SECURITY_METRICS.exportQ2.toLocaleString("en-US")} → ${SECURITY_METRICS.exportQ4.toLocaleString("en-US")} 次`,
       },
       { label: "明文与导出核查", delta: "100% 复核", value: "监测内未发现泄露" },
     ],
@@ -118,7 +118,7 @@ const safetyScorecards: SafetyScorecard[] = [
     rows: [
       {
         label: "类型错派（Q2→Q4）",
-        delta: "-34.04万",
+        delta: "-34.04 万",
         value: `${SECURITY_METRICS.bonusTypeQ2} → ${SECURITY_METRICS.bonusTypeQ4}`,
       },
       {
@@ -177,9 +177,9 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
         tone: "accent",
       },
       data: [
-        { quarter: "26 Q2", value: SECURITY_METRICS.exportQ2, displayValue: "55,017次" },
-        { quarter: "26 Q3", value: SECURITY_METRICS.exportQ3, displayValue: "43,087次" },
-        { quarter: "26 Q4", value: SECURITY_METRICS.exportQ4, displayValue: "38,400次" },
+        { quarter: "26 Q2", value: SECURITY_METRICS.exportQ2, displayValue: "55,017 次" },
+        { quarter: "26 Q3", value: SECURITY_METRICS.exportQ3, displayValue: "43,087 次" },
+        { quarter: "26 Q4", value: SECURITY_METRICS.exportQ4, displayValue: "38,400 次" },
       ],
     },
   },
@@ -200,8 +200,8 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
         tone: "accent",
       },
       data: [
-        { quarter: "26 Q2", value: 36.69, displayValue: SECURITY_METRICS.bonusTypeQ2, secondaryValue: 6.79, secondaryDisplayValue: "6.79万" },
-        { quarter: "26 Q3", value: 3.73, displayValue: "3.73万", secondaryValue: 17.13, secondaryDisplayValue: SECURITY_METRICS.bonusFlowQ3 },
+        { quarter: "26 Q2", value: 36.69, displayValue: SECURITY_METRICS.bonusTypeQ2, secondaryValue: 6.79, secondaryDisplayValue: "6.79 万" },
+        { quarter: "26 Q3", value: 3.73, displayValue: "3.73 万", secondaryValue: 17.13, secondaryDisplayValue: SECURITY_METRICS.bonusFlowQ3 },
         { quarter: "26 Q4", value: 2.65, displayValue: SECURITY_METRICS.bonusTypeQ4, secondaryValue: 12.3, secondaryDisplayValue: SECURITY_METRICS.bonusFlowQ4 },
       ],
     },
@@ -393,7 +393,7 @@ export const SafetyComplianceSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: "[[敏感信息隔离]]（风控已隔离）、[[分散页面调权]]与[[半脱敏全面收紧]]已完成；[[财务中台]]等跨系统统一[[开发中]]。",
+            summary: "敏感信息隔离（风控已隔离）、分散页面调权与半脱敏收紧已完成；[[财务中台等跨系统统一开发中]]。",
             points: [],
           }}
         />
@@ -425,7 +425,7 @@ export const SafetyComplianceSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: `已关停 [[${SECURITY_METRICS.l2RedundantGroups}]]冗余群、治理 [[${SECURITY_METRICS.l2TotalWorkflows} 项]]线下流程；仅余 [[1 类]]低敏群待 [[27 Q1]] 迁出。`,
+            summary: `已关停 [[${SECURITY_METRICS.l2RedundantGroups}]]冗余群、治理 ${SECURITY_METRICS.l2TotalWorkflows} 项线下流程；仅余 1 类低敏群待 [[27 Q1]] 迁出。`,
             points: [],
           }}
         />
@@ -457,7 +457,7 @@ export const SafetyComplianceSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: `敏感操作纳入日巡且监测未见泄露，全年稽查处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损 [[${SECURITY_METRICS.totalRecoveryU}]]；[[红利流水错派]]待增设[[发前二次校验]]。`,
+            summary: `敏感操作纳入日巡且未见泄露，全年稽查处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损 [[${SECURITY_METRICS.totalRecoveryU}]]；红利流水错派待增设发前二次校验。`,
             points: [],
           }}
         />

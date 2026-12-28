@@ -324,7 +324,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           </div>
           <p className="text-[14px] text-[#52504c] leading-[1.6]">
             {highlightNumbers(
-              "7 类游戏 × 17 维风险已上线 [[39 项]]能力（支持 20 / 可优 19），6 项通用规则全部支持；剩余 [[9 处待增]]集中于多钱与跨站跨馆，多维叠加下作弊极难绕过。"
+              "其中支持 20 项、可优 19 项，6 项通用规则全部上线；多维叠加下套利绕过成本显著抬高。"
             )}
           </p>
         </div>

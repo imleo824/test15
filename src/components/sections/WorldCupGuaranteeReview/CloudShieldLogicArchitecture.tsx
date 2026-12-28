@@ -321,11 +321,8 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="text-[15.5px] font-bold text-[#141413] tracking-tight">
-            体系运行保障 · 规则保密与动态微调
-          </span>
-          <span className="text-[13.5px] text-[#52504c]">
-            四段隔离 · 定期校准
-          </span>
+            云盾安全保障 · 规则保密与动态调整
+          </span>    
         </div>
 
         <ReportBubbleList

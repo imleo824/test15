@@ -268,12 +268,12 @@ export const CloudShieldReviewStrategy: React.FC = () => {
         <div className="report-thesis-rule space-y-2">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "核心目标始终是[[降损与提效]]：当前处于事前复审与事后质检并行期；待系统识别准确率达标后，可逐步省去人工复审与质检投入，命中单直接[[强制挂起并转高级别角色]]处理。"
+              "核心目标始终是[[降损与提效]]：当前处于事前复审与事后质检并行期；待识别准确率达标后，命中单直接[[强制挂起并转高级别角色]]，逐步释放人工投入。"
             )}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.64]">
             {highlightNumbers(
-              "注：持续复盘命中复审的订单，统计最终确认有问题的玩家占比（即[[识别出错准确率]]）；稳定达到 [[≥ 70%]] 后，逐步跳过人工复审并由系统直接强制挂起。"
+              "注：持续复盘命中复审的订单，统计最终确认违规的玩家占比（即[[识别准确率]]）；稳定达到 [[≥ 70%]] 后，逐步跳过人工复审并由系统强制挂起。"
             )}
           </p>
         </div>

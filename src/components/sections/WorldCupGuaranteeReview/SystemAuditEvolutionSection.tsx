@@ -28,7 +28,7 @@ const cloudShieldProblems: ConciseStageBlock = {
     },
     {
       label: "数据和系统基础薄弱",
-      text: "[[数据分散、口径不一]]与策略缺失，核心流程仍依赖群聊和表格。",
+      text: "数据分散、口径不一且策略缺失，核心流程仍依赖[[群聊和表格]]。",
     },
   ],
 };
@@ -41,7 +41,7 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "年内提报需求【待补充】个、上线【待补充】个；云盾体系于 Q4 [[已正式投入使用]]，[[人效]]、[[时长]]、[[质量]]、[[系统资产]]与[[灵活度]]五项能力[[均有突破]]。",
+    "年内提报需求【待补充】个、上线【待补充】个；云盾体系于 Q4 [[正式投用]]，[[人效、时长、质量、资产与灵活度]]五项能力均有突破。",
   points: [
     {
       label: "策略需求",
@@ -97,8 +97,8 @@ const outcomeScorecards: OutcomeScorecard[] = [
     accentClass: "text-[#1a365d]",
     headline: "-96.9%",
     rows: [
-      { label: "优质单耗时", delta: "-7.75分", value: "8.00分 → 0.25分" },
-      { label: "折合秒数", delta: "自动放行", value: "480秒 → 15秒" },
+      { label: "优质单耗时", delta: "-7.75 分", value: "8.00 分 → 0.25 分" },
+      { label: "折合秒数", delta: "自动放行", value: "480 秒 → 15 秒" },
     ],
     note: "云盾[[自动校验低风险单直放]]，省去[[人工排队与核验耗时]]。",
   },
@@ -125,17 +125,17 @@ const outcomeScorecards: OutcomeScorecard[] = [
     index: "04",
     title: "资产（规则与流程）",
     accentClass: "text-[#141413]",
-    headline: "流程与策略线上化",
-    headlineSizeClass: "text-[16px] xl:text-[18px]",
+    headline: "全面线上化",
+    headlineSizeClass: "text-[22px] xl:text-[24px]",
     rows: [
-      { label: "流程改造", delta: "线上流转", value: "6 环节线上审核流程" },
+      { label: "流程改造", delta: "线上流转", value: "6 环节全线上" },
       {
         label: "规则参数",
-        delta: `+162.3% · ${ASSETS.rulesQ1 + ASSETS.paramsQ1}→${ASSETS.rulesQ4 + ASSETS.paramsQ4}`,
-        value: `${ASSETS.rulesQ4} 规则 / ${ASSETS.paramsQ4} 参数`,
+        delta: `+162.3% · ${ASSETS.rulesQ1 + ASSETS.paramsQ1} → ${ASSETS.rulesQ4 + ASSETS.paramsQ4}`,
+        value: `${ASSETS.rulesQ4} 条规则 · ${ASSETS.paramsQ4} 参数`,
       },
     ],
-    note: "[[流程线上运行]]并按周校准，将个人经验拆解为[[可复用规则与可调参数]]。",
+    note: "流程线上运行并按周校准，将经验沉淀为[[可复用规则与参数]]。",
   },
   {
     index: "05",
@@ -146,7 +146,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "风控尺度", delta: "动态可调", value: "适配不同阶段目标" },
       { label: "出单比例", delta: "参数切换", value: "调整后实时生效" },
     ],
-    note: "风控目标变化仅需[[后台调参]]，[[无需停线改码]]即可全量切换。",
+    note: "风控目标调整仅需[[后台调参]]，无需停线改码即可实时切换。",
   },
 ];
 

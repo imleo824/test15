@@ -27,7 +27,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       >
         <ChapterTitle
           lead={highlightNumbers(
-            "得益于云盾系统可[[主动识别风险程度]]，实现[[低风险直出]]、[[高风险交由人工复核]]；同步[[清退外包]]、[[远程]]与[[低效高风险人员]]，转为[[场地全职]]并[[按组考核]]质量与效率。"
+            "依托云盾系统[[主动识别风险程度]]，实现[[低风险直出、高风险人工复核]]；同步清退外包、远程与低效高风险人员，转为[[场地全职]]并[[按组考核]]质效。"
           )}
           note={
             <ReportBubbleList
@@ -93,7 +93,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
                   label: "近期目标",
                   tone: "accent",
                   content: highlightNumbers(
-                    "围绕[[三条主线]]迭代优化，稳步改善[[人效、时长与质量]]三项指标，持续沉淀规则与系统资产，并跟进 [[AI 套利]]等新型风险。"
+                    "围绕三条主线迭代，稳步改善[[人效、时长与质量]]，持续沉淀规则与系统资产，并跟进 [[AI 套利]]等新型风险。"
                   ),
                 },
                 {

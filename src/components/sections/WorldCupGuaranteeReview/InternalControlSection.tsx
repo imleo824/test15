@@ -100,7 +100,7 @@ export const InternalControlSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "Q4 高敏信息明文查看与导出均逐笔核查未见泄露、异常 IP 全封禁；红利流水错派较 Q3 回落至 [[12.30 万]]（-28.2%），仍需优先增设[[发前二次校验]]。"
+              "Q4 明文查看与导出均逐笔核查[[未见泄露]]，异常 IP 全部封禁；红利流水错派回落至 12.30 万（-28.2%），仍需优先增设[[发前二次校验]]。"
             )}
           </p>
         </div>

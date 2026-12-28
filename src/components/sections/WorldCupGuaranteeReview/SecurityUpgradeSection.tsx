@@ -16,7 +16,7 @@ interface SecurityMatrixRow {
 const securityMatrixRows: SecurityMatrixRow[] = [
   {
     subIndex: "01-1",
-    dimension: "01 信息分散在很多地方",
+    dimension: "01 信息分散多处",
     isFirstInGroup: true,
     scenario: "敏感信息与普通业务混放",
     status: "已完成",
@@ -25,7 +25,7 @@ const securityMatrixRows: SecurityMatrixRow[] = [
   },
   {
     subIndex: "01-2",
-    dimension: "01 信息分散在很多地方",
+    dimension: "01 信息分散多处",
     scenario: "多模块页面权限散落",
     status: "已完成",
     risk: "信息散落在多模块页面，既漏配必要权限，又残留多余查看权。",
@@ -33,7 +33,7 @@ const securityMatrixRows: SecurityMatrixRow[] = [
   },
   {
     subIndex: "01-3",
-    dimension: "01 信息分散在很多地方",
+    dimension: "01 信息分散多处",
     scenario: "财务中台等独立系统脱节",
     status: "开发中",
     risk: "独立系统分开维护、各自授权，标准不一且易漏管。",

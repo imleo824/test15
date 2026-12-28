@@ -27,7 +27,7 @@ const dispatchDimensions: DispatchDimension[] = [
     side: "订单侧",
     name: "金额分层",
     weightNote: "权重占比 [[20%]]",
-    rule: "按提款金额分层，[[大额派高权限人员]]，[[小额进快速队列]]。",
+    rule: "按提款金额分层，[[大额派高权限人员]]，小额进快速队列。",
   },
   {
     index: "02",
@@ -41,14 +41,14 @@ const dispatchDimensions: DispatchDimension[] = [
     side: "订单侧",
     name: "专长定向",
     weightNote: "体育/电竞 100% 专审",
-    rule: "体育、电竞及代理套利单[[定向派专审组]]，[[减少误判]]。",
+    rule: "体育、电竞及代理套利单[[定向派专审组]]，降低误判率。",
   },
   {
     index: "04",
     side: "人员侧",
     name: "实时负载",
     weightNote: "在途上限 [[6 单]]（均 ≤3）",
-    rule: "实时监测在途单量，[[避开高负载]]，保障 [[10 分钟]]内完结。",
+    rule: "实时监测在途单量，避开高负载，保障 [[10 分钟内完结]]。",
   },
   {
     index: "05",
@@ -122,7 +122,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "高危及体育电竞单 [[100% 定向专审]]，人均在途 [[≤3 单]]、高危单 [[10 分钟内完结]]，兼顾质量与时长。",
+          summary: "高危及体育电竞单 [[100% 定向专审]]，人均在途 ≤3 单、高危单 [[10 分钟内完结]]，兼顾质量与时长。",
           points: [],
         }}
       />
