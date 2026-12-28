@@ -177,7 +177,13 @@ export const FuturePlansSection: React.FC = () => {
                   <th className="py-2.5 px-3 text-left align-bottom font-semibold text-[#52504c] w-[16%]">
                     指标名称
                   </th>
-                  <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#141413] w-[17%]">
+                  <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#52504c] w-[17%]">
+                    <span>26 Q4</span>
+                    <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
+                      基准参照
+                    </span>
+                  </th>
+                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#141413] w-[17%]">
                     <span className="inline-flex items-center justify-end gap-1.5">
                       <span
                         className="inline-block w-2.5 h-2.5 bg-[#fcfcfb] border-[1.5px] border-dashed border-[#1a365d] shrink-0"
@@ -187,12 +193,6 @@ export const FuturePlansSection: React.FC = () => {
                     </span>
                     <span className="block text-[12px] font-medium text-[#1a365d] leading-tight mt-0.5">
                       年度目标
-                    </span>
-                  </th>
-                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[17%]">
-                    <span>26 Q4</span>
-                    <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      基准参照
                     </span>
                   </th>
                   <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#1a365d] w-[17%]">
@@ -228,7 +228,10 @@ export const FuturePlansSection: React.FC = () => {
                       <td className="py-3.5 px-3 text-left text-[#262523] font-medium whitespace-nowrap">
                         {item.metricName}
                       </td>
-                      <td className="border-l border-l-[#ebe8e1] py-3.5 pl-4 pr-3 text-right font-bold text-[#141413] whitespace-nowrap">
+                      <td className="border-l border-l-[#ebe8e1] py-3.5 pl-4 pr-3 text-right text-[#52504c] whitespace-nowrap">
+                        {item.q4Value}
+                      </td>
+                      <td className="py-3.5 px-3 text-right font-bold text-[#141413] whitespace-nowrap">
                         <span>{item.target27}</span>
                         <span
                           className="ml-1 inline-block w-[0.9em] text-center text-[12.5px] font-bold leading-none text-[#1a365d]"
@@ -237,9 +240,6 @@ export const FuturePlansSection: React.FC = () => {
                         >
                           ↓
                         </span>
-                      </td>
-                      <td className="py-3.5 px-3 text-right text-[#52504c] whitespace-nowrap">
-                        {item.q4Value}
                       </td>
                       <td className="border-l border-l-[#ebe8e1] py-3.5 pl-4 pr-3 text-right text-[#141413] font-semibold text-[15.5px] whitespace-nowrap">
                         {item.deltaValue}
@@ -276,156 +276,129 @@ export const FuturePlansSection: React.FC = () => {
             }
           />
 
-          <div className="report-exhibit-band space-y-2">
-            <div className="report-table-hint flex items-center justify-end text-[12px] text-[#66635e] lg:hidden print:hidden">
-              ← 左右滑动查看完整季度路线 →
-            </div>
-            <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
-              <table className="w-full min-w-[960px] border-collapse tabular-nums text-[14px]">
-                <thead>
-                  <tr className="border-b border-[#141413] text-[13px]">
-                    <th className="py-3 pl-0 pr-5 text-left align-bottom font-semibold text-[#141413] w-[34%]">
-                      <span>推进主线 · 27 年目标与关键动作</span>
-                    </th>
-                    <th className="border-l border-l-[#ebe8e1] py-3 px-4 text-left align-bottom font-bold text-[#141413] w-[22%]">
-                      <div className="flex items-center justify-between gap-2">
-                        <span>27 Q1</span>
+          <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] divide-y divide-[#d6d3cc] bg-[#fcfcfb]">
+            {committedTracks.map((track) => {
+              const isPending = track.statusTone === "pending";
+              return (
+                <article key={`roadmap-${track.index}`} className="py-5 sm:py-6 space-y-4">
+                  {/* 上层：主线定位 + 总目标 + 横向关键动作 */}
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 min-w-0">
+                        <h5 className="text-[16.5px] font-bold text-[#141413] whitespace-nowrap">
+                          <span
+                            className={`text-[13px] font-semibold mr-1.5 ${
+                              isPending ? "text-[#52504c]" : "text-[#1a365d]"
+                            }`}
+                          >
+                            {track.index}
+                          </span>
+                          {track.name}
+                        </h5>
+                        <span className="text-[14px] font-bold text-[#1a365d] whitespace-nowrap">
+                          {track.goalHeadline}
+                        </span>
                       </div>
-                    </th>
-                    <th className="border-l border-l-[#ebe8e1] py-3 px-4 text-left align-bottom font-bold text-[#141413] w-[22%]">
-                      <div className="flex items-center justify-between gap-2">
-                        <span>27 Q2</span>
-                      </div>
-                    </th>
-                    <th className="border-l border-l-[#ebe8e1] py-3 pl-4 pr-0 text-left align-bottom font-bold text-[#1a365d] w-[22%]">
-                      <div className="flex items-center justify-between gap-2">
-                        <span>27 Q3</span>
-                      </div>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#d6d3cc]">
-                  {committedTracks.map((track) => {
-                    const isPending = track.statusTone === "pending";
-                    return (
-                      <tr key={`roadmap-${track.index}`} className="align-top">
-                        {/* 首列：整合主线定位、目标与关键动作 */}
-                        <td className="py-5 pl-0 pr-5 space-y-3">
-                          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-2.5 border-b border-[#ebe8e1]">
-                            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 min-w-0">
-                              <span className="text-[16px] font-bold text-[#141413] whitespace-nowrap">
-                                <span
-                                  className={`text-[13px] font-semibold mr-1.5 ${
-                                    isPending ? "text-[#52504c]" : "text-[#1a365d]"
-                                  }`}
-                                >
-                                  {track.index}
-                                </span>
-                                {track.name}
-                              </span>
-                              <span className="text-[13.5px] font-bold text-[#1a365d] whitespace-nowrap">
-                                {track.goalHeadline}
-                              </span>
-                            </div>
+                      <span
+                        className={`text-[12.5px] font-semibold whitespace-nowrap ${
+                          isPending ? "text-[#52504c]" : "text-[#1a365d]"
+                        }`}
+                      >
+                        {track.dimensions.join(" · ")}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap gap-x-6 gap-y-1.5 text-[13.5px] text-[#262523] leading-[1.58]">
+                      {track.actions.map((item, idx) => (
+                        <div key={idx} className="inline-flex items-baseline gap-2">
+                          <span
+                            className={`h-1.5 w-1.5 shrink-0 translate-y-[-1px] ${
+                              isPending ? "bg-[#52504c]" : "bg-[#1a365d]"
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <span>{highlightNumbers(item)}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {track.goalNote && (
+                      <p className="text-[12.5px] text-[#52504c] leading-[1.58]">
+                        {highlightNumbers(track.goalNote)}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* 下层：等宽 3 栏横向季度泳道（27 Q1 → Q2 → Q3） */}
+                  <div className="pt-3.5 border-t border-[#ebe8e1] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
+                    {track.milestones.map((m, mIdx) => {
+                      const isConditional = track.index === "03" && mIdx === 2;
+                      const isLast = mIdx === track.milestones.length - 1;
+                      return (
+                        <div
+                          key={`${track.index}-${m.quarter}`}
+                          className="py-3 md:py-0 md:px-5 first:md:pl-0 last:md:pr-0 space-y-2"
+                        >
+                          <div className="flex items-center justify-between gap-2">
                             <span
-                              className={`text-[12px] font-semibold whitespace-nowrap ${
-                                isPending ? "text-[#52504c]" : "text-[#1a365d]"
+                              className={`text-[13px] font-bold tracking-[0.02em] ${
+                                isLast && !isConditional ? "text-[#1a365d]" : "text-[#141413]"
                               }`}
                             >
-                              {track.dimensions.join(" · ")}
+                              {m.quarter}
+                            </span>
+                            {m.metric ? (
+                              <span className="text-[12px] font-medium text-[#52504c]">
+                                {mIdx === 0 ? "+3.0pp" : "+5.0pp"}
+                              </span>
+                            ) : (
+                              <span
+                                className={`text-[12px] font-semibold ${
+                                  isConditional ? "text-[#52504c]" : isLast ? "text-[#1a365d]" : "text-[#52504c]"
+                                }`}
+                              >
+                                {isConditional ? "条件启动" : isLast ? "达标可用" : "推进节点"}
+                              </span>
+                            )}
+                          </div>
+
+                          <div
+                            className={`h-[2px] w-full ${
+                              isConditional
+                                ? "border-t-[2px] border-dashed border-[#52504c]"
+                                : isLast
+                                  ? "bg-[#1a365d]"
+                                  : "bg-[#1a365d]/35"
+                            }`}
+                            aria-hidden="true"
+                          />
+
+                          <div className="flex items-baseline gap-2.5 pt-0.5">
+                            {m.metric && (
+                              <span className="text-[20px] font-bold text-[#1a365d] leading-none shrink-0">
+                                {m.metric}
+                              </span>
+                            )}
+                            <span className="text-[14px] font-medium text-[#141413] leading-[1.55]">
+                              {highlightNumbers(m.text)}
                             </span>
                           </div>
 
-                          <ul className="space-y-1.5 text-[13.5px] text-[#262523] leading-[1.6]">
-                            {track.actions.map((item, idx) => (
-                              <li key={idx} className="flex items-baseline gap-2 leading-[1.58]">
-                                <span
-                                  className={`h-1.5 w-1.5 shrink-0 translate-y-[-1px] ${
-                                    isPending ? "bg-[#52504c]" : "bg-[#1a365d]"
-                                  }`}
-                                  aria-hidden="true"
-                                />
-                                <span>{highlightNumbers(item)}</span>
-                              </li>
-                            ))}
-                          </ul>
-
-                          {track.goalNote && (
-                            <p className="pt-2 border-t border-[#ebe8e1] text-[12px] text-[#52504c] leading-[1.58]">
-                              {highlightNumbers(track.goalNote)}
-                            </p>
+                          {m.metric && (
+                            <div className="h-1.5 w-full bg-[#efede7]" aria-hidden="true">
+                              <div
+                                className="h-full bg-[#1a365d]"
+                                style={{ width: m.metric }}
+                              />
+                            </div>
                           )}
-                        </td>
-
-                        {/* 右侧三列：27 Q1 / Q2 / Q3 季度里程碑 */}
-                        {track.milestones.map((m, mIdx) => {
-                          const isConditional = track.index === "03" && mIdx === 2;
-                          const isLast = mIdx === track.milestones.length - 1;
-                          return (
-                            <td
-                              key={`${track.index}-${m.quarter}`}
-                              className={`border-l border-l-[#ebe8e1] py-5 ${
-                                isLast ? "pl-4 pr-0" : "px-4"
-                              }`}
-                            >
-                              <div className="space-y-2.5">
-                                <div
-                                  className={`h-[2px] w-6 ${
-                                    isConditional
-                                      ? "border-t-[2px] border-dashed border-[#52504c]"
-                                      : isLast
-                                        ? "bg-[#1a365d]"
-                                        : "bg-[#1a365d]/45"
-                                  }`}
-                                  aria-hidden="true"
-                                />
-                                <div className="flex items-baseline justify-between gap-2">
-                                  {m.metric ? (
-                                    <span className="text-[20px] font-bold text-[#1a365d] leading-none">
-                                      {m.metric}
-                                    </span>
-                                  ) : (
-                                    <span
-                                      className={`text-[12px] font-semibold tracking-[0.03em] ${
-                                        isConditional
-                                          ? "text-[#52504c]"
-                                          : isLast
-                                            ? "text-[#1a365d]"
-                                            : "text-[#52504c]"
-                                      }`}
-                                    >
-                                      {isConditional ? "条件启动" : isLast ? "达标可用" : "推进节点"}
-                                    </span>
-                                  )}
-                                  {m.metric && (
-                                    <span className="text-[12px] font-medium text-[#52504c]">
-                                      {mIdx === 0 ? "+3.0pp" : "+5.0pp"}
-                                    </span>
-                                  )}
-                                </div>
-
-                                <div className="text-[14px] font-medium text-[#141413] leading-[1.58]">
-                                  {highlightNumbers(m.text)}
-                                </div>
-
-                                {m.metric && (
-                                  <div className="h-1.5 w-full bg-[#efede7]" aria-hidden="true">
-                                    <div
-                                      className="h-full bg-[#1a365d]"
-                                      style={{ width: m.metric }}
-                                    />
-                                  </div>
-                                )}
-                              </div>
-                            </td>
-                          );
-                        })}
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
 

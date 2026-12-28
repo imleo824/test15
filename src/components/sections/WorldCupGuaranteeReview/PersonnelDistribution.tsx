@@ -465,7 +465,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="border-t border-[#ebe8e1] pt-3 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                "取消单人拦截额导向，以小组为单位考核[[差错率与时效]]，执行末位淘汰。"
+                "取消单人拦截额导向，以小组为单位考核[[差错比例与时效]]，执行末位淘汰。"
               )}
             </p>
           </div>
@@ -582,24 +582,28 @@ export const PersonnelDistribution: React.FC = () => {
                 </div>
               </div>
 
-              <div className="space-y-2.5 text-[13.5px]">
-                {workplaceBreakdown.map((site) => (
-                  <div key={site.name} className="flex items-baseline justify-between gap-3">
-                    <span className={site.emphasis ? "font-semibold text-[#141413]" : "font-medium text-[#262523]"}>
-                      <span className="inline-block w-4">{site.name}</span>
-                      <span className="font-normal text-[#66635e] ml-1.5">
-                        Q1：{site.q1} → Q4：{site.q4}
-                      </span>
-                    </span>
-                    <span
-                      className={`whitespace-nowrap ${
-                        site.emphasis ? "font-bold text-[#1a365d]" : "font-semibold text-[#141413]"
-                      }`}
-                    >
-                      {site.q4} 人 · {site.share}
-                    </span>
-                  </div>
-                ))}
+              <div className="space-y-2.5 text-[13px] leading-[1.6] text-[#262523]">
+                <div className="flex items-baseline gap-2">
+                  <span className="font-semibold text-[#1a365d] shrink-0">01</span>
+                  <p>
+                    <strong className="font-semibold text-[#141413]">全员回归场地：</strong>
+                    非场地人员清退完成，办公占比由 70.9% 升至 100%。
+                  </p>
+                </div>
+                <div className="flex items-baseline gap-2">
+                  <span className="font-semibold text-[#1a365d] shrink-0">02</span>
+                  <p>
+                    <strong className="font-semibold text-[#141413]">双主场地承载：</strong>
+                    S、D 两地合计 326 人（91.6%），承担核心审单产能。
+                  </p>
+                </div>
+                <div className="flex items-baseline gap-2">
+                  <span className="font-semibold text-[#1a365d] shrink-0">03</span>
+                  <p>
+                    <strong className="font-semibold text-[#141413]">多楼栋分散：</strong>
+                    同区域分散至不同大楼办公，降低集中风险与单点中断影响。
+                  </p>
+                </div>
               </div>
             </div>
 

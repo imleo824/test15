@@ -106,7 +106,7 @@ const safetyScorecards: SafetyScorecard[] = [
         delta: `${(SECURITY_METRICS.exportQ4 - SECURITY_METRICS.exportQ2).toLocaleString("en-US")} 次`,
         value: `${SECURITY_METRICS.exportQ2.toLocaleString("en-US")} → ${SECURITY_METRICS.exportQ4.toLocaleString("en-US")} 次`,
       },
-      { label: "明文与导出核查", delta: "100% 复核", value: "监测内未发现泄露" },
+      { label: "明文与导出核查", delta: "100% 复核", value: "监测范围内未发现泄露" },
     ],
     note: "[[半脱敏展示收紧]]叠加导出管控，减少展示与导出两端暴露。",
   },
@@ -375,25 +375,12 @@ export const SafetyComplianceSection: React.FC = () => {
         />
 
         <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers("集中隔离分散敏感信息、收紧页面权限并停显[[半脱敏外露字段]]。")}
+          <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-[1.7] font-medium">
+            {highlightNumbers(
+              "风控敏感信息隔离、多页面归拢、页面调权与[[半脱敏停显]]已完成；财务中台等[[跨系统标准统一开发中]]。"
+            )}
           </p>
         </div>
-
-        <SubsectionBriefStrip
-          problems={{
-            summary: "敏感信息与普通业务混放且分散在不同页面，页面权限配置失当、跨系统标准脱节，另存在局部半脱敏回显隐患。",
-            points: [],
-          }}
-          strategies={{
-            summary: "分三类推进：信息侧[[隔离、多页面归拢]]并统一跨系统标准；权限与展示侧完成[[页面调权与半脱敏停显]]。",
-            points: [],
-          }}
-          outcomes={{
-            summary: "敏感信息隔离（风控已隔离）、多页面归拢管控、页面调权与半脱敏收紧已完成；[[财务中台等跨系统统一开发中]]。",
-            points: [],
-          }}
-        />
 
         <SecurityUpgradeSection />
       </section>
@@ -406,25 +393,12 @@ export const SafetyComplianceSection: React.FC = () => {
         />
 
         <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers("收口群聊与截图流转渠道，高敏审批[[全部转入后台工单留痕]]。")}
+          <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-[1.7] font-medium">
+            {highlightNumbers(
+              `收口群聊与截图流转：已关停 [[${SECURITY_METRICS.l2RedundantGroups}]]冗余群、治理 [[${SECURITY_METRICS.l2TotalWorkflows} 项]]线下流程（高敏转后台工单留痕）；另有 1 类低敏群待 [[27 Q1]] 迁出。`
+            )}
           </p>
         </div>
-
-        <SubsectionBriefStrip
-          problems={{
-            summary: "高敏审批原走群聊与截图流转，既多出无效群单，也容易传输外泄。",
-            points: [],
-          }}
-          strategies={{
-            summary: "分类关停冗余群减单，并将高敏审批全部转入后台工单留痕。",
-            points: [],
-          }}
-          outcomes={{
-            summary: `已关停 [[${SECURITY_METRICS.l2RedundantGroups}]]冗余群、治理 ${SECURITY_METRICS.l2TotalWorkflows} 项线下流程；另有 1 类低敏群待 [[27 Q1]] 迁出。`,
-            points: [],
-          }}
-        />
 
         <TgGovernanceSection />
       </section>
@@ -452,7 +426,7 @@ export const SafetyComplianceSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: `敏感操作纳入日巡且未见泄露，全年稽查处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损罚没 [[${SECURITY_METRICS.totalRecoveryU}]]；红利流水错派待增设发前二次校验。`,
+            summary: `敏感操作纳入日巡且监测范围内未发现泄露，全年稽查处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损罚没 [[${SECURITY_METRICS.totalRecoveryU}]]；红利流水错派待增设发前二次校验。`,
             points: [],
           }}
         />

@@ -4,41 +4,38 @@ import { highlightNumbers } from "./utils";
 export const SyndicateTopLevelArchitecture: React.FC = () => {
   return (
     <div className="report-module-stack">
-      {/* 两个独立方向：2 行 3 列表格（类型 / 识别方法 / 示意图） */}
-      <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413]">
-        <table className="w-full min-w-[880px] border-collapse text-left align-middle">
-          <thead>
-            <tr className="border-b border-b-[#141413] text-[13px] font-semibold tracking-[0.04em] text-[#52504c]">
-              <th className="py-3 pl-0 pr-5 w-[21%]">识别类型</th>
-              <th className="py-3 px-5 w-[31%]">识别方法</th>
-              <th className="py-3 pl-5 pr-0 w-[48%]">识别示意</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#ebe8e1]">
-            {/* 第一行：01 有关联团伙 */}
-            <tr>
-              <td className="py-6 pl-0 pr-5 align-middle">
-                <div className="space-y-1.5">
-                  <div className="text-[15px] font-bold text-[#141413] leading-[1.5] tabular-nums">
-                    <span className="text-[#1a365d] font-semibold mr-1.5">01</span>
-                    有关联团伙：强弱关联跨站串查
-                  </div>
-                  <div className="text-[12.5px] font-semibold text-[#1a365d]">
-                    已有且稳定运行
-                  </div>
-                </div>
-              </td>
+      {/* 两个独立方向：响应式三栏网格（类型 / 识别方法 / 识别示意） */}
+      <div className="border-t border-t-[#141413] border-b border-b-[#141413] divide-y divide-[#ebe8e1]">
+        <div className="hidden lg:grid lg:grid-cols-[210px_minmax(0,0.9fr)_minmax(0,1.4fr)] border-b border-b-[#141413] text-[13px] font-semibold tracking-[0.04em] text-[#52504c]">
+          <div className="py-3 pr-5">识别类型</div>
+          <div className="py-3 px-5">识别方法</div>
+          <div className="py-3 pl-5">识别示意</div>
+        </div>
 
-              <td className="py-6 px-5 align-middle border-l border-[#ebe8e1]">
-                <p className="text-[14.5px] text-[#262523] leading-[1.64]">
-                  {highlightNumbers(
-                    "以强关联（同设备、卡、USDT 地址、手机）为主、弱关联（同 C 段 IP、操作习惯）为辅向外串查，锁定各站主控、对打、包号与归集账号；再核对同局对打、全包与移分行为，[[关系与行为双命中后整批封控]]。"
-                  )}
-                </p>
-              </td>
+        {/* 第一行：01 有关联团伙 */}
+        <article className="grid grid-cols-1 lg:grid-cols-[210px_minmax(0,0.9fr)_minmax(0,1.4fr)] items-center gap-y-4 lg:gap-y-0">
+          <div className="pt-6 lg:py-6 lg:pr-5">
+            <div className="space-y-1.5">
+              <div className="text-[15px] font-bold text-[#141413] leading-[1.5] tabular-nums">
+                <span className="text-[#1a365d] font-semibold mr-1.5">01</span>
+                有关联团伙：强弱关联跨站串查
+              </div>
+              <div className="text-[12.5px] font-semibold text-[#1a365d]">
+                已有且稳定运行
+              </div>
+            </div>
+          </div>
 
-              <td className="py-5 pl-5 pr-0 align-middle border-l border-[#ebe8e1]">
-                <div className="w-full max-w-[540px] mx-auto bg-transparent">
+          <div className="lg:py-6 lg:px-5 lg:border-l lg:border-[#ebe8e1] h-full flex items-center">
+            <p className="text-[14.5px] text-[#262523] leading-[1.64]">
+              {highlightNumbers(
+                "以强关联（同设备、卡、USDT 地址、手机）为主、弱关联（同 C 段 IP、操作习惯）为辅向外串查，锁定各站主控、对打、包号与归集账号；再核对同局对打、全包与移分行为，[[关系与行为双命中后整批封控]]。"
+              )}
+            </p>
+          </div>
+
+          <div className="pb-6 lg:py-5 lg:pl-5 lg:border-l lg:border-[#ebe8e1]">
+            <div className="w-full max-w-[540px] mx-auto bg-transparent">
                   <svg
                     viewBox="0 0 560 280"
                     className="w-full h-auto select-none block"
@@ -163,34 +160,34 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                       </text>
                     </g>
                   </svg>
-                </div>
-              </td>
-            </tr>
+            </div>
+          </div>
+        </article>
 
-            {/* 第二行：02 无直接关联团伙 */}
-            <tr>
-              <td className="py-6 pl-0 pr-5 align-middle">
-                <div className="space-y-1.5">
-                  <div className="text-[15px] font-bold text-[#141413] leading-[1.5] tabular-nums">
-                    <span className="text-[#1a365d] font-semibold mr-1.5">02</span>
-                    无直接关联团伙：四维同手法归类
-                  </div>
-                  <div className="text-[12.5px] font-semibold text-[#52504c]">
-                    已有但仍需优化
-                  </div>
-                </div>
-              </td>
+        {/* 第二行：02 无直接关联团伙 */}
+        <article className="grid grid-cols-1 lg:grid-cols-[210px_minmax(0,0.9fr)_minmax(0,1.4fr)] items-center gap-y-4 lg:gap-y-0">
+          <div className="pt-6 lg:py-6 lg:pr-5">
+            <div className="space-y-1.5">
+              <div className="text-[15px] font-bold text-[#141413] leading-[1.5] tabular-nums">
+                <span className="text-[#1a365d] font-semibold mr-1.5">02</span>
+                无直接关联团伙：四维同手法归类
+              </div>
+              <div className="text-[12.5px] font-semibold text-[#52504c]">
+                已有但仍需优化
+              </div>
+            </div>
+          </div>
 
-              <td className="py-6 px-5 align-middle border-l border-[#ebe8e1]">
-                <p className="text-[14.5px] text-[#262523] leading-[1.64]">
-                  {highlightNumbers(
-                    "不依赖硬件比对，改看注册域名、存款节奏、游戏时段、红利申提四项习惯；若多号入口、节奏与冷门玩法一致，且出现[[同秒集注或定向移分]]，即并入同一团伙。"
-                  )}
-                </p>
-              </td>
+          <div className="lg:py-6 lg:px-5 lg:border-l lg:border-[#ebe8e1] h-full flex items-center">
+            <p className="text-[14.5px] text-[#262523] leading-[1.64]">
+              {highlightNumbers(
+                "不依赖硬件比对，改看注册域名、存款节奏、游戏时段、红利申提四项习惯；若多号入口、节奏与冷门玩法一致，且出现[[同秒集注或定向移分]]，即并入同一团伙。"
+              )}
+            </p>
+          </div>
 
-              <td className="py-5 pl-5 pr-0 align-middle border-l border-[#ebe8e1]">
-                <div className="w-full max-w-[540px] mx-auto bg-transparent">
+          <div className="pb-6 lg:py-5 lg:pl-5 lg:border-l lg:border-[#ebe8e1]">
+            <div className="w-full max-w-[540px] mx-auto bg-transparent">
                   <svg
                     viewBox="0 0 560 280"
                     className="w-full h-auto select-none block"
@@ -283,11 +280,9 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                       </text>
                     </g>
                   </svg>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   );

@@ -84,7 +84,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
     rows: [
       {
         label: "人均单量",
-        delta: `${PER_CAPITA_ORDERS.delta}单`,
+        delta: `${PER_CAPITA_ORDERS.delta} 单`,
         value: `${PER_CAPITA_ORDERS.q1.toLocaleString("en-US")} → ${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单`,
       },
       {

@@ -1,5 +1,5 @@
 import React from "react";
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, ComposedChart, Line, CartesianGrid, Tooltip, Cell } from "recharts";
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, LineChart, Line, CartesianGrid, Tooltip, Cell } from "recharts";
 import { highlightNumbers, AUDIT_OVERVIEW_NODES } from "./utils";
 import { ReportChartCard, ReportChartLegend, SectionTrail } from "../../ReportSections";
 import {
@@ -196,85 +196,100 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
             />
           }
         >
-          <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={effortData} margin={{ top: 40, right: 6, left: 2, bottom: 10 }}>
-              <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
-              <XAxis
-                dataKey="month"
-                interval={0}
-                padding={{ left: 6, right: 6 }}
-                tick={{ ...chartAxisTick, fontSize: 13.5, fontFamily: "var(--font-sans, sans-serif)" }}
-                axisLine={{ stroke: chartColors.line }}
-                tickLine={false}
-              />
-              <YAxis
-                yAxisId="volume"
-                width={36}
-                domain={[0, 680]}
-                ticks={[0, 150, 300, 450]}
-                tick={{ ...chartAxisTick, fontSize: 12, fontFamily: "var(--font-sans, sans-serif)" }}
-                axisLine={false}
-                tickLine={false}
-              />
-              <YAxis
-                yAxisId="duration"
-                orientation="right"
-                width={40}
-                domain={[0, 12.5]}
-                ticks={[0, 4, 8, 12]}
-                tickFormatter={(val) => `${val}分`}
-                tick={{ ...chartAxisTick, fill: chartSeriesColors.trend, fontSize: 12, fontFamily: "var(--font-sans, sans-serif)" }}
-                axisLine={false}
-                tickLine={false}
-              />
-              <Tooltip
-                cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
-                contentStyle={chartTooltipStyle}
-                itemStyle={chartTooltipItemStyle}
-                labelFormatter={(label) => `2026 年 ${label}`}
-                formatter={(val: any, name: string, item: any) => {
-                  if (name === "volume") return [`${Number(val).toFixed(2)} 万单`, "人工审核量"];
-                  return [item?.payload?.duration ?? `${val}`, "人工单均时长"];
-                }}
-              />
-              <Bar
-                yAxisId="volume"
-                dataKey="volume"
-                radius={chartBarRadius.standard}
-                barSize={22}
-                isAnimationActive={false}
-                label={renderTopLabel(volumeValues, (value) => value.toFixed(0))}
-              >
-                {effortData.map((entry) => (
-                  <Cell key={entry.month} fill={getQuarterFill(entry.quarter)} />
-                ))}
-              </Bar>
-              <Line
-                yAxisId="duration"
-                type="monotone"
-                dataKey="durationVal"
-                stroke={chartSeriesColors.trend}
-                strokeWidth={2.5}
-                isAnimationActive={false}
-                dot={{ r: 3.5, fill: "#fcfcfb", stroke: chartSeriesColors.trend, strokeWidth: 2 }}
-                label={({ x, y, index }) => (
-                  <text
-                    x={x}
-                    y={y - 10}
-                    textAnchor="middle"
-                    {...getChartLabelStyle(effortData[index].durationVal, durationValues, { highlight: "min" })}
-                    fontSize={12.5}
-                    paintOrder="stroke fill"
-                    stroke="#fcfcfb"
-                    strokeWidth={3}
-                    strokeLinejoin="round"
+          <div className="h-full flex flex-col gap-1.5">
+            <div className="h-[176px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={effortData} margin={{ top: 24, right: 8, left: 2, bottom: 2 }}>
+                  <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
+                  <XAxis dataKey="month" hide padding={{ left: 6, right: 6 }} />
+                  <YAxis
+                    width={36}
+                    domain={[0, 380]}
+                    ticks={[0, 150, 300]}
+                    tick={{ ...chartAxisTick, fontSize: 11.5, fontFamily: "var(--font-sans, sans-serif)" }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <Tooltip
+                    cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
+                    contentStyle={chartTooltipStyle}
+                    itemStyle={chartTooltipItemStyle}
+                    labelFormatter={(label) => `2026 年 ${label}`}
+                    formatter={(val: any) => [`${Number(val).toFixed(2)} 万单`, "人工审核量"]}
+                  />
+                  <Bar
+                    dataKey="volume"
+                    radius={chartBarRadius.standard}
+                    barSize={22}
+                    isAnimationActive={false}
+                    label={renderTopLabel(volumeValues, (value) => value.toFixed(0))}
                   >
-                    {effortData[index].duration}
-                  </text>
-                )}
-              />
-            </ComposedChart>
-          </ResponsiveContainer>
+                    {effortData.map((entry) => (
+                      <Cell key={entry.month} fill={getQuarterFill(entry.quarter)} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div className="h-[138px] w-full border-t border-dashed border-[#ebe8e1] pt-1">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={effortData} margin={{ top: 24, right: 8, left: 2, bottom: 6 }}>
+                  <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
+                  <XAxis
+                    dataKey="month"
+                    interval={0}
+                    padding={{ left: 6, right: 6 }}
+                    tick={{ ...chartAxisTick, fontSize: 13, fontFamily: "var(--font-sans, sans-serif)" }}
+                    axisLine={{ stroke: chartColors.line }}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    width={36}
+                    domain={[7, 11.5]}
+                    ticks={[8, 10]}
+                    tickFormatter={(val) => `${val}分`}
+                    tick={{ ...chartAxisTick, fill: chartSeriesColors.trend, fontSize: 11.5, fontFamily: "var(--font-sans, sans-serif)" }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <Tooltip
+                    cursor={{ stroke: "#d6d3cc", strokeDasharray: "3 3" }}
+                    contentStyle={chartTooltipStyle}
+                    itemStyle={chartTooltipItemStyle}
+                    labelFormatter={(label) => `2026 年 ${label}`}
+                    formatter={(_val: any, _name: string, item: any) => [
+                      item?.payload?.duration ?? `${_val}`,
+                      "人工单均时长",
+                    ]}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="durationVal"
+                    stroke={chartSeriesColors.trend}
+                    strokeWidth={2.25}
+                    isAnimationActive={false}
+                    dot={{ r: 3.25, fill: "#fcfcfb", stroke: chartSeriesColors.trend, strokeWidth: 2 }}
+                    label={({ x, y, index }) => (
+                      <text
+                        x={x}
+                        y={y - 9}
+                        textAnchor="middle"
+                        {...getChartLabelStyle(effortData[index].durationVal, durationValues, { highlight: "min" })}
+                        fontSize={12}
+                        paintOrder="stroke fill"
+                        stroke="#fcfcfb"
+                        strokeWidth={3}
+                        strokeLinejoin="round"
+                      >
+                        {effortData[index].duration}
+                      </text>
+                    )}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
         </ReportChartCard>
       </div>
     </div>

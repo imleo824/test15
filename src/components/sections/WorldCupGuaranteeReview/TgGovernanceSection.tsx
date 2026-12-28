@@ -212,63 +212,99 @@ export const TgGovernanceSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 统一 11 项线下流程改造台账（单表结构，含高/低风险类型列） */}
-        <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] tabular-nums">
-          <table className="w-full min-w-[680px] text-left border-collapse">
-            <thead>
-              <tr className="border-b border-[#141413] bg-transparent text-[13px] font-semibold text-[#141413] tracking-[0.03em]">
-                <th className="py-2.5 pl-0 pr-3 w-[52px] whitespace-nowrap">序号</th>
-                <th className="py-2.5 px-3 w-[76px] whitespace-nowrap">类型</th>
-                <th className="py-2.5 px-3 w-[124px] whitespace-nowrap">业务流程</th>
-                <th className="py-2.5 px-3 w-[136px] whitespace-nowrap">治理方式</th>
-                <th className="py-2.5 pl-3 pr-0">具体措施</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#eeebe4]">
-              {governedWorkflowItems.map((item, idx) => {
-                const isHighRisk = item.riskType === "高风险";
-                const isGroupBoundary = idx === 7;
-                return (
-                  <tr
+        {/* 11 项线下流程分组矩阵（与上方比例条一一对应，消除重复标签列） */}
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.85fr)_minmax(0,1.1fr)_minmax(0,0.85fr)] gap-6 items-stretch tabular-nums">
+          {/* 分组 1：高风险 · 转后台工单留痕（7 项） */}
+          <div className="border-t-2 border-t-[#1a365d] border-b border-b-[#d6d3cc] bg-[#fcfcfb] flex flex-col">
+            <div className="py-2.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
+              <span className="text-[13.5px] font-bold text-[#1a365d]">
+                高风险 · 转后台工单留痕
+              </span>
+              <span className="text-[12.5px] font-semibold text-[#52504c]">
+                {SECURITY_METRICS.l2TicketCount} 项
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-6 flex-1 content-start">
+              {governedWorkflowItems
+                .filter((i) => i.method === "转后台工单留痕")
+                .map((item, idx) => (
+                  <div
                     key={item.id}
-                    className={isGroupBoundary ? "border-t border-t-[#d6d3cc]" : undefined}
+                    className={`py-3 space-y-0.5 ${
+                      idx > 0 ? "border-t border-[#eeebe4]" : ""
+                    } ${idx === 1 ? "sm:border-t-0" : ""}`}
                   >
-                    <td
-                      className={`py-3 pl-0 pr-3 text-[12.5px] font-semibold align-baseline whitespace-nowrap ${
-                        isHighRisk ? "text-[#1a365d]" : "text-[#66635e]"
-                      }`}
-                    >
-                      {item.id}
-                    </td>
-                    <td
-                      className={`py-3 px-3 text-[13px] align-baseline whitespace-nowrap ${
-                        isHighRisk ? "font-bold text-[#1a365d]" : "font-medium text-[#52504c]"
-                      }`}
-                    >
-                      {item.riskType}
-                    </td>
-                    <td className="py-3 px-3 text-[14.5px] font-semibold text-[#141413] align-baseline whitespace-nowrap">
+                    <div className="text-[14.5px] font-semibold text-[#141413]">
+                      <span className="text-[12px] font-semibold text-[#1a365d] mr-1.5">
+                        {item.id}
+                      </span>
                       {item.name}
-                    </td>
-                    <td
-                      className={`py-3 px-3 text-[13.5px] align-baseline whitespace-nowrap ${
-                        isHighRisk ? "font-semibold text-[#141413]" : "font-medium text-[#52504c]"
-                      }`}
-                    >
-                      {item.method}
-                    </td>
-                    <td
-                      className={`py-3 pl-3 pr-0 text-[14px] leading-[1.6] align-baseline ${
-                        isHighRisk ? "text-[#262523]" : "text-[#52504c]"
-                      }`}
-                    >
+                    </div>
+                    <p className="text-[13px] text-[#52504c] leading-[1.55]">
                       {highlightNumbers(item.action)}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                    </p>
+                  </div>
+                ))}
+            </div>
+          </div>
+
+          {/* 分组 2：低风险 · 核对替代并取消（3 项） */}
+          <div className="border-t-2 border-t-[#8a857d] border-b border-b-[#d6d3cc] bg-[#fcfcfb] flex flex-col">
+            <div className="py-2.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
+              <span className="text-[13.5px] font-bold text-[#141413]">
+                低风险 · 核对替代并取消
+              </span>
+              <span className="text-[12.5px] font-semibold text-[#52504c]">
+                {SECURITY_METRICS.l2CancelCount} 项
+              </span>
+            </div>
+            <div className="divide-y divide-[#eeebe4] flex-1">
+              {governedWorkflowItems
+                .filter((i) => i.method === "核对替代并取消")
+                .map((item) => (
+                  <div key={item.id} className="py-3 space-y-0.5">
+                    <div className="text-[14.5px] font-semibold text-[#141413]">
+                      <span className="text-[12px] font-semibold text-[#66635e] mr-1.5">
+                        {item.id}
+                      </span>
+                      {item.name}
+                    </div>
+                    <p className="text-[13px] text-[#52504c] leading-[1.55]">
+                      {highlightNumbers(item.action)}
+                    </p>
+                  </div>
+                ))}
+            </div>
+          </div>
+
+          {/* 分组 3：低风险 · 系统自动解锁（1 项） */}
+          <div className="border-t-2 border-t-[#52504c] border-b border-b-[#d6d3cc] bg-[#fcfcfb] flex flex-col">
+            <div className="py-2.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
+              <span className="text-[13.5px] font-bold text-[#141413]">
+                低风险 · 系统自动解锁
+              </span>
+              <span className="text-[12.5px] font-semibold text-[#52504c]">
+                {SECURITY_METRICS.l2AutoUnlockCount} 项
+              </span>
+            </div>
+            <div className="divide-y divide-[#eeebe4] flex-1">
+              {governedWorkflowItems
+                .filter((i) => i.method === "系统自动解锁")
+                .map((item) => (
+                  <div key={item.id} className="py-3 space-y-0.5">
+                    <div className="text-[14.5px] font-semibold text-[#141413]">
+                      <span className="text-[12px] font-semibold text-[#66635e] mr-1.5">
+                        {item.id}
+                      </span>
+                      {item.name}
+                    </div>
+                    <p className="text-[13px] text-[#52504c] leading-[1.55]">
+                      {highlightNumbers(item.action)}
+                    </p>
+                  </div>
+                ))}
+            </div>
+          </div>
         </div>
       </div>
     </div>

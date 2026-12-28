@@ -31,6 +31,12 @@ export const ReportEndCover: React.FC = () => {
           感谢各协同部门配合，特别鸣谢<strong className="font-bold text-[#141413]">技术团队</strong>的大力支持。
         </p>
       </div>
+
+      {/* 底部归档说明 */}
+      <div className="pt-4 border-t border-[#d6d3cc] flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 text-[12.5px] text-[#66635e] tabular-nums">
+        <span>数据统计截至 2026.12 · 除非另有说明，各项同比/环比均按同口径计算</span>
+        <span>内部审阅 · 妥善留存</span>
+      </div>
     </footer>
   );
 };

@@ -1,5 +1,11 @@
 import React from "react";
 import { FA } from "../types";
+import {
+  HEADCOUNT,
+  SYSTEM_RELEASE,
+  QUALITY_METRICS,
+  SECURITY_METRICS,
+} from "./sections/WorldCupGuaranteeReview/reportMetrics";
 
 interface TocSubItem {
   code: string;
@@ -32,7 +38,7 @@ const LEFT_CHAPTERS: TocChapter[] = [
     items: [
       {
         code: "1.1",
-        title: "人员精简与场地分布（Q4 全员转场地全职）",
+        title: "人员精简与场地分布",
         href: "#section-1.1",
       },
     ],
@@ -87,10 +93,10 @@ const RIGHT_CHAPTERS: TocChapter[] = [
     title: "信息安全",
     href: "#section-4.0",
     items: [
-      { code: "4.1", title: "L0 源头控制：按工作内容定查客范围", href: "#section-4.1" },
-      { code: "4.2", title: "L1 信息管理：隔离信息、调权与收紧半脱敏", href: "#section-4.2" },
-      { code: "4.3", title: "L2 流转管控：停用冗余群与高敏转后台工单", href: "#section-4.3" },
-      { code: "4.4", title: "L3 独立监督：敏感日巡与稽查追责并行", href: "#section-4.4" },
+      { code: "4.1", title: "L0 源头控制", href: "#section-4.1" },
+      { code: "4.2", title: "L1 信息管理", href: "#section-4.2" },
+      { code: "4.3", title: "L2 流转管控", href: "#section-4.3" },
+      { code: "4.4", title: "L3 独立监督", href: "#section-4.4" },
     ],
   },
   {
@@ -190,6 +196,56 @@ export const ReportCover: React.FC = () => {
               报告日期 <strong className="font-semibold text-[#141413] ml-1">{FA.reportDate}</strong>
             </span>
           </div>
+        </div>
+      </div>
+
+      {/* 年度核心结果速览（单源引用 reportMetrics，5 秒把握全局） */}
+      <div
+        aria-label="年度核心结果速览"
+        className="border-b border-[#d6d3cc] pb-5 grid grid-cols-2 lg:grid-cols-4 gap-y-4 lg:gap-y-0 lg:divide-x divide-[#ebe8e1] tabular-nums"
+      >
+        <div className="pr-4 lg:pr-6 space-y-1">
+          <div className="text-[12.5px] font-medium text-[#52504c]">期末在职人数</div>
+          <div className="flex flex-wrap items-baseline gap-2">
+            <span className="font-display text-[26px] sm:text-[28px] font-bold text-[#141413] leading-none">
+              {HEADCOUNT.q4} 人
+            </span>
+            <span className="text-[13px] font-semibold text-[#1a365d]">{HEADCOUNT.netPct}</span>
+          </div>
+          <div className="text-[12px] text-[#66635e]">较 Q1 {HEADCOUNT.netDelta} 人 · 全员场地全职</div>
+        </div>
+        <div className="pl-4 lg:px-6 space-y-1">
+          <div className="text-[12.5px] font-medium text-[#52504c]">系统直出占比</div>
+          <div className="flex flex-wrap items-baseline gap-2">
+            <span className="font-display text-[26px] sm:text-[28px] font-bold text-[#1a365d] leading-none">
+              {SYSTEM_RELEASE.currentPct}
+            </span>
+            <span className="text-[13px] font-semibold text-[#1a365d]">
+              {SYSTEM_RELEASE.deltaFromBaselinePp}
+            </span>
+          </div>
+          <div className="text-[12px] text-[#66635e]">较 1–8 月均值 {SYSTEM_RELEASE.baselineAvgPct}</div>
+        </div>
+        <div className="pr-4 lg:px-6 space-y-1">
+          <div className="text-[12.5px] font-medium text-[#52504c]">Q4 差错比例</div>
+          <div className="flex flex-wrap items-baseline gap-2">
+            <span className="font-display text-[26px] sm:text-[28px] font-bold text-[#141413] leading-none">
+              {QUALITY_METRICS.rateQ4.toFixed(3)}%
+            </span>
+            <span className="text-[13px] font-semibold text-[#1a365d]">
+              {QUALITY_METRICS.ratePct}
+            </span>
+          </div>
+          <div className="text-[12px] text-[#66635e]">较 Q1 {QUALITY_METRICS.rateDelta}pp</div>
+        </div>
+        <div className="pl-4 lg:pl-6 space-y-1">
+          <div className="text-[12.5px] font-medium text-[#52504c]">稽查追责挽损</div>
+          <div className="flex flex-wrap items-baseline gap-2">
+            <span className="font-display text-[26px] sm:text-[28px] font-bold text-[#141413] leading-none">
+              {SECURITY_METRICS.totalRecoveryU}
+            </span>
+          </div>
+          <div className="text-[12px] text-[#66635e]">处分 {SECURITY_METRICS.totalPunishedPeople} 人 · 监测范围内未发现泄露</div>
         </div>
       </div>
 

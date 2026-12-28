@@ -57,32 +57,32 @@ const agentOutcomes: ConciseStageBlock = {
   points: [
     {
       label: "线下操作转线上",
-      status: "已解决",
+      status: "已上线",
       statusTone: "done",
       text: "风控明细与原始数据[[全部接入页面]]，取消 Excel 补数与月底汇总。",
     },
     {
       label: "系统随机派单",
-      status: "已解决",
+      status: "已上线",
       statusTone: "done",
       text: "实现[[随机分单与同代理不连审]]，改派限权并全程留痕。",
     },
     {
       label: "凑数刷子识别",
-      status: "已支持",
+      status: "优化中",
       statusTone: "done",
       text: "已支持自动识别[[业绩刷子与奖励刷子]]，关联维度待补齐。",
     },
     {
       label: "隐蔽代理打负",
-      status: "待解决",
+      status: "待启动",
       statusTone: "pending",
       text: "已明确三类场景与五项维度，当前正处[[专项建模阶段]]。",
     },
   ],
 };
 
-type ProcessStatus = "已解决" | "需完善" | "待启动";
+type ProcessStatus = "已上线" | "优化中" | "待启动";
 
 interface ProcessTableRow {
   step: string;
@@ -95,8 +95,8 @@ interface ProcessTableRow {
 }
 
 const STATUS_STYLE: Record<ProcessStatus, { text: string }> = {
-  已解决: { text: "text-[#1a365d]" },
-  需完善: { text: "text-[#52504c]" },
+  已上线: { text: "text-[#1a365d]" },
+  优化中: { text: "text-[#52504c]" },
   待启动: { text: "text-[#52504c]" },
 };
 
@@ -104,7 +104,7 @@ const processRows: ProcessTableRow[] = [
   {
     step: "01",
     stage: "系统派单",
-    status: "已解决",
+    status: "已上线",
     shortNote: "系统随机 · 限权留痕",
     problems: [
       "线下人工分配易形成[[固定人员长期对接固定代理线]]，且改派缺少留痕与权限约束，存在[[熟人照顾与违规风险]]。",
@@ -117,7 +117,7 @@ const processRows: ProcessTableRow[] = [
   {
     step: "02",
     stage: "系统审核",
-    status: "需完善",
+    status: "优化中",
     shortNote: "基础上线 · 需继续优化",
     problems: [
       "原来[[没有系统审核]]，全靠人工逐条核对，耗时且尺度不一。",
@@ -131,7 +131,7 @@ const processRows: ProcessTableRow[] = [
   {
     step: "03",
     stage: "人工审核",
-    status: "已解决",
+    status: "已上线",
     shortNote: "线上留痕 · 补齐数据",
     problems: [
       "① 线下逐个记录每个代理下级的风控明细，月底人工汇总，[[耗时长且难回查]]；",
@@ -407,7 +407,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               <g>
                 <rect x="24" y="96" width="190" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                 <text x="119" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  01 · 已解决
+                  01 · 已上线
                 </text>
                 <text x="119" y="155" textAnchor="middle" fill="#141413" fontSize="16.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   系统派单
@@ -425,7 +425,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               <g>
                 <rect x="260" y="96" width="210" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                 <text x="365" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  02 · 需完善
+                  02 · 优化中
                 </text>
                 <text x="365" y="155" textAnchor="middle" fill="#141413" fontSize="16.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   系统审核
@@ -454,7 +454,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               <g>
                 <rect x="522" y="96" width="200" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                 <text x="622" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  03 · 已解决
+                  03 · 已上线
                 </text>
                 <text x="622" y="155" textAnchor="middle" fill="#141413" fontSize="16.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   人工审核
@@ -622,20 +622,13 @@ export const AgentCloudShieldSection: React.FC = () => {
           rightContent={<SectionTrail nodes={AGENT_CLOUD_SHIELD_NODES} currentIndex={1} />}
         />
 
-        <SubsectionBriefStrip
-          problems={{
-            summary: "过去佣金单靠[[线下人工分配]]，可随意改派且无留痕与权限约束，易形成[[固定对应关系]]并滋生违规隐患。",
-            points: [],
-          }}
-          strategies={{
-            summary: "改为[[系统随机分配与同代理不连审]]，收紧改派权限并必填原因，[[全程留痕可追溯]]。",
-            points: [],
-          }}
-          outcomes={{
-            summary: "[[已解决]]：上述规则均已上线日常运行，消除固定对接隐患。",
-            points: [],
-          }}
-        />
+        <div className="report-thesis-rule">
+          <p className="text-[15px] sm:text-[16px] text-[#141413] leading-[1.68] font-medium">
+            {highlightNumbers(
+              "[[已上线]]：针对过去线下分单易固定对接的隐患，已改为[[系统随机分配与同代理不连审]]，改派限权必填原因并全程留痕。"
+            )}
+          </p>
+        </div>
 
         <AgentDispatchExhibit />
       </section>
@@ -657,7 +650,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: "[[需完善]]：已支持识别「业绩刷子」与「奖励刷子」；「[[代理打负]]」暂不支持，正处专项建模阶段。",
+            summary: "[[优化中]]：已支持识别「业绩刷子」与「奖励刷子」；「[[代理打负]]」暂不支持，正处专项建模阶段。",
             points: [],
           }}
         />
@@ -853,20 +846,13 @@ export const AgentCloudShieldSection: React.FC = () => {
           rightContent={<SectionTrail nodes={AGENT_CLOUD_SHIELD_NODES} currentIndex={3} />}
         />
 
-        <SubsectionBriefStrip
-          problems={{
-            summary: "线下手工抄录与 Excel 补数脱离线上台账，月底汇总低效难回查。",
-            points: [],
-          }}
-          strategies={{
-            summary: "将风控明细直录与核验原始数据统一嵌入线上审单工作台。",
-            points: [],
-          }}
-          outcomes={{
-            summary: "[[已解决]]：审单、补数与留痕已合为一屏，告别导表与月底汇总。",
-            points: [],
-          }}
-        />
+        <div className="report-thesis-rule">
+          <p className="text-[15px] sm:text-[16px] text-[#141413] leading-[1.68] font-medium">
+            {highlightNumbers(
+              "[[已上线]]：消除线下抄录与 Excel 补数，将风控明细直录与原始数据统一嵌入工作台，[[审单、补数与留痕合为一屏]]。"
+            )}
+          </p>
+        </div>
 
         <AgentManualAuditExhibit />
       </section>
@@ -878,20 +864,13 @@ export const AgentCloudShieldSection: React.FC = () => {
           rightContent={<SectionTrail nodes={AGENT_CLOUD_SHIELD_NODES} currentIndex={4} />}
         />
 
-        <SubsectionBriefStrip
-          problems={{
-            summary: "人工漏审与违规放行隐蔽性强，事后抽查滞后且难覆盖全部。",
-            points: [],
-          }}
-          strategies={{
-            summary: "预留机审与人审逐单偏差比对网关，命中「判高危却放行」即转入佣金复审。",
-            points: [],
-          }}
-          outcomes={{
-            summary: "[[待启动 · 机制已预留]]：待 02 系统审核准确率稳定对齐人工后正式启用。",
-            points: [],
-          }}
-        />
+        <div className="report-thesis-rule">
+          <p className="text-[15px] sm:text-[16px] text-[#141413] leading-[1.68] font-medium">
+            {highlightNumbers(
+              "[[待启动 · 机制已预留]]：预留机审与人审逐单偏差网关（判高危却放行即转入复审），待 [[02 系统审核准确率]]稳定对齐人工后正式启用。"
+            )}
+          </p>
+        </div>
 
         <AgentWarningGateExhibit />
       </section>
