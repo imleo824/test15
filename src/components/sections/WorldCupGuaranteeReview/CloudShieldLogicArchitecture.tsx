@@ -36,7 +36,7 @@ const strategyPillars = [
   {
     ref: "05",
     name: "违规策略",
-    detail: "放行后持续扫描，按等级[[预警或自动扣款]]",
+    detail: "放行后持续扫描，命中转[[稽查核查或警告/风控]]",
   },
 ];
 
@@ -184,7 +184,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
             <p className="text-[13px] leading-[1.64] text-[#52504c]">
               <span className="font-semibold text-[#141413] mr-2">改造前问题</span>
               {highlightNumbers(
-                "过去以线下审核为主，上标与违规处理依赖 [[TG 群聊对接]]，且缺少复审与复盘，[[流程断层难追溯]]。"
+                "过去以线下审核为主，上标与违规处理依赖 [[群聊对接]]，缺少复审与复盘，[[流程断层难追溯]]。"
               )}
             </p>
           </div>

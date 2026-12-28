@@ -60,7 +60,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "Q4「C+B」全量运行下，C 端占 [[68.4%]]、B 端占 31.6%，体育与电竞单 100% 专审；综合拦截率由 6.60% 降至 [[6.32%]]。",
+          summary: "Q4「C+B」全面运行下，C 端占 [[68.4%]]、B 端占 31.6%，体育与电竞单 100% 专审；综合拦截率由 6.60% 降至 [[6.32%]]。",
           points: [],
         }}
       />
@@ -112,7 +112,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
                 02 C 端本地策略
               </text>
               <text x="259" y="196" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                13 项规则 · 同局关联
+                13 条规则 · 同局关联
               </text>
               <text x="259" y="218" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 跨站对冲与关联集注

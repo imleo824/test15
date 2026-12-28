@@ -1,5 +1,5 @@
 import React from "react";
-import { ReportSectionHeader, ReportTableFrame, SectionTrail } from "../../ReportSections";
+import { ReportSectionHeader, ReportTableFrame, ReportBubbleList, SectionTrail } from "../../ReportSections";
 import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
 import { highlightNumbers, CLOUD_SHIELD_NODES } from "./utils";
 import { ASSETS, QUALITY_METRICS, SYSTEM_RELEASE } from "./reportMetrics";
@@ -61,7 +61,7 @@ const GAME_TECH_COLS: ReadonlyArray<{ key: GameTechKey; num: string; name: strin
 
 const GLOBAL_COLS: ReadonlyArray<GlobalColDef> = [
   { num: "11", name: "机器", tag: "通用", status: 2 },
-  { num: "12", name: "批量", tag: "通用", status: 2 },
+  { num: "12", name: "批量", tag: "通用", status: 1 },
   { num: "13", name: "关联", tag: "通用", status: 2 },
   { num: "14", name: "租卖", tag: "通用", status: 2 },
   { num: "15", name: "刷水", tag: "通用", status: 2 },
@@ -123,8 +123,8 @@ const GAME_ROWS: GameRowDef[] = [
     name: "棋牌",
     coverage: {
       duida: { status: 2 },
-      quanbao: { status: "none" },
-      yifen: { status: 1 },
+      quanbao: { status: 2 },
+      yifen: { status: 2 },
       cangfen: { status: "none" },
       dashui: { status: "none" },
       chuhuo: { status: "none" },
@@ -183,6 +183,30 @@ const GAME_ROWS: GameRowDef[] = [
     },
   },
 ];
+
+const MATRIX_STATS = (() => {
+  const allStatuses: CoverageStatus[] = [
+    ...GAME_ROWS.flatMap((row) => Object.values(row.coverage).map((c) => c.status)),
+    ...GLOBAL_COLS.map((col) => col.status),
+  ];
+  const support = allStatuses.filter((s) => s === 2).length;
+  const optimizable = allStatuses.filter((s) => s === 1).length;
+  const pending = allStatuses.filter((s) => s === "pending").length;
+  const covered = support + optimizable;
+  const applicable = covered + pending;
+  const pct = (n: number) => `${((n / applicable) * 100).toFixed(1)}%`;
+  return {
+    support,
+    optimizable,
+    pending,
+    covered,
+    applicable,
+    coveredPct: pct(covered),
+    supportPct: pct(support),
+    optimizablePct: pct(optimizable),
+    pendingPct: pct(pending),
+  };
+})();
 
 const HarveyBall: React.FC<{ status: CoverageStatus; size?: number }> = ({
   status,
@@ -310,7 +334,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           points: [
             {
               label: "系统差错率低",
-              text: `26 Q4 系统质检无差错率达 [[99.932%]]（差错率 ${QUALITY_METRICS.sysRateQ4.toFixed(3)}%）。`,
+              text: `26 Q4 系统无差错率达 [[99.932%]]（差错率 ${QUALITY_METRICS.sysRateQ4.toFixed(3)}%）。`,
             },
             {
               label: "直出占比提高",
@@ -325,16 +349,36 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
             <h5 className="report-exhibit-title">
-              表 2.2 · 7×17 矩阵已上线 40 项能力，仅余 2 处待增（体育藏分、电竞多钱）
+              表 2.2 · 7×17 矩阵已上线 {MATRIX_STATS.covered} 项能力，仅余 {MATRIX_STATS.pending} 处待增（体育藏分、电竞多钱）
             </h5>
             <MatrixLegend />
           </div>
-          <div className="report-thesis-rule">
+          <div className="report-thesis-rule space-y-2.5">
             <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
               {highlightNumbers(
-                "有效场景覆盖率达 [[95.2%]]（40/42），[[常规套利手段已极难绕过]]；但在跨站、跨馆及无关联等边界场景仍需持续打磨优化。"
+                "[[常规套利手段难以绕过]]；跨站、跨馆及无关联等边界场景仍需持续补齐。"
               )}
             </p>
+            <ReportBubbleList
+              items={[
+                {
+                  code: "01",
+                  label: "综合覆盖率",
+                  tone: "accent",
+                  content: highlightNumbers(
+                    `有效场景覆盖率达 [[${MATRIX_STATS.coveredPct}]]（${MATRIX_STATS.covered}/${MATRIX_STATS.applicable} 项），待增 ${MATRIX_STATS.pending} 项（${MATRIX_STATS.pendingPct} · 体育藏分、电竞多钱）`
+                  ),
+                },
+                {
+                  code: "02",
+                  label: "成熟度拆分",
+                  tone: "accent",
+                  content: highlightNumbers(
+                    `支持 ${MATRIX_STATS.support} 项（${MATRIX_STATS.supportPct}）、[[可优 ${MATRIX_STATS.optimizable} 项（${MATRIX_STATS.optimizablePct}）]]、待增 ${MATRIX_STATS.pending} 项（${MATRIX_STATS.pendingPct}）`
+                  ),
+                },
+              ]}
+            />
           </div>
         </div>
 
@@ -460,7 +504,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         </ReportTableFrame>
       </div>
 
-      {/* 系统出单占比与月度质检差错率趋势 */}
+      {/* 系统出单占比与月度差错率趋势 */}
       <SystemAuditMonthlyTrendChart />
 
       {/* 提升系统出单（独立分割为「目标规划」子模块，与上方现状矩阵区分） */}

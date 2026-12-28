@@ -132,7 +132,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           </div>
 
           <div className="space-y-1.5 py-4 sm:py-0 sm:px-6">
-            <div className="text-[14px] font-medium text-[#52504c]">主要集中区间（V6 + V7）</div>
+            <div className="text-[14px] font-medium text-[#52504c]">主要集中区间（VIP 6–7）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">87.14%</strong>
               <span className="text-[14px] text-[#52504c]">合计 427 人</span>
@@ -182,8 +182,8 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
             legend={
               <ReportChartLegend
                 items={[
-                  { label: "高集中区间（V6–V7）", color: chartColors.blue },
-                  { label: "长尾极高等级（V8–V10）", color: "#9c968c" },
+                  { label: "高集中区间（VIP 6–7）", color: chartColors.blue },
+                  { label: "长尾高等级（VIP 8–10）", color: "#9c968c" },
                 ]}
               />
             }
@@ -256,7 +256,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         <div className="xl:col-span-7 bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-5 flex flex-col justify-between gap-3 tabular-nums">
           <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2">
             <h5 className="report-exhibit-title">
-              体育与彩金合占涉案额 70.41%（V8 电竞单类达 307.47 万）
+              体育与彩金合占涉案额 70.41%（VIP 8 电竞单类达 307.47 万）
             </h5>
             <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">全盘均涉案 8.00 万/人</span>
           </div>

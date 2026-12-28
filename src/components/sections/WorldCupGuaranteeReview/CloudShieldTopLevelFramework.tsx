@@ -31,7 +31,7 @@ const coreProcessRows = [
     stage: "人工复审",
     status: "新增" as const,
     before: "无复审环节，初审通过即进入财务出款",
-    now: "高风险且高盈利/高红利及抽查单转入复审，[[通过方可出款]]，复审拒绝进入[[挂起]]后再判定通过或拒绝",
+    now: "高风险且高盈利/高红利及抽查单转入复审，[[通过方可出款]]；驳回单先进入[[挂起]]，复核后再裁定放行或拒绝",
   },
   {
     id: "05",
@@ -59,7 +59,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "原来环节缺失、衔接依赖人工与群聊，[[违规与信息泄漏风险极高]]。",
+          summary: "原来环节缺失、衔接依赖人工与群聊，[[违规与信息泄露风险突出]]。",
           points: [],
         }}
         strategies={{
@@ -67,7 +67,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "已建成纯线上多环节流程，显著降低[[违规与信息泄漏风险]]。",
+          summary: "已建成纯线上多环节流程，明显降低[[违规与信息泄露风险]]。",
           points: [],
         }}
       />

@@ -389,7 +389,7 @@ export const SafetyComplianceSection: React.FC = () => {
             points: [],
           }}
           strategies={{
-            summary: "分三类推进：信息侧[[隔离与多页面归拢]]并统一跨系统标准；权限侧[[页面调权]]；展示侧[[半脱敏停显]]。",
+            summary: "分三类推进：信息侧[[隔离、多页面归拢]]并统一跨系统标准；权限与展示侧完成[[页面调权与半脱敏停显]]。",
             points: [],
           }}
           outcomes={{
@@ -421,7 +421,7 @@ export const SafetyComplianceSection: React.FC = () => {
             points: [],
           }}
           strategies={{
-            summary: "分类关停冗余群减单，并将高敏审批全量转入后台工单留痕。",
+            summary: "分类关停冗余群减单，并将高敏审批全部转入后台工单留痕。",
             points: [],
           }}
           outcomes={{

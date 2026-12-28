@@ -566,7 +566,7 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-start gap-3.5 tabular-nums">
               <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[13.5px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers(
-                  "非场地人员已全部清退并转回场地，办公占比由 70.9% 升至 [[100%]]；以 [[S、D 场地]]为主（合占 91.6%），并进一步分散至不同大楼。"
+                  "非场地人员已全部清退并转回场地，办公占比由 70.9% 升至 [[100%]]；以 [[S、D 场地]]为主（合占 91.6%），并分散至不同大楼。"
                 )}
               </p>
 

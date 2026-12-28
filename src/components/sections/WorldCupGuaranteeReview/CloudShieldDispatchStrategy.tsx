@@ -313,7 +313,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             五类订单派单示例：高危派专审骨干，常规派空闲全职
           </span>
           <span className="text-[14px] text-[#52504c]">
-            模拟演算示例 · 表中「准确率」为历史质检无差错率示例值
+            模拟演算示例 · 表中「准确率」为历史无差错率示例值
           </span>
         </div>
 

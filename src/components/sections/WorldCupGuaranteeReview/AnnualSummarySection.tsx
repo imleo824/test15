@@ -539,7 +539,7 @@ const difficultyFactors = [
     dimension: "场馆复杂度",
     tag: "嵌套交叉",
     highlight: "同源更名且场馆嵌套，套利空间大",
-    body: "冠名与 DB 实为同源更名，且[[体育场馆内嵌真人、彩票、电子]]等子场馆；多层嵌套使识别复杂度[[呈指数级上升]]，套利操作空间显著放大。",
+    body: "冠名与 DB 实为同源更名，且[[体育场馆内嵌真人、彩票、电子]]等子场馆；多层嵌套大幅推高识别复杂度，套利操作空间明显放大。",
   },
   {
     index: "04",
@@ -718,10 +718,10 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-2.5">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers("在高体量、多站点、场馆嵌套及多轨红利叠加的高难度环境下，全年完成减员并依托 [[Q4 云盾系统直出]]，带动[[人效、时长与质量]]全面向好，同时沉淀规则与流程资产。")}
+            {highlightNumbers("在高体量、多站点、场馆嵌套及多轨红利叠加环境下，全年完成减员并依托 [[Q4 云盾系统直出]]，带动[[人效、时长与质量]]同步改善，同时固化规则与流程资产。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
-            {highlightNumbers("注：后续仍需持续末位淘汰、出款前复审与强制统一审核流程，以[[压降人工差错率]]。")}
+            {highlightNumbers("注：后续仍需落实末位淘汰、出款前复审与强制统一审核流程，继续[[压降人工差错率]]。")}
           </p>
         </div>
 
@@ -973,7 +973,7 @@ export const AnnualSummarySection: React.FC = () => {
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">质量口径</dt>
               <dd className="text-[#52504c]">
-                {highlightNumbers("单位：差错比例为 %、差错金额为百万。公式：[[差错比例]] = 质检差错单数 ÷ 同期审核总单数 × 100%；[[差错金额]] = 同期质检差错涉及总金额（均按系统与人工合并全口径统计）。")}
+                {highlightNumbers("单位：差错比例为 %、差错金额为百万。公式：[[差错比例]] = 差错单数 ÷ 同期审核总单数 × 100%；[[差错金额]] = 同期差错涉及总金额（均按系统与人工合并全口径统计）。")}
               </dd>
             </div>
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">

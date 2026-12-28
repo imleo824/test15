@@ -36,7 +36,7 @@ const agentProblems: ConciseStageBlock = {
     },
     {
       label: "隐蔽代理打负",
-      text: "跨站关联隐蔽复杂，单靠人工极难排查。",
+      text: "跨站关联隐蔽复杂，单靠人工难以排查。",
     },
     {
       label: "违规监管薄弱",
@@ -306,7 +306,7 @@ const negativePlayScenarios = [
     agentNode: "同站 B 线拿佣金",
     agentTone: "text-[#1a365d]",
     arrowColor: "bg-[#1a365d]",
-    boundary: "双代理线同处单站内，[[可直接全量比对同场对打与账户关联]]。",
+    boundary: "双代理线同处单站内，[[可直接逐笔比对同场对打与账户关联]]。",
     desc: "同一站点内借由两条代理线分别承接赢钱与套佣，[[账变与注单口径完全一致]]。",
   },
 ];
@@ -367,7 +367,7 @@ export const AgentCloudShieldSection: React.FC = () => {
         <SubsectionBriefStrip
           problems={{
             summary:
-              "原来流程过于简单、线下依赖重，[[违规与信息泄漏风险极高]]。",
+              "原来流程过于简单、线下依赖重，[[违规与信息泄露风险突出]]。",
             points: [],
           }}
           strategies={{
@@ -377,7 +377,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "已建成纯线上多环节流程，显著降低[[违规与信息泄漏风险]]。",
+              "已建成纯线上多环节流程，明显降低[[违规与信息泄露风险]]。",
             points: [],
           }}
         />
@@ -386,7 +386,7 @@ export const AgentCloudShieldSection: React.FC = () => {
         <div className="space-y-3">
           <div className="flex flex-wrap items-baseline justify-between gap-3 shrink-0">
             <span className="text-[16px] font-bold text-[#141413] tracking-tight">
-              从系统派单、机审筛查到人工审核与佣金复审，全流程衔接更加完善
+              从系统派单、机审筛查到人工审核与佣金复审，全流程线上串联
             </span>
             <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
               01 系统派单 → 04 佣金复审
@@ -684,7 +684,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             <div className="report-thesis-rule">
               <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
                 {highlightNumbers(
-                  "规则侧已覆盖[[基础风控与跨站凑数特征]]，关联维度补齐后可进一步支撑[[隐蔽团伙识别]]。"
+                  "规则侧已覆盖[[基础风控与跨站凑数特征]]，关联维度补齐后可支撑[[隐蔽团伙识别]]。"
                 )}
               </p>
             </div>
@@ -881,7 +881,7 @@ export const AgentCloudShieldSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "人工漏审与违规放行隐蔽性强，事后抽查滞后且难覆盖全量。",
+            summary: "人工漏审与违规放行隐蔽性强，事后抽查滞后且难覆盖全部。",
             points: [],
           }}
           strategies={{

@@ -38,7 +38,7 @@ const committedTracks: CommittedTrack[] = [
       { quarter: "27 Q3", metric: "80%", text: "系统直出" },
     ],
     goalNote:
-      "说明：直出比例越高，每再提升 [[1 个百分点]]，识别难度与风险都会急剧上升，对策略精度和稳定性要求极高。",
+      "说明：直出比例越高，每再提升 [[1 个百分点]]，识别难度与漏放风险同步攀升，对策略精度和稳定性要求更高。",
   },
   {
     index: "02",
@@ -159,7 +159,7 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "拆解为三条推进主线，延续[[人效、时长与质量]]改善趋势，持续沉淀风控策略、模型与安全资产。"
+              "拆解为三条推进主线，延续[[人效、时长与质量]]改善趋势，积累风控策略、模型与安全资产。"
             )}
           </p>
         </div>

@@ -225,7 +225,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
               </div>
             </div>
 
-            {/* 季度质检差错金额与差错率趋势 */}
+            {/* 季度差错金额与差错率趋势 */}
             <MonthlyQualityTrendChart />
           </section>
         }

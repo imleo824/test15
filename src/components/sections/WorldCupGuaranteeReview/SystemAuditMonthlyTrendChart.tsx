@@ -7,13 +7,12 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
   LabelList,
   Cell,
   ReferenceLine,
 } from "recharts";
-import { ReportChartCard } from "../../ReportSections";
+import { ReportChartCard, ReportChartLegend } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 import {
   chartAxisTick,
@@ -203,35 +202,6 @@ const renderCustomXAxisTick = ({ x, y, payload }: any) => {
   );
 };
 
-const renderCustomLegend = () => (
-  <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[13px] sm:text-[13.5px] text-[#262523]">
-    <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
-      <span className="h-2.5 w-2.5" style={{ backgroundColor: ibcsColors.baseline }} />
-      <span>Q1–Q2 基线</span>
-    </div>
-    <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
-      <span className="h-2.5 w-2.5" style={{ backgroundColor: ibcsColors.peak }} />
-      <span>Q3 赛事期</span>
-    </div>
-    <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
-      <span className="h-2.5 w-2.5" style={{ backgroundColor: ibcsColors.actual }} />
-      <span>Q4 实绩</span>
-    </div>
-    <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
-      <span className="h-2.5 w-2.5" style={{ backgroundColor: RECENT_BAR_COLOR }} />
-      <span>近期（{SYSTEM_RELEASE.currentPct}）</span>
-    </div>
-    <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
-      <span className="h-0.5 w-4 bg-[#141413] inline-block my-auto" />
-      <span>系统质检差错率</span>
-    </div>
-    <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
-      <span className="w-4 border-t border-dashed border-[#52504c] inline-block my-auto" />
-      <span>差错基线（1–8 月均值 0.147% · Q4 {QUALITY_METRICS.sysRateQ4.toFixed(3)}%）</span>
-    </div>
-  </div>
-);
-
 export const SystemAuditMonthlyTrendChart: React.FC = () => {
   return (
     <ReportChartCard
@@ -240,9 +210,26 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
       description={highlightNumbers(
         `增幅 [[${SYSTEM_RELEASE.deltaFromBaselinePp}]]（精确基线 ${SYSTEM_RELEASE.baselineAvgExactPct}）；四个季度加权走势叠加近期最新 [[${SYSTEM_RELEASE.currentPct} / 0.064%]]。`
       )}
+      legend={
+        <ReportChartLegend
+          compact
+          items={[
+            { label: "Q1–Q2 基线", color: ibcsColors.baseline },
+            { label: "Q3 赛事期", color: ibcsColors.peak },
+            { label: "Q4 实绩", color: ibcsColors.actual },
+            { label: `近期（${SYSTEM_RELEASE.currentPct}）`, color: RECENT_BAR_COLOR },
+            { label: "系统差错率", color: "#141413", shape: "line" },
+            {
+              label: `差错基线（1–8 月均值 0.147% · Q4 ${QUALITY_METRICS.sysRateQ4.toFixed(3)}%）`,
+              color: "#52504c",
+              shape: "dashed-line",
+            },
+          ]}
+        />
+      }
       bodyHeight="h-auto"
       footnote={highlightNumbers(
-        `注：Q1–Q4 为按单量加权的季度口径（Q4 差错率 [[${QUALITY_METRICS.sysRateQ4.toFixed(3)}%]]，含人工操作不规范连带差错约 [[40%]]）；「近期」为最新单期实绩（[[${SYSTEM_RELEASE.currentPct}]] / 0.064%）。`
+        `注：Q1–Q4 为按单量加权的季度口径（Q4 差错率 [[${QUALITY_METRICS.sysRateQ4.toFixed(3)}%]]，含人工操作不规范连带差错约 40%）；「近期」为最新单期实绩（[[${SYSTEM_RELEASE.currentPct} / 0.064%]]）。`
       )}
     >
       <div className="flex flex-col h-full justify-between">
@@ -289,13 +276,12 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 contentStyle={chartTooltipStyle}
                 formatter={(val: any, name: string) => {
                   if (name === "系统出单比例") return [`${val}%`, "系统出单比例"];
-                  if (name === "系统质检差错率") return [`${val}%`, "系统质检差错率"];
+                  if (name === "系统差错率") return [`${val}%`, "系统差错率"];
                   return [val, name];
                 }}
                 labelFormatter={(label) => (label === "近期" ? "近期（最新）" : `2026 年 ${label}`)}
               />
 
-              <Legend content={renderCustomLegend} />
 
               <Bar
                 yAxisId="left"
@@ -346,7 +332,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 yAxisId="right"
                 type="monotone"
                 dataKey="errorRate"
-                name="系统质检差错率"
+                name="系统差错率"
                 stroke="#141413"
                 strokeWidth={2.75}
                 dot={renderCustomDot}
