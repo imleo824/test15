@@ -524,7 +524,7 @@ const difficultyFactors = [
     index: "01",
     dimension: "业务规模大",
     tag: "体量更大",
-    highlight: "规模处于头部区间，单一人工模式难以承接",
+    highlight: "单一人工模式难以承接",
     body: "按行业常规配置，同等体量通常需 [[1,000 人以上]]承接。量级放大后，[[人员管理、判定一致性与泄密风险]]同步攀升，中小站点依赖人工逐笔审核的做法难以持续。",
   },
   {
@@ -536,6 +536,13 @@ const difficultyFactors = [
   },
   {
     index: "03",
+    dimension: "场馆复杂度",
+    tag: "嵌套交叉",
+    highlight: "同源更名且场馆嵌套，套利空间大",
+    body: "冠名与 DB 实为同源更名，且[[体育场馆内嵌真人、彩票、电子]]等子场馆；多层嵌套使识别复杂度[[呈指数级上升]]，套利操作空间显著放大。",
+  },
+  {
+    index: "04",
     dimension: "红利多且杂",
     tag: "约束更多",
     highlight: "多渠道规则叠加，判定边界更难把握",
@@ -711,7 +718,7 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-2.5">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers("受高体量、多站点与多轨红利叠加影响，风控复杂度高于一般平台；全年减员后依托 [[Q4 云盾直出]]实现[[人效、时长、质量]]同步改善，一并固化规则与流程资产。")}
+            {highlightNumbers("在高体量、多站点、场馆嵌套及多轨红利叠加的高难度环境下，全年完成减员并依托 [[Q4 云盾系统直出]]，带动[[人效、时长与质量]]全面向好，同时沉淀规则与流程资产。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
             {highlightNumbers("注：后续仍需持续末位淘汰、出款前复审与强制统一审核流程，以[[压降人工差错率]]。")}
@@ -720,11 +727,21 @@ export const AnnualSummarySection: React.FC = () => {
 
         {/* 外部环境与风控难度背景（验证云盾模式的复杂度前提） */}
         <div className="report-exhibit-band">
-          <div className="border-t border-t-[#141413] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch">
-            {difficultyFactors.map((item) => (
+          <div className="border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 items-stretch">
+            {difficultyFactors.map((item, idx) => (
               <div
                 key={item.index}
-                className="py-5 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col gap-3 tabular-nums"
+                className={`py-5 flex flex-col gap-3 tabular-nums ${
+                  idx > 0 ? "border-t border-[#ebe8e1]" : ""
+                } ${
+                  idx >= 2 ? "md:border-t md:border-t-[#ebe8e1]" : "md:border-t-0"
+                } ${
+                  idx % 2 === 1
+                    ? "md:border-l md:border-l-[#ebe8e1] md:pl-6 md:pr-0"
+                    : "md:pl-0 md:pr-6"
+                } lg:border-t-0 ${
+                  idx > 0 ? "lg:border-l lg:border-l-[#ebe8e1]" : "lg:border-l-0"
+                } lg:px-5 lg:first:pl-0 lg:last:pr-0`}
               >
                 <div className="space-y-1.5">
                   <div className="flex items-baseline justify-between gap-2">
@@ -739,12 +756,12 @@ export const AnnualSummarySection: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="text-[16px] font-bold text-[#141413] leading-snug">
+                  <div className="text-[15.5px] font-bold text-[#141413] leading-snug">
                     {item.highlight}
                   </div>
                 </div>
 
-                <p className="text-[14.5px] text-[#262523] leading-[1.72]">
+                <p className="text-[14px] text-[#262523] leading-[1.68]">
                   {highlightNumbers(item.body)}
                 </p>
               </div>
