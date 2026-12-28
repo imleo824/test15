@@ -41,7 +41,7 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "年内提报需求【待补充】个、上线【待补充】个；云盾体系于 Q4 [[已正式投入使用]]，[[人效]]、[[时效]]、[[质量]]、[[系统资产]]与[[灵活度]]五项能力[[均有突破]]。",
+    "年内提报需求【待补充】个、上线【待补充】个；云盾体系于 Q4 [[已正式投入使用]]，[[人效]]、[[时长]]、[[质量]]、[[系统资产]]与[[灵活度]]五项能力[[均有突破]]。",
   points: [
     {
       label: "策略需求",
@@ -93,7 +93,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
   },
   {
     index: "02",
-    title: "时效（客户体验提升）",
+    title: "时长（客户体验提升）",
     accentClass: "text-[#1a365d]",
     headline: "-96.9%",
     rows: [

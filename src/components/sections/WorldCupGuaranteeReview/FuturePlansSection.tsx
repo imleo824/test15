@@ -25,7 +25,7 @@ const committedTracks: CommittedTrack[] = [
   {
     index: "01",
     name: "会员云盾",
-    dimensions: ["人效", "时效", "质量"],
+    dimensions: ["人效", "时长", "质量"],
     statusTone: "active",
     actions: [
       "[[云盾报告]]：标准审单并拓展[[全平台风险评估]]",
@@ -126,7 +126,7 @@ const coreTargets: CoreMetricTarget[] = [
   },
   {
     index: "02",
-    dimension: "时效",
+    dimension: "时长",
     directionLabel: "提效率",
     metricName: "单均时长",
     q4Value: `${TIMING_METRICS.overallQ4.toFixed(2)} 分`,
@@ -159,12 +159,12 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "拆解为[[三条推进主线]]，延续[[人效]]、[[时效]]与[[质量]]改善趋势并持续[[沉淀风控策略、模型与安全资产]]。"
+              "拆解为[[三条推进主线]]，延续[[人效]]、[[时长]]与[[质量]]改善趋势并持续[[沉淀风控策略、模型与安全资产]]。"
             )}
           </p>
         </div>
 
-        {/* 延续 0.2 年度总结表达形式：以 26 Q4 为唯一参照基线呈现人效 · 时效 · 质量三项核心目标 */}
+        {/* 延续 0.2 年度总结表达形式：以 26 Q4 为唯一参照基线呈现人效 · 时长 · 质量三项核心目标 */}
         <div className="report-exhibit-band space-y-2.5">
           <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413]">
             <table className="w-full min-w-[660px] border-collapse tabular-nums bg-[#fcfcfb] text-[15px]">

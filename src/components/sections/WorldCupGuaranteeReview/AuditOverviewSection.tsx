@@ -33,7 +33,7 @@ export const AuditOverviewSection: React.FC = () => {
       />
 
       <div className="report-subsection-stack">
-        {/* 01 拦截金额与处理时效 */}
+        {/* 01 拦截金额与处理时长 */}
         <AuditOverviewAmountAndEffort />
 
         {/* 02 拦截金额与类型占比 */}

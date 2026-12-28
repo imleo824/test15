@@ -193,7 +193,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
         </div>
 
         {/* 层间支撑箭头：中层 → 顶层 */}
-        <SupportBridge label="规则驱动 · 支撑上层质量与时效" tone="accent" />
+        <SupportBridge label="规则驱动 · 支撑上层质量与时长" tone="accent" />
 
         {/* ==================== 中层：策略制定 ==================== */}
         <div className="bg-[#fcfcfb] border border-[#d6d3cc] border-l-[3px] border-l-[#141413] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">

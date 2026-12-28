@@ -49,7 +49,7 @@ export const StrategicPanoramaDiagram: React.FC = () => {
         </div>
 
         {/* 四栏全高主图：撑满封面剩余高度 */}
-        <div className="flex-1 grid grid-cols-1 lg:grid-cols-[minmax(0,0.88fr)_22px_minmax(0,1.02fr)_22px_minmax(0,1.16fr)_22px_minmax(0,1.04fr)] items-stretch gap-y-2 lg:gap-x-1 lg:min-h-[430px]">
+        <div className="flex-1 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_22px_minmax(0,1fr)_22px_minmax(0,1fr)_22px_minmax(0,1fr)] items-stretch gap-y-2 lg:gap-x-1 lg:min-h-[430px]">
           {/* 01 观念转变 */}
           <div className="border border-[#d6d3cc] border-t-2 border-t-[#141413] bg-[#fcfcfb] p-4 sm:p-5 lg:p-6 flex flex-col gap-5 h-full">
             <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-[#ebe8e1]">
@@ -124,7 +124,7 @@ export const StrategicPanoramaDiagram: React.FC = () => {
 
               <div className="py-2.5 space-y-1">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[14px] font-bold text-[#141413]">时效 ↓</span>
+                  <span className="text-[14px] font-bold text-[#141413]">时长 ↓</span>
                   <span className="text-[16px] font-bold text-[#1a365d] whitespace-nowrap">
                     {TIMING_METRICS.overallPct}
                   </span>

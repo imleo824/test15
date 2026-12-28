@@ -79,7 +79,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
           <h4>
             人工审单量较 7 月降 51.3%，Q4 拦截额 2.48 亿
           </h4>
-          <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">拦截金额与处理时效 · 1–12 月全口径</span>
+          <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">拦截金额与处理时长 · 1–12 月全口径</span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={0} />
       </div>

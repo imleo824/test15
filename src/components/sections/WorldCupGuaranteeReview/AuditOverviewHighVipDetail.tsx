@@ -150,7 +150,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           </div>
         </div>
 
-        {/* 独立高 V 升级复核时效闸门（三阶梯纯纸面顶线） */}
+        {/* 独立高 V 升级复核时长闸门（三阶梯纯纸面顶线） */}
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="text-[15px] font-bold text-[#141413]">高 V 升级复核时间线</span>

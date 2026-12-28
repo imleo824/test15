@@ -73,7 +73,7 @@ const dimensions: DimensionBlock[] = [
   },
   {
     index: "02",
-    title: "时效",
+    title: "时长",
     statusLabel: "向好",
     metrics: [
       {
@@ -415,8 +415,8 @@ const coreConcepts: ConceptShiftItem[] = [
       },
       {
         num: "02",
-        label: "时效要看整体",
-        text: "[[时效是全盘结果]]；复杂单[[不宜压缩人工时长]]，通过[[系统直出]]降低整体均长。",
+        label: "时长要看整体",
+        text: "[[时长是全盘结果]]；复杂单[[不宜压缩人工时长]]，通过[[系统直出]]降低整体均长。",
       },
       {
         num: "03",
@@ -425,7 +425,7 @@ const coreConcepts: ConceptShiftItem[] = [
       },
     ],
     nowPractice:
-      "不再只比拦截额和人工速度，改以[[差错率]]考核单笔质量、以[[系统自动放行]]缩短整体时效。",
+      "不再只比拦截额和人工速度，改以[[差错率]]考核单笔质量、以[[系统自动放行]]缩短整体时长。",
   },
   {
     index: "02",
@@ -523,14 +523,14 @@ const difficultyFactors = [
     dimension: "多站点运营",
     tag: "识别更难",
     highlight: "跨站多账号并行，关联识别难度更高",
-    body: "多站同时运营，同人在不同站点与账号之间进行套利。相比单站模式，[[跨站核查难度与时效压力成倍上升]]，需额外解决跨站关联、数据割裂与规则口径统一问题。",
+    body: "多站同时运营，同人在不同站点与账号之间进行套利。相比单站模式，[[跨站核查难度与时长压力成倍上升]]，需额外解决跨站关联、数据割裂与规则口径统一问题。",
   },
   {
     index: "03",
     dimension: "红利多且杂",
     tag: "约束更多",
     highlight: "多渠道规则叠加，判定边界更难把握",
-    body: "红利覆盖线上线下多条渠道，前置、后置与超额限制并存，[[核查边界与时效压力同步放大]]。[[阈值过严影响体验]]，[[过松放大套利]]，策略调整余地更小。",
+    body: "红利覆盖线上线下多条渠道，前置、后置与超额限制并存，[[核查边界与时长压力同步放大]]。[[阈值过严影响体验]]，[[过松放大套利]]，策略调整余地更小。",
   },
 ];
 
@@ -702,7 +702,7 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-2.5">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers("受[[高体量]]、[[多站点]]与[[多轨红利]]叠加影响，风控复杂度明显高于一般平台；在此前提下，全年[[并未因大幅清退人力而牺牲质量和时效]]，而是依托 [[Q4 云盾扩大直出]]带动[[人效]]、[[时效]]与[[质量]]同步改善，并持续积累[[规则与流程等资产]]，[[云盾模式已得到验证]]。")}
+            {highlightNumbers("受[[高体量]]、[[多站点]]与[[多轨红利]]叠加影响，风控复杂度明显高于一般平台；在此前提下，全年[[并未因大幅清退人力而牺牲质量和时长]]，而是依托 [[Q4 云盾扩大直出]]带动[[人效]]、[[时长]]与[[质量]]同步改善，并持续积累[[规则与流程等资产]]，[[云盾模式已得到验证]]。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
             {highlightNumbers("注：后续仍需落实[[低效人员末位淘汰]]、[[出款前增设复审策略]]及[[系统强制统一审核流程]]，持续优化[[人工审核质量]]。")}
@@ -936,7 +936,7 @@ export const AnnualSummarySection: React.FC = () => {
               </dd>
             </div>
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
-              <dt className="font-bold text-[#141413]">时效口径</dt>
+              <dt className="font-bold text-[#141413]">时长口径</dt>
               <dd className="text-[#52504c]">
                 {highlightNumbers("单位：分。公式：[[单均时长]] = [[系统直出占比 × 系统单均耗时]] + [[人工审核占比 × 人工基准耗时]]；[[人工均长]] = 人工初审环节单笔实测平均耗时（不含系统直出）。")}
               </dd>

@@ -54,8 +54,8 @@ const dispatchDimensions: DispatchDimension[] = [
     index: "05",
     side: "人员侧",
     name: "历史绩效",
-    weightNote: "准确率 [[70%]] × 时效 [[30%]]",
-    rule: "综合准确率与时效，高危单[[优先派稳定性高的人员]]。",
+    weightNote: "准确率 [[70%]] × 时长 [[30%]]",
+    rule: "综合准确率与时长，高危单[[优先派稳定性高的人员]]。",
   },
 ];
 
@@ -122,7 +122,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "高危与体育电竞单 [[100%]] 定向[[专审骨干]]，中低风险由全职快速消化，人均在途 [[≤3 单]]、高危单 [[10 分钟]]内完结，兼顾质量与时效。",
+          summary: "高危与体育电竞单 [[100%]] 定向[[专审骨干]]，中低风险由全职快速消化，人均在途 [[≤3 单]]、高危单 [[10 分钟]]内完结，兼顾质量与时长。",
           points: [],
         }}
       />
