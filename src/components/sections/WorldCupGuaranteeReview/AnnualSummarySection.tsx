@@ -416,7 +416,7 @@ const coreConcepts: ConceptShiftItem[] = [
           <>
             <strong className="font-bold text-[#141413]">
               拦截额 = (提款 + 红利) × <span className="text-[#141413] font-bold underline decoration-[#52504c] underline-offset-4">套利规模↓</span> ×{" "}
-              <span className="text-[#1a365d] font-bold">风控质量↑</span>
+              <span className="text-[#1a365d] font-bold underline decoration-[#1a365d] underline-offset-4">风控质量↑</span>
             </strong>
             ；{highlightNumbers("[[前两项不可控]]，风控质量高，套利应随之减少，[[单看拦截额易失真]]。")}
           </>
@@ -469,12 +469,12 @@ const coreConcepts: ConceptShiftItem[] = [
     name: "从盯审核，改为平台安全",
     fromLabel: "盯审核",
     toLabel: "平台安全",
-    problemTitle: "仅盯审核部门[[存在跨边界盲区]]，过往措施分散且偏重事后补救。",
+    problemTitle: "局限于审核部门[[存在跨边界盲区]]，过往措施分散且偏重事后补救。",
     whyPoints: [
       {
         num: "01",
         label: "跨部门存在盲区",
-        text: "原管理范围仅限审核条线，各部门各自维护，[[跨边界缺少统筹]]。",
+        text: "原管理范围集中在审核条线，各部门各自维护，[[跨边界缺少统筹]]。",
       },
       {
         num: "02",
@@ -488,7 +488,7 @@ const coreConcepts: ConceptShiftItem[] = [
       },
     ],
     nowPractice:
-      "按 [[L0 源头分权、L1 信息管理、L2 工单留痕、L3 独立巡检]]四层共建平台安全防线。",
+      "按 L0 源头分权、L1 信息管理、L2 工单留痕、L3 独立巡检[[四层共建平台安全防线]]。",
   },
   {
     index: "04",
@@ -539,7 +539,7 @@ const difficultyFactors = [
     dimension: "场馆复杂度",
     tag: "嵌套交叉",
     highlight: "同源更名且场馆嵌套，套利空间大",
-    body: "冠名与 DB 实为同源更名，且[[体育场馆内嵌真人、彩票、电子]]等子场馆；多层嵌套显著推高识别复杂度，套利操作空间明显放大。",
+    body: "冠名与 DB 实为同源更名，且[[体育场馆内嵌真人、彩票、电子]]等子场馆；多层嵌套拉高了识别复杂度，套利操作空间随之扩大。",
   },
   {
     index: "04",
@@ -678,7 +678,7 @@ export const AnnualSummarySection: React.FC = () => {
                   <span className="lg:hidden text-[12.5px] font-bold tracking-[0.04em] text-[#52504c]">
                     为什么变
                   </span>
-                  <p className="text-[16px] font-semibold text-[#141413] leading-[1.55]">
+                  <p className="text-[16px] font-normal text-[#262523] leading-[1.58]">
                     {highlightNumbers(concept.problemTitle)}
                   </p>
                   <ol className="space-y-3 text-[14px] leading-[1.68] tabular-nums">
@@ -717,8 +717,8 @@ export const AnnualSummarySection: React.FC = () => {
         />
 
         <div className="report-thesis-rule space-y-2.5">
-          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers("在高体量、多站点、场馆嵌套及多轨红利叠加环境下，全年完成减员并依托 [[Q4 云盾系统直出]]，带动[[人效、时长与质量]]同步改善，同时固化规则与流程资产。")}
+          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+            {highlightNumbers("在高体量、多站点、场馆嵌套及多轨红利叠加环境下，全年完成减员并依托 Q4 云盾系统直出，带动[[人效、时长与质量同步改善]]，同时固化规则与流程资产。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
             {highlightNumbers("注：后续仍需落实末位淘汰、出款前复审与强制统一审核流程，继续[[压降人工差错比例]]。")}

@@ -219,7 +219,12 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
             { label: `近期（${SYSTEM_RELEASE.currentPct}）`, color: RECENT_BAR_COLOR },
             { label: "系统差错率", color: "#141413", shape: "line" },
             {
-              label: `差错基线（1–8 月均值 0.147% · Q4 ${QUALITY_METRICS.sysRateQ4.toFixed(3)}%）`,
+              label: "1–8 月均值 0.147%",
+              color: "#c7c4bc",
+              shape: "dashed-line",
+            },
+            {
+              label: `Q4 差错率 ${QUALITY_METRICS.sysRateQ4.toFixed(3)}%`,
               color: "#52504c",
               shape: "dashed-line",
             },

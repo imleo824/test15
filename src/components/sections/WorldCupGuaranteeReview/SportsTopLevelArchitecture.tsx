@@ -68,7 +68,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
       {/* 流程图画幅（先看流程架构，再查下方对照表） */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-3 shrink-0">
-          <span className="text-[15.5px] font-bold text-[#141413] tracking-tight">
+          <span className="text-[16px] font-bold text-[#141413] tracking-tight">
             C 端规则拦截占 68.4%、B 端 API 占 31.6%，体育与电竞单 100% 专审
           </span>
           <span className="text-[13px] font-medium text-[#52504c] tabular-nums">

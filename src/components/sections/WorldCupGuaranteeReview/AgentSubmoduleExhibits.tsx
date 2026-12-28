@@ -177,7 +177,7 @@ export const AgentDispatchExhibit: React.FC = () => {
               <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#eeebe4]">
                 <div className="flex items-baseline gap-2">
                   <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums">{pillar.id}</span>
-                  <span className="text-[16.5px] font-bold text-[#141413]">{pillar.item}</span>
+                  <span className="text-[16px] font-bold text-[#141413]">{pillar.item}</span>
                 </div>
                 <span className="text-[12.5px] font-medium text-[#52504c]">{pillar.tag}</span>
               </div>

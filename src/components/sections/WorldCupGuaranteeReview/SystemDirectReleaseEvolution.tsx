@@ -8,7 +8,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
     <div className="report-module-stack">
       <div className="space-y-4">
         <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
               `系统直出由 26 年 1–8 月均值 ${SYSTEM_RELEASE.baselineAvgPct}（精确 ${SYSTEM_RELEASE.baselineAvgExactPct}）升至最新 [[${SYSTEM_RELEASE.currentPct}]]（${SYSTEM_RELEASE.deltaFromBaselinePp}）：低风险直出、高风险转人工复核。再往上每增 1 个百分点，[[漏放风险与调优难度同步攀升]]。`
             )}

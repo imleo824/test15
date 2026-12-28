@@ -5,8 +5,8 @@ export const InterceptionScissorValidation: React.FC = () => {
   return (
     <div className="report-module-stack">
       <div className="report-thesis-rule">
-        <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-          风险高点阶段已过、漏控差持续收窄，套利成本明显抬升，推动整体由「成熟期」迈向「
+        <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+          风险高点阶段已过、漏控差持续收窄，套利成本抬升，推动整体由「成熟期」迈向「
           <strong className="font-bold text-[#1a365d]">稳定期：套利者不敢来，来即被发现</strong>
           」，将资源集中投向潜力与优质客户。
         </p>
@@ -164,7 +164,7 @@ export const InterceptionScissorValidation: React.FC = () => {
           <line x1="776" y1="213.5" x2="784" y2="213.5" stroke="#1a365d" strokeWidth="1" />
           <line x1="780" y1="205" x2="780" y2="188" stroke="#1a365d" strokeWidth="1" strokeDasharray="2 2" />
           <text x="780" y="182" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-            差值明显收窄
+            差值持续收窄
           </text>
 
           {/* 右侧图线直标 */}

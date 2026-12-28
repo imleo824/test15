@@ -70,7 +70,7 @@ const StageBlock: React.FC<{
 
       {/* 导语主旨句 */}
       <div className="report-thesis-rule space-y-2">
-        <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+        <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(block.summary)}
         </p>
         {block.note && (
@@ -269,7 +269,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
     {
       label: "当前状态",
       labelClass: "text-[#1a365d]",
-      summaryClass: "text-[15.5px] sm:text-[16.5px] font-semibold text-[#141413] leading-[1.64]",
+      summaryClass: "text-[15px] sm:text-[16px] font-normal text-[#141413] leading-[1.66]",
       pointLabelClass: "text-[#1a365d]",
       pointTextClass: "text-[#52504c]",
       block: outcomes,
@@ -285,7 +285,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
     {
       label: "解决策略",
       labelClass: "text-[#1a365d]",
-      summaryClass: "text-[14.5px] sm:text-[15px] text-[#141413] font-medium leading-[1.68]",
+      summaryClass: "text-[14.5px] sm:text-[15px] text-[#262523] font-normal leading-[1.68]",
       pointLabelClass: "text-[#1a365d]",
       pointTextClass: "text-[#262523]",
       block: strategies,

@@ -98,7 +98,7 @@ const emergingAiRisks: EmergingRiskRow[] = [
   {
     code: "例 03",
     title: "AI 自动化暴力破解与试探",
-    riskFeature: "借助 AI 识别验证码与人机校验，自动化开展[[撞库爆破、账号盗刷及高频试探]]。",
+    riskFeature: "借助 AI 识别验证码与人机校验，自动化开展[[撞库爆破、账号盗刷]]及高频试探。",
     defenseGoal: "强化[[动态人机对抗与异常频次熔断]]，收紧登录与接口防护。",
   },
 ];
@@ -158,7 +158,7 @@ export const FuturePlansSection: React.FC = () => {
         />
 
         <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
               "拆解为三条推进主线，延续[[人效、时长与质量]]改善趋势，积累风控策略、模型与安全资产。"
             )}
@@ -285,7 +285,7 @@ export const FuturePlansSection: React.FC = () => {
                   <div className="space-y-2.5">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 min-w-0">
-                        <h5 className="text-[16.5px] font-bold text-[#141413] whitespace-nowrap">
+                        <h5 className="text-[16px] font-bold text-[#141413] whitespace-nowrap">
                           <span
                             className={`text-[13px] font-semibold mr-1.5 ${
                               isPending ? "text-[#52504c]" : "text-[#1a365d]"
@@ -379,7 +379,7 @@ export const FuturePlansSection: React.FC = () => {
                                 {m.metric}
                               </span>
                             )}
-                            <span className="text-[14px] font-medium text-[#141413] leading-[1.55]">
+                            <span className="text-[14px] font-normal text-[#262523] leading-[1.55]">
                               {highlightNumbers(m.text)}
                             </span>
                           </div>
@@ -421,9 +421,9 @@ export const FuturePlansSection: React.FC = () => {
         />
 
         <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
-              "体系初成[[不代表一劳永逸]]，防御天然滞后于新手法，必须保持[[高频迭代]]。"
+              "体系初成不代表一劳永逸，防御天然滞后于新手法，必须保持[[高频迭代]]。"
             )}
           </p>
         </div>

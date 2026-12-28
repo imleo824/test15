@@ -118,7 +118,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           points: [],
         }}
         strategies={{
-          summary: "取消轮流分单与外包混审，按[[金额、风险、专长、负载与绩效 5 项条件]]实时匹配，合格池内[[随机派单并规避同代连审]]。",
+          summary: "取消轮流分单与外包混审，按金额、风险、专长、负载与绩效 5 项条件实时匹配，合格池内[[随机派单并规避同代理连审]]。",
           points: [],
         }}
         outcomes={{
@@ -246,7 +246,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         </div>
 
         <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
               "按金额与风险优先锁定具备专审资质且在途 ≤ 6 单的全职人员：高危重质、常规重效，并在合格池内[[随机派单、跳过同代理上一经办人]]。"
             )}

@@ -289,7 +289,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       </div>
 
       <div className="report-thesis-rule">
-        <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+        <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
             "佣金套利占比最高：全年代理累计拦截 [[17,739.2 万]]（基础与额外佣金占 [[66.90%]]）；7–8 月集中清查达峰后，Q4 逐月收窄至 1,015.0 万。"
           )}
@@ -331,7 +331,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         </div>
 
         <p className="text-[15px] text-[#262523] leading-[1.72] pt-1">
-          {highlightNumbers("波动原因：8 月集中清查 MK 真人代理佣金，单月拦截升至 [[2,855.5 万]]；7 月杯赛拉新期间人头费拦截升至 530.5 万；Q4 代理云盾上线后逐月降至 [[1,015.0 万]]。")}
+          {highlightNumbers("波动主因：7 月杯赛拉新推高人头费拦截至 530.5 万，8 月集中清查 MK 真人代理佣金冲高，随后随代理云盾上线[[逐月回落]]。")}
         </p>
       </div>
 

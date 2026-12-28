@@ -17,7 +17,7 @@ const permissionItems: PermissionItem[] = [
     name: "绑定关系权限",
     status: "维护试点已上线",
     statusTone: "pilot",
-    rule: "配置标签并启用后[[仅查绑定玩家]]，[[非绑定会员系统直接拦截]]。",
+    rule: "配置标签并启用后仅查绑定玩家，[[非绑定会员系统直接拦截]]。",
   },
   {
     id: 2,
@@ -129,9 +129,9 @@ export const PermissionStructureSection: React.FC = () => {
         />
 
         <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium tabular-nums">
+          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal tabular-nums">
             {highlightNumbers(
-              "优先选取维护部门试点：过往稽查显示维护岗违规占比偏高（具体占比待补录），先收紧该部门可减少 [[90% 以上]]的同类问题。"
+              "优先选取维护部门试点：过往稽查显示维护岗违规占比偏高，先收紧该部门可减少 [[90% 以上]]的同类问题。"
             )}
           </p>
         </div>
@@ -340,7 +340,7 @@ export const PermissionStructureSection: React.FC = () => {
         />
 
         <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
               "其余部门建议参照同一思路评估：凡「有查询权限、但日常[[只需查部分人]]」的角色，均可套用此模式。"
             )}

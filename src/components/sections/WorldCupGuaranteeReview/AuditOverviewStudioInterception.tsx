@@ -168,7 +168,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       </div>
 
       <div className="report-thesis-rule">
-        <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+        <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
             "集中头部站点：7–9 月工作室拦截 4,504.27 万（Y4 占 [[35.92%]]，体育/真人/彩票占 73.82%）；团伙模型上线后，Q4 降至约 [[3,920 万]]。"
           )}

@@ -343,7 +343,7 @@ export const ReportBubbleList: React.FC<{
               </div>
             )}
 
-            <p className="text-[13.5px] sm:text-[14px] text-[#3a3835] font-normal leading-[1.48]">
+            <p className="text-[13.5px] sm:text-[14px] text-[#262523] font-normal leading-[1.48]">
               {item.content}
             </p>
           </div>

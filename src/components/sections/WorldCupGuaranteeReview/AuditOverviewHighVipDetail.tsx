@@ -111,7 +111,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       </div>
 
       <div className="report-thesis-rule">
-        <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+        <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
             "集中 VIP 6–7：全年 VIP 6–10 禁用 490 人（涉案 [[3,921.41 万]]），VIP 6–7 占 [[87.14%]]；观察超 7 / 15 天须升级复核，严防拖延放损。"
           )}
@@ -177,7 +177,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-stretch">
         <div className="xl:col-span-5">
           <ReportChartCard
-            title="VIP 6 与 VIP 7 合占 87.14%，VIP 8 及以上人数明显减少"
+            title="VIP 6–7 合占 87.14%（427 人），VIP 8 及以上占 12.86%（63 人）"
             bodyHeight="h-[250px]"
             legend={
               <ReportChartLegend

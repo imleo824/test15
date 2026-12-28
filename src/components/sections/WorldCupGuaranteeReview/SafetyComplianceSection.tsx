@@ -16,7 +16,7 @@ import {
 
 const safetyProblems: ConciseStageBlock = {
   summary:
-    "仅盯审核过程难以管住全部信息安全风险；改造前在[[权限、信息、流转与监督]]四个环节均存在明显短板。",
+    "只管审核过程难以覆盖全部信息安全风险；改造前在[[权限、信息、流转与监督]]四个环节均存在短板。",
   points: [
     {
       label: "权限不管「能查谁」",
@@ -39,7 +39,7 @@ const safetyProblems: ConciseStageBlock = {
 
 const safetyStrategies: ConciseStageBlock = {
   summary:
-    "由事后追责转向[[体系化源头治理]]，按 [[L0 源头控制、L1 信息管理、L2 流转管控、L3 独立监督]]四层同步推进。",
+    "由事后追责转向[[体系化源头治理]]，按 L0 源头控制、L1 信息管理、L2 流转管控、L3 独立监督四层同步推进。",
   points: [],
 };
 
@@ -67,7 +67,7 @@ const safetyOutcomes: ConciseStageBlock = {
       label: "流转管控",
       status: "日常运行",
       statusTone: "done",
-      text: `已关停 [[${SECURITY_METRICS.l2RedundantGroups}]]冗余群，[[${SECURITY_METRICS.l2TotalWorkflows} 项]]线下流程全治理（${SECURITY_METRICS.l2TicketCount} 项高敏转工单、${SECURITY_METRICS.l2CancelCount} 项取消、${SECURITY_METRICS.l2AutoUnlockCount} 项自动解锁）。`,
+      text: `已关停 ${SECURITY_METRICS.l2RedundantGroups}冗余群，[[${SECURITY_METRICS.l2TotalWorkflows} 项线下流程]]全治理（${SECURITY_METRICS.l2TicketCount} 项高敏转工单、${SECURITY_METRICS.l2CancelCount} 项取消、${SECURITY_METRICS.l2AutoUnlockCount} 项自动解锁）。`,
     },
     {
       code: "L3",
@@ -342,12 +342,6 @@ export const SafetyComplianceSection: React.FC = () => {
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={0} />}
         />
 
-        <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers("基于实际工作内容定范围，从源头限制员工查询[[非归属无关客户]]。")}
-          </p>
-        </div>
-
         <SubsectionBriefStrip
           problems={{
             summary: "此前仅控「能看哪些功能模块」，未校验会员归属，开通权限即可查询全站会员。",
@@ -375,9 +369,9 @@ export const SafetyComplianceSection: React.FC = () => {
         />
 
         <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-[1.7] font-medium">
+          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
-              "风控敏感信息隔离、多页面归拢、页面调权与[[半脱敏停显]]已完成；财务中台等[[跨系统标准统一开发中]]。"
+              "风控敏感信息隔离、多页面归拢、页面调权与[[半脱敏停显]]已完成；财务中台等跨系统标准统一开发中。"
             )}
           </p>
         </div>
@@ -393,9 +387,9 @@ export const SafetyComplianceSection: React.FC = () => {
         />
 
         <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-[1.7] font-medium">
+          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
-              `收口群聊与截图流转：已关停 [[${SECURITY_METRICS.l2RedundantGroups}]]冗余群、治理 [[${SECURITY_METRICS.l2TotalWorkflows} 项]]线下流程（高敏转后台工单留痕）；另有 1 类低敏群待 [[27 Q1]] 迁出。`
+              `收口群聊与截图流转：已关停 ${SECURITY_METRICS.l2RedundantGroups}冗余群、治理 [[${SECURITY_METRICS.l2TotalWorkflows} 项线下流程]]（高敏转后台工单留痕）；另有 1 类低敏群待 27 Q1 迁出。`
             )}
           </p>
         </div>
@@ -409,12 +403,6 @@ export const SafetyComplianceSection: React.FC = () => {
           title="4.4 L3 独立监督"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={3} />}
         />
-
-        <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers("设独立专职内控团队日巡与稽查，重点盯防[[持权人员利用职务之便违规]]。")}
-          </p>
-        </div>
 
         <SubsectionBriefStrip
           problems={{

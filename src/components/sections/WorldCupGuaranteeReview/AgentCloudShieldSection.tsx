@@ -47,7 +47,7 @@ const agentProblems: ConciseStageBlock = {
 
 const agentStrategies: ConciseStageBlock = {
   summary:
-    "分步推进[[随机派单、规则机审、线上留痕与佣金复审]]（待准确率达标后启用），并同步开展[[打负专项建模]]。",
+    "分步推进随机派单、规则机审、线上留痕与佣金复审，并同步开展[[打负专项建模]]。",
   points: [],
 };
 
@@ -107,10 +107,10 @@ const processRows: ProcessTableRow[] = [
     status: "已上线",
     shortNote: "系统随机 · 限权留痕",
     problems: [
-      "线下人工分配易形成[[固定人员长期对接固定代理线]]，且改派缺少留痕与权限约束，存在[[熟人照顾与违规风险]]。",
+      "线下人工分配易形成固定人员长期对接固定代理线，且改派缺少留痕与权限约束，存在[[熟人照顾与违规风险]]。",
     ],
     actions: [
-      "全部改为[[系统随机分配]]并执行[[同代理不连审]]，收紧修改审核人权限，派单及改派线上全程留痕。",
+      "全部改为[[系统随机分配、同代理不连审]]，收紧改派权限并线上全程留痕。",
     ],
     currentAndNext: "系统派单、权限控制与修改留痕[[均已上线]]，按现有规则日常运行。",
   },
@@ -123,10 +123,10 @@ const processRows: ProcessTableRow[] = [
       "原来[[没有系统审核]]，全靠人工逐条核对，耗时且尺度不一。",
     ],
     actions: [
-      "新建机审规则能力，围绕[[五项识别维度]]自动排查风险，[[持续提升准确率]]。",
+      "新建机审规则能力，围绕五项识别维度自动排查风险，[[持续提升准确率]]。",
     ],
     currentAndNext:
-      "已支持识别[[两类刷子]]；继续校准提升准确率，达标后[[逐步替代常规人工审核]]。",
+      "已支持识别两类刷子；继续校准提升准确率，达标后[[逐步替代常规人工审核]]。",
   },
   {
     step: "03",
@@ -138,7 +138,7 @@ const processRows: ProcessTableRow[] = [
       "② 线上已有审核数据不全，需另用 Excel 补充核验所需的原始数据。",
     ],
     actions: [
-      "① 下级风控明细改由[[线上系统直接记录与留痕]]，[[取消月底人工汇总]]；",
+      "① 下级风控明细改由[[线上系统直接记录与留痕]]，取消月底人工汇总；",
       "② 补齐审核所需原始数据并[[统一接入线上页面]]，不再依赖 Excel 导表补数。",
     ],
     currentAndNext: "明细记录与基础数据缺失两项问题[[已完成改造]]。",
@@ -152,7 +152,7 @@ const processRows: ProcessTableRow[] = [
       "漏审、错放或人为违规放行等问题，仅依赖人工抽查[[难以及时发现]]。",
     ],
     actions: [
-      "预留[[机审与人审比对机制]]：将系统判定结论与人工实际结果逐单比对，系统判高危而人工放行的[[自动转入佣金复审]]。",
+      "预留机审与人审比对机制：逐单比对系统判定与人工结果，系统判高危而人工放行的[[自动转入佣金复审]]。",
     ],
     currentAndNext:
       "当前系统审核准确率尚不足以定性违规，待「02 系统审核」[[与人工判断标准一致]]后正式启用。",
@@ -200,7 +200,7 @@ const agentProcessCols: AgentProcessCol[] = [
     title: "拼凑数据",
     group: "supported",
     status: 2,
-    desc: "识别[[小额凑单、突击注册及跨站重复凑数]]等拼凑行为。",
+    desc: "识别小额凑单、突击注册及跨站重复凑数等[[拼凑行为]]。",
   },
   {
     key: "memberLink",
@@ -208,7 +208,7 @@ const agentProcessCols: AgentProcessCol[] = [
     title: "成员关联",
     group: "pending",
     status: 1,
-    desc: "排查下级[[设备、IP、收款及行为关联]]特征，定位团伙串联。",
+    desc: "排查下级设备、IP、收款及行为关联特征，[[定位团伙串联]]。",
   },
   {
     key: "agentLink",
@@ -623,9 +623,11 @@ export const AgentCloudShieldSection: React.FC = () => {
         />
 
         <div className="report-thesis-rule">
-          <p className="text-[15px] sm:text-[16px] text-[#141413] leading-[1.68] font-medium">
+          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+            <strong className="font-semibold text-[#1a365d]">已上线</strong>
+            <span className="mx-1.5 text-[#d6d3cc]" aria-hidden="true">·</span>
             {highlightNumbers(
-              "[[已上线]]：针对过去线下分单易固定对接的隐患，已改为[[系统随机分配与同代理不连审]]，改派限权必填原因并全程留痕。"
+              "针对过去线下分单易固定对接的隐患，已改为[[系统随机分配与同代理不连审]]，改派限权必填原因并全程留痕。"
             )}
           </p>
         </div>
@@ -674,9 +676,9 @@ export const AgentCloudShieldSection: React.FC = () => {
               </div>
             </div>
             <div className="report-thesis-rule">
-              <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+              <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
                 {highlightNumbers(
-                  "规则侧已覆盖[[基础风控与跨站凑数特征]]，关联维度补齐后可支撑[[隐蔽团伙识别]]。"
+                  "规则侧已覆盖[[基础风控与跨站凑数特征]]，关联维度补齐后可支撑隐蔽团伙识别。"
                 )}
               </p>
             </div>
@@ -847,9 +849,11 @@ export const AgentCloudShieldSection: React.FC = () => {
         />
 
         <div className="report-thesis-rule">
-          <p className="text-[15px] sm:text-[16px] text-[#141413] leading-[1.68] font-medium">
+          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+            <strong className="font-semibold text-[#1a365d]">已上线</strong>
+            <span className="mx-1.5 text-[#d6d3cc]" aria-hidden="true">·</span>
             {highlightNumbers(
-              "[[已上线]]：消除线下抄录与 Excel 补数，将风控明细直录与原始数据统一嵌入工作台，[[审单、补数与留痕合为一屏]]。"
+              "消除线下抄录与 Excel 补数，将风控明细直录与原始数据统一嵌入工作台，[[审单、补数与留痕合为一屏]]。"
             )}
           </p>
         </div>
@@ -865,9 +869,11 @@ export const AgentCloudShieldSection: React.FC = () => {
         />
 
         <div className="report-thesis-rule">
-          <p className="text-[15px] sm:text-[16px] text-[#141413] leading-[1.68] font-medium">
+          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+            <strong className="font-semibold text-[#52504c]">待启动 · 机制已预留</strong>
+            <span className="mx-1.5 text-[#d6d3cc]" aria-hidden="true">·</span>
             {highlightNumbers(
-              "[[待启动 · 机制已预留]]：预留机审与人审逐单偏差网关（判高危却放行即转入复审），待 [[02 系统审核准确率]]稳定对齐人工后正式启用。"
+              "预留机审与人审逐单偏差网关（判高危却放行即转入复审），待 [[02 系统审核准确率]]稳定对齐人工后正式启用。"
             )}
           </p>
         </div>
@@ -888,7 +894,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           strategies={{
-            summary: "围绕[[历史佣金、成员结构、成员关联、成员对打、代理成员关联]]五维交叉印证，构建异常识别模型。",
+            summary: "围绕历史佣金、成员结构、成员关联、成员对打、代理成员关联[[五维交叉印证]]，构建异常识别模型。",
             points: [],
           }}
           outcomes={{

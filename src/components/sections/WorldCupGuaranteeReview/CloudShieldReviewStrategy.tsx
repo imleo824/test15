@@ -42,7 +42,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去无二次复审与随机稽查，初审单边放行直达出款，高危漏放与违规仅能[[出款后被动追查]]。",
+          summary: "过去无二次复审与随机稽查，初审单边放行直达出款，高危漏放与违规只能在[[出款后被动追查]]。",
           points: [],
         }}
         strategies={{
@@ -123,7 +123,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   </div>
                   <div className="grid grid-cols-[68px_minmax(0,1fr)] gap-2 items-baseline">
                     <span className="text-[13.5px] font-semibold text-[#1a365d]">拦截去向</span>
-                    <p className="text-[#141413] font-medium">{highlightNumbers(track.goal)}</p>
+                    <p className="text-[#262523] font-normal">{highlightNumbers(track.goal)}</p>
                   </div>
                 </div>
               </div>
@@ -266,7 +266,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </div>
 
           <div className="report-thesis-rule space-y-2">
-            <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+            <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
               {highlightNumbers(
                 "当前处于事前复审与事后质检并行期，核心目标始终是[[放款前降损与人效提升]]。"
               )}
@@ -291,7 +291,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   单一事后质检
                 </div>
                 <p className="text-[13.5px] text-[#52504c] leading-[1.58]">
-                  仅放款后再追查异常
+                  放款后再追查异常
                 </p>
               </div>
               <div className="pt-2.5 border-t border-[#d6d3cc] space-y-1.5 text-[12.5px]">
@@ -325,7 +325,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   <span>阶段 02 · 当前</span>
                   <span>挽回损失</span>
                 </div>
-                <div className="text-[19.5px] xl:text-[21px] font-bold text-[#141413] tracking-tight leading-tight pt-0.5 whitespace-normal sm:whitespace-nowrap">
+                <div className="text-[20px] xl:text-[21px] font-bold text-[#141413] tracking-tight leading-tight pt-0.5 whitespace-normal sm:whitespace-nowrap">
                   事前复审 + 事后质检
                 </div>
                 <p className="text-[13.5px] text-[#262523] leading-[1.58]">

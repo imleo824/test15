@@ -20,7 +20,7 @@ const cloudShieldProblems: ConciseStageBlock = {
   points: [
     {
       label: "依赖人海逐笔审核",
-      text: "大部分订单均靠人工逐笔核验，外包和远程差错率达 [[1.831%]]，且存在[[信息泄露风险]]。",
+      text: "大部分订单均靠人工逐笔核验，外包和远程差错率达 [[1.831%]]，且存在信息泄露风险。",
     },
     {
       label: "依赖经验、难复用",
@@ -39,7 +39,7 @@ const cloudShieldProblems: ConciseStageBlock = {
 
 const cloudShieldStrategies: ConciseStageBlock = {
   summary:
-    "转向[[系统主导]]，统一数据口径、线上化流程并用规则替代个人经验，实现[[低风险直出、高风险人工复核]]。",
+    "转向系统主导，统一数据口径、线上化流程并用规则替代个人经验，实现[[低风险直出、高风险人工复核]]。",
   points: [],
 };
 

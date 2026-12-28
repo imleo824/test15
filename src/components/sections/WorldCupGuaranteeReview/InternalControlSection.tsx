@@ -98,7 +98,7 @@ export const InternalControlSection: React.FC = () => {
 
         {/* 核心风控结论 */}
         <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
               "Q4 明文查看与导出均逐笔核查，[[监测范围内未发现泄露]]，异常 IP 全部封禁；Q4 红利流水错派回落至 12.30 万（较 Q3 -28.2%），仍需优先增设[[发前二次校验]]。"
             )}

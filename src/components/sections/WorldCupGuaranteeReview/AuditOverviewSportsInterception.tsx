@@ -269,7 +269,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       </div>
 
       <div className="report-thesis-rule">
-        <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+        <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
             "批量打水占主导：Q3 体育拦截 13,870.01 万中，批量打水占 [[83.44%]]；叠加 C+B 策略与降赔联动，Q4 体育拦截率由 6.60% 回落至 [[6.32%]]。"
           )}

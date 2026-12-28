@@ -3,9 +3,9 @@ import React from "react";
 const summaryNumberClass =
   "report-number tabular-nums";
 const summaryExplicitNumberClass =
-  "font-bold text-[#111110] tabular-nums whitespace-nowrap";
+  "font-bold text-[#141413] tabular-nums whitespace-nowrap";
 const summaryCoreClass =
-  "report-core-underline font-bold text-[#111110]";
+  "report-core-underline font-bold text-[#141413]";
 
 const numericPattern =
   String.raw`[<>≤≥~～]?\s*[+\-]?\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|万/月|万单|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?(?:\s*[-–~～]\s*\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|万/月|万单|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?)?`;

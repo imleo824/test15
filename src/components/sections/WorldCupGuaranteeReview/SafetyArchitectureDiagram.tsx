@@ -84,7 +84,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       {
         ref: "01",
         name: "关停冗余群聊",
-        detail: `分类关停 [[${SECURITY_METRICS.l2RedundantGroups}]]冗余群，[[禁止在群内传输敏感截图与资料]]。`,
+        detail: `分类关停 ${SECURITY_METRICS.l2RedundantGroups}冗余群，[[禁止群内传输敏感截图与资料]]。`,
       },
       {
         ref: "02",
@@ -107,7 +107,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       {
         ref: "01",
         name: "敏感组",
-        detail: "每日核查持权岗位[[明文查看、红利错派、参数/信息修改、异常 IP 与导出]]。",
+        detail: "每日核查持权岗位明文查看、红利错派、参数/信息修改、[[异常 IP 与导出]]。",
         isCore: true,
       },
       {

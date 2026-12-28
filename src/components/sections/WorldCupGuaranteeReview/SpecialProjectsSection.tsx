@@ -1,7 +1,7 @@
 import React from "react";
 import { ReportSectionHeader, ReportSubsectionHeader, SectionTrail } from "../../ReportSections";
 import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
-import { CLOUD_SHIELD_NODES, SPECIAL_PROJECT_NODES } from "./utils";
+import { highlightNumbers, CLOUD_SHIELD_NODES, SPECIAL_PROJECT_NODES } from "./utils";
 import { SportsSpecialSection } from "./SportsSpecialSection";
 import { SyndicateSpecialSection } from "./SyndicateSpecialSection";
 import { CloudShieldReportSection } from "./CloudShieldReportSection";
@@ -75,20 +75,13 @@ export const SpecialProjectsSection: React.FC = () => {
             title="2.6.3 云盾报告：单页汇总账号风险信息"
             rightContent={<SectionTrail nodes={SPECIAL_PROJECT_NODES} currentIndex={2} />}
           />
-          <SubsectionBriefStrip
-            problems={{
-              summary: "过往审核员需在资料、账变、输赢、关联、红利与标签等多页面反复切换，[[耗时较长]]且易漏项、尺度不一。",
-              points: [],
-            }}
-            strategies={{
-              summary: "输入账号即生成[[单页汇总报告]]，集成基本信息、账变、租卖、输赢、关联、红利、风控七维并配逐项勾选；既统一人工审单标准，也用作全平台玩家风险评估工具。",
-              points: [],
-            }}
-            outcomes={{
-              summary: "上线单页会员云盾报告，替代跨页查表并[[缩短耗时、统一口径]]，支撑优质与风险客户定性评估。",
-              points: [],
-            }}
-          />
+          <div className="report-thesis-rule">
+            <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+              {highlightNumbers(
+                "替代过去跨资料、账变、输赢、关联、红利、标签等多页切换核查：输入账号即生成[[七维单页汇总报告]]并配逐项勾选，统一人工审单标准并支撑全平台风险评估。"
+              )}
+            </p>
+          </div>
           <CloudShieldReportSection />
         </section>
       </div>

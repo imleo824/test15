@@ -242,7 +242,7 @@ const HarveyBall: React.FC<{ status: CoverageStatus; size?: number }> = ({
       </svg>
     );
   }
-  return <span className="text-[14px] text-[#9c968c] select-none">—</span>;
+  return <span className="text-[14px] text-[#66635e] select-none">—</span>;
 };
 
 const MatrixLegend: React.FC = () => (
@@ -253,7 +253,7 @@ const MatrixLegend: React.FC = () => (
       </span>
       <span>成熟</span>
     </span>
-    <span className="inline-flex items-center gap-1.5 text-[#34557d]">
+    <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
       <span className="inline-flex h-4 w-4 items-center justify-center bg-[#34557d] border border-[#34557d] text-[#fcfcfb]">
         <HarveyBall status={1} size={10} />
       </span>
@@ -275,7 +275,7 @@ const MatrixLegend: React.FC = () => (
 const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = false) => {
   if (status === "none") {
     return (
-      <div className="h-full w-full flex items-center justify-center text-[#9c968c]">
+      <div className="h-full w-full flex items-center justify-center text-[#66635e]">
         <span className="text-[14px] select-none">—</span>
       </div>
     );
@@ -354,7 +354,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             <MatrixLegend />
           </div>
           <div className="report-thesis-rule space-y-2.5">
-            <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+            <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
               {highlightNumbers(
                 "已覆盖主要常规套利特征；[[跨站、跨馆及无关联]]等边界场景仍需持续补齐。"
               )}
