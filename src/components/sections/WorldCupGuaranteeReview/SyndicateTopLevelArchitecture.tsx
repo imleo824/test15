@@ -32,7 +32,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
               <td className="py-6 px-5 align-middle border-l border-[#ebe8e1]">
                 <p className="text-[14.5px] text-[#262523] leading-[1.64]">
                   {highlightNumbers(
-                    "以[[强关联]]（同设备、卡、USDT 址、手机）为主、弱关联（同 C 段 IP、操作习惯）为辅向外串查，锁定各站主控、对打、包号与归集账号；再核对同局对打、全包与移分行为，[[关系与行为双命中后整批封控]]。"
+                    "以[[强关联]]（同设备、卡、USDT 地址、手机）为主、弱关联（同 C 段 IP、操作习惯）为辅向外串查，锁定各站主控、对打、包号与归集账号；再核对同局对打、全包与移分行为，[[关系与行为双命中后整批封控]]。"
                   )}
                 </p>
               </td>

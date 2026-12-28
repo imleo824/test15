@@ -24,15 +24,15 @@ const safetyProblems: ConciseStageBlock = {
     },
     {
       label: "信息分散且半脱敏外露",
-      text: "[[敏感信息未隔离]]，多页面及[[财务中台等独立系统]]各自维护，且部分敏感字段仍以半脱敏外露。",
+      text: "[[敏感信息未隔离]]，多页面及财务中台等独立系统各自维护，且部分敏感字段仍以半脱敏外露。",
     },
     {
-      label: "飞机易泄露难留痕",
-      text: "高敏审批依赖群聊、截图等线下方式，[[有泄密风险]]且[[难以溯源]]。",
+      label: "线下群易泄露难留痕",
+      text: "高敏审批依赖群聊、截图等线下方式，有泄密风险且[[难以溯源]]。",
     },
     {
       label: "缺少日常巡检",
-      text: "[[缺少独立巡检]]，越权查数与违规操作常在[[出事后才发现]]。",
+      text: "缺少独立巡检，越权查数与违规操作常在[[出事后才发现]]。",
     },
   ],
 };
@@ -146,7 +146,7 @@ const safetyScorecards: SafetyScorecard[] = [
         value: `${SECURITY_METRICS.disciplinePeople} 人 / ${SECURITY_METRICS.disciplineU}`,
       },
     ],
-    note: "敏感组日巡高敏操作，稽查组覆盖办公监控、忠诚度测试与 IM 告警，发现即[[按规处理]]。",
+    note: "敏感组日巡高敏操作，稽查组覆盖办公监控、忠诚度测试与 IM 告警，发现即按规处理。",
   },
 ];
 
@@ -389,7 +389,7 @@ export const SafetyComplianceSection: React.FC = () => {
             points: [],
           }}
           strategies={{
-            summary: "按「集中收口 + 全面收紧」推进[[敏感信息隔离]]、页面调权、半脱敏停显及跨系统规则统一。",
+            summary: "按「集中隔离 + 全面收紧」推进[[敏感信息隔离]]、页面调权、半脱敏停显及跨系统规则统一。",
             points: [],
           }}
           outcomes={{
@@ -457,7 +457,7 @@ export const SafetyComplianceSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: `敏感操作纳入日巡且未见泄露，全年稽查处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损 [[${SECURITY_METRICS.totalRecoveryU}]]；红利流水错派待增设发前二次校验。`,
+            summary: `敏感操作纳入日巡且未见泄露，全年稽查处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损罚没 [[${SECURITY_METRICS.totalRecoveryU}]]；红利流水错派待增设发前二次校验。`,
             points: [],
           }}
         />

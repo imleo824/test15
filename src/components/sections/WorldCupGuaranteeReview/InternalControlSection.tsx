@@ -19,14 +19,14 @@ const sensitiveMonitorRows = [
   {
     item: "红利类型错派",
     metric: "161 人",
-    trend: "涉及 3.73 万（环比 -89.83%）",
+    trend: "涉及 3.73 万（较 Q2 -89.83%）",
     detail: "[[日复核退回]]（Q2 基线 36.69 万）。",
     tone: "good" as const,
   },
   {
     item: "红利流水错派",
     metric: "1,142 人",
-    trend: "涉及 17.13 万（环比 +152%）",
+    trend: "涉及 17.13 万（较 Q2 +152%）",
     detail: "日复核已修正（Q2 基线 6.79 万），需优先增设[[发前二次校验]]。",
     tone: "alert" as const,
   },
@@ -40,7 +40,7 @@ const sensitiveMonitorRows = [
   {
     item: "用户信息修改",
     metric: "15,135 条",
-    trend: "错漏 192 条（环比 -22.58%）",
+    trend: "错漏 192 条（较 Q2 -22.58%）",
     detail: "[[核查漏记/错记条目]]（Q2 基线 248 条）。",
     tone: "neutral" as const,
   },
@@ -54,7 +54,7 @@ const sensitiveMonitorRows = [
   {
     item: "数据导出监测",
     metric: "43,087 次",
-    trend: "环比 -21.68% · 监测内未发现泄露",
+    trend: "较 Q2 -21.68% · 监测内未发现泄露",
     detail: "[[人工与系统双向复核]]（Q2 基线 55,017 次）。",
     tone: "good" as const,
   },
@@ -153,7 +153,7 @@ export const InternalControlSection: React.FC = () => {
         </ReportTableFrame>
         <p className="report-no-underline text-[13.5px] text-[#52504c] leading-[1.6] tabular-nums">
           {highlightNumbers(
-            `注：表内为 Q3 全项基准监测；Q4 重点指标继续回落——类型错派 118 人（${SECURITY_METRICS.bonusTypeQ4}）、流水错派 822 人（[[${SECURITY_METRICS.bonusFlowQ4}]]，环比 ${SECURITY_METRICS.bonusFlowDeltaPct}）、数据导出 ${SECURITY_METRICS.exportQ4.toLocaleString("en-US")} 次（监测内未发现泄露）。`
+            `注：表内为 Q3 全项基准监测；Q4 重点指标继续回落——类型错派 118 人（${SECURITY_METRICS.bonusTypeQ4}）、流水错派 822 人（[[${SECURITY_METRICS.bonusFlowQ4}]]，较 Q3 ${SECURITY_METRICS.bonusFlowDeltaPct}）、数据导出 ${SECURITY_METRICS.exportQ4.toLocaleString("en-US")} 次（监测内未发现泄露）。`
           )}
         </p>
       </div>
@@ -169,7 +169,7 @@ export const InternalControlSection: React.FC = () => {
         <div className="bg-transparent border-t border-t-[#141413] py-5 sm:py-6 space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-3 tabular-nums">
             <div className="text-[14.5px] font-semibold text-[#52504c]">
-              2026 全年稽查处理与挽损（U 计价）
+              2026 全年稽查处理与挽损罚没（U 计价）
             </div>
             <strong className="text-2xl sm:text-[28px] font-bold text-[#1a365d] tracking-tight leading-none">
               {SECURITY_METRICS.totalPunishedPeople} 人 · {SECURITY_METRICS.totalRecoveryU}

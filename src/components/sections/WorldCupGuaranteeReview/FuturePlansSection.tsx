@@ -52,8 +52,8 @@ const committedTracks: CommittedTrack[] = [
     ],
     goalHeadline: "系统主导 + 人工复核 + 打负可用",
     milestones: [
-      { quarter: "27 Q1", text: "[[系统审核与人工审核标准拉齐]]" },
-      { quarter: "27 Q2", text: "[[系统主导 + 人工复核 + 违规预警]]" },
+      { quarter: "27 Q1", text: "系统审核与人工审核[[标准拉齐]]" },
+      { quarter: "27 Q2", text: "[[系统主导]] + 人工复核 + 违规预警" },
       { quarter: "27 Q3", text: "[[打负识别模型]]投入可用" },
     ],
   },
@@ -68,8 +68,8 @@ const committedTracks: CommittedTrack[] = [
     ],
     goalHeadline: "按绑定查客户 · 按工单自动授权",
     milestones: [
-      { quarter: "27 Q1", text: "[[全站点沟通岗绑定扩面]]" },
-      { quarter: "27 Q2", text: "[[其他部门适用角色开启]]" },
+      { quarter: "27 Q1", text: "全站点沟通岗[[绑定扩面]]" },
+      { quarter: "27 Q2", text: "其他部门适用角色[[按需开启]]" },
       { quarter: "27 Q3", text: "[[按单开权]]（工单全面运行后开发）" },
     ],
   },
@@ -335,9 +335,9 @@ export const FuturePlansSection: React.FC = () => {
 
                           <ul className="space-y-1.5 text-[13.5px] text-[#262523] leading-[1.6]">
                             {track.actions.map((item, idx) => (
-                              <li key={idx} className="flex items-center gap-2 whitespace-nowrap">
+                              <li key={idx} className="flex items-baseline gap-2 leading-[1.58]">
                                 <span
-                                  className={`h-1.5 w-1.5 shrink-0 ${
+                                  className={`h-1.5 w-1.5 shrink-0 translate-y-[-1px] ${
                                     isPending ? "bg-[#52504c]" : "bg-[#1a365d]"
                                   }`}
                                   aria-hidden="true"
@@ -438,11 +438,7 @@ export const FuturePlansSection: React.FC = () => {
       {/* 5.3 持续更新：全篇清醒收尾——不盲目乐观，长期持续高速迭代 */}
       <div id="section-5.3" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title={
-            <span className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span>5.3 持续更新</span>            
-            </span>
-          }
+          title="5.3 持续更新"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={2} />}
         />
 
@@ -542,7 +538,7 @@ export const FuturePlansSection: React.FC = () => {
               <h4>前瞻观察：跟进 AI 实时算率、接管操作与暴力破解三类新风险</h4>
             </div>
             <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
-              以新技术演进为例 · 说明为何必须长期保持高速更新
+              以新技术演进为例 · 高频迭代的必要性
             </span>
           </div>
 

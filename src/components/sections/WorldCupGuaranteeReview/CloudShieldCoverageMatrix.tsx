@@ -295,7 +295,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           points: [],
         }}
         strategies={{
-          summary: `建立 [[7 类 × 17 维]]规则矩阵（${ASSETS.rulesQ4} 项策略、${ASSETS.paramsQ4} 项参数），同步覆盖 01–10 玩法作弊与 11–17 通用风险，实现低风险直出、高风险复核、[[强关联自动拦截]]。`,
+          summary: `建立 [[7 类 × 17 维]]规则矩阵（${ASSETS.rulesQ4} 条规则、${ASSETS.paramsQ4} 项参数），同步覆盖 01–10 玩法作弊与 11–17 通用风险，实现低风险直出、高风险复核、[[强关联自动拦截]]。`,
           points: [],
         }}
         outcomes={{
@@ -307,7 +307,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             },
             {
               label: "直出占比提高",
-              text: `系统直出由 1–8 月均值 ${SYSTEM_RELEASE.baselineAvgPct} 升至 [[${SYSTEM_RELEASE.currentPct}]]（${SYSTEM_RELEASE.deltaFromBaselinePp}），目标推至 75%–80%。`,
+              text: `系统直出由 1–8 月均值 ${SYSTEM_RELEASE.baselineAvgPct} 升至 [[${SYSTEM_RELEASE.currentPct}]]（${SYSTEM_RELEASE.deltaFromBaselinePp}），目标推至 ${SYSTEM_RELEASE.nearTargetPct}–${SYSTEM_RELEASE.farTargetPct}。`,
             },
           ],
         }}
@@ -438,7 +438,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                               : "px-1"
                           } align-stretch`}
                         >
-                          <div className="h-[408px]">
+                          <div className="h-[356px]">
                             {renderStatusCell(col.status, col.degree, true)}
                           </div>
                         </td>

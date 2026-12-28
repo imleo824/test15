@@ -116,7 +116,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
           <span>6.4%</span>
           <span>6.9%</span>
         </div>
-        <div className="col-span-5 sm:col-span-4 text-right">Q2 → Q3 环比</div>
+        <div className="col-span-5 sm:col-span-4 text-right">Q2 → Q3 变动</div>
       </div>
     </div>
   );
@@ -297,7 +297,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             <div className="text-[14px] font-medium text-[#52504c]">Q3 综合体育拦截率（Q2 为 6.50%）</div>
             <div className="flex items-baseline gap-2.5">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#1a365d] leading-none">6.60%</strong>
-              <span className="text-[13.5px] text-[#52504c]">环比 +0.10pp</span>
+              <span className="text-[13.5px] text-[#52504c]">较 Q2 +0.10pp</span>
             </div>
           </div>
         </div>

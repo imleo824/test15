@@ -531,7 +531,7 @@ export const PersonnelDistribution: React.FC = () => {
                   <span className="font-medium text-[#262523]">
                     清退构成{" "}
                     <span className="font-normal text-[#66635e] ml-1 whitespace-nowrap">
-                      外包：131 人 · 远程：19 人 · 低效：9 人
+                      外包 131 · 远程 19 · 低效 9
                     </span>
                   </span>
                   <span className="font-bold text-[#1a365d] whitespace-nowrap">
@@ -588,7 +588,7 @@ export const PersonnelDistribution: React.FC = () => {
                     <span className={site.emphasis ? "font-semibold text-[#141413]" : "font-medium text-[#262523]"}>
                       <span className="inline-block w-4">{site.name}</span>
                       <span className="font-normal text-[#66635e] ml-1.5">
-                        Q1：{site.q1} → Q4：{site.q4}
+                        Q1 {site.q1} → Q4 {site.q4}
                       </span>
                     </span>
                     <span

@@ -430,7 +430,7 @@ export const CloudShieldReportSection: React.FC = () => {
                 <span className="text-[#d6d3cc]" aria-hidden="true">|</span>
                 <span>
                   <span className="text-[#52504c] mr-1">综合风险</span>
-                  <span className="font-bold text-[#141413]">风险较高</span>
+                  <span className="font-bold text-[#141413]">较高</span>
                 </span>
               </div>
             </div>

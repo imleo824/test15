@@ -55,25 +55,25 @@ const agentOutcomes: ConciseStageBlock = {
       label: "线下操作转线上",
       status: "已解决",
       statusTone: "done",
-      text: "风控明细与原始数据[[全部接入页面]]，取消 [[Excel]] 补数与月底汇总。",
+      text: "风控明细与原始数据[[全部接入页面]]，取消 Excel 补数与月底汇总。",
     },
     {
       label: "系统随机派单",
       status: "已解决",
       statusTone: "done",
-      text: "实现[[随机分单与同代理不连审]]，[[改派限权并全程留痕]]。",
+      text: "实现[[随机分单与同代理不连审]]，改派限权并全程留痕。",
     },
     {
       label: "凑数刷子识别",
       status: "已支持",
       statusTone: "done",
-      text: "已支持自动识别[[业绩刷子与奖励刷子]]，[[关联维度待补齐]]。",
+      text: "已支持自动识别[[业绩刷子与奖励刷子]]，关联维度待补齐。",
     },
     {
       label: "隐蔽代理打负",
       status: "待解决",
       statusTone: "pending",
-      text: "已明确[[三类场景与五项维度]]，当前正处[[专项建模阶段]]。",
+      text: "已明确三类场景与五项维度，当前正处[[专项建模阶段]]。",
     },
   ],
 };
@@ -116,7 +116,7 @@ const processRows: ProcessTableRow[] = [
     status: "需完善",
     shortNote: "基础上线 · 需继续优化",
     problems: [
-      "原来[[没有系统审核]]，全靠人工逐条核对，[[耗时且尺度不一]]。",
+      "原来[[没有系统审核]]，全靠人工逐条核对，耗时且尺度不一。",
     ],
     actions: [
       "从 0 到 1 建立机审能力，围绕[[五项识别维度]]自动排查风险，[[逐步提升准确率]]。",
@@ -131,11 +131,11 @@ const processRows: ProcessTableRow[] = [
     shortNote: "线上留痕 · 补齐数据",
     problems: [
       "① 线下逐个记录每个代理下级的风控明细，月底人工汇总，[[耗时长且难回查]]；",
-      "② 线上已有审核数据不全，需另用 [[Excel]] 补充核验所需的原始数据。",
+      "② 线上已有审核数据不全，需另用 Excel 补充核验所需的原始数据。",
     ],
     actions: [
       "① 下级风控明细改由[[线上系统直接记录与留痕]]，[[取消月底人工汇总]]；",
-      "② 补齐审核所需原始数据并[[统一接入线上页面]]，不再依赖 [[Excel]] 导表补数。",
+      "② 补齐审核所需原始数据并[[统一接入线上页面]]，不再依赖 Excel 导表补数。",
     ],
     currentAndNext: "明细记录与基础数据缺失两项问题[[已完成改造]]。",
   },
@@ -151,7 +151,7 @@ const processRows: ProcessTableRow[] = [
       "预留[[机审与人审比对机制]]：将系统判定结论与人工实际结果逐单比对，系统判高危而人工放行的[[标记预警并复核]]。",
     ],
     currentAndNext:
-      "当前系统审核准确率尚不足以直接定性违规审核，待「02 系统审核」[[与人工判断标准一致]]后[[正式启用]]。",
+      "当前系统审核准确率尚不足以定性违规，待「02 系统审核」[[与人工判断标准一致]]后正式启用。",
   },
 ];
 
@@ -212,7 +212,7 @@ const agentProcessCols: AgentProcessCol[] = [
     title: "代理关联",
     group: "pending",
     status: 1,
-    desc: "排查代理间及上下级[[隐性关联链路]]，防范[[多线利益输送]]。",
+    desc: "排查代理间及上下级[[隐性关联链路]]，防范多线利益输送。",
   },
 ];
 
@@ -673,7 +673,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 <div className="py-2.5 pr-4 border-b border-[#141413] flex items-baseline justify-between gap-2">
                   <span className="text-[13px] font-semibold text-[#141413] tracking-[0.04em]">
                     识别维度（01–05）
-                  </span>              
+                  </span>
                 </div>
 
                 <div className="flex-1 flex flex-col divide-y divide-[#ebe8e1]">
@@ -778,7 +778,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 <div className="py-2.5 lg:pl-4 border-b border-[#141413] flex items-baseline justify-between gap-2">
                   <span className="text-[13px] font-semibold text-[#1a365d] tracking-[0.04em]">
                     三类识别场景
-                  </span>             
+                  </span>
                 </div>
 
                 <div className="flex-1 flex flex-col divide-y divide-[#ebe8e1]">
@@ -832,7 +832,7 @@ export const AgentCloudShieldSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "线下手工抄录与 [[Excel]] 补数脱离线上台账，月底汇总低效难回查。",
+            summary: "线下手工抄录与 Excel 补数脱离线上台账，月底汇总低效难回查。",
             points: [],
           }}
           strategies={{
@@ -865,7 +865,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: "[[待启动 · 机制已预留]]：待 [[02 系统审核]]准确率稳定对齐人工后正式启用。",
+            summary: "[[待启动 · 机制已预留]]：待 02 系统审核准确率稳定对齐人工后正式启用。",
             points: [],
           }}
         />
@@ -981,7 +981,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                   {negativePlayDimensions.map((dim) => (
                     <div
                       key={dim.step}
-                      className="grid grid-cols-1 sm:grid-cols-[204px_minmax(0,1fr)] gap-x-4 gap-y-1 py-3.5 items-baseline"
+                      className="grid grid-cols-1 sm:grid-cols-[216px_minmax(0,1fr)] gap-x-4 gap-y-1 py-3.5 items-baseline"
                     >
                       <div className="flex items-baseline gap-2 whitespace-nowrap">
                         <span className="text-[#141413] font-bold text-[13px]">

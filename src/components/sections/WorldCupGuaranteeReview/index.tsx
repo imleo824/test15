@@ -101,7 +101,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
                   label: "长期目标",
                   tone: "accent",
                   content: highlightNumbers(
-                    "抬升套利成本与暴露风险，推动迈向「[[稳定期]]」，让套利者不敢来，将资源集中给到[[潜力与优质客户]]。"
+                    "抬升套利成本与暴露风险，推动业务迈向「[[稳定期]]」，让套利者不敢来，将资源集中投向[[潜力与优质客户]]。"
                   ),
                 },
               ]}

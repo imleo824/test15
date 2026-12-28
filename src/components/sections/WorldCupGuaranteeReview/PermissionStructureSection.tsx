@@ -279,7 +279,7 @@ export const PermissionStructureSection: React.FC = () => {
           {/* 右：弹窗引出的简洁绑定与生效说明 */}
           <div className="min-w-0 space-y-4">
             <div className="text-[15px] font-bold text-[#141413]">
-              怎么绑定与生效？
+              绑定与生效机制
             </div>
 
             <div className="divide-y divide-[#ebe8e1] text-[13.5px] leading-[1.6]">
@@ -321,7 +321,7 @@ export const PermissionStructureSection: React.FC = () => {
                         {row.tag}
                       </td>
                       <td className="py-2 pl-2 pr-0 text-right text-[#52504c] whitespace-nowrap">
-                        {row.enabled ? "已开启" : "关闭"} · {row.note}
+                        {row.enabled ? "已开启" : "未开启"} · {row.note}
                       </td>
                     </tr>
                   ))}

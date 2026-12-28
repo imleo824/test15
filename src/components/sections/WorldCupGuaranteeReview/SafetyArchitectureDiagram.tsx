@@ -55,14 +55,14 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     pillars: [
       {
         ref: "01",
-        name: "分散信息集中收口",
+        name: "分散信息集中隔离",
         detail: "推进[[敏感信息隔离]]（风控已隔离）、多页面调权，并统一财务中台等独立系统标准。",
         isCore: true,
       },
       {
         ref: "02",
         name: "半脱敏全面收紧",
-        detail: "对[[风控信息、手机、卡号、姓名]]等半脱敏展示全面收紧，杜绝结合线索被「[[开盒]]」拼凑。",
+        detail: "对风控信息、手机、卡号、姓名等[[半脱敏展示全面收紧]]，杜绝结合线索被「开盒」拼凑。",
       },
     ],
     surfaceClass: "bg-[#fcfcfb] border-[#d6d3cc] border-l-[3px] border-l-[#52504c]",
@@ -118,7 +118,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
 
 const LAYER_BRIDGES = [
   { label: "源头卡死能查谁 → 再把分散的权限与敏感信息集中管起来", tone: "ink" as const },
-  { label: "后台集中收口 → 再严控流转渠道，杜绝群聊外泄", tone: "accent" as const },
+  { label: "后台集中管理 → 再严控流转渠道，杜绝群聊外泄", tone: "accent" as const },
   { label: "流转全程留痕 → 支撑专人巡检，震慑利用职务之便的持权人", tone: "accent" as const },
 ];
 

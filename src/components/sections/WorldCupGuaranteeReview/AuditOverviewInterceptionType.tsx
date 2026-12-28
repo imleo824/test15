@@ -254,7 +254,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                   contentStyle={chartTooltipStyle}
                   itemStyle={chartTooltipItemStyle}
                   formatter={(val: any, _n: any, props: any) => [
-                    `${Number(val).toFixed(2)} 万（占 ${props?.payload?.pct ?? ""} · 环比 ${props?.payload?.delta ?? ""} 万）`,
+                    `${Number(val).toFixed(2)} 万（占 ${props?.payload?.pct ?? ""} · 较 Q2 ${props?.payload?.delta ?? ""} 万）`,
                     "Q3 拦截额",
                   ]}
                 />
@@ -277,7 +277,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                           fontWeight={row.top3 ? 700 : 500}
                           fontFamily="var(--font-sans, sans-serif)"
                         >
-                          {row.q3.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}万 ({row.pct})
+                          {row.q3.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })} 万 ({row.pct})
                         </text>
                       );
                     }}

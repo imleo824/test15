@@ -67,7 +67,7 @@ export const StrategicPanoramaDiagram: React.FC = () => {
                 </span>
               </div>
               <div className="text-[13.5px] text-[#262523] leading-[1.58]">
-                {highlightNumbers("只看拦截量 → 看[[每单质效]]")}
+                {highlightNumbers("只盯拦截 → [[每单质效]]")}
               </div>
             </div>
             <div className="py-3 border-b border-[#f0ede6] flex flex-col gap-1.5">
@@ -89,7 +89,7 @@ export const StrategicPanoramaDiagram: React.FC = () => {
                 </span>
               </div>
               <div className="text-[13.5px] text-[#262523] leading-[1.58]">
-                {highlightNumbers("只盯审核 → [[兼顾平台安全]]")}
+                {highlightNumbers("只盯审核 → [[平台安全]]")}
               </div>
             </div>
             <div className="pt-3 flex flex-col gap-1.5">
@@ -178,7 +178,7 @@ export const StrategicPanoramaDiagram: React.FC = () => {
                 </span>
               </div>
               <div className="text-[13.5px] text-[#52504c] leading-[1.58]">
-                规则 {ASSETS.rulesQ1} → {ASSETS.rulesQ4} · 参数 {ASSETS.paramsQ1} → {ASSETS.paramsQ4} 
+                规则 {ASSETS.rulesQ1} → {ASSETS.rulesQ4} · 参数 {ASSETS.paramsQ1} → {ASSETS.paramsQ4}
               </div>
             </div>
           </div>
@@ -213,7 +213,7 @@ export const StrategicPanoramaDiagram: React.FC = () => {
               <div className="flex items-center h-[22px] shrink-0">
                 <span className="font-bold text-[#141413] text-[14px] leading-none">3.0 代理云盾</span>
               </div>
-              <p>从 0 到 1 构建代理云盾体系，完善防串通派单与佣金风险管控闭环</p>
+              <p>从 0 到 1 构建代理云盾体系，完善防串通派单与佣金风险管控流程</p>
             </div>
             <div className="pt-3 flex flex-col gap-1.5">
               <div className="flex items-center h-[22px] shrink-0">
@@ -275,7 +275,7 @@ export const StrategicPanoramaDiagram: React.FC = () => {
               </div>
               <p>
                 迈向「<strong className="text-[#1a365d]">稳定期</strong>
-                」，套利者不敢来、来即被发现，把资源更多给到优质客户
+                」，套利者不敢来、来即被发现，把资源集中投向优质客户
               </p>
             </div>
 
@@ -293,7 +293,7 @@ export const StrategicPanoramaDiagram: React.FC = () => {
               <div className="flex items-center h-[22px] shrink-0">
                 <span className="text-[14px] font-bold text-[#141413] leading-none">新型风险</span>
               </div>
-              <p>保持体系高速更新，跟进 AI 算率、接管与破解三类新风险，切忌盲目乐观</p>
+              <p>保持体系高频迭代，跟进 AI 算率、接管与破解三类新风险，切忌盲目乐观</p>
             </div>
           </div>
         </div>

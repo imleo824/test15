@@ -56,7 +56,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
           points: [],
         }}
         strategies={{
-          summary: "建立「01 预警上标 → 02 C 端规则 → 03 B 端直连 → 04 TY 专审 → 05 分级处置 → 06 操盘复盘」流程，[[当日写回规则]]。",
+          summary: "建立「01 预警上标 → 02 C 端策略 → 03 B 端策略 → 04 体育专审 → 05 分级处置 → 06 操盘复盘」流程，[[当日写回规则]]。",
           points: [],
         }}
         outcomes={{
@@ -307,7 +307,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
                 → 核验百家赔差与危险球延迟窗口
               </text>
               <text x="828" y="388" textAnchor="start" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                → 当天写回 01–03 预警及 C/B 端策略（兼顾体验与风险拦截）
+                → 当日写回 01–03 预警及 C/B 端策略（兼顾体验与风险拦截）
               </text>
             </g>
           </svg>
@@ -353,7 +353,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             <div className="py-3.5 space-y-1">
               <div className="font-bold text-[#141413]">06 操盘复盘（当日写回）</div>
               <div className="text-[#262523]">早盘抽水 8/10 · 每日复查误漏单</div>
-              <div className="text-[#1a365d] font-semibold">当天写回 01–03 规则</div>
+              <div className="text-[#1a365d] font-semibold">当日写回 01–03 规则</div>
             </div>
           </div>
         </div>

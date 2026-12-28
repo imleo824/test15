@@ -40,12 +40,12 @@ const agentGovernancePillars = [
   {
     index: "02",
     name: "原始数据补齐",
-    detail: "补齐审核所需原始数据并接入页面，[[不再依赖 Excel 导表]]",
+    detail: "补齐审核所需原始数据并接入页面，不再依赖 Excel 导表",
   },
   {
     index: "03",
     name: "跨站数据关联",
-    detail: "[[汇总多站点]]设备、IP、资金与行为数据，支撑关联识别",
+    detail: "汇总多站点设备、IP、资金与行为数据，支撑[[关联识别]]",
   },
   {
     index: "04",
@@ -246,7 +246,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
             <p className="text-[13px] leading-[1.64] text-[#52504c]">
               <span className="font-semibold text-[#141413] mr-2">改造前问题</span>
               {highlightNumbers(
-                "人工逐条核对且[[尺度不一]]，跨站[[重复凑数]]与隐蔽打负行为难识别。"
+                "人工逐条核对且尺度不一，跨站[[重复凑数与隐蔽打负]]难识别。"
               )}
             </p>
           </div>
@@ -296,7 +296,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
             <p className="text-[13px] leading-[1.64] text-[#52504c]">
               <span className="font-semibold text-[#141413] mr-2">改造前问题</span>
               {highlightNumbers(
-                "风控明细依赖[[线下记录与月底汇总]]，审核原始数据不全，需用 [[Excel 导表补数]]。"
+                "风控明细依赖[[线下记录与月底汇总]]，审核原始数据不全，需用 Excel 导表补数。"
               )}
             </p>
           </div>

@@ -44,7 +44,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
       {/* 统一视图：全宽放大四阶段双柱演进图 + 正上方对应位置直接引出 8.0pp 构成说明 */}
       <div className="report-module-stack">
         <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1.5 pb-1 text-[12.5px] sm:text-[13px] text-[#52504c] border-b border-[#ebe8e1]">
-          <span className="font-semibold text-[#141413]">IBCS 演进图例（实绩 vs 规划）</span>
+          <span className="font-semibold text-[#141413]">图例（实绩 vs 规划）</span>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 bg-[#262523] inline-block shrink-0" aria-hidden="true" />

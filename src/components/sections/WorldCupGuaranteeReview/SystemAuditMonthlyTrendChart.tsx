@@ -238,7 +238,7 @@ const renderCustomLegend = () => (
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
       <span className="w-4 border-t border-dashed border-[#52504c] inline-block my-auto" />
-      <span>差错基线（1–8 月 0.147% / Q4 {QUALITY_METRICS.sysRateQ4.toFixed(3)}%）</span>
+      <span>差错基线（1–8 月均值 0.147% · Q4 {QUALITY_METRICS.sysRateQ4.toFixed(3)}%）</span>
     </div>
   </div>
 );
@@ -246,10 +246,10 @@ const renderCustomLegend = () => (
 export const SystemAuditMonthlyTrendChart: React.FC = () => {
   return (
     <ReportChartCard
-      title={`1–8 月均值 ${SYSTEM_RELEASE.baselineAvgPct}，最新系统直出升至 ${SYSTEM_RELEASE.currentPct}，同期差错率降至 0.064%`}
+      title={`系统直出由 1–8 月均值 ${SYSTEM_RELEASE.baselineAvgPct} 升至 ${SYSTEM_RELEASE.currentPct}，差错率降至 0.064%`}
       hideTopRule
       description={highlightNumbers(
-        `系统出单比例由 26 年 1–8 月均值 ${SYSTEM_RELEASE.baselineAvgPct}（精确 ${SYSTEM_RELEASE.baselineAvgExactPct}）升至最新 [[${SYSTEM_RELEASE.currentPct}]]（${SYSTEM_RELEASE.deltaFromBaselinePp}），同期月度质检差错率由 1 月 0.351% 降至 12 月 [[0.064%]]。`
+        `增幅 [[${SYSTEM_RELEASE.deltaFromBaselinePp}]]（精确基线 ${SYSTEM_RELEASE.baselineAvgExactPct}）；月度质检差错率由 1 月 0.351% 压降至 12 月 [[0.064%]]。`
       )}
       bodyHeight="h-auto"
       footnote={highlightNumbers(

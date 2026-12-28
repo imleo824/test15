@@ -246,7 +246,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               <div className="text-[#52504c]">初审人 ≠ 复审人，后台工单 100% 留痕核验。</div>
             </div>
             <div className="py-4 sm:pl-5 space-y-1">
-              <div className="font-bold text-[#141413]">终局 · 放行或截停降损</div>
+              <div className="font-bold text-[#141413]">结果 · 放行或截停降损</div>
               <div className="text-[#52504c]">确认无误出款；驳回则在放款前直接降损并同步复盘。</div>
             </div>
           </div>
@@ -273,7 +273,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.64]">
             {highlightNumbers(
-              "注：持续复盘命中复审的订单，统计最终确认违规的玩家占比（即[[识别准确率]]）；稳定达到 [[≥ 70%]] 后，逐步跳过人工复审并由系统强制挂起。"
+              "注：持续复盘命中复审的订单，统计最终确认违规的玩家占比（即[[违规识别准确率]]）；稳定达到 [[≥ 70%]] 后，逐步跳过人工复审并由系统强制挂起。"
             )}
           </p>
         </div>
@@ -353,8 +353,8 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                 ≥ 70%
               </div>
               <div className="text-[13px] font-semibold text-[#141413] leading-snug">
-                识别出错准确率
-              </div>        
+                违规识别准确率
+              </div>
               <div className="hidden lg:flex items-center w-full pt-2" aria-hidden="true">
                 <span className="h-[1.5px] flex-1 bg-[#1a365d]" />
                 <span className="w-0 h-0 border-y-[4.5px] border-y-transparent border-l-[7px] border-l-[#1a365d]" />
@@ -376,7 +376,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   事前拦截
                 </div>
                 <p className="text-[13.5px] text-[#edf2f7] leading-[1.58]">
-                  系统直接<strong className="font-bold text-[#fcfcfb]">强制挂起</strong>，直转<strong className="font-bold text-[#fcfcfb]">高级别角色处理</strong>。
+                  系统直接<strong className="font-bold text-[#fcfcfb]">强制挂起</strong>，直转<strong className="font-bold text-[#fcfcfb]">高级别角色处理</strong>
                 </p>
               </div>
               <div className="pt-2.5 border-t border-[#fcfcfb]/25 space-y-1.5 text-[12.5px]">

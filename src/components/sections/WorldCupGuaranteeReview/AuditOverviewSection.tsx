@@ -19,7 +19,7 @@ export const AuditOverviewSection: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "标准尺度依赖个人、水平参差不齐，缺少[[统一必经审核步骤]]，易跳步漏查并推高人工差错。",
+          summary: "审核尺度依赖个人、水平参差不齐，缺少[[统一必经审核步骤]]，易跳步漏查并推高人工差错。",
           points: [],
         }}
         strategies={{
@@ -27,7 +27,7 @@ export const AuditOverviewSection: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "禁用、上标、备注、扣款及通用查询等工具已上线；必经流程覆盖部分环节，[[补齐 100%]] 为下阶段重点。",
+          summary: "禁用、上标、备注、扣款及通用查询等工具已上线；必经流程覆盖部分环节，下阶段重点[[补齐至 100%]]。",
           points: [],
         }}
       />

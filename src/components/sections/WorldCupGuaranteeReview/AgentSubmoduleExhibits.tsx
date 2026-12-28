@@ -155,15 +155,15 @@ export const AgentDispatchExhibit: React.FC = () => {
         {/* 移动端简洁步骤 */}
         <div className="md:hidden border-t border-t-[#141413] border-b border-b-[#d6d3cc] divide-y divide-[#eeebe4] text-[13.5px]">
           <div className="py-3 flex justify-between gap-3">
-            <span className="font-bold text-[#141413]">1. 连审隔离</span>
+            <span className="font-bold text-[#141413]">01 连审隔离</span>
             <span className="text-[#52504c] text-right">屏蔽上期经办人</span>
           </div>
           <div className="py-3 flex justify-between gap-3">
-            <span className="font-bold text-[#1a365d]">2. 随机派单</span>
+            <span className="font-bold text-[#1a365d]">02 随机派单</span>
             <span className="text-[#52504c] text-right">合格在岗池内随机抽取</span>
           </div>
           <div className="py-3 flex justify-between gap-3">
-            <span className="font-bold text-[#141413]">3. 改派留痕</span>
+            <span className="font-bold text-[#141413]">03 改派留痕</span>
             <span className="text-[#52504c] text-right">授权管理角色操作并记原因</span>
           </div>
         </div>
@@ -249,7 +249,7 @@ export const AgentManualAuditExhibit: React.FC = () => {
             审单、补数与台账合在同一页面，取消 Excel 导表与月底汇总
           </span>
           <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">
-            将「导表补数 + 线下抄录 + 月底汇总」改为同一线上页面完成
+            前后作业链路对照
           </span>
         </div>
 
@@ -362,7 +362,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
             比对接口已预留，待机审准确率达标后启用高危放行预警
           </span>
           <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">
-            比对网关接口已就绪
+            02 机审 × 03 人审 · 双轨比对
           </span>
         </div>
 

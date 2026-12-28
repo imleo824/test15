@@ -27,7 +27,7 @@ const governanceCategories = [
     name: "日常讨论群",
     status: "已收紧",
     isDone: true,
-    measure: "控制进群和发言权限，仅作日常沟通，[[禁止在群内发送风控单据]]。",
+    measure: "控制进群和发言权限，仅作日常沟通，[[禁止在群内传递风控单据]]。",
   },
   {
     id: "03",
@@ -41,7 +41,7 @@ const governanceCategories = [
     name: "低敏咨询群",
     status: "待配合切换",
     isDone: false,
-    measure: "不含敏感信息的催单核对，[[待对接方工单上线后迁出并关群]]（排期 [[27 Q1]]）。",
+    measure: "不含敏感信息的催单核对，[[待对接方工单上线后迁出并关群]]（排期 27 Q1）。",
   },
 ];
 

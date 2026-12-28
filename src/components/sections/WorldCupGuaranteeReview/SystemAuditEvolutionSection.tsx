@@ -100,7 +100,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "优质单耗时", delta: "-7.75 分", value: "8.00 分 → 0.25 分" },
       { label: "折合秒数", delta: "自动放行", value: "480 秒 → 15 秒" },
     ],
-    note: "云盾[[自动校验低风险单直放]]，省去[[人工排队与核验耗时]]。",
+    note: "低风险单由系统自动校验放行，省去[[人工排队与核验耗时]]。",
   },
   {
     index: "03",
@@ -132,14 +132,14 @@ const outcomeScorecards: OutcomeScorecard[] = [
       {
         label: "规则参数",
         delta: `+162.3% · ${ASSETS.rulesQ1 + ASSETS.paramsQ1} → ${ASSETS.rulesQ4 + ASSETS.paramsQ4}`,
-        value: `${ASSETS.rulesQ4} 条规则 · ${ASSETS.paramsQ4} 参数`,
+        value: `${ASSETS.rulesQ4} 条规则 · ${ASSETS.paramsQ4} 项参数`,
       },
     ],
     note: "流程线上运行并按周校准，将经验固化为[[可复用规则与参数]]。",
   },
   {
     index: "05",
-    title: "灵活（实时适配生效）",
+    title: "灵活（后台动态调参）",
     accentClass: "text-[#141413]",
     headline: "实时生效",
     rows: [

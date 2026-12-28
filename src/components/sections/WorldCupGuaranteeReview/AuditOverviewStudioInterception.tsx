@@ -181,7 +181,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
           <div className="text-[14px] font-medium text-[#52504c]">7–9 月工作室拦截总额</div>
           <div className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">4,504.27 万</div>
           <div className="text-[13.5px] text-[#52504c] pt-0.5">
-            {highlightNumbers("Q1–Q2 月均约 1,380 万；Q4 降至约 [[3,920 万]]（环比 -13.0%）")}
+            {highlightNumbers("Q1–Q2 月均约 1,380 万；Q4 降至约 [[3,920 万]]（较 7–9 月 -13.0%）")}
           </div>
         </div>
         <div className="space-y-1 py-4 sm:py-0 sm:px-6">
@@ -300,7 +300,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                   <div className="h-2.5 flex-1 bg-[#eeebe4]">
                     <div className={`h-full ${cat.color}`} style={{ width: `${Math.max(cat.share, 2)}%` }} />
                   </div>
-                  <span className="text-[12px] text-[#52504c] shrink-0">{cat.y4Share}</span>
+                  <span className="text-[12.5px] text-[#52504c] shrink-0">{cat.y4Share}</span>
                 </div>
               </div>
             ))}

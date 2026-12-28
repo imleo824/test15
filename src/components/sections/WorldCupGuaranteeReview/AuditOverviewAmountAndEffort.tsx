@@ -132,7 +132,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
           legend={
             <ReportChartLegend
               items={[
-                { label: "Q1–Q2 基线（2.41/2.72 亿）", color: ibcsColors.baseline, shape: "rect" },
+                { label: "Q1–Q2 基线（2.41 / 2.72 亿）", color: ibcsColors.baseline, shape: "rect" },
                 { label: "Q3 峰值（2.98 亿）", color: ibcsColors.peak, shape: "rect" },
                 { label: "Q4 实绩（2.48 亿）", color: ibcsColors.actual, shape: "rect" },
               ]}

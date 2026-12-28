@@ -522,7 +522,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       title="整体差错率降 47.7%，人工审核仍有较大提升空间"
       hideTopRule
       description={highlightNumbers(
-        "整体差错率与差错额同步向好，[[人工审核仍有较大提升空间]]。"
+        `整体差错率由 ${QUALITY_METRICS.rateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.rateQ4.toFixed(3)}%]]，差错额由 ${QUALITY_METRICS.amountQ1.toFixed(2)} 百万降至 [[${QUALITY_METRICS.amountQ4.toFixed(2)} 百万]]；人工差错率仍为 0.788%。`
       )}
       legend={
         <ReportChartLegend

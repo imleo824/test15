@@ -11,6 +11,7 @@ import {
 
 interface MetricLedgerRow {
   metricName: string;
+  unit: string;
   q1Value: string;
   q2Value: string;
   q3Value: string;
@@ -42,6 +43,7 @@ const dimensions: DimensionBlock[] = [
     metrics: [
       {
         metricName: "在职人数",
+        unit: "人",
         q1Value: String(HEADCOUNT.q1),
         q2Value: String(HEADCOUNT.q2),
         q3Value: String(HEADCOUNT.q3),
@@ -54,6 +56,7 @@ const dimensions: DimensionBlock[] = [
       },
       {
         metricName: "人均单量",
+        unit: "单",
         q1Value: fmtComma(PER_CAPITA_ORDERS.q1),
         q2Value: fmtComma(PER_CAPITA_ORDERS.q2),
         q3Value: fmtComma(PER_CAPITA_ORDERS.q3),
@@ -78,6 +81,7 @@ const dimensions: DimensionBlock[] = [
     metrics: [
       {
         metricName: "单均时长",
+        unit: "分",
         q1Value: TIMING_METRICS.overallQ1.toFixed(2),
         q2Value: "4.05",
         q3Value: "4.07",
@@ -90,6 +94,7 @@ const dimensions: DimensionBlock[] = [
       },
       {
         metricName: "人工均长",
+        unit: "分",
         q1Value: TIMING_METRICS.manualQ1.toFixed(2),
         q2Value: "8.75",
         q3Value: "9.26",
@@ -109,6 +114,7 @@ const dimensions: DimensionBlock[] = [
     metrics: [
       {
         metricName: "差错比例",
+        unit: "%",
         q1Value: QUALITY_METRICS.rateQ1.toFixed(3),
         q2Value: QUALITY_METRICS.rateQ2.toFixed(3),
         q3Value: QUALITY_METRICS.rateQ3.toFixed(3),
@@ -127,6 +133,7 @@ const dimensions: DimensionBlock[] = [
       },
       {
         metricName: "差错金额",
+        unit: "百万",
         q1Value: QUALITY_METRICS.amountQ1.toFixed(2),
         q2Value: QUALITY_METRICS.amountQ2.toFixed(2),
         q3Value: QUALITY_METRICS.amountQ3.toFixed(2),
@@ -153,6 +160,7 @@ const dimensions: DimensionBlock[] = [
     metrics: [
       {
         metricName: "流程规则",
+        unit: "条",
         q1Value: String(ASSETS.rulesQ1),
         q2Value: "33",
         q3Value: "46",
@@ -164,6 +172,7 @@ const dimensions: DimensionBlock[] = [
       },
       {
         metricName: "风控参数",
+        unit: "项",
         q1Value: String(ASSETS.paramsQ1),
         q2Value: "62",
         q3Value: "94",
@@ -409,14 +418,14 @@ const coreConcepts: ConceptShiftItem[] = [
               拦截额 = (提款 + 红利) × <span className="text-[#141413] font-bold underline decoration-[#52504c] underline-offset-4">套利规模↓</span> ×{" "}
               <span className="text-[#1a365d] font-bold">风控质量↑</span>
             </strong>
-            ；{highlightNumbers("[[前两项不可控]]，质量高套利应减少，[[单看拦截额易失真]]。")}
+            ；{highlightNumbers("[[前两项不可控]]，风控质量高，套利应随之减少，[[单看拦截额易失真]]。")}
           </>
         ),
       },
       {
         num: "02",
         label: "时长要看整体",
-        text: "时长是全盘结果；复杂单不宜压缩人工时长，通过[[系统直出]]拉低整体均长。",
+        text: "复杂单不宜硬压人工时长，应通过[[系统直出]]拉低整体均长。",
       },
       {
         num: "03",
@@ -460,12 +469,12 @@ const coreConcepts: ConceptShiftItem[] = [
     name: "从盯审核，改为平台安全",
     fromLabel: "盯审核",
     toLabel: "平台安全",
-    problemTitle: "仅盯审核单个部门[[存在跨边界盲区]]，过往安全措施分散且偏重事后补救。",
+    problemTitle: "仅盯审核部门[[存在跨边界盲区]]，过往措施分散且偏重事后补救。",
     whyPoints: [
       {
         num: "01",
         label: "跨部门存在盲区",
-        text: "原管理范围[[仅限审核部门]]，各部门各自维护，[[跨边界缺少统筹]]。",
+        text: "原管理范围[[仅限审核条线]]，各部门各自维护，[[跨边界缺少统筹]]。",
       },
       {
         num: "02",
@@ -475,7 +484,7 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "03",
         label: "缺少日常检查",
-        text: "缺少日常独立巡检与越权拦截，通常[[事后才追责]]。",
+        text: "缺少日常独立巡检与越权拦截，常在[[事后才追责]]。",
       },
     ],
     nowPractice:
@@ -487,7 +496,7 @@ const coreConcepts: ConceptShiftItem[] = [
     name: "从单点救火，改为体系思维",
     fromLabel: "单点救火",
     toLabel: "体系思维",
-    problemTitle: "头痛医头、[[点状补漏]]只能应急，同类风险[[反复发生且难复用]]。",
+    problemTitle: "头痛医头、点状补漏只能应急，同类风险[[反复发生且难复用]]。",
     whyPoints: [
       {
         num: "01",
@@ -523,7 +532,7 @@ const difficultyFactors = [
     dimension: "多站点运营",
     tag: "识别更难",
     highlight: "跨站多账号并行，关联识别难度更高",
-    body: "多站同时运营，同人在不同站点与账号之间进行套利。相比单站模式，[[跨站核查难度与时长压力成倍上升]]，需额外解决跨站关联、数据割裂与规则口径统一问题。",
+    body: "多站同时运营，同人在不同站点与账号间套利。相比单站模式，[[跨站核查难度与时长压力成倍上升]]，需额外解决跨站关联、数据割裂与规则口径统一问题。",
   },
   {
     index: "03",
@@ -702,10 +711,10 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-2.5">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers("受高体量、多站点与多轨红利叠加影响，风控复杂度高于一般平台；全年减员后依托 [[Q4 云盾直出]]实现[[人效、时长、质量]]同步改善，并固化规则与流程资产。")}
+            {highlightNumbers("受高体量、多站点与多轨红利叠加影响，风控复杂度高于一般平台；全年减员后依托 [[Q4 云盾直出]]实现[[人效、时长、质量]]同步改善，一并固化规则与流程资产。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
-            {highlightNumbers("注：后续仍需[[持续末位淘汰]]、[[出款前复审]]与[[强制统一审核流程]]，以[[压降人工差错率]]。")}
+            {highlightNumbers("注：后续仍需持续末位淘汰、出款前复审与强制统一审核流程，以[[压降人工差错率]]。")}
           </p>
         </div>
 
@@ -755,7 +764,7 @@ export const AnnualSummarySection: React.FC = () => {
                   <th className="report-sticky-col py-2.5 pl-0 pr-3 text-left align-bottom font-semibold text-[#52504c] w-[10%]">
                     维度
                   </th>
-                  <th className="py-2.5 px-3 text-left align-bottom font-semibold text-[#52504c] w-[14%]">
+                  <th className="py-2.5 px-3 text-left align-bottom font-semibold text-[#52504c] w-[16%]">
                     指标名称
                   </th>
                   <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-center align-bottom font-semibold text-[#1a365d] w-[14%]">
@@ -764,13 +773,13 @@ export const AnnualSummarySection: React.FC = () => {
                       Q1 → Q4
                     </span>
                   </th>
-                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[10%]">
+                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[9%]">
                     <span>变化</span>
                     <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
                       Q1 → Q4
                     </span>
                   </th>
-                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[11%]">
+                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[10%]">
                     <span>幅度</span>
                     <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
                       Q1 → Q4
@@ -836,7 +845,10 @@ export const AnnualSummarySection: React.FC = () => {
                             </td>
                           )}
                           <td className="py-4 px-3 text-left text-[#262523] font-medium whitespace-nowrap">
-                            {m.metricName}
+                            <span>{m.metricName}</span>
+                            <span className="ml-1.5 text-[12.5px] font-normal text-[#66635e]">
+                              ({m.unit})
+                            </span>
                           </td>
                           <td className="border-l border-l-[#ebe8e1] py-3 pl-4 pr-3 text-center whitespace-nowrap">
                             <TrendSparkline
@@ -950,7 +962,7 @@ export const AnnualSummarySection: React.FC = () => {
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">资产口径</dt>
               <dd className="text-[#52504c]">
-                {highlightNumbers("单位：项。公式：[[流程规则]] = 已上线运行的风控策略与流程规则总数；[[风控参数]] = 已接入风控系统、支持配置与调整的参数总数。")}
+                {highlightNumbers("单位：流程规则为条，风控参数为项。公式：[[流程规则]] = 已上线运行的风控策略与流程规则总数；[[风控参数]] = 已接入风控系统、支持配置与调整的参数总数。")}
               </dd>
             </div>
           </dl>

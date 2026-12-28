@@ -122,7 +122,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "高危及体育电竞单 [[100% 定向专审]]，人均在途 ≤3 单、高危单 [[10 分钟内完结]]，兼顾质量与时长。",
+          summary: "高危及体育电竞单 [[100% 定向专审]]，人均在途 ≤ 3 单、高危单 [[10 分钟内完结]]，兼顾质量与时长。",
           points: [],
         }}
       />
@@ -131,7 +131,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       <div className="space-y-3 tabular-nums">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="text-[16px] sm:text-[16.5px] font-bold text-[#141413]">
-            67% 低风险订单系统直出（0.25 分），33% 人工订单按五项条件随机派单
+            67.0% 低风险订单系统直出（0.25 分），33.0% 人工订单按五项条件随机派单
           </span>
           <span className="text-[13.5px] text-[#52504c]">
             最新结构 · 清退外包后 100% 场地全职专岗
