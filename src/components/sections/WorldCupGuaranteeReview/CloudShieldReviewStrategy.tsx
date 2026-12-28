@@ -381,7 +381,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               </div>
               <div className="pt-2.5 border-t border-[#fcfcfb]/25 space-y-1.5 text-[12.5px]">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[#dbe4f0]">不再需要</span>
+                  <span className="text-[#dbe4f0]">降低投入</span>
                   <span className="font-semibold text-[#fcfcfb]">事后质检 · 事前复审</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-2">

@@ -705,7 +705,7 @@ export const AnnualSummarySection: React.FC = () => {
             {highlightNumbers("受高体量、多站点与多轨红利叠加影响，风控复杂度高于一般平台；全年减员后依托 [[Q4 云盾直出]]实现[[人效、时长、质量]]同步改善，并固化规则与流程资产。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
-            {highlightNumbers("注：后续仍需落实末位淘汰、[[出款前复审]]与[[强制统一审核流程]]，继续压降人工差错。")}
+            {highlightNumbers("注：后续仍需[[持续末位淘汰]]、[[出款前复审]]与[[强制统一审核流程]]，以[[压降人工差错率]]。")}
           </p>
         </div>
 
