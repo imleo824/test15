@@ -9,8 +9,8 @@ const coreProcessRows = [
     id: "01",
     stage: "预警上标",
     status: "重构" as const,
-    before: "提款到门槛才查，不跨站比对，群内手动报备上下标",
-    now: "提款前[[自动打标]]并标出跨站同伙，全部转入[[后台工单]]审批",
+    before: "提款到门槛才查，群内手动报备上下标",
+    now: "提款前针对超额、野鸡等[[自动打标]]，全部转入[[后台工单]]审批",
   },
   {
     id: "02",
@@ -422,7 +422,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
         <div className="lg:hidden bg-[#fcfcfb] divide-y divide-[#ebe8e1]">
           <div className="p-4">
             <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">01 预警上标</div>
-            <div className="text-[15px] font-bold text-[#141413] mt-0.5">提款前自动扫描打标 · 跨站标出同伙</div>
+            <div className="text-[15px] font-bold text-[#141413] mt-0.5">提款前自动打标（超额、野鸡等）</div>
           </div>
 
           <div className="p-4 flex items-center gap-3">

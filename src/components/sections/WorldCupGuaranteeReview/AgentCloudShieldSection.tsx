@@ -673,7 +673,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#262523]">
                 <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
                   <AgentHarveyBall status={2} size={13} />
-                  <span>支持（已上线）</span>
+                  <span>成熟（已上线）</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-[#141413]">
                   <AgentHarveyBall status={1} size={13} />
@@ -735,7 +735,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                         >
                           <AgentHarveyBall status={col.status} size={13} />
                           <span className="text-[12.5px] font-semibold leading-none whitespace-nowrap">
-                            {isSupported ? "支持" : "可优"}
+                            {isSupported ? "成熟" : "可优"}
                           </span>
                         </div>
                       </div>

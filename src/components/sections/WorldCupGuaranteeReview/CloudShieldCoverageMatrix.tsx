@@ -23,7 +23,7 @@ type GameTechKey =
  * - "none": 暂不涉及（—）
  * - "pending": 暂未覆盖（○ 待增）
  * - 1: 支持可优（◐ 可优）
- * - 2: 支持可用（● 支持）
+ * - 2: 成熟可用（● 成熟）
  */
 type CoverageStatus = "none" | "pending" | 1 | 2;
 
@@ -251,7 +251,7 @@ const MatrixLegend: React.FC = () => (
       <span className="inline-flex h-4 w-4 items-center justify-center bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb]">
         <HarveyBall status={2} size={10} />
       </span>
-      <span>支持</span>
+      <span>成熟</span>
     </span>
     <span className="inline-flex items-center gap-1.5 text-[#34557d]">
       <span className="inline-flex h-4 w-4 items-center justify-center bg-[#34557d] border border-[#34557d] text-[#fcfcfb]">
@@ -305,7 +305,7 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
     <div className="h-full w-full bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
       <HarveyBall status={2} size={isPillar ? 20 : 15} />
       <span className="text-[12px] font-semibold leading-none tabular-nums whitespace-nowrap">
-        {typeof degree === "number" ? `${degree}%` : "支持"}
+        {typeof degree === "number" ? `${degree}%` : "成熟"}
       </span>
     </div>
   );
@@ -356,7 +356,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           <div className="report-thesis-rule space-y-2.5">
             <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
               {highlightNumbers(
-                "[[常规套利手段难以绕过]]；跨站、跨馆及无关联等边界场景仍需持续补齐。"
+                "[[常规套利手段难以绕过]]，但在跨站、跨馆及无关联等边界极端场景仍需持续补齐优化。"
               )}
             </p>
             <ReportBubbleList
@@ -374,7 +374,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                   label: "成熟度拆分",
                   tone: "accent",
                   content: highlightNumbers(
-                    `支持 ${MATRIX_STATS.support} 项（${MATRIX_STATS.supportPct}）、[[可优 ${MATRIX_STATS.optimizable} 项（${MATRIX_STATS.optimizablePct}）]]、待增 ${MATRIX_STATS.pending} 项（${MATRIX_STATS.pendingPct}）`
+                    `成熟 ${MATRIX_STATS.support} 项（${MATRIX_STATS.supportPct}）、[[可优 ${MATRIX_STATS.optimizable} 项（${MATRIX_STATS.optimizablePct}）]]、待增 ${MATRIX_STATS.pending} 项（${MATRIX_STATS.pendingPct}）`
                   ),
                 },
               ]}

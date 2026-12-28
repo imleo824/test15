@@ -7,8 +7,8 @@ const sportsProcessRows = [
   {
     id: "01",
     stage: "预警上标",
-    before: "缺少赛前预警与跨站自动打标，依赖人工在群内零散报备",
-    now: "早盘/滚球抽水 8/10、限额提前分级；赛前 [[5/3/1h]] 盘口预警，提款前自动打标",
+    before: "缺少赛前预警与自动打标，依赖人工在群内零散报备",
+    now: "早盘/滚球抽水 8/10、限额提前分级；赛前 [[5/3/1h]] 盘口预警，提款前针对超额、野鸡等自动打标",
   },
   {
     id: "02",
@@ -317,7 +317,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
         <div className="lg:hidden divide-y divide-[#ebe8e1]">
           <div className="py-3.5">
             <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">01 预警上标</div>
-            <div className="text-[15.5px] font-bold text-[#141413] mt-1">赛前 5/3/1h 盘口预警 · 提款前自动打标</div>
+            <div className="text-[15.5px] font-bold text-[#141413] mt-1">赛前 5/3/1h 盘口预警 · 提款前自动打标（超额、野鸡等）</div>
           </div>
 
           <div className="py-3.5">

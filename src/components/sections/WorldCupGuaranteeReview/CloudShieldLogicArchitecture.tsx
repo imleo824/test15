@@ -16,7 +16,7 @@ const strategyPillars = [
   {
     ref: "01",
     name: "上标策略",
-    detail: "提款前[[自动打标]]，跨站提前标出关联同伙",
+    detail: "提款前针对超额、野鸡等[[自动打标]]",
   },
   {
     ref: "02",
