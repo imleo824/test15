@@ -171,7 +171,7 @@ export const PermissionStructureSection: React.FC = () => {
                         : "border-transparent text-[#66635e] hover:text-[#1a365d]"
                     }`}
                   >
-                    查 player_01（已绑定）
+                    查 player_14（已绑定）
                   </button>
                 </div>
               </div>
@@ -191,7 +191,7 @@ export const PermissionStructureSection: React.FC = () => {
                   <div className="flex items-center gap-2 text-[12.5px]">
                     <div className="flex items-center gap-2 border border-[#d6d3cc] bg-[#fcfcfb] px-3 py-1.5 w-44 text-[#262523]">
                       <Search className="w-3.5 h-3.5 text-[#66635e] shrink-0" />
-                      <span>{isBlocked ? "player_02" : "player_01"}</span>
+                      <span>{isBlocked ? "player_02" : "player_14"}</span>
                     </div>
                     <div className="border border-[#d6d3cc] bg-[#f5f3ef] px-3 py-1.5 text-[#52504c] font-medium">
                       查询
@@ -226,7 +226,7 @@ export const PermissionStructureSection: React.FC = () => {
                           ))
                         ) : (
                           <tr>
-                            <td className="py-3 pl-3 pr-2 font-semibold text-[#141413]">player_01</td>
+                            <td className="py-3 pl-3 pr-2 font-semibold text-[#141413]">player_14</td>
                             <td className="py-3 px-2 font-semibold text-[#1a365d]">WH1011</td>
                             <td className="py-3 px-2">陈*宇</td>
                             <td className="py-3 px-2 hidden sm:table-cell text-[#52504c]">137****6109</td>

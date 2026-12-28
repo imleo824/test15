@@ -108,7 +108,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
   return (
     <section id="section-2.3" className="scroll-mt-18 report-module-stack">
       <ReportSectionHeader
-        title="2.3 云盾体系：系统派单"
+        title="2.3 系统派单"
         rightContent={<SectionTrail nodes={CLOUD_SHIELD_NODES} currentIndex={2} />}
       />
 
@@ -128,20 +128,21 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       />
 
       {/* 派单分流比例示意（进单 100% → 系统直出 / 人工复核池 → 专审队列随机派发） */}
-      <div className="space-y-3 tabular-nums">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <span className="text-[16px] sm:text-[16.5px] font-bold text-[#141413]">
-            67.0% 低风险订单系统直出（0.25 分），33.0% 人工订单按五项条件随机派单
-          </span>
-          <span className="text-[13.5px] text-[#52504c]">
+      <div className="report-module-stack tabular-nums">
+        <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <div className="flex flex-wrap items-baseline gap-2.5">
+            <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
+            <h4>67.0% 低风险系统直出（0.25 分），33.0% 人工按五维随机派单</h4>
+          </div>
+          <span className="text-[13px] sm:text-[14px] text-[#52504c]">
             最新结构 · 清退外包后 100% 场地全职专岗
           </span>
         </div>
 
-        <div className="bg-transparent py-5 border-t border-t-[#141413] border-b border-[#d6d3cc]">
+        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5">
           <svg
             viewBox="0 0 960 116"
-            className="w-full h-auto block select-none"
+            className="hidden md:block w-full h-auto select-none"
             role="img"
             aria-label="进单分流示意：100% 进单经过云盾规则初筛后，67% 进入系统自动直出放行，33% 进入人工复核池，通过五维匹配随机派发给专审与常规全职队列，在途上限 6 单且规避连审"
           >
@@ -212,25 +213,42 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               10 分钟内完结
             </text>
           </svg>
+
+          <div className="md:hidden grid grid-cols-1 gap-3 text-[14px]">
+            <div className="pb-3 border-b border-[#ebe8e1] flex items-baseline justify-between gap-3">
+              <span className="font-bold text-[#141413]">提款审单入口 · 100.0%</span>
+              <span className="text-[13px] text-[#52504c]">经系统风险评分分流</span>
+            </div>
+            <div className="pb-3 border-b border-[#ebe8e1] space-y-1">
+              <div className="font-bold text-[#1a365d]">67.0% 低风险 → 系统自动直出（0.25 分）</div>
+              <div className="text-[#52504c]">规则直连场馆核验放行，免人工排队</div>
+            </div>
+            <div className="space-y-1">
+              <div className="font-bold text-[#141413]">33.0% 疑难/高危 → 五维匹配 → 专审/常规池</div>
+              <div className="text-[#52504c]">在途均 ≤ 3 单、高危 10 分钟内完结，跳过同代上笔经办人</div>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* 五维动态匹配核心因子（订单侧 3 维 + 人员侧 2 维） */}
-      <div className="space-y-5">
-        <div className="space-y-1.5 pb-1">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="text-[16px] font-bold text-[#141413]">
-              按订单 3 项 + 人员 2 项条件匹配，高危单定向派给专审骨干
-            </span>
-            <span className="text-[14px] text-[#52504c] tabular-nums">
-              <span className="text-[#1a365d] font-semibold">01–03 订单侧</span>
-              <span className="mx-2 text-[#d6d3cc]">/</span>
-              <span className="text-[#141413] font-semibold">04–05 人员侧</span>
-            </span>
+      <div className="report-module-stack">
+        <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <div className="flex flex-wrap items-baseline gap-2.5">
+            <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">02</span>
+            <h4>订单 3 项特征 × 人员 2 项状态匹配，高危单定向派专审骨干</h4>
           </div>
-          <p className="text-[15px] text-[#262523] leading-[1.72]">
+          <span className="text-[13px] sm:text-[14px] text-[#52504c] tabular-nums">
+            <span className="text-[#1a365d] font-semibold">01–03 订单侧</span>
+            <span className="mx-2 text-[#d6d3cc]">/</span>
+            <span className="text-[#141413] font-semibold">04–05 人员侧</span>
+          </span>
+        </div>
+
+        <div className="report-thesis-rule">
+          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "综合订单金额、风险、专长与人员负载、历史准确率：高危单派[[骨干保质量]]，常规单派[[空闲全职保效率]]，合格池内随机派单防固定对接。"
+              "按金额与风险优先锁定[[具备专审资质且在途 ≤ 6 单]]的全职人员：高危重质、常规重效，并在合格池内[[随机派单、跳过同代理上一经办人]]。"
             )}
           </p>
         </div>
@@ -307,12 +325,13 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       </div>
 
       {/* 极简派单举例表格：覆盖 5 类典型场景 */}
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <span className="text-[16px] font-bold text-[#141413]">
-            五类订单派单示例：高危派专审骨干，常规派空闲全职
-          </span>
-          <span className="text-[14px] text-[#52504c]">
+      <div className="report-module-stack">
+        <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <div className="flex flex-wrap items-baseline gap-2.5">
+            <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">03</span>
+            <h4>五类订单派单演算：高危派专审骨干，常规派空闲全职</h4>
+          </div>
+          <span className="text-[13px] sm:text-[14px] text-[#52504c]">
             模拟演算示例 · 表中「准确率」为历史无差错率示例值
           </span>
         </div>

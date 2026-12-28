@@ -160,7 +160,7 @@ interface SafetyTrendPanel {
 const safetyTrendPanels: SafetyTrendPanel[] = [
   {
     index: "01",
-    title: "后台导出两季连降 30.2%（55,017 → 38,400 次）",
+    title: `数据导出两季连降 30.2%（55,017 → 38,400 次）`,
     accentClass: "text-[#1a365d]",
     quarterlyTrend: {
       unit: "次",
@@ -185,7 +185,7 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
   },
   {
     index: "02",
-    title: "红利类型错派大降 92.8%，流水错派待增二次校验",
+    title: "红利类型错派降 92.8%，流水错派待增二次校验",
     accentClass: "text-[#1a365d]",
     quarterlyTrend: {
       unit: "万元",
@@ -208,7 +208,7 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
   },
   {
     index: "03",
-    title: `L3 稽查全年处分 ${SECURITY_METRICS.totalPunishedPeople} 人，挽损罚没 ${SECURITY_METRICS.totalRecoveryU}`,
+    title: `L3 稽查全年处分 ${SECURITY_METRICS.totalPunishedPeople} 人，挽损罚没分布`,
     accentClass: "text-[#141413]",
     quarterlyTrend: {
       unit: "U",
@@ -339,16 +339,15 @@ export const SafetyComplianceSection: React.FC = () => {
       {/* 4.1 L0 源头控制 · 权限模式升级 */}
       <section id="section-4.1" className="scroll-mt-18 report-module-stack">
         <ReportSectionHeader
-          title={
-            <span className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span>4.1 L0 源头控制</span>
-              <span className="text-[14.5px] sm:text-[15.5px] font-medium text-[#52504c]">
-                基于实际工作内容定范围，在源头直接不让查无关客户
-              </span>
-            </span>
-          }
+          title="4.1 L0 源头控制"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={0} />}
         />
+
+        <div className="report-thesis-rule">
+          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+            {highlightNumbers("基于实际工作内容定范围，从源头限制员工查询[[非归属无关客户]]。")}
+          </p>
+        </div>
 
         <SubsectionBriefStrip
           problems={{
@@ -372,16 +371,15 @@ export const SafetyComplianceSection: React.FC = () => {
       {/* 4.2 L1 敏感信息治理 · 跨体系收口与权限收紧 */}
       <section id="section-4.2" className="scroll-mt-18 report-module-stack">
         <ReportSectionHeader
-          title={
-            <span className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span>4.2 L1 信息管理</span>
-              <span className="text-[14.5px] sm:text-[15.5px] font-medium text-[#52504c]">
-                集中隔离分散信息、调整页面权限并收紧半脱敏展示
-              </span>
-            </span>
-          }
+          title="4.2 L1 信息管理"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={1} />}
         />
+
+        <div className="report-thesis-rule">
+          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+            {highlightNumbers("集中隔离分散敏感信息、收紧页面权限并停显[[半脱敏外露字段]]。")}
+          </p>
+        </div>
 
         <SubsectionBriefStrip
           problems={{
@@ -404,16 +402,15 @@ export const SafetyComplianceSection: React.FC = () => {
       {/* 4.3 L2 流转管控 · 风控工单治理 */}
       <section id="section-4.3" className="scroll-mt-18 report-module-stack">
         <ReportSectionHeader
-          title={
-            <span className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span>4.3 L2 流转管控</span>
-              <span className="text-[14.5px] sm:text-[15.5px] font-medium text-[#52504c]">
-                管住流转渠道，不让敏感信息随便传输和外泄
-              </span>
-            </span>
-          }
+          title="4.3 L2 流转管控"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={2} />}
         />
+
+        <div className="report-thesis-rule">
+          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+            {highlightNumbers("收口群聊与截图流转渠道，高敏审批[[全部转入后台工单留痕]]。")}
+          </p>
+        </div>
 
         <SubsectionBriefStrip
           problems={{
@@ -436,16 +433,15 @@ export const SafetyComplianceSection: React.FC = () => {
       {/* 4.4 L3 独立监督 · 专职角色巡检 */}
       <section id="section-4.4" className="scroll-mt-18 report-module-stack">
         <ReportSectionHeader
-          title={
-            <span className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span>4.4 L3 独立监督</span>
-              <span className="text-[14.5px] sm:text-[15.5px] font-medium text-[#52504c]">
-                靠专人巡检形成震慑，重点盯防持权人员利用职务之便违规
-              </span>
-            </span>
-          }
+          title="4.4 L3 独立监督"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={3} />}
         />
+
+        <div className="report-thesis-rule">
+          <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+            {highlightNumbers("设独立专职内控团队日巡与稽查，重点盯防[[持权人员利用职务之便违规]]。")}
+          </p>
+        </div>
 
         <SubsectionBriefStrip
           problems={{

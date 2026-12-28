@@ -10,7 +10,7 @@ export const SpecialProjectsSection: React.FC = () => {
   return (
     <section id="section-2.6" className="scroll-mt-18 report-module-stack">
       <ReportSectionHeader
-        title="2.6 云盾体系：重点专项"
+        title="2.6 重点专项"
         rightContent={<SectionTrail nodes={CLOUD_SHIELD_NODES} currentIndex={5} />}
       />
 

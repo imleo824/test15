@@ -45,7 +45,7 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "年内提报需求【待补充】个、上线【待补充】个；云盾体系于 Q4 [[正式投用]]，[[人效、时长、质量、资产与灵活度]]五项能力均有突破。",
+    "年内提报需求【待补充】个、上线【待补充】个；会员云盾于 Q4 [[正式投用]]，[[人效、时长、质量、资产与灵活度]]五项能力均有突破。",
   points: [
     {
       label: "策略需求",
@@ -146,6 +146,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
     title: "灵活（后台动态调参）",
     accentClass: "text-[#141413]",
     headline: "实时生效",
+    headlineSizeClass: "text-[22px] xl:text-[24px]",
     rows: [
       { label: "风控尺度", delta: "动态可调", value: "适配不同阶段目标" },
       { label: "出单比例", delta: "参数切换", value: "调整后实时生效" },
@@ -236,22 +237,22 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         includeNextFocus={false}
       />
 
-      {/* 2.1 云盾体系：审核流程 */}
+      {/* 2.1 会员云盾：审核流程 */}
       <CloudShieldTopLevelFramework />
 
-      {/* 2.2 云盾体系：初审策略 */}
+      {/* 2.2 会员云盾：人工初审 */}
       <CloudShieldCoverageMatrix />
 
-      {/* 2.3 云盾体系：系统派单 */}
+      {/* 2.3 会员云盾：系统派单 */}
       <CloudShieldDispatchStrategy />
 
-      {/* 2.4 云盾体系：人工审核 */}
+      {/* 2.4 会员云盾：人工审核 */}
       <AuditOverviewSection />
 
-      {/* 2.5 云盾体系：复审策略 */}
+      {/* 2.5 会员云盾：人工复审 */}
       <CloudShieldReviewStrategy />
 
-      {/* 2.6 云盾体系：专项升级 */}
+      {/* 2.6 会员云盾：专项升级 */}
       <SpecialProjectsSection />
     </div>
   );

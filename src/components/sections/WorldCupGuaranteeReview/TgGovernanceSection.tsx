@@ -2,6 +2,7 @@ import React from "react";
 import { highlightNumbers, L2_GOVERNANCE_NODES } from "./utils";
 import { SECURITY_METRICS } from "./reportMetrics";
 import {
+  ReportSubmoduleHeader,
   ReportSubsectionHeader,
   SectionTrail,
 } from "../../ReportSections";
@@ -91,14 +92,10 @@ export const TgGovernanceSection: React.FC = () => {
         <div className="space-y-7">
           {/* 上：线下群分类处置（标题落于纸面，与下方源头减单视觉统一） */}
           <div className="space-y-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="text-[16px] font-bold text-[#141413]">
-                线下群分类处置
-              </span>
-              <span className="text-[13.5px] text-[#52504c] tabular-nums">
-                3 类已完成 · 1 类待配合切换
-              </span>
-            </div>
+            <ReportSubmoduleHeader
+              title="线下群分类处置"
+              rightContent="3 类已完成 · 1 类待配合切换"
+            />
             <div className="bg-[#fcfcfb] border-t border-t-[#141413] border-b border-[#d6d3cc] divide-y divide-[#eeebe4]">
               {governanceCategories.map((cat) => (
                 <div
@@ -128,9 +125,10 @@ export const TgGovernanceSection: React.FC = () => {
 
           {/* 下：从源头减少单量（等高双栏对照） */}
           <div className="space-y-3">
-            <div className="text-[16px] font-bold text-[#141413]">
-              从源头减少单量，避免新增冗余工单
-            </div>
+            <ReportSubmoduleHeader
+              title="从源头减少单量，避免新增冗余工单"
+              rightContent="2 项源头治本机制"
+            />
             <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
               {sourceFixes.map((item) => (
                 <div

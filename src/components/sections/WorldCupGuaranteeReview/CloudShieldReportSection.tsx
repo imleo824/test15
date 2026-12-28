@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Check, ChevronRight, RotateCcw, X } from "lucide-react";
+import { Check, RotateCcw, X } from "lucide-react";
 
 const winLossRows = [
   {
@@ -330,13 +330,6 @@ const DimensionTitleRow: React.FC<{
       <span>
         <span className="text-[#1a365d] mr-1.5">{index}</span>
         {title}
-      </span>
-      <span
-        aria-hidden="true"
-        className="inline-flex items-center gap-0.5 text-[12px] font-medium text-[#1a365d]/85"
-      >
-        <span>详情</span>
-        <ChevronRight className="w-3 h-3" strokeWidth={2} />
       </span>
     </div>
     <button

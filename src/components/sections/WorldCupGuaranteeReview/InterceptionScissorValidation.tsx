@@ -1,33 +1,36 @@
 import React from "react";
+import { ReportChartLegend } from "../../ReportSections";
 
 export const InterceptionScissorValidation: React.FC = () => {
   return (
     <div className="report-module-stack">
+      <div className="report-thesis-rule">
+        <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+          风险高点阶段已过、漏控差持续收窄，套利成本明显抬升，推动整体由「成熟期」迈向「
+          <strong className="font-bold text-[#1a365d]">稳定期：套利者不敢来，来即被发现</strong>
+          」，将资源集中投向潜力与优质客户。
+        </p>
+      </div>
+
       {/* 定性阶段演进示意图（纯白档案纸面 + 单一普鲁士蓝重点） */}
       <div className="report-exhibit-band flex flex-col gap-4 border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5 sm:py-6 bg-[#fcfcfb]">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-x-6 gap-y-2.5 pb-3.5 border-b border-[#ebe8e1]">
-          <p className="flex-1 text-[15.5px] sm:text-[16.5px] text-[#141413] leading-[1.72] font-medium">
-            风险高点阶段已过、漏控差持续收窄，套利成本明显抬升，推动整体由「成熟期」迈向「<span className="font-bold text-[#1a365d]">稳定期：套利者不敢来，来即被发现</span>」，将资源集中投向潜力与优质客户。
-          </p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] font-medium text-[#52504c] shrink-0">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="inline-block w-4 border-t-[1.5px] border-dashed border-[#9c968c]" aria-hidden="true" />
-              <span>业务规模</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="inline-block w-4 border-t-[1.5px] border-dashed border-[#141413]" aria-hidden="true" />
-              <span>客观套利</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="inline-block w-4 border-t-2 border-[#1a365d]" aria-hidden="true" />
-              <span>实际拦截（当前主线）</span>
-            </span>
-          </div>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pb-2.5 border-b border-[#ebe8e1]">
+          <h5 className="report-exhibit-title">
+            风险高点已过，实际拦截持续贴近客观套利上限
+          </h5>
+          <ReportChartLegend
+            compact
+            items={[
+              { label: "业务规模", color: "#9c968c", shape: "dashed-line" },
+              { label: "客观套利", color: "#141413", shape: "dashed-line" },
+              { label: "实际拦截（当前主线）", color: "#1a365d", shape: "line" },
+            ]}
+          />
         </div>
 
         <svg
           viewBox="0 0 1000 330"
-          className="w-full h-auto select-none block bg-[#fcfcfb]"
+          className="hidden md:block w-full h-auto select-none bg-[#fcfcfb]"
           role="img"
           aria-label="风控阶段收敛定性示意图：不含实测数值刻度，分发展期、成熟期、稳定期三个阶段，展示原来位置、当前位置与目标方向的相对演进关系。"
         >
@@ -208,6 +211,30 @@ export const InterceptionScissorValidation: React.FC = () => {
             </text>
           </g>
         </svg>
+
+        <div className="md:hidden divide-y divide-[#ebe8e1] text-[14px]">
+          <div className="py-3 space-y-1">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-bold text-[#52504c]">发展期 · 2025 及以前</span>
+              <span className="text-[12px] font-semibold text-[#52504c]">原来位置</span>
+            </div>
+            <p className="text-[#52504c]">人力逐笔追堵，实际拦截与客观套利差值较宽。</p>
+          </div>
+          <div className="py-3 space-y-1">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-bold text-[#1a365d]">成熟期 · 2026 年内</span>
+              <span className="text-[12px] font-bold text-[#1a365d]">当前位置</span>
+            </div>
+            <p className="text-[#141413]">阶段高点已过并回落，漏控差逐步收窄。</p>
+          </div>
+          <div className="py-3 space-y-1">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-bold text-[#1a365d]">稳定期 · 2027 年起</span>
+              <span className="text-[12px] font-bold text-[#1a365d]">目标方向</span>
+            </div>
+            <p className="text-[#262523]">实际拦截贴近基准，保持低风险日常运行。</p>
+          </div>
+        </div>
 
         <div className="flex justify-end pt-1">
           <span className="text-[12.5px] font-medium text-[#52504c]">

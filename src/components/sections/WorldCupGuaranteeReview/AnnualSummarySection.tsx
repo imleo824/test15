@@ -345,7 +345,7 @@ const TrendSparkline: React.FC<{
           }
           textAnchor="middle"
           fill="#52504c"
-          fontSize={11}
+          fontSize={11.5}
           fontWeight={600}
           fontFamily="var(--font-sans, sans-serif)"
           paintOrder="stroke fill"
@@ -362,7 +362,7 @@ const TrendSparkline: React.FC<{
           y={points[3].y + 3}
           textAnchor="end"
           fill="#1a365d"
-          fontSize={11}
+          fontSize={11.5}
           fontWeight={600}
           fontFamily="var(--font-sans, sans-serif)"
           paintOrder="stroke fill"

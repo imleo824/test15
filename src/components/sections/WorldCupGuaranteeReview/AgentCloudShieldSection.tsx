@@ -123,7 +123,7 @@ const processRows: ProcessTableRow[] = [
       "原来[[没有系统审核]]，全靠人工逐条核对，耗时且尺度不一。",
     ],
     actions: [
-      "从 0 到 1 建立机审能力，围绕[[五项识别维度]]自动排查风险，[[逐步提升准确率]]。",
+      "新建机审规则能力，围绕[[五项识别维度]]自动排查风险，[[持续提升准确率]]。",
     ],
     currentAndNext:
       "已支持识别[[两类刷子]]；继续校准提升准确率，达标后[[逐步替代常规人工审核]]。",
@@ -147,7 +147,7 @@ const processRows: ProcessTableRow[] = [
     step: "04",
     stage: "佣金复审",
     status: "待启动",
-    shortNote: "依赖 02 达标后启用",
+    shortNote: "02 达标后启用",
     problems: [
       "漏审、错放或人为违规放行等问题，仅依赖人工抽查[[难以及时发现]]。",
     ],
@@ -377,7 +377,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "已建成纯线上多环节流程，明显降低[[违规与信息泄露风险]]。",
+              "系统派单与人工审核全流程已转入线上留痕；[[佣金复审]]待系统审核达标后正式启用。",
             points: [],
           }}
         />
@@ -654,7 +654,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           strategies={{
-            summary: "从 0 到 1 搭建[[系统审核]]能力，围绕 01–05 五项维度自动识别风险，逐步替代人工核对。",
+            summary: "新建[[系统审核]]能力，围绕 01–05 五项维度自动识别风险，逐步替代人工核对。",
             points: [],
           }}
           outcomes={{

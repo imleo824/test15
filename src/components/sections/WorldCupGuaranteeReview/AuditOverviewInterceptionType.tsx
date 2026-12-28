@@ -385,6 +385,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
             <tbody className="tabular-nums">
               {tableData.map((row, idx) => {
                 const isMainSports = row.sports_pct && parseFloat(row.sports_pct) > 30;
+                const isMainAgent = row.agent_pct && parseFloat(row.agent_pct) > 30;
                 return (
                   <tr key={idx}>
                     <td className="py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">{row.site}</td>
@@ -392,8 +393,8 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                     <td className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">{row.q2_pct}</td>
                     <td className="py-2.5 px-1.5 text-right font-semibold text-[#141413]">{row.q3_amt}</td>
                     <td className="py-2.5 pl-1.5 pr-4 text-right font-semibold text-[#141413]">{row.q3_pct}</td>
-                    <td className="py-2.5 px-1.5 text-right text-[#262523]">{row.agent_amt}</td>
-                    <td className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">{row.agent_pct}</td>
+                    <td className={`py-2.5 px-1.5 text-right ${isMainAgent ? "font-semibold text-[#1a365d]" : "text-[#262523]"}`}>{row.agent_amt}</td>
+                    <td className={`py-2.5 pl-1.5 pr-4 text-right ${isMainAgent ? "font-semibold text-[#1a365d]" : "text-[#52504c]"}`}>{row.agent_pct}</td>
                     <td className={`py-2.5 px-1.5 text-right ${isMainSports ? "font-semibold text-[#141413]" : "text-[#262523]"}`}>{row.sports_amt}</td>
                     <td className={`py-2.5 pl-1.5 pr-4 text-right ${isMainSports ? "font-semibold text-[#141413]" : "text-[#52504c]"}`}>{row.sports_pct}</td>
                     <td className="py-2.5 px-1.5 text-right text-[#262523]">{row.bonus_amt}</td>

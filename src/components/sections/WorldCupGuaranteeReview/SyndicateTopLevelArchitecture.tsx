@@ -21,7 +21,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 <div className="space-y-1.5">
                   <div className="text-[15px] font-bold text-[#141413] leading-[1.5] tabular-nums">
                     <span className="text-[#1a365d] font-semibold mr-1.5">01</span>
-                    有关联团伙：硬证据跨站串查
+                    有关联团伙：强弱关联跨站串查
                   </div>
                   <div className="text-[12.5px] font-semibold text-[#1a365d]">
                     已有且稳定运行

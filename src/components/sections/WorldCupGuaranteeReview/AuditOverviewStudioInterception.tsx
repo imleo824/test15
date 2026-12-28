@@ -296,11 +296,11 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                     </span>
                   </span>
                 </div>
-                <div className="flex items-center gap-2.5">
-                  <div className="h-2.5 flex-1 bg-[#eeebe4]">
+                <div className="flex flex-col sm:grid sm:grid-cols-[minmax(0,1fr)_172px] sm:items-center gap-1 sm:gap-3">
+                  <div className="h-2.5 w-full bg-[#eeebe4]">
                     <div className={`h-full ${cat.color}`} style={{ width: `${Math.max(cat.share, 2)}%` }} />
                   </div>
-                  <span className="text-[12.5px] text-[#52504c] shrink-0">{cat.y4Share}</span>
+                  <span className="text-[12.5px] text-[#52504c] sm:text-right whitespace-nowrap">{cat.y4Share}</span>
                 </div>
               </div>
             ))}

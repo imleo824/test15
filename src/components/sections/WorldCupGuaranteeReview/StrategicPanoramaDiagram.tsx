@@ -207,13 +207,13 @@ export const StrategicPanoramaDiagram: React.FC = () => {
               <div className="flex items-center h-[22px] shrink-0">
                 <span className="font-bold text-[#141413] text-[14px] leading-none">2.0 会员云盾</span>
               </div>
-              <p>建成会员云盾体系，实现低风险直出与高风险人工复核</p>
+              <p>建成会员云盾，实现低风险直出与高风险人工复核</p>
             </div>
             <div className="py-3 border-b border-[#f0ede6] flex flex-col gap-1.5">
               <div className="flex items-center h-[22px] shrink-0">
                 <span className="font-bold text-[#141413] text-[14px] leading-none">3.0 代理云盾</span>
               </div>
-              <p>建成代理云盾体系，上线随机防串通派单与佣金机审</p>
+              <p>建成代理云盾，上线随机防串通派单与佣金机审</p>
             </div>
             <div className="pt-3 flex flex-col gap-1.5">
               <div className="flex items-center h-[22px] shrink-0">

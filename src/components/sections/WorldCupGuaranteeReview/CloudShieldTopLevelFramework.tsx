@@ -53,7 +53,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
   return (
     <div id="section-2.1" className="scroll-mt-18 report-module-stack">
       <ReportSectionHeader
-        title="2.1 云盾体系：审核流程"
+        title="2.1 审核流程"
         rightContent={<SectionTrail nodes={CLOUD_SHIELD_NODES} currentIndex={0} />}
       />
 
@@ -67,7 +67,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "已建成纯线上多环节流程，明显降低[[违规与信息泄露风险]]。",
+          summary: "提款审核 [[6 项环节已全部转入线上]]运行，每周复盘 [[500+ 样本]]校准规则，消除群聊与人工交接泄密隐患。",
           points: [],
         }}
       />
@@ -402,16 +402,16 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             {/* ==================== 第六步：06 复盘校准节点 (主流程下方独立节点，无连线穿插) ==================== */}
             <g>
               <rect x="24" y="352" width="1684" height="62" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <text x="48" y="388" textAnchor="start" fill="#1a365d" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="52" y="388" textAnchor="start" fill="#1a365d" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 06 复盘校准
               </text>
-              <text x="192" y="388" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <text x="245" y="388" textAnchor="start" fill="#141413" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 每周 500+ 通过 / 拒绝 / 预警样本回溯归因
               </text>
-              <text x="630" y="388" textAnchor="start" fill="#52504c" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="745" y="388" textAnchor="start" fill="#52504c" fontSize="14" fontFamily="var(--font-sans, sans-serif)">
                 → 动态校准风险分阈值、派单权重与新套利特征
               </text>
-              <text x="1158" y="388" textAnchor="start" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1275" y="388" textAnchor="start" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 → 灰度验证并同步更新 01–05 规则
               </text>
             </g>
@@ -498,46 +498,46 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
       </div>
       </div>
 
-        {/* 六步流程改造明细对照表 */}
-        <ReportTableFrame>
-          <table className="report-standard-table report-standard-table--compact report-standard-table--dense w-full text-left border-collapse min-w-[760px]">
-            <thead>
-              <tr>
-                <th className="w-[13%]">核心流程</th>
-                <th className="w-[9%]">状态</th>
-                <th className="w-[31%]">原来做法</th>
-                <th className="w-[47%]">现在机制</th>
+      {/* 六步流程改造明细对照表 */}
+      <ReportTableFrame>
+        <table className="report-standard-table report-standard-table--compact report-standard-table--dense w-full text-left border-collapse min-w-[760px]">
+          <thead>
+            <tr>
+              <th className="w-[13%]">核心流程</th>
+              <th className="w-[9%]">状态</th>
+              <th className="w-[31%]">原来做法</th>
+              <th className="w-[47%]">现在机制</th>
+            </tr>
+          </thead>
+          <tbody className="tabular-nums">
+            {coreProcessRows.map((row) => (
+              <tr key={row.id}>
+                <td className="align-top font-bold text-[#141413] whitespace-nowrap">
+                  <span className="text-[#1a365d] font-semibold text-[14px] mr-1.5">
+                    {row.id}
+                  </span>
+                  {row.stage}
+                </td>
+                <td
+                  className={`align-top whitespace-nowrap ${
+                    row.status === "新增"
+                      ? "font-semibold text-[#1a365d]"
+                      : "font-medium text-[#52504c]"
+                  }`}
+                >
+                  {row.status}
+                </td>
+                <td className="text-[#52504c] align-top leading-[1.6]">
+                  {highlightNumbers(row.before)}
+                </td>
+                <td className="text-[#141413] align-top leading-[1.6]">
+                  {highlightNumbers(row.now)}
+                </td>
               </tr>
-            </thead>
-            <tbody className="tabular-nums">
-              {coreProcessRows.map((row) => (
-                <tr key={row.id}>
-                  <td className="align-top font-bold text-[#141413] whitespace-nowrap">
-                    <span className="text-[#1a365d] font-semibold text-[14px] mr-1.5">
-                      {row.id}
-                    </span>
-                    {row.stage}
-                  </td>
-                  <td
-                    className={`align-top whitespace-nowrap ${
-                      row.status === "新增"
-                        ? "font-semibold text-[#1a365d]"
-                        : "font-medium text-[#52504c]"
-                    }`}
-                  >
-                    {row.status}
-                  </td>
-                  <td className="text-[#52504c] align-top leading-[1.6]">
-                    {highlightNumbers(row.before)}
-                  </td>
-                  <td className="text-[#141413] align-top leading-[1.6]">
-                    {highlightNumbers(row.now)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </ReportTableFrame>
+            ))}
+          </tbody>
+        </table>
+      </ReportTableFrame>
     </div>
   );
 };

@@ -1,5 +1,5 @@
 import React from "react";
-import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
+import { ReportSectionHeader, ReportSubsectionHeader, SectionTrail } from "../../ReportSections";
 import { highlightNumbers, FUTURE_PLAN_NODES } from "./utils";
 import { HEADCOUNT, TIMING_METRICS, QUALITY_METRICS } from "./reportMetrics";
 import { InterceptionScissorValidation } from "./InterceptionScissorValidation";
@@ -87,6 +87,7 @@ const emergingAiRisks: EmergingRiskRow[] = [
     code: "例 01",
     title: "AI 实时动态算率套利",
     riskFeature: "针对轮盘、21 点等实时操作局[[动态计算概率]]，比传统外挂更隐蔽。",
+    defenseGoal: "围绕[[局内耗时、押注节奏与异常高胜率路径]]建立行为时序识别与复核机制。",
   },
   {
     code: "例 02",
@@ -256,22 +257,24 @@ export const FuturePlansSection: React.FC = () => {
 
         {/* 三条落地主线：单一统一视图（首列整合主线定位、目标与关键动作，右侧对齐 27 Q1→Q3 季度里程碑） */}
         <div className="report-module-stack tabular-nums">
-          <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <h4>三条推进主线：会员直出 80%、代理系统主导、L0 全站扩面与按单开权</h4>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] font-medium text-[#52504c]">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="inline-block w-2.5 h-2.5 bg-[#1a365d]" aria-hidden="true" />
-                <span>明确排期节点</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span
-                  className="inline-block w-2.5 h-2.5 bg-[#fcfcfb] border-[1.5px] border-dashed border-[#52504c]"
-                  aria-hidden="true"
-                />
-                <span>前置条件就绪后启动</span>
-              </span>
-            </div>
-          </div>
+          <ReportSubsectionHeader
+            title="三条推进主线：会员直出 80%、代理系统主导、L0 全站扩面与按单开权"
+            rightContent={
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] font-medium text-[#52504c]">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-block w-2.5 h-2.5 bg-[#1a365d]" aria-hidden="true" />
+                  <span>明确排期节点</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span
+                    className="inline-block w-2.5 h-2.5 bg-[#fcfcfb] border-[1.5px] border-dashed border-[#52504c]"
+                    aria-hidden="true"
+                  />
+                  <span>前置条件就绪后启动</span>
+                </span>
+              </div>
+            }
+          />
 
           <div className="report-exhibit-band space-y-2">
             <div className="report-table-hint flex items-center justify-end text-[12px] text-[#66635e] lg:hidden print:hidden">
@@ -458,11 +461,11 @@ export const FuturePlansSection: React.FC = () => {
                 风控攻防常态循环
               </span>
               <span className="text-[12.5px] text-[#52504c]">
-                体系建好只是起点，停更即退化
+                体系建好只是起点，重在日常动态校准
               </span>
             </div>
             <span className="text-[12.5px] font-semibold text-[#1a365d] whitespace-nowrap">
-              ↺ 无终点 · 周期归零重来
+              ↺ 守正迭代 · 常态循环
             </span>
           </div>
 
@@ -476,7 +479,7 @@ export const FuturePlansSection: React.FC = () => {
                 新玩法与新工具出现
               </div>
               <p className="text-[13.5px] text-[#262523] leading-[1.64]">
-                {highlightNumbers("[[新游戏、新人员、新技术、新政策]]不断变化，触发新型套利试探。")}
+                {highlightNumbers("[[新游戏、新人员、新技术、新政策]]快速变化，触发新型套利试探。")}
               </p>
             </div>
 
@@ -522,7 +525,7 @@ export const FuturePlansSection: React.FC = () => {
 
           <div className="py-2.5 border-t border-dashed border-[#1a365d]/45 flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
             <span className="font-semibold text-[#1a365d]">
-              ↺ 周期回环：停止更新，防线将被新手法迅速突破
+              ↺ 周期回环：策略必须随新手法持续校准，切忌固化停更
             </span>
             <span className="text-[#52504c] whitespace-nowrap">
               高频校准 · 动态演进
@@ -532,12 +535,10 @@ export const FuturePlansSection: React.FC = () => {
 
         {/* 三、典型例证：前瞻观察（外部技术演进倒逼持续更新） */}
         <div className="report-module-stack pt-2 tabular-nums">
-          <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <h4>前瞻观察：跟进 AI 实时算率、接管操作与暴力破解三类新风险</h4>
-            <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
-              以新技术演进为例 · 高频迭代的必要性
-            </span>
-          </div>
+          <ReportSubsectionHeader
+            title="前瞻观察：跟进 AI 实时算率、接管操作与暴力破解三类新风险"
+            rightContent="以新技术演进为例 · 高频迭代的必要性"
+          />
 
           <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] bg-[#fcfcfb] divide-y divide-[#eeebe4]">
             {emergingAiRisks.map((risk) => (

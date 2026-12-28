@@ -13,7 +13,7 @@ export const AuditOverviewSection: React.FC = () => {
   return (
     <section id="section-2.4" className="scroll-mt-18 report-module-stack">
       <ReportSectionHeader
-        title="2.4 云盾体系：人工初审"
+        title="2.4 人工初审"
         rightContent={<SectionTrail nodes={CLOUD_SHIELD_NODES} currentIndex={3} />}
       />
 

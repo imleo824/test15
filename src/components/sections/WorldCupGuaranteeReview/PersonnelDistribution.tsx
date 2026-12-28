@@ -371,7 +371,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="border-t border-[#ebe8e1] pt-3 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                `Q1→Q4 净减 [[${Math.abs(HEADCOUNT.netDelta)} 人]]（外包 131、远程 19、低效 9），现 [[100% 全职在职]]。`
+                "外包 131、远程 19、低效 9 人[[有序清退]]，期末全员转为[[100% 场地全职]]在职。"
               )}
             </p>
           </div>
@@ -436,7 +436,7 @@ export const PersonnelDistribution: React.FC = () => {
                 </span>
               </div>
               <div className="flex items-baseline gap-2.5 min-h-[38px]">
-                <span className="text-[28px] xl:text-[32px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
+                <span className="text-[30px] xl:text-[34px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
                   按组考质效
                 </span>
                 <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap">
@@ -465,7 +465,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="border-t border-[#ebe8e1] pt-3 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                "取消单一拦截额考核，改为[[按组考质效]]，推行[[组内排名与末位淘汰]]。"
+                "取消单人拦截额导向，以小组为单位考核[[差错率与时效]]，执行末位淘汰。"
               )}
             </p>
           </div>
@@ -566,7 +566,7 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-start gap-3.5 tabular-nums">
               <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[13.5px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers(
-                  "非场地人员已全部清退并转回场地，办公占比由 70.9% 升至 [[100%]]；以 [[S、D 场地]]为主（合占 91.6%），并分散至不同大楼。"
+                  "非场地人员已全部清退并转回场地，场地办公占比由 70.9% 升至 [[100%]]；以 [[S、D 场地]]为主（合占 91.6%），并分散至不同大楼。"
                 )}
               </p>
 
@@ -588,7 +588,7 @@ export const PersonnelDistribution: React.FC = () => {
                     <span className={site.emphasis ? "font-semibold text-[#141413]" : "font-medium text-[#262523]"}>
                       <span className="inline-block w-4">{site.name}</span>
                       <span className="font-normal text-[#66635e] ml-1.5">
-                        Q1 {site.q1} → Q4 {site.q4}
+                        Q1：{site.q1} → Q4：{site.q4}
                       </span>
                     </span>
                     <span
@@ -610,7 +610,7 @@ export const PersonnelDistribution: React.FC = () => {
                   <tr className="h-[58px] border-b border-b-[#141413] text-[#52504c]">
                     <th className="py-3 pl-0 pr-2.5 text-left align-bottom">
                       <div className="text-[12.5px] font-bold text-[#52504c] leading-tight whitespace-nowrap">S / D / F / T</div>
-                      <div className="mt-1 text-[14.5px] font-bold text-[#141413] leading-tight">合计</div>
+                      <div className="mt-1 text-[14.5px] font-bold text-[#141413] leading-tight whitespace-nowrap">场地合计</div>
                     </th>
                     <th className="py-3 px-2 text-right align-bottom">
                       <div className="text-[12.5px] font-semibold text-[#52504c] leading-tight">Q1</div>

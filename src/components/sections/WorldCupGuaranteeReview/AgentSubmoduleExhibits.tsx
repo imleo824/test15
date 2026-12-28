@@ -1,4 +1,5 @@
 import React from "react";
+import { ReportSubmoduleHeader } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 /* -------------------------------------------------------------------------- */
@@ -42,14 +43,10 @@ export const AgentDispatchExhibit: React.FC = () => {
     <div className="space-y-7 tabular-nums">
       {/* 一、机制示意图 */}
       <div className="space-y-2.5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <span className="text-[15.5px] sm:text-[16px] font-bold text-[#141413]">
-            同代理不连审并随机派单，改派须授权并记录原因与轨迹
-          </span>
-          <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">
-            主路径：连审隔离 + 随机分单 · 异常路径：授权改派 + 全程留痕
-          </span>
-        </div>
+        <ReportSubmoduleHeader
+          title="同代理不连审并随机派单，改派须授权并记录原因与轨迹"
+          rightContent="主路径：连审隔离 + 随机分单 · 异常路径：授权改派 + 全程留痕"
+        />
 
         <div className="hidden md:block border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5">
           <svg
@@ -244,14 +241,10 @@ export const AgentManualAuditExhibit: React.FC = () => {
     <div className="space-y-7 tabular-nums">
       {/* 一、作业链路前后对照示意 */}
       <div className="space-y-2.5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <span className="text-[15.5px] sm:text-[16px] font-bold text-[#141413]">
-            审单、补数与台账合在同一页面，取消 Excel 导表与月底汇总
-          </span>
-          <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">
-            前后作业链路对照
-          </span>
-        </div>
+        <ReportSubmoduleHeader
+          title="审单、补数与台账合在同一页面，取消 Excel 导表与月底汇总"
+          rightContent="前后作业链路对照"
+        />
 
         <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] divide-y divide-[#ebe8e1]">
           {/* 改造前 */}
@@ -357,14 +350,10 @@ export const AgentWarningGateExhibit: React.FC = () => {
     <div className="space-y-7 tabular-nums">
       {/* 一、双轨比对与复审机制图 */}
       <div className="space-y-2.5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <span className="text-[15.5px] sm:text-[16px] font-bold text-[#141413]">
-            待机审准确率达标后启用高危放行佣金复审
-          </span>
-          <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">
-            02 机审 × 03 人审 · 双轨比对
-          </span>
-        </div>
+        <ReportSubmoduleHeader
+          title="待机审准确率达标后启用高危放行佣金复审"
+          rightContent="02 机审 × 03 人审 · 双轨比对"
+        />
 
         <div className="hidden md:block border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5">
           <svg

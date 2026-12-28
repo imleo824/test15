@@ -32,7 +32,7 @@ const LEFT_CHAPTERS: TocChapter[] = [
     items: [
       {
         code: "1.1",
-        title: "人员精简与场地全职分布（Q4 全员转场地全职）",
+        title: "人员精简与场地分布（Q4 全员转场地全职）",
         href: "#section-1.1",
       },
     ],
@@ -89,7 +89,7 @@ const RIGHT_CHAPTERS: TocChapter[] = [
     items: [
       { code: "4.1", title: "L0 源头控制：按工作内容定查客范围", href: "#section-4.1" },
       { code: "4.2", title: "L1 信息管理：隔离信息、调权与停显半脱敏", href: "#section-4.2" },
-      { code: "4.3", title: "L2 流转管控：停用冗余群，高敏转后台工单", href: "#section-4.3" },
+      { code: "4.3", title: "L2 流转管控：停用冗余群与高敏转后台工单", href: "#section-4.3" },
       { code: "4.4", title: "L3 独立监督：敏感日巡与稽查追责并行", href: "#section-4.4" },
     ],
   },
@@ -194,7 +194,7 @@ export const ReportCover: React.FC = () => {
       </div>
 
       {/* 中部：传统报告目录结构（双栏典雅编排，支持直达各章节） */}
-      <nav aria-label="报告目录" className="flex-1 flex flex-col justify-between gap-5 tabular-nums">
+      <nav aria-label="报告目录" className="flex-1 flex flex-col justify-start tabular-nums">
         <div className="space-y-4 sm:space-y-5">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h2 className="font-display text-[24px] sm:text-[28px] font-bold text-[#141413] tracking-[-0.015em]">
@@ -205,13 +205,13 @@ export const ReportCover: React.FC = () => {
             </span>
           </div>
 
-          <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-6 sm:py-7 grid grid-cols-1 lg:grid-cols-2 gap-y-6 lg:gap-y-0 lg:divide-x divide-[#ebe8e1]">
-            <div className="lg:pr-10 divide-y divide-[#ebe8e1]">
+          <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-6 sm:py-7 grid grid-cols-1 lg:grid-cols-2 lg:divide-x divide-[#ebe8e1]">
+            <div className="lg:pr-10 divide-y divide-[#ebe8e1] pb-5 lg:pb-0">
               {LEFT_CHAPTERS.map((chapter) => (
                 <TocChapterBlock key={chapter.code} chapter={chapter} />
               ))}
             </div>
-            <div className="lg:pl-10 divide-y divide-[#ebe8e1] border-t lg:border-t-0 border-[#ebe8e1] pt-6 lg:pt-0">
+            <div className="lg:pl-10 divide-y divide-[#ebe8e1] border-t lg:border-t-0 border-[#ebe8e1] pt-5 lg:pt-0">
               {RIGHT_CHAPTERS.map((chapter) => (
                 <TocChapterBlock key={chapter.code} chapter={chapter} />
               ))}

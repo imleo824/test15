@@ -315,7 +315,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
   return (
     <section id="section-2.2" className="scroll-mt-18 report-module-stack">
       <ReportSectionHeader
-        title="2.2 云盾体系：系统审核"
+        title="2.2 系统审核"
         rightContent={<SectionTrail nodes={CLOUD_SHIELD_NODES} currentIndex={1} />}
       />
 
