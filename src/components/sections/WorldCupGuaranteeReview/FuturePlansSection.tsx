@@ -33,7 +33,7 @@ const committedTracks: CommittedTrack[] = [
       "[[云盾报告]]：落地[[会员云盾报告与标准化人工审单流程]]，稳固人工尺度和流程，并拓展为[[全平台玩家风险评估工具]]（甄别[[优质客户]]与[[风险客户]]）",
       "[[风险策略]]：[[策略持续迭代]]，不断[[提升策略识别精准度]]",
     ],
-    goalHeadline: "系统直出 65% → 80%",
+    goalHeadline: "系统直出 67% → 80%",
     milestones: [
       { quarter: "27 Q1", metric: "70%", text: "系统直出" },
       { quarter: "27 Q2", metric: "75%", text: "系统直出" },

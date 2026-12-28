@@ -21,7 +21,7 @@ const strategyPillars = [
   {
     ref: "02",
     name: "系统审核",
-    detail: `[[8×17]] 规则表（${ASSETS.rulesQ4} 条规则），自动放行或转审`,
+    detail: `[[7×17]] 规则表（${ASSETS.rulesQ4} 条规则），自动放行或转审`,
   },
   {
     ref: "03",

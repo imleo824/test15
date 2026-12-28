@@ -207,7 +207,6 @@ export const AuditOverviewStudioInterception: React.FC = () => {
         <div className="lg:col-span-7 flex flex-col">
           <ReportChartCard
             title="前三站占 56.60%，Y4 单站为次席 3.4 倍"
-            subtitle="7–9 月各站点工作室拦截排行（万元）"
             bodyHeight="h-[300px]"
             legend={
               <ReportChartLegend

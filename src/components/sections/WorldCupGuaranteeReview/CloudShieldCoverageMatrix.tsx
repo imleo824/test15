@@ -182,22 +182,6 @@ const GAME_ROWS: GameRowDef[] = [
       kuaguan: { status: "pending" },
     },
   },
-  {
-    id: "hash",
-    name: "哈希",
-    coverage: {
-      duida: { status: 2 },
-      quanbao: { status: 2 },
-      yifen: { status: "none" },
-      cangfen: { status: "none" },
-      dashui: { status: "none" },
-      chuhuo: { status: "none" },
-      xieyi: { status: "none" },
-      duoqian: { status: "none" },
-      kuazhan: { status: "none" },
-      kuaguan: { status: "none" },
-    },
-  },
 ];
 
 const HarveyBall: React.FC<{ status: CoverageStatus; size?: number }> = ({
@@ -311,7 +295,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           points: [],
         }}
         strategies={{
-          summary: `建立 [[8 类 × 17 维]]规则矩阵（[[${ASSETS.rulesQ4} 项策略与 ${ASSETS.paramsQ4} 项风控参数]]），同步覆盖 [[01–10 玩法作弊]]与 [[11–17 通用风险]]，实现[[低风险直出]]、[[高风险复核]]、[[强关联自动拦截]]。`,
+          summary: `建立 [[7 类 × 17 维]]规则矩阵（[[${ASSETS.rulesQ4} 项策略与 ${ASSETS.paramsQ4} 项风控参数]]），同步覆盖 [[01–10 玩法作弊]]与 [[11–17 通用风险]]，实现[[低风险直出]]、[[高风险复核]]、[[强关联自动拦截]]。`,
           points: [],
         }}
         outcomes={{
@@ -323,24 +307,24 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             },
             {
               label: "直出占比提高",
-              text: `系统直出升至 [[${SYSTEM_RELEASE.currentPct}]]（1–8 月均值 [[${SYSTEM_RELEASE.janToAugAvgPct}]]），目标稳步提升至 [[75%–80%]]。`,
+              text: `系统直出由 26 年 1–8 月均值 [[${SYSTEM_RELEASE.baselineAvgPct}]] 升至最新 [[${SYSTEM_RELEASE.currentPct}]]（[[${SYSTEM_RELEASE.deltaFromBaselinePp}]]），目标稳步提升至 [[75%–80%]]。`,
             },
           ],
         }}
       />
 
-      {/* ===================== 全景矩阵：8 类游戏 × 17 维风控规则（01–10 玩法专项 + 11–17 通用及财务） ===================== */}
+      {/* ===================== 全景矩阵：7 类游戏 × 17 维风控规则（01–10 玩法专项 + 11–17 通用及财务） ===================== */}
       <div className="report-exhibit-band space-y-3 bg-[#fcfcfb]">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
             <h5 className="report-exhibit-title">
-              表 2.2 · 8×17 矩阵已上线 41 项能力，剩余 9 处待增集中多钱与跨站
+              表 2.2 · 7×17 矩阵已上线 39 项能力，剩余 9 处待增集中多钱与跨站
             </h5>
             <MatrixLegend />
           </div>
           <p className="text-[14px] text-[#52504c] leading-[1.6]">
             {highlightNumbers(
-              "8 类游戏 × 17 维风险已上线 [[41 项]]能力（支持 [[22]] / 可优 [[19]]），[[6 项通用规则全部支持]]，剩余 [[9 处]]待增集中于[[多钱与跨站跨馆]]；多维叠加下[[作弊极难绕过]]，是保障[[人效]]、[[时效]]与[[质量]]的关键基础。"
+              "7 类游戏 × 17 维风险已上线 [[39 项]]能力（支持 [[20]] / 可优 [[19]]），[[6 项通用规则全部支持]]，剩余 [[9 处]]待增集中于[[多钱与跨站跨馆]]；多维叠加下[[作弊极难绕过]]，是保障[[人效]]、[[时效]]与[[质量]]的关键基础。"
             )}
           </p>
         </div>
@@ -481,7 +465,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           <div className="flex items-baseline gap-2.5">
             <span className="text-[13px] font-semibold tracking-[0.04em] text-[#1a365d]">目标规划</span>
             <h4>
-              系统直出目标 65.0% → 80.0%，越往后每提 1 个百分点误放风险越高
+              系统直出目标 {SYSTEM_RELEASE.currentPct} → {SYSTEM_RELEASE.farTargetPct}，越往后每提 1 个百分点误放风险越高
             </h4>
           </div>
           <span className="text-[13px] sm:text-[14px] text-[#52504c]">

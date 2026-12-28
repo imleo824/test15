@@ -153,7 +153,7 @@ export const StrategicPanoramaDiagram: React.FC = () => {
                 <div className="font-bold text-[#141413] text-[14px]">2.0 会员云盾</div>
                 <p>
                   {highlightNumbers(
-                    `8×17 场景矩阵（覆盖 [[41 项]]）· 五维随机派单 · [[${ASSETS.rulesQ4} 条规则]] / [[${ASSETS.paramsQ4} 个参数]]`
+                    `7×17 场景矩阵（覆盖 [[39 项]]）· 五维随机派单 · [[${ASSETS.rulesQ4} 条规则]] / [[${ASSETS.paramsQ4} 个参数]]`
                   )}
                 </p>
               </div>

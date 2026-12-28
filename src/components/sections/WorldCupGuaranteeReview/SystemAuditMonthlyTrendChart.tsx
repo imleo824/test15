@@ -22,7 +22,7 @@ import {
   chartTooltipStyle,
   ibcsColors,
 } from "./chartStyles";
-import { QUALITY_METRICS } from "./reportMetrics";
+import { QUALITY_METRICS, SYSTEM_RELEASE } from "./reportMetrics";
 
 const monthlyTrendData = [
   {
@@ -127,8 +127,8 @@ const monthlyTrendData = [
   {
     month: "2026-12",
     monthLabel: "12月",
-    autoRate: 65.00,
-    autoRateLabel: "65.00%",
+    autoRate: 67.00,
+    autoRateLabel: "67.00%",
     errorRate: 0.064,
     errorRateLabel: "0.064%",
     isQ4: true,
@@ -246,11 +246,10 @@ const renderCustomLegend = () => (
 export const SystemAuditMonthlyTrendChart: React.FC = () => {
   return (
     <ReportChartCard
-      title="12 月系统直出升至 65.00%，同期差错率降至 0.064%"
-      subtitle="系统出单比例（%）与月度质检差错率（%） · 2026 年 1–12 月"
+      title={`1–8 月均值 ${SYSTEM_RELEASE.baselineAvgPct}，最新系统直出升至 ${SYSTEM_RELEASE.currentPct}，同期差错率降至 0.064%`}
       hideTopRule
       description={highlightNumbers(
-        "系统出单比例升至 12 月 [[65.00%]]，同期系统月度质检差错率由 1 月 0.351% 降至 12 月 [[0.064%]]。"
+        `系统出单比例由 26 年 1–8 月均值 [[${SYSTEM_RELEASE.baselineAvgPct}]]（精确 ${SYSTEM_RELEASE.baselineAvgExactPct}）升至最新 [[${SYSTEM_RELEASE.currentPct}]]（[[${SYSTEM_RELEASE.deltaFromBaselinePp}]]），同期系统月度质检差错率由 1 月 0.351% 降至 12 月 [[0.064%]]。`
       )}
       bodyHeight="h-auto"
       footnote={highlightNumbers(

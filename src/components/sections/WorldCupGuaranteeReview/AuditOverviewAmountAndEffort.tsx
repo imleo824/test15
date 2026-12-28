@@ -111,7 +111,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
             <span className="text-[14px] text-[#52504c]">→</span>
             <strong className="text-[22px] sm:text-[24px] font-bold text-[#1a365d] leading-none">160.48 万</strong>
           </div>
-          <div className="text-[13px] text-[#52504c]">降幅 -51.3%（占 12 月总单量 35.0%）</div>
+          <div className="text-[13px] text-[#52504c]">降幅 -51.3%（最新人工占比 33.0%）</div>
         </div>
 
         <div className="py-5 sm:pl-6 space-y-1">
@@ -127,7 +127,6 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-2">
         <ReportChartCard
           title="Q3 赛事期间拦截达 2.98 亿，Q4 回落至 2.48 亿"
-          subtitle="1–12 月全网拦截金额（亿元）"
           value={<span className="text-[#1a365d]">26 Q4 2.48 亿</span>}
           bodyHeight="h-[320px]"
           legend={
@@ -184,7 +183,6 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
 
         <ReportChartCard
           title="人工审单较 7 月降 51.3%，12 月单均时长 09:45"
-          subtitle="1–12 月人工审单量（万单）与单均时长（分:秒）"
           value={<span className="text-[#1a365d]">12月 09:45</span>}
           bodyHeight="h-[320px]"
           legend={

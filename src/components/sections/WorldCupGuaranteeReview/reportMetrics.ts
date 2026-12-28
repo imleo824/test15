@@ -57,10 +57,18 @@ export const QUALITY_METRICS = {
 } as const;
 
 export const SYSTEM_RELEASE = {
-  janToAugAvgPct: "47.6%",
-  currentPct: "65.0%",
+  baselineAvgPct: "47.8%",
+  baselineAvgExactPct: "47.83%",
+  baselineManualPct: "52.2%",
+  currentPct: "67.0%",
+  currentManualPct: "33.0%",
+  deltaFromBaselinePp: "+19.2pp",
   nearTargetPct: "75.0%",
+  nearDeltaPp: "+8.0pp",
+  nearManualPct: "25.0%",
   farTargetPct: "80.0%",
+  farDeltaPp: "+13.0pp",
+  farManualPct: "20.0%",
 } as const;
 
 export const ASSETS = {

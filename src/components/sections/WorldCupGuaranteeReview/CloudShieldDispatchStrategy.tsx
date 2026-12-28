@@ -131,10 +131,10 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       <div className="space-y-3 tabular-nums">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="text-[16px] sm:text-[16.5px] font-bold text-[#141413]">
-            65% 低风险订单系统直出（0.25 分），35% 人工订单按五项条件随机派单
+            67% 低风险订单系统直出（0.25 分），33% 人工订单按五项条件随机派单
           </span>
           <span className="text-[13.5px] text-[#52504c]">
-            26 年 12 月结构 · 清退外包后 100% 场地全职专岗
+            最新结构 · 清退外包后 100% 场地全职专岗
           </span>
         </div>
 
@@ -143,7 +143,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             viewBox="0 0 960 116"
             className="w-full h-auto block select-none"
             role="img"
-            aria-label="进单分流示意：100%进单经过云盾规则初筛后，65%进入系统自动直出放行，35%进入人工复核池，通过五维匹配随机派发给专审与常规全职队列，在途上限6单且规避连审"
+            aria-label="进单分流示意：100%进单经过云盾规则初筛后，67%进入系统自动直出放行，33%进入人工复核池，通过五维匹配随机派发给专审与常规全职队列，在途上限6单且规避连审"
           >
             {/* 节点 1：100% 进单 */}
             <rect x="2" y="24" width="144" height="68" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
@@ -154,14 +154,14 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               100.0%
             </text>
 
-            {/* 分流带：65% 上路 / 35% 下路（比例线宽克制表达） */}
+            {/* 分流带：67% 上路 / 33% 下路（比例线宽克制表达） */}
             <path d="M 146 46 C 210 46, 210 34, 274 34" fill="none" stroke="#1a365d" strokeWidth="6" />
             <path d="M 146 72 C 210 72, 210 85, 274 85" fill="none" stroke="#52504c" strokeWidth="3.2" />
             <text x="210" y="22" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              65.0% 低风险
+              67.0% 低风险
             </text>
             <text x="210" y="106" textAnchor="middle" fill="#52504c" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              35.0% 疑难 / 高危
+              33.0% 疑难 / 高危
             </text>
 
             {/* 上路终点：系统直出 */}

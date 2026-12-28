@@ -222,7 +222,6 @@ export const AuditOverviewInterceptionType: React.FC = () => {
         <div className="lg:col-span-7">
           <ReportChartCard
             title="前三站集中 58.87% 拦截，仅 4 站即占 34.82%"
-            subtitle="26 Q3 各站点拦截金额排行（万元）"
             bodyHeight="h-[290px]"
             legend={
               <ReportChartLegend

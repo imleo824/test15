@@ -178,7 +178,6 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         <div className="xl:col-span-5">
           <ReportChartCard
             title="VIP 6 与 VIP 7 合占 87.14%，VIP 8 及以上人数明显减少"
-            subtitle="2026 全年 VIP 6–VIP 10 禁用人数分布（人）"
             bodyHeight="h-[250px]"
             legend={
               <ReportChartLegend
