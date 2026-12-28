@@ -721,7 +721,7 @@ export const AnnualSummarySection: React.FC = () => {
             {highlightNumbers("在高体量、多站点、场馆嵌套及多轨红利叠加环境下，全年完成减员并依托 [[Q4 云盾系统直出]]，带动[[人效、时长与质量]]同步改善，同时固化规则与流程资产。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
-            {highlightNumbers("注：后续仍需落实末位淘汰、出款前复审与强制统一审核流程，继续[[压降人工差错率]]。")}
+            {highlightNumbers("注：后续仍需落实末位淘汰、出款前复审与强制统一审核流程，继续[[压降人工差错比例]]。")}
           </p>
         </div>
 
@@ -947,7 +947,7 @@ export const AnnualSummarySection: React.FC = () => {
         {/* 统计口径说明账本（仅保留单位与公式定义） */}
         <div className="report-exhibit-band space-y-2.5 bg-[#fcfcfb] tabular-nums">
           <div className="text-[13px] font-bold tracking-[0.04em] text-[#52504c]">
-            统计口径说明（变化与幅度列均为 Q4 较 Q1 对比）
+            统计口径说明（变化与幅度列按未四舍五入原值计算，均为 Q4 较 Q1 对比）
           </div>
           <dl className="border-t border-[#d6d3cc] divide-y divide-[#eeebe4] text-[13.5px] leading-[1.68]">
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">

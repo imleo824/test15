@@ -89,7 +89,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
       },
       {
         label: "在职人数",
-        delta: `${HEADCOUNT.netDelta}人 · ${HEADCOUNT.netPct}`,
+        delta: `${HEADCOUNT.netDelta} 人 · ${HEADCOUNT.netPct}`,
         value: `${HEADCOUNT.q1} → ${HEADCOUNT.q4} 人`,
       },
     ],

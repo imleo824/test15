@@ -142,7 +142,7 @@ const coreTargets: CoreMetricTarget[] = [
     metricName: "差错比例",
     q4Value: `${QUALITY_METRICS.rateQ4.toFixed(3)}%`,
     target27: QUALITY_METRICS.target27Rate,
-    deltaValue: "-0.167 pp",
+    deltaValue: "-0.167pp",
     changeValue: "-49.6%",
   },
 ];

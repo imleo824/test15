@@ -336,13 +336,13 @@ export const PermissionStructureSection: React.FC = () => {
       <div id="section-4.1-rollout" className="report-module-stack scroll-mt-18">
         <ReportSubsectionHeader
           title="推广评估 · 其他部门适用角色梳理"
-          rightContent="示意举例 · 具体范围待各部门确认"
+          rightContent="具体范围待各部门确认"
         />
 
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "其余部门建议参照同一思路评估：凡「有查询权限、但日常[[只需查部分人]]」的角色，均可套用此模式。下表所列场景用于示意，实际关联方式待业务核实。"
+              "其余部门建议参照同一思路评估：凡「有查询权限、但日常[[只需查部分人]]」的角色，均可套用此模式。"
             )}
           </p>
         </div>
@@ -379,7 +379,7 @@ export const PermissionStructureSection: React.FC = () => {
         </div>
 
         <p className="text-[13px] text-[#52504c] leading-[1.6]">
-          {highlightNumbers("说明：「客服工单」与「VIP 等级」为思路示意，不代表最终方案；风控稽查、信息安全等确需全站排查的专岗[[不套用此限制]]，保留权限并全程记日志、纳入每日巡检。")}
+          {highlightNumbers("说明：「客服工单」与「VIP 等级」为参考场景，实际方案与关联方式待各部门核实；风控稽查、信息安全等确需全站排查的专岗[[不套用此限制]]，保留权限并全程记日志、纳入每日巡检。")}
         </p>
       </div>
     </div>

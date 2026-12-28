@@ -336,7 +336,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                   viewBox="0 0 580 282"
                   className="w-full h-auto select-none block"
                   role="img"
-                  aria-label="审单模式演进图：1–8月均值系统 47.8% 与人工 52.2%，最新系统 67.0% 与人工 33.0%，目标（近期）系统 75.0%（+8pp）与人工 25.0%，目标（远期）系统 80.0%（+13pp）与人工 20.0%"
+                  aria-label="审单模式演进图：1–8月均值系统 47.8% 与人工 52.2%，最新系统 67.0% 与人工 33.0%，目标（近期）系统 75.0%（+8.0pp）与人工 25.0%，目标（远期）系统 80.0%（+13.0pp）与人工 20.0%"
                 >
                   <defs>
                     <pattern id="evo-hatch-blue-m" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
