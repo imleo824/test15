@@ -445,7 +445,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="pt-2.5 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                `按月均 [[488.5 万]]总单 ÷ 总人数计（含[[系统直出分流]]）；人数减 [[${Math.abs(HEADCOUNT.netDelta)}]]，人均升至 [[${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]。`
+                `月均总单 [[488.5 万]] ÷ 期末总人数（含系统直出分流）；减员 [[${Math.abs(HEADCOUNT.netDelta)} 人]]后人均升至 [[${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]。`
               )}
             </p>
           </div>
@@ -463,7 +463,7 @@ export const PersonnelDistribution: React.FC = () => {
                 </span>
               </div>
               <div className="flex items-baseline gap-2.5 min-h-[38px]">
-                <span className="text-[26px] xl:text-[28px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
+                <span className="text-[28px] xl:text-[32px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
                   按组考质效
                 </span>
                 <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap">
@@ -520,7 +520,7 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-center gap-3.5 tabular-nums">
               <p className="pb-3 border-b border-[#ebe8e1] text-[13.5px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers(
-                  "不仅[[综合成本大幅降低粗估500w/月]]，[[信息泄露风险同步大幅压降]]，审核[[效率及质量也均有提升]]。"
+                  "综合成本预计下降约 [[500 万/月]]，[[信息泄露风险]]大幅压降，审核效率与质量同步提升。"
                 )}
               </p>
 
@@ -683,7 +683,7 @@ export const PersonnelDistribution: React.FC = () => {
                       </td>
                       <td className="py-4 pl-2.5 pr-0 text-right">
                         <div className="flex items-center justify-end gap-2">
-                          <div className="w-14 h-1.5 bg-transparent hidden sm:block overflow-hidden">
+                          <div className="w-14 h-1.5 bg-[#efede7] hidden sm:block overflow-hidden">
                             <div
                               className="h-full"
                               style={{ width: `${Math.min(100, (site.pct / 60) * 100)}%`, backgroundColor: site.color }}

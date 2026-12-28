@@ -177,7 +177,7 @@ export const TgGovernanceSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              `原依赖外部群的 ${SECURITY_METRICS.l2TotalWorkflows} 项线下流程已全部治理到位：[[${SECURITY_METRICS.l2CancelCount} 项]]由系统或前置核对替代并取消，[[${SECURITY_METRICS.l2AutoUnlockCount} 项]]改为系统自动解锁，其余 [[${SECURITY_METRICS.l2TicketCount} 项高敏业务]]全部转入后台工单留痕审批。`
+              `原依赖外部群的 ${SECURITY_METRICS.l2TotalWorkflows} 项线下流程已全部治理到位：${SECURITY_METRICS.l2CancelCount} 项由系统或前置核对替代并取消，${SECURITY_METRICS.l2AutoUnlockCount} 项改为自动解锁，其余 [[${SECURITY_METRICS.l2TicketCount} 项高敏业务]]全部转入后台工单留痕审批。`
             )}
           </p>
         </div>

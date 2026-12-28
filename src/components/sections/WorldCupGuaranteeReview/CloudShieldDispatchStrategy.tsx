@@ -66,7 +66,7 @@ const dispatchExampleRows: DispatchExampleRow[] = [
     reviewerA: "A（体育骨干）：有专审认证，准确率 99.2%，在途 3 单",
     reviewerB: "B（常规全职）：无体育资质，准确率 94.5%，在途 0 单",
     dispatchedTo: "→ 派给 A",
-    rationale: "[[质量优先]]：B 虽空闲但无体育专审资质且准度偏低；A 兼备[[专审能力]]、[[高准度]]且[[未满载]]，大额高危单优先派给 A。",
+    rationale: "[[质量优先]]：B 无体育专审资质且准度偏低；A 兼备资质、高准度且未满载，优先派给 A。",
     emphasis: true,
   },
   {
@@ -75,7 +75,7 @@ const dispatchExampleRows: DispatchExampleRow[] = [
     reviewerA: "A（资深骨干）：准确率 99.2%，在途 4 单（高负载）",
     reviewerB: "B（常规全职）：准确率 94.5% · 均单 3.1 分钟，在途 0 单",
     dispatchedTo: "→ 派给 B",
-    rationale: "[[效率优先]]：常规复核单复杂度低、B 可稳定处置，直接派给空闲的 B 消化，[[避免挤压资深骨干高危队列]]。",
+    rationale: "[[效率优先]]：常规单复杂度低，派给空闲的 B 消化，避免挤压资深骨干高危队列。",
   },
   {
     scene: "例 3 · 高危强关联骗分",
@@ -83,7 +83,7 @@ const dispatchExampleRows: DispatchExampleRow[] = [
     reviewerA: "C（绩优骨干）：准确率 98.8% · 挽损前 10%，在途 2 单",
     reviewerB: "D（新转正）：准确率 91.0% · 均单 6.5 分钟，在途 1 单",
     dispatchedTo: "→ 派给 C",
-    rationale: "[[绩效择优]]：强关联套利隐蔽性强，D 历史差错偏高，系统按历史绩效[[优先派给稳定性更高的 C]]。",
+    rationale: "[[绩效择优]]：强关联套利隐蔽性强，D 历史差错偏高，优先派给稳定性更高的 C。",
     emphasis: true,
   },
   {
@@ -92,7 +92,7 @@ const dispatchExampleRows: DispatchExampleRow[] = [
     reviewerA: "E（体育专审）：准确率 98.5%，在途 6 单（临近上限）",
     reviewerB: "F（体育专审）：准确率 97.8%，在途 1 单（低负载）",
     dispatchedTo: "→ 派给 F",
-    rationale: "[[负载分流]]：E 与 F 专审资质相近，系统[[避开临近在途上限的 E]]，派给负载仅 1 单的 F 以守住 [[10 分钟内完结]]。",
+    rationale: "[[负载分流]]：E 与 F 资质相近，避开临近上限的 E，派给 F 以守住 [[10 分钟内完结]]。",
   },
   {
     scene: "例 5 · 代理连续提款",
@@ -100,7 +100,7 @@ const dispatchExampleRows: DispatchExampleRow[] = [
     reviewerA: "G（代理专岗）：刚审过该代理上一笔，准确率 98.0%，在途 1 单",
     reviewerB: "H（代理专岗）：绩效达标，准确率 97.6%，在途 2 单",
     dispatchedTo: "→ 派给 H",
-    rationale: "[[回避关联]]：G 虽在途更少，但刚审过同一代理上一笔；系统[[自动跳过 G 派给 H]]，[[避免同人连审与固定对接]]。",
+    rationale: "[[回避关联]]：G 刚审过同一代理上一笔，系统自动跳过 G 派给 H，防同人连审与固定对接。",
   },
 ];
 
@@ -114,15 +114,15 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去采用[[轮流平均分单]]并叠加[[远程及外包混审]]，既未区分订单风险与审核专长，也因固定对接存在[[熟人照顾与廉洁隐患]]。",
+          summary: "过去轮流平均分单并混用外包远程，未区分风险与专长，固定对接存在[[熟人照顾与廉洁隐患]]。",
           points: [],
         }}
         strategies={{
-          summary: "[[清退 131 名外包]]并取消轮流分单，按金额（20%）、风险（30%）、专长、在途负载（≤6 单）与准确率 [[5 项条件实时匹配]]，在合格池内[[随机派单并跳过刚审同代理人员]]。",
+          summary: "取消轮流分单与外包混审，按[[金额、风险、专长、负载与绩效 5 项条件]]实时匹配，合格池内[[随机派单并规避同代连审]]。",
           points: [],
         }}
         outcomes={{
-          summary: "高危与体育电竞单 [[100%]] 定向[[专审骨干]]，中低风险由全职快速消化，人均在途 [[≤3 单]]、高危单 [[10 分钟]]内完结，兼顾质量与时长。",
+          summary: "高危及体育电竞单 [[100% 定向专审]]，人均在途 [[≤3 单]]、高危单 [[10 分钟内完结]]，兼顾质量与时长。",
           points: [],
         }}
       />
@@ -230,7 +230,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           </div>
           <p className="text-[15px] text-[#262523] leading-[1.72]">
             {highlightNumbers(
-              "派单逻辑：综合评估[[订单金额]]、[[风险等级]]和[[专长要求]]，结合审核员[[实时负载与历史准确率]]——高危单派[[骨干保质量]]，其余人工单派[[空闲全职保效率]]，并在合格池内[[随机派单]]，[[防范固定对接风险]]。"
+              "综合订单金额、风险、专长与人员负载、历史准确率：高危单派[[骨干保质量]]，常规单派[[空闲全职保效率]]，合格池内随机派单防固定对接。"
             )}
           </p>
         </div>

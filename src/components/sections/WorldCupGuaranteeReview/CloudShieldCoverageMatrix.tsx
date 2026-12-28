@@ -291,23 +291,23 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去主要依赖[[人工经验]]与口头规则查作弊，面对对打、藏分、协议等隐蔽手法[[覆盖能力有限]]，且原始数据分散导致[[执行标准不统一]]。",
+          summary: "过去主要依赖人工经验与口头规则查作弊，面对对打、藏分、协议等隐蔽手法[[覆盖有限]]，原始数据分散导致执行标准不统一。",
           points: [],
         }}
         strategies={{
-          summary: `建立 [[7 类 × 17 维]]规则矩阵（[[${ASSETS.rulesQ4} 项策略与 ${ASSETS.paramsQ4} 项风控参数]]），同步覆盖 [[01–10 玩法作弊]]与 [[11–17 通用风险]]，实现[[低风险直出]]、[[高风险复核]]、[[强关联自动拦截]]。`,
+          summary: `建立 [[7 类 × 17 维]]规则矩阵（${ASSETS.rulesQ4} 项策略、${ASSETS.paramsQ4} 项参数），同步覆盖 01–10 玩法作弊与 11–17 通用风险，实现低风险直出、高风险复核、[[强关联自动拦截]]。`,
           points: [],
         }}
         outcomes={{
-          summary: "17 维规则表在 26 Q4 [[稳定运行]]，系统[[质效同步改善]]，剩余盲区集中于[[多钱与跨站跨馆]]。",
+          summary: "17 维规则表在 26 Q4 稳定运行，系统[[质效同步改善]]，剩余盲区集中于多钱与跨站跨馆。",
           points: [
             {
               label: "系统差错率低",
-              text: `26 Q4 系统质检无差错率达 [[99.932%]]（差错率 [[${QUALITY_METRICS.sysRateQ4.toFixed(3)}%]]）。`,
+              text: `26 Q4 系统质检无差错率达 [[99.932%]]（差错率 ${QUALITY_METRICS.sysRateQ4.toFixed(3)}%）。`,
             },
             {
               label: "直出占比提高",
-              text: `系统直出由 26 年 1–8 月均值 [[${SYSTEM_RELEASE.baselineAvgPct}]] 升至最新 [[${SYSTEM_RELEASE.currentPct}]]（[[${SYSTEM_RELEASE.deltaFromBaselinePp}]]），目标稳步提升至 [[75%–80%]]。`,
+              text: `系统直出由 1–8 月均值 ${SYSTEM_RELEASE.baselineAvgPct} 升至 [[${SYSTEM_RELEASE.currentPct}]]（${SYSTEM_RELEASE.deltaFromBaselinePp}），目标稳步推至 75%–80%。`,
             },
           ],
         }}
@@ -324,7 +324,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           </div>
           <p className="text-[14px] text-[#52504c] leading-[1.6]">
             {highlightNumbers(
-              "7 类游戏 × 17 维风险已上线 [[39 项]]能力（支持 [[20]] / 可优 [[19]]），[[6 项通用规则全部支持]]，剩余 [[9 处]]待增集中于[[多钱与跨站跨馆]]；多维叠加下[[作弊极难绕过]]，是保障[[人效]]、[[时长]]与[[质量]]的关键基础。"
+              "7 类游戏 × 17 维风险已上线 [[39 项]]能力（支持 20 / 可优 19），6 项通用规则全部支持；剩余 [[9 处待增]]集中于多钱与跨站跨馆，多维叠加下作弊极难绕过。"
             )}
           </p>
         </div>
@@ -451,7 +451,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         </ReportTableFrame>
         <p className="report-no-underline text-[13.5px] text-[#52504c] leading-[1.6] tabular-nums">
           {highlightNumbers(
-            "注：13 关联含有关联与无关联场景，16 随机用于组合补充拦截；两类盲区（[[无关联跨平台对打]]、[[场馆多钱]]）已纳入 [[5.1 近期目标 · 会员云盾主线]]。"
+            "注：13 关联含有关联与无关联场景，16 随机用于组合补充拦截；两类盲区（[[无关联跨平台对打]]、[[场馆多钱]]）已纳入 5.1 近期目标 · 会员云盾主线。"
           )}
         </p>
       </div>

@@ -38,7 +38,7 @@ const committedTracks: CommittedTrack[] = [
       { quarter: "27 Q3", metric: "80%", text: "系统直出" },
     ],
     goalNote:
-      "说明：直出比例越往后推进，每提升 [[1 个百分点]]，识别难度更大、风险都会急剧上升，对系统策略识别精度与稳定性要求极高。",
+      "说明：直出比例越高，每再提升 [[1 个百分点]]，识别难度与风险都会急剧上升，对策略精度和稳定性要求极高。",
   },
   {
     index: "02",
@@ -70,7 +70,7 @@ const committedTracks: CommittedTrack[] = [
     milestones: [
       { quarter: "27 Q1", text: "[[全站点沟通岗绑定扩面]]" },
       { quarter: "27 Q2", text: "[[其他部门适用角色开启]]" },
-      { quarter: "27 Q3", text: "按单开权[[待工单全面运行后推动开发]]" },
+      { quarter: "27 Q3", text: "[[按单开权]]（工单全面运行后开发）" },
     ],
   },
 ];
@@ -182,10 +182,10 @@ export const FuturePlansSection: React.FC = () => {
                         className="inline-block w-2.5 h-2.5 bg-[#fcfcfb] border-[1.5px] border-dashed border-[#1a365d] shrink-0"
                         aria-hidden="true"
                       />
-                      <span>27 目标</span>
+                      <span>27 计划</span>
                     </span>
                     <span className="block text-[12px] font-medium text-[#1a365d] leading-tight mt-0.5">
-                      年度收口（规划）
+                      年度目标
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[17%]">
@@ -278,23 +278,23 @@ export const FuturePlansSection: React.FC = () => {
               ← 左右滑动查看完整季度路线 →
             </div>
             <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
-              <table className="w-full min-w-[920px] border-collapse tabular-nums text-[14px]">
+              <table className="w-full min-w-[960px] border-collapse tabular-nums text-[14px]">
                 <thead>
                   <tr className="border-b border-[#141413] text-[13px]">
-                    <th className="py-3 pl-0 pr-5 text-left align-bottom font-semibold text-[#141413] w-[40%]">
-                      <span>推进主线 · 27 年目标与关键动作</span>                   
+                    <th className="py-3 pl-0 pr-5 text-left align-bottom font-semibold text-[#141413] w-[34%]">
+                      <span>推进主线 · 27 年目标与关键动作</span>
                     </th>
-                    <th className="border-l border-l-[#ebe8e1] py-3 px-4 text-left align-bottom font-bold text-[#141413] w-[20%]">
+                    <th className="border-l border-l-[#ebe8e1] py-3 px-4 text-left align-bottom font-bold text-[#141413] w-[22%]">
                       <div className="flex items-center justify-between gap-2">
                         <span>27 Q1</span>
                       </div>
                     </th>
-                    <th className="border-l border-l-[#ebe8e1] py-3 px-4 text-left align-bottom font-bold text-[#141413] w-[20%]">
+                    <th className="border-l border-l-[#ebe8e1] py-3 px-4 text-left align-bottom font-bold text-[#141413] w-[22%]">
                       <div className="flex items-center justify-between gap-2">
                         <span>27 Q2</span>
                       </div>
                     </th>
-                    <th className="border-l border-l-[#ebe8e1] py-3 pl-4 pr-0 text-left align-bottom font-bold text-[#1a365d] w-[20%]">
+                    <th className="border-l border-l-[#ebe8e1] py-3 pl-4 pr-0 text-left align-bottom font-bold text-[#1a365d] w-[22%]">
                       <div className="flex items-center justify-between gap-2">
                         <span>27 Q3</span>
                       </div>
@@ -306,18 +306,23 @@ export const FuturePlansSection: React.FC = () => {
                     const isPending = track.statusTone === "pending";
                     return (
                       <tr key={`roadmap-${track.index}`} className="align-top">
-                        {/* 首列：整合主线定位、覆盖维度、27 年推进目标与关键动作 */}
+                        {/* 首列：整合主线定位、目标与关键动作 */}
                         <td className="py-5 pl-0 pr-5 space-y-3">
-                          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                            <div className="text-[16px] font-bold text-[#141413]">
-                              <span
-                                className={`text-[13px] font-semibold mr-2 ${
-                                  isPending ? "text-[#52504c]" : "text-[#1a365d]"
-                                }`}
-                              >
-                                {track.index}
+                          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-2.5 border-b border-[#ebe8e1]">
+                            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 min-w-0">
+                              <span className="text-[16px] font-bold text-[#141413] whitespace-nowrap">
+                                <span
+                                  className={`text-[13px] font-semibold mr-1.5 ${
+                                    isPending ? "text-[#52504c]" : "text-[#1a365d]"
+                                  }`}
+                                >
+                                  {track.index}
+                                </span>
+                                {track.name}
                               </span>
-                              {track.name}
+                              <span className="text-[13.5px] font-bold text-[#1a365d] whitespace-nowrap">
+                                {track.goalHeadline}
+                              </span>
                             </div>
                             <span
                               className={`text-[12px] font-semibold whitespace-nowrap ${
@@ -326,15 +331,6 @@ export const FuturePlansSection: React.FC = () => {
                             >
                               {track.dimensions.join(" · ")}
                             </span>
-                          </div>
-
-                          <div className="py-2.5 border-t border-b border-[#ebe8e1]">
-                            <div className="flex flex-wrap items-baseline justify-between gap-2">
-                              <span className="text-[12px] font-semibold text-[#52504c]">27 年推进目标</span>
-                              <span className="text-[14.5px] font-bold text-[#1a365d]">
-                                {track.goalHeadline}
-                              </span>
-                            </div>
                           </div>
 
                           <ul className="space-y-1.5 text-[13.5px] text-[#262523] leading-[1.6]">
@@ -589,7 +585,7 @@ export const FuturePlansSection: React.FC = () => {
             {emergingAiRisks.map((risk) => (
               <article
                 key={risk.code}
-                className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] lg:divide-x lg:divide-[#ebe8e1] items-baseline"
+                className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] lg:divide-x lg:divide-[#ebe8e1] items-center"
               >
                 <div className="py-4 sm:py-5 lg:pr-5">
                   <div className="text-[15px] sm:text-[15.5px] font-bold text-[#141413] leading-snug">

@@ -10,7 +10,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              `系统直出由 26 年 1–8 月均值 [[${SYSTEM_RELEASE.baselineAvgPct}]]（精确 ${SYSTEM_RELEASE.baselineAvgExactPct}）升至最新 [[${SYSTEM_RELEASE.currentPct}]]（[[${SYSTEM_RELEASE.deltaFromBaselinePp}]]）：[[低风险直出]]、[[高风险转人工复核]]。再往上每增 1 个百分点，[[漏放风险与调优难度均显著上升]]。`
+              `系统直出由 26 年 1–8 月均值 ${SYSTEM_RELEASE.baselineAvgPct}（精确 ${SYSTEM_RELEASE.baselineAvgExactPct}）升至最新 [[${SYSTEM_RELEASE.currentPct}]]（${SYSTEM_RELEASE.deltaFromBaselinePp}）：低风险直出、高风险转人工复核。再往上每增 1 个百分点，[[漏放风险与调优难度均显著上升]]。`
             )}
           </p>
         </div>
@@ -21,7 +21,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
               近期目标 {SYSTEM_RELEASE.nearTargetPct}（{SYSTEM_RELEASE.nearDeltaPp}）
             </div>
             <p className="text-[14.5px] text-[#262523] leading-[1.68]">
-              {highlightNumbers("通过[[收紧强关联识别边界]]与[[降误拦]]再释放 [[8.0pp]]（合计 18% → 10%），人工复核占比降至 25%（含 15% 存量风控标签）。")}
+              {highlightNumbers("通过收紧强关联识别边界与降误拦再释放 [[8.0pp]]（合计 18% → 10%），人工复核占比降至 25%（含 15% 存量风控标签）。")}
             </p>
           </div>
           <div className="py-5 md:px-6 space-y-2">
@@ -29,13 +29,13 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
               远期目标 {SYSTEM_RELEASE.farTargetPct}（{SYSTEM_RELEASE.farDeltaPp}）
             </div>
             <p className="text-[14.5px] text-[#262523] leading-[1.68]">
-              {highlightNumbers("待 [[5.1 会员云盾风险策略补齐]]后再释放 [[5.0pp]]，全盘仍保留 [[20%]] 交由人工处理高风险单。")}
+              {highlightNumbers("待 5.1 会员云盾风险策略补齐后再释放 [[5.0pp]]，全盘保留 [[20%]] 交由人工处理高风险单。")}
             </p>
           </div>
           <div className="py-5 md:pl-6 space-y-2">
             <div className="text-[14.5px] font-bold text-[#141413]">推进约束 · 控制误放风险</div>
             <p className="text-[14.5px] text-[#262523] leading-[1.68]">
-              {highlightNumbers("剩余订单多涉及[[灰产边缘场景]]，每提升 1 个百分点均伴随资金损失风险，需配合[[每周抽检控制误放]]。")}
+              {highlightNumbers("剩余订单多涉及灰产边缘场景，每提升 1 个百分点均伴随资金损失风险，需配合[[每周抽检控制误放]]。")}
             </p>
           </div>
         </div>

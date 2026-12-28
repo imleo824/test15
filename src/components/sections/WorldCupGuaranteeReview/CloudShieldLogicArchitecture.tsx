@@ -72,17 +72,17 @@ const confidentialityNotes = [
   {
     id: "02",
     title: "四段权限隔离",
-    desc: "策略规则、权重分值等分段管理，[[无人掌握全部规则]]。",
+    desc: "规则与权重分值分段管控，[[单人无法掌握全貌]]。",
   },
   {
     id: "03",
     title: "参数每周微调",
-    desc: "对照每周线上复盘结果，参数[[定期微调]]。",
+    desc: "对照每周复盘结论，[[动态微调参数]]。",
   },
   {
     id: "04",
     title: "规则动态更新",
-    desc: "跟踪新型套利手法，按周[[动态更新]]。",
+    desc: "跟踪新型套利手法，按周[[迭代更新规则]]。",
   },
 ];
 
@@ -111,8 +111,8 @@ const SupportBridge: React.FC<{ label: string; tone?: "accent" | "ink" }> = ({
   const textColor = tone === "accent" ? "text-[#1a365d]" : "text-[#52504c]";
 
   return (
-    <div className="px-4 sm:px-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] items-center py-2.5">
-      <div className="hidden lg:flex justify-center" aria-hidden="true">
+    <div className="px-4 sm:px-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] items-center py-2.5">
+      <div className="hidden lg:flex justify-center lg:pr-5" aria-hidden="true">
         <svg width="10" height="22" viewBox="0 0 10 22" fill="none">
           <line x1="5" y1="22" x2="5" y2="2" stroke={strokeColor} strokeWidth="1" strokeDasharray="2 2" />
           <path d="M1.5 5.5L5 1.5L8.5 5.5" stroke={strokeColor} strokeWidth="1" fill="none" />
@@ -138,7 +138,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
             云盾审核三层架构
           </span>
           <span className="text-[13px] font-semibold text-[#1a365d]">
-            从单点思维变为体系思维 · 自底向上支撑 · 自顶向下执行
+            体系化架构 · 自底向上支撑 · 自顶向下执行
           </span>
         </div>
       </div>
@@ -146,20 +146,18 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
       {/* 出版级三层架构栈：微妙纸色阶梯 + 1px 细框 + 3px 左侧层级脊线（克制不浮夸） */}
       <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-5 tabular-nums space-y-0">
         {/* ==================== 顶层：线上审核流程 ==================== */}
-        <div className="bg-[#f6f8fb] border border-[#d6dde8] border-l-[3px] border-l-[#1a365d] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
-          <div className="lg:pr-5 lg:border-r lg:border-[#dde3ec] flex flex-row lg:flex-col justify-between items-baseline lg:items-start gap-2">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2">
-                <TierElevationMark active="top" />
-                <span className="text-[12px] font-semibold text-[#1a365d]">
-                  顶层 · 线上步骤
-                </span>
-              </div>
-              <div className="text-[19px] font-bold text-[#1a365d] leading-tight tracking-tight">
-                审核流程
-              </div>
+        <div className="bg-[#f6f8fb] border border-[#d6dde8] border-l-[3px] border-l-[#1a365d] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
+          <div className="lg:pr-5 lg:border-r lg:border-[#dde3ec] flex flex-col justify-center items-center text-center gap-2">
+            <div className="flex items-center justify-center gap-2">
+              <TierElevationMark active="top" />
+              <span className="text-[12px] font-semibold text-[#1a365d] whitespace-nowrap">
+                顶层 · 线上步骤
+              </span>
             </div>
-            <div className="text-[12.5px] text-[#52504c] lg:pt-2">
+            <div className="text-[22px] lg:text-[24px] font-bold text-[#1a365d] leading-tight tracking-tight whitespace-nowrap">
+              审核流程
+            </div>
+            <div className="text-[12.5px] text-[#52504c] whitespace-nowrap">
               六步衔接 · 全程留痕
             </div>
           </div>
@@ -186,7 +184,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
             <p className="text-[13px] leading-[1.64] text-[#52504c]">
               <span className="font-semibold text-[#141413] mr-2">改造前问题</span>
               {highlightNumbers(
-                "过去以[[线下审核为主]]，上标与违规处理依赖[[TG 群聊对接]]，且缺少[[复审与复盘]]，流程断节难追溯。"
+                "过去以线下审核为主，上标与违规处理依赖 [[TG 群聊对接]]，且缺少复审与复盘，[[流程断层难追溯]]。"
               )}
             </p>
           </div>
@@ -196,20 +194,18 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
         <SupportBridge label="规则驱动 · 支撑上层质量与时长" tone="accent" />
 
         {/* ==================== 中层：策略制定 ==================== */}
-        <div className="bg-[#fcfcfb] border border-[#d6d3cc] border-l-[3px] border-l-[#141413] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
-          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-row lg:flex-col justify-between items-baseline lg:items-start gap-2">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2">
-                <TierElevationMark active="mid" />
-                <span className="text-[12px] font-semibold text-[#52504c]">
-                  中层 · 规则决策
-                </span>
-              </div>
-              <div className="text-[19px] font-bold text-[#141413] leading-tight tracking-tight">
-                策略制定
-              </div>
+        <div className="bg-[#fcfcfb] border border-[#d6d3cc] border-l-[3px] border-l-[#141413] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
+          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-2">
+            <div className="flex items-center justify-center gap-2">
+              <TierElevationMark active="mid" />
+              <span className="text-[12px] font-semibold text-[#52504c] whitespace-nowrap">
+                中层 · 规则决策
+              </span>
             </div>
-            <div className="text-[12.5px] text-[#52504c] lg:pt-2">
+            <div className="text-[22px] lg:text-[24px] font-bold text-[#141413] leading-tight tracking-tight whitespace-nowrap">
+              策略制定
+            </div>
+            <div className="text-[12.5px] text-[#52504c] whitespace-nowrap">
               {ASSETS.rulesQ4} 条规则 · 动态决策
             </div>
           </div>
@@ -261,7 +257,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
             <p className="text-[13px] leading-[1.64] text-[#52504c]">
               <span className="font-semibold text-[#141413] mr-2">改造前问题</span>
               {highlightNumbers(
-                "缺少[[自动算分与动态派单]]，主要依赖[[个人经验]]与口头特殊规则判断，审核尺度不一、规则长期固定难调整。"
+                "无自动算分与动态派单，主要依赖[[个人经验与口头规则]]，审核尺度不一、规则固化难调整。"
               )}
             </p>
           </div>
@@ -271,20 +267,18 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
         <SupportBridge label="统一数据口径 · 支撑规则计算与判定" tone="ink" />
 
         {/* ==================== 底层：数据治理 ==================== */}
-        <div className="bg-[#f5f3ef] border border-[#d6d3cc] border-l-[3px] border-l-[#66635e] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
-          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-row lg:flex-col justify-between items-baseline lg:items-start gap-2">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2">
-                <TierElevationMark active="bot" />
-                <span className="text-[12px] font-semibold text-[#52504c]">
-                  底层 · 基础支撑
-                </span>
-              </div>
-              <div className="text-[19px] font-bold text-[#52504c] leading-tight tracking-tight">
-                数据治理
-              </div>
+        <div className="bg-[#f5f3ef] border border-[#d6d3cc] border-l-[3px] border-l-[#66635e] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
+          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-2">
+            <div className="flex items-center justify-center gap-2">
+              <TierElevationMark active="bot" />
+              <span className="text-[12px] font-semibold text-[#52504c] whitespace-nowrap">
+                底层 · 基础支撑
+              </span>
             </div>
-            <div className="text-[12.5px] text-[#52504c] lg:pt-2">
+            <div className="text-[22px] lg:text-[24px] font-bold text-[#52504c] leading-tight tracking-tight whitespace-nowrap">
+              数据治理
+            </div>
+            <div className="text-[12.5px] text-[#52504c] whitespace-nowrap">
               四项基础 · 统一口径
             </div>
           </div>
@@ -315,7 +309,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
             <p className="text-[13px] leading-[1.64] text-[#52504c]">
               <span className="font-semibold text-[#141413] mr-2">改造前问题</span>
               {highlightNumbers(
-                "大量依赖人工约束的流程与特殊规则未进入系统，数据[[处于割裂状态]]：部分缺少固定格式，部分仅记在[[表格与群聊]]，部分虽在线上但[[分散难关联]]。"
+                "人工流程与特殊规则未入系统，数据[[处于割裂状态]]：缺固定格式、散落表格群聊、线上分散难关联。"
               )}
             </p>
           </div>

@@ -212,7 +212,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
           {highlightNumbers(
-            "[[拦截集中头部]]：Q3 前 3 站（4 / 8 / 6+9）占 [[58.87%]]，体育（[[46.60%]]）与代理（[[19.67%]]）合占近三分之二；Q4 随高峰回落与防控收紧降至约 [[2.48 亿]]。"
+            "拦截集中头部：Q3 前 3 站（4 / 8 / 6+9）占 [[58.87%]]，体育（46.60%）与代理（19.67%）合占近三分之二；Q4 随高峰回落降至约 [[2.48 亿]]。"
           )}
         </p>
       </div>
@@ -344,7 +344,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           </div>
 
           <p className="text-[14.5px] text-[#52504c] leading-[1.68]">
-            {highlightNumbers("8 站占 Q3 代理拦截 [[36.31%]]，红利类以首存与投注豪礼为主（[[64%]]）；Q4 随赛事高峰回落及防控收紧降至 [[2.48 亿]]，Top 3 集中度稳定在 [[58% 左右]]。")}
+            {highlightNumbers("8 站占 Q3 代理拦截 [[36.31%]]，红利类以首存与投注豪礼为主（64%）；Q4 降至 2.48 亿，Top 3 集中度稳在 [[58% 左右]]。")}
           </p>
         </div>
       </div>

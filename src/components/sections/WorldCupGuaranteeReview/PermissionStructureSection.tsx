@@ -287,21 +287,21 @@ export const PermissionStructureSection: React.FC = () => {
                 <span className="text-[12.5px] font-bold text-[#1a365d] shrink-0">01</span>
                 <p className="text-[#262523]">
                   <strong className="font-bold text-[#141413]">绑定标签：</strong>
-                  给账号配置负责的归属标签，并<strong className="font-bold text-[#141413]">开启鉴权开关</strong>。
+                  给账号配置负责的归属标签，并开启鉴权开关。
                 </p>
               </div>
               <div className="py-2.5 flex items-baseline gap-2.5">
                 <span className="text-[12.5px] font-bold text-[#1a365d] shrink-0">02</span>
                 <p className="text-[#262523]">
                   <strong className="font-bold text-[#141413]">实时核对：</strong>
-                  查询时自动比对<strong className="font-bold text-[#141413]">「账号标签」</strong>与<strong className="font-bold text-[#141413]">「会员标签」</strong>。
+                  查询时自动比对「账号标签」与「会员标签」。
                 </p>
               </div>
               <div className="pt-2.5 flex items-baseline gap-2.5">
                 <span className="text-[12.5px] font-bold text-[#1a365d] shrink-0">03</span>
                 <p className="text-[#262523]">
                   <strong className="font-bold text-[#141413]">生效结果：</strong>
-                  <strong className="font-bold text-[#141413]">相同放行</strong>；不同直接弹窗<span className="text-[#141413] font-bold">「暂无权限」</span>并清空返回。
+                  相同放行；不同弹窗<strong className="font-bold text-[#141413]">「暂无权限」</strong>并清空返回。
                 </p>
               </div>
             </div>
@@ -342,7 +342,7 @@ export const PermissionStructureSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "除维护部门外，其他所有部门均需按同一思路评估：凡是「[[有查询权限]]、但[[日常只需查部分人]]」的角色，均可套用此模式。以下两类仅为[[示意举例]]，实际关联方式按各部门业务核实。"
+              "除维护部门外，其余部门均按同一思路评估：凡「有查询权限、但日常[[只需查部分人]]」的角色，均可套用此模式。以下两类仅为示意举例，实际关联方式待业务核实。"
             )}
           </p>
         </div>
@@ -379,7 +379,7 @@ export const PermissionStructureSection: React.FC = () => {
         </div>
 
         <p className="text-[13px] text-[#52504c] leading-[1.6]">
-          {highlightNumbers("说明：以上「客服工单」与「不同 VIP 等级」[[仅用于说明绑定思路]]，[[不代表最终上线方案]]；[[风控稽查]]、[[信息安全]]等确需全站排查的专岗[[不套用此限制]]，[[保留权限并全程记日志]]、[[纳入每日巡检]]。")}
+          {highlightNumbers("说明：以上「客服工单」与「不同 VIP 等级」仅作思路示意，不代表最终方案；风控稽查、信息安全等确需全站排查的专岗[[不套用此限制]]，保留权限并全程记日志、纳入每日巡检。")}
         </p>
       </div>
     </div>

@@ -92,8 +92,8 @@ const AgentSupportBridge: React.FC<{ label: string; tone?: "accent" | "ink" }> =
   const textColor = tone === "accent" ? "text-[#1a365d]" : "text-[#52504c]";
 
   return (
-    <div className="px-4 sm:px-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] items-center py-2.5">
-      <div className="hidden lg:flex justify-center" aria-hidden="true">
+    <div className="px-4 sm:px-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] items-center py-2.5">
+      <div className="hidden lg:flex justify-center lg:pr-5" aria-hidden="true">
         <svg width="10" height="22" viewBox="0 0 10 22" fill="none">
           <line x1="5" y1="22" x2="5" y2="2" stroke={strokeColor} strokeWidth="1" strokeDasharray="2 2" />
           <path d="M1.5 5.5L5 1.5L8.5 5.5" stroke={strokeColor} strokeWidth="1" fill="none" />
@@ -117,27 +117,25 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
           代理云盾审核三层架构
         </span>
         <span className="text-[13px] font-semibold text-[#1a365d]">
-          从单点思维变为体系思维 · 自底向上支撑 · 自顶向下执行
+          体系化架构 · 自底向上支撑 · 自顶向下执行
         </span>
       </div>
 
       {/* 三层架构栈 */}
       <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-5 tabular-nums space-y-0">
         {/* ==================== 顶层：审核流程 ==================== */}
-        <div className="bg-[#f6f8fb] border border-[#d6dde8] border-l-[3px] border-l-[#1a365d] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
-          <div className="lg:pr-5 lg:border-r lg:border-[#dde3ec] flex flex-row lg:flex-col justify-between items-baseline lg:items-start gap-2">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2">
-                <AgentTierElevationMark active="top" />
-                <span className="text-[12px] font-semibold text-[#1a365d]">
-                  顶层 · 线上步骤
-                </span>
-              </div>
-              <div className="text-[19px] font-bold text-[#1a365d] leading-tight tracking-tight">
-                审核流程
-              </div>
+        <div className="bg-[#f6f8fb] border border-[#d6dde8] border-l-[3px] border-l-[#1a365d] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
+          <div className="lg:pr-5 lg:border-r lg:border-[#dde3ec] flex flex-col justify-center items-center text-center gap-2">
+            <div className="flex items-center justify-center gap-2">
+              <AgentTierElevationMark active="top" />
+              <span className="text-[12px] font-semibold text-[#1a365d] whitespace-nowrap">
+                顶层 · 线上步骤
+              </span>
             </div>
-            <div className="text-[12.5px] text-[#52504c] lg:pt-2">
+            <div className="text-[22px] lg:text-[24px] font-bold text-[#1a365d] leading-tight tracking-tight whitespace-nowrap">
+              审核流程
+            </div>
+            <div className="text-[12.5px] text-[#52504c] whitespace-nowrap">
               四步衔接 · 预留预警
             </div>
           </div>
@@ -183,20 +181,18 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
         <AgentSupportBridge label="规则驱动 · 支撑审核流转与风险识别" tone="accent" />
 
         {/* ==================== 中层：策略制定 ==================== */}
-        <div className="bg-[#fcfcfb] border border-[#d6d3cc] border-l-[3px] border-l-[#141413] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
-          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-row lg:flex-col justify-between items-baseline lg:items-start gap-2">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2">
-                <AgentTierElevationMark active="mid" />
-                <span className="text-[12px] font-semibold text-[#52504c]">
-                  中层 · 规则决策
-                </span>
-              </div>
-              <div className="text-[19px] font-bold text-[#141413] leading-tight tracking-tight">
-                策略制定
-              </div>
+        <div className="bg-[#fcfcfb] border border-[#d6d3cc] border-l-[3px] border-l-[#141413] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
+          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-2">
+            <div className="flex items-center justify-center gap-2">
+              <AgentTierElevationMark active="mid" />
+              <span className="text-[12px] font-semibold text-[#52504c] whitespace-nowrap">
+                中层 · 规则决策
+              </span>
             </div>
-            <div className="text-[12.5px] text-[#52504c] lg:pt-2">
+            <div className="text-[22px] lg:text-[24px] font-bold text-[#141413] leading-tight tracking-tight whitespace-nowrap">
+              策略制定
+            </div>
+            <div className="text-[12.5px] text-[#52504c] whitespace-nowrap">
               四类策略 · 协同判定
             </div>
           </div>
@@ -259,20 +255,18 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
         <AgentSupportBridge label="统一数据口径 · 支撑跨站关联与规则校准" tone="ink" />
 
         {/* ==================== 底层：数据治理 ==================== */}
-        <div className="bg-[#f5f3ef] border border-[#d6d3cc] border-l-[3px] border-l-[#66635e] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
-          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-row lg:flex-col justify-between items-baseline lg:items-start gap-2">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2">
-                <AgentTierElevationMark active="bot" />
-                <span className="text-[12px] font-semibold text-[#52504c]">
-                  底层 · 基础支撑
-                </span>
-              </div>
-              <div className="text-[19px] font-bold text-[#52504c] leading-tight tracking-tight">
-                数据治理
-              </div>
+        <div className="bg-[#f5f3ef] border border-[#d6d3cc] border-l-[3px] border-l-[#66635e] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
+          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-2">
+            <div className="flex items-center justify-center gap-2">
+              <AgentTierElevationMark active="bot" />
+              <span className="text-[12px] font-semibold text-[#52504c] whitespace-nowrap">
+                底层 · 基础支撑
+              </span>
             </div>
-            <div className="text-[12.5px] text-[#52504c] lg:pt-2">
+            <div className="text-[22px] lg:text-[24px] font-bold text-[#52504c] leading-tight tracking-tight whitespace-nowrap">
+              数据治理
+            </div>
+            <div className="text-[12.5px] text-[#52504c] whitespace-nowrap">
               四项基础 · 统一口径
             </div>
           </div>

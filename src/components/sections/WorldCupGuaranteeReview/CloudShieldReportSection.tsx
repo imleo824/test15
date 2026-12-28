@@ -65,7 +65,7 @@ const relationRows = [
   { type: "手机号关联", disabled: 0, highRisk: 0, lowVip: 1 },
   { type: "真实姓名关联", disabled: 1, highRisk: 2, lowVip: 5 },
   { type: "虚拟币地址关联", disabled: 0, highRisk: 1, lowVip: 2 },
-  { type: "IP地址关联", disabled: 3, highRisk: 5, lowVip: 16 },
+  { type: "IP 地址关联", disabled: 3, highRisk: 5, lowVip: 16 },
 ];
 
 const bonusRows = [
@@ -260,7 +260,7 @@ const ledgerChangeRows = [
 
 const rentalSaleRows = [
   {
-    item: "设备IP",
+    item: "设备 IP",
     detail: "常用设备与登录 IP 归属地跨省突变（新增异地设备 2 台）",
     time: "2026-12-01 12:40:12",
   },

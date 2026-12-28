@@ -1,5 +1,4 @@
 import React from "react";
-import { highlightNumbers } from "./utils";
 
 export const InterceptionScissorValidation: React.FC = () => {
   return (
@@ -8,10 +7,7 @@ export const InterceptionScissorValidation: React.FC = () => {
       <div className="report-exhibit-band flex flex-col gap-4 border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5 sm:py-6 bg-[#fcfcfb]">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-x-6 gap-y-2.5 pb-3.5 border-b border-[#ebe8e1]">
           <p className="flex-1 text-[15.5px] sm:text-[16.5px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers(
-              "[[风险高点阶段已过]]、漏控差持续收窄，常见套利操作成本明显抬升，推动整体由「[[成熟期]]」迈向"
-            )}
-            「<span className="font-bold text-[#1a365d]">稳定期：套利者不敢来了，来的几乎都能被发现</span>」，{highlightNumbers("将平台资源更多给到[[潜力客户]]与[[优质客户]]。")}
+            风险高点阶段已过、漏控差持续收窄，常见套利操作成本明显抬升，推动整体由「成熟期」迈向「<span className="font-bold text-[#1a365d]">稳定期：套利者不敢来了，来的几乎都能被发现</span>」，将平台资源更多给到潜力客户与优质客户。
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] font-medium text-[#52504c] shrink-0">
             <span className="inline-flex items-center gap-1.5">

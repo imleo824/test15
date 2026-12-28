@@ -84,7 +84,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       {
         ref: "02",
         name: "高敏转后台工单",
-        detail: `[[${SECURITY_METRICS.l2TotalWorkflows} 项]]线下流程全治理：[[${SECURITY_METRICS.l2TicketCount} 项高敏]]转后台工单，[[${SECURITY_METRICS.l2CancelCount} 项取消]]、[[${SECURITY_METRICS.l2AutoUnlockCount} 项自动解锁]]。`,
+        detail: `${SECURITY_METRICS.l2TotalWorkflows} 项线下流程全治理：[[${SECURITY_METRICS.l2TicketCount} 项高敏]]转后台工单，${SECURITY_METRICS.l2CancelCount} 项取消、${SECURITY_METRICS.l2AutoUnlockCount} 项自动解锁。`,
         isCore: true,
       },
     ],
@@ -108,7 +108,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       {
         ref: "02",
         name: "稽查组",
-        detail: "负责[[日常办公监控、审核预警抽查与外部钓鱼]]排查，并开展[[忠诚度测试及 IM 敏感词告警]]。",
+        detail: "负责日常办公监控、审核预警抽查与外部钓鱼排查，并开展[[忠诚度测试及 IM 告警]]。",
       },
     ],
     surfaceClass: "bg-[#f6f8fb] border-[#cfd7e3] border-l-[3px] border-l-[#1a365d]",
@@ -141,8 +141,8 @@ const LayerBridge: React.FC<{ label: string; tone: "accent" | "ink" }> = ({ labe
   const textColor = tone === "accent" ? "text-[#1a365d]" : "text-[#52504c]";
 
   return (
-    <div className="px-4 sm:px-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] items-center py-2.5">
-      <div className="hidden lg:flex justify-center" aria-hidden="true">
+    <div className="px-4 sm:px-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] items-center py-2.5">
+      <div className="hidden lg:flex justify-center lg:pr-5" aria-hidden="true">
         <svg width="10" height="18" viewBox="0 0 10 18" fill="none">
           <line x1="5" y1="0" x2="5" y2="14" stroke={strokeColor} strokeWidth="1" strokeDasharray="2 2" />
           <path d="M1.5 11.5L5 15.5L8.5 11.5" stroke={strokeColor} strokeWidth="1" fill="none" />
@@ -166,7 +166,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
           L0–L3 分层防护架构
         </span>
         <span className="text-[13px] font-semibold text-[#1a365d]">
-          从单点思维变为体系思维 · 源头不让查 · 集中防漏 · 严防外泄 · 巡检震慑
+          体系化防护 · 源头不让查 · 集中防漏 · 严防外泄 · 巡检震慑
         </span>
       </div>
 
@@ -183,29 +183,27 @@ export const SafetyArchitectureDiagram: React.FC = () => {
           return (
             <React.Fragment key={layer.level}>
               <div
-                className={`${layer.surfaceClass} border px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[148px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch`}
+                className={`${layer.surfaceClass} border px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch`}
               >
                 {/* 左侧层级脊柱：与 2.0 / 3.0 架构保持一致 */}
                 <a
                   href={layer.anchor}
-                  className={`group block no-underline lg:pr-5 lg:border-r ${layer.dividerClass} flex flex-row lg:flex-col justify-between items-baseline lg:items-start gap-2`}
+                  className={`group no-underline lg:pr-5 lg:border-r ${layer.dividerClass} flex flex-col justify-center items-center text-center gap-2`}
                 >
-                  <div className="space-y-1.5">
-                    <div className="flex items-center gap-2">
-                      <TierElevationMark4 activeIndex={idx} />
-                      <span className={`text-[12px] font-semibold ${accentText}`}>
-                        {layer.level} · {layer.tierTag}
-                      </span>
-                    </div>
-                    <div
-                      className={`text-[19px] font-bold leading-tight tracking-tight group-hover:text-[#1a365d] ${
-                        isAccent ? "text-[#1a365d]" : "text-[#141413]"
-                      }`}
-                    >
-                      {layer.name}
-                    </div>
+                  <div className="flex items-center justify-center gap-2">
+                    <TierElevationMark4 activeIndex={idx} />
+                    <span className={`text-[12px] font-semibold whitespace-nowrap ${accentText}`}>
+                      {layer.level} · {layer.tierTag}
+                    </span>
                   </div>
-                  <div className={`text-[12.5px] font-semibold lg:pt-2 ${isAccent ? "text-[#1a365d]" : "text-[#52504c]"}`}>
+                  <div
+                    className={`text-[22px] lg:text-[24px] font-bold leading-tight tracking-tight whitespace-nowrap group-hover:text-[#1a365d] ${
+                      isAccent ? "text-[#1a365d]" : "text-[#141413]"
+                    }`}
+                  >
+                    {layer.name}
+                  </div>
+                  <div className={`text-[12.5px] font-semibold whitespace-nowrap ${isAccent ? "text-[#1a365d]" : "text-[#52504c]"}`}>
                     {layer.focus}
                   </div>
                 </a>

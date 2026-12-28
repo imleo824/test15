@@ -34,7 +34,7 @@ const sensitiveMonitorRows = [
     item: "平台参数修改",
     metric: "52 条",
     trend: "核验未见异常",
-    detail: "覆盖返水比例、财务费率、代理分红与存提配置变更，[[核验未见异常]]。",
+    detail: "覆盖返水比例、财务费率、代理分红与存提配置变更。",
     tone: "neutral" as const,
   },
   {
@@ -46,7 +46,7 @@ const sensitiveMonitorRows = [
   },
   {
     item: "后台登录监测",
-    metric: "742+ 常用IP",
+    metric: "742+ 常用 IP",
     trend: "异常跳跃 179 条",
     detail: "含 8 月 29 日高频切 IP 110 条及 VPN 节点跳跃，[[异常 IP 均已拉黑]]。",
     tone: "neutral" as const,
@@ -100,7 +100,7 @@ export const InternalControlSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "Q4 高敏信息[[明文查看与导出均逐笔核查未见泄露]]、异常 IP 全封禁；[[红利流水错派]]较 Q3 高点回落至 [[12.30 万]]（-28.2%），仍需优先增设[[发前二次校验]]。"
+              "Q4 高敏信息明文查看与导出均逐笔核查未见泄露、异常 IP 全封禁；红利流水错派较 Q3 回落至 [[12.30 万]]（-28.2%），仍需优先增设[[发前二次校验]]。"
             )}
           </p>
         </div>
@@ -153,7 +153,7 @@ export const InternalControlSection: React.FC = () => {
         </ReportTableFrame>
         <p className="report-no-underline text-[13.5px] text-[#52504c] leading-[1.6] tabular-nums">
           {highlightNumbers(
-            `注：表内为 Q3 全项基准监测；Q4 重点指标进一步回落——类型错派 118 人（[[${SECURITY_METRICS.bonusTypeQ4}]]）、流水错派 822 人（[[${SECURITY_METRICS.bonusFlowQ4}]]，环比 [[${SECURITY_METRICS.bonusFlowDeltaPct}]]）、数据导出 ${SECURITY_METRICS.exportQ4.toLocaleString("en-US")} 次（[[监测内未发现泄露]]）。`
+            `注：表内为 Q3 全项基准监测；Q4 重点指标进一步回落——类型错派 118 人（${SECURITY_METRICS.bonusTypeQ4}）、流水错派 822 人（[[${SECURITY_METRICS.bonusFlowQ4}]]，环比 ${SECURITY_METRICS.bonusFlowDeltaPct}）、数据导出 ${SECURITY_METRICS.exportQ4.toLocaleString("en-US")} 次（监测内未发现泄露）。`
           )}
         </p>
       </div>

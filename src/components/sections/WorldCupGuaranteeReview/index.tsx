@@ -37,7 +37,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
                   label: "地区倾向",
                   tone: "accent",
                   content: highlightNumbers(
-                    "非必要情况下[[不招中国籍]]，尽量优先招聘[[马来西亚]]、[[台湾]]等[[中文沟通良好的华裔等]]。"
+                    "非必要不招中国籍，优先招聘[[马来西亚、台湾]]等中文沟通良好的华裔人员。"
                   ),
                 },
                 {
@@ -45,7 +45,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
                   label: "能力导向",
                   tone: "accent",
                   content: highlightNumbers(
-                    "着重[[培养和引入系统、策略、逻辑、分析]]类型的人才，持续支撑风控规则梳理与系统策略迭代。"
+                    "重点引入与培养[[系统、策略、逻辑分析]]型人才，支撑规则梳理与策略迭代。"
                   ),
                 },
               ]}
@@ -93,7 +93,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
                   label: "近期目标",
                   tone: "accent",
                   content: highlightNumbers(
-                    "围绕[[三条主线]]迭代优化，持续对[[人效]]、[[时长]]、[[质量]]等三项[[指标提升]]，并持续[[沉淀成公司资产]]，同时保持对 [[AI 套利]]等新型手段的跟踪应对。"
+                    "围绕[[三条主线]]迭代优化，稳步改善[[人效、时长与质量]]三项指标，持续沉淀规则与系统资产，并跟进 [[AI 套利]]等新型风险。"
                   ),
                 },
                 {
@@ -101,7 +101,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
                   label: "长期目标",
                   tone: "accent",
                   content: highlightNumbers(
-                    "持续抬升套利者的成本和风险，推动整体迈向「[[稳定期]]」，让套利者“不敢来”，将平台资源集中倾斜至[[潜力与优质客户]]。"
+                    "抬升套利成本与暴露风险，推动迈向「[[稳定期]]」，让套利者不敢来，将资源集中给到[[潜力与优质客户]]。"
                   ),
                 },
               ]}

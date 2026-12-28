@@ -271,7 +271,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
           {highlightNumbers(
-            "[[批量打水占主导]]：Q3 体育拦截 [[13,870.01 万]]中，批量打水占 [[83.44%]]；叠加 C+B 策略与降赔联动反制，Q4 体育拦截率由 6.60% 稳步降至 [[6.32%]]。"
+            "批量打水占主导：Q3 体育拦截 13,870.01 万中，批量打水占 [[83.44%]]；叠加 C+B 策略与降赔联动，Q4 体育拦截率由 6.60% 回落至 [[6.32%]]。"
           )}
         </p>
       </div>
@@ -302,7 +302,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
           </div>
         </div>
         <p className="text-[15px] text-[#262523] leading-[1.72] pt-1">
-          {highlightNumbers("套利主要集中于盘口赔率差和小联赛，经团伙排查并采取[[降水]]、[[延迟放款]]、[[扣盈利封号]]后，各系别与场馆拦截率波动均在 [[±0.13pp 以内]]；综合体育拦截率由 Q1 6.38%、Q3 赛事高峰 6.60%，在 Q4 C+B 策略上线运行后回落至 [[6.32%]]。")}
+          {highlightNumbers("套利主要集中于盘口赔率差和小联赛，经团伙排查并采取降水、延迟放款、扣盈利封号后，各系别与场馆拦截率波动均在 [[±0.13pp 以内]]；综合体育拦截率由 Q1 6.38%、Q3 峰值 6.60%，在 Q4 C+B 策略上线后回落至 [[6.32%]]。")}
         </p>
       </div>
 

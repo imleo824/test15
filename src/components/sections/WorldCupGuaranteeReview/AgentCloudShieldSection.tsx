@@ -20,30 +20,30 @@ import { highlightNumbers, AGENT_CLOUD_SHIELD_NODES } from "./utils";
 
 const agentProblems: ConciseStageBlock = {
   summary:
-    "过去代理佣金审核各环节主要依赖[[人工逐条核对与线下表格汇总]]，审核非随机派单、多站重复凑数刷子及隐蔽代理打负等问题交织，[[违规风险突出]]。",
+    "代理佣金审核原以[[人工核对与线下表格]]为主，非随机派单、跨站凑数刷子与隐蔽打负交织，违规风险突出。",
   points: [
     {
       label: "依赖人工线下操作",
-      text: "过去几乎完全依赖人工线下核对，[[违规与操作风险偏高]]。",
+      text: "全靠人工线下核对，效率低且操作与违规风险偏高。",
     },
     {
       label: "审核非随机派单",
-      text: "人工分单易形成[[固定对接与私下改派]]，[[存在熟人照顾与违规风险]]。",
+      text: "人工分单易形成[[固定对接与私下改派]]，存在熟人照顾隐患。",
     },
     {
       label: "多站重复凑数刷子",
-      text: "多站运营下，同一人可在多站被[[反复用来凑数]]（如凑新增、凑活跃）。",
+      text: "同一账号可在多站被[[反复用于凑数]]（凑新增、凑活跃）。",
     },
     {
       label: "隐蔽代理打负",
-      text: "存在更加隐蔽的[[代理打负行为]]，[[跨站关联复杂]]、[[识别难度大]]。",
+      text: "跨站关联隐蔽复杂，单靠人工极难排查。",
     },
   ],
 };
 
 const agentStrategies: ConciseStageBlock = {
   summary:
-    "分步推进[[随机派单]]、[[刷子规则机审]]、[[线上留痕补数]]与[[违规预警]]（待[[机审准确率达标后启用]]），并同步开展[[打负专项识别]]。",
+    "分步推进[[随机派单、规则机审、线上留痕与违规预警]]（待准确率达标后启用），并同步开展[[打负专项建模]]。",
   points: [],
 };
 
@@ -220,6 +220,7 @@ interface AgentIdentifiedOutcome {
   id: string;
   step: string;
   label: string;
+  desc: string;
   supportState: string;
   statusTone: "active" | "hard";
 }
@@ -229,6 +230,7 @@ const agentIdentifiedOutcomes: AgentIdentifiedOutcome[] = [
     id: "brushing",
     step: "01",
     label: "业绩刷子",
+    desc: "虚增新增、活跃及有效投注等基础业绩指标套佣。",
     supportState: "已支持识别",
     statusTone: "active",
   },
@@ -236,6 +238,7 @@ const agentIdentifiedOutcomes: AgentIdentifiedOutcome[] = [
     id: "reward_brushing",
     step: "02",
     label: "奖励刷子",
+    desc: "借成员转代、小额凑单及跨站重复凑数骗取奖励。",
     supportState: "已支持识别",
     statusTone: "active",
   },
@@ -243,6 +246,7 @@ const agentIdentifiedOutcomes: AgentIdentifiedOutcome[] = [
     id: "negative_play",
     step: "03",
     label: "代理打负",
+    desc: "跨站或跨线对冲制造负盈利套佣，详见 3.6 专项建模。",
     supportState: "暂不支持",
     statusTone: "hard",
   },
@@ -657,7 +661,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             </div>
             <p className="text-[14px] text-[#52504c] leading-[1.6]">
               {highlightNumbers(
-                "基于 01–05 五项维度交叉识别三类代理风险：两类刷子已支持，代理打负尚在专项建模。"
+                "规则侧已覆盖基础风控与跨站凑数特征，关联维度补齐后可进一步支撑隐蔽团伙识别。"
               )}
             </p>
           </div>
@@ -806,6 +810,9 @@ export const AgentCloudShieldSection: React.FC = () => {
                             {item.supportState}
                           </span>
                         </div>
+                        <p className="text-[13px] text-[#52504c] leading-[1.58]">
+                          {item.desc}
+                        </p>
                       </div>
                     );
                   })}
@@ -950,7 +957,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                       </p>
                     </div>
 
-                    <div className="pt-1 text-[13px] text-[#52504c]">
+                    <div className="mt-auto pt-3 border-t border-[#f0ede6] text-[13px] text-[#52504c] leading-[1.55]">
                       <span className={`font-semibold mr-1.5 ${sc.accent}`}>取证边界</span>
                       <span>{highlightNumbers(sc.boundary)}</span>
                     </div>

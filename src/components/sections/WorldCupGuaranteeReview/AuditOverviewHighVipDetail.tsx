@@ -113,7 +113,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
           {highlightNumbers(
-            "[[集中 V6 与 V7]]：全年 VIP 6–10 禁用 [[490 人]]（涉案 [[3,921.41 万]]），VIP 6+7 占 [[87.14%]]；观察超 7 / 15 天[[须升级复核]]，严防拖延放损。"
+            "集中 V6 与 V7：全年 VIP 6–10 禁用 490 人（涉案 [[3,921.41 万]]），VIP 6+7 占 [[87.14%]]；观察超 7 / 15 天须升级复核，严防拖延放损。"
           )}
         </p>
       </div>
@@ -311,7 +311,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
             <thead>
               <tr className="font-semibold text-[#141413]">
-                <th rowSpan={2} className="report-sticky-col py-2.5 pl-0 pr-3 text-left">VIP等级</th>
+                <th rowSpan={2} className="report-sticky-col py-2.5 pl-0 pr-3 text-left">VIP 等级</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center text-[#141413]">总人数</th>
                 <th colSpan={3} className="py-2 px-1.5 text-center">体育</th>
                 <th colSpan={3} className="py-2 px-1.5 text-center">电竞</th>

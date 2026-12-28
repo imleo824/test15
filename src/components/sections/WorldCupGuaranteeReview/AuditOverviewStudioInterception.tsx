@@ -170,7 +170,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
           {highlightNumbers(
-            "[[集中头部站点]]：7–9 月工作室拦截 [[4,504.27 万]]（Y4 占 [[35.92%]]，体育/真人/彩票占 [[73.82%]]）；团伙模型上线后，Q4 降至约 [[3,920 万]]。"
+            "集中头部站点：7–9 月工作室拦截 4,504.27 万（Y4 占 [[35.92%]]，体育/真人/彩票占 73.82%）；团伙模型上线后，Q4 降至约 [[3,920 万]]。"
           )}
         </p>
       </div>
@@ -181,7 +181,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
           <div className="text-[14px] font-medium text-[#52504c]">7–9 月工作室拦截总额</div>
           <div className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">4,504.27 万</div>
           <div className="text-[13.5px] text-[#52504c] pt-0.5">
-            {highlightNumbers("Q1–Q2 月均约 1,380 万；Q4 全季降至约 [[3,920 万]]（较 Q3 下降 [[13.0%]]）")}
+            {highlightNumbers("Q1–Q2 月均约 1,380 万；Q4 降至约 [[3,920 万]]（环比 -13.0%）")}
           </div>
         </div>
         <div className="space-y-1 py-4 sm:py-0 sm:px-6">

@@ -103,7 +103,7 @@ const StageBlock: React.FC<{
         ) : (
           <div
             className={`border-t border-t-[#141413] ${
-              isProblem ? "border-b border-b-[#d6d3cc]" : ""
+              isProblem || !children ? "border-b border-b-[#d6d3cc]" : ""
             } grid grid-cols-1 items-stretch ${
               block.points.length === 2
                 ? "md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]"

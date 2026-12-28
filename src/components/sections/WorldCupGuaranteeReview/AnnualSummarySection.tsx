@@ -547,7 +547,7 @@ export const AnnualSummarySection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
-              "在推进考核重构、系统建设与信息安全改造之前，必须先统一[[核心风控治理理念]]与[[评价口径]]，否则方向偏差将导致后续投入[[偏离主线]]、[[难见实效]]。"
+              "考核、系统与安全改造前，先统一[[治理理念与评价口径]]，确保后续投入不偏离主线。"
             )}
           </p>
         </div>
@@ -702,10 +702,10 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-2.5">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers("受[[高体量]]、[[多站点]]与[[多轨红利]]叠加影响，风控复杂度明显高于一般平台；在此前提下，全年[[并未因大幅清退人力而牺牲质量和时长]]，而是依托 [[Q4 云盾扩大直出]]带动[[人效]]、[[时长]]与[[质量]]同步改善，并持续积累[[规则与流程等资产]]，[[云盾模式已得到验证]]。")}
+            {highlightNumbers("受[[高体量、多站点与多轨红利]]叠加影响，风控复杂度高于一般平台；全年大幅减员未牺牲质量与时长，依托 [[Q4 云盾直出]]带动[[人效、时长、质量]]同步改善，并沉淀规则与流程资产。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
-            {highlightNumbers("注：后续仍需落实[[低效人员末位淘汰]]、[[出款前增设复审策略]]及[[系统强制统一审核流程]]，持续优化[[人工审核质量]]。")}
+            {highlightNumbers("注：后续仍需落实末位淘汰、[[出款前复审]]与[[强制统一审核流程]]，持续优化人工质量。")}
           </p>
         </div>
 

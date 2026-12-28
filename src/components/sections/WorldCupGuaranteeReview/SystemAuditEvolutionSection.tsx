@@ -16,26 +16,26 @@ import {
 
 const cloudShieldProblems: ConciseStageBlock = {
   summary:
-    "过去提款审核高度依赖[[人工逐笔排查]]并混用远程与外包人力，不仅敏感信息存在[[泄露隐患]]、把握尺度难统一，且整体[[差错率偏高]]。",
+    "过去依赖[[人工逐笔审核]]并混用外包与远程，尺度难统一、差错率偏高，且存在信息泄露隐患。",
   points: [
     {
       label: "依赖人海逐笔审核",
-      text: "低风险订单与高危单均靠人工逐笔审核，外包和远程差错率达 [[1.831%]]，且存在[[信息泄露风险]]。",
+      text: "低风险与高危单均靠人工逐笔核验，外包和远程差错率达 [[1.831%]]，且存在[[信息泄露风险]]。",
     },
     {
       label: "依赖经验、难复用",
-      text: "主要依据个人经验和口头规则，[[判断标准因人而异]]，[[经验难以固化复用]]。",
+      text: "依赖个人经验和口头规则，[[判断标准因人而异]]，经验难固化复用。",
     },
     {
       label: "数据和系统基础薄弱",
-      text: "[[数据分散]]、[[口径不一]]与[[策略缺失]]，核心流程仍依赖[[群聊和表格]]等线下方式。",
+      text: "[[数据分散、口径不一]]与策略缺失，核心流程仍依赖群聊和表格。",
     },
   ],
 };
 
 const cloudShieldStrategies: ConciseStageBlock = {
   summary:
-    "转向[[系统主导]]，同步推进[[数据口径治理]]、[[审核流程线上化]]与[[策略规则替代人工经验]]，持续[[提升系统直出比例]]并集中人力负责[[人工复审]]。",
+    "转向[[系统主导]]，统一数据口径、线上化流程并用规则替代个人经验，实现[[低风险直出、高风险人工复核]]。",
   points: [],
 };
 
@@ -188,7 +188,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                         <span className="leading-snug">{card.title}</span>
                       </div>
 
-                      <div className="min-h-[34px] flex items-end">
+                      <div className="min-h-[34px] flex items-baseline">
                         <span
                           className={`font-bold leading-none tracking-tight ${
                             card.headlineSizeClass

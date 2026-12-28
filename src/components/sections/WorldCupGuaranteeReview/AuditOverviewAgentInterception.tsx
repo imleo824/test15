@@ -32,7 +32,7 @@ const CATEGORY_STRUCTURE_23 = [
   { name: "首复存拦截", amount: "2,113.0 万", share: 11.91, tone: "stone" as const },
   { name: "新增冲刺拦截", amount: "1,772.8 万", share: 9.99, tone: "stone" as const },
   { name: "人头费拦截", amount: "1,104.9 万", share: 6.23, tone: "ink" as const },
-  { name: "奖励活动1", amount: "862.5 万", share: 4.86, tone: "stone" as const },
+  { name: "奖励活动 1", amount: "862.5 万", share: 4.86, tone: "stone" as const },
   { name: "其他", amount: "17.8 万", share: 0.10, tone: "stone" as const },
 ];
 
@@ -291,7 +291,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
           {highlightNumbers(
-            "[[佣金套利占比最高]]：全年代理累计拦截 [[17,739.2 万]]（基础与额外佣金占 [[66.90%]]）；7–8 月集中清查达峰后，Q4 逐月持续收窄至 [[1,015.0 万]]。"
+            "佣金套利占比最高：全年代理累计拦截 [[17,739.2 万]]（基础与额外佣金占 [[66.90%]]）；7–8 月集中清查达峰后，Q4 逐月收窄至 1,015.0 万。"
           )}
         </p>
       </div>
@@ -331,7 +331,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         </div>
 
         <p className="text-[15px] text-[#262523] leading-[1.72] pt-1">
-          {highlightNumbers("波动原因：8 月集中清查 MK 真人代理佣金，单月拦截升至 [[2,855.5 万]]；7 月杯赛拉新期间，人头费拦截升至 [[530.5 万]]；Q4 代理云盾（随机派单、留痕与刷子规则）上线后，拦截额逐月降至 [[1,015.0 万]]。")}
+          {highlightNumbers("波动原因：8 月集中清查 MK 真人代理佣金，单月拦截升至 [[2,855.5 万]]；7 月杯赛拉新期间人头费拦截升至 530.5 万；Q4 代理云盾上线后逐月降至 [[1,015.0 万]]。")}
         </p>
       </div>
 
@@ -340,7 +340,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         title="8 月清查冲高 2,855.5 万后，Q4 逐月收窄至 1,015.0 万"
         bodyHeight="h-[285px]"
         footnote={highlightNumbers(
-          "注：* 02 结算口径 Q3 代理类为 [[5,854.86 万]]，本表月度子项口径 7–9 月合计 [[5,646.3 万]]（差异 208.56 万 / 3.6%，源自跨期结算与口径尾差）；Q4 合计 [[3,245.0 万]]，较 02 结算口径回落 [[44.6%]]（较本表子项口径回落 [[42.5%]]）。"
+          "注：* 02 结算口径 Q3 代理类为 5,854.86 万，本表月度子项 7–9 月合计 5,646.3 万（差 208.56 万 / 3.6%，源自跨期结算与尾差）；Q4 合计 [[3,245.0 万]]，较 02 结算口径回落 44.6%（较子项口径回落 42.5%）。"
         )}
         legend={
           <ReportChartLegend
@@ -504,7 +504,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 <th colSpan={2} className="py-2 px-1.5 text-center">额外拦截</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">人头费拦截</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">首复存</th>
-                <th colSpan={2} className="py-2 px-1.5 text-center">奖励活动1</th>
+                <th colSpan={2} className="py-2 px-1.5 text-center">奖励活动 1</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">新增冲刺</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">其他</th>
               </tr>

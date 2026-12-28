@@ -45,7 +45,7 @@ const safetyStrategies: ConciseStageBlock = {
 
 const safetyOutcomes: ConciseStageBlock = {
   summary:
-    "L0–L3 [[整体防护框架已建立]]并[[取得阶段性进展]]，围绕源头、信息、流转与监督分层推进落地。",
+    "L0–L3 [[四层防护框架已建成]]：L2、L3 日常运行，L1 主体完成，L0 维护部试点上线。",
   pointsLayout: "rows",
   points: [
     {
@@ -247,7 +247,7 @@ export const SafetyComplianceSection: React.FC = () => {
                   label: "不该有权限",
                   tone: "accent",
                   content: highlightNumbers(
-                    "让[[不该有权的人直接收回敏感权限]]，或收窄至[[仅限查看特定客户]]。"
+                    "收回不该持有的敏感权限，或收窄至[[仅限查看特定客户]]。"
                   ),
                 },
                 {
@@ -255,7 +255,7 @@ export const SafetyComplianceSection: React.FC = () => {
                   label: "必须有权限",
                   tone: "accent",
                   content: highlightNumbers(
-                    "对[[必须保留权限的岗位]]，通过[[预警、举报、钓鱼]]等稽查手段持续监管与震慑。"
+                    "对必留权限岗位，通过[[预警、举报、钓鱼]]持续监管与震慑。"
                   ),
                 },
               ]}
@@ -316,8 +316,8 @@ export const SafetyComplianceSection: React.FC = () => {
                   key={panel.index}
                   className="py-4 lg:py-0 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col gap-3 min-w-0"
                 >
-                  <div className="text-[15px] font-bold text-[#141413] flex items-baseline">
-                    <span className={`${panel.accentClass} text-[13px] font-bold mr-1.5 tabular-nums`}>
+                  <div className="text-[15px] font-bold text-[#141413] flex items-baseline min-h-[42px] leading-snug">
+                    <span className={`${panel.accentClass} text-[13px] font-bold mr-1.5 tabular-nums shrink-0`}>
                       {panel.index}
                     </span>
                     <span>{panel.title}</span>

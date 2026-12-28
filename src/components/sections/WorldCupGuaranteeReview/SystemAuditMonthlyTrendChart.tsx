@@ -249,7 +249,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
       title={`1–8 月均值 ${SYSTEM_RELEASE.baselineAvgPct}，最新系统直出升至 ${SYSTEM_RELEASE.currentPct}，同期差错率降至 0.064%`}
       hideTopRule
       description={highlightNumbers(
-        `系统出单比例由 26 年 1–8 月均值 [[${SYSTEM_RELEASE.baselineAvgPct}]]（精确 ${SYSTEM_RELEASE.baselineAvgExactPct}）升至最新 [[${SYSTEM_RELEASE.currentPct}]]（[[${SYSTEM_RELEASE.deltaFromBaselinePp}]]），同期系统月度质检差错率由 1 月 0.351% 降至 12 月 [[0.064%]]。`
+        `系统出单比例由 26 年 1–8 月均值 ${SYSTEM_RELEASE.baselineAvgPct}（精确 ${SYSTEM_RELEASE.baselineAvgExactPct}）升至最新 [[${SYSTEM_RELEASE.currentPct}]]（${SYSTEM_RELEASE.deltaFromBaselinePp}），同期月度质检差错率由 1 月 0.351% 降至 12 月 [[0.064%]]。`
       )}
       bodyHeight="h-auto"
       footnote={highlightNumbers(
@@ -302,7 +302,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                   if (name === "月度质检差错率") return [`${val}%`, "月度质检差错率"];
                   return [val, name];
                 }}
-                labelFormatter={(label) => `2026年 ${label}`}
+                labelFormatter={(label) => `2026 年 ${label}`}
               />
 
               <Legend content={renderCustomLegend} />
