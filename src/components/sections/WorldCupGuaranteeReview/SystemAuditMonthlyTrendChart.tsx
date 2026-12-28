@@ -20,6 +20,7 @@ import {
   chartColors,
   chartBarRadius,
   chartTooltipStyle,
+  ibcsColors,
 } from "./chartStyles";
 import { QUALITY_METRICS } from "./reportMetrics";
 
@@ -139,6 +140,7 @@ const renderBarLabel = ({ x, y, width, value, index }: any) => {
   if (typeof x !== "number" || typeof y !== "number" || typeof width !== "number" || value === undefined) {
     return null;
   }
+  const isQ3 = index >= 6 && index <= 8;
   const isQ4 = index >= 9;
   const centerX = x + width / 2;
 
@@ -147,13 +149,13 @@ const renderBarLabel = ({ x, y, width, value, index }: any) => {
       x={centerX}
       y={y + 20}
       textAnchor="middle"
-      fill={isQ4 ? "#fcfcfb" : "#141413"}
+      fill={isQ4 || isQ3 ? "#fcfcfb" : "#141413"}
       fontSize={13}
       fontFamily="var(--font-sans, sans-serif)"
       fontWeight={600}
       paintOrder="stroke fill"
-      stroke={isQ4 ? "#1a365d" : "#fcfcfb"}
-      strokeWidth={isQ4 ? 1 : 2.5}
+      stroke={isQ4 ? ibcsColors.actual : isQ3 ? ibcsColors.peak : "#fcfcfb"}
+      strokeWidth={isQ4 || isQ3 ? 1 : 2.5}
       strokeLinejoin="round"
     >
       {value}
@@ -219,12 +221,16 @@ const renderCustomDot = (props: any) => {
 const renderCustomLegend = () => (
   <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-1.5 pt-2.5 text-[13px] sm:text-[13.5px] text-[#262523]">
     <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
-      <span className="h-2.5 w-2.5 bg-[#c7c4bc]" />
-      <span>1–9 月出单比例 (%)</span>
+      <span className="h-2.5 w-2.5" style={{ backgroundColor: ibcsColors.baseline }} />
+      <span>1–6 月基线</span>
+    </div>
+    <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
+      <span className="h-2.5 w-2.5" style={{ backgroundColor: ibcsColors.peak }} />
+      <span>7–9 月赛事期</span>
     </div>
     <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
-      <span className="h-2.5 w-2.5 bg-[#1a365d]" />
-      <span>Q4 出单比例（10–12 月）</span>
+      <span className="h-2.5 w-2.5" style={{ backgroundColor: ibcsColors.actual }} />
+      <span>10–12 月 Q4 实绩</span>
     </div>
     <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
       <span className="h-0.5 w-4 bg-[#141413] inline-block my-auto" />
@@ -232,7 +238,7 @@ const renderCustomLegend = () => (
     </div>
     <div className="flex items-center gap-1.5 font-medium text-[#52504c]">
       <span className="w-4 border-t border-dashed border-[#52504c] inline-block my-auto" />
-      <span>差错基线（1–8 月加权 0.147% / Q4 季口径 {QUALITY_METRICS.sysRateQ4.toFixed(3)}%）</span>
+      <span>差错基线（1–8 月 0.147% / Q4 {QUALITY_METRICS.sysRateQ4.toFixed(3)}%）</span>
     </div>
   </div>
 );
@@ -240,7 +246,8 @@ const renderCustomLegend = () => (
 export const SystemAuditMonthlyTrendChart: React.FC = () => {
   return (
     <ReportChartCard
-      title="系统出单占比与差错率趋势"
+      title="系统直出升至 65.00%，带动月度差错率压降至 0.064%"
+      subtitle="系统出单比例（%）与月度质检差错率（%） · 2026 年 1–12 月"
       hideTopRule
       description={highlightNumbers(
         "系统出单比例升至 12 月 [[65.00%]]，同期系统月度质检差错率由 1 月 0.351% 降至 12 月 [[0.064%]]。"
@@ -311,7 +318,13 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 {monthlyTrendData.map((entry, index) => (
                   <Cell
                     key={`cell-${index}`}
-                    fill={entry.isQ4 ? "#1a365d" : "#c7c4bc"}
+                    fill={
+                      entry.isQ4
+                        ? ibcsColors.actual
+                        : index >= 6
+                          ? ibcsColors.peak
+                          : ibcsColors.baseline
+                    }
                   />
                 ))}
                 <LabelList dataKey="autoRateLabel" content={renderBarLabel} />

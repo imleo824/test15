@@ -101,10 +101,10 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">06</span>
           <h4>
-            高等级会员拦截
+            高 V 禁用 87.14% 集中 V6–V7，设 7/15 天复核红线
           </h4>
           <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
-            2026 全年 VIP 6–10 口径 · 人 / 万元
+            高等级会员拦截 · 2026 全年 VIP 6–10（人 / 万元）
           </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={5} />
@@ -177,7 +177,8 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-stretch">
         <div className="xl:col-span-5">
           <ReportChartCard
-            title="VIP 6–VIP 10 禁用人数分布"
+            title="VIP 6 与 VIP 7 合占 87.14%，V8 起呈断崖回落"
+            subtitle="2026 全年 VIP 6–VIP 10 禁用人数分布（人）"
             bodyHeight="h-[250px]"
             legend={
               <ReportChartLegend
@@ -256,7 +257,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         <div className="xl:col-span-7 bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-5 flex flex-col justify-between gap-3 tabular-nums">
           <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2">
             <h5 className="report-exhibit-title">
-              五类违规涉案人数、金额与占比
+              体育与彩金合占涉案额 70.41%（V8 电竞单类达 307.47 万）
             </h5>
             <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">全盘均涉案 8.00 万/人</span>
           </div>

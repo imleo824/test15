@@ -10,6 +10,7 @@ import {
   chartSeriesColors,
   chartTooltipItemStyle,
   chartTooltipStyle,
+  ibcsColors,
 } from "./chartStyles";
 import { TIMING_METRICS } from "./reportMetrics";
 
@@ -48,9 +49,9 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
   const durationValues = effortData.map((item) => item.durationVal);
 
   const getQuarterFill = (quarter: string) => {
-    if (quarter === "q4") return chartColors.blue;
-    if (quarter === "q3") return "#52504c";
-    return "#c7c4bc";
+    if (quarter === "q4") return ibcsColors.actual;
+    if (quarter === "q3") return ibcsColors.peak;
+    return ibcsColors.baseline;
   };
 
   const renderTopLabel =
@@ -76,9 +77,9 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
           <h4>
-            拦截金额与处理时效
+            审单减半仍稳守 2.48 亿/季拦截
           </h4>
-          <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">1–12 月全口径 · 亿元 / 万单</span>
+          <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">拦截金额与处理时效 · 1–12 月全口径</span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={0} />
       </div>
@@ -125,15 +126,16 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-2">
         <ReportChartCard
-          title="拦截金额（亿元）"
+          title="Q3 赛事冲高至 2.98 亿后，Q4 稳收 2.48 亿"
+          subtitle="1–12 月全网拦截金额（亿元）"
           value={<span className="text-[#1a365d]">26 Q4 2.48 亿</span>}
           bodyHeight="h-[320px]"
           legend={
             <ReportChartLegend
               items={[
-                { label: "Q1–Q2（2.41 亿 / 2.72 亿）", color: "#c7c4bc", shape: "rect" },
-                { label: "Q3 峰值（2.98 亿）", color: "#52504c", shape: "rect" },
-                { label: "Q4 回落（2.48 亿）", color: chartColors.blue, shape: "rect" },
+                { label: "Q1–Q2 基线（2.41/2.72 亿）", color: ibcsColors.baseline, shape: "rect" },
+                { label: "Q3 峰值（2.98 亿）", color: ibcsColors.peak, shape: "rect" },
+                { label: "Q4 实绩（2.48 亿）", color: ibcsColors.actual, shape: "rect" },
               ]}
             />
           }
@@ -181,15 +183,16 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
         </ReportChartCard>
 
         <ReportChartCard
-          title="人工审单量与单均时长（万单 / 分:秒）"
+          title="人工审单较 7 月腰斩（-51.3%），单均稳守 10 分内"
+          subtitle="1–12 月人工审单量（万单）与单均时长（分:秒）"
           value={<span className="text-[#1a365d]">12月 09:45</span>}
           bodyHeight="h-[320px]"
           legend={
             <ReportChartLegend
               items={[
-                { label: "Q1–Q2 审单量", color: "#c7c4bc", shape: "rect" },
-                { label: "Q3 审单量", color: "#52504c", shape: "rect" },
-                { label: "Q4 审单量", color: chartColors.blue, shape: "rect" },
+                { label: "Q1–Q2 审单量", color: ibcsColors.baseline, shape: "rect" },
+                { label: "Q3 赛事峰期", color: ibcsColors.peak, shape: "rect" },
+                { label: "Q4 云盾实绩", color: ibcsColors.actual, shape: "rect" },
                 { label: "人工单均时长", color: chartSeriesColors.trend, shape: "line" },
               ]}
             />

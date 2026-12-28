@@ -11,6 +11,10 @@ import {
   CartesianGrid,
   Tooltip,
   Cell,
+  Customized,
+  usePlotArea,
+  useXAxisScale,
+  useYAxisScale,
 } from "recharts";
 import {
   chartAxisTick,
@@ -20,6 +24,15 @@ import {
   chartTooltipItemStyle,
   chartTooltipStyle,
 } from "./chartStyles";
+import { IbcsSpanCalloutSvg } from "./IbcsSpanCallout";
+
+export interface SpanCalloutConfig {
+  label: string;
+  startIndex?: number;
+  endIndex?: number;
+  tone?: "accent" | "ink";
+  barXOffset?: number;
+}
 
 export interface QuarterlyPoint {
   quarter: string;
@@ -45,10 +58,14 @@ export interface QuarterlyTrendConfig {
   secondaryYTickFormatter?: (value: number) => string;
   /** Optional index to highlight in accent blue (defaults to last bar) */
   highlightIndex?: number;
+  /** Optional explicit IBCS bar fills by point index */
+  barColors?: string[];
   /** Use neutral/terracotta tone for the highlighted bar/line */
   accentTone?: "blue" | "teal" | "alert" | "ink";
   /** Show subtle Y-axis ticks for honest visual magnitude */
   showYAxis?: boolean;
+  /** Optional IBCS start-to-end span callout bracket above bar/point tops */
+  spanCallout?: SpanCalloutConfig;
 }
 
 interface QuarterlyTrendChartProps {
@@ -61,6 +78,64 @@ const ACCENT_HEX: Record<NonNullable<QuarterlyTrendConfig["accentTone"]>, string
   teal: "#1a365d",
   alert: "#141413",
   ink: "#141413",
+};
+
+const ChartSpanOverlay: React.FC<{
+  data: QuarterlyPoint[];
+  spanCallout?: SpanCalloutConfig;
+  defaultBarXOffset?: number;
+  yAxisId?: string | number;
+}> = ({ data, spanCallout, defaultBarXOffset = 0, yAxisId = 0 }) => {
+  const xScale = useXAxisScale();
+  const yScale = useYAxisScale(yAxisId);
+  const plotArea = usePlotArea();
+
+  if (!spanCallout || !xScale || !yScale || !plotArea || data.length < 2) {
+    return null;
+  }
+
+  const startIdx = spanCallout.startIndex ?? 0;
+  const endIdx = spanCallout.endIndex ?? data.length - 1;
+  const startPt = data[startIdx];
+  const endPt = data[endIdx];
+  if (!startPt || !endPt || startPt.value === null || endPt.value === null) {
+    return null;
+  }
+
+  const baseX1 = xScale(startPt.quarter, { position: "middle" });
+  const baseX2 = xScale(endPt.quarter, { position: "middle" });
+  const y1Bar = yScale(startPt.value);
+  const y2Bar = yScale(endPt.value);
+  if (
+    baseX1 === undefined ||
+    baseX2 === undefined ||
+    y1Bar === undefined ||
+    y2Bar === undefined
+  ) {
+    return null;
+  }
+
+  const xOffset = spanCallout.barXOffset ?? defaultBarXOffset;
+  const x1 = baseX1 + xOffset;
+  const x2 = baseX2 + xOffset;
+  const railY = Math.max(12, plotArea.y - 24);
+  // Leave ~25px clearance above bar top so top value label (e.g. "55,017次") is never touched
+  const y1 = Math.max(railY + 8, y1Bar - 25);
+  const y2 = Math.max(railY + 10, y2Bar - 25);
+  const color = spanCallout.tone === "ink" ? "#141413" : "#1a365d";
+
+  return (
+    <IbcsSpanCalloutSvg
+      x1={x1}
+      y1={y1}
+      x2={x2}
+      y2={y2}
+      railY={railY}
+      label={spanCallout.label}
+      color={color}
+      fontSize={11.5}
+    />
+  );
 };
 
 export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
@@ -78,12 +153,15 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
     yTickFormatter,
     secondaryYDomain,
     highlightIndex,
+    barColors,
     accentTone = "blue",
     showYAxis = false,
+    spanCallout,
   } = config;
 
   const accentColor = ACCENT_HEX[accentTone];
   const hasNote = data.some((d) => Boolean(d.note));
+  const hasTarget = data.some((d) => Boolean(d.isTarget));
   const noteByQuarter = new Map(
     data.filter((d) => d.note).map((d) => [d.quarter, d.note as string])
   );
@@ -149,13 +227,21 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
             </span>
           </div>
         ) : (
-          <div className="flex items-center gap-2">
-            <span
-              className="w-2.5 h-2.5 inline-block shrink-0"
-              style={{ backgroundColor: chartType === "line" ? accentColor : "#c7c4bc" }}
-              aria-hidden="true"
-            />
-            <span className="font-semibold text-[#141413]">{seriesLabel ?? unit}</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2">
+              <span
+                className="w-2.5 h-2.5 inline-block shrink-0"
+                style={{ backgroundColor: chartType === "line" ? accentColor : "#c7c4bc" }}
+                aria-hidden="true"
+              />
+              <span className="font-semibold text-[#141413]">{seriesLabel ?? unit}</span>
+            </div>
+            {hasTarget && (
+              <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#1a365d]">
+                <span className="w-2.5 h-2.5 border border-dashed border-[#1a365d] bg-[#fcfcfb] inline-block shrink-0" aria-hidden="true" />
+                <span>目标</span>
+              </span>
+            )}
           </div>
         )}
         {caveat && (
@@ -287,9 +373,10 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                       cx={cx}
                       cy={cy}
                       r={5}
-                      fill={isTgt ? "#1a365d" : chartSeriesColors.secondary}
-                      stroke="#fcfcfb"
+                      fill={isTgt ? "#fcfcfb" : chartSeriesColors.secondary}
+                      stroke={isTgt ? "#1a365d" : "#fcfcfb"}
                       strokeWidth={2}
+                      strokeDasharray={isTgt ? "2 1.5" : undefined}
                     />
                   );
                 }}
@@ -330,7 +417,7 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
           ) : chartType === "groupedBar" ? (
             <BarChart
               data={data}
-              margin={{ top: 28, right: 12, left: showYAxis ? 0 : 6, bottom: hasNote ? 22 : 2 }}
+              margin={{ top: spanCallout ? 44 : 28, right: 12, left: showYAxis ? 0 : 6, bottom: hasNote ? 22 : 2 }}
               barGap={4}
               barCategoryGap="24%"
             >
@@ -429,11 +516,22 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                   );
                 }}
               />
+              {spanCallout && (
+                <Customized
+                  component={
+                    <ChartSpanOverlay
+                      data={data}
+                      spanCallout={spanCallout}
+                      defaultBarXOffset={-15}
+                    />
+                  }
+                />
+              )}
             </BarChart>
           ) : chartType === "bar" ? (
             <BarChart
               data={data}
-              margin={{ top: 26, right: 10, left: showYAxis ? 0 : 4, bottom: hasNote ? 22 : 2 }}
+              margin={{ top: spanCallout ? 44 : 26, right: 10, left: showYAxis ? 0 : 4, bottom: hasNote ? 22 : 2 }}
             >
               <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
               <XAxis
@@ -485,9 +583,9 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                       x={x + width / 2}
                       y={y - 7}
                       textAnchor="middle"
-                      fill={isHighlighted ? accentColor : point.note ? "#141413" : "#52504c"}
+                      fill={point.isTarget ? "#1a365d" : isHighlighted ? accentColor : point.note ? "#141413" : "#52504c"}
                       fontSize={12.5}
-                      fontWeight={isHighlighted || point.note ? 700 : 600}
+                      fontWeight={point.isTarget || isHighlighted || point.note ? 700 : 600}
                       fontFamily="var(--font-sans, sans-serif)"
                       stroke="#fcfcfb"
                       strokeWidth={3.5}
@@ -501,19 +599,31 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
               >
                 {data.map((entry, idx) => {
                   const activeIdx = typeof highlightIndex === "number" ? highlightIndex : data.length - 1;
+                  const customFill = barColors?.[idx];
+                  const fillColor = entry.isTarget
+                    ? "#fcfcfb"
+                    : customFill ?? (idx === activeIdx ? accentColor : entry.note ? "#52504c" : "#c7c4bc");
                   return (
                     <Cell
                       key={`bar-cell-${idx}`}
-                      fill={idx === activeIdx ? accentColor : entry.note ? "#66635e" : "#c7c4bc"}
+                      fill={fillColor}
+                      stroke={entry.isTarget ? "#1a365d" : "none"}
+                      strokeWidth={entry.isTarget ? 1.8 : 0}
+                      strokeDasharray={entry.isTarget ? "4 2" : undefined}
                     />
                   );
                 })}
               </Bar>
+              {spanCallout && (
+                <Customized
+                  component={<ChartSpanOverlay data={data} spanCallout={spanCallout} />}
+                />
+              )}
             </BarChart>
           ) : (
             <LineChart
               data={data}
-              margin={{ top: 26, right: 16, left: showYAxis ? 0 : 12, bottom: hasNote ? 22 : 2 }}
+              margin={{ top: spanCallout ? 44 : 26, right: 16, left: showYAxis ? 0 : 12, bottom: hasNote ? 22 : 2 }}
             >
               <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
               <XAxis
@@ -557,15 +667,17 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                   if (typeof cx !== "number" || typeof cy !== "number") return null;
                   const activeIdx = typeof highlightIndex === "number" ? highlightIndex : data.length - 1;
                   const isHighlighted = index === activeIdx;
+                  const isTgt = Boolean(payload?.isTarget);
                   return (
                     <circle
                       key={`dot-${index}`}
                       cx={cx}
                       cy={cy}
-                      r={isHighlighted ? 4.5 : payload?.note ? 4 : 3.5}
-                      fill={isHighlighted ? accentColor : payload?.note ? "#66635e" : "#fcfcfb"}
-                      stroke={payload?.note && !isHighlighted ? "#66635e" : accentColor}
+                      r={isTgt ? 5 : isHighlighted ? 4.5 : payload?.note ? 4 : 3.5}
+                      fill={isTgt ? "#fcfcfb" : isHighlighted ? accentColor : payload?.note ? "#52504c" : "#fcfcfb"}
+                      stroke={isTgt ? "#1a365d" : payload?.note && !isHighlighted ? "#52504c" : accentColor}
                       strokeWidth={1.8}
+                      strokeDasharray={isTgt ? "2 1.5" : undefined}
                     />
                   );
                 }}
@@ -596,6 +708,11 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                   );
                 }}
               />
+              {spanCallout && (
+                <Customized
+                  component={<ChartSpanOverlay data={data} spanCallout={spanCallout} />}
+                />
+              )}
             </LineChart>
           )}
         </ResponsiveContainer>

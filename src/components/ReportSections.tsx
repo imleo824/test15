@@ -212,7 +212,7 @@ export const ReportKeyMetrics: React.FC<{
 export interface ChartLegendItem {
   label: string;
   color: string;
-  shape?: "rect" | "line";
+  shape?: "rect" | "line" | "target" | "dashed-line";
 }
 
 export const ReportChartLegend: React.FC<{
@@ -230,6 +230,16 @@ export const ReportChartLegend: React.FC<{
         <span key={idx} className="inline-flex items-center gap-1.5">
           {item.shape === "line" ? (
             <span className="w-4 h-0.5 inline-block shrink-0" style={{ backgroundColor: item.color }} />
+          ) : item.shape === "dashed-line" ? (
+            <span
+              className="w-4 h-0 border-t-[1.5px] border-dashed inline-block shrink-0"
+              style={{ borderColor: item.color }}
+            />
+          ) : item.shape === "target" ? (
+            <span
+              className="w-2.5 h-2.5 border border-dashed bg-[#fcfcfb] inline-block shrink-0"
+              style={{ borderColor: item.color }}
+            />
           ) : (
             <span className="w-2.5 h-2.5 inline-block shrink-0" style={{ backgroundColor: item.color }} />
           )}

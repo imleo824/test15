@@ -334,7 +334,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
             <h5 className="report-exhibit-title">
-              表 2.2 · 提款审核能力覆盖矩阵
+              表 2.2 · 8×17 矩阵已上线 41 项能力，剩余 9 处待增集中多钱与跨站
             </h5>
             <MatrixLegend />
           </div>
@@ -481,7 +481,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           <div className="flex items-baseline gap-2.5">
             <span className="text-[13px] font-semibold tracking-[0.04em] text-[#1a365d]">目标规划</span>
             <h4>
-              提升系统直出比例
+              系统直出从 65.0% 稳步推至 80.0%，单点提升需防边际漏放
             </h4>
           </div>
           <span className="text-[13px] sm:text-[14px] text-[#52504c]">

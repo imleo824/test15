@@ -12,6 +12,7 @@ import {
 import { highlightNumbers, AUDIT_OVERVIEW_NODES } from "./utils";
 import {
   ReportChartCard,
+  ReportChartLegend,
   ReportSubmoduleHeader,
   ReportTableFrame,
   SectionTrail,
@@ -21,6 +22,7 @@ import {
   chartColors,
   chartTooltipItemStyle,
   chartTooltipStyle,
+  ibcsColors,
 } from "./chartStyles";
 
 
@@ -156,10 +158,10 @@ export const AuditOverviewStudioInterception: React.FC = () => {
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">05</span>
           <h4>
-            工作室拦截明细
+            Y4 单站占 35.92%，团伙模型上线后 Q4 降至约 3,920 万
           </h4>
           <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
-            7–9 月单季详表 · 万元（Q4 回落至约 3,920 万）
+            工作室拦截明细 · 7–9 月详表（万元）
           </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={4} />
@@ -204,8 +206,19 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch pt-1">
         <div className="lg:col-span-7 flex flex-col">
           <ReportChartCard
-            title="7–9 月各站点工作室拦截排行（万元）"
+            title="前三站集中 56.60% 拦截，Y4 领先次席 3.4 倍"
+            subtitle="7–9 月各站点工作室拦截排行（万元）"
             bodyHeight="h-[300px]"
+            legend={
+              <ReportChartLegend
+                compact
+                items={[
+                  { label: "首位集中站（Y4）", color: ibcsColors.actual },
+                  { label: "头部次席站", color: ibcsColors.ink },
+                  { label: "其余站点", color: "#9c968c" },
+                ]}
+              />
+            }
           >
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
@@ -268,7 +281,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
         <div className="lg:col-span-5 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 flex flex-col justify-between gap-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
             <h5 className="report-exhibit-title">
-              六类作弊结构与头部站集中度
+              体育/真人/彩票批量套利占 73.82%，均高度集中 Y4
             </h5>
             <span className="text-[13px] font-semibold text-[#1a365d]">突出 Y4 占比</span>
           </div>

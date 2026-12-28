@@ -1,6 +1,7 @@
 import React from "react";
 import { highlightNumbers } from "./utils";
 import { SYSTEM_RELEASE } from "./reportMetrics";
+import { IbcsSpanCalloutSvg } from "./IbcsSpanCallout";
 
 export const SystemDirectReleaseEvolution: React.FC = () => {
   return (
@@ -38,6 +39,30 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
 
       {/* 统一视图：全宽放大四阶段双柱演进图 + 正上方对应位置直接引出 10% 构成说明 */}
       <div className="report-module-stack">
+        <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1.5 pb-1 text-[12.5px] sm:text-[13px] text-[#52504c] border-b border-[#ebe8e1]">
+          <span className="font-semibold text-[#141413]">IBCS 演进图例（实绩 vs 规划）</span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 bg-[#262523] inline-block shrink-0" aria-hidden="true" />
+              <span>已实现实绩（过去 / 现在）</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[#1a365d] font-medium">
+              <span
+                className="w-2.5 h-2.5 border border-[#1a365d] inline-block shrink-0"
+                style={{
+                  backgroundImage:
+                    "repeating-linear-gradient(45deg, #1a365d 0, #1a365d 1.5px, #fcfcfb 1.5px, #fcfcfb 4.5px)",
+                }}
+                aria-hidden="true"
+              />
+              <span>近期目标增量（+10.0pp）</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[#1a365d] font-medium">
+              <span className="w-2.5 h-2.5 border border-dashed border-[#1a365d] bg-[#fcfcfb] inline-block shrink-0" aria-hidden="true" />
+              <span>远期规划目标（80.0%）</span>
+            </span>
+          </div>
+        </div>
         {/* 桌面端（md+）：全宽大尺度双柱演进图 + 正上方锁定目标（近期）的 10% 构成说明 */}
         <div className="hidden md:block">
                 <svg
@@ -271,6 +296,18 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
                       目标（远期）
                     </text>
                   </g>
+
+                  {/* 过去 50.0% → 现在 65.0% 已实现起止跨度变幅尺 */}
+                  <IbcsSpanCalloutSvg
+                    x1={120}
+                    y1={240}
+                    x2={373}
+                    y2={206}
+                    railY={178}
+                    label="已实现 +15.0pp"
+                    color="#141413"
+                    fontSize={12}
+                  />
                 </svg>
               </div>
 

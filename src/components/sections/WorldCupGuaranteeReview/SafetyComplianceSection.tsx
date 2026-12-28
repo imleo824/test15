@@ -164,17 +164,22 @@ interface SafetyTrendPanel {
 const safetyTrendPanels: SafetyTrendPanel[] = [
   {
     index: "01",
-    title: "全站后台数据导出频次",
+    title: "后台导出两季连降 30.2%（55,017 → 38,400 次）",
     accentClass: "text-[#1a365d]",
     quarterlyTrend: {
       unit: "次",
       chartType: "bar",
-      seriesLabel: "导出频次（次）",
+      seriesLabel: "导出频次（次） · 灰Q2 / 深灰Q3 / 蓝Q4",
       caveat: "监测范围内未发现泄露",
       yDomain: [0, 68000],
       yTickFormatter: (v: number) => (v === 0 ? "0" : `${(v / 10000).toFixed(1)}万`),
       showYAxis: true,
       accentTone: "blue",
+      barColors: ["#c7c4bc", "#52504c", "#1a365d"],
+      spanCallout: {
+        label: `Q2→Q4 ${SECURITY_METRICS.exportDeltaPct}`,
+        tone: "accent",
+      },
       data: [
         { quarter: "26 Q2", value: SECURITY_METRICS.exportQ2, displayValue: "55,017次" },
         { quarter: "26 Q3", value: SECURITY_METRICS.exportQ3, displayValue: "43,087次" },
@@ -184,7 +189,7 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
   },
   {
     index: "02",
-    title: "红利错派金额走势（同轴万元）",
+    title: "红利类型错派大降 92.8%，流水错派待增二次校验",
     accentClass: "text-[#1a365d]",
     quarterlyTrend: {
       unit: "万元",
@@ -194,6 +199,10 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
       yDomain: [0, 44],
       yTickFormatter: (v: number) => `${v}`,
       showYAxis: true,
+      spanCallout: {
+        label: `类型 ${SECURITY_METRICS.bonusTypeDeltaPct}`,
+        tone: "accent",
+      },
       data: [
         { quarter: "26 Q2", value: 36.69, displayValue: SECURITY_METRICS.bonusTypeQ2, secondaryValue: 6.79, secondaryDisplayValue: "6.79万" },
         { quarter: "26 Q3", value: 3.73, displayValue: "3.73万", secondaryValue: 17.13, secondaryDisplayValue: SECURITY_METRICS.bonusFlowQ3 },
@@ -203,7 +212,7 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
   },
   {
     index: "03",
-    title: "L3 稽查处置挽损构成",
+    title: "L3 独立稽查追责 22 人，全年挽损罚没 63,423 U",
     accentClass: "text-[#141413]",
     quarterlyTrend: {
       unit: "U",
@@ -214,6 +223,7 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
       yTickFormatter: (v: number) => (v === 0 ? "0" : `${(v / 10000).toFixed(1)}万`),
       showYAxis: true,
       accentTone: "ink",
+      barColors: ["#52504c", "#78736a", "#141413"],
       data: [
         { quarter: `严重违规(${SECURITY_METRICS.severePeople}人)`, value: 32799, displayValue: SECURITY_METRICS.severeU },
         { quarter: `纪律罚没(${SECURITY_METRICS.disciplinePeople}人)`, value: 30624, displayValue: SECURITY_METRICS.disciplineU },
@@ -324,7 +334,7 @@ export const SafetyComplianceSection: React.FC = () => {
                   <div className="min-w-0 bg-transparent pt-2">
                     <QuarterlyTrendChart
                       config={panel.quarterlyTrend}
-                      heightClass="h-[190px] sm:h-[202px]"
+                      heightClass="h-[208px] sm:h-[218px]"
                     />
                   </div>
                 </div>

@@ -3,6 +3,7 @@ import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
 import { highlightNumbers, FUTURE_PLAN_NODES } from "./utils";
 import { HEADCOUNT, TIMING_METRICS, QUALITY_METRICS } from "./reportMetrics";
 import { InterceptionScissorValidation } from "./InterceptionScissorValidation";
+import { StrategicPanoramaDiagram } from "./StrategicPanoramaDiagram";
 
 interface TrackMilestone {
   quarter: string;
@@ -151,6 +152,9 @@ const coreTargets: CoreMetricTarget[] = [
 export const FuturePlansSection: React.FC = () => {
   return (
     <div id="section-future-plans" className="report-chapter-content">
+      {/* 5.0 战略全链路总图 */}
+      <StrategicPanoramaDiagram />
+
       {/* 5.1 长期目标 */}
       <div id="section-5.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
@@ -188,9 +192,15 @@ export const FuturePlansSection: React.FC = () => {
                     指标名称
                   </th>
                   <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#141413] w-[17%]">
-                    <span>27 目标</span>
+                    <span className="inline-flex items-center justify-end gap-1.5">
+                      <span
+                        className="inline-block w-2.5 h-2.5 bg-[#fcfcfb] border-[1.5px] border-dashed border-[#1a365d] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>27 目标</span>
+                    </span>
                     <span className="block text-[12px] font-medium text-[#1a365d] leading-tight mt-0.5">
-                      年度收口
+                      年度收口（规划）
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[17%]">
@@ -269,8 +279,8 @@ export const FuturePlansSection: React.FC = () => {
           <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <div className="flex items-baseline gap-2.5">
               <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
-              <h4>三条推进主线</h4>
-            </div>         
+              <h4>三条推进主线：会员直出冲 80%、代理系统主导、L0 全站扩面</h4>
+            </div>
           </div>
 
           <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
@@ -386,7 +396,7 @@ export const FuturePlansSection: React.FC = () => {
           <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <div className="flex items-baseline gap-2.5">
               <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#52504c] tabular-nums">02</span>
-              <h4>前瞻观察</h4>
+              <h4>前瞻观察：持续跟进 AI 动态算率与接管操作对抗</h4>
             </div>
             <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
               独立于三条主线排期 · 保持风险跟进

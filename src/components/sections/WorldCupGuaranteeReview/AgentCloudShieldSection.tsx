@@ -358,9 +358,12 @@ export const AgentCloudShieldSection: React.FC = () => {
 
         {/* 流程图画幅（参照 2.1 会员云盾流程图视觉语法） */}
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 shrink-0">
             <span className="text-[16px] font-bold text-[#141413] tracking-tight">
-              代理审核流程图（01 系统派单 → 04 违规预警）
+              随机派单与线上留痕已运行，机审准确率达标后激活违规预警
+            </span>
+            <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
+              01 系统派单 → 04 违规预警
             </span>
           </div>
 
@@ -639,7 +642,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
               <h5 className="report-exhibit-title">
-                表 3.3 · 佣金审核能力覆盖矩阵
+                表 3.3 · 两类刷子已支持识别，代理打负正处专项建模阶段
               </h5>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#262523]">
                 <span className="inline-flex items-center gap-1.5 text-[#1a365d]">

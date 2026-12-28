@@ -6,6 +6,31 @@ export const InterceptionScissorValidation: React.FC = () => {
     <div className="report-module-stack">
       {/* 定性阶段演进示意图（纯白档案纸面 + 单一普鲁士蓝重点） */}
       <div className="report-exhibit-band flex flex-col gap-4 border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5 sm:py-6 bg-[#fcfcfb]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-x-6 gap-y-2 pb-3 border-b border-[#ebe8e1]">
+          <div className="space-y-1">
+            <h4 className="text-[15.5px] sm:text-[17px] font-bold text-[#141413] leading-snug">
+              高点阶段已过、漏控剪刀差持续收窄，正由「成熟期」迈向「稳定期」
+            </h4>
+            <p className="text-[12.5px] font-medium text-[#52504c]">
+              长期目标收敛路径 · 定性方向示意（非实测数值刻度）
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] font-medium text-[#52504c] shrink-0">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="inline-block w-4 border-t-[1.5px] border-dashed border-[#9c968c]" aria-hidden="true" />
+              <span>业务规模</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="inline-block w-4 border-t-[1.5px] border-dashed border-[#141413]" aria-hidden="true" />
+              <span>客观套利</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="inline-block w-4 border-t-2 border-[#1a365d]" aria-hidden="true" />
+              <span>实际拦截（当前主线）</span>
+            </span>
+          </div>
+        </div>
+
         <div>
           <p className="text-[15.5px] sm:text-[16.5px] text-[#141413] leading-[1.74] font-medium">
             {highlightNumbers(

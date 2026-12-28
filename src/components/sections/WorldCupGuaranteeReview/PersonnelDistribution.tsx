@@ -2,6 +2,7 @@ import React from "react";
 import { ReportSubmoduleHeader, ReportChartLegend } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 import { HEADCOUNT, PER_CAPITA_ORDERS } from "./reportMetrics";
+import { IbcsSpanCalloutSvg } from "./IbcsSpanCallout";
 
 interface WaterfallStep {
   key: string;
@@ -180,21 +181,23 @@ const HeadcountWaterfallChart: React.FC = () => {
   const maxVal = 600;
   const chartLeft = 42;
   const chartRight = 584;
-  const chartTop = 28;
-  const chartBottom = 216;
+  const chartTop = 58;
+  const chartBottom = 240;
   const chartHeight = chartBottom - chartTop;
   const yOf = (v: number) => chartBottom - (v / maxVal) * chartHeight;
   const peakY = yOf(524);
   const ticks = [0, 150, 300, 450, 600];
   const slotWidth = (chartRight - chartLeft) / waterfallSteps.length;
   const barWidth = 42;
+  const q1CenterX = chartLeft + slotWidth * 0.5;
+  const q4CenterX = chartLeft + slotWidth * 6.5;
 
   return (
     <svg
-      viewBox="0 0 600 264"
+      viewBox="0 0 600 288"
       className="w-full h-auto block select-none"
       role="img"
-      aria-label="Q1 至 Q4 人数变化瀑布桥图：Q1 在职 515 人，经 Q2 降至 487 人（-28）、Q3 降至 456 人（-31）、Q4 云盾加速清退降至 356 人（-100），累计净减 159 人；年初峰值 524 人作为独立基准线单独标示。"
+      aria-label="Q1 至 Q4 人数变化瀑布桥图：Q1 在职 515 人，经 Q2 降至 487 人（-28）、Q3 降至 456 人（-31）、Q4 云盾加速清退降至 356 人（-100），累计净减 159 人（-30.9%）；年初峰值 524 人作为独立基准线单独标示。"
     >
       {/* 水平基准网格与真实 0 起点 Y 轴刻度 */}
       {ticks.map((t) => {
@@ -236,7 +239,7 @@ const HeadcountWaterfallChart: React.FC = () => {
         strokeDasharray="5 4"
       />
       <text
-        x={chartRight}
+        x={q4CenterX - 22}
         y={peakY - 8}
         textAnchor="end"
         fill="#52504c"
@@ -249,6 +252,18 @@ const HeadcountWaterfallChart: React.FC = () => {
       >
         年初峰值 524 人
       </text>
+
+      {/* IBCS Q1 → Q4 起止跨度变幅尺 */}
+      <IbcsSpanCalloutSvg
+        x1={q1CenterX}
+        y1={yOf(515) - 24}
+        x2={q4CenterX}
+        y2={yOf(356) - 24}
+        railY={22}
+        label={`${HEADCOUNT.netPct}（${HEADCOUNT.netDelta} 人）`}
+        color="#1a365d"
+        fontSize={12}
+      />
 
       {/* 瀑布步骤与连接细线 */}
       {waterfallSteps.map((step, idx) => {
@@ -486,7 +501,7 @@ export const PersonnelDistribution: React.FC = () => {
         {/* 2. 独立模块 A：图 1.0-A（左说明 + 右瀑布桥图） */}
         <div className="report-exhibit-band flex flex-col gap-3 min-w-0">
           <ReportSubmoduleHeader
-            title="图 1.0-A · 人数变动（Q1 → Q4）"
+            title="图 1.0-A · 累计净减 159 人（-30.9%），Q4 实现 100% 全职在职"
             rightContent={
               <ReportChartLegend
                 compact
@@ -494,6 +509,7 @@ export const PersonnelDistribution: React.FC = () => {
                   { label: "季度在职（Q1–Q3）", color: "#141413" },
                   { label: "期末全职（Q4）", color: "#1a365d" },
                   { label: "季度净减", color: "#78736a" },
+                  { label: "年初峰值 524", color: "#52504c", shape: "dashed-line" },
                 ]}
               />
             }
@@ -554,7 +570,7 @@ export const PersonnelDistribution: React.FC = () => {
         {/* 3. 独立模块 B：表 1.0-B（左说明 + 右各序列在职分布表） */}
         <div className="report-exhibit-band flex flex-col gap-3 min-w-0">
           <ReportSubmoduleHeader
-            title="表 1.0-B · 26 Q4 在职分布（S / D / F / T）"
+            title="表 1.0-B · 91.6% 在职人力收敛至 S、D 两核心场地"
             rightContent={`S ${HEADCOUNT.siteQ4.S} 人 · D ${HEADCOUNT.siteQ4.D} 人 · F ${HEADCOUNT.siteQ4.F} 人 · T ${HEADCOUNT.siteQ4.T} 人`}
           />
 

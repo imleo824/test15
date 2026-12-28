@@ -5,6 +5,16 @@ export const chartColors = {
   grid: "#ebe8e1",
 };
 
+export const ibcsColors = {
+  baseline: "#c7c4bc", // PY / 前期基线实绩（Q1–Q2）
+  peak: "#52504c", // 压力峰期 / 过渡态（Q3 赛事期）
+  actual: "#1a365d", // 本期重点实绩 / 向好状态（Q4 云盾态）
+  ink: "#141413", // 汇总总量 / 基准主线
+  delta: "#78736a", // 瀑布净变动 / 次级对比项
+  targetFill: "#fcfcfb", // PL / 规划目标白底空心
+  targetStroke: "#1a365d", // PL / 规划目标普鲁士蓝虚线描边
+};
+
 export const chartSeriesColors = {
   primary: "#141413",
   secondary: "#1a365d",

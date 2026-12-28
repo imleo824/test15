@@ -131,10 +131,10 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       <div className="space-y-3 tabular-nums">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="text-[16px] sm:text-[16.5px] font-bold text-[#141413]">
-            进单分流路径示意（以 26 年 12 月结构计）
+            65% 低风险由系统 0.25 分直出，35% 疑难单五维匹配随机专审
           </span>
           <span className="text-[13.5px] text-[#52504c]">
-            清退全部外包后，人工池 100% 为场地全职专岗
+            26 年 12 月结构 · 清退外包后 100% 场地全职专岗
           </span>
         </div>
 
@@ -220,7 +220,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         <div className="space-y-1.5 pb-1">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="text-[16px] font-bold text-[#141413]">
-              五维实时派单因子（订单侧需求 × 人员侧适配）
+              订单 3 维 × 人员 2 维实时匹配，高危单 100% 定向专审骨干
             </span>
             <span className="text-[14px] text-[#52504c] tabular-nums">
               <span className="text-[#1a365d] font-semibold">01–03 订单侧</span>
@@ -310,7 +310,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       <div className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="text-[16px] font-bold text-[#141413]">
-            派单场景示例
+            五类典型派单演算：高危优先骨干保准度，常规由空闲全职消化
           </span>
           <span className="text-[14px] text-[#52504c]">
             模拟演算示例 · 表中「准确率」为历史质检无差错率示例值

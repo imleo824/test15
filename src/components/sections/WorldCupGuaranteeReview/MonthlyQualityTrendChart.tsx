@@ -9,15 +9,21 @@ import {
   ResponsiveContainer,
   LabelList,
   Cell,
+  Customized,
+  usePlotArea,
+  useXAxisScale,
+  useYAxisScale,
 } from "recharts";
-import { ReportChartCard } from "../../ReportSections";
+import { ReportChartCard, ReportChartLegend } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 import {
   chartAxisTick,
   chartColors,
   chartBarRadius,
+  ibcsColors,
 } from "./chartStyles";
 import { QUALITY_METRICS } from "./reportMetrics";
+import { IbcsSpanCalloutSvg } from "./IbcsSpanCallout";
 
 
 interface RoleMetrics {
@@ -142,12 +148,15 @@ interface PanelConfig {
   index: string;
   title: string;
   summary: string;
+  spanLabel: string;
   subnote?: string;
   accentColor: string;
   barColor: string;
   q3BarColor?: string;
+  q4BarColor?: string;
   barTextColor: string;
   q3BarTextColor?: string;
+  q4BarTextColor?: string;
   amountDomain: [number, number];
   amountTicks: number[];
   rateDomain: [number, number];
@@ -165,7 +174,7 @@ interface PanelConfig {
 }
 
 const renderBottomBarLabel =
-  (barTextColor: string, q3BarTextColor?: string) =>
+  (barTextColor: string, q3BarTextColor?: string, q4BarTextColor?: string) =>
   ({ x, y, width, height, value, index }: any) => {
     if (
       typeof x !== "number" ||
@@ -177,12 +186,19 @@ const renderBottomBarLabel =
       return null;
     }
     const isQ3 = index === 2;
+    const isQ4 = index === 3;
+    const fill =
+      isQ4 && q4BarTextColor
+        ? q4BarTextColor
+        : isQ3 && q3BarTextColor
+          ? q3BarTextColor
+          : barTextColor;
     return (
       <text
         x={x + width / 2}
         y={y + height - 7}
         textAnchor="middle"
-        fill={isQ3 && q3BarTextColor ? q3BarTextColor : barTextColor}
+        fill={fill}
         fontSize={12}
         fontWeight={600}
         fontFamily="var(--font-sans, sans-serif)"
@@ -252,6 +268,43 @@ const renderCompactQuarterTick =
     );
   };
 
+const QualitySpanOverlay: React.FC<{ config: PanelConfig }> = ({ config }) => {
+  const xScale = useXAxisScale();
+  const yScale = useYAxisScale("right");
+  const plotArea = usePlotArea();
+
+  if (!xScale || !yScale || !plotArea || config.data.length < 2) {
+    return null;
+  }
+
+  const first = config.data[0];
+  const last = config.data[config.data.length - 1];
+  const x1 = xScale(first.shortQuarter, { position: "middle" });
+  const x2 = xScale(last.shortQuarter, { position: "middle" });
+  const y1Dot = yScale(first.rate);
+  const y2Dot = yScale(last.rate);
+  if (x1 === undefined || x2 === undefined || y1Dot === undefined || y2Dot === undefined) {
+    return null;
+  }
+
+  const railY = Math.max(12, plotArea.y - 24);
+  const y1 = Math.max(railY + 8, y1Dot - 24);
+  const y2 = Math.max(railY + 10, y2Dot - 24);
+
+  return (
+    <IbcsSpanCalloutSvg
+      x1={x1}
+      y1={y1}
+      x2={x2}
+      y2={y2}
+      railY={railY}
+      label={config.spanLabel}
+      color={config.accentColor}
+      fontSize={11.5}
+    />
+  );
+};
+
 const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
   <div className="flex flex-col py-4 lg:py-5 lg:px-4 first:lg:pl-0 last:lg:pr-0 min-w-0">
     {/* 面板标题与变动摘要 */}
@@ -275,7 +328,7 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
       </span>
     </div>
 
-    {/* 面板图例（柱 = 差错额，折线 = 差错率） */}
+    {/* 面板刻度指示（统一采用全图 IBCS 时序色带：Q1–Q2 基线 / Q3 赛事 / Q4 现状） */}
     <div className="flex items-center justify-between text-[12px] text-[#66635e] mb-1">
       <div className="flex items-center gap-1.5">
         <span className="h-2 w-2 shrink-0" style={{ backgroundColor: config.barColor }} />
@@ -288,12 +341,12 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
     </div>
 
     {/* 柱状 + 折线组合图（各图独立刻度避免折线与柱子交集） */}
-    <div className="h-[268px]">
+    <div className="h-[288px]">
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart
           data={config.data}
           barSize={32}
-          margin={{ top: 24, right: 4, left: 2, bottom: 28 }}
+          margin={{ top: 46, right: 4, left: 2, bottom: 28 }}
         >
           <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
           <XAxis
@@ -338,15 +391,17 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
               <Cell
                 key={`${config.key}-bar-${entry.shortQuarter}`}
                 fill={
-                  entry.shortQuarter === "Q3" && config.q3BarColor
-                    ? config.q3BarColor
-                    : config.barColor
+                  entry.shortQuarter === "Q4" && config.q4BarColor
+                    ? config.q4BarColor
+                    : entry.shortQuarter === "Q3" && config.q3BarColor
+                      ? config.q3BarColor
+                      : config.barColor
                 }
               />
             ))}
             <LabelList
               dataKey="amountLabel"
-              content={renderBottomBarLabel(config.barTextColor, config.q3BarTextColor)}
+              content={renderBottomBarLabel(config.barTextColor, config.q3BarTextColor, config.q4BarTextColor)}
             />
           </Bar>
           <Line
@@ -365,6 +420,7 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
               content={renderRateLineLabel(config.accentColor)}
             />
           </Line>
+          <Customized component={<QualitySpanOverlay config={config} />} />
         </ComposedChart>
       </ResponsiveContainer>
     </div>
@@ -378,11 +434,14 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       index: "01",
       title: "全盘（合计）",
       summary: `率 ${QUALITY_METRICS.ratePct} · 额 ${QUALITY_METRICS.amountPct}`,
-      accentColor: "#141413",
-      barColor: "#c7c4bc",
-      q3BarColor: "#8f8a80",
+      spanLabel: `率 ${QUALITY_METRICS.ratePct}`,
+      accentColor: ibcsColors.actual,
+      barColor: ibcsColors.baseline,
+      q3BarColor: ibcsColors.peak,
+      q4BarColor: ibcsColors.actual,
       barTextColor: "#141413",
       q3BarTextColor: "#fcfcfb",
+      q4BarTextColor: "#fcfcfb",
       amountDomain: [0, 39],
       amountTicks: [0, 13, 26, 39],
       rateDomain: [0, 0.8],
@@ -404,11 +463,14 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       title: "人工",
       subnote: "含场地/外包/远程",
       summary: "率 -25.3% · 额 -44.5%",
-      accentColor: "#52504c",
-      barColor: "#dbd7cf",
-      q3BarColor: "#b8b3a8",
-      barTextColor: "#262523",
-      q3BarTextColor: "#141413",
+      spanLabel: "率 -25.3%",
+      accentColor: ibcsColors.ink,
+      barColor: ibcsColors.baseline,
+      q3BarColor: ibcsColors.peak,
+      q4BarColor: ibcsColors.actual,
+      barTextColor: "#141413",
+      q3BarTextColor: "#fcfcfb",
+      q4BarTextColor: "#fcfcfb",
       amountDomain: [0, 39],
       amountTicks: [0, 13, 26, 39],
       rateDomain: [0, 1.4],
@@ -430,9 +492,14 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       title: "系统",
       subnote: "粗口径 · 独立纵轴",
       summary: "率 -68.7% · 额 -32.4%",
-      accentColor: "#1a365d",
-      barColor: "#b8c8dc",
-      barTextColor: "#142a4a",
+      spanLabel: "率 -68.7%",
+      accentColor: ibcsColors.actual,
+      barColor: ibcsColors.baseline,
+      q3BarColor: ibcsColors.peak,
+      q4BarColor: ibcsColors.actual,
+      barTextColor: "#141413",
+      q3BarTextColor: "#fcfcfb",
+      q4BarTextColor: "#fcfcfb",
       amountDomain: [0, 15],
       amountTicks: [0, 5, 10, 15],
       rateDomain: [0, 0.24],
@@ -452,11 +519,23 @@ export const MonthlyQualityTrendChart: React.FC = () => {
 
   return (
     <ReportChartCard
-      title="差错额与差错率趋势"
+      title="全盘差错率近腰斩（-47.7%），但人工仍为系统 11.5 倍"
+      subtitle="差错额（百万）与差错率（%） · 26 Q1–Q4 分角色对比"
       hideTopRule
       description={highlightNumbers(
         "整体差错率与差错额同步向好，但[[人工对比系统仍高出很多]]（Q4 差错率为系统的 [[11.5 倍]]），[[仍有较大提升空间]]。"
       )}
+      legend={
+        <ReportChartLegend
+          compact
+          items={[
+            { label: "Q1–Q2 基线实绩", color: ibcsColors.baseline },
+            { label: "Q3 世界杯期", color: ibcsColors.peak },
+            { label: "Q4 云盾现状", color: ibcsColors.actual },
+            { label: "差错率（%）", color: ibcsColors.ink, shape: "line" },
+          ]}
+        />
+      }
       bodyHeight="h-auto"
       footnote={highlightNumbers(
         "注：系统差错属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 [[40%]]。"

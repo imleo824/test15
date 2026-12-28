@@ -74,9 +74,12 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
       {/* 流程图画幅（先看全局流转图，再对照下方重构明细表） */}
       <div className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div className="flex flex-wrap items-baseline justify-between gap-3 shrink-0">
           <span className="text-[16px] font-bold text-[#141413] tracking-tight">
-            云盾审核流程图（01 预警上标 → 06 复盘校准）
+            六步闭环全部转入线上：从人工断点交接升级为系统周校准
+          </span>
+          <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
+            01 预警上标 → 06 复盘校准
           </span>
         </div>
 

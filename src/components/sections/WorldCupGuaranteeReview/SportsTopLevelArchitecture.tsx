@@ -67,9 +67,12 @@ export const SportsTopLevelArchitecture: React.FC = () => {
 
       {/* 流程图画幅（先看流程架构，再查下方对照表） */}
       <div className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div className="flex flex-wrap items-baseline justify-between gap-3 shrink-0">
           <span className="text-[15.5px] font-bold text-[#141413] tracking-tight">
-            体育 C+B 审核流程图（01 预警上标 → 06 操盘复盘）
+            C 端 13 项规则（68.4%）联动 B 端直连 API（31.6%），体育单 100% 专审
+          </span>
+          <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
+            01 预警上标 → 06 操盘复盘
           </span>
         </div>
 

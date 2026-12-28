@@ -12,6 +12,7 @@ import {
 import { highlightNumbers, AUDIT_OVERVIEW_NODES } from "./utils";
 import {
   ReportChartCard,
+  ReportChartLegend,
   ReportSubmoduleHeader,
   ReportTableFrame,
   SectionTrail,
@@ -21,6 +22,7 @@ import {
   chartColors,
   chartTooltipItemStyle,
   chartTooltipStyle,
+  ibcsColors,
 } from "./chartStyles";
 
 
@@ -198,10 +200,10 @@ export const AuditOverviewInterceptionType: React.FC = () => {
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">02</span>
           <h4>
-            拦截类型与站点分布
+            Top 3 站占 Q3 58.87%，体育与代理贡献近三分之二
           </h4>
           <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
-            26 Q2 vs Q3 对比 · 万元（29,765.92 万 ≈ 2.98 亿）
+            拦截类型与站点分布 · 26 Q2 vs Q3（万元）
           </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={1} />
@@ -219,8 +221,18 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         <div className="lg:col-span-7">
           <ReportChartCard
-            title="Q3 各站点拦截金额排行（万元）"
+            title="前三站集中 58.87% 拦截，仅 4 站即占 34.82%"
+            subtitle="26 Q3 各站点拦截金额排行（万元）"
             bodyHeight="h-[290px]"
+            legend={
+              <ReportChartLegend
+                compact
+                items={[
+                  { label: "Top 3 核心站", color: ibcsColors.actual },
+                  { label: "其余站点", color: "#9c968c" },
+                ]}
+              />
+            }
           >
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
