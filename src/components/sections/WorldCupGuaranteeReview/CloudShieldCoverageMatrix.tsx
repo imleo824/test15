@@ -307,7 +307,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             },
             {
               label: "直出占比提高",
-              text: `系统直出由 1–8 月均值 ${SYSTEM_RELEASE.baselineAvgPct} 升至 [[${SYSTEM_RELEASE.currentPct}]]（${SYSTEM_RELEASE.deltaFromBaselinePp}），目标稳步推至 75%–80%。`,
+              text: `系统直出由 1–8 月均值 ${SYSTEM_RELEASE.baselineAvgPct} 升至 [[${SYSTEM_RELEASE.currentPct}]]（${SYSTEM_RELEASE.deltaFromBaselinePp}），目标推至 75%–80%。`,
             },
           ],
         }}
@@ -324,7 +324,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           </div>
           <p className="text-[14px] text-[#52504c] leading-[1.6]">
             {highlightNumbers(
-              "其中支持 20 项、可优 19 项，6 项通用规则全部上线；多维叠加下套利绕过成本显著抬高。"
+              "其中支持 20 项、可优 19 项，6 项通用规则全部上线；多维叠加下套利绕过成本明显抬高。"
             )}
           </p>
         </div>

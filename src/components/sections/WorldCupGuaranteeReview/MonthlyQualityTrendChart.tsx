@@ -300,7 +300,7 @@ const QualitySpanOverlay: React.FC<{ config: PanelConfig }> = ({ config }) => {
       railY={railY}
       label={config.spanLabel}
       color={config.accentColor}
-      fontSize={11.5}
+      fontSize={12}
     />
   );
 };

@@ -143,7 +143,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             viewBox="0 0 960 116"
             className="w-full h-auto block select-none"
             role="img"
-            aria-label="进单分流示意：100%进单经过云盾规则初筛后，67%进入系统自动直出放行，33%进入人工复核池，通过五维匹配随机派发给专审与常规全职队列，在途上限6单且规避连审"
+            aria-label="进单分流示意：100% 进单经过云盾规则初筛后，67% 进入系统自动直出放行，33% 进入人工复核池，通过五维匹配随机派发给专审与常规全职队列，在途上限 6 单且规避连审"
           >
             {/* 节点 1：100% 进单 */}
             <rect x="2" y="24" width="144" height="68" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />

@@ -302,20 +302,20 @@ export const AuditOverviewSportsInterception: React.FC = () => {
           </div>
         </div>
         <p className="text-[15px] text-[#262523] leading-[1.72] pt-1">
-          {highlightNumbers("套利主要集中于盘口赔率差和小联赛，经团伙排查并采取降水、延迟放款、扣盈利封号后，各系别与场馆拦截率波动均在 [[±0.13pp 以内]]；综合体育拦截率由 Q1 6.38%、Q3 峰值 6.60%，在 Q4 C+B 策略上线后回落至 [[6.32%]]。")}
+          {highlightNumbers("套利主要集中于盘口赔率差和小联赛，经团伙排查并采取降水、延迟放款、扣盈利封号后，各系别与场馆拦截率波动均在 [[±0.13pp 以内]]；综合体育拦截率由 Q1 的 6.38%、Q3 峰值 6.60%，经 Q4 C+B 策略上线回落至 [[6.32%]]。")}
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-0 lg:divide-x lg:divide-[#ebe8e1] pt-2">
         <div className="lg:pr-7">
           {renderRateTrackBlock(
-            "各系别拦截率稳定在 6.0%–6.7%（环比波动 ≤ +0.12pp）",
+            "各系别拦截率 6.0%–6.7%（环比增幅 ≤ 0.12pp）",
             SYSTEM_RATE_SHIFTS,
           )}
         </div>
         <div className="lg:pl-7">
           {renderRateTrackBlock(
-            "各场馆环比变化 ≤ 0.13pp，冠名场馆居首（6.70%）",
+            "各场馆环比变动 ≤ 0.13pp，冠名场馆居首（6.70%）",
             VENUE_RATE_SHIFTS,
           )}
         </div>

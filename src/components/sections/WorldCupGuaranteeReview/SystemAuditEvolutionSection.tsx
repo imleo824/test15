@@ -135,7 +135,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
         value: `${ASSETS.rulesQ4} 条规则 · ${ASSETS.paramsQ4} 参数`,
       },
     ],
-    note: "流程线上运行并按周校准，将经验沉淀为[[可复用规则与参数]]。",
+    note: "流程线上运行并按周校准，将经验固化为[[可复用规则与参数]]。",
   },
   {
     index: "05",

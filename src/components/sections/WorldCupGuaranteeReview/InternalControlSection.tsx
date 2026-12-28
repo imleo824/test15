@@ -12,7 +12,7 @@ const sensitiveMonitorRows = [
   {
     item: "全站点明文回显",
     metric: "9,020 次",
-    trend: "Q3 起全面收紧并逐笔复核",
+    trend: "Q3 起收紧并逐笔复核",
     detail: "已回收高敏字段查看权，保留专岗操作并[[逐笔复核未见异常]]。",
     tone: "good" as const,
   },
@@ -153,7 +153,7 @@ export const InternalControlSection: React.FC = () => {
         </ReportTableFrame>
         <p className="report-no-underline text-[13.5px] text-[#52504c] leading-[1.6] tabular-nums">
           {highlightNumbers(
-            `注：表内为 Q3 全项基准监测；Q4 重点指标进一步回落——类型错派 118 人（${SECURITY_METRICS.bonusTypeQ4}）、流水错派 822 人（[[${SECURITY_METRICS.bonusFlowQ4}]]，环比 ${SECURITY_METRICS.bonusFlowDeltaPct}）、数据导出 ${SECURITY_METRICS.exportQ4.toLocaleString("en-US")} 次（监测内未发现泄露）。`
+            `注：表内为 Q3 全项基准监测；Q4 重点指标继续回落——类型错派 118 人（${SECURITY_METRICS.bonusTypeQ4}）、流水错派 822 人（[[${SECURITY_METRICS.bonusFlowQ4}]]，环比 ${SECURITY_METRICS.bonusFlowDeltaPct}）、数据导出 ${SECURITY_METRICS.exportQ4.toLocaleString("en-US")} 次（监测内未发现泄露）。`
           )}
         </p>
       </div>
@@ -191,7 +191,7 @@ export const InternalControlSection: React.FC = () => {
                 <div className="text-xl font-bold text-[#141413] mt-1">
                   {SECURITY_METRICS.severePeople} 人 · {SECURITY_METRICS.severeU}
                 </div>
-                <div className="text-[13.5px] text-[#52504c] mt-0.5">严重违规清退并追回损失（占金额 51.7%）</div>
+                <div className="text-[13.5px] text-[#52504c] mt-0.5">清退并追回直接损失（占金额 51.7%）</div>
               </div>
 
               <div>
@@ -202,7 +202,7 @@ export const InternalControlSection: React.FC = () => {
                 <div className="text-xl font-bold text-[#141413] mt-1">
                   {SECURITY_METRICS.disciplinePeople} 人 · {SECURITY_METRICS.disciplineU}
                 </div>
-                <div className="text-[13.5px] text-[#52504c] mt-0.5">纪律处分并按规罚款（占金额 48.3%）</div>
+                <div className="text-[13.5px] text-[#52504c] mt-0.5">依规处分并罚款（占金额 48.3%）</div>
               </div>
             </div>
           </div>

@@ -393,7 +393,7 @@ export const FuturePlansSection: React.FC = () => {
                                     </span>
                                   )}
                                   {m.metric && (
-                                    <span className="text-[11.5px] font-medium text-[#52504c]">
+                                    <span className="text-[12px] font-medium text-[#52504c]">
                                       {mIdx === 0 ? "+3.0pp" : "+5.0pp"}
                                     </span>
                                   )}
@@ -449,122 +449,87 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "体系初成[[不代表一劳永逸]]，切忌盲目乐观；防御天然滞后于新手法，必须保持[[持续高频迭代]]。"
+              "体系初成[[不代表一劳永逸]]，切忌盲目乐观；防御天然滞后于新手法，必须保持[[高频迭代]]。"
             )}
           </p>
         </div>
 
-        {/* 一、为什么不能停：三项攻防现实（前提约束 → 外部冲击 → 常态铁律） */}
-        <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch tabular-nums">
-          <div className="py-5 sm:py-6 md:pr-6 flex flex-col justify-between gap-3">
-            <div className="space-y-1.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[12.5px] font-semibold text-[#52504c]">01 现实约束</span>
-                <span className="text-[12px] font-medium text-[#66635e]">不存在一劳永逸</span>
-              </div>
-              <h4 className="text-[16px] font-bold text-[#141413] leading-snug">
-                防御天然滞后，规则总是慢半拍
-              </h4>
+        {/* 统一模块：风控攻防常态循环（整合现实约束、外部变化与高频校准闭环） */}
+        <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] tabular-nums">
+          <div className="py-3 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2">
+            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+              <span className="text-[14px] font-bold text-[#141413]">
+                风控攻防常态循环
+              </span>
+              <span className="text-[12.5px] text-[#52504c]">
+                体系建好只是起点，停更即退化
+              </span>
             </div>
-            <p className="text-[14px] sm:text-[14.5px] text-[#262523] leading-[1.68]">
-              {highlightNumbers("规则与模型基于已知样本沉淀；面对全新套利手法，系统天然存在[[识别窗口期]]，无法指望一套策略长期管用。")}
-            </p>
-          </div>
-
-          <div className="py-5 sm:py-6 md:px-6 flex flex-col justify-between gap-3">
-            <div className="space-y-1.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[12.5px] font-semibold text-[#52504c]">02 外部冲击</span>
-                <span className="text-[12px] font-medium text-[#66635e]">四类变量持续变化</span>
-              </div>
-              <h4 className="text-[16px] font-bold text-[#141413] leading-snug">
-                攻击面随业务与环境持续漂移
-              </h4>
-            </div>
-            <p className="text-[14px] sm:text-[14.5px] text-[#262523] leading-[1.68]">
-              {highlightNumbers("[[新游戏、新人员、新技术、新政策]]持续演化；当前有效的阈值与特征，会随对手工具升级而[[逐步钝化失效]]。")}
-            </p>
-          </div>
-
-          <div className="py-5 sm:py-6 md:pl-6 flex flex-col justify-between gap-3">
-            <div className="space-y-1.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[12.5px] font-semibold text-[#1a365d]">03 运行铁律</span>
-                <span className="text-[12px] font-semibold text-[#1a365d]">停更即退化</span>
-              </div>
-              <h4 className="text-[16px] font-bold text-[#1a365d] leading-snug">
-                把高频校准固化为日常机制
-              </h4>
-            </div>
-            <p className="text-[14px] sm:text-[14.5px] text-[#141413] leading-[1.68]">
-              {highlightNumbers("将策略校准、样本回流与系统升级固化为[[常态节奏]]，持续抬高[[识别能力与响应速度]]。")}
-            </p>
-          </div>
-        </div>
-
-        {/* 二、无终点迭代闭环：打破“建好即结束”的线性预期 */}
-        <div className="report-exhibit-band border border-[#d6d3cc] border-t-2 border-t-[#141413] bg-[#fcfcfb] tabular-nums">
-          <div className="px-4 sm:px-5 py-2.5 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2">
-            <span className="text-[13px] font-bold text-[#141413] tracking-[0.02em]">
-              风控攻防常态闭环（无终点循环 · 周期归零重来）
-            </span>
-            <span className="text-[12.5px] font-medium text-[#52504c]">
-              体系建好只是起点，而非结束
+            <span className="text-[12.5px] font-semibold text-[#1a365d] whitespace-nowrap">
+              ↺ 无终点 · 周期归零重来
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
-            <div className="p-4 sm:p-5 flex flex-col gap-1.5">
+          <div className="grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
+            <div className="py-5 md:pr-5 flex flex-col gap-2">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[12px] font-bold text-[#52504c]">01 外部异动</span>
+                <span className="text-[12.5px] font-bold text-[#52504c]">01 外部变化</span>
                 <span className="hidden md:inline text-[#9c968c] text-[13px]" aria-hidden="true">→</span>
               </div>
-              <div className="text-[14.5px] font-bold text-[#141413]">新玩法 / 新工具出现</div>
-              <p className="text-[13px] text-[#52504c] leading-[1.55]">
-                新游戏上线、灰产更换手段或技术门槛下降，触发新型套利试探。
+              <div className="text-[15.5px] font-bold text-[#141413] leading-snug">
+                新玩法与新工具出现
+              </div>
+              <p className="text-[13.5px] text-[#262523] leading-[1.64]">
+                {highlightNumbers("[[新游戏、新人员、新技术、新政策]]不断变化，触发新型套利试探。")}
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 flex flex-col gap-1.5">
+            <div className="py-5 md:px-5 flex flex-col gap-2">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[12px] font-bold text-[#52504c]">02 暴露滞后</span>
+                <span className="text-[12.5px] font-bold text-[#52504c]">02 规则滞后</span>
                 <span className="hidden md:inline text-[#9c968c] text-[13px]" aria-hidden="true">→</span>
               </div>
-              <div className="text-[14.5px] font-bold text-[#141413]">旧规则与阈值钝化</div>
-              <p className="text-[13px] text-[#52504c] leading-[1.55]">
-                既有策略出现识别盲区，必须第一时间承认滞后、不迷信历史经验。
+              <div className="text-[15.5px] font-bold text-[#141413] leading-snug">
+                防御天然慢半拍
+              </div>
+              <p className="text-[13.5px] text-[#262523] leading-[1.64]">
+                {highlightNumbers("规则基于已知样本构建，面对新手法必然存在[[识别窗口期]]，旧阈值逐步钝化。")}
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 flex flex-col gap-1.5">
+            <div className="py-5 md:px-5 flex flex-col gap-2">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[12px] font-bold text-[#1a365d]">03 高速更新</span>
+                <span className="text-[12.5px] font-bold text-[#1a365d]">03 高频更新</span>
                 <span className="hidden md:inline text-[#1a365d] text-[13px]" aria-hidden="true">→</span>
               </div>
-              <div className="text-[14.5px] font-bold text-[#1a365d]">策略、模型与流程重配</div>
-              <p className="text-[13px] text-[#262523] leading-[1.55]">
-                快速抽样复盘并回流特征、调整规则参数或升级拦截机制。
+              <div className="text-[15.5px] font-bold text-[#1a365d] leading-snug">
+                固化为日常校准节奏
+              </div>
+              <p className="text-[13.5px] text-[#141413] leading-[1.64]">
+                {highlightNumbers("按周[[抽样复盘、回流样本与升级参数]]，同步抬高识别能力与响应速度。")}
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 flex flex-col gap-1.5">
+            <div className="py-5 md:pl-5 flex flex-col gap-2">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[12px] font-bold text-[#1a365d]">04 能力抬升</span>
-                <span className="text-[12px] font-semibold text-[#1a365d]">↺ 归零重来</span>
+                <span className="text-[12.5px] font-bold text-[#1a365d]">04 防线重构</span>
+                <span className="text-[12px] font-semibold text-[#1a365d]">↺ 下一轮</span>
               </div>
-              <div className="text-[14.5px] font-bold text-[#141413]">重塑防线并待命下一轮</div>
-              <p className="text-[13px] text-[#52504c] leading-[1.55]">
-                暂时封堵当轮漏洞，同时预判下一波变异，进入下一轮迭代周期。
+              <div className="text-[15.5px] font-bold text-[#141413] leading-snug">
+                封堵当轮并预判变异
+              </div>
+              <p className="text-[13.5px] text-[#262523] leading-[1.64]">
+                {highlightNumbers("暂时封堵当前漏洞，随后归零进入下一轮周期，避免策略长期固化。")}
               </p>
             </div>
           </div>
 
-          <div className="px-4 sm:px-5 py-2.5 border-t border-dashed border-[#1a365d]/45 flex items-center justify-between gap-3 text-[12.5px]">
+          <div className="py-2.5 border-t border-dashed border-[#1a365d]/45 flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
             <span className="font-semibold text-[#1a365d]">
-              ↺ 持续回环：停止迭代，防御水位将被新手法迅速反超
+              ↺ 周期回环：停止更新，防线将被新手法迅速突破
             </span>
-            <span className="hidden sm:inline text-[#52504c] whitespace-nowrap">
-              高频校准 · 持续演进
+            <span className="text-[#52504c] whitespace-nowrap">
+              高频校准 · 动态演进
             </span>
           </div>
         </div>

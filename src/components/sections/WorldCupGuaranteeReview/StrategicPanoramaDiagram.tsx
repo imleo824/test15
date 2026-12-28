@@ -38,25 +38,19 @@ export const StrategicPanoramaDiagram: React.FC = () => {
     <div id="report-toc-panorama" className="flex-1 flex flex-col tabular-nums scroll-mt-18">
       <div className="flex-1 flex flex-col justify-between gap-5 sm:gap-6 border-b border-b-[#141413] pt-0 pb-6 sm:pb-7 bg-[#fcfcfb]">
         {/* 顶部标题 */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-x-6 gap-y-2.5 pb-4 border-b border-[#d6d3cc]">
-          <div className="space-y-1.5">
-            <h4 className="text-[18px] sm:text-[21px] font-bold text-[#141413] leading-snug tracking-[-0.01em]">
-              全年工作总览：先看观念转变与 26 年全年结果，再展四项重点工作与 27 年计划
-            </h4>
-            <p className="text-[14px] sm:text-[15px] text-[#262523] leading-[1.68]">
-              {highlightNumbers(
-                "围绕[[改考核、上系统、管安全]]三项主线，以更少人力、更低差错、更短耗时守住[[风控与安全底线]]。"
-              )}
-            </p>
-          </div>
+        <div className="pb-4 border-b border-[#d6d3cc]">
+          <h4 className="text-[16.5px] sm:text-[18.5px] font-normal text-[#262523] leading-[1.55] tracking-[-0.01em]">
+            <span className="font-bold text-[#141413]">全年工作总览：</span>
+            围绕<strong className="font-bold text-[#141413]">改考核、上系统、管安全</strong>，以更少人力、更低差错、更短耗时守住<strong className="font-bold text-[#141413]">风控与安全底线</strong>，依次呈现理念转变、26 年结果、四项重点与 27 年计划。
+          </h4>
         </div>
 
         {/* 四栏全高主图：通过 subgrid 让 4 列内部的标题行与 4 个内容行在横向严格对齐 */}
         <div className="flex-1 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_22px_minmax(0,1fr)_22px_minmax(0,1fr)_22px_minmax(0,1fr)] lg:grid-rows-[max-content_repeat(4,minmax(max-content,1fr))] items-stretch gap-y-2 lg:gap-y-0 lg:gap-x-1 lg:min-h-[430px]">
-          {/* 01 观念转变 */}
+          {/* 01 理念转变 */}
           <div className="border border-[#d6d3cc] border-t-2 border-t-[#141413] bg-[#fcfcfb] p-4 sm:p-5 xl:p-6 flex flex-col lg:grid lg:grid-rows-subgrid lg:row-span-5 h-full text-[13.5px] text-[#262523] leading-[1.58]">
             <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#ebe8e1] min-h-[24px]">
-              <span className="text-[15px] font-bold text-[#141413] leading-none whitespace-nowrap">01 观念转变</span>
+              <span className="text-[15px] font-bold text-[#141413] leading-none whitespace-nowrap">01 理念转变</span>
               <a
                 href="#section-0.1"
                 className="text-[12.5px] font-semibold text-[#52504c] hover:text-[#1a365d] hover:underline underline-offset-2 transition-colors leading-none whitespace-nowrap"

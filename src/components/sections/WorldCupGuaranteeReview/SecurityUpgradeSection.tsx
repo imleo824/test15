@@ -41,13 +41,13 @@ const securityMatrixRows: SecurityMatrixRow[] = [
   },
   {
     subIndex: "02-1",
-    dimension: "02 部分敏感信息半脱敏",
+    dimension: "02 敏感信息半脱敏",
     isFirstInGroup: true,
     isGroupBoundary: true,
     scenario: "风控/手机/卡号/姓名半脱敏",
     status: "已完成",
     risk: "仅暴露前几位或后几位，结合其他线索仍易被「[[开盒]]」拼凑还原身份。",
-    measure: "全面收紧[[半脱敏展示]]，非授权场景停止局部位数回显。",
+    measure: "收紧[[半脱敏展示]]，非授权场景停止局部位数回显。",
   },
 ];
 

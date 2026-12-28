@@ -64,7 +64,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             <h4>为什么增加复审</h4>
           </div>
           <span className="text-[13px] sm:text-[14px] text-[#52504c]">
-            放款前直接拦截，避免出款后再追责
+            拦截节点前移，资金划出前止损
           </span>
         </div>
 

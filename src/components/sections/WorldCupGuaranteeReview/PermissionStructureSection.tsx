@@ -131,7 +131,7 @@ export const PermissionStructureSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium tabular-nums">
             {highlightNumbers(
-              "优先选取维护部门试点：过往稽查记录中维护岗违规人员占比达【待补充】；先解决维护部门的信息安全问题，即相当于解决了 [[90% 以上]]的问题。"
+              "优先选取维护部门试点：过往稽查中维护岗违规占比达【待补充】，先管住维护部门即可消除 [[90% 以上]]的同类问题。"
             )}
           </p>
         </div>
@@ -342,7 +342,7 @@ export const PermissionStructureSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "除维护部门外，其余部门均按同一思路评估：凡「有查询权限、但日常[[只需查部分人]]」的角色，均可套用此模式。以下两类仅为示意举例，实际关联方式待业务核实。"
+              "除维护部门外，其余部门均按同一思路评估：凡「有查询权限、但日常[[只需查部分人]]」的角色，均可套用此模式。以下两类仅作示意，实际关联方式待业务核实。"
             )}
           </p>
         </div>

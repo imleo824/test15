@@ -133,7 +133,7 @@ const ChartSpanOverlay: React.FC<{
       railY={railY}
       label={spanCallout.label}
       color={color}
-      fontSize={11.5}
+      fontSize={12}
     />
   );
 };

@@ -39,7 +39,7 @@ const safetyProblems: ConciseStageBlock = {
 
 const safetyStrategies: ConciseStageBlock = {
   summary:
-    "由事后追责转向[[体系化源头治理]]，按 [[L0 源头控制]]、[[L1 信息管理]]、[[L2 流转管控]]、[[L3 独立监督]]四层同步推进。",
+    "由事后追责转向[[体系化源头治理]]，按 [[L0 源头控制、L1 信息管理、L2 流转管控、L3 独立监督]]四层同步推进。",
   points: [],
 };
 

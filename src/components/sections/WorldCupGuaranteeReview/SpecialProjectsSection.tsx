@@ -85,7 +85,7 @@ export const SpecialProjectsSection: React.FC = () => {
               points: [],
             }}
             outcomes={{
-              summary: "上线单页会员云盾报告，替代跨页查表并[[缩短耗时、统一口径]]，为优质与风险客户定性评估奠定基础。",
+              summary: "上线单页会员云盾报告，替代跨页查表并[[缩短耗时、统一口径]]，支撑优质与风险客户定性评估。",
               points: [],
             }}
           />

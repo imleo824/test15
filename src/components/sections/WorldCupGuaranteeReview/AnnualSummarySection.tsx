@@ -336,7 +336,7 @@ const TrendSparkline: React.FC<{
           }
           textAnchor="middle"
           fill="#52504c"
-          fontSize={10}
+          fontSize={11}
           fontWeight={600}
           fontFamily="var(--font-sans, sans-serif)"
           paintOrder="stroke fill"
@@ -353,7 +353,7 @@ const TrendSparkline: React.FC<{
           y={points[3].y + 3}
           textAnchor="end"
           fill="#1a365d"
-          fontSize={10}
+          fontSize={11}
           fontWeight={600}
           fontFamily="var(--font-sans, sans-serif)"
           paintOrder="stroke fill"
@@ -421,7 +421,7 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "03",
         label: "拦截容易带偏动作",
-        text: "唯拦截额易导向[[先放后拦]]与[[指标虚高]]，甚至诱发[[移分风险]]；质量到位，拦截只是自然结果。",
+        text: "唯拦截额易导向[[先放后拦与指标虚高]]，甚至诱发[[移分风险]]；质量到位，拦截只是自然结果。",
       },
     ],
     nowPractice:
@@ -487,7 +487,7 @@ const coreConcepts: ConceptShiftItem[] = [
     name: "从单点救火，改为体系思维",
     fromLabel: "单点救火",
     toLabel: "体系思维",
-    problemTitle: "头痛医头、[[点状补漏]]只能应急，同类风险[[反复发生且难沉淀]]。",
+    problemTitle: "头痛医头、[[点状补漏]]只能应急，同类风险[[反复发生且难复用]]。",
     whyPoints: [
       {
         num: "01",
@@ -497,12 +497,12 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "02",
         label: "缺乏整体设计",
-        text: "审核、派单、复盘与权限[[各自零散推进]]，上下游缺少衔接与数据打通。",
+        text: "审核、派单、复盘与权限[[各自零散推进]]，上下游缺少衔接。",
       },
       {
         num: "03",
-        label: "能力难沉淀复用",
-        text: "应急多靠临时人工盯防，事后经验散落，[[难沉淀为制度与系统能力]]。",
+        label: "能力难固化复用",
+        text: "应急多靠临时人工盯防，事后经验散落，[[难固化为制度与系统能力]]。",
       },
     ],
     nowPractice:
@@ -702,10 +702,10 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-2.5">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
-            {highlightNumbers("受[[高体量、多站点与多轨红利]]叠加影响，风控复杂度高于一般平台；全年大幅减员后，依托 [[Q4 云盾直出]]实现[[人效、时长、质量]]同步改善，并持续沉淀规则与流程资产。")}
+            {highlightNumbers("受高体量、多站点与多轨红利叠加影响，风控复杂度高于一般平台；全年减员后依托 [[Q4 云盾直出]]实现[[人效、时长、质量]]同步改善，并固化规则与流程资产。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
-            {highlightNumbers("注：后续仍需落实末位淘汰、[[出款前复审]]与[[强制统一审核流程]]，持续优化人工质量。")}
+            {highlightNumbers("注：后续仍需落实末位淘汰、[[出款前复审]]与[[强制统一审核流程]]，继续压降人工差错。")}
           </p>
         </div>
 
@@ -925,7 +925,7 @@ export const AnnualSummarySection: React.FC = () => {
               <dt className="font-bold text-[#141413]">人数口径</dt>
               <dd className="text-[#52504c]">
                 {highlightNumbers(
-                  `单位：人。公式：期末在职人数 = 场地全职人数 + 外包在岗人数 + 远程在岗人数（统一按 Q1 期末 [[${HEADCOUNT.q1} 人]] → Q4 期末 [[${HEADCOUNT.q4} 人]]统计，净减 [[${Math.abs(HEADCOUNT.netDelta)} 人]]；年初峰值曾达 [[${HEADCOUNT.peak} 人]]）。`,
+                  `单位：人。公式：期末在职人数 = 场地全职人数 + 外包在岗人数 + 远程在岗人数（统一按 Q1 期末 ${HEADCOUNT.q1} 人 → Q4 期末 ${HEADCOUNT.q4} 人统计，净减 [[${Math.abs(HEADCOUNT.netDelta)} 人]]；年初峰值曾达 ${HEADCOUNT.peak} 人）。`,
                 )}
               </dd>
             </div>
