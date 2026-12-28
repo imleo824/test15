@@ -6,7 +6,7 @@ import { ASSETS } from "./reportMetrics";
 const processNodes = [
   { step: "01", name: "预警上标" },
   { step: "02", name: "系统审核" },
-  { step: "03", name: "派单与初审" },
+  { step: "03", name: "人工初审" },
   { step: "04", name: "人工复审" },
   { step: "05", name: "违规预警" },
   { step: "06", name: "复盘校准" },

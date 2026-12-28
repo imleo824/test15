@@ -21,7 +21,7 @@ const coreProcessRows = [
   },
   {
     id: "03",
-    stage: "派单与初审",
+    stage: "人工初审",
     status: "重构" as const,
     before: "机械轮流分单，外包混审且高低风险权限未隔离",
     now: "取消轮流分单与外包远程混审，按[[金额、风险、专长、负载与绩效]]动态派单给场地全职初审",
