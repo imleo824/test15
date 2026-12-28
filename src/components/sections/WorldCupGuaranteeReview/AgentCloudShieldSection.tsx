@@ -250,7 +250,7 @@ const agentIdentifiedOutcomes: AgentIdentifiedOutcome[] = [
     id: "negative_play",
     step: "03",
     label: "代理打负",
-    desc: "跨站或跨线对冲制造负盈利套佣，详见 3.6 专项建模。",
+    desc: "跨站或跨线对冲制造负盈利套佣，当前处专项建模阶段。",
     supportState: "暂不支持",
     statusTone: "hard",
   },
@@ -354,7 +354,6 @@ export const AgentCloudShieldSection: React.FC = () => {
         strategies={agentStrategies}
         strategyChildren={<AgentCloudShieldArchitecture />}
         outcomes={agentOutcomes}
-        includeNextFocus={false}
       />
 
       {/* ==================== 3.1 代理审核流程（流程图 + 四环节对照表） ==================== */}
@@ -658,7 +657,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: "[[需完善]]：已支持识别「业绩刷子」与「奖励刷子」；「[[代理打负]]」暂不支持，详见 3.6 重点专项。",
+            summary: "[[需完善]]：已支持识别「业绩刷子」与「奖励刷子」；「[[代理打负]]」暂不支持，正处专项建模阶段。",
             points: [],
           }}
         />

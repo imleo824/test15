@@ -67,7 +67,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "提款审核 [[6 项环节已全部转入线上]]运行，每周复盘 [[500+ 样本]]校准规则，消除群聊与人工交接泄密隐患。",
+          summary: "提款审核 [[6 项环节已全部转入线上]]运行，每周复盘 [[500+ 样本]]校准规则，减少群聊与人工交接泄密隐患。",
           points: [],
         }}
       />

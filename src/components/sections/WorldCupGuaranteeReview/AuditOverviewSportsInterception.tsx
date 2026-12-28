@@ -290,7 +290,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             <div className="text-[14px] font-medium text-[#52504c]">Q3 Top 3 站点集中度（4 / 6+9 / 8 站）</div>
             <div className="flex items-baseline gap-2.5">
               <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">59.89%</strong>
-              <span className="text-[13.5px] text-[#52504c]">8,306.82 万 · 仅 4 站 37.94%</span>
+              <span className="text-[13.5px] text-[#52504c]">8,306.82 万 · 4 站单站 37.94%</span>
             </div>
           </div>
           <div className="pt-4 md:pt-0 md:pl-6 space-y-1">

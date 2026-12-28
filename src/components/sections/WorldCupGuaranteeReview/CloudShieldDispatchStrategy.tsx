@@ -248,7 +248,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "按金额与风险优先锁定[[具备专审资质且在途 ≤ 6 单]]的全职人员：高危重质、常规重效，并在合格池内[[随机派单、跳过同代理上一经办人]]。"
+              "按金额与风险优先锁定具备专审资质且在途 ≤ 6 单的全职人员：高危重质、常规重效，并在合格池内[[随机派单、跳过同代理上一经办人]]。"
             )}
           </p>
         </div>

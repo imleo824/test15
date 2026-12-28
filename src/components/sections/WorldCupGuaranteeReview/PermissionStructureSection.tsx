@@ -22,9 +22,9 @@ const permissionItems: PermissionItem[] = [
   {
     id: 2,
     name: "凭单查询",
-    status: "待工单全面运行后推动开发",
+    status: "待工单稳定运行后启动开发",
     statusTone: "pending",
-    rule: "[[平时无查看权]]；仅受理具体工单时临时开放，[[完结即收回]]。",
+    rule: "平时无查看权；仅受理具体工单时临时开放，[[完结即收回]]。",
   },
 ];
 
@@ -64,7 +64,7 @@ const DEPT_ASSESSMENT_ROWS: DeptAssessmentRow[] = [
     scope: "如客服 001 受理玩家 A 工单时，仅可查看玩家 A，无法查看其他玩家",
     linkKey: "工单 ↔ 玩家账号（临时开权，完结收回）",
     mode: "凭单查询",
-    status: "待工单全面运行后",
+    status: "待工单稳定运行后",
   },
   {
     roleGroup: "其他角色",
@@ -131,7 +131,7 @@ export const PermissionStructureSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium tabular-nums">
             {highlightNumbers(
-              "优先选取维护部门试点：过往稽查中维护岗违规占比达【待补充】，先管住维护部门即可消除 [[90% 以上]]的同类问题。"
+              "优先选取维护部门试点：过往稽查显示维护岗违规占比偏高（具体占比待补录），先收紧该部门可减少 [[90% 以上]]的同类问题。"
             )}
           </p>
         </div>
@@ -336,13 +336,13 @@ export const PermissionStructureSection: React.FC = () => {
       <div id="section-4.1-rollout" className="report-module-stack scroll-mt-18">
         <ReportSubsectionHeader
           title="推广评估 · 其他部门适用角色梳理"
-          rightContent="仅作示意举例 · 具体范围待各部门逐一确认"
+          rightContent="示意举例 · 具体范围待各部门确认"
         />
 
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "除维护部门外，其余部门建议可参照同一思路评估：凡「有查询权限、但日常[[只需查部分人]]」的角色，均可套用此模式。以下两类仅作示意，实际关联方式待业务核实。"
+              "其余部门建议参照同一思路评估：凡「有查询权限、但日常[[只需查部分人]]」的角色，均可套用此模式。下表所列场景用于示意，实际关联方式待业务核实。"
             )}
           </p>
         </div>
@@ -351,9 +351,9 @@ export const PermissionStructureSection: React.FC = () => {
           <table className="w-full min-w-[700px] text-left border-collapse text-[13.5px]">
             <thead>
               <tr className="border-b border-[#141413] text-[#52504c] text-[12.5px]">
-                <th className="py-2.5 pl-0 pr-3 font-semibold w-[17%]">角色类别（举例）</th>
-                <th className="py-2.5 px-3 font-semibold w-[28%]">实际只需查谁（示意）</th>
-                <th className="py-2.5 px-3 font-semibold w-[29%]">关联 / 识别方式（示意）</th>
+                <th className="py-2.5 pl-0 pr-3 font-semibold w-[16%]">角色类别</th>
+                <th className="py-2.5 px-3 font-semibold w-[29%]">日常查询范围</th>
+                <th className="py-2.5 px-3 font-semibold w-[29%]">关联 / 识别方式</th>
                 <th className="py-2.5 px-3 font-semibold w-[11%]">套用模式</th>
                 <th className="py-2.5 pl-3 pr-0 font-semibold text-right w-[15%]">当前状态</th>
               </tr>
@@ -379,7 +379,7 @@ export const PermissionStructureSection: React.FC = () => {
         </div>
 
         <p className="text-[13px] text-[#52504c] leading-[1.6]">
-          {highlightNumbers("说明：以上「客服工单」与「不同 VIP 等级」仅作思路示意，不代表最终方案；风控稽查、信息安全等确需全站排查的专岗[[不套用此限制]]，保留权限并全程记日志、纳入每日巡检。")}
+          {highlightNumbers("说明：「客服工单」与「VIP 等级」为思路示意，不代表最终方案；风控稽查、信息安全等确需全站排查的专岗[[不套用此限制]]，保留权限并全程记日志、纳入每日巡检。")}
         </p>
       </div>
     </div>

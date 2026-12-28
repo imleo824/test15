@@ -60,7 +60,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "Q4「C+B」全面运行下，C 端占 [[68.4%]]、B 端占 31.6%，体育与电竞单 100% 专审；综合拦截率由 6.60% 降至 [[6.32%]]。",
+          summary: "Q4「C+B」运行下，C 端占 [[68.4%]]、B 端占 31.6%，体育与电竞单 100% 专审；综合拦截率由 6.60% 降至 [[6.32%]]。",
           points: [],
         }}
       />
@@ -391,8 +391,8 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             </tbody>
           </table>
         </div>
-        <p className="report-no-underline text-[13.5px] text-[#52504c] leading-[1.6] tabular-nums">
-          {highlightNumbers("注：体育审核单量占整体审单量约 40%+，Q3 拦截额占全网 46.60%（同 2.4·02 口径）。")}
+        <p className="text-[13.5px] text-[#52504c] leading-[1.6] tabular-nums">
+          {highlightNumbers("注：体育审核单量占整体审单量约 40%+，Q3 拦截额占全网 46.60%。")}
         </p>
       </div>
     </div>

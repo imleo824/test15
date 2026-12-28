@@ -55,13 +55,12 @@ export interface QuarterlyTrendConfig {
   yDomain: [number, number];
   yTickFormatter?: (value: number) => string;
   secondaryYDomain?: [number, number];
-  secondaryYTickFormatter?: (value: number) => string;
   /** Optional index to highlight in accent blue (defaults to last bar) */
   highlightIndex?: number;
   /** Optional explicit IBCS bar fills by point index */
   barColors?: string[];
-  /** Use neutral/terracotta tone for the highlighted bar/line */
-  accentTone?: "blue" | "teal" | "alert" | "ink";
+  /** Use neutral ink tone instead of Prussian blue for the highlighted bar/line */
+  accentTone?: "blue" | "ink";
   /** Show subtle Y-axis ticks for honest visual magnitude */
   showYAxis?: boolean;
   /** Optional IBCS start-to-end span callout bracket above bar/point tops */
@@ -75,8 +74,6 @@ interface QuarterlyTrendChartProps {
 
 const ACCENT_HEX: Record<NonNullable<QuarterlyTrendConfig["accentTone"]>, string> = {
   blue: "#1a365d",
-  teal: "#1a365d",
-  alert: "#141413",
   ink: "#141413",
 };
 

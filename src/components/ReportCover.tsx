@@ -88,7 +88,7 @@ const RIGHT_CHAPTERS: TocChapter[] = [
     href: "#section-4.0",
     items: [
       { code: "4.1", title: "L0 源头控制：按工作内容定查客范围", href: "#section-4.1" },
-      { code: "4.2", title: "L1 信息管理：隔离信息、调权与停显半脱敏", href: "#section-4.2" },
+      { code: "4.2", title: "L1 信息管理：隔离信息、调权与收紧半脱敏", href: "#section-4.2" },
       { code: "4.3", title: "L2 流转管控：停用冗余群与高敏转后台工单", href: "#section-4.3" },
       { code: "4.4", title: "L3 独立监督：敏感日巡与稽查追责并行", href: "#section-4.4" },
     ],
@@ -99,7 +99,7 @@ const RIGHT_CHAPTERS: TocChapter[] = [
     href: "#section-5.0",
     items: [
       { code: "5.1", title: "近期目标（人效、时长与质量指标）", href: "#section-5.1" },
-      { code: "5.2", title: "长期目标（三条主线推进迈向稳定期）", href: "#section-5.2" },
+      { code: "5.2", title: "长期目标（三条主线迈向稳定期）", href: "#section-5.2" },
       { code: "5.3", title: "持续更新（风控攻防常态循环）", href: "#section-5.3" },
     ],
   },

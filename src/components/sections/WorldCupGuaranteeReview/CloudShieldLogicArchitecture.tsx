@@ -26,7 +26,7 @@ const strategyPillars = [
   {
     ref: "03",
     name: "系统派单",
-    detail: "按订单与人员 5 项条件[[动态匹配]]最优人员",
+    detail: "按订单与人员 5 项条件[[动态匹配]]合适人员",
   },
   {
     ref: "04",
@@ -143,10 +143,10 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
         </div>
       </div>
 
-      {/* 出版级三层架构栈：微妙纸色阶梯 + 1px 细框 + 3px 左侧层级脊线（克制不浮夸） */}
+      {/* 出版级三层架构栈：微妙纸色阶梯 + 1px 细框 + 2px 顶层层级线 */}
       <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-5 tabular-nums space-y-0">
         {/* ==================== 顶层：线上审核流程 ==================== */}
-        <div className="bg-[#f6f8fb] border border-[#d6dde8] border-l-[3px] border-l-[#1a365d] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
+        <div className="bg-[#f6f8fb] border border-[#d6dde8] border-t-2 border-t-[#1a365d] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
           <div className="lg:pr-5 lg:border-r lg:border-[#dde3ec] flex flex-col justify-center items-center text-center gap-2">
             <div className="flex items-center justify-center gap-2">
               <TierElevationMark active="top" />
@@ -194,7 +194,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
         <SupportBridge label="规则驱动 · 支撑上层质量与时长" tone="accent" />
 
         {/* ==================== 中层：策略制定 ==================== */}
-        <div className="bg-[#fcfcfb] border border-[#d6d3cc] border-l-[3px] border-l-[#141413] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
+        <div className="bg-[#fcfcfb] border border-[#d6d3cc] border-t-2 border-t-[#141413] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
           <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-2">
             <div className="flex items-center justify-center gap-2">
               <TierElevationMark active="mid" />
@@ -267,7 +267,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
         <SupportBridge label="统一数据口径 · 支撑规则计算与判定" tone="ink" />
 
         {/* ==================== 底层：数据治理 ==================== */}
-        <div className="bg-[#f5f3ef] border border-[#d6d3cc] border-l-[3px] border-l-[#66635e] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
+        <div className="bg-[#f5f3ef] border border-[#d6d3cc] border-t-2 border-t-[#66635e] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
           <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-2">
             <div className="flex items-center justify-center gap-2">
               <TierElevationMark active="bot" />

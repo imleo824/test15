@@ -1,5 +1,4 @@
 import React from "react";
-import { Check } from "lucide-react";
 
 export const ChapterTitle: React.FC<{
   children: React.ReactNode;
@@ -169,45 +168,6 @@ export const ReportTableFrame: React.FC<{
   );
 };
 
-export interface KeyMetricItem {
-  label: React.ReactNode;
-  value: React.ReactNode;
-  note?: React.ReactNode;
-  emphasis?: boolean;
-}
-
-/* 极简书线指标带：直接排布于白纸上，1px 黑墨上下线收口 */
-export const ReportKeyMetrics: React.FC<{
-  items: KeyMetricItem[];
-  className?: string;
-}> = ({ items, className = "" }) => {
-  return (
-    <div className={`border-t border-t-[#141413] py-4 sm:py-5 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-start ${className}`}>
-      {items.map((item, idx) => (
-        <div
-          key={idx}
-          className="py-3 md:py-0 md:px-6 first:md:pl-0 last:md:pr-0 first:pt-0 last:pb-0 flex flex-col gap-1 min-w-0"
-        >
-          <div className="text-[13px] font-medium text-[#52504c]">
-            {item.label}
-          </div>
-          <div
-            className={`text-[22px] sm:text-[26px] font-bold tracking-tight tabular-nums leading-tight ${
-              item.emphasis ? "text-[#1a365d]" : "text-[#141413]"
-            }`}
-          >
-            {item.value}
-          </div>
-          {item.note && (
-            <div className="text-[12.5px] sm:text-[13px] text-[#52504c] tabular-nums leading-snug">
-              {item.note}
-            </div>
-          )}
-        </div>
-      ))}
-    </div>
-  );
-};
 
 export interface ChartLegendItem {
   label: string;
@@ -261,7 +221,6 @@ export const ReportChartCard: React.FC<{
   footnote?: React.ReactNode;
   className?: string;
   bodyHeight?: string;
-  hideTopRule?: boolean;
 }> = ({
   title,
   subtitle,
@@ -273,15 +232,14 @@ export const ReportChartCard: React.FC<{
   footnote,
   className = "",
   bodyHeight,
-  hideTopRule = false,
 }) => {
   return (
-    <div className={`report-chart-card flex flex-col justify-between h-full ${hideTopRule ? "border-t-0" : ""} ${className}`}>
+    <div className={`report-chart-card flex flex-col justify-between h-full ${className}`}>
       <div className="flex-1 flex flex-col min-h-0">
         <div className="report-chart-card-head">
           <div className="min-w-0">
             <span className="text-[16px] sm:text-[17.5px] font-bold text-[#141413] leading-snug block">{title}</span>
-            {subtitle && <p className="report-no-underline text-[13px] sm:text-[13.5px] text-[#52504c] font-normal mt-0.5">{subtitle}</p>}
+            {subtitle && <p className="text-[13px] sm:text-[13.5px] text-[#52504c] font-normal mt-0.5">{subtitle}</p>}
           </div>
           <div className="flex items-baseline gap-2.5 shrink-0">
             {badge}
@@ -313,71 +271,6 @@ export const ReportChartCard: React.FC<{
   );
 };
 
-export interface PipelineStep {
-  index: number | string;
-  title: string;
-  subtitle?: string;
-  status?: string;
-  statusType?: "success" | "pending" | "neutral";
-}
-
-/* 开放式序号流程带：纯白纸面 + 1px 上下横线留白分栏 */
-export const ReportStepPipeline: React.FC<{
-  steps: PipelineStep[];
-  className?: string;
-  columns?: 3 | 4 | 6;
-}> = ({ steps, className = "", columns = 6 }) => {
-  const colClass =
-    columns === 3
-      ? "grid-cols-1 sm:grid-cols-3"
-      : columns === 4
-      ? "grid-cols-2 lg:grid-cols-4"
-      : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6";
-
-  return (
-    <div className={`border-t border-t-[#141413] grid ${colClass} divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] items-stretch ${className}`}>
-      {steps.map((st, idx) => {
-        const isSuccess =
-          st.statusType === "success" || st.status === "改造完成";
-
-        return (
-          <div
-            key={idx}
-            className="py-3.5 sm:py-4 sm:px-4 first:sm:pl-0 last:sm:pr-0 flex flex-col justify-between gap-2 text-left"
-          >
-            <div className="space-y-1">
-              <div className="font-bold text-[#141413] text-[14.5px] sm:text-[15.5px] tabular-nums">
-                <span className="text-[#66635e] font-semibold text-[13px] mr-1.5">
-                  {typeof st.index === "number" ? String(st.index).padStart(2, "0") : st.index}
-                </span>
-                {st.title}
-              </div>
-
-              {st.subtitle && (
-                <span className="block text-[13px] sm:text-[13.5px] text-[#52504c] font-normal leading-[1.58]">
-                  {st.subtitle}
-                </span>
-              )}
-            </div>
-
-            {st.status && (
-              <div className="pt-0.5 flex items-center gap-1 text-[12.5px] font-medium">
-                {isSuccess ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-[#1a365d] stroke-[2.25]" />
-                    <span className="text-[#1a365d] font-semibold">{st.status}</span>
-                  </>
-                ) : (
-                  <span className="text-[#52504c]">{st.status}</span>
-                )}
-              </div>
-            )}
-          </div>
-        );
-      })}
-    </div>
-  );
-};
 
 export interface ReportBubbleItem {
   code?: string;

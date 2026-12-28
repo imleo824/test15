@@ -77,14 +77,6 @@ export const chartTooltipItemStyle = {
   color: chartColors.ink,
 };
 
-export const chartMargins = {
-  compact: { top: 32, right: 20, left: 8, bottom: 8 },
-};
-
-export const chartBarSize = {
-  grouped: 28,
-};
-
 export const chartBarRadius = {
   standard: [0, 0, 0, 0] as [number, number, number, number],
 };

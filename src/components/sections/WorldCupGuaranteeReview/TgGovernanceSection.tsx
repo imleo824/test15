@@ -72,7 +72,7 @@ const governedWorkflowItems: GovernedWorkflowItem[] = [
   { id: "04", riskType: "高风险", name: "上标下标", method: "转后台工单留痕", action: "上标、下标转入[[后台工单审批]]，通过后自动执行。" },
   { id: "05", riskType: "高风险", name: "备注审核", method: "转后台工单留痕", action: "转入后台工单并自动[[标红高危备注]]，防止漏看。" },
   { id: "06", riskType: "高风险", name: "资料审核", method: "转后台工单留痕", action: "实名及隐私资料转入[[工单分级审批]]，全程留痕。" },
-  { id: "07", riskType: "高风险", name: "会员禁用", method: "转后台工单留痕", action: "封号禁用须走[[后台工单审批]]，杜绝单人私下操作。" },
+  { id: "07", riskType: "高风险", name: "会员禁用", method: "转后台工单留痕", action: "封号禁用须走[[后台工单审批]]，避免单人私下操作。" },
   { id: "08", riskType: "低风险", name: "到账核实", method: "核对替代并取消", action: "入款由[[支付系统自动核对]]，取消跨岗二次确认。" },
   { id: "09", riskType: "低风险", name: "大额代存核实", method: "核对替代并取消", action: "代存真伪改在[[入款前与代理端核对]]，取消拉群确认。" },
   { id: "10", riskType: "低风险", name: "代存性质核实", method: "核对替代并取消", action: "统一代理端与系统的[[存款口径]]，不再拉群核实。" },

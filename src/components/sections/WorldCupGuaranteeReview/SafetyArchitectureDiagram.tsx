@@ -43,7 +43,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
         isPending: true,
       },
     ],
-    surfaceClass: "bg-[#f5f3ef] border-[#d6d3cc] border-l-[3px] border-l-[#66635e]",
+    surfaceClass: "bg-[#f5f3ef] border-[#d6d3cc] border-t-2 border-t-[#66635e]",
     dividerClass: "lg:border-[#ebe8e1]",
   },
   {
@@ -66,11 +66,11 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       },
       {
         ref: "03",
-        name: "半脱敏全面收紧",
-        detail: "对风控信息、手机、卡号、姓名等[[半脱敏展示全面收紧]]，杜绝结合线索被[[「开盒」]]拼凑。",
+        name: "半脱敏展示收紧",
+        detail: "对风控信息、手机、卡号、姓名等[[半脱敏展示收紧]]，降低结合线索拼凑还原的风险。",
       },
     ],
-    surfaceClass: "bg-[#fcfcfb] border-[#d6d3cc] border-l-[3px] border-l-[#52504c]",
+    surfaceClass: "bg-[#fcfcfb] border-[#d6d3cc] border-t-2 border-t-[#52504c]",
     dividerClass: "lg:border-[#ebe8e1]",
   },
   {
@@ -93,7 +93,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
         isCore: true,
       },
     ],
-    surfaceClass: "bg-[#f6f8fb] border-[#d6dde8] border-l-[3px] border-l-[#1a365d]",
+    surfaceClass: "bg-[#f6f8fb] border-[#d6dde8] border-t-2 border-t-[#1a365d]",
     dividerClass: "lg:border-[#dde3ec]",
   },
   {
@@ -116,14 +116,14 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
         detail: "负责日常办公监控、审核预警抽查与外部钓鱼排查，并开展[[忠诚度测试及 IM 告警]]。",
       },
     ],
-    surfaceClass: "bg-[#f6f8fb] border-[#cfd7e3] border-l-[3px] border-l-[#1a365d]",
+    surfaceClass: "bg-[#f6f8fb] border-[#cfd7e3] border-t-2 border-t-[#1a365d]",
     dividerClass: "lg:border-[#d6dde8]",
   },
 ];
 
 const LAYER_BRIDGES = [
   { label: "源头卡死能查谁 → 再把分散的权限与敏感信息集中管起来", tone: "ink" as const },
-  { label: "后台集中管理 → 再严控流转渠道，杜绝群聊外泄", tone: "accent" as const },
+  { label: "后台集中管理 → 再严控流转渠道，减少群聊外泄", tone: "accent" as const },
   { label: "流转全程留痕 → 支撑专人巡检，震慑利用职务之便的持权人", tone: "accent" as const },
 ];
 

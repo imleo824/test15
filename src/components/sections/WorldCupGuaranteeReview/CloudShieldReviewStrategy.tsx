@@ -17,9 +17,9 @@ const triggerTracks: ReviewTriggerTrack[] = [
     title: "高危风险订单",
     subtitle: "止损 · 复核大额赔付",
     basis:
-      "初审通过后，系统判为「[[高风险]]」且「[[盈利多或红利高]]」的订单自动转入复审。",
+      "初审通过后，系统判为「高风险」且「盈利多或红利高」的订单[[自动转入复审]]。",
     goal:
-      "[[二次审核通过后方可出款]]；发现异常则[[挂起并转二审]]处理。",
+      "二次审核通过后方可出款；发现异常则[[挂起并转二审]]处理。",
   },
   {
     index: "02",
@@ -28,7 +28,7 @@ const triggerTracks: ReviewTriggerTrack[] = [
     basis:
       "对疑似违规出款增加[[随机抽查]]（结论背离算分、审单过快、短时连过等）。",
     goal:
-      "[[及时识别违规出款]]，处置[[高频差错人员]]，并纳入质检与复盘。",
+      "及时识别违规出款，处置[[高频差错人员]]，并纳入质检与复盘。",
   },
 ];
 
@@ -46,7 +46,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           points: [],
         }}
         strategies={{
-          summary: "新增出款前独立复审，兼顾[[高危二次止损与随机违规稽查]]，强制[[初审 ≠ 复审]]、通过方可出款。",
+          summary: "新增出款前独立复审，兼顾高危二次止损与随机违规稽查，强制[[初审 ≠ 复审]]、通过方可出款。",
           points: [],
         }}
         outcomes={{
@@ -376,7 +376,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   事前拦截
                 </div>
                 <p className="text-[13.5px] text-[#edf2f7] leading-[1.58]">
-                  系统直接<strong className="font-bold text-[#fcfcfb]">强制挂起</strong>，直转<strong className="font-bold text-[#fcfcfb]">高级别角色处理</strong>
+                  系统<strong className="font-bold text-[#fcfcfb]">强制挂起</strong>，转交<strong className="font-bold text-[#fcfcfb]">高级别角色</strong>处理
                 </p>
               </div>
               <div className="pt-2.5 border-t border-[#fcfcfb]/25 space-y-1.5 text-[12.5px]">

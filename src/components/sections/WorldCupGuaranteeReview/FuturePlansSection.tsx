@@ -28,8 +28,8 @@ const committedTracks: CommittedTrack[] = [
     dimensions: ["人效", "时长", "质量"],
     statusTone: "active",
     actions: [
-      "[[云盾报告]]：标准审单并拓展[[全平台风险评估]]",
-      "[[风险策略]]：持续迭代策略，[[提升识别精准度]]",
+      "云盾报告：标准审单并拓展[[全平台风险评估]]",
+      "风险策略：持续迭代策略，[[提升识别精准度]]",
     ],
     goalHeadline: "系统直出 67% → 80%",
     milestones: [
@@ -46,13 +46,13 @@ const committedTracks: CommittedTrack[] = [
     dimensions: ["人效", "质量"],
     statusTone: "active",
     actions: [
-      "[[佣金策略]]：调优策略权重并与[[人工交叉校准]]",
-      "[[打负模型]]：上线[[打负识别模型]]，识别异常代理",
-      "[[佣金复审]]：上线比对与复审机制，[[实时拦截审核异常]]",
+      "佣金策略：调优策略权重并与[[人工交叉校准]]",
+      "打负模型：上线[[打负识别模型]]，识别异常代理",
+      "佣金复审：上线比对与复审机制，[[实时拦截审核异常]]",
     ],
     goalHeadline: "系统主导 + 人工复核 + 打负可用",
     milestones: [
-      { quarter: "27 Q1", text: "系统审核与人工审核[[标准拉齐]]" },
+      { quarter: "27 Q1", text: "系统审核与人工审核[[标准统一]]" },
       { quarter: "27 Q2", text: "[[系统主导]] + 人工复核 + 佣金复审" },
       { quarter: "27 Q3", text: "[[打负识别模型]]投入可用" },
     ],
@@ -63,14 +63,14 @@ const committedTracks: CommittedTrack[] = [
     dimensions: ["安全"],
     statusTone: "pending",
     actions: [
-      "[[更多角色]]：「[[绑定关系]]」推至全站并扩面多部门",
-      "[[按单开权]]：接单临时开权，[[完结自动收回]]",
+      "更多角色：「[[绑定关系]]」推至全站并扩面多部门",
+      "按单开权：接单临时开权，[[完结自动收回]]",
     ],
     goalHeadline: "按绑定查客户 · 按工单自动授权",
     milestones: [
       { quarter: "27 Q1", text: "全站点沟通岗[[绑定扩面]]" },
       { quarter: "27 Q2", text: "其他部门适用角色[[按需开启]]" },
-      { quarter: "27 Q3", text: "[[按单开权]]（工单全面运行后开发）" },
+      { quarter: "27 Q3", text: "[[按单开权]]（工单稳定运行后启动）" },
     ],
   },
 ];
@@ -87,19 +87,19 @@ const emergingAiRisks: EmergingRiskRow[] = [
     code: "例 01",
     title: "AI 实时动态算率套利",
     riskFeature: "针对轮盘、21 点等实时操作局[[动态计算概率]]，比传统外挂更隐蔽。",
-    defenseGoal: "围绕[[局内耗时、押注节奏与异常高胜率路径]]建立行为时序识别与复核机制。",
+    defenseGoal: "围绕局内耗时、押注节奏与异常高胜率路径建立[[行为时序识别]]与复核机制。",
   },
   {
     code: "例 02",
     title: "AI 直接接管电脑操作",
-    riskFeature: "如 [[OpenAI Skydive]] 实时看屏操控键鼠，[[行为近真人]]、传统脚本易失效。",
+    riskFeature: "如 [[OpenAI Skydive]] 实时看屏操控键鼠，行为近真人、传统脚本检测易失效。",
     defenseGoal: "研究针对[[接管式操作]]的行为序列识别与反制思路。",
   },
   {
     code: "例 03",
     title: "AI 自动化暴力破解与试探",
-    riskFeature: "借助 AI 识别验证码与人机校验，自动化开展[[撞库爆破、账号盗刷及高频规则试探]]。",
-    defenseGoal: "强化[[动态人机对抗、异常频次熔断]]与登录/接口行为反制。",
+    riskFeature: "借助 AI 识别验证码与人机校验，自动化开展[[撞库爆破、账号盗刷及高频试探]]。",
+    defenseGoal: "强化[[动态人机对抗与异常频次熔断]]，收紧登录与接口防护。",
   },
 ];
 
@@ -258,7 +258,7 @@ export const FuturePlansSection: React.FC = () => {
         {/* 三条落地主线：单一统一视图（首列整合主线定位、目标与关键动作，右侧对齐 27 Q1→Q3 季度里程碑） */}
         <div className="report-module-stack tabular-nums">
           <ReportSubsectionHeader
-            title="三条推进主线：会员直出 80%、代理系统主导、L0 全站扩面与按单开权"
+            title="三条推进主线"
             rightContent={
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] font-medium text-[#52504c]">
                 <span className="inline-flex items-center gap-1.5">
@@ -368,15 +368,17 @@ export const FuturePlansSection: React.FC = () => {
                                 isLast ? "pl-4 pr-0" : "px-4"
                               }`}
                             >
-                              <div
-                                className={`pl-3 border-l-2 ${
-                                  isConditional
-                                    ? "border-dashed border-[#52504c]"
-                                    : isLast
-                                      ? "border-[#1a365d]"
-                                      : "border-[#1a365d]/45"
-                                } space-y-2`}
-                              >
+                              <div className="space-y-2.5">
+                                <div
+                                  className={`h-[2px] w-6 ${
+                                    isConditional
+                                      ? "border-t-[2px] border-dashed border-[#52504c]"
+                                      : isLast
+                                        ? "bg-[#1a365d]"
+                                        : "bg-[#1a365d]/45"
+                                  }`}
+                                  aria-hidden="true"
+                                />
                                 <div className="flex items-baseline justify-between gap-2">
                                   {m.metric ? (
                                     <span className="text-[20px] font-bold text-[#1a365d] leading-none">
@@ -456,16 +458,11 @@ export const FuturePlansSection: React.FC = () => {
         {/* 统一模块：风控攻防常态循环（整合现实约束、外部变化与高频校准闭环） */}
         <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] tabular-nums">
           <div className="py-3 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2">
-            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-              <span className="text-[14px] font-bold text-[#141413]">
-                风控攻防常态循环
-              </span>
-              <span className="text-[12.5px] text-[#52504c]">
-                体系建好只是起点，重在日常动态校准
-              </span>
-            </div>
+            <span className="text-[14px] font-bold text-[#141413]">
+              风控攻防常态循环
+            </span>
             <span className="text-[12.5px] font-semibold text-[#1a365d] whitespace-nowrap">
-              ↺ 守正迭代 · 常态循环
+              ↺ 守正迭代
             </span>
           </div>
 
@@ -525,10 +522,10 @@ export const FuturePlansSection: React.FC = () => {
 
           <div className="py-2.5 border-t border-dashed border-[#1a365d]/45 flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
             <span className="font-semibold text-[#1a365d]">
-              ↺ 周期回环：策略必须随新手法持续校准，切忌固化停更
+              ↺ 周期回环：策略随新手法持续校准
             </span>
             <span className="text-[#52504c] whitespace-nowrap">
-              高频校准 · 动态演进
+              按周复盘 · 动态演进
             </span>
           </div>
         </div>
@@ -544,7 +541,7 @@ export const FuturePlansSection: React.FC = () => {
             {emergingAiRisks.map((risk) => (
               <article
                 key={risk.code}
-                className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] lg:divide-x lg:divide-[#ebe8e1] items-center"
+                className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] lg:divide-x lg:divide-[#ebe8e1] items-baseline"
               >
                 <div className="py-4 sm:py-5 lg:pr-5">
                   <div className="text-[15px] sm:text-[15.5px] font-bold text-[#141413] leading-snug">

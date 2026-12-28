@@ -53,7 +53,7 @@ const safetyOutcomes: ConciseStageBlock = {
       label: "源头控制",
       status: "试点上线",
       statusTone: "pending",
-      text: "维护部[[绑定鉴权试点已上线]]；其余部门待评估，凭单查询待工单全面运行后启用。",
+      text: "维护部[[绑定鉴权试点已上线]]；其余部门待评估，凭单查询待工单稳定运行后启用。",
     },
     {
       code: "L1",
@@ -108,7 +108,7 @@ const safetyScorecards: SafetyScorecard[] = [
       },
       { label: "明文与导出核查", delta: "100% 复核", value: "监测内未发现泄露" },
     ],
-    note: "[[半脱敏全面收紧]]叠加[[导出管控]]，减少展示与导出两端暴露。",
+    note: "[[半脱敏展示收紧]]叠加导出管控，减少展示与导出两端暴露。",
   },
   {
     index: "02",
@@ -333,7 +333,6 @@ export const SafetyComplianceSection: React.FC = () => {
             </div>
           </section>
         }
-        includeNextFocus={false}
       />
 
       {/* 4.1 L0 源头控制 · 权限模式升级 */}
@@ -360,7 +359,7 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           strategiesExtra={<PermissionModeStrategyBlock />}
           outcomes={{
-            summary: "维护部[[绑定鉴权已上线]]；[[凭单查询]]待工单全面运行后启用。",
+            summary: "维护部[[绑定鉴权已上线]]；凭单查询待工单稳定运行后启用。",
             points: [],
           }}
         />
@@ -422,7 +421,7 @@ export const SafetyComplianceSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: `已关停 [[${SECURITY_METRICS.l2RedundantGroups}]]冗余群、治理 ${SECURITY_METRICS.l2TotalWorkflows} 项线下流程；仅余 1 类低敏群待 [[27 Q1]] 迁出。`,
+            summary: `已关停 [[${SECURITY_METRICS.l2RedundantGroups}]]冗余群、治理 ${SECURITY_METRICS.l2TotalWorkflows} 项线下流程；另有 1 类低敏群待 [[27 Q1]] 迁出。`,
             points: [],
           }}
         />

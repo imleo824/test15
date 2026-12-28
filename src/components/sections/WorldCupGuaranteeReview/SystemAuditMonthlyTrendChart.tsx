@@ -206,7 +206,6 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
   return (
     <ReportChartCard
       title={`系统直出由 1–8 月均值 ${SYSTEM_RELEASE.baselineAvgPct} 升至 ${SYSTEM_RELEASE.currentPct}，差错率降至 0.064%`}
-      hideTopRule
       description={highlightNumbers(
         `增幅 [[${SYSTEM_RELEASE.deltaFromBaselinePp}]]（精确基线 ${SYSTEM_RELEASE.baselineAvgExactPct}）；四个季度加权走势叠加近期最新 [[${SYSTEM_RELEASE.currentPct} / 0.064%]]。`
       )}

@@ -124,7 +124,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
       {/* 三层架构栈 */}
       <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-5 tabular-nums space-y-0">
         {/* ==================== 顶层：审核流程 ==================== */}
-        <div className="bg-[#f6f8fb] border border-[#d6dde8] border-l-[3px] border-l-[#1a365d] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
+        <div className="bg-[#f6f8fb] border border-[#d6dde8] border-t-2 border-t-[#1a365d] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
           <div className="lg:pr-5 lg:border-r lg:border-[#dde3ec] flex flex-col justify-center items-center text-center gap-2">
             <div className="flex items-center justify-center gap-2">
               <AgentTierElevationMark active="top" />
@@ -181,7 +181,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
         <AgentSupportBridge label="规则驱动 · 支撑审核流转与风险识别" tone="accent" />
 
         {/* ==================== 中层：策略制定 ==================== */}
-        <div className="bg-[#fcfcfb] border border-[#d6d3cc] border-l-[3px] border-l-[#141413] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
+        <div className="bg-[#fcfcfb] border border-[#d6d3cc] border-t-2 border-t-[#141413] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
           <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-2">
             <div className="flex items-center justify-center gap-2">
               <AgentTierElevationMark active="mid" />
@@ -255,7 +255,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
         <AgentSupportBridge label="统一数据口径 · 支撑跨站关联与规则校准" tone="ink" />
 
         {/* ==================== 底层：数据治理 ==================== */}
-        <div className="bg-[#f5f3ef] border border-[#d6d3cc] border-l-[3px] border-l-[#66635e] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
+        <div className="bg-[#f5f3ef] border border-[#d6d3cc] border-t-2 border-t-[#66635e] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
           <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-2">
             <div className="flex items-center justify-center gap-2">
               <AgentTierElevationMark active="bot" />

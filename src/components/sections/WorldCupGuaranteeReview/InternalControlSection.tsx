@@ -100,7 +100,7 @@ export const InternalControlSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "Q4 明文查看与导出均逐笔核查[[未见泄露]]，异常 IP 全部封禁；红利流水错派回落至 12.30 万（-28.2%），仍需优先增设[[发前二次校验]]。"
+              "Q4 明文查看与导出均逐笔核查[[未见泄露]]，异常 IP 全部封禁；Q4 红利流水错派回落至 12.30 万（较 Q3 -28.2%），仍需优先增设[[发前二次校验]]。"
             )}
           </p>
         </div>
@@ -151,7 +151,7 @@ export const InternalControlSection: React.FC = () => {
             </tbody>
           </table>
         </ReportTableFrame>
-        <p className="report-no-underline text-[13.5px] text-[#52504c] leading-[1.6] tabular-nums">
+        <p className="text-[13.5px] text-[#52504c] leading-[1.6] tabular-nums">
           {highlightNumbers(
             `注：表内为 Q3 全项基准监测；Q4 重点指标继续回落——类型错派 118 人（${SECURITY_METRICS.bonusTypeQ4}）、流水错派 822 人（[[${SECURITY_METRICS.bonusFlowQ4}]]，较 Q3 ${SECURITY_METRICS.bonusFlowDeltaPct}）、数据导出 ${SECURITY_METRICS.exportQ4.toLocaleString("en-US")} 次（监测内未发现泄露）。`
           )}

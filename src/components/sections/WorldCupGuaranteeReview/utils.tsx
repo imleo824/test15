@@ -11,7 +11,7 @@ const numericPattern =
   String.raw`[<>≤≥~～]?\s*[+\-]?\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|万/月|万单|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?(?:\s*[-–~～]\s*\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*(?:%|人/小时|万/月|万单|单/月|/月|w/月|W/月|人|场|项|倍|E|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年))?)?`;
 
 const numericOnlyPattern = new RegExp(`^\\s*${numericPattern}\\s*$`);
-const highlightPattern = new RegExp(`(【待补充[^】]*】)|(\\[\\[(.*?)\\]\\])|(\\*\\*([^*\\n]+?)\\*\\*)|(${numericPattern})`, "g");
+const highlightPattern = new RegExp(`(\\[\\[(.*?)\\]\\])|(\\*\\*([^*\\n]+?)\\*\\*)|(${numericPattern})`, "g");
 const versionLikeNumberPattern = /^\d+(?:\.\d+)+(?:-\d+(?:\.\d+)*)?$/;
 const dateLikeNumberPattern = /^\d{1,2}[-–~～]\d{1,2}月$|^\d{1,2}月(?:\d{1,2}日)?$|^\d{4}年$/;
 const classificationPhrasePattern =
@@ -60,13 +60,7 @@ export const highlightNumbers = (text: string | any) => {
     }
 
     if (match[1]) {
-      result.push(
-        <span key={match.index} className="report-tbd">
-          {match[1]}
-        </span>,
-      );
-    } else if (match[2]) {
-      const phrase = match[3];
+      const phrase = match[2];
       const isNumber = numericOnlyPattern.test(phrase);
       const isDatePhrase = /^\d{4}年(?:\d{1,2}月)?(?:\d{1,2}日)?$|^\d{1,2}月(?:\d{1,2}日)?$/.test(
         phrase.replace(/\s+/g, ""),
@@ -85,14 +79,14 @@ export const highlightNumbers = (text: string | any) => {
           </span>,
         );
       }
-    } else if (match[4]) {
+    } else if (match[3]) {
       result.push(
         <strong key={match.index} className="font-bold text-[#141413]">
-          {match[5]}
+          {match[4]}
         </strong>,
       );
-    } else if (match[6]) {
-      const phrase = match[6];
+    } else if (match[5]) {
+      const phrase = match[5];
       const context = text.slice(
         Math.max(0, match.index - 18),
         Math.min(text.length, highlightPattern.lastIndex + 18),
@@ -119,15 +113,6 @@ export const highlightNumbers = (text: string | any) => {
 
   return result;
 };
-
-export const REPORT_CHAPTER_NODES = [
-  { label: "0.0 年度总结", href: "#section-0.0" },
-  { label: "1.0 组织升级", href: "#section-1.0" },
-  { label: "2.0 会员云盾", href: "#section-2.0" },
-  { label: "3.0 代理云盾", href: "#section-3.0" },
-  { label: "4.0 信息安全", href: "#section-4.0" },
-  { label: "5.0 后续计划", href: "#section-5.0" },
-];
 
 export const ANNUAL_SUMMARY_NODES = [
   { label: "0.1 理念变化", href: "#section-0.1" },
@@ -190,27 +175,3 @@ export const FUTURE_PLAN_NODES = [
   { label: "5.3 持续更新", href: "#section-5.3" },
 ];
 
-export const SummaryBox = ({
-  children,
-  lead,
-  className = "",
-}: {
-  children?: React.ReactNode;
-  lead?: React.ReactNode;
-  className?: string;
-}) => {
-  return (
-    <div
-      className={`report-note w-full my-0 py-0.5 ${className}`}
-    >
-      <div className="report-note-content report-summary-copy w-full space-y-2">
-        {lead && (
-          <p className="text-[15.5px] sm:text-[16px] font-normal text-[#262523] leading-[1.72]">
-            {typeof lead === "string" ? highlightNumbers(lead) : lead}
-          </p>
-        )}
-        {children && <div>{children}</div>}
-      </div>
-    </div>
-  );
-};

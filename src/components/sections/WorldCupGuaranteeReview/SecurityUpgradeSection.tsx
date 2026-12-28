@@ -56,7 +56,7 @@ const securityMatrixRows: SecurityMatrixRow[] = [
     isGroupBoundary: true,
     scenario: "风控/手机/卡号/姓名半脱敏",
     status: "已完成",
-    risk: "仅暴露前几位或后几位，结合其他线索仍易被「开盒」拼凑还原身份。",
+    risk: "暴露前几位或后几位，结合其他线索仍可能拼凑还原身份。",
     measure: "收紧[[半脱敏展示]]，非授权场景停止局部位数回显。",
   },
 ];

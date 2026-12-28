@@ -45,15 +45,15 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "年内提报需求【待补充】个、上线【待补充】个；会员云盾于 Q4 [[正式投用]]，[[人效、时长、质量、资产与灵活度]]五项能力均有突破。",
+    "会员云盾于 Q4 [[正式投用]]，人效、时长、质量、资产与灵活度五项维度均有改善；年度需求提报与上线数待补录。",
   points: [
     {
       label: "策略需求",
-      text: "年内提报需求【待补充】个、上线【待补充】个",
+      text: "覆盖 7×17 规则与策略调优（年度提报与上线数待补录）",
     },
     {
       label: "安全需求",
-      text: "年内提报需求【待补充】个、上线【待补充】个",
+      text: "覆盖权限隔离、脱敏与留痕（年度提报与上线数待补录）",
     },
   ],
   pointsLayout: "rows",
@@ -93,7 +93,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
         value: `${HEADCOUNT.q1} → ${HEADCOUNT.q4} 人`,
       },
     ],
-    note: "[[系统分流低风险单]]叠加减员，直接推高[[单人日均承载]]。",
+    note: "系统分流低风险单叠加减员，推高[[单人日均承载]]。",
   },
   {
     index: "02",
@@ -123,13 +123,13 @@ const outcomeScorecards: OutcomeScorecard[] = [
         value: `${QUALITY_METRICS.amountQ1.toFixed(2)} → ${QUALITY_METRICS.amountQ4.toFixed(2)} 百万`,
       },
     ],
-    note: "[[清退高差错外包与远程]]，机审统一尺度减少[[人为漏误判]]。",
+    note: "清退高差错外包与远程，机审统一尺度减少[[人为漏误判]]。",
   },
   {
     index: "04",
     title: "资产（规则与流程）",
     accentClass: "text-[#141413]",
-    headline: "全面线上化",
+    headline: "全流程线上",
     headlineSizeClass: "text-[22px] xl:text-[24px]",
     rows: [
       { label: "流程改造", delta: "线上流转", value: "6 环节全线上" },
@@ -151,7 +151,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "风控尺度", delta: "动态可调", value: "适配不同阶段目标" },
       { label: "出单比例", delta: "参数切换", value: "调整后实时生效" },
     ],
-    note: "风控目标调整仅需[[后台调参]]，无需停线改码即可实时切换。",
+    note: "风控目标调整只需[[后台调参]]，无需停线改码即可切换。",
   },
 ];
 
@@ -234,7 +234,6 @@ export const SystemAuditEvolutionSection: React.FC = () => {
             <MonthlyQualityTrendChart />
           </section>
         }
-        includeNextFocus={false}
       />
 
       {/* 2.1 会员云盾：审核流程 */}

@@ -71,7 +71,7 @@ export const ReportChapterNav: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-30 bg-[#fcfcfb] border-b border-[#d6d3cc] print:hidden">
-      <div className="report-nav-inner max-w-[1320px] mx-auto px-4 sm:px-10 lg:px-14 h-11 flex items-center justify-between gap-4 sm:gap-6 lg:gap-8">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-10 lg:px-14 h-11 flex items-center justify-between gap-4 sm:gap-6 lg:gap-8">
         <a
           href="#cover"
           onClick={(e) => scrollToTarget(e, "cover", "cover")}

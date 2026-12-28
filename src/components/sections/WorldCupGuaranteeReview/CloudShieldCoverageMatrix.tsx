@@ -349,14 +349,14 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
             <h5 className="report-exhibit-title">
-              表 2.2 · 7×17 矩阵已上线 {MATRIX_STATS.covered} 项能力，仅余 {MATRIX_STATS.pending} 处待增（体育藏分、电竞多钱）
+              表 2.2 · 7×17 矩阵已上线 {MATRIX_STATS.covered} 项能力，另有 {MATRIX_STATS.pending} 处待增（体育藏分、电竞多钱）
             </h5>
             <MatrixLegend />
           </div>
           <div className="report-thesis-rule space-y-2.5">
             <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
               {highlightNumbers(
-                "[[常规套利手段难以绕过]]，但在跨站、跨馆及无关联等边界极端场景仍需持续补齐优化。"
+                "已覆盖主要常规套利特征；[[跨站、跨馆及无关联]]等边界场景仍需持续补齐。"
               )}
             </p>
             <ReportBubbleList

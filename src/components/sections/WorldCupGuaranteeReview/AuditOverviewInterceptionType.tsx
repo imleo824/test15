@@ -221,7 +221,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         <div className="lg:col-span-7">
           <ReportChartCard
-            title="前三站集中 58.87% 拦截，仅 4 站即占 34.82%"
+            title="前三站集中 58.87% 拦截，4 站单站占 34.82%"
             bodyHeight="h-[290px]"
             legend={
               <ReportChartLegend
