@@ -451,7 +451,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         </ReportTableFrame>
         <p className="report-no-underline text-[13.5px] text-[#52504c] leading-[1.6] tabular-nums">
           {highlightNumbers(
-            "注：13 关联含有关联与无关联场景，16 随机用于组合补充拦截；两类盲区（[[无关联跨平台对打]]、[[场馆多钱]]）已纳入 [[5.2 近期目标 · 会员云盾主线]]。"
+            "注：13 关联含有关联与无关联场景，16 随机用于组合补充拦截；两类盲区（[[无关联跨平台对打]]、[[场馆多钱]]）已纳入 [[5.1 近期目标 · 会员云盾主线]]。"
           )}
         </p>
       </div>

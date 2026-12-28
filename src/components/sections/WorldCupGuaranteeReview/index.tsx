@@ -14,11 +14,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
     <div className="report-section-stack">
       {/* 0.0 年度总结 */}
       <section id="section-0.0" className="report-chapter-block scroll-mt-18">
-        <ChapterTitle
-          lead={highlightNumbers(
-            "围绕[[改考核]]、[[上系统]]、[[管安全]]三项主线，以[[更少人力]]、[[更低差错]]、[[更短耗时]]守住[[风控与安全底线]]，转向「[[低风险直出]]、[[高风险转人工复核]]」。"
-          )}
-        >
+        <ChapterTitle>
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">0.0</span>年度总结
         </ChapterTitle>
         <AnnualSummarySection />
@@ -94,18 +90,18 @@ export const WorldCupGuaranteeReview: React.FC = () => {
               items={[
                 {
                   code: "01",
-                  label: "长期目标",
-                  tone: "accent",
-                  content: highlightNumbers(
-                    "持续抬升套利者的成本和风险，推动整体迈向「[[稳定期]]」，让套利者“不敢来”，将平台资源集中倾斜至[[潜力与优质客户]]。"
-                  ),
-                },
-                {
-                  code: "02",
                   label: "近期目标",
                   tone: "accent",
                   content: highlightNumbers(
                     "围绕[[三条主线]]迭代优化，持续对[[人效]]、[[时效]]、[[质量]]等三项[[指标提升]]，并持续[[沉淀成公司资产]]，同时保持对 [[AI 套利]]等新型手段的跟踪应对。"
+                  ),
+                },
+                {
+                  code: "02",
+                  label: "长期目标",
+                  tone: "accent",
+                  content: highlightNumbers(
+                    "持续抬升套利者的成本和风险，推动整体迈向「[[稳定期]]」，让套利者“不敢来”，将平台资源集中倾斜至[[潜力与优质客户]]。"
                   ),
                 },
               ]}

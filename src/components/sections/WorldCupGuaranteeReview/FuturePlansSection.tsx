@@ -14,7 +14,6 @@ interface CommittedTrack {
   index: string;
   name: string;
   dimensions: string[];
-  status: string;
   statusTone: "active" | "pending";
   actions: string[];
   goalHeadline: string;
@@ -27,11 +26,10 @@ const committedTracks: CommittedTrack[] = [
     index: "01",
     name: "会员云盾",
     dimensions: ["人效", "时效", "质量"],
-    status: "持续优化",
     statusTone: "active",
     actions: [
-      "[[云盾报告]]：落地[[会员云盾报告与标准化人工审单流程]]，稳固人工尺度和流程，并拓展为[[全平台玩家风险评估工具]]（甄别[[优质客户]]与[[风险客户]]）",
-      "[[风险策略]]：[[策略持续迭代]]，不断[[提升策略识别精准度]]",
+      "[[云盾报告]]：标准审单并拓展[[全平台风险评估]]",
+      "[[风险策略]]：持续迭代策略，[[提升识别精准度]]",
     ],
     goalHeadline: "系统直出 67% → 80%",
     milestones: [
@@ -40,18 +38,17 @@ const committedTracks: CommittedTrack[] = [
       { quarter: "27 Q3", metric: "80%", text: "系统直出" },
     ],
     goalNote:
-      "说明：直出比例越往后推进，每提升 [[1 个百分点]]，风险都会急剧上升、识别难度更大，对系统策略识别精度与稳定性要求极高。",
+      "说明：直出比例越往后推进，每提升 [[1 个百分点]]，识别难度更大、风险都会急剧上升，对系统策略识别精度与稳定性要求极高。",
   },
   {
     index: "02",
     name: "代理云盾",
     dimensions: ["人效", "质量"],
-    status: "持续优化",
     statusTone: "active",
     actions: [
-      "[[佣金策略]]：提升[[系统审核精准度]]，调优[[佣金审核策略权重]]，并与人工交叉比对校准",
-      "[[打负模型]]：建设并上线[[打负识别模型]]，提升异常代理识别能力",
-      "[[违规预警]]：上线[[人工违规预警机制]]，实现审核异常实时监控",
+      "[[佣金策略]]：调优策略权重并与[[人工交叉校准]]",
+      "[[打负模型]]：上线[[打负识别模型]]，识别异常代理",
+      "[[违规预警]]：上线预警机制，[[实时监控审核异常]]",
     ],
     goalHeadline: "系统主导 + 人工复核 + 打负可用",
     milestones: [
@@ -64,11 +61,10 @@ const committedTracks: CommittedTrack[] = [
     index: "03",
     name: "信息安全",
     dimensions: ["安全"],
-    status: "试点上线",
     statusTone: "pending",
     actions: [
-      "[[更多角色]]：将维护试点「[[绑定关系]]」推至全站，并逐一梳理其他部门适用同一模式的岗位角色",
-      "[[按单开权]]：建设「[[按单开权]]」能力（接单临时开通、完结即收回）",
+      "[[更多角色]]：「[[绑定关系]]」推至全站并扩面多部门",
+      "[[按单开权]]：接单临时开权，[[完结自动收回]]",
     ],
     goalHeadline: "按绑定查客户 · 按工单自动授权",
     milestones: [
@@ -153,20 +149,11 @@ const coreTargets: CoreMetricTarget[] = [
 export const FuturePlansSection: React.FC = () => {
   return (
     <div id="section-future-plans" className="report-chapter-content">
-      {/* 5.1 长期目标 */}
+      {/* 5.1 近期目标：拆解为 3 条核心主线与 27 年量化目标 */}
       <div id="section-5.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="5.1 长期目标"
+          title="5.1 近期目标"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={0} />}
-        />
-        <InterceptionScissorValidation />
-      </div>
-
-      {/* 5.2 近期目标：承接 5.1 目标方向，拆解为 3 条核心主线 */}
-      <div id="section-5.2" className="report-module-stack scroll-mt-18">
-        <ReportSectionHeader
-          title="5.2 近期目标"
-          rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={1} />}
         />
 
         <div className="report-thesis-rule">
@@ -267,120 +254,189 @@ export const FuturePlansSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 三条落地主线（主线 · 关键动作 · 推进节奏与目标） */}
+        {/* 三条落地主线：单一统一视图（首列整合主线定位、目标与关键动作，右侧对齐 27 Q1→Q3 季度里程碑） */}
         <div className="report-module-stack tabular-nums">
           <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <h4>三条推进主线：会员直出 80%、代理系统主导、L0 全站扩面与按单开权</h4>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] font-medium text-[#52504c]">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block w-2.5 h-2.5 bg-[#1a365d]" aria-hidden="true" />
+                <span>明确排期节点</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  className="inline-block w-2.5 h-2.5 bg-[#fcfcfb] border-[1.5px] border-dashed border-[#52504c]"
+                  aria-hidden="true"
+                />
+                <span>前置条件就绪后启动</span>
+              </span>
+            </div>
           </div>
 
-          <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
-            {/* 桌面端三栏表头：主线 / 关键动作 / 推进节奏与目标 */}
-            <div className="hidden lg:grid lg:grid-cols-[240px_minmax(0,1fr)_minmax(0,1.08fr)] lg:divide-x lg:divide-[#ebe8e1] border-b border-b-[#141413] text-[13px] font-semibold tracking-[0.04em]">
-              <div className="py-2.5 pr-5 text-[#141413]">主线</div>
-              <div className="py-2.5 px-6 text-[#52504c]">关键动作</div>
-              <div className="py-2.5 pl-6 text-[#1a365d]">推进目标</div>
+          <div className="report-exhibit-band space-y-2">
+            <div className="report-table-hint flex items-center justify-end text-[12px] text-[#66635e] lg:hidden print:hidden">
+              ← 左右滑动查看完整季度路线 →
             </div>
-
-            <div className="divide-y divide-[#d6d3cc]">
-              {committedTracks.map((track) => {
-                const isPending = track.statusTone === "pending";
-                return (
-                  <article
-                    key={track.index}
-                    className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_minmax(0,1.08fr)] lg:divide-x lg:divide-[#ebe8e1] items-stretch"
-                  >
-                    {/* 1. 主线定位 */}
-                    <div className="py-5 sm:py-6 lg:pr-5 flex flex-col justify-start gap-1.5">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <div className="text-[16px] sm:text-[16.5px] font-bold text-[#141413]">
-                          <span
-                            className={`text-[13px] font-semibold mr-2 tabular-nums ${
-                              isPending ? "text-[#52504c]" : "text-[#1a365d]"
-                            }`}
-                          >
-                            {track.index}
-                          </span>
-                          {track.name}
-                        </div>
-                        <span
-                          className={`text-[12.5px] font-semibold whitespace-nowrap ${
-                            isPending ? "text-[#52504c]" : "text-[#1a365d]"
-                          }`}
-                        >
-                          {track.status}
-                        </span>
+            <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
+              <table className="w-full min-w-[920px] border-collapse tabular-nums text-[14px]">
+                <thead>
+                  <tr className="border-b border-[#141413] text-[13px]">
+                    <th className="py-3 pl-0 pr-5 text-left align-bottom font-semibold text-[#141413] w-[40%]">
+                      <span>推进主线 · 27 年目标与关键动作</span>                   
+                    </th>
+                    <th className="border-l border-l-[#ebe8e1] py-3 px-4 text-left align-bottom font-bold text-[#141413] w-[20%]">
+                      <div className="flex items-center justify-between gap-2">
+                        <span>27 Q1</span>
                       </div>
-
-                      <div className="pt-1 text-[12.5px] font-medium text-[#52504c] tracking-[0.02em]">
-                        {track.dimensions.join(" · ")}
+                    </th>
+                    <th className="border-l border-l-[#ebe8e1] py-3 px-4 text-left align-bottom font-bold text-[#141413] w-[20%]">
+                      <div className="flex items-center justify-between gap-2">
+                        <span>27 Q2</span>
                       </div>
-                    </div>
-
-                    {/* 2. 关键动作 */}
-                    <div className="py-5 sm:py-6 lg:px-6 flex flex-col justify-start">
-                      <div className="lg:hidden text-[12px] font-semibold tracking-[0.04em] text-[#52504c] mb-2">
-                        关键动作
+                    </th>
+                    <th className="border-l border-l-[#ebe8e1] py-3 pl-4 pr-0 text-left align-bottom font-bold text-[#1a365d] w-[20%]">
+                      <div className="flex items-center justify-between gap-2">
+                        <span>27 Q3</span>
                       </div>
-                      <ul className="space-y-2 text-[14.5px] text-[#262523] leading-[1.64]">
-                        {track.actions.map((item, idx) => (
-                          <li key={idx} className="flex items-start gap-2.5">
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#d6d3cc]">
+                  {committedTracks.map((track) => {
+                    const isPending = track.statusTone === "pending";
+                    return (
+                      <tr key={`roadmap-${track.index}`} className="align-top">
+                        {/* 首列：整合主线定位、覆盖维度、27 年推进目标与关键动作 */}
+                        <td className="py-5 pl-0 pr-5 space-y-3">
+                          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                            <div className="text-[16px] font-bold text-[#141413]">
+                              <span
+                                className={`text-[13px] font-semibold mr-2 ${
+                                  isPending ? "text-[#52504c]" : "text-[#1a365d]"
+                                }`}
+                              >
+                                {track.index}
+                              </span>
+                              {track.name}
+                            </div>
                             <span
-                              className={`mt-[9px] h-1.5 w-1.5 shrink-0 ${
-                                isPending ? "bg-[#52504c]" : "bg-[#1a365d]"
+                              className={`text-[12px] font-semibold whitespace-nowrap ${
+                                isPending ? "text-[#52504c]" : "text-[#1a365d]"
                               }`}
-                              aria-hidden="true"
-                            />
-                            <span>{highlightNumbers(item)}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* 3. 推进节奏与目标 */}
-                    <div className="py-5 sm:py-6 lg:pl-6 flex flex-col justify-start gap-2.5">
-                      <div className="lg:hidden text-[12px] font-semibold tracking-[0.04em] text-[#1a365d]">
-                        推进目标
-                      </div>
-
-                      <div className="text-[14.5px] sm:text-[15px] font-bold text-[#1a365d] leading-snug">
-                        <span className="text-[12px] font-semibold tracking-[0.04em] text-[#52504c] mr-2">目标</span>
-                        {track.goalHeadline}
-                      </div>
-
-                      <ol className="space-y-1.5">
-                        {track.milestones.map((m) => (
-                          <li
-                            key={m.quarter}
-                            className="grid grid-cols-[54px_minmax(0,1fr)] gap-3 items-baseline text-[13.5px] sm:text-[14px] leading-[1.58]"
-                          >
-                            <span className="text-[12.5px] font-semibold text-[#1a365d] whitespace-nowrap">
-                              {m.quarter}
+                            >
+                              {track.dimensions.join(" · ")}
                             </span>
-                            <span className="flex items-baseline gap-2 text-[#141413]">
-                              {m.metric && (
-                                <span className="font-bold text-[#1a365d] tabular-nums">
-                                  {m.metric}
-                                </span>
-                              )}
-                              <span className="font-medium">{highlightNumbers(m.text)}</span>
-                            </span>
-                          </li>
-                        ))}
-                      </ol>
+                          </div>
 
-                      {track.goalNote && (
-                        <p className="pt-2.5 mt-0.5 border-t border-[#ebe8e1] text-[12.5px] text-[#52504c] leading-[1.6]">
-                          {highlightNumbers(track.goalNote)}
-                        </p>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
+                          <div className="py-2.5 border-t border-b border-[#ebe8e1]">
+                            <div className="flex flex-wrap items-baseline justify-between gap-2">
+                              <span className="text-[12px] font-semibold text-[#52504c]">27 年推进目标</span>
+                              <span className="text-[14.5px] font-bold text-[#1a365d]">
+                                {track.goalHeadline}
+                              </span>
+                            </div>
+                          </div>
+
+                          <ul className="space-y-1.5 text-[13.5px] text-[#262523] leading-[1.6]">
+                            {track.actions.map((item, idx) => (
+                              <li key={idx} className="flex items-center gap-2 whitespace-nowrap">
+                                <span
+                                  className={`h-1.5 w-1.5 shrink-0 ${
+                                    isPending ? "bg-[#52504c]" : "bg-[#1a365d]"
+                                  }`}
+                                  aria-hidden="true"
+                                />
+                                <span>{highlightNumbers(item)}</span>
+                              </li>
+                            ))}
+                          </ul>
+
+                          {track.goalNote && (
+                            <p className="pt-2 border-t border-[#ebe8e1] text-[12px] text-[#52504c] leading-[1.58]">
+                              {highlightNumbers(track.goalNote)}
+                            </p>
+                          )}
+                        </td>
+
+                        {/* 右侧三列：27 Q1 / Q2 / Q3 季度里程碑 */}
+                        {track.milestones.map((m, mIdx) => {
+                          const isConditional = track.index === "03" && mIdx === 2;
+                          const isLast = mIdx === track.milestones.length - 1;
+                          return (
+                            <td
+                              key={`${track.index}-${m.quarter}`}
+                              className={`border-l border-l-[#ebe8e1] py-5 ${
+                                isLast ? "pl-4 pr-0" : "px-4"
+                              }`}
+                            >
+                              <div
+                                className={`pl-3 border-l-2 ${
+                                  isConditional
+                                    ? "border-dashed border-[#52504c]"
+                                    : isLast
+                                      ? "border-[#1a365d]"
+                                      : "border-[#1a365d]/45"
+                                } space-y-2`}
+                              >
+                                <div className="flex items-baseline justify-between gap-2">
+                                  {m.metric ? (
+                                    <span className="text-[20px] font-bold text-[#1a365d] leading-none">
+                                      {m.metric}
+                                    </span>
+                                  ) : (
+                                    <span
+                                      className={`text-[12px] font-semibold tracking-[0.03em] ${
+                                        isConditional
+                                          ? "text-[#52504c]"
+                                          : isLast
+                                            ? "text-[#1a365d]"
+                                            : "text-[#52504c]"
+                                      }`}
+                                    >
+                                      {isConditional ? "条件启动" : isLast ? "达标可用" : "推进节点"}
+                                    </span>
+                                  )}
+                                  {m.metric && (
+                                    <span className="text-[11.5px] font-medium text-[#52504c]">
+                                      {mIdx === 0 ? "+3.0pp" : "+5.0pp"}
+                                    </span>
+                                  )}
+                                </div>
+
+                                <div className="text-[14px] font-medium text-[#141413] leading-[1.58]">
+                                  {highlightNumbers(m.text)}
+                                </div>
+
+                                {m.metric && (
+                                  <div className="h-1.5 w-full bg-[#efede7]" aria-hidden="true">
+                                    <div
+                                      className="h-full bg-[#1a365d]"
+                                      style={{ width: m.metric }}
+                                    />
+                                  </div>
+                                )}
+                              </div>
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
 
+      </div>
+
+      {/* 5.2 长期目标 */}
+      <div id="section-5.2" className="report-module-stack scroll-mt-18">
+        <ReportSectionHeader
+          title="5.2 长期目标"
+          rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={1} />}
+        />
+        <InterceptionScissorValidation />
       </div>
 
       {/* 5.3 持续更新：全篇清醒收尾——不盲目乐观，长期持续高速迭代 */}
@@ -388,10 +444,7 @@ export const FuturePlansSection: React.FC = () => {
         <ReportSectionHeader
           title={
             <span className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span>5.3 持续更新</span>
-              <span className="text-[14.5px] sm:text-[15.5px] font-medium text-[#52504c]">
-                切忌因阶段成效而盲目乐观，风控是一场长期、持续、不能停的攻防迭代
-              </span>
+              <span>5.3 持续更新</span>            
             </span>
           }
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={2} />}

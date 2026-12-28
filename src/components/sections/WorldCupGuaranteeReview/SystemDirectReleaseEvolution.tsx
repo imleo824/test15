@@ -29,7 +29,7 @@ export const SystemDirectReleaseEvolution: React.FC = () => {
               远期目标 {SYSTEM_RELEASE.farTargetPct}（{SYSTEM_RELEASE.farDeltaPp}）
             </div>
             <p className="text-[14.5px] text-[#262523] leading-[1.68]">
-              {highlightNumbers("待 [[5.2 会员云盾风险策略补齐]]后再释放 [[5.0pp]]，全盘仍保留 [[20%]] 交由人工处理高风险单。")}
+              {highlightNumbers("待 [[5.1 会员云盾风险策略补齐]]后再释放 [[5.0pp]]，全盘仍保留 [[20%]] 交由人工处理高风险单。")}
             </p>
           </div>
           <div className="py-5 md:pl-6 space-y-2">
