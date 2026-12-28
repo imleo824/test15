@@ -16,11 +16,11 @@ import {
 
 const safetyProblems: ConciseStageBlock = {
   summary:
-    "仅靠审核单部门难以管住全部信息安全风险；改造前在[[权限]]、[[信息]]、[[流转]]与[[监督]]四个环节均存在明显缺口。",
+    "仅盯审核过程难以管住全部信息安全风险；改造前在[[权限]]、[[信息]]、[[流转]]与[[监督]]四个环节均存在可提升空间。",
   points: [
     {
       label: "权限不管「能查谁」",
-      text: "只控功能模块未校验会员归属，开通后即可[[查全站任意会员]]。",
+      text: "只控功能模块及信息字段，但未校验会员归属，开通后即可[[查全站任意会员]]。",
     },
     {
       label: "信息分散且半脱敏外露",
@@ -90,7 +90,6 @@ interface SafetyScorecard {
   title: string;
   accentClass: string;
   headline: string;
-  headlineLabel: string;
   rows: SafetyScorecardRow[];
   note: string;
 }
@@ -101,7 +100,6 @@ const safetyScorecards: SafetyScorecard[] = [
     title: "信息防护（收敛防漏）",
     accentClass: "text-[#1a365d]",
     headline: SECURITY_METRICS.exportDeltaPct,
-    headlineLabel: "后台数据导出降幅（Q2→Q4）",
     rows: [
       {
         label: "数据导出（Q2→Q4）",
@@ -117,7 +115,6 @@ const safetyScorecards: SafetyScorecard[] = [
     title: "操作控制（错派压降）",
     accentClass: "text-[#1a365d]",
     headline: SECURITY_METRICS.bonusTypeDeltaPct,
-    headlineLabel: "红利类型错派下降（Q2→Q4）",
     rows: [
       {
         label: "类型错派（Q2→Q4）",
@@ -137,7 +134,6 @@ const safetyScorecards: SafetyScorecard[] = [
     title: "独立稽查（挽损止损）",
     accentClass: "text-[#141413]",
     headline: SECURITY_METRICS.totalRecoveryU,
-    headlineLabel: "全年累计挽损与罚没",
     rows: [
       {
         label: "严重违规",
@@ -285,13 +281,8 @@ export const SafetyComplianceSection: React.FC = () => {
                       <span>{card.title}</span>
                     </div>
 
-                    <div className="space-y-1">
-                      <div className={`text-[28px] font-bold leading-none tracking-tight whitespace-nowrap ${card.accentClass}`}>
-                        {card.headline}
-                      </div>
-                      <div className="text-[13px] text-[#52504c]">
-                        {card.headlineLabel}
-                      </div>
+                    <div className={`text-[28px] font-bold leading-none tracking-tight whitespace-nowrap ${card.accentClass}`}>
+                      {card.headline}
                     </div>
 
                     <div className="border-t border-[#eeebe4] pt-3 space-y-2.5">

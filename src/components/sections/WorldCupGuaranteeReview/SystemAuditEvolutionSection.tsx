@@ -67,7 +67,6 @@ interface OutcomeScorecard {
   accentClass: string;
   headline: string;
   headlineSizeClass?: string;
-  headlineLabel: string;
   rows: OutcomeScorecardRow[];
   note: string;
 }
@@ -78,7 +77,6 @@ const outcomeScorecards: OutcomeScorecard[] = [
     title: "人效（人均承载提升）",
     accentClass: "text-[#1a365d]",
     headline: PER_CAPITA_ORDERS.pct,
-    headlineLabel: "人均单量较 Q1 提升（同 0.2 口径）",
     rows: [
       {
         label: "人均单量",
@@ -98,7 +96,6 @@ const outcomeScorecards: OutcomeScorecard[] = [
     title: "时效（客户体验提升）",
     accentClass: "text-[#1a365d]",
     headline: "-96.9%",
-    headlineLabel: "优质单（67%）平均耗时",
     rows: [
       { label: "优质单耗时", delta: "-7.75分", value: "8.00分 → 0.25分" },
       { label: "折合秒数", delta: "自动放行", value: "480秒 → 15秒" },
@@ -110,7 +107,6 @@ const outcomeScorecards: OutcomeScorecard[] = [
     title: "质量（差错整体下降）",
     accentClass: "text-[#1a365d]",
     headline: QUALITY_METRICS.ratePct,
-    headlineLabel: "整体差错比例下降（同 0.2 口径）",
     rows: [
       {
         label: "差错比例",
@@ -131,7 +127,6 @@ const outcomeScorecards: OutcomeScorecard[] = [
     accentClass: "text-[#141413]",
     headline: "流程与策略线上化",
     headlineSizeClass: "text-[16px] xl:text-[18px]",
-    headlineLabel: "规则参数较 Q1 合计 +162.3%（同 0.2 口径）",
     rows: [
       { label: "流程改造", delta: "线上流转", value: "6 环节线上审核流程" },
       {
@@ -147,7 +142,6 @@ const outcomeScorecards: OutcomeScorecard[] = [
     title: "灵活（实时适配生效）",
     accentClass: "text-[#141413]",
     headline: "实时生效",
-    headlineLabel: "按阶段规则与目标动态调整",
     rows: [
       { label: "风控尺度", delta: "动态可调", value: "适配不同阶段目标" },
       { label: "出单比例", delta: "参数切换", value: "调整后实时生效" },
@@ -194,21 +188,16 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                         <span className="leading-snug">{card.title}</span>
                       </div>
 
-                      <div className="space-y-1.5">
-                        <div className="min-h-[34px] flex items-end">
-                          <span
-                            className={`font-bold leading-none tracking-tight ${
-                              card.headlineSizeClass
-                                ? `${card.headlineSizeClass} xl:whitespace-nowrap`
-                                : "text-[24px] xl:text-[26px] whitespace-nowrap"
-                            } ${card.accentClass}`}
-                          >
-                            {card.headline}
-                          </span>
-                        </div>
-                        <div className="text-[12px] xl:text-[12.5px] text-[#52504c] leading-snug min-h-[34px]">
-                          {card.headlineLabel}
-                        </div>
+                      <div className="min-h-[34px] flex items-end">
+                        <span
+                          className={`font-bold leading-none tracking-tight ${
+                            card.headlineSizeClass
+                              ? `${card.headlineSizeClass} xl:whitespace-nowrap`
+                              : "text-[24px] xl:text-[26px] whitespace-nowrap"
+                          } ${card.accentClass}`}
+                        >
+                          {card.headline}
+                        </span>
                       </div>
 
                       <div className="border-t border-[#eeebe4] pt-3 space-y-2.5">

@@ -202,38 +202,44 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
           </div>
 
           <div className="lg:pl-6 flex flex-col justify-between gap-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4 items-stretch">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
               {agentStrategyPillars.map((item) => {
                 const isSpecial = item.ref === "04";
                 const isCore = item.ref === "02";
                 return (
                   <div
                     key={item.ref}
-                    className={`border-t pt-3 flex flex-col gap-1.5 min-w-0 ${
+                    className={`border border-t-2 p-3.5 flex flex-col gap-2.5 min-w-0 ${
                       isSpecial
-                        ? "border-dashed border-t-[#8a857d]"
+                        ? "bg-[#faf9f6] border-[#d6d3cc] border-dashed border-t-[#8a857d]"
                         : isCore
-                        ? "border-t-[#1a365d]"
-                        : "border-t-[#141413]"
+                        ? "bg-[#f5f8fc] border-[#c8d4e3] border-t-[#1a365d]"
+                        : "bg-[#f8f7f3] border-[#dfdcd3] border-t-[#141413]"
                     }`}
                   >
-                    <div className="flex items-baseline justify-between gap-1.5">
+                    <div
+                      className={`flex items-baseline justify-between gap-2 pb-2 border-b ${
+                        isCore ? "border-[#dce4ef]" : "border-[#e7e4dc]"
+                      }`}
+                    >
                       <span
-                        className={`text-[15.5px] font-bold whitespace-nowrap ${
+                        className={`text-[15px] font-bold whitespace-nowrap ${
                           isCore ? "text-[#1a365d]" : "text-[#141413]"
                         }`}
                       >
                         {item.name}
                       </span>
                       <span
-                        className={`text-[12px] font-semibold shrink-0 ${
-                          isCore ? "text-[#1a365d]" : "text-[#66635e]"
+                        className={`text-[12px] font-bold px-1.5 py-0.5 leading-none shrink-0 tabular-nums ${
+                          isCore
+                            ? "bg-[#1a365d] text-[#fcfcfb]"
+                            : "bg-[#ece9e1] text-[#52504c]"
                         }`}
                       >
                         {item.ref}
                       </span>
                     </div>
-                    <p className="text-[13.5px] text-[#262523] leading-[1.64]">
+                    <p className="text-[13px] text-[#262523] leading-[1.62]">
                       {highlightNumbers(item.detail)}
                     </p>
                   </div>
@@ -272,21 +278,21 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
           </div>
 
           <div className="lg:pl-6 flex flex-col justify-between gap-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4 items-stretch">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
               {agentGovernancePillars.map((item) => (
                 <div
                   key={item.index}
-                  className="border-t border-t-[#52504c] pt-3 flex flex-col gap-1.5 min-w-0"
+                  className="bg-[#fcfcfb] border border-[#dcd8cf] border-t-2 border-t-[#52504c] p-3.5 flex flex-col gap-2.5 min-w-0"
                 >
-                  <div className="flex items-baseline justify-between gap-1.5">
-                    <span className="text-[15.5px] font-bold text-[#141413] whitespace-nowrap">
+                  <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#ebe8e1]">
+                    <span className="text-[15px] font-bold text-[#141413] whitespace-nowrap">
                       {item.name}
                     </span>
-                    <span className="text-[12px] font-semibold text-[#66635e] shrink-0">
+                    <span className="text-[12px] font-bold px-1.5 py-0.5 leading-none bg-[#efece5] text-[#52504c] shrink-0 tabular-nums">
                       {item.index}
                     </span>
                   </div>
-                  <p className="text-[13.5px] text-[#52504c] leading-[1.64]">
+                  <p className="text-[13px] text-[#52504c] leading-[1.62]">
                     {highlightNumbers(item.detail)}
                   </p>
                 </div>

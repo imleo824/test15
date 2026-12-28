@@ -212,17 +212,17 @@ export const SafetyArchitectureDiagram: React.FC = () => {
 
                 {/* 右侧模块化管控点 */}
                 <div className="lg:pl-6 flex flex-col justify-center">
-                  <div className={`grid ${gridColsClass} gap-x-6 gap-y-4 items-stretch`}>
+                  <div className={`grid ${gridColsClass} gap-3 items-stretch`}>
                     {layer.pillars.map((item) => {
-                      const topRuleClass = item.isPending
-                        ? "border-dashed border-t-[#8a857d]"
+                      const surfaceBorderClass = item.isPending
+                        ? "bg-[#faf9f6] border-[#d6d3cc] border-dashed border-t-[#8a857d]"
+                        : item.isCore && isAccent
+                        ? "bg-[#fcfcfb] border-[#c8d4e3] border-t-[#1a365d]"
                         : item.isCore
-                        ? isAccent
-                          ? "border-t-[#1a365d]"
-                          : "border-t-[#141413]"
+                        ? "bg-[#fcfcfb] border-[#dcd8cf] border-t-[#141413]"
                         : isAccent
-                        ? "border-t-[#52504c]"
-                        : "border-t-[#66635e]";
+                        ? "bg-[#fcfcfb] border-[#d6dde8] border-t-[#52504c]"
+                        : "bg-[#fcfcfb] border-[#dcd8cf] border-t-[#66635e]";
 
                       const titleColorClass =
                         item.isCore && isAccent
@@ -231,19 +231,21 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                           ? "text-[#52504c]"
                           : "text-[#141413]";
 
-                      const refColorClass =
-                        item.isCore && isAccent ? "text-[#1a365d]" : "text-[#66635e]";
+                      const refBadgeClass =
+                        item.isCore && isAccent
+                          ? "bg-[#1a365d] text-[#fcfcfb]"
+                          : "bg-[#efece5] text-[#52504c]";
 
                       return (
                         <div
                           key={`${layer.level}-${item.ref}`}
-                          className={`border-t pt-2.5 flex flex-col gap-1 min-w-0 ${topRuleClass}`}
+                          className={`border border-t-2 p-3.5 flex flex-col gap-2 min-w-0 ${surfaceBorderClass}`}
                         >
-                          <div className="flex items-baseline justify-between gap-1.5">
+                          <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#ebe8e1]">
                             <span className={`text-[15px] font-bold whitespace-nowrap ${titleColorClass}`}>
                               {item.name}
                             </span>
-                            <span className={`text-[12px] font-semibold shrink-0 ${refColorClass}`}>
+                            <span className={`text-[12px] font-bold px-1.5 py-0.5 leading-none shrink-0 tabular-nums ${refBadgeClass}`}>
                               {item.ref}
                             </span>
                           </div>

@@ -43,7 +43,7 @@ const AnchorLinks: React.FC<{ links: AnchorChip[] }> = ({ links }) => (
         href={item.href}
         className="hover:text-[#1a365d] hover:underline underline-offset-2 transition-colors whitespace-nowrap"
       >
-        {item.label} →
+        {item.label}
       </a>
     ))}
   </div>
@@ -55,13 +55,10 @@ export const StrategicPanoramaDiagram: React.FC = () => {
       <div className="flex-1 flex flex-col justify-between gap-5 sm:gap-6 border-t border-t-[#141413] border-b border-b-[#141413] pt-5 pb-6 sm:pt-6 sm:pb-7 bg-[#fcfcfb]">
         {/* 顶部标题 + 实绩/计划图例 */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-x-6 gap-y-2.5 pb-4 border-b border-[#d6d3cc]">
-          <div className="space-y-1.5">
+          <div>
             <h4 className="text-[18px] sm:text-[21px] font-bold text-[#141413] leading-snug tracking-[-0.01em]">
-              全年工作总览：先改观念，再落四项重点工作，看 26 年结果与 27 年计划
+              全年工作总览：先看观念转变与 26 年全年结果，再展四项重点工作与 27 年计划
             </h4>
-            <p className="text-[13px] sm:text-[13.5px] font-medium text-[#52504c]">
-              0.1 观念转变 → 1.0–4.0 四项重点工作 → 0.2 全年结果 → 5.1–5.2 后续计划（点击底部章节可直达）
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12.5px] font-medium text-[#52504c] shrink-0">
@@ -80,7 +77,7 @@ export const StrategicPanoramaDiagram: React.FC = () => {
         </div>
 
         {/* 四栏全高主图：撑满封面剩余高度 */}
-        <div className="flex-1 grid grid-cols-1 lg:grid-cols-[minmax(0,0.88fr)_22px_minmax(0,1.16fr)_22px_minmax(0,1.02fr)_22px_minmax(0,1.04fr)] items-stretch gap-y-2 lg:gap-x-1 lg:min-h-[430px]">
+        <div className="flex-1 grid grid-cols-1 lg:grid-cols-[minmax(0,0.88fr)_22px_minmax(0,1.02fr)_22px_minmax(0,1.16fr)_22px_minmax(0,1.04fr)] items-stretch gap-y-2 lg:gap-x-1 lg:min-h-[430px]">
           {/* 01 观念转变 */}
           <div className="border border-[#d6d3cc] border-t-2 border-t-[#141413] bg-[#fcfcfb] p-4 sm:p-5 lg:p-6 flex flex-col gap-5 h-full">
             <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-[#ebe8e1]">
@@ -88,101 +85,46 @@ export const StrategicPanoramaDiagram: React.FC = () => {
               <span className="text-[12.5px] font-semibold text-[#52504c]">0.1</span>
             </div>
 
-            <div className="flex-1 flex flex-col justify-between gap-5">
-              <div className="border-l-2 border-l-[#1a365d] pl-3 py-1 space-y-1.5">
-                <div className="text-[12px] font-semibold text-[#52504c]">核查价值公式</div>
-                <div className="text-[13.5px] sm:text-[14px] font-bold text-[#141413] leading-[1.55]">
-                  拦截额 = (提款 + 红利) × 套利规模↓ × 风控质量↑
+            <ul className="flex-1 flex flex-col justify-evenly gap-3.5 text-[13.5px] sm:text-[14px] text-[#262523] leading-[1.6]">
+              <li className="flex items-start gap-2.5 pb-3 border-b border-[#f0ede6]">
+                <span className="text-[12px] font-bold text-[#1a365d] shrink-0 mt-0.5">01</span>
+                <div>
+                  <div className="text-[12px] text-[#66635e] mb-0.5">怎么考核</div>
+                  <div>{highlightNumbers("只看拦截量 → 看[[每单质效]]")}</div>
                 </div>
-              </div>
-
-              <ul className="flex-1 flex flex-col justify-evenly gap-3.5 text-[13.5px] sm:text-[14px] text-[#262523] leading-[1.6]">
-                <li className="flex items-start gap-2.5 pb-3 border-b border-[#f0ede6]">
-                  <span className="text-[12px] font-bold text-[#1a365d] shrink-0 mt-0.5">01</span>
-                  <div>
-                    <div className="text-[12px] text-[#66635e] mb-0.5">怎么考核</div>
-                    <div>{highlightNumbers("只看拦截量 → 看[[每单质效]]")}</div>
-                  </div>
-                </li>
-                <li className="flex items-start gap-2.5 pb-3 border-b border-[#f0ede6]">
-                  <span className="text-[12px] font-bold text-[#1a365d] shrink-0 mt-0.5">02</span>
-                  <div>
-                    <div className="text-[12px] text-[#66635e] mb-0.5">怎么审核</div>
-                    <div>{highlightNumbers("人工主导 → [[系统为主]]")}</div>
-                  </div>
-                </li>
-                <li className="flex items-start gap-2.5 pb-3 border-b border-[#f0ede6]">
-                  <span className="text-[12px] font-bold text-[#1a365d] shrink-0 mt-0.5">03</span>
-                  <div>
-                    <div className="text-[12px] text-[#66635e] mb-0.5">关注范围</div>
-                    <div>{highlightNumbers("只盯审核 → [[兼顾平台安全]]")}</div>
-                  </div>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="text-[12px] font-bold text-[#1a365d] shrink-0 mt-0.5">04</span>
-                  <div>
-                    <div className="text-[12px] text-[#66635e] mb-0.5">解决方式</div>
-                    <div>{highlightNumbers("单点救火 → [[体系思维]]")}</div>
-                  </div>
-                </li>
-              </ul>
-            </div>
+              </li>
+              <li className="flex items-start gap-2.5 pb-3 border-b border-[#f0ede6]">
+                <span className="text-[12px] font-bold text-[#1a365d] shrink-0 mt-0.5">02</span>
+                <div>
+                  <div className="text-[12px] text-[#66635e] mb-0.5">怎么审核</div>
+                  <div>{highlightNumbers("人工主导 → [[系统为主]]")}</div>
+                </div>
+              </li>
+              <li className="flex items-start gap-2.5 pb-3 border-b border-[#f0ede6]">
+                <span className="text-[12px] font-bold text-[#1a365d] shrink-0 mt-0.5">03</span>
+                <div>
+                  <div className="text-[12px] text-[#66635e] mb-0.5">关注范围</div>
+                  <div>{highlightNumbers("只盯审核 → [[兼顾平台安全]]")}</div>
+                </div>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="text-[12px] font-bold text-[#1a365d] shrink-0 mt-0.5">04</span>
+                <div>
+                  <div className="text-[12px] text-[#66635e] mb-0.5">解决方式</div>
+                  <div>{highlightNumbers("单点救火 → [[体系思维]]")}</div>
+                </div>
+              </li>
+            </ul>
 
             <AnchorLinks links={[{ label: "0.1 理念变化", href: "#section-0.1" }]} />
           </div>
 
           <StageArrow />
 
-          {/* 02 四项重点工作 */}
-          <div className="border border-[#d6d3cc] border-t-2 border-t-[#141413] bg-[#fcfcfb] p-4 sm:p-5 lg:p-6 flex flex-col gap-5 h-full">
-            <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-[#ebe8e1]">
-              <span className="text-[15px] font-bold text-[#141413]">02 四项重点工作</span>
-              <span className="text-[12.5px] font-semibold text-[#52504c]">1.0–4.0</span>
-            </div>
-
-            <div className="flex-1 flex flex-col justify-evenly divide-y divide-[#f0ede6] text-[13.5px] text-[#262523] leading-[1.6]">
-              <div className="py-2.5 first:pt-0 space-y-1">
-                <div className="font-bold text-[#141413] text-[14px]">1.0 组织升级</div>
-                <p>
-                  {highlightNumbers(
-                    `清退外包 [[131]] / 远程 [[19]] / 低效 [[9]]，全职留用 [[${HEADCOUNT.q4} 人]]，按组考核质效`
-                  )}
-                </p>
-              </div>
-              <div className="py-2.5 space-y-1">
-                <div className="font-bold text-[#141413] text-[14px]">2.0 会员云盾</div>
-                <p>
-                  {highlightNumbers(
-                    `7×17 场景矩阵（覆盖 [[39 项]]）· 五维随机派单 · [[${ASSETS.rulesQ4} 条规则]] / [[${ASSETS.paramsQ4} 个参数]]`
-                  )}
-                </p>
-              </div>
-              <div className="py-2.5 space-y-1">
-                <div className="font-bold text-[#141413] text-[14px]">3.0 代理云盾</div>
-                <p>同代不连审派单 · 审单台账合一 · 机/人比对预警 · 打负建模</p>
-              </div>
-              <div className="py-2.5 last:pb-0 space-y-1">
-                <div className="font-bold text-[#141413] text-[14px]">4.0 信息安全</div>
-                <p>L0 按绑定查客户 · L1 敏感隔离 · L2 关群留痕 · L3 日常稽查</p>
-              </div>
-            </div>
-
-            <AnchorLinks
-              links={[
-                { label: "1.0 组织", href: "#section-1.0" },
-                { label: "2.0 会员", href: "#section-2.0" },
-                { label: "3.0 代理", href: "#section-3.0" },
-                { label: "4.0 安全", href: "#section-4.0" },
-              ]}
-            />
-          </div>
-
-          <StageArrow />
-
-          {/* 03 26 年全年结果 */}
+          {/* 02 26 年全年结果 */}
           <div className="border border-[#1a365d]/35 border-t-2 border-t-[#1a365d] bg-[#fcfcfb] p-4 sm:p-5 lg:p-6 flex flex-col gap-5 h-full">
             <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-[#ebe8e1]">
-              <span className="text-[15px] font-bold text-[#1a365d]">03 26 年全年结果</span>
+              <span className="text-[15px] font-bold text-[#1a365d]">02 26 年全年结果</span>
               <span className="text-[12.5px] font-semibold text-[#1a365d]">Q1 → Q4</span>
             </div>
 
@@ -243,13 +185,59 @@ export const StrategicPanoramaDiagram: React.FC = () => {
             <AnchorLinks links={[{ label: "0.2 核心指标", href: "#section-0.2" }]} />
           </div>
 
+          <StageArrow />
+
+          {/* 03 四项重点工作 */}
+          <div className="border border-[#d6d3cc] border-t-2 border-t-[#141413] bg-[#fcfcfb] p-4 sm:p-5 lg:p-6 flex flex-col gap-5 h-full">
+            <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-[#ebe8e1]">
+              <span className="text-[15px] font-bold text-[#141413]">03 四项重点工作</span>
+              <span className="text-[12.5px] font-semibold text-[#52504c]">1.0–4.0</span>
+            </div>
+
+            <div className="flex-1 flex flex-col justify-evenly divide-y divide-[#f0ede6] text-[13.5px] text-[#262523] leading-[1.6]">
+              <div className="py-2.5 first:pt-0 space-y-1">
+                <div className="font-bold text-[#141413] text-[14px]">1.0 组织升级</div>
+                <p>
+                  {highlightNumbers(
+                    `清退外包 [[131]] / 远程 [[19]] / 低效 [[9]]，全职留用 [[${HEADCOUNT.q4} 人]]，按组考核质效`
+                  )}
+                </p>
+              </div>
+              <div className="py-2.5 space-y-1">
+                <div className="font-bold text-[#141413] text-[14px]">2.0 会员云盾</div>
+                <p>
+                  {highlightNumbers(
+                    `7×17 场景矩阵（覆盖 [[39 项]]）· 五维随机派单 · [[${ASSETS.rulesQ4} 条规则]] / [[${ASSETS.paramsQ4} 个参数]]`
+                  )}
+                </p>
+              </div>
+              <div className="py-2.5 space-y-1">
+                <div className="font-bold text-[#141413] text-[14px]">3.0 代理云盾</div>
+                <p>同代不连审派单 · 审单台账合一 · 机/人比对预警 · 打负建模</p>
+              </div>
+              <div className="py-2.5 last:pb-0 space-y-1">
+                <div className="font-bold text-[#141413] text-[14px]">4.0 信息安全</div>
+                <p>L0 按绑定查客户 · L1 敏感隔离 · L2 关群留痕 · L3 日常稽查</p>
+              </div>
+            </div>
+
+            <AnchorLinks
+              links={[
+                { label: "1.0 组织", href: "#section-1.0" },
+                { label: "2.0 会员", href: "#section-2.0" },
+                { label: "3.0 代理", href: "#section-3.0" },
+                { label: "4.0 安全", href: "#section-4.0" },
+              ]}
+            />
+          </div>
+
           <StageArrow accent />
 
           {/* 04 27 年计划与目标（虚线目标框） */}
           <div className="border-[1.5px] border-dashed border-[#1a365d] bg-[#fcfcfb] p-4 sm:p-5 lg:p-6 flex flex-col gap-5 h-full">
             <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-[#d6d3cc]">
               <span className="text-[15px] font-bold text-[#1a365d]">04 27 年计划与目标</span>
-              <span className="text-[12.5px] font-semibold text-[#1a365d]">5.1–5.2</span>
+              <span className="text-[12.5px] font-semibold text-[#1a365d]">5.1–5.3</span>
             </div>
 
             <div className="flex-1 flex flex-col justify-between gap-5 text-[13.5px] leading-[1.6]">
@@ -293,8 +281,8 @@ export const StrategicPanoramaDiagram: React.FC = () => {
               <div className="space-y-1.5 text-[#262523]">
                 <div className="text-[14px] font-bold text-[#141413]">长期方向</div>
                 <p>
-                  跟进 AI 套利等新手段；稳步迈向「<strong className="text-[#1a365d]">稳定期</strong>
-                  」，把资源更多给到优质客户
+                  迈向「<strong className="text-[#1a365d]">稳定期</strong>
+                  」，把资源更多给到优质客户；同时保持体系持续高速更新与 AI 新风险跟进，不可盲目乐观
                 </p>
               </div>
             </div>
@@ -303,6 +291,7 @@ export const StrategicPanoramaDiagram: React.FC = () => {
               links={[
                 { label: "5.1 长期目标", href: "#section-5.1" },
                 { label: "5.2 近期目标", href: "#section-5.2" },
+                { label: "5.3 持续更新", href: "#section-5.3" },
               ]}
             />
           </div>
