@@ -24,7 +24,7 @@ const safetyProblems: ConciseStageBlock = {
     },
     {
       label: "信息分散且半脱敏外露",
-      text: "[[敏感信息未充分隔离]]，多页面及财务中台等独立系统各自维护，且部分敏感字段仍以半脱敏外露。",
+      text: "[[敏感信息未充分隔离]]，分散在不同页面及财务等系统，页面权限配置失当，且部分敏感字段仍以半脱敏外露。",
     },
     {
       label: "线下群易泄露难留痕",
@@ -60,7 +60,7 @@ const safetyOutcomes: ConciseStageBlock = {
       label: "信息管理",
       status: "主体完成",
       statusTone: "done",
-      text: "敏感信息隔离（风控已隔离）、分散页面调权与半脱敏收紧已完成；[[财务中台等跨系统统一开发中]]。",
+      text: "敏感信息隔离（风控已隔离）、多页面归拢管控、页面调权与半脱敏收紧已完成；[[财务中台等跨系统统一开发中]]。",
     },
     {
       code: "L2",
@@ -271,7 +271,7 @@ export const SafetyComplianceSection: React.FC = () => {
               {safetyScorecards.map((card) => (
                 <div
                   key={card.index}
-                  className="py-5 sm:py-6 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between gap-4 min-w-0"
+                  className="py-5 sm:py-6 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col gap-3.5 min-w-0"
                 >
                   <div className="space-y-4">
                     <div className="text-[14.5px] font-bold text-[#141413] flex items-baseline whitespace-nowrap">
@@ -302,7 +302,7 @@ export const SafetyComplianceSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <p className="text-[12.5px] text-[#52504c] leading-[1.58] pt-1">
+                  <p className="flex-1 border-t border-[#eeebe4] pt-2.5 text-[12.5px] text-[#52504c] leading-[1.58]">
                     {highlightNumbers(card.note)}
                   </p>
                 </div>
@@ -376,7 +376,7 @@ export const SafetyComplianceSection: React.FC = () => {
             <span className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span>4.2 L1 信息管理</span>
               <span className="text-[14.5px] sm:text-[15.5px] font-medium text-[#52504c]">
-                集中隔离敏感信息，并收紧分散页面与半脱敏字段权限
+                集中隔离分散信息、调整页面权限并收紧半脱敏展示
               </span>
             </span>
           }
@@ -385,15 +385,15 @@ export const SafetyComplianceSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "敏感字段与普通业务混放、跨系统权限散落，且存在局部半脱敏回显隐患。",
+            summary: "敏感信息与普通业务混放且分散在不同页面，页面权限配置失当、跨系统标准脱节，另存在局部半脱敏回显隐患。",
             points: [],
           }}
           strategies={{
-            summary: "按「集中隔离 + 全面收紧」推进[[敏感信息隔离]]、页面调权、半脱敏停显及跨系统规则统一。",
+            summary: "分三类推进：信息侧[[隔离与多页面归拢]]并统一跨系统标准；权限侧[[页面调权]]；展示侧[[半脱敏停显]]。",
             points: [],
           }}
           outcomes={{
-            summary: "敏感信息隔离（风控已隔离）、分散页面调权与半脱敏收紧已完成；[[财务中台等跨系统统一开发中]]。",
+            summary: "敏感信息隔离（风控已隔离）、多页面归拢管控、页面调权与半脱敏收紧已完成；[[财务中台等跨系统统一开发中]]。",
             points: [],
           }}
         />

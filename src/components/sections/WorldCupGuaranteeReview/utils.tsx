@@ -163,7 +163,7 @@ export const AGENT_CLOUD_SHIELD_NODES = [
   { label: "3.2 系统派单", href: "#section-3.2" },
   { label: "3.3 系统审核", href: "#section-3.3" },
   { label: "3.4 人工审核", href: "#section-3.4" },
-  { label: "3.5 违规预警", href: "#section-3.5" },
+  { label: "3.5 佣金复审", href: "#section-3.5" },
   { label: "3.6 重点专项", href: "#section-3.6" },
 ];
 

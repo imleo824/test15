@@ -411,14 +411,14 @@ export const ReportBubbleList: React.FC<{
         : "sm:grid-cols-[52px_minmax(0,1fr)]");
 
   return (
-    <div className={`space-y-2 tabular-nums ${className}`}>
+    <div className={`space-y-1.5 tabular-nums ${className}`}>
       {items.map((item, idx) => {
         const isAccent = item.tone === "accent";
         return (
           <div
             key={`${item.code ?? ""}-${item.label ?? idx}`}
-            className={`border grid grid-cols-1 ${gridCols} gap-1.5 sm:gap-4 items-baseline ${
-              compact ? "px-3.5 py-2.5" : "px-4 py-3"
+            className={`border grid grid-cols-1 ${gridCols} gap-1 sm:gap-4 items-baseline ${
+              compact ? "px-3 py-1.5" : "px-3.5 py-2"
             } ${
               isAccent
                 ? "bg-[#f8f9fb]/80 border-[#e2e7ef]"
@@ -426,10 +426,10 @@ export const ReportBubbleList: React.FC<{
             }`}
           >
             {(item.code || item.label) && (
-              <div className="text-[14px] sm:text-[14.5px] font-semibold text-[#141413] whitespace-nowrap">
+              <div className="text-[13.5px] sm:text-[14px] font-semibold text-[#141413] leading-[1.45] whitespace-nowrap">
                 {item.code && (
                   <span
-                    className={`font-semibold text-[12.5px] tabular-nums ${
+                    className={`font-semibold text-[12px] tabular-nums ${
                       item.label ? "mr-2" : ""
                     } ${isAccent ? "text-[#1a365d]" : "text-[#66635e]"}`}
                   >
@@ -442,7 +442,7 @@ export const ReportBubbleList: React.FC<{
 
             {hasStatus && (
               <div
-                className={`text-[12.5px] font-medium whitespace-nowrap tabular-nums ${
+                className={`text-[12px] font-medium leading-[1.45] whitespace-nowrap tabular-nums ${
                   isAccent ? "text-[#1a365d]" : "text-[#52504c]"
                 }`}
               >
@@ -450,7 +450,7 @@ export const ReportBubbleList: React.FC<{
               </div>
             )}
 
-            <p className="text-[13.5px] sm:text-[14px] text-[#3a3835] font-normal leading-[1.6]">
+            <p className="text-[13.5px] sm:text-[14px] text-[#3a3835] font-normal leading-[1.48]">
               {item.content}
             </p>
           </div>

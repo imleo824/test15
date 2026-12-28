@@ -5,7 +5,7 @@ const agentProcessNodes = [
   { step: "01", name: "系统派单", pending: false },
   { step: "02", name: "系统审核", pending: false },
   { step: "03", name: "人工审核", pending: false },
-  { step: "04", name: "违规预警", pending: true },
+  { step: "04", name: "佣金复审", pending: true },
 ];
 
 const agentStrategyPillars = [
@@ -21,8 +21,8 @@ const agentStrategyPillars = [
   },
   {
     ref: "03",
-    name: "预警策略",
-    detail: "机审高危却人工放行自动预警复核，[[待机审达标后启动]]",
+    name: "复审策略",
+    detail: "机审高危却人工放行自动转入佣金复审，[[待机审达标后启动]]",
   },
   {
     ref: "04",
@@ -50,7 +50,7 @@ const agentGovernancePillars = [
   {
     index: "04",
     name: "比对记录留存",
-    detail: "留存机审结论与人审结果[[逐单比对记录]]，支撑校准与预警",
+    detail: "留存机审结论与人审结果[[逐单比对记录]]，支撑校准与复审",
   },
 ];
 
@@ -136,7 +136,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
               审核流程
             </div>
             <div className="text-[12.5px] text-[#52504c] whitespace-nowrap">
-              四步衔接 · 预留预警
+              四步衔接 · 预留复审
             </div>
           </div>
 
@@ -172,7 +172,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
             <p className="text-[13px] leading-[1.64] text-[#52504c]">
               <span className="font-semibold text-[#141413] mr-2">改造前问题</span>
               {highlightNumbers(
-                "依赖人工分配与线下汇总，[[缺少机审与人审比对预警]]，操作与廉洁风险高。"
+                "依赖人工分配与线下汇总，[[缺少机审与人审比对复审]]，违规风险高。"
               )}
             </p>
           </div>

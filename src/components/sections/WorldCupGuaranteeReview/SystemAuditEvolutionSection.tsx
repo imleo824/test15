@@ -168,7 +168,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                 {outcomeScorecards.map((card, idx) => (
                   <div
                     key={card.index}
-                    className={`py-5 sm:py-6 flex flex-col justify-between gap-4 min-w-0 ${
+                    className={`py-5 sm:py-6 flex flex-col gap-3.5 min-w-0 ${
                       idx > 0 ? "border-t border-[#ebe8e1]" : ""
                     } ${
                       idx >= 2 ? "sm:border-t sm:border-t-[#ebe8e1]" : "sm:border-t-0"
@@ -217,7 +217,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                       </div>
                     </div>
 
-                    <p className="text-[12.5px] text-[#52504c] leading-[1.58] pt-1">
+                    <p className="flex-1 border-t border-[#eeebe4] pt-2.5 text-[12.5px] text-[#52504c] leading-[1.58]">
                       {highlightNumbers(card.note)}
                     </p>
                   </div>

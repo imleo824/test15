@@ -369,7 +369,7 @@ export const PersonnelDistribution: React.FC = () => {
             </div>
 
             {/* 第三层：口径说明 */}
-            <p className="pt-2.5 text-[13px] text-[#52504c] leading-[1.64] flex-1">
+            <p className="border-t border-[#ebe8e1] pt-3 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
                 `Q1→Q4 净减 [[${Math.abs(HEADCOUNT.netDelta)} 人]]（外包 131、远程 19、低效 9），现 [[100% 全职在职]]。`
               )}
@@ -416,7 +416,7 @@ export const PersonnelDistribution: React.FC = () => {
             </div>
 
             {/* 第三层：口径说明 */}
-            <p className="pt-2.5 text-[13px] text-[#52504c] leading-[1.64] flex-1">
+            <p className="border-t border-[#ebe8e1] pt-3 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
                 `月均总单 488.5 万 ÷ 期末总人数（含系统直出分流）；净减 [[${Math.abs(HEADCOUNT.netDelta)} 人]]后人均升至 [[${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]。`
               )}
@@ -463,7 +463,7 @@ export const PersonnelDistribution: React.FC = () => {
             </div>
 
             {/* 第三层：口径说明 */}
-            <p className="pt-2.5 text-[13px] text-[#52504c] leading-[1.64] flex-1">
+            <p className="border-t border-[#ebe8e1] pt-3 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
                 "取消单一拦截额考核，改为[[按组考质效]]，推行[[组内排名与末位淘汰]]。"
               )}

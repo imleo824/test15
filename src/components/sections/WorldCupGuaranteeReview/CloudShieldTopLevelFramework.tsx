@@ -31,14 +31,14 @@ const coreProcessRows = [
     stage: "人工复审",
     status: "新增" as const,
     before: "无复审环节，初审通过即进入财务出款",
-    now: "高风险且高盈利/高红利及抽查单转入复审，[[通过方可出款]]，异常挂起转二审",
+    now: "高风险且高盈利/高红利及抽查单转入复审，[[通过方可出款]]，复审拒绝进入[[挂起]]后再判定通过或拒绝",
   },
   {
     id: "05",
     stage: "违规预警",
     status: "新增" as const,
     before: "出款后无持续监测，群内口头报单、处罚缺少记录",
-    now: "放行后持续扫描，命中违规按等级[[预警记档]]或调接口[[自动扣款]]",
+    now: "放行后持续扫描，命中违规策略后转[[稽查组]]核查处置，或按等级[[警告记档 / 风控处理]]",
   },
   {
     id: "06",
@@ -59,15 +59,15 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去环节缺失、衔接依赖人工；上标、复审与违规动作散落在[[群聊与线下表格]]，跨后台核对低效且难留痕。",
+          summary: "原来环节缺失、衔接依赖人工与群聊，[[违规与信息泄漏风险极高]]。",
           points: [],
         }}
         strategies={{
-          summary: "补齐前后置环节并取消群聊交接，将「[[01 预警上标 → 06 复盘校准]]」六步全部线上化、工单化，按周迭代。",
+          summary: "建立[[纯线上多环节审核流程]]，取消群聊交接并以多道关卡全程留痕。",
           points: [],
         }}
         outcomes={{
-          summary: "提款前至放行后六步流程已串联线上运行，[[主要断点留痕可查]]，依托周度复盘动态调优阈值。",
+          summary: "已建成纯线上多环节流程，显著降低[[违规与信息泄漏风险]]。",
           points: [],
         }}
       />
@@ -85,50 +85,50 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
         <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-4 lg:py-5">
 
-        {/* 桌面端：1472x426 零交叉全链路流程图（06 复盘独立置于主流程下方） */}
+        {/* 桌面端：1732x426 零交叉全链路流程图（06 复盘独立置于主流程下方） */}
         <div className="hidden lg:flex flex-1 items-center justify-center min-h-0">
           <svg
-            viewBox="0 0 1472 426"
+            viewBox="0 0 1732 426"
             className="w-full h-full select-none block"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="云盾审核流程图：01预警上标前置打标，会员发起提款后进入02系统审核风险算分（未超线低风险自动放行，转人工至03派单与初审），初审通过经复审策略判定（无需复审通过，转复审至04人工复审），通过或拒绝后衔接05违规预警扫描、预警、警告记档与接口扣款；主流程下方独立设置06复盘校准节点，每周回溯500+样本校准并同步更新策略"
+            aria-label="云盾审核流程图：01预警上标前置打标，会员发起提款后进入02系统审核，经机审判定菱形分流（低风险自动放行，转人工进入派单策略后分派至03人工初审），初审通过经复审策略判定（无需复审通过，转复审至04人工复审），复审拒绝进入挂起后再判定通过或拒绝；通过或拒绝后衔接05违规策略转稽查组，以及警告记档与风控处理；主流程下方独立设置06复盘校准节点，每周回溯500+样本校准并同步更新策略"
           >
-            {/* ==================== 第一步：01 上标 (x=24..152, cy=194) ==================== */}
+            {/* ==================== 第一步：01 预警上标 (x=24..140, cy=194) ==================== */}
             <g>
-              <rect x="24" y="148" width="128" height="92" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <text x="88" y="182" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="24" y="148" width="116" height="92" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+              <text x="82" y="182" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 01
               </text>
-              <text x="88" y="205" textAnchor="middle" fill="#141413" fontSize="16.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="82" y="205" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 预警上标
               </text>
-              <text x="88" y="226" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+              <text x="82" y="226" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 提款前预警打标
               </text>
             </g>
 
             {/* 01 -> 会员提款 */}
-            <line x1="152" y1="194" x2="196" y2="194" stroke="#52504c" strokeWidth="1" />
-            <polygon points="195.5,191 202,194 195.5,197" fill="#52504c" />
+            <line x1="140" y1="194" x2="162" y2="194" stroke="#52504c" strokeWidth="1" />
+            <polygon points="161.5,191 168,194 161.5,197" fill="#52504c" />
 
-            {/* 触发节点：会员提款（人形图标示意，cx=224, cy=194） */}
+            {/* 触发节点：会员提款（cx=190, cy=194） */}
             <g>
-              <circle cx="224" cy="194" r="22" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <circle cx="224" cy="187" r="6" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+              <circle cx="190" cy="194" r="22" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+              <circle cx="190" cy="187" r="6" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
               <path
-                d="M 213 205 C 213 197, 235 197, 235 205"
+                d="M 179 205 C 179 197, 201 197, 201 205"
                 fill="none"
                 stroke="#141413"
                 strokeWidth="1"
                 strokeLinecap="round"
               />
               <text
-                x="224"
+                x="190"
                 y="236"
                 textAnchor="middle"
                 fill="#141413"
-                fontSize="13.5"
+                fontSize="13"
                 fontWeight="700"
                 fontFamily="var(--font-sans, sans-serif)"
               >
@@ -137,241 +137,281 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             </g>
 
             {/* 会员提款 -> 02 */}
-            <line x1="246" y1="194" x2="290" y2="194" stroke="#52504c" strokeWidth="1" />
-            <polygon points="289.5,191 296,194 289.5,197" fill="#52504c" />
+            <line x1="212" y1="194" x2="234" y2="194" stroke="#52504c" strokeWidth="1" />
+            <polygon points="233.5,191 240,194 233.5,197" fill="#52504c" />
 
-            <g transform="translate(112, 0)">
-            {/* ==================== 第二步：02 系统审核（算分与直连网关, x=184..356, cy=194） ==================== */}
+            {/* ==================== 第二步：02 系统审核 (x=240..396, cy=194) ==================== */}
             <g>
-              <rect x="184" y="148" width="172" height="92" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-              <text x="270" y="178" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="240" y="148" width="156" height="92" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+              <text x="318" y="178" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 02 系统审核
               </text>
-              <text x="270" y="202" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="318" y="202" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 {ASSETS.rulesQ4} 条规则 / 场馆直连
               </text>
-              <text x="270" y="224" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                分值累加 + 高危组合判定
+              <text x="318" y="224" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+                分值累加 + 组合判定
               </text>
             </g>
 
-            {/* 02 审核(未超线) -> 通过 (上轨 y=50) */}
-            <path d="M 270 148 V 50 H 958" fill="none" stroke="#1a365d" strokeWidth="1" />
-            <polygon points="957.5,47 964,50 957.5,53" fill="#1a365d" />
-            <rect x="284" y="38" width="188" height="22" fill="#fcfcfb" />
-            <text x="290" y="54" textAnchor="start" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              未超线（低风险自动放行）
-            </text>
+            {/* 02 -> 机审判定菱形 */}
+            <line x1="396" y1="194" x2="414" y2="194" stroke="#52504c" strokeWidth="1" />
+            <polygon points="413.5,191 420,194 413.5,197" fill="#52504c" />
 
-            {/* 02 审核(转人工) -> 03 派单与初审 */}
-            <line x1="356" y1="194" x2="394" y2="194" stroke="#52504c" strokeWidth="1" />
-            <polygon points="393.5,191 400,194 393.5,197" fill="#52504c" />
-            <text x="378" y="182" textAnchor="middle" fill="#262523" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              转人工
-            </text>
-
-            {/* ==================== 第三步：03 派单与初审 (x=400..556, cy=194) ==================== */}
-            <g>
-              <rect x="400" y="148" width="156" height="92" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <text x="478" y="176" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                03 派单与初审
-              </text>
-              {/* 极简人像图标 */}
-              <circle cx="432" cy="196" r="6" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <path d="M 423 211 C 423 205, 441 205, 441 211" fill="none" stroke="#141413" strokeWidth="1" strokeLinecap="round" />
-              <text x="492" y="203" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                动态派单专审
-              </text>
-              <text x="478" y="226" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                随机隔离
-              </text>
-            </g>
-
-            {/* 03 初审拒绝 -> 拒绝 (下轨 y=310) */}
-            <path d="M 478 240 V 310 H 958" fill="none" stroke="#141413" strokeWidth="1" />
-            <polygon points="957.5,307 964,310 957.5,313" fill="#141413" />
-            <text x="492" y="300" textAnchor="start" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              初审拒绝
-            </text>
-
-            {/* 03 初审通过 -> 复审策略 */}
-            <line x1="556" y1="194" x2="592" y2="194" stroke="#52504c" strokeWidth="1" />
-            <polygon points="591.5,191 598,194 591.5,197" fill="#52504c" />
-            <text x="577" y="182" textAnchor="middle" fill="#262523" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-              通过
-            </text>
-
-            {/* ==================== 网关：复审策略 (cx=660, cy=194, x=598..722) ==================== */}
+            {/* ==================== 网关：机审判定菱形 (cx=476, cy=194, x=420..532) ==================== */}
             <g>
               <polygon
-                points="660,150 722,194 660,238 598,194"
+                points="476,150 532,194 476,238 420,194"
                 fill="#fcfcfb"
                 stroke="#1a365d"
                 strokeWidth="1"
               />
-              <text x="660" y="199" textAnchor="middle" fill="#1a365d" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="476" y="194" textAnchor="middle" dominantBaseline="central" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                机审判定
+              </text>
+            </g>
+
+            {/* 机审判定(通过) -> 通过 (上轨 y=48) */}
+            <path d="M 476 150 V 48 H 1336" fill="none" stroke="#1a365d" strokeWidth="1" />
+            <polygon points="1335.5,45 1342,48 1335.5,51" fill="#1a365d" />
+            <rect x="488" y="36" width="128" height="22" fill="#fcfcfb" />
+            <text x="492" y="52" textAnchor="start" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              低风险自动放行
+            </text>
+
+            {/* 机审判定(转人工) -> 派单策略 */}
+            <line x1="532" y1="194" x2="572" y2="194" stroke="#52504c" strokeWidth="1" />
+            <polygon points="571.5,191 578,194 571.5,197" fill="#52504c" />
+            <text x="555" y="182" textAnchor="middle" fill="#262523" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              转人工
+            </text>
+
+            {/* ==================== 节点：派单策略 (x=578..670, y=160..228, cy=194) ==================== */}
+            <g>
+              <rect x="578" y="160" width="92" height="68" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+              <text x="624" y="187" textAnchor="middle" fill="#1a365d" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                派单策略
+              </text>
+              <text x="624" y="210" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+                五维动态匹配
+              </text>
+            </g>
+
+            {/* 派单策略 -> 03 人工初审 */}
+            <line x1="670" y1="194" x2="690" y2="194" stroke="#52504c" strokeWidth="1" />
+            <polygon points="689.5,191 696,194 689.5,197" fill="#52504c" />
+
+            {/* ==================== 第三步：03 人工初审 (x=696..828, cy=194) ==================== */}
+            <g>
+              <rect x="696" y="148" width="132" height="92" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+              <text x="762" y="176" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                03 人工初审
+              </text>
+              {/* 极简人像图标 */}
+              <circle cx="722" cy="196" r="6" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+              <path d="M 713 211 C 713 205, 731 205, 731 211" fill="none" stroke="#141413" strokeWidth="1" strokeLinecap="round" />
+              <text x="774" y="203" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                风控初审
+              </text>  
+            </g>
+
+            {/* 03 初审拒绝 -> 拒绝 (下轨 y=310) */}
+            <path d="M 762 240 V 310 H 1336" fill="none" stroke="#141413" strokeWidth="1" />
+            <polygon points="1335.5,307 1342,310 1335.5,313" fill="#141413" />
+            <text x="774" y="300" textAnchor="start" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              初审拒绝
+            </text>
+
+            {/* 03 初审通过 -> 复审策略 */}
+            <line x1="828" y1="194" x2="858" y2="194" stroke="#52504c" strokeWidth="1" />
+            <polygon points="857.5,191 864,194 857.5,197" fill="#52504c" />
+            <text x="846" y="182" textAnchor="middle" fill="#262523" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              通过
+            </text>
+
+            {/* ==================== 网关：复审策略菱形 (cx=920, cy=194, x=864..976) ==================== */}
+            <g>
+              <polygon
+                points="920,150 976,194 920,238 864,194"
+                fill="#fcfcfb"
+                stroke="#1a365d"
+                strokeWidth="1"
+              />
+              <text x="920" y="194" textAnchor="middle" dominantBaseline="central" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 复审策略
               </text>
             </g>
 
-            {/* 复审策略(无需复审) -> 通过 (上轨 y=70) */}
-            <path d="M 660 150 V 70 H 958" fill="none" stroke="#52504c" strokeWidth="1" />
-            <polygon points="957.5,67 964,70 957.5,73" fill="#52504c" />
-            <text x="672" y="88" textAnchor="start" fill="#262523" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            {/* 复审策略(无需复审) -> 通过 (上轨 y=66) */}
+            <path d="M 920 150 V 66 H 1336" fill="none" stroke="#52504c" strokeWidth="1" />
+            <polygon points="1335.5,63 1342,66 1335.5,69" fill="#52504c" />
+            <text x="932" y="84" textAnchor="start" fill="#262523" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               无需复审
             </text>
 
-            {/* 复审策略(转复审) -> 04 复审 */}
-            <line x1="722" y1="194" x2="760" y2="194" stroke="#52504c" strokeWidth="1" />
-            <polygon points="759.5,191 766,194 759.5,197" fill="#52504c" />
-            <text x="744" y="182" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            {/* 复审策略(转复审) -> 04 人工复审 */}
+            <line x1="976" y1="194" x2="1014" y2="194" stroke="#52504c" strokeWidth="1" />
+            <polygon points="1013.5,191 1020,194 1013.5,197" fill="#52504c" />
+            <text x="998" y="182" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               转复审
             </text>
 
-            {/* ==================== 第四步：04 人工复审 (x=766..908, cy=194) ==================== */}
+            {/* ==================== 第四步：04 人工复审 (x=1020..1156, cy=194) ==================== */}
             <g>
-              <rect x="766" y="148" width="142" height="92" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <text x="837" y="176" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="1020" y="148" width="136" height="92" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+              <text x="1088" y="176" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 04 人工复审
               </text>
-              <circle cx="792" cy="196" r="6" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <path d="M 783 211 C 783 205, 801 205, 801 211" fill="none" stroke="#141413" strokeWidth="1" strokeLinecap="round" />
-              <text x="849" y="203" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <circle cx="1044" cy="196" r="6" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+              <path d="M 1035 211 C 1035 205, 1053 205, 1053 211" fill="none" stroke="#141413" strokeWidth="1" strokeLinecap="round" />
+              <text x="1099" y="203" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 二次核验
-              </text>
-              <text x="837" y="226" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                100% 后台工单留痕
-              </text>
+              </text>        
             </g>
 
-            {/* 04 复审通过 -> 通过 (y=90) */}
-            <path d="M 837 148 V 90 H 958" fill="none" stroke="#52504c" strokeWidth="1" />
-            <polygon points="957.5,87 964,90 957.5,93" fill="#52504c" />
-            <text x="849" y="110" textAnchor="start" fill="#262523" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            {/* 04 复审通过 -> 通过 (y=84) */}
+            <path d="M 1088 148 V 84 H 1336" fill="none" stroke="#52504c" strokeWidth="1" />
+            <polygon points="1335.5,81 1342,84 1335.5,87" fill="#52504c" />
+            <text x="1100" y="106" textAnchor="start" fill="#262523" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               复审通过
             </text>
 
-            {/* 04 复审拒绝 -> 拒绝 (y=286) */}
-            <path d="M 837 240 V 286 H 958" fill="none" stroke="#141413" strokeWidth="1" />
-            <polygon points="957.5,283 964,286 957.5,289" fill="#141413" />
-            <text x="849" y="276" textAnchor="start" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            {/* 04 复审拒绝 -> 挂起 (与 04 水平对齐 cy=194) */}
+            <line x1="1156" y1="194" x2="1210" y2="194" stroke="#141413" strokeWidth="1" />
+            <polygon points="1209.5,191 1216,194 1209.5,197" fill="#141413" />
+            <text x="1186" y="182" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               复审拒绝
             </text>
 
-            {/* ==================== 终局节点：通过 & 拒绝 (x=966..1058) ==================== */}
+            {/* ==================== 节点：挂起 (与 04 人工复审同轴 cy=194，居于通过与拒绝之间) ==================== */}
             <g>
-              <rect x="966" y="38" width="92" height="64" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-              <text x="1012" y="66" textAnchor="middle" fill="#1a365d" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="1216" y="166" width="80" height="56" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+              <text x="1256" y="194" textAnchor="middle" dominantBaseline="central" fill="#1a365d" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                挂起
+              </text>
+            </g>
+
+            {/* 挂起 -> 通过 (向上分支 y=98) */}
+            <path d="M 1256 166 V 98 H 1336" fill="none" stroke="#1a365d" strokeWidth="1" />
+            <polygon points="1335.5,95 1342,98 1335.5,101" fill="#1a365d" />
+            <text x="1266" y="138" textAnchor="start" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              通过
+            </text>
+
+            {/* 挂起 -> 拒绝 (向下分支 y=276) */}
+            <path d="M 1256 222 V 276 H 1336" fill="none" stroke="#141413" strokeWidth="1" />
+            <polygon points="1335.5,273 1342,276 1335.5,279" fill="#141413" />
+            <text x="1266" y="253" textAnchor="start" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              拒绝
+            </text>
+
+            {/* ==================== 终局节点：通过 & 拒绝 (x=1344..1432) ==================== */}
+            <g>
+              <rect x="1344" y="36" width="88" height="70" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+              <text x="1388" y="66" textAnchor="middle" fill="#1a365d" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 通过
               </text>
-              <text x="1012" y="88" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1388" y="88" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 出款放行
               </text>
             </g>
 
             <g>
-              <rect x="966" y="266" width="92" height="64" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <rect x="970" y="270" width="84" height="56" fill="none" stroke="#141413" strokeWidth="1" />
-              <text x="1012" y="294" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="1344" y="260" width="88" height="68" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+              <rect x="1348" y="264" width="80" height="60" fill="none" stroke="#141413" strokeWidth="1" />
+              <text x="1388" y="290" textAnchor="middle" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 拒绝
               </text>
-              <text x="1012" y="316" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1388" y="312" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 拦截出款
               </text>
             </g>
 
-            {/* ==================== 第五步：05 违规监测与分级追责 (x=1080..1336) ==================== */}
+            {/* ==================== 第五步：05 违规策略 -> 转稽查组 / 警告记档 / 风控处理 ==================== */}
             {/* 通过 -> 05 违规策略 */}
-            <line x1="1058" y1="62" x2="1098" y2="62" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
-            <polygon points="1097.5,59 1104,62 1097.5,65" fill="#1a365d" />
+            <line x1="1432" y1="62" x2="1468" y2="62" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
+            <polygon points="1467.5,59 1474,62 1467.5,65" fill="#1a365d" />
 
-            {/* 05 违规策略钻石 (cx=1158, cy=62) */}
+            {/* 05 违规策略钻石 (cx=1528, cy=62, x=1474..1582) */}
             <g>
               <polygon
-                points="1158,28 1212,62 1158,96 1104,62"
+                points="1528,28 1582,62 1528,96 1474,62"
                 fill="#fcfcfb"
                 stroke="#1a365d"
                 strokeWidth="1"
               />
-              <text x="1158" y="58" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1528" y="58" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 05
               </text>
-              <text x="1158" y="74" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1528" y="74" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 违规策略
               </text>
             </g>
 
-            {/* 违规策略 -> 违规预警 */}
-            <line x1="1212" y1="62" x2="1238" y2="62" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
-            <polygon points="1237.5,59 1244,62 1237.5,65" fill="#1a365d" />
-            <text x="1228" y="50" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            {/* 违规策略 -> 转稽查组 */}
+            <line x1="1582" y1="62" x2="1610" y2="62" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
+            <polygon points="1609.5,59 1616,62 1609.5,65" fill="#1a365d" />
+            <text x="1599" y="50" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               命中
             </text>
 
-            {/* 违规预警 (x=1244..1336, y=34..92) */}
+            {/* 转稽查组 (x=1616..1708, y=34..92) */}
             <g>
-              <rect x="1244" y="34" width="92" height="58" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-              <text x="1290" y="61" textAnchor="middle" fill="#1a365d" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                违规预警
-              </text>
-              <text x="1290" y="80" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                挽损与倒查
+              <rect x="1616" y="34" width="92" height="58" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+              <text x="1662" y="63" textAnchor="middle" dominantBaseline="central" fill="#1a365d" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                转稽查组
               </text>
             </g>
 
-            {/* 通过/拒绝 -> 警告记档 (在 x=1078 分流，完全不跨 05 违规策略) */}
-            <path d="M 1058 88 H 1078 V 184 H 1238" fill="none" stroke="#66635e" strokeWidth="1" />
-            <polygon points="1237.5,181.2 1244,184 1237.5,186.8" fill="#66635e" />
-            <path d="M 1058 282 H 1078 V 202 H 1238" fill="none" stroke="#66635e" strokeWidth="1" />
-            <polygon points="1237.5,199.2 1244,202 1237.5,204.8" fill="#66635e" />
-            <text x="1158" y="176" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-              一般操作偏差
+            {/* 通过/拒绝 -> 警告记档 (在 x=1452 分流) */}
+            <path d="M 1432 88 H 1452 V 184 H 1610" fill="none" stroke="#66635e" strokeWidth="1" />
+            <polygon points="1609.5,181.2 1616,184 1609.5,186.8" fill="#66635e" />
+            <path d="M 1432 282 H 1452 V 202 H 1610" fill="none" stroke="#66635e" strokeWidth="1" />
+            <polygon points="1609.5,199.2 1616,202 1609.5,204.8" fill="#66635e" />
+            <text x="1528" y="176" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              不严重
             </text>
 
-            {/* 警告记档 (x=1244..1336, y=164..222) */}
+            {/* 警告记档 (x=1616..1708, y=164..222) */}
             <g>
-              <rect x="1244" y="164" width="92" height="58" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
-              <text x="1290" y="191" textAnchor="middle" fill="#262523" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="1616" y="164" width="92" height="58" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
+              <text x="1662" y="193" textAnchor="middle" dominantBaseline="central" fill="#262523" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 警告记档
               </text>
-              <text x="1290" y="210" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                纳入质检考核
-              </text>
             </g>
 
-            {/* 拒绝 -> 接口扣款 (直连 y=306) */}
-            <line x1="1058" y1="306" x2="1238" y2="306" stroke="#141413" strokeWidth="1" />
-            <polygon points="1237.5,303 1244,306 1237.5,309" fill="#141413" />
-            <text x="1158" y="296" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              确认套利 / 违规放行
+            {/* 拒绝 -> 风控处理 (直连 y=306) */}
+            <line x1="1432" y1="306" x2="1610" y2="306" stroke="#141413" strokeWidth="1" />
+            <polygon points="1609.5,303 1616,306 1609.5,309" fill="#141413" />
+            <text x="1528" y="296" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              确认违规
             </text>
 
-            {/* 接口扣款 (x=1244..1336, y=268..324) */}
+            {/* 风控处理 (x=1616..1708, y=268..324) */}
             <g>
-              <rect x="1244" y="268" width="92" height="56" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <rect x="1248" y="272" width="84" height="48" fill="none" stroke="#141413" strokeWidth="1" />
-              <text x="1290" y="294" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                接口扣款
+              <rect x="1616" y="268" width="92" height="56" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+              <rect x="1620" y="272" width="84" height="48" fill="none" stroke="#141413" strokeWidth="1" />
+              <text x="1662" y="292" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                风控处理
               </text>
-              <text x="1290" y="313" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                扣盈利 / 禁用
+              <text x="1662" y="311" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+                扣款 / 禁用
               </text>
-            </g>
             </g>
 
             {/* ==================== 第六步：06 复盘校准节点 (主流程下方独立节点，无连线穿插) ==================== */}
             <g>
-              <rect x="24" y="352" width="1424" height="62" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <text x="46" y="388" textAnchor="start" fill="#1a365d" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="24" y="352" width="1684" height="62" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+              <text x="48" y="388" textAnchor="start" fill="#1a365d" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 06 复盘校准
               </text>
-              <text x="170" y="388" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <text x="192" y="388" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 每周 500+ 通过 / 拒绝 / 预警样本回溯归因
               </text>
-              <text x="530" y="388" textAnchor="start" fill="#52504c" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="630" y="388" textAnchor="start" fill="#52504c" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
                 → 动态校准风险分阈值、派单权重与新套利特征
               </text>
-              <text x="960" y="388" textAnchor="start" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1158" y="388" textAnchor="start" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 → 灰度验证并同步更新 01–05 规则
               </text>
             </g>
@@ -400,22 +440,22 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
           <div className="p-4 space-y-2">
             <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">
-              02 系统审核（{ASSETS.rulesQ4} 条规则 / 场馆直连）
+              02 系统审核（{ASSETS.rulesQ4} 条规则 / 场馆直连）→ 机审判定
             </div>
             <div className="grid grid-cols-2 gap-3 text-[14px]">
               <div>
-                <span className="text-[#52504c]">未超线</span>
+                <span className="text-[#52504c]">通过（低风险）</span>
                 <div className="font-bold text-[#1a365d] mt-0.5">→ 自动通过放行</div>
               </div>
               <div>
-                <span className="text-[#52504c]">超线 / 组合</span>
-                <div className="font-bold text-[#141413] mt-0.5">→ 转 03 派单与初审</div>
+                <span className="text-[#52504c]">转人工</span>
+                <div className="font-bold text-[#141413] mt-0.5">→ 派单策略 → 03 人工初审</div>
               </div>
             </div>
           </div>
 
           <div className="p-4 space-y-2">
-            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">03 派单与初审（五维匹配 · 随机隔离）</div>
+            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">派单策略（五维动态匹配）→ 03 人工初审</div>
             <div className="grid grid-cols-2 gap-3 text-[14px]">
               <div>
                 <span className="text-[#52504c]">初审拒绝</span>
@@ -437,7 +477,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               </div>
               <div>
                 <span className="text-[#52504c]">复审拒绝</span>
-                <div className="font-bold text-[#141413] mt-0.5">→ 拦截拒绝</div>
+                <div className="font-bold text-[#141413] mt-0.5">→ 挂起（判定通过 / 拒绝）</div>
               </div>
             </div>
           </div>
@@ -445,8 +485,8 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:gap-x-6 divide-[#ebe8e1] text-[14px]">
             <div className="py-4 sm:pr-2 space-y-1">
               <div className="font-bold text-[#1a365d]">05 违规预警（放行后）</div>
-              <div className="text-[#141413] font-semibold">违规策略 → 违规预警 / 警告记档</div>
-              <div className="text-[#52504c]">确认套利或违规放行：接口扣款</div>
+              <div className="text-[#141413] font-semibold">违规策略 → 稽查组</div>
+              <div className="text-[#52504c]">一般操作偏差：警告记档；确认违规：风控处理（扣款 / 禁用）</div>
             </div>
             <div className="py-4 sm:pl-2 space-y-1">
               <div className="font-bold text-[#141413]">06 复盘校准（每周更新）</div>

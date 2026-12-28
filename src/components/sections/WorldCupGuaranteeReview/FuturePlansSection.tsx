@@ -48,12 +48,12 @@ const committedTracks: CommittedTrack[] = [
     actions: [
       "[[佣金策略]]：调优策略权重并与[[人工交叉校准]]",
       "[[打负模型]]：上线[[打负识别模型]]，识别异常代理",
-      "[[违规预警]]：上线预警机制，[[实时监控审核异常]]",
+      "[[佣金复审]]：上线比对与复审机制，[[实时拦截审核异常]]",
     ],
     goalHeadline: "系统主导 + 人工复核 + 打负可用",
     milestones: [
       { quarter: "27 Q1", text: "系统审核与人工审核[[标准拉齐]]" },
-      { quarter: "27 Q2", text: "[[系统主导]] + 人工复核 + 违规预警" },
+      { quarter: "27 Q2", text: "[[系统主导]] + 人工复核 + 佣金复审" },
       { quarter: "27 Q3", text: "[[打负识别模型]]投入可用" },
     ],
   },
@@ -533,10 +533,7 @@ export const FuturePlansSection: React.FC = () => {
         {/* 三、典型例证：前瞻观察（外部技术演进倒逼持续更新） */}
         <div className="report-module-stack pt-2 tabular-nums">
           <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <div className="flex items-baseline gap-2.5">
-              <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">例证</span>
-              <h4>前瞻观察：跟进 AI 实时算率、接管操作与暴力破解三类新风险</h4>
-            </div>
+            <h4>前瞻观察：跟进 AI 实时算率、接管操作与暴力破解三类新风险</h4>
             <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
               以新技术演进为例 · 高频迭代的必要性
             </span>

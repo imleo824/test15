@@ -18,7 +18,7 @@ const dispatchPillars: DispatchPillar[] = [
     id: "01",
     item: "连审隔离",
     tag: "回避关联",
-    before: "无连续派单限制，存在[[熟人照顾与廉洁隐患]]。",
+    before: "无连续派单限制，存在[[熟人照顾与违规隐患]]。",
     now: "强制执行[[同代理不连审]]，同一代理不连续派给同一人审核。",
   },
   {
@@ -349,17 +349,17 @@ export const AgentManualAuditExhibit: React.FC = () => {
 };
 
 /* -------------------------------------------------------------------------- */
-/*  3.5 违规预警                                                               */
+/*  3.5 佣金复审                                                               */
 /* -------------------------------------------------------------------------- */
 
 export const AgentWarningGateExhibit: React.FC = () => {
   return (
     <div className="space-y-7 tabular-nums">
-      {/* 一、双轨比对与预警机制图 */}
+      {/* 一、双轨比对与复审机制图 */}
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="text-[15.5px] sm:text-[16px] font-bold text-[#141413]">
-            比对接口已预留，待机审准确率达标后启用高危放行预警
+            待机审准确率达标后启用高危放行佣金复审
           </span>
           <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">
             02 机审 × 03 人审 · 双轨比对
@@ -371,7 +371,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
             viewBox="0 0 960 198"
             className="w-full h-auto block select-none"
             role="img"
-            aria-label="违规预警机制图：02系统审核判定与03人工审核结果并行输入后逐单比对；待02系统审核达标后即可启动，对判定高危却人工放行的订单自动标记预警并转入独立复核，结论一致的正常归档，偏差样本回流用于校准规则。"
+            aria-label="佣金复审机制图：02系统审核判定与03人工审核结果并行输入后逐单比对；待02系统审核达标后即可启动，对判定高危却人工放行的订单自动转入佣金复审，结论一致的正常归档，偏差样本回流用于校准规则。"
           >
             {/* 输入一 */}
             <rect x="4" y="16" width="244" height="58" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" />
@@ -405,7 +405,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
               识别「判高危却放行」
             </text>
 
-            {/* 出口 1：触发预警（待 02 系统审核达标后启动） */}
+            {/* 出口 1：触发佣金复审（待 02 系统审核达标后启动） */}
             <path d="M 544 85 H 596 V 53 H 647" fill="none" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
             <polygon points="644,49.5 652,53 644,56.5" fill="#1a365d" />
             <text x="622" y="44" textAnchor="middle" fill="#1a365d" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
@@ -413,10 +413,10 @@ export const AgentWarningGateExhibit: React.FC = () => {
             </text>
             <rect x="652" y="22" width="304" height="62" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" strokeDasharray="5 3" />
             <text x="804" y="48" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              标记预警 → 独立复核队列
+              标记异常 → 佣金复审队列
             </text>
             <text x="804" y="69" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
-              02 系统审核达标后即可启动复核拦截
+              02 系统审核达标后即可启动佣金复审
             </text>
 
             {/* 出口 2：一致结案 */}
@@ -442,19 +442,19 @@ export const AgentWarningGateExhibit: React.FC = () => {
         {/* 移动端简洁步骤 */}
         <div className="md:hidden border-t border-t-[#141413] border-b border-b-[#d6d3cc] divide-y divide-[#eeebe4] text-[13.5px]">
           <div className="py-3 flex justify-between gap-3">
-            <span className="font-bold text-[#141413]">1. 双轨输入</span>
+            <span className="font-bold text-[#141413]">01 双轨输入</span>
             <span className="text-[#52504c] text-right">02 机审判定与 03 人审结果并行接入</span>
           </div>
           <div className="py-3 flex justify-between gap-3">
-            <span className="font-bold text-[#141413]">2. 逐单比对</span>
+            <span className="font-bold text-[#141413]">02 逐单比对</span>
             <span className="text-[#52504c] text-right">识别「判高危却放行」偏差单</span>
           </div>
           <div className="py-3 flex justify-between gap-3">
-            <span className="font-bold text-[#1a365d]">3. 分流处置</span>
-            <span className="text-[#52504c] text-right">高危放行标记预警；一致则归档</span>
+            <span className="font-bold text-[#1a365d]">03 分流处置</span>
+            <span className="text-[#52504c] text-right">高危放行转佣金复审；一致则归档</span>
           </div>
           <div className="py-3 flex justify-between gap-3">
-            <span className="font-bold text-[#52504c]">4. 样本回流</span>
+            <span className="font-bold text-[#52504c]">04 样本回流</span>
             <span className="text-[#52504c] text-right">校准 02 系统审核权重与阈值</span>
           </div>
         </div>

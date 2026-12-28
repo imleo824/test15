@@ -20,7 +20,7 @@ import { highlightNumbers, AGENT_CLOUD_SHIELD_NODES } from "./utils";
 
 const agentProblems: ConciseStageBlock = {
   summary:
-    "代理佣金审核原以[[人工核对与线下表格]]为主，非随机派单、跨站凑数刷子与隐蔽打负交织，违规风险突出。",
+    "代理佣金审核原以[[人工核对与线下表格]]为主，可指定人审核而非随机派单，违规风险突出。",
   points: [
     {
       label: "依赖人工线下操作",
@@ -38,18 +38,22 @@ const agentProblems: ConciseStageBlock = {
       label: "隐蔽代理打负",
       text: "跨站关联隐蔽复杂，单靠人工极难排查。",
     },
+    {
+      label: "违规监管薄弱",
+      text: "漏审、错放或违规放行仅靠事后抽查，[[缺少系统比对与独立复审]]。",
+    },
   ],
 };
 
 const agentStrategies: ConciseStageBlock = {
   summary:
-    "分步推进[[随机派单、规则机审、线上留痕与违规预警]]（待准确率达标后启用），并同步开展[[打负专项建模]]。",
+    "分步推进[[随机派单、规则机审、线上留痕与佣金复审]]（待准确率达标后启用），并同步开展[[打负专项建模]]。",
   points: [],
 };
 
 const agentOutcomes: ConciseStageBlock = {
   summary:
-    "系统派单、线上留痕与两类刷子识别均已落地；[[违规预警]]已预留接口（待系统审核达标后启用），[[代理打负]]正处专项建模阶段。",
+    "系统派单、线上留痕与两类刷子识别均已落地；[[佣金复审]]待系统审核达标后启用，[[代理打负]]正处专项建模阶段。",
   points: [
     {
       label: "线下操作转线上",
@@ -141,14 +145,14 @@ const processRows: ProcessTableRow[] = [
   },
   {
     step: "04",
-    stage: "违规预警",
+    stage: "佣金复审",
     status: "待启动",
     shortNote: "依赖 02 达标后启用",
     problems: [
       "漏审、错放或人为违规放行等问题，仅依赖人工抽查[[难以及时发现]]。",
     ],
     actions: [
-      "预留[[机审与人审比对机制]]：将系统判定结论与人工实际结果逐单比对，系统判高危而人工放行的[[标记预警并复核]]。",
+      "预留[[机审与人审比对机制]]：将系统判定结论与人工实际结果逐单比对，系统判高危而人工放行的[[自动转入佣金复审]]。",
     ],
     currentAndNext:
       "当前系统审核准确率尚不足以定性违规，待「02 系统审核」[[与人工判断标准一致]]后正式启用。",
@@ -360,14 +364,32 @@ export const AgentCloudShieldSection: React.FC = () => {
           rightContent={<SectionTrail nodes={AGENT_CLOUD_SHIELD_NODES} currentIndex={0} />}
         />
 
+        <SubsectionBriefStrip
+          problems={{
+            summary:
+              "原来流程过于简单、线下依赖重，[[违规与信息泄漏风险极高]]。",
+            points: [],
+          }}
+          strategies={{
+            summary:
+              "建立[[纯线上多环节审核流程]]，以多道关卡替代线下单点操作。",
+            points: [],
+          }}
+          outcomes={{
+            summary:
+              "已建成纯线上多环节流程，显著降低[[违规与信息泄漏风险]]。",
+            points: [],
+          }}
+        />
+
         {/* 流程图画幅（参照 2.1 会员云盾流程图视觉语法） */}
         <div className="space-y-3">
           <div className="flex flex-wrap items-baseline justify-between gap-3 shrink-0">
             <span className="text-[16px] font-bold text-[#141413] tracking-tight">
-              01 派单与 03 留痕已运行，04 违规预警待 02 准确率达标后启用
+              从系统派单、机审筛查到人工审核与佣金复审，全流程衔接更加完善
             </span>
             <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
-              01 系统派单 → 04 违规预警
+              01 系统派单 → 04 佣金复审
             </span>
           </div>
 
@@ -380,7 +402,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               className="w-full h-full select-none block"
               preserveAspectRatio="xMidYMid meet"
               role="img"
-              aria-label="代理审核流程图：01系统派单随机分配且同代理不连审，02系统审核基于五个识别维度自动识别风险，03人工审核线上留痕并补齐原始数据，系统判高危而人工放行则在02达标后触发04违规预警与复核；下方比对偏差样本持续校准规则权重与特征维度"
+              aria-label="代理审核流程图：01系统派单随机分配且同代理不连审，02系统审核基于五个识别维度自动识别风险，03人工审核线上留痕并补齐原始数据，系统判高危而人工放行则在02达标后触发04佣金复审；下方比对偏差样本持续校准规则权重与特征维度"
             >
               {/* 01 系统派单 (x=24..214, cy=146) */}
               <g>
@@ -404,7 +426,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               <g>
                 <rect x="260" y="96" width="210" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                 <text x="365" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  02 · 需完善（持续校准）
+                  02 · 需完善
                 </text>
                 <text x="365" y="155" textAnchor="middle" fill="#141413" fontSize="16.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   系统审核
@@ -473,14 +495,14 @@ export const AgentCloudShieldSection: React.FC = () => {
               <g>
                 <rect x="1002" y="20" width="234" height="66" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
                 <text x="1119" y="48" textAnchor="middle" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  正常出佣归档
+                  佣金审核通过
                 </text>
                 <text x="1119" y="70" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                   线上明细留痕可回查
                 </text>
               </g>
 
-              {/* 网关(系统高危 / 人工放行) -> 04 违规预警 (虚线，待 02 达标启用) */}
+              {/* 网关(系统高危 / 人工放行) -> 04 佣金复审 (虚线，待 02 达标启用) */}
               <line x1="930" y1="146" x2="996" y2="146" stroke="#52504c" strokeWidth="1" strokeDasharray="5 3" />
               <polygon points="995.5,143 1002,146 995.5,149" fill="#52504c" />
               <text x="963" y="135" textAnchor="middle" fill="#52504c" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
@@ -490,13 +512,13 @@ export const AgentCloudShieldSection: React.FC = () => {
               <g>
                 <rect x="1002" y="96" width="234" height="100" fill="#fcfcfb" stroke="#52504c" strokeWidth="1" strokeDasharray="5 3" />
                 <text x="1119" y="128" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  04 · 待启动（已预留）
+                  04 · 待启动
                 </text>
                 <text x="1119" y="155" textAnchor="middle" fill="#141413" fontSize="16.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  违规预警
+                  佣金复审
                 </text>
                 <text x="1119" y="178" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
-                  系统高危 · 人工放行 → 复核
+                  系统高危 · 人工放行 → 独立复审
                 </text>
               </g>
 
@@ -512,7 +534,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                   比对偏差样本用于特征调优 → 持续校准 02 规则权重与特征维度
                 </text>
                 <text x="760" y="295" textAnchor="start" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  → 准确率达标后启动 04 违规预警
+                  → 准确率达标后启动 04 佣金复审
                 </text>
               </g>
             </svg>
@@ -603,7 +625,7 @@ export const AgentCloudShieldSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "过去佣金单靠[[线下人工分配]]，可随意改派且无留痕与权限约束，易形成[[固定对应关系]]并滋生廉洁隐患。",
+            summary: "过去佣金单靠[[线下人工分配]]，可随意改派且无留痕与权限约束，易形成[[固定对应关系]]并滋生违规隐患。",
             points: [],
           }}
           strategies={{
@@ -659,11 +681,13 @@ export const AgentCloudShieldSection: React.FC = () => {
                 </span>
               </div>
             </div>
-            <p className="text-[14px] text-[#52504c] leading-[1.6]">
-              {highlightNumbers(
-                "规则侧已覆盖基础风控与跨站凑数特征，关联维度补齐后可进一步支撑隐蔽团伙识别。"
-              )}
-            </p>
+            <div className="report-thesis-rule">
+              <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+                {highlightNumbers(
+                  "规则侧已覆盖[[基础风控与跨站凑数特征]]，关联维度补齐后可进一步支撑[[隐蔽团伙识别]]。"
+                )}
+              </p>
+            </div>
           </div>
 
           <div className="space-y-3">
@@ -848,10 +872,10 @@ export const AgentCloudShieldSection: React.FC = () => {
         <AgentManualAuditExhibit />
       </section>
 
-      {/* ==================== 3.5 违规预警 ==================== */}
+      {/* ==================== 3.5 佣金复审 ==================== */}
       <section id="section-3.5" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="3.5 违规预警"
+          title="3.5 佣金复审"
           rightContent={<SectionTrail nodes={AGENT_CLOUD_SHIELD_NODES} currentIndex={4} />}
         />
 
@@ -861,7 +885,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           strategies={{
-            summary: "预留机审与人审逐单偏差比对网关，命中「判高危却放行」即标记转复核。",
+            summary: "预留机审与人审逐单偏差比对网关，命中「判高危却放行」即转入佣金复审。",
             points: [],
           }}
           outcomes={{

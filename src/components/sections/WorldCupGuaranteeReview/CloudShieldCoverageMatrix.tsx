@@ -66,7 +66,7 @@ const GLOBAL_COLS: ReadonlyArray<GlobalColDef> = [
   { num: "14", name: "租卖", tag: "通用", status: 2 },
   { num: "15", name: "刷水", tag: "通用", status: 2 },
   { num: "16", name: "随机", tag: "通用", status: 2 },
-  { num: "17", name: "骗分", tag: "财务", status: 1 },
+  { num: "17", name: "骗分", tag: "财务", status: 2 },
 ];
 
 const GAME_ROWS: GameRowDef[] = [
@@ -75,13 +75,13 @@ const GAME_ROWS: GameRowDef[] = [
     name: "体育",
     coverage: {
       duida: { status: 2 },
-      quanbao: { status: 2 },
+      quanbao: { status: "none" },
       yifen: { status: "none" },
       cangfen: { status: "pending" },
       dashui: { status: 2 },
       chuhuo: { status: 1 },
       xieyi: { status: 1 },
-      duoqian: { status: "pending" },
+      duoqian: { status: 1 },
       kuazhan: { status: 2 },
       kuaguan: { status: 1 },
     },
@@ -114,7 +114,7 @@ const GAME_ROWS: GameRowDef[] = [
       chuhuo: { status: "none" },
       xieyi: { status: "none" },
       duoqian: { status: 1 },
-      kuazhan: { status: "pending" },
+      kuazhan: { status: 1 },
       kuaguan: { status: 1 },
     },
   },
@@ -128,10 +128,10 @@ const GAME_ROWS: GameRowDef[] = [
       cangfen: { status: "none" },
       dashui: { status: "none" },
       chuhuo: { status: "none" },
-      xieyi: { status: "pending" },
+      xieyi: { status: "none" },
       duoqian: { status: 1 },
       kuazhan: { status: 1 },
-      kuaguan: { status: "pending" },
+      kuaguan: { status: 1 },
     },
   },
   {
@@ -162,8 +162,8 @@ const GAME_ROWS: GameRowDef[] = [
       chuhuo: { status: "none" },
       xieyi: { status: "none" },
       duoqian: { status: 1 },
-      kuazhan: { status: "pending" },
-      kuaguan: { status: 1 },
+      kuazhan: { status: "none" },
+      kuaguan: { status: "none" },
     },
   },
   {
@@ -171,15 +171,15 @@ const GAME_ROWS: GameRowDef[] = [
     name: "电竞",
     coverage: {
       duida: { status: 2 },
-      quanbao: { status: 2 },
+      quanbao: { status: "none" },
       yifen: { status: "none" },
       cangfen: { status: "none" },
       dashui: { status: 2 },
-      chuhuo: { status: "pending" },
+      chuhuo: { status: "none" },
       xieyi: { status: 1 },
       duoqian: { status: "pending" },
       kuazhan: { status: 1 },
-      kuaguan: { status: "pending" },
+      kuaguan: { status: 1 },
     },
   },
 ];
@@ -224,15 +224,21 @@ const HarveyBall: React.FC<{ status: CoverageStatus; size?: number }> = ({
 const MatrixLegend: React.FC = () => (
   <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#262523]">
     <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
-      <HarveyBall status={2} size={13} />
+      <span className="inline-flex h-4 w-4 items-center justify-center bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb]">
+        <HarveyBall status={2} size={10} />
+      </span>
       <span>支持</span>
     </span>
-    <span className="inline-flex items-center gap-1.5 text-[#141413]">
-      <HarveyBall status={1} size={13} />
+    <span className="inline-flex items-center gap-1.5 text-[#34557d]">
+      <span className="inline-flex h-4 w-4 items-center justify-center bg-[#34557d] border border-[#34557d] text-[#fcfcfb]">
+        <HarveyBall status={1} size={10} />
+      </span>
       <span>可优</span>
     </span>
     <span className="inline-flex items-center gap-1.5 text-[#52504c]">
-      <HarveyBall status="pending" size={13} />
+      <span className="inline-flex h-4 w-4 items-center justify-center bg-[#fcfcfb] border border-dashed border-[#66635e] text-[#52504c]">
+        <HarveyBall status="pending" size={10} />
+      </span>
       <span>待增</span>
     </span>
     <span className="inline-flex items-center gap-1.5 text-[#66635e]">
@@ -262,7 +268,7 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
 
   if (status === 1) {
     return (
-      <div className="h-full w-full bg-[#fcfcfb] border border-[#1a365d] text-[#1a365d] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
+      <div className="h-full w-full bg-[#34557d] border border-[#34557d] text-[#fcfcfb] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
         <HarveyBall status={1} size={isPillar ? 20 : 15} />
         <span className="text-[12px] font-semibold leading-none tabular-nums whitespace-nowrap">
           {typeof degree === "number" ? `${degree}%` : "可优"}
@@ -300,6 +306,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         }}
         outcomes={{
           summary: "17 维规则表在 26 Q4 稳定运行，系统[[质效同步改善]]，剩余盲区集中于多钱与跨站跨馆。",
+          pointsLayout: "rows",
           points: [
             {
               label: "系统差错率低",
@@ -315,18 +322,20 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
       {/* ===================== 全景矩阵：7 类游戏 × 17 维风控规则（01–10 玩法专项 + 11–17 通用及财务） ===================== */}
       <div className="report-exhibit-band space-y-3 bg-[#fcfcfb]">
-        <div className="space-y-1.5">
+        <div className="space-y-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
             <h5 className="report-exhibit-title">
-              表 2.2 · 7×17 矩阵已上线 39 项能力，剩余 9 处待增集中多钱与跨站
+              表 2.2 · 7×17 矩阵已上线 40 项能力，仅余 2 处待增（体育藏分、电竞多钱）
             </h5>
             <MatrixLegend />
           </div>
-          <p className="text-[14px] text-[#52504c] leading-[1.6]">
-            {highlightNumbers(
-              "其中支持 20 项、可优 19 项，6 项通用规则全部上线；多维叠加下套利绕过成本明显抬高。"
-            )}
-          </p>
+          <div className="report-thesis-rule">
+            <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
+              {highlightNumbers(
+                "有效场景覆盖率达 [[95.2%]]（40/42），[[常规套利手段已极难绕过]]；但在跨站、跨馆及无关联等边界场景仍需持续打磨优化。"
+              )}
+            </p>
+          </div>
         </div>
 
         <ReportTableFrame scrollHint className="border-t border-t-[#141413] border-b border-b-[#141413] py-3">
@@ -449,11 +458,6 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             </tbody>
           </table>
         </ReportTableFrame>
-        <p className="report-no-underline text-[13.5px] text-[#52504c] leading-[1.6] tabular-nums">
-          {highlightNumbers(
-            "注：13 关联含有关联与无关联场景，16 随机用于组合补充拦截；两类盲区（[[无关联跨平台对打]]、[[场馆多钱]]）已纳入 5.1 近期目标 · 会员云盾主线。"
-          )}
-        </p>
       </div>
 
       {/* 系统出单占比与月度质检差错率趋势 */}
@@ -462,12 +466,9 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
       {/* 提升系统出单（独立分割为「目标规划」子模块，与上方现状矩阵区分） */}
       <div className="report-module-stack">
         <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <div className="flex items-baseline gap-2.5">
-            <span className="text-[13px] font-semibold tracking-[0.04em] text-[#1a365d]">目标规划</span>
-            <h4>
-              系统直出目标 {SYSTEM_RELEASE.currentPct} → {SYSTEM_RELEASE.farTargetPct}，越往后每提 1 个百分点误放风险越高
-            </h4>
-          </div>
+          <h4>
+            系统直出目标 {SYSTEM_RELEASE.currentPct} → {SYSTEM_RELEASE.farTargetPct}，越往后每提 1 个百分点误放风险越高
+          </h4>
           <span className="text-[13px] sm:text-[14px] text-[#52504c]">
             近期目标 {SYSTEM_RELEASE.nearTargetPct} · 远期目标 {SYSTEM_RELEASE.farTargetPct}
           </span>

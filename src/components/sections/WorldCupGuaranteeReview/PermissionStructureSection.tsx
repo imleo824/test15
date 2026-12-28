@@ -342,7 +342,7 @@ export const PermissionStructureSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#141413] leading-[1.72] font-medium">
             {highlightNumbers(
-              "除维护部门外，其余部门均按同一思路评估：凡「有查询权限、但日常[[只需查部分人]]」的角色，均可套用此模式。以下两类仅作示意，实际关联方式待业务核实。"
+              "除维护部门外，其余部门建议可参照同一思路评估：凡「有查询权限、但日常[[只需查部分人]]」的角色，均可套用此模式。以下两类仅作示意，实际关联方式待业务核实。"
             )}
           </p>
         </div>

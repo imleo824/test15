@@ -26,22 +26,32 @@ const securityMatrixRows: SecurityMatrixRow[] = [
   {
     subIndex: "01-2",
     dimension: "01 信息分散多处",
-    scenario: "多模块页面权限散落",
+    scenario: "敏感信息分散在不同页面",
     status: "已完成",
-    risk: "信息散落在多模块页面，既漏配必要权限，又残留多余查看权。",
-    measure: "完成分散页面调权，[[补缺失、收多余]]，保留专岗全程记日志。",
+    risk: "同类敏感信息散落在多个业务页面，入口分散且易漏管。",
+    measure: "梳理并汇总全部展示页面，[[统一纳入敏感信息管控范围]]。",
   },
   {
     subIndex: "01-3",
     dimension: "01 信息分散多处",
-    scenario: "财务中台等独立系统脱节",
+    scenario: "财务等独立系统脱节",
     status: "开发中",
     risk: "独立系统分开维护、各自授权，标准不一且易漏管。",
     measure: "统一业务与财务中台的[[字段标准与授权规则]]，清理闲置授权。",
   },
   {
     subIndex: "02-1",
-    dimension: "02 敏感信息半脱敏",
+    dimension: "02 页面权限调整",
+    isFirstInGroup: true,
+    isGroupBoundary: true,
+    scenario: "页面权限配置失当",
+    status: "已完成",
+    risk: "既有必要权限漏配影响效率，又残留多余查看权增加泄露风险。",
+    measure: "完成页面[[权限调整（补缺失、收多余）]]，保留专岗全程记日志。",
+  },
+  {
+    subIndex: "03-1",
+    dimension: "03 敏感信息半脱敏",
     isFirstInGroup: true,
     isGroupBoundary: true,
     scenario: "风控/手机/卡号/姓名半脱敏",
@@ -55,8 +65,8 @@ export const SecurityUpgradeSection: React.FC = () => {
   return (
     <div id="section-security-upgrade" className="report-module-stack">
       <ReportSubmoduleHeader
-        title="表 4.2 · L1 信息管理二维治理对照"
-        rightContent="01 信息分散（3 项）· 02 半脱敏收紧（1 项）"
+        title="表 4.2 · L1 信息管理三维治理对照"
+        rightContent="01 信息分散（3 项）· 02 权限调整（1 项）· 03 半脱敏收紧（1 项）"
       />
 
       <ReportTableFrame>

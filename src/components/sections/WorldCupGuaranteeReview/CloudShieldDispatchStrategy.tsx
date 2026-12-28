@@ -114,7 +114,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去轮流平均分单并混用外包远程，未区分风险与专长，固定对接存在[[熟人照顾与廉洁隐患]]。",
+          summary: "过去轮流平均分单并混用外包远程，未区分风险与专长，固定对接存在[[熟人照顾与违规隐患]]。",
           points: [],
         }}
         strategies={{

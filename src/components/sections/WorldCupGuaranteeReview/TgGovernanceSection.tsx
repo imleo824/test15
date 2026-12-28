@@ -41,7 +41,7 @@ const governanceCategories = [
     name: "低敏咨询群",
     status: "待配合切换",
     isDone: false,
-    measure: "不含敏感信息的催单核对，[[待对接方工单上线后迁出并关群]]（排期 27 Q1）。",
+    measure: "不含敏感信息的催单核对，[[待对接方工单上线后迁出并关群]]。",
   },
 ];
 
