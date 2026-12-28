@@ -101,7 +101,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">06</span>
           <h4>
-            高 V 禁用 87.14% 集中 V6–V7，设 7/15 天复核红线
+            VIP 6–7 占禁用人数 87.14%，观察超 7/15 天须升级复核
           </h4>
           <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
             高等级会员拦截 · 2026 全年 VIP 6–10（人 / 万元）
@@ -177,7 +177,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-stretch">
         <div className="xl:col-span-5">
           <ReportChartCard
-            title="VIP 6 与 VIP 7 合占 87.14%，V8 起呈断崖回落"
+            title="VIP 6 与 VIP 7 合占 87.14%，VIP 8 及以上人数明显减少"
             subtitle="2026 全年 VIP 6–VIP 10 禁用人数分布（人）"
             bodyHeight="h-[250px]"
             legend={

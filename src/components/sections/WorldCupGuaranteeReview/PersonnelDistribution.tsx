@@ -501,7 +501,7 @@ export const PersonnelDistribution: React.FC = () => {
         {/* 2. 独立模块 A：图 1.0-A（左说明 + 右瀑布桥图） */}
         <div className="report-exhibit-band flex flex-col gap-3 min-w-0">
           <ReportSubmoduleHeader
-            title="图 1.0-A · 累计净减 159 人（-30.9%），Q4 实现 100% 全职在职"
+            title="图 1.0-A · 全年净减 159 人（-30.9%），Q4 已全部转为场地全职"
             rightContent={
               <ReportChartLegend
                 compact
@@ -570,7 +570,7 @@ export const PersonnelDistribution: React.FC = () => {
         {/* 3. 独立模块 B：表 1.0-B（左说明 + 右各序列在职分布表） */}
         <div className="report-exhibit-band flex flex-col gap-3 min-w-0">
           <ReportSubmoduleHeader
-            title="表 1.0-B · 91.6% 在职人力收敛至 S、D 两核心场地"
+            title="表 1.0-B · 26 Q4 在职分布：S、D 两场地合计占比 91.6%"
             rightContent={`S ${HEADCOUNT.siteQ4.S} 人 · D ${HEADCOUNT.siteQ4.D} 人 · F ${HEADCOUNT.siteQ4.F} 人 · T ${HEADCOUNT.siteQ4.T} 人`}
           />
 

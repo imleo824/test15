@@ -158,7 +158,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">05</span>
           <h4>
-            Y4 单站占 35.92%，团伙模型上线后 Q4 降至约 3,920 万
+            7–9 月 Y4 站占 35.92%，Q4 工作室拦截降至约 3,920 万
           </h4>
           <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
             工作室拦截明细 · 7–9 月详表（万元）
@@ -206,7 +206,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch pt-1">
         <div className="lg:col-span-7 flex flex-col">
           <ReportChartCard
-            title="前三站集中 56.60% 拦截，Y4 领先次席 3.4 倍"
+            title="前三站占 56.60%，Y4 单站为次席 3.4 倍"
             subtitle="7–9 月各站点工作室拦截排行（万元）"
             bodyHeight="h-[300px]"
             legend={

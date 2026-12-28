@@ -246,7 +246,7 @@ const renderCustomLegend = () => (
 export const SystemAuditMonthlyTrendChart: React.FC = () => {
   return (
     <ReportChartCard
-      title="系统直出升至 65.00%，带动月度差错率压降至 0.064%"
+      title="12 月系统直出升至 65.00%，同期差错率降至 0.064%"
       subtitle="系统出单比例（%）与月度质检差错率（%） · 2026 年 1–12 月"
       hideTopRule
       description={highlightNumbers(

@@ -166,7 +166,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
           L0–L3 分层防护架构
         </span>
         <span className="text-[13px] font-semibold text-[#1a365d]">
-          源头不让查 · 集中防漏 · 严防外泄 · 巡检震慑
+          从单点思维变为体系思维 · 源头不让查 · 集中防漏 · 严防外泄 · 巡检震慑
         </span>
       </div>
 

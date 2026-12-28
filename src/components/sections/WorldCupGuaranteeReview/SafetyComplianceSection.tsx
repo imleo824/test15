@@ -212,7 +212,7 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
   },
   {
     index: "03",
-    title: "L3 独立稽查追责 22 人，全年挽损罚没 63,423 U",
+    title: `L3 稽查全年处分 ${SECURITY_METRICS.totalPunishedPeople} 人，挽损罚没 ${SECURITY_METRICS.totalRecoveryU}`,
     accentClass: "text-[#141413]",
     quarterlyTrend: {
       unit: "U",
@@ -385,7 +385,7 @@ export const SafetyComplianceSection: React.FC = () => {
             <span className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span>4.2 L1 信息管理</span>
               <span className="text-[14.5px] sm:text-[15.5px] font-medium text-[#52504c]">
-                针对信息分散与半脱敏两类问题，集中收口并全面收紧权限
+                集中隔离敏感信息，并收紧分散页面与半脱敏字段权限
               </span>
             </span>
           }

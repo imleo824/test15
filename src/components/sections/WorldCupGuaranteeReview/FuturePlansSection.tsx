@@ -1,5 +1,5 @@
 import React from "react";
-import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
+import { ReportBubbleList, ReportSectionHeader, SectionTrail } from "../../ReportSections";
 import { highlightNumbers, FUTURE_PLAN_NODES } from "./utils";
 import { HEADCOUNT, TIMING_METRICS, QUALITY_METRICS } from "./reportMetrics";
 import { InterceptionScissorValidation } from "./InterceptionScissorValidation";
@@ -270,7 +270,7 @@ export const FuturePlansSection: React.FC = () => {
           <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <div className="flex items-baseline gap-2.5">
               <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
-              <h4>三条推进主线：会员直出冲 80%、代理系统主导、L0 全站扩面</h4>
+              <h4>三条推进主线：会员直出 80%、代理系统主导、L0 全站扩面与按单开权</h4>
             </div>
           </div>
 
@@ -387,12 +387,26 @@ export const FuturePlansSection: React.FC = () => {
           <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <div className="flex items-baseline gap-2.5">
               <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#52504c] tabular-nums">02</span>
-              <h4>前瞻观察：持续跟进 AI 动态算率与接管操作对抗</h4>
+              <h4>前瞻观察：跟进 AI 实时算率与接管操作两类新风险</h4>
             </div>
             <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
               独立于三条主线排期 · 保持风险跟进
             </span>
           </div>
+
+          <ReportBubbleList
+            compact
+            labelWidthClass="sm:grid-cols-[52px_minmax(0,1fr)]"
+            items={[
+              {
+                code: "说明",
+                tone: "neutral",
+                content: highlightNumbers(
+                  "风控系统面对全新作弊与套利手段往往[[存在一定滞后性]]；同时外部环境中的[[新游戏、新人员、新技术、新政策]]等也在持续动态变化，需时刻[[保持警觉、居安思危]]，持续提升系统的[[综合防御能力与响应速度]]。"
+                ),
+              },
+            ]}
+          />
 
           <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] bg-[#fcfcfb] divide-y divide-[#eeebe4]">
             {emergingAiRisks.map((risk) => (

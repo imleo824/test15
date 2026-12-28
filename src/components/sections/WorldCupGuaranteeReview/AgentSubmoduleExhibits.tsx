@@ -44,7 +44,7 @@ export const AgentDispatchExhibit: React.FC = () => {
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="text-[15.5px] sm:text-[16px] font-bold text-[#141413]">
-            屏蔽同人连审并随机派单，异常改派强制记录原因与轨迹
+            同代理不连审并随机派单，改派须授权并记录原因与轨迹
           </span>
           <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">
             主路径：连审隔离 + 随机分单 · 异常路径：授权改派 + 全程留痕
@@ -246,7 +246,7 @@ export const AgentManualAuditExhibit: React.FC = () => {
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="text-[15.5px] sm:text-[16px] font-bold text-[#141413]">
-            审单、补数与台账合为一屏，彻底取消 Excel 导表与月底汇总
+            审单、补数与台账合在同一页面，取消 Excel 导表与月底汇总
           </span>
           <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">
             将「导表补数 + 线下抄录 + 月底汇总」改为同一线上页面完成
@@ -359,7 +359,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="text-[15.5px] sm:text-[16px] font-bold text-[#141413]">
-            机审与人审逐单比对网关已就绪，命中高危放行即预警
+            比对接口已预留，待机审准确率达标后启用高危放行预警
           </span>
           <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">
             比对网关接口已就绪

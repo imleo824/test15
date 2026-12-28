@@ -76,7 +76,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
       <div className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-3 shrink-0">
           <span className="text-[16px] font-bold text-[#141413] tracking-tight">
-            六步闭环全部转入线上：从人工断点交接升级为系统周校准
+            提款审核 6 个环节已转入线上运行，并按周复盘调整规则
           </span>
           <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
             01 预警上标 → 06 复盘校准

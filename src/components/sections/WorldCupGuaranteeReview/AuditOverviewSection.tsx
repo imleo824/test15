@@ -19,7 +19,7 @@ export const AuditOverviewSection: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "人工初审长期存在[[标准尺度依赖个人]]、[[水平参差不齐]]的问题，且缺少统一必经审核步骤，容易跳步漏查并导致人工差错率高于系统。",
+          summary: "人工初审长期存在[[标准尺度依赖个人]]、[[水平参差不齐]]的问题，且缺少统一必经审核步骤，容易跳步漏查、导致人工审核差错偏高。",
           points: [],
         }}
         strategies={{

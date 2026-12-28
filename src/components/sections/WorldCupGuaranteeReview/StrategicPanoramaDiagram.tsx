@@ -111,11 +111,18 @@ export const StrategicPanoramaDiagram: React.FC = () => {
                     <div>{highlightNumbers("人工主导 → [[系统为主]]")}</div>
                   </div>
                 </li>
-                <li className="flex items-start gap-2.5">
+                <li className="flex items-start gap-2.5 pb-3 border-b border-[#f0ede6]">
                   <span className="text-[12px] font-bold text-[#1a365d] shrink-0 mt-0.5">03</span>
                   <div>
                     <div className="text-[12px] text-[#66635e] mb-0.5">关注范围</div>
                     <div>{highlightNumbers("只盯审核 → [[兼顾平台安全]]")}</div>
+                  </div>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-[12px] font-bold text-[#1a365d] shrink-0 mt-0.5">04</span>
+                  <div>
+                    <div className="text-[12px] text-[#66635e] mb-0.5">解决方式</div>
+                    <div>{highlightNumbers("单点救火 → [[体系思维]]")}</div>
                   </div>
                 </li>
               </ul>

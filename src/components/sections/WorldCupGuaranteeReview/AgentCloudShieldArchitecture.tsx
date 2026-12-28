@@ -117,7 +117,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
           代理云盾审核三层架构
         </span>
         <span className="text-[13px] font-semibold text-[#1a365d]">
-          自底向上支撑 · 自顶向下执行
+          从单点思维变为体系思维 · 自底向上支撑 · 自顶向下执行
         </span>
       </div>
 

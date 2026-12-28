@@ -77,7 +77,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
           <h4>
-            审单减半仍稳守 2.48 亿/季拦截
+            人工审单量较 7 月降 51.3%，Q4 拦截额 2.48 亿
           </h4>
           <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">拦截金额与处理时效 · 1–12 月全口径</span>
         </div>
@@ -126,7 +126,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-2">
         <ReportChartCard
-          title="Q3 赛事冲高至 2.98 亿后，Q4 稳收 2.48 亿"
+          title="Q3 赛事期间拦截达 2.98 亿，Q4 回落至 2.48 亿"
           subtitle="1–12 月全网拦截金额（亿元）"
           value={<span className="text-[#1a365d]">26 Q4 2.48 亿</span>}
           bodyHeight="h-[320px]"
@@ -183,7 +183,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
         </ReportChartCard>
 
         <ReportChartCard
-          title="人工审单较 7 月腰斩（-51.3%），单均稳守 10 分内"
+          title="人工审单较 7 月降 51.3%，12 月单均时长 09:45"
           subtitle="1–12 月人工审单量（万单）与单均时长（分:秒）"
           value={<span className="text-[#1a365d]">12月 09:45</span>}
           bodyHeight="h-[320px]"

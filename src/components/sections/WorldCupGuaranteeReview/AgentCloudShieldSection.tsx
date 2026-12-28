@@ -360,7 +360,7 @@ export const AgentCloudShieldSection: React.FC = () => {
         <div className="space-y-3">
           <div className="flex flex-wrap items-baseline justify-between gap-3 shrink-0">
             <span className="text-[16px] font-bold text-[#141413] tracking-tight">
-              随机派单与线上留痕已运行，机审准确率达标后激活违规预警
+              01 派单与 03 留痕已运行，04 违规预警待 02 准确率达标后启用
             </span>
             <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
               01 系统派单 → 04 违规预警

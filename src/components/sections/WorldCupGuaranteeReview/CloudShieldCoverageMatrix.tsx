@@ -318,8 +318,8 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           summary: "17 维规则表在 26 Q4 [[稳定运行]]，系统[[质效同步改善]]，剩余盲区集中于[[多钱与跨站跨馆]]。",
           points: [
             {
-              label: "系统出错更少",
-              text: `26 Q4 系统质检无差错率达 [[99.932%]]（差错率 [[${QUALITY_METRICS.sysRateQ4.toFixed(3)}%]]，[[低于同期人工]]）。`,
+              label: "系统差错率低",
+              text: `26 Q4 系统质检无差错率达 [[99.932%]]（差错率 [[${QUALITY_METRICS.sysRateQ4.toFixed(3)}%]]）。`,
             },
             {
               label: "直出占比提高",
@@ -481,7 +481,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           <div className="flex items-baseline gap-2.5">
             <span className="text-[13px] font-semibold tracking-[0.04em] text-[#1a365d]">目标规划</span>
             <h4>
-              系统直出从 65.0% 稳步推至 80.0%，单点提升需防边际漏放
+              系统直出目标 65.0% → 80.0%，越往后每提 1 个百分点误放风险越高
             </h4>
           </div>
           <span className="text-[13px] sm:text-[14px] text-[#52504c]">

@@ -481,6 +481,33 @@ const coreConcepts: ConceptShiftItem[] = [
     nowPractice:
       "按 [[L0 源头分权]]、[[L1 信息管理]]、[[L2 工单留痕]]、[[L3 独立巡检]]四层[[共建平台安全防线]]。",
   },
+  {
+    index: "04",
+    anchorId: "section-0.1-concept-4",
+    name: "从单点救火，改为体系思维",
+    fromLabel: "单点救火",
+    toLabel: "体系思维",
+    problemTitle: "头痛医头、[[点状补漏]]只能应急，同类风险[[反复发生且难沉淀]]。",
+    whyPoints: [
+      {
+        num: "01",
+        label: "单点补漏易反复",
+        text: "[[就事论事加规则或加人]]，堵住一个口子又换渠道出现，[[治标不治本]]。",
+      },
+      {
+        num: "02",
+        label: "缺乏整体设计",
+        text: "审核、派单、复盘与权限[[各自零散推进]]，上下游[[缺少衔接与数据打通]]。",
+      },
+      {
+        num: "03",
+        label: "能力难沉淀复用",
+        text: "应急处理多靠[[临时人工盯防]]，结束后经验散落，[[难形成制度和系统能力]]。",
+      },
+    ],
+    nowPractice:
+      "遇到问题先拆[[根源与整体架构]]，通过[[流程、规则、系统与稽查]]成体系解决，让同类问题[[少发生、可拦截、能复用]]。",
+  },
 ];
 
 const difficultyFactors = [
@@ -510,10 +537,10 @@ const difficultyFactors = [
 export const AnnualSummarySection: React.FC = () => {
   return (
     <div id="section-annual-summary" className="report-chapter-content">
-      {/* 0.1 年初：推动三个理念变化 — 两栏转型过渡账本（理念转型与现在做法合一 | 为什么变） */}
+      {/* 0.1 年初：推动四个理念变化 — 两栏转型过渡账本（理念转型与现在做法合一 | 为什么变） */}
       <div id="section-0.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="0.1 年初：推动三个理念变化"
+          title="0.1 年初：推动四个理念变化"
           rightContent={<SectionTrail nodes={ANNUAL_SUMMARY_NODES} currentIndex={0} />}
         />
 
@@ -537,7 +564,7 @@ export const AnnualSummarySection: React.FC = () => {
             </div>
           </div>
 
-          {/* 三行转型对照 */}
+          {/* 四行转型对照 */}
           <div className="divide-y divide-[#d6d3cc]">
             {coreConcepts.map((concept) => (
               <article
