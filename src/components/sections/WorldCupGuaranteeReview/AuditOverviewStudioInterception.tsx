@@ -160,9 +160,6 @@ export const AuditOverviewStudioInterception: React.FC = () => {
           <h4>
             工作室拦截明细
           </h4>
-          <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
-            26 Q3 季度口径（万元）
-          </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={4} />
       </div>
@@ -202,9 +199,9 @@ export const AuditOverviewStudioInterception: React.FC = () => {
         </div>
       </div>
 
-      {/* 异构布局：左侧各站拦截金额排行条形图 + 右侧六大品类纵向结构清单 */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch pt-1">
-        <div className="lg:col-span-7 flex flex-col">
+      {/* 等宽双栏：左各站拦截金额排行条形图 + 右六大品类纵向结构清单 */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-1">
+        <div className="min-w-0 flex flex-col">
           <ReportChartCard
             title="工作室各站点拦截分布"
             bodyHeight="h-[300px]"
@@ -277,12 +274,11 @@ export const AuditOverviewStudioInterception: React.FC = () => {
           </ReportChartCard>
         </div>
 
-        <div className="lg:col-span-5 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 flex flex-col justify-between gap-3">
+        <div className="min-w-0 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 flex flex-col justify-between gap-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
             <h5 className="report-exhibit-title">
               工作室拦截作弊类型分布
             </h5>
-            <span className="text-[13px] font-semibold text-[#1a365d]">突出 Y4 占比</span>
           </div>
           <div className="py-1.5 space-y-3.5 flex-1 flex flex-col justify-center">
             {STUDIO_CATEGORY_BARS.map((cat) => (
@@ -311,7 +307,6 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       <div className="report-module-stack">
         <ReportSubmoduleHeader
           title="附表 · 工作室拦截站点与分类明细（26 Q3 · 万元）"
-          rightContent="明细核对 · 10 站 / 4,504.27 万"
         />
         <div>
           <ReportTableFrame scrollHint>

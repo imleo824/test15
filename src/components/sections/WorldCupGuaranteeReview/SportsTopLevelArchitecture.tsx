@@ -25,8 +25,8 @@ const sportsProcessRows = [
   {
     id: "04",
     stage: "体育专审",
-    before: "体育与电竞单随机分派给普通审核员，误判与返工偏高",
-    now: "C+B 合并算分后定向派给体育专审组（TY 一审 20 / 二审 10 人）；体育与电竞单 [[100% 专人审核]]，压降跨组转单与误判返工",
+    before: "体育单随机分派给普通审核员，误判与返工偏高",
+    now: "C+B 合并算分后定向派给体育专审组（TY 一审 20 / 二审 10 人），体育单由[[体育小组专审]]，压降跨组转单与误判返工",
   },
   {
     id: "05",
@@ -60,8 +60,35 @@ export const SportsTopLevelArchitecture: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "Q4「C+B」运行下，C 端占 [[68.4%]]、B 端占 31.6%，体育与电竞单 100% 专审；综合拦截率由 6.60% 降至 [[6.32%]]。",
-          points: [],
+          summary: "",
+          pointsLayout: "rows",
+          points: [
+            {
+              code: "01",
+              label: "流程完善",
+              text: "打通「01 预警上标 → 06 操盘复盘」全流程，形成预警、核验、分级处置与当日写回闭环。",
+            },
+            {
+              code: "02",
+              label: "场景覆盖",
+              text: "全面覆盖[[打水、协议、出货对打]]等体育主流套利场景。",
+            },
+            {
+              code: "03",
+              label: "数据时效",
+              text: "C+B 联动运行，[[识别与处置及时性大幅提升]]，支撑盘口赔率实时比对与危险球识别。",
+            },
+            {
+              code: "04",
+              label: "数据维度",
+              text: "接入[[百家赔数据源]]，补齐体育风控核心比对依据，支撑赔率差与异常套利识别。",
+            },
+              {
+              code: "05",
+              label: "体育专审",
+              text: "落地[[体育小组专审]]（TY 一审 20 / 二审 10 人），压降跨组转单与误判返工。",
+            },
+          ],
         }}
       />
 
@@ -69,7 +96,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
       <div className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-3 shrink-0">
           <span className="text-[16px] font-bold text-[#141413] tracking-tight">
-            C 端规则拦截占 68.4%、B 端 API 占 31.6%，体育与电竞单 100% 专审
+            流程完善 · 体育小组专审 · 覆盖打水、协议、出货对打等体育主流场景
           </span>
           <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
             01 预警上标 → 06 操盘复盘
@@ -390,10 +417,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               ))}
             </tbody>
           </table>
-        </div>
-        <p className="text-[13.5px] text-[#52504c] leading-[1.6] tabular-nums">
-          {highlightNumbers("注：体育审核单量占整体审单量约 40%+，Q3 拦截额占全网 46.60%。")}
-        </p>
+        </div>      
       </div>
     </div>
   );

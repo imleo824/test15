@@ -45,7 +45,6 @@ export const AgentDispatchExhibit: React.FC = () => {
       <div className="space-y-2.5">
         <ReportSubmoduleHeader
           title="代理派单与改派机制"
-          rightContent="主路径：连审隔离 + 随机分单 · 异常路径：授权改派 + 全程留痕"
         />
 
         <div className="hidden md:block border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5">
@@ -243,7 +242,6 @@ export const AgentManualAuditExhibit: React.FC = () => {
       <div className="space-y-2.5">
         <ReportSubmoduleHeader
           title="人工审核工作台流转对照"
-          rightContent="前后作业链路对照"
         />
 
         <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] divide-y divide-[#ebe8e1]">
@@ -352,7 +350,6 @@ export const AgentWarningGateExhibit: React.FC = () => {
       <div className="space-y-2.5">
         <ReportSubmoduleHeader
           title="高危放行佣金复审机制"
-          rightContent="02 机审 × 03 人审 · 双轨比对"
         />
 
         <div className="hidden md:block border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5">

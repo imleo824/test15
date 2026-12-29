@@ -155,9 +155,6 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">04</span>
           <h4>代理拦截分析</h4>
-          <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
-            26 Q1–Q4 季度口径（万元）
-          </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={3} />
       </div>
@@ -227,8 +224,8 @@ export const AuditOverviewAgentInterception: React.FC = () => {
           />
         }
       >
-        <div className="h-full w-full">
-          <ResponsiveContainer width="100%" height="100%">
+        <div className="w-full h-[300px] min-w-0">
+          <ResponsiveContainer width="100%" height={300}>
             <BarChart
               data={AGENT_QUARTERLY_DATA}
               margin={{ top: 32, right: 20, left: 6, bottom: 20 }}
@@ -370,7 +367,6 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       <div className="report-module-stack">
         <ReportSubmoduleHeader
           title="附表 · 代理拦截季度明细（26 Q1–Q4 · 万元）"
-          rightContent="明细核对 · 4 个季度 / 17,739.2 万"
         />
         <div>
           <ReportTableFrame scrollHint>

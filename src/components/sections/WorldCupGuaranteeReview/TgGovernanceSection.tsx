@@ -94,7 +94,6 @@ export const TgGovernanceSection: React.FC = () => {
           <div className="space-y-3">
             <ReportSubmoduleHeader
               title="线下群分类处置"
-              rightContent="3 类已完成 · 1 类待配合切换"
             />
             <div className="bg-[#fcfcfb] border-t border-t-[#141413] border-b border-[#d6d3cc] divide-y divide-[#eeebe4]">
               {governanceCategories.map((cat) => (
@@ -127,7 +126,6 @@ export const TgGovernanceSection: React.FC = () => {
           <div className="space-y-3">
             <ReportSubmoduleHeader
               title="源头减单机制"
-              rightContent="2 项源头治本机制"
             />
             <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
               {sourceFixes.map((item) => (

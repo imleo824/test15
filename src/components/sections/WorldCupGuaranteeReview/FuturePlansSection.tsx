@@ -507,7 +507,6 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-module-stack pt-2 tabular-nums">
           <ReportSubsectionHeader
             title="前瞻观察 · AI 新型风险类型"
-            rightContent="以新技术演进为例 · 高频迭代的必要性"
           />
 
           <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] bg-[#fcfcfb] divide-y divide-[#eeebe4]">

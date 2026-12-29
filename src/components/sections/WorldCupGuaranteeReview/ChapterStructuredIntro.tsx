@@ -267,14 +267,6 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
     extra?: React.ReactNode;
   }> = [
     {
-      label: "当前状态",
-      labelClass: "text-[#1a365d]",
-      summaryClass: "text-[15px] sm:text-[16px] font-normal text-[#141413] leading-[1.66]",
-      pointLabelClass: "text-[#1a365d]",
-      pointTextClass: "text-[#52504c]",
-      block: outcomes,
-    },
-    {
       label: "面临问题",
       labelClass: "text-[#52504c]",
       summaryClass: "text-[14.5px] sm:text-[15px] text-[#52504c] leading-[1.68]",
@@ -291,6 +283,14 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
       block: strategies,
       extra: strategiesExtra,
     },
+    {
+      label: "阶段成果",
+      labelClass: "text-[#1a365d]",
+      summaryClass: "text-[15px] sm:text-[16px] font-normal text-[#141413] leading-[1.66]",
+      pointLabelClass: "text-[#1a365d]",
+      pointTextClass: "text-[#52504c]",
+      block: outcomes,
+    },
   ];
 
   return (
@@ -305,9 +305,11 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
           </div>
 
           <div className="space-y-2.5 min-w-0 md:border-l md:border-[#ebe8e1] md:pl-6">
-            <p className={row.summaryClass}>
-              {highlightNumbers(row.block.summary)}
-            </p>
+            {row.block.summary && (
+              <p className={row.summaryClass}>
+                {highlightNumbers(row.block.summary)}
+              </p>
+            )}
 
             {row.block.points.length > 0 &&
               (row.block.pointsLayout === "rows" ? (

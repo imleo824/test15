@@ -336,7 +336,6 @@ export const PermissionStructureSection: React.FC = () => {
       <div id="section-4.1-rollout" className="report-module-stack scroll-mt-18">
         <ReportSubsectionHeader
           title="推广评估 · 其他部门适用角色梳理"
-          rightContent="具体范围待各部门确认"
         />
 
         <div className="report-thesis-rule">

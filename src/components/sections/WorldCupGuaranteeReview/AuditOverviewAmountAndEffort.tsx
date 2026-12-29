@@ -281,7 +281,6 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
           <h4>拦截金额与处理时长</h4>
-          <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">26 Q1–Q4 季度口径</span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={0} />
       </div>

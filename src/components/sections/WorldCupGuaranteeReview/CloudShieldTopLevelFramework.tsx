@@ -31,7 +31,7 @@ const coreProcessRows = [
     stage: "人工复审",
     status: "新增" as const,
     before: "无复审环节，初审通过即进入财务出款",
-    now: "高风险且高盈利/高红利及抽查单转入复审，[[通过方可出款]]；驳回单先挂起复核，再裁定放行或拒绝",
+    now: "高风险且高盈利/高红利及抽查单转入复审，[[通过方可出款]]；异常单先[[挂起]]复核，再裁定通过或拒绝",
   },
   {
     id: "05",
@@ -92,7 +92,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             className="w-full h-full select-none block"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="云盾审核流程图：01预警上标前置打标，会员发起提款后进入02系统审核，经机审判定菱形分流（低风险自动放行，转人工进入派单策略后分派至03人工初审），初审通过经复审策略判定（无需复审通过，转复审至04人工复审），复审拒绝进入挂起后再判定通过或拒绝；通过或拒绝后衔接05违规策略转稽查组，以及警告记档与风控处理；主流程下方独立设置06复盘校准节点，每周回溯500+样本校准并同步更新策略"
+            aria-label="云盾审核流程图：01预警上标前置打标，会员发起提款后进入02系统审核，经机审判定菱形分流（低风险自动放行，转人工进入派单策略后分派至03人工初审），初审通过经复审策略判定（无需复审通过，转复审至04人工复审），复审结果仅通过或挂起，挂起后再判定通过或拒绝；通过或拒绝后衔接05违规策略转稽查组，以及警告记档与风控处理；主流程下方独立设置06复盘校准节点，每周回溯500+样本校准并同步更新策略"
           >
             {/* ==================== 第一步：01 预警上标 (x=24..140, cy=194) ==================== */}
             <g>
@@ -276,11 +276,11 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               复审通过
             </text>
 
-            {/* 04 复审拒绝 -> 挂起 (与 04 水平对齐 cy=194) */}
+            {/* 04 挂起 (与 04 水平对齐 cy=194) */}
             <line x1="1156" y1="194" x2="1210" y2="194" stroke="#141413" strokeWidth="1" />
             <polygon points="1209.5,191 1216,194 1209.5,197" fill="#141413" />
             <text x="1186" y="182" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              复审拒绝
+              挂起
             </text>
 
             {/* ==================== 节点：挂起 (与 04 人工复审同轴 cy=194，居于通过与拒绝之间) ==================== */}
@@ -476,7 +476,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 <div className="font-bold text-[#141413] mt-0.5">→ 出款通过</div>
               </div>
               <div>
-                <span className="text-[#52504c]">复审拒绝</span>
+                <span className="text-[#52504c]">复审挂起</span>
                 <div className="font-bold text-[#141413] mt-0.5">→ 挂起（判定通过 / 拒绝）</div>
               </div>
             </div>

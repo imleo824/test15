@@ -931,11 +931,6 @@ export const AgentCloudShieldSection: React.FC = () => {
           <section id="section-3.6.1" className="scroll-mt-18 report-module-stack">
             <ReportSubsectionHeader
               title="3.6.1 打负专项"
-              rightContent={
-                <span className="text-[13.5px] text-[#52504c]">
-                  高隐蔽跨站套佣 · 特征信号单独建模
-                </span>
-              }
             />
 
             <div className="space-y-3">

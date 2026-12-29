@@ -17,7 +17,7 @@ const triggerTracks: ReviewTriggerTrack[] = [
     title: "高危风险订单",
     subtitle: "止损 · 复核大额赔付",
     basis:
-      "初审通过后，系统判为「高风险」且「盈利多或红利高」的订单[[自动转入复审]]。",
+      "初审通过后，系统判为「高风险」且「盈利多或红利高」的订单[[转入复审]]。",
     goal:
       "二次审核通过后方可出款；发现异常则[[挂起并转二审]]处理。",
   },
@@ -50,7 +50,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "26 Q4 复审触发占比 [[3.2%]]，高危挽损率达 [[18.6%]]；驳回单放款前截停，并纳入质检考核与周度复盘。",
+          summary: "26 Q4 高危挽损率达 [[18.6%]]；复审结果仅通过或[[挂起]]，挂起后再判定通过或拒绝（拒绝即放款前截停），并纳入质检考核与周度复盘。",
           points: [],
         }}
       />
@@ -63,30 +63,23 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
               <h4>为什么增加复审</h4>
             </div>
-            <span className="text-[13px] sm:text-[14px] text-[#52504c]">
-              拦截节点前移，资金划出前止损
-            </span>
           </div>
 
-          <div className="bg-transparent border-t border-t-[#141413] py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
-            <div className="lg:col-span-6 space-y-1.5">
-              <div className="text-[13.5px] font-semibold text-[#52504c]">
-                风控节点前移 · 放款前拦截
-              </div>
-              <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
-                <span className="text-[16px] font-medium text-[#52504c] line-through decoration-[#52504c]">
-                  出款后再追责
-                </span>
-                <span className="text-[16px] font-bold text-[#1a365d]">→</span>
-                <strong className="text-[22px] sm:text-[24px] font-bold text-[#1a365d] leading-tight tracking-tight">
-                  放款前直接减少损失
-                </strong>
-              </div>
+          <div className="report-thesis-rule space-y-1.5">
+            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+              <span className="text-[15px] sm:text-[16px] font-medium text-[#52504c] line-through decoration-[#8a857d]">
+                出款后再追责
+              </span>
+              <span className="text-[15px] sm:text-[16px] font-bold text-[#1a365d]" aria-hidden="true">
+                →
+              </span>
+              <strong className="text-[18px] sm:text-[20px] font-bold text-[#1a365d] tracking-tight leading-snug">
+                放款前直接减少损失
+              </strong>
             </div>
-
-            <p className="lg:col-span-6 text-[15px] text-[#262523] leading-[1.72] pt-3 lg:pt-0 border-t lg:border-t-0 border-[#d6d3cc]">
+            <p className="text-[14.5px] sm:text-[15px] text-[#262523] leading-[1.68] font-normal">
               {highlightNumbers(
-                "将处置节点由「出款后追责」前移至「[[放款前截停]]」，在 03 初审通过、资金划出前阻断异常单。"
+                "风控节点前移：在 03 初审通过、资金划出前阻断异常单，实现[[放款前截停]]。"
               )}
             </p>
           </div>
@@ -99,9 +92,6 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">02</span>
               <h4>哪些订单被复审</h4>
             </div>
-            <span className="text-[13px] sm:text-[14px] font-medium text-[#1a365d]">
-              双维策略筛单 · 动态控制复审范围
-            </span>
           </div>
 
           <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
@@ -136,100 +126,129 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div className="flex items-baseline gap-2.5">
             <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">03</span>
-            <h4>复审流程</h4>
+            <h4>复审核心流程</h4>
           </div>
           <span className="text-[13px] sm:text-[14px] text-[#52504c]">
-            {highlightNumbers("承接 03 初审通过 → 复审策略网关 → 双人交叉核验（Q4 复审触发占比 [[3.2%]]，高危拦截挽损率 [[18.6%]]）")}
+            {highlightNumbers("承接 03 初审通过 → 复审策略网关 → 双人交叉核验（Q4 高危拦截挽损率 [[18.6%]]）")}
           </span>
         </div>
 
         <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5">
-          {/* 桌面端极简清晰流程图 */}
+          {/* 桌面端流程图（参照会员审核流程：复审仅通过或挂起，挂起后再判定通过或拒绝） */}
           <div className="hidden lg:block">
             <svg
-              viewBox="0 0 1120 202"
+              viewBox="0 0 1120 256"
               className="w-full h-auto select-none block"
               role="img"
-              aria-label="复审流程图：03 初审通过进入复审策略网关，约 96.8% 未命中策略的订单无需复审直接放行出款；约 3.2% 命中策略后进入 04 复审由不同人员交叉核验，确认无误放行出款，驳回则在放款前直接降损并留痕同步质检与复盘"
+              aria-label="复审流程图：03 初审通过进入复审策略网关，无需复审则直接通过出款；命中策略后进入 04 人工复审，结果仅为通过或挂起；挂起单经二次复核后再判定通过（出款放行）或拒绝（放款前截停降损并同步质检考核与复盘）"
             >
-              {/* 03 初审通过 (cy=107) */}
-              <rect x="2" y="76" width="146" height="62" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <text x="75" y="103" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              {/* 03 初审通过 (cy=152) */}
+              <rect x="2" y="118" width="132" height="68" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+              <text x="68" y="147" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 03 初审通过
               </text>
-              <text x="75" y="124" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+              <text x="68" y="168" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 初审单边放行
               </text>
 
-              <line x1="148" y1="107" x2="196" y2="107" stroke="#52504c" strokeWidth="1" />
-              <polygon points="195,103.8 202,107 195,110.2" fill="#52504c" />
+              <line x1="134" y1="152" x2="172" y2="152" stroke="#52504c" strokeWidth="1" />
+              <polygon points="171,148.8 178,152 171,155.2" fill="#52504c" />
 
-              {/* 复审策略网关钻石 (cy=107, top=61, bottom=153) */}
+              {/* 复审策略网关钻石 (cx=248, cy=152) */}
               <polygon
-                points="280,61 358,107 280,153 202,107"
+                points="248,106 318,152 248,198 178,152"
                 fill="#fcfcfb"
                 stroke="#1a365d"
                 strokeWidth="1"
               />
-              <text x="280" y="102" textAnchor="middle" fill="#1a365d" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                复审策略网关
+              <text x="248" y="147" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                复审策略
               </text>
-              <text x="280" y="122" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+              <text x="248" y="167" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 双维策略动态判
               </text>
 
-              {/* 上支路：未命中策略 -> 直接放行（文字严格在线上方，无重叠） */}
-              <path d="M 280 61 V 32 H 952" fill="none" stroke="#52504c" strokeWidth="1" />
-              <polygon points="951,28.8 958,32 951,35.2" fill="#52504c" />
-              <text x="296" y="21" textAnchor="start" fill="#262523" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                未命中策略（约 96.8%）· 无需复审直放
+              {/* 上支路：无需复审 -> 通过出款 */}
+              <path d="M 248 106 V 34 H 954" fill="none" stroke="#52504c" strokeWidth="1" />
+              <polygon points="953,30.8 960,34 953,37.2" fill="#52504c" />
+              <text x="264" y="24" textAnchor="start" fill="#262523" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                无需复审
               </text>
 
-              {/* 主干：约 3.2% 命中策略 -> 04 复审 */}
-              <line x1="358" y1="107" x2="438" y2="107" stroke="#1a365d" strokeWidth="1" />
-              <polygon points="437,103.8 444,107 437,110.2" fill="#1a365d" />
-              <text x="401" y="96" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                约 3.2% 触发
+              {/* 主干：转复审 -> 04 人工复审 */}
+              <line x1="318" y1="152" x2="386" y2="152" stroke="#1a365d" strokeWidth="1" />
+              <polygon points="385,148.8 392,152 385,155.2" fill="#1a365d" />
+              <text x="355" y="141" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                转复审
               </text>
 
-              {/* 04 复审后台工单交叉核验 (y=67..147, cy=107) */}
-              <rect x="444" y="67" width="246" height="80" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-              <text x="567" y="92" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                04 复审 · 后台工单核验
+              {/* 04 人工复审后台工单交叉核验 (x=392..592, y=110..194, cy=152) */}
+              <rect x="392" y="110" width="200" height="84" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+              <text x="492" y="135" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                04 人工复审 · 工单核验
               </text>
-              <text x="567" y="114" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="492" y="157" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 初审人 ≠ 复审人
               </text>
-              <text x="567" y="134" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+              <text x="492" y="177" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 全程留痕可追溯
               </text>
 
-              {/* 04 复审 -> 通过出款（文字严格置于 y=64 线下方，居中于 x=726..958 空白带） */}
-              <path d="M 690 88 H 726 V 64 H 952" fill="none" stroke="#1a365d" strokeWidth="1" />
-              <polygon points="951,60.8 958,64 951,67.2" fill="#1a365d" />
-              <text x="842" y="85" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                确认无误 → 放行出款
+              {/* 04 复审 -> 通过（出款放行） */}
+              <path d="M 492 110 V 64 H 954" fill="none" stroke="#1a365d" strokeWidth="1" />
+              <polygon points="953,60.8 960,64 953,67.2" fill="#1a365d" />
+              <text x="508" y="54" textAnchor="start" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                复审通过
               </text>
 
-              {/* 04 复审 -> 放款前截停（文字分置 y=164 线上下，居中于 x=726..958 空白带） */}
-              <path d="M 690 126 H 726 V 164 H 952" fill="none" stroke="#141413" strokeWidth="1" />
-              <polygon points="951,160.8 958,164 951,167.2" fill="#141413" />
-              <text x="842" y="152" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                复审驳回 → 出款前截停
+              {/* 04 复审 -> 挂起（水平同轴 cy=152） */}
+              <line x1="592" y1="152" x2="682" y2="152" stroke="#141413" strokeWidth="1" />
+              <polygon points="681,148.8 688,152 681,155.2" fill="#141413" />
+              <text x="640" y="141" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                挂起
               </text>
-              <text x="842" y="183" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+
+              {/* 挂起节点 (x=688..828, y=118..186, cy=152) */}
+              <rect x="688" y="118" width="140" height="68" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+              <text x="758" y="147" textAnchor="middle" fill="#1a365d" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                挂起
+              </text>
+              <text x="758" y="168" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+                二次复核裁定
+              </text>
+
+              {/* 挂起 -> 通过 */}
+              <path d="M 758 118 V 94 H 954" fill="none" stroke="#1a365d" strokeWidth="1" />
+              <polygon points="953,90.8 960,94 953,97.2" fill="#1a365d" />
+              <text x="891" y="84" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                通过
+              </text>
+
+              {/* 挂起 -> 拒绝 */}
+              <path d="M 758 186 V 212 H 954" fill="none" stroke="#141413" strokeWidth="1" />
+              <polygon points="953,208.8 960,212 953,215.2" fill="#141413" />
+              <text x="891" y="202" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                拒绝
+              </text>
+              <text x="891" y="232" textAnchor="middle" fill="#52504c" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
                 同步质检考核与复盘
               </text>
 
               {/* 右侧终局节点 */}
-              <rect x="958" y="18" width="148" height="60" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-              <text x="1032" y="53" textAnchor="middle" fill="#1a365d" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                通过出款
+              <rect x="960" y="18" width="152" height="92" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+              <text x="1036" y="58" textAnchor="middle" fill="#1a365d" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                通过
+              </text>
+              <text x="1036" y="81" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+                出款放行
               </text>
 
-              <rect x="958" y="140" width="148" height="48" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <rect x="962" y="144" width="140" height="40" fill="none" stroke="#141413" strokeWidth="1" />
-              <text x="1032" y="169" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="960" y="180" width="152" height="64" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+              <rect x="964" y="184" width="144" height="56" fill="none" stroke="#141413" strokeWidth="1" />
+              <text x="1036" y="207" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                拒绝
+              </text>
+              <text x="1036" y="227" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 放款前截停 · 降损
               </text>
             </svg>
@@ -238,16 +257,16 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           {/* 移动端极简步骤条 */}
           <div className="lg:hidden bg-[#fcfcfb] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] text-[14px]">
             <div className="py-4 sm:pr-5 space-y-1">
-              <div className="font-bold text-[#141413]">03 初审通过 → 策略网关</div>
-              <div className="text-[#52504c]">约 96.8% 无需复审直放；约 3.2% 触发 04 复审。</div>
+              <div className="font-bold text-[#141413]">03 初审通过 → 复审策略</div>
+              <div className="text-[#52504c]">无需复审直接放行；命中策略转入 04 人工复审。</div>
             </div>
             <div className="py-4 sm:px-5 space-y-1">
-              <div className="font-bold text-[#1a365d]">04 复审 · 双人独立核验</div>
-              <div className="text-[#52504c]">初审人 ≠ 复审人，后台工单 100% 留痕核验。</div>
+              <div className="font-bold text-[#1a365d]">04 人工复审 · 双人核验</div>
+              <div className="text-[#52504c]">初审人 ≠ 复审人，仅输出「通过」或「挂起」并全程留痕。</div>
             </div>
             <div className="py-4 sm:pl-5 space-y-1">
-              <div className="font-bold text-[#141413]">结果 · 放行或截停降损</div>
-              <div className="text-[#52504c]">确认无误出款；驳回则在放款前直接降损并同步复盘。</div>
+              <div className="font-bold text-[#141413]">挂起复核 · 通过或拒绝</div>
+              <div className="text-[#52504c]">挂起单二次裁定：通过则放行出款，拒绝则在放款前截停并同步复盘。</div>
             </div>
           </div>
         </div>
@@ -258,11 +277,8 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <div className="flex items-baseline gap-2.5">
               <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">04</span>
-              <h4>长期目标</h4>
+              <h4>长期目标规划</h4>
             </div>
-            <span className="text-[13px] sm:text-[14px] text-[#52504c]">
-              由「事前复审 + 事后质检」并行，逐步转向系统事前拦截
-            </span>
           </div>
 
           <div className="report-thesis-rule space-y-2">

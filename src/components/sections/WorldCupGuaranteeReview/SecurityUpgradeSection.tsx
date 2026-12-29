@@ -81,7 +81,6 @@ export const SecurityUpgradeSection: React.FC = () => {
     <div id="section-security-upgrade" className="report-module-stack">
       <ReportSubmoduleHeader
         title="表 4.2 · L1 信息管理三维治理对照"
-        rightContent="01 信息分散（3 项）· 02 权限调整（1 项）· 03 半脱敏收紧（1 项）"
       />
 
       <div className="border-t border-t-[#141413] border-b border-b-[#141413] divide-y divide-[#d6d3cc] bg-[#fcfcfb] tabular-nums">

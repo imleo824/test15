@@ -235,7 +235,7 @@ export const ReportChartCard: React.FC<{
 }) => {
   return (
     <div className={`report-chart-card flex flex-col justify-between h-full ${className}`}>
-      <div className="flex-1 flex flex-col min-h-0">
+      <div className={bodyHeight ? "flex flex-col min-w-0" : "flex-1 flex flex-col min-h-0 min-w-0"}>
         <div className="report-chart-card-head">
           <div className="min-w-0">
             <span className="text-[16px] sm:text-[17.5px] font-bold text-[#141413] leading-snug block">{title}</span>
@@ -259,7 +259,7 @@ export const ReportChartCard: React.FC<{
           </div>
         )}
 
-        <div className={`report-chart-card-body flex-1 w-full ${bodyHeight ? bodyHeight : ""}`}>{children}</div>
+        <div className={`report-chart-card-body w-full min-w-0 ${bodyHeight ? `shrink-0 ${bodyHeight}` : "flex-1"}`}>{children}</div>
       </div>
 
       {footnote && (

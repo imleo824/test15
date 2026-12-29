@@ -202,9 +202,6 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           <h4>
             拦截类型与站点分布
           </h4>
-          <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
-            26 Q2–Q3 季度口径（万元）
-          </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={1} />
       </div>
@@ -217,9 +214,9 @@ export const AuditOverviewInterceptionType: React.FC = () => {
         </p>
       </div>
 
-      {/* 非对称帕累托拆分：左 7 栏全网 10 站拦截排行 + 右 5 栏四大类别与浓度结论 */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-        <div className="lg:col-span-7">
+      {/* 等宽双栏：左全网 10 站拦截排行 + 右四大类别与浓度结论 */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <div className="min-w-0">
           <ReportChartCard
             title="各站点拦截金额分布"
             bodyHeight="h-[290px]"
@@ -288,7 +285,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           </ReportChartCard>
         </div>
 
-        <div className="lg:col-span-5 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 flex flex-col justify-between gap-5 tabular-nums">
+        <div className="min-w-0 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 flex flex-col justify-between gap-5 tabular-nums">
           <div className="space-y-4">
             <div className="pb-3.5 border-b border-[#ebe8e1]">
               <div className="text-[14px] font-medium text-[#52504c]">Q3 全平台总拦截（Q2 为 27,233.47 万）</div>
@@ -352,7 +349,6 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       <div className="report-module-stack">
         <ReportSubmoduleHeader
           title="附表 · 各站点拦截类型分布明细（Q2 vs Q3 · 万元）"
-          rightContent="明细核对 · 10 站 / 29,765.92 万"
         />
         <div>
           <ReportTableFrame>

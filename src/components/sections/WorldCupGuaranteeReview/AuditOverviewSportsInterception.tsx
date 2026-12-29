@@ -261,9 +261,6 @@ export const AuditOverviewSportsInterception: React.FC = () => {
           <h4>
             体育拦截分析
           </h4>
-          <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
-            26 Q2–Q4 季度口径（万元 / %）
-          </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={2} />
       </div>
@@ -324,7 +321,6 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       <div className="report-module-stack">
         <ReportSubmoduleHeader
           title="附表 · 体育拦截分类与站点明细（Q3 · 万元）"
-          rightContent="明细核对 · 10 站 / 13,870.01 万"
         />
         <div>
           <ReportTableFrame scrollHint>
