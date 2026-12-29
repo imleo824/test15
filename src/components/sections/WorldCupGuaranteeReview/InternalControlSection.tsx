@@ -86,7 +86,7 @@ const sensitiveMonitorRows: SensitiveMonitorRow[] = [
 
 const auditQuarterlyRows = [
   {
-    item: "严重违规追责（资产挽损）",
+    item: "严重违规追责",
     dotClass: "bg-[#1a365d]",
     q1: "待补录",
     q2: "待补录",
@@ -97,7 +97,7 @@ const auditQuarterlyRows = [
     isTotal: false,
   },
   {
-    item: "纪律惩戒罚款（依规罚没）",
+    item: "纪律惩戒罚款",
     dotClass: "bg-[#141413]",
     q1: "待补录",
     q2: "待补录",
@@ -235,7 +235,7 @@ export const InternalControlSection: React.FC = () => {
         <div className="bg-transparent border-t border-t-[#141413] py-5 sm:py-6 space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-3 tabular-nums">
             <div className="text-[14.5px] font-semibold text-[#52504c]">
-              2026 全年稽查处理与挽损罚没（U 计价）
+              2026 全年稽查处理与挽损罚没
             </div>
             <strong className="text-2xl sm:text-[28px] font-bold text-[#1a365d] tracking-tight leading-none">
               {SECURITY_METRICS.totalPunishedPeople} 人 · {SECURITY_METRICS.totalRecoveryU}
@@ -257,7 +257,7 @@ export const InternalControlSection: React.FC = () => {
                 <div className="text-xl font-bold text-[#141413] mt-1">
                   {SECURITY_METRICS.severePeople} 人 · {SECURITY_METRICS.severeU}
                 </div>
-                <div className="text-[13.5px] text-[#52504c] mt-0.5">清退并追回直接损失（占金额 51.7%）</div>
+                <div className="text-[13.5px] text-[#52504c] mt-0.5">占金额 51.7%</div>
               </div>
 
               <div>
@@ -268,7 +268,7 @@ export const InternalControlSection: React.FC = () => {
                 <div className="text-xl font-bold text-[#141413] mt-1">
                   {SECURITY_METRICS.disciplinePeople} 人 · {SECURITY_METRICS.disciplineU}
                 </div>
-                <div className="text-[13.5px] text-[#52504c] mt-0.5">依规处分并罚款（占金额 48.3%）</div>
+                <div className="text-[13.5px] text-[#52504c] mt-0.5">占金额 48.3%</div>
               </div>
             </div>
           </div>

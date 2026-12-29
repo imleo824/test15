@@ -61,14 +61,14 @@ const TOC_CHAPTERS: TocChapter[] = [
       { code: "3.1", title: "审核流程", href: "#section-3.1" },
       { code: "3.2", title: "系统派单", href: "#section-3.2" },
       { code: "3.3", title: "系统审核", href: "#section-3.3" },
-      { code: "3.4", title: "人工审核", href: "#section-3.4" },
-      { code: "3.5", title: "佣金复审", href: "#section-3.5" },
+      { code: "3.4", title: "人工初审", href: "#section-3.4" },
+      { code: "3.5", title: "人工复审", href: "#section-3.5" },
       {
         code: "3.6",
         title: "重点专项",
         href: "#section-3.6",
         children: [
-          { code: "3.6.1", title: "打负专项：研究「代理打负」识别模型", href: "#section-3.6.1" },
+          { code: "3.6.1", title: "打负专项：代理打负识别模型", href: "#section-3.6.1" },
         ],
       },
     ],
@@ -89,9 +89,9 @@ const TOC_CHAPTERS: TocChapter[] = [
     title: "后续计划",
     href: "#section-5.0",
     items: [
-      { code: "5.1", title: "近期目标（人效、时长与质量指标）", href: "#section-5.1" },
-      { code: "5.2", title: "长期目标（三条主线迈向稳定期）", href: "#section-5.2" },
-      { code: "5.3", title: "持续更新（风控攻防常态循环）", href: "#section-5.3" },
+      { code: "5.1", title: "近期目标", href: "#section-5.1" },
+      { code: "5.2", title: "长期目标", href: "#section-5.2" },
+      { code: "5.3", title: "持续更新", href: "#section-5.3" },
     ],
   },
 ];
@@ -106,7 +106,7 @@ const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
         <span className="text-[14.5px] sm:text-[15.5px] font-bold text-[#1a365d] tabular-nums shrink-0">
           {chapter.code}
         </span>
-        <span className="font-display text-[16.5px] sm:text-[18px] font-bold text-[#141413] group-hover:text-[#1a365d] tracking-[-0.01em] leading-snug">
+        <span className="font-display text-[16px] sm:text-[18px] font-bold text-[#141413] group-hover:text-[#1a365d] tracking-[-0.01em] leading-snug">
           {chapter.title}
         </span>
       </span>
@@ -187,7 +187,7 @@ export const ReportCover: React.FC = () => {
       <nav aria-label="报告目录" className="flex-1 flex flex-col justify-start tabular-nums">
         <div className="space-y-2.5 sm:space-y-3">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 className="font-display text-[20px] sm:text-[23px] font-bold text-[#141413] tracking-[-0.015em]">
+            <h2 className="font-display text-[20px] sm:text-[24px] font-bold text-[#141413] tracking-[-0.015em]">
               目录
             </h2>        
           </div>

@@ -62,14 +62,14 @@ const DEPT_ASSESSMENT_ROWS: DeptAssessmentRow[] = [
   {
     roleGroup: "客服角色",
     scope: "如客服 001 受理玩家 A 工单时，仅可查看玩家 A，无法查看其他玩家",
-    linkKey: "工单 ↔ 玩家账号（临时开权，完结收回）",
+    linkKey: "工单 ↔ 玩家账号",
     mode: "凭单查询",
     status: "待工单稳定运行后",
   },
   {
     roleGroup: "其他角色",
     scope: "如账号 001 仅负责 V0–V3 玩家，系统限制仅可查询对应等级",
-    linkKey: "账号范围 ↔ VIP 等级（具体规则待业务确认）",
+    linkKey: "账号范围 ↔ VIP 等级",
     mode: "绑定关系",
     status: "待梳理评估",
   },
@@ -378,7 +378,7 @@ export const PermissionStructureSection: React.FC = () => {
         </div>
 
         <p className="text-[13px] text-[#52504c] leading-[1.6]">
-          {highlightNumbers("说明：「客服工单」与「VIP 等级」为参考场景，实际方案与关联方式待各部门核实；风控稽查、信息安全等确需全站排查的专岗[[不套用此限制]]，保留权限并全程记日志、纳入每日巡检。")}
+          {highlightNumbers("「客服工单」与「VIP 等级」为参考场景；风控稽查、信息安全专岗[[保留全查权限]]并全程留痕日巡。")}
         </p>
       </div>
     </div>

@@ -200,8 +200,8 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       </div>
 
       {/* 等宽双栏：左各站拦截金额排行条形图 + 右六大品类纵向结构清单 */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-1">
-        <div className="min-w-0 flex flex-col">
+      <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch">
+        <div className="min-w-0 flex flex-col py-5 lg:pr-7">
           <ReportChartCard
             title="工作室各站点拦截分布"
             bodyHeight="h-[300px]"
@@ -274,7 +274,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
           </ReportChartCard>
         </div>
 
-        <div className="min-w-0 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 flex flex-col justify-between gap-3">
+        <div className="min-w-0 bg-transparent py-5 lg:pl-7 flex flex-col justify-between gap-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
             <h5 className="report-exhibit-title">
               工作室拦截作弊类型分布

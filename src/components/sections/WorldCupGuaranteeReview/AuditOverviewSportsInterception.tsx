@@ -299,7 +299,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
           </div>
         </div>
         <p className="text-[15px] text-[#262523] leading-[1.72] pt-1">
-          {highlightNumbers("套利主要集中于盘口赔率差与小联赛；经团伙排查并联动降水、延迟放款与扣盈封号，Q2→Q3 各系别与场馆环比波动均控在 [[±0.13pp 以内]]。综合体育拦截率于 Q3 触及峰值 6.60% 后，随 Q4 C+B 策略上线及赔率收口回落至 [[6.32%]]。")}
+          {highlightNumbers("套利主要集中于盘口赔率差与小联赛；经团伙排查并联动[[降额、降水、删单、扣款与禁用]]，Q2→Q3 各系别与场馆环比波动均控在 [[±0.13pp 以内]]。综合体育拦截率于 Q3 触及峰值 6.60% 后，随 Q4 C+B 策略上线及赔率收口回落至 [[6.32%]]。")}
         </p>
       </div>
 

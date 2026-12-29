@@ -28,7 +28,7 @@ const securityGroups: SecurityGroup[] = [
         scenario: "敏感信息与普通业务混放",
         status: "已完成",
         risk: "风控等核心信息与普通业务混放，[[非相关岗位易直接查看]]。",
-        measure: "推进[[敏感信息隔离]]（风控已隔离），明确区分查看范围。",
+        measure: "推进[[风控敏感信息隔离]]，明确区分查看范围。",
       },
       {
         subIndex: "01-2",
@@ -56,7 +56,7 @@ const securityGroups: SecurityGroup[] = [
         scenario: "页面权限配置失当",
         status: "已完成",
         risk: "既有必要权限漏配影响效率，又残留多余查看权增加泄露风险。",
-        measure: "完成页面[[权限调整]]（补缺失、收多余），保留专岗全程记日志。",
+        measure: "完成页面[[权限调整]]，补缺失、收多余，保留专岗全程记日志。",
       },
     ],
   },

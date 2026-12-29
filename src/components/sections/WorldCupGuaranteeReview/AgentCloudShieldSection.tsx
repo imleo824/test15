@@ -20,11 +20,11 @@ import { highlightNumbers, AGENT_CLOUD_SHIELD_NODES } from "./utils";
 
 const agentProblems: ConciseStageBlock = {
   summary:
-    "代理佣金审核原以[[人工核对与线下表格]]为主，可指定人审核而非随机派单，违规风险突出。",
+    "代理佣金审核原以[[人工核对与线下表格]]为主，支持人工指定审核人，操作与违规风险突出。",
   points: [
     {
       label: "依赖人工线下操作",
-      text: "全靠人工线下核对，效率低且操作与违规风险偏高。",
+      text: "全靠人工线下核对，效率低且[[操作与违规风险]]偏高。",
     },
     {
       label: "审核非随机派单",
@@ -36,7 +36,7 @@ const agentProblems: ConciseStageBlock = {
     },
     {
       label: "隐蔽代理打负",
-      text: "跨站关联隐蔽复杂，单靠人工难以排查。",
+      text: "跨站关联隐蔽复杂，[[单靠人工难以排查]]。",
     },
     {
       label: "违规监管薄弱",
@@ -47,13 +47,13 @@ const agentProblems: ConciseStageBlock = {
 
 const agentStrategies: ConciseStageBlock = {
   summary:
-    "分步推进随机派单、规则机审、线上留痕与佣金复审，并同步开展[[打负专项建模]]。",
+    "分步推进随机派单、规则机审、线上留痕与人工复审，并同步开展[[打负专项建模]]。",
   points: [],
 };
 
 const agentOutcomes: ConciseStageBlock = {
   summary:
-    "系统派单、线上留痕与两类刷子识别均已落地；[[佣金复审]]待系统审核达标后启用，[[代理打负]]正处专项建模阶段。",
+    "系统派单、线上留痕与两类刷子识别均已落地；[[人工复审]]待系统审核达标后启用，[[代理打负]]正处专项建模阶段。",
   points: [
     {
       label: "线下操作转线上",
@@ -70,7 +70,7 @@ const agentOutcomes: ConciseStageBlock = {
     {
       label: "凑数刷子识别",
       status: "优化中",
-      statusTone: "done",
+      statusTone: "pending",
       text: "已支持自动识别[[业绩刷子与奖励刷子]]，关联维度待补齐。",
     },
     {
@@ -123,14 +123,14 @@ const processRows: ProcessTableRow[] = [
       "原来[[没有系统审核]]，全靠人工逐条核对，耗时且尺度不一。",
     ],
     actions: [
-      "新建机审规则能力，围绕五项识别维度自动排查风险，[[持续提升准确率]]。",
+      "新建机审规则，围绕五项识别维度自动排查风险，[[持续提升准确率]]。",
     ],
     currentAndNext:
-      "已支持识别两类刷子；继续校准提升准确率，达标后[[逐步替代常规人工审核]]。",
+      "已支持识别两类刷子；继续校准提升准确率，达标后[[逐步替代常规人工初审]]。",
   },
   {
     step: "03",
-    stage: "人工审核",
+    stage: "人工初审",
     status: "已上线",
     shortNote: "线上留痕 · 补齐数据",
     problems: [
@@ -145,14 +145,14 @@ const processRows: ProcessTableRow[] = [
   },
   {
     step: "04",
-    stage: "佣金复审",
+    stage: "人工复审",
     status: "待启动",
     shortNote: "02 达标后启用",
     problems: [
       "漏审、错放或人为违规放行等问题，仅依赖人工抽查[[难以及时发现]]。",
     ],
     actions: [
-      "预留机审与人审比对机制：逐单比对系统判定与人工结果，系统判高危而人工放行的[[自动转入佣金复审]]。",
+      "预留机审与人审比对机制：逐单比对系统判定与人工结果，系统判高危而人工放行的[[自动转入人工复审]]。",
     ],
     currentAndNext:
       "当前系统审核准确率尚不足以定性违规，待「02 系统审核」[[与人工判断标准一致]]后正式启用。",
@@ -234,7 +234,7 @@ const agentIdentifiedOutcomes: AgentIdentifiedOutcome[] = [
     id: "brushing",
     step: "01",
     label: "业绩刷子",
-    desc: "虚增新增、活跃及有效投注等基础业绩指标套佣。",
+    desc: "[[虚增新增、活跃及有效投注]]等基础业绩指标套佣。",
     supportState: "已支持识别",
     statusTone: "active",
   },
@@ -242,7 +242,7 @@ const agentIdentifiedOutcomes: AgentIdentifiedOutcome[] = [
     id: "reward_brushing",
     step: "02",
     label: "奖励刷子",
-    desc: "借成员转代、小额凑单及跨站重复凑数骗取奖励。",
+    desc: "借成员转代、小额凑单及[[跨站重复凑数]]骗取奖励。",
     supportState: "已支持识别",
     statusTone: "active",
   },
@@ -250,7 +250,7 @@ const agentIdentifiedOutcomes: AgentIdentifiedOutcome[] = [
     id: "negative_play",
     step: "03",
     label: "代理打负",
-    desc: "跨站或跨线对冲制造负盈利套佣，当前处专项建模阶段。",
+    desc: "跨站或跨线[[对冲制造负盈利]]套佣，当前处专项建模阶段。",
     supportState: "暂不支持",
     statusTone: "hard",
   },
@@ -376,7 +376,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "系统派单与人工审核全流程已转入线上留痕；[[佣金复审]]待系统审核达标后正式启用。",
+              "系统派单与人工初审全流程已转入线上留痕；[[人工复审]]待系统审核达标后正式启用。",
             points: [],
           }}
         />
@@ -385,10 +385,10 @@ export const AgentCloudShieldSection: React.FC = () => {
         <div className="space-y-3">
           <div className="flex flex-wrap items-baseline justify-between gap-3 shrink-0">
             <span className="text-[16px] font-bold text-[#141413] tracking-tight">
-              从系统派单、机审筛查到人工审核与佣金复审，全流程线上串联
+              从系统派单、机审筛查、人工初审到人工复审，全流程线上串联
             </span>
             <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
-              01 系统派单 → 04 佣金复审
+              01 系统派单 → 04 人工复审
             </span>
           </div>
 
@@ -401,7 +401,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               className="w-full h-full select-none block"
               preserveAspectRatio="xMidYMid meet"
               role="img"
-              aria-label="代理审核流程图：01系统派单随机分配且同代理不连审，02系统审核基于五个识别维度自动识别风险，03人工审核线上留痕并补齐原始数据，系统判高危而人工放行则在02达标后触发04佣金复审；下方比对偏差样本持续校准规则权重与特征维度"
+              aria-label="代理审核流程图：01系统派单随机分配且同代理不连审，02系统审核基于五个识别维度自动识别风险，03人工初审线上留痕并补齐原始数据，系统判高危而人工放行则在02达标后触发04人工复审；下方比对偏差样本持续校准规则权重与特征维度"
             >
               {/* 01 系统派单 (x=24..214, cy=146) */}
               <g>
@@ -409,7 +409,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 <text x="119" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   01 · 已上线
                 </text>
-                <text x="119" y="155" textAnchor="middle" fill="#141413" fontSize="16.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <text x="119" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   系统派单
                 </text>
                 <text x="119" y="178" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
@@ -427,7 +427,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 <text x="365" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   02 · 优化中
                 </text>
-                <text x="365" y="155" textAnchor="middle" fill="#141413" fontSize="16.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <text x="365" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   系统审核
                 </text>
                 <text x="365" y="178" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
@@ -450,14 +450,14 @@ export const AgentCloudShieldSection: React.FC = () => {
                 复核
               </text>
 
-              {/* 03 人工审核 (x=522..722, cy=146) */}
+              {/* 03 人工初审 (x=522..722, cy=146) */}
               <g>
                 <rect x="522" y="96" width="200" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                 <text x="622" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   03 · 已上线
                 </text>
-                <text x="622" y="155" textAnchor="middle" fill="#141413" fontSize="16.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  人工审核
+                <text x="622" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                  人工初审
                 </text>
                 <text x="622" y="178" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                   线上留痕 · 补齐原始数据
@@ -496,12 +496,12 @@ export const AgentCloudShieldSection: React.FC = () => {
                 <text x="1119" y="48" textAnchor="middle" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   佣金审核通过
                 </text>
-                <text x="1119" y="70" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+                <text x="1119" y="70" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                   线上明细留痕可回查
                 </text>
               </g>
 
-              {/* 网关(系统高危 / 人工放行) -> 04 佣金复审 (虚线，待 02 达标启用) */}
+              {/* 网关(系统高危 / 人工放行) -> 04 人工复审 (虚线，待 02 达标启用) */}
               <line x1="930" y1="146" x2="996" y2="146" stroke="#52504c" strokeWidth="1" strokeDasharray="5 3" />
               <polygon points="995.5,143 1002,146 995.5,149" fill="#52504c" />
               <text x="963" y="135" textAnchor="middle" fill="#52504c" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
@@ -513,10 +513,10 @@ export const AgentCloudShieldSection: React.FC = () => {
                 <text x="1119" y="128" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   04 · 待启动
                 </text>
-                <text x="1119" y="155" textAnchor="middle" fill="#141413" fontSize="16.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  佣金复审
+                <text x="1119" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                  人工复审
                 </text>
-                <text x="1119" y="178" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+                <text x="1119" y="178" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                   系统高危 · 人工放行 → 独立复审
                 </text>
               </g>
@@ -533,7 +533,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                   比对偏差样本用于特征调优 → 持续校准 02 规则权重与特征维度
                 </text>
                 <text x="760" y="295" textAnchor="start" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  → 准确率达标后启动 04 佣金复审
+                  → 准确率达标后启动 04 人工复审
                 </text>
               </g>
             </svg>
@@ -630,7 +630,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
           problems={{
             summary:
-              "过去线下人工分单易形成固定人员对接同一代理线，且改派缺少权限约束与记录，存在熟人照顾与违规隐患。",
+              "过去线下人工分单易形成固定人员对接同一代理线，且改派缺少权限约束与记录，存在[[熟人照顾与违规隐患]]。",
             points: [],
           }}
           strategies={{
@@ -675,11 +675,11 @@ export const AgentCloudShieldSection: React.FC = () => {
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#262523]">
                 <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
                   <AgentHarveyBall status={2} size={13} />
-                  <span>成熟（已上线）</span>
+                  <span>成熟</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-[#141413]">
                   <AgentHarveyBall status={1} size={13} />
-                  <span>可优（补齐中）</span>
+                  <span>可优</span>
                 </span>
               </div>
             </div>
@@ -698,7 +698,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               <div className="flex flex-col">
                 <div className="py-2.5 pr-4 border-b border-[#141413] flex items-baseline justify-between gap-2">
                   <span className="text-[13px] font-semibold text-[#141413] tracking-[0.04em]">
-                    识别维度（01–05）
+                    识别维度
                   </span>
                 </div>
 
@@ -837,7 +837,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                           </span>
                         </div>
                         <p className="text-[13px] text-[#52504c] leading-[1.58]">
-                          {item.desc}
+                          {highlightNumbers(item.desc)}
                         </p>
                       </div>
                     );
@@ -849,10 +849,10 @@ export const AgentCloudShieldSection: React.FC = () => {
         </div>
       </section>
 
-      {/* ==================== 3.4 人工审核 ==================== */}
+      {/* ==================== 3.4 人工初审 ==================== */}
       <section id="section-3.4" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="3.4 人工审核"
+          title="3.4 人工初审"
           rightContent={<SectionTrail nodes={AGENT_CLOUD_SHIELD_NODES} currentIndex={3} />}
         />
 
@@ -864,7 +864,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
           problems={{
             summary:
-              "原线下逐个抄录代理下级风控明细并于月底汇总，耗时长、难回查；线上审核数据不全，需另用 Excel 补数。",
+              "原线下逐个抄录代理下级风控明细并于月底汇总，[[耗时长、难回查]]；线上审核数据不全，需另用 [[Excel 补数]]。",
             points: [],
           }}
           strategies={{
@@ -877,10 +877,10 @@ export const AgentCloudShieldSection: React.FC = () => {
         <AgentManualAuditExhibit />
       </section>
 
-      {/* ==================== 3.5 佣金复审 ==================== */}
+      {/* ==================== 3.5 人工复审 ==================== */}
       <section id="section-3.5" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="3.5 佣金复审"
+          title="3.5 人工复审"
           rightContent={<SectionTrail nodes={AGENT_CLOUD_SHIELD_NODES} currentIndex={4} />}
         />
 
@@ -892,12 +892,12 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
           problems={{
             summary:
-              "漏审、错放或人为违规放行等问题仅靠人工抽查难以及时发现，缺少机审与人审的独立比对复审机制。",
+              "漏审、错放或人为违规放行等问题仅靠人工抽查[[难以及时发现]]，缺少机审与人审的[[独立比对复审机制]]。",
             points: [],
           }}
           strategies={{
             summary:
-              "建立[[机审与人审逐单比对网关]]，系统判高危而人工放行的订单自动转入佣金复审，偏差样本同步回流校准规则。",
+              "建立[[机审与人审逐单比对网关]]，系统判高危而人工放行的订单自动转入人工复审，偏差样本同步回流校准规则。",
             points: [],
           }}
         />
@@ -996,7 +996,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             <div className="space-y-3 tabular-nums">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="text-[14.5px] font-bold text-[#141413]">
-                  打负识别核心维度（五维交叉印证）
+                  打负识别核心维度
                 </span>
                 <span className="text-[13.5px] text-[#52504c]">
                   单一特征易误杀，须五项维度交叉印证
@@ -1036,7 +1036,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                     代理打负异常评分
                   </div>
                   <p className="text-[13.5px] text-[#52504c] leading-[1.64]">
-                    {highlightNumbers("高度可疑组合[[转入人工专审复核]]，并用于[[特征权重校准]]，达标后纳入日常机审与预警。")}
+                    {highlightNumbers("高度可疑组合[[转入人工复审]]，并用于[[特征权重校准]]，达标后纳入日常机审与预警。")}
                   </p>
                 </div>
               </div>

@@ -37,7 +37,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
                   label: "地区倾向",
                   tone: "accent",
                   content: highlightNumbers(
-                    "非必要不招中国籍，优先招聘[[马来西亚、台湾]]等中文沟通良好的华裔人员。"
+                    "非必要不招中国籍，优先招聘[[马来西亚、台湾]]等中文沟通流利的华裔人员。"
                   ),
                 },
                 {

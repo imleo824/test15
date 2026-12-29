@@ -202,7 +202,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         </div>
 
         <p className="text-[15px] text-[#262523] leading-[1.72] pt-1">
-          {highlightNumbers("波动主因：Q3 杯赛拉新推高人头费拦截至 625.8 万并集中清查 MK 真人代理佣金冲高，Q4 随代理云盾上线[[明显回落]]。")}
+          {highlightNumbers("波动主因：Q3 杯赛拉新推高人头费拦截至 625.8 万并集中清查 MK 真人代理佣金冲高，Q4 随代理云盾上线[[回落]]。")}
         </p>
       </div>
 

@@ -39,7 +39,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       {
         ref: "02",
         name: "凭单临时查询",
-        detail: "平时无权，[[接单临时开通、完结即收回]]（待工单全覆盖后启用）。",
+        detail: "平时无权，[[接单临时开通、完结即收回]]，待工单全覆盖后启用。",
         isPending: true,
       },
     ],
@@ -56,7 +56,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       {
         ref: "01",
         name: "分散信息集中隔离",
-        detail: "推进[[敏感信息隔离]]（风控已隔离）、多页面归拢管控，并统一财务中台等独立系统标准。",
+        detail: "推进[[风控敏感信息隔离]]、多页面归拢管控，并统一财务中台等独立系统标准。",
         isCore: true,
       },
       {
@@ -67,7 +67,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       {
         ref: "03",
         name: "半脱敏展示收紧",
-        detail: "对风控信息、手机、卡号、姓名等[[半脱敏展示收紧]]，降低结合线索拼凑还原的风险。",
+        detail: "停止非授权场景下的风控、手机、卡号及姓名局部位数回显，防范[[结合线索拼凑还原]]。",
       },
     ],
     surfaceClass: "bg-[#fcfcfb] border-[#d6d3cc] border-t-2 border-t-[#52504c]",

@@ -43,7 +43,7 @@ export const SpecialProjectsSection: React.FC = () => {
                 {
                   code: "02",
                   label: "隐形关联",
-                  text: "引入[[隐形关联策略]]，依托 A 系 + B 系大数据进行及时分析，锁定表面零关联的[[潜在同伙账号]]。",
+                  text: "引入[[隐形关联策略]]，依托 A 系 + B 系大数据实时分析，锁定表面零关联的[[潜在同伙账号]]。",
                 },
               ],
             }}
@@ -64,19 +64,19 @@ export const SpecialProjectsSection: React.FC = () => {
           <CloudShieldReportSection
             introBrief={
               <SubsectionBriefStrip
-                outcomes={{
-                  summary:
-                    "[[已上线]]：单页七维会员云盾报告已投用，统一人工审单标准并同步支撑全平台风险评估。",
-                  points: [],
-                }}
                 problems={{
                   summary:
-                    "过去审核需在资料、账变、租卖、输赢、关联、红利与风控标签等多页反复切换核查，耗时长且易漏项。",
+                    "此前审核需在资料、账变、租卖、输赢、关联、红利与风控标签等多页反复切换，[[耗时长且易漏项]]。",
                   points: [],
                 }}
                 strategies={{
                   summary:
-                    "替代过去跨资料、账变、输赢、关联、红利、标签等多页切换核查：输入账号即生成[[七维单页汇总报告]]并配逐项勾选，统一人工审单标准并支撑全平台风险评估。",
+                    "输入账号自动生成[[七维单页汇总报告]]，配套逐项核查勾选清单。",
+                  points: [],
+                }}
+                outcomes={{
+                  summary:
+                    "[[已上线]]：单页报告已投用，统一人工审单标准并支撑全平台风险评估。",
                   points: [],
                 }}
               />

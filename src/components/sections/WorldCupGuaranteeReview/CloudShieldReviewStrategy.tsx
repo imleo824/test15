@@ -19,7 +19,7 @@ const triggerTracks: ReviewTriggerTrack[] = [
     basis:
       "初审通过后，系统判为「高风险」且「盈利多或红利高」的订单[[转入复审]]。",
     goal:
-      "二次审核通过后方可出款；发现异常则[[挂起并转二审]]处理。",
+      "二次审核通过后方可出款；发现异常则[[挂起并转二次复核]]裁定。",
   },
   {
     index: "02",
@@ -50,7 +50,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "26 Q4 高危挽损率达 [[18.6%]]；复审结果仅通过或[[挂起]]，挂起后再判定通过或拒绝（拒绝即放款前截停），并纳入质检考核与周度复盘。",
+          summary: "26 Q4 高危挽损率达 [[18.6%]]；复审结果仅通过或[[挂起]]，挂起后再裁定通过或拒绝，并纳入质检考核与周度复盘。",
           points: [],
         }}
       />
@@ -129,7 +129,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             <h4>复审核心流程</h4>
           </div>
           <span className="text-[13px] sm:text-[14px] text-[#52504c]">
-            {highlightNumbers("承接 03 初审通过 → 复审策略网关 → 双人交叉核验（Q4 高危拦截挽损率 [[18.6%]]）")}
+            {highlightNumbers("承接 03 初审通过 → 复审策略 → 双人核验 · Q4 挽损率 [[18.6%]]")}
           </span>
         </div>
 
@@ -289,7 +289,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             </p>
             <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.64]">
               {highlightNumbers(
-                "切换门槛：持续复盘命中复审的订单，当确认违规的玩家占比（[[违规识别准确率]]）稳定达到 [[≥ 70%]] 后，系统直接强制挂起命中单并转高级别角色处置，逐步释放人工复审与事后质检投入。"
+                "切换门槛：命中复审单的[[违规识别准确率]]稳定达到 [[≥ 70%]] 后，系统直接强制挂起并转高级别角色处置。"
               )}
             </p>
           </div>
@@ -303,7 +303,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   <span>阶段 01 · 过去</span>
                   <span>已经损失</span>
                 </div>
-                <div className="text-[21px] font-bold text-[#52504c] tracking-tight leading-tight pt-0.5">
+                <div className="text-[20px] xl:text-[22px] font-bold text-[#52504c] tracking-tight leading-tight pt-0.5">
                   单一事后质检
                 </div>
                 <p className="text-[13.5px] text-[#52504c] leading-[1.58]">
@@ -341,7 +341,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   <span>阶段 02 · 当前</span>
                   <span>挽回损失</span>
                 </div>
-                <div className="text-[20px] xl:text-[21px] font-bold text-[#141413] tracking-tight leading-tight pt-0.5 whitespace-normal sm:whitespace-nowrap">
+                <div className="text-[20px] xl:text-[22px] font-bold text-[#141413] tracking-tight leading-tight pt-0.5 whitespace-normal sm:whitespace-nowrap">
                   事前复审 + 事后质检
                 </div>
                 <p className="text-[13.5px] text-[#262523] leading-[1.58]">
@@ -388,7 +388,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   <span>阶段 03 · 长期目标</span>
                   <span>挽回损失 · 提升人效</span>
                 </div>
-                <div className="text-[22px] font-bold text-[#fcfcfb] tracking-tight leading-tight pt-0.5">
+                <div className="text-[20px] xl:text-[22px] font-bold text-[#fcfcfb] tracking-tight leading-tight pt-0.5">
                   事前拦截
                 </div>
                 <p className="text-[13.5px] text-[#edf2f7] leading-[1.58]">

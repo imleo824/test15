@@ -496,7 +496,7 @@ const coreConcepts: ConceptShiftItem[] = [
     name: "从单点救火，改为体系思维",
     fromLabel: "单点救火",
     toLabel: "体系思维",
-    problemTitle: "头痛医头、点状补漏只能应急，同类风险[[反复发生且难复用]]。",
+    problemTitle: "点状补漏只能应急，经验散落难以沉淀为[[可复用资产]]，同类风险反复发生。",
     whyPoints: [
       {
         num: "01",
@@ -510,12 +510,12 @@ const coreConcepts: ConceptShiftItem[] = [
       },
       {
         num: "03",
-        label: "能力难固化复用",
-        text: "应急多靠临时人工盯防，事后经验散落，[[难固化为制度与系统能力]]。",
+        label: "经验难沉淀为资产",
+        text: "应急多靠临时人工盯防，事后经验随人流失，[[无法沉淀为规则与系统资产]]。",
       },
     ],
     nowPractice:
-      "先拆解[[根源与整体架构]]，通过流程、规则、系统与稽查成体系治理，让同类问题[[少发生、可拦截、能复用]]。",
+      "体系思维的本质就是沉淀[[风控资产]]——从根源架构着手，把治理经验转化为可量化、可复用的[[流程规则、风控参数与系统能力]]。",
   },
 ];
 
@@ -532,7 +532,7 @@ const difficultyFactors = [
     dimension: "多站点运营",
     tag: "识别更难",
     highlight: "跨站多账号并行，关联识别难度更高",
-    body: "多站同时运营，同人在不同站点与账号间套利。相比单站模式，[[跨站核查难度与时长压力成倍上升]]，需额外解决跨站关联、数据割裂与规则口径统一问题。",
+    body: "多站同时运营，同人在不同站点与账号间套利。相比单站模式，[[跨站核查难度与耗时压力更高]]，需额外解决跨站关联、数据割裂与规则口径统一问题。",
   },
   {
     index: "03",
@@ -556,7 +556,7 @@ export const AnnualSummarySection: React.FC = () => {
       {/* 0.1 年初：推动四个理念变化 — 两栏转型过渡账本（理念转型与现在做法合一 | 为什么变） */}
       <div id="section-0.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="0.1 年初理念升级"
+          title="0.1 年初理念变化"
           rightContent={<SectionTrail nodes={ANNUAL_SUMMARY_NODES} currentIndex={0} />}
         />
 
@@ -718,10 +718,10 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-2.5">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-            {highlightNumbers("在高体量、多站点、场馆嵌套及多轨红利叠加环境下，全年完成减员并依托 Q4 云盾系统直出，带动[[人效、时长与质量同步改善]]，同时固化规则与流程资产。")}
+            {highlightNumbers("在高体量、多站点、场馆嵌套及多轨红利叠加环境下，全年完成减员并依托 Q4 云盾系统直出，带动[[人效、时长与质量同步改善]]，同时沉淀[[流程规则与风控参数资产]]。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
-            {highlightNumbers("注：后续仍需[[继续末位淘汰]]、[[出款前复审]]与[[强制统一审核流程]]，继续[[压降人工差错比例]]。")}
+            {highlightNumbers("后续仍需[[持续末位淘汰]]、[[出款前复审]]与[[统一审核流程]]，压降人工差错比例。")}
           </p>
         </div>
 
@@ -947,33 +947,33 @@ export const AnnualSummarySection: React.FC = () => {
         {/* 统计口径说明账本（仅保留单位与公式定义） */}
         <div className="report-exhibit-band space-y-2.5 bg-[#fcfcfb] tabular-nums">
           <div className="text-[13px] font-bold tracking-[0.04em] text-[#52504c]">
-            统计口径说明（变化与幅度列按未四舍五入原值计算，均为 Q4 较 Q1 对比）
+            统计口径说明
           </div>
           <dl className="border-t border-[#d6d3cc] divide-y divide-[#eeebe4] text-[13.5px] leading-[1.68]">
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">人数口径</dt>
               <dd className="text-[#52504c]">
                 {highlightNumbers(
-                  `单位：人。公式：期末在职人数 = 场地全职人数 + 外包在岗人数 + 远程在岗人数（统一按 Q1 期末 ${HEADCOUNT.q1} 人 → Q4 期末 ${HEADCOUNT.q4} 人统计，净减 [[${Math.abs(HEADCOUNT.netDelta)} 人]]；年初峰值曾达 ${HEADCOUNT.peak} 人）。`,
+                  `单位：人。期末在职 = 场地全职 + 外包 + 远程；Q1 期末 ${HEADCOUNT.q1} 人 → Q4 期末 ${HEADCOUNT.q4} 人，年初峰值 ${HEADCOUNT.peak} 人。`,
                 )}
               </dd>
             </div>
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">人效口径</dt>
               <dd className="text-[#52504c]">
-                {highlightNumbers("单位：单。公式：[[人均单量]] = 月均审核总单量 ÷ 期末在职总人数（分子含系统直出与人工审核单量，分母含全职、外包及远程人员）。")}
+                {highlightNumbers("单位：单。[[人均单量]] = 月均审核总单量 ÷ 期末在职总人数。")}
               </dd>
             </div>
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">时长口径</dt>
               <dd className="text-[#52504c]">
-                {highlightNumbers("单位：分。公式：[[单均时长]] = 系统直出占比 × 系统单均耗时 + 人工审核占比 × 人工基准耗时；[[人工均长]] = 人工初审环节单笔实测平均耗时（不含系统直出）。")}
+                {highlightNumbers("单位：分。[[单均时长]] = 直出与人工加权平均；[[人工均长]]仅含人工初审实测耗时。")}
               </dd>
             </div>
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">质量口径</dt>
               <dd className="text-[#52504c]">
-                {highlightNumbers("单位：差错比例为 %、差错金额为百万。公式：[[差错比例]] = 差错单数 ÷ 同期审核总单数 × 100%；[[差错金额]] = 同期差错涉及总金额（均按系统与人工合并全口径统计）。")}
+                {highlightNumbers("单位：% / 百万。按系统与人工合并全口径统计。")}
               </dd>
             </div>
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">

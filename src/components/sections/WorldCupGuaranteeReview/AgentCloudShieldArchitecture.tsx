@@ -4,8 +4,8 @@ import { highlightNumbers } from "./utils";
 const agentProcessNodes = [
   { step: "01", name: "系统派单", pending: false },
   { step: "02", name: "系统审核", pending: false },
-  { step: "03", name: "人工审核", pending: false },
-  { step: "04", name: "佣金复审", pending: true },
+  { step: "03", name: "人工初审", pending: false },
+  { step: "04", name: "人工复审", pending: true },
 ];
 
 const agentStrategyPillars = [
@@ -22,7 +22,7 @@ const agentStrategyPillars = [
   {
     ref: "03",
     name: "复审策略",
-    detail: "机审高危却人工放行自动转入佣金复审，[[待机审达标后启动]]",
+    detail: "机审高危却人工放行自动转入人工复审，[[待机审达标后启动]]",
   },
   {
     ref: "04",

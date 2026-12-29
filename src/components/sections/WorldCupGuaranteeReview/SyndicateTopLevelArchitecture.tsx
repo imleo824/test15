@@ -220,7 +220,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                     <text x="417" y="52" textAnchor="middle" fill="#52504c" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
 
                     <text x="280" y="99" textAnchor="middle" fill="#52504c" fontSize="13.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
-                      硬件与资金 0 重合（设备 / IP / 卡 / 币全隔离）
+                      设备 / IP / 卡 / 币全隔离
                     </text>
 
                     {/* 下沉提取虚线 */}

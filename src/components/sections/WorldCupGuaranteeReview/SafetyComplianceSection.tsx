@@ -60,14 +60,14 @@ const safetyOutcomes: ConciseStageBlock = {
       label: "信息管理",
       status: "主体完成",
       statusTone: "done",
-      text: "敏感信息隔离（风控已隔离）、多页面归拢管控、页面调权与半脱敏收紧已完成；[[财务中台等跨系统统一开发中]]。",
+      text: "风控敏感信息隔离、多页面归拢、页面调权与半脱敏收紧已完成；[[财务中台等跨系统统一开发中]]。",
     },
     {
       code: "L2",
       label: "流转管控",
       status: "日常运行",
       statusTone: "done",
-      text: `已关停 ${SECURITY_METRICS.l2RedundantGroups}冗余群，[[${SECURITY_METRICS.l2TotalWorkflows} 项线下流程]]全治理（${SECURITY_METRICS.l2TicketCount} 项高敏转工单、${SECURITY_METRICS.l2CancelCount} 项取消、${SECURITY_METRICS.l2AutoUnlockCount} 项自动解锁）。`,
+      text: `已关停 ${SECURITY_METRICS.l2RedundantGroups}冗余群，[[${SECURITY_METRICS.l2TotalWorkflows} 项线下流程]]全治理：${SECURITY_METRICS.l2TicketCount} 项高敏转工单、${SECURITY_METRICS.l2CancelCount} 项取消、${SECURITY_METRICS.l2AutoUnlockCount} 项自动解锁。`,
     },
     {
       code: "L3",
@@ -97,7 +97,7 @@ interface SafetyScorecard {
 const safetyScorecards: SafetyScorecard[] = [
   {
     index: "01",
-    title: "信息防护（收敛防漏）",
+    title: "信息防护",
     accentClass: "text-[#1a365d]",
     headline: SECURITY_METRICS.exportDeltaPct,
     rows: [
@@ -112,7 +112,7 @@ const safetyScorecards: SafetyScorecard[] = [
   },
   {
     index: "02",
-    title: "操作控制（错派压降）",
+    title: "操作控制",
     accentClass: "text-[#1a365d]",
     headline: SECURITY_METRICS.bonusTypeDeltaPct,
     rows: [
@@ -131,7 +131,7 @@ const safetyScorecards: SafetyScorecard[] = [
   },
   {
     index: "03",
-    title: "独立稽查（挽损止损）",
+    title: "独立稽查",
     accentClass: "text-[#141413]",
     headline: SECURITY_METRICS.totalRecoveryU,
     rows: [
@@ -146,7 +146,7 @@ const safetyScorecards: SafetyScorecard[] = [
         value: `${SECURITY_METRICS.disciplinePeople} 人 / ${SECURITY_METRICS.disciplineU}`,
       },
     ],
-    note: "敏感组日巡高敏操作，稽查组覆盖办公监控、忠诚度测试与 IM 告警，发现即按规处理。",
+    note: "敏感组[[日巡高敏操作]]，稽查组覆盖[[办公监控、忠诚度测试与 IM 告警]]，发现即按规处理。",
   },
 ];
 
@@ -160,7 +160,7 @@ interface SafetyTrendPanel {
 const safetyTrendPanels: SafetyTrendPanel[] = [
   {
     index: "01",
-    title: `数据导出两季连降 30.2%（55,017 → 38,400 次）`,
+    title: `数据导出两季连降 30.2%`,
     accentClass: "text-[#1a365d]",
     quarterlyTrend: {
       unit: "次",
@@ -344,7 +344,7 @@ export const SafetyComplianceSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "此前仅控「能看哪些功能模块」，未校验会员归属，开通权限即可查询全站会员。",
+            summary: "此前仅控「[[能看哪些功能模块]]」，未校验会员归属，开通权限即可[[查询全站会员]]。",
             points: [],
           }}
           strategies={{
@@ -376,7 +376,7 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           problems={{
             summary:
-              "敏感信息与普通业务混放、分散多页面且独立系统标准脱节；局部存在半脱敏回显与页面权限冗余风险。",
+              "敏感信息与普通业务混放、分散多页面且独立系统标准脱节；局部存在[[半脱敏回显与页面权限冗余风险]]。",
             points: [],
           }}
           strategies={{
@@ -403,12 +403,12 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           problems={{
             summary:
-              "高敏审批原长期依赖外部群聊与截图流转，既滋生大量无效群单，又存在信息外泄与难以溯源风险。",
+              "高敏审批原长期依赖外部群聊与截图流转，既滋生大量无效群单，又存在[[信息外泄与难以溯源风险]]。",
             points: [],
           }}
           strategies={{
             summary:
-              "分类关停冗余群并从源头自动解锁减单，将 7 项高敏业务全量转入[[后台工单留痕审批]]，低敏项核对取消或自动解锁。",
+              `分类关停冗余群并从源头自动解锁减单，将 ${SECURITY_METRICS.l2TicketCount} 项高敏业务全量转入[[后台工单留痕审批]]，低敏项核对取消或自动解锁。`,
             points: [],
           }}
         />
@@ -425,7 +425,7 @@ export const SafetyComplianceSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "必须保留权限的核心岗位仍存在利用职务之便违规操作风险。",
+            summary: "必须保留权限的核心岗位仍存在[[利用职务之便违规操作风险]]。",
             points: [],
           }}
           strategies={{
@@ -433,7 +433,7 @@ export const SafetyComplianceSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: `敏感操作纳入日巡且监测范围内未发现泄露，全年稽查处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损罚没 [[${SECURITY_METRICS.totalRecoveryU}]]；红利流水错派待增设发前二次校验。`,
+            summary: `敏感操作纳入日巡且[[监测范围内未发现泄露]]，全年稽查处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损罚没 [[${SECURITY_METRICS.totalRecoveryU}]]；红利流水错派待增设[[发前二次校验]]。`,
             points: [],
           }}
         />

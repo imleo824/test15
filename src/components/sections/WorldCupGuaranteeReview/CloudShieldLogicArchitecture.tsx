@@ -138,7 +138,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
             云盾审核三层架构
           </span>
           <span className="text-[13px] font-semibold text-[#1a365d]">
-            体系化架构 · 自底向上支撑 · 自顶向下执行
+            三层协同 · 底层数据支撑规则，上层流程闭环执行
           </span>
         </div>
       </div>

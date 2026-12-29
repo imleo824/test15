@@ -40,7 +40,7 @@ const dispatchDimensions: DispatchDimension[] = [
     index: "03",
     side: "订单侧",
     name: "专长定向",
-    weightNote: "体育 100% 专审",
+    weightNote: "体育单定向专审",
     rule: "体育等高专业度玩法单[[定向派体育专审组]]，降低误判率。",
   },
   {
@@ -122,7 +122,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "高危及体育单 [[100% 定向专审]]，严控单人负载上限并防同人连审，兼顾审核质量与处理效率。",
+          summary: "高危单优先骨干及绩优人员，体育单[[定向派专审组]]，严控单人负载上限并防同人连审，兼顾审核质量与处理效率。",
           points: [],
         }}
       />
@@ -160,7 +160,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                 <div className="text-[20px] font-bold text-[#141413] mt-1 leading-none">
                   100.0%
                 </div>
-                <div className="text-[11.5px] text-[#66635e] mt-1.5 leading-none">
+                <div className="text-[12px] text-[#66635e] mt-1.5 leading-none">
                   全量提款进单
                 </div>
               </div>
@@ -242,17 +242,17 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                       {dispatchDimensions
                         .filter((d) => d.side === "订单侧")
                         .map((dim) => (
-                          <div key={dim.index} className="py-2 space-y-0.5">
+                          <div key={dim.index} className="py-2.5 space-y-1">
                             <div className="flex items-baseline justify-between gap-2">
                               <span className="text-[13px] font-bold text-[#141413]">
                                 <span className="text-[#1a365d] mr-1">{dim.index}</span>
                                 {dim.name}
                               </span>
-                              <span className="text-[11.5px] font-semibold text-[#1a365d] whitespace-nowrap">
+                              <span className="text-[12px] font-semibold text-[#1a365d] whitespace-nowrap">
                                 {highlightNumbers(dim.weightNote)}
                               </span>
                             </div>
-                            <p className="text-[12px] text-[#52504c] leading-[1.45]">
+                            <p className="text-[12px] text-[#52504c] leading-[1.48]">
                               {highlightNumbers(dim.rule)}
                             </p>
                           </div>
@@ -274,7 +274,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                       <span>人员侧供给（04–05）</span>
                       <span className="font-normal text-[#66635e]">全职专岗池</span>
                     </div>
-                    <div className="divide-y divide-[#ebe8e1] flex-1 flex flex-col justify-around">
+                    <div className="divide-y divide-[#ebe8e1] flex-1 flex flex-col justify-between">
                       {dispatchDimensions
                         .filter((d) => d.side === "人员侧")
                         .map((dim) => (
@@ -284,7 +284,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                                 <span className="text-[#52504c] mr-1">{dim.index}</span>
                                 {dim.name}
                               </span>
-                              <span className="text-[11.5px] font-semibold text-[#141413] whitespace-nowrap">
+                              <span className="text-[12px] font-semibold text-[#141413] whitespace-nowrap">
                                 {highlightNumbers(dim.weightNote)}
                               </span>
                             </div>
@@ -319,7 +319,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                     体育专审组
                   </div>
                   <div className="text-[12px] font-medium text-[#1a365d] leading-snug">
-                    100% 定向 · 跳过同人连审
+                    定向派单 · 跳过同人连审
                   </div>
                 </div>
                 <div className="border border-[#d6d3cc] bg-[#fcfcfb] px-4 py-3 flex flex-col justify-center gap-1">
@@ -380,7 +380,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               <div className="pt-2 border-t border-[#ebe8e1] grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12.5px]">
                 <div className="border border-[#ebe8e1] px-2.5 py-1.5">
                   <span className="font-bold text-[#141413]">体育专审组：</span>
-                  <span className="text-[#52504c]">100% 定向 · 跳过同人连审</span>
+                  <span className="text-[#52504c]">定向派单 · 跳过同人连审</span>
                 </div>
                 <div className="border border-[#ebe8e1] px-2.5 py-1.5">
                   <span className="font-bold text-[#141413]">常规全职池：</span>

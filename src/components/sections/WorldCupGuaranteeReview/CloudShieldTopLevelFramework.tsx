@@ -17,7 +17,7 @@ const coreProcessRows = [
     stage: "系统审核",
     status: "重构" as const,
     before: "仅按金额门槛转人工、无风险评分，人工跨多个三方后台逐笔核查",
-    now: `${ASSETS.rulesQ4} 条规则、${ASSETS.paramsQ4} 项参数自动算分并直连场馆，[[低风险自动放行]]，超线或高危转人工（10 分钟内完结）`,
+    now: `${ASSETS.rulesQ4} 条规则、${ASSETS.paramsQ4} 项参数自动算分并直连场馆，[[低风险自动放行]]，超线或高危转人工`,
   },
   {
     id: "03",
@@ -402,16 +402,16 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             {/* ==================== 第六步：06 复盘校准节点 (主流程下方独立节点，无连线穿插) ==================== */}
             <g>
               <rect x="24" y="352" width="1684" height="62" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <text x="52" y="388" textAnchor="start" fill="#1a365d" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="56" y="388" textAnchor="start" fill="#1a365d" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 06 复盘校准
               </text>
-              <text x="245" y="388" textAnchor="start" fill="#141413" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <text x="248" y="388" textAnchor="start" fill="#141413" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 每周 500+ 通过 / 拒绝 / 预警样本回溯归因
               </text>
-              <text x="745" y="388" textAnchor="start" fill="#52504c" fontSize="14" fontFamily="var(--font-sans, sans-serif)">
+              <text x="772" y="388" textAnchor="start" fill="#52504c" fontSize="14" fontFamily="var(--font-sans, sans-serif)">
                 → 动态校准风险分阈值、派单权重与新套利特征
               </text>
-              <text x="1275" y="388" textAnchor="start" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1308" y="388" textAnchor="start" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 → 灰度验证并同步更新 01–05 规则
               </text>
             </g>
@@ -422,7 +422,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
         <div className="lg:hidden bg-[#fcfcfb] divide-y divide-[#ebe8e1]">
           <div className="p-4">
             <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">01 预警上标</div>
-            <div className="text-[15px] font-bold text-[#141413] mt-0.5">提款前自动打标（超额、野鸡等）</div>
+            <div className="text-[15px] font-bold text-[#141413] mt-0.5">提款前自动打标</div>
           </div>
 
           <div className="p-4 flex items-center gap-3">
@@ -444,8 +444,8 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             </div>
             <div className="grid grid-cols-2 gap-3 text-[14px]">
               <div>
-                <span className="text-[#52504c]">通过（低风险）</span>
-                <div className="font-bold text-[#1a365d] mt-0.5">→ 自动通过放行</div>
+                <span className="text-[#52504c]">通过</span>
+                <div className="font-bold text-[#1a365d] mt-0.5">→ 自动放行</div>
               </div>
               <div>
                 <span className="text-[#52504c]">转人工</span>
@@ -455,7 +455,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </div>
 
           <div className="p-4 space-y-2">
-            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">派单策略（五维动态匹配）→ 03 人工初审</div>
+            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">派单策略 → 03 人工初审</div>
             <div className="grid grid-cols-2 gap-3 text-[14px]">
               <div>
                 <span className="text-[#52504c]">初审拒绝</span>
@@ -469,7 +469,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </div>
 
           <div className="p-4 space-y-2">
-            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">复审策略 → 04 人工复审（100% 工单留痕）</div>
+            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">复审策略 → 04 人工复审</div>
             <div className="grid grid-cols-2 gap-3 text-[14px]">
               <div>
                 <span className="text-[#52504c]">无需复审 / 复审通过</span>
@@ -477,20 +477,20 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               </div>
               <div>
                 <span className="text-[#52504c]">复审挂起</span>
-                <div className="font-bold text-[#141413] mt-0.5">→ 挂起（判定通过 / 拒绝）</div>
+                <div className="font-bold text-[#141413] mt-0.5">→ 挂起后裁定通过 / 拒绝</div>
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:gap-x-6 divide-[#ebe8e1] text-[14px]">
             <div className="py-4 sm:pr-2 space-y-1">
-              <div className="font-bold text-[#1a365d]">05 违规预警（放行后）</div>
+              <div className="font-bold text-[#1a365d]">05 违规预警</div>
               <div className="text-[#141413] font-semibold">违规策略 → 稽查组</div>
-              <div className="text-[#52504c]">一般操作偏差：警告记档；确认违规：风控处理（扣款 / 禁用）</div>
+              <div className="text-[#52504c]">一般偏差警告记档；确认违规扣款或禁用</div>
             </div>
             <div className="py-4 sm:pl-2 space-y-1">
-              <div className="font-bold text-[#141413]">06 复盘校准（每周更新）</div>
-              <div className="text-[#262523]">每周 500+ 线上样本回溯校准</div>
+              <div className="font-bold text-[#141413]">06 复盘校准</div>
+              <div className="text-[#262523]">每周 500+ 样本回溯校准</div>
               <div className="text-[#1a365d] font-semibold">同步写回更新 01–05 规则</div>
             </div>
           </div>

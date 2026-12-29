@@ -49,11 +49,11 @@ const cloudShieldOutcomes: ConciseStageBlock = {
   points: [
     {
       label: "策略需求",
-      text: "覆盖 7×17 规则与策略调优（年度提报与上线数待补录）",
+      text: "覆盖 7×17 规则与策略调优 · 待补录",
     },
     {
       label: "安全需求",
-      text: "覆盖权限隔离、脱敏与留痕（年度提报与上线数待补录）",
+      text: "覆盖权限隔离、脱敏与留痕 · 待补录",
     },
   ],
   pointsLayout: "rows",
@@ -78,7 +78,7 @@ interface OutcomeScorecard {
 const outcomeScorecards: OutcomeScorecard[] = [
   {
     index: "01",
-    title: "人效（人均承载提升）",
+    title: "人效",
     accentClass: "text-[#1a365d]",
     headline: PER_CAPITA_ORDERS.pct,
     rows: [
@@ -97,7 +97,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
   },
   {
     index: "02",
-    title: "时长（客户体验提升）",
+    title: "时长",
     accentClass: "text-[#1a365d]",
     headline: "-96.9%",
     rows: [
@@ -108,7 +108,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
   },
   {
     index: "03",
-    title: "质量（差错整体下降）",
+    title: "质量",
     accentClass: "text-[#1a365d]",
     headline: QUALITY_METRICS.ratePct,
     rows: [
@@ -127,10 +127,10 @@ const outcomeScorecards: OutcomeScorecard[] = [
   },
   {
     index: "04",
-    title: "资产（规则与流程）",
+    title: "资产",
     accentClass: "text-[#141413]",
     headline: `${ASSETS.rulesQ4} 规则 · ${ASSETS.paramsQ4} 参数`,
-    headlineSizeClass: "text-[18px] xl:text-[19.5px]",
+    headlineSizeClass: "text-[17.5px] xl:text-[19.5px] whitespace-nowrap",
     rows: [
       { label: "流程改造", delta: "线上流转", value: "6 环节全线上" },
       {
@@ -143,7 +143,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
   },
   {
     index: "05",
-    title: "灵活（后台动态调参）",
+    title: "灵活",
     accentClass: "text-[#141413]",
     headline: "实时生效",
     headlineSizeClass: "text-[22px] xl:text-[24px]",
@@ -193,12 +193,12 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                         <span className="leading-snug">{card.title}</span>
                       </div>
 
-                      <div className="min-h-[34px] flex items-baseline">
+                      <div className="min-h-[36px] flex items-baseline">
                         <span
                           className={`font-bold leading-none tracking-tight ${
                             card.headlineSizeClass
                               ? `${card.headlineSizeClass} xl:whitespace-nowrap`
-                              : "text-[24px] xl:text-[26px] whitespace-nowrap"
+                              : "text-[22px] xl:text-[24px] whitespace-nowrap"
                           } ${card.accentClass}`}
                         >
                           {card.headline}
@@ -239,13 +239,13 @@ export const SystemAuditEvolutionSection: React.FC = () => {
       {/* 2.1 会员云盾：审核流程 */}
       <CloudShieldTopLevelFramework />
 
-      {/* 2.2 会员云盾：人工初审 */}
+      {/* 2.2 会员云盾：系统审核 */}
       <CloudShieldCoverageMatrix />
 
       {/* 2.3 会员云盾：系统派单 */}
       <CloudShieldDispatchStrategy />
 
-      {/* 2.4 会员云盾：人工审核 */}
+      {/* 2.4 会员云盾：人工初审 */}
       <AuditOverviewSection />
 
       {/* 2.5 会员云盾：人工复审 */}

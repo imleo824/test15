@@ -238,12 +238,12 @@ export const ReportChartCard: React.FC<{
       <div className={bodyHeight ? "flex flex-col min-w-0" : "flex-1 flex flex-col min-h-0 min-w-0"}>
         <div className="report-chart-card-head">
           <div className="min-w-0">
-            <span className="text-[16px] sm:text-[17.5px] font-bold text-[#141413] leading-snug block">{title}</span>
+            <span className="text-[16px] sm:text-[18px] font-bold text-[#141413] leading-snug block">{title}</span>
             {subtitle && <p className="text-[13px] sm:text-[13.5px] text-[#52504c] font-normal mt-0.5">{subtitle}</p>}
           </div>
           <div className="flex items-baseline gap-2.5 shrink-0">
             {badge}
-            {value && <strong className="text-xl sm:text-[24px] text-[#141413] font-bold tabular-nums tracking-tight">{value}</strong>}
+            {value && <strong className="text-[20px] sm:text-[24px] text-[#141413] font-bold tabular-nums tracking-tight">{value}</strong>}
           </div>
         </div>
 

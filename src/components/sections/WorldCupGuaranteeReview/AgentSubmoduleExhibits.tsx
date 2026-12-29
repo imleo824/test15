@@ -70,7 +70,7 @@ export const AgentDispatchExhibit: React.FC = () => {
             {/* 节点 1：连审隔离 */}
             <rect x="201" y="16" width="214" height="92" fill="#f5f3ef" stroke="#141413" strokeWidth="1" />
             <text x="308" y="39" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              01 · 连审隔离（不连审）
+              01 · 连审隔离
             </text>
             <text x="308" y="61" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               自动屏蔽上期经办人
@@ -92,7 +92,7 @@ export const AgentDispatchExhibit: React.FC = () => {
             {/* 节点 2：合格池随机派单 */}
             <rect x="460" y="16" width="236" height="92" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" />
             <text x="578" y="39" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              02 · 随机派单（系统分配）
+              02 · 随机派单
             </text>
             <text x="578" y="61" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               合格在岗池随机抽取
@@ -118,7 +118,7 @@ export const AgentDispatchExhibit: React.FC = () => {
             {/* 节点 4：派单落账 */}
             <rect x="743" y="28" width="213" height="68" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
             <text x="849.5" y="55" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              进入 03 人工审核队列
+              进入 03 人工初审队列
             </text>
             <text x="849.5" y="77" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
               初始派单轨迹自动记录
@@ -211,7 +211,7 @@ export const AgentDispatchExhibit: React.FC = () => {
 };
 
 /* -------------------------------------------------------------------------- */
-/*  3.4 人工审核                                                               */
+/*  3.4 人工初审                                                               */
 /* -------------------------------------------------------------------------- */
 
 const manualSpecs = [
@@ -241,7 +241,7 @@ export const AgentManualAuditExhibit: React.FC = () => {
       {/* 一、作业链路前后对照示意 */}
       <div className="space-y-2.5">
         <ReportSubmoduleHeader
-          title="人工审核工作台流转对照"
+          title="人工初审工作台流转对照"
         />
 
         <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] divide-y divide-[#ebe8e1]">
@@ -340,7 +340,7 @@ export const AgentManualAuditExhibit: React.FC = () => {
 };
 
 /* -------------------------------------------------------------------------- */
-/*  3.5 佣金复审                                                               */
+/*  3.5 人工复审                                                               */
 /* -------------------------------------------------------------------------- */
 
 export const AgentWarningGateExhibit: React.FC = () => {
@@ -349,7 +349,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
       {/* 一、双轨比对与复审机制图 */}
       <div className="space-y-2.5">
         <ReportSubmoduleHeader
-          title="高危放行佣金复审机制"
+          title="高危放行人工复审机制"
         />
 
         <div className="hidden md:block border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5">
@@ -357,7 +357,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
             viewBox="0 0 960 198"
             className="w-full h-auto block select-none"
             role="img"
-            aria-label="佣金复审机制图：02系统审核判定与03人工审核结果并行输入后逐单比对；待02系统审核达标后即可启动，对判定高危却人工放行的订单自动转入佣金复审，结论一致的正常归档，偏差样本回流用于校准规则。"
+            aria-label="人工复审机制图：02系统审核判定与03人工初审结果并行输入后逐单比对；待02系统审核达标后即可启动，对判定高危却人工放行的订单自动转入人工复审，结论一致的正常归档，偏差样本回流用于校准规则。"
           >
             {/* 输入一 */}
             <rect x="4" y="16" width="244" height="58" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" />
@@ -374,7 +374,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
               输入二 · 人工侧
             </text>
             <text x="126" y="140" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              03 人工审核实际结果
+              03 人工初审实际结果
             </text>
 
             {/* 汇入连线 */}
@@ -391,7 +391,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
               识别「判高危却放行」
             </text>
 
-            {/* 出口 1：触发佣金复审（待 02 系统审核达标后启动） */}
+            {/* 出口 1：触发人工复审（待 02 系统审核达标后启动） */}
             <path d="M 544 85 H 596 V 53 H 647" fill="none" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
             <polygon points="644,49.5 652,53 644,56.5" fill="#1a365d" />
             <text x="622" y="44" textAnchor="middle" fill="#1a365d" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
@@ -399,10 +399,10 @@ export const AgentWarningGateExhibit: React.FC = () => {
             </text>
             <rect x="652" y="22" width="304" height="62" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" strokeDasharray="5 3" />
             <text x="804" y="48" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              标记异常 → 佣金复审队列
+              标记异常 → 人工复审队列
             </text>
             <text x="804" y="69" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
-              02 系统审核达标后即可启动佣金复审
+              02 系统审核达标后即可启动人工复审
             </text>
 
             {/* 出口 2：一致结案 */}
@@ -437,7 +437,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
           </div>
           <div className="py-3 flex justify-between gap-3">
             <span className="font-bold text-[#1a365d]">03 分流处置</span>
-            <span className="text-[#52504c] text-right">高危放行转佣金复审；一致则归档</span>
+            <span className="text-[#52504c] text-right">高危放行转人工复审；一致则归档</span>
           </div>
           <div className="py-3 flex justify-between gap-3">
             <span className="font-bold text-[#52504c]">04 样本回流</span>

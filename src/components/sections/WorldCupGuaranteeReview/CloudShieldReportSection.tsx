@@ -466,7 +466,7 @@ export const CloudShieldReportSection: React.FC<{
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div className="flex flex-wrap items-baseline gap-2.5">
             <span className="text-[17px] font-bold text-[#141413]">云盾报告与核查说明</span>
-            <span className="text-[13.5px] text-[#52504c]">样张示例（可点击右侧勾选框试操作）</span>
+            <span className="text-[13.5px] text-[#52504c]">样张示例</span>
           </div>
           <div className="flex flex-wrap items-center gap-3 text-[13px] sm:text-[13.5px] text-[#52504c]">
             <span>

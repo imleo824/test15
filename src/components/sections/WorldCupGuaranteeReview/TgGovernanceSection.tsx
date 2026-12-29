@@ -127,7 +127,7 @@ export const TgGovernanceSection: React.FC = () => {
             <ReportSubmoduleHeader
               title="源头减单机制"
             />
-            <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
+            <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
               {sourceFixes.map((item) => (
                 <div
                   key={item.id}

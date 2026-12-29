@@ -23,7 +23,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             items={[
               { label: "业务规模", color: "#9c968c", shape: "dashed-line" },
               { label: "客观套利", color: "#141413", shape: "dashed-line" },
-              { label: "实际拦截（当前主线）", color: "#1a365d", shape: "line" },
+              { label: "实际拦截", color: "#1a365d", shape: "line" },
             ]}
           />
         </div>

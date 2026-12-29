@@ -455,7 +455,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               label: "质效同步",
               tone: "accent",
               content: highlightNumbers(
-                "直出提速的同时，系统差错率由 0.217% 降至 0.064%，累计压降 [[-0.153pp]]（降幅达 [[-70.5%]]），实现“提量降错”同步向好。"
+                "直出提速的同时，系统差错率由 26 Q1 的 0.217% 降至近期的 0.064%，累计压降 [[-0.153pp]]（[[-70.5%]]），实现“提量降错”同步向好。"
               ),
             },
             {
@@ -466,7 +466,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 <div className="space-y-2">
                   <p>
                     {highlightNumbers(
-                      `27 Q1–Q3 直出目标按 [[${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}]]（较近期再增 [[+13.0pp]] / +19.4%）推进，差错率每季再降 10% 至 [[${SYSTEM_RELEASE.q3SysErrPct}]]（再降 -26.6%）；[[越往后每提升 1 个百分点，难度呈指数级上升且误放风险极高]]，须依托周抽检严格控险，并非可随意放量提升。后续增量主要来自以下三项（均按理想极限值估算）：`
+                      `27 Q1–Q3 直出目标按 [[${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}]]（较近期再增 [[+13.0pp]] / +19.4%）推进，差错率每季再降 10% 至 [[${SYSTEM_RELEASE.q3SysErrPct}]]（再降 -26.6%）；[[越往后每提升 1 个百分点，难度呈指数级上升且误放风险极高]]，须依托周抽检严格控险。后续增量（按理想极限估算）主要来自三项：`
                     )}
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-4 pt-2 border-t border-[#e8e5de]">
@@ -476,7 +476,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                         <span className="text-[#1a365d] tabular-nums">极限约 5%</span>
                       </div>
                       <p className="text-[12.5px] text-[#52504c] leading-[1.5]">
-                        问题单可正常拦截，但部分正常单同步被误拦，优化拦截精度可释放约 5% 空间。
+                        精调拦截精度、减少正常单误拦，释放直出空间。
                       </p>
                     </div>
                     <div className="space-y-0.5">
@@ -485,7 +485,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                         <span className="text-[#1a365d] tabular-nums">极限约 5%</span>
                       </div>
                       <p className="text-[12.5px] text-[#52504c] leading-[1.5]">
-                        多年累积导致大量用户带有历史标签，精细化梳理与清理可释放约 5% 空间。
+                        排查并清理陈旧历史标签，减少无效拦截。
                       </p>
                     </div>
                     <div className="space-y-0.5">
@@ -494,7 +494,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                         <span className="text-[#1a365d] tabular-nums">极限约 5%</span>
                       </div>
                       <p className="text-[12.5px] text-[#52504c] leading-[1.5]">
-                        当前多站多账号占比极高，持续清理冗余关联链路可释放约 5% 空间。
+                        清理跨站多账号冗余关联链路，释放可直出单量。
                       </p>
                     </div>
                   </div>

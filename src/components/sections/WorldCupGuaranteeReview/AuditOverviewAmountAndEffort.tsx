@@ -296,7 +296,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       {/* 单一合并展图：标题居左、统一图例居右，下方左右双图保持原样并排 */}
       <div className="report-chart-card pt-2">
         <div className="report-chart-card-head lg:items-center">
-          <span className="text-[16px] sm:text-[17.5px] font-bold text-[#141413] leading-snug min-w-0">
+          <span className="text-[16px] sm:text-[18px] font-bold text-[#141413] leading-snug min-w-0">
             人工审单量、时长、差错率与拦截金额趋势
           </span>
           <div className="shrink-0">

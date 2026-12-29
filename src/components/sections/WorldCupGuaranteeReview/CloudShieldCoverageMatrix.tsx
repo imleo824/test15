@@ -360,7 +360,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           points: [],
         }}
         strategies={{
-          summary: `建立 [[7 类 × 17 维]]规则矩阵（${ASSETS.rulesQ4} 条规则、${ASSETS.paramsQ4} 项参数），同步覆盖 01–10 玩法作弊与 11–17 通用风险，实现低风险直出、高风险复核、[[强关联自动拦截]]。`,
+          summary: `建立 [[7 类 × 17 维]]规则矩阵（${ASSETS.rulesQ4} 条规则、${ASSETS.paramsQ4} 项参数），同步覆盖 01–10 玩法作弊与 11–17 通用及财务风险，实现低风险直出、高风险复核、[[强关联自动拦截]]。`,
           points: [],
         }}
         outcomes={{
@@ -369,7 +369,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           points: [
             {
               label: "系统差错率低",
-              text: `26 Q4 系统差错率仅为 ${QUALITY_METRICS.sysRateQ4.toFixed(3)}%。`,
+              text: `26 Q4 系统差错率仅为 [[${QUALITY_METRICS.sysRateQ4.toFixed(3)}%]]。`,
             },
             {
               label: "直出占比提高",
@@ -391,7 +391,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           <div className="report-thesis-rule space-y-2.5">
             <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
               {highlightNumbers(
-                "已覆盖主要常规套利特征；[[跨站、跨馆及无关联]]等边界场景仍需持续补齐。"
+                "已覆盖主要常规套利特征；[[跨站跨馆及体育藏分、电竞多钱]]等场景仍需持续补齐。"
               )}
             </p>
             <ReportBubbleList

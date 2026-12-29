@@ -341,7 +341,7 @@ export const PersonnelDistribution: React.FC = () => {
                   净减 {Math.abs(HEADCOUNT.netDelta)} 人
                 </span>
               </div>
-              <div className="flex items-baseline gap-2.5 min-h-[38px]">
+              <div className="flex items-baseline gap-2.5 min-h-[42px]">
                 <span className="text-[32px] xl:text-[36px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
                   {HEADCOUNT.netPct}
                 </span>
@@ -371,7 +371,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="border-t border-[#ebe8e1] pt-3 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                "外包 131、远程 19、低效 9 人[[有序清退]]，期末全员转为[[100% 场地全职]]在职。"
+                "外包 131、远程 19、低效 9 人[[有序清退]]，期末转为[[100% 场地全职]]。"
               )}
             </p>
           </div>
@@ -388,7 +388,7 @@ export const PersonnelDistribution: React.FC = () => {
                   {PER_CAPITA_ORDERS.delta} 单/人
                 </span>
               </div>
-              <div className="flex items-baseline gap-2.5 min-h-[38px]">
+              <div className="flex items-baseline gap-2.5 min-h-[42px]">
                 <span className="text-[32px] xl:text-[36px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
                   {PER_CAPITA_ORDERS.pct}
                 </span>
@@ -435,8 +435,8 @@ export const PersonnelDistribution: React.FC = () => {
                   全职协同
                 </span>
               </div>
-              <div className="flex items-baseline gap-2.5 min-h-[38px]">
-                <span className="text-[30px] xl:text-[32px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
+              <div className="flex items-baseline gap-2.5 min-h-[42px]">
+                <span className="text-[28px] xl:text-[32px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
                   按组考质效
                 </span>
                 <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap">
@@ -566,7 +566,7 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-start gap-3.5 tabular-nums">
               <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[13.5px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers(
-                  "非场地人员已全部清退并转回场地，场地办公占比由 70.9% 升至 [[100%]]；以 [[S、D 场地]]为主（合占 91.6%），并分散至不同大楼。"
+                  "外包与远程清退后全员转入场地办公；人力集中于双主场地并分楼栋部署，兼顾[[协同效率与灾备安全]]。"
                 )}
               </p>
 
@@ -587,21 +587,21 @@ export const PersonnelDistribution: React.FC = () => {
                   <span className="font-semibold text-[#1a365d] shrink-0">01</span>
                   <p>
                     <strong className="font-semibold text-[#141413]">全员回归场地：</strong>
-                    非场地人员清退完成，办公占比由 70.9% 升至 100%。
+                    {highlightNumbers("非场地人员清退完成，办公占比由 70.9% 升至 [[100%]]。")}
                   </p>
                 </div>
                 <div className="flex items-baseline gap-2">
                   <span className="font-semibold text-[#1a365d] shrink-0">02</span>
                   <p>
                     <strong className="font-semibold text-[#141413]">双主场地承载：</strong>
-                    S、D 两地合计 326 人（91.6%），承担核心审单产能。
+                    {highlightNumbers("S、D 两地合计 [[326 人（91.6%）]]，承担核心审单产能。")}
                   </p>
                 </div>
                 <div className="flex items-baseline gap-2">
                   <span className="font-semibold text-[#1a365d] shrink-0">03</span>
                   <p>
                     <strong className="font-semibold text-[#141413]">多楼栋分散：</strong>
-                    同区域分散至不同大楼办公，降低集中风险与单点中断影响。
+                    {highlightNumbers("同区域分散至[[不同大楼办公]]，降低集中风险与单点中断影响。")}
                   </p>
                 </div>
               </div>

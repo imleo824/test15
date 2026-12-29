@@ -38,7 +38,7 @@ const committedTracks: CommittedTrack[] = [
       { quarter: "27 Q3", metric: "80%", text: "系统直出" },
     ],
     goalNote:
-      "说明：直出比例越高，每再提升 [[1 个百分点]]，识别难度与漏放风险同步攀升，对策略精度和稳定性要求更高。",
+      "直出越高，每再提 [[1 个百分点]]，识别难度与漏放风险同步攀升。",
   },
   {
     index: "02",
@@ -48,12 +48,12 @@ const committedTracks: CommittedTrack[] = [
     actions: [
       "佣金策略：调优策略权重并与[[人工交叉校准]]",
       "打负模型：上线[[打负识别模型]]，识别异常代理",
-      "佣金复审：上线比对与复审机制，[[实时拦截审核异常]]",
+      "人工复审：上线比对与复审机制，[[实时拦截审核异常]]",
     ],
     goalHeadline: "系统主导 + 人工复核 + 打负可用",
     milestones: [
-      { quarter: "27 Q1", text: "系统审核与人工审核[[标准统一]]" },
-      { quarter: "27 Q2", text: "[[系统主导]] + 人工复核 + 佣金复审" },
+      { quarter: "27 Q1", text: "系统审核与人工初审[[标准统一]]" },
+      { quarter: "27 Q2", text: "[[系统主导]] + 人工复核 + 人工复审" },
       { quarter: "27 Q3", text: "[[打负识别模型]]投入可用" },
     ],
   },
@@ -64,13 +64,13 @@ const committedTracks: CommittedTrack[] = [
     statusTone: "pending",
     actions: [
       "更多角色：「[[绑定关系]]」推至全站并扩面多部门",
-      "按单开权：接单临时开权，[[完结自动收回]]",
+      "凭单查询：接单临时开权，[[完结自动收回]]",
     ],
-    goalHeadline: "按绑定查客户 · 按工单自动授权",
+    goalHeadline: "按绑定查客户 · 按工单临时授权",
     milestones: [
       { quarter: "27 Q1", text: "全站点沟通岗[[绑定扩面]]" },
       { quarter: "27 Q2", text: "其他部门适用角色[[按需开启]]" },
-      { quarter: "27 Q3", text: "[[按单开权]]（工单稳定运行后启动）" },
+      { quarter: "27 Q3", text: "[[凭单查询]]，工单稳定后启动" },
     ],
   },
 ];
@@ -337,51 +337,53 @@ export const FuturePlansSection: React.FC = () => {
                       return (
                         <div
                           key={`${track.index}-${m.quarter}`}
-                          className="py-3 md:py-0 md:px-5 first:md:pl-0 last:md:pr-0 space-y-2"
+                          className="py-3 md:py-0 md:px-5 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-2.5"
                         >
-                          <div className="flex items-center justify-between gap-2">
-                            <span
-                              className={`text-[13px] font-bold tracking-[0.02em] ${
-                                isLast && !isConditional ? "text-[#1a365d]" : "text-[#141413]"
-                              }`}
-                            >
-                              {m.quarter}
-                            </span>
-                            {m.metric ? (
-                              <span className="text-[12px] font-medium text-[#52504c]">
-                                {mIdx === 0 ? "+3.0pp" : "+5.0pp"}
-                              </span>
-                            ) : (
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between gap-2">
                               <span
-                                className={`text-[12px] font-semibold ${
-                                  isConditional ? "text-[#52504c]" : isLast ? "text-[#1a365d]" : "text-[#52504c]"
+                                className={`text-[13px] font-bold tracking-[0.02em] ${
+                                  isLast && !isConditional ? "text-[#1a365d]" : "text-[#141413]"
                                 }`}
                               >
-                                {isConditional ? "条件启动" : isLast ? "达标可用" : "推进节点"}
+                                {m.quarter}
                               </span>
-                            )}
-                          </div>
+                              {m.metric ? (
+                                <span className="text-[12px] font-medium text-[#52504c]">
+                                  {mIdx === 0 ? "+3.0pp" : "+5.0pp"}
+                                </span>
+                              ) : (
+                                <span
+                                  className={`text-[12px] font-semibold ${
+                                    isConditional ? "text-[#52504c]" : isLast ? "text-[#1a365d]" : "text-[#52504c]"
+                                  }`}
+                                >
+                                  {isConditional ? "条件启动" : isLast ? "达标可用" : "推进节点"}
+                                </span>
+                              )}
+                            </div>
 
-                          <div
-                            className={`h-[2px] w-full ${
-                              isConditional
-                                ? "border-t-[2px] border-dashed border-[#52504c]"
-                                : isLast
-                                  ? "bg-[#1a365d]"
-                                  : "bg-[#1a365d]/35"
-                            }`}
-                            aria-hidden="true"
-                          />
+                            <div
+                              className={`h-[2px] w-full ${
+                                isConditional
+                                  ? "border-t-[2px] border-dashed border-[#52504c]"
+                                  : isLast
+                                    ? "bg-[#1a365d]"
+                                    : "bg-[#1a365d]/35"
+                              }`}
+                              aria-hidden="true"
+                            />
 
-                          <div className="flex items-baseline gap-2.5 pt-0.5">
-                            {m.metric && (
-                              <span className="text-[20px] font-bold text-[#1a365d] leading-none shrink-0">
-                                {m.metric}
+                            <div className="flex items-baseline gap-2.5 pt-0.5">
+                              {m.metric && (
+                                <span className="text-[20px] font-bold text-[#1a365d] leading-none shrink-0">
+                                  {m.metric}
+                                </span>
+                              )}
+                              <span className="text-[14px] font-normal text-[#262523] leading-[1.55]">
+                                {highlightNumbers(m.text)}
                               </span>
-                            )}
-                            <span className="text-[14px] font-normal text-[#262523] leading-[1.55]">
-                              {highlightNumbers(m.text)}
-                            </span>
+                            </div>
                           </div>
 
                           {m.metric && (

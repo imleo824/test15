@@ -14,25 +14,25 @@ const sportsProcessRows = [
     id: "02",
     stage: "C 端策略",
     before: "体育规则未细分，缺少跨站同场关联下注排查工具",
-    now: "拆出 13 项体育规则并上线「[[同局关联下注工具]]」：按同设备/IP/币址/手机/银行卡批量查跨站同场同玩法下注，识别跨站对冲（如同设备 2 秒对投 10 万）与多号拆单集注",
+    now: "拆出 13 条体育规则并上线「[[同局关联下注工具]]」：按同设备/IP/币址/手机/银行卡批量查跨站同场同玩法下注，识别跨站对冲与多号拆单集注",
   },
   {
     id: "03",
     stage: "B 端策略",
     before: "缺实时百家赔比对与危险球延迟工具，赔率差和信号抢投难以捕获",
-    now: "直连 B 端接口加双工具核验：「[[优势赔率]]」每 3–5 秒比对百家赔识别赔率差套利（如 IM 1.98 vs B 体育 1.95）；「[[卡危险球]]」按 5–10 秒延迟识别进球、红牌、点球及危险任意球抢投（进球危险球占 79.06%）",
+    now: "直连 B 端接口加双工具核验：「[[优势赔率]]」每 3–5 秒比对百家赔识别赔率差套利；「[[卡危险球]]」按 5–10 秒延迟识别进球、红牌、点球及危险任意球抢投（进球占 79.06%）",
   },
   {
     id: "04",
     stage: "体育专审",
     before: "体育单随机分派给普通审核员，误判与返工偏高",
-    now: "C+B 合并算分后定向派给体育专审组（TY 一审 20 / 二审 10 人），体育单由[[体育小组专审]]，压降跨组转单与误判返工",
+    now: "C+B 合并算分后定向派给[[体育小组专审]]（一审 20 / 二审 10 人），压降跨组转单与误判返工",
   },
   {
     id: "05",
     stage: "分级处置",
     before: "仅做通过或拒绝二元处置，未区分正常体验与赔率/限额分级",
-    now: "低风险正常单[[直接放行]]并定期查赔率；疑难与套利单按轻重降水、延迟放款或扣盈利封号",
+    now: "低风险正常单[[直接放行]]并定期查赔率；套利与疑难单拒绝后按轻重执行[[降额、降水、删单、扣款或禁用]]",
   },
   {
     id: "06",
@@ -66,27 +66,27 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             {
               code: "01",
               label: "流程完善",
-              text: "打通「01 预警上标 → 06 操盘复盘」全流程，形成预警、核验、分级处置与当日写回闭环。",
+              text: "打通「01 预警上标 → 06 操盘复盘」全流程，实现预警、核验、分级处置与[[当日写回]]。",
             },
             {
               code: "02",
               label: "场景覆盖",
-              text: "全面覆盖[[打水、协议、出货对打]]等体育主流套利场景。",
+              text: "覆盖[[打水、协议、出货对打]]等体育主流套利场景。",
             },
             {
               code: "03",
               label: "数据时效",
-              text: "C+B 联动运行，[[识别与处置及时性大幅提升]]，支撑盘口赔率实时比对与危险球识别。",
+              text: "C+B 联动运行，实现[[秒级赔率差扫描]]与危险球实时捕获。",
             },
             {
               code: "04",
               label: "数据维度",
               text: "接入[[百家赔数据源]]，补齐体育风控核心比对依据，支撑赔率差与异常套利识别。",
             },
-              {
+            {
               code: "05",
               label: "体育专审",
-              text: "落地[[体育小组专审]]（TY 一审 20 / 二审 10 人），压降跨组转单与误判返工。",
+              text: "落地[[体育小组专审]]（一审 20 / 二审 10 人），压降跨组转单与误判返工。",
             },
           ],
         }}
@@ -112,7 +112,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             className="w-full h-full select-none block"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="体育C+B审核流程图：01预警上标前置打标，提款后进入02 C端本地策略与03 B端风控策略联合校验，经综合判断与派单策略优先分派至04体育专审组，输出通过（正常放行）或拒绝及05分级处置（降水延迟放款、扣盈利封号）；主流程下方独立设置06操盘复盘节点，每日复查误漏单并当天写回策略"
+            aria-label="体育 C+B 审核流程图：01 预警上标前置打标，提款后进入 02 C 端本地策略与 03 B 端风控策略联合校验，经综合判断与派单策略优先分派至 04 体育专审组，输出通过或拒绝（降额、降水、删单、扣款、禁用）；主流程下方独立设置 06 操盘复盘节点，每日复查误漏单并当天写回策略"
           >
             {/* ==================== 第一步：01 预警上标 (x=24..148, cy=188) ==================== */}
             <g>
@@ -190,9 +190,9 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             {/* 综合判断(未触发) -> 通过 (上轨 y=56) */}
             <path d="M 630 142 V 56 H 1044" fill="none" stroke="#1a365d" strokeWidth="1" />
             <polygon points="1043.5,53 1050,56 1043.5,59" fill="#1a365d" />
-            <rect x="644" y="44" width="224" height="22" fill="#fcfcfb" />
+            <rect x="644" y="44" width="112" height="22" fill="#fcfcfb" />
             <text x="650" y="60" textAnchor="start" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              未触发（低风险订单直出放行）
+              低风险直放
             </text>
 
             {/* 综合判断(给人核查) -> 派单策略 */}
@@ -247,10 +247,10 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               <circle cx="904" cy="190" r="5.5" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
               <path d="M 896 204 C 896 198, 912 198, 912 204" fill="none" stroke="#141413" strokeWidth="1" strokeLinecap="round" />
               <text x="958" y="197" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                TY 专审组
+                体育专审组
               </text>
               <text x="946" y="219" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                TY 20+10 · 3 项工具
+                一审 20 / 二审 10
               </text>
             </g>
 
@@ -268,56 +268,25 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               认定套利
             </text>
 
-            {/* ==================== 终局节点：通过 & 拒绝 (x=1052..1142) ==================== */}
+            {/* ==================== 终局节点：通过 & 拒绝 (x=1052..1336，与下方 06 右缘对齐) ==================== */}
             <g>
-              <rect x="1052" y="38" width="90" height="62" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-              <text x="1097" y="65" textAnchor="middle" fill="#1a365d" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="1052" y="42" width="284" height="62" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+              <text x="1194" y="69" textAnchor="middle" fill="#1a365d" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 通过
               </text>
-              <text x="1097" y="86" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1194" y="90" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 正常放行
               </text>
             </g>
 
             <g>
-              <rect x="1052" y="256" width="90" height="62" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <rect x="1056" y="260" width="82" height="54" fill="none" stroke="#141413" strokeWidth="1" />
-              <text x="1097" y="283" textAnchor="middle" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="1052" y="254" width="284" height="66" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+              <rect x="1056" y="258" width="276" height="58" fill="none" stroke="#141413" strokeWidth="1" />
+              <text x="1194" y="282" textAnchor="middle" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 拒绝
               </text>
-              <text x="1097" y="304" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                拦截套利
-              </text>
-            </g>
-
-            {/* ==================== 第五步：05 分级处置 (x=1208..1336) ==================== */}
-            {/* 拒绝 -> 降水·延迟放款 */}
-            <path d="M 1142 268 H 1172 V 188 H 1202" fill="none" stroke="#52504c" strokeWidth="1" />
-            <polygon points="1201.5,185 1208,188 1201.5,191" fill="#52504c" />
-            <g>
-              <rect x="1208" y="158" width="128" height="58" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
-              <text x="1272" y="184" textAnchor="middle" fill="#262523" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                降水 · 延迟放款
-              </text>
-              <text x="1272" y="203" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                限额分级调节
-              </text>
-            </g>
-
-            {/* 拒绝 -> 扣盈利·封号 */}
-            <line x1="1142" y1="296" x2="1202" y2="296" stroke="#141413" strokeWidth="1" />
-            <polygon points="1201.5,293 1208,296 1201.5,299" fill="#141413" />
-            <text x="1175" y="286" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              确认
-            </text>
-            <g>
-              <rect x="1208" y="264" width="128" height="58" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <rect x="1212" y="268" width="120" height="50" fill="none" stroke="#141413" strokeWidth="1" />
-              <text x="1272" y="290" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                扣盈利 · 封号
-              </text>
-              <text x="1272" y="309" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                高危套利截断
+              <text x="1194" y="304" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+                降额 · 降水 · 删单 · 扣款 · 禁用
               </text>
             </g>
 
@@ -334,7 +303,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
                 → 核验百家赔差与危险球延迟窗口
               </text>
               <text x="828" y="388" textAnchor="start" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                → 当日写回 01–03 预警及 C/B 端策略（兼顾体验与风险拦截）
+                → 当日写回 01–03 预警及 C/B 端策略
               </text>
             </g>
           </svg>
@@ -344,12 +313,12 @@ export const SportsTopLevelArchitecture: React.FC = () => {
         <div className="lg:hidden divide-y divide-[#ebe8e1]">
           <div className="py-3.5">
             <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">01 预警上标</div>
-            <div className="text-[15.5px] font-bold text-[#141413] mt-1">赛前 5/3/1h 盘口预警 · 提款前自动打标（超额、野鸡等）</div>
+            <div className="text-[15.5px] font-bold text-[#141413] mt-1">赛前 5/3/1h 盘口预警 · 提款前自动打标</div>
           </div>
 
           <div className="py-3.5">
             <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">02 C 端本地策略</div>
-            <div className="text-[15.5px] font-bold text-[#141413] mt-1">13 项体育异常规则 · 跨站同局关联排查</div>
+            <div className="text-[15.5px] font-bold text-[#141413] mt-1">13 条体育规则 · 跨站同局关联排查</div>
           </div>
 
           <div className="py-3.5">
@@ -366,7 +335,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               </div>
               <div>
                 <span className="text-[#52504c]">转人工核查</span>
-                <div className="font-bold text-[#141413] mt-0.5">→ 优先体育专审组 (TY 20+10)</div>
+                <div className="font-bold text-[#141413] mt-0.5">→ 优先体育专审组（一审 20 / 二审 10 人）</div>
               </div>
             </div>
           </div>
@@ -375,11 +344,11 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             <div className="py-3.5 space-y-1">
               <div className="font-bold text-[#1a365d]">05 分级处置</div>
               <div className="text-[#141413] font-semibold">通过：正常放行</div>
-              <div className="text-[#52504c]">拒绝：降水延迟放款 / 扣盈利封号</div>
+              <div className="text-[#52504c]">拒绝：降额、降水、删单、扣款、禁用</div>
             </div>
             <div className="py-3.5 space-y-1">
-              <div className="font-bold text-[#141413]">06 操盘复盘（当日写回）</div>
-              <div className="text-[#262523]">早盘抽水 8/10 · 每日复查误漏单</div>
+              <div className="font-bold text-[#141413]">06 操盘复盘</div>
+              <div className="text-[#262523]">早盘/滚球抽水 8/10 · 每日复查误拦与漏拦</div>
               <div className="text-[#1a365d] font-semibold">当日写回 01–03 规则</div>
             </div>
           </div>
@@ -395,7 +364,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               <tr className="border-b border-b-[#141413] text-[13px] font-semibold tracking-[0.04em] text-[#52504c]">
                 <th className="py-2.5 pl-0 pr-3 w-[15%] whitespace-nowrap">核心流程</th>
                 <th className="py-2.5 px-3 w-[30%]">原来做法</th>
-                <th className="py-2.5 pl-3 pr-0 w-[55%]">现在机制（含已上线规则与工具）</th>
+                <th className="py-2.5 pl-3 pr-0 w-[55%]">现在机制</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#ebe8e1] tabular-nums">

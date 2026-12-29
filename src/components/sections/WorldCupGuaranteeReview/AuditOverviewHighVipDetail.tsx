@@ -171,8 +171,8 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       </div>
 
       {/* 等宽双栏：左 V6–V10 人数断崖柱图 + 右五大类强度账本 */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 items-stretch">
-        <div className="min-w-0">
+      <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 xl:grid-cols-2 divide-y xl:divide-y-0 xl:divide-x divide-[#ebe8e1] items-stretch">
+        <div className="min-w-0 py-5 xl:pr-7">
           <ReportChartCard
             title="高等级会员禁用人数分布"
             bodyHeight="h-[250px]"
@@ -250,7 +250,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           </ReportChartCard>
         </div>
 
-        <div className="min-w-0 bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-5 flex flex-col justify-between gap-3 tabular-nums">
+        <div className="min-w-0 bg-transparent py-5 xl:pl-7 flex flex-col justify-between gap-3 tabular-nums">
           <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2">
             <h5 className="report-exhibit-title">
               高等级会员作弊类型涉案分布
@@ -302,9 +302,6 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         <ReportSubmoduleHeader
           title="附表 · 高等级会员禁用与拦截明细（26 Q1–Q4 累计 · VIP 6–10）"
         />
-        <p className="text-[12.5px] sm:text-[13px] text-[#52504c] -mt-1">
-          注：当前数据源仅包含 26 Q1–Q4 累计汇总，待补充单季明细后可拆分展示 Q1–Q4 分季趋势。
-        </p>
         <div>
           <ReportTableFrame scrollHint>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
