@@ -67,7 +67,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "提款审核 [[6 项环节已全部转入线上]]运行，每周复盘 500+ 样本校准规则，减少群聊与人工交接泄密隐患。",
+          summary: "提款审核 [[6 个环节已全部转入线上]]运行，每周复盘 500+ 样本校准规则，减少群聊与人工交接泄密隐患。",
           points: [],
         }}
       />
@@ -83,7 +83,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </span>
         </div>
 
-        <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-4 lg:py-5">
+        <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-4 lg:py-5">
 
         {/* 桌面端：1280x390 紧凑高可读全链路流程图（06 复盘通过虚线与 01–05 形成闭环校准） */}
         <div className="hidden lg:flex flex-1 items-center justify-center min-h-0">
@@ -92,7 +92,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             className="w-full h-full select-none block"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="云盾审核流程图：01预警上标前置打标，会员发起提款后进入02系统审核，经机审判定菱形分流（低风险自动放行，转人工进入派单策略后分派至03人工初审），初审通过经复审策略判定（无需复审通过，转复审至04人工复审），复审结果仅通过或挂起，挂起后再判定通过或拒绝；通过或拒绝后衔接05违规策略转稽查组，以及警告记档与风控处理；主流程下方06复盘校准节点每周回溯500+样本并通过虚线回流至01–02规则持续更新"
+            aria-label="云盾审核流程图：01 预警上标前置打标，会员发起提款后进入 02 系统审核，经机审判定菱形分流（低风险自动放行，转人工进入派单策略后分派至 03 人工初审），初审通过经复审策略判定（无需复审通过，转复审至 04 人工复审），复审结果仅通过或挂起，挂起后再判定通过或拒绝；通过或拒绝后衔接 05 违规策略转稽查组，以及警告记档与风控处理；主流程下方 06 复盘校准节点每周回溯 500+ 样本并通过虚线回流至 01–05 规则持续更新"
           >
             {/* ==================== 第一步：01 预警上标 (x=14..108, cy=186) ==================== */}
             <g>
@@ -147,7 +147,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 02 系统审核
               </text>
               <text x="245" y="191" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                {ASSETS.rulesQ4} 规则直连
+                {ASSETS.rulesQ4} 条规则直连
               </text>
               <text x="245" y="213" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 算分 + 组合判定

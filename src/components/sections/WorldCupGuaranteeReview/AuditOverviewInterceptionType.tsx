@@ -215,7 +215,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       </div>
 
       {/* 等宽双栏：左全网 10 站拦截排行 + 右四大类别与浓度结论 */}
-      <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:gap-x-10 divide-[#ebe8e1] items-stretch">
+      <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:gap-x-10 divide-[#ebe8e1] items-stretch">
         <div className="min-w-0 py-5">
           <ReportChartCard
             title="各站点拦截金额分布（含较 Q2 增量）"
@@ -234,7 +234,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
               <BarChart
                 data={SITE_PARETO_Q3}
                 layout="vertical"
-                margin={{ top: 4, right: 176, left: 4, bottom: 4 }}
+                margin={{ top: 4, right: 188, left: 4, bottom: 4 }}
                 barSize={15}
               >
                 <XAxis type="number" hide domain={[0, 12500]} />
@@ -274,7 +274,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                           fontWeight={row.top3 ? 700 : 500}
                           fontFamily="var(--font-sans, sans-serif)"
                         >
-                          {row.q3.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })} 万 ({row.pct} · {row.delta})
+                          {row.q3.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })} 万（{row.pct} · {row.delta}）
                         </text>
                       );
                     }}
@@ -355,7 +355,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
             <thead>
               <tr className="text-[#141413] font-semibold">
-                <th rowSpan={2} className="py-2.5 pl-0 pr-3 text-left">站点</th>
+                <th rowSpan={2} className="report-sticky-col py-2.5 pl-0 pr-3 text-left">站点</th>
                 <th colSpan={2} className="py-2 px-2 text-center">26 Q2 总计</th>
                 <th colSpan={2} className="py-2 px-2 text-center text-[#141413]">26 Q3 总计</th>
                 <th colSpan={2} className="py-2 px-2 text-center">代理类</th>
@@ -384,7 +384,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                 const isMainAgent = row.agent_pct && parseFloat(row.agent_pct) > 30;
                 return (
                   <tr key={idx}>
-                    <td className="py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">{row.site}</td>
+                    <td className="report-sticky-col py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">{row.site}</td>
                     <td className="py-2.5 px-1.5 text-right text-[#262523]">{row.q2_amt}</td>
                     <td className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">{row.q2_pct}</td>
                     <td className="py-2.5 px-1.5 text-right font-semibold text-[#141413]">{row.q3_amt}</td>
@@ -403,7 +403,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
             </tbody>
             <tfoot className="font-semibold tabular-nums">
               <tr className="bg-transparent">
-                <td className="py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">合计</td>
+                <td className="report-sticky-col py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">合计</td>
                 <td className="py-2.5 px-1.5 text-right text-[#262523]">27,233.47</td>
                 <td className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">100%</td>
                 <td className="py-2.5 px-1.5 text-right font-semibold text-[#141413]">29,765.92</td>
@@ -418,7 +418,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                 <td className="py-2.5 pl-1.5 pr-0 text-right text-[#52504c]">100%</td>
               </tr>
               <tr className="bg-transparent font-semibold">
-                <td className="py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">占总计比</td>
+                <td className="report-sticky-col py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">占总计比</td>
                 <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">100%</td>
                 <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right font-semibold text-[#1a365d]">100%</td>
                 <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right text-[#262523]">19.67%</td>

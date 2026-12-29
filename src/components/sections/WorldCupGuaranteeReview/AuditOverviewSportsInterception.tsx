@@ -120,7 +120,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
   const benchmarkQ3 = toPercent(6.60);
 
   const renderRateTrackBlock = (title: string, items: RateShiftItem[]) => (
-    <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 space-y-5">
+    <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-5 space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h5 className="report-exhibit-title">{title}</h5>
         <div className="flex items-center gap-4 text-[13px] sm:text-[13.5px] text-[#52504c] tabular-nums">
@@ -284,7 +284,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
               </span>
             </div>
             <div className="text-[13.5px] text-[#52504c] pt-0.5">
-              Q3 季度值峰值 13,870.01 万元 · Q4 期末值回落至 11,140.00 万元
+              Q3 峰值 13,870.01 万元 · Q4 回落至 11,140.00 万元
             </div>
           </div>
           <div className="py-4 md:py-0 space-y-1">

@@ -511,7 +511,7 @@ export const FuturePlansSection: React.FC = () => {
             title="前瞻观察 · AI 新型风险类型"
           />
 
-          <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] bg-[#fcfcfb] divide-y divide-[#eeebe4]">
+          <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] divide-y divide-[#eeebe4]">
             {emergingAiRisks.map((risk) => (
               <article
                 key={risk.code}

@@ -394,7 +394,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             </span>
           </div>
 
-          <div className="w-full flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-4 lg:py-5 gap-3">
+          <div className="w-full flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-4 lg:py-5 gap-3">
 
           {/* 桌面端：1260x350 零交叉流程图 */}
           <div className="hidden lg:flex items-center justify-center min-h-0">
@@ -403,7 +403,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               className="w-full h-full select-none block"
               preserveAspectRatio="xMidYMid meet"
               role="img"
-              aria-label="代理审核流程图：01系统派单随机分配且同代理不连审，02系统审核基于五个识别维度自动识别风险，03人工初审线上留痕并补齐原始数据，系统判高危而人工放行则在02达标后触发04人工复审；下方比对偏差样本持续校准规则权重与特征维度"
+              aria-label="代理审核流程图：01 系统派单随机分配且同代理不连审，02 系统审核基于五个识别维度自动识别风险，03 人工初审线上留痕并补齐原始数据，系统判高危而人工放行则在 02 达标后触发 04 人工复审；下方比对偏差样本持续校准规则权重与特征维度"
             >
               {/* 01 系统派单 (x=24..214, cy=146) */}
               <g>
@@ -939,7 +939,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               <div className="text-[14.5px] font-bold text-[#141413]">
                 三类重点研究场景
               </div>
-              <div className="border-t border-t-[#141413] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:gap-x-9 divide-[#ebe8e1] items-stretch">
+              <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:gap-x-9 divide-[#ebe8e1] items-stretch">
                 {negativePlayScenarios.map((sc) => (
                   <div
                     key={sc.id}
@@ -957,7 +957,7 @@ export const AgentCloudShieldSection: React.FC = () => {
 
                       <div className="bg-transparent py-2 flex items-center justify-between gap-3 text-[14.5px]">
                         <div className="min-w-0">
-                          <div className="text-[12.5px] text-[#52504c]">会员端 · 赢利侧</div>
+                          <div className="text-[12.5px] text-[#52504c]">会员端 · 盈利侧</div>
                           <div className="font-bold text-[#141413] mt-0.5 leading-snug">
                             {sc.memberNode}
                           </div>
@@ -1005,7 +1005,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_264px] items-stretch border-t border-t-[#141413] border-b border-[#d6d3cc] bg-transparent">
+              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_264px] items-stretch border-t border-t-[#141413] border-b border-b-[#141413] bg-transparent">
                 <div className="divide-y divide-[#eeebe4] lg:pr-7">
                   {negativePlayDimensions.map((dim) => (
                     <div

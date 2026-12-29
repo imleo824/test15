@@ -153,7 +153,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
             <span className="text-[15px] font-bold text-[#141413]">高 V 升级复核时间线</span>
             <span className="text-[13.5px] text-[#52504c]">防范长期挂单拖延放损</span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-t-[#141413] border-b border-[#d6d3cc] divide-y sm:divide-y-0 sm:gap-x-8 divide-[#ebe8e1] text-[14px]">
+          <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-t-[#141413] border-b border-b-[#141413] divide-y sm:divide-y-0 sm:gap-x-8 divide-[#ebe8e1] text-[14px]">
             <div className="py-3 flex items-baseline justify-between gap-2">
               <span className="font-semibold text-[#52504c] whitespace-nowrap">0–7 天观察期</span>
               <span className="text-[#52504c]">常规跟踪排查</span>
@@ -320,23 +320,23 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                 <th className="pl-1.5 pr-4 py-1.5 text-right text-[#141413]">占比</th>
 
                 <th className="px-1.5 py-1.5 text-right">人数</th>
-                <th className="px-1.5 py-1.5 text-right">金额(万元)</th>
+                <th className="px-1.5 py-1.5 text-right">金额（万元）</th>
                 <th className="pl-1.5 pr-4 py-1.5 text-right">占比</th>
 
                 <th className="px-1.5 py-1.5 text-right">人数</th>
-                <th className="px-1.5 py-1.5 text-right">金额(万元)</th>
+                <th className="px-1.5 py-1.5 text-right">金额（万元）</th>
                 <th className="pl-1.5 pr-4 py-1.5 text-right">占比</th>
 
                 <th className="px-1.5 py-1.5 text-right">人数</th>
-                <th className="px-1.5 py-1.5 text-right">金额(万元)</th>
+                <th className="px-1.5 py-1.5 text-right">金额（万元）</th>
                 <th className="pl-1.5 pr-4 py-1.5 text-right">占比</th>
 
                 <th className="px-1.5 py-1.5 text-right">人数</th>
-                <th className="px-1.5 py-1.5 text-right">金额(万元)</th>
+                <th className="px-1.5 py-1.5 text-right">金额（万元）</th>
                 <th className="pl-1.5 pr-4 py-1.5 text-right">占比</th>
 
                 <th className="px-1.5 py-1.5 text-right">人数</th>
-                <th className="px-1.5 py-1.5 text-right">金额(万元)</th>
+                <th className="px-1.5 py-1.5 text-right">金额（万元）</th>
                 <th className="pl-1.5 pr-0 py-1.5 text-right">占比</th>
               </tr>
             </thead>
@@ -376,7 +376,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
             </tbody>
             <tfoot className="bg-transparent font-semibold tabular-nums text-[#141413]">
               <tr>
-                <td className="report-sticky-col pl-0 pr-3 py-2.5 text-left font-semibold text-[#141413]">总计</td>
+                <td className="report-sticky-col pl-0 pr-3 py-2.5 text-left font-semibold text-[#141413]">合计</td>
                 <td className="px-1.5 py-2.5 text-right text-[#1a365d] font-semibold">490</td>
                 <td className="pl-1.5 pr-4 py-2.5 text-right text-[#141413] font-semibold">100.00%</td>
 

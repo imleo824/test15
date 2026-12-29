@@ -122,8 +122,8 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                       C 段 / 手机
                     </text>
 
-                    <rect x="294" y="215" width="92" height="26" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
-                    <text x="340" y="233" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                    <rect x="294" y="215" width="92" height="26" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+                    <text x="340" y="233" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                       卡号 / 币址
                     </text>
 

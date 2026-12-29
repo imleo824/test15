@@ -164,7 +164,8 @@ const LayerBridge: React.FC<{ label: string; tone: "accent" | "ink" }> = ({ labe
 
 export const SafetyArchitectureDiagram: React.FC = () => {
   return (
-    <div id="section-4.0-arch" className="space-y-2.5 scroll-mt-18 tabular-nums">
+    <div id="section-4.0-arch" className="report-module-stack scroll-mt-18 tabular-nums">
+      <div className="space-y-2.5">
       {/* 标题行：对齐 2.0 / 3.0 三层架构风格 */}
       <div className="flex flex-wrap items-baseline gap-2.5">
         <span className="text-[17px] font-bold text-[#141413] tracking-tight">
@@ -271,6 +272,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
             </React.Fragment>
           );
         })}
+      </div>
       </div>
     </div>
   );

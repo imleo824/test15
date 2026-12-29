@@ -81,7 +81,7 @@ const governedWorkflowItems: GovernedWorkflowItem[] = [
 
 export const TgGovernanceSection: React.FC = () => {
   return (
-    <div id="section-tg-governance" className="report-subsection-stack">
+    <div id="section-tg-governance" className="report-subsection-stack scroll-mt-18">
       {/* L2.1 群聊分类清理与源头减单 */}
       <div id="section-l2.1" className="report-module-stack scroll-mt-18">
         <ReportSubsectionHeader
@@ -95,7 +95,7 @@ export const TgGovernanceSection: React.FC = () => {
             <ReportSubmoduleHeader
               title="线下群分类处置"
             />
-            <div className="bg-[#fcfcfb] border-t border-t-[#141413] border-b border-[#d6d3cc] divide-y divide-[#eeebe4]">
+            <div className="bg-[#fcfcfb] border-t border-t-[#141413] border-b border-b-[#141413] divide-y divide-[#eeebe4]">
               {governanceCategories.map((cat) => (
                 <div
                   key={cat.id}
@@ -127,7 +127,7 @@ export const TgGovernanceSection: React.FC = () => {
             <ReportSubmoduleHeader
               title="源头减单机制"
             />
-            <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-9 divide-[#ebe8e1] items-stretch">
+            <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-9 divide-[#ebe8e1] items-stretch">
               {sourceFixes.map((item) => (
                 <div
                   key={item.id}

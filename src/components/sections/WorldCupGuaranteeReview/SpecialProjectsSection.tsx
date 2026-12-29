@@ -17,7 +17,7 @@ export const SpecialProjectsSection: React.FC = () => {
 
       <div className="report-subsection-stack">
         {/* 2.6.1 体育 */}
-        <section id="section-2.6.1" className="scroll-mt-18 report-subsection-stack">
+        <section id="section-2.6.1" className="scroll-mt-18 report-module-stack">
           <SportsSpecialSection />
         </section>
 

@@ -165,7 +165,7 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
     quarterlyTrend: {
       unit: "次",
       chartType: "bar",
-      seriesLabel: "导出频次（次） · 灰Q2 / 深灰Q3 / 蓝Q4",
+      seriesLabel: "导出频次（次） · 灰 Q2 / 深灰 Q3 / 蓝 Q4",
       caveat: "监测范围内未发现泄露",
       yDomain: [0, 68000],
       yTickFormatter: (v: number) => (v === 0 ? "0" : `${(v / 10000).toFixed(1)}万`),
@@ -190,7 +190,7 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
     quarterlyTrend: {
       unit: "万元",
       chartType: "groupedBar",
-      seriesLabels: ["红利类型错派(万元)", "红利流水错派(万元)"],
+      seriesLabels: ["红利类型错派（万元）", "红利流水错派（万元）"],
       caveat: "共享 0–44 万元纵轴",
       yDomain: [0, 44],
       yTickFormatter: (v: number) => `${v}`,
@@ -221,9 +221,9 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
       accentTone: "blue",
       barColors: ["#52504c", "#78736a", "#1a365d"],
       data: [
-        { quarter: `严重违规(${SECURITY_METRICS.severePeople}人)`, value: 32799, wfBase: 0, displayValue: SECURITY_METRICS.severeU },
-        { quarter: `纪律罚没(${SECURITY_METRICS.disciplinePeople}人)`, value: 30624, wfBase: 32799, displayValue: `+${SECURITY_METRICS.disciplineU}` },
-        { quarter: `合计挽损(${SECURITY_METRICS.totalPunishedPeople}人)`, value: 63423, wfBase: 0, displayValue: SECURITY_METRICS.totalRecoveryU },
+        { quarter: `严重违规（${SECURITY_METRICS.severePeople} 人）`, value: 32799, wfBase: 0, displayValue: SECURITY_METRICS.severeU },
+        { quarter: `纪律罚没（${SECURITY_METRICS.disciplinePeople} 人）`, value: 30624, wfBase: 32799, displayValue: `+${SECURITY_METRICS.disciplineU}` },
+        { quarter: `合计挽损（${SECURITY_METRICS.totalPunishedPeople} 人）`, value: 63423, wfBase: 0, displayValue: SECURITY_METRICS.totalRecoveryU },
       ],
     },
   },

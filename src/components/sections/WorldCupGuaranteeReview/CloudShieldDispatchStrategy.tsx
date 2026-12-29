@@ -73,7 +73,7 @@ const dispatchExampleRows: DispatchExampleRow[] = [
     scene: "例 2 · 小额常规复核",
     orderInfo: "金额 2,600 元 · 风险 58 分 · 常规设备变更（无高危）",
     reviewerA: "A（资深骨干）：准确率 99.2%，在途 4 单（高负载）",
-    reviewerB: "B（常规全职）：准确率 94.5% · 均单 3.1 分钟，在途 0 单",
+    reviewerB: "B（常规全职）：准确率 94.5% · 单均 3.1 分钟，在途 0 单",
     dispatchedTo: "→ 派给 B",
     rationale: "[[效率优先]]：常规单复杂度低，派给空闲的 B 消化，避免挤压资深骨干高危队列。",
   },
@@ -81,7 +81,7 @@ const dispatchExampleRows: DispatchExampleRow[] = [
     scene: "例 3 · 高危强关联骗分",
     orderInfo: "金额 42,000 元 · 风险 88 分 · 跨站强关联 + 疑似骗分",
     reviewerA: "C（绩优骨干）：准确率 98.8% · 挽损前 10%，在途 2 单",
-    reviewerB: "D（新转正）：准确率 91.0% · 均单 6.5 分钟，在途 1 单",
+    reviewerB: "D（新转正）：准确率 91.0% · 单均 6.5 分钟，在途 1 单",
     dispatchedTo: "→ 派给 C",
     rationale: "[[绩效择优]]：强关联套利隐蔽性强，D 历史差错偏高，优先派给稳定性更高的 C。",
     emphasis: true,
@@ -142,13 +142,13 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
-              "提款进单先经风险初筛分流（[[67.0%]] 低风险自动直出）；其余 [[33.0%]] 疑难/高危单由订单侧 3 维 × 人员侧 2 维实时匹配引擎接管——核心在于[[订单到来时，精准找到在此刻最合适的人接单]]。"
+              "提款进单先经风险初筛分流（[[67.0%]] 低风险自动直出）；其余 [[33.0%]] 疑难/高危单由订单侧 3 维 × 人员侧 2 维实时匹配引擎接管——核心在于[[订单到来时，精准找到此刻最合适的人接单]]。"
             )}
           </p>
         </div>
 
         {/* 桌面端（lg+）一体化全链路图解；移动端清晰纵向流转 */}
-        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 sm:py-6">
+        <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-5 sm:py-6">
           {/* Desktop unified flow schematic */}
           <div className="hidden lg:grid lg:grid-cols-[136px_92px_minmax(0,1fr)] lg:grid-rows-[auto_auto] gap-y-4">
             {/* 左侧进单入口（跨两行垂直居中，发出分流干线） */}
@@ -191,7 +191,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               <div className="border-[1.5px] border-[#1a365d] bg-[#f6f8fb] px-5 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
                 <div className="flex items-baseline gap-2.5">
                   <span className="text-[14.5px] font-bold text-[#1a365d]">
-                    系统自动直出放行 · 0.25 分均长
+                    系统自动直出放行 · 单均 0.25 分
                   </span>
                 </div>
                 <span className="text-[13px] text-[#52504c]">
@@ -340,7 +340,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             </div>
 
             <div className="border border-[#1a365d] bg-[#f6f8fb]/70 px-3.5 py-2.5 space-y-0.5">
-              <div className="font-bold text-[#1a365d]">67.0% 低风险 → 系统自动直出（0.25 分均长）</div>
+              <div className="font-bold text-[#1a365d]">67.0% 低风险 → 系统自动直出（单均 0.25 分）</div>
               <div className="text-[12.5px] text-[#52504c]">规则直连场馆核验放行，免人工排队</div>
             </div>
 
@@ -381,7 +381,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                   <span className="text-[#52504c]">定向派单 · 跳过同人连审</span>
                 </div>
                 <div className="border border-[#ebe8e1] px-2.5 py-1.5">
-                  <span className="font-bold text-[#141413]">常规全职池：</span>
+                  <span className="font-bold text-[#141413]">常规全职快速复核池：</span>
                   <span className="text-[#52504c]">合格池内随机派单</span>
                 </div>
               </div>

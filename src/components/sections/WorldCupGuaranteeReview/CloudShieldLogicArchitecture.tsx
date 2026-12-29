@@ -132,7 +132,6 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
     <div id="section-2.0-arch" className="report-module-stack scroll-mt-18">
       <div className="space-y-2.5">
         {/* 标题行：直接落于 #fcfcfb 档案纸面，位于 1px 顶线之外 */}
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div className="flex flex-wrap items-baseline gap-2.5">
           <span className="text-[17px] font-bold text-[#141413] tracking-tight">
             云盾审核三层架构
@@ -141,7 +140,6 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
             三层协同 · 底层数据支撑规则，上层流程闭环执行
           </span>
         </div>
-      </div>
 
       {/* 出版级三层架构栈：微妙纸色阶梯 + 1px 细框 + 2px 顶层层级线 */}
       <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-5 tabular-nums space-y-0">

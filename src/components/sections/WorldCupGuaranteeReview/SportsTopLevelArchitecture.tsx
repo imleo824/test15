@@ -109,7 +109,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             </span>
           </div>
 
-        <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-4 lg:py-5">
+        <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-4 lg:py-5">
 
         {/* 桌面端：1360x426 零交叉体育流程图（06 操盘复盘独立置于主流程下方） */}
         <div className="hidden lg:flex flex-1 items-center justify-center min-h-0">
@@ -329,7 +329,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
 
           <div className="py-3.5">
             <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">03 B 端风控策略</div>
-            <div className="text-[15.5px] font-bold text-[#141413] mt-1">B 端直连 + 百家赔 (3–5s) · 卡危险球延迟匹配</div>
+            <div className="text-[15.5px] font-bold text-[#141413] mt-1">B 端直连 + 百家赔（3–5s）· 卡危险球延迟匹配</div>
           </div>
 
           <div className="py-3.5 space-y-2">

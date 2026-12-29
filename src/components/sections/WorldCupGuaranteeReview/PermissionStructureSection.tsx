@@ -82,7 +82,7 @@ const STATUS_TONE_CLASS: Record<PermissionItem["statusTone"], string> = {
 };
 
 export const PermissionModeStrategyBlock: React.FC = () => (
-  <div className="border-t border-t-[#141413] border-b border-b-[#ebe8e1] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-8 divide-[#ebe8e1]">
+  <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-8 divide-[#ebe8e1]">
     {permissionItems.map((item, idx) => {
       const scopeLabel =
         idx === 0 ? "权限边界：仅绑定归属玩家" : "权限边界：仅单张工单处理期间";
@@ -121,7 +121,7 @@ export const PermissionStructureSection: React.FC = () => {
   const isBlocked = queryMode === "blocked";
 
   return (
-    <div id="section-permission-structure" className="report-module-stack">
+    <div id="section-permission-structure" className="report-module-stack scroll-mt-18">
       {/* 首个试点示意图：以「虚化后台 + 暂无权限弹窗」为核心，引出简洁的绑定与生效说明 */}
       <div id="section-4.1-pilot" className="report-module-stack scroll-mt-18">
         <ReportSubsectionHeader
@@ -136,7 +136,7 @@ export const PermissionStructureSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-7 grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_auto_minmax(0,0.9fr)] gap-y-5 lg:gap-y-0 items-center tabular-nums">
+        <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-7 grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_auto_minmax(0,0.9fr)] gap-y-5 lg:gap-y-0 items-center tabular-nums">
           {/* 左：核心视觉 — 模拟后台会员列表 + 虚化背景 + 居中「暂无权限」弹窗 */}
           <div className="min-w-0">
             <div className="border border-[#d6d3cc] bg-[#fcfcfb] overflow-hidden">
@@ -311,7 +311,7 @@ export const PermissionStructureSection: React.FC = () => {
               <div className="text-[12px] font-semibold text-[#52504c] mb-1.5">
                 绑定示例
               </div>
-              <table className="w-full min-w-[300px] text-left border-collapse border-t border-[#141413] border-b border-[#d6d3cc] text-[12.5px]">
+              <table className="w-full min-w-[300px] text-left border-collapse border-t border-[#141413] border-b border-[#141413] text-[12.5px]">
                 <tbody className="divide-y divide-[#eeebe4]">
                   {CONFIG_EXAMPLE_ROWS.map((row) => (
                     <tr key={row.account}>

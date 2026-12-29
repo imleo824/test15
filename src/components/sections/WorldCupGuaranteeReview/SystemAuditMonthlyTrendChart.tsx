@@ -39,7 +39,7 @@ const trendData: TrendPoint[] = [
   {
     period: "26 Q1",
     periodLabel: "26 Q1",
-    subRange: "1–3 月",
+    subRange: "",
     autoRate: 49.0,
     autoRateLabel: "49.0%",
     autoTrendActual: 49.0,
@@ -53,7 +53,7 @@ const trendData: TrendPoint[] = [
   {
     period: "26 Q2",
     periodLabel: "26 Q2",
-    subRange: "4–6 月",
+    subRange: "",
     autoRate: 50.73,
     autoRateLabel: "50.7%",
     autoTrendActual: 50.73,
@@ -67,7 +67,7 @@ const trendData: TrendPoint[] = [
   {
     period: "26 Q3",
     periodLabel: "26 Q3",
-    subRange: "7–9 月",
+    subRange: "",
     autoRate: 47.34,
     autoRateLabel: "47.3%",
     autoTrendActual: 47.34,
@@ -455,7 +455,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               label: "质效同步",
               tone: "accent",
               content: highlightNumbers(
-                "直出提速的同时，系统差错率由 26 Q1 的 0.217% 降至近期的 0.064%，累计压降 [[-0.153pp]]（[[-70.5%]]），实现“提量降错”同步向好。"
+                "直出提速的同时，系统差错率由 26 Q1 的 0.217% 降至近期的 0.064%，累计压降 [[-0.153pp]]（[[-70.5%]]），实现「提量降错」同步向好。"
               ),
             },
             {
@@ -466,7 +466,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 <div className="space-y-2">
                   <p>
                     {highlightNumbers(
-                      `27 Q1–Q3 直出目标按 [[${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}]]（较近期再增 [[+13.0pp]] / +19.4%）推进，差错率每季再降 10% 至 [[${SYSTEM_RELEASE.q3SysErrPct}]]（较近期 -0.017pp / -26.6%）；[[越往后每提升 1 个百分点，难度呈指数级上升且误放风险极高]]，须依托周抽检严格控险。后续增量（按理想极限估算）主要来自三项：`
+                      `27 Q1–Q3 直出目标按 [[${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}]]（较近期再增 [[+13.0pp]] / +19.4%）推进，差错率每季再降 10% 至 [[${SYSTEM_RELEASE.q3SysErrPct}]]（较近期 -0.017pp / -26.6%）；[[越往后每提升 1 个百分点，难度呈指数级上升且漏放风险极高]]，须依托周抽检严格控险。后续增量（按理想极限估算）主要来自三项：`
                     )}
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-4 pt-2 border-t border-[#ebe8e1]">
@@ -513,7 +513,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 { label: "基线（前期）", color: ibcsColors.baseline },
                 { label: "季度值（阶段）", color: STAGE_BAR_COLOR },
                 { label: "期末值（近期）", color: RECENT_BAR_COLOR },
-                { label: "目标值（27 规划）", color: "#1a365d", shape: "target" },
+                { label: "目标值（27 计划）", color: "#1a365d", shape: "target" },
                 { label: "系统直出走势 ↗", color: "#1a365d", shape: "line" },
                 { label: "系统差错率（%）↘", color: "#141413", shape: "line" },
               ]}

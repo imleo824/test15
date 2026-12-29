@@ -223,7 +223,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
             {fmtAmt(annualSummary.grandTotal)} 万元
           </div>
           <div className="text-[13.5px] text-[#52504c] pt-0.5">
-            {highlightNumbers("Q1 4,080 · Q2 4,200 · Q3 季度值峰值 4,504.27 · Q4 期末值降至 [[3,920 万元]]")}
+            {highlightNumbers("Q1 4,080 · Q2 4,200 · Q3 峰值 4,504.27 · Q4 降至 [[3,920 万元]]")}
           </div>
         </div>
         <div className="space-y-1 py-4 sm:py-0">
@@ -233,7 +233,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
             <span className="text-[14px] text-[#52504c]">1,618.01 万元</span>
           </div>
           <div className="text-[13.5px] text-[#52504c] pt-0.5">
-            全年 Y4 占 {fmtPct(activeSiteDataset.y4Row ? QUARTER_KEYS.reduce((s, q) => s + STUDIO_QUARTER_DATA[q][3].vals.reduce((a, b) => a + b, 0), 0) : 0, annualSummary.grandTotal)} · 前 3 站占 55.66%
+            全年 Y4 占 {fmtPct(activeSiteDataset.y4Row ? QUARTER_KEYS.reduce((s, q) => s + STUDIO_QUARTER_DATA[q][3].vals.reduce((a, b) => a + b, 0), 0) : 0, annualSummary.grandTotal)} · 前 3 站占 55.67%
           </div>
         </div>
         <div className="space-y-1 pt-4 sm:pt-0">
@@ -282,7 +282,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
           </div>
         </div>
 
-        <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:gap-x-10 divide-[#ebe8e1] items-stretch">
+        <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:gap-x-10 divide-[#ebe8e1] items-stretch">
           <div className="min-w-0 flex flex-col py-5">
             <ReportChartCard
               title={`工作室各站点拦截分布（${periodLabel}）`}
@@ -319,7 +319,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                     contentStyle={chartTooltipStyle}
                     itemStyle={chartTooltipItemStyle}
                     formatter={(value: any, _name: any, props: any) => [
-                      `${Number(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} 万元 (${props.payload.pct})`,
+                      `${Number(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} 万元（${props.payload.pct}）`,
                       "工作室拦截",
                     ]}
                   />
@@ -346,7 +346,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                             fontWeight={isTop3 ? 700 : 500}
                             fontFamily="var(--font-sans, sans-serif)"
                           >
-                            {`${Number(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${row.pct})`}
+                            {`${Number(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}（${row.pct}）`}
                           </text>
                         );
                       }}
@@ -371,7 +371,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                     <span>
                       <strong className="text-[#141413]">{cat.amount}</strong>{" "}
                       <span className={cat.textBlue ? "text-[#1a365d] font-semibold" : "text-[#52504c]"}>
-                        ({cat.share.toFixed(2)}%)
+                        （{cat.share.toFixed(2)}%）
                       </span>
                     </span>
                   </div>
@@ -486,7 +486,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                 </tr>
                 <tr className="bg-transparent font-semibold">
                   <td className="report-sticky-col pl-0 pr-3 py-2.5 text-left font-semibold text-[#141413]">占总计比</td>
-                  <td className="pl-2 pr-4 py-2.5 text-right font-semibold text-[#1a365d]">100.00%</td>
+                  <td className="pl-2 pr-4 py-2.5 text-right font-semibold text-[#1a365d]">100%</td>
                   {annualSummary.catTotals.map((val, cIdx) => {
                     const isLast = cIdx === annualSummary.catTotals.length - 1;
                     return (

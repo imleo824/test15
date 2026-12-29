@@ -13,7 +13,7 @@ export const InterceptionScissorValidation: React.FC = () => {
       </div>
 
       {/* 定性阶段演进示意图（纯白档案纸面 + 单一普鲁士蓝重点） */}
-      <div className="report-exhibit-band flex flex-col gap-4 border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5 sm:py-6 bg-[#fcfcfb]">
+      <div className="report-exhibit-band flex flex-col gap-4 border-t border-t-[#141413] border-b border-b-[#141413] py-5 sm:py-6 bg-[#fcfcfb]">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pb-2.5 border-b border-[#ebe8e1]">
           <h5 className="report-exhibit-title">
             风控阶段演进与收敛趋势
@@ -148,10 +148,10 @@ export const InterceptionScissorValidation: React.FC = () => {
           <line x1="378" y1="129" x2="378" y2="198" stroke="#52504c" strokeWidth="1" strokeDasharray="2.5 2.5" />
           <rect x="299" y="198" width="158" height="42" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
           <text x="378" y="216" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-            阶段高点 · 已回落
+            风险高点 · 已回落
           </text>
           <text x="378" y="233" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
-            常见套利成本与暴露抬升
+            常见套利成本与风险显著抬升
           </text>
 
           {/* 当前位置节点 */}

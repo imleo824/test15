@@ -283,7 +283,7 @@ const TrendSparkline: React.FC<{
       viewBox={`0 0 ${width} ${height}`}
       className="inline-block w-[124px] h-[46px] align-middle overflow-visible"
       role="img"
-      aria-label={`${metricName} Q1至Q4走势`}
+      aria-label={`${metricName} Q1 至 Q4 走势`}
     >
       <title>
         {`${metricName}：Q1 ${formatVal(values[0])} → Q2 ${formatVal(values[1])} → Q3 ${formatVal(values[2])} → Q4 ${formatVal(values[3])}（纵轴区间 ${formatVal(Number(domainMin.toFixed(2)))}–${formatVal(Number(domainMax.toFixed(2)))}）`}
@@ -426,7 +426,7 @@ const coreConcepts: ConceptShiftItem[] = [
         text: (
           <>
             <strong className="font-bold text-[#141413]">
-              拦截额 = (提款 + 红利) × <span className="text-[#141413] font-bold underline decoration-[#52504c] underline-offset-4">套利规模↓</span> ×{" "}
+              拦截额 =（提款 + 红利）× <span className="text-[#141413] font-bold underline decoration-[#52504c] underline-offset-4">套利规模↓</span> ×{" "}
               <span className="text-[#1a365d] font-bold underline decoration-[#1a365d] underline-offset-4">风控质量↑</span>
             </strong>
             ；{highlightNumbers("[[前两项不可控]]，风控质量高，套利应随之减少，[[单看拦截额易失真]]。")}
@@ -436,7 +436,7 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "02",
         label: "时长要看整体",
-        text: "复杂单不宜硬压人工时长，应通过[[系统直出]]拉低整体均长。",
+        text: "复杂单不宜硬压人工时长，应通过[[系统直出]]拉低整体单均时长。",
       },
       {
         num: "03",
@@ -885,7 +885,7 @@ export const AnnualSummarySection: React.FC = () => {
                           <td className="py-4 px-3 text-left text-[#262523] font-medium whitespace-nowrap">
                             <span>{m.metricName}</span>
                             <span className="ml-1.5 text-[12.5px] font-normal text-[#66635e]">
-                              ({m.unit})
+                              （{m.unit}）
                             </span>
                           </td>
                           <td className="border-l border-l-[#ebe8e1] py-3 pl-4 pr-3 text-center whitespace-nowrap">
@@ -989,7 +989,7 @@ export const AnnualSummarySection: React.FC = () => {
               <dt className="font-bold text-[#141413]">时长口径</dt>
               <dd className="text-[#52504c]">
                 {highlightNumbers(
-                  `单位：分。[[单均时长]] = 系统直出与人工加权平均（${TIMING_METRICS.overallQ1.toFixed(2)}→${TIMING_METRICS.overallQ4.toFixed(2)} 分，${TIMING_METRICS.overallPct}）；[[人工均长]]仅含留存人工初审的复杂单实测耗时（${TIMING_METRICS.manualQ1.toFixed(2)}→${TIMING_METRICS.manualQ4.toFixed(2)} 分，${TIMING_METRICS.manualPct}）。`,
+                  `单位：分。[[单均时长]] = 系统直出与人工加权平均（${TIMING_METRICS.overallQ1.toFixed(2)}→${TIMING_METRICS.overallQ4.toFixed(2)} 分，${TIMING_METRICS.overallPct}）；[[人工单均时长]]仅含留存人工初审的复杂单实测耗时（${TIMING_METRICS.manualQ1.toFixed(2)}→${TIMING_METRICS.manualQ4.toFixed(2)} 分，${TIMING_METRICS.manualPct}）。`,
                 )}
               </dd>
             </div>

@@ -70,7 +70,7 @@ const relationRows = [
 
 const bonusRows = [
   {
-    group: "红利占比存款",
+    group: "红利占存款比",
     rowSpan: 3,
     metric: "总红利金额",
     d7: "1,380.00",
@@ -94,7 +94,7 @@ const bonusRows = [
   {
     group: "",
     rowSpan: 0,
-    metric: "红利占比存款",
+    metric: "红利占存款比",
     d7: "32.09%",
     d14: "33.85%",
     d30: "26.15%",
@@ -103,7 +103,7 @@ const bonusRows = [
     tone: "blue" as const,
   },
   {
-    group: "红利占比盈利",
+    group: "红利占盈利比",
     rowSpan: 3,
     metric: "总红利金额",
     d7: "1,380.00",
@@ -127,7 +127,7 @@ const bonusRows = [
   {
     group: "",
     rowSpan: 0,
-    metric: "红利占比盈利",
+    metric: "红利占盈利比",
     d7: "58.76%",
     d14: "67.55%",
     d30: "69.02%",
@@ -136,7 +136,7 @@ const bonusRows = [
     tone: "red" as const,
   },
   {
-    group: "红利返水占比存款",
+    group: "红利返水占存款比",
     rowSpan: 4,
     metric: "总红利金额",
     d7: "1,380.00",
@@ -171,7 +171,7 @@ const bonusRows = [
   {
     group: "",
     rowSpan: 0,
-    metric: "红利返水占比存款",
+    metric: "红利返水占存款比",
     d7: "39.67%",
     d14: "41.70%",
     d30: "33.21%",
@@ -180,7 +180,7 @@ const bonusRows = [
     tone: "blue" as const,
   },
   {
-    group: "红利返水占比盈利",
+    group: "红利返水占盈利比",
     rowSpan: 4,
     metric: "总红利金额",
     d7: "1,380.00",
@@ -215,7 +215,7 @@ const bonusRows = [
   {
     group: "",
     rowSpan: 0,
-    metric: "红利返水占比盈利",
+    metric: "红利返水占盈利比",
     d7: "63.78%",
     d14: "71.95%",
     d30: "73.88%",
@@ -386,7 +386,7 @@ export const CloudShieldReportSection: React.FC<{
   };
 
   return (
-    <div id="section-cloud-shield-report" className="report-module-stack">
+    <div id="section-cloud-shield-report" className="report-module-stack scroll-mt-18">
       {introBrief}
 
       {/* 说明下方、报告上方：确认通过弹窗 */}
@@ -515,7 +515,7 @@ export const CloudShieldReportSection: React.FC<{
                   <div className="space-y-0.5">
                     <div className="text-[#52504c] text-[12px]">会员账号</div>
                     <div className="font-semibold text-[#141413] whitespace-nowrap">
-                      cntest289 <span className="text-[#1a365d] font-semibold ml-1">VIP2</span>
+                      cntest289 <span className="text-[#1a365d] font-semibold ml-1">VIP 2</span>
                     </div>
                   </div>
                   <div className="space-y-0.5">
@@ -537,13 +537,13 @@ export const CloudShieldReportSection: React.FC<{
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-3.5 gap-y-1.5 py-2">
                   <div className="space-y-0.5">
                     <div className="text-[#52504c] text-[12px]">
-                      注册时间 <span className="text-[#1a365d] ml-0.5">1年11月26天</span>
+                      注册时间 <span className="text-[#1a365d] ml-0.5">1 年 11 月 26 天</span>
                     </div>
                     <div className="text-[#141413]">2024-12-10 14:32:18</div>
                   </div>
                   <div className="space-y-0.5">
                     <div className="text-[#52504c] text-[12px]">
-                      最近登录 <span className="text-[#141413] font-semibold ml-0.5">5天未登录</span>
+                      最近登录 <span className="text-[#141413] font-semibold ml-0.5">5 天未登录</span>
                     </div>
                     <div className="text-[#141413]">2026-12-01 12:45:36</div>
                   </div>
@@ -655,9 +655,9 @@ export const CloudShieldReportSection: React.FC<{
                     <tr className="border-t border-b border-[#141413] bg-[#faf9f6] text-[#52504c] text-[12px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">类别</th>
                       <th className="py-1.5 px-2.5 font-semibold">指标</th>
-                      <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近7天</th>
-                      <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近14天</th>
-                      <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近30天</th>
+                      <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近 7 天</th>
+                      <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近 14 天</th>
+                      <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近 30 天</th>
                       <th className="py-1.5 pl-1.5 pr-0 font-semibold text-right whitespace-nowrap">历史数据</th>
                     </tr>
                   </thead>
@@ -757,9 +757,9 @@ export const CloudShieldReportSection: React.FC<{
                     <tr className="border-t border-b border-[#141413] bg-[#faf9f6] text-[#52504c] text-[12px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">类别</th>
                       <th className="py-1.5 px-2.5 font-semibold">指标</th>
-                      <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近7天</th>
-                      <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近14天</th>
-                      <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近30天</th>
+                      <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近 7 天</th>
+                      <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近 14 天</th>
+                      <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近 30 天</th>
                       <th className="py-1.5 pl-1.5 pr-0 font-semibold text-right whitespace-nowrap">历史数据</th>
                     </tr>
                   </thead>

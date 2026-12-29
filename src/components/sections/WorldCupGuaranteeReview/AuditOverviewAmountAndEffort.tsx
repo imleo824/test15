@@ -288,7 +288,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
-            `审单量由 Q3 峰值 803.14 万单降至 Q4 540.08 万单（[[-32.8%]]）；低风险单分流直出后，留存人工队列复杂单的[[人工均长]]控在 10 分钟内（Q4 ${TIMING_METRICS.manualQ4.toFixed(2)} 分，全盘单均时长降至 ${TIMING_METRICS.overallQ4.toFixed(2)} 分），人工差错率由 Q3 1.118% 降至 Q4 [[0.788%]]（[[-0.330pp / -29.5%]]，整体差错率同步降至 ${QUALITY_METRICS.rateQ4.toFixed(3)}%）。`
+            `审单量由 Q3 峰值 803.14 万单降至 Q4 540.08 万单（[[-32.8%]]）；低风险单分流直出后，留存人工队列复杂单的[[人工单均时长]]控在 10 分钟内（Q4 ${TIMING_METRICS.manualQ4.toFixed(2)} 分，全盘单均时长降至 ${TIMING_METRICS.overallQ4.toFixed(2)} 分），人工差错率由 Q3 1.118% 降至 Q4 [[0.788%]]（[[-0.330pp / -29.5%]]，整体差错率同步降至 ${QUALITY_METRICS.rateQ4.toFixed(3)}%）。`
           )}
         </p>
       </div>
@@ -297,7 +297,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <div className="report-chart-card pt-2">
         <div className="report-chart-card-head lg:items-center">
           <span className="report-exhibit-title leading-snug min-w-0">
-            人工审单量、人工均长、差错率与拦截金额趋势
+            人工审单量、人工单均时长、差错率与拦截金额趋势
           </span>
           <div className="shrink-0">
             <ReportChartLegend
@@ -306,7 +306,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 { label: "基线（Q1–Q2）", color: ibcsColors.baseline, shape: "rect" },
                 { label: "季度值（Q3 峰期）", color: ibcsColors.peak, shape: "rect" },
                 { label: "期末值（Q4 现状）", color: ibcsColors.actual, shape: "rect" },
-                { label: "人工均长（分）", color: chartSeriesColors.trend, shape: "line" },
+                { label: "人工单均时长（分）", color: chartSeriesColors.trend, shape: "line" },
                 { label: "人工差错率（%）", color: chartSeriesColors.secondary, shape: "line" },
               ]}
             />
@@ -314,7 +314,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-x-10 pt-2">
-          {/* 左图：季度审单量、人工均长与人工差错率（单画布三层分离） */}
+          {/* 左图：季度审单量、人工单均时长与人工差错率（单画布三层分离） */}
           <div>
             <div className="h-[440px] w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -385,7 +385,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-5">
-                        <span className="text-[#52504c]">人工均长</span>
+                        <span className="text-[#52504c]">人工单均时长</span>
                         <span className="font-semibold text-[#141413]">
                           {row.duration}（{row.durationVal.toFixed(2)} 分）
                         </span>
@@ -619,7 +619,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
 
         <p className="mt-3 pt-2.5 border-t border-[#eeebe4] text-[12.5px] sm:text-[13px] text-[#52504c] leading-[1.6] tabular-nums">
           {highlightNumbers(
-            "口径说明：本节审单量（735.75 / 753.56 / 803.14 / 540.08 万单）为人工全流程经办口径，包含改派与复核流转环节；2.0「总体趋势」图（673.30 / 742.75 / 800.42 / 510.99 万单）为去重净结案初审口径，两处共用同一人工差错率序列（[[1.055% → 1.008% → 1.118% → 0.788%]]）。"
+            "口径说明：本节审单量（735.75 / 753.56 / 803.14 / 540.08 万单）为人工全流程经办口径，包含改派与复核流转环节；2.0「整体差错率与结构趋势」图（673.30 / 742.75 / 800.42 / 510.99 万单）为去重净结案初审口径，两处共用同一人工差错率序列（[[1.055% → 1.008% → 1.118% → 0.788%]]）。"
           )}
         </p>
       </div>

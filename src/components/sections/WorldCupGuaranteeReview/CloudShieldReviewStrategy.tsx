@@ -94,7 +94,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-10 divide-[#ebe8e1]">
+          <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-10 divide-[#ebe8e1]">
             {triggerTracks.map((track) => (
               <div
                 key={track.index}
@@ -133,7 +133,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </span>
         </div>
 
-        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5">
+        <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-5">
           {/* 桌面端流程图（参照会员审核流程：复审仅通过或挂起，挂起后再判定通过或拒绝） */}
           <div className="hidden lg:block">
             <svg

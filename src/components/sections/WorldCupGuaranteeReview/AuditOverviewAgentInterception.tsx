@@ -189,7 +189,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
           </div>
 
           <div className="space-y-1.5 pt-4 sm:pt-0">
-            <div className="text-[14px] font-medium text-[#52504c]">季度值峰值（26 Q3）</div>
+            <div className="text-[14px] font-medium text-[#52504c]">季度峰值（26 Q3）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-[24px] sm:text-[28px] font-bold text-[#141413] leading-none">5,646.3 万元</strong>
               <span className="text-[14px] text-[#52504c]">占全年 31.83%</span>
@@ -249,7 +249,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
                 contentStyle={chartTooltipStyle}
                 itemStyle={chartTooltipItemStyle}
-                formatter={(val: any, name: any) => [`${Number(val).toFixed(1)} 万`, name]}
+                formatter={(val: any, name: any) => [`${Number(val).toFixed(1)} 万元`, name]}
                 labelFormatter={(label) => label}
               />
               <ReferenceLine
@@ -322,10 +322,10 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h5 className="report-exhibit-title">代理拦截作弊类型构成</h5>
           <span className="text-[13px] sm:text-[13.5px] text-[#52504c] tabular-nums">
-            佣金 66.90% · 活动与存款 26.86% · 人头费 6.23%
+            佣金 66.90% · 活动与存款 26.87% · 人头费 6.23%
           </span>
         </div>
-        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 sm:py-6 space-y-4 sm:space-y-3.5">
+        <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-5 sm:py-6 space-y-4 sm:space-y-3.5">
           {CATEGORY_STRUCTURE_23.map((cat) => {
             const barColor =
               cat.tone === "blue"

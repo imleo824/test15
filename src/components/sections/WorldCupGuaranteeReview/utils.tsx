@@ -131,7 +131,7 @@ export const CLOUD_SHIELD_NODES = [
 export const AUDIT_OVERVIEW_NODES = [
   { label: "01 总额与耗时", href: "#section-audit-amount-effort" },
   { label: "02 站点与类型", href: "#section-audit-interception-type" },
-  { label: "03 高等会员", href: "#section-audit-high-vip-detail" },
+  { label: "03 高等级会员", href: "#section-audit-high-vip-detail" },
 ];
 
 export const SPECIAL_PROJECT_NODES = [

@@ -78,7 +78,7 @@ const securityGroups: SecurityGroup[] = [
 
 export const SecurityUpgradeSection: React.FC = () => {
   return (
-    <div id="section-security-upgrade" className="report-module-stack">
+    <div id="section-security-upgrade" className="report-module-stack scroll-mt-18">
       <ReportSubmoduleHeader
         title="表 4.2 · L1 信息管理三维治理对照"
       />

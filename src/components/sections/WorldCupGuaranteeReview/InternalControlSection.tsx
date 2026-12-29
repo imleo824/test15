@@ -168,7 +168,7 @@ const newAuditRows = [
 
 export const InternalControlSection: React.FC = () => {
   return (
-    <div id="section-internal-control" className="report-subsection-stack">
+    <div id="section-internal-control" className="report-subsection-stack scroll-mt-18">
       {/* L3.1 敏感信息监控 */}
       <div id="section-l3.1" className="report-module-stack scroll-mt-18">
         <ReportSubsectionHeader

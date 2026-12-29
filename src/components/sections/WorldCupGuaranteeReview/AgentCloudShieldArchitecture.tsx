@@ -22,7 +22,7 @@ const agentStrategyPillars = [
   {
     ref: "03",
     name: "复审策略",
-    detail: "机审高危却人工放行自动转入人工复审，[[待机审达标后启动]]",
+    detail: "机审高危却人工放行时，自动转入人工复审，[[待机审达标后启动]]",
   },
   {
     ref: "04",
@@ -110,7 +110,8 @@ const AgentSupportBridge: React.FC<{ label: string; tone?: "accent" | "ink" }> =
 
 export const AgentCloudShieldArchitecture: React.FC = () => {
   return (
-    <div id="section-3.0-arch" className="space-y-2.5 scroll-mt-18">
+    <div id="section-3.0-arch" className="report-module-stack scroll-mt-18">
+      <div className="space-y-2.5">
       {/* 标题行 */}
       <div className="flex flex-wrap items-baseline gap-2.5">
         <span className="text-[17px] font-bold text-[#141413] tracking-tight">
@@ -299,6 +300,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
             </p>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );
