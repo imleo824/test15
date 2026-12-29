@@ -23,7 +23,7 @@ export const AuditOverviewSection: React.FC = () => {
           points: [],
         }}
         strategies={{
-          summary: "围绕「[[统一工具 + 强制流程]]」推进：整合标准化查询与操作工具，建立全员按步执行、不得绕过的必经流程。",
+          summary: "围绕「[[统一工具 + 强制流程]]」整合标准化审核流程「[[云盾报告：建立全员按步执行、不得绕过的必经流程]]」，并配套[[末位淘汰]]机制与[[出款前复审]]防线。",
           points: [],
         }}
         outcomes={{

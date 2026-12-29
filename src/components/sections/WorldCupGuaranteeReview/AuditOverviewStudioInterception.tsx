@@ -178,10 +178,10 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       {/* 开放纸面顶线三栏判据带 */}
       <div className="border-t border-t-[#141413] pt-5 pb-2 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] tabular-nums">
         <div className="space-y-1 pb-4 sm:pb-0 sm:pr-6">
-          <div className="text-[14px] font-medium text-[#52504c]">7–9 月工作室拦截总额</div>
+          <div className="text-[14px] font-medium text-[#52504c]">26 Q3 工作室拦截总额</div>
           <div className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">4,504.27 万</div>
           <div className="text-[13.5px] text-[#52504c] pt-0.5">
-            {highlightNumbers("Q1–Q2 月均约 1,380 万；Q4 降至约 [[3,920 万]]（较 7–9 月 -13.0%）")}
+            {highlightNumbers("Q1–Q2 季均约 4,140 万；Q4 降至约 [[3,920 万]]（较 Q3 -13.0%）")}
           </div>
         </div>
         <div className="space-y-1 py-4 sm:py-0 sm:px-6">
