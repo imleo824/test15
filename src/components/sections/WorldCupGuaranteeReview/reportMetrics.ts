@@ -6,9 +6,6 @@ export const HEADCOUNT = {
   peak: 524,
   netDelta: -159,
   netPct: "-30.9%",
-  target27: 325,
-  target27Delta: -31,
-  target27Pct: "-8.7%",
   /** 场地在职（仅 S/D/F/T 四地全职场地人数；全员在职 = 场地在职 + 非场地外包/远程） */
   siteByQuarter: {
     S: { q1: 215, q2: 216, q3: 212, q4: 211 },
@@ -58,7 +55,6 @@ export const TIMING_METRICS = {
   manualQ4: 9.97,
   manualDelta: "+0.54",
   manualPct: "+5.7%",
-  target27: "1.80 分",
 } as const;
 
 export const QUALITY_METRICS = {
@@ -76,7 +72,6 @@ export const QUALITY_METRICS = {
   amountPct: "-41.8%",
   sysRateQ1: 0.217,
   sysRateQ4: 0.068,
-  target27Rate: "0.170%",
 } as const;
 
 export const SYSTEM_RELEASE = {

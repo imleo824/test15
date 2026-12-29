@@ -82,7 +82,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
         <SafetyComplianceSection />
       </section>
 
-      {/* 5.0 后续计划 */}
+      {/* 5.0 27目标计划 */}
       <section id="section-5.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead="会员云盾、代理云盾与信息安全基本框架已建成。"
@@ -109,39 +109,19 @@ export const WorldCupGuaranteeReview: React.FC = () => {
             />
           }
         >
-          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">5.0</span>后续计划
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">5.0</span>27目标计划
         </ChapterTitle>
         <FuturePlansSection />
       </section>
 
-      {/* 6.0 破局探讨 */}
+      {/* 6.0 未来方向讨论 */}
       <section id="section-6.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
-          lead="整套风控汇报收尾后，单列一个开放式探讨方向：面对存量市场与政策收紧的大环境，如何真正破局？"
-          note={
-            <ReportBubbleList
-              items={[
-                {
-                  code: "01",
-                  label: "章节定位",
-                  tone: "neutral",
-                  content: highlightNumbers(
-                    "本节为[[可讨论、可探讨的方向]]，不预设硬性减员数字，聚焦对齐思路与寻找根因。"
-                  ),
-                },
-                {
-                  code: "02",
-                  label: "核心命题",
-                  tone: "accent",
-                  content: highlightNumbers(
-                    "开源受限后唯有节流，关键在于先打破[[“依靠人的思维 / 靠堆人”]]，转向体系化与自动化。"
-                  ),
-                },
-              ]}
-            />
-          }
+          lead={highlightNumbers(
+            "立足平台「[[收入 − 成本 − 损失]]」全局账本，向内简化复杂规则与流程、以[[系统为核心]]替代人工并压降跨地区综合成本，把人效提升转化为竞争对手拿不走的组织能力。"
+          )}
         >
-          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">6.0</span>破局探讨
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">6.0</span>未来方向讨论
         </ChapterTitle>
         <BreakthroughDiscussionSection />
       </section>

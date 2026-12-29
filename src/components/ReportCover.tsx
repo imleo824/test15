@@ -86,7 +86,7 @@ const TOC_CHAPTERS: TocChapter[] = [
   },
   {
     code: "5.0",
-    title: "后续计划",
+    title: "27目标计划",
     href: "#section-5.0",
     items: [
       { code: "5.1", title: "近期目标", href: "#section-5.1" },
@@ -96,12 +96,12 @@ const TOC_CHAPTERS: TocChapter[] = [
   },
   {
     code: "6.0",
-    title: "破局探讨",
+    title: "未来方向讨论",
     href: "#section-6.0",
     items: [
-      { code: "6.1", title: "现实约束：开源难，唯有节流", href: "#section-6.1" },
-      { code: "6.2", title: "精简切入点：先找根因，而非简单减员", href: "#section-6.2" },
-      { code: "6.3", title: "开放讨论：待共识的三个关键问题", href: "#section-6.3" },
+      { code: "6.1", title: "经营判断：算清账本，明确确定性抓手", href: "#section-6.1" },
+      { code: "6.2", title: "问题拆解：复杂规则损耗与综合成本真相", href: "#section-6.2" },
+      { code: "6.3", title: "路径与实证：以系统为核心，人效即竞争力", href: "#section-6.3" },
     ],
   },
 ];

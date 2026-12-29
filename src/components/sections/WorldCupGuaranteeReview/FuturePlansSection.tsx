@@ -1,7 +1,19 @@
 import React from "react";
-import { ReportSectionHeader, ReportSubsectionHeader, SectionTrail } from "../../ReportSections";
+import {
+  ReportSectionHeader,
+  ReportSubsectionHeader,
+  ReportDataSemanticsBar,
+  SectionTrail,
+} from "../../ReportSections";
 import { highlightNumbers, FUTURE_PLAN_NODES } from "./utils";
-import { HEADCOUNT, TIMING_METRICS, QUALITY_METRICS } from "./reportMetrics";
+import { ibcsColors } from "./chartStyles";
+import {
+  HEADCOUNT,
+  PER_CAPITA_ORDERS,
+  TIMING_METRICS,
+  QUALITY_METRICS,
+  ASSETS,
+} from "./reportMetrics";
 import { InterceptionScissorValidation } from "./InterceptionScissorValidation";
 
 interface TrackAction {
@@ -146,54 +158,316 @@ const emergingAiRisks: EmergingRiskRow[] = [
   },
 ];
 
-interface CoreMetricTarget {
-  index: string;
-  dimension: string;
-  directionLabel: string;
+interface TargetLedgerRow {
   metricName: string;
+  unit: string;
+  base26Q4Value: string;
+  q1Value: string;
+  q2Value: string;
+  q3Value: string;
   q4Value: string;
-  target27: string;
   deltaValue: string;
   changeValue: string;
+  values: [number, number, number, number, number];
+  goodWhen: "up" | "down";
 }
 
-const coreTargets: CoreMetricTarget[] = [
+interface TargetDimensionBlock {
+  index: string;
+  title: string;
+  statusLabel: string;
+  metrics: TargetLedgerRow[];
+}
+
+const fmtComma = (n: number) => n.toLocaleString("en-US");
+
+const PLAN_SEMANTIC_ITEMS = [
+  { label: "基线（26 Q4 实绩）", color: ibcsColors.peak, shape: "rect" as const },
+  { label: "季度目标（27 Q1–Q3）", color: ibcsColors.delta, shape: "rect" as const },
+  { label: "期末目标（27 Q4 · 改善 50%）", color: ibcsColors.targetStroke, shape: "target" as const },
+];
+
+const targetDimensions: TargetDimensionBlock[] = [
   {
     index: "01",
-    dimension: "人效",
-    directionLabel: "控规模",
-    metricName: "在职人数",
-    q4Value: `${HEADCOUNT.q4} 人`,
-    target27: `${HEADCOUNT.target27} 人`,
-    deltaValue: `${HEADCOUNT.target27Delta} 人`,
-    changeValue: HEADCOUNT.target27Pct,
+    title: "人效",
+    statusLabel: "向好",
+    metrics: [
+      {
+        metricName: "在职人数",
+        unit: "人",
+        base26Q4Value: String(HEADCOUNT.q4),
+        q1Value: "312",
+        q2Value: "267",
+        q3Value: "223",
+        q4Value: "178",
+        deltaValue: "-178",
+        changeValue: "-50.0%",
+        values: [HEADCOUNT.q4, 312, 267, 223, 178],
+        goodWhen: "down",
+      },
+      {
+        metricName: "人均单量",
+        unit: "单",
+        base26Q4Value: fmtComma(PER_CAPITA_ORDERS.q4),
+        q1Value: fmtComma(15439),
+        q2Value: fmtComma(17154),
+        q3Value: fmtComma(18870),
+        q4Value: fmtComma(20585),
+        deltaValue: "+6,862",
+        changeValue: "+50.0%",
+        values: [PER_CAPITA_ORDERS.q4, 15439, 17154, 18870, 20585],
+        goodWhen: "up",
+      },
+    ],
   },
   {
     index: "02",
-    dimension: "时长",
-    directionLabel: "提效率",
-    metricName: "单均时长",
-    q4Value: `${TIMING_METRICS.overallQ4.toFixed(2)} 分`,
-    target27: TIMING_METRICS.target27,
-    deltaValue: "-1.16 分",
-    changeValue: "-39.2%",
+    title: "时长",
+    statusLabel: "向好",
+    metrics: [
+      {
+        metricName: "单均时长",
+        unit: "分",
+        base26Q4Value: TIMING_METRICS.overallQ4.toFixed(2),
+        q1Value: "2.59",
+        q2Value: "2.22",
+        q3Value: "1.85",
+        q4Value: "1.48",
+        deltaValue: "-1.48",
+        changeValue: "-50.0%",
+        values: [TIMING_METRICS.overallQ4, 2.59, 2.22, 1.85, 1.48],
+        goodWhen: "down",
+      },
+      {
+        metricName: "人工均长",
+        unit: "分",
+        base26Q4Value: TIMING_METRICS.manualQ4.toFixed(2),
+        q1Value: "8.72",
+        q2Value: "7.48",
+        q3Value: "6.23",
+        q4Value: "4.99",
+        deltaValue: "-4.98",
+        changeValue: "-49.9%",
+        values: [TIMING_METRICS.manualQ4, 8.72, 7.48, 6.23, 4.99],
+        goodWhen: "down",
+      },
+    ],
   },
   {
     index: "03",
-    dimension: "质量",
-    directionLabel: "压差错",
-    metricName: "差错比例",
-    q4Value: `${QUALITY_METRICS.rateQ4.toFixed(3)}%`,
-    target27: QUALITY_METRICS.target27Rate,
-    deltaValue: "-0.167pp",
-    changeValue: "-49.6%",
+    title: "质量",
+    statusLabel: "向好",
+    metrics: [
+      {
+        metricName: "差错比例",
+        unit: "%",
+        base26Q4Value: QUALITY_METRICS.rateQ4.toFixed(3),
+        q1Value: "0.295",
+        q2Value: "0.253",
+        q3Value: "0.211",
+        q4Value: "0.169",
+        deltaValue: "-0.168pp",
+        changeValue: "-49.9%",
+        values: [QUALITY_METRICS.rateQ4, 0.295, 0.253, 0.211, 0.169],
+        goodWhen: "down",
+      },
+      {
+        metricName: "差错金额",
+        unit: "百万",
+        base26Q4Value: QUALITY_METRICS.amountQ4.toFixed(2),
+        q1Value: "7.09",
+        q2Value: "6.08",
+        q3Value: "5.06",
+        q4Value: "4.05",
+        deltaValue: "-4.05",
+        changeValue: "-50.0%",
+        values: [QUALITY_METRICS.amountQ4, 7.09, 6.08, 5.06, 4.05],
+        goodWhen: "down",
+      },
+    ],
+  },
+  {
+    index: "04",
+    title: "资产",
+    statusLabel: "向好",
+    metrics: [
+      {
+        metricName: "流程规则",
+        unit: "条",
+        base26Q4Value: String(ASSETS.rulesQ4),
+        q1Value: "59",
+        q2Value: "65",
+        q3Value: "72",
+        q4Value: "78",
+        deltaValue: "+26",
+        changeValue: "+50.0%",
+        values: [ASSETS.rulesQ4, 59, 65, 72, 78],
+        goodWhen: "up",
+      },
+      {
+        metricName: "风控参数",
+        unit: "项",
+        base26Q4Value: String(ASSETS.paramsQ4),
+        q1Value: "122",
+        q2Value: "135",
+        q3Value: "149",
+        q4Value: "162",
+        deltaValue: "+54",
+        changeValue: "+50.0%",
+        values: [ASSETS.paramsQ4, 122, 135, 149, 162],
+        goodWhen: "up",
+      },
+    ],
   },
 ];
+
+const PlanQoqArrow: React.FC<{
+  prev: number;
+  curr: number;
+  goodWhen: "up" | "down";
+  prevLabel: string;
+}> = ({ prev, curr, goodWhen, prevLabel }) => {
+  if (curr === prev) {
+    return (
+      <span
+        className="ml-1 inline-block w-[0.9em] text-center text-[12px] font-bold leading-none text-[#66635e]"
+        title={`较${prevLabel}持平`}
+        aria-label={`较${prevLabel}持平`}
+      >
+        —
+      </span>
+    );
+  }
+  const isUp = curr > prev;
+  const isGood = goodWhen === "up" ? isUp : !isUp;
+  const label = `较${prevLabel}${isUp ? "上升" : "下降"} · ${isGood ? "向好" : "承压"}`;
+
+  return (
+    <span
+      className={`ml-1 inline-block w-[0.9em] text-center text-[12.5px] font-bold leading-none ${
+        isGood ? "text-[#1a365d]" : "text-[#52504c]"
+      }`}
+      title={label}
+      aria-label={label}
+    >
+      {isUp ? "↑" : "↓"}
+    </span>
+  );
+};
+
+const PlanTrendSparkline: React.FC<{
+  values: [number, number, number, number, number];
+  goodWhen: "up" | "down";
+  metricName: string;
+}> = ({ values, goodWhen, metricName }) => {
+  const width = 124;
+  const height = 46;
+  const padX = 7;
+  const padY = 6;
+  const plotW = width - padX * 2;
+  const plotH = height - padY * 2;
+
+  const isOverallUp = values[4] > values[0];
+  const isOverallGood = goodWhen === "up" ? isOverallUp : !isOverallUp;
+
+  const minVal = Math.min(...values);
+  const maxVal = Math.max(...values);
+  const rawSpan = maxVal - minVal || 1;
+  const marginRatio = 0.22;
+  const domainMin = minVal - rawSpan * marginRatio;
+  const domainMax = maxVal + rawSpan * marginRatio;
+  const domainSpan = domainMax - domainMin || 1;
+
+  const points = values.map((v, i) => ({
+    x: padX + (i / (values.length - 1)) * plotW,
+    y: padY + (1 - (v - domainMin) / domainSpan) * plotH,
+    v,
+  }));
+
+  const baselineY = points[0].y;
+  const linePath = points
+    .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+    .join(" ");
+
+  const deltaAreaPath = `${linePath} L ${points[4].x.toFixed(1)} ${baselineY.toFixed(1)} L ${points[0].x.toFixed(1)} ${baselineY.toFixed(1)} Z`;
+
+  const strokeColor = isOverallGood ? "#1a365d" : "#66635e";
+  const fillColor = isOverallGood ? "rgba(26, 54, 93, 0.11)" : "rgba(124, 120, 112, 0.1)";
+  const formatVal = (n: number) =>
+    Number.isInteger(n) ? n.toLocaleString("en-US") : String(n);
+
+  return (
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      className="inline-block w-[124px] h-[46px] align-middle overflow-visible"
+      role="img"
+      aria-label={`${metricName} 26 Q4 至 27 Q4 目标走势`}
+    >
+      <title>
+        {`${metricName}：26 Q4 ${formatVal(values[0])} → 27 Q1 ${formatVal(values[1])} → 27 Q2 ${formatVal(values[2])} → 27 Q3 ${formatVal(values[3])} → 27 Q4 ${formatVal(values[4])}`}
+      </title>
+      <line x1={padX} y1={padY} x2={width - padX} y2={padY} stroke="#ebe8e1" strokeWidth={1} />
+      <line x1={padX} y1={height - padY} x2={width - padX} y2={height - padY} stroke="#ebe8e1" strokeWidth={1} />
+      <path d={deltaAreaPath} fill={fillColor} />
+      <line
+        x1={padX}
+        y1={baselineY}
+        x2={width - padX}
+        y2={baselineY}
+        stroke="#78736a"
+        strokeWidth={1}
+        strokeDasharray="2.5 2.5"
+      />
+      <path
+        d={linePath}
+        fill="none"
+        stroke={strokeColor}
+        strokeWidth={2}
+        strokeDasharray="4 2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* 26 Q4 基线起点 */}
+      <circle
+        cx={points[0].x}
+        cy={points[0].y}
+        r={2.4}
+        fill="#fcfcfb"
+        stroke="#52504c"
+        strokeWidth={1.6}
+      />
+      {/* 27 Q1–Q3 季度目标节点 */}
+      {points.slice(1, 4).map((p, idx) => (
+        <circle
+          key={idx}
+          cx={p.x}
+          cy={p.y}
+          r={2.1}
+          fill="#fcfcfb"
+          stroke={strokeColor}
+          strokeWidth={1.5}
+        />
+      ))}
+      {/* 27 Q4 期末目标终点（双环靶心：白底蓝框 + 实心核） */}
+      <circle
+        cx={points[4].x}
+        cy={points[4].y}
+        r={4.2}
+        fill="#fcfcfb"
+        stroke={strokeColor}
+        strokeWidth={1.4}
+        strokeDasharray="2 1.5"
+      />
+      <circle cx={points[4].x} cy={points[4].y} r={2.2} fill={strokeColor} />
+    </svg>
+  );
+};
 
 export const FuturePlansSection: React.FC = () => {
   return (
     <div id="section-future-plans" className="report-chapter-content">
-      {/* 5.1 近期目标：拆解为 3 条核心主线与 27 年量化目标 */}
+      {/* 5.1 近期目标：完全对齐 0.2 核心指标完成情况格式（4 维度 8 指标，26 Q4 为基线，27 Q1–Q4 季季向好、期末改善 50%） */}
       <div id="section-5.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
           title="5.1 近期目标"
@@ -203,96 +477,197 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
-              "拆解为三条推进主线，延续[[人效、时长与质量]]改善趋势，积累风控策略、模型与安全资产。"
+              "以 [[26 Q4]] 期末实绩为基线，按 [[27 Q4]] 在原基础上整体改善 [[50%]] 测算并均摊至四个季度，确保[[人效、时长、质量与资产]]四大维度逐季持续向好。"
             )}
           </p>
         </div>
 
-        {/* 延续 0.2 年度总结表达形式：以 26 Q4 为唯一参照基线呈现人效 · 时长 · 质量三项核心目标 */}
         <div className="report-exhibit-band space-y-2.5">
-          <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413]">
-            <table className="w-full min-w-[660px] border-collapse tabular-nums bg-[#fcfcfb] text-[15px]">
+          <ReportDataSemanticsBar
+            items={PLAN_SEMANTIC_ITEMS}
+            unitNote="% 表示相对幅度 · pp 表示比率差值（百分点）· 季度指标按全年改善 50% 均摊"
+          />
+          <div className="report-table-hint flex items-center justify-end text-[12px] text-[#66635e] lg:hidden print:hidden">
+            ← 左右滑动查看完整明细 →
+          </div>
+          <div className="report-table-frame overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413]">
+            <table className="w-full min-w-[960px] border-collapse tabular-nums bg-[#fcfcfb] text-[15px]">
               <thead>
                 <tr className="border-b border-[#141413] text-[13px] tracking-wide">
-                  <th className="py-2.5 pl-0 pr-3 text-left align-bottom font-semibold text-[#52504c] w-[16%]">
+                  <th className="report-sticky-col py-2.5 pl-0 pr-3 text-left align-bottom font-semibold text-[#52504c] w-[10%]">
                     维度
                   </th>
-                  <th className="py-2.5 px-3 text-left align-bottom font-semibold text-[#52504c] w-[16%]">
+                  <th className="py-2.5 px-3 text-left align-bottom font-semibold text-[#52504c] w-[14.5%]">
                     指标名称
                   </th>
-                  <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#52504c] w-[17%]">
-                    <span>26 Q4</span>
+                  <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-center align-bottom font-semibold text-[#1a365d] w-[13.5%]">
+                    <span>走势</span>
                     <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      期末值（基线）
+                      26 Q4 → 27 Q4
                     </span>
                   </th>
-                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#141413] w-[17%]">
-                    <span className="inline-flex items-center justify-end gap-1.5">
-                      <span
-                        className="inline-block w-2.5 h-2.5 bg-[#fcfcfb] border-[1.5px] border-dashed border-[#1a365d] shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>27 计划</span>
-                    </span>
-                    <span className="block text-[12px] font-medium text-[#1a365d] leading-tight mt-0.5">
-                      目标值
-                    </span>
-                  </th>
-                  <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#1a365d] w-[17%]">
+                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[9.5%]">
                     <span>绝对变化</span>
                     <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
                       差值 / pp
                     </span>
                   </th>
-                  <th className="py-2.5 pl-3 pr-0 text-right align-bottom font-semibold text-[#1a365d] w-[17%]">
+                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[8.5%]">
                     <span>相对幅度</span>
                     <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
                       %
                     </span>
                   </th>
+                  <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#52504c] w-[9%]">
+                    <span>26 Q4</span>
+                    <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
+                      基线
+                    </span>
+                  </th>
+                  <th className="py-2.5 px-2.5 text-right align-bottom font-semibold text-[#52504c] w-[8.75%]">
+                    <span>27 Q1</span>
+                    <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
+                      季度目标
+                    </span>
+                  </th>
+                  <th className="py-2.5 px-2.5 text-right align-bottom font-semibold text-[#52504c] w-[8.75%]">
+                    <span>27 Q2</span>
+                    <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
+                      季度目标
+                    </span>
+                  </th>
+                  <th className="py-2.5 px-2.5 text-right align-bottom font-semibold text-[#52504c] w-[8.75%]">
+                    <span>27 Q3</span>
+                    <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
+                      季度目标
+                    </span>
+                  </th>
+                  <th className="py-2.5 pl-2.5 pr-0 text-right align-bottom font-semibold text-[#1a365d] w-[8.75%]">
+                    <span className="inline-flex items-center justify-end gap-1.5">
+                      <span
+                        className="inline-block w-2.5 h-2.5 bg-[#fcfcfb] border-[1.5px] border-dashed border-[#1a365d] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>27 Q4</span>
+                    </span>
+                    <span className="block text-[12px] font-medium text-[#1a365d] leading-tight mt-0.5">
+                      期末目标
+                    </span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
-                {coreTargets.map((item, idx) => {
-                  const rowBorder = idx < coreTargets.length - 1 ? "border-b border-[#d6d3cc]" : "";
-                  return (
-                    <tr key={item.index} className={rowBorder}>
-                      <td className="py-3.5 pl-0 pr-3 text-left font-bold text-[#141413] whitespace-nowrap">
-                        <div className="grid grid-cols-[20px_auto] gap-x-1.5 items-baseline">
-                          <span className="text-[#1a365d] text-[13px] font-bold tabular-nums">
-                            {item.index}
-                          </span>
-                          <span>{item.dimension}</span>
-                          <span className="col-start-2 mt-1 text-[12px] font-semibold tracking-[0.04em] text-[#1a365d] leading-tight">
-                            {item.directionLabel}
-                          </span>
-                        </div>
-                      </td>
-                      <td className="py-3.5 px-3 text-left text-[#262523] font-medium whitespace-nowrap">
-                        {item.metricName}
-                      </td>
-                      <td className="border-l border-l-[#ebe8e1] py-3.5 pl-4 pr-3 text-right text-[#52504c] whitespace-nowrap">
-                        {item.q4Value}
-                      </td>
-                      <td className="py-3.5 px-3 text-right font-bold text-[#141413] whitespace-nowrap">
-                        <span>{item.target27}</span>
-                        <span
-                          className="ml-1 inline-block w-[0.9em] text-center text-[12.5px] font-bold leading-none text-[#1a365d]"
-                          title={`较 26 Q4 下降（${item.changeValue}）`}
-                          aria-label={`较 26 Q4 下降（${item.changeValue}）`}
-                        >
-                          ↓
-                        </span>
-                      </td>
-                      <td className="border-l border-l-[#ebe8e1] py-3.5 pl-4 pr-3 text-right text-[#141413] font-semibold text-[15.5px] whitespace-nowrap">
-                        {item.deltaValue}
-                      </td>
-                      <td className="py-3.5 pl-3 pr-0 text-right font-bold text-[16px] text-[#1a365d] whitespace-nowrap">
-                        {item.changeValue}
-                      </td>
-                    </tr>
-                  );
-                })}
+                {targetDimensions.map((dim, dIdx) => (
+                  <React.Fragment key={dim.index}>
+                    {dim.metrics.map((m, mIdx) => {
+                      const isFirstInDim = mIdx === 0;
+                      const isLastInDim = mIdx === dim.metrics.length - 1;
+                      const rowBorder = isLastInDim && dIdx < targetDimensions.length - 1
+                        ? "border-b border-[#d6d3cc]"
+                        : !isLastInDim
+                          ? "border-b border-[#eeebe4]"
+                          : "";
+                      const isAnnualUp = m.deltaValue.startsWith("+");
+                      const isAnnualGood = m.goodWhen === "up" ? isAnnualUp : !isAnnualUp;
+                      return (
+                        <tr key={`${dim.index}-${m.metricName}`} className={rowBorder}>
+                          {isFirstInDim && (
+                            <td
+                              rowSpan={dim.metrics.length}
+                              className="report-sticky-col py-4 pl-0 pr-3 align-top text-left font-bold text-[#141413] whitespace-nowrap"
+                            >
+                              <div className="grid grid-cols-[20px_auto] gap-x-1.5 items-baseline">
+                                <span className="text-[#1a365d] text-[13px] font-bold tabular-nums">
+                                  {dim.index}
+                                </span>
+                                <span>{dim.title}</span>
+                                <span className="col-start-2 mt-1.5 inline-flex items-center gap-1 text-[12px] font-semibold tracking-[0.04em] text-[#1a365d] leading-tight">
+                                  <svg
+                                    viewBox="0 0 12 12"
+                                    className="w-2.5 h-2.5 shrink-0"
+                                    fill="none"
+                                    aria-hidden="true"
+                                  >
+                                    <polyline
+                                      points="2.2,6.4 4.9,9 9.8,3.2"
+                                      stroke="currentColor"
+                                      strokeWidth="1.75"
+                                      strokeLinecap="square"
+                                      strokeLinejoin="miter"
+                                    />
+                                  </svg>
+                                  <span>{dim.statusLabel}</span>
+                                </span>
+                              </div>
+                            </td>
+                          )}
+                          <td className="py-4 px-3 text-left text-[#262523] font-medium whitespace-nowrap">
+                            <span>{m.metricName}</span>
+                            <span className="ml-1.5 text-[12.5px] font-normal text-[#66635e]">
+                              （{m.unit}）
+                            </span>
+                          </td>
+                          <td className="border-l border-l-[#ebe8e1] py-3 pl-4 pr-3 text-center whitespace-nowrap">
+                            <PlanTrendSparkline
+                              values={m.values}
+                              goodWhen={m.goodWhen}
+                              metricName={m.metricName}
+                            />
+                          </td>
+                          <td className="py-4 px-3 text-right text-[#141413] font-semibold text-[15.5px] whitespace-nowrap">
+                            {m.deltaValue}
+                          </td>
+                          <td
+                            className={`py-4 px-3 text-right font-bold text-[16px] whitespace-nowrap ${
+                              isAnnualGood ? "text-[#1a365d]" : "text-[#52504c]"
+                            }`}
+                          >
+                            {m.changeValue}
+                          </td>
+                          <td className="border-l border-l-[#ebe8e1] py-4 pl-4 pr-3 text-right text-[#52504c] whitespace-nowrap">
+                            {m.base26Q4Value}
+                          </td>
+                          <td className="py-4 px-2.5 text-right text-[#52504c] whitespace-nowrap">
+                            <span>{m.q1Value}</span>
+                            <PlanQoqArrow
+                              prev={m.values[0]}
+                              curr={m.values[1]}
+                              goodWhen={m.goodWhen}
+                              prevLabel="26 Q4"
+                            />
+                          </td>
+                          <td className="py-4 px-2.5 text-right text-[#52504c] whitespace-nowrap">
+                            <span>{m.q2Value}</span>
+                            <PlanQoqArrow
+                              prev={m.values[1]}
+                              curr={m.values[2]}
+                              goodWhen={m.goodWhen}
+                              prevLabel="27 Q1"
+                            />
+                          </td>
+                          <td className="py-4 px-2.5 text-right text-[#52504c] whitespace-nowrap">
+                            <span>{m.q3Value}</span>
+                            <PlanQoqArrow
+                              prev={m.values[2]}
+                              curr={m.values[3]}
+                              goodWhen={m.goodWhen}
+                              prevLabel="27 Q2"
+                            />
+                          </td>
+                          <td className="py-4 pl-2.5 pr-0 text-right font-semibold text-[#141413] whitespace-nowrap">
+                            <span>{m.q4Value}</span>
+                            <PlanQoqArrow
+                              prev={m.values[3]}
+                              curr={m.values[4]}
+                              goodWhen={m.goodWhen}
+                              prevLabel="27 Q3"
+                            />
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </React.Fragment>
+                ))}
               </tbody>
             </table>
           </div>
