@@ -20,7 +20,7 @@ const cloudShieldProblems: ConciseStageBlock = {
   points: [
     {
       label: "依赖人海逐笔审核",
-      text: "大部分订单均靠人工逐笔核验，外包和远程差错率达 [[1.831%]]，且存在信息泄露风险。",
+      text: "大部分订单人工核验，外包和远程差错率达 [[1.831%]]，且存在信息泄露风险。",
     },
     {
       label: "依赖经验、难复用",
