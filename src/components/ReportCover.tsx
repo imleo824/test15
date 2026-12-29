@@ -29,13 +29,7 @@ const TOC_CHAPTERS: TocChapter[] = [
     code: "1.0",
     title: "组织升级",
     href: "#section-1.0",
-    items: [
-      {
-        code: "1.1",
-        title: "人员精简与场地分布",
-        href: "#section-1.1",
-      },
-    ],
+    items: [],
   },
   {
     code: "2.0",
@@ -118,7 +112,8 @@ const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
       </span>
     </a>
 
-    <ul className="mt-1.5 space-y-0.5">
+    {chapter.items.length > 0 && (
+      <ul className="mt-1.5 space-y-0.5">
       {chapter.items.map((item) => (
         <li key={item.code}>
           <a
@@ -161,8 +156,9 @@ const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
             </ul>
           )}
         </li>
-      ))}
-    </ul>
+        ))}
+      </ul>
+    )}
   </div>
 );
 
