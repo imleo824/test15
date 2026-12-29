@@ -493,7 +493,7 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-start gap-3.5 tabular-nums">
               <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[13.5px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers(
-                  `统计口径为全员期末在职（场地全职 + 外包/远程）；综合成本预计下降约 [[500 万/月]]，外包清退后泄密面收窄。`
+                  `统计口径为全员期末在职（场地全职 + 外包/远程）；综合成本预计下降约 [[500 万/月]]，远程及外包清退后泄密面收窄。`
                 )}
               </p>
 
