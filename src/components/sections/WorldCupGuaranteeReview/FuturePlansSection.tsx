@@ -180,7 +180,7 @@ export const FuturePlansSection: React.FC = () => {
                   <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#52504c] w-[17%]">
                     <span>26 Q4</span>
                     <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      基准参照
+                      期末值（基线）
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#141413] w-[17%]">
@@ -192,19 +192,19 @@ export const FuturePlansSection: React.FC = () => {
                       <span>27 计划</span>
                     </span>
                     <span className="block text-[12px] font-medium text-[#1a365d] leading-tight mt-0.5">
-                      年度目标
+                      目标值
                     </span>
                   </th>
                   <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#1a365d] w-[17%]">
-                    <span>变化</span>
+                    <span>绝对变化</span>
                     <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      较 26 Q4
+                      差值 / pp
                     </span>
                   </th>
                   <th className="py-2.5 pl-3 pr-0 text-right align-bottom font-semibold text-[#1a365d] w-[17%]">
-                    <span>幅度</span>
+                    <span>相对幅度</span>
                     <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      较 26 Q4
+                      %
                     </span>
                   </th>
                 </tr>

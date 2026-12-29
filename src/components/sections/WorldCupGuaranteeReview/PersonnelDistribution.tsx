@@ -98,7 +98,7 @@ const waterfallSteps: WaterfallStep[] = [
   },
 ];
 
-const workplaceBreakdown = [
+const onsiteSites = [
   {
     name: "S",
     ...HEADCOUNT.siteByQuarter.S,
@@ -115,6 +115,9 @@ const workplaceBreakdown = [
     emphasis: false,
     color: "#1a365d",
   },
+];
+
+const nonOnsiteSites = [
   {
     name: "F",
     ...HEADCOUNT.siteByQuarter.F,
@@ -132,6 +135,30 @@ const workplaceBreakdown = [
     color: "#c7c4bc",
   },
 ];
+
+const sdTotal = {
+  q1: HEADCOUNT.siteByQuarter.S.q1 + HEADCOUNT.siteByQuarter.D.q1,
+  q2: HEADCOUNT.siteByQuarter.S.q2 + HEADCOUNT.siteByQuarter.D.q2,
+  q3: HEADCOUNT.siteByQuarter.S.q3 + HEADCOUNT.siteByQuarter.D.q3,
+  q4: HEADCOUNT.siteByQuarter.S.q4 + HEADCOUNT.siteByQuarter.D.q4,
+};
+
+const ftTotal = {
+  q1: HEADCOUNT.siteByQuarter.F.q1 + HEADCOUNT.siteByQuarter.T.q1,
+  q2: HEADCOUNT.siteByQuarter.F.q2 + HEADCOUNT.siteByQuarter.T.q2,
+  q3: HEADCOUNT.siteByQuarter.F.q3 + HEADCOUNT.siteByQuarter.T.q3,
+  q4: HEADCOUNT.siteByQuarter.F.q4 + HEADCOUNT.siteByQuarter.T.q4,
+};
+
+const sdShareQ1 = ((sdTotal.q1 / HEADCOUNT.onsiteTotal.q1) * 100).toFixed(1);
+const sdShareQ4 = ((sdTotal.q4 / HEADCOUNT.onsiteTotal.q4) * 100).toFixed(1);
+const sdShareDeltaPp = (Number(sdShareQ4) - Number(sdShareQ1)).toFixed(1);
+
+const ftShareQ1 = ((ftTotal.q1 / HEADCOUNT.onsiteTotal.q1) * 100).toFixed(1);
+const ftShareQ4 = ((ftTotal.q4 / HEADCOUNT.onsiteTotal.q4) * 100).toFixed(1);
+const ftShareDeltaPp = (Number(ftShareQ4) - Number(ftShareQ1)).toFixed(1);
+const ftDelta = ftTotal.q4 - ftTotal.q1;
+const ftDeltaPct = ((ftDelta / ftTotal.q1) * 100).toFixed(1);
 
 const HeadcountQoqArrow: React.FC<{
   prev: number;
@@ -406,7 +433,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="border-t border-[#ebe8e1] pt-3 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                `月均总单 488.5 万 ÷ 期末总人数（含系统直出分流）；净减 [[${Math.abs(HEADCOUNT.netDelta)} 人]]后人均升至 [[${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]。`
+                `月均总单 488.5 万单 ÷ 期末总人数（含系统直出分流）；净减 [[${Math.abs(HEADCOUNT.netDelta)} 人]]后人均升至 [[${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]。`
               )}
             </p>
           </div>
@@ -467,8 +494,8 @@ export const PersonnelDistribution: React.FC = () => {
               <ReportChartLegend
                 compact
                 items={[
-                  { label: "全员在职（Q1–Q3）", color: "#141413" },
-                  { label: "期末全职（Q4）", color: "#1a365d" },
+                  { label: "季度值（Q1–Q3）", color: "#141413" },
+                  { label: "期末值（Q4）", color: "#1a365d" },
                   { label: "季度净减", color: "#78736a" },
                 ]}
               />
@@ -538,77 +565,99 @@ export const PersonnelDistribution: React.FC = () => {
           </div>
         </div>
 
-        {/* 3. 独立模块 B：表 1.1（左说明 + 右各场地统计与全员口径对照表） */}
+        {/* 3. 独立模块 B：表 1.1（场地 S/D 与非场地 F/T 收拢对照） */}
         <div className="report-exhibit-band flex flex-col gap-3 min-w-0">
           <ReportSubmoduleHeader
-            title="表 1.1 · 场地统计（S/D/F/T）与全员人数对照"
+            title="表 1.1 · 场地与非场地分布（S/D 场地 · F/T 非场地）"
             rightContent={
               <span className="tabular-nums whitespace-nowrap">
-                S {HEADCOUNT.siteQ4.S} 人 · D {HEADCOUNT.siteQ4.D} 人 · F {HEADCOUNT.siteQ4.F} 人 · T {HEADCOUNT.siteQ4.T} 人
+                场地 S {HEADCOUNT.siteQ4.S} · D {HEADCOUNT.siteQ4.D} 人 ／ 非场地 F {HEADCOUNT.siteQ4.F} · T {HEADCOUNT.siteQ4.T} 人
               </span>
             }
           />
 
           <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[336px]">
-            {/* 左列：场地统计 vs 全员统计关系说明 */}
+            {/* 左列：非场地向场地收拢的核心变化 */}
             <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-start gap-3.5 tabular-nums">
               <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[13.5px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers(
-                  `「场地统计」仅含四地全职（${HEADCOUNT.onsiteTotal.q1}→${HEADCOUNT.onsiteTotal.q2}→${HEADCOUNT.onsiteTotal.q3}→${HEADCOUNT.onsiteTotal.q4} 人）；加上非场地外包与远程（${HEADCOUNT.nonOnsiteTotal.q1}→${HEADCOUNT.nonOnsiteTotal.q2}→${HEADCOUNT.nonOnsiteTotal.q3}→${HEADCOUNT.nonOnsiteTotal.q4} 人）即对应图 1.1「全员统计」（${HEADCOUNT.q1}→${HEADCOUNT.q4} 人）。`
+                  `S、D 为场地办公（[[${sdTotal.q4} 人 / ${sdShareQ4}%]]），同区域分散至[[不同大楼办公]]；F、T 为非场地，随人员逐步压降并向场地收拢，持续降低管理与安全风险。`
                 )}
               </p>
 
               <div className="pb-3 border-b border-[#ebe8e1] lg:min-h-[66px] flex flex-col justify-between">
                 <div className="text-[12.5px] font-medium text-[#52504c]">
-                  26 Q4 场地统计与全员统计合流（S / D / F / T）
+                  非场地（F + T）规模压降（Q1 {ftTotal.q1} → Q4 {ftTotal.q4} 人）
                 </div>
                 <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
                   <strong className="text-[28px] font-bold text-[#1a365d] leading-none tracking-tight">
-                    {HEADCOUNT.q4} 人
+                    {ftDelta} 人
                   </strong>
-                  <span className="text-[13.5px] font-semibold text-[#52504c]">
-                    场地占比 {((HEADCOUNT.onsiteTotal.q1 / HEADCOUNT.q1) * 100).toFixed(1)}% → 100.0%
+                  <span className="text-[13.5px] font-semibold text-[#141413]">
+                    {ftDeltaPct}%
+                  </span>
+                  <span className="text-[12.5px] font-medium text-[#52504c]">
+                    占比 {ftShareQ1}% → {ftShareQ4}%（{ftShareDeltaPp}pp）
                   </span>
                 </div>
               </div>
 
-              <div className="space-y-2.5 text-[13px] leading-[1.6] text-[#262523]">
-                <div className="flex items-baseline gap-2">
-                  <span className="font-semibold text-[#1a365d] shrink-0">01</span>
-                  <p>
-                    <strong className="font-semibold text-[#141413]">双口径勾稽：</strong>
-                    {highlightNumbers(
-                      `全员总计（${HEADCOUNT.q1}/${HEADCOUNT.q2}/${HEADCOUNT.q3}/${HEADCOUNT.q4}）= 场地小计（${HEADCOUNT.onsiteTotal.q1}/${HEADCOUNT.onsiteTotal.q2}/${HEADCOUNT.onsiteTotal.q3}/${HEADCOUNT.onsiteTotal.q4}）+ 非场地（${HEADCOUNT.nonOnsiteTotal.q1}/${HEADCOUNT.nonOnsiteTotal.q2}/${HEADCOUNT.nonOnsiteTotal.q3}/${HEADCOUNT.nonOnsiteTotal.q4}）。`
-                    )}
-                  </p>
+              <div className="space-y-2.5 text-[13.5px]">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="font-semibold text-[#141413]">
+                    场地（S + D）{" "}
+                    <span className="font-normal text-[#66635e] ml-1">
+                      {sdTotal.q1} → {sdTotal.q4} 人
+                    </span>
+                  </span>
+                  <span className="font-bold text-[#1a365d] whitespace-nowrap">
+                    {sdShareQ1}% → {sdShareQ4}%（+{sdShareDeltaPp}pp）
+                  </span>
                 </div>
-                <div className="flex items-baseline gap-2">
-                  <span className="font-semibold text-[#1a365d] shrink-0">02</span>
-                  <p>
-                    <strong className="font-semibold text-[#141413]">双主场地承载：</strong>
-                    {highlightNumbers(
-                      `S、D 两地合计 [[${HEADCOUNT.siteQ4.S + HEADCOUNT.siteQ4.D} 人（${(((HEADCOUNT.siteQ4.S + HEADCOUNT.siteQ4.D) / HEADCOUNT.q4) * 100).toFixed(1)}%）]]，承担核心审单产能。`
-                    )}
-                  </p>
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="font-semibold text-[#141413]">
+                    非场地（F + T）{" "}
+                    <span className="font-normal text-[#66635e] ml-1">
+                      {ftTotal.q1} → {ftTotal.q4} 人
+                    </span>
+                  </span>
+                  <span className="font-bold text-[#1a365d] whitespace-nowrap">
+                    {ftDelta} 人（{ftShareQ1}% → {ftShareQ4}%）
+                  </span>
                 </div>
-                <div className="flex items-baseline gap-2">
-                  <span className="font-semibold text-[#1a365d] shrink-0">03</span>
-                  <p>
-                    <strong className="font-semibold text-[#141413]">多楼栋分散：</strong>
-                    {highlightNumbers("同区域分散至[[不同大楼办公]]，降低集中风险与单点中断影响。")}
-                  </p>
+                <div className="pt-2 border-t border-[#ebe8e1] flex items-baseline justify-between gap-3">
+                  <span className="font-medium text-[#262523]">
+                    F · 非场地{" "}
+                    <span className="font-normal text-[#66635e] ml-1">
+                      {HEADCOUNT.siteByQuarter.F.q1} → {HEADCOUNT.siteByQuarter.F.q4} 人
+                    </span>
+                  </span>
+                  <span className="font-semibold text-[#52504c] whitespace-nowrap">
+                    {HEADCOUNT.siteByQuarter.F.q4 - HEADCOUNT.siteByQuarter.F.q1} 人（占 6.7%）
+                  </span>
+                </div>
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="font-medium text-[#262523]">
+                    T · 非场地{" "}
+                    <span className="font-normal text-[#66635e] ml-1">
+                      {HEADCOUNT.siteByQuarter.T.q1} → {HEADCOUNT.siteByQuarter.T.q4} 人
+                    </span>
+                  </span>
+                  <span className="font-semibold text-[#52504c] whitespace-nowrap">
+                    {HEADCOUNT.siteByQuarter.T.q4 - HEADCOUNT.siteByQuarter.T.q1} 人（占 1.7%）
+                  </span>
                 </div>
               </div>
             </div>
 
-            {/* 右列：场地统计明细 + 非场地与全员对账表 */}
+            {/* 右列：场地（S/D）与非场地（F/T）分季明细表 */}
             <div className="lg:col-span-7 py-5 lg:py-6 lg:pl-7 overflow-x-auto tabular-nums min-w-0 flex flex-col justify-center">
               <table className="w-full lg:h-full border-collapse text-[14.5px] tabular-nums">
                 <thead>
                   <tr className="h-[58px] border-b border-b-[#141413] text-[#52504c]">
                     <th className="py-3 pl-0 pr-2.5 text-left align-bottom">
-                      <div className="text-[12.5px] font-bold text-[#52504c] leading-tight whitespace-nowrap">统计维度</div>
-                      <div className="mt-1 text-[14.5px] font-bold text-[#141413] leading-tight whitespace-nowrap">场地 / 全员</div>
+                      <div className="text-[12.5px] font-bold text-[#52504c] leading-tight whitespace-nowrap">办公属性</div>
+                      <div className="mt-1 text-[14.5px] font-bold text-[#141413] leading-tight whitespace-nowrap">点位</div>
                     </th>
                     <th className="py-3 px-2 text-right align-bottom">
                       <div className="text-[12.5px] font-semibold text-[#52504c] leading-tight">Q1</div>
@@ -633,31 +682,31 @@ export const PersonnelDistribution: React.FC = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#eeebe4]">
-                  {workplaceBreakdown.map((site) => (
+                  {onsiteSites.map((site) => (
                     <tr key={site.name}>
-                      <td className="py-3.5 pl-0 pr-2.5 text-left">
+                      <td className="py-3 pl-0 pr-2.5 text-left whitespace-nowrap">
                         <div className="flex items-center gap-2">
                           <span
                             className="w-2.5 h-2.5 shrink-0 inline-block"
                             style={{ backgroundColor: site.color }}
                           />
-                          <span className="font-bold text-[#141413] text-[15px]">{site.name} 场地</span>
+                          <span className="font-bold text-[#141413] text-[15px]">{site.name}</span>
                         </div>
                       </td>
-                      <td className="py-3.5 px-2 text-right text-[#52504c] whitespace-nowrap">{site.q1}</td>
-                      <td className="py-3.5 px-2 text-right text-[#52504c] whitespace-nowrap">
+                      <td className="py-3 px-2 text-right text-[#52504c] whitespace-nowrap">{site.q1}</td>
+                      <td className="py-3 px-2 text-right text-[#52504c] whitespace-nowrap">
                         <span>{site.q2}</span>
                         <HeadcountQoqArrow prev={site.q1} curr={site.q2} prevLabel="Q1" />
                       </td>
-                      <td className="py-3.5 px-2 text-right text-[#262523] whitespace-nowrap">
+                      <td className="py-3 px-2 text-right text-[#262523] whitespace-nowrap">
                         <span>{site.q3}</span>
                         <HeadcountQoqArrow prev={site.q2} curr={site.q3} prevLabel="Q2" />
                       </td>
-                      <td className="py-3.5 px-2.5 text-right font-bold text-[#1a365d] text-[15px] whitespace-nowrap">
+                      <td className="py-3 px-2.5 text-right font-bold text-[#1a365d] text-[15px] whitespace-nowrap">
                         <span>{site.q4} 人</span>
                         <HeadcountQoqArrow prev={site.q3} curr={site.q4} prevLabel="Q3" />
                       </td>
-                      <td className="py-3.5 pl-2.5 pr-0 text-right">
+                      <td className="py-3 pl-2.5 pr-0 text-right">
                         <div className="flex items-center justify-end gap-2">
                           <div className="w-14 h-1.5 bg-[#eeebe4] hidden sm:block overflow-hidden">
                             <div
@@ -676,56 +725,64 @@ export const PersonnelDistribution: React.FC = () => {
                       </td>
                     </tr>
                   ))}
-                  {/* 场地统计小计 */}
-                  <tr className="border-t border-t-[#141413] bg-[#f5f3ef]">
+                  {nonOnsiteSites.map((site) => (
+                    <tr key={site.name}>
+                      <td className="py-3 pl-0 pr-2.5 text-left whitespace-nowrap">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className="w-2.5 h-2.5 shrink-0 inline-block"
+                            style={{ backgroundColor: site.color }}
+                          />
+                          <span className="font-bold text-[#141413] text-[15px]">{site.name}</span>
+                        </div>
+                      </td>
+                      <td className="py-3 px-2 text-right text-[#52504c] whitespace-nowrap">{site.q1}</td>
+                      <td className="py-3 px-2 text-right text-[#52504c] whitespace-nowrap">
+                        <span>{site.q2}</span>
+                        <HeadcountQoqArrow prev={site.q1} curr={site.q2} prevLabel="Q1" />
+                      </td>
+                      <td className="py-3 px-2 text-right text-[#262523] whitespace-nowrap">
+                        <span>{site.q3}</span>
+                        <HeadcountQoqArrow prev={site.q2} curr={site.q3} prevLabel="Q2" />
+                      </td>
+                      <td className="py-3 px-2.5 text-right font-semibold text-[#52504c] text-[15px] whitespace-nowrap">
+                        <span>{site.q4} 人</span>
+                        <HeadcountQoqArrow prev={site.q3} curr={site.q4} prevLabel="Q3" />
+                      </td>
+                      <td className="py-3 pl-2.5 pr-0 text-right">
+                        <div className="flex items-center justify-end gap-2">
+                          <div className="w-14 h-1.5 bg-[#eeebe4] hidden sm:block overflow-hidden">
+                            <div
+                              className="h-full"
+                              style={{ width: `${Math.min(100, (site.pct / 60) * 100)}%`, backgroundColor: site.color }}
+                            />
+                          </div>
+                          <span className="font-bold min-w-[44px] text-[#52504c]">
+                            {site.share}
+                          </span>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                  {/* 合计 */}
+                  <tr className="border-t border-t-[#141413]">
                     <td className="py-3 pl-0 pr-2.5 text-left font-bold text-[#141413] whitespace-nowrap">
-                      场地统计小计
+                      合计
                     </td>
-                    <td className="py-3 px-2 text-right font-semibold text-[#52504c] whitespace-nowrap">{HEADCOUNT.onsiteTotal.q1}</td>
-                    <td className="py-3 px-2 text-right font-semibold text-[#52504c] whitespace-nowrap">
+                    <td className="py-3 px-2 text-right font-bold text-[#52504c] whitespace-nowrap">{HEADCOUNT.onsiteTotal.q1}</td>
+                    <td className="py-3 px-2 text-right font-bold text-[#52504c] whitespace-nowrap">
                       <span>{HEADCOUNT.onsiteTotal.q2}</span>
                       <HeadcountQoqArrow prev={HEADCOUNT.onsiteTotal.q1} curr={HEADCOUNT.onsiteTotal.q2} prevLabel="Q1" />
                     </td>
-                    <td className="py-3 px-2 text-right font-semibold text-[#262523] whitespace-nowrap">
+                    <td className="py-3 px-2 text-right font-bold text-[#141413] whitespace-nowrap">
                       <span>{HEADCOUNT.onsiteTotal.q3}</span>
                       <HeadcountQoqArrow prev={HEADCOUNT.onsiteTotal.q2} curr={HEADCOUNT.onsiteTotal.q3} prevLabel="Q2" />
                     </td>
-                    <td className="py-3 px-2.5 text-right font-bold text-[#1a365d] whitespace-nowrap">
+                    <td className="py-3 px-2.5 text-right font-bold text-[#1a365d] text-[15px] whitespace-nowrap">
                       <span>{HEADCOUNT.onsiteTotal.q4} 人</span>
                       <HeadcountQoqArrow prev={HEADCOUNT.onsiteTotal.q3} curr={HEADCOUNT.onsiteTotal.q4} prevLabel="Q3" />
                     </td>
                     <td className="py-3 pl-2.5 pr-0 text-right font-bold text-[#1a365d] whitespace-nowrap">100.0%</td>
-                  </tr>
-                  {/* 非场地（外包/远程）差额项 */}
-                  <tr>
-                    <td className="py-3 pl-0 pr-2.5 text-left text-[#52504c] whitespace-nowrap">
-                      + 非场地（外包/远程）
-                    </td>
-                    <td className="py-3 px-2 text-right text-[#66635e] whitespace-nowrap">{HEADCOUNT.nonOnsiteTotal.q1}</td>
-                    <td className="py-3 px-2 text-right text-[#66635e] whitespace-nowrap">{HEADCOUNT.nonOnsiteTotal.q2}</td>
-                    <td className="py-3 px-2 text-right text-[#66635e] whitespace-nowrap">{HEADCOUNT.nonOnsiteTotal.q3}</td>
-                    <td className="py-3 px-2.5 text-right font-semibold text-[#52504c] whitespace-nowrap">{HEADCOUNT.nonOnsiteTotal.q4} 人</td>
-                    <td className="py-3 pl-2.5 pr-0 text-right text-[#66635e] whitespace-nowrap">0.0%</td>
-                  </tr>
-                  {/* 全员在职总计（与图 1.1 口径一致） */}
-                  <tr className="border-t border-t-[#141413]">
-                    <td className="py-3.5 pl-0 pr-2.5 text-left font-bold text-[#141413] whitespace-nowrap">
-                      全员统计总计
-                    </td>
-                    <td className="py-3.5 px-2 text-right font-bold text-[#141413] whitespace-nowrap">{HEADCOUNT.q1}</td>
-                    <td className="py-3.5 px-2 text-right font-bold text-[#141413] whitespace-nowrap">
-                      <span>{HEADCOUNT.q2}</span>
-                      <HeadcountQoqArrow prev={HEADCOUNT.q1} curr={HEADCOUNT.q2} prevLabel="Q1" />
-                    </td>
-                    <td className="py-3.5 px-2 text-right font-bold text-[#141413] whitespace-nowrap">
-                      <span>{HEADCOUNT.q3}</span>
-                      <HeadcountQoqArrow prev={HEADCOUNT.q2} curr={HEADCOUNT.q3} prevLabel="Q2" />
-                    </td>
-                    <td className="py-3.5 px-2.5 text-right font-bold text-[#1a365d] text-[15px] whitespace-nowrap">
-                      <span>{HEADCOUNT.q4} 人</span>
-                      <HeadcountQoqArrow prev={HEADCOUNT.q3} curr={HEADCOUNT.q4} prevLabel="Q3" />
-                    </td>
-                    <td className="py-3.5 pl-2.5 pr-0 text-right font-bold text-[#141413] whitespace-nowrap">100.0%</td>
                   </tr>
                 </tbody>
               </table>

@@ -288,7 +288,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
-            `审单量由 Q3 峰值 803.14 万降至 Q4 540.08 万（[[-32.8%]]）；低风险单分流直出后，留存人工队列复杂单的[[人工均长]]控在 10 分钟内（Q4 ${TIMING_METRICS.manualQ4.toFixed(2)} 分，全盘单均时长降至 ${TIMING_METRICS.overallQ4.toFixed(2)} 分），人工差错率由 Q3 1.118% 降至 Q4 [[0.788%]]（[[-29.5%]]，整体差错率同步降至 ${QUALITY_METRICS.rateQ4.toFixed(3)}%）。`
+            `审单量由 Q3 峰值 803.14 万单降至 Q4 540.08 万单（[[-32.8%]]）；低风险单分流直出后，留存人工队列复杂单的[[人工均长]]控在 10 分钟内（Q4 ${TIMING_METRICS.manualQ4.toFixed(2)} 分，全盘单均时长降至 ${TIMING_METRICS.overallQ4.toFixed(2)} 分），人工差错率由 Q3 1.118% 降至 Q4 [[0.788%]]（[[-0.330pp / -29.5%]]，整体差错率同步降至 ${QUALITY_METRICS.rateQ4.toFixed(3)}%）。`
           )}
         </p>
       </div>
@@ -303,11 +303,11 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
             <ReportChartLegend
               compact
               items={[
-                { label: "前期基线", color: ibcsColors.baseline, shape: "rect" },
-                { label: "赛事峰期", color: ibcsColors.peak, shape: "rect" },
-                { label: "云盾实绩", color: ibcsColors.actual, shape: "rect" },
-                { label: "人工均长", color: chartSeriesColors.trend, shape: "line" },
-                { label: "人工差错率", color: chartSeriesColors.secondary, shape: "line" },
+                { label: "基线（Q1–Q2）", color: ibcsColors.baseline, shape: "rect" },
+                { label: "季度值（Q3 峰期）", color: ibcsColors.peak, shape: "rect" },
+                { label: "期末值（Q4 现状）", color: ibcsColors.actual, shape: "rect" },
+                { label: "人工均长（分）", color: chartSeriesColors.trend, shape: "line" },
+                { label: "人工差错率（%）", color: chartSeriesColors.secondary, shape: "line" },
               ]}
             />
           </div>

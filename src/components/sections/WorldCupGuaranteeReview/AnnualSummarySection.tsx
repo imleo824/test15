@@ -1,6 +1,7 @@
 import React from "react";
 import { highlightNumbers, ANNUAL_SUMMARY_NODES } from "./utils";
-import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
+import { ReportSectionHeader, ReportDataSemanticsBar, SectionTrail } from "../../ReportSections";
+import { DATA_SEMANTIC_ITEMS } from "./chartStyles";
 import {
   HEADCOUNT,
   PER_CAPITA_ORDERS,
@@ -131,7 +132,7 @@ const dimensions: DimensionBlock[] = [
         q3SubLabel: "世界杯",
         q3LabelPos: "above",
         q4Value: QUALITY_METRICS.rateQ4.toFixed(3),
-        deltaValue: QUALITY_METRICS.rateDelta,
+        deltaValue: `${QUALITY_METRICS.rateDelta}pp`,
         changeValue: QUALITY_METRICS.ratePct,
         values: [
           QUALITY_METRICS.rateQ1,
@@ -775,6 +776,10 @@ export const AnnualSummarySection: React.FC = () => {
 
         {/* 图版 A：年度核心指标总览账本（Q1–Q4 与变化幅度合一，附独立缩放走势线与季度环比箭头） */}
         <div className="report-exhibit-band space-y-2.5">
+          <ReportDataSemanticsBar
+            items={DATA_SEMANTIC_ITEMS}
+            unitNote="% 表示相对幅度或构成占比 · pp 表示比率差值（百分点）"
+          />
           <div className="report-table-hint flex items-center justify-end text-[12px] text-[#66635e] lg:hidden print:hidden">
             ← 左右滑动查看完整明细 →
           </div>
@@ -794,29 +799,41 @@ export const AnnualSummarySection: React.FC = () => {
                       Q1 → Q4
                     </span>
                   </th>
-                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[9%]">
-                    <span>变化</span>
+                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[10%]">
+                    <span>绝对变化</span>
                     <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      Q1 → Q4
+                      差值 / pp
                     </span>
                   </th>
-                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[10%]">
-                    <span>幅度</span>
+                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[9%]">
+                    <span>相对幅度</span>
                     <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      Q1 → Q4
+                      %
                     </span>
                   </th>
                   <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#52504c] w-[10%]">
-                    Q1
+                    <span>Q1</span>
+                    <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
+                      基线
+                    </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[10%]">
-                    Q2
+                    <span>Q2</span>
+                    <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
+                      季度值
+                    </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[10%]">
-                    Q3
+                    <span>Q3</span>
+                    <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
+                      季度值
+                    </span>
                   </th>
-                  <th className="py-2.5 pl-3 pr-0 text-right align-bottom font-semibold text-[#141413] w-[11%]">
-                    Q4
+                  <th className="py-2.5 pl-3 pr-0 text-right align-bottom font-semibold text-[#1a365d] w-[11%]">
+                    <span>Q4</span>
+                    <span className="block text-[12px] font-medium text-[#1a365d] leading-tight mt-0.5">
+                      期末值
+                    </span>
                   </th>
                 </tr>
               </thead>

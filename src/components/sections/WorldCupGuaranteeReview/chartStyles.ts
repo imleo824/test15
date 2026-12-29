@@ -6,14 +6,22 @@ export const chartColors = {
 };
 
 export const ibcsColors = {
-  baseline: "#c7c4bc", // PY / 前期基线实绩（Q1–Q2）
-  peak: "#52504c", // 压力峰期 / 过渡态（Q3 赛事期）
-  actual: "#1a365d", // 本期重点实绩 / 向好状态（Q4 云盾态）
-  ink: "#141413", // 汇总总量 / 基准主线
-  delta: "#78736a", // 瀑布净变动 / 次级对比项
-  targetFill: "#fcfcfb", // PL / 规划目标白底空心
-  targetStroke: "#1a365d", // PL / 规划目标普鲁士蓝虚线描边
+  baseline: "#c7c4bc", // 基线 / 前期实绩（26 Q1–Q2）
+  peak: "#52504c", // 季度值 / 压力峰期（26 Q3）
+  actual: "#1a365d", // 期末值 / 当期重点实绩（26 Q4）
+  ink: "#141413", // 全年累计 / 汇总总量
+  delta: "#78736a", // 净变动 / 次级对比项
+  targetFill: "#fcfcfb", // 目标值（白底空心）
+  targetStroke: "#1a365d", // 目标值（普鲁士蓝虚线描边）
 };
+
+export const DATA_SEMANTIC_ITEMS = [
+  { label: "基线（Q1–Q2）", color: ibcsColors.baseline, shape: "rect" as const },
+  { label: "季度值（Q3 峰期）", color: ibcsColors.peak, shape: "rect" as const },
+  { label: "期末值（Q4 现状）", color: ibcsColors.actual, shape: "rect" as const },
+  { label: "全年累计 / 合计", color: ibcsColors.ink, shape: "rect" as const },
+  { label: "目标值（27 计划）", color: ibcsColors.targetStroke, shape: "target" as const },
+];
 
 export const chartSeriesColors = {
   primary: "#141413",

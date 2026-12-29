@@ -466,14 +466,14 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 <div className="space-y-2">
                   <p>
                     {highlightNumbers(
-                      `27 Q1–Q3 直出目标按 [[${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}]]（较近期再增 [[+13.0pp]] / +19.4%）推进，差错率每季再降 10% 至 [[${SYSTEM_RELEASE.q3SysErrPct}]]（再降 -26.6%）；[[越往后每提升 1 个百分点，难度呈指数级上升且误放风险极高]]，须依托周抽检严格控险。后续增量（按理想极限估算）主要来自三项：`
+                      `27 Q1–Q3 直出目标按 [[${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}]]（较近期再增 [[+13.0pp]] / +19.4%）推进，差错率每季再降 10% 至 [[${SYSTEM_RELEASE.q3SysErrPct}]]（较近期 -0.017pp / -26.6%）；[[越往后每提升 1 个百分点，难度呈指数级上升且误放风险极高]]，须依托周抽检严格控险。后续增量（按理想极限估算）主要来自三项：`
                     )}
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-4 pt-2 border-t border-[#ebe8e1]">
                     <div className="space-y-0.5">
                       <div className="flex items-baseline justify-between gap-2 text-[13px] font-semibold text-[#141413]">
                         <span>1. 策略优化</span>
-                        <span className="text-[#1a365d] tabular-nums">极限约 5%</span>
+                        <span className="text-[#1a365d] tabular-nums">极限约 +5.0pp</span>
                       </div>
                       <p className="text-[12.5px] text-[#52504c] leading-[1.5]">
                         精调拦截精度、减少正常单误拦，释放直出空间。
@@ -482,7 +482,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                     <div className="space-y-0.5">
                       <div className="flex items-baseline justify-between gap-2 text-[13px] font-semibold text-[#141413]">
                         <span>2. 标签清理</span>
-                        <span className="text-[#1a365d] tabular-nums">极限约 5%</span>
+                        <span className="text-[#1a365d] tabular-nums">极限约 +5.0pp</span>
                       </div>
                       <p className="text-[12.5px] text-[#52504c] leading-[1.5]">
                         排查并清理陈旧历史标签，减少无效拦截。
@@ -491,7 +491,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                     <div className="space-y-0.5">
                       <div className="flex items-baseline justify-between gap-2 text-[13px] font-semibold text-[#141413]">
                         <span>3. 关联清理</span>
-                        <span className="text-[#1a365d] tabular-nums">极限约 5%</span>
+                        <span className="text-[#1a365d] tabular-nums">极限约 +5.0pp</span>
                       </div>
                       <p className="text-[12.5px] text-[#52504c] leading-[1.5]">
                         清理跨站多账号冗余关联链路，释放可直出单量。
@@ -510,12 +510,12 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
             <ReportChartLegend
               compact
               items={[
-                { label: "前期基线", color: ibcsColors.baseline },
-                { label: "阶段实绩", color: STAGE_BAR_COLOR },
-                { label: "近期实绩", color: RECENT_BAR_COLOR },
-                { label: "规划直出目标", color: "#1a365d", shape: "target" },
+                { label: "基线（前期）", color: ibcsColors.baseline },
+                { label: "季度值（阶段）", color: STAGE_BAR_COLOR },
+                { label: "期末值（近期）", color: RECENT_BAR_COLOR },
+                { label: "目标值（27 规划）", color: "#1a365d", shape: "target" },
                 { label: "系统直出走势 ↗", color: "#1a365d", shape: "line" },
-                { label: "系统差错率 ↘", color: "#141413", shape: "line" },
+                { label: "系统差错率（%）↘", color: "#141413", shape: "line" },
               ]}
             />
           </div>

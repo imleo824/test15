@@ -26,13 +26,13 @@ import {
 } from "../../ReportSections";
 
 const CATEGORY_STRUCTURE_23 = [
-  { name: "额外拦截（佣金）", amount: "6,845.7 万", share: 38.59, tone: "blue" as const },
-  { name: "基础拦截（佣金）", amount: "5,022.5 万", share: 28.31, tone: "blue" as const },
-  { name: "首复存拦截", amount: "2,113.0 万", share: 11.91, tone: "stone" as const },
-  { name: "新增冲刺拦截", amount: "1,772.8 万", share: 9.99, tone: "stone" as const },
-  { name: "人头费拦截", amount: "1,104.9 万", share: 6.23, tone: "ink" as const },
-  { name: "奖励活动 1", amount: "862.5 万", share: 4.86, tone: "stone" as const },
-  { name: "其他", amount: "17.8 万", share: 0.10, tone: "stone" as const },
+  { name: "额外拦截（佣金）", amount: "6,845.7 万元", share: 38.59, tone: "blue" as const },
+  { name: "基础拦截（佣金）", amount: "5,022.5 万元", share: 28.31, tone: "blue" as const },
+  { name: "首复存拦截", amount: "2,113.0 万元", share: 11.91, tone: "stone" as const },
+  { name: "新增冲刺拦截", amount: "1,772.8 万元", share: 9.99, tone: "stone" as const },
+  { name: "人头费拦截", amount: "1,104.9 万元", share: 6.23, tone: "ink" as const },
+  { name: "奖励活动 1", amount: "862.5 万元", share: 4.86, tone: "stone" as const },
+  { name: "其他", amount: "17.8 万元", share: 0.10, tone: "stone" as const },
 ];
 
 const AGENT_QUARTERLY_DATA = [
@@ -159,7 +159,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
-            "佣金套利占比最高：全年代理累计拦截 [[17,739.2 万]]（基础与额外佣金占 [[66.90%]]）；Q3 集中清查达峰（5,646.3 万*）后，Q4 回落至 [[3,245.0 万]]（[[-42.5%]]）。"
+            "佣金套利占比最高：全年代理累计拦截 [[17,739.2 万元]]（基础与额外佣金占 [[66.90%]]）；Q3 集中清查达峰（5,646.3 万元*）后，Q4 回落至 [[3,245.0 万元]]（[[-42.5%]]）。"
           )}
         </p>
       </div>
@@ -169,13 +169,13 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:gap-x-8 divide-[#ebe8e1] tabular-nums">
           <div className="space-y-1.5 pb-4 sm:pb-0">
             <div className="text-[14px] font-medium text-[#52504c]">
-              全年代理累计拦截（Q1–Q4 合计）
+              全年累计 · 代理拦截（Q1–Q4 合计）
             </div>
             <div className="text-[28px] sm:text-[32px] font-bold text-[#141413] tracking-tight leading-none">
-              17,739.2 万
+              17,739.2 万元
             </div>
             <div className="text-[13.5px] text-[#52504c] pt-0.5">
-              季均 4,434.8 万 · Q4 回落至 3,245.0 万
+              季均 4,434.8 万元 · Q4 回落至 3,245.0 万元
             </div>
           </div>
 
@@ -183,15 +183,15 @@ export const AuditOverviewAgentInterception: React.FC = () => {
             <div className="text-[14px] font-medium text-[#52504c]">核心拦截项（基础 + 额外佣金）</div>
             <div className="flex items-baseline gap-3">
               <strong className="text-[24px] sm:text-[28px] font-bold text-[#1a365d] leading-none">66.90%</strong>
-              <span className="text-[14px] text-[#52504c]">合计 11,868.2 万</span>
+              <span className="text-[14px] text-[#52504c]">合计 11,868.2 万元</span>
             </div>
             <div className="text-[13.5px] text-[#52504c] pt-0.5">额外 38.59% · 基础 28.31%</div>
           </div>
 
           <div className="space-y-1.5 pt-4 sm:pt-0">
-            <div className="text-[14px] font-medium text-[#52504c]">年内峰值（26 Q3）</div>
+            <div className="text-[14px] font-medium text-[#52504c]">季度值峰值（26 Q3）</div>
             <div className="flex items-baseline gap-3">
-              <strong className="text-[24px] sm:text-[28px] font-bold text-[#141413] leading-none">5,646.3 万</strong>
+              <strong className="text-[24px] sm:text-[28px] font-bold text-[#141413] leading-none">5,646.3 万元</strong>
               <span className="text-[14px] text-[#52504c]">占全年 31.83%</span>
             </div>
             <div className="text-[13.5px] text-[#52504c] pt-0.5">Q3 人头费占全年 56.64%</div>
@@ -199,7 +199,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         </div>
 
         <p className="text-[15px] text-[#262523] leading-[1.72] pt-1">
-          {highlightNumbers("波动主因：Q3 杯赛拉新推高人头费拦截至 625.8 万并集中清查 MK 真人代理佣金冲高，Q4 随代理云盾上线[[回落]]。")}
+          {highlightNumbers("波动主因：Q3 杯赛拉新推高人头费拦截至 625.8 万元并集中清查 MK 真人代理佣金冲高，Q4 随代理云盾上线[[回落]]。")}
         </p>
       </div>
 
@@ -208,7 +208,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         title="代理拦截趋势与构成"
         bodyHeight="h-[300px]"
         footnote={highlightNumbers(
-          "注：* 季度结算口径 Q3 代理类为 5,854.86 万，本表子项口径 26 Q3 合计 5,646.3 万（差 208.56 万 / 3.6%，源自跨期结算与尾差）；Q4 合计 [[3,245.0 万]]，较结算口径回落 44.6%（较子项口径回落 42.5%）。"
+          "注：* 季度结算口径 Q3 代理类为 5,854.86 万元，本表子项口径 26 Q3 合计 5,646.3 万元（差 208.56 万元 / 3.6%，源自跨期结算与尾差）；Q4 合计 [[3,245.0 万元]]，较结算口径回落 44.6%（较子项口径回落 42.5%）。"
         )}
         legend={
           <ReportChartLegend
@@ -363,7 +363,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
 
       <div className="report-module-stack">
         <ReportSubmoduleHeader
-          title="附表 · 代理拦截季度明细（26 Q1–Q4 · 万元）"
+          title="附表 · 代理拦截季度明细（26 Q1–Q4 季度值与全年累计 · 万元）"
         />
         <div>
           <ReportTableFrame scrollHint>

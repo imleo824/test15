@@ -96,7 +96,7 @@ const SPORTS_QUARTER_DATA: Record<SportsQuarterKey, SportsSiteRow[]> = {
 };
 
 const SPORTS_PERIOD_TABS: Array<{ key: SportsPeriodKey; label: string }> = [
-  { key: "ALL", label: "Q1–Q4 累计" },
+  { key: "ALL", label: "全年累计" },
   { key: "26 Q1", label: "26 Q1" },
   { key: "26 Q2", label: "26 Q2" },
   { key: "26 Q3", label: "26 Q3" },
@@ -266,7 +266,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
   }, [annualSummary.grandTotal, selectedPeriod]);
 
   const periodLabel =
-    selectedPeriod === "ALL" ? "26 Q1–Q4 累计" : selectedPeriod;
+    selectedPeriod === "ALL" ? "26 Q1–Q4 全年累计" : selectedPeriod;
 
   return (
     <div id="section-audit-sports-interception" className="report-module-stack scroll-mt-18">
@@ -274,24 +274,24 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       <div className="bg-transparent border-t border-t-[#141413] pt-5 pb-2 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:gap-x-8 divide-[#ebe8e1] tabular-nums">
           <div className="pb-4 md:pb-0 space-y-1">
-            <div className="text-[14px] font-medium text-[#52504c]">26 Q1–Q4 体育累计拦截</div>
+            <div className="text-[14px] font-medium text-[#52504c]">全年累计 · 体育拦截（26 Q1–Q4 合计）</div>
             <div className="flex items-baseline gap-2.5">
               <strong className="text-[24px] sm:text-[28px] font-bold text-[#1a365d] leading-none">
-                {fmtAmt(annualSummary.grandTotal)} 万
+                {fmtAmt(annualSummary.grandTotal)} 万元
               </strong>
               <span className="text-[13.5px] text-[#52504c]">
                 批量打水占 {fmtPct(annualSummary.catTotals[0], annualSummary.grandTotal)}
               </span>
             </div>
             <div className="text-[13.5px] text-[#52504c] pt-0.5">
-              Q3 峰值 13,870.01 万 · Q4 回落至 11,140.00 万
+              Q3 季度值峰值 13,870.01 万元 · Q4 期末值回落至 11,140.00 万元
             </div>
           </div>
           <div className="py-4 md:py-0 space-y-1">
             <div className="text-[14px] font-medium text-[#52504c]">Q3 Top 3 站点集中度（4 / 6+9 / 8 站）</div>
             <div className="flex items-baseline gap-2.5">
               <strong className="text-[24px] sm:text-[28px] font-bold text-[#141413] leading-none">59.89%</strong>
-              <span className="text-[13.5px] text-[#52504c]">8,306.82 万 · 4 站单站 37.94%</span>
+              <span className="text-[13.5px] text-[#52504c]">8,306.82 万元 · 4 站单站 37.94%</span>
             </div>
             <div className="text-[13.5px] text-[#52504c] pt-0.5">
               批量打水 + 打负/租卖号合计占 93.00%
@@ -330,7 +330,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
 
       <div className="report-module-stack">
         <ReportSubmoduleHeader
-          title="附表 · 体育拦截分类与站点明细（26 Q1–Q4 · 万元）"
+          title="附表 · 体育拦截分类与站点明细（26 Q1–Q4 季度值与全年累计 · 万元）"
           rightContent="上表全季度汇总 · 下表分站点明细"
         />
 

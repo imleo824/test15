@@ -433,8 +433,8 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       key: "total",
       index: "01",
       title: "全盘（合计）",
-      summary: `率 ${QUALITY_METRICS.ratePct} · 额 ${QUALITY_METRICS.amountPct}`,
-      spanLabel: `率 ${QUALITY_METRICS.ratePct}`,
+      summary: `率 ${QUALITY_METRICS.rateDelta}pp（${QUALITY_METRICS.ratePct}）· 额 ${QUALITY_METRICS.amountPct}`,
+      spanLabel: `率 ${QUALITY_METRICS.rateDelta}pp`,
       accentColor: ibcsColors.actual,
       barColor: ibcsColors.baseline,
       q3BarColor: ibcsColors.peak,
@@ -462,8 +462,8 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       index: "02",
       title: "人工",
       subnote: "含场地/外包/远程",
-      summary: "率 -25.3% · 额 -44.5%",
-      spanLabel: "率 -25.3%",
+      summary: "率 -0.267pp（-25.3%）· 额 -44.5%",
+      spanLabel: "率 -0.267pp",
       accentColor: ibcsColors.ink,
       barColor: ibcsColors.baseline,
       q3BarColor: ibcsColors.peak,
@@ -491,8 +491,8 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       index: "03",
       title: "系统",
       subnote: "粗口径 · 独立纵轴",
-      summary: "率 -68.7% · 额 -32.4%",
-      spanLabel: "率 -68.7%",
+      summary: "率 -0.149pp（-68.7%）· 额 -32.4%",
+      spanLabel: "率 -0.149pp",
       accentColor: ibcsColors.actual,
       barColor: ibcsColors.baseline,
       q3BarColor: ibcsColors.peak,
@@ -527,9 +527,9 @@ export const MonthlyQualityTrendChart: React.FC = () => {
         <ReportChartLegend
           compact
           items={[
-            { label: "Q1–Q2 基线实绩", color: ibcsColors.baseline },
-            { label: "Q3 世界杯期", color: ibcsColors.peak },
-            { label: "Q4 云盾现状", color: ibcsColors.actual },
+            { label: "基线（Q1–Q2）", color: ibcsColors.baseline },
+            { label: "季度值（Q3 峰期）", color: ibcsColors.peak },
+            { label: "期末值（Q4 现状）", color: ibcsColors.actual },
             { label: "差错率（%）", color: ibcsColors.ink, shape: "line" },
           ]}
         />

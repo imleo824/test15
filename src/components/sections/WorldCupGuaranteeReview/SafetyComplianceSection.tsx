@@ -118,7 +118,7 @@ const safetyScorecards: SafetyScorecard[] = [
     rows: [
       {
         label: "类型错派（Q2→Q4）",
-        delta: "-34.04 万",
+        delta: "-34.04 万元",
         value: `${SECURITY_METRICS.bonusTypeQ2} → ${SECURITY_METRICS.bonusTypeQ4}`,
       },
       {
@@ -190,8 +190,8 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
     quarterlyTrend: {
       unit: "万元",
       chartType: "groupedBar",
-      seriesLabels: ["红利类型错派(万)", "红利流水错派(万)"],
-      caveat: "共享 0–44 万纵轴",
+      seriesLabels: ["红利类型错派(万元)", "红利流水错派(万元)"],
+      caveat: "共享 0–44 万元纵轴",
       yDomain: [0, 44],
       yTickFormatter: (v: number) => `${v}`,
       showYAxis: true,
@@ -200,8 +200,8 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
         tone: "accent",
       },
       data: [
-        { quarter: "26 Q2", value: 36.69, displayValue: SECURITY_METRICS.bonusTypeQ2, secondaryValue: 6.79, secondaryDisplayValue: "6.79 万" },
-        { quarter: "26 Q3", value: 3.73, displayValue: "3.73 万", secondaryValue: 17.13, secondaryDisplayValue: SECURITY_METRICS.bonusFlowQ3 },
+        { quarter: "26 Q2", value: 36.69, displayValue: SECURITY_METRICS.bonusTypeQ2, secondaryValue: 6.79, secondaryDisplayValue: "6.79 万元" },
+        { quarter: "26 Q3", value: 3.73, displayValue: "3.73 万元", secondaryValue: 17.13, secondaryDisplayValue: SECURITY_METRICS.bonusFlowQ3 },
         { quarter: "26 Q4", value: 2.65, displayValue: SECURITY_METRICS.bonusTypeQ4, secondaryValue: 12.3, secondaryDisplayValue: SECURITY_METRICS.bonusFlowQ4 },
       ],
     },

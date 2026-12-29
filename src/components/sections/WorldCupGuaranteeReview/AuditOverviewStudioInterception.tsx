@@ -94,7 +94,7 @@ const STUDIO_QUARTER_DATA: Record<StudioQuarterKey, StudioSiteRow[]> = {
 };
 
 const STUDIO_PERIOD_TABS: Array<{ key: StudioPeriodKey; label: string }> = [
-  { key: "ALL", label: "Q1–Q4 累计" },
+  { key: "ALL", label: "全年累计" },
   { key: "26 Q1", label: "26 Q1" },
   { key: "26 Q2", label: "26 Q2" },
   { key: "26 Q3", label: "26 Q3" },
@@ -186,7 +186,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
             : `Y4 占 ${fmtPct(y4Val, amt)}`;
       return {
         name: cat.label,
-        amount: `${fmtAmt(amt)} 万`,
+        amount: `${fmtAmt(amt)} 万元`,
         share: periodTotal > 0 ? (amt / periodTotal) * 100 : 0,
         y4Share: secondaryHint,
         color: cat.color,
@@ -211,26 +211,26 @@ export const AuditOverviewStudioInterception: React.FC = () => {
   }, [annualSummary.grandTotal, selectedPeriod]);
 
   const periodLabel =
-    selectedPeriod === "ALL" ? "26 Q1–Q4 累计" : selectedPeriod;
+    selectedPeriod === "ALL" ? "26 Q1–Q4 全年累计" : selectedPeriod;
 
   return (
     <div id="section-audit-studio-interception" className="report-module-stack scroll-mt-18">
       {/* 开放纸面顶线三栏判据带 */}
       <div className="border-t border-t-[#141413] pt-5 pb-2 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:gap-x-8 divide-[#ebe8e1] tabular-nums">
         <div className="space-y-1 pb-4 sm:pb-0">
-          <div className="text-[14px] font-medium text-[#52504c]">26 Q1–Q4 工作室累计拦截</div>
+          <div className="text-[14px] font-medium text-[#52504c]">全年累计 · 工作室拦截（26 Q1–Q4 合计）</div>
           <div className="text-[24px] sm:text-[28px] font-bold text-[#141413] leading-none">
-            {fmtAmt(annualSummary.grandTotal)} 万
+            {fmtAmt(annualSummary.grandTotal)} 万元
           </div>
           <div className="text-[13.5px] text-[#52504c] pt-0.5">
-            {highlightNumbers("Q1 4,080 · Q2 4,200 · Q3峰值 4,504.27 · Q4降至 [[3,920 万]]")}
+            {highlightNumbers("Q1 4,080 · Q2 4,200 · Q3 季度值峰值 4,504.27 · Q4 期末值降至 [[3,920 万元]]")}
           </div>
         </div>
         <div className="space-y-1 py-4 sm:py-0">
           <div className="text-[14px] font-medium text-[#52504c]">最集中站点（Y4 站 · Q3 峰值）</div>
           <div className="flex items-baseline gap-2.5">
             <strong className="text-[24px] sm:text-[28px] font-bold text-[#1a365d] leading-none">35.92%</strong>
-            <span className="text-[14px] text-[#52504c]">1,618.01 万</span>
+            <span className="text-[14px] text-[#52504c]">1,618.01 万元</span>
           </div>
           <div className="text-[13.5px] text-[#52504c] pt-0.5">
             全年 Y4 占 {fmtPct(activeSiteDataset.y4Row ? QUARTER_KEYS.reduce((s, q) => s + STUDIO_QUARTER_DATA[q][3].vals.reduce((a, b) => a + b, 0), 0) : 0, annualSummary.grandTotal)} · 前 3 站占 55.66%
@@ -246,7 +246,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
               )}
             </strong>
             <span className="text-[14px] text-[#52504c]">
-              {fmtAmt(annualSummary.catTotals[0] + annualSummary.catTotals[1] + annualSummary.catTotals[2])} 万
+              {fmtAmt(annualSummary.catTotals[0] + annualSummary.catTotals[1] + annualSummary.catTotals[2])} 万元
             </span>
           </div>
           <div className="text-[13.5px] text-[#52504c] pt-0.5">体育、真人与彩票批量套利居前三位</div>
@@ -257,7 +257,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       <div className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <span className="text-[13.5px] text-[#52504c] tabular-nums">
-            统计视图：<strong className="text-[#141413]">{periodLabel}</strong>（合计 {fmtAmt(activeSiteDataset.periodTotal)} 万）
+            统计视图：<strong className="text-[#141413]">{periodLabel}</strong>（合计 {fmtAmt(activeSiteDataset.periodTotal)} 万元）
           </span>
           <div className="flex flex-wrap items-center gap-4 text-[13px] tabular-nums" role="tablist" aria-label="工作室拦截周期切换">
             {STUDIO_PERIOD_TABS.map((tab) => {
@@ -391,7 +391,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       {/* 附表 1：26 Q1–Q4 季度汇总对比 */}
       <div className="report-module-stack">
         <ReportSubmoduleHeader
-          title="附表 · 工作室拦截季度汇总与站点分类明细（26 Q1–Q4 · 万元）"
+          title="附表 · 工作室拦截季度汇总与站点分类明细（26 Q1–Q4 季度值与全年累计 · 万元）"
           rightContent="上表全季度汇总 · 下表分站点明细"
         />
 
@@ -638,7 +638,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
           </ReportTableFrame>
 
           <p className="text-[12.5px] text-[#66635e] leading-[1.6] tabular-nums">
-            注：26 Q3 为实绩明细；26 Q1、Q2、Q4 为参照 Q3 结构与季度趋势（Q1–Q2 季均约 4,140 万，Q4 降至约 3,920 万）生成的参考数据，待替换为最新分季明细。
+            注：26 Q3 为实绩明细；26 Q1、Q2、Q4 为参照 Q3 结构与季度趋势（Q1–Q2 季均约 4,140 万元，Q4 降至约 3,920 万元）生成的参考数据，待替换为最新分季明细。
           </p>
         </div>
       </div>

@@ -209,7 +209,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
-            "拦截集中头部：Q3 前 3 站（4 / 8 / 6+9）占 [[58.87%]]，体育（46.60%）与代理（19.67%）合占近三分之二；Q4 随高峰回落降至约 [[2.48 亿]]。"
+            "拦截集中头部：Q3 前 3 站（4 / 8 / 6+9）占 [[58.87%]]，体育（46.60%）与代理（19.67%）合占近三分之二；Q4 随高峰回落降至约 [[2.476 亿元（24,760 万元）]]。"
           )}
         </p>
       </div>
@@ -251,7 +251,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                   contentStyle={chartTooltipStyle}
                   itemStyle={chartTooltipItemStyle}
                   formatter={(val: any, _n: any, props: any) => [
-                    `${Number(val).toFixed(2)} 万（占 ${props?.payload?.pct ?? ""} · 较 Q2 ${props?.payload?.delta ?? ""} 万）`,
+                    `${Number(val).toFixed(2)} 万元（占 ${props?.payload?.pct ?? ""} · 较 Q2 ${props?.payload?.delta ?? ""} 万元）`,
                     "Q3 拦截额",
                   ]}
                 />
@@ -288,16 +288,16 @@ export const AuditOverviewInterceptionType: React.FC = () => {
         <div className="min-w-0 bg-transparent py-5 flex flex-col justify-between gap-5 tabular-nums">
           <div className="space-y-4">
             <div className="pb-3.5 border-b border-[#ebe8e1]">
-              <div className="text-[14px] font-medium text-[#52504c]">Q3 全平台总拦截（Q2 为 27,233.47 万）</div>
+              <div className="text-[14px] font-medium text-[#52504c]">Q3 全平台总拦截（Q2 为 27,233.47 万元）</div>
               <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
                 <strong className="text-[28px] sm:text-[32px] font-bold text-[#1a365d] leading-none">
-                  29,765.92 万
+                  29,765.92 万元
                 </strong>
                 <span className="text-[15px] font-semibold text-[#141413]">+9.30%</span>
-                <span className="text-[14px] text-[#52504c]">净增 +2,532.45 万</span>
+                <span className="text-[14px] text-[#52504c]">净增 +2,532.45 万元</span>
               </div>
               <div className="text-[13.5px] text-[#52504c] mt-1.5">
-                Top 3（4 / 8 / 6+9 站）合计 17,523.93 万，集中度达 58.87%
+                Top 3（4 / 8 / 6+9 站）合计 17,523.93 万元，集中度达 58.87%
               </div>
             </div>
 
@@ -316,39 +316,39 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                   <span className="inline-flex items-center gap-2 text-[#141413] font-semibold">
                     <span className="w-2.5 h-2.5 bg-[#1a365d] shrink-0" />体育类
                   </span>
-                  <span className="font-bold text-[#1a365d] whitespace-nowrap">46.60% · 13,870.01 万</span>
+                  <span className="font-bold text-[#1a365d] whitespace-nowrap">46.60% · 13,870.01 万元</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-3 py-2.5">
                   <span className="inline-flex items-center gap-2 text-[#262523] font-medium">
                     <span className="w-2.5 h-2.5 bg-[#141413] shrink-0" />其他类
                   </span>
-                  <span className="font-semibold text-[#141413] whitespace-nowrap">21.25% · 6,323.78 万</span>
+                  <span className="font-semibold text-[#141413] whitespace-nowrap">21.25% · 6,323.78 万元</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-3 py-2.5">
                   <span className="inline-flex items-center gap-2 text-[#262523] font-medium">
                     <span className="w-2.5 h-2.5 bg-[#52504c] shrink-0" />代理类
                   </span>
-                  <span className="font-semibold text-[#141413] whitespace-nowrap">19.67% · 5,854.86 万</span>
+                  <span className="font-semibold text-[#141413] whitespace-nowrap">19.67% · 5,854.86 万元</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-3 py-2.5 last:pb-0">
                   <span className="inline-flex items-center gap-2 text-[#262523] font-medium">
                     <span className="w-2.5 h-2.5 bg-[#c7c4bc] shrink-0" />红利类
                   </span>
-                  <span className="font-semibold text-[#141413] whitespace-nowrap">12.49% · 3,717.27 万</span>
+                  <span className="font-semibold text-[#141413] whitespace-nowrap">12.49% · 3,717.27 万元</span>
                 </div>
               </div>
             </div>
           </div>
 
           <p className="text-[14.5px] text-[#52504c] leading-[1.68]">
-            {highlightNumbers("8 站占 Q3 代理拦截 [[36.31%]]，红利类以首存与投注豪礼为主（64%）；Q4 降至 2.48 亿，Top 3 集中度稳在 [[58% 左右]]。")}
+            {highlightNumbers("8 站占 Q3 代理拦截 [[36.31%]]，红利类以首存与投注豪礼为主（64%）；Q4 降至 2.476 亿元，Top 3 集中度稳在 [[58% 左右]]。")}
           </p>
         </div>
       </div>
 
       <div className="report-module-stack">
         <ReportSubmoduleHeader
-          title="附表 · 各站点拦截类型分布明细（Q2 vs Q3 · 万元）"
+          title="附表 · 各站点拦截类型分布明细（Q2 vs Q3 季度值 · 万元）"
         />
         <div>
           <ReportTableFrame>
