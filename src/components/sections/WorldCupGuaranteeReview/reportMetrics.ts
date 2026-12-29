@@ -9,6 +9,25 @@ export const HEADCOUNT = {
   target27: 325,
   target27Delta: -31,
   target27Pct: "-8.7%",
+  /** 场地在职（仅 S/D/F/T 四地全职场地人数；全员在职 = 场地在职 + 非场地外包/远程） */
+  siteByQuarter: {
+    S: { q1: 215, q2: 216, q3: 212, q4: 211 },
+    D: { q1: 118, q2: 119, q3: 114, q4: 115 },
+    F: { q1: 25, q2: 25, q3: 24, q4: 24 },
+    T: { q1: 7, q2: 6, q3: 6, q4: 6 },
+  },
+  onsiteTotal: {
+    q1: 365,
+    q2: 366,
+    q3: 356,
+    q4: 356,
+  },
+  nonOnsiteTotal: {
+    q1: 150,
+    q2: 121,
+    q3: 100,
+    q4: 0,
+  },
   siteQ4: {
     S: 211,
     D: 115,
@@ -28,6 +47,8 @@ export const PER_CAPITA_ORDERS = {
 
 export const TIMING_METRICS = {
   overallQ1: 4.16,
+  overallQ2: 4.05,
+  overallQ3: 4.07,
   overallQ4: 2.96,
   overallDelta: "-1.20",
   overallPct: "-28.8%",

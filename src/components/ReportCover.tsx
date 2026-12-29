@@ -94,33 +94,6 @@ const TOC_CHAPTERS: TocChapter[] = [
       { code: "5.3", title: "持续更新", href: "#section-5.3" },
     ],
   },
-  {
-    code: "附录",
-    title: "关键术语与统计口径索引",
-    href: "#appendix-glossary",
-    items: [],
-  },
-];
-
-interface KeyExhibitItem {
-  code: string;
-  title: string;
-  href: string;
-}
-
-const KEY_EXHIBITS: KeyExhibitItem[] = [
-  { code: "表 0.2", title: "年度核心指标总览与季度微趋势", href: "#section-0.2" },
-  { code: "图 1.1", title: "组织减员与全职化净额桥（195 → 102 人）", href: "#section-1.1" },
-  { code: "图 2.0", title: "会员云盾季度差错率与金额收敛", href: "#section-2.0-outcomes-proof" },
-  { code: "图 2.1", title: "会员云盾 01–06 审核链路与周度闭环", href: "#section-2.1" },
-  { code: "图 2.4.1", title: "人工审单量、时长与差错率走势", href: "#section-audit-amount-effort" },
-  { code: "图 2.4.2", title: "各站点拦截帕累托分布与环比增量", href: "#section-audit-interception-type" },
-  { code: "图 2.6.1", title: "体育专项 C+B 双线审核流程与明细", href: "#section-2.6.1" },
-  { code: "表 3.3", title: "代理风控 01–05 识别能力与场景矩阵", href: "#section-3.3" },
-  { code: "图 4.0", title: "全年稽查挽损构成桥（32,799 + 30,624 U）", href: "#section-4.0-outcomes-proof" },
-  { code: "表 4.2", title: "L1 信息管理三维治理对照表", href: "#section-security-upgrade" },
-  { code: "表 L3.1", title: "敏感信息监控与红利错派追责台账", href: "#section-l3.1" },
-  { code: "图 5.2", title: "套利防线剪刀差演化与稳定期收敛", href: "#section-5.2" },
 ];
 
 const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
@@ -224,43 +197,6 @@ export const ReportCover: React.FC = () => {
               <TocChapterBlock key={chapter.code} chapter={chapter} />
             ))}
           </div>
-        </div>
-
-        {/* 重点图表与附表索引 */}
-        <div className="space-y-2.5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="font-display text-[17px] sm:text-[19px] font-bold text-[#141413] tracking-[-0.01em]">
-              重点图表与附表索引
-            </h3>
-            <span className="text-[12px] text-[#52504c] font-medium">
-              共 {KEY_EXHIBITS.length} 项核心图表 · 点击直达
-            </span>
-          </div>
-
-          <ul className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-2.5 grid grid-cols-1 md:grid-cols-2 md:gap-x-8 gap-y-1">
-            {KEY_EXHIBITS.map((exhibit) => (
-              <li key={exhibit.code}>
-                <a
-                  href={exhibit.href}
-                  className="group flex items-baseline justify-between gap-2 py-0.5 text-[12.5px] sm:text-[13px] text-[#262523] hover:text-[#1a365d] no-underline"
-                >
-                  <span className="font-semibold text-[#1a365d] tabular-nums shrink-0 min-w-[54px]">
-                    {exhibit.code}
-                  </span>
-                  <span className="min-w-0 leading-[1.38] group-hover:underline underline-offset-3">
-                    {exhibit.title}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="hidden sm:block flex-1 min-w-[12px] border-b border-dotted border-[#d6d3cc] -translate-y-[3px]"
-                  />
-                  <span className="text-[12px] text-[#66635e] group-hover:text-[#1a365d] shrink-0">
-                    ↗
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </nav>
     </div>

@@ -83,13 +83,18 @@ const dimensions: DimensionBlock[] = [
         metricName: "单均时长",
         unit: "分",
         q1Value: TIMING_METRICS.overallQ1.toFixed(2),
-        q2Value: "4.05",
-        q3Value: "4.07",
+        q2Value: TIMING_METRICS.overallQ2.toFixed(2),
+        q3Value: TIMING_METRICS.overallQ3.toFixed(2),
         q4Value: TIMING_METRICS.overallQ4.toFixed(2),
         q4SubLabel: "云盾",
         deltaValue: TIMING_METRICS.overallDelta,
         changeValue: TIMING_METRICS.overallPct,
-        values: [TIMING_METRICS.overallQ1, 4.05, 4.07, TIMING_METRICS.overallQ4],
+        values: [
+          TIMING_METRICS.overallQ1,
+          TIMING_METRICS.overallQ2,
+          TIMING_METRICS.overallQ3,
+          TIMING_METRICS.overallQ4,
+        ],
         goodWhen: "down",
       },
       {
@@ -953,7 +958,7 @@ export const AnnualSummarySection: React.FC = () => {
               <dt className="font-bold text-[#141413]">人数口径</dt>
               <dd className="text-[#52504c]">
                 {highlightNumbers(
-                  `单位：人。期末在职 = 场地全职 + 外包 + 远程；Q1 期末 ${HEADCOUNT.q1} 人 → Q4 期末 ${HEADCOUNT.q4} 人，年初峰值 ${HEADCOUNT.peak} 人。`,
+                  `单位：人。全员在职 = 场地全职（${HEADCOUNT.onsiteTotal.q1}→${HEADCOUNT.onsiteTotal.q2}→${HEADCOUNT.onsiteTotal.q3}→${HEADCOUNT.onsiteTotal.q4} 人）+ 非场地外包/远程（${HEADCOUNT.nonOnsiteTotal.q1}→${HEADCOUNT.nonOnsiteTotal.q2}→${HEADCOUNT.nonOnsiteTotal.q3}→${HEADCOUNT.nonOnsiteTotal.q4} 人）；Q1 期末 ${HEADCOUNT.q1} 人 → Q4 期末 ${HEADCOUNT.q4} 人（非场地清零后两口径合一），年初峰值 ${HEADCOUNT.peak} 人。`,
                 )}
               </dd>
             </div>
@@ -966,7 +971,9 @@ export const AnnualSummarySection: React.FC = () => {
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">时长口径</dt>
               <dd className="text-[#52504c]">
-                {highlightNumbers("单位：分。[[单均时长]] = 直出与人工加权平均；[[人工均长]]仅含人工初审实测耗时。")}
+                {highlightNumbers(
+                  `单位：分。[[单均时长]] = 系统直出与人工加权平均（${TIMING_METRICS.overallQ1.toFixed(2)}→${TIMING_METRICS.overallQ4.toFixed(2)} 分，${TIMING_METRICS.overallPct}）；[[人工均长]]仅含留存人工初审的复杂单实测耗时（${TIMING_METRICS.manualQ1.toFixed(2)}→${TIMING_METRICS.manualQ4.toFixed(2)} 分，${TIMING_METRICS.manualPct}）。`,
+                )}
               </dd>
             </div>
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">

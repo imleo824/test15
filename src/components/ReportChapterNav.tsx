@@ -15,7 +15,6 @@ const NAV_CHAPTERS: NavChapter[] = [
   { id: "3.0", targetId: "section-3.0", label: "3.0 代理云盾" },
   { id: "4.0", targetId: "section-4.0", label: "4.0 信息安全" },
   { id: "5.0", targetId: "section-5.0", label: "5.0 后续计划" },
-  { id: "appendix", targetId: "appendix-glossary", label: "附录" },
 ];
 
 export const ReportChapterNav: React.FC = () => {
