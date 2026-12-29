@@ -26,35 +26,35 @@ const dispatchDimensions: DispatchDimension[] = [
     index: "01",
     side: "订单侧",
     name: "金额分层",
-    weightNote: "权重占比 [[20%]]",
+    weightNote: "分级权限匹配",
     rule: "按提款金额分层，[[大额派高权限人员]]，小额进快速队列。",
   },
   {
     index: "02",
     side: "订单侧",
     name: "风险分档",
-    weightNote: "权重占比 [[30%]]",
+    weightNote: "高危优先骨干",
     rule: "按风险分与高危标签，[[高危复杂单优先派骨干处理]]。",
   },
   {
     index: "03",
     side: "订单侧",
     name: "专长定向",
-    weightNote: "体育/电竞 100% 专审",
-    rule: "体育、电竞及代理套利单[[定向派专审组]]，降低误判率。",
+    weightNote: "体育 100% 专审",
+    rule: "体育等高专业度玩法单[[定向派体育专审组]]，降低误判率。",
   },
   {
     index: "04",
     side: "人员侧",
     name: "实时负载",
-    weightNote: "在途上限 [[6 单]]（均 ≤3）",
-    rule: "实时监测在途单量，避开高负载，保障 [[10 分钟内完结]]。",
+    weightNote: "在途上限 [[6 单]]",
+    rule: "实时监测在途单量，避开高负载人员，均衡队列消化节奏。",
   },
   {
     index: "05",
     side: "人员侧",
     name: "历史绩效",
-    weightNote: "准确率 [[70%]] × 时长 [[30%]]",
+    weightNote: "准确率优先 · 兼顾时长",
     rule: "综合准确率与时长，高危单[[优先派稳定性高的人员]]。",
   },
 ];
@@ -88,19 +88,19 @@ const dispatchExampleRows: DispatchExampleRow[] = [
   },
   {
     scene: "例 4 · 赛事波峰削峰",
-    orderInfo: "金额 12,000 元 · 风险 74 分 · 电竞盘口异动（中度风险）",
+    orderInfo: "金额 12,000 元 · 风险 74 分 · 体育赛事滚球盘口异动（中度风险）",
     reviewerA: "E（体育专审）：准确率 98.5%，在途 6 单（临近上限）",
     reviewerB: "F（体育专审）：准确率 97.8%，在途 1 单（低负载）",
     dispatchedTo: "→ 派给 F",
-    rationale: "[[负载分流]]：E 与 F 资质相近，避开临近上限的 E，派给 F 以守住 [[10 分钟内完结]]。",
+    rationale: "[[负载分流]]：E 与 F 资质相近，避开临近上限的 E，派给低负载的 F 均衡队列消化。",
   },
   {
-    scene: "例 5 · 代理连续提款",
-    orderInfo: "金额 28,000 元 · 风险 82 分 · 同代理 10 分钟内第 3 笔",
-    reviewerA: "G（代理专岗）：刚审过该代理上一笔，准确率 98.0%，在途 1 单",
-    reviewerB: "H（代理专岗）：绩效达标，准确率 97.6%，在途 2 单",
+    scene: "例 5 · 同会员连续提款",
+    orderInfo: "金额 28,000 元 · 风险 82 分 · 同一会员短时连续第 3 笔提款",
+    reviewerA: "G（资深专员）：刚审过该会员上一笔，准确率 98.0%，在途 1 单",
+    reviewerB: "H（资深专员）：绩效达标，准确率 97.6%，在途 2 单",
     dispatchedTo: "→ 派给 H",
-    rationale: "[[回避关联]]：G 刚审过同一代理上一笔，系统自动跳过 G 派给 H，防同人连审与固定对接。",
+    rationale: "[[回避连审]]：G 刚审过该会员上一笔，系统自动跳过 G 派给 H，防同人连审与固定对接。",
   },
 ];
 
@@ -118,214 +118,275 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           points: [],
         }}
         strategies={{
-          summary: "取消轮流分单与外包混审，按金额、风险、专长、负载与绩效 5 项条件实时匹配，合格池内[[随机派单并规避同代理连审]]。",
+          summary: "取消轮流平均分单与外包混审，[[每笔订单到来时，实时匹配此刻最合适的人接单]]——结合金额、风险、专长、负载与绩效综合择优。",
           points: [],
         }}
         outcomes={{
-          summary: "高危及体育电竞单 [[100% 定向专审]]，人均在途 ≤ 3 单、高危单 [[10 分钟内完结]]，兼顾质量与时长。",
+          summary: "高危及体育单 [[100% 定向专审]]，严控单人负载上限并防同人连审，兼顾审核质量与处理效率。",
           points: [],
         }}
       />
 
-      {/* 派单分流比例示意（进单 100% → 系统直出 / 人工复核池 → 专审队列随机派发） */}
+      {/* 01 · 统一派单架构图：进单分流（67%直出 / 33%人工）× 五维动态匹配引擎 × 队列去向 */}
       <div className="report-module-stack tabular-nums">
         <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div className="flex flex-wrap items-baseline gap-2.5">
             <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
-            <h4>系统直出与人工分流机制</h4>
+            <h4>分流与五维实时派单机制</h4>
           </div>
           <span className="text-[13px] sm:text-[14px] text-[#52504c]">
             最新结构 · 清退外包后 100% 场地全职专岗
           </span>
         </div>
 
-        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5">
-          <svg
-            viewBox="0 0 960 116"
-            className="hidden md:block w-full h-auto select-none"
-            role="img"
-            aria-label="进单分流示意：100% 进单经过云盾规则初筛后，67% 进入系统自动直出放行，33% 进入人工复核池，通过五维匹配随机派发给专审与常规全职队列，在途上限 6 单且规避连审"
-          >
-            {/* 节点 1：100% 进单 */}
-            <rect x="2" y="24" width="144" height="68" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-            <text x="74" y="51" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-              提款审单入口
-            </text>
-            <text x="74" y="75" textAnchor="middle" fill="#141413" fontSize="18" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              100.0%
-            </text>
-
-            {/* 分流带：67% 上路 / 33% 下路（比例线宽克制表达） */}
-            <path d="M 146 46 C 210 46, 210 34, 274 34" fill="none" stroke="#1a365d" strokeWidth="6" />
-            <path d="M 146 72 C 210 72, 210 85, 274 85" fill="none" stroke="#52504c" strokeWidth="3.2" />
-            <text x="210" y="22" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              67.0% 低风险
-            </text>
-            <text x="210" y="106" textAnchor="middle" fill="#52504c" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              33.0% 疑难 / 高危
-            </text>
-
-            {/* 上路终点：系统直出 */}
-            <rect x="274" y="12" width="236" height="44" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-            <rect x="278" y="16" width="228" height="36" fill="none" stroke="#1a365d" strokeWidth="1" />
-            <text x="392" y="39" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              系统自动直出放行 · 0.25 分均长
-            </text>
-
-            {/* 下路中间：五维动态匹配引擎 */}
-            <rect x="274" y="64" width="236" height="42" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-            <text x="392" y="89" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              订单 3 维 × 人员 2 维实时匹配
-            </text>
-
-            {/* 连接至专审与常规队列 */}
-            <path d="M 510 85 L 550 85 L 550 40 L 578 40" fill="none" stroke="#141413" strokeWidth="1" />
-            <polygon points="574,36.5 582,40 574,43.5" fill="#141413" />
-            <path d="M 510 85 L 578 85" fill="none" stroke="#52504c" strokeWidth="1" />
-            <polygon points="574,81.5 582,85 574,88.5" fill="#52504c" />
-
-            {/* 专审队列 */}
-            <rect x="582" y="18" width="208" height="44" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-            <text x="596" y="37" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              体育 / 电竞 / 代理专审组
-            </text>
-            <text x="596" y="54" fill="#52504c" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
-              100% 定向 · 跳过同人连审
-            </text>
-
-            {/* 常规复核队列 */}
-            <rect x="582" y="68" width="208" height="40" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
-            <text x="596" y="86" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              常规全职快速复核池
-            </text>
-            <text x="596" y="102" fill="#52504c" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
-              合格池内随机派单
-            </text>
-
-            {/* 终态保障 */}
-            <line x1="790" y1="40" x2="820" y2="57" stroke="#c7c4bc" strokeWidth="1" />
-            <line x1="790" y1="88" x2="820" y2="67" stroke="#c7c4bc" strokeWidth="1" />
-            <rect x="820" y="30" width="136" height="62" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-            <text x="888" y="56" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              在途均 ≤ 3 单
-            </text>
-            <text x="888" y="77" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-              10 分钟内完结
-            </text>
-          </svg>
-
-          <div className="md:hidden grid grid-cols-1 gap-3 text-[14px]">
-            <div className="pb-3 border-b border-[#ebe8e1] flex items-baseline justify-between gap-3">
-              <span className="font-bold text-[#141413]">提款审单入口 · 100.0%</span>
-              <span className="text-[13px] text-[#52504c]">经系统风险评分分流</span>
-            </div>
-            <div className="pb-3 border-b border-[#ebe8e1] space-y-1">
-              <div className="font-bold text-[#1a365d]">67.0% 低风险 → 系统自动直出（0.25 分）</div>
-              <div className="text-[#52504c]">规则直连场馆核验放行，免人工排队</div>
-            </div>
-            <div className="space-y-1">
-              <div className="font-bold text-[#141413]">33.0% 疑难/高危 → 五维匹配 → 专审/常规池</div>
-              <div className="text-[#52504c]">在途均 ≤ 3 单、高危 10 分钟内完结，跳过同代上笔经办人</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 五维动态匹配核心因子（订单侧 3 维 + 人员侧 2 维） */}
-      <div className="report-module-stack">
-        <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <div className="flex flex-wrap items-baseline gap-2.5">
-            <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">02</span>
-            <h4>五维动态匹配模型</h4>
-          </div>
-          <span className="text-[13px] sm:text-[14px] text-[#52504c] tabular-nums">
-            <span className="text-[#1a365d] font-semibold">01–03 订单侧</span>
-            <span className="mx-2 text-[#d6d3cc]">/</span>
-            <span className="text-[#141413] font-semibold">04–05 人员侧</span>
-          </span>
-        </div>
-
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
-              "按金额与风险优先锁定具备专审资质且在途 ≤ 6 单的全职人员：高危重质、常规重效，并在合格池内[[随机派单、跳过同代理上一经办人]]。"
+              "提款进单先经风险初筛分流（[[67.0%]] 低风险自动直出）；其余 [[33.0%]] 疑难/高危单由订单侧 3 维 × 人员侧 2 维实时匹配引擎接管——核心在于[[订单到来时，精准找到在此刻最合适的人接单]]。"
             )}
           </p>
         </div>
 
-        {/* 对称双侧匹配账本：左 3 维 × 右 2 维 */}
-        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_88px_minmax(0,1fr)] gap-5 md:gap-3 items-stretch tabular-nums">
-          {/* 订单侧 01-03：左列竖排 3 项 */}
-          <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#d6d3cc] flex flex-col">
-            <div className="py-2.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
-              <span className="text-[14px] font-bold text-[#1a365d]">订单侧特征需求（01–03）</span>
-              <span className="text-[13px] text-[#52504c]">识别订单复杂度与专审归属</span>
+        {/* 桌面端（lg+）一体化全链路图解；移动端清晰纵向流转 */}
+        <div className="bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 sm:py-6">
+          {/* Desktop unified flow schematic */}
+          <div className="hidden lg:grid lg:grid-cols-[136px_92px_minmax(0,1fr)] lg:grid-rows-[auto_auto] gap-y-4">
+            {/* 左侧进单入口（跨两行垂直居中，发出分流干线） */}
+            <div className="row-span-2 flex items-center relative">
+              <div className="w-full border border-[#141413] bg-[#fcfcfb] px-3 py-4 text-center">
+                <div className="text-[12.5px] font-semibold text-[#52504c] leading-tight">
+                  提款审单入口
+                </div>
+                <div className="text-[20px] font-bold text-[#141413] mt-1 leading-none">
+                  100.0%
+                </div>
+                <div className="text-[11.5px] text-[#66635e] mt-1.5 leading-none">
+                  全量提款进单
+                </div>
+              </div>
+              <span
+                aria-hidden="true"
+                className="w-4 h-[2px] bg-[#141413] shrink-0"
+              />
             </div>
-            <div className="flex flex-col divide-y divide-[#ebe8e1] flex-1">
-              {dispatchDimensions
-                .filter((d) => d.side === "订单侧")
-                .map((dim) => (
-                  <div
-                    key={dim.index}
-                    className="py-4 flex-1 flex flex-col justify-between gap-1.5"
-                  >
-                    <div className="flex items-baseline justify-between gap-3">
-                      <div className="flex items-baseline gap-1.5">
-                        <span className="text-[13px] font-bold text-[#1a365d]">{dim.index}</span>
-                        <span className="text-[15.5px] font-bold text-[#141413]">{dim.name}</span>
-                      </div>
-                      <span className="text-[12.5px] font-semibold text-[#1a365d] whitespace-nowrap">
-                        {highlightNumbers(dim.weightNote)}
-                      </span>
-                    </div>
-                    <p className="text-[13.5px] text-[#262523] leading-[1.64]">
-                      {highlightNumbers(dim.rule)}
-                    </p>
+
+            {/* 第 1 行连接线：分流干线上半段 → 67.0% 直出通道 */}
+            <div className="col-start-2 row-start-1 relative flex items-center" aria-hidden="true">
+              {/* 上半段竖向主干：从行中点（50%）延伸到底部连接第 2 行 */}
+              <span className="absolute left-0 top-1/2 bottom-[-16px] w-[2px] bg-[#141413]" />
+              {/* 上路粗蓝线（67.0% 低风险） */}
+              <div className="w-full flex items-center relative">
+                <span className="w-full h-[4px] bg-[#1a365d]" />
+                <svg width="8" height="10" viewBox="0 0 8 10" className="shrink-0 text-[#1a365d] -ml-px">
+                  <polygon points="0,0 8,5 0,10" fill="currentColor" />
+                </svg>
+                <span className="absolute left-2 -top-5 text-[12px] font-bold text-[#1a365d] whitespace-nowrap">
+                  67.0% 低风险
+                </span>
+              </div>
+            </div>
+
+            {/* 第 1 行右侧：系统自动直出通道 */}
+            <div className="col-start-3 row-start-1">
+              <div className="border border-[#1a365d] p-[3px] bg-[#fcfcfb]">
+                <div className="border border-[#1a365d] bg-[#f8f9fb]/70 px-5 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="text-[14.5px] font-bold text-[#1a365d]">
+                      系统自动直出放行 · 0.25 分均长
+                    </span>
                   </div>
-                ))}
+                  <span className="text-[13px] text-[#52504c]">
+                    规则直连场馆核验放行，免人工排队与派单
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* 第 2 行连接线：分流干线下半段 → 33.0% 人工五维派单通道 */}
+            <div className="col-start-2 row-start-2 relative flex items-center" aria-hidden="true">
+              {/* 下半段竖向主干：从顶部（接续第 1 行）至行中点（50%） */}
+              <span className="absolute left-0 top-0 bottom-1/2 w-[2px] bg-[#141413]" />
+              {/* 下路炭灰线（33.0% 疑难 / 高危） */}
+              <div className="w-full flex items-center relative">
+                <span className="w-full h-[2px] bg-[#52504c]" />
+                <svg width="8" height="10" viewBox="0 0 8 10" className="shrink-0 text-[#52504c] -ml-px">
+                  <polygon points="0,0 8,5 0,10" fill="currentColor" />
+                </svg>
+                <span className="absolute left-2 -top-5 text-[12px] font-bold text-[#52504c] whitespace-nowrap">
+                  33.0% 疑难/高危
+                </span>
+              </div>
+            </div>
+
+            {/* 第 2 行右侧：五维动态匹配引擎 → 队列输出 */}
+            <div className="col-start-3 row-start-2 grid grid-cols-[minmax(0,1fr)_32px_228px] items-stretch">
+              {/* 中核：五维动态匹配引擎（订单 3 维 × 人员 2 维） */}
+              <div className="border border-[#141413] bg-[#fcfcfb] flex flex-col">
+                <div className="px-4 py-2 border-b border-[#141413] bg-[#f8f7f4]/90 flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="text-[13.5px] font-bold text-[#141413]">
+                    五维动态匹配引擎（订单 3 维 × 人员 2 维实时匹配）
+                  </span>
+                  <span className="text-[12px] font-medium text-[#1a365d]">
+                    订单到来 · 找到此刻最合适的人接单
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-[minmax(0,1fr)_28px_minmax(0,1fr)] flex-1">
+                  {/* 订单侧 01–03 */}
+                  <div className="px-3.5 py-2.5 flex flex-col">
+                    <div className="text-[12px] font-bold text-[#1a365d] pb-1.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
+                      <span>订单侧特征（01–03）</span>
+                      <span className="font-normal text-[#66635e]">定难度与专审</span>
+                    </div>
+                    <div className="divide-y divide-[#ebe8e1] flex-1 flex flex-col justify-between">
+                      {dispatchDimensions
+                        .filter((d) => d.side === "订单侧")
+                        .map((dim) => (
+                          <div key={dim.index} className="py-2 space-y-0.5">
+                            <div className="flex items-baseline justify-between gap-2">
+                              <span className="text-[13px] font-bold text-[#141413]">
+                                <span className="text-[#1a365d] mr-1">{dim.index}</span>
+                                {dim.name}
+                              </span>
+                              <span className="text-[11.5px] font-semibold text-[#1a365d] whitespace-nowrap">
+                                {highlightNumbers(dim.weightNote)}
+                              </span>
+                            </div>
+                            <p className="text-[12px] text-[#52504c] leading-[1.45]">
+                              {highlightNumbers(dim.rule)}
+                            </p>
+                          </div>
+                        ))}
+                    </div>
+                  </div>
+
+                  {/* 匹配算子 × */}
+                  <div className="flex items-center justify-center border-x border-[#ebe8e1] bg-[#f8f7f4]/50" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#1a365d]" fill="none">
+                      <line x1="5" y1="5" x2="19" y2="19" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" />
+                      <line x1="19" y1="5" x2="5" y2="19" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" />
+                    </svg>
+                  </div>
+
+                  {/* 人员侧 04–05 */}
+                  <div className="px-3.5 py-2.5 flex flex-col">
+                    <div className="text-[12px] font-bold text-[#141413] pb-1.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
+                      <span>人员侧供给（04–05）</span>
+                      <span className="font-normal text-[#66635e]">全职专岗池</span>
+                    </div>
+                    <div className="divide-y divide-[#ebe8e1] flex-1 flex flex-col justify-around">
+                      {dispatchDimensions
+                        .filter((d) => d.side === "人员侧")
+                        .map((dim) => (
+                          <div key={dim.index} className="py-2.5 space-y-1">
+                            <div className="flex items-baseline justify-between gap-2">
+                              <span className="text-[13px] font-bold text-[#141413]">
+                                <span className="text-[#52504c] mr-1">{dim.index}</span>
+                                {dim.name}
+                              </span>
+                              <span className="text-[11.5px] font-semibold text-[#141413] whitespace-nowrap">
+                                {highlightNumbers(dim.weightNote)}
+                              </span>
+                            </div>
+                            <p className="text-[12px] text-[#52504c] leading-[1.48]">
+                              {highlightNumbers(dim.rule)}
+                            </p>
+                          </div>
+                        ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* 分叉连线：匹配引擎 → 专审队列 & 常规队列 */}
+              <div className="relative h-full" aria-hidden="true">
+                <span className="absolute left-0 top-1/2 w-1/2 h-[1.5px] bg-[#141413]" />
+                <span className="absolute left-1/2 top-[24%] bottom-[24%] w-[1.5px] bg-[#52504c]" />
+                <span className="absolute left-1/2 right-1.5 top-[24%] h-[1.5px] bg-[#141413]" />
+                <svg width="7" height="9" viewBox="0 0 7 9" className="absolute right-0 top-[24%] -translate-y-1/2 text-[#141413]">
+                  <polygon points="0,0 7,4.5 0,9" fill="currentColor" />
+                </svg>
+                <span className="absolute left-1/2 right-1.5 bottom-[24%] h-[1.5px] bg-[#52504c]" />
+                <svg width="7" height="9" viewBox="0 0 7 9" className="absolute right-0 bottom-[24%] translate-y-1/2 text-[#52504c]">
+                  <polygon points="0,0 7,4.5 0,9" fill="currentColor" />
+                </svg>
+              </div>
+
+              {/* 队列去向：专审组 / 常规池 */}
+              <div className="grid grid-rows-2 gap-3 h-full">
+                <div className="border border-[#141413] bg-[#fcfcfb] px-4 py-3 flex flex-col justify-center gap-1">
+                  <div className="text-[13.5px] font-bold text-[#141413] leading-snug">
+                    体育专审组
+                  </div>
+                  <div className="text-[12px] font-medium text-[#1a365d] leading-snug">
+                    100% 定向 · 跳过同人连审
+                  </div>
+                </div>
+                <div className="border border-[#d6d3cc] bg-[#fcfcfb] px-4 py-3 flex flex-col justify-center gap-1">
+                  <div className="text-[13.5px] font-bold text-[#141413] leading-snug">
+                    常规全职快速复核池
+                  </div>
+                  <div className="text-[12px] text-[#52504c] leading-snug">
+                    合格池内随机派单
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* 实时匹配算子：大号 × */}
-          <div className="flex items-center justify-center py-2 md:py-0 select-none" aria-hidden="true">
-            <svg
-              viewBox="0 0 64 64"
-              className="w-11 h-11 md:w-14 md:h-14 text-[#1a365d]"
-              fill="none"
-            >
-              <line x1="12" y1="12" x2="52" y2="52" stroke="currentColor" strokeWidth="3.2" strokeLinecap="square" />
-              <line x1="52" y1="12" x2="12" y2="52" stroke="currentColor" strokeWidth="3.2" strokeLinecap="square" />
-            </svg>
-          </div>
-
-          {/* 人员侧 04-05：右列竖排 2 项 */}
-          <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#d6d3cc] flex flex-col">
-            <div className="py-2.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
-              <span className="text-[14px] font-bold text-[#141413]">人员侧供给状态（04–05）</span>
-              <span className="text-[13px] text-[#52504c]">合格池内随机匹配</span>
+          {/* 移动端 / 平板纵向一体化视图 */}
+          <div className="lg:hidden space-y-3 text-[13.5px]">
+            <div className="border border-[#141413] bg-[#fcfcfb] px-3.5 py-2.5 flex items-baseline justify-between gap-3">
+              <span className="font-bold text-[#141413]">提款审单入口 · 100.0%</span>
+              <span className="text-[12.5px] text-[#52504c]">风控初筛分流</span>
             </div>
-            <div className="flex flex-col divide-y divide-[#ebe8e1] flex-1">
-              {dispatchDimensions
-                .filter((d) => d.side === "人员侧")
-                .map((dim) => (
-                  <div
-                    key={dim.index}
-                    className="py-4 flex-1 flex flex-col justify-between gap-1.5"
-                  >
-                    <div className="flex items-baseline justify-between gap-3">
-                      <div className="flex items-baseline gap-1.5">
-                        <span className="text-[13px] font-bold text-[#141413]">{dim.index}</span>
-                        <span className="text-[15.5px] font-bold text-[#141413]">{dim.name}</span>
+
+            <div className="border border-[#1a365d] bg-[#f8f9fb]/70 px-3.5 py-2.5 space-y-0.5">
+              <div className="font-bold text-[#1a365d]">67.0% 低风险 → 系统自动直出（0.25 分均长）</div>
+              <div className="text-[12.5px] text-[#52504c]">规则直连场馆核验放行，免人工排队</div>
+            </div>
+
+            <div className="border border-[#141413] bg-[#fcfcfb] p-3.5 space-y-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#ebe8e1]">
+                <span className="font-bold text-[#141413]">33.0% 疑难/高危 → 五维动态匹配引擎</span>
+                <span className="text-[12px] text-[#1a365d]">找到此刻最合适的人接单</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1.5">
+                  <div className="text-[12px] font-bold text-[#1a365d]">订单侧特征（01–03）</div>
+                  {dispatchDimensions
+                    .filter((d) => d.side === "订单侧")
+                    .map((dim) => (
+                      <div key={dim.index} className="text-[12.5px] text-[#262523]">
+                        <span className="font-bold text-[#141413]">{dim.index} {dim.name}</span>
+                        <span className="text-[#1a365d] mx-1.5">· {highlightNumbers(dim.weightNote)}</span>
+                        <span className="text-[#52504c]">{highlightNumbers(dim.rule)}</span>
                       </div>
-                      <span className="text-[12.5px] font-semibold text-[#141413] whitespace-nowrap">
-                        {highlightNumbers(dim.weightNote)}
-                      </span>
-                    </div>
-                    <p className="text-[13.5px] text-[#262523] leading-[1.64]">
-                      {highlightNumbers(dim.rule)}
-                    </p>
-                  </div>
-                ))}
+                    ))}
+                </div>
+                <div className="space-y-1.5">
+                  <div className="text-[12px] font-bold text-[#141413]">人员侧供给（04–05）</div>
+                  {dispatchDimensions
+                    .filter((d) => d.side === "人员侧")
+                    .map((dim) => (
+                      <div key={dim.index} className="text-[12.5px] text-[#262523]">
+                        <span className="font-bold text-[#141413]">{dim.index} {dim.name}</span>
+                        <span className="text-[#141413] mx-1.5">· {highlightNumbers(dim.weightNote)}</span>
+                        <span className="text-[#52504c]">{highlightNumbers(dim.rule)}</span>
+                      </div>
+                    ))}
+                </div>
+              </div>
+              <div className="pt-2 border-t border-[#ebe8e1] grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12.5px]">
+                <div className="border border-[#ebe8e1] px-2.5 py-1.5">
+                  <span className="font-bold text-[#141413]">体育专审组：</span>
+                  <span className="text-[#52504c]">100% 定向 · 跳过同人连审</span>
+                </div>
+                <div className="border border-[#ebe8e1] px-2.5 py-1.5">
+                  <span className="font-bold text-[#141413]">常规全职池：</span>
+                  <span className="text-[#52504c]">合格池内随机派单</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -335,7 +396,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       <div className="report-module-stack">
         <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div className="flex flex-wrap items-baseline gap-2.5">
-            <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">03</span>
+            <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">02</span>
             <h4>五类典型场景派单演算</h4>
           </div>
           <span className="text-[13px] sm:text-[14px] text-[#52504c]">

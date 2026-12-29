@@ -116,9 +116,6 @@ const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
           {chapter.title}
         </span>
       </span>
-      <span className="text-[12px] font-medium text-[#66635e] group-hover:text-[#1a365d] tabular-nums shrink-0 print:hidden">
-        进入本章 →
-      </span>
     </a>
 
     <ul className="mt-1.5 space-y-0.5">

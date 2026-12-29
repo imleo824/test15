@@ -27,7 +27,7 @@ export const AuditOverviewSection: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "禁用、上标、备注、扣款及通用查询等工具已上线；必经流程覆盖部分环节，下阶段重点[[补齐至 100%]]。",
+          summary: "禁用、上标、备注、扣款及通用查询等工具已上线",
           points: [],
         }}
       />

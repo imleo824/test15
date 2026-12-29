@@ -369,7 +369,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           points: [
             {
               label: "系统差错率低",
-              text: `26 Q4 系统无差错率达 [[99.932%]]（差错率 ${QUALITY_METRICS.sysRateQ4.toFixed(3)}%）。`,
+              text: `26 Q4 系统差错率仅为 ${QUALITY_METRICS.sysRateQ4.toFixed(3)}%。`,
             },
             {
               label: "直出占比提高",
