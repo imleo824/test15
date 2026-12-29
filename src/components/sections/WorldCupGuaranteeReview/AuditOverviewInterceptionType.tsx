@@ -203,7 +203,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
             拦截类型与站点分布
           </h4>
           <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
-            26 Q2 vs Q3（万元）
+            26 Q2–Q3 季度口径（万元）
           </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={1} />

@@ -104,7 +104,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
             高等级会员拦截
           </h4>
           <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
-            2026 全年 VIP 6–10（人 / 万元）
+            26 Q1–Q4 累计（VIP 6–10 · 人 / 万元）
           </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={5} />
@@ -113,7 +113,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
-            "集中 VIP 6–7：全年 VIP 6–10 禁用 490 人（涉案 [[3,921.41 万]]），VIP 6–7 占 [[87.14%]]；观察超 7 / 15 天须升级复核，严防拖延放损。"
+            "集中 VIP 6–7：26 Q1–Q4 累计 VIP 6–10 禁用 490 人（涉案 [[3,921.41 万]]），VIP 6–7 占 [[87.14%]]；观察超 7 / 15 天须升级复核，严防拖延放损。"
           )}
         </p>
       </div>
@@ -122,7 +122,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       <div className="space-y-6 tabular-nums">
         <div className="border-t border-t-[#141413] pt-5 pb-2 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1]">
           <div className="space-y-1.5 pb-4 sm:pb-0 sm:pr-6">
-            <div className="text-[14px] font-medium text-[#52504c]">VIP 6–10 累计禁用（2026 全年口径）</div>
+            <div className="text-[14px] font-medium text-[#52504c]">VIP 6–10 累计禁用（26 Q1–Q4 合计）</div>
             <div className="text-3xl sm:text-[32px] font-bold text-[#1a365d] tracking-tight leading-none">
               490 人
             </div>
@@ -303,9 +303,12 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
 
       <div className="report-module-stack">
         <ReportSubmoduleHeader
-          title="附表 · 高等级会员禁用与拦截明细（VIP 6 – VIP 10 · 人 / 万元）"
+          title="附表 · 高等级会员禁用与拦截明细（26 Q1–Q4 累计 · VIP 6–10）"
           rightContent="明细核对 · 5 档 / 490 人 / 3,921.41 万"
         />
+        <p className="text-[12.5px] sm:text-[13px] text-[#52504c] -mt-1">
+          注：当前数据源仅包含 26 Q1–Q4 累计汇总，待补充单季明细后可拆分展示 Q1–Q4 分季趋势。
+        </p>
         <div>
           <ReportTableFrame scrollHint>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">

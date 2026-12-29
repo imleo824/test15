@@ -262,7 +262,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             体育拦截分析
           </h4>
           <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
-            26 Q3 基准（万元 / %）
+            26 Q2–Q4 季度口径（万元 / %）
           </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={2} />

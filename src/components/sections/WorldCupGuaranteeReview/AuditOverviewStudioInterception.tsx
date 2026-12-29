@@ -161,7 +161,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
             工作室拦截明细
           </h4>
           <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
-            7–9 月详表（万元）
+            26 Q3 季度口径（万元）
           </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={4} />
@@ -170,7 +170,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
-            "集中头部站点：7–9 月工作室拦截 4,504.27 万（Y4 占 [[35.92%]]，体育/真人/彩票占 73.82%）；团伙模型上线后，Q4 降至约 [[3,920 万]]。"
+            "集中头部站点：26 Q3 工作室拦截 4,504.27 万（Y4 占 [[35.92%]]，体育/真人/彩票占 73.82%）；团伙模型上线后，Q4 降至约 [[3,920 万]]。"
           )}
         </p>
       </div>
@@ -241,7 +241,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                   itemStyle={chartTooltipItemStyle}
                   formatter={(val: any, _n: any, props: any) => [
                     `${Number(val).toFixed(2)} 万（占 ${props?.payload?.pct ?? ""}）`,
-                    "拦截金额",
+                    "Q3 拦截金额",
                   ]}
                 />
                 <Bar dataKey="amount" isAnimationActive={false}>
@@ -310,7 +310,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
 
       <div className="report-module-stack">
         <ReportSubmoduleHeader
-          title="附表 · 工作室拦截站点与分类明细（7–9 月 · 万元）"
+          title="附表 · 工作室拦截站点与分类明细（26 Q3 · 万元）"
           rightContent="明细核对 · 10 站 / 4,504.27 万"
         />
         <div>
@@ -319,7 +319,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
             <thead>
               <tr className="font-semibold text-[#141413]">
                 <th rowSpan={2} className="report-sticky-col py-2.5 pl-0 pr-3 text-left">站点</th>
-                <th colSpan={2} className="py-2 px-1.5 text-center text-[#141413]">7–9 月总计</th>
+                <th colSpan={2} className="py-2 px-1.5 text-center text-[#141413]">26 Q3 总计</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">体育批量</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">真人批量</th>
                 <th colSpan={2} className="py-2 px-1.5 text-center">彩票批量</th>

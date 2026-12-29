@@ -16,7 +16,7 @@ import {
   useYAxisScale,
 } from "recharts";
 import { highlightNumbers, AUDIT_OVERVIEW_NODES } from "./utils";
-import { ReportChartCard, ReportChartLegend, SectionTrail } from "../../ReportSections";
+import { ReportChartLegend, SectionTrail } from "../../ReportSections";
 import {
   chartAxisTick,
   chartBarRadius,
@@ -294,13 +294,13 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
         </p>
       </div>
 
-      {/* 左右并排双图：均采用 26 Q1–Q4 季度口径，4 柱舒展清晰、同高对齐 */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-2">
-        {/* 左图：季度审单量、单均时长与人工差错率（单画布三层分离） */}
-        <ReportChartCard
-          title="人工审单量、时长与差错率"
-          bodyHeight="h-auto"
-          legend={
+      {/* 单一合并展图：标题居左、统一图例居右，下方左右双图保持原样并排 */}
+      <div className="report-chart-card pt-2">
+        <div className="report-chart-card-head lg:items-center">
+          <span className="text-[16px] sm:text-[17.5px] font-bold text-[#141413] leading-snug min-w-0">
+            人工审单量、时长、差错率与拦截金额趋势
+          </span>
+          <div className="shrink-0">
             <ReportChartLegend
               compact
               items={[
@@ -311,9 +311,13 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 { label: "人工差错率", color: chartSeriesColors.secondary, shape: "line" },
               ]}
             />
-          }
-        >
-          <div className="h-[440px] w-full">
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-0 lg:divide-x lg:divide-[#ebe8e1] pt-2">
+          {/* 左图：季度审单量、单均时长与人工差错率（单画布三层分离） */}
+          <div className="lg:pr-8">
+            <div className="h-[440px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart
                 data={quarterlyEffortData}
@@ -550,25 +554,12 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
               <Customized component={EffortQuarterlyAnnotations} />
               </ComposedChart>
             </ResponsiveContainer>
+            </div>
           </div>
-        </ReportChartCard>
 
-        {/* 右图：季度拦截金额趋势 */}
-        <ReportChartCard
-          title="季度拦截金额趋势"
-          bodyHeight="h-auto"
-          legend={
-            <ReportChartLegend
-              compact
-              items={[
-                { label: "前期基线", color: ibcsColors.baseline, shape: "rect" },
-                { label: "赛事峰期", color: ibcsColors.peak, shape: "rect" },
-                { label: "云盾实绩", color: ibcsColors.actual, shape: "rect" },
-              ]}
-            />
-          }
-        >
-          <div className="h-[440px] w-full">
+          {/* 右图：季度拦截金额趋势 */}
+          <div className="lg:pl-8">
+            <div className="h-[440px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={quarterlyAmountData} margin={{ top: 36, right: 20, left: 4, bottom: 16 }}>
                 <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
@@ -623,8 +614,9 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
+            </div>
           </div>
-        </ReportChartCard>
+        </div>
       </div>
     </div>
   );
