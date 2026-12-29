@@ -1,7 +1,7 @@
 import React from "react";
 import { ReportSectionHeader, ReportSubsectionHeader, SectionTrail } from "../../ReportSections";
 import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
-import { highlightNumbers, CLOUD_SHIELD_NODES, SPECIAL_PROJECT_NODES } from "./utils";
+import { CLOUD_SHIELD_NODES, SPECIAL_PROJECT_NODES } from "./utils";
 import { SportsSpecialSection } from "./SportsSpecialSection";
 import { SyndicateSpecialSection } from "./SyndicateSpecialSection";
 import { CloudShieldReportSection } from "./CloudShieldReportSection";
@@ -23,7 +23,7 @@ export const SpecialProjectsSection: React.FC = () => {
         {/* 2.6.2 团伙 */}
         <section id="section-2.6.2" className="scroll-mt-18 report-module-stack">
           <ReportSubsectionHeader
-            title="2.6.2 团伙专项：显性与隐形两类识别"
+            title="2.6.2 团伙专项"
             rightContent={<SectionTrail nodes={SPECIAL_PROJECT_NODES} currentIndex={1} />}
           />
           <SubsectionBriefStrip
@@ -72,17 +72,30 @@ export const SpecialProjectsSection: React.FC = () => {
         {/* 2.6.3 云盾报告 */}
         <section id="section-2.6.3" className="scroll-mt-18 report-module-stack">
           <ReportSubsectionHeader
-            title="2.6.3 云盾报告：单页汇总账号风险信息"
+            title="2.6.3 云盾报告"
             rightContent={<SectionTrail nodes={SPECIAL_PROJECT_NODES} currentIndex={2} />}
           />
-          <div className="report-thesis-rule">
-            <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-              {highlightNumbers(
-                "替代过去跨资料、账变、输赢、关联、红利、标签等多页切换核查：输入账号即生成[[七维单页汇总报告]]并配逐项勾选，统一人工审单标准并支撑全平台风险评估。"
-              )}
-            </p>
-          </div>
-          <CloudShieldReportSection />
+          <CloudShieldReportSection
+            introBrief={
+              <SubsectionBriefStrip
+                outcomes={{
+                  summary:
+                    "[[已上线]]：单页七维会员云盾报告已投用，统一人工审单标准并同步支撑全平台风险评估。",
+                  points: [],
+                }}
+                problems={{
+                  summary:
+                    "过去审核需在资料、账变、租卖、输赢、关联、红利与风控标签等多页反复切换核查，耗时长且易漏项。",
+                  points: [],
+                }}
+                strategies={{
+                  summary:
+                    "替代过去跨资料、账变、输赢、关联、红利、标签等多页切换核查：输入账号即生成[[七维单页汇总报告]]并配逐项勾选，统一人工审单标准并支撑全平台风险评估。",
+                  points: [],
+                }}
+              />
+            }
+          />
         </section>
       </div>
     </section>

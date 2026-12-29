@@ -200,10 +200,10 @@ export const AuditOverviewInterceptionType: React.FC = () => {
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">02</span>
           <h4>
-            Top 3 站占 Q3 58.87%，体育与代理贡献近三分之二
+            拦截类型与站点分布
           </h4>
           <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
-            拦截类型与站点分布 · 26 Q2 vs Q3（万元）
+            26 Q2 vs Q3（万元）
           </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={1} />
@@ -221,7 +221,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         <div className="lg:col-span-7">
           <ReportChartCard
-            title="前三站集中 58.87% 拦截，4 站单站占 34.82%"
+            title="各站点拦截金额分布"
             bodyHeight="h-[290px]"
             legend={
               <ReportChartLegend

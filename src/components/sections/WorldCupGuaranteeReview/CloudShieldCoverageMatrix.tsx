@@ -1,9 +1,8 @@
-import React from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import { ReportSectionHeader, ReportTableFrame, ReportBubbleList, SectionTrail } from "../../ReportSections";
 import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
 import { highlightNumbers, CLOUD_SHIELD_NODES } from "./utils";
 import { ASSETS, QUALITY_METRICS, SYSTEM_RELEASE } from "./reportMetrics";
-import { SystemDirectReleaseEvolution } from "./SystemDirectReleaseEvolution";
 import { SystemAuditMonthlyTrendChart } from "./SystemAuditMonthlyTrendChart";
 
 type GameTechKey =
@@ -283,7 +282,11 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
 
   if (status === "pending") {
     return (
-      <div className="h-full w-full bg-[#fcfcfb] border border-dashed border-[#66635e] text-[#141413] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
+      <div
+        className={`h-full w-full bg-[#fcfcfb] border border-dashed border-[#66635e] text-[#141413] flex flex-col items-center justify-center gap-0.5 ${
+          isPillar ? "py-2" : "py-1.5"
+        } px-1`}
+      >
         <HarveyBall status="pending" size={isPillar ? 20 : 15} />
         <span className="text-[12px] font-bold leading-none whitespace-nowrap">待增</span>
       </div>
@@ -292,7 +295,11 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
 
   if (status === 1) {
     return (
-      <div className="h-full w-full bg-[#34557d] border border-[#34557d] text-[#fcfcfb] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
+      <div
+        className={`h-full w-full bg-[#34557d] border border-[#34557d] text-[#fcfcfb] flex flex-col items-center justify-center gap-0.5 ${
+          isPillar ? "py-2" : "py-1.5"
+        } px-1`}
+      >
         <HarveyBall status={1} size={isPillar ? 20 : 15} />
         <span className="text-[12px] font-semibold leading-none tabular-nums whitespace-nowrap">
           {typeof degree === "number" ? `${degree}%` : "可优"}
@@ -302,7 +309,11 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
   }
 
   return (
-    <div className="h-full w-full bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb] flex flex-col items-center justify-center gap-0.5 py-2 px-1">
+    <div
+      className={`h-full w-full bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb] flex flex-col items-center justify-center gap-0.5 ${
+        isPillar ? "py-2" : "py-1.5"
+      } px-1`}
+    >
       <HarveyBall status={2} size={isPillar ? 20 : 15} />
       <span className="text-[12px] font-semibold leading-none tabular-nums whitespace-nowrap">
         {typeof degree === "number" ? `${degree}%` : "成熟"}
@@ -312,6 +323,30 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
 };
 
 export const CloudShieldCoverageMatrix: React.FC = () => {
+  const tbodyRef = useRef<HTMLTableSectionElement>(null);
+  const firstRowBoxRef = useRef<HTMLDivElement>(null);
+  const lastRowBoxRef = useRef<HTMLDivElement>(null);
+  const [pillarHeight, setPillarHeight] = useState<number>(356);
+
+  useLayoutEffect(() => {
+    const syncPillarHeight = () => {
+      const firstBox = firstRowBoxRef.current;
+      const lastBox = lastRowBoxRef.current;
+      if (!firstBox || !lastBox) return;
+      const span = Math.round(lastBox.getBoundingClientRect().bottom - firstBox.getBoundingClientRect().top);
+      if (span > 0) {
+        setPillarHeight((prev) => (prev === span ? prev : span));
+      }
+    };
+
+    syncPillarHeight();
+
+    if (typeof ResizeObserver === "undefined" || !tbodyRef.current) return;
+    const observer = new ResizeObserver(syncPillarHeight);
+    observer.observe(tbodyRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section id="section-2.2" className="scroll-mt-18 report-module-stack">
       <ReportSectionHeader
@@ -338,7 +373,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             },
             {
               label: "直出占比提高",
-              text: `系统直出由 1–8 月均值 ${SYSTEM_RELEASE.baselineAvgPct} 升至 [[${SYSTEM_RELEASE.currentPct}]]（${SYSTEM_RELEASE.deltaFromBaselinePp}），目标推至 ${SYSTEM_RELEASE.nearTargetPct}–${SYSTEM_RELEASE.farTargetPct}。`,
+              text: `系统直出占比持续提升，近期达 [[${SYSTEM_RELEASE.currentPct}]]，目标按 27 Q1 ${SYSTEM_RELEASE.q1TargetPct} → Q2 ${SYSTEM_RELEASE.q2TargetPct} → Q3 ${SYSTEM_RELEASE.q3TargetPct} 推进。`,
             },
           ],
         }}
@@ -349,7 +384,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
             <h5 className="report-exhibit-title">
-              表 2.2 · 7×17 矩阵已上线 {MATRIX_STATS.covered} 项能力，另有 {MATRIX_STATS.pending} 处待增（体育藏分、电竞多钱）
+              表 2.2 · 风控规则能力覆盖矩阵
             </h5>
             <MatrixLegend />
           </div>
@@ -444,7 +479,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                 ))}
               </tr>
             </thead>
-            <tbody>
+            <tbody ref={tbodyRef}>
               {GAME_ROWS.map((row, rIdx) => {
                 const cells = Object.values(row.coverage);
                 const applicable = cells.filter((c) => c.status !== "none").length;
@@ -463,6 +498,8 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                     </td>
                     {GAME_TECH_COLS.map((col, idx) => {
                       const cell = row.coverage[col.key];
+                      const isFirstCorner = rIdx === 0 && idx === 0;
+                      const isLastCorner = rIdx === GAME_ROWS.length - 1 && idx === 0;
                       return (
                         <td
                           key={`${row.id}-${col.key}`}
@@ -474,7 +511,16 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                               : "px-1"
                           } h-[52px] align-middle`}
                         >
-                          {renderStatusCell(cell.status, cell.degree)}
+                          {isFirstCorner || isLastCorner ? (
+                            <div
+                              ref={isFirstCorner ? firstRowBoxRef : lastRowBoxRef}
+                              className="h-full w-full"
+                            >
+                              {renderStatusCell(cell.status, cell.degree)}
+                            </div>
+                          ) : (
+                            renderStatusCell(cell.status, cell.degree)
+                          )}
                         </td>
                       );
                     })}
@@ -489,9 +535,9 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                               : cIdx === GLOBAL_COLS.length - 1
                               ? "pl-1 pr-0"
                               : "px-1"
-                          } align-stretch`}
+                          } align-middle`}
                         >
-                          <div className="h-[356px]">
+                          <div style={{ height: `${pillarHeight}px` }}>
                             {renderStatusCell(col.status, col.degree, true)}
                           </div>
                         </td>
@@ -504,21 +550,8 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         </ReportTableFrame>
       </div>
 
-      {/* 系统出单占比与月度差错率趋势 */}
+      {/* 系统出单占比、差错率走势与 27 Q1–Q3 直出规划 */}
       <SystemAuditMonthlyTrendChart />
-
-      {/* 提升系统出单（独立分割为「目标规划」子模块，与上方现状矩阵区分） */}
-      <div className="report-module-stack">
-        <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <h4>
-            系统直出目标 {SYSTEM_RELEASE.currentPct} → {SYSTEM_RELEASE.farTargetPct}，越往后每提 1 个百分点误放风险越高
-          </h4>
-          <span className="text-[13px] sm:text-[14px] text-[#52504c]">
-            近期目标 {SYSTEM_RELEASE.nearTargetPct} · 远期目标 {SYSTEM_RELEASE.farTargetPct}
-          </span>
-        </div>
-        <SystemDirectReleaseEvolution />
-      </div>
     </section>
   );
 };

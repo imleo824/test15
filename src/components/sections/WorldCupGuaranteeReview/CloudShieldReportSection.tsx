@@ -348,7 +348,9 @@ const DimensionTitleRow: React.FC<{
   </div>
 );
 
-export const CloudShieldReportSection: React.FC = () => {
+export const CloudShieldReportSection: React.FC<{
+  introBrief?: React.ReactNode;
+}> = ({ introBrief }) => {
   const [checkedDims, setCheckedDims] = useState<Record<string, boolean>>({
     "01": true,
     "02": true,
@@ -385,6 +387,80 @@ export const CloudShieldReportSection: React.FC = () => {
 
   return (
     <div id="section-cloud-shield-report" className="report-module-stack">
+      {introBrief}
+
+      {/* 说明下方、报告上方：确认通过弹窗 */}
+      <div className="flex justify-center pt-1 pb-2 tabular-nums">
+        {reviewState === "pending" ? (
+          <div className="w-full max-w-[380px] border border-[#141413] bg-[#ffffff]">
+            <div className="px-4 py-2.5 border-b border-[#e7e4de] bg-[#faf9f6] flex items-center justify-between gap-2">
+              <span className="text-[13px] font-bold text-[#141413]">
+                核验确认（已勾 {checkedCount}/7）
+              </span>
+              <button
+                type="button"
+                onClick={() => setReviewState("cancelled")}
+                aria-label="关闭核验确认弹窗"
+                className="p-0.5 text-[#52504c] hover:text-[#141413] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="px-4 py-3.5 space-y-1">
+              <p className="text-[14px] font-medium text-[#141413] leading-[1.45]">
+                是否确认审核通过？
+              </p>
+              {!allChecked && (
+                <p className="text-[12.5px] text-[#52504c]">
+                  当前尚有 {DIMENSION_IDS.length - checkedCount} 项维度未勾选核对
+                </p>
+              )}
+            </div>
+
+            <div className="px-4 py-2.5 border-t border-[#e7e4de] bg-[#faf9f6] flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setReviewState("cancelled")}
+                className="px-3 py-1.5 text-[12px] font-medium text-[#52504c] border border-[#c6c1b8] bg-[#ffffff] whitespace-nowrap cursor-pointer hover:border-[#141413] hover:text-[#141413]"
+              >
+                取消
+              </button>
+              <button
+                type="button"
+                onClick={() => setReviewState("approved")}
+                className="px-3.5 py-1.5 text-[12px] font-semibold text-[#fcfcfb] bg-[#1a365d] whitespace-nowrap cursor-pointer hover:bg-[#142a4a]"
+              >
+                确认通过
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="w-full max-w-[380px] border border-[#141413] bg-[#faf9f6] px-4 py-3 flex items-center justify-between gap-3">
+            <div className="space-y-0.5">
+              <div className="text-[13px] font-bold text-[#141413]">
+                {reviewState === "approved"
+                  ? `已确认审核通过（核验 ${checkedCount}/7 项）`
+                  : "已取消本次核验确认"}
+              </div>
+              <div className="text-[12px] text-[#52504c]">
+                {reviewState === "approved"
+                  ? "样张流程已完成留痕放行"
+                  : "订单保持待复核状态"}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setReviewState("pending")}
+              className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#1a365d] underline underline-offset-4 whitespace-nowrap cursor-pointer hover:text-[#141413]"
+            >
+              <RotateCcw className="w-3 h-3" />
+              <span>恢复弹窗</span>
+            </button>
+          </div>
+        )}
+      </div>
+
       {/* 左侧一页纸报告 + 由各维度直接引出的右侧 Check 检查说明（整体水平居中） */}
       <div className="w-full max-w-[1140px] mx-auto space-y-3 tabular-nums">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -807,78 +883,6 @@ export const CloudShieldReportSection: React.FC = () => {
             title="核查 07 · 风控信息"
             hint="复核历史风险标签、人工扣款与严查备注"
           />
-
-          {/* 报告下方：确认通过弹窗 */}
-          <div className="pt-4 lg:col-start-1 flex justify-center">
-            {reviewState === "pending" ? (
-              <div className="w-full max-w-[380px] border border-[#141413] bg-[#ffffff]">
-                <div className="px-4 py-2.5 border-b border-[#e7e4de] bg-[#faf9f6] flex items-center justify-between gap-2">
-                  <span className="text-[13px] font-bold text-[#141413]">
-                    核验确认（已勾 {checkedCount}/7）
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setReviewState("cancelled")}
-                    aria-label="关闭核验确认弹窗"
-                    className="p-0.5 text-[#52504c] hover:text-[#141413] cursor-pointer"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-
-                <div className="px-4 py-3.5 space-y-1">
-                  <p className="text-[14px] font-medium text-[#141413] leading-[1.45]">
-                    是否确认审核通过？
-                  </p>
-                  {!allChecked && (
-                    <p className="text-[12.5px] text-[#52504c]">
-                      当前尚有 {DIMENSION_IDS.length - checkedCount} 项维度未勾选核对
-                    </p>
-                  )}
-                </div>
-
-                <div className="px-4 py-2.5 border-t border-[#e7e4de] bg-[#faf9f6] flex items-center justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setReviewState("cancelled")}
-                    className="px-3 py-1.5 text-[12px] font-medium text-[#52504c] border border-[#c6c1b8] bg-[#ffffff] whitespace-nowrap cursor-pointer hover:border-[#141413] hover:text-[#141413]"
-                  >
-                    取消
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setReviewState("approved")}
-                    className="px-3.5 py-1.5 text-[12px] font-semibold text-[#fcfcfb] bg-[#1a365d] whitespace-nowrap cursor-pointer hover:bg-[#142a4a]"
-                  >
-                    确认通过
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <div className="w-full max-w-[380px] border border-[#141413] bg-[#faf9f6] px-4 py-3 flex items-center justify-between gap-3">
-                <div className="space-y-0.5">
-                  <div className="text-[13px] font-bold text-[#141413]">
-                    {reviewState === "approved"
-                      ? `已确认审核通过（核验 ${checkedCount}/7 项）`
-                      : "已取消本次核验确认"}
-                  </div>
-                  <div className="text-[12px] text-[#52504c]">
-                    {reviewState === "approved"
-                      ? "样张流程已完成留痕放行"
-                      : "订单保持待复核状态"}
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setReviewState("pending")}
-                  className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#1a365d] underline underline-offset-4 whitespace-nowrap cursor-pointer hover:text-[#141413]"
-                >
-                  <RotateCcw className="w-3 h-3" />
-                  <span>恢复弹窗</span>
-                </button>
-              </div>
-            )}
-          </div>
         </div>
       </div>
     </div>

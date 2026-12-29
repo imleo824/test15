@@ -622,15 +622,23 @@ export const AgentCloudShieldSection: React.FC = () => {
           rightContent={<SectionTrail nodes={AGENT_CLOUD_SHIELD_NODES} currentIndex={1} />}
         />
 
-        <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-            <strong className="font-semibold text-[#1a365d]">已上线</strong>
-            <span className="mx-1.5 text-[#d6d3cc]" aria-hidden="true">·</span>
-            {highlightNumbers(
-              "针对过去线下分单易固定对接的隐患，已改为[[系统随机分配与同代理不连审]]，改派限权必填原因并全程留痕。"
-            )}
-          </p>
-        </div>
+        <SubsectionBriefStrip
+          outcomes={{
+            summary:
+              "[[已上线]]：系统随机派单、同代理不连审与改派限权留痕均已投用，按现有规则日常运行。",
+            points: [],
+          }}
+          problems={{
+            summary:
+              "过去线下人工分单易形成固定人员对接同一代理线，且改派缺少权限约束与记录，存在熟人照顾与违规隐患。",
+            points: [],
+          }}
+          strategies={{
+            summary:
+              "全部改为[[系统随机分配]]并强制[[同代理不连审]]，仅限授权管理改派且必填原因、全程线上留痕。",
+            points: [],
+          }}
+        />
 
         <AgentDispatchExhibit />
       </section>
@@ -662,7 +670,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
               <h5 className="report-exhibit-title">
-                表 3.3 · 两类刷子已支持识别，代理打负正处专项建模阶段
+                表 3.3 · 代理风控识别能力矩阵
               </h5>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#262523]">
                 <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
@@ -848,15 +856,23 @@ export const AgentCloudShieldSection: React.FC = () => {
           rightContent={<SectionTrail nodes={AGENT_CLOUD_SHIELD_NODES} currentIndex={3} />}
         />
 
-        <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-            <strong className="font-semibold text-[#1a365d]">已上线</strong>
-            <span className="mx-1.5 text-[#d6d3cc]" aria-hidden="true">·</span>
-            {highlightNumbers(
-              "消除线下抄录与 Excel 补数，将风控明细直录与原始数据统一嵌入工作台，[[审单、补数与留痕合为一屏]]。"
-            )}
-          </p>
-        </div>
+        <SubsectionBriefStrip
+          outcomes={{
+            summary:
+              "[[已上线]]：下级风控明细直录与原始数据同屏直查已完成改造，彻底告别月底人工汇总与 Excel 导表补数。",
+            points: [],
+          }}
+          problems={{
+            summary:
+              "原线下逐个抄录代理下级风控明细并于月底汇总，耗时长、难回查；线上审核数据不全，需另用 Excel 补数。",
+            points: [],
+          }}
+          strategies={{
+            summary:
+              "将明细直录与会员账变、红利等原始数据统一嵌入线上审单工作台，实现[[审单、补数与结构化留痕同屏完成]]。",
+            points: [],
+          }}
+        />
 
         <AgentManualAuditExhibit />
       </section>
@@ -868,15 +884,23 @@ export const AgentCloudShieldSection: React.FC = () => {
           rightContent={<SectionTrail nodes={AGENT_CLOUD_SHIELD_NODES} currentIndex={4} />}
         />
 
-        <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-            <strong className="font-semibold text-[#52504c]">待启动 · 机制已预留</strong>
-            <span className="mx-1.5 text-[#d6d3cc]" aria-hidden="true">·</span>
-            {highlightNumbers(
-              "预留机审与人审逐单偏差网关（判高危却放行即转入复审），待 [[02 系统审核准确率]]稳定对齐人工后正式启用。"
-            )}
-          </p>
-        </div>
+        <SubsectionBriefStrip
+          outcomes={{
+            summary:
+              "[[待启动 · 机制已预留]]：偏差比对接口与复审队列已备，待「02 系统审核」准确率稳定对齐人工后正式启用。",
+            points: [],
+          }}
+          problems={{
+            summary:
+              "漏审、错放或人为违规放行等问题仅靠人工抽查难以及时发现，缺少机审与人审的独立比对复审机制。",
+            points: [],
+          }}
+          strategies={{
+            summary:
+              "建立[[机审与人审逐单比对网关]]，系统判高危而人工放行的订单自动转入佣金复审，偏差样本同步回流校准规则。",
+            points: [],
+          }}
+        />
 
         <AgentWarningGateExhibit />
       </section>
@@ -906,7 +930,7 @@ export const AgentCloudShieldSection: React.FC = () => {
         <div className="report-subsection-stack pt-2">
           <section id="section-3.6.1" className="scroll-mt-18 report-module-stack">
             <ReportSubsectionHeader
-              title="3.6.1 打负专项：研究「代理打负」识别模型"
+              title="3.6.1 打负专项"
               rightContent={
                 <span className="text-[13.5px] text-[#52504c]">
                   高隐蔽跨站套佣 · 特征信号单独建模

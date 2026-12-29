@@ -279,10 +279,10 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">04</span>
           <h4>
-            佣金套利占 66.90%，代理云盾上线后 Q4 逐月收窄
+            代理拦截分析
           </h4>
           <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
-            代理拦截分析 · 1–12 月全口径（万元）
+            1–12 月全口径（万元）
           </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={3} />
@@ -337,7 +337,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
 
       {/* 垂直信息流：全宽月度波动构成 + 七大类横向账本 */}
       <ReportChartCard
-        title="8 月清查冲高 2,855.5 万后，Q4 逐月收窄至 1,015.0 万"
+        title="代理月度拦截趋势与构成"
         bodyHeight="h-[285px]"
         footnote={highlightNumbers(
           "注：* 季度结算口径 Q3 代理类为 5,854.86 万，本表月度子项 7–9 月合计 5,646.3 万（差 208.56 万 / 3.6%，源自跨期结算与尾差）；Q4 合计 [[3,245.0 万]]，较季度结算口径回落 44.6%（较子项口径回落 42.5%）。"
@@ -446,7 +446,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       <div className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h5 className="report-exhibit-title">
-            额外与基础佣金合占 66.90%，活动与存款类占 26.86%
+            代理拦截作弊类型构成
           </h5>
           <span className="text-[13px] sm:text-[13.5px] text-[#52504c] tabular-nums">
             佣金 66.90% · 活动与存款 26.86% · 人头费 6.23%

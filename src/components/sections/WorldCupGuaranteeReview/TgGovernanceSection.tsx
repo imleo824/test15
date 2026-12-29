@@ -126,7 +126,7 @@ export const TgGovernanceSection: React.FC = () => {
           {/* 下：从源头减少单量（等高双栏对照） */}
           <div className="space-y-3">
             <ReportSubmoduleHeader
-              title="从源头减少单量，避免新增冗余工单"
+              title="源头减单机制"
               rightContent="2 项源头治本机制"
             />
             <div className="bg-transparent border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">

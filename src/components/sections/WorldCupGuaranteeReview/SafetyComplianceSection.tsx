@@ -368,13 +368,23 @@ export const SafetyComplianceSection: React.FC = () => {
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={1} />}
         />
 
-        <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-            {highlightNumbers(
-              "风控敏感信息隔离、多页面归拢、页面调权与[[半脱敏停显]]已完成；财务中台等跨系统标准统一开发中。"
-            )}
-          </p>
-        </div>
+        <SubsectionBriefStrip
+          outcomes={{
+            summary:
+              "[[阶段收口]]：风控敏感信息隔离、多页面归拢、页面调权与[[半脱敏停显]]已完成；财务中台等跨系统标准统一开发中。",
+            points: [],
+          }}
+          problems={{
+            summary:
+              "敏感信息与普通业务混放、分散多页面且独立系统标准脱节；局部存在半脱敏回显与页面权限冗余风险。",
+            points: [],
+          }}
+          strategies={{
+            summary:
+              "围绕[[信息隔离与归拢、页面权限校准、半脱敏停显]]三线推进，并逐步统一业务与财务中台授权标准。",
+            points: [],
+          }}
+        />
 
         <SecurityUpgradeSection />
       </section>
@@ -386,13 +396,22 @@ export const SafetyComplianceSection: React.FC = () => {
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={2} />}
         />
 
-        <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-            {highlightNumbers(
-              `收口群聊与截图流转：已关停 ${SECURITY_METRICS.l2RedundantGroups}冗余群、治理 [[${SECURITY_METRICS.l2TotalWorkflows} 项线下流程]]（高敏转后台工单留痕）；另有 1 类低敏群待 27 Q1 迁出。`
-            )}
-          </p>
-        </div>
+        <SubsectionBriefStrip
+          outcomes={{
+            summary: `[[阶段收口]]：已关停 ${SECURITY_METRICS.l2RedundantGroups}冗余群，[[${SECURITY_METRICS.l2TotalWorkflows} 项]]线下流程全治理完成；仅余 1 类低敏群待 27 Q1 迁出。`,
+            points: [],
+          }}
+          problems={{
+            summary:
+              "高敏审批原长期依赖外部群聊与截图流转，既滋生大量无效群单，又存在信息外泄与难以溯源风险。",
+            points: [],
+          }}
+          strategies={{
+            summary:
+              "分类关停冗余群并从源头自动解锁减单，将 7 项高敏业务全量转入[[后台工单留痕审批]]，低敏项核对取消或自动解锁。",
+            points: [],
+          }}
+        />
 
         <TgGovernanceSection />
       </section>

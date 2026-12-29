@@ -9,30 +9,46 @@ import {
   Tooltip,
   ResponsiveContainer,
   LabelList,
-  Cell,
-  ReferenceLine,
 } from "recharts";
-import { ReportChartCard, ReportChartLegend } from "../../ReportSections";
+import { ReportBubbleList, ReportChartCard, ReportChartLegend } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 import {
   chartAxisTick,
   chartColors,
-  chartBarRadius,
   chartTooltipStyle,
   ibcsColors,
 } from "./chartStyles";
 import { QUALITY_METRICS, SYSTEM_RELEASE } from "./reportMetrics";
 
-const quarterlyTrendData = [
+interface TrendPoint {
+  period: string;
+  periodLabel: string;
+  subRange: string;
+  autoRate: number;
+  autoRateLabel: string;
+  autoTrendActual: number | null;
+  autoTrendTarget: number | null;
+  errorRateActual: number | null;
+  errorRateActualLabel: string | null;
+  errorRateTarget: number | null;
+  errorRateTargetLabel: string | null;
+  tone: "baseline" | "q4" | "latest" | "plan";
+}
+
+const trendData: TrendPoint[] = [
   {
     period: "26 Q1",
     periodLabel: "26 Q1",
     subRange: "1–3 月",
     autoRate: 49.0,
     autoRateLabel: "49.0%",
-    errorRate: QUALITY_METRICS.sysRateQ1,
-    errorRateLabel: `${QUALITY_METRICS.sysRateQ1.toFixed(3)}%`,
-    tone: "baseline" as const,
+    autoTrendActual: 49.0,
+    autoTrendTarget: null,
+    errorRateActual: QUALITY_METRICS.sysRateQ1,
+    errorRateActualLabel: `${QUALITY_METRICS.sysRateQ1.toFixed(3)}%`,
+    errorRateTarget: null,
+    errorRateTargetLabel: null,
+    tone: "baseline",
   },
   {
     period: "26 Q2",
@@ -40,9 +56,13 @@ const quarterlyTrendData = [
     subRange: "4–6 月",
     autoRate: 50.73,
     autoRateLabel: "50.7%",
-    errorRate: 0.104,
-    errorRateLabel: "0.104%",
-    tone: "baseline" as const,
+    autoTrendActual: 50.73,
+    autoTrendTarget: null,
+    errorRateActual: 0.104,
+    errorRateActualLabel: "0.104%",
+    errorRateTarget: null,
+    errorRateTargetLabel: null,
+    tone: "baseline",
   },
   {
     period: "26 Q3",
@@ -50,62 +70,156 @@ const quarterlyTrendData = [
     subRange: "7–9 月",
     autoRate: 47.34,
     autoRateLabel: "47.3%",
-    errorRate: 0.102,
-    errorRateLabel: "0.102%",
-    tone: "peak" as const,
+    autoTrendActual: 47.34,
+    autoTrendTarget: null,
+    errorRateActual: 0.102,
+    errorRateActualLabel: "0.102%",
+    errorRateTarget: null,
+    errorRateTargetLabel: null,
+    tone: "baseline",
   },
   {
     period: "26 Q4",
     periodLabel: "26 Q4",
-    subRange: "10–12 月",
+    subRange: "云盾启动",
     autoRate: 62.63,
     autoRateLabel: "62.6%",
-    errorRate: QUALITY_METRICS.sysRateQ4,
-    errorRateLabel: `${QUALITY_METRICS.sysRateQ4.toFixed(3)}%`,
-    tone: "q4" as const,
+    autoTrendActual: 62.63,
+    autoTrendTarget: null,
+    errorRateActual: QUALITY_METRICS.sysRateQ4,
+    errorRateActualLabel: `${QUALITY_METRICS.sysRateQ4.toFixed(3)}%`,
+    errorRateTarget: null,
+    errorRateTargetLabel: null,
+    tone: "q4",
   },
   {
     period: "近期",
     periodLabel: "近期",
-    subRange: "最新",
+    subRange: "最新实绩",
     autoRate: 67.0,
     autoRateLabel: SYSTEM_RELEASE.currentPct,
-    errorRate: 0.064,
-    errorRateLabel: "0.064%",
-    tone: "latest" as const,
+    autoTrendActual: 67.0,
+    autoTrendTarget: 67.0,
+    errorRateActual: 0.064,
+    errorRateActualLabel: "0.064%",
+    errorRateTarget: 0.064,
+    errorRateTargetLabel: null,
+    tone: "latest",
+  },
+  {
+    period: "27 Q1",
+    periodLabel: "27 Q1",
+    subRange: `规划 ${SYSTEM_RELEASE.q1DeltaPp}`,
+    autoRate: 70.0,
+    autoRateLabel: SYSTEM_RELEASE.q1TargetPct,
+    autoTrendActual: null,
+    autoTrendTarget: 70.0,
+    errorRateActual: null,
+    errorRateActualLabel: null,
+    errorRateTarget: 0.058,
+    errorRateTargetLabel: SYSTEM_RELEASE.q1SysErrPct,
+    tone: "plan",
+  },
+  {
+    period: "27 Q2",
+    periodLabel: "27 Q2",
+    subRange: `规划 ${SYSTEM_RELEASE.q2DeltaPp}`,
+    autoRate: 75.0,
+    autoRateLabel: SYSTEM_RELEASE.q2TargetPct,
+    autoTrendActual: null,
+    autoTrendTarget: 75.0,
+    errorRateActual: null,
+    errorRateActualLabel: null,
+    errorRateTarget: 0.052,
+    errorRateTargetLabel: SYSTEM_RELEASE.q2SysErrPct,
+    tone: "plan",
+  },
+  {
+    period: "27 Q3",
+    periodLabel: "27 Q3",
+    subRange: `规划 ${SYSTEM_RELEASE.q3DeltaPp}`,
+    autoRate: 80.0,
+    autoRateLabel: SYSTEM_RELEASE.q3TargetPct,
+    autoTrendActual: null,
+    autoTrendTarget: 80.0,
+    errorRateActual: null,
+    errorRateActualLabel: null,
+    errorRateTarget: 0.047,
+    errorRateTargetLabel: SYSTEM_RELEASE.q3SysErrPct,
+    tone: "plan",
   },
 ];
 
-const RECENT_BAR_COLOR = "#0f2342";
+const STAGE_BAR_COLOR = "#4c6b94";
+const RECENT_BAR_COLOR = "#1f3e68";
 
-const getBarFill = (tone: (typeof quarterlyTrendData)[number]["tone"]) => {
+const getBarFill = (tone: TrendPoint["tone"]) => {
   if (tone === "latest") return RECENT_BAR_COLOR;
-  if (tone === "q4") return ibcsColors.actual;
-  if (tone === "peak") return ibcsColors.peak;
+  if (tone === "q4") return STAGE_BAR_COLOR;
   return ibcsColors.baseline;
+};
+
+const renderCustomBar = (props: any) => {
+  const { x, y, width, height, payload } = props;
+  if (
+    typeof x !== "number" ||
+    typeof y !== "number" ||
+    typeof width !== "number" ||
+    typeof height !== "number" ||
+    height <= 0
+  ) {
+    return <g />;
+  }
+
+  const tone: TrendPoint["tone"] = payload?.tone ?? "baseline";
+  if (tone === "plan") {
+    return (
+      <g>
+        <rect
+          x={x}
+          y={y}
+          width={width}
+          height={height}
+          fill="url(#trend-plan-hatch)"
+          stroke="#1a365d"
+          strokeWidth={1.3}
+          strokeDasharray="4 3"
+          rx={2}
+          ry={2}
+        />
+      </g>
+    );
+  }
+
+  return (
+    <path
+      d={`M${x},${y + 2} Q${x},${y} ${x + 2},${y} L${x + width - 2},${y} Q${x + width},${y} ${x + width},${y + 2} L${x + width},${y + height} L${x},${y + height} Z`}
+      fill={getBarFill(tone)}
+    />
+  );
 };
 
 const renderBarLabel = ({ x, y, width, value, index }: any) => {
   if (typeof x !== "number" || typeof y !== "number" || typeof width !== "number" || value === undefined) {
     return null;
   }
-  const entry = quarterlyTrendData[index];
-  const isDark = entry ? entry.tone !== "baseline" : false;
-  const isLatest = entry?.tone === "latest";
+  const entry = trendData[index];
   const centerX = x + width / 2;
+  const isPlanOrLate =
+    entry?.tone === "plan" || entry?.tone === "latest" || entry?.tone === "q4";
 
   return (
     <text
       x={centerX}
-      y={y + 22}
+      y={y - 12}
       textAnchor="middle"
-      fill={isDark ? "#fcfcfb" : "#141413"}
-      fontSize={isLatest ? 14 : 13.5}
+      fill={isPlanOrLate ? "#1a365d" : "#141413"}
+      fontSize={entry?.tone === "latest" || entry?.tone === "plan" ? 13 : 12.5}
       fontFamily="var(--font-sans, sans-serif)"
-      fontWeight={isLatest || entry?.tone === "q4" ? 700 : 600}
+      fontWeight={700}
       paintOrder="stroke fill"
-      stroke={entry ? getBarFill(entry.tone) : "#fcfcfb"}
-      strokeWidth={isDark ? 1 : 2.5}
+      stroke="#fcfcfb"
+      strokeWidth={4}
       strokeLinejoin="round"
     >
       {value}
@@ -113,22 +227,79 @@ const renderBarLabel = ({ x, y, width, value, index }: any) => {
   );
 };
 
-const renderLineLabel = ({ x, y, value, index }: any) => {
-  if (typeof x !== "number" || typeof y !== "number" || value === undefined) {
+const renderAutoTrendDot = (props: any) => {
+  const { cx, cy, index, value } = props;
+  if (value === null || value === undefined || typeof cx !== "number" || typeof cy !== "number") {
     return null;
   }
-  const isLast = index === quarterlyTrendData.length - 1;
+  const tone = trendData[index]?.tone;
+  if (tone === "latest") {
+    return (
+      <circle
+        key={`auto-dot-${index}`}
+        cx={cx}
+        cy={cy}
+        r={4.5}
+        fill="#1a365d"
+        stroke="#fcfcfb"
+        strokeWidth={2}
+      />
+    );
+  }
+  return (
+    <circle
+      key={`auto-dot-${index}`}
+      cx={cx}
+      cy={cy}
+      r={3.5}
+      fill="#fcfcfb"
+      stroke="#1a365d"
+      strokeWidth={2}
+    />
+  );
+};
+
+const renderAutoTargetDot = (props: any) => {
+  const { cx, cy, index, value } = props;
+  const entry = trendData[index];
+  if (
+    entry?.tone !== "plan" ||
+    value === null ||
+    value === undefined ||
+    typeof cx !== "number" ||
+    typeof cy !== "number"
+  ) {
+    return null;
+  }
+  return (
+    <circle
+      key={`auto-target-dot-${index}`}
+      cx={cx}
+      cy={cy}
+      r={3.8}
+      fill="#fcfcfb"
+      stroke="#1a365d"
+      strokeWidth={2}
+    />
+  );
+};
+
+const renderActualLineLabel = ({ x, y, value, index }: any) => {
+  if (typeof x !== "number" || typeof y !== "number" || value === undefined || value === null) {
+    return null;
+  }
+  const isLatest = trendData[index]?.tone === "latest";
   const isFirst = index === 0;
 
   return (
     <text
       x={x}
-      y={y - 13}
+      y={y - 12}
       textAnchor="middle"
       fill="#141413"
-      fontSize={isFirst || isLast ? 14 : 13}
+      fontSize={isFirst || isLatest ? 13 : 12}
       fontFamily="var(--font-sans, sans-serif)"
-      fontWeight={isFirst || isLast ? 700 : 600}
+      fontWeight={isFirst || isLatest ? 700 : 600}
       paintOrder="stroke fill"
       stroke="#fcfcfb"
       strokeWidth={4.5}
@@ -139,48 +310,104 @@ const renderLineLabel = ({ x, y, value, index }: any) => {
   );
 };
 
-const renderCustomDot = (props: any) => {
-  const { cx, cy, index } = props;
-  const isLast = index === quarterlyTrendData.length - 1;
-  if (isLast) {
+const renderTargetLineLabel = ({ x, y, value, index }: any) => {
+  if (typeof x !== "number" || typeof y !== "number" || !value) {
+    return null;
+  }
+  const entry = trendData[index];
+  if (entry?.tone !== "plan") return null;
+
+  return (
+    <text
+      x={x}
+      y={y - 12}
+      textAnchor="middle"
+      fill="#141413"
+      fontSize={12}
+      fontFamily="var(--font-sans, sans-serif)"
+      fontWeight={700}
+      paintOrder="stroke fill"
+      stroke="#fcfcfb"
+      strokeWidth={4.5}
+      strokeLinejoin="round"
+    >
+      {value}
+    </text>
+  );
+};
+
+const renderActualDot = (props: any) => {
+  const { cx, cy, index, value } = props;
+  if (value === null || value === undefined || typeof cx !== "number" || typeof cy !== "number") {
+    return null;
+  }
+  const isLatest = trendData[index]?.tone === "latest";
+  if (isLatest) {
     return (
       <circle
-        key={`dot-${index}`}
+        key={`dot-actual-${index}`}
         cx={cx}
         cy={cy}
-        r={5.8}
+        r={5.5}
         fill="#141413"
         stroke="#fcfcfb"
-        strokeWidth={2.5}
+        strokeWidth={2.4}
       />
     );
   }
   return (
     <circle
-      key={`dot-${index}`}
+      key={`dot-actual-${index}`}
       cx={cx}
       cy={cy}
-      r={4.8}
+      r={4.5}
       fill="#fcfcfb"
       stroke="#141413"
-      strokeWidth={2.4}
+      strokeWidth={2.3}
+    />
+  );
+};
+
+const renderTargetDot = (props: any) => {
+  const { cx, cy, index, value } = props;
+  const entry = trendData[index];
+  if (
+    entry?.tone !== "plan" ||
+    value === null ||
+    value === undefined ||
+    typeof cx !== "number" ||
+    typeof cy !== "number"
+  ) {
+    return null;
+  }
+  return (
+    <circle
+      key={`dot-target-${index}`}
+      cx={cx}
+      cy={cy}
+      r={4.2}
+      fill="#fcfcfb"
+      stroke="#141413"
+      strokeWidth={2}
+      strokeDasharray="2 1.5"
     />
   );
 };
 
 const renderCustomXAxisTick = ({ x, y, payload }: any) => {
-  const item = quarterlyTrendData.find((d) => d.periodLabel === payload?.value);
+  const item = trendData.find((d) => d.periodLabel === payload?.value);
   const isLatest = item?.tone === "latest";
   const isQ4 = item?.tone === "q4";
+  const isPlan = item?.tone === "plan";
   return (
     <g transform={`translate(${x},${y})`}>
       <text
         x={0}
         y={16}
         textAnchor="middle"
-        fill={isLatest || isQ4 ? "#141413" : "#52504c"}
-        fontSize={13.5}
-        fontWeight={isLatest || isQ4 ? 700 : 500}
+        fill={isPlan ? "#1a365d" : isLatest || isQ4 ? "#141413" : "#52504c"}
+        fontSize={13}
+        fontWeight={isLatest || isQ4 || isPlan ? 700 : 500}
         fontFamily="var(--font-sans, sans-serif)"
       >
         {payload?.value}
@@ -190,9 +417,9 @@ const renderCustomXAxisTick = ({ x, y, payload }: any) => {
           x={0}
           y={33}
           textAnchor="middle"
-          fill={isLatest ? "#1a365d" : "#66635e"}
-          fontSize={12}
-          fontWeight={isLatest ? 600 : 400}
+          fill={isPlan || isLatest ? "#1a365d" : "#66635e"}
+          fontSize={11.5}
+          fontWeight={isPlan || isLatest ? 600 : 400}
           fontFamily="var(--font-sans, sans-serif)"
         >
           {item.subRange}
@@ -205,45 +432,115 @@ const renderCustomXAxisTick = ({ x, y, payload }: any) => {
 export const SystemAuditMonthlyTrendChart: React.FC = () => {
   return (
     <ReportChartCard
-      title={`系统直出由 1–8 月均值 ${SYSTEM_RELEASE.baselineAvgPct} 升至 ${SYSTEM_RELEASE.currentPct}，差错率降至 0.064%`}
-      description={highlightNumbers(
-        `增幅 [[${SYSTEM_RELEASE.deltaFromBaselinePp}]]（精确基线 ${SYSTEM_RELEASE.baselineAvgExactPct}）；四个季度加权走势叠加近期最新 [[${SYSTEM_RELEASE.currentPct} / 0.064%]]。`
+      title="系统直出占比与差错率趋势"
+      bodyHeight="h-auto"
+      footnote={highlightNumbers(
+        "注：系统差错属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 [[40%]]。"
       )}
-      legend={
-        <ReportChartLegend
+    >
+      <div className="space-y-4">
+        <ReportBubbleList
           compact
           items={[
-            { label: "Q1–Q2 基线", color: ibcsColors.baseline },
-            { label: "Q3 赛事期", color: ibcsColors.peak },
-            { label: "Q4 实绩", color: ibcsColors.actual },
-            { label: `近期（${SYSTEM_RELEASE.currentPct}）`, color: RECENT_BAR_COLOR },
-            { label: "系统差错率", color: "#141413", shape: "line" },
             {
-              label: "1–8 月均值 0.147%",
-              color: "#c7c4bc",
-              shape: "dashed-line",
+              code: "01",
+              label: "当前进步",
+              tone: "accent",
+              content: highlightNumbers(
+                `系统直出由前期基线 49.0% 经 Q4 云盾启动（62.6%，+13.6pp）升至近期 [[${SYSTEM_RELEASE.currentPct}]]，累计净增 [[+18.0pp]]（增幅 [[+36.7%]]）。`
+              ),
             },
             {
-              label: `Q4 差错率 ${QUALITY_METRICS.sysRateQ4.toFixed(3)}%`,
-              color: "#52504c",
-              shape: "dashed-line",
+              code: "02",
+              label: "质效同步",
+              tone: "accent",
+              content: highlightNumbers(
+                "直出提速的同时，系统差错率由 0.217% 降至 0.064%，累计压降 [[-0.153pp]]（降幅达 [[-70.5%]]），实现“提量降错”同步向好。"
+              ),
+            },
+            {
+              code: "03",
+              label: "未来目标",
+              tone: "neutral",
+              content: (
+                <div className="space-y-2">
+                  <p>
+                    {highlightNumbers(
+                      `27 Q1–Q3 直出目标按 [[${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}]]（较近期再增 [[+13.0pp]] / +19.4%）推进，差错率每季再降 10% 至 [[${SYSTEM_RELEASE.q3SysErrPct}]]（再降 -26.6%）；[[越往后每提升 1 个百分点，难度呈指数级上升且误放风险极高]]，须依托周抽检严格控险，并非可随意放量提升。后续增量主要来自以下三项（均按理想极限值估算）：`
+                    )}
+                  </p>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-4 pt-2 border-t border-[#e8e5de]">
+                    <div className="space-y-0.5">
+                      <div className="flex items-baseline justify-between gap-2 text-[13px] font-semibold text-[#141413]">
+                        <span>1. 策略优化</span>
+                        <span className="text-[#1a365d] tabular-nums">极限约 5%</span>
+                      </div>
+                      <p className="text-[12.5px] text-[#52504c] leading-[1.5]">
+                        问题单可正常拦截，但部分正常单同步被误拦，优化拦截精度可释放约 5% 空间。
+                      </p>
+                    </div>
+                    <div className="space-y-0.5">
+                      <div className="flex items-baseline justify-between gap-2 text-[13px] font-semibold text-[#141413]">
+                        <span>2. 标签清理</span>
+                        <span className="text-[#1a365d] tabular-nums">极限约 5%</span>
+                      </div>
+                      <p className="text-[12.5px] text-[#52504c] leading-[1.5]">
+                        多年累积导致大量用户带有历史标签，精细化梳理与清理可释放约 5% 空间。
+                      </p>
+                    </div>
+                    <div className="space-y-0.5">
+                      <div className="flex items-baseline justify-between gap-2 text-[13px] font-semibold text-[#141413]">
+                        <span>3. 关联清理</span>
+                        <span className="text-[#1a365d] tabular-nums">极限约 5%</span>
+                      </div>
+                      <p className="text-[12.5px] text-[#52504c] leading-[1.5]">
+                        当前多站多账号占比极高，持续清理冗余关联链路可释放约 5% 空间。
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ),
             },
           ]}
         />
-      }
-      bodyHeight="h-auto"
-      footnote={highlightNumbers(
-        `注：Q1–Q4 为按单量加权的季度口径（Q4 差错率 [[${QUALITY_METRICS.sysRateQ4.toFixed(3)}%]]，含人工操作不规范连带差错约 40%）；「近期」为最新单期实绩（[[${SYSTEM_RELEASE.currentPct} / 0.064%]]）。`
-      )}
-    >
-      <div className="flex flex-col h-full justify-between">
-        <div className="h-[348px] pt-1">
+
+        {/* 图例紧贴图表右上角，位于规划栏下方、画布上方 */}
+        <div>
+          <div className="flex items-center justify-end pb-1">
+            <ReportChartLegend
+              compact
+              items={[
+                { label: "前期基线", color: ibcsColors.baseline },
+                { label: "阶段实绩", color: STAGE_BAR_COLOR },
+                { label: "近期实绩", color: RECENT_BAR_COLOR },
+                { label: "规划直出目标", color: "#1a365d", shape: "target" },
+                { label: "系统直出走势 ↗", color: "#1a365d", shape: "line" },
+                { label: "系统差错率 ↘", color: "#141413", shape: "line" },
+              ]}
+            />
+          </div>
+
+          {/* 单图错位双轴：左轴直出柱+走势线居下（0–100%），右轴差错率居上（0.00%–0.25%），折线与柱状零交集 */}
+          <div className="h-[410px]">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart
-              data={quarterlyTrendData}
-              barSize={62}
-              margin={{ top: 44, right: 20, left: 10, bottom: 18 }}
+              data={trendData}
+              barSize={48}
+              margin={{ top: 40, right: 18, left: 10, bottom: 18 }}
             >
+              <defs>
+                <pattern
+                  id="trend-plan-hatch"
+                  width="6"
+                  height="6"
+                  patternUnits="userSpaceOnUse"
+                  patternTransform="rotate(45)"
+                >
+                  <rect width="6" height="6" fill="#fcfcfb" />
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="#1a365d" strokeWidth="1.2" strokeOpacity="0.4" />
+                </pattern>
+              </defs>
+
               <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
               <XAxis
                 dataKey="periodLabel"
@@ -255,78 +552,126 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
 
               <YAxis
                 yAxisId="left"
-                width={54}
+                width={52}
                 axisLine={false}
                 tickLine={false}
                 tick={{ ...chartAxisTick, fill: "#1a365d", fontSize: 13.5, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
                 tickFormatter={(val) => `${val}%`}
-                domain={[0, 80]}
-                ticks={[0, 20, 40, 60, 80]}
+                domain={[0, 150]}
+                ticks={[0, 25, 50, 75, 100]}
               />
 
               <YAxis
                 yAxisId="right"
                 orientation="right"
-                width={64}
+                width={62}
                 axisLine={false}
                 tickLine={false}
                 tick={{ ...chartAxisTick, fill: "#141413", fontSize: 13.5, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
                 tickFormatter={(val) => `${Number(val).toFixed(2)}%`}
-                domain={[0, 0.30]}
-                ticks={[0, 0.10, 0.20, 0.30]}
+                domain={[-0.35, 0.25]}
+                ticks={[0, 0.05, 0.10, 0.15, 0.20, 0.25]}
               />
 
               <Tooltip
                 contentStyle={chartTooltipStyle}
-                formatter={(val: any, name: string) => {
-                  if (name === "系统出单比例") return [`${val}%`, "系统出单比例"];
-                  if (name === "系统差错率") return [`${val}%`, "系统差错率"];
+                formatter={(val: any, name: string, item: any) => {
+                  if (val === null || val === undefined) return [null, null];
+                  const isPlan = item?.payload?.tone === "plan";
+                  if (name === "系统直出比例") {
+                    return [`${val}%`, isPlan ? "系统直出目标" : "系统直出比例"];
+                  }
+                  if (name === "系统差错率（实绩）") {
+                    return [`${val}%`, "系统差错率（实绩）"];
+                  }
+                  if (name === "系统差错率目标") {
+                    if (!isPlan) return [null, null];
+                    return [`${val}%`, "系统差错率目标"];
+                  }
                   return [val, name];
                 }}
-                labelFormatter={(label) => (label === "近期" ? "近期（最新）" : `2026 年 ${label}`)}
+                labelFormatter={(label) => {
+                  if (label === "近期") return "近期（最新实绩）";
+                  if (String(label).startsWith("27 ")) return `20${String(label).slice(0, 2)} 年 ${String(label).slice(3)} 规划`;
+                  return `20${String(label).slice(0, 2)} 年 ${String(label).slice(3)}`;
+                }}
               />
-
 
               <Bar
                 yAxisId="left"
                 dataKey="autoRate"
-                name="系统出单比例"
-                radius={chartBarRadius.standard}
+                name="系统直出比例"
+                shape={renderCustomBar}
                 isAnimationActive={false}
               >
-                {quarterlyTrendData.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={getBarFill(entry.tone)} />
-                ))}
                 <LabelList dataKey="autoRateLabel" content={renderBarLabel} />
               </Bar>
 
-              <ReferenceLine
-                y={0.147}
-                yAxisId="right"
-                stroke="#c7c4bc"
-                strokeDasharray="3 3"
-                strokeWidth={1.5}
-                isFront={true}
+              {/* 直出比例上升走势线（紧贴柱顶走势：实绩实线 + 规划虚线） */}
+              <Line
+                yAxisId="left"
+                type="monotone"
+                dataKey="autoTrendActual"
+                legendType="none"
+                tooltipType="none"
+                connectNulls={false}
+                stroke="#fcfcfb"
+                strokeWidth={5}
+                dot={false}
+                activeDot={false}
+                isAnimationActive={false}
+              />
+              <Line
+                yAxisId="left"
+                type="monotone"
+                dataKey="autoTrendActual"
+                legendType="none"
+                tooltipType="none"
+                connectNulls={false}
+                stroke="#1a365d"
+                strokeWidth={2.5}
+                dot={renderAutoTrendDot}
+                activeDot={false}
+                isAnimationActive={false}
+              />
+              <Line
+                yAxisId="left"
+                type="monotone"
+                dataKey="autoTrendTarget"
+                legendType="none"
+                tooltipType="none"
+                connectNulls={false}
+                stroke="#fcfcfb"
+                strokeWidth={4.5}
+                dot={false}
+                activeDot={false}
+                isAnimationActive={false}
+              />
+              <Line
+                yAxisId="left"
+                type="monotone"
+                dataKey="autoTrendTarget"
+                legendType="none"
+                tooltipType="none"
+                connectNulls={false}
+                stroke="#1a365d"
+                strokeWidth={2.2}
+                strokeDasharray="5 4"
+                dot={renderAutoTargetDot}
+                activeDot={false}
+                isAnimationActive={false}
               />
 
-              <ReferenceLine
-                y={QUALITY_METRICS.sysRateQ4}
-                yAxisId="right"
-                stroke="#52504c"
-                strokeDasharray="4 3"
-                strokeWidth={1.5}
-                isFront={true}
-              />
-
-              {/* 白色衬底折线：确保深色柱体上折线依然清晰可读 */}
+              {/* 白色衬底折线：确保柱体内部差错率下行折线清晰可读 */}
               <Line
                 yAxisId="right"
                 type="monotone"
-                dataKey="errorRate"
+                dataKey="errorRateActual"
                 legendType="none"
                 tooltipType="none"
+                connectNulls={false}
                 stroke="#fcfcfb"
-                strokeWidth={5.5}
+                strokeWidth={6}
                 dot={false}
                 activeDot={false}
                 isAnimationActive={false}
@@ -335,18 +680,51 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               <Line
                 yAxisId="right"
                 type="monotone"
-                dataKey="errorRate"
-                name="系统差错率"
+                dataKey="errorRateActual"
+                name="系统差错率（实绩）"
+                connectNulls={false}
                 stroke="#141413"
                 strokeWidth={2.75}
-                dot={renderCustomDot}
+                dot={renderActualDot}
                 activeDot={{ r: 6.5 }}
                 isAnimationActive={false}
               >
-                <LabelList dataKey="errorRateLabel" content={renderLineLabel} />
+                <LabelList dataKey="errorRateActualLabel" content={renderActualLineLabel} />
+              </Line>
+
+              {/* 27 Q1–Q3 差错率目标虚线（每季持续按 -10% 递减） */}
+              <Line
+                yAxisId="right"
+                type="monotone"
+                dataKey="errorRateTarget"
+                legendType="none"
+                tooltipType="none"
+                connectNulls={false}
+                stroke="#fcfcfb"
+                strokeWidth={5}
+                dot={false}
+                activeDot={false}
+                isAnimationActive={false}
+              />
+
+              <Line
+                yAxisId="right"
+                type="monotone"
+                dataKey="errorRateTarget"
+                name="系统差错率目标"
+                connectNulls={false}
+                stroke="#141413"
+                strokeWidth={2.2}
+                strokeDasharray="5 4"
+                dot={renderTargetDot}
+                activeDot={{ r: 6 }}
+                isAnimationActive={false}
+              >
+                <LabelList dataKey="errorRateTargetLabel" content={renderTargetLineLabel} />
               </Line>
             </ComposedChart>
           </ResponsiveContainer>
+          </div>
         </div>
       </div>
     </ReportChartCard>

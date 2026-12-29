@@ -506,7 +506,7 @@ export const FuturePlansSection: React.FC = () => {
         {/* 三、典型例证：前瞻观察（外部技术演进倒逼持续更新） */}
         <div className="report-module-stack pt-2 tabular-nums">
           <ReportSubsectionHeader
-            title="前瞻观察：跟进 AI 实时算率、接管操作与暴力破解三类新风险"
+            title="前瞻观察 · AI 新型风险类型"
             rightContent="以新技术演进为例 · 高频迭代的必要性"
           />
 

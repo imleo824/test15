@@ -556,7 +556,7 @@ export const AnnualSummarySection: React.FC = () => {
       {/* 0.1 年初：推动四个理念变化 — 两栏转型过渡账本（理念转型与现在做法合一 | 为什么变） */}
       <div id="section-0.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="0.1 年初：推动四个理念变化"
+          title="0.1 年初理念升级"
           rightContent={<SectionTrail nodes={ANNUAL_SUMMARY_NODES} currentIndex={0} />}
         />
 
@@ -712,7 +712,7 @@ export const AnnualSummarySection: React.FC = () => {
       {/* 0.2 全年：核心指标完成情况 — Q1–Q4 单表合一账本（含环比好坏箭头） */}
       <div id="section-0.2" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="0.2 全年：核心指标完成情况"
+          title="0.2 核心指标完成情况"
           rightContent={<SectionTrail nodes={ANNUAL_SUMMARY_NODES} currentIndex={1} />}
         />
 

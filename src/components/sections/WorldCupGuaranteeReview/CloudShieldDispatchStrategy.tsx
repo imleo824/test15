@@ -132,7 +132,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div className="flex flex-wrap items-baseline gap-2.5">
             <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
-            <h4>67.0% 低风险系统直出（0.25 分），33.0% 人工按五维随机派单</h4>
+            <h4>系统直出与人工分流机制</h4>
           </div>
           <span className="text-[13px] sm:text-[14px] text-[#52504c]">
             最新结构 · 清退外包后 100% 场地全职专岗
@@ -236,7 +236,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div className="flex flex-wrap items-baseline gap-2.5">
             <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">02</span>
-            <h4>订单 3 项特征 × 人员 2 项状态匹配，高危单定向派专审骨干</h4>
+            <h4>五维动态匹配模型</h4>
           </div>
           <span className="text-[13px] sm:text-[14px] text-[#52504c] tabular-nums">
             <span className="text-[#1a365d] font-semibold">01–03 订单侧</span>
@@ -253,70 +253,77 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           </p>
         </div>
 
-        {/* 对称双侧匹配账本：订单侧 3 维 × 人员侧 2 维 */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_auto_minmax(0,2fr)] gap-5 items-stretch tabular-nums">
-          {/* 订单侧 01-03 */}
-          <div className="bg-transparent border-t border-t-[#141413] flex flex-col">
+        {/* 对称双侧匹配账本：左 3 维 × 右 2 维 */}
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_88px_minmax(0,1fr)] gap-5 md:gap-3 items-stretch tabular-nums">
+          {/* 订单侧 01-03：左列竖排 3 项 */}
+          <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#d6d3cc] flex flex-col">
             <div className="py-2.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
               <span className="text-[14px] font-bold text-[#1a365d]">订单侧特征需求（01–03）</span>
               <span className="text-[13px] text-[#52504c]">识别订单复杂度与专审归属</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] flex-1">
+            <div className="flex flex-col divide-y divide-[#ebe8e1] flex-1">
               {dispatchDimensions
                 .filter((d) => d.side === "订单侧")
                 .map((dim) => (
                   <div
                     key={dim.index}
-                    className="py-5 sm:px-4 first:sm:pl-0 last:sm:pr-0 flex flex-col justify-between gap-2.5"
+                    className="py-4 flex-1 flex flex-col justify-between gap-1.5"
                   >
-                    <div className="space-y-1.5">
+                    <div className="flex items-baseline justify-between gap-3">
                       <div className="flex items-baseline gap-1.5">
                         <span className="text-[13px] font-bold text-[#1a365d]">{dim.index}</span>
                         <span className="text-[15.5px] font-bold text-[#141413]">{dim.name}</span>
                       </div>
-                      <p className="text-[13.5px] text-[#262523] leading-[1.64]">
-                        {highlightNumbers(dim.rule)}
-                      </p>
+                      <span className="text-[12.5px] font-semibold text-[#1a365d] whitespace-nowrap">
+                        {highlightNumbers(dim.weightNote)}
+                      </span>
                     </div>
-                    <div className="pt-1 text-[13px] font-semibold text-[#1a365d]">
-                      {highlightNumbers(dim.weightNote)}
-                    </div>
+                    <p className="text-[13.5px] text-[#262523] leading-[1.64]">
+                      {highlightNumbers(dim.rule)}
+                    </p>
                   </div>
                 ))}
             </div>
           </div>
 
-          {/* 实时匹配算子 */}
-          <div className="flex items-center justify-center px-1 py-0.5 text-[20px] font-medium text-[#66635e] select-none" aria-hidden="true">
-            ×
+          {/* 实时匹配算子：大号 × */}
+          <div className="flex items-center justify-center py-2 md:py-0 select-none" aria-hidden="true">
+            <svg
+              viewBox="0 0 64 64"
+              className="w-11 h-11 md:w-14 md:h-14 text-[#1a365d]"
+              fill="none"
+            >
+              <line x1="12" y1="12" x2="52" y2="52" stroke="currentColor" strokeWidth="3.2" strokeLinecap="square" />
+              <line x1="52" y1="12" x2="12" y2="52" stroke="currentColor" strokeWidth="3.2" strokeLinecap="square" />
+            </svg>
           </div>
 
-          {/* 人员侧 04-05 */}
-          <div className="bg-transparent border-t border-t-[#141413] flex flex-col">
+          {/* 人员侧 04-05：右列竖排 2 项 */}
+          <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#d6d3cc] flex flex-col">
             <div className="py-2.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
               <span className="text-[14px] font-bold text-[#141413]">人员侧供给状态（04–05）</span>
               <span className="text-[13px] text-[#52504c]">合格池内随机匹配</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] flex-1">
+            <div className="flex flex-col divide-y divide-[#ebe8e1] flex-1">
               {dispatchDimensions
                 .filter((d) => d.side === "人员侧")
                 .map((dim) => (
                   <div
                     key={dim.index}
-                    className="py-5 sm:px-4 first:sm:pl-0 last:sm:pr-0 flex flex-col justify-between gap-2.5"
+                    className="py-4 flex-1 flex flex-col justify-between gap-1.5"
                   >
-                    <div className="space-y-1.5">
+                    <div className="flex items-baseline justify-between gap-3">
                       <div className="flex items-baseline gap-1.5">
                         <span className="text-[13px] font-bold text-[#141413]">{dim.index}</span>
                         <span className="text-[15.5px] font-bold text-[#141413]">{dim.name}</span>
                       </div>
-                      <p className="text-[13.5px] text-[#262523] leading-[1.64]">
-                        {highlightNumbers(dim.rule)}
-                      </p>
+                      <span className="text-[12.5px] font-semibold text-[#141413] whitespace-nowrap">
+                        {highlightNumbers(dim.weightNote)}
+                      </span>
                     </div>
-                    <div className="pt-1 text-[13px] font-semibold text-[#141413]">
-                      {highlightNumbers(dim.weightNote)}
-                    </div>
+                    <p className="text-[13.5px] text-[#262523] leading-[1.64]">
+                      {highlightNumbers(dim.rule)}
+                    </p>
                   </div>
                 ))}
             </div>
@@ -329,7 +336,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div className="flex flex-wrap items-baseline gap-2.5">
             <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">03</span>
-            <h4>五类订单派单演算：高危派专审骨干，常规派空闲全职</h4>
+            <h4>五类典型场景派单演算</h4>
           </div>
           <span className="text-[13px] sm:text-[14px] text-[#52504c]">
             模拟演算示例 · 表中「准确率」为历史无差错率示例值

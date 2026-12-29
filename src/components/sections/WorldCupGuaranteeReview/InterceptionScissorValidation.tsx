@@ -16,7 +16,7 @@ export const InterceptionScissorValidation: React.FC = () => {
       <div className="report-exhibit-band flex flex-col gap-4 border-t border-t-[#141413] border-b border-b-[#d6d3cc] py-5 sm:py-6 bg-[#fcfcfb]">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pb-2.5 border-b border-[#ebe8e1]">
           <h5 className="report-exhibit-title">
-            风险高点已过，实际拦截持续贴近客观套利上限
+            风控阶段演进与收敛趋势
           </h5>
           <ReportChartLegend
             compact

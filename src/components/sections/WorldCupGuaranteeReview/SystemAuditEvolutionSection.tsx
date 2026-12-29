@@ -129,8 +129,8 @@ const outcomeScorecards: OutcomeScorecard[] = [
     index: "04",
     title: "资产（规则与流程）",
     accentClass: "text-[#141413]",
-    headline: "全流程线上",
-    headlineSizeClass: "text-[22px] xl:text-[24px]",
+    headline: `${ASSETS.rulesQ4} 规则 · ${ASSETS.paramsQ4} 参数`,
+    headlineSizeClass: "text-[18px] xl:text-[19.5px]",
     rows: [
       { label: "流程改造", delta: "线上流转", value: "6 环节全线上" },
       {

@@ -158,10 +158,10 @@ export const AuditOverviewStudioInterception: React.FC = () => {
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">05</span>
           <h4>
-            7–9 月 Y4 站占 35.92%，Q4 工作室拦截降至约 3,920 万
+            工作室拦截明细
           </h4>
           <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
-            工作室拦截明细 · 7–9 月详表（万元）
+            7–9 月详表（万元）
           </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={4} />
@@ -206,7 +206,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch pt-1">
         <div className="lg:col-span-7 flex flex-col">
           <ReportChartCard
-            title="前三站占 56.60%，Y4 单站为次席 3.4 倍"
+            title="工作室各站点拦截分布"
             bodyHeight="h-[300px]"
             legend={
               <ReportChartLegend
@@ -280,7 +280,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
         <div className="lg:col-span-5 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-5 flex flex-col justify-between gap-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
             <h5 className="report-exhibit-title">
-              体育/真人/彩票批量套利占 73.82%，均高度集中 Y4
+              工作室拦截作弊类型分布
             </h5>
             <span className="text-[13px] font-semibold text-[#1a365d]">突出 Y4 占比</span>
           </div>

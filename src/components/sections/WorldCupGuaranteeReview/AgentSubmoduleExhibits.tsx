@@ -44,7 +44,7 @@ export const AgentDispatchExhibit: React.FC = () => {
       {/* 一、机制示意图 */}
       <div className="space-y-2.5">
         <ReportSubmoduleHeader
-          title="同代理不连审并随机派单，改派须授权并记录原因与轨迹"
+          title="代理派单与改派机制"
           rightContent="主路径：连审隔离 + 随机分单 · 异常路径：授权改派 + 全程留痕"
         />
 
@@ -242,7 +242,7 @@ export const AgentManualAuditExhibit: React.FC = () => {
       {/* 一、作业链路前后对照示意 */}
       <div className="space-y-2.5">
         <ReportSubmoduleHeader
-          title="审单、补数与台账合在同一页面，取消 Excel 导表与月底汇总"
+          title="人工审核工作台流转对照"
           rightContent="前后作业链路对照"
         />
 
@@ -351,7 +351,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
       {/* 一、双轨比对与复审机制图 */}
       <div className="space-y-2.5">
         <ReportSubmoduleHeader
-          title="待机审准确率达标后启用高危放行佣金复审"
+          title="高危放行佣金复审机制"
           rightContent="02 机审 × 03 人审 · 双轨比对"
         />
 

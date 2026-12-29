@@ -259,10 +259,10 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">03</span>
           <h4>
-            批量打水占 83.44%，Q4 拦截率回落至 6.32%
+            体育拦截分析
           </h4>
           <span className="text-[13px] sm:text-[14px] font-medium text-[#52504c]">
-            体育拦截分析 · 26 Q3 基准（万元 / %）
+            26 Q3 基准（万元 / %）
           </span>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={2} />
@@ -309,13 +309,13 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-0 lg:divide-x lg:divide-[#ebe8e1] pt-2">
         <div className="lg:pr-7">
           {renderRateTrackBlock(
-            "各系别拦截率 6.0%–6.7%（环比增幅 ≤ 0.12pp）",
+            "各系别拦截率变化",
             SYSTEM_RATE_SHIFTS,
           )}
         </div>
         <div className="lg:pl-7">
           {renderRateTrackBlock(
-            "各场馆环比变动 ≤ 0.13pp，冠名场馆居首（6.70%）",
+            "各场馆拦截率变化",
             VENUE_RATE_SHIFTS,
           )}
         </div>
