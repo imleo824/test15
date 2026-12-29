@@ -215,17 +215,17 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       </div>
 
       {/* 等宽双栏：左全网 10 站拦截排行 + 右四大类别与浓度结论 */}
-      <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch">
-        <div className="min-w-0 py-5 lg:pr-7">
+      <div className="border-t border-t-[#141413] border-b border-[#d6d3cc] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:gap-x-10 divide-[#ebe8e1] items-stretch">
+        <div className="min-w-0 py-5">
           <ReportChartCard
-            title="各站点拦截金额分布"
+            title="各站点拦截金额分布（含较 Q2 增量）"
             bodyHeight="h-[290px]"
             legend={
               <ReportChartLegend
                 compact
                 items={[
                   { label: "Top 3 核心站", color: ibcsColors.actual },
-                  { label: "其余站点", color: "#9c968c" },
+                  { label: "其余站点", color: ibcsColors.baseline },
                 ]}
               />
             }
@@ -234,7 +234,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
               <BarChart
                 data={SITE_PARETO_Q3}
                 layout="vertical"
-                margin={{ top: 4, right: 118, left: 4, bottom: 4 }}
+                margin={{ top: 4, right: 176, left: 4, bottom: 4 }}
                 barSize={15}
               >
                 <XAxis type="number" hide domain={[0, 12500]} />
@@ -257,7 +257,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                 />
                 <Bar dataKey="q3" isAnimationActive={false}>
                   {SITE_PARETO_Q3.map((entry) => (
-                    <Cell key={entry.site} fill={entry.top3 ? chartColors.blue : "#9c968c"} />
+                    <Cell key={entry.site} fill={entry.top3 ? chartColors.blue : ibcsColors.baseline} />
                   ))}
                   <LabelList
                     dataKey="q3"
@@ -270,11 +270,11 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                           x={Number(x) + Number(width) + 8}
                           y={Number(y) + Number(height) / 2 + 4}
                           fill={row.top3 ? chartColors.blue : chartColors.ink}
-                          fontSize={13.5}
+                          fontSize={12.5}
                           fontWeight={row.top3 ? 700 : 500}
                           fontFamily="var(--font-sans, sans-serif)"
                         >
-                          {row.q3.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })} 万 ({row.pct})
+                          {row.q3.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })} 万 ({row.pct} · {row.delta})
                         </text>
                       );
                     }}
@@ -285,12 +285,12 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           </ReportChartCard>
         </div>
 
-        <div className="min-w-0 bg-transparent py-5 lg:pl-7 flex flex-col justify-between gap-5 tabular-nums">
+        <div className="min-w-0 bg-transparent py-5 flex flex-col justify-between gap-5 tabular-nums">
           <div className="space-y-4">
             <div className="pb-3.5 border-b border-[#ebe8e1]">
               <div className="text-[14px] font-medium text-[#52504c]">Q3 全平台总拦截（Q2 为 27,233.47 万）</div>
               <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
-                <strong className="text-3xl sm:text-[32px] font-bold text-[#1a365d] leading-none">
+                <strong className="text-[28px] sm:text-[32px] font-bold text-[#1a365d] leading-none">
                   29,765.92 万
                 </strong>
                 <span className="text-[15px] font-semibold text-[#141413]">+9.30%</span>

@@ -96,13 +96,18 @@ const dimensions: DimensionBlock[] = [
         metricName: "人工均长",
         unit: "分",
         q1Value: TIMING_METRICS.manualQ1.toFixed(2),
-        q2Value: "8.75",
-        q3Value: "9.26",
+        q2Value: TIMING_METRICS.manualQ2.toFixed(2),
+        q3Value: TIMING_METRICS.manualQ3.toFixed(2),
         q4Value: TIMING_METRICS.manualQ4.toFixed(2),
         q4SubLabel: "云盾",
         deltaValue: TIMING_METRICS.manualDelta,
         changeValue: TIMING_METRICS.manualPct,
-        values: [TIMING_METRICS.manualQ1, 8.75, 9.26, TIMING_METRICS.manualQ4],
+        values: [
+          TIMING_METRICS.manualQ1,
+          TIMING_METRICS.manualQ2,
+          TIMING_METRICS.manualQ3,
+          TIMING_METRICS.manualQ4,
+        ],
         goodWhen: "down",
       },
     ],
@@ -232,7 +237,7 @@ const TrendSparkline: React.FC<{
   const width = 124;
   const height = 46;
   const padX = 7;
-  const padY = 4;
+  const padY = 6;
   const plotW = width - padX * 2;
   const plotH = height - padY * 2;
 
@@ -242,8 +247,8 @@ const TrendSparkline: React.FC<{
   const minVal = Math.min(...values);
   const maxVal = Math.max(...values);
   const rawSpan = maxVal - minVal || 1;
-  // 向好指标直接贴合 [min, max] 满幅拉伸，最大程度拉开 Q1→Q4 视觉落差；反向指标保留温和留白
-  const marginRatio = isOverallGood ? 0 : 0.35;
+  // 统一采用对称上下留白比例，避免按指标方向人为放大或压缩视觉斜率
+  const marginRatio = 0.22;
   const domainMin = minVal - rawSpan * marginRatio;
   const domainMax = maxVal + rawSpan * marginRatio;
   const domainSpan = domainMax - domainMin || 1;
@@ -282,7 +287,7 @@ const TrendSparkline: React.FC<{
         y1={padY}
         x2={width - padX}
         y2={padY}
-        stroke="#efede7"
+        stroke="#ebe8e1"
         strokeWidth={1}
       />
       <line
@@ -290,7 +295,7 @@ const TrendSparkline: React.FC<{
         y1={height - padY}
         x2={width - padX}
         y2={height - padY}
-        stroke="#efede7"
+        stroke="#ebe8e1"
         strokeWidth={1}
       />
       <path d={deltaAreaPath} fill={fillColor} />
@@ -299,7 +304,7 @@ const TrendSparkline: React.FC<{
         y1={q1BaselineY}
         x2={width - padX}
         y2={q1BaselineY}
-        stroke="#b8b3a8"
+        stroke="#78736a"
         strokeWidth={1}
         strokeDasharray="2.5 2.5"
       />
@@ -345,7 +350,7 @@ const TrendSparkline: React.FC<{
           }
           textAnchor="middle"
           fill="#52504c"
-          fontSize={11.5}
+          fontSize={12}
           fontWeight={600}
           fontFamily="var(--font-sans, sans-serif)"
           paintOrder="stroke fill"
@@ -362,7 +367,7 @@ const TrendSparkline: React.FC<{
           y={points[3].y + 3}
           textAnchor="end"
           fill="#1a365d"
-          fontSize={11.5}
+          fontSize={12}
           fontWeight={600}
           fontFamily="var(--font-sans, sans-serif)"
           paintOrder="stroke fill"
@@ -571,11 +576,11 @@ export const AnnualSummarySection: React.FC = () => {
         {/* 统一理念转型对照矩阵：两栏 Booktabs 结构（理念转型与现在做法 | 为什么变） */}
         <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
           {/* 桌面端统一表头 */}
-          <div className="hidden lg:grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:divide-x lg:divide-[#ebe8e1] border-b border-b-[#141413] text-[13px] font-semibold tracking-[0.04em]">
-            <div className="py-3 pr-8 text-[#1a365d]">
+          <div className="hidden lg:grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-x-10 border-b border-b-[#141413] text-[13px] font-semibold tracking-[0.04em]">
+            <div className="py-3 text-[#1a365d]">
               理念转变
             </div>
-            <div className="py-3 pl-8 text-[#52504c]">
+            <div className="py-3 text-[#52504c]">
               为什么变
             </div>
           </div>
@@ -587,10 +592,10 @@ export const AnnualSummarySection: React.FC = () => {
                 key={concept.index}
                 id={concept.anchorId}
                 aria-label={`理念 ${concept.index}：${concept.name}`}
-                className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:divide-x lg:divide-[#ebe8e1] items-stretch scroll-mt-18"
+                className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-x-10 items-stretch scroll-mt-18"
               >
                 {/* 1. 合并列：纵向范式演进轴（□ 原重心 ──▶ ■ 新理念 · 现在做法） */}
-                <div className="py-7 lg:py-8 lg:pr-8 flex flex-col justify-start gap-3.5 border-b border-[#eeebe4] lg:border-b-0">
+                <div className="py-7 lg:py-8 flex flex-col justify-start gap-3.5 border-b border-[#eeebe4] lg:border-b-0">
                   <div className="text-[13px] font-bold tracking-[0.04em] text-[#1a365d] tabular-nums">
                     理念 {concept.index}
                   </div>
@@ -601,7 +606,7 @@ export const AnnualSummarySection: React.FC = () => {
                     <div className="grid grid-cols-[22px_minmax(0,1fr)] gap-x-3.5">
                       <div className="flex flex-col items-center">
                         <span
-                          className="mt-1.5 h-2.5 w-2.5 border-[1.5px] border-[#8a857d] bg-[#fcfcfb] shrink-0"
+                          className="mt-1.5 h-2.5 w-2.5 border-[1.5px] border-[#66635e] bg-[#fcfcfb] shrink-0"
                           aria-hidden="true"
                         />
                         <svg
@@ -656,7 +661,7 @@ export const AnnualSummarySection: React.FC = () => {
                           <span className="text-[13px] font-bold tracking-[0.04em] text-[#1a365d] shrink-0">
                             新理念
                           </span>
-                          <h4 className="font-display text-[22px] sm:text-[24px] font-bold text-[#141413] leading-none tracking-tight">
+                          <h4 className="text-[20px] sm:text-[22px] font-bold text-[#141413] leading-none tracking-tight">
                             {concept.toLabel}
                           </h4>
                         </div>
@@ -674,7 +679,7 @@ export const AnnualSummarySection: React.FC = () => {
                 </div>
 
                 {/* 2. 为什么变（一句导语 + 三个维度说明） */}
-                <div className="py-7 lg:py-8 lg:pl-8 flex flex-col justify-start gap-3.5">
+                <div className="py-7 lg:py-8 flex flex-col justify-start gap-3.5">
                   <span className="lg:hidden text-[12.5px] font-bold tracking-[0.04em] text-[#52504c]">
                     为什么变
                   </span>
@@ -727,7 +732,7 @@ export const AnnualSummarySection: React.FC = () => {
 
         {/* 外部环境与风控难度背景（验证云盾模式的复杂度前提） */}
         <div className="report-exhibit-band">
-          <div className="border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 items-stretch">
+          <div className="border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 md:gap-x-8 lg:gap-x-8 items-stretch">
             {difficultyFactors.map((item, idx) => (
               <div
                 key={item.index}
@@ -735,13 +740,7 @@ export const AnnualSummarySection: React.FC = () => {
                   idx > 0 ? "border-t border-[#ebe8e1]" : ""
                 } ${
                   idx >= 2 ? "md:border-t md:border-t-[#ebe8e1]" : "md:border-t-0"
-                } ${
-                  idx % 2 === 1
-                    ? "md:border-l md:border-l-[#ebe8e1] md:pl-6 md:pr-0"
-                    : "md:pl-0 md:pr-6"
-                } lg:border-t-0 ${
-                  idx > 0 ? "lg:border-l lg:border-l-[#ebe8e1]" : "lg:border-l-0"
-                } lg:px-5 lg:first:pl-0 lg:last:pr-0`}
+                } lg:border-t-0`}
               >
                 <div className="space-y-1.5">
                   <div className="flex items-baseline justify-between gap-2">

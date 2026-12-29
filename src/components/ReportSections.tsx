@@ -119,7 +119,7 @@ export const SectionTrail: React.FC<{
         return (
           <React.Fragment key={node.label}>
             {idx > 0 && (
-              <span className="mx-2 text-[#8a857d] select-none" aria-hidden="true">
+              <span className="mx-2 text-[#66635e] select-none" aria-hidden="true">
                 ·
               </span>
             )}
@@ -238,7 +238,7 @@ export const ReportChartCard: React.FC<{
       <div className={bodyHeight ? "flex flex-col min-w-0" : "flex-1 flex flex-col min-h-0 min-w-0"}>
         <div className="report-chart-card-head">
           <div className="min-w-0">
-            <span className="text-[16px] sm:text-[18px] font-bold text-[#141413] leading-snug block">{title}</span>
+            <span className="report-exhibit-title leading-snug block">{title}</span>
             {subtitle && <p className="text-[13px] sm:text-[13.5px] text-[#52504c] font-normal mt-0.5">{subtitle}</p>}
           </div>
           <div className="flex items-baseline gap-2.5 shrink-0">
@@ -314,8 +314,8 @@ export const ReportBubbleList: React.FC<{
               compact ? "px-3 py-1.5" : "px-3.5 py-2"
             } ${
               isAccent
-                ? "bg-[#f8f9fb]/80 border-[#e2e7ef]"
-                : "bg-[#f8f7f4]/85 border-[#e8e5de]"
+                ? "bg-[#f6f8fb] border-[#d6dde8]"
+                : "bg-[#f5f3ef] border-[#ebe8e1]"
             }`}
           >
             {(item.code || item.label) && (

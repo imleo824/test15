@@ -29,9 +29,11 @@ export const PER_CAPITA_ORDERS = {
 export const TIMING_METRICS = {
   overallQ1: 4.16,
   overallQ4: 2.96,
-  overallDelta: "-1.17",
-  overallPct: "-28.2%",
+  overallDelta: "-1.20",
+  overallPct: "-28.8%",
   manualQ1: 9.43,
+  manualQ2: 8.70,
+  manualQ3: 9.15,
   manualQ4: 9.97,
   manualDelta: "+0.54",
   manualPct: "+5.7%",

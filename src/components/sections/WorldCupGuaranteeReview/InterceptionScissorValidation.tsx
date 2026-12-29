@@ -21,7 +21,7 @@ export const InterceptionScissorValidation: React.FC = () => {
           <ReportChartLegend
             compact
             items={[
-              { label: "业务规模", color: "#9c968c", shape: "dashed-line" },
+              { label: "业务规模", color: "#66635e", shape: "dashed-line" },
               { label: "客观套利", color: "#141413", shape: "dashed-line" },
               { label: "实际拦截", color: "#1a365d", shape: "line" },
             ]}
@@ -55,8 +55,7 @@ export const InterceptionScissorValidation: React.FC = () => {
 
           {/* 当前位置 (x=466) */}
           <line x1="466" y1="44" x2="466" y2="258" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
-          <rect x="416" y="14" width="100" height="30" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-          <rect x="420" y="18" width="92" height="22" fill="none" stroke="#1a365d" strokeWidth="1" />
+          <rect x="416" y="14" width="100" height="30" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.75" />
           <text x="466" y="33.5" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
             当前位置
           </text>
@@ -95,7 +94,7 @@ export const InterceptionScissorValidation: React.FC = () => {
           <polyline
             points="64,174 236,118 378,90 848,90"
             fill="none"
-            stroke="#9c968c"
+            stroke="#66635e"
             strokeWidth="1.4"
             strokeDasharray="6 4"
           />

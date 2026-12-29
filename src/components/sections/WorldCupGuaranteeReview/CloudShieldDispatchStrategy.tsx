@@ -188,17 +188,15 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
 
             {/* 第 1 行右侧：系统自动直出通道 */}
             <div className="col-start-3 row-start-1">
-              <div className="border border-[#1a365d] p-[3px] bg-[#fcfcfb]">
-                <div className="border border-[#1a365d] bg-[#f8f9fb]/70 px-5 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-                  <div className="flex items-baseline gap-2.5">
-                    <span className="text-[14.5px] font-bold text-[#1a365d]">
-                      系统自动直出放行 · 0.25 分均长
-                    </span>
-                  </div>
-                  <span className="text-[13px] text-[#52504c]">
-                    规则直连场馆核验放行，免人工排队与派单
+              <div className="border-[1.5px] border-[#1a365d] bg-[#f6f8fb] px-5 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+                <div className="flex items-baseline gap-2.5">
+                  <span className="text-[14.5px] font-bold text-[#1a365d]">
+                    系统自动直出放行 · 0.25 分均长
                   </span>
                 </div>
+                <span className="text-[13px] text-[#52504c]">
+                  规则直连场馆核验放行，免人工排队与派单
+                </span>
               </div>
             </div>
 
@@ -222,7 +220,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             <div className="col-start-3 row-start-2 grid grid-cols-[minmax(0,1fr)_32px_228px] items-stretch">
               {/* 中核：五维动态匹配引擎（订单 3 维 × 人员 2 维） */}
               <div className="border border-[#141413] bg-[#fcfcfb] flex flex-col">
-                <div className="px-4 py-2 border-b border-[#141413] bg-[#f8f7f4]/90 flex flex-wrap items-baseline justify-between gap-2">
+                <div className="px-4 py-2 border-b border-[#141413] bg-[#f5f3ef] flex flex-wrap items-baseline justify-between gap-2">
                   <span className="text-[13.5px] font-bold text-[#141413]">
                     五维动态匹配引擎（订单 3 维 × 人员 2 维实时匹配）
                   </span>
@@ -261,7 +259,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                   </div>
 
                   {/* 匹配算子 × */}
-                  <div className="flex items-center justify-center border-x border-[#ebe8e1] bg-[#f8f7f4]/50" aria-hidden="true">
+                  <div className="flex items-center justify-center border-x border-[#ebe8e1] bg-[#f5f3ef]/60" aria-hidden="true">
                     <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#1a365d]" fill="none">
                       <line x1="5" y1="5" x2="19" y2="19" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" />
                       <line x1="19" y1="5" x2="5" y2="19" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" />
@@ -341,7 +339,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               <span className="text-[12.5px] text-[#52504c]">风控初筛分流</span>
             </div>
 
-            <div className="border border-[#1a365d] bg-[#f8f9fb]/70 px-3.5 py-2.5 space-y-0.5">
+            <div className="border border-[#1a365d] bg-[#f6f8fb]/70 px-3.5 py-2.5 space-y-0.5">
               <div className="font-bold text-[#1a365d]">67.0% 低风险 → 系统自动直出（0.25 分均长）</div>
               <div className="text-[12.5px] text-[#52504c]">规则直连场馆核验放行，免人工排队</div>
             </div>

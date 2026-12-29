@@ -131,15 +131,12 @@ export const CLOUD_SHIELD_NODES = [
 export const AUDIT_OVERVIEW_NODES = [
   { label: "01 总额与耗时", href: "#section-audit-amount-effort" },
   { label: "02 站点与类型", href: "#section-audit-interception-type" },
-  { label: "03 体育拦截", href: "#section-audit-sports-interception" },
-  { label: "04 代理拦截", href: "#section-audit-agent-interception" },
-  { label: "05 工作室", href: "#section-audit-studio-interception" },
-  { label: "06 高等会员", href: "#section-audit-high-vip-detail" },
+  { label: "03 高等会员", href: "#section-audit-high-vip-detail" },
 ];
 
 export const SPECIAL_PROJECT_NODES = [
   { label: "2.6.1 体育专项", href: "#section-2.6.1" },
-  { label: "2.6.2 团伙专项", href: "#section-2.6.2" },
+  { label: "2.6.2 批量专项", href: "#section-2.6.2" },
   { label: "2.6.3 云盾报告", href: "#section-2.6.3" },
 ];
 

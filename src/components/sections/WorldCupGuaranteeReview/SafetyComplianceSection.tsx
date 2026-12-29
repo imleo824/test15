@@ -208,22 +208,22 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
   },
   {
     index: "03",
-    title: `L3 稽查全年处分 ${SECURITY_METRICS.totalPunishedPeople} 人，挽损罚没分布`,
+    title: `L3 稽查全年处分 ${SECURITY_METRICS.totalPunishedPeople} 人，挽损罚没构成桥`,
     accentClass: "text-[#141413]",
     quarterlyTrend: {
       unit: "U",
-      chartType: "bar",
-      seriesLabel: "挽损与罚没（U）",
-      caveat: `全年合计 ${SECURITY_METRICS.totalPunishedPeople} 人`,
+      chartType: "waterfall",
+      seriesLabel: "合计挽损（U）",
+      caveat: `严重违规 + 纪律罚没 = 合计 ${SECURITY_METRICS.totalRecoveryU}`,
       yDomain: [0, 76000],
       yTickFormatter: (v: number) => (v === 0 ? "0" : `${(v / 10000).toFixed(1)}万`),
       showYAxis: true,
-      accentTone: "ink",
-      barColors: ["#52504c", "#78736a", "#141413"],
+      accentTone: "blue",
+      barColors: ["#52504c", "#78736a", "#1a365d"],
       data: [
-        { quarter: `严重违规(${SECURITY_METRICS.severePeople}人)`, value: 32799, displayValue: SECURITY_METRICS.severeU },
-        { quarter: `纪律罚没(${SECURITY_METRICS.disciplinePeople}人)`, value: 30624, displayValue: SECURITY_METRICS.disciplineU },
-        { quarter: `合计挽损(${SECURITY_METRICS.totalPunishedPeople}人)`, value: 63423, displayValue: SECURITY_METRICS.totalRecoveryU },
+        { quarter: `严重违规(${SECURITY_METRICS.severePeople}人)`, value: 32799, wfBase: 0, displayValue: SECURITY_METRICS.severeU },
+        { quarter: `纪律罚没(${SECURITY_METRICS.disciplinePeople}人)`, value: 30624, wfBase: 32799, displayValue: `+${SECURITY_METRICS.disciplineU}` },
+        { quarter: `合计挽损(${SECURITY_METRICS.totalPunishedPeople}人)`, value: 63423, wfBase: 0, displayValue: SECURITY_METRICS.totalRecoveryU },
       ],
     },
   },
@@ -267,11 +267,11 @@ export const SafetyComplianceSection: React.FC = () => {
         outcomeChildren={
           <section id="section-4.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
             {/* 三栏成果账本（极简开放纸面分栏，靠留白与 1px 水平规则分隔） */}
-            <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch tabular-nums">
+            <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:gap-x-9 divide-[#ebe8e1] items-stretch tabular-nums">
               {safetyScorecards.map((card) => (
                 <div
                   key={card.index}
-                  className="py-5 sm:py-6 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col gap-3.5 min-w-0"
+                  className="py-5 sm:py-6 flex flex-col gap-3.5 min-w-0"
                 >
                   <div className="space-y-4">
                     <div className="text-[14.5px] font-bold text-[#141413] flex items-baseline whitespace-nowrap">
@@ -310,11 +310,11 @@ export const SafetyComplianceSection: React.FC = () => {
             </div>
 
             {/* 三项核心趋势与构成图（独立单轴/同轴零起点图表，消除双轴失真） */}
-            <div className="report-exhibit-band grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1]">
+            <div className="report-exhibit-band grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:gap-x-7 divide-[#ebe8e1]">
               {safetyTrendPanels.map((panel) => (
                 <div
                   key={panel.index}
-                  className="py-4 lg:py-0 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col gap-3 min-w-0"
+                  className="py-4 lg:py-0 flex flex-col gap-3 min-w-0"
                 >
                   <div className="text-[15px] font-bold text-[#141413] flex items-baseline min-h-[42px] leading-snug">
                     <span className={`${panel.accentClass} text-[13px] font-bold mr-1.5 tabular-nums shrink-0`}>

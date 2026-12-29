@@ -82,14 +82,14 @@ const STATUS_TONE_CLASS: Record<PermissionItem["statusTone"], string> = {
 };
 
 export const PermissionModeStrategyBlock: React.FC = () => (
-  <div className="border-t border-t-[#141413] border-b border-b-[#ebe8e1] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
+  <div className="border-t border-t-[#141413] border-b border-b-[#ebe8e1] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-8 divide-[#ebe8e1]">
     {permissionItems.map((item, idx) => {
       const scopeLabel =
         idx === 0 ? "权限边界：仅绑定归属玩家" : "权限边界：仅单张工单处理期间";
       return (
         <div
           key={item.id}
-          className="py-4 sm:py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-2.5"
+          className="py-4 sm:py-5 flex flex-col justify-between gap-2.5"
         >
           <div className="space-y-1.5">
             <div className="flex items-baseline justify-between gap-2">

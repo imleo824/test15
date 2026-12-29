@@ -64,7 +64,7 @@ const quarterlyEffortData: QuarterlyEffortDatum[] = [
     quarter: "26 Q2",
     volume: 753.56,
     duration: "08:42",
-    durationVal: 8.70,
+    durationVal: TIMING_METRICS.manualQ2, // 8.70
     manualErrRate: 1.008,
     tone: "baseline",
   },
@@ -72,7 +72,7 @@ const quarterlyEffortData: QuarterlyEffortDatum[] = [
     quarter: "26 Q3",
     volume: 803.14,
     duration: "09:09",
-    durationVal: 9.15,
+    durationVal: TIMING_METRICS.manualQ3, // 9.15
     manualErrRate: 1.118,
     tone: "peak",
   },
@@ -151,7 +151,7 @@ const EffortQuarterlyBackdrop: React.FC = () => {
           y={plotArea.y}
           width={plotArea.x + plotArea.width - q4Left}
           height={plotArea.height}
-          fill="#f4f7fb"
+          fill="#f6f8fb"
         />
       )}
       {[vol400Y, vol800Y].map((yy, i) =>
@@ -199,7 +199,7 @@ const EffortQuarterlyBackdrop: React.FC = () => {
           y1={errToDurY}
           x2={plotArea.x + plotArea.width}
           y2={errToDurY}
-          stroke="#dfdcd3"
+          stroke="#d6d3cc"
           strokeWidth={1}
         />
       )}
@@ -209,7 +209,7 @@ const EffortQuarterlyBackdrop: React.FC = () => {
           y1={durToVolY}
           x2={plotArea.x + plotArea.width}
           y2={durToVolY}
-          stroke="#dfdcd3"
+          stroke="#d6d3cc"
           strokeWidth={1}
         />
       )}
@@ -241,7 +241,7 @@ const EffortQuarterlyAnnotations: React.FC = () => {
             x={rightX}
             y={ty + 4}
             fill="#1a365d"
-            fontSize={11.5}
+            fontSize={12}
             fontWeight={600}
             fontFamily="var(--font-sans, sans-serif)"
           >
@@ -262,7 +262,7 @@ const EffortQuarterlyAnnotations: React.FC = () => {
             x={rightX}
             y={ty + 4}
             fill="#52504c"
-            fontSize={11.5}
+            fontSize={12}
             fontWeight={500}
             fontFamily="var(--font-sans, sans-serif)"
           >
@@ -296,7 +296,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       {/* 单一合并展图：标题居左、统一图例居右，下方左右双图保持原样并排 */}
       <div className="report-chart-card pt-2">
         <div className="report-chart-card-head lg:items-center">
-          <span className="text-[16px] sm:text-[18px] font-bold text-[#141413] leading-snug min-w-0">
+          <span className="report-exhibit-title leading-snug min-w-0">
             人工审单量、时长、差错率与拦截金额趋势
           </span>
           <div className="shrink-0">
@@ -313,9 +313,9 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-0 lg:divide-x lg:divide-[#ebe8e1] pt-2">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-x-10 pt-2">
           {/* 左图：季度审单量、单均时长与人工差错率（单画布三层分离） */}
-          <div className="lg:pr-8">
+          <div>
             <div className="h-[440px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart
@@ -468,7 +468,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 label={({ x, y, index }: any) => {
                   const item = quarterlyEffortData[index];
                   if (!item) return null;
-                  const halo = item.tone === "actual" ? "#f4f7fb" : "#fcfcfb";
+                  const halo = item.tone === "actual" ? "#f6f8fb" : "#fcfcfb";
                   const isDip = item.quarter === "26 Q2";
                   return (
                     <text
@@ -529,7 +529,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                   if (!item) return null;
                   const isBest = item.manualErrRate === Math.min(...manualErrValues);
                   const isDip = item.quarter === "26 Q2";
-                  const halo = item.tone === "actual" ? "#f4f7fb" : "#fcfcfb";
+                  const halo = item.tone === "actual" ? "#f6f8fb" : "#fcfcfb";
                   return (
                     <text
                       x={x}
@@ -557,7 +557,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
           </div>
 
           {/* 右图：季度拦截金额趋势 */}
-          <div className="lg:pl-8">
+          <div>
             <div className="h-[440px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={quarterlyAmountData} margin={{ top: 36, right: 20, left: 4, bottom: 16 }}>
@@ -616,6 +616,12 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
             </div>
           </div>
         </div>
+
+        <p className="mt-3 pt-2.5 border-t border-[#eeebe4] text-[12.5px] sm:text-[13px] text-[#52504c] leading-[1.6] tabular-nums">
+          {highlightNumbers(
+            "口径说明：本节审单量（735.75 / 753.56 / 803.14 / 540.08 万单）为人工全流程经办口径，包含改派与复核流转环节；2.0「总体趋势」图（673.30 / 742.75 / 800.42 / 510.99 万单）为去重净结案初审口径，两处共用同一人工差错率序列（[[1.055% → 1.008% → 1.118% → 0.788%]]）。"
+          )}
+        </p>
       </div>
     </div>
   );

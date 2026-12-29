@@ -8,6 +8,7 @@ import { SafetyComplianceSection } from "./SafetyComplianceSection";
 import { SystemAuditEvolutionSection } from "./SystemAuditEvolutionSection";
 import { AgentCloudShieldSection } from "./AgentCloudShieldSection";
 import { FuturePlansSection } from "./FuturePlansSection";
+import { ReportGlossaryAppendix } from "./ReportGlossaryAppendix";
 
 export const WorldCupGuaranteeReview: React.FC = () => {
   return (
@@ -112,6 +113,9 @@ export const WorldCupGuaranteeReview: React.FC = () => {
         </ChapterTitle>
         <FuturePlansSection />
       </section>
+
+      {/* 附录：关键术语与统计口径索引 */}
+      <ReportGlossaryAppendix />
     </div>
   );
 };

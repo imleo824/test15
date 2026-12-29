@@ -10,7 +10,7 @@ import {
   LabelList,
   ReferenceLine,
 } from "recharts";
-import { highlightNumbers, AUDIT_OVERVIEW_NODES } from "./utils";
+import { highlightNumbers } from "./utils";
 import {
   chartAxisTick,
   chartColors,
@@ -21,8 +21,8 @@ import {
   ReportChartCard,
   ReportChartLegend,
   ReportSubmoduleHeader,
+  ReportSubsectionHeader,
   ReportTableFrame,
-  SectionTrail,
 } from "../../ReportSections";
 
 const CATEGORY_STRUCTURE_23 = [
@@ -151,13 +151,10 @@ const renderQuarterAxisTick = ({ x, y, payload }: any) => {
 export const AuditOverviewAgentInterception: React.FC = () => {
   return (
     <div id="section-audit-agent-interception" className="report-module-stack scroll-mt-18">
-      <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-x-6 gap-y-1.5 sm:gap-y-2">
-        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">04</span>
-          <h4>代理拦截分析</h4>
-        </div>
-        <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={3} />
-      </div>
+      <ReportSubsectionHeader
+        title="代理拦截分析"
+        rightContent="阶段成果数据 · 26 Q1–Q4"
+      />
 
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
@@ -169,12 +166,12 @@ export const AuditOverviewAgentInterception: React.FC = () => {
 
       {/* 结构结论先行 + 三项核心指标 */}
       <div className="border-t border-t-[#141413] pt-5 pb-2 space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] tabular-nums">
-          <div className="space-y-1.5 pb-4 sm:pb-0 sm:pr-6">
+        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:gap-x-8 divide-[#ebe8e1] tabular-nums">
+          <div className="space-y-1.5 pb-4 sm:pb-0">
             <div className="text-[14px] font-medium text-[#52504c]">
               全年代理累计拦截（Q1–Q4 合计）
             </div>
-            <div className="text-3xl sm:text-[32px] font-bold text-[#141413] tracking-tight leading-none">
+            <div className="text-[28px] sm:text-[32px] font-bold text-[#141413] tracking-tight leading-none">
               17,739.2 万
             </div>
             <div className="text-[13.5px] text-[#52504c] pt-0.5">
@@ -182,19 +179,19 @@ export const AuditOverviewAgentInterception: React.FC = () => {
             </div>
           </div>
 
-          <div className="space-y-1.5 py-4 sm:py-0 sm:px-6">
+          <div className="space-y-1.5 py-4 sm:py-0">
             <div className="text-[14px] font-medium text-[#52504c]">核心拦截项（基础 + 额外佣金）</div>
             <div className="flex items-baseline gap-3">
-              <strong className="text-2xl sm:text-[28px] font-bold text-[#1a365d] leading-none">66.90%</strong>
+              <strong className="text-[24px] sm:text-[28px] font-bold text-[#1a365d] leading-none">66.90%</strong>
               <span className="text-[14px] text-[#52504c]">合计 11,868.2 万</span>
             </div>
             <div className="text-[13.5px] text-[#52504c] pt-0.5">额外 38.59% · 基础 28.31%</div>
           </div>
 
-          <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-6">
+          <div className="space-y-1.5 pt-4 sm:pt-0">
             <div className="text-[14px] font-medium text-[#52504c]">年内峰值（26 Q3）</div>
             <div className="flex items-baseline gap-3">
-              <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">5,646.3 万</strong>
+              <strong className="text-[24px] sm:text-[28px] font-bold text-[#141413] leading-none">5,646.3 万</strong>
               <span className="text-[14px] text-[#52504c]">占全年 31.83%</span>
             </div>
             <div className="text-[13.5px] text-[#52504c] pt-0.5">Q3 人头费占全年 56.64%</div>
@@ -219,7 +216,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
             items={[
               { label: "佣金（基础+额外）", color: chartColors.blue },
               { label: "人头费拦截", color: chartColors.ink },
-              { label: "活动与存款类", color: "#9c968c" },
+              { label: "活动与存款类", color: "#c7c4bc" },
             ]}
           />
         }
@@ -288,7 +285,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 dataKey="activity"
                 name="活动与存款类"
                 stackId="agent"
-                fill="#9c968c"
+                fill="#c7c4bc"
                 barSize={72}
                 isAnimationActive={false}
               >
@@ -335,7 +332,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 ? "bg-[#1a365d]"
                 : cat.tone === "ink"
                   ? "bg-[#141413]"
-                  : "bg-[#9c968c]";
+                  : "bg-[#c7c4bc]";
             return (
               <div
                 key={cat.name}

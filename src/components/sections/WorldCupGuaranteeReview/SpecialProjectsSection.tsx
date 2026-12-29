@@ -1,9 +1,10 @@
 import React from "react";
-import { ReportSectionHeader, ReportSubsectionHeader, SectionTrail } from "../../ReportSections";
+import { ReportSectionHeader, ReportSubmoduleHeader, ReportSubsectionHeader, SectionTrail } from "../../ReportSections";
 import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
 import { CLOUD_SHIELD_NODES, SPECIAL_PROJECT_NODES } from "./utils";
 import { SportsSpecialSection } from "./SportsSpecialSection";
 import { SyndicateSpecialSection } from "./SyndicateSpecialSection";
+import { AuditOverviewStudioInterception } from "./AuditOverviewStudioInterception";
 import { CloudShieldReportSection } from "./CloudShieldReportSection";
 
 export const SpecialProjectsSection: React.FC = () => {
@@ -20,15 +21,15 @@ export const SpecialProjectsSection: React.FC = () => {
           <SportsSpecialSection />
         </section>
 
-        {/* 2.6.2 团伙 */}
+        {/* 2.6.2 批量专项 */}
         <section id="section-2.6.2" className="scroll-mt-18 report-module-stack">
           <ReportSubsectionHeader
-            title="2.6.2 团伙专项"
+            title="2.6.2 批量专项"
             rightContent={<SectionTrail nodes={SPECIAL_PROJECT_NODES} currentIndex={1} />}
           />
           <SubsectionBriefStrip
             problems={{
-              summary: "团伙跨站作案隐蔽性强，部分工作室隔离设备、IP 与收款特征，[[仅靠单账号或硬关联难以识别]]。",
+              summary: "批量作案跨站隐蔽性强，部分工作室隔离设备、IP 与收款特征，[[仅靠单账号或硬关联难以识别]]。",
               points: [],
             }}
             strategies={{
@@ -48,11 +49,21 @@ export const SpecialProjectsSection: React.FC = () => {
               ],
             }}
             outcomes={{
-              summary: "形成「[[显性串查 + 隐形归类]]」双线核查。",
+              summary: "形成「[[显性串查 + 隐形归类]]」双线核查；26 Q3 工作室拦截 [[4,504.27 万]]（Y4 占 35.92%，体育/真人/彩票占 73.82%），批量识别模型上线后 Q4 降至约 [[3,920 万]]。",
               points: [],
             }}
           />
-          <SyndicateSpecialSection />
+
+          {/* 阶段成果数据结果：工作室拦截明细 */}
+          <AuditOverviewStudioInterception />
+
+          <div className="report-module-stack">
+            <ReportSubmoduleHeader
+              title="批量识别策略与双线架构"
+              rightContent="显性串查 · 隐形归类"
+            />
+            <SyndicateSpecialSection />
+          </div>
         </section>
 
         {/* 2.6.3 云盾报告 */}

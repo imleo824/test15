@@ -16,6 +16,7 @@ import {
   AgentManualAuditExhibit,
   AgentWarningGateExhibit,
 } from "./AgentSubmoduleExhibits";
+import { AuditOverviewAgentInterception } from "./AuditOverviewAgentInterception";
 import { highlightNumbers, AGENT_CLOUD_SHIELD_NODES } from "./utils";
 
 const agentProblems: ConciseStageBlock = {
@@ -208,7 +209,7 @@ const agentProcessCols: AgentProcessCol[] = [
     title: "成员关联",
     group: "pending",
     status: 1,
-    desc: "排查下级设备、IP、收款及行为关联特征，[[定位团伙串联]]。",
+    desc: "排查下级设备、IP、收款及行为关联特征，[[定位批量串联]]。",
   },
   {
     key: "agentLink",
@@ -328,7 +329,7 @@ const negativePlayDimensions = [
     step: "03",
     role: "同伙聚类",
     title: "成员关联情况",
-    desc: "排查下级会员及跨站账号的设备、IP、资金与行为重合度，[[定位同一团伙痕迹]]。",
+    desc: "排查下级会员及跨站账号的设备、IP、资金与行为重合度，[[定位同一批量群组痕迹]]。",
   },
   {
     step: "04",
@@ -354,6 +355,7 @@ export const AgentCloudShieldSection: React.FC = () => {
         strategies={agentStrategies}
         strategyChildren={<AgentCloudShieldArchitecture />}
         outcomes={agentOutcomes}
+        outcomeChildren={<AuditOverviewAgentInterception />}
       />
 
       {/* ==================== 3.1 代理审核流程（流程图 + 四环节对照表） ==================== */}
@@ -523,7 +525,7 @@ export const AgentCloudShieldSection: React.FC = () => {
 
               {/* 底部反馈闭环：校准 02 系统审核规则 */}
               <path d="M 1119 196 V 230 H 365 V 202" fill="none" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 3" />
-              <polygon points="362,203 365,196 368,203" fill="#9c968c" />
+              <polygon points="362,203 365,196 368,203" fill="#78736a" />
               <g>
                 <rect x="24" y="256" width="1212" height="68" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
                 <text x="46" y="295" textAnchor="start" fill="#1a365d" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
@@ -686,7 +688,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             <div className="report-thesis-rule">
               <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
                 {highlightNumbers(
-                  "规则侧已覆盖[[基础风控与跨站凑数特征]]，关联维度补齐后可支撑隐蔽团伙识别。"
+                  "规则侧已覆盖[[基础风控与跨站凑数特征]]，关联维度补齐后可支撑隐蔽批量识别。"
                 )}
               </p>
             </div>
@@ -772,7 +774,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                     <path
                       d="M 48 180 V 300 H 71"
                       fill="none"
-                      stroke="#8a857d"
+                      stroke="#66635e"
                       strokeWidth="1.15"
                       strokeDasharray="3.5 3"
                       vectorEffect="non-scaling-stroke"
@@ -937,11 +939,11 @@ export const AgentCloudShieldSection: React.FC = () => {
               <div className="text-[14.5px] font-bold text-[#141413]">
                 三类重点研究场景
               </div>
-              <div className="border-t border-t-[#141413] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch">
+              <div className="border-t border-t-[#141413] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:gap-x-9 divide-[#ebe8e1] items-stretch">
                 {negativePlayScenarios.map((sc) => (
                   <div
                     key={sc.id}
-                    className="py-5 sm:py-6 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col justify-between gap-3.5"
+                    className="py-5 sm:py-6 flex flex-col justify-between gap-3.5"
                   >
                     <div className="space-y-3.5">
                       <div className="flex items-baseline gap-2">
@@ -984,7 +986,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                       </p>
                     </div>
 
-                    <div className="mt-auto pt-3 border-t border-[#f0ede6] text-[13px] text-[#52504c] leading-[1.55]">
+                    <div className="mt-auto pt-3 border-t border-[#ebe8e1] text-[13px] text-[#52504c] leading-[1.55]">
                       <span className={`font-semibold mr-1.5 ${sc.accent}`}>取证边界</span>
                       <span>{highlightNumbers(sc.boundary)}</span>
                     </div>

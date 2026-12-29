@@ -107,7 +107,7 @@ const SupportBridge: React.FC<{ label: string; tone?: "accent" | "ink" }> = ({
   label,
   tone = "ink",
 }) => {
-  const strokeColor = tone === "accent" ? "#1a365d" : "#8a857d";
+  const strokeColor = tone === "accent" ? "#1a365d" : "#66635e";
   const textColor = tone === "accent" ? "text-[#1a365d]" : "text-[#52504c]";
 
   return (
@@ -147,7 +147,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
       <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-5 tabular-nums space-y-0">
         {/* ==================== 顶层：线上审核流程 ==================== */}
         <div className="bg-[#f6f8fb] border border-[#d6dde8] border-t-2 border-t-[#1a365d] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
-          <div className="lg:pr-5 lg:border-r lg:border-[#dde3ec] flex flex-col justify-center items-center text-center gap-2">
+          <div className="lg:pr-5 lg:border-r lg:border-[#d6dde8] flex flex-col justify-center items-center text-center gap-2">
             <div className="flex items-center justify-center gap-2">
               <TierElevationMark active="top" />
               <span className="text-[12px] font-semibold text-[#1a365d] whitespace-nowrap">
@@ -167,7 +167,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr] gap-2.5 lg:gap-1 items-stretch">
               {processNodes.map((node, idx) => (
                 <React.Fragment key={node.step}>
-                  <div className="bg-[#fcfcfb] border border-[#cfd7e3] border-t border-t-[#1a365d] px-2.5 xl:px-3 py-3 flex flex-col justify-center items-start min-w-0">
+                  <div className="bg-[#fcfcfb] border border-[#c8d4e3] border-t border-t-[#1a365d] px-2.5 xl:px-3 py-3 flex flex-col justify-center items-start min-w-0">
                     <span className="text-[12px] font-bold text-[#1a365d] leading-none">
                       {node.step}
                     </span>
@@ -220,13 +220,13 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
                     key={item.ref}
                     className={`border border-t-2 p-3.5 flex flex-col gap-2.5 min-w-0 ${
                       isCore
-                        ? "bg-[#f5f8fc] border-[#c8d4e3] border-t-[#1a365d]"
-                        : "bg-[#f8f7f3] border-[#dfdcd3] border-t-[#141413]"
+                        ? "bg-[#f6f8fb] border-[#c8d4e3] border-t-[#1a365d]"
+                        : "bg-[#f5f3ef] border-[#d6d3cc] border-t-[#141413]"
                     }`}
                   >
                     <div
                       className={`flex items-baseline justify-between gap-2 pb-2 border-b ${
-                        isCore ? "border-[#dce4ef]" : "border-[#e7e4dc]"
+                        isCore ? "border-[#d6dde8]" : "border-[#ebe8e1]"
                       }`}
                     >
                       <span
@@ -237,10 +237,8 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
                         {item.name}
                       </span>
                       <span
-                        className={`text-[12px] font-bold px-1.5 py-0.5 leading-none shrink-0 tabular-nums ${
-                          isCore
-                            ? "bg-[#1a365d] text-[#fcfcfb]"
-                            : "bg-[#ece9e1] text-[#52504c]"
+                        className={`text-[12.5px] font-bold leading-none shrink-0 tabular-nums ${
+                          isCore ? "text-[#1a365d]" : "text-[#52504c]"
                         }`}
                       >
                         {item.ref}
@@ -289,13 +287,13 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
               {governancePillars.map((item) => (
                 <div
                   key={item.index}
-                  className="bg-[#fcfcfb] border border-[#dcd8cf] border-t-2 border-t-[#52504c] p-3.5 flex flex-col gap-2.5 min-w-0"
+                  className="bg-[#fcfcfb] border border-[#d6d3cc] border-t-2 border-t-[#52504c] p-3.5 flex flex-col gap-2.5 min-w-0"
                 >
                   <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#ebe8e1]">
                     <span className="text-[15px] font-bold text-[#141413] whitespace-nowrap">
                       {item.name}
                     </span>
-                    <span className="text-[12px] font-bold px-1.5 py-0.5 leading-none bg-[#efece5] text-[#52504c] shrink-0 tabular-nums">
+                    <span className="text-[12.5px] font-bold leading-none text-[#52504c] shrink-0 tabular-nums">
                       {item.index}
                     </span>
                   </div>

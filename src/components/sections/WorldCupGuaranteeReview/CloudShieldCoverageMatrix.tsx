@@ -253,7 +253,7 @@ const MatrixLegend: React.FC = () => (
       <span>成熟</span>
     </span>
     <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
-      <span className="inline-flex h-4 w-4 items-center justify-center bg-[#34557d] border border-[#34557d] text-[#fcfcfb]">
+      <span className="inline-flex h-4 w-4 items-center justify-center bg-[#f6f8fb] border border-[#1a365d] text-[#1a365d]">
         <HarveyBall status={1} size={10} />
       </span>
       <span>可优</span>
@@ -296,7 +296,7 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
   if (status === 1) {
     return (
       <div
-        className={`h-full w-full bg-[#34557d] border border-[#34557d] text-[#fcfcfb] flex flex-col items-center justify-center gap-0.5 ${
+        className={`h-full w-full bg-[#f6f8fb] border border-[#1a365d] text-[#1a365d] flex flex-col items-center justify-center gap-0.5 ${
           isPillar ? "py-2" : "py-1.5"
         } px-1`}
       >

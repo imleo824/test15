@@ -340,7 +340,7 @@ const DimensionTitleRow: React.FC<{
       className={`w-[17px] h-[17px] shrink-0 flex items-center justify-center transition-colors cursor-pointer ${
         checked
           ? "bg-[#1a365d] text-[#fcfcfb]"
-          : "border border-[#9c968c] bg-[#ffffff] text-transparent hover:border-[#1a365d]"
+          : "border border-[#66635e] bg-[#ffffff] text-transparent hover:border-[#1a365d]"
       }`}
     >
       <Check className="w-3 h-3" strokeWidth={2.5} />
@@ -393,7 +393,7 @@ export const CloudShieldReportSection: React.FC<{
       <div className="flex justify-center pt-1 pb-2 tabular-nums">
         {reviewState === "pending" ? (
           <div className="w-full max-w-[380px] border border-[#141413] bg-[#ffffff]">
-            <div className="px-4 py-2.5 border-b border-[#e7e4de] bg-[#faf9f6] flex items-center justify-between gap-2">
+            <div className="px-4 py-2.5 border-b border-[#ebe8e1] bg-[#faf9f6] flex items-center justify-between gap-2">
               <span className="text-[13px] font-bold text-[#141413]">
                 核验确认（已勾 {checkedCount}/7）
               </span>
@@ -418,18 +418,18 @@ export const CloudShieldReportSection: React.FC<{
               )}
             </div>
 
-            <div className="px-4 py-2.5 border-t border-[#e7e4de] bg-[#faf9f6] flex items-center justify-end gap-2">
+            <div className="px-4 py-2.5 border-t border-[#ebe8e1] bg-[#faf9f6] flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setReviewState("cancelled")}
-                className="px-3 py-1.5 text-[12px] font-medium text-[#52504c] border border-[#c6c1b8] bg-[#ffffff] whitespace-nowrap cursor-pointer hover:border-[#141413] hover:text-[#141413]"
+                className="px-3 py-1.5 text-[12px] font-medium text-[#52504c] border border-[#d6d3cc] bg-[#ffffff] whitespace-nowrap cursor-pointer hover:border-[#141413] hover:text-[#141413]"
               >
                 取消
               </button>
               <button
                 type="button"
                 onClick={() => setReviewState("approved")}
-                className="px-3.5 py-1.5 text-[12px] font-semibold text-[#fcfcfb] bg-[#1a365d] whitespace-nowrap cursor-pointer hover:bg-[#142a4a]"
+                className="px-3.5 py-1.5 text-[12px] font-semibold text-[#fcfcfb] bg-[#1a365d] whitespace-nowrap cursor-pointer hover:bg-[#111110]"
               >
                 确认通过
               </button>
@@ -486,7 +486,7 @@ export const CloudShieldReportSection: React.FC<{
         {/* 统一双栏网格：适度放大整体宽度与字号，保持单页紧凑感 */}
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.82fr)_minmax(270px,0.78fr)] gap-0">
           {/* Row 0：左侧单页纸报告页眉 / 右侧占位 */}
-          <div className="border-t border-x border-[#c6c1b8] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
+          <div className="border-t border-x border-[#d6d3cc] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
             <div className="pb-2 border-b border-[#141413] flex flex-wrap items-baseline justify-between gap-2">
               <div className="flex items-baseline gap-2">
                 <span className="text-[16px] font-bold text-[#141413]">会员云盾报告</span>
@@ -507,7 +507,7 @@ export const CloudShieldReportSection: React.FC<{
           <div className="hidden lg:block" aria-hidden="true" />
 
           {/* Row 1：01 基本信息 */}
-          <div className="border-x border-[#c6c1b8] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
+          <div className="border-x border-[#d6d3cc] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
             <div>
               <DimensionTitleRow index="01" title="基本信息" checked={checkedDims["01"]} onToggle={handleToggleDim} />
               <div className="border-t border-[#141413] border-b border-[#d6d3cc] divide-y divide-[#ebe8e1] text-[13px] leading-[1.42]">
@@ -566,7 +566,7 @@ export const CloudShieldReportSection: React.FC<{
           />
 
           {/* Row 2：02 账变信息 */}
-          <div className="border-x border-[#c6c1b8] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
+          <div className="border-x border-[#d6d3cc] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
             <div>
               <DimensionTitleRow index="02" title="账变信息" checked={checkedDims["02"]} onToggle={handleToggleDim} />
               <div className="overflow-x-auto">
@@ -602,7 +602,7 @@ export const CloudShieldReportSection: React.FC<{
           />
 
           {/* Row 3：03 租卖信息 */}
-          <div className="border-x border-[#c6c1b8] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
+          <div className="border-x border-[#d6d3cc] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
             <div>
               <DimensionTitleRow index="03" title="租卖信息" checked={checkedDims["03"]} onToggle={handleToggleDim} />
               <div className="overflow-x-auto">
@@ -638,7 +638,7 @@ export const CloudShieldReportSection: React.FC<{
           />
 
           {/* Row 4：04 输赢信息 */}
-          <div className="border-x border-[#c6c1b8] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
+          <div className="border-x border-[#d6d3cc] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
             <div>
               <DimensionTitleRow index="04" title="输赢信息" checked={checkedDims["04"]} onToggle={handleToggleDim} />
               <div className="overflow-x-auto">
@@ -697,7 +697,7 @@ export const CloudShieldReportSection: React.FC<{
           />
 
           {/* Row 5：05 关联信息 */}
-          <div className="border-x border-[#c6c1b8] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
+          <div className="border-x border-[#d6d3cc] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
             <div>
               <DimensionTitleRow index="05" title="关联信息" checked={checkedDims["05"]} onToggle={handleToggleDim} />
               <div className="overflow-x-auto">
@@ -736,11 +736,11 @@ export const CloudShieldReportSection: React.FC<{
           </div>
           <MarginCallout
             title="核查 05 · 关联信息"
-            hint="排查同设备、银行卡、实名与 IP 团伙关联"
+            hint="排查同设备、银行卡、实名与 IP 批量关联"
           />
 
           {/* Row 6：06 红利信息 */}
-          <div className="border-x border-[#c6c1b8] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
+          <div className="border-x border-[#d6d3cc] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
             <div>
               <DimensionTitleRow index="06" title="红利信息" checked={checkedDims["06"]} onToggle={handleToggleDim} />
               <div className="overflow-x-auto">
@@ -805,7 +805,7 @@ export const CloudShieldReportSection: React.FC<{
           />
 
           {/* Row 7：07 风控信息 */}
-          <div className="border-x border-b border-[#c6c1b8] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-3.5">
+          <div className="border-x border-b border-[#d6d3cc] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-3.5">
             <div>
               <DimensionTitleRow index="07" title="风控信息" checked={checkedDims["07"]} onToggle={handleToggleDim} />
               <div className="overflow-x-auto">

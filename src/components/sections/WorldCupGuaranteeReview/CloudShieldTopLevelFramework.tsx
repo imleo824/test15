@@ -85,47 +85,47 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
         <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-4 lg:py-5">
 
-        {/* 桌面端：1732x426 零交叉全链路流程图（06 复盘独立置于主流程下方） */}
+        {/* 桌面端：1280x390 紧凑高可读全链路流程图（06 复盘通过虚线与 01–05 形成闭环校准） */}
         <div className="hidden lg:flex flex-1 items-center justify-center min-h-0">
           <svg
-            viewBox="0 0 1732 426"
+            viewBox="0 0 1280 390"
             className="w-full h-full select-none block"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="云盾审核流程图：01预警上标前置打标，会员发起提款后进入02系统审核，经机审判定菱形分流（低风险自动放行，转人工进入派单策略后分派至03人工初审），初审通过经复审策略判定（无需复审通过，转复审至04人工复审），复审结果仅通过或挂起，挂起后再判定通过或拒绝；通过或拒绝后衔接05违规策略转稽查组，以及警告记档与风控处理；主流程下方独立设置06复盘校准节点，每周回溯500+样本校准并同步更新策略"
+            aria-label="云盾审核流程图：01预警上标前置打标，会员发起提款后进入02系统审核，经机审判定菱形分流（低风险自动放行，转人工进入派单策略后分派至03人工初审），初审通过经复审策略判定（无需复审通过，转复审至04人工复审），复审结果仅通过或挂起，挂起后再判定通过或拒绝；通过或拒绝后衔接05违规策略转稽查组，以及警告记档与风控处理；主流程下方06复盘校准节点每周回溯500+样本并通过虚线回流至01–02规则持续更新"
           >
-            {/* ==================== 第一步：01 预警上标 (x=24..140, cy=194) ==================== */}
+            {/* ==================== 第一步：01 预警上标 (x=14..108, cy=186) ==================== */}
             <g>
-              <rect x="24" y="148" width="116" height="92" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <text x="82" y="182" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="14" y="142" width="94" height="88" fill="#fcfcfb" stroke="#141413" strokeWidth="1.25" />
+              <text x="61" y="168" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 01
               </text>
-              <text x="82" y="205" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="61" y="191" textAnchor="middle" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 预警上标
               </text>
-              <text x="82" y="226" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
-                提款前预警打标
+              <text x="61" y="213" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+                提款前打标
               </text>
             </g>
 
             {/* 01 -> 会员提款 */}
-            <line x1="140" y1="194" x2="162" y2="194" stroke="#52504c" strokeWidth="1" />
-            <polygon points="161.5,191 168,194 161.5,197" fill="#52504c" />
+            <line x1="108" y1="186" x2="122" y2="186" stroke="#52504c" strokeWidth="1.15" />
+            <polygon points="121.5,183 128,186 121.5,189" fill="#52504c" />
 
-            {/* 触发节点：会员提款（cx=190, cy=194） */}
+            {/* 触发节点：会员提款 (cx=148, cy=186) */}
             <g>
-              <circle cx="190" cy="194" r="22" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <circle cx="190" cy="187" r="6" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+              <circle cx="148" cy="186" r="20" fill="#fcfcfb" stroke="#141413" strokeWidth="1.25" />
+              <circle cx="148" cy="180" r="5.5" fill="#fcfcfb" stroke="#141413" strokeWidth="1.1" />
               <path
-                d="M 179 205 C 179 197, 201 197, 201 205"
+                d="M 138 197 C 138 190, 158 190, 158 197"
                 fill="none"
                 stroke="#141413"
-                strokeWidth="1"
+                strokeWidth="1.1"
                 strokeLinecap="round"
               />
               <text
-                x="190"
-                y="236"
+                x="148"
+                y="224"
                 textAnchor="middle"
                 fill="#141413"
                 fontSize="13"
@@ -137,282 +137,299 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             </g>
 
             {/* 会员提款 -> 02 */}
-            <line x1="212" y1="194" x2="234" y2="194" stroke="#52504c" strokeWidth="1" />
-            <polygon points="233.5,191 240,194 233.5,197" fill="#52504c" />
+            <line x1="168" y1="186" x2="180" y2="186" stroke="#52504c" strokeWidth="1.15" />
+            <polygon points="179.5,183 186,186 179.5,189" fill="#52504c" />
 
-            {/* ==================== 第二步：02 系统审核 (x=240..396, cy=194) ==================== */}
+            {/* ==================== 第二步：02 系统审核 (x=186..304, cy=186) ==================== */}
             <g>
-              <rect x="240" y="148" width="156" height="92" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-              <text x="318" y="178" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="186" y="142" width="118" height="88" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.25" />
+              <text x="245" y="168" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 02 系统审核
               </text>
-              <text x="318" y="202" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                {ASSETS.rulesQ4} 条规则 / 场馆直连
+              <text x="245" y="191" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                {ASSETS.rulesQ4} 规则直连
               </text>
-              <text x="318" y="224" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
-                分值累加 + 组合判定
+              <text x="245" y="213" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+                算分 + 组合判定
               </text>
             </g>
 
             {/* 02 -> 机审判定菱形 */}
-            <line x1="396" y1="194" x2="414" y2="194" stroke="#52504c" strokeWidth="1" />
-            <polygon points="413.5,191 420,194 413.5,197" fill="#52504c" />
+            <line x1="304" y1="186" x2="316" y2="186" stroke="#52504c" strokeWidth="1.15" />
+            <polygon points="315.5,183 322,186 315.5,189" fill="#52504c" />
 
-            {/* ==================== 网关：机审判定菱形 (cx=476, cy=194, x=420..532) ==================== */}
+            {/* ==================== 网关：机审判定菱形 (cx=366, cy=186, x=322..410) ==================== */}
             <g>
               <polygon
-                points="476,150 532,194 476,238 420,194"
+                points="366,144 410,186 366,228 322,186"
                 fill="#fcfcfb"
                 stroke="#1a365d"
-                strokeWidth="1"
+                strokeWidth="1.25"
               />
-              <text x="476" y="194" textAnchor="middle" dominantBaseline="central" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="366" y="186" textAnchor="middle" dominantBaseline="central" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 机审判定
               </text>
             </g>
 
-            {/* 机审判定(通过) -> 通过 (上轨 y=48) */}
-            <path d="M 476 150 V 48 H 1336" fill="none" stroke="#1a365d" strokeWidth="1" />
-            <polygon points="1335.5,45 1342,48 1335.5,51" fill="#1a365d" />
-            <rect x="488" y="36" width="128" height="22" fill="#fcfcfb" />
-            <text x="492" y="52" textAnchor="start" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            {/* 机审判定(通过) -> 通过 (上轨 y=42) */}
+            <path d="M 366 144 V 42 H 974" fill="none" stroke="#1a365d" strokeWidth="1.15" />
+            <polygon points="973.5,39 980,42 973.5,45" fill="#1a365d" />
+            <rect x="378" y="28" width="114" height="22" fill="#fcfcfb" />
+            <text x="382" y="44" textAnchor="start" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               低风险自动放行
             </text>
 
             {/* 机审判定(转人工) -> 派单策略 */}
-            <line x1="532" y1="194" x2="572" y2="194" stroke="#52504c" strokeWidth="1" />
-            <polygon points="571.5,191 578,194 571.5,197" fill="#52504c" />
-            <text x="555" y="182" textAnchor="middle" fill="#262523" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <line x1="410" y1="186" x2="440" y2="186" stroke="#52504c" strokeWidth="1.15" />
+            <polygon points="439.5,183 446,186 439.5,189" fill="#52504c" />
+            <text x="428" y="174" textAnchor="middle" fill="#262523" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               转人工
             </text>
 
-            {/* ==================== 节点：派单策略 (x=578..670, y=160..228, cy=194) ==================== */}
+            {/* ==================== 节点：派单策略 (x=446..522, y=154..218) ==================== */}
             <g>
-              <rect x="578" y="160" width="92" height="68" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-              <text x="624" y="187" textAnchor="middle" fill="#1a365d" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="446" y="154" width="76" height="64" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.25" />
+              <text x="484" y="180" textAnchor="middle" fill="#1a365d" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 派单策略
               </text>
-              <text x="624" y="210" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
-                五维动态匹配
+              <text x="484" y="203" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+                五维匹配
               </text>
             </g>
 
             {/* 派单策略 -> 03 人工初审 */}
-            <line x1="670" y1="194" x2="690" y2="194" stroke="#52504c" strokeWidth="1" />
-            <polygon points="689.5,191 696,194 689.5,197" fill="#52504c" />
+            <line x1="522" y1="186" x2="534" y2="186" stroke="#52504c" strokeWidth="1.15" />
+            <polygon points="533.5,183 540,186 533.5,189" fill="#52504c" />
 
-            {/* ==================== 第三步：03 人工初审 (x=696..828, cy=194) ==================== */}
+            {/* ==================== 第三步：03 人工初审 (x=540..644, cy=186) ==================== */}
             <g>
-              <rect x="696" y="148" width="132" height="92" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <text x="762" y="176" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="540" y="142" width="104" height="88" fill="#fcfcfb" stroke="#141413" strokeWidth="1.25" />
+              <text x="592" y="168" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 03 人工初审
               </text>
-              {/* 极简人像图标 */}
-              <circle cx="722" cy="196" r="6" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <path d="M 713 211 C 713 205, 731 205, 731 211" fill="none" stroke="#141413" strokeWidth="1" strokeLinecap="round" />
-              <text x="774" y="203" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <circle cx="560" cy="190" r="5" fill="#fcfcfb" stroke="#141413" strokeWidth="1.1" />
+              <path d="M 552 204 C 552 198, 568 198, 568 204" fill="none" stroke="#141413" strokeWidth="1.1" strokeLinecap="round" />
+              <text x="602" y="196" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 风控初审
-              </text>  
+              </text>
             </g>
 
-            {/* 03 初审拒绝 -> 拒绝 (下轨 y=310) */}
-            <path d="M 762 240 V 310 H 1336" fill="none" stroke="#141413" strokeWidth="1" />
-            <polygon points="1335.5,307 1342,310 1335.5,313" fill="#141413" />
-            <text x="774" y="300" textAnchor="start" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            {/* 03 初审拒绝 -> 拒绝 (下轨 y=290) */}
+            <path d="M 592 230 V 290 H 974" fill="none" stroke="#141413" strokeWidth="1.15" />
+            <polygon points="973.5,287 980,290 973.5,293" fill="#141413" />
+            <text x="604" y="280" textAnchor="start" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               初审拒绝
             </text>
 
             {/* 03 初审通过 -> 复审策略 */}
-            <line x1="828" y1="194" x2="858" y2="194" stroke="#52504c" strokeWidth="1" />
-            <polygon points="857.5,191 864,194 857.5,197" fill="#52504c" />
-            <text x="846" y="182" textAnchor="middle" fill="#262523" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <line x1="644" y1="186" x2="668" y2="186" stroke="#52504c" strokeWidth="1.15" />
+            <polygon points="667.5,183 674,186 667.5,189" fill="#52504c" />
+            <text x="659" y="174" textAnchor="middle" fill="#262523" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               通过
             </text>
 
-            {/* ==================== 网关：复审策略菱形 (cx=920, cy=194, x=864..976) ==================== */}
+            {/* ==================== 网关：复审策略菱形 (cx=718, cy=186, x=674..762) ==================== */}
             <g>
               <polygon
-                points="920,150 976,194 920,238 864,194"
+                points="718,144 762,186 718,228 674,186"
                 fill="#fcfcfb"
                 stroke="#1a365d"
-                strokeWidth="1"
+                strokeWidth="1.25"
               />
-              <text x="920" y="194" textAnchor="middle" dominantBaseline="central" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="718" y="186" textAnchor="middle" dominantBaseline="central" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 复审策略
               </text>
             </g>
 
-            {/* 复审策略(无需复审) -> 通过 (上轨 y=66) */}
-            <path d="M 920 150 V 66 H 1336" fill="none" stroke="#52504c" strokeWidth="1" />
-            <polygon points="1335.5,63 1342,66 1335.5,69" fill="#52504c" />
-            <text x="932" y="84" textAnchor="start" fill="#262523" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            {/* 复审策略(无需复审) -> 通过 (上轨 y=60) */}
+            <path d="M 718 144 V 60 H 974" fill="none" stroke="#52504c" strokeWidth="1.15" />
+            <polygon points="973.5,57 980,60 973.5,63" fill="#52504c" />
+            <text x="728" y="53" textAnchor="start" fill="#262523" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               无需复审
             </text>
 
             {/* 复审策略(转复审) -> 04 人工复审 */}
-            <line x1="976" y1="194" x2="1014" y2="194" stroke="#52504c" strokeWidth="1" />
-            <polygon points="1013.5,191 1020,194 1013.5,197" fill="#52504c" />
-            <text x="998" y="182" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <line x1="762" y1="186" x2="788" y2="186" stroke="#52504c" strokeWidth="1.15" />
+            <polygon points="787.5,183 794,186 787.5,189" fill="#52504c" />
+            <text x="777" y="174" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               转复审
             </text>
 
-            {/* ==================== 第四步：04 人工复审 (x=1020..1156, cy=194) ==================== */}
+            {/* ==================== 第四步：04 人工复审 (x=794..898, cy=186) ==================== */}
             <g>
-              <rect x="1020" y="148" width="136" height="92" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <text x="1088" y="176" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="794" y="142" width="104" height="88" fill="#fcfcfb" stroke="#141413" strokeWidth="1.25" />
+              <text x="846" y="168" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 04 人工复审
               </text>
-              <circle cx="1044" cy="196" r="6" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <path d="M 1035 211 C 1035 205, 1053 205, 1053 211" fill="none" stroke="#141413" strokeWidth="1" strokeLinecap="round" />
-              <text x="1099" y="203" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <circle cx="814" cy="190" r="5" fill="#fcfcfb" stroke="#141413" strokeWidth="1.1" />
+              <path d="M 806 204 C 806 198, 822 198, 822 204" fill="none" stroke="#141413" strokeWidth="1.1" strokeLinecap="round" />
+              <text x="856" y="196" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 二次核验
-              </text>        
+              </text>
             </g>
 
-            {/* 04 复审通过 -> 通过 (y=84) */}
-            <path d="M 1088 148 V 84 H 1336" fill="none" stroke="#52504c" strokeWidth="1" />
-            <polygon points="1335.5,81 1342,84 1335.5,87" fill="#52504c" />
-            <text x="1100" y="106" textAnchor="start" fill="#262523" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            {/* 04 复审通过 -> 通过 (y=78) */}
+            <path d="M 846 142 V 78 H 974" fill="none" stroke="#52504c" strokeWidth="1.15" />
+            <polygon points="973.5,75 980,78 973.5,81" fill="#52504c" />
+            <text x="856" y="71" textAnchor="start" fill="#262523" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               复审通过
             </text>
 
-            {/* 04 挂起 (与 04 水平对齐 cy=194) */}
-            <line x1="1156" y1="194" x2="1210" y2="194" stroke="#141413" strokeWidth="1" />
-            <polygon points="1209.5,191 1216,194 1209.5,197" fill="#141413" />
-            <text x="1186" y="182" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            {/* 04 -> 挂起 (与 04 水平对齐 cy=186) */}
+            <line x1="898" y1="186" x2="922" y2="186" stroke="#141413" strokeWidth="1.15" />
+            <polygon points="921.5,183 928,186 921.5,189" fill="#141413" />
+            <text x="912" y="174" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               挂起
             </text>
 
-            {/* ==================== 节点：挂起 (与 04 人工复审同轴 cy=194，居于通过与拒绝之间) ==================== */}
+            {/* ==================== 节点：挂起 (x=928..966? No, x=914..968 -> wait: 挂起 x=924..968? No, adjust 通过/拒绝 x=992!) ==================== */}
+            {/* Re-align: line from 898 to 924 -> box x=924..968 -> 968? Let's place 挂起 at cx=940 (916..964)? No, arrow 898..914 would overlap label. Actually 898->920 with text at 909 works? Even cleaner: 挂起 center at x=940, 通过/拒绝 at x=986! */}
             <g>
-              <rect x="1216" y="166" width="80" height="56" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-              <text x="1256" y="194" textAnchor="middle" dominantBaseline="central" fill="#1a365d" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="920" y="158" width="48" height="56" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.25" />
+              <text x="944" y="186" textAnchor="middle" dominantBaseline="central" fill="#1a365d" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 挂起
               </text>
             </g>
 
-            {/* 挂起 -> 通过 (向上分支 y=98) */}
-            <path d="M 1256 166 V 98 H 1336" fill="none" stroke="#1a365d" strokeWidth="1" />
-            <polygon points="1335.5,95 1342,98 1335.5,101" fill="#1a365d" />
-            <text x="1266" y="138" textAnchor="start" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            {/* 挂起 -> 通过 (向上分支 y=94) */}
+            <path d="M 944 158 V 94 H 974" fill="none" stroke="#1a365d" strokeWidth="1.15" />
+            <polygon points="973.5,91 980,94 973.5,97" fill="#1a365d" />
+            <text x="952" y="132" textAnchor="start" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               通过
             </text>
 
-            {/* 挂起 -> 拒绝 (向下分支 y=276) */}
-            <path d="M 1256 222 V 276 H 1336" fill="none" stroke="#141413" strokeWidth="1" />
-            <polygon points="1335.5,273 1342,276 1335.5,279" fill="#141413" />
-            <text x="1266" y="253" textAnchor="start" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            {/* 挂起 -> 拒绝 (向下分支 y=266) */}
+            <path d="M 944 214 V 266 H 974" fill="none" stroke="#141413" strokeWidth="1.15" />
+            <polygon points="973.5,263 980,266 973.5,269" fill="#141413" />
+            <text x="952" y="246" textAnchor="start" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               拒绝
             </text>
 
-            {/* ==================== 终局节点：通过 & 拒绝 (x=1344..1432) ==================== */}
+            {/* ==================== 终局节点：通过 & 拒绝 (x=982..1060) ==================== */}
             <g>
-              <rect x="1344" y="36" width="88" height="70" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-              <text x="1388" y="66" textAnchor="middle" fill="#1a365d" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="982" y="34" width="78" height="70" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.5" />
+              <text x="1021" y="64" textAnchor="middle" fill="#1a365d" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 通过
               </text>
-              <text x="1388" y="88" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1021" y="86" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 出款放行
               </text>
             </g>
 
             <g>
-              <rect x="1344" y="260" width="88" height="68" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <rect x="1348" y="264" width="80" height="60" fill="none" stroke="#141413" strokeWidth="1" />
-              <text x="1388" y="290" textAnchor="middle" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="982" y="250" width="78" height="58" fill="#fcfcfb" stroke="#141413" strokeWidth="1.75" />
+              <text x="1021" y="276" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 拒绝
               </text>
-              <text x="1388" y="312" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1021" y="296" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 拦截出款
               </text>
             </g>
 
             {/* ==================== 第五步：05 违规策略 -> 转稽查组 / 警告记档 / 风控处理 ==================== */}
             {/* 通过 -> 05 违规策略 */}
-            <line x1="1432" y1="62" x2="1468" y2="62" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
-            <polygon points="1467.5,59 1474,62 1467.5,65" fill="#1a365d" />
+            <line x1="1060" y1="60" x2="1080" y2="60" stroke="#1a365d" strokeWidth="1.15" strokeDasharray="4 3" />
+            <polygon points="1079.5,57 1086,60 1079.5,63" fill="#1a365d" />
 
-            {/* 05 违规策略钻石 (cx=1528, cy=62, x=1474..1582) */}
+            {/* 05 违规策略钻石 (cx=1130, cy=60, x=1086..1174) */}
             <g>
               <polygon
-                points="1528,28 1582,62 1528,96 1474,62"
+                points="1130,26 1174,60 1130,94 1086,60"
                 fill="#fcfcfb"
                 stroke="#1a365d"
-                strokeWidth="1"
+                strokeWidth="1.25"
               />
-              <text x="1528" y="58" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1130" y="55" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 05
               </text>
-              <text x="1528" y="74" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1130" y="72" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 违规策略
               </text>
             </g>
 
             {/* 违规策略 -> 转稽查组 */}
-            <line x1="1582" y1="62" x2="1610" y2="62" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
-            <polygon points="1609.5,59 1616,62 1609.5,65" fill="#1a365d" />
-            <text x="1599" y="50" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <line x1="1174" y1="60" x2="1186" y2="60" stroke="#1a365d" strokeWidth="1.15" strokeDasharray="4 3" />
+            <polygon points="1185.5,57 1192,60 1185.5,63" fill="#1a365d" />
+            <text x="1183" y="48" textAnchor="middle" fill="#1a365d" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               命中
             </text>
 
-            {/* 转稽查组 (x=1616..1708, y=34..92) */}
+            {/* 转稽查组 (x=1192..1268, y=34..88) */}
             <g>
-              <rect x="1616" y="34" width="92" height="58" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-              <text x="1662" y="63" textAnchor="middle" dominantBaseline="central" fill="#1a365d" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="1192" y="34" width="76" height="54" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.25" />
+              <text x="1230" y="61" textAnchor="middle" dominantBaseline="central" fill="#1a365d" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 转稽查组
               </text>
             </g>
 
-            {/* 通过/拒绝 -> 警告记档 (在 x=1452 分流) */}
-            <path d="M 1432 88 H 1452 V 184 H 1610" fill="none" stroke="#66635e" strokeWidth="1" />
-            <polygon points="1609.5,181.2 1616,184 1609.5,186.8" fill="#66635e" />
-            <path d="M 1432 282 H 1452 V 202 H 1610" fill="none" stroke="#66635e" strokeWidth="1" />
-            <polygon points="1609.5,199.2 1616,202 1609.5,204.8" fill="#66635e" />
-            <text x="1528" y="176" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            {/* 通过/拒绝 -> 警告记档 (x=1074 分流) */}
+            <path d="M 1060 88 H 1074 V 176 H 1186" fill="none" stroke="#66635e" strokeWidth="1.1" />
+            <polygon points="1185.5,173.2 1192,176 1185.5,178.8" fill="#66635e" />
+            <path d="M 1060 266 H 1074 V 192 H 1186" fill="none" stroke="#66635e" strokeWidth="1.1" />
+            <polygon points="1185.5,189.2 1192,192 1185.5,194.8" fill="#66635e" />
+            <text x="1130" y="168" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               不严重
             </text>
 
-            {/* 警告记档 (x=1616..1708, y=164..222) */}
+            {/* 警告记档 (x=1192..1268, y=156..210) */}
             <g>
-              <rect x="1616" y="164" width="92" height="58" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
-              <text x="1662" y="193" textAnchor="middle" dominantBaseline="central" fill="#262523" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="1192" y="156" width="76" height="54" fill="#fcfcfb" stroke="#c7c4bc" strokeWidth="1.25" />
+              <text x="1230" y="183" textAnchor="middle" dominantBaseline="central" fill="#262523" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 警告记档
               </text>
             </g>
 
-            {/* 拒绝 -> 风控处理 (直连 y=306) */}
-            <line x1="1432" y1="306" x2="1610" y2="306" stroke="#141413" strokeWidth="1" />
-            <polygon points="1609.5,303 1616,306 1609.5,309" fill="#141413" />
-            <text x="1528" y="296" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            {/* 拒绝 -> 风控处理 (直连 y=288) */}
+            <line x1="1060" y1="288" x2="1186" y2="288" stroke="#141413" strokeWidth="1.15" />
+            <polygon points="1185.5,285 1192,288 1185.5,291" fill="#141413" />
+            <text x="1126" y="278" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               确认违规
             </text>
 
-            {/* 风控处理 (x=1616..1708, y=268..324) */}
+            {/* 风控处理 (x=1192..1268, y=252..308, single 1.75px frame) */}
             <g>
-              <rect x="1616" y="268" width="92" height="56" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <rect x="1620" y="272" width="84" height="48" fill="none" stroke="#141413" strokeWidth="1" />
-              <text x="1662" y="292" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="1192" y="252" width="76" height="56" fill="#fcfcfb" stroke="#141413" strokeWidth="1.75" />
+              <text x="1230" y="276" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 风控处理
               </text>
-              <text x="1662" y="311" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1230" y="295" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 扣款 / 禁用
               </text>
             </g>
 
-            {/* ==================== 第六步：06 复盘校准节点 (主流程下方独立节点，无连线穿插) ==================== */}
+            {/* ==================== 第六步：06 复盘校准闭环连线（回溯样本流入，策略写回 01–02） ==================== */}
+            {/* 下行虚线：终局样本进入 06 复盘 */}
+            <line x1="1021" y1="308" x2="1021" y2="324" stroke="#66635e" strokeWidth="1.15" strokeDasharray="3.5 2.5" />
+            <polygon points="1018.5,323.5 1023.5,323.5 1021,329.5" fill="#66635e" />
+            <line x1="1230" y1="308" x2="1230" y2="324" stroke="#66635e" strokeWidth="1.15" strokeDasharray="3.5 2.5" />
+            <polygon points="1227.5,323.5 1232.5,323.5 1230,329.5" fill="#66635e" />
+            <text x="1126" y="321" textAnchor="middle" fill="#66635e" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              样本回溯
+            </text>
+
+            {/* 上行闭环虚线：06 写回校准 01 预警与 02 系统规则 */}
+            <path d="M 186 356 H 61 V 236" fill="none" stroke="#1a365d" strokeWidth="1.25" strokeDasharray="4 3" />
+            <polygon points="58,236.5 64,236.5 61,230" fill="#1a365d" />
+            <line x1="245" y1="330" x2="245" y2="236" stroke="#1a365d" strokeWidth="1.25" strokeDasharray="4 3" />
+            <polygon points="242,236.5 248,236.5 245,230" fill="#1a365d" />
+            <text x="114" y="346" textAnchor="middle" fill="#1a365d" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              周度写回
+            </text>
+
+            {/* 06 复盘校准主体横条 (x=186..1268, y=330..382) */}
             <g>
-              <rect x="24" y="352" width="1684" height="62" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <text x="56" y="388" textAnchor="start" fill="#1a365d" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="186" y="330" width="1082" height="52" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.25" />
+              <text x="206" y="361" textAnchor="start" fill="#1a365d" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 06 复盘校准
               </text>
-              <text x="248" y="388" textAnchor="start" fill="#141413" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <text x="318" y="361" textAnchor="start" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 每周 500+ 通过 / 拒绝 / 预警样本回溯归因
               </text>
-              <text x="772" y="388" textAnchor="start" fill="#52504c" fontSize="14" fontFamily="var(--font-sans, sans-serif)">
-                → 动态校准风险分阈值、派单权重与新套利特征
+              <text x="642" y="361" textAnchor="start" fill="#52504c" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
+                → 校准风险分阈值、派单权重与新特征
               </text>
-              <text x="1308" y="388" textAnchor="start" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                → 灰度验证并同步更新 01–05 规则
+              <text x="954" y="361" textAnchor="start" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                → 灰度验证并写回 01–05 规则
               </text>
             </g>
           </svg>
@@ -426,7 +443,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </div>
 
           <div className="p-4 flex items-center gap-3">
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#141413] bg-[#fcfcfb]" aria-hidden="true">
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-[#141413] bg-[#fcfcfb]" aria-hidden="true">
               <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="#141413" strokeWidth="1.4" strokeLinecap="round">
                 <circle cx="12" cy="8.5" r="3.5" />
                 <path d="M5.5 19c0-3.4 2.9-5.2 6.5-5.2s6.5 1.8 6.5 5.2" />

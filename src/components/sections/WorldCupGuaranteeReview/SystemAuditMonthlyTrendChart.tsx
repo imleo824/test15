@@ -150,8 +150,8 @@ const trendData: TrendPoint[] = [
   },
 ];
 
-const STAGE_BAR_COLOR = "#4c6b94";
-const RECENT_BAR_COLOR = "#1f3e68";
+const STAGE_BAR_COLOR = ibcsColors.peak;
+const RECENT_BAR_COLOR = ibcsColors.actual;
 
 const getBarFill = (tone: TrendPoint["tone"]) => {
   if (tone === "latest") return RECENT_BAR_COLOR;
@@ -418,7 +418,7 @@ const renderCustomXAxisTick = ({ x, y, payload }: any) => {
           y={33}
           textAnchor="middle"
           fill={isPlan || isLatest ? "#1a365d" : "#66635e"}
-          fontSize={11.5}
+          fontSize={12}
           fontWeight={isPlan || isLatest ? 600 : 400}
           fontFamily="var(--font-sans, sans-serif)"
         >
@@ -469,7 +469,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                       `27 Q1–Q3 直出目标按 [[${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}]]（较近期再增 [[+13.0pp]] / +19.4%）推进，差错率每季再降 10% 至 [[${SYSTEM_RELEASE.q3SysErrPct}]]（再降 -26.6%）；[[越往后每提升 1 个百分点，难度呈指数级上升且误放风险极高]]，须依托周抽检严格控险。后续增量（按理想极限估算）主要来自三项：`
                     )}
                   </p>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-4 pt-2 border-t border-[#e8e5de]">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-4 pt-2 border-t border-[#ebe8e1]">
                     <div className="space-y-0.5">
                       <div className="flex items-baseline justify-between gap-2 text-[13px] font-semibold text-[#141413]">
                         <span>1. 策略优化</span>

@@ -99,12 +99,12 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
     <div id="section-audit-high-vip-detail" className="report-module-stack scroll-mt-18">
       <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-x-6 gap-y-1.5 sm:gap-y-2">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">06</span>
+          <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">03</span>
           <h4>
             高等级会员拦截
           </h4>
         </div>
-        <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={5} />
+        <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={2} />
       </div>
 
       <div className="report-thesis-rule">
@@ -117,10 +117,10 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
 
       {/* 开放纸面顶线三栏指标带 + 独立高 V 升级裁决红线带（消除嵌套卡片） */}
       <div className="space-y-6 tabular-nums">
-        <div className="border-t border-t-[#141413] pt-5 pb-2 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1]">
-          <div className="space-y-1.5 pb-4 sm:pb-0 sm:pr-6">
+        <div className="border-t border-t-[#141413] pt-5 pb-2 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:gap-x-8 divide-[#ebe8e1]">
+          <div className="space-y-1.5 pb-4 sm:pb-0">
             <div className="text-[14px] font-medium text-[#52504c]">VIP 6–10 累计禁用（26 Q1–Q4 合计）</div>
-            <div className="text-3xl sm:text-[32px] font-bold text-[#1a365d] tracking-tight leading-none">
+            <div className="text-[28px] sm:text-[32px] font-bold text-[#1a365d] tracking-tight leading-none">
               490 人
             </div>
             <div className="text-[13.5px] text-[#52504c] pt-0.5">
@@ -128,19 +128,19 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
             </div>
           </div>
 
-          <div className="space-y-1.5 py-4 sm:py-0 sm:px-6">
+          <div className="space-y-1.5 py-4 sm:py-0">
             <div className="text-[14px] font-medium text-[#52504c]">主要集中区间（VIP 6–7）</div>
             <div className="flex items-baseline gap-3">
-              <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">87.14%</strong>
+              <strong className="text-[24px] sm:text-[28px] font-bold text-[#141413] leading-none">87.14%</strong>
               <span className="text-[14px] text-[#52504c]">合计 427 人</span>
             </div>
             <div className="text-[13.5px] text-[#52504c] pt-0.5">VIP 6（254 人）· VIP 7（173 人）</div>
           </div>
 
-          <div className="space-y-1.5 pt-4 sm:pt-0 sm:pl-6">
+          <div className="space-y-1.5 pt-4 sm:pt-0">
             <div className="text-[14px] font-medium text-[#52504c]">主要类型（体育 + 彩金）</div>
             <div className="flex items-baseline gap-3">
-              <strong className="text-2xl sm:text-[28px] font-bold text-[#141413] leading-none">70.41%</strong>
+              <strong className="text-[24px] sm:text-[28px] font-bold text-[#141413] leading-none">70.41%</strong>
               <span className="text-[14px] text-[#52504c]">2,761.14 万</span>
             </div>
             <div className="text-[13.5px] text-[#52504c] pt-0.5">VIP 8 电竞单类达 307.47 万</div>
@@ -153,16 +153,16 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
             <span className="text-[15px] font-bold text-[#141413]">高 V 升级复核时间线</span>
             <span className="text-[13.5px] text-[#52504c]">防范长期挂单拖延放损</span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-t-[#141413] border-b border-[#d6d3cc] divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] text-[14px]">
-            <div className="py-3 sm:pr-6 flex items-baseline justify-between gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-t-[#141413] border-b border-[#d6d3cc] divide-y sm:divide-y-0 sm:gap-x-8 divide-[#ebe8e1] text-[14px]">
+            <div className="py-3 flex items-baseline justify-between gap-2">
               <span className="font-semibold text-[#52504c] whitespace-nowrap">0–7 天观察期</span>
               <span className="text-[#52504c]">常规跟踪排查</span>
             </div>
-            <div className="py-3 sm:px-6 flex items-baseline justify-between gap-2">
+            <div className="py-3 flex items-baseline justify-between gap-2">
               <span className="font-bold text-[#1a365d] whitespace-nowrap">观察超 7 天</span>
               <span className="font-medium text-[#141413]">交组长加急复核</span>
             </div>
-            <div className="py-3 sm:pl-6 flex items-baseline justify-between gap-2">
+            <div className="py-3 flex items-baseline justify-between gap-2">
               <span className="font-bold text-[#141413] whitespace-nowrap">观察超 15 天</span>
               <span className="font-semibold text-[#141413]">升级主管裁决</span>
             </div>
@@ -171,8 +171,8 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       </div>
 
       {/* 等宽双栏：左 V6–V10 人数断崖柱图 + 右五大类强度账本 */}
-      <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 xl:grid-cols-2 divide-y xl:divide-y-0 xl:divide-x divide-[#ebe8e1] items-stretch">
-        <div className="min-w-0 py-5 xl:pr-7">
+      <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 xl:grid-cols-2 divide-y xl:divide-y-0 xl:gap-x-10 divide-[#ebe8e1] items-stretch">
+        <div className="min-w-0 py-5">
           <ReportChartCard
             title="高等级会员禁用人数分布"
             bodyHeight="h-[250px]"
@@ -180,7 +180,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
               <ReportChartLegend
                 items={[
                   { label: "高集中区间（VIP 6–7）", color: chartColors.blue },
-                  { label: "长尾高等级（VIP 8–10）", color: "#9c968c" },
+                  { label: "长尾高等级（VIP 8–10）", color: "#c7c4bc" },
                 ]}
               />
             }
@@ -219,7 +219,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                     {VIP_CLIFF_SERIES.map((entry) => (
                       <Cell
                         key={entry.level}
-                        fill={entry.highlight ? chartColors.blue : "#9c968c"}
+                        fill={entry.highlight ? chartColors.blue : "#c7c4bc"}
                       />
                     ))}
                     <LabelList
@@ -250,7 +250,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           </ReportChartCard>
         </div>
 
-        <div className="min-w-0 bg-transparent py-5 xl:pl-7 flex flex-col justify-between gap-3 tabular-nums">
+        <div className="min-w-0 bg-transparent py-5 flex flex-col justify-between gap-3 tabular-nums">
           <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2">
             <h5 className="report-exhibit-title">
               高等级会员作弊类型涉案分布

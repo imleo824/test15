@@ -37,6 +37,7 @@ export interface SpanCalloutConfig {
 export interface QuarterlyPoint {
   quarter: string;
   value: number | null;
+  wfBase?: number;
   displayValue: string;
   secondaryValue?: number | null;
   secondaryDisplayValue?: string;
@@ -47,7 +48,7 @@ export interface QuarterlyPoint {
 
 export interface QuarterlyTrendConfig {
   unit: string;
-  chartType: "bar" | "line" | "barLine" | "groupedBar";
+  chartType: "bar" | "line" | "barLine" | "groupedBar" | "waterfall";
   seriesLabel?: string;
   seriesLabels?: [string, string];
   caveat?: string;
@@ -132,6 +133,52 @@ const ChartSpanOverlay: React.FC<{
       color={color}
       fontSize={12}
     />
+  );
+};
+
+const WaterfallConnectors: React.FC<{
+  data: QuarterlyPoint[];
+}> = ({ data }) => {
+  const xScale = useXAxisScale();
+  const yScale = useYAxisScale(0);
+
+  if (!xScale || !yScale || data.length < 2) return null;
+
+  const halfBar = 17;
+  const connectors: Array<{ x1: number; x2: number; y: number }> = [];
+
+  for (let i = 0; i < data.length - 1; i++) {
+    const curr = data[i];
+    const next = data[i + 1];
+    if (curr.value === null || next.value === null) continue;
+    const cx1 = xScale(curr.quarter, { position: "middle" });
+    const cx2 = xScale(next.quarter, { position: "middle" });
+    if (cx1 === undefined || cx2 === undefined) continue;
+    const currTopVal = (curr.wfBase ?? 0) + curr.value;
+    const y = yScale(currTopVal);
+    if (y === undefined) continue;
+    connectors.push({
+      x1: cx1 + halfBar,
+      x2: cx2 - halfBar,
+      y,
+    });
+  }
+
+  return (
+    <g aria-hidden="true">
+      {connectors.map((c, idx) => (
+        <line
+          key={`wf-conn-${idx}`}
+          x1={c.x1}
+          y1={c.y}
+          x2={c.x2}
+          y2={c.y}
+          stroke="#78736a"
+          strokeWidth={1}
+          strokeDasharray="3 2.5"
+        />
+      ))}
+    </g>
   );
 };
 
@@ -221,6 +268,21 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
             <span className="inline-flex items-center gap-1.5 text-[#1a365d] font-medium">
               <span className="w-3 h-0.5 bg-[#1a365d] inline-block shrink-0" aria-hidden="true" />
               <span>{seriesLabels[1]}</span>
+            </span>
+          </div>
+        ) : chartType === "waterfall" ? (
+          <div className="flex flex-wrap items-center gap-3.5">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#52504c]">
+              <span className="w-2.5 h-2.5 bg-[#52504c] inline-block shrink-0" aria-hidden="true" />
+              <span>分项构成</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#141413]">
+              <span
+                className="w-2.5 h-2.5 inline-block shrink-0"
+                style={{ backgroundColor: accentColor }}
+                aria-hidden="true"
+              />
+              <span>{seriesLabel ?? "合计挽损（U）"}</span>
             </span>
           </div>
         ) : (
@@ -616,6 +678,87 @@ export const QuarterlyTrendChart: React.FC<QuarterlyTrendChartProps> = ({
                   component={<ChartSpanOverlay data={data} spanCallout={spanCallout} />}
                 />
               )}
+            </BarChart>
+          ) : chartType === "waterfall" ? (
+            <BarChart
+              data={data}
+              margin={{ top: 26, right: 10, left: showYAxis ? 0 : 4, bottom: hasNote ? 22 : 2 }}
+            >
+              <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
+              <XAxis
+                dataKey="quarter"
+                interval={0}
+                padding={{ left: 8, right: 8 }}
+                tick={hasNote ? renderXAxisTick : { ...chartAxisTick, fontSize: 12, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
+                axisLine={{ stroke: chartColors.ink, strokeWidth: 1 }}
+                tickLine={false}
+              />
+              <YAxis
+                hide={!showYAxis}
+                domain={yDomain}
+                tickFormatter={yTickFormatter}
+                tick={{ fill: "#52504c", fontSize: 12, fontFamily: "var(--font-sans, sans-serif)" }}
+                axisLine={false}
+                tickLine={false}
+                width={showYAxis ? 46 : 0}
+                tickCount={4}
+              />
+              <Tooltip
+                cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
+                contentStyle={chartTooltipStyle}
+                itemStyle={chartTooltipItemStyle}
+                formatter={(_val: any, _name: any, item: any) => [
+                  `${item?.payload?.displayValue ?? _val}`,
+                  seriesLabel ?? `统计数值（${unit}）`,
+                ]}
+              />
+              <Bar
+                dataKey="wfBase"
+                stackId="wf"
+                fill="transparent"
+                barSize={34}
+                isAnimationActive={false}
+                tooltipType="none"
+                legendType="none"
+              />
+              <Bar
+                dataKey="value"
+                stackId="wf"
+                radius={chartBarRadius.standard}
+                barSize={34}
+                isAnimationActive={false}
+                label={({ x, y, width, index }: any) => {
+                  const point = data[index];
+                  if (!point || typeof x !== "number" || typeof y !== "number" || typeof width !== "number") {
+                    return null;
+                  }
+                  const isLast = index === data.length - 1;
+                  return (
+                    <text
+                      x={x + width / 2}
+                      y={y - 7}
+                      textAnchor="middle"
+                      fill={isLast ? accentColor : "#141413"}
+                      fontSize={12.5}
+                      fontWeight={isLast ? 700 : 600}
+                      fontFamily="var(--font-sans, sans-serif)"
+                      stroke="#fcfcfb"
+                      strokeWidth={3.5}
+                      paintOrder="stroke fill"
+                      strokeLinejoin="round"
+                    >
+                      {point.displayValue}
+                    </text>
+                  );
+                }}
+              >
+                {data.map((entry, idx) => {
+                  const customFill = barColors?.[idx];
+                  const fillColor = customFill ?? (idx === data.length - 1 ? accentColor : "#52504c");
+                  return <Cell key={`wf-cell-${entry.quarter}`} fill={fillColor} />;
+                })}
+              </Bar>
+              <Customized component={<WaterfallConnectors data={data} />} />
             </BarChart>
           ) : (
             <LineChart

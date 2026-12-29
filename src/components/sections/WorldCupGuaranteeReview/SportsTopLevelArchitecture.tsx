@@ -1,6 +1,7 @@
 import React from "react";
-import { ReportSubsectionHeader, SectionTrail } from "../../ReportSections";
+import { ReportSubmoduleHeader, ReportSubsectionHeader, SectionTrail } from "../../ReportSections";
 import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
+import { AuditOverviewSportsInterception } from "./AuditOverviewSportsInterception";
 import { highlightNumbers, SPECIAL_PROJECT_NODES } from "./utils";
 
 const sportsProcessRows = [
@@ -57,10 +58,6 @@ export const SportsTopLevelArchitecture: React.FC = () => {
         }}
         strategies={{
           summary: "建立「01 预警上标 → 02 C 端策略 → 03 B 端策略 → 04 体育专审 → 05 分级处置 → 06 操盘复盘」流程，[[当日写回规则]]。",
-          points: [],
-        }}
-        outcomes={{
-          summary: "",
           pointsLayout: "rows",
           points: [
             {
@@ -90,18 +87,27 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             },
           ],
         }}
+        outcomes={{
+          summary: "Q3 体育拦截 [[13,870.01 万]]（批量打水占 83.44%，各系别与场馆环比波动控在 [[±0.13pp]] 内）；叠加 C+B 策略与降赔联动，Q4 体育拦截率由 6.60% 回落至 [[6.32%]]。",
+          points: [],
+        }}
       />
 
+      {/* 阶段成果数据结果：体育拦截分析 */}
+      <AuditOverviewSportsInterception />
+
       {/* 流程图画幅（先看流程架构，再查下方对照表） */}
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-3 shrink-0">
-          <span className="text-[16px] font-bold text-[#141413] tracking-tight">
-            流程完善 · 体育小组专审 · 覆盖打水、协议、出货对打等体育主流场景
-          </span>
-          <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
-            01 预警上标 → 06 操盘复盘
-          </span>
-        </div>
+      <div className="report-module-stack">
+        <ReportSubmoduleHeader
+          title="体育 C+B 审核流程与改造明细"
+          rightContent="01 预警上标 → 06 操盘复盘"
+        />
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 shrink-0">
+            <span className="text-[15px] font-semibold text-[#52504c] tracking-tight">
+              流程完善 · 体育小组专审 · 覆盖打水、协议、出货对打等体育主流场景
+            </span>
+          </div>
 
         <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-[#d6d3cc] py-4 lg:py-5">
 
@@ -387,6 +393,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             </tbody>
           </table>
         </div>      
+      </div>
       </div>
     </div>
   );

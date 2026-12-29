@@ -123,7 +123,7 @@ const auditQuarterlyRows = [
 const renderQuarterCell = (val: string, tone: "good" | "alert" | "neutral", highlight = false) => {
   if (val === "待补录") {
     return (
-      <td className="text-right px-3 align-top whitespace-nowrap text-[12.5px] font-normal text-[#9c968c]">
+      <td className="text-right px-3 align-top whitespace-nowrap text-[12.5px] font-normal text-[#66635e]">
         待补录
       </td>
     );
@@ -237,7 +237,7 @@ export const InternalControlSection: React.FC = () => {
             <div className="text-[14.5px] font-semibold text-[#52504c]">
               2026 全年稽查处理与挽损罚没
             </div>
-            <strong className="text-2xl sm:text-[28px] font-bold text-[#1a365d] tracking-tight leading-none">
+            <strong className="text-[24px] sm:text-[28px] font-bold text-[#1a365d] tracking-tight leading-none">
               {SECURITY_METRICS.totalPunishedPeople} 人 · {SECURITY_METRICS.totalRecoveryU}
             </strong>
           </div>
@@ -254,7 +254,7 @@ export const InternalControlSection: React.FC = () => {
                   <span className="w-2 h-2 bg-[#1a365d] shrink-0" />
                   <span>严重违规追责 · 资产挽损</span>
                 </div>
-                <div className="text-xl font-bold text-[#141413] mt-1">
+                <div className="text-[20px] sm:text-[22px] font-bold text-[#141413] mt-1">
                   {SECURITY_METRICS.severePeople} 人 · {SECURITY_METRICS.severeU}
                 </div>
                 <div className="text-[13.5px] text-[#52504c] mt-0.5">占金额 51.7%</div>
@@ -265,7 +265,7 @@ export const InternalControlSection: React.FC = () => {
                   <span className="w-2 h-2 bg-[#141413] shrink-0" />
                   <span>纪律惩戒罚款 · 依规罚没</span>
                 </div>
-                <div className="text-xl font-bold text-[#141413] mt-1">
+                <div className="text-[20px] sm:text-[22px] font-bold text-[#141413] mt-1">
                   {SECURITY_METRICS.disciplinePeople} 人 · {SECURITY_METRICS.disciplineU}
                 </div>
                 <div className="text-[13.5px] text-[#52504c] mt-0.5">占金额 48.3%</div>
@@ -300,10 +300,10 @@ export const InternalControlSection: React.FC = () => {
                         <span>{row.item}</span>
                       </span>
                     </td>
-                    <td className="text-right px-3 whitespace-nowrap text-[12.5px] text-[#9c968c]">{row.q1}</td>
-                    <td className="text-right px-3 whitespace-nowrap text-[12.5px] text-[#9c968c]">{row.q2}</td>
-                    <td className="text-right px-3 whitespace-nowrap text-[12.5px] text-[#9c968c]">{row.q3}</td>
-                    <td className="text-right px-3 whitespace-nowrap text-[12.5px] text-[#9c968c]">{row.q4}</td>
+                    <td className="text-right px-3 whitespace-nowrap text-[12.5px] text-[#66635e]">{row.q1}</td>
+                    <td className="text-right px-3 whitespace-nowrap text-[12.5px] text-[#66635e]">{row.q2}</td>
+                    <td className="text-right px-3 whitespace-nowrap text-[12.5px] text-[#66635e]">{row.q3}</td>
+                    <td className="text-right px-3 whitespace-nowrap text-[12.5px] text-[#66635e]">{row.q4}</td>
                     <td className={`text-right px-3 whitespace-nowrap ${row.isTotal ? "font-bold text-[#1a365d]" : "font-semibold text-[#141413]"}`}>
                       {row.total}
                     </td>

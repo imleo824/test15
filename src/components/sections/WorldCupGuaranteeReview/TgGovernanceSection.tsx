@@ -127,11 +127,11 @@ export const TgGovernanceSection: React.FC = () => {
             <ReportSubmoduleHeader
               title="源头减单机制"
             />
-            <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
+            <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-9 divide-[#ebe8e1] items-stretch">
               {sourceFixes.map((item) => (
                 <div
                   key={item.id}
-                  className="py-5 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col gap-2.5"
+                  className="py-5 flex flex-col gap-2.5"
                 >
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="text-[15.5px] font-bold text-[#141413]">
@@ -188,7 +188,7 @@ export const TgGovernanceSection: React.FC = () => {
                 <span className="text-[#141413] font-medium">高风险转后台工单</span>
               </span>
               <span className="inline-flex items-baseline gap-1.5">
-                <span className="w-2.5 h-2.5 bg-[#8a857d] inline-block shrink-0 translate-y-[1px]" aria-hidden="true" />
+                <span className="w-2.5 h-2.5 bg-[#78736a] inline-block shrink-0 translate-y-[1px]" aria-hidden="true" />
                 <strong className="text-[#141413] font-bold">{SECURITY_METRICS.l2CancelCount} 项</strong>
                 <span className="text-[#52504c]">低风险核对后取消</span>
               </span>
@@ -205,7 +205,7 @@ export const TgGovernanceSection: React.FC = () => {
 
           <div className="w-full h-2 flex overflow-hidden bg-[#eeebe4]" aria-hidden="true">
             <div className="bg-[#1a365d]" style={{ width: "63.64%" }} />
-            <div className="bg-[#8a857d]" style={{ width: "27.27%" }} />
+            <div className="bg-[#78736a]" style={{ width: "27.27%" }} />
             <div className="bg-[#52504c]" style={{ width: "9.09%" }} />
           </div>
         </div>
@@ -247,7 +247,7 @@ export const TgGovernanceSection: React.FC = () => {
           </div>
 
           {/* 分组 2：低风险 · 核对替代并取消（3 项） */}
-          <div className="border-t-2 border-t-[#8a857d] border-b border-b-[#d6d3cc] bg-[#fcfcfb] flex flex-col">
+          <div className="border-t-2 border-t-[#78736a] border-b border-b-[#d6d3cc] bg-[#fcfcfb] flex flex-col">
             <div className="py-2.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
               <span className="text-[13.5px] font-bold text-[#141413]">
                 低风险 · 核对替代并取消

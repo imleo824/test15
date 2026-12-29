@@ -94,7 +94,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       },
     ],
     surfaceClass: "bg-[#f6f8fb] border-[#d6dde8] border-t-2 border-t-[#1a365d]",
-    dividerClass: "lg:border-[#dde3ec]",
+    dividerClass: "lg:border-[#d6dde8]",
   },
   {
     level: "L3",
@@ -116,7 +116,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
         detail: "负责日常办公监控、审核预警抽查与外部钓鱼排查，并开展[[忠诚度测试及 IM 告警]]。",
       },
     ],
-    surfaceClass: "bg-[#f6f8fb] border-[#cfd7e3] border-t-2 border-t-[#1a365d]",
+    surfaceClass: "bg-[#f6f8fb] border-[#c8d4e3] border-t-2 border-t-[#1a365d]",
     dividerClass: "lg:border-[#d6dde8]",
   },
 ];
@@ -142,7 +142,7 @@ const TierElevationMark4: React.FC<{ activeIndex: number }> = ({ activeIndex }) 
 );
 
 const LayerBridge: React.FC<{ label: string; tone: "accent" | "ink" }> = ({ label, tone }) => {
-  const strokeColor = tone === "accent" ? "#1a365d" : "#8a857d";
+  const strokeColor = tone === "accent" ? "#1a365d" : "#66635e";
   const textColor = tone === "accent" ? "text-[#1a365d]" : "text-[#52504c]";
 
   return (
@@ -218,14 +218,14 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                   <div className={`grid ${gridColsClass} gap-3 items-stretch`}>
                     {layer.pillars.map((item) => {
                       const surfaceBorderClass = item.isPending
-                        ? "bg-[#faf9f6] border-[#d6d3cc] border-dashed border-t-[#8a857d]"
+                        ? "bg-[#faf9f6] border-[#d6d3cc] border-dashed border-t-[#66635e]"
                         : item.isCore && isAccent
                         ? "bg-[#fcfcfb] border-[#c8d4e3] border-t-[#1a365d]"
                         : item.isCore
-                        ? "bg-[#fcfcfb] border-[#dcd8cf] border-t-[#141413]"
+                        ? "bg-[#fcfcfb] border-[#d6d3cc] border-t-[#141413]"
                         : isAccent
                         ? "bg-[#fcfcfb] border-[#d6dde8] border-t-[#52504c]"
-                        : "bg-[#fcfcfb] border-[#dcd8cf] border-t-[#66635e]";
+                        : "bg-[#fcfcfb] border-[#d6d3cc] border-t-[#66635e]";
 
                       const titleColorClass =
                         item.isCore && isAccent
@@ -234,10 +234,10 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                           ? "text-[#52504c]"
                           : "text-[#141413]";
 
-                      const refBadgeClass =
+                      const refTextClass =
                         item.isCore && isAccent
-                          ? "bg-[#1a365d] text-[#fcfcfb]"
-                          : "bg-[#efece5] text-[#52504c]";
+                          ? "text-[#1a365d]"
+                          : "text-[#52504c]";
 
                       return (
                         <div
@@ -248,7 +248,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                             <span className={`text-[15px] font-bold whitespace-nowrap ${titleColorClass}`}>
                               {item.name}
                             </span>
-                            <span className={`text-[12px] font-bold px-1.5 py-0.5 leading-none shrink-0 tabular-nums ${refBadgeClass}`}>
+                            <span className={`text-[12.5px] font-bold leading-none shrink-0 tabular-nums ${refTextClass}`}>
                               {item.ref}
                             </span>
                           </div>

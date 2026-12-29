@@ -87,10 +87,10 @@ export const SecurityUpgradeSection: React.FC = () => {
         {securityGroups.map((group) => (
           <div
             key={group.code}
-            className="grid grid-cols-1 lg:grid-cols-[200px_minmax(0,1fr)] lg:divide-x divide-[#ebe8e1]"
+            className="grid grid-cols-1 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-x-8"
           >
             {/* 左列：维度锚点与完成进度 */}
-            <div className="py-4 lg:py-5 lg:pr-5 flex lg:flex-col items-baseline lg:items-start justify-between gap-1.5 border-b border-[#ebe8e1] lg:border-b-0">
+            <div className="py-4 lg:py-5 flex lg:flex-col items-baseline lg:items-start justify-between gap-1.5 border-b border-[#ebe8e1] lg:border-b-0">
               <div className="text-[15px] font-bold text-[#141413]">
                 <span className="text-[#1a365d] mr-1.5">{group.code}</span>
                 {group.title}
@@ -101,7 +101,7 @@ export const SecurityUpgradeSection: React.FC = () => {
             </div>
 
             {/* 右列：具体场景与治理对照 */}
-            <div className="lg:pl-6 divide-y divide-[#eeebe4]">
+            <div className="divide-y divide-[#eeebe4]">
               {group.items.map((item) => (
                 <div
                   key={item.subIndex}

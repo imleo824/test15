@@ -12,7 +12,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
           <div className="py-3 pl-5">识别示意</div>
         </div>
 
-        {/* 第一行：01 有关联团伙 */}
+        {/* 第一行：01 有关联批量号 */}
         <article className="grid grid-cols-1 lg:grid-cols-[210px_minmax(0,0.9fr)_minmax(0,1.4fr)] items-center gap-y-4 lg:gap-y-0">
           <div className="pt-6 lg:py-6 lg:pr-5">
             <div className="space-y-1.5">
@@ -40,7 +40,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                     viewBox="0 0 560 280"
                     className="w-full h-auto select-none block"
                     role="img"
-                    aria-label="有关联团伙单点异常快速锁定关联账号示意图"
+                    aria-label="有直接关联批量号单点异常快速锁定关联账号示意图"
                   >
                     <defs>
                       <marker id="syn1-trigger-arrow" markerWidth="6.5" markerHeight="6.5" refX="5.5" refY="3.25" orient="auto">
@@ -164,7 +164,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
           </div>
         </article>
 
-        {/* 第二行：02 无直接关联团伙 */}
+        {/* 第二行：02 无直接关联批量号 */}
         <article className="grid grid-cols-1 lg:grid-cols-[210px_minmax(0,0.9fr)_minmax(0,1.4fr)] items-center gap-y-4 lg:gap-y-0">
           <div className="pt-6 lg:py-6 lg:pr-5">
             <div className="space-y-1.5">
@@ -181,7 +181,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
           <div className="lg:py-6 lg:px-5 lg:border-l lg:border-[#ebe8e1] h-full flex items-center">
             <p className="text-[14.5px] text-[#262523] leading-[1.64]">
               {highlightNumbers(
-                "不依赖硬件比对，改看注册域名、存款节奏、游戏时段、红利申提四项习惯；若多号入口、节奏与冷门玩法一致，且出现[[同秒集注或定向移分]]，即并入同一团伙。"
+                "不依赖硬件比对，改看注册域名、存款节奏、游戏时段、红利申提四项习惯；若多号入口、节奏与冷门玩法一致，且出现[[同秒集注或定向移分]]，即归入同一批量群组。"
               )}
             </p>
           </div>
@@ -192,7 +192,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                     viewBox="0 0 560 280"
                     className="w-full h-auto select-none block"
                     role="img"
-                    aria-label="无直接关联团伙同手法隐形关联示意图"
+                    aria-label="无直接关联批量号同手法隐形关联示意图"
                   >
                     {/* 第一层：4 个表层零关联账号 */}
                     <g>
@@ -274,9 +274,9 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                       <rect x="14" y="220" width="532" height="44" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                       <rect x="18" y="224" width="524" height="36" fill="none" stroke="#1a365d" strokeWidth="1" />
                       <text x="280" y="247" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                        <tspan fill="#1a365d" fontWeight="700">同手法 · 隐形团伙聚合</tspan>
+                        <tspan fill="#1a365d" fontWeight="700">同手法 · 隐形批量聚合</tspan>
                         <tspan dx="10" fill="#52504c">|</tspan>
-                        <tspan dx="10">归入同一疑似团伙并写入聚类库</tspan>
+                        <tspan dx="10">归入同一疑似批量群组并写入聚类库</tspan>
                       </text>
                     </g>
                   </svg>

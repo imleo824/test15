@@ -262,7 +262,7 @@ const HeadcountWaterfallChart: React.FC = () => {
                 y1={connectorY}
                 x2={nextX}
                 y2={connectorY}
-                stroke="#9c968c"
+                stroke="#78736a"
                 strokeWidth={1}
                 strokeDasharray="2 2"
               />
@@ -328,9 +328,9 @@ export const PersonnelDistribution: React.FC = () => {
     <div className="report-chapter-content">
       <div id="section-1.1" className="scroll-mt-18 report-module-stack">
         {/* 1. 三项核心组织重构指标（每列严格三段分层：核心结论 → 前后对照 → 口径说明） */}
-        <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch tabular-nums shrink-0">
+        <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:gap-x-9 divide-[#ebe8e1] items-stretch tabular-nums shrink-0">
           {/* 01 减少人力 */}
-          <div className="py-5 md:pr-7 flex flex-col justify-between">
+          <div className="py-5 flex flex-col justify-between">
             {/* 第一层：维度标题 + 视觉焦点主结果 */}
             <div className="pb-4 space-y-2.5">
               <div className="flex items-baseline justify-between gap-2">
@@ -359,7 +359,7 @@ export const PersonnelDistribution: React.FC = () => {
                   {HEADCOUNT.q1} 人
                 </div>
               </div>
-              <span className="text-[#9c968c] text-[14px]" aria-hidden="true">→</span>
+              <span className="text-[#66635e] text-[14px]" aria-hidden="true">→</span>
               <div className="min-w-0 text-right">
                 <div className="text-[12px] font-medium text-[#1a365d] mb-0.5">26 Q4</div>
                 <div className="text-[17px] xl:text-[18px] font-bold text-[#141413] leading-none whitespace-nowrap">
@@ -377,7 +377,7 @@ export const PersonnelDistribution: React.FC = () => {
           </div>
 
           {/* 02 提升人效 */}
-          <div className="py-5 md:px-7 flex flex-col justify-between">
+          <div className="py-5 flex flex-col justify-between">
             {/* 第一层：维度标题 + 视觉焦点主结果 */}
             <div className="pb-4 space-y-2.5">
               <div className="flex items-baseline justify-between gap-2">
@@ -406,7 +406,7 @@ export const PersonnelDistribution: React.FC = () => {
                   {PER_CAPITA_ORDERS.q1.toLocaleString("en-US")} 单
                 </div>
               </div>
-              <span className="text-[#9c968c] text-[14px]" aria-hidden="true">→</span>
+              <span className="text-[#66635e] text-[14px]" aria-hidden="true">→</span>
               <div className="min-w-0 text-right">
                 <div className="text-[12px] font-medium text-[#1a365d] mb-0.5">26 Q4 人均</div>
                 <div className="text-[17px] xl:text-[18px] font-bold text-[#141413] leading-none whitespace-nowrap">
@@ -424,7 +424,7 @@ export const PersonnelDistribution: React.FC = () => {
           </div>
 
           {/* 03 绩效改革：机制转向 */}
-          <div className="py-5 md:pl-7 flex flex-col justify-between">
+          <div className="py-5 flex flex-col justify-between">
             {/* 第一层：维度标题 + 视觉焦点主结果 */}
             <div className="pb-4 space-y-2.5">
               <div className="flex items-baseline justify-between gap-2">
@@ -449,11 +449,11 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="py-3.5 border-t border-[#ebe8e1] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 min-h-[68px]">
               <div className="min-w-0">
                 <div className="text-[12px] text-[#66635e] mb-0.5">原考核规则</div>
-                <div className="text-[16px] xl:text-[17px] font-medium text-[#66635e] leading-none whitespace-nowrap line-through decoration-[#9c968c]">
+                <div className="text-[16px] xl:text-[17px] font-medium text-[#66635e] leading-none whitespace-nowrap line-through decoration-[#66635e]">
                   单人 · 拦截额
                 </div>
               </div>
-              <span className="text-[#9c968c] text-[14px]" aria-hidden="true">→</span>
+              <span className="text-[#66635e] text-[14px]" aria-hidden="true">→</span>
               <div className="min-w-0 text-right">
                 <div className="text-[12px] font-medium text-[#1a365d] mb-0.5">新考核机制</div>
                 <div className="text-[17px] xl:text-[18px] font-bold text-[#141413] leading-none whitespace-nowrap">
@@ -674,7 +674,7 @@ export const PersonnelDistribution: React.FC = () => {
                       </td>
                       <td className="py-4 pl-2.5 pr-0 text-right">
                         <div className="flex items-center justify-end gap-2">
-                          <div className="w-14 h-1.5 bg-[#efede7] hidden sm:block overflow-hidden">
+                          <div className="w-14 h-1.5 bg-[#eeebe4] hidden sm:block overflow-hidden">
                             <div
                               className="h-full"
                               style={{ width: `${Math.min(100, (site.pct / 60) * 100)}%`, backgroundColor: site.color }}

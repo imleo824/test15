@@ -76,7 +76,7 @@ export const AgentDispatchExhibit: React.FC = () => {
               自动屏蔽上期经办人
             </text>
             {/* 迷你示意：跳过甲 */}
-            <rect x="225" y="73" width="54" height="22" fill="#fcfcfb" stroke="#8a857d" strokeWidth="1" strokeDasharray="3 2" />
+            <rect x="225" y="73" width="54" height="22" fill="#fcfcfb" stroke="#66635e" strokeWidth="1" strokeDasharray="3 2" />
             <line x1="229" y1="92" x2="275" y2="76" stroke="#66635e" strokeWidth="1" />
             <text x="252" y="88" textAnchor="middle" fill="#66635e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
               甲 跳过
@@ -98,7 +98,7 @@ export const AgentDispatchExhibit: React.FC = () => {
               合格在岗池随机抽取
             </text>
             {/* 三个候选节点 */}
-            <rect x="484" y="73" width="52" height="22" fill="#fcfcfb" stroke="#8a857d" strokeWidth="1" />
+            <rect x="484" y="73" width="52" height="22" fill="#fcfcfb" stroke="#66635e" strokeWidth="1" />
             <text x="510" y="88" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
               专岗乙
             </text>
@@ -106,7 +106,7 @@ export const AgentDispatchExhibit: React.FC = () => {
             <text x="578" y="88" textAnchor="middle" fill="#fcfcfb" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               专岗丙
             </text>
-            <rect x="620" y="73" width="52" height="22" fill="#fcfcfb" stroke="#8a857d" strokeWidth="1" />
+            <rect x="620" y="73" width="52" height="22" fill="#fcfcfb" stroke="#66635e" strokeWidth="1" />
             <text x="646" y="88" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
               专岗丁
             </text>
@@ -144,7 +144,7 @@ export const AgentDispatchExhibit: React.FC = () => {
               全程可追溯
             </text>
             <path d="M 80 158 V 102" fill="none" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 3" />
-            <polygon points="76.5,104 80,96 83.5,104" fill="#8a857d" />
+            <polygon points="76.5,104 80,96 83.5,104" fill="#66635e" />
           </svg>
         </div>
 
@@ -166,11 +166,11 @@ export const AgentDispatchExhibit: React.FC = () => {
       </div>
 
       {/* 二、三栏改造对照账本（替代原本单薄的 3 行表格） */}
-      <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch">
+      <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:gap-x-8 divide-[#ebe8e1] items-stretch">
         {dispatchPillars.map((pillar) => (
           <div
             key={pillar.id}
-            className="py-5 sm:py-6 lg:px-6 first:lg:pl-0 last:lg:pr-0 flex flex-col"
+            className="py-5 sm:py-6 flex flex-col"
           >
             <div className="space-y-3.5">
               <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#eeebe4]">
@@ -189,7 +189,7 @@ export const AgentDispatchExhibit: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 text-[#8a857d]" aria-hidden="true">
+                <div className="flex items-center gap-2 text-[#66635e]" aria-hidden="true">
                   <span className="h-[1px] w-4 bg-[#d6d3cc]" />
                   <span className="text-[12px] leading-none">↓</span>
                   <span className="h-[1px] flex-1 bg-[#eeebe4]" />
@@ -259,12 +259,12 @@ export const AgentManualAuditExhibit: React.FC = () => {
                 { title: "月底汇总", sub: "耗时长 · 难回查" },
               ].map((node, i, arr) => (
                 <React.Fragment key={node.title}>
-                  <div className="border border-dashed border-[#8a857d] bg-[#f5f3ef] px-3 py-2.5 text-center sm:text-left">
+                  <div className="border border-dashed border-[#66635e] bg-[#f5f3ef] px-3 py-2.5 text-center sm:text-left">
                     <div className="text-[13.5px] font-semibold text-[#52504c]">{node.title}</div>
                     <div className="text-[12px] text-[#66635e] mt-0.5">{node.sub}</div>
                   </div>
                   {i < arr.length - 1 && (
-                    <span className="hidden sm:inline text-[#8a857d] text-[13px] text-center" aria-hidden="true">
+                    <span className="hidden sm:inline text-[#66635e] text-[13px] text-center" aria-hidden="true">
                       →
                     </span>
                   )}
@@ -308,11 +308,11 @@ export const AgentManualAuditExhibit: React.FC = () => {
       </div>
 
       {/* 二、双项改造上线明细对照 */}
-      <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
+      <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-9 divide-[#ebe8e1] items-stretch">
         {manualSpecs.map((spec) => (
           <div
             key={spec.id}
-            className="py-5 sm:py-6 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col gap-3.5"
+            className="py-5 sm:py-6 flex flex-col gap-3.5"
           >
             <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#eeebe4]">
               <div className="flex items-baseline gap-2">
@@ -406,8 +406,8 @@ export const AgentWarningGateExhibit: React.FC = () => {
             </text>
 
             {/* 出口 2：一致结案 */}
-            <path d="M 544 85 H 596 V 121 H 647" fill="none" stroke="#8a857d" strokeWidth="1" />
-            <polygon points="644,117.5 652,121 644,124.5" fill="#8a857d" />
+            <path d="M 544 85 H 596 V 121 H 647" fill="none" stroke="#66635e" strokeWidth="1" />
+            <polygon points="644,117.5 652,121 644,124.5" fill="#66635e" />
             <text x="622" y="137" textAnchor="middle" fill="#52504c" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               判定一致
             </text>
@@ -418,7 +418,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
 
             {/* 底部反馈闭环 */}
             <path d="M 442 121 V 176 H 126 V 80" fill="none" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 3" />
-            <polygon points="122.5,82 126,74 129.5,82" fill="#8a857d" />
+            <polygon points="122.5,82 126,74 129.5,82" fill="#66635e" />
             <text x="284" y="170" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
               偏差样本持续回流，校准 02 系统审核特征权重与阈值
             </text>

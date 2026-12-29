@@ -330,14 +330,14 @@ export const FuturePlansSection: React.FC = () => {
                   </div>
 
                   {/* 下层：等宽 3 栏横向季度泳道（27 Q1 → Q2 → Q3） */}
-                  <div className="pt-3.5 border-t border-[#ebe8e1] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
+                  <div className="pt-3.5 border-t border-[#ebe8e1] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:gap-x-7 divide-[#ebe8e1]">
                     {track.milestones.map((m, mIdx) => {
                       const isConditional = track.index === "03" && mIdx === 2;
                       const isLast = mIdx === track.milestones.length - 1;
                       return (
                         <div
                           key={`${track.index}-${m.quarter}`}
-                          className="py-3 md:py-0 md:px-5 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-2.5"
+                          className="py-3 md:py-0 flex flex-col justify-between gap-2.5"
                         >
                           <div className="space-y-2">
                             <div className="flex items-center justify-between gap-2">
@@ -387,7 +387,7 @@ export const FuturePlansSection: React.FC = () => {
                           </div>
 
                           {m.metric && (
-                            <div className="h-1.5 w-full bg-[#efede7]" aria-hidden="true">
+                            <div className="h-1.5 w-full bg-[#eeebe4]" aria-hidden="true">
                               <div
                                 className="h-full bg-[#1a365d]"
                                 style={{ width: m.metric }}
@@ -441,11 +441,11 @@ export const FuturePlansSection: React.FC = () => {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch">
-            <div className="py-5 md:pr-5 flex flex-col gap-2">
+          <div className="grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:gap-x-7 divide-[#ebe8e1] items-stretch">
+            <div className="py-5 flex flex-col gap-2">
               <div className="flex items-baseline justify-between gap-2">
                 <span className="text-[12.5px] font-bold text-[#52504c]">01 外部变化</span>
-                <span className="hidden md:inline text-[#9c968c] text-[13px]" aria-hidden="true">→</span>
+                <span className="hidden md:inline text-[#66635e] text-[13px]" aria-hidden="true">→</span>
               </div>
               <div className="text-[15.5px] font-bold text-[#141413] leading-snug">
                 新玩法与新工具出现
@@ -455,10 +455,10 @@ export const FuturePlansSection: React.FC = () => {
               </p>
             </div>
 
-            <div className="py-5 md:px-5 flex flex-col gap-2">
+            <div className="py-5 flex flex-col gap-2">
               <div className="flex items-baseline justify-between gap-2">
                 <span className="text-[12.5px] font-bold text-[#52504c]">02 规则滞后</span>
-                <span className="hidden md:inline text-[#9c968c] text-[13px]" aria-hidden="true">→</span>
+                <span className="hidden md:inline text-[#66635e] text-[13px]" aria-hidden="true">→</span>
               </div>
               <div className="text-[15.5px] font-bold text-[#141413] leading-snug">
                 防御天然慢半拍
@@ -468,7 +468,7 @@ export const FuturePlansSection: React.FC = () => {
               </p>
             </div>
 
-            <div className="py-5 md:px-5 flex flex-col gap-2">
+            <div className="py-5 flex flex-col gap-2">
               <div className="flex items-baseline justify-between gap-2">
                 <span className="text-[12.5px] font-bold text-[#1a365d]">03 高频更新</span>
                 <span className="hidden md:inline text-[#1a365d] text-[13px]" aria-hidden="true">→</span>
@@ -481,7 +481,7 @@ export const FuturePlansSection: React.FC = () => {
               </p>
             </div>
 
-            <div className="py-5 md:pl-5 flex flex-col gap-2">
+            <div className="py-5 flex flex-col gap-2">
               <div className="flex items-baseline justify-between gap-2">
                 <span className="text-[12.5px] font-bold text-[#1a365d]">04 防线重构</span>
                 <span className="text-[12px] font-semibold text-[#1a365d]">↺ 下一轮</span>
@@ -515,9 +515,9 @@ export const FuturePlansSection: React.FC = () => {
             {emergingAiRisks.map((risk) => (
               <article
                 key={risk.code}
-                className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] lg:divide-x lg:divide-[#ebe8e1] items-baseline"
+                className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-x-8 items-baseline"
               >
-                <div className="py-4 sm:py-5 lg:pr-5">
+                <div className="py-4 sm:py-5">
                   <div className="text-[15px] sm:text-[15.5px] font-bold text-[#141413] leading-snug">
                     <span className="text-[13px] font-semibold mr-2 text-[#1a365d] tabular-nums">
                       {risk.code}
@@ -526,7 +526,7 @@ export const FuturePlansSection: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="py-4 sm:py-5 lg:pl-6 space-y-1 text-[14px] leading-[1.6]">
+                <div className="py-4 sm:py-5 space-y-1 text-[14px] leading-[1.6]">
                   <p className="text-[#262523]">
                     <span className="font-semibold text-[#52504c] mr-1.5">机制</span>
                     {highlightNumbers(risk.riskFeature)}

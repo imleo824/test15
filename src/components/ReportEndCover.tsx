@@ -16,7 +16,7 @@ export const ReportEndCover: React.FC = () => {
           <span>
             统计周期 <strong className="font-semibold text-[#141413] ml-1">{FA.navTitle}</strong>
           </span>
-          <span aria-hidden="true" className="text-[#8a857d]">|</span>
+          <span aria-hidden="true" className="text-[#66635e]">|</span>
           <span>
             归档日期 <strong className="font-semibold text-[#141413] ml-1">{FA.reportDate}</strong>
           </span>

@@ -306,7 +306,7 @@ const QualitySpanOverlay: React.FC<{ config: PanelConfig }> = ({ config }) => {
 };
 
 const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
-  <div className="flex flex-col py-4 lg:py-5 lg:px-4 first:lg:pl-0 last:lg:pr-0 min-w-0">
+  <div className="flex flex-col py-4 lg:py-5 min-w-0">
     {/* 面板标题与变动摘要 */}
     <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 mb-2">
       <div className="flex items-baseline gap-1.5">
@@ -539,7 +539,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
         "注：系统差错属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 [[40%]]。"
       )}
     >
-      <div className="grid grid-cols-1 lg:grid-cols-3 divide-y divide-[#ebe8e1] lg:divide-y-0 lg:divide-x lg:divide-[#ebe8e1] pt-2">
+      <div className="grid grid-cols-1 lg:grid-cols-3 divide-y divide-[#ebe8e1] lg:divide-y-0 lg:gap-x-7 pt-2">
         {panels.map((config) => (
           <DimensionComboPanel key={config.key} config={config} />
         ))}

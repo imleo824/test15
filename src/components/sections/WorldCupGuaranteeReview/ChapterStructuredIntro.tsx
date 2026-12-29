@@ -98,12 +98,12 @@ const StageBlock: React.FC<{
               isProblem || !children ? "border-b border-b-[#d6d3cc]" : ""
             } grid grid-cols-1 items-stretch ${
               block.points.length === 2
-                ? "md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]"
+                ? "md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-8 divide-[#ebe8e1]"
                 : block.points.length === 4
-                  ? "md:grid-cols-2 lg:grid-cols-4"
+                  ? "md:grid-cols-2 lg:grid-cols-4 md:gap-x-8"
                   : block.points.length === 5
-                    ? "md:grid-cols-3 lg:grid-cols-5"
-                    : "md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]"
+                    ? "md:grid-cols-3 lg:grid-cols-5 md:gap-x-6"
+                    : "md:grid-cols-3 divide-y md:divide-y-0 md:gap-x-8 divide-[#ebe8e1]"
             }`}
           >
             {block.points.map((pt, idx) => {
@@ -114,26 +114,14 @@ const StageBlock: React.FC<{
                     idx > 0 ? "border-t border-[#ebe8e1]" : ""
                   } ${
                     idx >= 2 ? "md:border-t md:border-t-[#ebe8e1]" : "md:border-t-0"
-                  } ${
-                    idx % 2 === 1
-                      ? "md:border-l md:border-l-[#ebe8e1] md:pl-6 md:pr-0"
-                      : "md:pl-0 md:pr-6"
-                  } lg:border-t-0 ${
-                    idx > 0 ? "lg:border-l lg:border-l-[#ebe8e1]" : "lg:border-l-0"
-                  } lg:px-5 lg:first:pl-0 lg:last:pr-0`
+                  } lg:border-t-0`
                 : isFive
                   ? `py-5 sm:py-6 flex flex-col gap-2 min-w-0 ${
                       idx > 0 ? "border-t border-[#ebe8e1]" : ""
                     } ${
                       idx >= 3 ? "md:border-t md:border-t-[#ebe8e1]" : "md:border-t-0"
-                    } ${
-                      idx % 3 !== 0 ? "md:border-l md:border-l-[#ebe8e1] md:pl-5" : "md:pl-0"
-                    } ${
-                      idx % 3 !== 2 ? "md:pr-5" : "md:pr-0"
-                    } lg:border-t-0 ${
-                      idx > 0 ? "lg:border-l lg:border-l-[#ebe8e1]" : "lg:border-l-0"
-                    } lg:px-4 lg:first:pl-0 lg:last:pr-0`
-                  : "py-5 sm:py-6 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col gap-2";
+                    } lg:border-t-0`
+                  : "py-5 sm:py-6 flex flex-col gap-2";
 
               return (
                 <div key={pt.label} className={cellClass}>
