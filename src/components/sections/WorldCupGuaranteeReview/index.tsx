@@ -118,7 +118,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-6.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "立足平台「[[收入 − 成本 − 损失]]」全局账本，向内简化复杂规则与流程、以[[系统为核心]]替代人工并压降跨地区综合成本，把人效提升转化为竞争对手拿不走的组织能力。"
+            "从客观环境与「[[收入 − 成本 − 损失]]」账本推导，当前最确定的是主抓[[节流]]——找准复杂规则与惯性盲区，以[[系统为核心]]分步替代人工，把人效练成竞争对手拿不走的能力。"
           )}
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">6.0</span>未来方向讨论

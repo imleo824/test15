@@ -99,9 +99,10 @@ const TOC_CHAPTERS: TocChapter[] = [
     title: "未来方向讨论",
     href: "#section-6.0",
     items: [
-      { code: "6.1", title: "经营判断：算清账本，明确确定性抓手", href: "#section-6.1" },
-      { code: "6.2", title: "问题拆解：复杂规则损耗与综合成本真相", href: "#section-6.2" },
-      { code: "6.3", title: "路径与实证：以系统为核心，人效即竞争力", href: "#section-6.3" },
+      { code: "6.1", title: "客观环境：损益构成与客源、人效现实", href: "#section-6.1" },
+      { code: "6.2", title: "方向选择：为何主抓节流与综合成本", href: "#section-6.2" },
+      { code: "6.3", title: "症结剖析：可优化点与认知惯性原因", href: "#section-6.3" },
+      { code: "6.4", title: "落地方向：以系统为核心，附风控实证", href: "#section-6.4" },
     ],
   },
 ];
