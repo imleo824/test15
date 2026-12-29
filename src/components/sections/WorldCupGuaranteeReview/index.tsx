@@ -8,6 +8,7 @@ import { SafetyComplianceSection } from "./SafetyComplianceSection";
 import { SystemAuditEvolutionSection } from "./SystemAuditEvolutionSection";
 import { AgentCloudShieldSection } from "./AgentCloudShieldSection";
 import { FuturePlansSection } from "./FuturePlansSection";
+import { BreakthroughDiscussionSection } from "./BreakthroughDiscussionSection";
 
 export const WorldCupGuaranteeReview: React.FC = () => {
   return (
@@ -111,6 +112,38 @@ export const WorldCupGuaranteeReview: React.FC = () => {
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">5.0</span>后续计划
         </ChapterTitle>
         <FuturePlansSection />
+      </section>
+
+      {/* 6.0 破局探讨 */}
+      <section id="section-6.0" className="report-chapter-block scroll-mt-18">
+        <ChapterTitle
+          lead="整套风控汇报收尾后，单列一个开放式探讨方向：面对存量市场与政策收紧的大环境，如何真正破局？"
+          note={
+            <ReportBubbleList
+              items={[
+                {
+                  code: "01",
+                  label: "章节定位",
+                  tone: "neutral",
+                  content: highlightNumbers(
+                    "本节为[[可讨论、可探讨的方向]]，不预设硬性减员数字，聚焦对齐思路与寻找根因。"
+                  ),
+                },
+                {
+                  code: "02",
+                  label: "核心命题",
+                  tone: "accent",
+                  content: highlightNumbers(
+                    "开源受限后唯有节流，关键在于先打破[[“依靠人的思维 / 靠堆人”]]，转向体系化与自动化。"
+                  ),
+                },
+              ]}
+            />
+          }
+        >
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">6.0</span>破局探讨
+        </ChapterTitle>
+        <BreakthroughDiscussionSection />
       </section>
     </div>
   );

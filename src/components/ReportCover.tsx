@@ -94,6 +94,16 @@ const TOC_CHAPTERS: TocChapter[] = [
       { code: "5.3", title: "持续更新", href: "#section-5.3" },
     ],
   },
+  {
+    code: "6.0",
+    title: "破局探讨",
+    href: "#section-6.0",
+    items: [
+      { code: "6.1", title: "现实约束：开源难，唯有节流", href: "#section-6.1" },
+      { code: "6.2", title: "精简切入点：先找根因，而非简单减员", href: "#section-6.2" },
+      { code: "6.3", title: "开放讨论：待共识的三个关键问题", href: "#section-6.3" },
+    ],
+  },
 ];
 
 const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
