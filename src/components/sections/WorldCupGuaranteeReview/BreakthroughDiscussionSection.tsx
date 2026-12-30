@@ -429,7 +429,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
           <div className="py-4 sm:py-5 space-y-2">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="text-[14px] font-bold text-[#141413]">
-                典型业务情景 · 多角色链路上的信息往返与等待环节
+                典型业务情景 · 多角色链路上的信息往返
               </span>
               <span className="text-[12.5px] text-[#52504c]">
                 典型情景示意，实际路径因事项而异
@@ -818,7 +818,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               </span>
             </div>
             <p className="text-[13.5px] text-[#52504c] leading-[1.68]">
-              先梳理高沟通流程与等待节点，再结合合规与损益判定规则存废；确需保留的评估系统替代或前置简化，并选取成熟场景小步试行迭代。
+              先梳理高沟通流程，再结合合规与损益判定规则存废；确需保留的评估系统替代或前置简化，并选取成熟场景小步试行迭代。
             </p>
           </div>
 
