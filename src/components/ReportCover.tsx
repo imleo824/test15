@@ -96,11 +96,11 @@ const TOC_CHAPTERS: TocChapter[] = [
   },
   {
     code: "6.0",
-    title: "潜在风险",
+    title: "潜在经营风险",
     href: "#section-6.0",
     items: [
-      { code: "6.1", title: "环境与风险：从损益账本识别可控风险点", href: "#section-6.1" },
-      { code: "6.2", title: "聚焦综合成本：沟通模型与系统化优化路径", href: "#section-6.2" },
+      { code: "6.1", title: "未来经营风险观察", href: "#section-6.1" },
+      { code: "6.2", title: "综合成本观察与优化思路", href: "#section-6.2" },
     ],
   },
 ];

@@ -114,10 +114,17 @@ export const WorldCupGuaranteeReview: React.FC = () => {
         <FuturePlansSection />
       </section>
 
-      {/* 6.0 潜在风险 */}
+      {/* 6.0 潜在经营风险 */}
       <section id="section-6.0" className="report-chapter-block scroll-mt-18">
-        <ChapterTitle>
-          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">6.0</span>潜在风险
+        <ChapterTitle
+          lead="在年度风控工作中，除了审核质量与业务损失，我们也观察到一些可能影响未来经营效率的现象，包括跨部门沟通、历史流程安排以及部分成本随业务规模增长而累积的情况。"
+          note={
+            <p className="text-[15px] sm:text-[16px] text-[#52504c] leading-[1.72]">
+              这些现象往往涉及多个业务环节，其实际影响需要结合各部门的业务背景和经营数据进一步判断。本章从风控日常观察出发，对可能的经营风险进行梳理，并提出若干供相关部门讨论的优化思路。
+            </p>
+          }
+        >
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">6.0</span>潜在经营风险
         </ChapterTitle>
         <BreakthroughDiscussionSection />
       </section>

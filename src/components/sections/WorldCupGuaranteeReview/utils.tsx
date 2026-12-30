@@ -173,6 +173,6 @@ export const FUTURE_PLAN_NODES = [
 ];
 
 export const BREAKTHROUGH_DISCUSSION_NODES = [
-  { label: "6.1 环境与风险", href: "#section-6.1" },
-  { label: "6.2 综合成本优化", href: "#section-6.2" },
+  { label: "6.1 未来经营风险观察", href: "#section-6.1" },
+  { label: "6.2 综合成本观察与优化思路", href: "#section-6.2" },
 ];
