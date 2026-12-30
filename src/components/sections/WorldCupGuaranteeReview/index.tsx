@@ -82,7 +82,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
         <SafetyComplianceSection />
       </section>
 
-      {/* 5.0 27目标计划 */}
+      {/* 5.0 年度计划 */}
       <section id="section-5.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead="会员云盾、代理云盾与信息安全基本框架已建成。"
@@ -109,22 +109,22 @@ export const WorldCupGuaranteeReview: React.FC = () => {
             />
           }
         >
-          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">5.0</span>27目标计划
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">5.0</span>年度计划
         </ChapterTitle>
         <FuturePlansSection />
       </section>
 
-      {/* 6.0 潜在经营风险 */}
+      {/* 6.0 潜在风险 */}
       <section id="section-6.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
-          lead="在年度风控工作中，除了审核质量与业务损失，我们也观察到一些可能影响未来经营效率的现象，包括跨部门沟通、历史流程安排以及部分成本随业务规模增长而累积的情况。"
+          lead="除审核质量与业务损失外，日常工作中也关注到影响经营效率的跨部门协作、历史流程与累积成本问题。"
           note={
             <p className="text-[15px] sm:text-[16px] text-[#52504c] leading-[1.72]">
-              这些现象往往涉及多个业务环节，其实际影响需要结合各部门的业务背景和经营数据进一步判断。本章从风控日常观察出发，对可能的经营风险进行梳理，并提出若干供相关部门讨论的优化思路。
+              本章基于风控观察梳理潜在风险，供相关部门结合实际共同评估与讨论优化思路。
             </p>
           }
         >
-          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">6.0</span>潜在经营风险
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">6.0</span>潜在风险
         </ChapterTitle>
         <BreakthroughDiscussionSection />
       </section>

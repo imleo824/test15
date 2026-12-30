@@ -775,28 +775,12 @@ export const BreakthroughDiscussionSection: React.FC = () => {
 
           </div>
 
-          {/* 情景延伸观察：规则存废与下游服务人力之间的因果关系 */}
-          <div className="py-3.5 text-[13.5px] leading-[1.68] text-[#262523]">
+          {/* 情景延伸观察：规则存废、下游服务人力与简化预期 */}
+          <div className="py-4 text-[13.5px] leading-[1.7] text-[#262523]">
             <span className="font-bold text-[#1a365d] mr-2">情景延伸观察：</span>
             {highlightNumbers(
-              "实际运行中，不少表面看似合理的规则为了落地与闭环，往往牵动前中后台协同承接，**最终可能出现几十上百人围绕相关规则与流程运转服务的情况**。若规则本身**未能带来正向增益甚至存在净损益**，首要评估的是**这些规则及流程是否应当存在**——源头若无存在必要，下游围绕其运转的大规模服务投入也将随之免除。"
+              "实际运行中，不少表面看似合理的规则为了落地与闭环，往往牵动前中后台协同承接，**最终可能出现几十上百人围绕相关规则与流程运转服务的情况**。若规则本身**未能带来正向增益甚至存在净损益**，首要评估的是**这些规则及流程是否应当存在**——剔除无增益规则或精简前置流程后，下游配套服务与沟通投入也有望同步缩减，实际效果待共同验证。"
             )}
-          </div>
-
-          {/* 中性等权双栏对照（不预设优劣结论） */}
-          <div className="py-4 grid grid-cols-1 md:grid-cols-2 gap-y-3 md:gap-x-10 text-[13.5px] leading-[1.64]">
-            <div className="flex items-baseline gap-2.5">
-              <span className="font-bold text-[#141413] shrink-0">现有模式延续</span>
-              <span className="text-[#52504c]">
-                即便单条规则看似合理，业务量增长仍可能持续固化跨环节人力、等待与协作成本。
-              </span>
-            </div>
-            <div className="flex items-baseline gap-2.5">
-              <span className="font-bold text-[#141413] shrink-0">评估取舍或简化后</span>
-              <span className="text-[#52504c]">
-                若剔除无增益规则或精简前置流程，下游配套服务与沟通投入有望同步缩减，实际效果待共同验证。
-              </span>
-            </div>
           </div>
         </div>
 

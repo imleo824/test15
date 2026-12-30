@@ -86,7 +86,7 @@ const TOC_CHAPTERS: TocChapter[] = [
   },
   {
     code: "5.0",
-    title: "27目标计划",
+    title: "年度计划",
     href: "#section-5.0",
     items: [
       { code: "5.1", title: "近期目标", href: "#section-5.1" },
@@ -96,7 +96,7 @@ const TOC_CHAPTERS: TocChapter[] = [
   },
   {
     code: "6.0",
-    title: "潜在经营风险",
+    title: "潜在风险",
     href: "#section-6.0",
     items: [
       { code: "6.1", title: "未来经营风险观察", href: "#section-6.1" },
