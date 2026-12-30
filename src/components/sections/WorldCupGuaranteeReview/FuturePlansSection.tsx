@@ -143,12 +143,6 @@ const emergingAiRisks: EmergingRiskRow[] = [
     riskFeature: "如 [[OpenAI Skydive]] 实时看屏操控键鼠，行为近真人、传统脚本检测易失效。",
     defenseGoal: "研究针对[[接管式操作]]的行为序列识别与反制思路。",
   },
-  {
-    code: "03",
-    title: "AI 自动化暴力破解与试探",
-    riskFeature: "借助 AI 识别验证码与人机校验，自动化开展[[撞库爆破、账号盗刷]]及高频试探。",
-    defenseGoal: "强化[[动态人机对抗与异常频次熔断]]，收紧登录与接口防护。",
-  },
 ];
 
 interface TargetLedgerRow {
@@ -865,18 +859,17 @@ export const FuturePlansSection: React.FC = () => {
         />
         <InterceptionScissorValidation />
 
-        <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-            {highlightNumbers(
-              "体系初成不代表一劳永逸，防御天然滞后于新手法，必须保持[[高频迭代]]。"
-            )}
-          </p>
-        </div>
+        {/* 攻防演进闭环：顶部同级展板标题 + 左侧 SVG 周期示意 + 中列四步迭代节奏 + 右列新型风险例证 */}
+        <div className="report-exhibit-band flex flex-col border-t border-t-[#141413] border-b border-b-[#141413] pt-5 sm:pt-6 bg-[#fcfcfb] tabular-nums">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pb-2.5 border-b border-[#ebe8e1]">
+            <h5 className="report-exhibit-title">
+              体系初成不代表一劳永逸：防御天然滞后于新手法，必须保持高频迭代。
+            </h5>
+          </div>
 
-        {/* 一、攻防演进闭环：左侧 SVG 周期示意 + 右侧四步结构化清单 */}
-        <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] grid grid-cols-1 lg:grid-cols-[minmax(0,430px)_minmax(0,1fr)] items-stretch tabular-nums">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.1fr)_minmax(0,1fr)] items-stretch">
           {/* 左：极简出版级闭环示意图 */}
-          <div className="py-6 sm:py-7 lg:pr-8 flex flex-col justify-between gap-4 border-b lg:border-b-0 lg:border-r border-[#eeebe4]">
+          <div className="py-6 sm:py-7 lg:pr-6 flex flex-col justify-between gap-4 border-b lg:border-b-0 lg:border-r border-[#eeebe4]">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-[13px] font-semibold text-[#52504c] tracking-[0.02em]">
                 攻防演进闭环
@@ -889,7 +882,7 @@ export const FuturePlansSection: React.FC = () => {
             <div className="flex-1 flex items-center justify-center py-2">
               <svg
                 viewBox="0 0 420 340"
-                className="w-full max-w-[390px] h-auto select-none"
+                className="w-full max-w-[350px] h-auto select-none"
                 role="img"
                 aria-label="风控攻防演进闭环：01 外部变化引发 02 规则滞后，依靠 03 高频更新驱动 04 防线重构，并持续回环校准下一轮变化。"
               >
@@ -1037,85 +1030,83 @@ export const FuturePlansSection: React.FC = () => {
             </div>
           </div>
 
-          {/* 右：四步结构化索引表 */}
-          <div className="divide-y divide-[#eeebe4] flex flex-col justify-center lg:pl-8 py-2">
+          {/* 中：四步结构化索引表 */}
+          <div className="divide-y divide-[#eeebe4] flex flex-col justify-center py-2 lg:px-6 border-b lg:border-b-0 lg:border-r border-[#eeebe4]">
             {iterationStages.map((stage) => (
               <div
                 key={stage.index}
-                className="py-5 grid grid-cols-[36px_minmax(0,1fr)] gap-x-3 items-baseline"
+                className="py-4 grid grid-cols-[28px_minmax(0,1fr)] gap-x-2.5 items-baseline"
               >
                 <span
-                  className={`text-[14px] font-bold tracking-tight ${
+                  className={`text-[13px] font-bold tracking-tight ${
                     stage.isFocus ? "text-[#1a365d]" : "text-[#66635e]"
                   }`}
                 >
                   {stage.index}
                 </span>
                 <div className="space-y-1">
-                  <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                     <h5
-                      className={`text-[16px] font-bold leading-snug ${
+                      className={`text-[15px] font-bold leading-snug ${
                         stage.isFocus ? "text-[#1a365d]" : "text-[#141413]"
                       }`}
                     >
                       {stage.title}
                     </h5>
-                    <span className="text-[13px] font-medium text-[#52504c]">
+                    <span className="text-[12.5px] font-medium text-[#52504c]">
                       {stage.summary}
                     </span>
                   </div>
-                  <p className="text-[14px] text-[#262523] leading-[1.64]">
+                  <p className="text-[13.5px] text-[#262523] leading-[1.6]">
                     {highlightNumbers(stage.detail)}
                   </p>
                 </div>
               </div>
             ))}
           </div>
-        </div>
 
-        {/* 二、典型例证：前瞻观察（标准 Booktabs 三线对照表：风险类型 / 攻击特征 / 应对方向） */}
-        <div className="report-module-stack pt-2 tabular-nums">
-          <ReportSubsectionHeader
-            title="前瞻观察 · AI 新型风险类型"
-            rightContent={
-              <span className="text-[12.5px] font-medium text-[#52504c]">
-                外部技术演进倒逼防御迭代
-              </span>
-            }
-          />
+          {/* 右：前瞻观察 · AI 新型风险例证 */}
+          <div className="py-6 sm:py-7 lg:pl-6 flex flex-col justify-between gap-4">
+            <div className="flex flex-col gap-3">
+              <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#eeebe4]">
+                <span className="text-[13px] font-semibold text-[#52504c] tracking-[0.02em]">
+                  前瞻观察 · AI 新型风险例证
+                </span>
+                <span className="text-[12px] text-[#66635e] shrink-0">
+                  持续演进
+                </span>
+              </div>
 
-          <div className="report-exhibit-band overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
-            <table className="w-full min-w-[680px] border-collapse text-left text-[14px]">
-              <thead>
-                <tr className="border-b border-[#141413] text-[13px] font-semibold tracking-[0.03em] text-[#52504c]">
-                  <th className="py-2.5 pl-0 pr-4 w-[28%]">风险类型</th>
-                  <th className="py-2.5 px-4 w-[36%]">攻击特征与演进机制</th>
-                  <th className="py-2.5 pl-4 pr-0 w-[36%]">应对方向</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#eeebe4]">
+              <div className="divide-y divide-[#eeebe4]">
                 {emergingAiRisks.map((risk) => (
-                  <tr key={risk.code}>
-                    <td className="py-4 pl-0 pr-4 align-top">
-                      <div className="grid grid-cols-[26px_minmax(0,1fr)] gap-x-1.5 items-baseline">
-                        <span className="text-[13px] font-bold text-[#1a365d]">
-                          {risk.code}
-                        </span>
-                        <span className="text-[15px] font-bold text-[#141413] leading-snug">
-                          {risk.title}
-                        </span>
-                      </div>
-                    </td>
-                    <td className="py-4 px-4 align-top text-[#262523] leading-[1.64]">
+                  <div key={risk.code} className="py-3.5 first:pt-1 space-y-2">
+                    <div className="grid grid-cols-[24px_minmax(0,1fr)] gap-x-1.5 items-baseline">
+                      <span className="text-[13px] font-bold text-[#1a365d]">
+                        {risk.code}
+                      </span>
+                      <h5 className="text-[14.5px] font-bold text-[#141413] leading-snug">
+                        {risk.title}
+                      </h5>
+                    </div>
+                    <p className="text-[13px] text-[#262523] leading-[1.6] pl-[30px]">
+                      <span className="font-semibold text-[#52504c]">特征：</span>
                       {highlightNumbers(risk.riskFeature)}
-                    </td>
-                    <td className="py-4 pl-4 pr-0 align-top text-[#141413] leading-[1.64]">
+                    </p>
+                    <p className="text-[13px] text-[#141413] leading-[1.6] pl-[30px]">
+                      <span className="font-semibold text-[#1a365d]">应对：</span>
                       {highlightNumbers(risk.defenseGoal)}
-                    </td>
-                  </tr>
+                    </p>
+                  </div>
                 ))}
-              </tbody>
-            </table>
+              </div>
+            </div>
+
+            <p className="pt-3 border-t border-[#eeebe4] text-[12.5px] text-[#52504c] leading-[1.58]">
+              {highlightNumbers(
+                "上述仅作当前例证；[[新型风险仍在不断涌现]]，防线更新不能停歇。"
+              )}
+            </p>
+          </div>
           </div>
         </div>
       </div>

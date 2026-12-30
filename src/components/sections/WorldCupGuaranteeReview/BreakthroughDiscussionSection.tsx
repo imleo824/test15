@@ -1,5 +1,6 @@
 import React from "react";
 import {
+  ReportBubbleList,
   ReportSectionHeader,
   SectionTrail,
 } from "../../ReportSections";
@@ -27,7 +28,7 @@ const riskObservationRows: RiskObservationRow[] = [
     relatedRole: "业绩",
     accentGroup: false,
     subDimension: "01 行业新 · 平台新",
-    subTag: "纯增量",
+    subTag: "纯新增量",
     observation:
       "受外部政策、舆论以及虚拟币、行业上下游周边营销服务严管等环境制约，**行业纯新增客户拓展难度上升**，在日常进件中占比相对有限。",
     potentialImpact:
@@ -48,7 +49,7 @@ const riskObservationRows: RiskObservationRow[] = [
     groupId: "revenue",
     dimensionTitle: "收入",
     accentGroup: false,
-    subDimension: "03 平台老",
+    subDimension: "03 平台老 · 多账号",
     subTag: "体系内循环",
     observation:
       "日常审核中观察到部分本体系老客**在多站点间反复开号或跨站参与活动**，部分涉及优惠套利。",
@@ -84,7 +85,7 @@ const riskObservationRows: RiskObservationRow[] = [
     groupId: "loss",
     groupSpan: 1,
     operator: "−",
-    dimensionTitle: "经营损失",
+    dimensionTitle: "损失",
     relatedRole: "风控",
     accentGroup: true,
     subDimension: "刷量与套利风险",
@@ -133,7 +134,7 @@ const relayStations = [
     stroke: "#8a867e",
     textColor: "#141413",
     problemTitle: "表面合理但易衍生人工配套",
-    problem: "不少规则初衷合理，但叠加例外与人工兜底后，往往需多层岗位协同承接才能跑通。",
+    problem: "叠加例外与人工兜底后，需多层岗位协同承接。",
     accent: false,
   },
   {
@@ -145,7 +146,7 @@ const relayStations = [
     stroke: "#1a365d",
     textColor: "#1a365d",
     problemTitle: "等待与解释过程较长",
-    problem: "遇到限制或需补充材料时，客户可能面临较长的等待与解释过程。",
+    problem: "触发限制或补件时，等待与解释周期偏长。",
     accent: true,
   },
   {
@@ -157,7 +158,7 @@ const relayStations = [
     stroke: "#141413",
     textColor: "#141413",
     problemTitle: "需进一步确认与授权",
-    problem: "涉及多方口径的特殊规则在一线缺少直接授权，通常需安抚后转传核实。",
+    problem: "特殊规则一线无授权，需安抚后转传核实。",
     accent: false,
   },
   {
@@ -169,7 +170,7 @@ const relayStations = [
     stroke: "#141413",
     textColor: "#141413",
     problemTitle: "跨部门信息确认耗时",
-    problem: "需要在前台诉求与后台核查间汇总补充信息，增加跨部门沟通时间。",
+    problem: "前后台反复汇总补信息，拉长跨组沟通耗时。",
     accent: false,
   },
   {
@@ -181,7 +182,7 @@ const relayStations = [
     stroke: "#1a365d",
     textColor: "#1a365d",
     problemTitle: "个案核对需投入工时",
-    problem: "个案核对与口径解释需风控、财务投入工时，可能挤占复杂风险及核心业务精力。",
+    problem: "个案核对耗费工时，易挤占核心业务精力。",
     accent: true,
     parallelPeers: [
       { label: "05 风控", sub: "核查风险并反馈" },
@@ -194,48 +195,38 @@ const discussionQuestions = [
   {
     code: "01",
     topic: "存在前提",
-    question:
-      "该规则及流程本身是否带来正向增益，还是并无增益甚至造成损益——首先应评估其是否应当存在（若不存在，下游配套人力亦随之免除）。",
+    question: "是不是本来就不应该存在？",
+    examples: [
+      {
+        outcome: "流程取消",
+        before: "核实款项是否真实到账，需由风控跨部门找财务人工确认。",
+        after: "本不应存在，已取消跨部门确认动作。",
+      },
+      {
+        outcome: "流程取消",
+        before: "大额额度代存，需由风控转交运营、再由运营向代理逐层核实。",
+        after: "本不应存在，已免除多环节往返核验。",
+      },
+    ],
     accent: false,
   },
   {
     code: "02",
-    topic: "综合投入",
-    question: "对确需保留的规则，将各环节人力与时间投入合并核算，整体投入产出是否匹配？",
-    accent: false,
-  },
-  {
-    code: "03",
-    topic: "简化空间",
-    question: "在保留前提下，哪些跨环节转呈与重复确认可以通过规则前置或流程调整适度简化？",
-    accent: false,
-  },
-];
-
-const optimizationApproachSteps = [
-  {
-    code: "01",
-    title: "梳理现有流程",
-    desc: "梳理高沟通事项及各环节实际流转路径，明确主要等待与人力密集节点。",
-    accent: false,
-  },
-  {
-    code: "02",
-    title: "先判规则存废",
-    desc: "结合历史背景、合规要求与实际损益，先评估规则是否应继续存在，再定保留环节。",
-    accent: false,
-  },
-  {
-    code: "03",
-    title: "评估简化方案",
-    desc: "对确认保留的规则，结合可行性与投入评估说明前置或工具辅助等简化方式。",
-    accent: false,
-  },
-  {
-    code: "04",
-    title: "小步试行调整",
-    desc: "选择条件成熟场景先行试行，并根据运行效果与反馈调整。",
-    accent: false,
+    topic: "系统替代",
+    question: "必须存在是否可系统替代？",
+    examples: [
+      {
+        outcome: "系统替代",
+        before: "扣款需风控人工发群，下分组等待申请、测算后再手工录入执行。",
+        after: "已全面自动化处理，替代人工传话、测算与手工录入。",
+      },
+      {
+        outcome: "系统替代",
+        before: "体育内嵌玩非体育输光后未自动解锁，产生大量人工解锁申请。",
+        after: "系统识别输光后自动解锁，压降约 15%–20% 无效单。",
+      },
+    ],
+    accent: true,
   },
 ];
 
@@ -252,34 +243,34 @@ export const BreakthroughDiscussionSection: React.FC = () => {
         <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
           {/* 简化经营分析框架表头说明 */}
           <div className="py-4 border-b border-[#d6d3cc] flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 tabular-nums">
-            <div className="text-[16px] sm:text-[17px] font-bold text-[#141413]">
-              <span>简化经营分析框架：净收益</span>
-              <span className="mx-2 text-[#66635e] font-normal">=</span>
-              <span>收入</span>
-              <span className="mx-2 text-[#66635e] font-normal">−</span>
-              <span className="text-[#1a365d]">成本</span>
-              <span className="text-[13.5px] font-medium text-[#1a365d] ml-1">（综合成本 ＋ 红利成本）</span>
-              <span className="mx-2 text-[#1a365d] font-normal">−</span>
-              <span className="text-[#1a365d]">经营损失</span>
+            <div className="text-[16px] sm:text-[17px] font-bold text-[#141413] leading-relaxed">
+              <span>简化经营分析框架：</span>
+              <span className="whitespace-nowrap">净收益</span>
+              <span className="mx-1.5 text-[#66635e] font-normal">=</span>
+              <span className="whitespace-nowrap">收入</span>
+              <span className="mx-1.5 text-[#66635e] font-normal">−</span>
+              <span className="whitespace-nowrap text-[#1a365d]">
+                成本
+                <span className="text-[13px] font-medium ml-1">（综合成本 ＋ 红利成本）</span>
+              </span>
+              <span className="mx-1.5 text-[#1a365d] font-normal">−</span>
+              <span className="whitespace-nowrap text-[#1a365d]">经营损失</span>
             </div>
             <span className="text-[12.5px] sm:text-[13px] text-[#52504c]">
               基于风控日常工作观察整理，具体经营影响待结合各部门数据核实
             </span>
           </div>
 
-          {/* 桌面端：四列分组矩阵（含关联部门角色） */}
+          {/* 桌面端：五列分组矩阵（观察维度 收入/成本/损失 独立成列） */}
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full border-collapse text-left text-[14.5px] tabular-nums">
               <thead>
                 <tr className="border-b border-[#141413] text-[13px] font-semibold text-[#52504c]">
-                  <th className="py-3 pl-0 pr-4 w-[20%]">观察维度</th>
-                  <th className="py-3 px-3 w-[13%]">关联部门角色</th>
-                  <th className="py-3 px-4 w-[35%]">
-                    风控关注到的现象 <span className="font-normal text-[#78736a]">（观察）</span>
-                  </th>
-                  <th className="py-3 pl-4 pr-0 w-[32%]">
-                    可能的经营影响 <span className="font-normal text-[#78736a]">（可能影响）</span>
-                  </th>
+                  <th className="py-3 pl-0 pr-3 w-[8.5%] whitespace-nowrap">观察维度</th>
+                  <th className="py-3 px-3 w-[16.5%]">细分维度</th>
+                  <th className="py-3 px-3 w-[9%] text-center whitespace-nowrap">关联角色</th>
+                  <th className="py-3 px-4 w-[35%]">风控关注到的现象</th>
+                  <th className="py-3 pl-4 pr-0 w-[31%]">可能的经营影响</th>
                 </tr>
               </thead>
               <tbody>
@@ -295,19 +286,21 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                           : "border-t border-[#ebe8e1]"
                       }
                     >
-                      <td className="py-4 pl-0 pr-4 align-top">
+                      {isGroupStart && (
+                        <td
+                          rowSpan={row.groupSpan}
+                          className={`py-4 pl-0 pr-3 align-middle border-r border-[#ebe8e1] text-[14px] font-bold whitespace-nowrap ${
+                            row.accentGroup ? "text-[#1a365d]" : "text-[#141413]"
+                          }`}
+                        >
+                          {row.operator && <span className="mr-1">{row.operator}</span>}
+                          {row.dimensionTitle}
+                        </td>
+                      )}
+
+                      <td className="py-4 px-3 align-top">
                         <div className="space-y-1">
-                          {isGroupStart && (
-                            <div
-                              className={`text-[13px] font-bold tracking-[0.02em] pb-0.5 ${
-                                row.accentGroup ? "text-[#1a365d]" : "text-[#52504c]"
-                              }`}
-                            >
-                              {row.operator && <span className="mr-1">{row.operator}</span>}
-                              {row.dimensionTitle}
-                            </div>
-                          )}
-                          <div className="text-[15.5px] font-bold text-[#141413] leading-snug">
+                          <div className="text-[15px] font-bold text-[#141413] leading-snug">
                             {row.subDimension}
                           </div>
                           <div className="text-[12.5px] font-medium text-[#66635e]">
@@ -319,7 +312,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                       {isGroupStart && (
                         <td
                           rowSpan={row.groupSpan}
-                          className="py-4 px-3 align-top border-l border-r border-[#ebe8e1] text-[13.5px] font-semibold leading-[1.6]"
+                          className="py-4 px-3 align-middle text-center border-l border-r border-[#ebe8e1] text-[13.5px] font-semibold leading-[1.6]"
                         >
                           <span className={row.accentGroup ? "text-[#1a365d]" : "text-[#141413]"}>
                             {row.relatedRole}
@@ -391,18 +384,37 @@ export const BreakthroughDiscussionSection: React.FC = () => {
       </div>
 
       {/* 独立承上启下高亮块：为什么聚焦综合成本 */}
-      <div className="my-2 border-l-[3px] border-[#1a365d] bg-[#f6f8fb] px-5 sm:px-6 py-4 sm:py-5 space-y-2">
+      <div className="my-1 border-l-[3px] border-[#1a365d] bg-[#fcfcfb] pl-5 sm:pl-6 py-2 space-y-2.5">
         <div className="text-[12.5px] font-bold tracking-[0.04em] text-[#1a365d]">
           为什么聚焦综合成本
         </div>
         <p className="text-[16px] sm:text-[17.5px] font-bold text-[#141413] leading-[1.58]">
           增量具有不确定性，但成本却是刚性、持续要付出的——针对成本做出合适优化，就能及时产生实际价值。
         </p>
-        <p className="text-[14px] text-[#52504c] leading-[1.66]">
-          {highlightNumbers(
-            "日常协作中涉及**多部门重复确认**的事项会随业务规模扩大累积时间与人力投入；下文 [[6.2]] 以综合成本为例展开观察并讨论优化思路，具体影响仍待结合各部门数据核实。"
-          )}
-        </p>
+        <ReportBubbleList
+          items={[
+            {
+              code: "01",
+              label: "流程冗余",
+              tone: "accent",
+              content: (
+                <>
+                  内部本身存在较多<strong className="font-semibold text-[#141413]">冗余业务流程</strong>，具备直接优化空间。
+                </>
+              ),
+            },
+            {
+              code: "02",
+              label: "人效对比",
+              tone: "accent",
+              content: (
+                <>
+                  横向行业对比客观看，整体<strong className="font-semibold text-[#141413]">人效水平</strong>具有提升空间。
+                </>
+              ),
+            },
+          ]}
+        />
       </div>
 
       {/* 6.2 应对思路（第二视觉中心：双向沟通链路图 ＋ 轻量结论与评估模块） */}
@@ -412,10 +424,9 @@ export const BreakthroughDiscussionSection: React.FC = () => {
           rightContent={<SectionTrail nodes={BREAKTHROUGH_DISCUSSION_NODES} currentIndex={1} />}
         />
 
-        {/* 视觉中心二：典型情景（双向链路图）＋ 精简双栏经营影响 */}
+        {/* 视觉中心二：典型情景（双向链路图）＋ 观察导语 */}
         <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] divide-y divide-[#d6d3cc]">
-          <div className="py-5 space-y-4">
-            {/* 标题附近前置情景限定说明 */}
+          <div className="py-4 sm:py-5 space-y-2">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="text-[14px] font-bold text-[#141413]">
                 典型业务情景 · 多角色链路上的信息往返与等待环节
@@ -424,11 +435,30 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                 典型情景示意，实际路径因事项而异
               </span>
             </div>
+            <p className="text-[13.5px] text-[#52504c] leading-[1.68]">
+              <span className="font-bold text-[#1a365d] mr-1">观察：</span>
+              {highlightNumbers(
+                "实际运行中，不少表面看似合理的规则为了落地与闭环，往往牵动前中后台协同承接，**最终可能出现几十上百人围绕相关规则与流程运转服务的情况**。若规则本身**未能带来正向增益甚至存在净损益**，首要评估的是**这些规则及流程是否应当存在**——剔除无增益规则或精简前置流程后，下游配套服务与沟通投入也有望同步缩减，实际效果待共同验证。"
+              )}
+            </p>
+          </div>
+
+          <div className="py-5 space-y-4">
 
             {/* 桌面端：高精度矢量链路（严格对齐下方 5 列 HTML 栏目：col 16.25% + gap 4.6875%） */}
-            <div className="hidden lg:block space-y-1">
+            <div className="hidden lg:block space-y-2">
+              <div className="flex items-center justify-end gap-5 text-[12px] text-[#52504c]">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-block w-4 h-[2.5px] bg-[#141413]" />
+                  去 · 逐级转呈
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-block w-4 h-[2.5px] bg-[#1a365d]" />
+                  回 · 逐级反馈
+                </span>
+              </div>
               <svg
-                viewBox="0 0 960 98"
+                viewBox="-1 0 962 98"
                 className="w-full h-auto block select-none"
                 role="img"
                 aria-label="典型沟通情景链路示意图：规则触发后在客户、客服维护、运营与并列的风控、财务之间双向确认"
@@ -774,68 +804,96 @@ export const BreakthroughDiscussionSection: React.FC = () => {
             </div>
 
           </div>
-
-          {/* 情景延伸观察：规则存废、下游服务人力与简化预期 */}
-          <div className="py-4 text-[13.5px] leading-[1.7] text-[#262523]">
-            <span className="font-bold text-[#1a365d] mr-2">情景延伸观察：</span>
-            {highlightNumbers(
-              "实际运行中，不少表面看似合理的规则为了落地与闭环，往往牵动前中后台协同承接，**最终可能出现几十上百人围绕相关规则与流程运转服务的情况**。若规则本身**未能带来正向增益甚至存在净损益**，首要评估的是**这些规则及流程是否应当存在**——剔除无增益规则或精简前置流程后，下游配套服务与沟通投入也有望同步缩减，实际效果待共同验证。"
-            )}
-          </div>
         </div>
 
-        {/* 轻量合一收束模块：左侧讨论依据 ＋ 右侧可选推进方式 */}
-        <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] bg-[#fcfcfb] divide-y divide-[#ebe8e1]">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,42%)_minmax(0,58%)] lg:divide-x divide-y lg:divide-y-0 divide-[#ebe8e1]">
-            {/* 左：讨论依据 */}
-            <div className="py-4 lg:pr-8 space-y-2.5">
-              <div className="text-[13.5px] font-bold text-[#141413]">
-                讨论依据 <span className="font-normal text-[#66635e] ml-1">· 可共同讨论的三个问题</span>
-              </div>
-              <dl className="divide-y divide-[#ebe8e1] text-[13.5px] leading-[1.62]">
-                {discussionQuestions.map((item) => (
-                  <div
-                    key={item.code}
-                    className="py-2.5 first:pt-1 last:pb-0 grid grid-cols-[84px_minmax(0,1fr)] gap-x-3 items-baseline"
-                  >
-                    <dt className="font-bold whitespace-nowrap text-[#141413]">
-                      <span className="text-[12px] mr-1 tabular-nums text-[#66635e]">
-                        {item.code}
-                      </span>
-                      {item.topic}
-                    </dt>
-                    <dd className="text-[#52504c]">{item.question}</dd>
-                  </div>
-                ))}
-              </dl>
+        {/* 并列模块二：优化评估框架（顶部整合推进路径 ＋ 下方双栏对照：01 存在前提 / 02 系统替代） */}
+        <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] divide-y divide-[#d6d3cc]">
+          <div className="py-4 sm:py-5 space-y-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="text-[14px] font-bold text-[#141413]">
+                优化评估
+              </span>
+              <span className="text-[12.5px] text-[#52504c]">
+                供跨部门联合评估参考
+              </span>
             </div>
-
-            {/* 右：可选推进方式 */}
-            <div className="py-4 lg:pl-8 space-y-2.5">
-              <div className="text-[13.5px] font-bold text-[#141413]">
-                可选推进方式 <span className="font-normal text-[#66635e] ml-1">· 可考虑的优化路径</span>
-              </div>
-              <ol className="divide-y divide-[#ebe8e1] text-[13.5px] leading-[1.62]">
-                {optimizationApproachSteps.map((step) => (
-                  <li
-                    key={step.code}
-                    className="py-2 first:pt-1 last:pb-0 grid grid-cols-[112px_minmax(0,1fr)] gap-x-3 items-baseline"
-                  >
-                    <span className="font-bold whitespace-nowrap text-[#141413]">
-                      <span className="text-[12px] mr-1 tabular-nums text-[#66635e]">
-                        {step.code}
-                      </span>
-                      {step.title}
-                    </span>
-                    <span className="text-[#52504c]">{step.desc}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
+            <p className="text-[13.5px] text-[#52504c] leading-[1.68]">
+              先梳理高沟通流程与等待节点，再结合合规与损益判定规则存废；确需保留的评估系统替代或前置简化，并选取成熟场景小步试行迭代。
+            </p>
           </div>
 
-          <div className="py-3 text-[12.5px] text-[#66635e] leading-[1.6]">
-            注：既有规则与流程多形成于特定历史阶段，背后通常有当时的合规、承诺与成本背景；具体是否调整及推进节奏，由业务、产品、财务、风控等相关部门共同评估决定。
+          <div className="divide-y divide-[#ebe8e1]">
+            <div className="pt-4 pb-5 space-y-3.5">
+              <div className="text-[13.5px] font-bold text-[#141413]">
+                讨论依据 <span className="font-normal text-[#66635e] ml-1">· 可共同讨论的两个问题</span>
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-2 lg:divide-x divide-y lg:divide-y-0 divide-[#ebe8e1]">
+                {discussionQuestions.map((item, idx) => (
+                  <div
+                    key={item.code}
+                    className={`space-y-2.5 text-[13.5px] leading-[1.62] ${
+                      idx === 0 ? "pb-5 lg:pb-0 lg:pr-8" : "pt-5 lg:pt-0 lg:pl-8"
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 leading-[1.5]">
+                      <span
+                        className={`text-[12px] font-bold tabular-nums shrink-0 ${
+                          item.accent ? "text-[#1a365d]" : "text-[#66635e]"
+                        }`}
+                      >
+                        {item.code}
+                      </span>
+                      <span className="font-bold text-[#141413] shrink-0">{item.topic}</span>
+                      <span className="text-[#c7c4bc] shrink-0" aria-hidden="true">·</span>
+                      <span className="text-[#262523] font-medium">{item.question}</span>
+                    </div>
+                    {item.examples && item.examples.length > 0 && (
+                      <div className="space-y-2.5 pt-1">
+                        {item.examples.map((example) => {
+                          const isSystem = example.outcome === "系统替代";
+                          return (
+                            <div
+                              key={example.before}
+                              className={`border-l-2 pl-3 pr-3 py-2.5 bg-[#f6f5f2] space-y-1.5 text-[12.5px] leading-[1.58] ${
+                                isSystem ? "border-[#1a365d]" : "border-[#141413]"
+                              }`}
+                            >
+                              <div className="grid grid-cols-[32px_minmax(0,1fr)] gap-x-1.5 items-baseline">
+                                <span className="font-semibold text-[#66635e]">原来</span>
+                                <span className="text-[#52504c]">{example.before}</span>
+                              </div>
+                              <div className="grid grid-cols-[32px_minmax(0,1fr)] gap-x-1.5 items-baseline">
+                                <span
+                                  className={`font-bold ${
+                                    isSystem ? "text-[#1a365d]" : "text-[#141413]"
+                                  }`}
+                                >
+                                  现在
+                                </span>
+                                <div className="text-[#141413] font-semibold leading-[1.6]">
+                                  <span
+                                    className={`inline-block align-baseline px-2 py-0.5 mr-2 text-[11.5px] font-bold tracking-[0.04em] leading-tight text-[#fcfcfb] ${
+                                      isSystem ? "bg-[#1a365d]" : "bg-[#141413]"
+                                    }`}
+                                  >
+                                    {example.outcome}
+                                  </span>
+                                  <span>{highlightNumbers(example.after)}</span>
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="py-3.5 text-[12.5px] text-[#66635e] leading-[1.62]">
+              注：既有规则与流程多形成于特定历史阶段，背后通常有当时的合规、承诺与成本背景；具体是否调整及推进节奏，由业务、产品、财务、风控等相关部门共同评估决定。
+            </div>
           </div>
         </div>
       </div>
