@@ -67,7 +67,7 @@ const riskObservationRows: RiskObservationRow[] = [
     observation:
       "部分规则与业务事项需要客户、客服、运营及风控、财务**多方重复沟通核对**，且涉及多地团队配套。",
     potentialImpact:
-      "业务规模扩大后，**跨环节协调耗时及场地、管理等综合成本**可能同步增加；此类隐性成本与效率投入**带来的业务增益有限，整体 ROI 偏低**。",
+      "**跨环节协调耗时及场地、管理等综合成本**可能同步增加；此类隐性成本与效率投入**带来的业务增益有限，整体 ROI 偏低**。",
   },
   {
     groupId: "cost",
@@ -76,7 +76,7 @@ const riskObservationRows: RiskObservationRow[] = [
     subDimension: "02 红利成本",
     subTag: "补贴结构与分层",
     observation:
-      "体验金、返水与活动补贴发放中，**不同价值客户群体的投入产出表现**与规则匹配度存在差异；同时可见部分客户**几乎不产生有效流水，通过对打、移分等方式套出补贴**，亦有客户账面虽为游戏负盈利，但**实际多为红利与返水消耗，未形成真实价值**。",
+      "不同价值客户群体的补贴回报与规则匹配度存在差异；部分客户**几乎不产生有效流水，通过对打、移分套出补贴**，亦有账面负盈利账户**实际多为红利与返水消耗，未形成真实价值**。",
     potentialImpact:
       "若补贴结构与客户分层匹配不够精细，**实际利润率可能受到一定影响**。",
   },
@@ -100,7 +100,7 @@ const mobileRiskGroups = [
   {
     groupId: "revenue",
     title: "+ 收入",
-    relatedRole: "推广、维护等",
+    relatedRole: "业绩",
     subtitle: "增量与来源结构",
     accent: false,
     items: riskObservationRows.filter((r) => r.groupId === "revenue"),
@@ -108,7 +108,7 @@ const mobileRiskGroups = [
   {
     groupId: "cost",
     title: "− 成本",
-    relatedRole: "所有职能",
+    relatedRole: "职能",
     subtitle: "综合成本与红利成本",
     accent: true,
     items: riskObservationRows.filter((r) => r.groupId === "cost"),
@@ -207,7 +207,7 @@ const discussionQuestions = [
     code: "03",
     topic: "必要性",
     question: "在现有业务条件下，哪些环节需要保留，哪些可以进一步简化？",
-    accent: true,
+    accent: false,
   },
 ];
 
@@ -226,15 +226,15 @@ const optimizationApproachSteps = [
   },
   {
     code: "03",
-    title: "评估简化与系统",
-    desc: "对具备条件事项评估简化前端规则或引入系统辅助判定的可行性。",
-    accent: true,
+    title: "评估简化方案",
+    desc: "结合可行性与投入，评估规则说明优化或工具辅助等简化方式。",
+    accent: false,
   },
   {
     code: "04",
     title: "小步试行调整",
-    desc: "选择条件成熟场景先行试行，并根据运行效果与业务反馈调整。",
-    accent: true,
+    desc: "选择条件成熟场景先行试行，并根据运行效果与反馈调整。",
+    accent: false,
   },
 ];
 
@@ -419,8 +419,8 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               <span className="text-[14px] font-bold text-[#141413]">
                 典型业务情景 · 多角色链路上的信息往返与等待环节
               </span>
-              <span className="text-[12px] text-[#52504c]">
-                以下为典型情景示意，实际参与角色、往返次数及耗时因具体业务事项而异
+              <span className="text-[12.5px] text-[#52504c]">
+                典型情景示意，实际路径因事项而异
               </span>
             </div>
 
@@ -774,33 +774,37 @@ export const BreakthroughDiscussionSection: React.FC = () => {
 
           </div>
 
-          {/* 一句话收束影响对比 */}
-          <div className="py-3.5 text-[13.5px] leading-[1.64] text-[#262523]">
-            <strong className="text-[#1a365d] mr-2">影响对照：</strong>
-            若延续现有模式，业务增长可能增加重复沟通与协作投入；若适度简化前置说明与流程，有望减少等待和重复投入。
+          {/* 中性等权双栏对照（不预设优劣结论） */}
+          <div className="py-4 grid grid-cols-1 md:grid-cols-2 gap-y-3 md:gap-x-10 text-[13.5px] leading-[1.64]">
+            <div className="flex items-baseline gap-2.5">
+              <span className="font-bold text-[#141413] shrink-0">现有模式延续</span>
+              <span className="text-[#52504c]">业务量增长可能增加重复确认、等待与协作投入。</span>
+            </div>
+            <div className="flex items-baseline gap-2.5">
+              <span className="font-bold text-[#141413] shrink-0">适度简化后</span>
+              <span className="text-[#52504c]">前置说明和流程简化可能减少重复沟通，实际效果有待验证。</span>
+            </div>
           </div>
         </div>
 
-        {/* 合一收束模块：左侧 3 个评估问题 ＋ 右侧 4 步参考路径 */}
-        <div className="border-t border-t-[#d6d3cc] border-b border-b-[#141413] bg-[#fcfcfb] divide-y divide-[#ebe8e1]">
+        {/* 轻量合一收束模块：左侧讨论依据 ＋ 右侧可选推进方式 */}
+        <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] bg-[#fcfcfb] divide-y divide-[#ebe8e1]">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,42%)_minmax(0,58%)] lg:divide-x divide-y lg:divide-y-0 divide-[#ebe8e1]">
-            {/* 左：评估什么 */}
+            {/* 左：讨论依据 */}
             <div className="py-4 lg:pr-8 space-y-2.5">
               <div className="text-[13.5px] font-bold text-[#141413]">
-                可共同讨论的三个问题
+                讨论依据 <span className="font-normal text-[#66635e] ml-1">· 可共同讨论的三个问题</span>
               </div>
-              <dl className="divide-y divide-[#ebe8e1] text-[13px] leading-[1.6]">
+              <dl className="divide-y divide-[#ebe8e1] text-[13.5px] leading-[1.62]">
                 {discussionQuestions.map((item) => (
                   <div
                     key={item.code}
-                    className="py-2.5 first:pt-1 last:pb-0 grid grid-cols-[78px_minmax(0,1fr)] gap-x-3 items-baseline"
+                    className="py-2.5 first:pt-1 last:pb-0 grid grid-cols-[84px_minmax(0,1fr)] gap-x-3 items-baseline"
                   >
-                    <dt
-                      className={`font-bold whitespace-nowrap ${
-                        item.accent ? "text-[#1a365d]" : "text-[#141413]"
-                      }`}
-                    >
-                      <span className="text-[11.5px] mr-1 tabular-nums">{item.code}</span>
+                    <dt className="font-bold whitespace-nowrap text-[#141413]">
+                      <span className="text-[12px] mr-1 tabular-nums text-[#66635e]">
+                        {item.code}
+                      </span>
                       {item.topic}
                     </dt>
                     <dd className="text-[#52504c]">{item.question}</dd>
@@ -809,23 +813,21 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               </dl>
             </div>
 
-            {/* 右：怎么推进 */}
+            {/* 右：可选推进方式 */}
             <div className="py-4 lg:pl-8 space-y-2.5">
               <div className="text-[13.5px] font-bold text-[#141413]">
-                可考虑的优化路径
+                可选推进方式 <span className="font-normal text-[#66635e] ml-1">· 可考虑的优化路径</span>
               </div>
-              <ol className="divide-y divide-[#ebe8e1] text-[13px] leading-[1.6]">
+              <ol className="divide-y divide-[#ebe8e1] text-[13.5px] leading-[1.62]">
                 {optimizationApproachSteps.map((step) => (
                   <li
                     key={step.code}
                     className="py-2 first:pt-1 last:pb-0 grid grid-cols-[112px_minmax(0,1fr)] gap-x-3 items-baseline"
                   >
-                    <span
-                      className={`font-bold whitespace-nowrap ${
-                        step.accent ? "text-[#1a365d]" : "text-[#141413]"
-                      }`}
-                    >
-                      <span className="text-[11.5px] mr-1 tabular-nums">{step.code}</span>
+                    <span className="font-bold whitespace-nowrap text-[#141413]">
+                      <span className="text-[12px] mr-1 tabular-nums text-[#66635e]">
+                        {step.code}
+                      </span>
                       {step.title}
                     </span>
                     <span className="text-[#52504c]">{step.desc}</span>
@@ -835,7 +837,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="py-3 text-[12px] text-[#66635e] leading-[1.6]">
+          <div className="py-3 text-[12.5px] text-[#66635e] leading-[1.6]">
             注：既有规则与流程多形成于特定历史阶段，背后通常有当时的合规、承诺与成本背景；具体是否调整及推进节奏，由业务、产品、财务、风控等相关部门共同评估决定。
           </div>
         </div>
