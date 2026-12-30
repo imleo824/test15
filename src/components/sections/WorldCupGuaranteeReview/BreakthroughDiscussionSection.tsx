@@ -1,66 +1,190 @@
 import React from "react";
 import { ReportSectionHeader, ReportSubmoduleHeader, SectionTrail } from "../../ReportSections";
 import { highlightNumbers, BREAKTHROUGH_DISCUSSION_NODES } from "./utils";
-import {
-  HEADCOUNT,
-  PER_CAPITA_ORDERS,
-  TIMING_METRICS,
-  QUALITY_METRICS,
-  ASSETS,
-} from "./reportMetrics";
 
-const spineStages = [
+interface PnlMatrixRow {
+  groupId: "revenue" | "cost" | "loss";
+  groupSpan?: number;
+  operator?: string;
+  groupName?: string;
+  owner?: string;
+  leverTag?: string;
+  accentGroup?: boolean;
+  subItem: string;
+  subTag: string;
+  riskFinding: string;
+  controllability: string;
+  actionHint: string;
+}
+
+const pnlMatrixRows: PnlMatrixRow[] = [
+  {
+    groupId: "revenue",
+    groupSpan: 3,
+    operator: "+",
+    groupName: "收入",
+    owner: "业绩部门",
+    leverTag: "开源路径",
+    accentGroup: false,
+    subItem: "01 行业新",
+    subTag: "纯增量",
+    riskFinding: "外部环境受大政策、国内舆论及出入境收紧制约，行业新增持续放缓、外部存量竞争日趋激烈，纯新客占比极有限，难成规模增量。",
+    controllability: "外部约束强 · 周期与空间不确定",
+    actionHint: "不宜单靠外部纯拉新作为主要抓手",
+  },
+  {
+    groupId: "revenue",
+    subItem: "02 行业老 · 平台新",
+    subTag: "存量迁移",
+    riskFinding: "熟悉行业机制、黏性偏弱，存量争夺激烈，可深挖的长期价值相对有限。",
+    controllability: "存量竞争烈 · 获客边际收益走低",
+    actionHint: "需警惕盲目补贴换取短期迁移",
+  },
+  {
+    groupId: "revenue",
+    subItem: "03 平台老",
+    subTag: "体系内循环",
+    riskFinding: "本体系老客在多平台反复开号寻找套利空间，无净增量且持续加重审核负荷。",
+    controllability: "内生识别可见 · 无净收入贡献",
+    actionHint: "减少无效内部消耗与重复优惠",
+  },
+  {
+    groupId: "cost",
+    groupSpan: 2,
+    operator: "−",
+    groupName: "成本",
+    owner: "所有部门 · 含风控",
+    leverTag: "节流路径",
+    accentGroup: true,
+    subItem: "01 综合成本",
+    subTag: "对应人效",
+    riskFinding: "对比行业竞争对手与其他主流平台，我方整体人力规模偏大、人均效能仍偏低，存在明显内生优化空间；且成本绝非“纯人头费”，人多并分散多地带来的场地、服务、管理乃至转移与签证等综合支出极高。",
+    controllability: "内部相对可控 · 降本收益成倍放大",
+    actionHint: "立体系、删冗环节，用系统替代人工（见 6.2 拆解）",
+  },
+  {
+    groupId: "cost",
+    accentGroup: true,
+    subItem: "02 红利成本",
+    subTag: "对应策略",
+    riskFinding: "核心在红利结构——给什么客户发、发多发少、甚至不发，属精细化策略，直接影响最终真实利润率。",
+    controllability: "策略弹性大 · 直接牵动利润率",
+    actionHint: "按客户价值精细分层投放，核算真实利润率",
+  },
+  {
+    groupId: "loss",
+    groupSpan: 2,
+    operator: "−",
+    groupName: "损失",
+    owner: "风控部门",
+    leverTag: "前文已详述 · 持续压降",
+    accentGroup: true,
+    subItem: "01 业绩刷子",
+    subTag: "防伪增量",
+    riskFinding: "通过刷量、多开或合谋套取补贴与业绩提成，表面拉高收入与单量，实质侵蚀净收益。",
+    controllability: "风控持续压降 · 详见 2.0–5.0",
+    actionHint: "打通前端策略与审核还原真实业绩（前文已展开）",
+  },
+  {
+    groupId: "loss",
+    accentGroup: true,
+    subItem: "02 玩家违规",
+    subTag: "防套利漏损",
+    riskFinding: "批量注册、代理打负及协议/AI 异常等违规获利，直接造成平台资金外流与红利漏损。",
+    controllability: "风控持续压降 · 详见 2.0–5.0",
+    actionHint: "会员/代理云盾、L0–L3 内控与 27 计划持续减损",
+  },
+];
+
+const relayStations = [
   {
     step: "01",
-    target: "#section-6.1",
-    tag: "客观环境",
-    title: "认清账本、客源与人效现状",
-    point: "存量新增受限、同行人效差距明显，且风控同时牵动成本与损失两端。",
+    role: "规则源头",
+    action: "设定复杂规则与例外",
+    boxX: 0,
+    fill: "#f5f3ef",
+    stroke: "#8a867e",
+    textColor: "#141413",
+    problemTitle: "源头不清 · 难以直判",
+    problem: "条款叠加、例外情形多，下游既看不懂，产品与系统也无法直接判定提示。",
+    accent: false,
   },
   {
     step: "02",
-    target: "#section-6.2",
-    tag: "方向选择",
-    title: "在开源节流中推导主抓节流",
-    point: "开源周期空间不确定；向内压降跨地综合成本与损失确定可控、立竿见影。",
+    role: "客户",
+    action: "正常使用触发限制",
+    boxX: 201,
+    fill: "#fcfcfb",
+    stroke: "#1a365d",
+    textColor: "#1a365d",
+    problemTitle: "用户体验不好",
+    problem: "面对“这不能、那不行、还要补这补那”，正常及潜力客户体验不好；套利者反而配合走完。",
     accent: true,
   },
   {
     step: "03",
-    target: "#section-6.3",
-    tag: "症结剖析",
-    title: "查清可优化点与惯性原因",
-    point: "复杂规则伤正常客户体验、养多地人力；破除“原来如此”，三维重估。",
+    role: "客服 / 维护",
+    action: "接单安抚 · 逐级上报",
+    boxX: 402,
+    fill: "#fcfcfb",
+    stroke: "#141413",
+    textColor: "#141413",
+    problemTitle: "难解释 · 无权处理",
+    problem: "面对特殊规则较难解释清楚，也缺少放行权限；多以转传沟通为主，需持续配人承接。",
+    accent: false,
   },
   {
     step: "04",
-    target: "#section-6.4",
-    tag: "落地方向",
-    title: "以系统为核心＋风控一年实证",
-    point: "立体系拆环节、删冗代人分步建；风控人降量稳指标全优，靠理念转变。",
+    role: "运营",
+    action: "汇总转单 · 跨组对接",
+    boxX: 603,
+    fill: "#fcfcfb",
+    stroke: "#141413",
+    textColor: "#141413",
+    problemTitle: "口径反复对齐",
+    problem: "较多精力消耗在派单跟进与跨组协调上，一定程度分散了客户经营与转化的精力。",
+    accent: false,
+  },
+  {
+    step: "05",
+    role: "风控 · 财务",
+    action: "逐笔核实 · 逐级回传",
+    boxX: 804,
+    fill: "#fcfcfb",
+    stroke: "#1a365d",
+    textColor: "#1a365d",
+    problemTitle: "耗费风控与财务人力",
+    problem: "人力较多消耗在规则解释、个案核查与账款核对上，挤占高风险识别及核心业务精力，推高多地综合成本。",
+    accent: true,
+    parallelPeers: [
+      { label: "05 风控", sub: "核查风险并回传" },
+      { label: "05 财务", sub: "核对账款并回传" },
+    ],
+  },
+];
+
+const inertiaAuditAxes = [
+  {
+    code: "01",
+    name: "有效性",
+    question: "放到今天条件下看，这条规则或配置是否还真能防范风险、产出实际价值？",
+    accent: false,
+  },
+  {
+    code: "02",
+    name: "综合 ROI",
+    question: "把跨地场地、服务、管理、签证与沟通耗时全算进去，投入产出还划不划算？",
+    accent: false,
+  },
+  {
+    code: "03",
+    name: "必要性",
+    question: "若以今天条件重新设计，这条规则、流转或人力配置是否仍有保留必要？",
     accent: true,
   },
 ];
 
-const trafficSources = [
-  {
-    code: "01",
-    type: "行业新",
-    detail: "受大政策、国内舆论及出入境收紧制约，纯新客占比极有限，难成规模增量。",
-  },
-  {
-    code: "02",
-    type: "行业老 · 平台新",
-    detail: "行业存量迁移客户熟悉机制、黏性偏弱，可深度挖掘的价值相对有限。",
-  },
-  {
-    code: "03",
-    type: "平台老",
-    detail: "本体系老客户在多平台反复开号寻找套利空间，无净增量且增审核压力。",
-  },
-];
-
-const systemSteps = [
+const systemMethodologySteps = [
   {
     code: "01",
     title: "立体系、拆环节",
@@ -70,7 +194,8 @@ const systemSteps = [
   {
     code: "02",
     title: "删不必要",
-    desc: "经有效性、ROI 与必要性重审，压根多余的规则和流转节点直接裁撤，不搬上系统。",
+    desc: "经有效性、综合 ROI 与必要性重审，压根多余的规则和流转节点直接裁撤，不搬上系统。",
+    accent: false,
   },
   {
     code: "03",
@@ -82,327 +207,579 @@ const systemSteps = [
     code: "04",
     title: "一步步推进建设",
     desc: "按高频痛点与可控度排出先后节奏，成熟一环替换一环，稳步完成能力切换。",
-  },
-];
-
-const proofMetrics = [
-  {
-    label: "在职人数显著压降",
-    main: `${HEADCOUNT.q1} → ${HEADCOUNT.q4} 人`,
-    sub: `较峰值 ${HEADCOUNT.peak} 人净减 ${HEADCOUNT.peak - HEADCOUNT.q4} 人（较 Q1 ${HEADCOUNT.netPct}）`,
-  },
-  {
-    label: "承接总单量平稳",
-    main: "约 488.5 万单 / 月",
-    sub: "全年总单量无明显缩水，同体量压力未减",
-    accent: true,
-  },
-  {
-    label: "效率与质量全面向好",
-    main: `差错率 ${QUALITY_METRICS.rateQ4.toFixed(3)}% · 时长 ${TIMING_METRICS.overallQ4.toFixed(2)} 分`,
-    sub: `差错率 ${QUALITY_METRICS.ratePct} · 差错额 ${QUALITY_METRICS.amountPct} · 时长 ${TIMING_METRICS.overallPct}`,
-    accent: true,
-  },
-  {
-    label: "人均产能与资产跃升",
-    main: `${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单/人`,
-    sub: `人均 ${PER_CAPITA_ORDERS.pct} · 规则 ${ASSETS.rulesQ4} 条 · 参数 ${ASSETS.paramsQ4} 项`,
+    accent: false,
   },
 ];
 
 export const BreakthroughDiscussionSection: React.FC = () => {
   return (
     <div id="section-breakthrough-discussion" className="report-chapter-content">
-      {/* 全章四步推演总览条 */}
-      <nav
-        aria-label="第六章四步推演主线"
-        className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:gap-x-6 divide-[#ebe8e1]"
-      >
-        {spineStages.map((s, idx) => (
-          <a
-            key={s.step}
-            href={s.target}
-            className={`group py-4 flex flex-col justify-between gap-1 no-underline ${
-              idx >= 2 ? "sm:border-t sm:border-[#ebe8e1] lg:border-t-0" : ""
-            }`}
-          >
-            <div className="flex items-baseline justify-between gap-2">
-              <span
-                className={`text-[12px] font-bold tracking-[0.02em] ${
-                  s.accent ? "text-[#1a365d]" : "text-[#52504c]"
-                }`}
-              >
-                {s.step} · {s.tag}
-              </span>
-              {idx < spineStages.length - 1 && (
-                <span className="hidden lg:inline text-[12px] text-[#78736a]" aria-hidden="true">→</span>
-              )}
-            </div>
-            <div
-              className={`text-[15px] font-bold leading-snug group-hover:text-[#1a365d] ${
-                s.accent ? "text-[#1a365d]" : "text-[#141413]"
-              }`}
-            >
-              {s.title}
-            </div>
-            <p className="text-[12.5px] text-[#52504c] leading-[1.55] mt-0.5">
-              {highlightNumbers(s.point)}
-            </p>
-          </a>
-        ))}
-      </nav>
-
-      {/* 6.1 第一部分：先分析客观环境 */}
+      {/* 6.1 环境与风险：从损益账本识别可控风险点 */}
       <div id="section-6.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="6.1 客观环境：平台损益结构、外部客源与同行对标"
+          title="6.1 环境与风险：从损益账本识别可控风险点"
           rightContent={<SectionTrail nodes={BREAKTHROUGH_DISCUSSION_NODES} currentIndex={0} />}
         />
 
-        <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] divide-y divide-[#d6d3cc]">
-          {/* 一、先摆清平台损益公式及部门权责 */}
-          <div className="py-4 sm:py-5 space-y-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 tabular-nums">
-              <div className="text-[15px] font-bold text-[#141413]">
-                <span>平台经营账本：净收益 = 收入</span>
-                <span className="text-[12.5px] font-normal text-[#52504c] ml-1">（业绩部门）</span>
-                <span className="mx-1.5 text-[#66635e]">−</span>
-                <span>成本</span>
-                <span className="text-[12.5px] font-normal text-[#52504c] ml-1">（所有部门 · 含风控）</span>
-                <span className="mx-1.5 text-[#1a365d]">−</span>
-                <span className="text-[#1a365d]">损失</span>
-                <span className="text-[12.5px] font-semibold text-[#1a365d] ml-1">（风控部门）</span>
-              </div>
-              <span className="text-[12.5px] font-semibold text-[#1a365d]">
-                风控既在成本盘中，又直接对应损失项
+        {/* 平台净收益损益风险拆解矩阵（Booktabs 分组矩阵） */}
+        <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
+          <div className="py-3.5 border-b border-[#d6d3cc] flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 tabular-nums">
+            <div className="text-[15.5px] font-bold text-[#141413]">
+              <span>平台经营账本：净收益</span>
+              <span className="mx-2 text-[#66635e] font-normal">=</span>
+              <span>收入</span>
+              <span className="text-[12.5px] font-normal text-[#52504c] ml-1">（三类客户来源）</span>
+              <span className="mx-2 text-[#66635e] font-normal">−</span>
+              <span className="text-[#1a365d]">成本</span>
+              <span className="text-[12.5px] font-normal text-[#1a365d] ml-1">（综合成本 ＋ 红利成本）</span>
+              <span className="mx-2 text-[#1a365d] font-normal">−</span>
+              <span className="text-[#1a365d]">损失</span>
+              <span className="text-[12.5px] font-semibold text-[#1a365d] ml-1">（业绩刷子 ＋ 玩家违规）</span>
+            </div>
+            <span className="text-[12px] font-semibold text-[#1a365d]">
+              风控贯穿三端：身处成本盘、守在损失端、替收入与红利去伪存真
+            </span>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[780px] border-collapse text-left text-[13px] tabular-nums">
+              <thead>
+                <tr className="border-b border-[#141413] text-[12px] font-semibold text-[#52504c]">
+                  <th className="py-2.5 pl-0 pr-4 w-[18%]">损益大项与归口</th>
+                  <th className="py-2.5 px-3 w-[17%]">核心构成</th>
+                  <th className="py-2.5 px-3 w-[38%]">客观现状与风险识别</th>
+                  <th className="py-2.5 pl-3 pr-0 w-[27%]">可控性与切入参考</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pnlMatrixRows.map((row, idx) => {
+                  const isGroupStart = Boolean(row.groupSpan);
+                  const isFirst = idx === 0;
+                  return (
+                    <tr
+                      key={`${row.groupId}-${row.subItem}`}
+                      className={
+                        isGroupStart && !isFirst
+                          ? "border-t border-[#141413]"
+                          : "border-t border-[#ebe8e1]"
+                      }
+                    >
+                      {row.groupSpan ? (
+                        <td
+                          rowSpan={row.groupSpan}
+                          className="py-3.5 pl-0 pr-4 align-top border-r border-[#ebe8e1]"
+                        >
+                          <div className="space-y-1">
+                            <div
+                              className={`text-[15.5px] font-bold leading-snug ${
+                                row.accentGroup ? "text-[#1a365d]" : "text-[#141413]"
+                              }`}
+                            >
+                              <span className="mr-1.5 text-[13.5px]">{row.operator}</span>
+                              {row.groupName}
+                            </div>
+                            <div className="text-[12px] font-semibold text-[#52504c]">
+                              {row.owner}
+                            </div>
+                            <div
+                              className={`text-[12px] font-bold pt-1 ${
+                                row.accentGroup ? "text-[#1a365d]" : "text-[#66635e]"
+                              }`}
+                            >
+                              {row.leverTag}
+                            </div>
+                          </div>
+                        </td>
+                      ) : null}
+
+                      <td className="py-3.5 px-3 align-top">
+                        <div className="font-bold text-[#141413] leading-snug">
+                          {row.subItem}
+                        </div>
+                        <div
+                          className={`text-[11.5px] font-semibold mt-0.5 ${
+                            row.accentGroup ? "text-[#1a365d]" : "text-[#66635e]"
+                          }`}
+                        >
+                          {row.subTag}
+                        </div>
+                      </td>
+
+                      <td className="py-3.5 px-3 align-top text-[#262523] leading-[1.6]">
+                        {row.riskFinding}
+                      </td>
+
+                      <td className="py-3.5 pl-3 pr-0 align-top leading-[1.58]">
+                        <div
+                          className={`font-semibold ${
+                            row.accentGroup ? "text-[#1a365d]" : "text-[#141413]"
+                          }`}
+                        >
+                          {row.controllability}
+                        </div>
+                        <div className="text-[12px] text-[#52504c] mt-0.5">
+                          {row.actionHint}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="py-3.5 border-t border-[#d6d3cc] space-y-1.5">
+            <p className="text-[13.5px] text-[#141413] leading-[1.64]">
+              <strong className="text-[#1a365d] mr-2">风险研判结论：</strong>
+              账本中的<span className="font-semibold text-[#141413]">损失端</span>（业绩刷子、玩家违规）如何持续压降已在前文 2.0–5.0 详述；相比结果难预估的外部开源，跨部门共担、当前更具确定优化空间的在于<span className="font-bold text-[#1a365d]">「− 成本 · 01 综合成本」</span>（下文 6.2 以常见沟通现象演示可优化空间及系统化改进路径）。
+            </p>
+            <p className="text-[12px] text-[#66635e] leading-[1.5]">
+              注：本账本聚焦经营弹性与可控性最大的核心大项，常规通道、服务器等固定基建支出未单列。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* 6.2 对应「− 成本 · 01 综合成本」：用一个常见现象展示可优化空间，并引出系统化优化路径 */}
+      <div id="section-6.2" className="report-module-stack scroll-mt-18">
+        <ReportSectionHeader
+          title="6.2 聚焦综合成本：沟通模型与系统化优化路径"
+          rightContent={<SectionTrail nodes={BREAKTHROUGH_DISCUSSION_NODES} currentIndex={1} />}
+        />
+
+        {/* 展示版块 A：统一“一去一回”角色链路模型 ＋ 现实常态 ＋ 源头参考 */}
+        <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] divide-y divide-[#d6d3cc]">
+          <div className="py-5 space-y-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="text-[14px] font-bold text-[#141413]">
+                对应账本「− 成本 · 01 综合成本」 · 以沟通模型这一常见现象为例
+              </span>
+              <span className="text-[12px] text-[#52504c]">
+                同一条角色链路上一去一回，直观展示综合成本的隐性优化空间
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:gap-x-8 divide-[#ebe8e1] text-[13.5px] leading-[1.6]">
-              <div className="py-2 md:py-0">
-                <span className="font-bold text-[#141413]">收入端（业绩部门）：</span>
-                <span className="text-[#52504c]">直接关联市场、运营等业绩部门，受外部流量与行业政策约束大。</span>
+            {/* 桌面端：高精度矢量链路（严格对齐下方 5 列 HTML 栏目：col 16.25% + gap 4.6875%） */}
+            <div className="hidden lg:block space-y-1">
+              <svg
+                viewBox="0 0 960 98"
+                className="w-full h-auto block select-none"
+                role="img"
+                aria-label="规则源头向客户，并在客户、客服维护、运营与并列的风控、财务同一角色链路上逐级往返沟通的模型图"
+              >
+                <defs>
+                  <marker
+                    id="relay-go-arrow"
+                    viewBox="0 0 10 10"
+                    refX="7.5"
+                    refY="5"
+                    markerWidth="6.2"
+                    markerHeight="6.2"
+                    orient="auto"
+                  >
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#141413" />
+                  </marker>
+                  <marker
+                    id="relay-back-arrow"
+                    viewBox="0 0 10 10"
+                    refX="7.5"
+                    refY="5"
+                    markerWidth="6.2"
+                    markerHeight="6.2"
+                    orient="auto"
+                  >
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1a365d" />
+                  </marker>
+                </defs>
+
+                {relayStations.map((st, idx) => {
+                  const centerX = st.boxX + 78;
+                  const nextX = st.boxX + 156;
+                  const gapEnd = nextX + 45;
+                  const isFirstEdge = idx === 0;
+                  const isMiddleEdge = idx === 1 || idx === 2;
+                  const isParallelSplitEdge = idx === 3;
+                  const isParallelNode = idx === 4;
+
+                  return (
+                    <g key={st.step}>
+                      {isParallelNode ? (
+                        <>
+                          {/* 上：05 风控 */}
+                          <rect
+                            x={st.boxX}
+                            y={4}
+                            width={156}
+                            height={34}
+                            fill="#fcfcfb"
+                            stroke="#1a365d"
+                            strokeWidth={1.5}
+                          />
+                          <text
+                            x={st.boxX + 11}
+                            y={25.5}
+                            fill="#1a365d"
+                            fontSize="13.5"
+                            fontWeight="700"
+                            fontFamily="var(--font-sans, sans-serif)"
+                          >
+                            05 风控
+                            <tspan fill="#52504c" fontSize="11.5" fontWeight="500">
+                              {" "}· 核查风险
+                            </tspan>
+                          </text>
+
+                          {/* 下：05 财务（与风控并列） */}
+                          <rect
+                            x={st.boxX}
+                            y={44}
+                            width={156}
+                            height={34}
+                            fill="#fcfcfb"
+                            stroke="#1a365d"
+                            strokeWidth={1.5}
+                          />
+                          <text
+                            x={st.boxX + 11}
+                            y={65.5}
+                            fill="#1a365d"
+                            fontSize="13.5"
+                            fontWeight="700"
+                            fontFamily="var(--font-sans, sans-serif)"
+                          >
+                            05 财务
+                            <tspan fill="#52504c" fontSize="11.5" fontWeight="500">
+                              {" "}· 核对账款
+                            </tspan>
+                          </text>
+                        </>
+                      ) : (
+                        <>
+                          <rect
+                            x={st.boxX}
+                            y={4}
+                            width={156}
+                            height={74}
+                            fill={st.fill}
+                            stroke={st.stroke}
+                            strokeWidth={st.accent ? 1.5 : 1.15}
+                          />
+                          <text
+                            x={st.boxX + 14}
+                            y={33}
+                            fill={st.textColor}
+                            fontSize="14.5"
+                            fontWeight="700"
+                            fontFamily="var(--font-sans, sans-serif)"
+                          >
+                            {st.step} {st.role}
+                          </text>
+                          <text
+                            x={st.boxX + 14}
+                            y={56}
+                            fill="#52504c"
+                            fontSize="12"
+                            fontWeight="500"
+                            fontFamily="var(--font-sans, sans-serif)"
+                          >
+                            {st.action}
+                          </text>
+                        </>
+                      )}
+
+                      {/* 向下映射刻度线，对接下方 5 列问题明细 */}
+                      <line
+                        x1={centerX}
+                        y1={78}
+                        x2={centerX}
+                        y2={98}
+                        stroke={st.accent ? "#1a365d" : "#b8b4ac"}
+                        strokeWidth="1.5"
+                      />
+
+                      {isFirstEdge && (
+                        <line
+                          x1={nextX + 4}
+                          y1={41}
+                          x2={gapEnd - 5}
+                          y2={41}
+                          stroke="#141413"
+                          strokeWidth="3"
+                          strokeLinecap="round"
+                          markerEnd="url(#relay-go-arrow)"
+                        />
+                      )}
+
+                      {isMiddleEdge && (
+                        <>
+                          <line
+                            x1={nextX + 4}
+                            y1={32}
+                            x2={gapEnd - 5}
+                            y2={32}
+                            stroke="#141413"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                            markerEnd="url(#relay-go-arrow)"
+                          />
+                          <line
+                            x1={gapEnd - 4}
+                            y1={50}
+                            x2={nextX + 5}
+                            y2={50}
+                            stroke="#1a365d"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                            markerEnd="url(#relay-back-arrow)"
+                          />
+                        </>
+                      )}
+
+                      {isParallelSplitEdge && (
+                        <>
+                          {/* 运营 ↔ 05 风控（并列上路） */}
+                          <line
+                            x1={nextX + 4}
+                            y1={14}
+                            x2={gapEnd - 5}
+                            y2={14}
+                            stroke="#141413"
+                            strokeWidth="2.8"
+                            strokeLinecap="round"
+                            markerEnd="url(#relay-go-arrow)"
+                          />
+                          <line
+                            x1={gapEnd - 4}
+                            y1={28}
+                            x2={nextX + 5}
+                            y2={28}
+                            stroke="#1a365d"
+                            strokeWidth="2.8"
+                            strokeLinecap="round"
+                            markerEnd="url(#relay-back-arrow)"
+                          />
+                          {/* 运营 ↔ 05 财务（并列下路） */}
+                          <line
+                            x1={nextX + 4}
+                            y1={54}
+                            x2={gapEnd - 5}
+                            y2={54}
+                            stroke="#141413"
+                            strokeWidth="2.8"
+                            strokeLinecap="round"
+                            markerEnd="url(#relay-go-arrow)"
+                          />
+                          <line
+                            x1={gapEnd - 4}
+                            y1={68}
+                            x2={nextX + 5}
+                            y2={68}
+                            stroke="#1a365d"
+                            strokeWidth="2.8"
+                            strokeLinecap="round"
+                            markerEnd="url(#relay-back-arrow)"
+                          />
+                        </>
+                      )}
+                    </g>
+                  );
+                })}
+              </svg>
+
+              {/* 精准对齐的 5 列开放式问题区（列宽 16.25% + 间距 4.6875% = SVG 几何 1:1） */}
+              <div className="grid grid-cols-5 gap-[4.6875%]">
+                {relayStations.map((st) => (
+                  <div
+                    key={st.step}
+                    className={`pt-2.5 border-t-[2px] space-y-1 ${
+                      st.accent ? "border-[#1a365d]" : "border-[#b8b4ac]"
+                    }`}
+                  >
+                    <div
+                      className={`text-[12.5px] font-bold leading-snug ${
+                        st.accent ? "text-[#1a365d]" : "text-[#141413]"
+                      }`}
+                    >
+                      {st.problemTitle}
+                    </div>
+                    <p className="text-[12.5px] text-[#52504c] leading-[1.6]">
+                      {highlightNumbers(st.problem)}
+                    </p>
+                  </div>
+                ))}
               </div>
-              <div className="py-2 md:py-0">
-                <span className="font-bold text-[#141413]">成本端（所有部门含风控）：</span>
-                <span className="text-[#52504c]">涵盖全平台各部门日常用人与运营投入，风控部门同样身处其中。</span>
-              </div>
-              <div className="py-2 md:py-0">
-                <span className="font-bold text-[#1a365d]">损失端（恰好对应风控）：</span>
-                <span className="text-[#141413]">套利与差错直接冲减净收益，风控在全局中起着不可替代的守门作用。</span>
-              </div>
+            </div>
+
+            {/* 移动端响应式竖向链路 */}
+            <div className="lg:hidden space-y-2.5">
+              {relayStations.map((st, idx) => {
+                const hasBidirectional = idx >= 1 && idx < relayStations.length - 1;
+                return (
+                  <div key={st.step} className="space-y-2">
+                    <div
+                      className={`p-3 border space-y-1.5 ${
+                        st.accent
+                          ? "border-[#1a365d] bg-[#fcfcfb]"
+                          : st.step === "01"
+                          ? "border-[#c7c4bc] bg-[#f5f3ef]"
+                          : "border-[#8a867e] bg-[#fcfcfb]"
+                      }`}
+                    >
+                      {"parallelPeers" in st && st.parallelPeers ? (
+                        <div className="grid grid-cols-2 gap-2.5">
+                          {st.parallelPeers.map((peer) => (
+                            <div
+                              key={peer.label}
+                              className="px-2.5 py-2 border border-[#1a365d]/60 bg-[#fcfcfb]"
+                            >
+                              <div className="text-[13.5px] font-bold text-[#1a365d]">
+                                {peer.label}
+                              </div>
+                              <div className="text-[11.5px] text-[#52504c] mt-0.5">
+                                {peer.sub}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span
+                            className={`text-[14px] font-bold ${
+                              st.accent ? "text-[#1a365d]" : "text-[#141413]"
+                            }`}
+                          >
+                            {st.step} {st.role}
+                          </span>
+                          <span className="text-[12px] text-[#52504c]">{st.action}</span>
+                        </div>
+                      )}
+                      <div className="pt-1.5 border-t border-[#ebe8e1] text-[12.5px] leading-[1.58]">
+                        <span
+                          className={`font-bold mr-1.5 ${
+                            st.accent ? "text-[#1a365d]" : "text-[#141413]"
+                          }`}
+                        >
+                          {st.problemTitle}：
+                        </span>
+                        <span className="text-[#52504c]">{st.problem}</span>
+                      </div>
+                    </div>
+
+                    {idx < relayStations.length - 1 && (
+                      <div
+                        aria-hidden="true"
+                        className="flex items-center justify-center gap-5 py-0.5"
+                      >
+                        <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#141413]">
+                          <svg viewBox="0 0 12 22" className="w-3 h-5 block">
+                            <line x1="6" y1="1" x2="6" y2="14" stroke="#141413" strokeWidth="2.8" strokeLinecap="round" />
+                            <polygon points="1.5,13 6,21 10.5,13" fill="#141413" />
+                          </svg>
+                          {idx === 0 ? "规则触达" : "去 · 逐级上报"}
+                        </span>
+                        {hasBidirectional && (
+                          <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#1a365d]">
+                            <svg viewBox="0 0 12 22" className="w-3 h-5 block">
+                              <line x1="6" y1="8" x2="6" y2="21" stroke="#1a365d" strokeWidth="2.8" strokeLinecap="round" />
+                              <polygon points="1.5,9 6,1 10.5,9" fill="#1a365d" />
+                            </svg>
+                            回 · 逐级回传
+                          </span>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* 图例说明 */}
+            <div className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12px] text-[#52504c]">
+              <span className="inline-flex items-center gap-1.5">
+                <svg viewBox="0 0 24 12" className="w-5 h-2.5 shrink-0" aria-hidden="true">
+                  <line x1="1" y1="6" x2="15" y2="6" stroke="#141413" strokeWidth="2.8" strokeLinecap="round" />
+                  <polygon points="14,1 23,6 14,11" fill="#141413" />
+                </svg>
+                <span><strong className="text-[#141413]">去</strong>（逐级上报）</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <svg viewBox="0 0 24 12" className="w-5 h-2.5 shrink-0" aria-hidden="true">
+                  <line x1="9" y1="6" x2="23" y2="6" stroke="#1a365d" strokeWidth="2.8" strokeLinecap="round" />
+                  <polygon points="10,1 1,6 10,11" fill="#1a365d" />
+                </svg>
+                <span><strong className="text-[#1a365d]">回</strong>（逐级回传）</span>
+              </span>
+              <span className="text-[#66635e]">· 每多一次往返，客户多一轮等待，多地人力成本随之叠加</span>
             </div>
           </div>
 
-          {/* 二、再看外部客源现状 + 横向人效现实 */}
-          <div className="py-4 sm:py-5 space-y-3">
-            <div className="text-[13.5px] font-bold text-[#141413]">
-              外部存量市场三类客户来源（收入端拓展面临的现实限制）
+          {/* 一句话点明：不是个案，而是每时每刻都在发生 N 次的常态 */}
+          <div className="py-3.5 text-[13.5px] text-[#141413] leading-[1.64]">
+            <strong className="text-[#1a365d] mr-2">现实常态：</strong>
+            {highlightNumbers(
+              "这不是个案，而是真实存在、每时每刻都在发生的现象——[[1 条]]规则每天即可触发[[几百上千次]]一去一回；当扩展到 [[10 条]]、[[100 条]]同时运转时，每天便是 [[N 次]]叠加流转，容易在各环节逐步衍生出持续的跨地综合成本风险。"
+            )}
+          </div>
+
+          {/* 源头对照研判 */}
+          <div className="py-5 grid grid-cols-1 md:grid-cols-2 gap-y-4 md:gap-x-10 text-[13.5px] leading-[1.64]">
+            <div className="pt-2.5 border-t-[2px] border-[#d6d3cc] space-y-1">
+              <div className="font-bold text-[#141413]">延续现状的风险：下游持续承担冗余成本</div>
+              <p className="text-[#52504c]">
+                若源头规则与产品提示保持不变，下游仍需持续配人承接这 N 条规则产生的往返沟通，正常客户体验易受影响，综合成本也难以收敛。
+              </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:gap-x-8 divide-[#ebe8e1] text-[13px] leading-[1.6]">
-              {trafficSources.map((src) => (
-                <div key={src.code} className="py-2 md:py-0 space-y-1">
-                  <div className="font-bold text-[#141413]">
-                    <span className="text-[#1a365d] mr-1.5 tabular-nums">{src.code}</span>
-                    {src.type}
+            <div className="pt-2.5 border-t-[2px] border-[#1a365d] space-y-1">
+              <div className="font-bold text-[#1a365d]">源头优化参考：下游冗余成本自然减少</div>
+              <p className="text-[#141413]">
+                {highlightNumbers(
+                  "去掉不必要的、精简必要的，并结合产品做得[[更清晰、更透明、更智能]]——源头理顺后，后续为服务这「[[N 条]]」规则产生的冗余成本及其他衍生风险，自然随之减少。"
+                )}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* 展示版块 B：惯性风险评估标尺（“原来就是这样”） */}
+        <div className="report-module-stack pt-1">
+          <ReportSubmoduleHeader
+            title="惯性风险评估 · 对“原来就是这样”的三维重审"
+            rightContent="存在不一定合理，建议以今天条件重新评估"
+          />
+
+          <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] divide-y divide-[#ebe8e1]">
+            <div className="py-3.5 text-[13.5px] text-[#262523] leading-[1.64]">
+              {highlightNumbers(
+                "日常较常听到“[[原来就是这样]]”、“[[原来就有这规则流程]]”、“[[原来就需要 50 个人]]”的反馈。从风险评估视角出发，存在不一定合理，建议以三把尺子重新审视："
+              )}
+            </div>
+            <div className="py-4 grid grid-cols-1 sm:grid-cols-3 gap-y-4 sm:gap-x-10 text-[13px] leading-[1.6]">
+              {inertiaAuditAxes.map((axis) => (
+                <div key={axis.code} className="space-y-1">
+                  <div
+                    className={`text-[14px] font-bold ${
+                      axis.accent ? "text-[#1a365d]" : "text-[#141413]"
+                    }`}
+                  >
+                    <span className="text-[12px] mr-1.5 tabular-nums">{axis.code}</span>
+                    {axis.name}
                   </div>
-                  <p className="text-[#52504c]">{src.detail}</p>
+                  <p className="text-[#52504c]">{axis.question}</p>
                 </div>
               ))}
             </div>
           </div>
-
-          <div className="py-3.5 text-[13.5px] text-[#262523] leading-[1.64]">
-            <strong className="text-[#1a365d] mr-2">内部横向对标现实：</strong>
-            相比行业竞争对手与其他主流平台，我方整体人数规模与人均效能目前仍偏低，具备明显的内生优化空间。
-          </div>
         </div>
-      </div>
 
-      {/* 6.2 第二部分：在客观环境挑战下，推导出主要选“节流” */}
-      <div id="section-6.2" className="report-module-stack scroll-mt-18">
-        <ReportSectionHeader
-          title="6.2 方向选择：为何在开源与节流之间主抓节流"
-          rightContent={<SectionTrail nodes={BREAKTHROUGH_DISCUSSION_NODES} currentIndex={1} />}
-        />
-
-        <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] border-collapse text-left text-[13.5px]">
-              <thead>
-                <tr className="border-b border-[#141413] text-[12.5px] font-semibold text-[#52504c]">
-                  <th className="py-2.5 pl-0 pr-4 w-[18%]">推演维度</th>
-                  <th className="py-2.5 px-4 w-[39%]">开源路径（向外部要增量）</th>
-                  <th className="py-2.5 pl-4 pr-0 w-[43%] text-[#1a365d] font-bold">
-                    节流路径（压降综合成本 · 守住风控损失）
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#eeebe4]">
-                <tr>
-                  <td className="py-3.5 pl-0 pr-4 align-top font-bold text-[#141413] whitespace-nowrap">
-                    确定性与周期
-                  </td>
-                  <td className="py-3.5 px-4 align-top text-[#52504c] leading-[1.62]">
-                    {highlightNumbers("受政策与存量结构制约，挑战大且[[周期多久、空间多少皆不确定]]。")}
-                  </td>
-                  <td className="py-3.5 pl-4 pr-0 align-top text-[#141413] leading-[1.62] border-l border-[#ebe8e1]">
-                    {highlightNumbers("完全可控、无需看外部脸色——[[做了立刻就有收益]]，不做便是每天发生的刚性支出。")}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 pl-0 pr-4 align-top font-bold text-[#141413] whitespace-nowrap">
-                    真实经营代价
-                  </td>
-                  <td className="py-3.5 px-4 align-top text-[#52504c] leading-[1.62]">
-                    拉新与活动投入回本慢，若前端体验与后端流失没控住，投入极易被摊薄。
-                  </td>
-                  <td className="py-3.5 pl-4 pr-0 align-top text-[#141413] leading-[1.62] border-l border-[#ebe8e1]">
-                    {highlightNumbers("成本绝不只是“纯人头费”——人多且分散不同地区，带来的[[场地、服务、管理乃至转移与签证]]等综合成本极高，节流收益成倍放大。")}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div className="py-3 border-t border-[#d6d3cc] text-[13.5px] font-medium text-[#141413]">
-            <strong className="text-[#1a365d] mr-2">推导结论：</strong>
-            外部开源高度不确定，内部既有明显人效差距、又背负高昂跨地综合成本，因此当下阶段必须优先主抓<span className="font-bold text-[#1a365d]">节流</span>（降综合成本 + 减风控损失）。
-          </div>
-        </div>
-      </div>
-
-      {/* 6.3 第三部分：怎么去节流？分析当前可优化的点及原因 */}
-      <div id="section-6.3" className="report-module-stack scroll-mt-18">
-        <ReportSectionHeader
-          title="6.3 症结剖析：当前可优化的点及背后原因"
-          rightContent={<SectionTrail nodes={BREAKTHROUGH_DISCUSSION_NODES} currentIndex={2} />}
-        />
-
-        <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] divide-y divide-[#d6d3cc]">
-          {/* 一、可优化点：复杂规则及流程造成的“内部高成本 + 正常用户体验不好” */}
-          <div className="py-5 space-y-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="text-[14px] font-bold text-[#141413]">
-                可优化点 · 存在复杂的规则及流程，同时拖累内部人效与外部用户体验
-              </span>
-              <span className="text-[12.5px] text-[#52504c]">以发红利体验金为例</span>
-            </div>
-
-            <div className="hidden md:block">
-              <svg
-                viewBox="0 0 960 130"
-                className="w-full h-auto block select-none"
-                role="img"
-                aria-label="复杂规则及流程引发客户不理解，客服运营风控来回转传解答链条"
-              >
-                <defs>
-                  <marker id="rule-arrow-muted" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M1 1.5 L6.5 4 L1 6.5" fill="none" stroke="#66635e" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" />
-                  </marker>
-                  <marker id="rule-arrow-return" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M1 1.5 L6.5 4 L1 6.5" fill="none" stroke="#1a365d" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" />
-                  </marker>
-                </defs>
-                <rect x="0" y="6" width="196" height="60" fill="#f5f3ef" stroke="#c7c4bc" strokeWidth="1.15" />
-                <text x="98" y="27" textAnchor="middle" fill="#52504c" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">01 规则与流程</text>
-                <text x="98" y="48" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">存在复杂红利等特殊规则</text>
-                <line x1="196" y1="36" x2="218" y2="36" stroke="#66635e" strokeWidth="1.25" markerEnd="url(#rule-arrow-muted)" />
-
-                <rect x="222" y="6" width="172" height="60" fill="#fcfcfb" stroke="#141413" strokeWidth="1.2" />
-                <text x="308" y="27" textAnchor="middle" fill="#66635e" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">02 体验受损</text>
-                <text x="308" y="48" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">客户不懂、需口头解释</text>
-                <line x1="394" y1="36" x2="416" y2="36" stroke="#66635e" strokeWidth="1.25" markerEnd="url(#rule-arrow-muted)" />
-
-                <rect x="420" y="6" width="164" height="60" fill="#fcfcfb" stroke="#66635e" strokeWidth="1.15" />
-                <text x="502" y="27" textAnchor="middle" fill="#66635e" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">03 前端承接</text>
-                <text x="502" y="48" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">客服 / 维护向上转交</text>
-                <line x1="584" y1="36" x2="606" y2="36" stroke="#66635e" strokeWidth="1.25" markerEnd="url(#rule-arrow-muted)" />
-
-                <rect x="610" y="6" width="148" height="60" fill="#fcfcfb" stroke="#66635e" strokeWidth="1.15" />
-                <text x="684" y="27" textAnchor="middle" fill="#66635e" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">04 中台流转</text>
-                <text x="684" y="48" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">运营跨组找风控</text>
-                <line x1="758" y1="36" x2="780" y2="36" stroke="#66635e" strokeWidth="1.25" markerEnd="url(#rule-arrow-muted)" />
-
-                <rect x="784" y="6" width="176" height="60" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.35" />
-                <text x="872" y="27" textAnchor="middle" fill="#1a365d" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">05 后端核实</text>
-                <text x="872" y="48" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">风控核查并回传</text>
-
-                <path d="M 872 66 L 872 104 L 308 104 L 308 70" fill="none" stroke="#1a365d" strokeWidth="1.4" strokeDasharray="5 3" markerEnd="url(#rule-arrow-return)" />
-                <rect x="338" y="92" width="504" height="24" fill="#fcfcfb" />
-                <text x="590" y="108" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  ↺ 原路回传（风控 → 运营 → 维护 / 客服 → 客户）：多部门高负荷流转，实际增量有限
-                </text>
-              </svg>
-            </div>
-
-            <div className="md:hidden text-[13px] text-[#52504c] leading-[1.6]">
-              复杂规则及流程 → 客户不懂体验不好 → 客服/维护 → 运营 → 风控核查 → 原路回传解答（多部门来回流转，实际增量有限）。
-            </div>
-
-            <div className="pt-3.5 border-t border-[#ebe8e1] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-10 divide-[#ebe8e1] text-[13.5px] leading-[1.64]">
-              <div className="py-2.5 md:py-0 space-y-1">
-                <div className="font-bold text-[#141413]">为什么服务了流程，还产生高人力与低 ROI？</div>
-                <p className="text-[#52504c]">
-                  为解释与适配这些复杂规则和流程，各部门不得不配专人来回对齐、充当“传话筒”；人多且分散各地，直接推高综合成本，实际净增量有限、ROI 偏低。
-                </p>
-              </div>
-              <div className="py-2.5 md:py-0 space-y-1">
-                <div className="font-bold text-[#1a365d]">发红利场景下，对两类客户究竟带来了什么效果？</div>
-                <p className="text-[#141413]">
-                  {highlightNumbers(
-                    "发钱送体验本为发展优质客户，但规则一复杂：[[套利刷子]]会为获利配合走完流程；而[[正常客户、有潜力的客户与非套利客户]]面对“这不能提、那不能提、还要补这补那”，整体体验明显不好。"
-                  )}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* 二、背后认知原因：存在不一定合理 */}
-          <div className="py-5 grid grid-cols-1 lg:grid-cols-[minmax(0,38%)_minmax(0,1fr)] gap-4 lg:gap-10 items-baseline">
-            <div className="space-y-1">
-              <div className="text-[12.5px] font-bold text-[#1a365d]">
-                认知原因 · 习惯了“原来如此”，忽视了存在不一定合理
-              </div>
-              <p className="text-[13.5px] text-[#262523] leading-[1.62]">
-                {highlightNumbers(
-                  "日常常见“[[原来就是这样]]”、“[[原来就有这规则流程]]”、“[[原来就需要 50 个人]]”的反馈。必须反过来深挖，按三把尺子重新评估："
-                )}
-              </p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-[13px] leading-[1.6] border-t border-[#ebe8e1] pt-3 lg:border-t-0 lg:pt-0">
-              <div>
-                <div className="font-bold text-[#141413]">01 有效性</div>
-                <p className="text-[#52504c]">放到今天看，是否还真能解决风险或产出价值？</p>
-              </div>
-              <div>
-                <div className="font-bold text-[#141413]">02 综合 ROI</div>
-                <p className="text-[#52504c]">把跨地场地、服务、管理与签证算进去划不划算？</p>
-              </div>
-              <div>
-                <div className="font-bold text-[#1a365d]">03 必要性</div>
-                <p className="text-[#52504c]">以今天条件重设，这条规则或配置是否压根不必存在？</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 6.4 第四部分：最终要往哪个方向做才能去节流？ */}
-      <div id="section-6.4" className="report-module-stack scroll-mt-18">
-        <ReportSectionHeader
-          title="6.4 落地方向：往哪做才能真正做到节流"
-          rightContent={<SectionTrail nodes={BREAKTHROUGH_DISCUSSION_NODES} currentIndex={3} />}
-        />
-
-        {/* 一、做法方向：以系统为核心，建体系、拆环节、分步取代人工 */}
+        {/* 展示版块 C：系统化优化路径 · 经三维重审后的四步推进方式 */}
         <div className="report-module-stack pt-1">
           <ReportSubmoduleHeader
-            title="核心方向 · 以系统为核心，建体系、拆环节、一步步建设替代"
-            rightContent="先去掉压根不必要的，再用系统接管必要的"
+            title="系统化方法 · 立体系拆环节、删冗余、分步建设"
+            rightContent="先精简非必要环节，再用系统承接必要环节"
           />
 
           <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:gap-x-7 divide-[#ebe8e1]">
-            {systemSteps.map((step, idx) => (
+            {systemMethodologySteps.map((step, idx) => (
               <div
                 key={step.code}
                 className={`py-4 sm:py-5 space-y-1.5 ${
@@ -418,63 +795,13 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                     <span className="text-[12.5px] mr-1.5 tabular-nums">{step.code}</span>
                     {step.title}
                   </span>
-                  {idx < systemSteps.length - 1 && (
+                  {idx < systemMethodologySteps.length - 1 && (
                     <span className="hidden lg:inline text-[12px] text-[#78736a]" aria-hidden="true">→</span>
                   )}
                 </div>
                 <p className="text-[13px] text-[#52504c] leading-[1.6]">{step.desc}</p>
               </div>
             ))}
-          </div>
-        </div>
-
-        {/* 二、内部实证：风控过去一年多已经跑通，靠的是理念转变 */}
-        <div className="report-module-stack pt-1">
-          <ReportSubmoduleHeader
-            title="风控实证 · 人数压降、单量不减、指标全向好，人效即拿不走的能力"
-            rightContent="实绩印证这条节流方向走得通"
-          />
-
-          <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] divide-y divide-[#d6d3cc] tabular-nums">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:gap-x-7 divide-[#ebe8e1]">
-              {proofMetrics.map((m, idx) => (
-                <div
-                  key={m.label}
-                  className={`py-4 sm:py-5 space-y-1 ${
-                    idx >= 2 ? "sm:border-t sm:border-[#ebe8e1] lg:border-t-0" : ""
-                  }`}
-                >
-                  <div className="text-[12.5px] font-semibold text-[#52504c]">{m.label}</div>
-                  <div
-                    className={`text-[17px] font-bold leading-snug ${
-                      m.accent ? "text-[#1a365d]" : "text-[#141413]"
-                    }`}
-                  >
-                    {m.main}
-                  </div>
-                  <div className="text-[12.5px] text-[#52504c] leading-[1.5]">
-                    {highlightNumbers(m.sub)}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="py-4 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-10 text-[13.5px] leading-[1.64]">
-              <div>
-                <div className="font-bold text-[#141413] mb-1">是如何做到的？——回到理念的转变</div>
-                <p className="text-[#52504c]">
-                  {highlightNumbers(
-                    `团队从 [[${HEADCOUNT.peak} 人]]降至 [[${HEADCOUNT.q4} 人]]，承接约 [[488.5 万单/月]]未见明显变化而指标全部变好，靠的正是理念转变：不唯拦截额堆人头，低风险交由云盾系统直出，简化冗余流转并固化为 [[${ASSETS.rulesQ4} 条]]规则与 [[${ASSETS.paramsQ4} 项]]参数。`
-                  )}
-                </p>
-              </div>
-              <div>
-                <div className="font-bold text-[#1a365d] mb-1">不是为了减员而减员，而是拿不走的竞争力</div>
-                <p className="text-[#141413]">
-                  只硬砍人数不理顺规则与系统，人力很快会反弹；提升人效真正体现的是体系清晰度与组织协同力，这才是所有其他平台拿不走、也比不了的核心竞争力。
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </div>

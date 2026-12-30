@@ -96,13 +96,11 @@ const TOC_CHAPTERS: TocChapter[] = [
   },
   {
     code: "6.0",
-    title: "未来方向讨论",
+    title: "潜在风险",
     href: "#section-6.0",
     items: [
-      { code: "6.1", title: "客观环境：损益构成与客源、人效现实", href: "#section-6.1" },
-      { code: "6.2", title: "方向选择：为何主抓节流与综合成本", href: "#section-6.2" },
-      { code: "6.3", title: "症结剖析：可优化点与认知惯性原因", href: "#section-6.3" },
-      { code: "6.4", title: "落地方向：以系统为核心，附风控实证", href: "#section-6.4" },
+      { code: "6.1", title: "环境与风险：从损益账本识别可控风险点", href: "#section-6.1" },
+      { code: "6.2", title: "聚焦综合成本：沟通模型与系统化优化路径", href: "#section-6.2" },
     ],
   },
 ];

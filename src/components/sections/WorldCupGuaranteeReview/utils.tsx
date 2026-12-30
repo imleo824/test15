@@ -173,8 +173,6 @@ export const FUTURE_PLAN_NODES = [
 ];
 
 export const BREAKTHROUGH_DISCUSSION_NODES = [
-  { label: "6.1 客观环境", href: "#section-6.1" },
-  { label: "6.2 方向选择", href: "#section-6.2" },
-  { label: "6.3 症结剖析", href: "#section-6.3" },
-  { label: "6.4 落地方向", href: "#section-6.4" },
+  { label: "6.1 环境与风险", href: "#section-6.1" },
+  { label: "6.2 综合成本优化", href: "#section-6.2" },
 ];

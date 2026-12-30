@@ -114,14 +114,10 @@ export const WorldCupGuaranteeReview: React.FC = () => {
         <FuturePlansSection />
       </section>
 
-      {/* 6.0 未来方向讨论 */}
+      {/* 6.0 潜在风险 */}
       <section id="section-6.0" className="report-chapter-block scroll-mt-18">
-        <ChapterTitle
-          lead={highlightNumbers(
-            "从客观环境与「[[收入 − 成本 − 损失]]」账本推导，当前最确定的是主抓[[节流]]——找准复杂规则与惯性盲区，以[[系统为核心]]分步替代人工，把人效练成竞争对手拿不走的能力。"
-          )}
-        >
-          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">6.0</span>未来方向讨论
+        <ChapterTitle>
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">6.0</span>潜在风险
         </ChapterTitle>
         <BreakthroughDiscussionSection />
       </section>
