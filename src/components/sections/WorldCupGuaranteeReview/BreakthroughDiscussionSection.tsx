@@ -132,8 +132,8 @@ const relayStations = [
     fill: "#f5f3ef",
     stroke: "#8a867e",
     textColor: "#141413",
-    problemTitle: "前置说明与判定有限",
-    problem: "条款叠加或存在例外时，产品与系统尚难完全覆盖，较易转入人工确认。",
+    problemTitle: "表面合理但易衍生人工配套",
+    problem: "不少规则初衷合理，但叠加例外与人工兜底后，往往需多层岗位协同承接才能跑通。",
     accent: false,
   },
   {
@@ -193,20 +193,21 @@ const relayStations = [
 const discussionQuestions = [
   {
     code: "01",
-    topic: "有效性",
-    question: "当前安排是否仍能满足原有业务目标？",
+    topic: "存在前提",
+    question:
+      "该规则及流程本身是否带来正向增益，还是并无增益甚至造成损益——首先应评估其是否应当存在（若不存在，下游配套人力亦随之免除）。",
     accent: false,
   },
   {
     code: "02",
     topic: "综合投入",
-    question: "将各环节的时间与资源投入合并考虑，是否存在改善空间？",
+    question: "对确需保留的规则，将各环节人力与时间投入合并核算，整体投入产出是否匹配？",
     accent: false,
   },
   {
     code: "03",
-    topic: "必要性",
-    question: "在现有业务条件下，哪些环节需要保留，哪些可以进一步简化？",
+    topic: "简化空间",
+    question: "在保留前提下，哪些跨环节转呈与重复确认可以通过规则前置或流程调整适度简化？",
     accent: false,
   },
 ];
@@ -215,19 +216,19 @@ const optimizationApproachSteps = [
   {
     code: "01",
     title: "梳理现有流程",
-    desc: "梳理高沟通事项及各环节实际流转路径，明确主要等待节点。",
+    desc: "梳理高沟通事项及各环节实际流转路径，明确主要等待与人力密集节点。",
     accent: false,
   },
   {
     code: "02",
-    title: "结合背景确认",
-    desc: "结合历史背景、合规要求与客户承诺，共同确认各环节必要性。",
+    title: "先判规则存废",
+    desc: "结合历史背景、合规要求与实际损益，先评估规则是否应继续存在，再定保留环节。",
     accent: false,
   },
   {
     code: "03",
     title: "评估简化方案",
-    desc: "结合可行性与投入，评估规则说明优化或工具辅助等简化方式。",
+    desc: "对确认保留的规则，结合可行性与投入评估说明前置或工具辅助等简化方式。",
     accent: false,
   },
   {
@@ -774,15 +775,27 @@ export const BreakthroughDiscussionSection: React.FC = () => {
 
           </div>
 
+          {/* 情景延伸观察：规则存废与下游服务人力之间的因果关系 */}
+          <div className="py-3.5 text-[13.5px] leading-[1.68] text-[#262523]">
+            <span className="font-bold text-[#1a365d] mr-2">情景延伸观察：</span>
+            {highlightNumbers(
+              "实际运行中，不少表面看似合理的规则为了落地与闭环，往往牵动前中后台协同承接，**最终可能出现几十上百人围绕相关规则与流程运转服务的情况**。若规则本身**未能带来正向增益甚至存在净损益**，首要评估的是**这些规则及流程是否应当存在**——源头若无存在必要，下游围绕其运转的大规模服务投入也将随之免除。"
+            )}
+          </div>
+
           {/* 中性等权双栏对照（不预设优劣结论） */}
           <div className="py-4 grid grid-cols-1 md:grid-cols-2 gap-y-3 md:gap-x-10 text-[13.5px] leading-[1.64]">
             <div className="flex items-baseline gap-2.5">
               <span className="font-bold text-[#141413] shrink-0">现有模式延续</span>
-              <span className="text-[#52504c]">业务量增长可能增加重复确认、等待与协作投入。</span>
+              <span className="text-[#52504c]">
+                即便单条规则看似合理，业务量增长仍可能持续固化跨环节人力、等待与协作成本。
+              </span>
             </div>
             <div className="flex items-baseline gap-2.5">
-              <span className="font-bold text-[#141413] shrink-0">适度简化后</span>
-              <span className="text-[#52504c]">前置说明和流程简化可能减少重复沟通，实际效果有待验证。</span>
+              <span className="font-bold text-[#141413] shrink-0">评估取舍或简化后</span>
+              <span className="text-[#52504c]">
+                若剔除无增益规则或精简前置流程，下游配套服务与沟通投入有望同步缩减，实际效果待共同验证。
+              </span>
             </div>
           </div>
         </div>
