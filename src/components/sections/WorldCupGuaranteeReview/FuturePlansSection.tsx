@@ -12,7 +12,6 @@ import {
   PER_CAPITA_ORDERS,
   TIMING_METRICS,
   QUALITY_METRICS,
-  ASSETS,
 } from "./reportMetrics";
 import { InterceptionScissorValidation } from "./InterceptionScissorValidation";
 
@@ -184,7 +183,7 @@ const fmtComma = (n: number) => n.toLocaleString("en-US");
 const PLAN_SEMANTIC_ITEMS = [
   { label: "基线（26 Q4 实绩）", color: ibcsColors.peak, shape: "rect" as const },
   { label: "季度目标（27 Q1–Q3）", color: ibcsColors.delta, shape: "rect" as const },
-  { label: "期末目标（27 Q4 · 改善 50%）", color: ibcsColors.targetStroke, shape: "target" as const },
+  { label: "期末目标（27 Q4 · 终极目标）", color: ibcsColors.targetStroke, shape: "target" as const },
 ];
 
 const targetDimensions: TargetDimensionBlock[] = [
@@ -263,60 +262,27 @@ const targetDimensions: TargetDimensionBlock[] = [
         metricName: "差错比例",
         unit: "%",
         base26Q4Value: QUALITY_METRICS.rateQ4.toFixed(3),
-        q1Value: "0.295",
-        q2Value: "0.253",
-        q3Value: "0.211",
-        q4Value: "0.169",
-        deltaValue: "-0.168pp",
-        changeValue: "-49.9%",
-        values: [QUALITY_METRICS.rateQ4, 0.295, 0.253, 0.211, 0.169],
+        q1Value: "0.284",
+        q2Value: "0.231",
+        q3Value: "0.178",
+        q4Value: "0.125",
+        deltaValue: "-0.212pp",
+        changeValue: "-62.9%",
+        values: [QUALITY_METRICS.rateQ4, 0.284, 0.231, 0.178, 0.125],
         goodWhen: "down",
       },
       {
         metricName: "差错金额",
-        unit: "百万",
+        unit: "百万/季",
         base26Q4Value: QUALITY_METRICS.amountQ4.toFixed(2),
-        q1Value: "7.09",
-        q2Value: "6.08",
-        q3Value: "5.06",
-        q4Value: "4.05",
-        deltaValue: "-4.05",
-        changeValue: "-50.0%",
-        values: [QUALITY_METRICS.amountQ4, 7.09, 6.08, 5.06, 4.05],
+        q1Value: "6.83",
+        q2Value: "5.55",
+        q3Value: "4.28",
+        q4Value: "3.00",
+        deltaValue: "-5.10",
+        changeValue: "-63.0%",
+        values: [QUALITY_METRICS.amountQ4, 6.83, 5.55, 4.28, 3.0],
         goodWhen: "down",
-      },
-    ],
-  },
-  {
-    index: "04",
-    title: "资产",
-    statusLabel: "向好",
-    metrics: [
-      {
-        metricName: "流程规则",
-        unit: "条",
-        base26Q4Value: String(ASSETS.rulesQ4),
-        q1Value: "59",
-        q2Value: "65",
-        q3Value: "72",
-        q4Value: "78",
-        deltaValue: "+26",
-        changeValue: "+50.0%",
-        values: [ASSETS.rulesQ4, 59, 65, 72, 78],
-        goodWhen: "up",
-      },
-      {
-        metricName: "风控参数",
-        unit: "项",
-        base26Q4Value: String(ASSETS.paramsQ4),
-        q1Value: "122",
-        q2Value: "135",
-        q3Value: "149",
-        q4Value: "162",
-        deltaValue: "+54",
-        changeValue: "+50.0%",
-        values: [ASSETS.paramsQ4, 122, 135, 149, 162],
-        goodWhen: "up",
       },
     ],
   },
@@ -477,7 +443,7 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
-              "以 [[26 Q4]] 期末实绩为基线，按 [[27 Q4]] 在原基础上整体改善 [[50%]] 测算并均摊至四个季度，确保[[人效、时长、质量与资产]]四大维度逐季持续向好。"
+              "以 [[26 Q4]] 期末实绩为基线，[[质量]]维度锚定 27 年末整体差错金额压降至 [[100 万/月]]（[[3.00 百万/季]]）、全盘稳守 [[0.5%]] 以下并推动人工同步压降，[[人效与时长]]按改善 [[50%]] 测算，均摊拆解至四个季度逐季向好。"
             )}
           </p>
         </div>
@@ -485,7 +451,7 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-exhibit-band space-y-2.5">
           <ReportDataSemanticsBar
             items={PLAN_SEMANTIC_ITEMS}
-            unitNote="% 表示相对幅度 · pp 表示比率差值（百分点）· 季度指标按全年改善 50% 均摊"
+            unitNote="% 表示相对幅度 · pp 表示比率差值（百分点）· 质量按 27 Q4 月均 100 万/月拆解，其余维度按改善 50% 均摊"
           />
           <div className="report-table-hint flex items-center justify-end text-[12px] text-[#66635e] lg:hidden print:hidden">
             ← 左右滑动查看完整明细 →
@@ -670,6 +636,18 @@ export const FuturePlansSection: React.FC = () => {
                 ))}
               </tbody>
             </table>
+          </div>
+          <div className="pt-1 space-y-1 text-[12.5px] text-[#52504c] leading-[1.6] tabular-nums">
+            <p>
+              {highlightNumbers(
+                "注 1（差错金额月均折算）：26 Q4 基线 8.10 百万/季（月均 [[270 万/月]]）→ 27 Q1 [[228 万/月]] → 27 Q2 [[185 万/月]] → 27 Q3 [[143 万/月]] → 27 Q4 终极目标 [[100 万/月]]（3.00 百万/季，累计 -63.0%）。"
+              )}
+            </p>
+            <p>
+              {highlightNumbers(
+                "注 2（差错比例口径说明）：全盘整体差错率在 26 Q4 已降至 [[0.337%]]（已低于 [[0.5%]] 阈值），但人工差错率仍为 [[0.788%]]；27 年在全盘稳守 0.5% 以下红线的同时，随直出升至 80% 及差错额压降 63%，整体差错率逐季收敛至 [[0.125%]]，同步推动人工差错率压降至 0.50% 以下。"
+              )}
+            </p>
           </div>
         </div>
 
