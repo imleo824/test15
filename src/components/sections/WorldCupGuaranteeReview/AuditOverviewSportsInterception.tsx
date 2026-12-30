@@ -14,15 +14,15 @@ interface RateShiftItem {
 }
 
 const SYSTEM_RATE_SHIFTS: RateShiftItem[] = [
-  { name: "B 系", q2: 6.61, q3: 6.69, deltaLabel: "+0.08pp", positive: true },
-  { name: "Y 系", q2: 5.97, q3: 6.07, deltaLabel: "+0.10pp", positive: true },
-  { name: "BW", q2: 5.89, q3: 6.01, deltaLabel: "+0.12pp", positive: true },
+  { name: "B 系", q2: 6.61, q3: 6.69, deltaLabel: "+0.08%", positive: true },
+  { name: "Y 系", q2: 5.97, q3: 6.07, deltaLabel: "+0.10%", positive: true },
+  { name: "BW", q2: 5.89, q3: 6.01, deltaLabel: "+0.12%", positive: true },
 ];
 
 const VENUE_RATE_SHIFTS: RateShiftItem[] = [
-  { name: "冠名场馆", q2: 6.59, q3: 6.70, deltaLabel: "+0.11pp", positive: true },
-  { name: "IM 场馆", q2: 6.24, q3: 6.13, deltaLabel: "-0.11pp", positive: false },
-  { name: "熊猫场馆", q2: 5.68, q3: 5.81, deltaLabel: "+0.13pp", positive: true },
+  { name: "冠名场馆", q2: 6.59, q3: 6.70, deltaLabel: "+0.11%", positive: true },
+  { name: "IM 场馆", q2: 6.24, q3: 6.13, deltaLabel: "-0.11%", positive: false },
+  { name: "熊猫场馆", q2: 5.68, q3: 5.81, deltaLabel: "+0.13%", positive: true },
 ];
 
 type SportsQuarterKey = "26 Q1" | "26 Q2" | "26 Q3" | "26 Q4";
@@ -265,9 +265,6 @@ export const AuditOverviewSportsInterception: React.FC = () => {
     };
   }, [annualSummary.grandTotal, selectedPeriod]);
 
-  const periodLabel =
-    selectedPeriod === "ALL" ? "26 Q1–Q4 全年累计" : selectedPeriod;
-
   return (
     <div id="section-audit-sports-interception" className="report-module-stack scroll-mt-18">
       {/* 精简指标与判据带 */}
@@ -277,21 +274,21 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             <div className="text-[14px] font-medium text-[#52504c]">全年累计 · 体育拦截（26 Q1–Q4 合计）</div>
             <div className="flex items-baseline gap-2.5">
               <strong className="text-[24px] sm:text-[28px] font-bold text-[#1a365d] leading-none">
-                {fmtAmt(annualSummary.grandTotal)} 万元
+                {fmtAmt(annualSummary.grandTotal)} w
               </strong>
               <span className="text-[13.5px] text-[#52504c]">
                 批量打水占 {fmtPct(annualSummary.catTotals[0], annualSummary.grandTotal)}
               </span>
             </div>
             <div className="text-[13.5px] text-[#52504c] pt-0.5">
-              Q3 峰值 13,870.01 万元 · Q4 回落至 11,140.00 万元
+              Q3 峰值 13,870.01 w · Q4 回落至 11,140.00 w
             </div>
           </div>
           <div className="py-4 md:py-0 space-y-1">
             <div className="text-[14px] font-medium text-[#52504c]">Q3 Top 3 站点集中度（4 / 6+9 / 8 站）</div>
             <div className="flex items-baseline gap-2.5">
               <strong className="text-[24px] sm:text-[28px] font-bold text-[#141413] leading-none">59.89%</strong>
-              <span className="text-[13.5px] text-[#52504c]">8,306.82 万元 · 4 站单站 37.94%</span>
+              <span className="text-[13.5px] text-[#52504c]">8,306.82 w · 4 站单站 37.94%</span>
             </div>
             <div className="text-[13.5px] text-[#52504c] pt-0.5">
               批量打水 + 打负/租卖号合计占 93.00%
@@ -301,15 +298,15 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             <div className="text-[14px] font-medium text-[#52504c]">综合体育拦截率演变（Q2 → Q3 → Q4）</div>
             <div className="flex items-baseline gap-2.5">
               <strong className="text-[24px] sm:text-[28px] font-bold text-[#1a365d] leading-none">6.32%</strong>
-              <span className="text-[13.5px] text-[#52504c]">Q2 6.50% → Q3 6.60% → Q4 -0.28pp</span>
+              <span className="text-[13.5px] text-[#52504c]">Q2 6.50% → Q3 6.60% → Q4 -0.28%</span>
             </div>
             <div className="text-[13.5px] text-[#52504c] pt-0.5">
-              各系别与场馆 Q2→Q3 环比控在 ±0.13pp 内
+              各系别与场馆 Q2→Q3 环比控在 ±0.13% 内
             </div>
           </div>
         </div>
         <p className="text-[15px] text-[#262523] leading-[1.72] pt-1">
-          {highlightNumbers("套利主要集中于盘口赔率差与小联赛；经批量排查并联动[[降额、降水、删单、扣款与禁用]]，Q2→Q3 各系别与场馆环比波动均控在 [[±0.13pp 以内]]。综合体育拦截率于 Q3 触及峰值 6.60% 后，随 Q4 C+B 策略上线及赔率收口回落至 [[6.32%]]。")}
+          {highlightNumbers("套利主要集中于盘口赔率差与小联赛；经批量排查并联动[[降额、降水、删单、扣款与禁用]]，Q2→Q3 各系别与场馆环比波动均控在 [[±0.13% 以内]]。综合体育拦截率于 Q3 触及峰值 6.60% 后，随 Q4 C+B 策略上线及赔率收口回落至 [[6.32%]]。")}
         </p>
       </div>
 
@@ -330,8 +327,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
 
       <div className="report-module-stack">
         <ReportSubmoduleHeader
-          title="附表 · 体育拦截分类与站点明细（26 Q1–Q4 季度值与全年累计 · 万元）"
-          rightContent="上表全季度汇总 · 下表分站点明细"
+          title="附表 · 体育拦截分类与站点明细"
         />
 
         {/* 附表 1：26 Q1–Q4 季度分类汇总 */}
@@ -460,7 +456,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         <div className="space-y-3 pt-2">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <span className="text-[14.5px] font-bold text-[#141413] tabular-nums">
-              分站点 × 分类拦截明细（{periodLabel} · 万元）
+              分站点 × 分类拦截明细
             </span>
             <div className="flex flex-wrap items-center gap-4 text-[13px] tabular-nums" role="tablist" aria-label="体育分站点明细季度切换">
               {SPORTS_PERIOD_TABS.map((tab) => {

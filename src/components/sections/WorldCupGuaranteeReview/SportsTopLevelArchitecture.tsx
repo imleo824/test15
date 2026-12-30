@@ -1,47 +1,8 @@
 import React from "react";
-import { ReportSubmoduleHeader, ReportSubsectionHeader, SectionTrail } from "../../ReportSections";
+import { ReportSubsectionHeader, SectionTrail } from "../../ReportSections";
 import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
 import { AuditOverviewSportsInterception } from "./AuditOverviewSportsInterception";
-import { highlightNumbers, SPECIAL_PROJECT_NODES } from "./utils";
-
-const sportsProcessRows = [
-  {
-    id: "01",
-    stage: "预警上标",
-    before: "缺少赛前预警与自动打标，依赖人工在群内零散报备",
-    now: "早盘/滚球抽水 8/10、限额提前分级；赛前 [[5/3/1h]] 盘口预警，提款前针对超额、野鸡等自动打标",
-  },
-  {
-    id: "02",
-    stage: "C 端策略",
-    before: "体育规则未细分，缺少跨站同场关联下注排查工具",
-    now: "拆出 13 条体育规则并上线「[[同局关联下注工具]]」：按同设备/IP/币址/手机/银行卡批量查跨站同场同玩法下注，识别跨站对冲与多号拆单集注",
-  },
-  {
-    id: "03",
-    stage: "B 端策略",
-    before: "缺实时百家赔比对与危险球延迟工具，赔率差和信号抢投难以捕获",
-    now: "直连 B 端接口加双工具核验：「[[优势赔率]]」每 3–5 秒比对百家赔识别赔率差套利；「[[卡危险球]]」按 5–10 秒延迟识别进球、红牌、点球及危险任意球抢投（进球占 79.06%）",
-  },
-  {
-    id: "04",
-    stage: "体育专审",
-    before: "体育单随机分派给普通审核员，误判与返工偏高",
-    now: "C+B 合并算分后定向派给[[体育小组专审]]（一审 20 / 二审 10 人），压降跨组转单与误判返工",
-  },
-  {
-    id: "05",
-    stage: "分级处置",
-    before: "仅做通过或拒绝二元处置，未区分正常体验与赔率/限额分级",
-    now: "低风险正常单[[直接放行]]并定期查赔率；套利与疑难单拒绝后按轻重执行[[降额、降水、删单、扣款或禁用]]",
-  },
-  {
-    id: "06",
-    stage: "操盘复盘",
-    before: "操盘调限额与审核脱节，误拦漏拦发现滞后、规则调整周期长",
-    now: "每日对照操盘复查误拦与漏拦，[[当日将新特征回写]]至 01–03 预警及 C/B 端规则",
-  },
-];
+import { SPECIAL_PROJECT_NODES } from "./utils";
 
 export const SportsTopLevelArchitecture: React.FC = () => {
   return (
@@ -53,7 +14,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "体育占 Q3 全网拦截额 [[46.60%]]（批量打水占体育拦截 83.44%），但缺赛前预警、跨站排查与实时赔率/危险球工具，随机派单误判返工高。",
+          summary: "过去系统[[几乎没有体育专项风控策略与流程]]，缺赛前预警与赔率比对能力；同时[[懂体育风控的人工很少]]，订单与普通单混派，识别准确度低且易出现误判与漏拦。",
           points: [],
         }}
         strategies={{
@@ -83,34 +44,18 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             {
               code: "05",
               label: "体育专审",
-              text: "落地[[体育小组专审]]（一审 20 / 二审 10 人），压降跨组转单与误判返工。",
+              text: "落地[[体育小组专审]]（一审 20 / 二审 10 人），由专岗人员集中审理，提升体育单研判准确度。",
             },
           ],
         }}
         outcomes={{
-          summary: "Q3 体育拦截 [[13,870.01 万元]]（批量打水占 83.44%，各系别与场馆环比波动控在 [[±0.13pp]] 内）；叠加 C+B 策略与降赔联动，Q4 体育拦截率由 6.60% 回落至 [[6.32%]]。",
+          summary: "建成集赛前预警、C+B 联合校验、体育小组专审与操盘复盘于一体的[[体育风控体系]]，全面覆盖打水、协议、出货对打、危险球等主流套利场景，[[违规体育下注很难绕过全环节防线]]。",
           points: [],
         }}
       />
 
-      {/* 阶段成果数据结果：体育拦截分析 */}
-      <AuditOverviewSportsInterception />
-
-      {/* 流程图画幅（先看流程架构，再查下方对照表） */}
+      {/* 流程图画幅 */}
       <div className="report-module-stack">
-        <ReportSubmoduleHeader
-          title="体育 C+B 审核流程与改造明细"
-          rightContent="01 预警上标 → 06 操盘复盘"
-        />
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-baseline justify-between gap-3 shrink-0">
-            <span className="text-[15px] font-semibold text-[#52504c] tracking-tight">
-              流程完善 · 体育小组专审 · 覆盖打水、协议、出货对打等体育主流场景
-            </span>
-          </div>
-
-        <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-4 lg:py-5">
-
         {/* 桌面端：1360x426 零交叉体育流程图（06 操盘复盘独立置于主流程下方） */}
         <div className="hidden lg:flex flex-1 items-center justify-center min-h-0">
           <svg
@@ -360,41 +305,9 @@ export const SportsTopLevelArchitecture: React.FC = () => {
           </div>
         </div>
       </div>
-      </div>
 
-      {/* 体育 C+B 六步流程改造明细对照表 */}
-      <div className="space-y-2.5">
-        <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413]">
-          <table className="w-full min-w-[720px] text-left border-collapse text-[14px]">
-            <thead>
-              <tr className="border-b border-b-[#141413] text-[13px] font-semibold tracking-[0.04em] text-[#52504c]">
-                <th className="py-2.5 pl-0 pr-3 w-[15%] whitespace-nowrap">核心流程</th>
-                <th className="py-2.5 px-3 w-[30%]">原来做法</th>
-                <th className="py-2.5 pl-3 pr-0 w-[55%]">现在机制</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#ebe8e1] tabular-nums">
-              {sportsProcessRows.map((row) => (
-                <tr key={row.id}>
-                  <td className="py-3.5 pl-0 pr-3 align-top font-bold text-[#141413] whitespace-nowrap">
-                    <span className="text-[#1a365d] font-semibold text-[13px] mr-1.5">
-                      {row.id}
-                    </span>
-                    {row.stage}
-                  </td>
-                  <td className="py-3.5 px-3 text-[#52504c] align-top leading-[1.64]">
-                    {highlightNumbers(row.before)}
-                  </td>
-                  <td className="py-3.5 pl-3 pr-0 text-[#141413] align-top leading-[1.64]">
-                    {highlightNumbers(row.now)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>      
-      </div>
-      </div>
+      {/* 阶段成果数据结果：体育拦截分析 */}
+      <AuditOverviewSportsInterception />
     </div>
   );
 };

@@ -419,7 +419,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="border-t border-[#ebe8e1] pt-3 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                `月均总单 488.5 万单 ÷ 期末总人数（含系统直出分流）；净减 [[${Math.abs(HEADCOUNT.netDelta)} 人]]后人均升至 [[${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]。`
+                `月均总单 488.5 w单 ÷ 期末总人数（含系统直出分流）；净减 [[${Math.abs(HEADCOUNT.netDelta)} 人]]后人均升至 [[${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]。`
               )}
             </p>
           </div>
@@ -433,7 +433,7 @@ export const PersonnelDistribution: React.FC = () => {
                   <span className="text-[#1a365d] font-semibold mr-1.5">03</span>绩效改革
                 </div>
                 <span className="text-[12.5px] font-medium text-[#52504c] whitespace-nowrap">
-                  全职协同
+                  末位淘汰
                 </span>
               </div>
               <div className="flex items-baseline gap-2.5 min-h-[42px]">
@@ -441,7 +441,7 @@ export const PersonnelDistribution: React.FC = () => {
                   按组考质效
                 </span>
                 <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap">
-                  改为团队共担
+                  赛马机制
                 </span>
               </div>
             </div>
@@ -475,7 +475,7 @@ export const PersonnelDistribution: React.FC = () => {
         {/* 2. 独立模块 A：图 1.1（左说明 + 右瀑布桥图） */}
         <div className="report-exhibit-band flex flex-col gap-3 min-w-0">
           <ReportSubmoduleHeader
-            title={`图 1.1 · 全年人员规模与用工结构演变（${HEADCOUNT.q1} → ${HEADCOUNT.q4} 人）`}
+            title={`图 1.1 · 全年人员规模与结构演变（${HEADCOUNT.q1} → ${HEADCOUNT.q4} 人）`}
             rightContent={
               <ReportChartLegend
                 compact
@@ -493,13 +493,13 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-start gap-3.5 tabular-nums">
               <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[13.5px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers(
-                  `统计口径为全员期末在职（场地全职 + 外包/远程）；综合成本预计下降约 [[500 万元/月]]，远程及外包清退后泄密面收窄。`
+                  `综合成本预计下降约 [[500 w/月]]，远程及外包清退后[[泄密面收窄]]。`
                 )}
               </p>
 
               <div className="pb-3 border-b border-[#ebe8e1] lg:min-h-[66px] flex flex-col justify-between">
                 <div className="text-[12.5px] font-medium text-[#52504c]">
-                  Q1 → Q4 全员在职净变动（期初 {HEADCOUNT.q1} → 期末 {HEADCOUNT.q4}）
+                  Q1 → Q4 全年在职净变动（期初 {HEADCOUNT.q1} → 期末 {HEADCOUNT.q4}）
                 </div>
                 <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
                   <strong className="text-[28px] font-bold text-[#1a365d] leading-none tracking-tight">
@@ -554,12 +554,7 @@ export const PersonnelDistribution: React.FC = () => {
         {/* 3. 独立模块 B：表 1.1（四个地区分布，重点强调 F 与 T 的人数变化） */}
         <div className="report-exhibit-band flex flex-col gap-3 min-w-0">
           <ReportSubmoduleHeader
-            title="表 1.1 · 四地人数分布（S / D / F / T）"
-            rightContent={
-              <span className="tabular-nums whitespace-nowrap">
-                S {HEADCOUNT.siteQ4.S} · D {HEADCOUNT.siteQ4.D} · F {HEADCOUNT.siteQ4.F} · T {HEADCOUNT.siteQ4.T} 人
-              </span>
-            }
+            title="表 1.1 · 四地人数分布"
           />
 
           <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[336px]">
@@ -567,7 +562,7 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-start gap-3.5 tabular-nums">
               <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[13.5px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers(
-                  `按 S、D、F、T 四个地区统计（Q4 合计 [[${HEADCOUNT.onsiteTotal.q4} 人]]）；重点跟踪 F、T 两地人数变化，说明我们已[[逐步完成人员转移]]，持续降低业务风险。`
+                  `已[[逐步完成人员转移以及合理分配]]，持续降低业务风险。`
                 )}
               </p>
 
@@ -583,7 +578,7 @@ export const PersonnelDistribution: React.FC = () => {
                     {ftDeltaPct}%
                   </span>
                   <span className="text-[12.5px] font-medium text-[#52504c]">
-                    占比 {ftShareQ1}% → {ftShareQ4}%（{ftShareDeltaPp}pp）
+                    占比 {ftShareQ1}% → {ftShareQ4}%（{ftShareDeltaPp}%）
                   </span>
                 </div>
               </div>

@@ -45,15 +45,15 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "会员云盾于 Q4 [[正式投用]]，人效、时长、质量、资产与灵活度五项维度均有改善；年度需求提报与上线数待补录。",
+    "会员云盾于[[Q4正式投用]]，实现[[人效、时长、质量、资产与灵活度]]五项维度均有改善。",
   points: [
     {
       label: "策略需求",
-      text: "覆盖 7×17 规则与策略调优 · 待补录",
+      text: "年累计提报 [[XX]] 个，上线 [[XX]] 个。",
     },
     {
       label: "安全需求",
-      text: "覆盖权限隔离、脱敏与留痕 · 待补录",
+      text: "年累计提报 [[XX]] 个，上线 [[XX]] 个。",
     },
   ],
   pointsLayout: "rows",
@@ -114,13 +114,13 @@ const outcomeScorecards: OutcomeScorecard[] = [
     rows: [
       {
         label: "差错比例",
-        delta: `${QUALITY_METRICS.rateDelta}pp · ${QUALITY_METRICS.ratePct}`,
+        delta: `${QUALITY_METRICS.rateDelta}% · ${QUALITY_METRICS.ratePct}`,
         value: `${QUALITY_METRICS.rateQ1.toFixed(3)}% → ${QUALITY_METRICS.rateQ4.toFixed(3)}%`,
       },
       {
         label: "差错金额",
         delta: `${QUALITY_METRICS.amountDelta} · ${QUALITY_METRICS.amountPct}`,
-        value: `${QUALITY_METRICS.amountQ1.toFixed(2)} → ${QUALITY_METRICS.amountQ4.toFixed(2)} 百万`,
+        value: `${QUALITY_METRICS.amountQ1.toFixed(2)} → ${QUALITY_METRICS.amountQ4.toFixed(2)} bw`,
       },
     ],
     note: "清退高差错外包与远程，机审统一尺度减少[[人为漏误判]]。",

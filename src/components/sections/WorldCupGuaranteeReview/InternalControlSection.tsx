@@ -32,7 +32,7 @@ const sensitiveMonitorRows: SensitiveMonitorRow[] = [
     item: "红利类型错派",
     q1: "待补录",
     q2: SECURITY_METRICS.bonusTypeQ2,
-    q3: "161 人 / 3.73 万元",
+    q3: "161 人 / 3.73 w",
     q4: `118 人 / ${SECURITY_METRICS.bonusTypeQ4}`,
     detail: `[[日复核退回]]（Q2→Q4 ${SECURITY_METRICS.bonusTypeDeltaPct}）。`,
     tone: "good",
@@ -40,7 +40,7 @@ const sensitiveMonitorRows: SensitiveMonitorRow[] = [
   {
     item: "红利流水错派",
     q1: "待补录",
-    q2: "6.79 万元",
+    q2: "6.79 w",
     q3: `1,142 人 / ${SECURITY_METRICS.bonusFlowQ3}`,
     q4: `822 人 / ${SECURITY_METRICS.bonusFlowQ4}`,
     detail: `日复核已修正（Q3→Q4 ${SECURITY_METRICS.bonusFlowDeltaPct}），需优先增设[[发前二次校验]]。`,

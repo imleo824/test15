@@ -332,7 +332,7 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
     <div className="flex items-center justify-between text-[12px] text-[#66635e] mb-1">
       <div className="flex items-center gap-1.5">
         <span className="h-2 w-2 shrink-0" style={{ backgroundColor: config.barColor }} />
-        <span>差错额（百万）</span>
+        <span>差错额（bw）</span>
       </div>
       <div className="flex items-center gap-1.5" style={{ color: config.accentColor }}>
         <span className="h-0.5 w-3 inline-block shrink-0" style={{ backgroundColor: config.accentColor }} />
@@ -433,8 +433,8 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       key: "total",
       index: "01",
       title: "全盘（合计）",
-      summary: `率 ${QUALITY_METRICS.rateDelta}pp（${QUALITY_METRICS.ratePct}）· 额 ${QUALITY_METRICS.amountPct}`,
-      spanLabel: `率 ${QUALITY_METRICS.rateDelta}pp`,
+      summary: `率 ${QUALITY_METRICS.rateDelta}%（${QUALITY_METRICS.ratePct}）· 额 ${QUALITY_METRICS.amountPct}`,
+      spanLabel: `率 ${QUALITY_METRICS.rateDelta}%`,
       accentColor: ibcsColors.actual,
       barColor: ibcsColors.baseline,
       q3BarColor: ibcsColors.peak,
@@ -462,8 +462,8 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       index: "02",
       title: "人工",
       subnote: "含场地/外包/远程",
-      summary: "率 -0.267pp（-25.3%）· 额 -44.5%",
-      spanLabel: "率 -0.267pp",
+      summary: "率 -0.267%（-25.3%）· 额 -44.5%",
+      spanLabel: "率 -0.267%",
       accentColor: ibcsColors.ink,
       barColor: ibcsColors.baseline,
       q3BarColor: ibcsColors.peak,
@@ -491,8 +491,8 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       index: "03",
       title: "系统",
       subnote: "粗口径 · 独立纵轴",
-      summary: "率 -0.149pp（-68.7%）· 额 -32.4%",
-      spanLabel: "率 -0.149pp",
+      summary: "率 -0.149%（-68.7%）· 额 -32.4%",
+      spanLabel: "率 -0.149%",
       accentColor: ibcsColors.actual,
       barColor: ibcsColors.baseline,
       q3BarColor: ibcsColors.peak,
@@ -521,7 +521,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
     <ReportChartCard
       title="整体差错率与结构趋势"
       description={highlightNumbers(
-        `整体差错率由 ${QUALITY_METRICS.rateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.rateQ4.toFixed(3)}%]]，差错额由 ${QUALITY_METRICS.amountQ1.toFixed(2)} 百万降至 [[${QUALITY_METRICS.amountQ4.toFixed(2)} 百万]]；人工差错率仍为 0.788%。`
+        `整体差错率由 ${QUALITY_METRICS.rateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.rateQ4.toFixed(3)}%]]，差错额由 ${QUALITY_METRICS.amountQ1.toFixed(2)} bw降至 [[${QUALITY_METRICS.amountQ4.toFixed(2)} bw]]；`
       )}
       legend={
         <ReportChartLegend

@@ -7,7 +7,6 @@ interface DispatchDimension {
   index: string;
   side: "订单侧" | "人员侧";
   name: string;
-  weightNote: string;
   rule: string;
 }
 
@@ -26,35 +25,30 @@ const dispatchDimensions: DispatchDimension[] = [
     index: "01",
     side: "订单侧",
     name: "金额分层",
-    weightNote: "分级权限匹配",
     rule: "按提款金额分层，[[大额派高权限人员]]，小额进快速队列。",
   },
   {
     index: "02",
     side: "订单侧",
     name: "风险分档",
-    weightNote: "高危优先骨干",
     rule: "按风险分与高危标签，[[高危复杂单优先派骨干处理]]。",
   },
   {
     index: "03",
     side: "订单侧",
     name: "专长定向",
-    weightNote: "体育单定向专审",
     rule: "体育等高专业度玩法单[[定向派体育专审组]]，降低误判率。",
   },
   {
     index: "04",
     side: "人员侧",
     name: "实时负载",
-    weightNote: "在途上限 [[6 单]]",
     rule: "实时监测在途单量，避开高负载人员，均衡队列消化节奏。",
   },
   {
     index: "05",
     side: "人员侧",
     name: "历史绩效",
-    weightNote: "准确率优先 · 兼顾时长",
     rule: "综合准确率与时长，高危单[[优先派稳定性高的人员]]。",
   },
 ];
@@ -62,45 +56,37 @@ const dispatchDimensions: DispatchDimension[] = [
 const dispatchExampleRows: DispatchExampleRow[] = [
   {
     scene: "例 1 · 大额体育高危",
-    orderInfo: "金额 85,000 元 · 风险 92 分 · 体育滚球异动 + 关联账户",
-    reviewerA: "A（体育骨干）：有专审认证，准确率 99.2%，在途 3 单",
-    reviewerB: "B（常规全职）：无体育资质，准确率 94.5%，在途 0 单",
+    orderInfo: "8.5 w · 体育滚球异常 + 关联号",
+    reviewerA: "A：懂体育，准确率 99.2%，手头 3 单",
+    reviewerB: "B：不懂体育，准确率 94.5%，手头 0 单",
     dispatchedTo: "→ 派给 A",
-    rationale: "[[质量优先]]：B 无体育专审资质且准度偏低；A 兼备资质、高准度且未满载，优先派给 A。",
+    rationale: "[[专业对口、抓得住]]：B 没体育资质且出错偏高，大额高危单宁可给忙一点的 A。",
     emphasis: true,
   },
   {
-    scene: "例 2 · 小额常规复核",
-    orderInfo: "金额 2,600 元 · 风险 58 分 · 常规设备变更（无高危）",
-    reviewerA: "A（资深骨干）：准确率 99.2%，在途 4 单（高负载）",
-    reviewerB: "B（常规全职）：准确率 94.5% · 单均 3.1 分钟，在途 0 单",
+    scene: "例 2 · 小额普通单",
+    orderInfo: "2,600 元 · 换设备（无高危）",
+    reviewerA: "A：老骨干，准确率 99.2%，手头 4 单",
+    reviewerB: "B：普通全职，均长 3.1 分，手头 0 单",
     dispatchedTo: "→ 派给 B",
-    rationale: "[[效率优先]]：常规单复杂度低，派给空闲的 B 消化，避免挤压资深骨干高危队列。",
+    rationale: "[[不浪费骨干]]：小额简单单给空闲的 B 快审，让 A 留着看高危大单。",
   },
   {
-    scene: "例 3 · 高危强关联骗分",
-    orderInfo: "金额 42,000 元 · 风险 88 分 · 跨站强关联 + 疑似骗分",
-    reviewerA: "C（绩优骨干）：准确率 98.8% · 挽损前 10%，在途 2 单",
-    reviewerB: "D（新转正）：准确率 91.0% · 单均 6.5 分钟，在途 1 单",
+    scene: "例 3 · 关联骗分单",
+    orderInfo: "4.2 w · 跨站强关联，疑似骗分",
+    reviewerA: "C：老手，准确率 98.8%，手头 2 单",
+    reviewerB: "D：新人，准确率 91.0%，手头 1 单",
     dispatchedTo: "→ 派给 C",
-    rationale: "[[绩效择优]]：强关联套利隐蔽性强，D 历史差错偏高，优先派给稳定性更高的 C。",
+    rationale: "[[稳妥优先]]：骗分手段隐蔽，新人出错率高，交给更稳的 C 处理。",
     emphasis: true,
   },
   {
-    scene: "例 4 · 赛事波峰削峰",
-    orderInfo: "金额 12,000 元 · 风险 74 分 · 体育赛事滚球盘口异动（中度风险）",
-    reviewerA: "E（体育专审）：准确率 98.5%，在途 6 单（临近上限）",
-    reviewerB: "F（体育专审）：准确率 97.8%，在途 1 单（低负载）",
+    scene: "例 4 · 赛事高峰期",
+    orderInfo: "1.2 w · 滚球盘口异动（中风险）",
+    reviewerA: "E：体育专审，准确率 98.5%，手头 6 单",
+    reviewerB: "F：体育专审，准确率 97.8%，手头 1 单",
     dispatchedTo: "→ 派给 F",
-    rationale: "[[负载分流]]：E 与 F 资质相近，避开临近上限的 E，派给低负载的 F 均衡队列消化。",
-  },
-  {
-    scene: "例 5 · 同会员连续提款",
-    orderInfo: "金额 28,000 元 · 风险 82 分 · 同一会员短时连续第 3 笔提款",
-    reviewerA: "G（资深专员）：刚审过该会员上一笔，准确率 98.0%，在途 1 单",
-    reviewerB: "H（资深专员）：绩效达标，准确率 97.6%，在途 2 单",
-    dispatchedTo: "→ 派给 H",
-    rationale: "[[回避连审]]：G 刚审过该会员上一笔，系统自动跳过 G 派给 H，防同人连审与固定对接。",
+    rationale: "[[均衡分担]]：两人水平差不多，E 已满负荷（6 单），转给轻松的 F。",
   },
 ];
 
@@ -114,7 +100,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去轮流平均分单并混用外包远程，未区分风险与专长，固定对接存在[[熟人照顾与违规隐患]]。",
+          summary: "过去轮流平均分单并混用外包远程，未区分风险与专长，[[订单错配导致效率与质量均非最优]]，固定对接亦存审核隐患。",
           points: [],
         }}
         strategies={{
@@ -122,7 +108,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "高危单优先骨干及绩优人员，体育单[[定向派专审组]]，严控单人负载上限并防同人连审，兼顾审核质量与处理效率。",
+          summary: "告别订单错配：[[高危与常规各归其位，质量与效率同步向好]]；波峰均衡消化不堆单，并[[阻断固定对接与连审隐患]]。",
           points: [],
         }}
       />
@@ -142,7 +128,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
-              "提款进单先经风险初筛分流（[[67.0%]] 低风险自动直出）；其余 [[33.0%]] 疑难/高危单由订单侧 3 维 × 人员侧 2 维实时匹配引擎接管——核心在于[[订单到来时，精准找到此刻最合适的人接单]]。"
+              "提款进单先经风险初筛分流（[[xx%]] 低风险自动直出）；其余 [[xx%]] 高危单由订单侧 3 维 × 人员侧 2 维实时匹配引擎接管——核心在于[[订单到来时，精准找到此刻最合适的人接单]]。"
             )}
           </p>
         </div>
@@ -181,7 +167,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                   <polygon points="0,0 8,5 0,10" fill="currentColor" />
                 </svg>
                 <span className="absolute left-2 -top-5 text-[12px] font-bold text-[#1a365d] whitespace-nowrap">
-                  67.0% 低风险
+                  xx% 低风险
                 </span>
               </div>
             </div>
@@ -211,7 +197,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                   <polygon points="0,0 8,5 0,10" fill="currentColor" />
                 </svg>
                 <span className="absolute left-2 -top-5 text-[12px] font-bold text-[#52504c] whitespace-nowrap">
-                  33.0% 疑难/高危
+                  xx% 高风险
                 </span>
               </div>
             </div>
@@ -222,7 +208,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               <div className="border border-[#141413] bg-[#fcfcfb] flex flex-col">
                 <div className="px-4 py-2 border-b border-[#141413] bg-[#f5f3ef] flex flex-wrap items-baseline justify-between gap-2">
                   <span className="text-[13.5px] font-bold text-[#141413]">
-                    五维动态匹配引擎（订单 3 维 × 人员 2 维实时匹配）
+                    五维动态匹配策略（订单 3 维 × 人员 2 维实时匹配）
                   </span>
                   <span className="text-[12px] font-medium text-[#1a365d]">
                     订单到来 · 找到此刻最合适的人接单
@@ -234,7 +220,6 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                   <div className="px-3.5 py-2.5 flex flex-col">
                     <div className="text-[12px] font-bold text-[#1a365d] pb-1.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
                       <span>订单侧特征（01–03）</span>
-                      <span className="font-normal text-[#66635e]">定难度与专审</span>
                     </div>
                     <div className="divide-y divide-[#ebe8e1] flex-1 flex flex-col justify-between">
                       {dispatchDimensions
@@ -245,9 +230,6 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                               <span className="text-[13px] font-bold text-[#141413]">
                                 <span className="text-[#1a365d] mr-1">{dim.index}</span>
                                 {dim.name}
-                              </span>
-                              <span className="text-[12px] font-semibold text-[#1a365d] whitespace-nowrap">
-                                {highlightNumbers(dim.weightNote)}
                               </span>
                             </div>
                             <p className="text-[12px] text-[#52504c] leading-[1.48]">
@@ -270,7 +252,6 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                   <div className="px-3.5 py-2.5 flex flex-col">
                     <div className="text-[12px] font-bold text-[#141413] pb-1.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
                       <span>人员侧供给（04–05）</span>
-                      <span className="font-normal text-[#66635e]">全职专岗池</span>
                     </div>
                     <div className="divide-y divide-[#ebe8e1] flex-1 flex flex-col justify-between">
                       {dispatchDimensions
@@ -281,9 +262,6 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                               <span className="text-[13px] font-bold text-[#141413]">
                                 <span className="text-[#52504c] mr-1">{dim.index}</span>
                                 {dim.name}
-                              </span>
-                              <span className="text-[12px] font-semibold text-[#141413] whitespace-nowrap">
-                                {highlightNumbers(dim.weightNote)}
                               </span>
                             </div>
                             <p className="text-[12px] text-[#52504c] leading-[1.48]">
@@ -317,12 +295,12 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                     体育专审组
                   </div>
                   <div className="text-[12px] font-medium text-[#1a365d] leading-snug">
-                    定向派单 · 跳过同人连审
+                    合格池内随机派单
                   </div>
                 </div>
                 <div className="border border-[#d6d3cc] bg-[#fcfcfb] px-4 py-3 flex flex-col justify-center gap-1">
                   <div className="text-[13.5px] font-bold text-[#141413] leading-snug">
-                    常规全职快速复核池
+                    常规审核组
                   </div>
                   <div className="text-[12px] text-[#52504c] leading-snug">
                     合格池内随机派单
@@ -356,8 +334,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                     .filter((d) => d.side === "订单侧")
                     .map((dim) => (
                       <div key={dim.index} className="text-[12.5px] text-[#262523]">
-                        <span className="font-bold text-[#141413]">{dim.index} {dim.name}</span>
-                        <span className="text-[#1a365d] mx-1.5">· {highlightNumbers(dim.weightNote)}</span>
+                        <span className="font-bold text-[#141413] mr-1.5">{dim.index} {dim.name}</span>
                         <span className="text-[#52504c]">{highlightNumbers(dim.rule)}</span>
                       </div>
                     ))}
@@ -368,8 +345,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                     .filter((d) => d.side === "人员侧")
                     .map((dim) => (
                       <div key={dim.index} className="text-[12.5px] text-[#262523]">
-                        <span className="font-bold text-[#141413]">{dim.index} {dim.name}</span>
-                        <span className="text-[#141413] mx-1.5">· {highlightNumbers(dim.weightNote)}</span>
+                        <span className="font-bold text-[#141413] mr-1.5">{dim.index} {dim.name}</span>
                         <span className="text-[#52504c]">{highlightNumbers(dim.rule)}</span>
                       </div>
                     ))}
@@ -390,15 +366,15 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         </div>
       </div>
 
-      {/* 极简派单举例表格：覆盖 5 类典型场景 */}
+      {/* 极简派单举例表格：覆盖 4 类典型场景 */}
       <div className="report-module-stack">
         <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div className="flex flex-wrap items-baseline gap-2.5">
             <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">02</span>
-            <h4>五类典型场景派单演算</h4>
+            <h4>四类场景派单例子</h4>
           </div>
           <span className="text-[13px] sm:text-[14px] text-[#52504c]">
-            模拟演算示例 · 表中「准确率」为历史无差错率示例值
+            以下为示意数据，方便直观理解派单逻辑
           </span>
         </div>
 
@@ -406,11 +382,11 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[860px]">
             <thead>
               <tr>
-                <th className="w-[14%]">典型场景</th>
-                <th className="w-[21%]">订单特征</th>
-                <th className="w-[30%]">候选人状态对比</th>
-                <th className="w-[10%]">派单结果</th>
-                <th className="w-[25%]">派单决策说明</th>
+                <th className="w-[14%]">场景</th>
+                <th className="w-[21%]">订单情况</th>
+                <th className="w-[29%]">可选审核员</th>
+                <th className="w-[10%]">派给谁</th>
+                <th className="w-[26%]">为什么这么派</th>
               </tr>
             </thead>
             <tbody className="tabular-nums">

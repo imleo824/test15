@@ -242,10 +242,10 @@ const optimizationApproachSteps = [
 export const BreakthroughDiscussionSection: React.FC = () => {
   return (
     <div id="section-breakthrough-discussion" className="report-chapter-content">
-      {/* 6.1 未来经营风险观察（全章主视觉中心之一） */}
+      {/* 6.1 风险观察（全章主视觉中心之一） */}
       <div id="section-6.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="6.1 未来经营风险观察"
+          title="6.1 风险观察"
           rightContent={<SectionTrail nodes={BREAKTHROUGH_DISCUSSION_NODES} currentIndex={0} />}
         />
 
@@ -405,10 +405,10 @@ export const BreakthroughDiscussionSection: React.FC = () => {
         </p>
       </div>
 
-      {/* 6.2 综合成本观察与优化思路（第二视觉中心：双向沟通链路图 ＋ 轻量结论与评估模块） */}
+      {/* 6.2 应对思路（第二视觉中心：双向沟通链路图 ＋ 轻量结论与评估模块） */}
       <div id="section-6.2" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="6.2 综合成本观察与优化思路"
+          title="6.2 应对思路"
           rightContent={<SectionTrail nodes={BREAKTHROUGH_DISCUSSION_NODES} currentIndex={1} />}
         />
 

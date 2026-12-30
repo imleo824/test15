@@ -46,9 +46,9 @@ const TOC_CHAPTERS: TocChapter[] = [
         title: "重点专项",
         href: "#section-2.6",
         children: [
-          { code: "2.6.1", title: "体育专项：C+B 体育审核流程", href: "#section-2.6.1" },
-          { code: "2.6.2", title: "批量专项：显性与隐形两类识别", href: "#section-2.6.2" },
-          { code: "2.6.3", title: "云盾报告：单页汇总账号风险信息", href: "#section-2.6.3" },
+          { code: "2.6.1", title: "体育专项：全新体育风控流程", href: "#section-2.6.1" },
+          { code: "2.6.2", title: "批量专项：显性与隐形的识别", href: "#section-2.6.2" },
+          { code: "2.6.3", title: "云盾报告：单页账号风险报告", href: "#section-2.6.3" },
         ],
       },
     ],
@@ -99,8 +99,8 @@ const TOC_CHAPTERS: TocChapter[] = [
     title: "潜在风险",
     href: "#section-6.0",
     items: [
-      { code: "6.1", title: "未来经营风险观察", href: "#section-6.1" },
-      { code: "6.2", title: "综合成本观察与优化思路", href: "#section-6.2" },
+      { code: "6.1", title: "风险观察", href: "#section-6.1" },
+      { code: "6.2", title: "应对思路", href: "#section-6.2" },
     ],
   },
 ];

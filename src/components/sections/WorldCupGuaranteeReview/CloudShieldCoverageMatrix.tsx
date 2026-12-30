@@ -356,7 +356,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去主要依赖人工经验与口头规则查作弊，面对对打、藏分、协议等隐蔽手法[[覆盖有限]]，原始数据分散导致执行标准不统一。",
+          summary: "过去几乎没有系统审核，仅靠[[超额转人工、前 N 次必审]]等简单门槛分流，[[缺乏套利与违规审核策略]]，查作弊全靠人工经验与口头规则。",
           points: [],
         }}
         strategies={{
@@ -364,7 +364,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "17 维规则表在 26 Q4 稳定运行，系统[[质效同步改善]]，剩余盲区集中于多钱与跨站跨馆。",
+          summary: `17 维规则表在 26 Q4 稳定运行，系统[[质效同步改善]]，有效场景覆盖率达 [[${MATRIX_STATS.coveredPct}]]，违规套利较难绕过系统审核。`,
           pointsLayout: "rows",
           points: [
             {
@@ -391,7 +391,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           <div className="report-thesis-rule space-y-2.5">
             <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
               {highlightNumbers(
-                "已覆盖主要常规套利特征；[[跨站跨馆及体育藏分、电竞多钱]]等场景仍需持续补齐。"
+                "规则矩阵[[整体覆盖率较高]]，多维校验叠加下，违规与套利手法[[较难绕过系统审核]]。"
               )}
             </p>
             <ReportBubbleList

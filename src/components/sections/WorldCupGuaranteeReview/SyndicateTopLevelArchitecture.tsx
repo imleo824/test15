@@ -29,7 +29,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
           <div className="lg:py-6 lg:px-5 lg:border-l lg:border-[#ebe8e1] h-full flex items-center">
             <p className="text-[14.5px] text-[#262523] leading-[1.64]">
               {highlightNumbers(
-                "以强关联（同设备、卡、USDT 地址、手机）为主、弱关联（同 C 段 IP、操作习惯）为辅向外串查，锁定各站主控、对打、包号与归集账号；再核对同局对打、全包与移分行为，[[关系与行为双命中后整批封控]]。"
+                "通过[[设备、IP、姓名、卡号、手机号、虚拟币地址]]等直接关联特征跨站串查，快速锁定同伙账号；再结合跨站对打、打负盈利、黑分移分等异常行为，[[命中后在提款环节一并拦截]]。"
               )}
             </p>
           </div>
@@ -65,7 +65,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
 
                     {/* 触发源 -> 中心穿透枢纽 */}
                     <text x="157" y="128" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                      强弱延展
+                      关联串查
                     </text>
                     <line
                       x1="136"
@@ -119,7 +119,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
 
                     <rect x="294" y="127" width="92" height="26" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                     <text x="340" y="145" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                      C 段 / 手机
+                      姓名 / 手机
                     </text>
 
                     <rect x="294" y="215" width="92" height="26" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
@@ -145,7 +145,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                         站点 C · 账号 3
                       </text>
                       <text x="474" y="155" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                        锁定 · 配合包号
+                        锁定 · 打负盈利
                       </text>
                     </g>
 
@@ -156,7 +156,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                         站点 D · 账号 4
                       </text>
                       <text x="474" y="243" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                        锁定 · 资金归集
+                        锁定 · 黑分移分
                       </text>
                     </g>
                   </svg>
@@ -181,7 +181,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
           <div className="lg:py-6 lg:px-5 lg:border-l lg:border-[#ebe8e1] h-full flex items-center">
             <p className="text-[14.5px] text-[#262523] leading-[1.64]">
               {highlightNumbers(
-                "不依赖硬件比对，改看注册域名、存款节奏、游戏时段、红利申提四项习惯；若多号入口、节奏与冷门玩法一致，且出现[[同秒集注或定向移分]]，即归入同一批量群组。"
+                "当账号表面无直接关联时，系统实时分析[[注册域名、存款模式、游戏模式、红利模式]]等行为特征，识别手法高度一致的潜在同伙，[[自动聚合归入同一疑似批量群组]]。"
               )}
             </p>
           </div>
@@ -197,31 +197,27 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                     {/* 第一层：4 个表层零关联账号 */}
                     <g>
                       <rect x="14" y="18" width="121" height="58" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
-                      <text x="74.5" y="52" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 1</text>
+                      <text x="74.5" y="52" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">账号 1</text>
                     </g>
 
                     <g>
                       <rect x="151" y="18" width="121" height="58" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
-                      <text x="211.5" y="52" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 2</text>
+                      <text x="211.5" y="52" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">账号 2</text>
                     </g>
 
                     <g>
                       <rect x="288" y="18" width="121" height="58" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
-                      <text x="348.5" y="52" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 3</text>
+                      <text x="348.5" y="52" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">账号 3</text>
                     </g>
 
                     <g>
                       <rect x="425" y="18" width="121" height="58" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
-                      <text x="485.5" y="52" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">独立号 4</text>
+                      <text x="485.5" y="52" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">账号 4</text>
                     </g>
 
                     <text x="143" y="52" textAnchor="middle" fill="#52504c" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
                     <text x="280" y="52" textAnchor="middle" fill="#52504c" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
-                    <text x="417" y="52" textAnchor="middle" fill="#52504c" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
-
-                    <text x="280" y="99" textAnchor="middle" fill="#52504c" fontSize="13.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
-                      设备 / IP / 卡 / 币全隔离
-                    </text>
+                    <text x="417" y="52" textAnchor="middle" fill="#52504c" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>                 
 
                     {/* 下沉提取虚线 */}
                     <g stroke="#1a365d" strokeWidth="1" strokeDasharray="3 3" fill="none">

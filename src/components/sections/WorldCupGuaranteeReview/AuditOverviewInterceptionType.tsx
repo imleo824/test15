@@ -11,8 +11,8 @@ import {
 } from "recharts";
 import { highlightNumbers, AUDIT_OVERVIEW_NODES } from "./utils";
 import {
+  ReportBubbleList,
   ReportChartCard,
-  ReportChartLegend,
   ReportSubmoduleHeader,
   ReportTableFrame,
   SectionTrail,
@@ -206,12 +206,28 @@ export const AuditOverviewInterceptionType: React.FC = () => {
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={1} />
       </div>
 
-      <div className="report-thesis-rule">
+      <div className="report-thesis-rule space-y-3">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
-            "拦截集中头部：Q3 前 3 站（4 / 8 / 6+9）占 [[58.87%]]，体育（46.60%）与代理（19.67%）合占近三分之二；Q4 随高峰回落降至约 [[2.476 亿元（24,760 万元）]]。"
+            "拦截分布呈现高度集中特征：[[风险主要聚集在少数头部站点与核心业务类型]]，策略与人力应优先聚焦重点阵地，而非平均用力。"
           )}
         </p>
+        <ReportBubbleList
+          items={[
+            {
+              code: "01",
+              label: "头部站点集中",
+              tone: "accent",
+              content: highlightNumbers("少数主力站点承担了全网过半拦截压力，骨干人力与专项防控优先向头部站点倾斜。"),
+            },
+            {
+              code: "02",
+              label: "重点类型突出",
+              tone: "accent",
+              content: highlightNumbers("体育与代理是两类最主要的风险来源，分别通过体育专审与代理云盾做针对性管控。"),
+            },
+          ]}
+        />
       </div>
 
       {/* 等宽双栏：左全网 10 站拦截排行 + 右四大类别与浓度结论 */}
@@ -220,15 +236,6 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           <ReportChartCard
             title="各站点拦截金额分布（含较 Q2 增量）"
             bodyHeight="h-[290px]"
-            legend={
-              <ReportChartLegend
-                compact
-                items={[
-                  { label: "Top 3 核心站", color: ibcsColors.actual },
-                  { label: "其余站点", color: ibcsColors.baseline },
-                ]}
-              />
-            }
           >
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
@@ -251,7 +258,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                   contentStyle={chartTooltipStyle}
                   itemStyle={chartTooltipItemStyle}
                   formatter={(val: any, _n: any, props: any) => [
-                    `${Number(val).toFixed(2)} 万元（占 ${props?.payload?.pct ?? ""} · 较 Q2 ${props?.payload?.delta ?? ""} 万元）`,
+                    `${Number(val).toFixed(2)} w（占 ${props?.payload?.pct ?? ""} · 较 Q2 ${props?.payload?.delta ?? ""} w）`,
                     "Q3 拦截额",
                   ]}
                 />
@@ -274,7 +281,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                           fontWeight={row.top3 ? 700 : 500}
                           fontFamily="var(--font-sans, sans-serif)"
                         >
-                          {row.q3.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })} 万（{row.pct} · {row.delta}）
+                          {row.q3.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })} w（{row.pct} · {row.delta}）
                         </text>
                       );
                     }}
@@ -288,17 +295,13 @@ export const AuditOverviewInterceptionType: React.FC = () => {
         <div className="min-w-0 bg-transparent py-5 flex flex-col justify-between gap-5 tabular-nums">
           <div className="space-y-4">
             <div className="pb-3.5 border-b border-[#ebe8e1]">
-              <div className="text-[14px] font-medium text-[#52504c]">Q3 全平台总拦截（Q2 为 27,233.47 万元）</div>
               <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
                 <strong className="text-[28px] sm:text-[32px] font-bold text-[#1a365d] leading-none">
-                  29,765.92 万元
+                  29,765.92 w
                 </strong>
                 <span className="text-[15px] font-semibold text-[#141413]">+9.30%</span>
-                <span className="text-[14px] text-[#52504c]">净增 +2,532.45 万元</span>
-              </div>
-              <div className="text-[13.5px] text-[#52504c] mt-1.5">
-                Top 3（4 / 8 / 6+9 站）合计 17,523.93 万元，集中度达 58.87%
-              </div>
+                <span className="text-[14px] text-[#52504c]">净增 +2,532.45 w</span>
+              </div>           
             </div>
 
             <div className="space-y-3">
@@ -316,58 +319,64 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                   <span className="inline-flex items-center gap-2 text-[#141413] font-semibold">
                     <span className="w-2.5 h-2.5 bg-[#1a365d] shrink-0" />体育类
                   </span>
-                  <span className="font-bold text-[#1a365d] whitespace-nowrap">46.60% · 13,870.01 万元</span>
+                  <span className="font-bold text-[#1a365d] whitespace-nowrap">46.60% · 13,870.01 w</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-3 py-2.5">
                   <span className="inline-flex items-center gap-2 text-[#262523] font-medium">
                     <span className="w-2.5 h-2.5 bg-[#141413] shrink-0" />其他类
                   </span>
-                  <span className="font-semibold text-[#141413] whitespace-nowrap">21.25% · 6,323.78 万元</span>
+                  <span className="font-semibold text-[#141413] whitespace-nowrap">21.25% · 6,323.78 w</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-3 py-2.5">
                   <span className="inline-flex items-center gap-2 text-[#262523] font-medium">
                     <span className="w-2.5 h-2.5 bg-[#52504c] shrink-0" />代理类
                   </span>
-                  <span className="font-semibold text-[#141413] whitespace-nowrap">19.67% · 5,854.86 万元</span>
+                  <span className="font-semibold text-[#141413] whitespace-nowrap">19.67% · 5,854.86 w</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-3 py-2.5 last:pb-0">
                   <span className="inline-flex items-center gap-2 text-[#262523] font-medium">
                     <span className="w-2.5 h-2.5 bg-[#c7c4bc] shrink-0" />红利类
                   </span>
-                  <span className="font-semibold text-[#141413] whitespace-nowrap">12.49% · 3,717.27 万元</span>
+                  <span className="font-semibold text-[#141413] whitespace-nowrap">12.49% · 3,717.27 w</span>
                 </div>
               </div>
             </div>
           </div>
 
           <p className="text-[14.5px] text-[#52504c] leading-[1.68]">
-            {highlightNumbers("8 站占 Q3 代理拦截 [[36.31%]]，红利类以首存与投注豪礼为主（64%）；Q4 降至 2.476 亿元，Top 3 集中度稳在 [[58% 左右]]。")}
+            {highlightNumbers("8 站占 Q3 代理拦截 [[36.31%]]，红利类以首存与投注豪礼为主（64%）；Q4 降至 2.476 e，Top 3 集中度稳在 [[58% 左右]]。")}
           </p>
         </div>
       </div>
 
       <div className="report-module-stack">
         <ReportSubmoduleHeader
-          title="附表 · 各站点拦截类型分布明细（Q2 vs Q3 季度值 · 万元）"
+          title="附表 · 各站点拦截类型分布明细"
         />
-        <div>
+        <div className="space-y-2.5">
           <ReportTableFrame>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
             <thead>
               <tr className="text-[#141413] font-semibold">
                 <th rowSpan={2} className="report-sticky-col py-2.5 pl-0 pr-3 text-left">站点</th>
+                <th colSpan={2} className="py-2 px-2 text-center text-[#66635e]">26 Q1 总计</th>
                 <th colSpan={2} className="py-2 px-2 text-center">26 Q2 总计</th>
                 <th colSpan={2} className="py-2 px-2 text-center text-[#141413]">26 Q3 总计</th>
+                <th colSpan={2} className="py-2 px-2 text-center text-[#1a365d]">26 Q4 总计</th>
                 <th colSpan={2} className="py-2 px-2 text-center">代理类</th>
                 <th colSpan={2} className="py-2 px-2 text-center">体育类</th>
                 <th colSpan={2} className="py-2 px-2 text-center">红利类</th>
                 <th colSpan={2} className="py-2 px-2 text-center">其他类</th>
               </tr>
               <tr className="text-[#52504c] font-medium text-[13.5px]">
+                <th className="py-1.5 px-1.5 text-right text-[#66635e]">金额</th>
+                <th className="py-1.5 pl-1.5 pr-4 text-right text-[#66635e]">占比</th>
                 <th className="py-1.5 px-1.5 text-right">金额</th>
                 <th className="py-1.5 pl-1.5 pr-4 text-right">占比</th>
                 <th className="py-1.5 px-1.5 text-right text-[#141413]">金额</th>
                 <th className="py-1.5 pl-1.5 pr-4 text-right text-[#141413]">占比</th>
+                <th className="py-1.5 px-1.5 text-right text-[#1a365d]">金额</th>
+                <th className="py-1.5 pl-1.5 pr-4 text-right text-[#1a365d]">占比</th>
                 <th className="py-1.5 px-1.5 text-right">金额</th>
                 <th className="py-1.5 pl-1.5 pr-4 text-right">占比</th>
                 <th className="py-1.5 px-1.5 text-right">金额</th>
@@ -385,10 +394,14 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                 return (
                   <tr key={idx}>
                     <td className="report-sticky-col py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">{row.site}</td>
+                    <td className="py-2.5 px-1.5 text-right text-[#8a867e]">—</td>
+                    <td className="py-2.5 pl-1.5 pr-4 text-right text-[#8a867e]">—</td>
                     <td className="py-2.5 px-1.5 text-right text-[#262523]">{row.q2_amt}</td>
                     <td className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">{row.q2_pct}</td>
                     <td className="py-2.5 px-1.5 text-right font-semibold text-[#141413]">{row.q3_amt}</td>
                     <td className="py-2.5 pl-1.5 pr-4 text-right font-semibold text-[#141413]">{row.q3_pct}</td>
+                    <td className="py-2.5 px-1.5 text-right text-[#8a867e]">—</td>
+                    <td className="py-2.5 pl-1.5 pr-4 text-right text-[#8a867e]">—</td>
                     <td className={`py-2.5 px-1.5 text-right ${isMainAgent ? "font-semibold text-[#1a365d]" : "text-[#262523]"}`}>{row.agent_amt}</td>
                     <td className={`py-2.5 pl-1.5 pr-4 text-right ${isMainAgent ? "font-semibold text-[#1a365d]" : "text-[#52504c]"}`}>{row.agent_pct}</td>
                     <td className={`py-2.5 px-1.5 text-right ${isMainSports ? "font-semibold text-[#141413]" : "text-[#262523]"}`}>{row.sports_amt}</td>
@@ -404,10 +417,14 @@ export const AuditOverviewInterceptionType: React.FC = () => {
             <tfoot className="font-semibold tabular-nums">
               <tr className="bg-transparent">
                 <td className="report-sticky-col py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">合计</td>
+                <td className="py-2.5 px-1.5 text-right text-[#8a867e] font-normal">待补</td>
+                <td className="py-2.5 pl-1.5 pr-4 text-right text-[#8a867e] font-normal">—</td>
                 <td className="py-2.5 px-1.5 text-right text-[#262523]">27,233.47</td>
                 <td className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">100%</td>
                 <td className="py-2.5 px-1.5 text-right font-semibold text-[#141413]">29,765.92</td>
                 <td className="py-2.5 pl-1.5 pr-4 text-right font-semibold text-[#141413]">100%</td>
+                <td className="py-2.5 px-1.5 text-right text-[#1a365d] font-normal">待补</td>
+                <td className="py-2.5 pl-1.5 pr-4 text-right text-[#8a867e] font-normal">—</td>
                 <td className="py-2.5 px-1.5 text-right text-[#262523]">5,854.86</td>
                 <td className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">100%</td>
                 <td className="py-2.5 px-1.5 text-right text-[#141413]">13,870.01</td>
@@ -419,8 +436,10 @@ export const AuditOverviewInterceptionType: React.FC = () => {
               </tr>
               <tr className="bg-transparent font-semibold">
                 <td className="report-sticky-col py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">占总计比</td>
+                <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right text-[#8a867e] font-normal">—</td>
                 <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">100%</td>
                 <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right font-semibold text-[#1a365d]">100%</td>
+                <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right text-[#8a867e] font-normal">—</td>
                 <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right text-[#262523]">19.67%</td>
                 <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right font-bold text-[#1a365d]">46.60%</td>
                 <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right text-[#262523]">12.49%</td>
@@ -429,6 +448,9 @@ export const AuditOverviewInterceptionType: React.FC = () => {
             </tfoot>
           </table>
           </ReportTableFrame>
+          <p className="text-[12.5px] sm:text-[13px] text-[#66635e] leading-[1.6]">
+            注：Q1、Q4 分站点数据待补充；当前各类型拆分暂按 Q3 口径列示，后续可同步切换为 Q1–Q4 完整数据。
+          </p>
         </div>
       </div>
     </div>

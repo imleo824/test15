@@ -54,11 +54,11 @@ const committedTracks: CommittedTrack[] = [
     goalHeadline: "系统直出 67% → 80%",
     baselinePct: 67,
     milestones: [
-      { quarter: "27 Q1", metricPct: 70, deltaLabel: "较 Q4 +3pp", text: "系统直出占比" },
-      { quarter: "27 Q2", metricPct: 75, deltaLabel: "环比 +5pp", text: "系统直出占比" },
-      { quarter: "27 Q3", metricPct: 80, deltaLabel: "环比 +5pp", text: "系统直出占比" },
+      { quarter: "27 Q1", metricPct: 70, deltaLabel: "较 Q4 +3%", text: "系统直出占比" },
+      { quarter: "27 Q2", metricPct: 75, deltaLabel: "环比 +5%", text: "系统直出占比" },
+      { quarter: "27 Q3", metricPct: 80, deltaLabel: "环比 +5%", text: "系统直出占比" },
     ],
-    goalNote: "注：直出基数越高，每再提 [[1 个百分点]]，识别难度与漏放风险同步攀升。",
+    goalNote: "注：直出基数越高，每再提 [[1%]]，识别难度与漏放风险同步攀升。",
   },
   {
     index: "02",
@@ -266,14 +266,14 @@ const targetDimensions: TargetDimensionBlock[] = [
         q2Value: "0.231",
         q3Value: "0.178",
         q4Value: "0.125",
-        deltaValue: "-0.212pp",
+        deltaValue: "-0.212%",
         changeValue: "-62.9%",
         values: [QUALITY_METRICS.rateQ4, 0.284, 0.231, 0.178, 0.125],
         goodWhen: "down",
       },
       {
         metricName: "差错金额",
-        unit: "百万/季",
+        unit: "bw/季",
         base26Q4Value: QUALITY_METRICS.amountQ4.toFixed(2),
         q1Value: "6.83",
         q2Value: "5.55",
@@ -443,7 +443,7 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
-              "以 [[26 Q4]] 期末实绩为基线，[[质量]]维度锚定 27 年末整体差错金额压降至 [[100 万/月]]（[[3.00 百万/季]]）、全盘稳守 [[0.5%]] 以下并推动人工同步压降，[[人效与时长]]按改善 [[50%]] 测算，均摊拆解至四个季度逐季向好。"
+              "以 [[26 Q4]] 期末实绩为基线，[[质量]]维度锚定 27 年末整体差错金额压降至 [[100 w/月]]（[[3.00 bw/季]]）、全盘稳守 [[0.5%]] 以下并推动人工同步压降，[[人效与时长]]按改善 [[50%]] 测算，均摊拆解至四个季度逐季向好。"
             )}
           </p>
         </div>
@@ -451,7 +451,7 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-exhibit-band space-y-2.5">
           <ReportDataSemanticsBar
             items={PLAN_SEMANTIC_ITEMS}
-            unitNote="% 表示相对幅度 · pp 表示比率差值（百分点）· 质量按 27 Q4 月均 100 万/月拆解，其余维度按改善 50% 均摊"
+            unitNote="% 表示相对幅度或比率差值 · 质量按 27 Q4 月均 100 w/月拆解，其余维度按改善 50% 均摊"
           />
           <div className="report-table-hint flex items-center justify-end text-[12px] text-[#66635e] lg:hidden print:hidden">
             ← 左右滑动查看完整明细 →
@@ -475,7 +475,7 @@ export const FuturePlansSection: React.FC = () => {
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[9.5%]">
                     <span>绝对变化</span>
                     <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      差值 / pp
+                      差值 / %
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[8.5%]">
@@ -640,7 +640,7 @@ export const FuturePlansSection: React.FC = () => {
           <div className="pt-1 space-y-1 text-[12.5px] text-[#52504c] leading-[1.6] tabular-nums">
             <p>
               {highlightNumbers(
-                "注 1（差错金额月均折算）：26 Q4 基线 8.10 百万/季（月均 [[270 万/月]]）→ 27 Q1 [[228 万/月]] → 27 Q2 [[185 万/月]] → 27 Q3 [[143 万/月]] → 27 Q4 终极目标 [[100 万/月]]（3.00 百万/季，累计 -63.0%）。"
+                "注 1（差错金额月均折算）：26 Q4 基线 8.10 bw/季（月均 [[270 w/月]]）→ 27 Q1 [[228 w/月]] → 27 Q2 [[185 w/月]] → 27 Q3 [[143 w/月]] → 27 Q4 终极目标 [[100 w/月]]（3.00 bw/季，累计 -63.0%）。"
               )}
             </p>
             <p>
@@ -845,7 +845,7 @@ export const FuturePlansSection: React.FC = () => {
                               </div>
                               <div className="flex items-center justify-between text-[11px] text-[#66635e] leading-none pt-0.5">
                                 <span>基线 {baseline}%</span>
-                                <span className="font-medium text-[#1a365d]">+{gainPct}pp</span>
+                                <span className="font-medium text-[#1a365d]">+{gainPct}%</span>
                               </div>
                             </div>
                           ) : (

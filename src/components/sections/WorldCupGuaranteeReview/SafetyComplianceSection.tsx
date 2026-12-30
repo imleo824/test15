@@ -118,7 +118,7 @@ const safetyScorecards: SafetyScorecard[] = [
     rows: [
       {
         label: "类型错派（Q2→Q4）",
-        delta: "-34.04 万元",
+        delta: "-34.04 w",
         value: `${SECURITY_METRICS.bonusTypeQ2} → ${SECURITY_METRICS.bonusTypeQ4}`,
       },
       {
@@ -168,7 +168,7 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
       seriesLabel: "导出频次（次） · 灰 Q2 / 深灰 Q3 / 蓝 Q4",
       caveat: "监测范围内未发现泄露",
       yDomain: [0, 68000],
-      yTickFormatter: (v: number) => (v === 0 ? "0" : `${(v / 10000).toFixed(1)}万`),
+      yTickFormatter: (v: number) => (v === 0 ? "0" : `${(v / 10000).toFixed(1)}w`),
       showYAxis: true,
       accentTone: "blue",
       barColors: ["#c7c4bc", "#52504c", "#1a365d"],
@@ -188,10 +188,10 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
     title: "红利类型错派降 92.8%，流水错派待增二次校验",
     accentClass: "text-[#1a365d]",
     quarterlyTrend: {
-      unit: "万元",
+      unit: "w",
       chartType: "groupedBar",
-      seriesLabels: ["红利类型错派（万元）", "红利流水错派（万元）"],
-      caveat: "共享 0–44 万元纵轴",
+      seriesLabels: ["红利类型错派（w）", "红利流水错派（w）"],
+      caveat: "共享 0–44 w纵轴",
       yDomain: [0, 44],
       yTickFormatter: (v: number) => `${v}`,
       showYAxis: true,
@@ -200,8 +200,8 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
         tone: "accent",
       },
       data: [
-        { quarter: "26 Q2", value: 36.69, displayValue: SECURITY_METRICS.bonusTypeQ2, secondaryValue: 6.79, secondaryDisplayValue: "6.79 万元" },
-        { quarter: "26 Q3", value: 3.73, displayValue: "3.73 万元", secondaryValue: 17.13, secondaryDisplayValue: SECURITY_METRICS.bonusFlowQ3 },
+        { quarter: "26 Q2", value: 36.69, displayValue: SECURITY_METRICS.bonusTypeQ2, secondaryValue: 6.79, secondaryDisplayValue: "6.79 w" },
+        { quarter: "26 Q3", value: 3.73, displayValue: "3.73 w", secondaryValue: 17.13, secondaryDisplayValue: SECURITY_METRICS.bonusFlowQ3 },
         { quarter: "26 Q4", value: 2.65, displayValue: SECURITY_METRICS.bonusTypeQ4, secondaryValue: 12.3, secondaryDisplayValue: SECURITY_METRICS.bonusFlowQ4 },
       ],
     },
@@ -216,7 +216,7 @@ const safetyTrendPanels: SafetyTrendPanel[] = [
       seriesLabel: "合计挽损（U）",
       caveat: `严重违规 + 纪律罚没 = 合计 ${SECURITY_METRICS.totalRecoveryU}`,
       yDomain: [0, 76000],
-      yTickFormatter: (v: number) => (v === 0 ? "0" : `${(v / 10000).toFixed(1)}万`),
+      yTickFormatter: (v: number) => (v === 0 ? "0" : `${(v / 10000).toFixed(1)}w`),
       showYAxis: true,
       accentTone: "blue",
       barColors: ["#52504c", "#78736a", "#1a365d"],

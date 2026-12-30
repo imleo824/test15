@@ -42,7 +42,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去无二次复审与随机稽查，初审单边放行直达出款，高危漏放与违规只能在[[出款后被动追查]]。",
+          summary: "过去无二次复审与随机稽查，初审单边放行直达出款，高危漏放与违规只能在[[出款后常规质检]]，但损失已造成。",
           points: [],
         }}
         strategies={{
@@ -50,7 +50,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "26 Q4 高危挽损率达 [[18.6%]]；复审结果仅通过或[[挂起]]，挂起后再裁定通过或拒绝，并纳入质检考核与周度复盘。",
+          summary: "人工复审系统功能已[[正式上线]]，双人核验与挂起复核链路已打通，待[[逐步开展试运营]]。",
           points: [],
         }}
       />
@@ -129,7 +129,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             <h4>复审核心流程</h4>
           </div>
           <span className="text-[13px] sm:text-[14px] text-[#52504c]">
-            {highlightNumbers("承接 03 初审通过 → 复审策略 → 双人核验 · Q4 挽损率 [[18.6%]]")}
+            承接 03 初审通过 → 复审策略 → 双人核验
           </span>
         </div>
 
@@ -185,7 +185,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               {/* 04 人工复审后台工单交叉核验 (x=392..592, y=110..194, cy=152) */}
               <rect x="392" y="110" width="200" height="84" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
               <text x="492" y="135" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                04 人工复审 · 工单核验
+                04 人工复审
               </text>
               <text x="492" y="157" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 初审人 ≠ 复审人
@@ -283,12 +283,12 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           <div className="report-thesis-rule space-y-2">
             <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
               {highlightNumbers(
-                "当前处于事前复审与事后质检并行期，核心目标始终是[[放款前降损与人效提升]]。"
+                "原来只有[[放款后常规质检]]，当前处于[[事前复审与事后质检并行期]]，核心目标始终是[[放款前降损与人效提升]]。"
               )}
             </p>
             <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.64]">
               {highlightNumbers(
-                "切换门槛：命中复审单的[[违规识别准确率]]稳定达到 [[≥ 70%]] 后，系统直接强制挂起并转高级别角色处置。"
+                "切换门槛：命中复审单的[[风险识别准确率]]稳定达到 [[≥ 70%]] 后，系统直接强制挂起并转高级别角色处置。"
               )}
             </p>
           </div>
@@ -316,7 +316,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                 </div>
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[#66635e]">驱动主体</span>
-                  <strong className="font-bold text-[#52504c]">人工复核</strong>
+                  <strong className="font-bold text-[#52504c]">人工质检</strong>
                 </div>
               </div>
             </div>
@@ -350,7 +350,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               <div className="pt-2.5 border-t border-[#d6d3cc] space-y-1.5 text-[12.5px]">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[#52504c]">核心机制</span>
-                  <span className="font-bold text-[#141413]">二次复核拦截</span>
+                  <span className="font-bold text-[#141413]">风险拦截</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[#52504c]">驱动主体</span>
@@ -368,7 +368,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                 ≥ 70%
               </div>
               <div className="text-[13px] font-semibold text-[#141413] leading-snug">
-                违规识别准确率
+                风险识别准确率
               </div>
               <div className="hidden lg:flex items-center w-full pt-2" aria-hidden="true">
                 <span className="h-[1.5px] flex-1 bg-[#1a365d]" />

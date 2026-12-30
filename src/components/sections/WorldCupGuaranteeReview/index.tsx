@@ -28,7 +28,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       >
         <ChapterTitle
           lead={highlightNumbers(
-            "依托云盾系统[[低风险直出、高风险复核]]，同步清退外包、远程与低效高风险人员，转为[[场地全职并按组考核]]质效。"
+            "依托云盾系统：[[低风险直出、高风险复核]]，同步实现清退外包、远程与低效高风险人员，转为[[场地全职并按组考核]]质效。"
           )}
           note={
             <ReportBubbleList
@@ -46,7 +46,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
                   label: "能力导向",
                   tone: "accent",
                   content: highlightNumbers(
-                    "重点引入与培养[[系统、策略、逻辑分析]]型人才，支撑规则梳理与策略迭代。"
+                    "重点引入与培养[[系统、策略、逻辑、策略]]型人才，支撑规则梳理与策略迭代等系统建设。"
                   ),
                 },
               ]}

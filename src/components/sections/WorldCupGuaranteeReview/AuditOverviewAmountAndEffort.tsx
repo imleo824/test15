@@ -16,7 +16,7 @@ import {
   useYAxisScale,
 } from "recharts";
 import { highlightNumbers, AUDIT_OVERVIEW_NODES } from "./utils";
-import { ReportChartLegend, SectionTrail } from "../../ReportSections";
+import { ReportBubbleList, ReportChartLegend, SectionTrail } from "../../ReportSections";
 import {
   chartAxisTick,
   chartBarRadius,
@@ -27,7 +27,7 @@ import {
   chartTooltipStyle,
   ibcsColors,
 } from "./chartStyles";
-import { QUALITY_METRICS, TIMING_METRICS } from "./reportMetrics";
+import { TIMING_METRICS } from "./reportMetrics";
 
 interface QuarterlyAmountDatum {
   quarter: string;
@@ -285,27 +285,46 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={0} />
       </div>
 
-      <div className="report-thesis-rule">
+      <div className="report-thesis-rule space-y-3">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
-            `审单量由 Q3 峰值 803.14 万单降至 Q4 540.08 万单（[[-32.8%]]）；低风险单分流直出后，留存人工队列复杂单的[[人工单均时长]]控在 10 分钟内（Q4 ${TIMING_METRICS.manualQ4.toFixed(2)} 分，全盘单均时长降至 ${TIMING_METRICS.overallQ4.toFixed(2)} 分），人工差错率由 Q3 1.118% 降至 Q4 [[0.788%]]（[[-0.330pp / -29.5%]]，整体差错率同步降至 ${QUALITY_METRICS.rateQ4.toFixed(3)}%）。`
+            "低风险单由系统直出后，留存人工队列的多为复杂单——[[不强行压缩人工审核时长]]，将重心集中于[[抓人工审核质量]]。客观来看，人工差错率虽较前期回落，但仍有压降空间，后续持续通过以下三项手段推进："
           )}
         </p>
+        <ReportBubbleList
+          items={[
+            {
+              code: "01",
+              label: "持续末位淘汰",
+              tone: "accent",
+              content: highlightNumbers("常态化追踪审核准确率与稳定性，淘汰高频差错人员，稳住团队质量基线。"),
+            },
+            {
+              code: "02",
+              label: "出款前加复审",
+              tone: "accent",
+              content: highlightNumbers("对高风险、高盈利及疑似违规放行单落实双人独立复审，在放款前截停错漏。"),
+            },
+            {
+              code: "03",
+              label: "统一审核流程",
+              tone: "accent",
+              content: highlightNumbers("将判定标准固化为线上标准化必经流程，减少因人而异导致的漏判与误判。"),
+            },
+          ]}
+        />
       </div>
 
       {/* 单一合并展图：标题居左、统一图例居右，下方左右双图保持原样并排 */}
       <div className="report-chart-card pt-2">
         <div className="report-chart-card-head lg:items-center">
           <span className="report-exhibit-title leading-snug min-w-0">
-            人工审单量、人工单均时长、差错率与拦截金额趋势
+            人工单量、人工时长、差错率、拦截金
           </span>
           <div className="shrink-0">
             <ReportChartLegend
               compact
               items={[
-                { label: "基线（Q1–Q2）", color: ibcsColors.baseline, shape: "rect" },
-                { label: "季度值（Q3 峰期）", color: ibcsColors.peak, shape: "rect" },
-                { label: "期末值（Q4 现状）", color: ibcsColors.actual, shape: "rect" },
                 { label: "人工单均时长（分）", color: chartSeriesColors.trend, shape: "line" },
                 { label: "人工差错率（%）", color: chartSeriesColors.secondary, shape: "line" },
               ]}
@@ -341,7 +360,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                   ticks={[0, 400, 800]}
                   allowDataOverflow
                   tick={{ ...chartAxisTick, fontSize: 12, fontFamily: "var(--font-sans, sans-serif)" }}
-                  tickFormatter={(val) => (val === 0 ? "0" : `${val}万`)}
+                  tickFormatter={(val) => (val === 0 ? "0" : `${val}w`)}
                   axisLine={false}
                   tickLine={false}
                 />
@@ -381,7 +400,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                       <div className="flex items-center justify-between gap-5">
                         <span className="text-[#52504c]">人工审单量</span>
                         <span className="font-semibold text-[#141413]">
-                          {row.volume.toFixed(2)} 万单
+                          {row.volume.toFixed(2)} w单
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-5">
@@ -419,7 +438,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                       {...getChartLabelStyle(numericValue, volumeValues, { highlight: "max" })}
                       fontSize={isMax ? 13 : 12.5}
                     >
-                      {numericValue.toFixed(0)} 万
+                      {numericValue.toFixed(0)} w
                     </text>
                   );
                 }}
@@ -575,7 +594,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                   domain={[0, 3.6]}
                   ticks={[0, 1, 2, 3]}
                   tick={{ ...chartAxisTick, fontSize: 12, fontFamily: "var(--font-sans, sans-serif)" }}
-                  tickFormatter={(val) => `${Number(val).toFixed(0)}亿`}
+                  tickFormatter={(val) => `${Number(val).toFixed(0)}e`}
                   axisLine={false}
                   tickLine={false}
                 />
@@ -583,7 +602,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                   cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
                   contentStyle={chartTooltipStyle}
                   itemStyle={chartTooltipItemStyle}
-                  formatter={(val: any) => [`${Number(val).toFixed(3)} 亿元`, "季度拦截金额"]}
+                  formatter={(val: any) => [`${Number(val).toFixed(3)} e`, "季度拦截金额"]}
                   labelFormatter={(label) => label}
                 />
                 <Bar
@@ -602,7 +621,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                         {...getChartLabelStyle(numericValue, amountValues, { highlight: "max" })}
                         fontSize={isMax ? 14 : 13}
                       >
-                        {numericValue.toFixed(2)} 亿
+                        {numericValue.toFixed(2)} e
                       </text>
                     );
                   }}
@@ -616,12 +635,6 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
             </div>
           </div>
         </div>
-
-        <p className="mt-3 pt-2.5 border-t border-[#eeebe4] text-[12.5px] sm:text-[13px] text-[#52504c] leading-[1.6] tabular-nums">
-          {highlightNumbers(
-            "口径说明：本节审单量（735.75 / 753.56 / 803.14 / 540.08 万单）为人工全流程经办口径，包含改派与复核流转环节；2.0「整体差错率与结构趋势」图（673.30 / 742.75 / 800.42 / 510.99 万单）为去重净结案初审口径，两处共用同一人工差错率序列（[[1.055% → 1.008% → 1.118% → 0.788%]]）。"
-          )}
-        </p>
       </div>
     </div>
   );

@@ -1,7 +1,6 @@
 import React from "react";
 import { highlightNumbers, ANNUAL_SUMMARY_NODES } from "./utils";
-import { ReportSectionHeader, ReportDataSemanticsBar, SectionTrail } from "../../ReportSections";
-import { DATA_SEMANTIC_ITEMS } from "./chartStyles";
+import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
 import {
   HEADCOUNT,
   PER_CAPITA_ORDERS,
@@ -132,7 +131,8 @@ const dimensions: DimensionBlock[] = [
         q3SubLabel: "世界杯",
         q3LabelPos: "above",
         q4Value: QUALITY_METRICS.rateQ4.toFixed(3),
-        deltaValue: `${QUALITY_METRICS.rateDelta}pp`,
+        q4SubLabel: "云盾",
+        deltaValue: `${QUALITY_METRICS.rateDelta}%`,
         changeValue: QUALITY_METRICS.ratePct,
         values: [
           QUALITY_METRICS.rateQ1,
@@ -144,14 +144,14 @@ const dimensions: DimensionBlock[] = [
       },
       {
         metricName: "差错金额",
-        unit: "百万",
+        unit: "bw",
         q1Value: QUALITY_METRICS.amountQ1.toFixed(2),
         q2Value: QUALITY_METRICS.amountQ2.toFixed(2),
         q3Value: QUALITY_METRICS.amountQ3.toFixed(2),
         q3SubLabel: "世界杯",
-        q3LabelPos: "below",
-        q3LabelOffset: 20,
+        q3LabelPos: "above",
         q4Value: QUALITY_METRICS.amountQ4.toFixed(2),
+        q4SubLabel: "云盾",
         deltaValue: QUALITY_METRICS.amountDelta,
         changeValue: QUALITY_METRICS.amountPct,
         values: [
@@ -429,19 +429,19 @@ const coreConcepts: ConceptShiftItem[] = [
               拦截额 =（提款 + 红利）× <span className="text-[#141413] font-bold underline decoration-[#52504c] underline-offset-4">套利规模↓</span> ×{" "}
               <span className="text-[#1a365d] font-bold underline decoration-[#1a365d] underline-offset-4">风控质量↑</span>
             </strong>
-            ；{highlightNumbers("[[前两项不可控]]，风控质量高，套利应随之减少，[[单看拦截额易失真]]。")}
+            ；{highlightNumbers("[[前两项不可控]]，而风控质量高，套利者应随之减少，[[单看拦截额易失真]]。")}
           </>
         ),
       },
       {
         num: "02",
-        label: "时长要看整体",
-        text: "复杂单不宜硬压人工时长，应通过[[系统直出]]拉低整体单均时长。",
+        label: "拦截容易带偏动作",
+        text: "唯拦截额易导向[[先放后拦与指标虚高]]，甚至诱发移分风险；质量到位，拦截只是自然结果。",
       },
       {
         num: "03",
-        label: "拦截容易带偏动作",
-        text: "唯拦截额易导向[[先放后拦与指标虚高]]，甚至诱发移分风险；质量到位，拦截只是自然结果。",
+        label: "时长要看整体",
+        text: "复杂单不宜硬压人工时长[[反而应精审]]，应通过[[系统直出]]拉低整体单均时长。",
       },
     ],
     nowPractice:
@@ -536,28 +536,28 @@ const difficultyFactors = [
     dimension: "业务规模大",
     tag: "体量更大",
     highlight: "单一人工模式难以承接",
-    body: "按行业常规配置，同等体量通常需 [[1,000 人以上]]承接。量级放大后，[[人员管理、判定一致性与泄密风险]]同步攀升，中小站点依赖人工逐笔审核的做法难以持续。",
+    body: "按常规配置，同等体量需 [[1,000 人以上]]。量级放大后，[[管理、一致性与泄密风险]]攀升，纯人工审核难以持续。",
   },
   {
     index: "02",
     dimension: "多站点运营",
     tag: "识别更难",
     highlight: "跨站多账号并行，关联识别难度更高",
-    body: "多站同时运营，同人在不同站点与账号间套利。相比单站模式，[[跨站核查难度与耗时压力更高]]，需额外解决跨站关联、数据割裂与规则口径统一问题。",
+    body: "多站并行，同人跨站多账号套利。相比单站，[[核查难度与耗时]]更高，需解决关联、数据割裂与口径统一。",
   },
   {
     index: "03",
     dimension: "场馆复杂度",
     tag: "嵌套交叉",
     highlight: "同源更名且场馆嵌套，套利空间大",
-    body: "冠名与 DB 实为同源更名，且[[体育场馆内嵌真人、彩票、电子]]等子场馆；多层嵌套拉高了识别复杂度，套利操作空间随之扩大。",
+    body: "冠名与 DB 同源更名，[[体育内嵌真人、彩票、电子]]等子场馆；多层嵌套拉高识别难度，套利空间随之扩大。",
   },
   {
     index: "04",
     dimension: "红利多且杂",
     tag: "约束更多",
     highlight: "多渠道规则叠加，判定边界更难把握",
-    body: "红利覆盖线上线下多渠道，前置、后置与超额限制并存，核查边界与时长压力同步放大。[[阈值过严伤体验、过松放大套利]]，策略调整余地更小。",
+    body: "线上线下多轨并存，前置、后置与超额限制叠加；边界更难把握，[[过严伤体验、过松易套利]]，空间更小。",
   },
 ];
 
@@ -574,7 +574,7 @@ export const AnnualSummarySection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
-              "推进考核、系统与安全改造前，须先统一[[治理理念与评价口径]]；若方向偏离，后续投入都将[[沦为无效消耗]]。"
+              "推进考核、系统与安全改造前，须先统一[[风控理念与评价口径]]；若方向偏离，后续投入都将[[沦为无效消耗]]。"
             )}
           </p>
         </div>
@@ -643,7 +643,7 @@ export const AnnualSummarySection: React.FC = () => {
                         <span className="text-[12.5px] font-semibold tracking-[0.04em] text-[#66635e] shrink-0">
                           原重心
                         </span>
-                        <span className="text-[17px] font-medium text-[#66635e] leading-snug">
+                        <span className="text-[17px] font-medium text-[#78736a] line-through decoration-[#8a867e] decoration-[1.5px] leading-snug">
                           {concept.fromLabel}
                         </span>
                       </div>
@@ -729,10 +729,10 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-2.5">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-            {highlightNumbers("在高体量、多站点、场馆嵌套及多轨红利叠加环境下，完成减员并依托 Q4 云盾系统直出，带动[[人效、时长与质量同步改善]]，同时沉淀[[流程规则与风控参数资产]]。")}
+            {highlightNumbers("在高体量、多站点、场馆嵌套及多轨红利叠加环境下，依托 Q4 云盾系统运行，实现了[[减员情况下，其人效、时长与质量仍然同步改善]]，同时沉淀[[流程规则与风控参数资产]]。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
-            {highlightNumbers("注：后续仍需[[持续末位淘汰]]、[[出款前复审]]与[[统一审核流程]]，压降人工差错比例。")}
+            {highlightNumbers("注：后续仍需[[持续末位淘汰]]、[[出款前复审]]与[[统一审核流程]]，压降[[人工差错率]]。")}
           </p>
         </div>
 
@@ -776,10 +776,6 @@ export const AnnualSummarySection: React.FC = () => {
 
         {/* 图版 A：年度核心指标总览账本（Q1–Q4 与变化幅度合一，附独立缩放走势线与季度环比箭头） */}
         <div className="report-exhibit-band space-y-2.5">
-          <ReportDataSemanticsBar
-            items={DATA_SEMANTIC_ITEMS}
-            unitNote="% 表示相对幅度或构成占比 · pp 表示比率差值（百分点）"
-          />
           <div className="report-table-hint flex items-center justify-end text-[12px] text-[#66635e] lg:hidden print:hidden">
             ← 左右滑动查看完整明细 →
           </div>
@@ -802,7 +798,7 @@ export const AnnualSummarySection: React.FC = () => {
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[10%]">
                     <span>绝对变化</span>
                     <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      差值 / pp
+                      差值 / %
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[9%]">
@@ -975,7 +971,7 @@ export const AnnualSummarySection: React.FC = () => {
               <dt className="font-bold text-[#141413]">人数口径</dt>
               <dd className="text-[#52504c]">
                 {highlightNumbers(
-                  `单位：人。全员在职 = 场地全职（${HEADCOUNT.onsiteTotal.q1}→${HEADCOUNT.onsiteTotal.q2}→${HEADCOUNT.onsiteTotal.q3}→${HEADCOUNT.onsiteTotal.q4} 人）+ 非场地外包/远程（${HEADCOUNT.nonOnsiteTotal.q1}→${HEADCOUNT.nonOnsiteTotal.q2}→${HEADCOUNT.nonOnsiteTotal.q3}→${HEADCOUNT.nonOnsiteTotal.q4} 人）；Q1 期末 ${HEADCOUNT.q1} 人 → Q4 期末 ${HEADCOUNT.q4} 人（非场地清零后两口径合一），年初峰值 ${HEADCOUNT.peak} 人。`,
+                  "单位：人。[[全员在职]] = 场地全职 + 非场地外包/远程（均按各季度期末在职口径统计）。",
                 )}
               </dd>
             </div>
@@ -989,20 +985,20 @@ export const AnnualSummarySection: React.FC = () => {
               <dt className="font-bold text-[#141413]">时长口径</dt>
               <dd className="text-[#52504c]">
                 {highlightNumbers(
-                  `单位：分。[[单均时长]] = 系统直出与人工加权平均（${TIMING_METRICS.overallQ1.toFixed(2)}→${TIMING_METRICS.overallQ4.toFixed(2)} 分，${TIMING_METRICS.overallPct}）；[[人工单均时长]]仅含留存人工初审的复杂单实测耗时（${TIMING_METRICS.manualQ1.toFixed(2)}→${TIMING_METRICS.manualQ4.toFixed(2)} 分，${TIMING_METRICS.manualPct}）。`,
+                  "单位：分。[[单均时长]] = 系统直出与人工加权平均耗时；[[人工均长]]仅含留存人工初审复杂单的实测耗时。",
                 )}
               </dd>
             </div>
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">质量口径</dt>
               <dd className="text-[#52504c]">
-                {highlightNumbers("单位：% / 百万。按系统与人工合并全口径统计。")}
+                {highlightNumbers("单位：% / bw。按系统与人工合并全口径统计。")}
               </dd>
             </div>
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">资产口径</dt>
               <dd className="text-[#52504c]">
-                {highlightNumbers("单位：流程规则为条，风控参数为项。公式：[[流程规则]] = 已上线运行的风控策略与流程规则总数；[[风控参数]] = 已接入风控系统、支持配置与调整的参数总数。")}
+                {highlightNumbers("单位：流程规则为条，风控参数为项。[[流程规则]] = 已上线运行的风控策略与流程规则总数；[[风控参数]] = 已接入风控系统、支持配置与调整的参数总数。")}
               </dd>
             </div>
           </dl>

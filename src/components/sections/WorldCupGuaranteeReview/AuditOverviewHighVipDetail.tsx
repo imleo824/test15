@@ -18,6 +18,7 @@ import {
   chartTooltipStyle,
 } from "./chartStyles";
 import {
+  ReportBubbleList,
   ReportChartCard,
   ReportChartLegend,
   ReportSubmoduleHeader,
@@ -34,11 +35,11 @@ const VIP_CLIFF_SERIES = [
 ];
 
 const VIP_CHEAT_CATEGORIES = [
-  { name: "体育", amount: "2,093.12 万元", people: 233, perCapita: "8.98 万元/人", share: 53.38, tone: "blue" as const },
-  { name: "彩金", amount: "668.02 万元", people: 106, perCapita: "6.30 万元/人", share: 17.04, tone: "blue" as const },
-  { name: "电竞", amount: "652.43 万元", people: 85, perCapita: "7.68 万元/人", share: 16.64, tone: "ink" as const },
-  { name: "代理刷子", amount: "399.26 万元", people: 46, perCapita: "8.68 万元/人", share: 10.18, tone: "stone" as const },
-  { name: "软件", amount: "108.58 万元", people: 20, perCapita: "5.43 万元/人", share: 2.77, tone: "stone" as const },
+  { name: "体育", amount: "2,093.12 w", people: 233, perCapita: "8.98 w/人", share: 53.38, tone: "blue" as const },
+  { name: "彩金", amount: "668.02 w", people: 106, perCapita: "6.30 w/人", share: 17.04, tone: "blue" as const },
+  { name: "电竞", amount: "652.43 w", people: 85, perCapita: "7.68 w/人", share: 16.64, tone: "ink" as const },
+  { name: "代理刷子", amount: "399.26 w", people: 46, perCapita: "8.68 w/人", share: 10.18, tone: "stone" as const },
+  { name: "软件", amount: "108.58 w", people: 20, perCapita: "5.43 w/人", share: 2.77, tone: "stone" as const },
 ];
 
 export const AuditOverviewHighVipDetail: React.FC = () => {
@@ -107,67 +108,34 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={2} />
       </div>
 
-      <div className="report-thesis-rule">
+      <div className="report-thesis-rule space-y-3">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
-            "集中 VIP 6–7：26 Q1–Q4 全年累计 VIP 6–10 禁用 490 人（涉案 [[3,921.41 万元]]），VIP 6–7 占 [[87.14%]]；观察超 7 / 15 天须升级复核，严防拖延放损。"
+            "高等级会员禁用呈现明显的区间与类型集中特征：[[主力集中在 VIP 6–7 区间，作弊以体育与彩金为主]]；同时对高 V 观察单建立分级升级时限，[[严防长期挂单拖延放损]]。"
           )}
         </p>
-      </div>
-
-      {/* 开放纸面顶线三栏指标带 + 独立高 V 升级裁决红线带（消除嵌套卡片） */}
-      <div className="space-y-6 tabular-nums">
-        <div className="border-t border-t-[#141413] pt-5 pb-2 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:gap-x-8 divide-[#ebe8e1]">
-          <div className="space-y-1.5 pb-4 sm:pb-0">
-            <div className="text-[14px] font-medium text-[#52504c]">全年累计 · VIP 6–10 禁用（26 Q1–Q4 合计）</div>
-            <div className="text-[28px] sm:text-[32px] font-bold text-[#1a365d] tracking-tight leading-none">
-              490 人
-            </div>
-            <div className="text-[13.5px] text-[#52504c] pt-0.5">
-              总涉案 3,921.41 万元 · 人均 8.00 万元/人
-            </div>
-          </div>
-
-          <div className="space-y-1.5 py-4 sm:py-0">
-            <div className="text-[14px] font-medium text-[#52504c]">主要集中区间（VIP 6–7）</div>
-            <div className="flex items-baseline gap-3">
-              <strong className="text-[24px] sm:text-[28px] font-bold text-[#141413] leading-none">87.14%</strong>
-              <span className="text-[14px] text-[#52504c]">合计 427 人</span>
-            </div>
-            <div className="text-[13.5px] text-[#52504c] pt-0.5">VIP 6（254 人）· VIP 7（173 人）</div>
-          </div>
-
-          <div className="space-y-1.5 pt-4 sm:pt-0">
-            <div className="text-[14px] font-medium text-[#52504c]">主要类型（体育 + 彩金）</div>
-            <div className="flex items-baseline gap-3">
-              <strong className="text-[24px] sm:text-[28px] font-bold text-[#141413] leading-none">70.41%</strong>
-              <span className="text-[14px] text-[#52504c]">2,761.14 万元</span>
-            </div>
-            <div className="text-[13.5px] text-[#52504c] pt-0.5">VIP 8 电竞单类达 307.47 万元</div>
-          </div>
-        </div>
-
-        {/* 独立高 V 升级复核时长闸门（三阶梯纯纸面顶线） */}
-        <div className="space-y-2.5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="text-[15px] font-bold text-[#141413]">高 V 升级复核时间线</span>
-            <span className="text-[13.5px] text-[#52504c]">防范长期挂单拖延放损</span>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-t-[#141413] border-b border-b-[#141413] divide-y sm:divide-y-0 sm:gap-x-8 divide-[#ebe8e1] text-[14px]">
-            <div className="py-3 flex items-baseline justify-between gap-2">
-              <span className="font-semibold text-[#52504c] whitespace-nowrap">0–7 天观察期</span>
-              <span className="text-[#52504c]">常规跟踪排查</span>
-            </div>
-            <div className="py-3 flex items-baseline justify-between gap-2">
-              <span className="font-bold text-[#1a365d] whitespace-nowrap">观察超 7 天</span>
-              <span className="font-medium text-[#141413]">交组长加急复核</span>
-            </div>
-            <div className="py-3 flex items-baseline justify-between gap-2">
-              <span className="font-bold text-[#141413] whitespace-nowrap">观察超 15 天</span>
-              <span className="font-semibold text-[#141413]">升级主管裁决</span>
-            </div>
-          </div>
-        </div>
+        <ReportBubbleList
+          items={[
+            {
+              code: "01",
+              label: "区间高度集中",
+              tone: "accent",
+              content: highlightNumbers("禁用账号绝大部分集中在 VIP 6–7 区间，VIP 8 及以上呈长尾分布，重点盯防腰部高 V 套利。"),
+            },
+            {
+              code: "02",
+              label: "类型主次分明",
+              tone: "accent",
+              content: highlightNumbers("体育与彩金两类占高 V 涉案主体，中高段位中电竞等高单价玩法风险同样突出。"),
+            },
+            {
+              code: "03",
+              label: "升级复核时间线",
+              tone: "accent",
+              content: highlightNumbers("严守挂单时限红线：0–7 天常规跟踪排查，观察超 7 天交组长加急复核，超 15 天升级主管裁决。"),
+            },
+          ]}
+        />
       </div>
 
       {/* 等宽双栏：左 V6–V10 人数断崖柱图 + 右五大类强度账本 */}
@@ -251,11 +219,10 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         </div>
 
         <div className="min-w-0 bg-transparent py-5 flex flex-col justify-between gap-3 tabular-nums">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2">
+          <div className="pb-2">
             <h5 className="report-exhibit-title">
               高等级会员作弊类型涉案分布
             </h5>
-            <span className="text-[13px] sm:text-[13.5px] text-[#52504c]">全盘均涉案 8.00 万元/人</span>
           </div>
 
           <div className="overflow-x-auto flex-1 flex flex-col justify-center">
@@ -288,8 +255,8 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                 <tr className="border-t border-t-[#141413] font-bold text-[#141413]">
                   <td className="py-3 text-left">合计</td>
                   <td className="py-3 text-right">490 人</td>
-                  <td className="py-3 text-right text-[#52504c] font-semibold">8.00 万元/人</td>
-                  <td className="py-3 text-right">3,921.41 万元</td>
+                  <td className="py-3 text-right text-[#52504c] font-semibold">8.00 w/人</td>
+                  <td className="py-3 text-right">3,921.41 w</td>
                   <td className="py-3 text-right text-[#1a365d]">100.00%</td>
                 </tr>
               </tfoot>
@@ -300,7 +267,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
 
       <div className="report-module-stack">
         <ReportSubmoduleHeader
-          title="附表 · 高等级会员禁用与拦截明细（26 Q1–Q4 全年累计 · VIP 6–10 · 万元）"
+          title="附表 · 高等级会员禁用与拦截明细"
         />
         <div>
           <ReportTableFrame scrollHint>
@@ -320,23 +287,23 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                 <th className="pl-1.5 pr-4 py-1.5 text-right text-[#141413]">占比</th>
 
                 <th className="px-1.5 py-1.5 text-right">人数</th>
-                <th className="px-1.5 py-1.5 text-right">金额（万元）</th>
+                <th className="px-1.5 py-1.5 text-right">金额（w）</th>
                 <th className="pl-1.5 pr-4 py-1.5 text-right">占比</th>
 
                 <th className="px-1.5 py-1.5 text-right">人数</th>
-                <th className="px-1.5 py-1.5 text-right">金额（万元）</th>
+                <th className="px-1.5 py-1.5 text-right">金额（w）</th>
                 <th className="pl-1.5 pr-4 py-1.5 text-right">占比</th>
 
                 <th className="px-1.5 py-1.5 text-right">人数</th>
-                <th className="px-1.5 py-1.5 text-right">金额（万元）</th>
+                <th className="px-1.5 py-1.5 text-right">金额（w）</th>
                 <th className="pl-1.5 pr-4 py-1.5 text-right">占比</th>
 
                 <th className="px-1.5 py-1.5 text-right">人数</th>
-                <th className="px-1.5 py-1.5 text-right">金额（万元）</th>
+                <th className="px-1.5 py-1.5 text-right">金额（w）</th>
                 <th className="pl-1.5 pr-4 py-1.5 text-right">占比</th>
 
                 <th className="px-1.5 py-1.5 text-right">人数</th>
-                <th className="px-1.5 py-1.5 text-right">金额（万元）</th>
+                <th className="px-1.5 py-1.5 text-right">金额（w）</th>
                 <th className="pl-1.5 pr-0 py-1.5 text-right">占比</th>
               </tr>
             </thead>

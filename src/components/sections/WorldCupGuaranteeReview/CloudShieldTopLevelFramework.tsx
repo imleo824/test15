@@ -9,43 +9,43 @@ const coreProcessRows = [
     id: "01",
     stage: "预警上标",
     status: "重构" as const,
-    before: "提款到门槛才查，群内手动报备上下标",
-    now: "提款前针对超额、野鸡等自动打标，全部转入[[后台工单]]审批",
+    before: "提款到门槛才查，上下标靠群聊报备",
+    now: "提款前超额、野鸡等[[自动打标]]，全部转[[后台工单]]审批留痕",
   },
   {
     id: "02",
     stage: "系统审核",
     status: "重构" as const,
-    before: "仅按金额门槛转人工、无风险评分，人工跨多个三方后台逐笔核查",
-    now: `${ASSETS.rulesQ4} 条规则、${ASSETS.paramsQ4} 项参数自动算分并直连场馆，[[低风险自动放行]]，超线或高危转人工`,
+    before: "仅按门槛转人工，跨多个后台逐笔核查",
+    now: `${ASSETS.rulesQ4} 规则 ${ASSETS.paramsQ4} 参数直连场馆，[[低风险自动放行]]，其余转派单`,
   },
   {
     id: "03",
     stage: "人工初审",
     status: "重构" as const,
-    before: "机械轮流分单，外包混审且高低风险权限未隔离",
-    now: "取消轮流分单与外包远程混审，按[[金额、风险、专长、负载与绩效]]动态派单给场地全职初审",
+    before: "轮流分单混用外包，高低风险未隔离",
+    now: "取消轮流与外包，按金额/风险/专长/负载/绩效派全职并[[防连审]]",
   },
   {
     id: "04",
     stage: "人工复审",
     status: "新增" as const,
-    before: "无复审环节，初审通过即进入财务出款",
-    now: "高风险且高盈利/高红利及抽查单转入复审，[[通过方可出款]]；异常单先[[挂起]]复核，再裁定通过或拒绝",
+    before: "无二次复审与抽查，初审通过即出款",
+    now: "高危高盈利/红利及抽查强制[[初审≠复审]]，仅通过或[[挂起]]裁定",
   },
   {
     id: "05",
     stage: "违规预警",
     status: "新增" as const,
-    before: "出款后无持续监测，群内口头报单、处罚缺少记录",
-    now: "放行后持续扫描，命中违规策略后转稽查组核查，或按等级[[警告记档 / 风控处理]]",
+    before: "出款后无核查机制，处罚缺少留痕",
+    now: "持续扫描出款单，疑似[[违规出款]]转稽查核实，确认[[罚款、开除]]",
   },
   {
     id: "06",
     stage: "复盘校准",
     status: "新增" as const,
-    before: "规则配置后长期固化，漏放与误拦发现滞后",
-    now: "[[每周抽查 500+ 订单]]复盘，按结果校准 01–05 规则与阈值",
+    before: "规则长期固化，漏放与误拦发现滞后",
+    now: "[[每周回溯 500+]] 通过/拒绝/预警样本，写回校准 01–05 规则",
   },
 ];
 
@@ -74,13 +74,15 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
       {/* 流程图画幅（先看全局流转图，再对照下方重构明细表） */}
       <div className="space-y-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-3 shrink-0">
-          <span className="text-[16px] font-bold text-[#141413] tracking-tight">
-            提款审核 6 个环节已转入线上运行，并按周复盘调整规则
-          </span>
-          <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
-            01 预警上标 → 06 复盘校准
-          </span>
+        <div className="space-y-1 shrink-0">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <span className="text-[16px] font-bold text-[#141413] tracking-tight">
+              提款审核 6 个环节已转入线上运行，多道关卡全程线上留痕、环环校验，违规行为极难穿透全部环节。并按周复盘调整规则；
+            </span>
+            <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
+              01 预警上标 → 06 复盘校准
+            </span>
+          </div>       
         </div>
 
         <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-4 lg:py-5">
@@ -92,7 +94,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             className="w-full h-full select-none block"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="云盾审核流程图：01 预警上标前置打标，会员发起提款后进入 02 系统审核，经机审判定菱形分流（低风险自动放行，转人工进入派单策略后分派至 03 人工初审），初审通过经复审策略判定（无需复审通过，转复审至 04 人工复审），复审结果仅通过或挂起，挂起后再判定通过或拒绝；通过或拒绝后衔接 05 违规策略转稽查组，以及警告记档与风控处理；主流程下方 06 复盘校准节点每周回溯 500+ 样本并通过虚线回流至 01–05 规则持续更新"
+            aria-label="云盾审核流程图：01 预警上标前置打标，会员发起提款后进入 02 系统审核，经机审判定菱形分流（低风险自动放行，转人工进入派单策略后分派至 03 人工初审），初审通过经复审策略判定（无需复审通过，转复审至 04 人工复审），复审结果仅通过或挂起，挂起后再判定通过或拒绝；通过后衔接 05 违规策略，疑似违规出款转稽查组核实，确认违规执行罚款、开除；另衔接警告记档与会员侧风控处理；主流程下方 06 复盘校准节点每周回溯 500+ 样本并通过虚线回流至 01–05 规则持续更新"
           >
             {/* ==================== 第一步：01 预警上标 (x=14..108, cy=186) ==================== */}
             <g>
@@ -357,8 +359,11 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             {/* 转稽查组 (x=1192..1268, y=34..88) */}
             <g>
               <rect x="1192" y="34" width="76" height="54" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.25" />
-              <text x="1230" y="61" textAnchor="middle" dominantBaseline="central" fill="#1a365d" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1230" y="55" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 转稽查组
+              </text>
+              <text x="1230" y="74" textAnchor="middle" fill="#52504c" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+                核实·罚/除
               </text>
             </g>
 
@@ -502,8 +507,8 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:gap-x-6 divide-[#ebe8e1] text-[14px]">
             <div className="py-4 sm:pr-2 space-y-1">
               <div className="font-bold text-[#1a365d]">05 违规预警</div>
-              <div className="text-[#141413] font-semibold">违规策略 → 稽查组</div>
-              <div className="text-[#52504c]">一般偏差警告记档；确认违规扣款或禁用</div>
+              <div className="text-[#141413] font-semibold">疑似违规出款 → 稽查组核实</div>
+              <div className="text-[#52504c]">确认违规执行罚款、开除</div>
             </div>
             <div className="py-4 sm:pl-2 space-y-1">
               <div className="font-bold text-[#141413]">06 复盘校准</div>
@@ -517,26 +522,26 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
       {/* 六步流程改造明细对照表 */}
       <ReportTableFrame>
-        <table className="report-standard-table report-standard-table--compact report-standard-table--dense w-full text-left border-collapse min-w-[760px]">
+        <table className="report-standard-table report-standard-table--compact report-standard-table--dense w-full text-left border-collapse min-w-[920px] text-[14.5px]">
           <thead>
             <tr>
-              <th className="w-[13%]">核心流程</th>
-              <th className="w-[9%]">状态</th>
-              <th className="w-[31%]">原来做法</th>
-              <th className="w-[47%]">现在机制</th>
+              <th className="w-[10%] whitespace-nowrap">核心流程</th>
+              <th className="w-[6%] whitespace-nowrap">状态</th>
+              <th className="w-[33%] whitespace-nowrap">原来做法</th>
+              <th className="w-[51%] whitespace-nowrap">现在机制</th>
             </tr>
           </thead>
           <tbody className="tabular-nums">
             {coreProcessRows.map((row) => (
               <tr key={row.id}>
-                <td className="align-top font-bold text-[#141413] whitespace-nowrap">
-                  <span className="text-[#1a365d] font-semibold text-[14px] mr-1.5">
+                <td className="align-middle font-bold text-[#141413] whitespace-nowrap">
+                  <span className="text-[#1a365d] font-semibold text-[13.5px] mr-1.5">
                     {row.id}
                   </span>
                   {row.stage}
                 </td>
                 <td
-                  className={`align-top whitespace-nowrap ${
+                  className={`align-middle whitespace-nowrap ${
                     row.status === "新增"
                       ? "font-semibold text-[#1a365d]"
                       : "font-medium text-[#52504c]"
@@ -544,10 +549,10 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 >
                   {row.status}
                 </td>
-                <td className="text-[#52504c] align-top leading-[1.6]">
+                <td className="text-[#52504c] align-middle whitespace-nowrap">
                   {highlightNumbers(row.before)}
                 </td>
-                <td className="text-[#141413] align-top leading-[1.6]">
+                <td className="text-[#141413] align-middle whitespace-nowrap">
                   {highlightNumbers(row.now)}
                 </td>
               </tr>
