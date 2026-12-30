@@ -389,7 +389,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
           为什么聚焦综合成本
         </div>
         <p className="text-[16px] sm:text-[17.5px] font-bold text-[#141413] leading-[1.58]">
-          增量具有不确定性，但成本却是刚性、持续要付出的——针对成本做出合适优化，就能及时产生实际价值。
+          业务增量且回暖周期都具有不确定性，但成本却是刚性、持续要付出的——针对成本做出合适优化，就能及时产生实际价值。
         </p>
         <ReportBubbleList
           items={[
