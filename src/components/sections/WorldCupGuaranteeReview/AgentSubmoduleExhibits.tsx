@@ -128,7 +128,7 @@ export const AgentDispatchExhibit: React.FC = () => {
             <path d="M 849.5 96 V 158 H 768" fill="none" stroke="#52504c" strokeWidth="1" strokeDasharray="4 3" />
             <polygon points="771,154.5 763,158 771,161.5" fill="#52504c" />
             <text x="849.5" y="130" textAnchor="end" dx="-10" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
-              离岗 / 异常需改派
+              需改派
             </text>
 
             {/* 03 修改留痕长条 */}
@@ -349,7 +349,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
       {/* 一、双轨比对与复审机制图 */}
       <div className="space-y-2.5">
         <ReportSubmoduleHeader
-          title="高危放行人工复审机制"
+          title="高危却放行触发复审"
         />
 
         <div className="hidden md:block border-t border-t-[#141413] border-b border-b-[#141413] py-5">
@@ -388,14 +388,14 @@ export const AgentWarningGateExhibit: React.FC = () => {
               逐单偏差比对
             </text>
             <text x="442" y="102" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
-              识别「判高危却放行」
+              识别「系统判高危后人工却放行」
             </text>
 
             {/* 出口 1：触发人工复审（待 02 系统审核达标后启动） */}
             <path d="M 544 85 H 596 V 53 H 647" fill="none" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
             <polygon points="644,49.5 652,53 644,56.5" fill="#1a365d" />
             <text x="622" y="44" textAnchor="middle" fill="#1a365d" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-              高危放行
+              高危却被人放行
             </text>
             <rect x="652" y="22" width="304" height="62" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" strokeDasharray="5 3" />
             <text x="804" y="48" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
@@ -413,7 +413,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
             </text>
             <rect x="652" y="96" width="304" height="50" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
             <text x="804" y="126" textAnchor="middle" fill="#52504c" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-              结论一致 → 正常归档结案
+              结论一致 → 正常审核通过
             </text>
 
             {/* 底部反馈闭环 */}

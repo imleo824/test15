@@ -6,7 +6,7 @@ export const InterceptionScissorValidation: React.FC = () => {
     <div className="report-module-stack">
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-          风险高点阶段已过、漏控差持续收窄，套利成本抬升，推动整体由「成熟期」迈向「
+          套利者高点阶段已过、漏控差持续收窄，套利成本抬升，推动整体由「成熟期」迈向「
           <strong className="font-bold text-[#1a365d]">稳定期：套利者不敢来，来即被发现</strong>
           」，将资源集中投向潜力与优质客户。
         </p>
@@ -148,7 +148,7 @@ export const InterceptionScissorValidation: React.FC = () => {
           <line x1="378" y1="129" x2="378" y2="198" stroke="#52504c" strokeWidth="1" strokeDasharray="2.5 2.5" />
           <rect x="299" y="198" width="158" height="42" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
           <text x="378" y="216" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-            风险高点 · 已回落
+            套利者高点 · 已回落
           </text>
           <text x="378" y="233" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
             常见套利成本与风险显著抬升

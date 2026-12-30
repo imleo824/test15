@@ -91,7 +91,6 @@ const TOC_CHAPTERS: TocChapter[] = [
     items: [
       { code: "5.1", title: "近期目标", href: "#section-5.1" },
       { code: "5.2", title: "长期目标", href: "#section-5.2" },
-      { code: "5.3", title: "持续更新", href: "#section-5.3" },
     ],
   },
   {

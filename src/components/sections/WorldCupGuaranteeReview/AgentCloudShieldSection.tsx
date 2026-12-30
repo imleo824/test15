@@ -85,14 +85,16 @@ const agentOutcomes: ConciseStageBlock = {
 
 type ProcessStatus = "已上线" | "优化中" | "待启动";
 
+type ProcessChangeType = "重构" | "新增";
+
 interface ProcessTableRow {
   step: string;
   stage: string;
+  changeType: ProcessChangeType;
   status: ProcessStatus;
   shortNote: string;
-  problems: string[];
-  actions: string[];
-  currentAndNext: string;
+  before: string;
+  now: string;
 }
 
 const STATUS_STYLE: Record<ProcessStatus, { text: string }> = {
@@ -105,58 +107,38 @@ const processRows: ProcessTableRow[] = [
   {
     step: "01",
     stage: "系统派单",
+    changeType: "重构",
     status: "已上线",
     shortNote: "系统随机 · 限权留痕",
-    problems: [
-      "线下人工分配易形成固定人员长期对接固定代理线，且改派缺少留痕与权限约束，存在[[熟人照顾与违规风险]]。",
-    ],
-    actions: [
-      "全部改为[[系统随机分配、同代理不连审]]，收紧改派权限并线上全程留痕。",
-    ],
-    currentAndNext: "系统派单、权限控制与修改留痕[[均已上线]]，按现有规则日常运行。",
+    before: "线下人工分单易固定对接，改派缺留痕约束",
+    now: "[[随机派单、同代理不连审]]，改派限权并全程线上留痕",
   },
   {
     step: "02",
     stage: "系统审核",
+    changeType: "新增",
     status: "优化中",
     shortNote: "基础上线 · 需继续优化",
-    problems: [
-      "原来[[没有系统审核]]，全靠人工逐条核对，耗时且尺度不一。",
-    ],
-    actions: [
-      "新建机审规则，围绕五项识别维度自动排查风险，[[持续提升准确率]]。",
-    ],
-    currentAndNext:
-      "已支持识别两类刷子；继续校准提升准确率，达标后[[逐步替代常规人工初审]]。",
+    before: "原[[无系统审核]]，人工核对耗时且尺度不一",
+    now: "新建五维机审规则，[[已支持识别两类刷子]]，继续提准",
   },
   {
     step: "03",
     stage: "人工初审",
+    changeType: "重构",
     status: "已上线",
     shortNote: "线上留痕 · 补齐数据",
-    problems: [
-      "① 线下逐个记录每个代理下级的风控明细，月底人工汇总，[[耗时长且难回查]]；",
-      "② 线上已有审核数据不全，需另用 Excel 补充核验所需的原始数据。",
-    ],
-    actions: [
-      "① 下级风控明细改由[[线上系统直接记录与留痕]]，取消月底人工汇总；",
-      "② 补齐审核所需原始数据并[[统一接入线上页面]]，不再依赖 Excel 导表补数。",
-    ],
-    currentAndNext: "明细记录与基础数据缺失两项问题[[已完成改造]]。",
+    before: "线下记明细月底汇总耗时，线上缺数需 [[Excel 补数]]",
+    now: "明细[[线上直录留痕]]，补齐原始数据统一接入线上页面",
   },
   {
     step: "04",
     stage: "人工复审",
+    changeType: "新增",
     status: "待启动",
     shortNote: "02 达标后启用",
-    problems: [
-      "漏审、错放或人为违规放行等问题，仅依赖人工抽查[[难以及时发现]]。",
-    ],
-    actions: [
-      "预留机审与人审比对机制：逐单比对系统判定与人工结果，系统判高危而人工放行的[[自动转入人工复审]]。",
-    ],
-    currentAndNext:
-      "当前系统审核准确率尚不足以定性违规，待「02 系统审核」[[与人工判断标准一致]]后正式启用。",
+    before: "漏审、错放或违规放行靠抽查[[难以及时发现]]",
+    now: "机审高危而人审放行[[自动转复审]]，待 02 达标后启用",
   },
 ];
 
@@ -276,7 +258,17 @@ const AgentHarveyBall: React.FC<{ status: AgentCoverageStatus; size?: number }> 
   );
 };
 
-const negativePlayScenarios = [
+const negativePlayScenarios: Array<{
+  id: string;
+  title: string;
+  accent: string;
+  memberNode: string;
+  agentNode: string;
+  agentTone: string;
+  arrowColor: string;
+  boundary?: string;
+  desc: string;
+}> = [
   {
     id: "场景一",
     title: "站内站外之间",
@@ -285,7 +277,6 @@ const negativePlayScenarios = [
     agentNode: "外部站点拿佣金",
     agentTone: "text-[#141413]",
     arrowColor: "bg-[#52504c]",
-    boundary: "[[外部佣金流向无法直接查看]]，需依托站内关联与异动反推。",
     desc: "赢钱发生于内部站点、返佣在外部站点结算，[[跨平台资金与账号信息互不联通]]。",
   },
   {
@@ -378,22 +369,13 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "系统派单与人工初审全流程已转入线上留痕；[[人工复审]]待系统审核达标后正式启用。",
+              "已实现从系统派单、机审筛查到人工初审的全流程线上串联与留痕，[[人工复审]]待系统审核达标后正式启用。",
             points: [],
           }}
         />
 
         {/* 流程图画幅（参照 2.1 会员云盾流程图视觉语法） */}
         <div className="space-y-3">
-          <div className="flex flex-wrap items-baseline justify-between gap-3 shrink-0">
-            <span className="text-[16px] font-bold text-[#141413] tracking-tight">
-              从系统派单、机审筛查、人工初审到人工复审，全流程线上串联
-            </span>
-            <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
-              01 系统派单 → 04 人工复审
-            </span>
-          </div>
-
           <div className="w-full flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-4 lg:py-5 gap-3">
 
           {/* 桌面端：1260x350 零交叉流程图 */}
@@ -564,54 +546,51 @@ export const AgentCloudShieldSection: React.FC = () => {
 
         {/* 逐环节对照总表 */}
         <ReportTableFrame>
-          <table className="report-standard-table w-full text-left border-collapse min-w-[900px] tabular-nums">
+          <table className="report-standard-table report-standard-table--compact report-standard-table--dense w-full text-left border-collapse min-w-[960px] text-[14.5px]">
             <thead>
               <tr>
-                <th className="w-[14%]">环节</th>
-                <th className="w-[25%]">原问题</th>
-                <th className="w-[29%]">改造后</th>
-                <th className="w-[9%]">状态</th>
-                <th className="w-[23%]">当前进展与下一步</th>
+                <th className="w-[11%] whitespace-nowrap">环节</th>
+                <th className="w-[6%] whitespace-nowrap">状态</th>
+                <th className="w-[7%] whitespace-nowrap">进度</th>
+                <th className="w-[34%] whitespace-nowrap">原来做法</th>
+                <th className="w-[42%] whitespace-nowrap">现在机制</th>
               </tr>
             </thead>
-            <tbody>
-              {processRows.map((row) => {
-                const st = STATUS_STYLE[row.status];
-                return (
-                  <tr key={row.step}>
-                    <td className="align-top whitespace-nowrap">
-                      <span className={`text-[13.5px] font-bold mr-1.5 ${st.text}`}>
-                        {row.step}
-                      </span>
-                      <span className="text-[16px] font-bold text-[#141413]">
-                        {row.stage}
-                      </span>
-                    </td>
-
-                    <td className="align-top text-[14.5px] text-[#52504c] leading-[1.68] space-y-1.5">
-                      {row.problems.map((p, i) => (
-                        <p key={i}>{highlightNumbers(p)}</p>
-                      ))}
-                    </td>
-
-                    <td className="align-top text-[14.5px] text-[#141413] leading-[1.68] space-y-1.5">
-                      {row.actions.map((a, i) => (
-                        <p key={i}>{highlightNumbers(a)}</p>
-                      ))}
-                    </td>
-
-                    <td className="align-top whitespace-nowrap">
-                      <span className={`text-[14.5px] font-bold ${st.text}`}>
-                        {row.status}
-                      </span>
-                    </td>
-
-                    <td className="align-top text-[14.5px] text-[#262523] leading-[1.68]">
-                      {highlightNumbers(row.currentAndNext)}
-                    </td>
-                  </tr>
-                );
-              })}
+            <tbody className="tabular-nums">
+              {processRows.map((row) => (
+                <tr key={row.step}>
+                  <td className="align-middle font-bold text-[#141413] whitespace-nowrap">
+                    <span className="text-[#1a365d] font-semibold text-[13.5px] mr-1.5">
+                      {row.step}
+                    </span>
+                    {row.stage}
+                  </td>
+                  <td
+                    className={`align-middle whitespace-nowrap ${
+                      row.changeType === "新增"
+                        ? "font-semibold text-[#1a365d]"
+                        : "font-medium text-[#52504c]"
+                    }`}
+                  >
+                    {row.changeType}
+                  </td>
+                  <td
+                    className={`align-middle whitespace-nowrap ${
+                      row.status === "已上线"
+                        ? "font-semibold text-[#1a365d]"
+                        : "font-medium text-[#52504c]"
+                    }`}
+                  >
+                    {row.status}
+                  </td>
+                  <td className="text-[#52504c] align-middle whitespace-nowrap">
+                    {highlightNumbers(row.before)}
+                  </td>
+                  <td className="text-[#141413] align-middle whitespace-nowrap">
+                    {highlightNumbers(row.now)}
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </ReportTableFrame>
@@ -628,7 +607,19 @@ export const AgentCloudShieldSection: React.FC = () => {
           outcomes={{
             summary:
               "[[已上线]]：系统随机派单、同代理不连审与改派限权留痕均已投用，按现有规则日常运行。",
-            points: [],
+            pointsLayout: "rows",
+            points: [
+              {
+                code: "01",
+                label: "随机不连审",
+                text: "取消线下人工分单，实行[[系统随机派单，同代理不连审]]，避免固定人员长期对接同一代理线。",
+              },
+              {
+                code: "02",
+                label: "修改全部留痕",
+                text: "仅限授权管理改派且必填原因，[[原/新审核人、修改人及时间线上全程留痕]]可溯。",
+              },
+            ],
           }}
           problems={{
             summary:
@@ -663,7 +654,30 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
           outcomes={{
             summary: "[[优化中]]：已支持识别「业绩刷子」与「奖励刷子」；「[[代理打负]]」暂不支持，正处专项建模阶段。",
-            points: [],
+            pointsLayout: "rows",
+            points: [
+              {
+                code: "01",
+                label: "业绩刷子",
+                status: "已支持",
+                statusTone: "done",
+                text: "自动识别[[虚增新增、活跃及有效投注]]等基础业绩指标套佣行为，已纳入日常机审筛查。",
+              },
+              {
+                code: "02",
+                label: "奖励刷子",
+                status: "已支持",
+                statusTone: "done",
+                text: "自动识别[[成员转代、小额凑单及跨站重复凑数]]等骗奖行为，关联维度持续补齐。",
+              },
+              {
+                code: "03",
+                label: "代理打负",
+                status: "专项建模",
+                statusTone: "pending",
+                text: "跨站或跨线对冲制造负盈利场景暂不支持自动识别，正处[[专项建模与准确率校准阶段]]。",
+              },
+            ],
           }}
         />
 
@@ -986,10 +1000,12 @@ export const AgentCloudShieldSection: React.FC = () => {
                       </p>
                     </div>
 
-                    <div className="mt-auto pt-3 border-t border-[#ebe8e1] text-[13px] text-[#52504c] leading-[1.55]">
-                      <span className={`font-semibold mr-1.5 ${sc.accent}`}>取证边界</span>
-                      <span>{highlightNumbers(sc.boundary)}</span>
-                    </div>
+                    {sc.boundary && (
+                      <div className="mt-auto pt-3 border-t border-[#ebe8e1] text-[13px] text-[#52504c] leading-[1.55]">
+                        <span className={`font-semibold mr-1.5 ${sc.accent}`}>取证边界</span>
+                        <span>{highlightNumbers(sc.boundary)}</span>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

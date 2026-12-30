@@ -2,11 +2,9 @@ import React from "react";
 import {
   ReportSectionHeader,
   ReportSubsectionHeader,
-  ReportDataSemanticsBar,
   SectionTrail,
 } from "../../ReportSections";
 import { highlightNumbers, FUTURE_PLAN_NODES } from "./utils";
-import { ibcsColors } from "./chartStyles";
 import {
   HEADCOUNT,
   PER_CAPITA_ORDERS,
@@ -34,7 +32,6 @@ interface CommittedTrack {
   name: string;
   dimensions: string[];
   actions: TrackAction[];
-  goalHeadline: string;
   baselinePct?: number;
   milestones: TrackMilestone[];
   goalNote?: string;
@@ -51,7 +48,6 @@ const committedTracks: CommittedTrack[] = [
       { label: "云盾报告", detail: "统一审单标准并拓展[[全平台风险评估]]" },
       { label: "风险策略", detail: "持续迭代策略，[[提升识别精准度]]" },
     ],
-    goalHeadline: "系统直出 67% → 80%",
     baselinePct: 67,
     milestones: [
       { quarter: "27 Q1", metricPct: 70, deltaLabel: "较 Q4 +3%", text: "系统直出占比" },
@@ -69,7 +65,6 @@ const committedTracks: CommittedTrack[] = [
       { label: "打负模型", detail: "上线[[打负识别模型]]，识别异常代理" },
       { label: "人工复审", detail: "上线比对与复审机制，[[实时拦截审核异常]]" },
     ],
-    goalHeadline: "系统主导 + 人工复核 + 打负可用",
     milestones: [
       { quarter: "27 Q1", stage: "标准统一", text: "系统审核与人工初审口径对齐" },
       { quarter: "27 Q2", stage: "系统主导", text: "系统主导 + 人工复核 + 人工复审" },
@@ -84,7 +79,6 @@ const committedTracks: CommittedTrack[] = [
       { label: "更多角色", detail: "「[[绑定关系]]」推至全站并扩面多部门" },
       { label: "凭单查询", detail: "接单临时开权，[[完结自动收回]]" },
     ],
-    goalHeadline: "按绑定查客户 · 按工单临时授权",
     milestones: [
       { quarter: "27 Q1", stage: "绑定扩面", text: "全站点沟通岗推开绑定关系" },
       { quarter: "27 Q2", stage: "按需开启", text: "其他部门适用角色按需扩面" },
@@ -179,12 +173,6 @@ interface TargetDimensionBlock {
 }
 
 const fmtComma = (n: number) => n.toLocaleString("en-US");
-
-const PLAN_SEMANTIC_ITEMS = [
-  { label: "基线（26 Q4 实绩）", color: ibcsColors.peak, shape: "rect" as const },
-  { label: "季度目标（27 Q1–Q3）", color: ibcsColors.delta, shape: "rect" as const },
-  { label: "期末目标（27 Q4 · 终极目标）", color: ibcsColors.targetStroke, shape: "target" as const },
-];
 
 const targetDimensions: TargetDimensionBlock[] = [
   {
@@ -449,10 +437,6 @@ export const FuturePlansSection: React.FC = () => {
         </div>
 
         <div className="report-exhibit-band space-y-2.5">
-          <ReportDataSemanticsBar
-            items={PLAN_SEMANTIC_ITEMS}
-            unitNote="% 表示相对幅度或比率差值 · 质量按 27 Q4 月均 100 w/月拆解，其余维度按改善 50% 均摊"
-          />
           <div className="report-table-hint flex items-center justify-end text-[12px] text-[#66635e] lg:hidden print:hidden">
             ← 左右滑动查看完整明细 →
           </div>
@@ -637,18 +621,6 @@ export const FuturePlansSection: React.FC = () => {
               </tbody>
             </table>
           </div>
-          <div className="pt-1 space-y-1 text-[12.5px] text-[#52504c] leading-[1.6] tabular-nums">
-            <p>
-              {highlightNumbers(
-                "注 1（差错金额月均折算）：26 Q4 基线 8.10 bw/季（月均 [[270 w/月]]）→ 27 Q1 [[228 w/月]] → 27 Q2 [[185 w/月]] → 27 Q3 [[143 w/月]] → 27 Q4 终极目标 [[100 w/月]]（3.00 bw/季，累计 -63.0%）。"
-              )}
-            </p>
-            <p>
-              {highlightNumbers(
-                "注 2（差错比例口径说明）：全盘整体差错率在 26 Q4 已降至 [[0.337%]]（已低于 [[0.5%]] 阈值），但人工差错率仍为 [[0.788%]]；27 年在全盘稳守 0.5% 以下红线的同时，随直出升至 80% 及差错额压降 63%，整体差错率逐季收敛至 [[0.125%]]，同步推动人工差错率压降至 0.50% 以下。"
-              )}
-            </p>
-          </div>
         </div>
 
         {/* 三条推进主线：共享时间轴季度路线图矩阵（消除重复季度标签与双层嵌套） */}
@@ -676,7 +648,7 @@ export const FuturePlansSection: React.FC = () => {
             {/* 桌面端共享表头（单次声明季度坐标） */}
             <div className="hidden lg:grid lg:grid-cols-[minmax(0,35%)_repeat(3,minmax(0,1fr))] border-b border-[#141413] text-[13px] tracking-[0.02em]">
               <div className="py-2.5 pr-6 font-semibold text-[#52504c]">
-                主线与核心抓手
+                主线与手段
               </div>
               {QUARTER_COLUMNS.map((q, qIdx) => (
                 <div
@@ -707,25 +679,20 @@ export const FuturePlansSection: React.FC = () => {
                     {/* 首列：主线定位、目标与关键抓手 */}
                     <div className="py-6 lg:pr-6 flex flex-col justify-between gap-3">
                       <div className="space-y-3">
-                        <div className="space-y-1">
-                          <div className="flex items-baseline justify-between gap-3">
-                            <h5 className="text-[17px] font-bold text-[#141413] tracking-tight whitespace-nowrap">
-                              <span
-                                className={`text-[13px] font-bold mr-2 ${
-                                  isLastTrack ? "text-[#52504c]" : "text-[#1a365d]"
-                                }`}
-                              >
-                                {track.index}
-                              </span>
-                              {track.name}
-                            </h5>
-                            <span className="text-[12px] font-medium text-[#52504c] whitespace-nowrap">
-                              {track.dimensions.join(" · ")}
+                        <div className="flex items-baseline justify-between gap-3">
+                          <h5 className="text-[17px] font-bold text-[#141413] tracking-tight whitespace-nowrap">
+                            <span
+                              className={`text-[13px] font-bold mr-2 ${
+                                isLastTrack ? "text-[#52504c]" : "text-[#1a365d]"
+                              }`}
+                            >
+                              {track.index}
                             </span>
-                          </div>
-                          <p className="text-[13.5px] font-semibold text-[#1a365d] leading-[1.45]">
-                            {track.goalHeadline}
-                          </p>
+                            {track.name}
+                          </h5>
+                          <span className="text-[12px] font-medium text-[#52504c] whitespace-nowrap">
+                            {track.dimensions.join(" · ")}
+                          </span>
                         </div>
 
                         <dl className="space-y-1.5 text-[13.5px] leading-[1.55]">
@@ -890,21 +857,13 @@ export const FuturePlansSection: React.FC = () => {
 
       </div>
 
-      {/* 5.2 长期目标 */}
+      {/* 5.2 长期目标（含收敛演化与持续迭代机制） */}
       <div id="section-5.2" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
           title="5.2 长期目标"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={1} />}
         />
         <InterceptionScissorValidation />
-      </div>
-
-      {/* 5.3 持续更新：全篇清醒收尾——不盲目乐观，长期持续高速迭代 */}
-      <div id="section-5.3" className="report-module-stack scroll-mt-18">
-        <ReportSectionHeader
-          title="5.3 持续更新"
-          rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={2} />}
-        />
 
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
