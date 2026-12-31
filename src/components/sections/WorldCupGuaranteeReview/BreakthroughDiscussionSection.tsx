@@ -733,7 +733,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                         className="flex items-center justify-center gap-5 py-0.5"
                       >
                         <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#141413]">
-                          <svg viewBox="0 0 12 22" className="w-3 h-5 block">
+                          <svg viewBox="0 0 12 22" className="w-3 h-5 block" aria-hidden="true">
                             <line
                               x1="6"
                               y1="1"
@@ -749,7 +749,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                         </span>
                         {hasBidirectional && (
                           <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#1a365d]">
-                            <svg viewBox="0 0 12 22" className="w-3 h-5 block">
+                            <svg viewBox="0 0 12 22" className="w-3 h-5 block" aria-hidden="true">
                               <line
                                 x1="6"
                                 y1="8"
@@ -858,6 +858,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                           viewBox="0 0 12 20"
                           className="w-3 h-4 rotate-90 lg:rotate-0"
                           fill="none"
+                          aria-hidden="true"
                         >
                           <polyline
                             points="2.5,3 9.5,10 2.5,17"

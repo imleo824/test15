@@ -54,7 +54,15 @@ export const IbcsSpanCalloutSvg: React.FC<IbcsSpanCalloutProps> = ({
   // Compute clean rectangular mask width in SVG units so the text legibly interrupts the horizontal rail
   let charUnits = 0;
   for (const ch of label) {
-    charUnits += /[\u4e00-\u9fa5]/.test(ch) ? 1.02 : 0.58;
+    if (/[\u4e00-\u9fa5\u3000-\u303f\uff00-\uffef]/.test(ch)) {
+      charUnits += 1.02;
+    } else if (/[→←↑↓—–]/.test(ch)) {
+      charUnits += 0.92;
+    } else if (ch === "·") {
+      charUnits += 0.42;
+    } else {
+      charUnits += 0.58;
+    }
   }
   const boxWidth = Math.max(44, Math.ceil(charUnits * fontSize + 14));
   const boxHeight = Math.ceil(fontSize + 7);

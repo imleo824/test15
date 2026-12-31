@@ -21,14 +21,19 @@ import {
   ibcsColors,
 } from "./chartStyles";
 
-type StudioQuarterKey = "26 Q1" | "26 Q2" | "26 Q3" | "26 Q4";
-type StudioPeriodKey = "ALL" | StudioQuarterKey;
+import {
+  type InterceptionPeriodKey,
+  type InterceptionQuarterKey,
+  type InterceptionSiteRow,
+  InterceptionPeriodTabs,
+  fmtAmt,
+  fmtPct,
+  useInterceptionPeriodData,
+} from "./InterceptionPeriodHelpers";
 
-interface StudioSiteRow {
-  site: string;
-  /** [体育批量, 真人批量, 彩票批量, 电子批量, 电竞批量, 其他] */
-  vals: [number, number, number, number, number, number];
-}
+const STUDIO_QUARTER_TOTAL_OVERRIDES: Partial<
+  Record<InterceptionQuarterKey, number>
+> = { "26 Q3": 4504.27 };
 
 const STUDIO_CATEGORIES = [
   { key: "sports", label: "体育批量", color: "bg-[#1a365d]", textBlue: true },
@@ -39,7 +44,11 @@ const STUDIO_CATEGORIES = [
   { key: "other", label: "其他（棋牌、娱乐）", color: "bg-[#c7c4bc]", textBlue: false },
 ] as const;
 
-const STUDIO_QUARTER_DATA: Record<StudioQuarterKey, StudioSiteRow[]> = {
+/** [体育批量, 真人批量, 彩票批量, 电子批量, 电竞批量, 其他] */
+const STUDIO_QUARTER_DATA: Record<
+  InterceptionQuarterKey,
+  InterceptionSiteRow[]
+> = {
   "26 Q1": [
     { site: "1", vals: [86.55, 73.74, 50.62, 40.99, 11.23, 29.15] },
     { site: "2", vals: [116.20, 72.89, 51.23, 27.63, 7.01, 21.64] },
@@ -90,77 +99,20 @@ const STUDIO_QUARTER_DATA: Record<StudioQuarterKey, StudioSiteRow[]> = {
   ],
 };
 
-const STUDIO_PERIOD_TABS: Array<{ key: StudioPeriodKey; label: string }> = [
-  { key: "ALL", label: "全年累计" },
-  { key: "26 Q1", label: "26 Q1" },
-  { key: "26 Q2", label: "26 Q2" },
-  { key: "26 Q3", label: "26 Q3" },
-  { key: "26 Q4", label: "26 Q4" },
-];
-
-const QUARTER_KEYS: StudioQuarterKey[] = ["26 Q1", "26 Q2", "26 Q3", "26 Q4"];
-
-const fmtAmt = (val: number) =>
-  val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-const fmtPct = (part: number, total: number) =>
-  total > 0 ? `${((part / total) * 100).toFixed(2)}%` : "0.00%";
-
 export const AuditOverviewStudioInterception: React.FC = () => {
-  const [selectedPeriod, setSelectedPeriod] = useState<StudioPeriodKey>("ALL");
+  const [selectedPeriod, setSelectedPeriod] =
+    useState<InterceptionPeriodKey>("ALL");
 
-  // 1. 计算各季度汇总行（26 Q1 / Q2 / Q3 / Q4 + 全年合计）
-  const quarterlySummaryRows = useMemo(() => {
-    return QUARTER_KEYS.map((q) => {
-      const rows = STUDIO_QUARTER_DATA[q];
-      const catTotals = STUDIO_CATEGORIES.map((_, cIdx) =>
-        rows.reduce((sum, r) => sum + r.vals[cIdx], 0),
-      );
-      const qTotal =
-        q === "26 Q3" ? 4504.27 : catTotals.reduce((sum, v) => sum + v, 0);
-      return {
-        quarter: q,
-        total: qTotal,
-        catTotals,
-      };
-    });
-  }, []);
-
-  const annualSummary = useMemo(() => {
-    const catTotals = STUDIO_CATEGORIES.map((_, cIdx) =>
-      quarterlySummaryRows.reduce((sum, qRow) => sum + qRow.catTotals[cIdx], 0),
+  const { quarterlySummaryRows, annualSummary, activeSiteDataset } =
+    useInterceptionPeriodData(
+      STUDIO_QUARTER_DATA,
+      STUDIO_CATEGORIES.length,
+      selectedPeriod,
+      STUDIO_QUARTER_TOTAL_OVERRIDES
     );
-    const grandTotal = quarterlySummaryRows.reduce((sum, qRow) => sum + qRow.total, 0);
-    return { catTotals, grandTotal };
-  }, [quarterlySummaryRows]);
 
-  // 2. 计算当前选中周期（累计 / Q1 / Q2 / Q3 / Q4）的按站点明细
-  const activeSiteDataset = useMemo(() => {
-    const sites = STUDIO_QUARTER_DATA["26 Q3"].map((r) => r.site);
-    const rawRows = sites.map((site, sIdx) => {
-      const vals = STUDIO_CATEGORIES.map((_, cIdx) => {
-        if (selectedPeriod === "ALL") {
-          return QUARTER_KEYS.reduce(
-            (sum, q) => sum + STUDIO_QUARTER_DATA[q][sIdx].vals[cIdx],
-            0,
-          );
-        }
-        return STUDIO_QUARTER_DATA[selectedPeriod][sIdx].vals[cIdx];
-      });
-      const rowTotal = vals.reduce((s, v) => s + v, 0);
-      return { site, vals, rowTotal };
-    });
-
-    const catTotals = STUDIO_CATEGORIES.map((_, cIdx) =>
-      rawRows.reduce((sum, r) => sum + r.vals[cIdx], 0),
-    );
-    const periodTotal =
-      selectedPeriod === "26 Q3"
-        ? 4504.27
-        : selectedPeriod === "ALL"
-          ? annualSummary.grandTotal
-          : rawRows.reduce((sum, r) => sum + r.rowTotal, 0);
-
+  const chartViews = useMemo(() => {
+    const { rows: rawRows, catTotals, periodTotal } = activeSiteDataset;
     const rankedSites = [...rawRows]
       .sort((a, b) => b.rowTotal - a.rowTotal)
       .map((r, idx) => ({
@@ -191,21 +143,8 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       };
     }).sort((a, b) => b.share - a.share);
 
-    const y4Row = rawRows.find((r) => r.site === "4");
-    const top3Sum = rankedSites.slice(0, 3).reduce((s, r) => s + r.amount, 0);
-    const topThreeCategoriesSum = catTotals[0] + catTotals[1] + catTotals[2];
-
-    return {
-      rows: rawRows,
-      catTotals,
-      periodTotal,
-      rankedSites,
-      categoryBars,
-      y4Row,
-      top3Sum,
-      topThreeCategoriesSum,
-    };
-  }, [annualSummary.grandTotal, selectedPeriod]);
+    return { rankedSites, categoryBars };
+  }, [activeSiteDataset]);
 
   const periodLabel =
     selectedPeriod === "ALL" ? "26 Q1–Q4 全年累计" : selectedPeriod;
@@ -246,27 +185,12 @@ export const AuditOverviewStudioInterception: React.FC = () => {
           <span className="text-[13.5px] text-[#52504c] tabular-nums">
             统计视图：<strong className="text-[#141413]">{periodLabel}</strong>（合计 {fmtAmt(activeSiteDataset.periodTotal)} w）
           </span>
-          <div className="flex flex-wrap items-center gap-4 text-[13px] tabular-nums" role="tablist" aria-label="工作室拦截周期切换">
-            {STUDIO_PERIOD_TABS.map((tab) => {
-              const isActive = selectedPeriod === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setSelectedPeriod(tab.key)}
-                  className={`cursor-pointer pb-1 border-b whitespace-nowrap ${
-                    isActive
-                      ? "border-[#1a365d] font-bold text-[#1a365d]"
-                      : "border-transparent font-medium text-[#52504c] hover:text-[#141413]"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
+          <InterceptionPeriodTabs
+            selectedPeriod={selectedPeriod}
+            onSelect={setSelectedPeriod}
+            ariaLabel="工作室拦截周期切换"
+            keyPrefix="studio-chart"
+          />
         </div>
 
         <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:gap-x-10 divide-[#ebe8e1] items-stretch">
@@ -277,12 +201,12 @@ export const AuditOverviewStudioInterception: React.FC = () => {
             >
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
-                  data={activeSiteDataset.rankedSites}
+                  data={chartViews.rankedSites}
                   layout="vertical"
                   margin={{ top: 4, right: 112, left: 6, bottom: 4 }}
                   barCategoryGap="22%"
                 >
-                  <XAxis type="number" hide domain={[0, Math.ceil((activeSiteDataset.rankedSites[0]?.amount ?? 6000) * 1.15)]} />
+                  <XAxis type="number" hide domain={[0, Math.ceil((chartViews.rankedSites[0]?.amount ?? 6000) * 1.15)]} />
                   <YAxis
                     type="category"
                     dataKey="site"
@@ -295,13 +219,13 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                     cursor={{ fill: "rgba(20, 20, 19, 0.035)" }}
                     contentStyle={chartTooltipStyle}
                     itemStyle={chartTooltipItemStyle}
-                    formatter={(value: any, _name: any, props: any) => [
-                      `${Number(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} w（${props.payload.pct}）`,
+                    formatter={(value, _name, props) => [
+                      `${Number(value ?? 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} w（${(props?.payload as { pct?: string } | undefined)?.pct ?? ""}）`,
                       "工作室拦截",
                     ]}
                   />
                   <Bar dataKey="amount" barSize={16} radius={[0, 1, 1, 0]} isAnimationActive={false}>
-                    {activeSiteDataset.rankedSites.map((entry, idx) => (
+                    {chartViews.rankedSites.map((entry, idx) => (
                       <Cell
                         key={entry.site}
                         fill={idx === 0 ? ibcsColors.actual : entry.highlight ? ibcsColors.ink : ibcsColors.baseline}
@@ -310,20 +234,21 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                     <LabelList
                       dataKey="amount"
                       position="right"
-                      content={({ x, y, width, height, value, index }: any) => {
-                        const row = activeSiteDataset.rankedSites[index];
+                      content={({ x, y, width, height, value, index }) => {
+                        const rowIndex = Number(index ?? -1);
+                        const row = chartViews.rankedSites[rowIndex];
                         if (!row) return null;
-                        const isTop3 = index < 3;
+                        const isTop3 = rowIndex < 3;
                         return (
                           <text
-                            x={x + width + 8}
-                            y={y + height / 2 + 4}
-                            fill={index === 0 ? "#1a365d" : isTop3 ? "#141413" : "#52504c"}
+                            x={Number(x ?? 0) + Number(width ?? 0) + 8}
+                            y={Number(y ?? 0) + Number(height ?? 0) / 2 + 4}
+                            fill={rowIndex === 0 ? "#1a365d" : isTop3 ? "#141413" : "#52504c"}
                             fontSize={isTop3 ? 12.5 : 12}
                             fontWeight={isTop3 ? 700 : 500}
                             fontFamily="var(--font-sans, sans-serif)"
                           >
-                            {`${Number(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}（${row.pct}）`}
+                            {`${Number(value ?? 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}（${row.pct}）`}
                           </text>
                         );
                       }}
@@ -341,7 +266,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
               </h5>
             </div>
             <div className="py-1.5 space-y-3.5 flex-1 flex flex-col justify-center">
-              {activeSiteDataset.categoryBars.map((cat) => (
+              {chartViews.categoryBars.map((cat) => (
                 <div key={cat.name} className="space-y-1.5 tabular-nums">
                   <div className="flex items-baseline justify-between gap-2 text-[14px]">
                     <span className="font-semibold text-[#141413]">{cat.name}</span>
@@ -490,27 +415,12 @@ export const AuditOverviewStudioInterception: React.FC = () => {
             <span className="text-[14.5px] font-bold text-[#141413] tabular-nums">
               分站点 × 分类拦截明细
             </span>
-            <div className="flex flex-wrap items-center gap-4 text-[13px] tabular-nums" role="tablist" aria-label="工作室分站点明细季度切换">
-              {STUDIO_PERIOD_TABS.map((tab) => {
-                const isActive = selectedPeriod === tab.key;
-                return (
-                  <button
-                    key={`table-${tab.key}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setSelectedPeriod(tab.key)}
-                    className={`cursor-pointer pb-1 border-b whitespace-nowrap ${
-                      isActive
-                        ? "border-[#1a365d] font-bold text-[#1a365d]"
-                        : "border-transparent font-medium text-[#52504c] hover:text-[#141413]"
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
+            <InterceptionPeriodTabs
+              selectedPeriod={selectedPeriod}
+              onSelect={setSelectedPeriod}
+              ariaLabel="工作室分站点明细季度切换"
+              keyPrefix="studio-table"
+            />
           </div>
 
           <ReportTableFrame scrollHint>

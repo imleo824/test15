@@ -63,7 +63,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       </section>
 
       {/* 2.0 会员云盾审核 */}
-      <section id="section-2.0" className="report-chapter-block scroll-mt-18">
+      <section id="section-2.0" className="report-chapter-block report-lazy-section scroll-mt-18">
         <ChapterTitle>
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.88em] align-[0.03em] leading-none">2.0</span>会员云盾
         </ChapterTitle>
@@ -71,7 +71,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       </section>
 
       {/* 3.0 代理云盾审核 */}
-      <section id="section-3.0" className="report-chapter-block scroll-mt-18">
+      <section id="section-3.0" className="report-chapter-block report-lazy-section scroll-mt-18">
         <ChapterTitle>
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.88em] align-[0.03em] leading-none">3.0</span>代理云盾
         </ChapterTitle>
@@ -79,7 +79,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       </section>
 
       {/* 4.0 信息安全 */}
-      <section id="section-4.0" className="report-chapter-block scroll-mt-18">
+      <section id="section-4.0" className="report-chapter-block report-lazy-section scroll-mt-18">
         <ChapterTitle>
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.88em] align-[0.03em] leading-none">4.0</span>信息安全
         </ChapterTitle>
@@ -87,7 +87,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       </section>
 
       {/* 5.0 年度计划 */}
-      <section id="section-5.0" className="report-chapter-block scroll-mt-18">
+      <section id="section-5.0" className="report-chapter-block report-lazy-section scroll-mt-18">
         <ChapterTitle
           lead="会员云盾、代理云盾与信息安全基本框架已建成。"
           note={
@@ -119,7 +119,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       </section>
 
       {/* 6.0 潜在风险 */}
-      <section id="section-6.0" className="report-chapter-block scroll-mt-18">
+      <section id="section-6.0" className="report-chapter-block report-lazy-section scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
             "除审核质量与业务损失外，日常工作中也关注到影响经营效率的[[跨部门协作、历史流程与累积成本]]问题。"

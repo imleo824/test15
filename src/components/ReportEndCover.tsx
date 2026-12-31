@@ -5,7 +5,7 @@ export const ReportEndCover: React.FC = () => {
   return (
     <footer
       id="end-cover"
-      className="report-end-page scroll-mt-18 border-t border-[#111110] pt-5 sm:pt-6 pb-6 sm:pb-8 lg:min-h-[calc(100svh-104px)] flex flex-col justify-between gap-12 sm:gap-16"
+      className="report-end-page scroll-mt-18 border-t border-[#141413] pt-5 sm:pt-6 pb-6 sm:pb-8 lg:min-h-[calc(100svh-104px)] flex flex-col justify-between gap-12 sm:gap-16"
     >
       {/* 顶部栏：呼应封面页头比例 */}
       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 text-[13px] sm:text-[13.5px] text-[#52504c] tabular-nums">

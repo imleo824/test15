@@ -164,7 +164,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               {/* 上路粗蓝线（67.0% 低风险） */}
               <div className="w-full flex items-center relative">
                 <span className="w-full h-[4px] bg-[#1a365d]" />
-                <svg width="8" height="10" viewBox="0 0 8 10" className="shrink-0 text-[#1a365d] -ml-px">
+                <svg width="8" height="10" viewBox="0 0 8 10" className="shrink-0 text-[#1a365d] -ml-px" aria-hidden="true">
                   <polygon points="0,0 8,5 0,10" fill="currentColor" />
                 </svg>
                 <span className="absolute left-2 -top-5 text-[13px] font-semibold text-[#1a365d] whitespace-nowrap">
@@ -194,7 +194,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               {/* 下路炭灰线（33.0% 疑难 / 高危） */}
               <div className="w-full flex items-center relative">
                 <span className="w-full h-[2px] bg-[#52504c]" />
-                <svg width="8" height="10" viewBox="0 0 8 10" className="shrink-0 text-[#52504c] -ml-px">
+                <svg width="8" height="10" viewBox="0 0 8 10" className="shrink-0 text-[#52504c] -ml-px" aria-hidden="true">
                   <polygon points="0,0 8,5 0,10" fill="currentColor" />
                 </svg>
                 <span className="absolute left-2 -top-5 text-[13px] font-semibold text-[#52504c] whitespace-nowrap">
@@ -243,7 +243,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
 
                   {/* 匹配算子 × */}
                   <div className="flex items-center justify-center border-x border-[#ebe8e1] bg-[#f5f3ef]/60" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#1a365d]" fill="none">
+                    <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#1a365d]" fill="none" aria-hidden="true">
                       <line x1="5" y1="5" x2="19" y2="19" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" />
                       <line x1="19" y1="5" x2="5" y2="19" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" />
                     </svg>
@@ -280,11 +280,11 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                 <span className="absolute left-0 top-1/2 w-1/2 h-[1.5px] bg-[#141413]" />
                 <span className="absolute left-1/2 top-[24%] bottom-[24%] w-[1.5px] bg-[#52504c]" />
                 <span className="absolute left-1/2 right-1.5 top-[24%] h-[1.5px] bg-[#141413]" />
-                <svg width="7" height="9" viewBox="0 0 7 9" className="absolute right-0 top-[24%] -translate-y-1/2 text-[#141413]">
+                <svg width="7" height="9" viewBox="0 0 7 9" className="absolute right-0 top-[24%] -translate-y-1/2 text-[#141413]" aria-hidden="true">
                   <polygon points="0,0 7,4.5 0,9" fill="currentColor" />
                 </svg>
                 <span className="absolute left-1/2 right-1.5 bottom-[24%] h-[1.5px] bg-[#52504c]" />
-                <svg width="7" height="9" viewBox="0 0 7 9" className="absolute right-0 bottom-[24%] translate-y-1/2 text-[#52504c]">
+                <svg width="7" height="9" viewBox="0 0 7 9" className="absolute right-0 bottom-[24%] translate-y-1/2 text-[#52504c]" aria-hidden="true">
                   <polygon points="0,0 7,4.5 0,9" fill="currentColor" />
                 </svg>
               </div>

@@ -14,6 +14,21 @@
   --text-2xl: 1.5625rem;  /* 25px */
   --text-3xl: 1.9375rem;  /* 31px */
   --text-4xl: 2.375rem;   /* 38px */
+
+  /* 语义色板令牌（全局唯一数据源，支持逐步替换内联十六进制色值） */
+  --color-report-paper: #fcfcfb;
+  --color-report-ink: #141413;
+  --color-report-body: #262523;
+  --color-report-muted: #52504c;
+  --color-report-subtle: #66635e;
+  --color-report-delta: #78736a;
+  --color-report-stone: #c7c4bc;
+  --color-report-line: #d6d3cc;
+  --color-report-grid: #ebe8e1;
+  --color-report-surface: #f5f3ef;
+  --color-report-accent: #1a365d;
+  --color-report-accent-tint: #f6f8fb;
+  --color-report-accent-line: #d6dde8;
 }
 
 @layer base {
@@ -22,7 +37,7 @@
        单一纯白档案纸面 + 炭黑墨色 + 单一普鲁士蓝重点色 */
     --report-paper: #fcfcfb;
     --report-ink: #141413;
-    --report-ink-deep: #111110;
+    --report-ink-deep: #141413;
     --report-body: #262523;
     --report-muted: #52504c;
     --report-subtle: #66635e;
@@ -840,4 +855,14 @@
     width: 100% !important;
     height: 205px !important;
   }
+  .report-lazy-section {
+    content-visibility: visible !important;
+    contain-intrinsic-size: auto !important;
+  }
 }
+
+.report-lazy-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+

@@ -1,9 +1,19 @@
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import { highlightNumbers } from "./utils";
 import {
   ReportSubmoduleHeader,
   ReportTableFrame,
 } from "../../ReportSections";
+import {
+  type InterceptionPeriodKey,
+  type InterceptionQuarterKey,
+  type InterceptionSiteRow,
+  InterceptionPeriodTabs,
+  fmtAmt,
+  fmtPct,
+  useInterceptionPeriodData,
+} from "./InterceptionPeriodHelpers";
+
 
 interface RateShiftItem {
   name: string;
@@ -25,14 +35,9 @@ const VENUE_RATE_SHIFTS: RateShiftItem[] = [
   { name: "熊猫场馆", q2: 5.68, q3: 5.81, deltaLabel: "+0.13", positive: true },
 ];
 
-type SportsQuarterKey = "26 Q1" | "26 Q2" | "26 Q3" | "26 Q4";
-type SportsPeriodKey = "ALL" | SportsQuarterKey;
-
-interface SportsSiteRow {
-  site: string;
-  /** [批量打水, 打负租卖号, 其他打水, 野鸡协议球, 其他出货, 夹盘卡进球, 其他] */
-  vals: [number, number, number, number, number, number, number];
-}
+const SPORTS_QUARTER_TOTAL_OVERRIDES: Partial<
+  Record<InterceptionQuarterKey, number>
+> = { "26 Q3": 13870.01 };
 
 const SPORTS_CATEGORY_COLUMNS = [
   { group: "体育打水", label: "批量打水" },
@@ -44,7 +49,11 @@ const SPORTS_CATEGORY_COLUMNS = [
   { group: "其他", label: "其他" },
 ] as const;
 
-const SPORTS_QUARTER_DATA: Record<SportsQuarterKey, SportsSiteRow[]> = {
+/** [批量打水, 打负租卖号, 其他打水, 野鸡协议球, 其他出货, 夹盘卡进球, 其他] */
+const SPORTS_QUARTER_DATA: Record<
+  InterceptionQuarterKey,
+  InterceptionSiteRow[]
+> = {
   "26 Q1": [
     { site: "1", vals: [489.45, 62.26, 6.27, 42.02, 0.00, 0.39, 27.59] },
     { site: "2", vals: [368.78, 92.43, 29.48, 0.00, 0.00, 0.00, 14.90] },
@@ -95,24 +104,9 @@ const SPORTS_QUARTER_DATA: Record<SportsQuarterKey, SportsSiteRow[]> = {
   ],
 };
 
-const SPORTS_PERIOD_TABS: Array<{ key: SportsPeriodKey; label: string }> = [
-  { key: "ALL", label: "全年累计" },
-  { key: "26 Q1", label: "26 Q1" },
-  { key: "26 Q2", label: "26 Q2" },
-  { key: "26 Q3", label: "26 Q3" },
-  { key: "26 Q4", label: "26 Q4" },
-];
-
-const QUARTER_KEYS: SportsQuarterKey[] = ["26 Q1", "26 Q2", "26 Q3", "26 Q4"];
-
-const fmtAmt = (val: number) =>
-  val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-const fmtPct = (part: number, total: number) =>
-  total > 0 ? `${((part / total) * 100).toFixed(2)}%` : "0.00%";
-
 export const AuditOverviewSportsInterception: React.FC = () => {
-  const [selectedPeriod, setSelectedPeriod] = useState<SportsPeriodKey>("ALL");
+  const [selectedPeriod, setSelectedPeriod] =
+    useState<InterceptionPeriodKey>("ALL");
 
   const scaleMin = 5.4;
   const scaleMax = 6.9;
@@ -206,64 +200,13 @@ export const AuditOverviewSportsInterception: React.FC = () => {
     </div>
   );
 
-  // 1. 计算 26 Q1–Q4 季度分类汇总
-  const quarterlySummaryRows = useMemo(() => {
-    return QUARTER_KEYS.map((q) => {
-      const rows = SPORTS_QUARTER_DATA[q];
-      const catTotals = SPORTS_CATEGORY_COLUMNS.map((_, cIdx) =>
-        rows.reduce((sum, r) => sum + r.vals[cIdx], 0),
-      );
-      const qTotal =
-        q === "26 Q3" ? 13870.01 : catTotals.reduce((sum, v) => sum + v, 0);
-      return {
-        quarter: q,
-        total: qTotal,
-        catTotals,
-      };
-    });
-  }, []);
-
-  const annualSummary = useMemo(() => {
-    const catTotals = SPORTS_CATEGORY_COLUMNS.map((_, cIdx) =>
-      quarterlySummaryRows.reduce((sum, qRow) => sum + qRow.catTotals[cIdx], 0),
+  const { quarterlySummaryRows, annualSummary, activeSiteDataset } =
+    useInterceptionPeriodData(
+      SPORTS_QUARTER_DATA,
+      SPORTS_CATEGORY_COLUMNS.length,
+      selectedPeriod,
+      SPORTS_QUARTER_TOTAL_OVERRIDES
     );
-    const grandTotal = quarterlySummaryRows.reduce((sum, qRow) => sum + qRow.total, 0);
-    return { catTotals, grandTotal };
-  }, [quarterlySummaryRows]);
-
-  // 2. 计算当前选中周期的按站点 × 7 分类明细
-  const activeSiteDataset = useMemo(() => {
-    const sites = SPORTS_QUARTER_DATA["26 Q3"].map((r) => r.site);
-    const rawRows = sites.map((site, sIdx) => {
-      const vals = SPORTS_CATEGORY_COLUMNS.map((_, cIdx) => {
-        if (selectedPeriod === "ALL") {
-          return QUARTER_KEYS.reduce(
-            (sum, q) => sum + SPORTS_QUARTER_DATA[q][sIdx].vals[cIdx],
-            0,
-          );
-        }
-        return SPORTS_QUARTER_DATA[selectedPeriod][sIdx].vals[cIdx];
-      });
-      const rowTotal = vals.reduce((s, v) => s + v, 0);
-      return { site, vals, rowTotal };
-    });
-
-    const catTotals = SPORTS_CATEGORY_COLUMNS.map((_, cIdx) =>
-      rawRows.reduce((sum, r) => sum + r.vals[cIdx], 0),
-    );
-    const periodTotal =
-      selectedPeriod === "26 Q3"
-        ? 13870.01
-        : selectedPeriod === "ALL"
-          ? annualSummary.grandTotal
-          : rawRows.reduce((sum, r) => sum + r.rowTotal, 0);
-
-    return {
-      rows: rawRows,
-      catTotals,
-      periodTotal,
-    };
-  }, [annualSummary.grandTotal, selectedPeriod]);
 
   return (
     <div id="section-audit-sports-interception" className="report-module-stack scroll-mt-18">
@@ -448,27 +391,12 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             <span className="text-[14.5px] font-bold text-[#141413] tabular-nums">
               分站点 × 分类拦截明细
             </span>
-            <div className="flex flex-wrap items-center gap-4 text-[13px] tabular-nums" role="tablist" aria-label="体育分站点明细季度切换">
-              {SPORTS_PERIOD_TABS.map((tab) => {
-                const isActive = selectedPeriod === tab.key;
-                return (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setSelectedPeriod(tab.key)}
-                    className={`cursor-pointer pb-1 border-b whitespace-nowrap ${
-                      isActive
-                        ? "border-[#1a365d] font-bold text-[#1a365d]"
-                        : "border-transparent font-medium text-[#52504c] hover:text-[#141413]"
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
+            <InterceptionPeriodTabs
+              selectedPeriod={selectedPeriod}
+              onSelect={setSelectedPeriod}
+              ariaLabel="体育分站点明细季度切换"
+              keyPrefix="sports"
+            />
           </div>
 
           <ReportTableFrame scrollHint wide>

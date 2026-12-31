@@ -16,6 +16,7 @@ import {
   chartColors,
   chartTooltipItemStyle,
   chartTooltipStyle,
+  type RechartsLabelProps,
 } from "./chartStyles";
 import {
   ReportBubbleList,
@@ -178,8 +179,8 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                     cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
                     contentStyle={chartTooltipStyle}
                     itemStyle={chartTooltipItemStyle}
-                    formatter={(val: any, _name: any, props: any) => [
-                      `${val} 人（占 ${props?.payload?.pct ?? ""}）`,
+                    formatter={(val, _name, props) => [
+                      `${String(val ?? "")} 人（占 ${(props?.payload as { pct?: string } | undefined)?.pct ?? ""}）`,
                       "禁用人数",
                     ]}
                   />
@@ -193,8 +194,8 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                     <LabelList
                       dataKey="people"
                       position="top"
-                      content={({ x, y, width, index }: any) => {
-                        const row = VIP_CLIFF_SERIES[index];
+                      content={({ x, y, width, index }: RechartsLabelProps) => {
+                        const row = index !== undefined ? VIP_CLIFF_SERIES[index] : undefined;
                         if (!row) return null;
                         return (
                           <text
@@ -309,10 +310,10 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
               </tr>
             </thead>
             <tbody className="tabular-nums">
-              {vipDetailData.map((row, idx) => {
+              {vipDetailData.map((row) => {
                 const isHighDensity = row.vip_level === "VIP 6" || row.vip_level === "VIP 7";
                 return (
-                  <tr key={idx}>
+                  <tr key={row.vip_level}>
                     <td className="report-sticky-col pl-0 pr-3 py-2.5 text-left font-semibold text-[#141413]">
                       {row.vip_level}
                     </td>

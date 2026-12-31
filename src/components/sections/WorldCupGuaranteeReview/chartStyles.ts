@@ -1,25 +1,38 @@
-export const chartColors = {
+export const reportPalette = {
   ink: "#141413",
-  blue: "#1a365d",
+  body: "#262523",
+  muted: "#52504c",
+  subtle: "#66635e",
+  delta: "#78736a",
+  stone: "#c7c4bc",
   line: "#d6d3cc",
   grid: "#ebe8e1",
+  paper: "#fcfcfb",
+  blue: "#1a365d",
+} as const;
+
+export const chartColors = {
+  ink: reportPalette.ink,
+  blue: reportPalette.blue,
+  line: reportPalette.line,
+  grid: reportPalette.grid,
 };
 
 export const ibcsColors = {
-  baseline: "#c7c4bc", // 基线 / 前期实绩（26 Q1–Q2）
-  peak: "#52504c", // 季度值 / 压力峰期（26 Q3）
-  actual: "#1a365d", // 期末值 / 当期重点实绩（26 Q4）
-  ink: "#141413", // 全年累计 / 汇总总量
-  delta: "#78736a", // 净变动 / 次级对比项
-  targetFill: "#fcfcfb", // 目标值（白底空心）
-  targetStroke: "#1a365d", // 目标值（普鲁士蓝虚线描边）
+  baseline: reportPalette.stone, // 基线 / 前期实绩（26 Q1–Q2）
+  peak: reportPalette.muted, // 季度值 / 压力峰期（26 Q3）
+  actual: reportPalette.blue, // 期末值 / 当期重点实绩（26 Q4）
+  ink: reportPalette.ink, // 全年累计 / 汇总总量
+  delta: reportPalette.delta, // 净变动 / 次级对比项
+  targetFill: reportPalette.paper, // 目标值（白底空心）
+  targetStroke: reportPalette.blue, // 目标值（普鲁士蓝虚线描边）
 };
 
 export const chartSeriesColors = {
-  primary: "#141413",
-  secondary: "#1a365d",
-  tertiary: "#66635e",
-  trend: "#141413",
+  primary: reportPalette.ink,
+  secondary: reportPalette.blue,
+  tertiary: reportPalette.subtle,
+  trend: reportPalette.ink,
 };
 
 export const chartAxisTick = {
@@ -36,7 +49,7 @@ const chartLabelStyle = {
   paintOrder: "stroke fill",
   stroke: "#fcfcfb",
   strokeWidth: 3.5,
-  strokeLinejoin: "round",
+  strokeLinejoin: "round" as const,
 };
 
 const chartLabelEmphasisStyle = {
@@ -80,3 +93,36 @@ export const chartTooltipItemStyle = {
 export const chartBarRadius = {
   standard: [0, 0, 0, 0] as [number, number, number, number],
 };
+
+export interface RechartsAxisTickProps {
+  x?: number | string;
+  y?: number | string;
+  payload?: { value?: string | number };
+}
+
+export interface RechartsBarShapeProps<TPayload = Record<string, unknown>> {
+  x?: number;
+  y?: number;
+  width?: number;
+  height?: number;
+  payload?: TPayload;
+}
+
+export interface RechartsDotProps {
+  cx?: number;
+  cy?: number;
+  index?: number;
+  value?: number | string | null;
+}
+
+export interface RechartsLabelProps {
+  x?: number | string;
+  y?: number | string;
+  width?: number | string;
+  height?: number | string;
+  value?: string | number | boolean | null | undefined;
+  index?: number;
+}
+
+
+

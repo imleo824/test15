@@ -21,6 +21,8 @@ import {
   chartColors,
   chartBarRadius,
   ibcsColors,
+  type RechartsAxisTickProps,
+  type RechartsLabelProps,
 } from "./chartStyles";
 import { QUALITY_METRICS } from "./reportMetrics";
 import { IbcsSpanCalloutSvg } from "./IbcsSpanCallout";
@@ -175,7 +177,7 @@ interface PanelConfig {
 
 const renderBottomBarLabel =
   (barTextColor: string, q3BarTextColor?: string, q4BarTextColor?: string) =>
-  ({ x, y, width, height, value, index }: any) => {
+  ({ x, y, width, height, value, index }: RechartsLabelProps) => {
     if (
       typeof x !== "number" ||
       typeof y !== "number" ||
@@ -210,7 +212,7 @@ const renderBottomBarLabel =
 
 const renderRateLineLabel =
   (accentColor: string) =>
-  ({ x, y, value, index }: any) => {
+  ({ x, y, value, index }: RechartsLabelProps) => {
     if (typeof x !== "number" || typeof y !== "number" || value === undefined) return null;
     const isEnd = index === 0 || index === 3;
     return (
@@ -234,7 +236,7 @@ const renderRateLineLabel =
 
 const renderCompactQuarterTick =
   (showWorldCupOnQ3: boolean) =>
-  ({ x, y, payload }: any) => {
+  ({ x, y, payload }: RechartsAxisTickProps) => {
     const isQ3 = payload?.value === "Q3";
     return (
       <g transform={`translate(${x},${y})`}>

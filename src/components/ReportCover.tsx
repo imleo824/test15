@@ -174,7 +174,7 @@ export const ReportCover: React.FC = () => {
   return (
     <div className="report-cover-page pt-3 sm:pt-5 lg:pb-4 print:min-h-0 print:py-0 print:gap-4 flex flex-col gap-4 sm:gap-5">
       {/* 上部：经典出版物封面头（标题与时间同行） */}
-      <div className="pb-3 sm:pb-4 border-b border-[#111110]">
+      <div className="pb-3 sm:pb-4 border-b border-[#141413]">
         <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-x-6 gap-y-2 pt-0.5 sm:pt-1">
           <div className="report-cover-title-block">
             <h1>{FA.reportTitle}</h1>

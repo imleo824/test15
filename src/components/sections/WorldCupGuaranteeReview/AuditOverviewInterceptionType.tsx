@@ -23,6 +23,7 @@ import {
   chartTooltipItemStyle,
   chartTooltipStyle,
   ibcsColors,
+  type RechartsLabelProps,
 } from "./chartStyles";
 
 
@@ -257,10 +258,13 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                   cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
                   contentStyle={chartTooltipStyle}
                   itemStyle={chartTooltipItemStyle}
-                  formatter={(val: any, _n: any, props: any) => [
-                    `${Number(val).toFixed(2)} w（占 ${props?.payload?.pct ?? ""} · 较 Q2 ${props?.payload?.delta ?? ""} w）`,
-                    "Q3 拦截额",
-                  ]}
+                  formatter={(val, _n, props) => {
+                    const p = props?.payload as { pct?: string; delta?: string } | undefined;
+                    return [
+                      `${Number(val ?? 0).toFixed(2)} w（占 ${p?.pct ?? ""} · 较 Q2 ${p?.delta ?? ""} w）`,
+                      "Q3 拦截额",
+                    ];
+                  }}
                 />
                 <Bar dataKey="q3" isAnimationActive={false}>
                   {SITE_PARETO_Q3.map((entry) => (
@@ -269,8 +273,8 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                   <LabelList
                     dataKey="q3"
                     position="right"
-                    content={({ x, y, width, height, index }: any) => {
-                      const row = SITE_PARETO_Q3[index];
+                    content={({ x, y, width, height, index }: RechartsLabelProps) => {
+                      const row = index !== undefined ? SITE_PARETO_Q3[index] : undefined;
                       if (!row) return null;
                       return (
                         <text
@@ -387,11 +391,11 @@ export const AuditOverviewInterceptionType: React.FC = () => {
               </tr>
             </thead>
             <tbody className="tabular-nums">
-              {tableData.map((row, idx) => {
+              {tableData.map((row) => {
                 const isMainSports = row.sports_pct && parseFloat(row.sports_pct) > 30;
                 const isMainAgent = row.agent_pct && parseFloat(row.agent_pct) > 30;
                 return (
-                  <tr key={idx}>
+                  <tr key={row.site}>
                     <td className="report-sticky-col py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">{row.site}</td>
                     <td className="py-2.5 px-1.5 text-right text-[#78736a]">—</td>
                     <td className="py-2.5 pl-1.5 pr-4 text-right text-[#78736a]">—</td>

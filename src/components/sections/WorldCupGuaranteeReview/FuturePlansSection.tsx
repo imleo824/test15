@@ -452,9 +452,9 @@ const PlanTrendSparkline: React.FC<{
         strokeWidth={1.6}
       />
       {/* 27 Q1–Q3 季度目标节点 */}
-      {points.slice(1, 4).map((p, idx) => (
+      {points.slice(1, 4).map((p) => (
         <circle
-          key={idx}
+          key={`${p.x}-${p.y}`}
           cx={p.x}
           cy={p.y}
           r={2.1}

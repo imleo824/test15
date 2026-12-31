@@ -40,6 +40,217 @@ export interface ChapterStructuredIntroProps {
   outcomeChildren?: React.ReactNode;
 }
 
+interface StageCardStyleOptions {
+  isProblem: boolean;
+  isPending: boolean;
+  withTopAccentOnProblem?: boolean;
+}
+
+const getStageCardStyle = ({
+  isProblem,
+  isPending,
+  withTopAccentOnProblem = false,
+}: StageCardStyleOptions) => {
+  const isAccent = !isProblem && !isPending;
+  const surfaceClass = isAccent
+    ? "bg-[#f6f8fb] border border-[#d6dde8] border-t-2 border-t-[#1a365d]"
+    : isPending
+      ? "bg-[#f5f3ef] border border-dashed border-[#c7c4bc]"
+      : withTopAccentOnProblem
+        ? "bg-[#f5f3ef] border border-[#d6d3cc] border-t-2 border-t-[#52504c]"
+        : "bg-[#f5f3ef] border border-[#d6d3cc]";
+
+  return {
+    isAccent,
+    surfaceClass,
+    headerBorderClass: isAccent ? "border-[#d6dde8]" : "border-[#ebe8e1]",
+    codeClass: isAccent ? "text-[#1a365d]" : "text-[#66635e]",
+  };
+};
+
+const StagePointCard: React.FC<{
+  point: ConcisePointItem;
+  index: number;
+  isProblem: boolean;
+  variant: "stage" | "brief";
+  isFive?: boolean;
+  briefTitleClass?: string;
+  briefTextClass?: string;
+}> = ({
+  point,
+  index,
+  isProblem,
+  variant,
+  isFive = false,
+  briefTitleClass = "text-[#1a365d]",
+  briefTextClass = "text-[#52504c]",
+}) => {
+  const isPending = point.statusTone === "pending";
+  const cardIndex = point.code ?? `0${index + 1}`;
+  const isStage = variant === "stage";
+  const { surfaceClass, headerBorderClass, codeClass } = getStageCardStyle({
+    isProblem,
+    isPending,
+    withTopAccentOnProblem: isStage,
+  });
+
+  if (isStage) {
+    return (
+      <div
+        className={`${surfaceClass} ${
+          isFive ? "p-3.5 sm:p-4" : "p-4 sm:p-5"
+        } flex flex-col gap-3 min-w-0`}
+      >
+        <div
+          className={`flex items-center justify-between gap-2 pb-2.5 border-b ${headerBorderClass}`}
+        >
+          <span
+            className={`text-[13px] font-semibold tracking-[0.04em] tabular-nums ${codeClass}`}
+          >
+            {cardIndex}
+          </span>
+
+          {point.status && (
+            <span
+              className={`inline-flex items-center gap-1.5 text-[13px] whitespace-nowrap shrink-0 tabular-nums ${
+                isPending
+                  ? "font-medium text-[#52504c]"
+                  : "font-semibold text-[#1a365d]"
+              }`}
+            >
+              <span
+                className={`inline-block w-1.5 h-1.5 shrink-0 ${
+                  isPending
+                    ? "border border-[#78736a] bg-[#fcfcfb]"
+                    : "bg-[#1a365d]"
+                }`}
+                aria-hidden="true"
+              />
+              <span>{point.status}</span>
+            </span>
+          )}
+        </div>
+
+        <div className="space-y-1.5 flex-1">
+          <h4
+            className={`font-bold leading-snug tracking-tight ${
+              isFive
+                ? "text-[14.5px] sm:text-[15px]"
+                : "text-[15.5px] sm:text-[16px]"
+            } ${!isProblem && isPending ? "text-[#262523]" : "text-[#141413]"}`}
+          >
+            {point.label}
+          </h4>
+          {point.text && (
+            <p
+              className={`${
+                isFive
+                  ? "text-[13.5px] leading-[1.64]"
+                  : "text-[13.5px] sm:text-[14px] leading-[1.68]"
+              } ${
+                isProblem || isPending ? "text-[#52504c]" : "text-[#262523]"
+              }`}
+            >
+              {highlightNumbers(point.text)}
+            </p>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`${surfaceClass} p-3.5 sm:p-4 flex flex-col gap-2.5 min-w-0`}>
+      <div
+        className={`flex items-baseline justify-between gap-2 pb-2 border-b ${headerBorderClass}`}
+      >
+        <div className="flex items-baseline gap-2 min-w-0">
+          <span
+            className={`text-[13px] font-semibold tabular-nums shrink-0 ${codeClass}`}
+          >
+            {cardIndex}
+          </span>
+          <span
+            className={`text-[14.5px] font-semibold leading-snug ${
+              isProblem ? "text-[#141413]" : briefTitleClass
+            }`}
+          >
+            {point.label}
+          </span>
+        </div>
+        {point.status && (
+          <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap shrink-0 tabular-nums">
+            {point.status}
+          </span>
+        )}
+      </div>
+
+      {point.details && point.details.length > 0 ? (
+        point.detailLayout === "pair" ? (
+          <div className="space-y-2.5 text-[13.5px] leading-[1.62] flex-1">
+            {point.details.map((d) => (
+              <div
+                key={d.label}
+                className="grid grid-cols-1 sm:grid-cols-[58px_minmax(0,1fr)] gap-0.5 sm:gap-2.5 items-baseline"
+              >
+                <span
+                  className={`text-[13px] font-semibold whitespace-nowrap ${
+                    d.accent ? "text-[#1a365d]" : "text-[#52504c]"
+                  }`}
+                >
+                  {d.label}
+                </span>
+                <p className={d.accent ? "text-[#141413]" : "text-[#262523]"}>
+                  {highlightNumbers(d.text)}
+                </p>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="space-y-2 flex-1 flex flex-col justify-between">
+            {point.details.map((d, dIdx) => (
+              <React.Fragment key={d.label}>
+                {dIdx > 0 && (
+                  <div
+                    className="flex items-center gap-2 text-[#78736a]"
+                    aria-hidden="true"
+                  >
+                    <span className="h-[1px] w-3 bg-[#d6dde8]" />
+                    <span className="text-[13px] leading-none">↓</span>
+                    <span className="h-[1px] flex-1 bg-[#d6dde8]" />
+                  </div>
+                )}
+                <div>
+                  <div
+                    className={`text-[13px] font-semibold mb-0.5 ${
+                      d.accent ? "text-[#1a365d]" : "text-[#66635e]"
+                    }`}
+                  >
+                    {d.label}
+                  </div>
+                  <p
+                    className={`text-[13px] sm:text-[13.5px] leading-[1.6] ${
+                      d.accent ? "text-[#141413]" : "text-[#52504c]"
+                    }`}
+                  >
+                    {highlightNumbers(d.text)}
+                  </p>
+                </div>
+              </React.Fragment>
+            ))}
+          </div>
+        )
+      ) : (
+        point.text && (
+          <p className={`text-[13.5px] leading-[1.64] ${briefTextClass}`}>
+            {highlightNumbers(point.text)}
+          </p>
+        )
+      )}
+    </div>
+  );
+};
+
 const StageBlock: React.FC<{
   id: string;
   index: string;
@@ -52,6 +263,7 @@ const StageBlock: React.FC<{
 }> = ({ id, index, title, tone, block, trailNodes, currentIndex, children }) => {
   const isOutcome = tone === "outcome";
   const isProblem = tone === "problem";
+  const isFive = block.points.length === 5;
 
   return (
     <section id={id} className="scroll-mt-18 report-module-stack tabular-nums">
@@ -89,7 +301,7 @@ const StageBlock: React.FC<{
               label: pt.label,
               status: pt.status,
               tone: pt.statusTone === "pending" ? "neutral" : "accent",
-              content: highlightNumbers(pt.text),
+              content: highlightNumbers(pt.text ?? ""),
             }))}
           />
         ) : (
@@ -99,102 +311,21 @@ const StageBlock: React.FC<{
                 ? "md:grid-cols-2 gap-3.5 sm:gap-4"
                 : block.points.length === 4
                   ? "sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4"
-                  : block.points.length === 5
+                  : isFive
                     ? "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-3.5"
                     : "md:grid-cols-3 gap-3.5 sm:gap-4"
             }`}
           >
-            {block.points.map((pt, idx) => {
-              const isFive = block.points.length === 5;
-              const isPending = pt.statusTone === "pending";
-              const isDoneOutcome = isOutcome && !isPending;
-              const cardIndex = pt.code ?? `0${idx + 1}`;
-
-              const cardSurfaceClass = isDoneOutcome
-                ? "bg-[#f6f8fb] border border-[#d6dde8] border-t-2 border-t-[#1a365d]"
-                : isOutcome && isPending
-                  ? "bg-[#f5f3ef] border border-dashed border-[#c7c4bc]"
-                  : isProblem
-                    ? "bg-[#f5f3ef] border border-[#d6d3cc] border-t-2 border-t-[#52504c]"
-                    : "bg-[#f6f8fb] border border-[#d6dde8] border-t-2 border-t-[#1a365d]";
-
-              const metaBorderClass =
-                isDoneOutcome || (!isProblem && !isPending)
-                  ? "border-[#d6dde8]"
-                  : "border-[#ebe8e1]";
-
-              return (
-                <div
-                  key={pt.label}
-                  className={`${cardSurfaceClass} ${
-                    isFive ? "p-3.5 sm:p-4" : "p-4 sm:p-5"
-                  } flex flex-col gap-3 min-w-0`}
-                >
-                  {/* 顶部序号与状态栏（清晰分离编号、状态与标题） */}
-                  <div
-                    className={`flex items-center justify-between gap-2 pb-2.5 border-b ${metaBorderClass}`}
-                  >
-                    <span
-                      className={`text-[13px] font-semibold tracking-[0.04em] tabular-nums ${
-                        isDoneOutcome || (!isProblem && !isPending)
-                          ? "text-[#1a365d]"
-                          : "text-[#66635e]"
-                      }`}
-                    >
-                      {cardIndex}
-                    </span>
-
-                    {pt.status && (
-                      <span
-                        className={`inline-flex items-center gap-1.5 text-[13px] whitespace-nowrap shrink-0 tabular-nums ${
-                          isPending
-                            ? "font-medium text-[#52504c]"
-                            : "font-semibold text-[#1a365d]"
-                        }`}
-                      >
-                        <span
-                          className={`inline-block w-1.5 h-1.5 shrink-0 ${
-                            isPending
-                              ? "border border-[#78736a] bg-[#fcfcfb]"
-                              : "bg-[#1a365d]"
-                          }`}
-                          aria-hidden="true"
-                        />
-                        <span>{pt.status}</span>
-                      </span>
-                    )}
-                  </div>
-
-                  {/* 标题与正文 */}
-                  <div className="space-y-1.5 flex-1">
-                    <h5
-                      className={`font-bold leading-snug tracking-tight ${
-                        isFive
-                          ? "text-[14.5px] sm:text-[15px]"
-                          : "text-[15.5px] sm:text-[16px]"
-                      } ${isOutcome && isPending ? "text-[#262523]" : "text-[#141413]"}`}
-                    >
-                      {pt.label}
-                    </h5>
-                    {pt.text && (
-                      <p
-                        className={`${
-                          isFive
-                            ? "text-[13.5px] leading-[1.64]"
-                            : "text-[13.5px] sm:text-[14px] leading-[1.68]"
-                        } ${
-                          isProblem || (isOutcome && isPending)
-                            ? "text-[#52504c]"
-                            : "text-[#262523]"
-                        }`}
-                      >
-                        {highlightNumbers(pt.text)}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
+            {block.points.map((pt, idx) => (
+              <StagePointCard
+                key={`${pt.code ?? idx}-${pt.label}`}
+                point={pt}
+                index={idx}
+                isProblem={isProblem}
+                variant="stage"
+                isFive={isFive}
+              />
+            ))}
           </div>
         ))}
 
@@ -215,7 +346,6 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
 
   return (
     <div id={`section-${sectionIdPrefix}-overview`} className="report-subsection-stack tabular-nums">
-      {/* 01 面临问题 */}
       <StageBlock
         id={`section-${sectionIdPrefix}-problems`}
         index="01"
@@ -226,7 +356,6 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
         currentIndex={0}
       />
 
-      {/* 02 解决策略 */}
       <StageBlock
         id={`section-${sectionIdPrefix}-strategies`}
         index="02"
@@ -239,7 +368,6 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
         {strategyChildren}
       </StageBlock>
 
-      {/* 03 阶段成果 */}
       <StageBlock
         id={`section-${sectionIdPrefix}-outcomes`}
         index="03"
@@ -270,6 +398,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
 }) => {
   const rows: Array<{
     label: string;
+    isProblem: boolean;
     labelClass: string;
     summaryClass: string;
     pointLabelClass: string;
@@ -279,6 +408,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
   }> = [
     {
       label: "面临问题",
+      isProblem: true,
       labelClass: "text-[#52504c]",
       summaryClass: "text-[14.5px] sm:text-[15px] text-[#52504c] leading-[1.68]",
       pointLabelClass: "text-[#262523]",
@@ -287,6 +417,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
     },
     {
       label: "解决策略",
+      isProblem: false,
       labelClass: "text-[#1a365d]",
       summaryClass: "text-[14.5px] sm:text-[15px] text-[#262523] font-normal leading-[1.68]",
       pointLabelClass: "text-[#1a365d]",
@@ -296,6 +427,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
     },
     {
       label: "阶段成果",
+      isProblem: false,
       labelClass: "text-[#1a365d]",
       summaryClass: "text-[15px] sm:text-[16px] font-normal text-[#141413] leading-[1.66]",
       pointLabelClass: "text-[#1a365d]",
@@ -343,103 +475,21 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
                       : "sm:grid-cols-2"
                   }`}
                 >
-                  {row.block.points.map((pt, idx) => {
-                    const isPending = pt.statusTone === "pending";
-                    const isProblemRow = row.label === "面临问题";
-                    const cellClass = isProblemRow
-                      ? "bg-[#f5f3ef] border border-[#d6d3cc]"
-                      : isPending
-                        ? "bg-[#f5f3ef] border border-dashed border-[#c7c4bc]"
-                        : "bg-[#f6f8fb] border border-[#d6dde8] border-t-2 border-t-[#1a365d]";
-                    const headerBorder = isProblemRow || isPending ? "border-[#ebe8e1]" : "border-[#d6dde8]";
-                    return (
-                      <div key={pt.label} className={`${cellClass} p-3.5 sm:p-4 flex flex-col gap-2.5 min-w-0`}>
-                        <div className={`flex items-baseline justify-between gap-2 pb-2 border-b ${headerBorder}`}>
-                          <div className="flex items-baseline gap-2 min-w-0">
-                            <span className={`text-[13px] font-semibold tabular-nums shrink-0 ${isProblemRow || isPending ? "text-[#66635e]" : "text-[#1a365d]"}`}>
-                              {pt.code ?? `0${idx + 1}`}
-                            </span>
-                            <span className={`text-[14.5px] font-semibold leading-snug ${isProblemRow ? "text-[#141413]" : row.pointLabelClass}`}>
-                              {pt.label}
-                            </span>
-                          </div>
-                          {pt.status && (
-                            <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap shrink-0 tabular-nums">
-                              {pt.status}
-                            </span>
-                          )}
-                        </div>
-
-                        {pt.details && pt.details.length > 0 ? (
-                          pt.detailLayout === "pair" ? (
-                            <div className="space-y-2.5 text-[13.5px] leading-[1.62] flex-1">
-                              {pt.details.map((d) => (
-                                <div
-                                  key={d.label}
-                                  className="grid grid-cols-1 sm:grid-cols-[58px_minmax(0,1fr)] gap-0.5 sm:gap-2.5 items-baseline"
-                                >
-                                  <span
-                                    className={`text-[13px] font-semibold whitespace-nowrap ${
-                                      d.accent ? "text-[#1a365d]" : "text-[#52504c]"
-                                    }`}
-                                  >
-                                    {d.label}
-                                  </span>
-                                  <p className={d.accent ? "text-[#141413]" : "text-[#262523]"}>
-                                    {highlightNumbers(d.text)}
-                                  </p>
-                                </div>
-                              ))}
-                            </div>
-                          ) : (
-                            <div className="space-y-2 flex-1 flex flex-col justify-between">
-                              {pt.details.map((d, dIdx) => (
-                                <React.Fragment key={d.label}>
-                                  {dIdx > 0 && (
-                                    <div className="flex items-center gap-2 text-[#78736a]" aria-hidden="true">
-                                      <span className="h-[1px] w-3 bg-[#d6dde8]" />
-                                      <span className="text-[13px] leading-none">↓</span>
-                                      <span className="h-[1px] flex-1 bg-[#d6dde8]" />
-                                    </div>
-                                  )}
-                                  <div>
-                                    <div
-                                      className={`text-[13px] font-semibold mb-0.5 ${
-                                        d.accent ? "text-[#1a365d]" : "text-[#66635e]"
-                                      }`}
-                                    >
-                                      {d.label}
-                                    </div>
-                                    <p
-                                      className={`text-[13px] sm:text-[13.5px] leading-[1.6] ${
-                                        d.accent ? "text-[#141413]" : "text-[#52504c]"
-                                      }`}
-                                    >
-                                      {highlightNumbers(d.text)}
-                                    </p>
-                                  </div>
-                                </React.Fragment>
-                              ))}
-                            </div>
-                          )
-                        ) : (
-                          pt.text && (
-                            <p className={`text-[13.5px] leading-[1.64] ${row.pointTextClass}`}>
-                              {highlightNumbers(pt.text)}
-                            </p>
-                          )
-                        )}
-                      </div>
-                    );
-                  })}
+                  {row.block.points.map((pt, idx) => (
+                    <StagePointCard
+                      key={`${pt.code ?? idx}-${pt.label}`}
+                      point={pt}
+                      index={idx}
+                      isProblem={row.isProblem}
+                      variant="brief"
+                      briefTitleClass={row.pointLabelClass}
+                      briefTextClass={row.pointTextClass}
+                    />
+                  ))}
                 </div>
               ))}
 
-            {row.extra && (
-              <div className="pt-1.5">
-                {row.extra}
-              </div>
-            )}
+            {row.extra && <div className="pt-1.5">{row.extra}</div>}
           </div>
         </div>
       ))}

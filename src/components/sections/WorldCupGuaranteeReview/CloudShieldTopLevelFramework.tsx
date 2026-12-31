@@ -448,7 +448,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
 
           <div className="p-4 flex items-center gap-3">
             <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-[#141413] bg-[#fcfcfb]" aria-hidden="true">
-              <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="#141413" strokeWidth="1.4" strokeLinecap="round">
+              <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="#141413" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true">
                 <circle cx="12" cy="8.5" r="3.5" />
                 <path d="M5.5 19c0-3.4 2.9-5.2 6.5-5.2s6.5 1.8 6.5 5.2" />
               </svg>

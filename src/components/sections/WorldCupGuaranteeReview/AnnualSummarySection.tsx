@@ -729,7 +729,7 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-2.5">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-            {highlightNumbers("在高体量、多站点、场馆嵌套与多轨红利叠加环境下，Q4 云盾上线后紧扣[[降本增效、提质、信息安全]]：减员前提下同步改善[[人效、单均时长与质量]]（人工均长因疑难单集中小幅拉长），并留下流程规则与参数。")}
+            {highlightNumbers("在高体量、多站点、场馆嵌套与多轨红利叠加环境下，Q4 云盾上线后紧扣[[降本增效、提质、信息安全]]：减员前提下同步改善[[人效、单均时长与质量]]，并留下流程规则与参数。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
             {highlightNumbers("注：后续仍需[[持续末位淘汰]]、[[出款前复审]]与[[统一审核流程]]，压降[[人工差错率]]。")}

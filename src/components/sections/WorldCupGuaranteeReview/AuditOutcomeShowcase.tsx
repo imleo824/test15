@@ -156,7 +156,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
                   cursor={{ fill: "#f5f3ef" }}
                   contentStyle={chartTooltipStyle}
                   itemStyle={chartTooltipItemStyle}
-                  formatter={(value: number) => [formatU(value), "挽损罚没金额"]}
+                  formatter={(value) => [formatU(Number(value ?? 0)), "挽损罚没金额"]}
                 />
                 <Bar
                   dataKey="total"
@@ -167,7 +167,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
                   <LabelList
                     dataKey="total"
                     position="top"
-                    formatter={(v: number) => `${v.toLocaleString("en-US")} U`}
+                    formatter={(v) => `${Number(v ?? 0).toLocaleString("en-US")} U`}
                     style={{
                       fill: "#141413",
                       fontWeight: 700,
@@ -218,13 +218,13 @@ export const AuditOutcomeShowcase: React.FC = () => {
                   cursor={{ fill: "#f5f3ef" }}
                   contentStyle={chartTooltipStyle}
                   itemStyle={chartTooltipItemStyle}
-                  formatter={(value: number, name: string) => [
-                    formatPeople(value),
+                  formatter={(value, name) => [
+                    formatPeople(Number(value ?? 0)),
                     name === "severe" ? "严重违规" : "纪律惩戒",
                   ]}
-                  labelFormatter={(label: string, payload) => {
+                  labelFormatter={(label, payload) => {
                     const pt = payload?.[0]?.payload as PeopleStackedPoint | undefined;
-                    return pt ? `${label}（合计 ${formatPeople(pt.total)}）` : label;
+                    return pt ? `${String(label ?? "")}（合计 ${formatPeople(pt.total)}）` : String(label ?? "");
                   }}
                 />
                 <Bar
@@ -244,7 +244,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
                   <LabelList
                     dataKey="total"
                     position="top"
-                    formatter={(v: number) => `${v} 人`}
+                    formatter={(v) => `${Number(v ?? 0)} 人`}
                     style={{
                       fill: "#141413",
                       fontWeight: 700,

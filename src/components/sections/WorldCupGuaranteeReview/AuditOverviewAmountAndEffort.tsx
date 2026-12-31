@@ -26,6 +26,9 @@ import {
   chartTooltipItemStyle,
   chartTooltipStyle,
   ibcsColors,
+  type RechartsAxisTickProps,
+  type RechartsDotProps,
+  type RechartsLabelProps,
 } from "./chartStyles";
 import { TIMING_METRICS } from "./reportMetrics";
 
@@ -100,7 +103,7 @@ const getQuarterFill = (tone: "baseline" | "peak" | "actual") => {
 const renderQuarterTick = (
   data: ReadonlyArray<{ quarter: string; tone: "baseline" | "peak" | "actual" }>,
 ) =>
-  ({ x, y, payload }: any) => {
+  ({ x, y, payload }: RechartsAxisTickProps) => {
     const item = data.find((d) => d.quarter === payload?.value);
     const isActual = item?.tone === "actual";
     return (
@@ -430,13 +433,13 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 barSize={44}
                 radius={chartBarRadius.standard}
                 isAnimationActive={false}
-                label={({ x, y, width, value }: any) => {
-                  const numericValue = Number(value);
+                label={({ x, y, width, value }: RechartsLabelProps) => {
+                  const numericValue = Number(value ?? 0);
                   const isMax = numericValue === Math.max(...volumeValues);
                   return (
                     <text
-                      x={x + width / 2}
-                      y={y - 8}
+                      x={Number(x ?? 0) + Number(width ?? 0) / 2}
+                      y={Number(y ?? 0) - 8}
                       textAnchor="middle"
                       {...getChartLabelStyle(numericValue, volumeValues, { highlight: "max" })}
                       fontSize={isMax ? 13 : 12.5}
@@ -471,8 +474,8 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 stroke={chartSeriesColors.trend}
                 strokeWidth={2.25}
                 isAnimationActive={false}
-                dot={({ cx, cy, index }: any) => {
-                  const item = quarterlyEffortData[index];
+                dot={({ cx, cy, index }: RechartsDotProps) => {
+                  const item = index !== undefined ? quarterlyEffortData[index] : undefined;
                   const isEdge = item?.tone === "actual" || item?.durationVal === Math.min(...durationValues);
                   return (
                     <circle
@@ -487,15 +490,15 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                   );
                 }}
                 activeDot={{ r: 5, fill: chartSeriesColors.trend, stroke: "#fcfcfb", strokeWidth: 1.5 }}
-                label={({ x, y, index }: any) => {
-                  const item = quarterlyEffortData[index];
+                label={({ x, y, index }: RechartsLabelProps) => {
+                  const item = index !== undefined ? quarterlyEffortData[index] : undefined;
                   if (!item) return null;
                   const halo = item.tone === "actual" ? "#f6f8fb" : "#fcfcfb";
                   const isDip = item.quarter === "26 Q2";
                   return (
                     <text
-                      x={x}
-                      y={isDip ? y + 18 : y - 12}
+                      x={Number(x ?? 0)}
+                      y={isDip ? Number(y ?? 0) + 18 : Number(y ?? 0) - 12}
                       textAnchor="middle"
                       {...getChartLabelStyle(item.durationVal, durationValues, { highlight: "min" })}
                       fontSize={13}
@@ -530,8 +533,8 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 stroke={chartSeriesColors.secondary}
                 strokeWidth={2.5}
                 isAnimationActive={false}
-                dot={({ cx, cy, index }: any) => {
-                  const item = quarterlyEffortData[index];
+                dot={({ cx, cy, index }: RechartsDotProps) => {
+                  const item = index !== undefined ? quarterlyEffortData[index] : undefined;
                   const isBest = item?.manualErrRate === Math.min(...manualErrValues);
                   return (
                     <circle
@@ -546,16 +549,16 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                   );
                 }}
                 activeDot={{ r: 6, fill: chartSeriesColors.secondary, stroke: "#fcfcfb", strokeWidth: 1.8 }}
-                label={({ x, y, index }: any) => {
-                  const item = quarterlyEffortData[index];
+                label={({ x, y, index }: RechartsLabelProps) => {
+                  const item = index !== undefined ? quarterlyEffortData[index] : undefined;
                   if (!item) return null;
                   const isBest = item.manualErrRate === Math.min(...manualErrValues);
                   const isDip = item.quarter === "26 Q2";
                   const halo = item.tone === "actual" ? "#f6f8fb" : "#fcfcfb";
                   return (
                     <text
-                      x={x}
-                      y={isDip ? y + 18 : y - 12}
+                      x={Number(x ?? 0)}
+                      y={isDip ? Number(y ?? 0) + 18 : Number(y ?? 0) - 12}
                       textAnchor="middle"
                       fill={isBest ? "#1a365d" : "#262523"}
                       fontSize={isBest ? 13 : 12.5}
@@ -605,7 +608,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                   cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
                   contentStyle={chartTooltipStyle}
                   itemStyle={chartTooltipItemStyle}
-                  formatter={(val: any) => [`${Number(val).toFixed(3)} e`, "季度拦截金额"]}
+                  formatter={(val) => [`${Number(val ?? 0).toFixed(3)} e`, "季度拦截金额"]}
                   labelFormatter={(label) => label}
                 />
                 <Bar
@@ -613,13 +616,13 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                   radius={chartBarRadius.standard}
                   barSize={54}
                   isAnimationActive={false}
-                  label={({ x, y, width, value }: any) => {
-                    const numericValue = Number(value);
+                  label={({ x, y, width, value }: RechartsLabelProps) => {
+                    const numericValue = Number(value ?? 0);
                     const isMax = numericValue === Math.max(...amountValues);
                     return (
                       <text
-                        x={x + width / 2}
-                        y={y - 9}
+                        x={Number(x ?? 0) + Number(width ?? 0) / 2}
+                        y={Number(y ?? 0) - 9}
                         textAnchor="middle"
                         {...getChartLabelStyle(numericValue, amountValues, { highlight: "max" })}
                         fontSize={isMax ? 14 : 13}

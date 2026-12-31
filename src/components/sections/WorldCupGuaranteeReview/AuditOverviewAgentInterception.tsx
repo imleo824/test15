@@ -16,6 +16,8 @@ import {
   chartColors,
   chartTooltipItemStyle,
   chartTooltipStyle,
+  type RechartsAxisTickProps,
+  type RechartsLabelProps,
 } from "./chartStyles";
 import {
   ReportBubbleList,
@@ -127,7 +129,7 @@ const AGENT_QUARTERLY_DATA = [
 
 const maxQuarterTotal = Math.max(...AGENT_QUARTERLY_DATA.map((item) => item.totalVal));
 
-const renderQuarterAxisTick = ({ x, y, payload }: any) => {
+const renderQuarterAxisTick = ({ x, y, payload }: RechartsAxisTickProps) => {
   const isQ4 = payload?.value === "26 Q4";
   return (
     <g transform={`translate(${x},${y})`}>
@@ -224,7 +226,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                     cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
                     contentStyle={chartTooltipStyle}
                     itemStyle={chartTooltipItemStyle}
-                    formatter={(val: any, name: any) => [`${Number(val).toFixed(1)} w`, name]}
+                    formatter={(val, name) => [`${Number(val ?? 0).toFixed(1)} w`, String(name ?? "")]}
                     labelFormatter={(label) => label}
                   />
                   <ReferenceLine
@@ -267,7 +269,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                     <LabelList
                       dataKey="totalVal"
                       position="top"
-                      content={({ x, y, width, value, index }: any) => {
+                      content={({ x, y, width, value, index }: RechartsLabelProps) => {
                         const num = Number(value);
                         const isMax = num === maxQuarterTotal;
                         const isQ4 = index === AGENT_QUARTERLY_DATA.length - 1;

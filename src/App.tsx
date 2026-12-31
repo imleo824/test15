@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { FA } from "./types";
 import { ReportCover } from "./components/ReportCover";
 import { ReportEndCover } from "./components/ReportEndCover";
+import { ReportErrorBoundary } from "./components/ReportErrorBoundary";
 import { WorldCupGuaranteeReview } from "./components/sections/WorldCupGuaranteeReview";
 
 export default function App() {
@@ -20,7 +21,9 @@ export default function App() {
 
           {/* 报告主体 (0.0 - 6.0) */}
           <div id="fk-world-cup-review" className="scroll-mt-6">
-            <WorldCupGuaranteeReview />
+            <ReportErrorBoundary>
+              <WorldCupGuaranteeReview />
+            </ReportErrorBoundary>
           </div>
 
           {/* 独立封底 */}

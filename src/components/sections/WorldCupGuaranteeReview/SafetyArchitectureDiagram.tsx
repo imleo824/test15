@@ -141,7 +141,7 @@ const TierElevationMark4: React.FC<{ activeIndex: number }> = ({ activeIndex }) 
             ? "#1a365d"
             : "#52504c"
           : "#d6d3cc";
-      return <rect key={i} x="0" y={i * 5} width="20" height="2.6" fill={fill} />;
+      return <rect key={`tier-${i}`} x="0" y={i * 5} width="20" height="2.6" fill={fill} />;
     })}
   </svg>
 );
@@ -153,7 +153,7 @@ const LayerBridge: React.FC<{ label: string; tone: "accent" | "ink" }> = ({ labe
   return (
     <div className="px-4 sm:px-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] items-center py-2.5">
       <div className="hidden lg:flex justify-center lg:pr-5" aria-hidden="true">
-        <svg width="10" height="18" viewBox="0 0 10 18" fill="none">
+        <svg width="10" height="18" viewBox="0 0 10 18" fill="none" aria-hidden="true">
           <line x1="5" y1="0" x2="5" y2="14" stroke={strokeColor} strokeWidth="1" strokeDasharray="2 2" />
           <path d="M1.5 11.5L5 15.5L8.5 11.5" stroke={strokeColor} strokeWidth="1" fill="none" />
         </svg>

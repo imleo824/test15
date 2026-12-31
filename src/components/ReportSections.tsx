@@ -1,5 +1,14 @@
 import React from "react";
 
+const HeaderRightSlot: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
+  if (!children) return null;
+  return (
+    <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[13px] sm:text-[14px] text-[#52504c]">
+      {children}
+    </div>
+  );
+};
+
 export const ChapterTitle: React.FC<{
   children: React.ReactNode;
   lead?: React.ReactNode;
@@ -11,11 +20,7 @@ export const ChapterTitle: React.FC<{
     <div className={`report-chapter-title ${className}`}>
       <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2.5">
         <h2>{children}</h2>
-        {rightContent ? (
-          <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[13px] sm:text-[14px] text-[#52504c]">
-            {rightContent}
-          </div>
-        ) : null}
+        <HeaderRightSlot>{rightContent}</HeaderRightSlot>
       </div>
       {lead && (
         <p className="mt-2.5 sm:mt-3 text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
@@ -43,11 +48,7 @@ export const ReportSectionHeader: React.FC<{
       <h3 className="font-bold text-[#141413] tracking-tight text-balance">
         {title}
       </h3>
-      {rightContent ? (
-        <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[13px] sm:text-[14px] text-[#52504c]">
-          {rightContent}
-        </div>
-      ) : null}
+      <HeaderRightSlot>{rightContent}</HeaderRightSlot>
     </div>
   );
 };
@@ -62,11 +63,7 @@ export const ReportSubsectionHeader: React.FC<{
       <h4 className="font-bold text-[#141413] tracking-tight">
         {title}
       </h4>
-      {rightContent ? (
-        <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[13px] sm:text-[14px] text-[#52504c]">
-          {rightContent}
-        </div>
-      ) : null}
+      <HeaderRightSlot>{rightContent}</HeaderRightSlot>
     </div>
   );
 };
@@ -160,7 +157,7 @@ export const ReportTableFrame: React.FC<{
     typeof scrollHint === "string" ? scrollHint : "← 左右滑动查看完整明细 →";
 
   return (
-    <>
+    <div className="min-w-0">
       {scrollHint ? (
         <div
           className={`report-table-hint mb-1.5 flex items-center justify-end text-[13px] text-[#66635e] ${
@@ -173,7 +170,7 @@ export const ReportTableFrame: React.FC<{
       <div className={`report-table-frame overflow-x-auto ${className}`}>
         {children}
       </div>
-    </>
+    </div>
   );
 };
 
@@ -193,10 +190,10 @@ export const ReportChartLegend: React.FC<{
     <div
       className={`flex flex-wrap items-center ${
         compact ? "gap-x-3.5 gap-y-1 text-[13px]" : "gap-x-5 gap-y-1 text-[13.5px]"
-      } text-[#262523] font-medium ${className}`}
+      } text-[#262523] font-medium leading-snug ${className}`}
     >
-      {items.map((item, idx) => (
-        <span key={idx} className="inline-flex items-center gap-1.5">
+      {items.map((item) => (
+        <span key={item.label} className="inline-flex items-center gap-1.5">
           {item.shape === "line" ? (
             <span className="w-4 h-0.5 inline-block shrink-0" style={{ backgroundColor: item.color }} />
           ) : item.shape === "dashed-line" ? (
@@ -311,10 +308,10 @@ export const ReportBubbleList: React.FC<{
   const gridCols =
     labelWidthClass ??
     (hasStatus
-      ? "sm:grid-cols-[128px_88px_minmax(0,1fr)]"
+      ? "sm:grid-cols-[minmax(128px,auto)_minmax(84px,auto)_minmax(0,1fr)]"
       : hasLabel
-        ? "sm:grid-cols-[124px_minmax(0,1fr)]"
-        : "sm:grid-cols-[52px_minmax(0,1fr)]");
+        ? "sm:grid-cols-[minmax(124px,auto)_minmax(0,1fr)]"
+        : "sm:grid-cols-[minmax(44px,auto)_minmax(0,1fr)]");
 
   return (
     <div className={`space-y-2 tabular-nums ${className}`}>

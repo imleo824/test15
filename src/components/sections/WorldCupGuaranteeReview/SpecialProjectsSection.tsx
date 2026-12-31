@@ -2,8 +2,8 @@ import React from "react";
 import { ReportSectionHeader, ReportSubmoduleHeader, ReportSubsectionHeader, SectionTrail } from "../../ReportSections";
 import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
 import { CLOUD_SHIELD_NODES, SPECIAL_PROJECT_NODES } from "./utils";
-import { SportsSpecialSection } from "./SportsSpecialSection";
-import { SyndicateSpecialSection } from "./SyndicateSpecialSection";
+import { SportsTopLevelArchitecture } from "./SportsTopLevelArchitecture";
+import { SyndicateTopLevelArchitecture } from "./SyndicateTopLevelArchitecture";
 import { AuditOverviewStudioInterception } from "./AuditOverviewStudioInterception";
 import { CloudShieldReportSection } from "./CloudShieldReportSection";
 
@@ -18,7 +18,9 @@ export const SpecialProjectsSection: React.FC = () => {
       <div className="report-subsection-stack">
         {/* 2.6.1 体育 */}
         <section id="section-2.6.1" className="scroll-mt-18 report-module-stack">
-          <SportsSpecialSection />
+          <div id="section-sports-special" className="report-subsection-stack scroll-mt-18">
+            <SportsTopLevelArchitecture />
+          </div>
         </section>
 
         {/* 2.6.2 批量专项 */}
@@ -73,7 +75,9 @@ export const SpecialProjectsSection: React.FC = () => {
               title="批量识别策略"
               rightContent="显性串查 · 隐形归类"
             />
-            <SyndicateSpecialSection />
+            <div id="section-syndicate-special" className="report-subsection-stack scroll-mt-18">
+              <SyndicateTopLevelArchitecture />
+            </div>
           </div>
 
           {/* 阶段成果数据结果：工作室拦截明细 */}

@@ -72,7 +72,7 @@ const TierElevationMark: React.FC<{ active: "top" | "mid" | "bot" }> = ({ active
 
 const FlowArrow: React.FC = () => (
   <div className="hidden lg:flex items-center justify-center w-3 xl:w-4 shrink-0 text-[#1a365d]" aria-hidden="true">
-    <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+    <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
       <line x1="0" y1="5" x2="12" y2="5" stroke="currentColor" strokeWidth="1" />
       <path d="M9 1.5L13 5L9 8.5" stroke="currentColor" strokeWidth="1" fill="none" />
     </svg>
@@ -89,7 +89,7 @@ const SupportBridge: React.FC<{ label: string; tone?: "accent" | "ink" }> = ({
   return (
     <div className="px-4 sm:px-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] items-center py-2.5">
       <div className="hidden lg:flex justify-center lg:pr-5" aria-hidden="true">
-        <svg width="10" height="22" viewBox="0 0 10 22" fill="none">
+        <svg width="10" height="22" viewBox="0 0 10 22" fill="none" aria-hidden="true">
           <line x1="5" y1="22" x2="5" y2="2" stroke={strokeColor} strokeWidth="1" strokeDasharray="2 2" />
           <path d="M1.5 5.5L5 1.5L8.5 5.5" stroke={strokeColor} strokeWidth="1" fill="none" />
         </svg>

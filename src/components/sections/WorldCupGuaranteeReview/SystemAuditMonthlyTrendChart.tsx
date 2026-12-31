@@ -17,6 +17,10 @@ import {
   chartColors,
   chartTooltipStyle,
   ibcsColors,
+  type RechartsAxisTickProps,
+  type RechartsBarShapeProps,
+  type RechartsDotProps,
+  type RechartsLabelProps,
 } from "./chartStyles";
 import { QUALITY_METRICS, SYSTEM_RELEASE } from "./reportMetrics";
 
@@ -159,7 +163,7 @@ const getBarFill = (tone: TrendPoint["tone"]) => {
   return ibcsColors.baseline;
 };
 
-const renderCustomBar = (props: any) => {
+const renderCustomBar = (props: RechartsBarShapeProps<TrendPoint>) => {
   const { x, y, width, height, payload } = props;
   if (
     typeof x !== "number" ||
@@ -199,11 +203,11 @@ const renderCustomBar = (props: any) => {
   );
 };
 
-const renderBarLabel = ({ x, y, width, value, index }: any) => {
-  if (typeof x !== "number" || typeof y !== "number" || typeof width !== "number" || value === undefined) {
+const renderBarLabel = ({ x, y, width, value, index }: RechartsLabelProps) => {
+  if (typeof x !== "number" || typeof y !== "number" || typeof width !== "number" || value === undefined || value === null) {
     return null;
   }
-  const entry = trendData[index];
+  const entry = index !== undefined ? trendData[index] : undefined;
   const centerX = x + width / 2;
   const isPlanOrLate =
     entry?.tone === "plan" || entry?.tone === "latest" || entry?.tone === "q4";
@@ -227,12 +231,12 @@ const renderBarLabel = ({ x, y, width, value, index }: any) => {
   );
 };
 
-const renderAutoTrendDot = (props: any) => {
+const renderAutoTrendDot = (props: RechartsDotProps) => {
   const { cx, cy, index, value } = props;
   if (value === null || value === undefined || typeof cx !== "number" || typeof cy !== "number") {
     return null;
   }
-  const tone = trendData[index]?.tone;
+  const tone = index !== undefined ? trendData[index]?.tone : undefined;
   if (tone === "latest") {
     return (
       <circle
@@ -259,9 +263,9 @@ const renderAutoTrendDot = (props: any) => {
   );
 };
 
-const renderAutoTargetDot = (props: any) => {
+const renderAutoTargetDot = (props: RechartsDotProps) => {
   const { cx, cy, index, value } = props;
-  const entry = trendData[index];
+  const entry = index !== undefined ? trendData[index] : undefined;
   if (
     entry?.tone !== "plan" ||
     value === null ||
@@ -284,11 +288,11 @@ const renderAutoTargetDot = (props: any) => {
   );
 };
 
-const renderActualLineLabel = ({ x, y, value, index }: any) => {
+const renderActualLineLabel = ({ x, y, value, index }: RechartsLabelProps) => {
   if (typeof x !== "number" || typeof y !== "number" || value === undefined || value === null) {
     return null;
   }
-  const isLatest = trendData[index]?.tone === "latest";
+  const isLatest = index !== undefined && trendData[index]?.tone === "latest";
   const isFirst = index === 0;
 
   return (
@@ -310,11 +314,11 @@ const renderActualLineLabel = ({ x, y, value, index }: any) => {
   );
 };
 
-const renderTargetLineLabel = ({ x, y, value, index }: any) => {
+const renderTargetLineLabel = ({ x, y, value, index }: RechartsLabelProps) => {
   if (typeof x !== "number" || typeof y !== "number" || !value) {
     return null;
   }
-  const entry = trendData[index];
+  const entry = index !== undefined ? trendData[index] : undefined;
   if (entry?.tone !== "plan") return null;
 
   return (
@@ -336,12 +340,12 @@ const renderTargetLineLabel = ({ x, y, value, index }: any) => {
   );
 };
 
-const renderActualDot = (props: any) => {
+const renderActualDot = (props: RechartsDotProps) => {
   const { cx, cy, index, value } = props;
   if (value === null || value === undefined || typeof cx !== "number" || typeof cy !== "number") {
     return null;
   }
-  const isLatest = trendData[index]?.tone === "latest";
+  const isLatest = index !== undefined && trendData[index]?.tone === "latest";
   if (isLatest) {
     return (
       <circle
@@ -368,9 +372,9 @@ const renderActualDot = (props: any) => {
   );
 };
 
-const renderTargetDot = (props: any) => {
+const renderTargetDot = (props: RechartsDotProps) => {
   const { cx, cy, index, value } = props;
-  const entry = trendData[index];
+  const entry = index !== undefined ? trendData[index] : undefined;
   if (
     entry?.tone !== "plan" ||
     value === null ||
@@ -394,7 +398,7 @@ const renderTargetDot = (props: any) => {
   );
 };
 
-const renderCustomXAxisTick = ({ x, y, payload }: any) => {
+const renderCustomXAxisTick = ({ x, y, payload }: RechartsAxisTickProps) => {
   const item = trendData.find((d) => d.periodLabel === payload?.value);
   const isLatest = item?.tone === "latest";
   const isQ4 = item?.tone === "q4";
@@ -575,20 +579,21 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
 
               <Tooltip
                 contentStyle={chartTooltipStyle}
-                formatter={(val: any, name: string, item: any) => {
+                formatter={(val, name, item) => {
                   if (val === null || val === undefined) return [null, null];
-                  const isPlan = item?.payload?.tone === "plan";
-                  if (name === "系统直出比例") {
-                    return [`${val}%`, isPlan ? "系统直出目标" : "系统直出比例"];
+                  const isPlan = (item?.payload as TrendPoint | undefined)?.tone === "plan";
+                  const label = String(name ?? "");
+                  if (label === "系统直出比例") {
+                    return [`${String(val)}%`, isPlan ? "系统直出目标" : "系统直出比例"];
                   }
-                  if (name === "系统差错率（实绩）") {
-                    return [`${val}%`, "系统差错率（实绩）"];
+                  if (label === "系统差错率（实绩）") {
+                    return [`${String(val)}%`, "系统差错率（实绩）"];
                   }
-                  if (name === "系统差错率目标") {
+                  if (label === "系统差错率目标") {
                     if (!isPlan) return [null, null];
-                    return [`${val}%`, "系统差错率目标"];
+                    return [`${String(val)}%`, "系统差错率目标"];
                   }
-                  return [val, name];
+                  return [String(val), label];
                 }}
                 labelFormatter={(label) => {
                   if (label === "近期") return "近期（最新实绩）";
