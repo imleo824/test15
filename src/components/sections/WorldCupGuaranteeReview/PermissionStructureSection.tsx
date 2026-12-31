@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { Lock, Search } from "lucide-react";
 import { ReportSubsectionHeader } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
@@ -22,7 +22,7 @@ const permissionItems: PermissionItem[] = [
   {
     id: 2,
     name: "凭单查询",
-    status: "待工单稳定运行后启动开发",
+    status: "待工单稳定后评估可行性",
     statusTone: "pending",
     rule: "平时无查看权；仅受理具体工单时临时开放，[[完结即收回]]。",
   },
@@ -64,7 +64,7 @@ const DEPT_ASSESSMENT_ROWS: DeptAssessmentRow[] = [
     scope: "如客服 001 受理玩家 A 工单时，仅可查看玩家 A，无法查看其他玩家",
     linkKey: "工单 ↔ 玩家账号",
     mode: "凭单查询",
-    status: "待工单稳定运行后",
+    status: "待工单稳定后评估可行性",
   },
   {
     roleGroup: "其他角色",
@@ -82,32 +82,39 @@ const STATUS_TONE_CLASS: Record<PermissionItem["statusTone"], string> = {
 };
 
 export const PermissionModeStrategyBlock: React.FC = () => (
-  <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-8 divide-[#ebe8e1]">
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 tabular-nums">
     {permissionItems.map((item, idx) => {
+      const isPilot = item.statusTone === "pilot";
       const scopeLabel =
         idx === 0 ? "权限边界：仅绑定归属玩家" : "权限边界：仅单张工单处理期间";
       return (
         <div
           key={item.id}
-          className="py-4 sm:py-5 flex flex-col justify-between gap-2.5"
+          className={`border border-t-2 px-4 py-3.5 flex flex-col justify-between gap-2 ${
+            isPilot
+              ? "border-[#c8d4e3] border-t-[#1a365d] bg-[#f6f8fb]"
+              : "border-[#d6d3cc] border-t-[#8a867e] border-dashed bg-[#faf9f6]"
+          }`}
         >
-          <div className="space-y-1.5">
+          <div className="space-y-1">
             <div className="flex items-baseline justify-between gap-2">
-              <div className="text-[15.5px] font-bold text-[#141413] tabular-nums">
-                <span className="text-[#52504c] font-semibold text-[13px] mr-1.5">0{item.id}</span>
+              <div className="text-[15px] font-bold text-[#141413]">
+                <span className={`font-semibold text-[12.5px] mr-1.5 ${isPilot ? "text-[#1a365d]" : "text-[#66635e]"}`}>
+                  0{item.id}
+                </span>
                 {item.name}
               </div>
-              <span className={`text-[12.5px] font-semibold shrink-0 ${STATUS_TONE_CLASS[item.statusTone]}`}>
+              <span className={`text-[12px] font-semibold shrink-0 ${STATUS_TONE_CLASS[item.statusTone]}`}>
                 {item.status}
               </span>
             </div>
 
-            <div className={`text-[12.5px] font-semibold ${idx === 0 ? "text-[#1a365d]" : "text-[#52504c]"}`}>
+            <div className={`text-[12px] font-semibold ${isPilot ? "text-[#1a365d]" : "text-[#66635e]"}`}>
               {scopeLabel}
             </div>
           </div>
 
-          <p className="text-[14px] text-[#262523] leading-[1.64]">
+          <p className="text-[13.5px] text-[#262523] leading-[1.6]">
             {highlightNumbers(item.rule)}
           </p>
         </div>
@@ -117,9 +124,6 @@ export const PermissionModeStrategyBlock: React.FC = () => (
 );
 
 export const PermissionStructureSection: React.FC = () => {
-  const [queryMode, setQueryMode] = useState<"blocked" | "allowed">("blocked");
-  const isBlocked = queryMode === "blocked";
-
   return (
     <div id="section-permission-structure" className="report-module-stack scroll-mt-18">
       {/* 首个试点示意图：以「虚化后台 + 暂无权限弹窗」为核心，引出简洁的绑定与生效说明 */}
@@ -127,14 +131,6 @@ export const PermissionStructureSection: React.FC = () => {
         <ReportSubsectionHeader
           title="试点示意 · 维护部门绑定关系鉴权"
         />
-
-        <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal tabular-nums">
-            {highlightNumbers(
-              "优先选取维护部门试点：过往稽查显示维护岗违规占比偏高，先收紧该部门可减少 [[90% 以上]]的同类问题。"
-            )}
-          </p>
-        </div>
 
         <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-7 grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_auto_minmax(0,0.9fr)] gap-y-5 lg:gap-y-0 items-center tabular-nums">
           {/* 左：核心视觉 — 模拟后台会员列表 + 虚化背景 + 居中「暂无权限」弹窗 */}
@@ -150,57 +146,18 @@ export const PermissionStructureSection: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-3 text-[12px]">
-                  <button
-                    type="button"
-                    onClick={() => setQueryMode("blocked")}
-                    className={`cursor-pointer pb-0.5 border-b ${
-                      isBlocked
-                        ? "border-[#141413] font-semibold text-[#141413]"
-                        : "border-transparent text-[#66635e] hover:text-[#141413]"
-                    }`}
-                  >
-                    查 player_02（非绑定）
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setQueryMode("allowed")}
-                    className={`cursor-pointer pb-0.5 border-b ${
-                      !isBlocked
-                        ? "border-[#1a365d] font-semibold text-[#1a365d]"
-                        : "border-transparent text-[#66635e] hover:text-[#1a365d]"
-                    }`}
-                  >
-                    查 player_14（已绑定）
-                  </button>
+                <div className="text-[12px] font-medium text-[#52504c]">
+                  查 <span className="font-semibold text-[#141413]">player_02</span>（非绑定）
                 </div>
               </div>
 
               {/* 后台主体视口 */}
-              <div className="relative min-h-[280px] bg-[#f5f3ef] overflow-hidden flex items-center justify-center p-4 sm:p-5">
-                {/* 后台内容层：未绑定时绝对定位虚化作背景，已绑定时清晰展示放行结果 */}
+              <div className="relative min-h-[304px] bg-[#f5f3ef] overflow-hidden flex items-center justify-center p-4 sm:p-5">
+                {/* 后台内容层：非绑定查询时虚化作为背景 */}
                 <div
-                  aria-hidden={isBlocked}
-                  className={`flex flex-col gap-3.5 ${
-                    isBlocked
-                      ? "absolute inset-0 p-4 sm:p-5 justify-center blur-[2.5px] opacity-40 select-none pointer-events-none"
-                      : "relative w-full opacity-100"
-                  }`}
+                  aria-hidden="true"
+                  className="flex flex-col gap-3.5 absolute inset-0 p-4 sm:p-5 justify-end blur-[2.5px] opacity-35 select-none pointer-events-none"
                 >
-                  {/* 简化查询栏 */}
-                  <div className="flex items-center gap-2 text-[12.5px]">
-                    <div className="flex items-center gap-2 border border-[#d6d3cc] bg-[#fcfcfb] px-3 py-1.5 w-44 text-[#262523]">
-                      <Search className="w-3.5 h-3.5 text-[#66635e] shrink-0" />
-                      <span>{isBlocked ? "player_02" : "player_14"}</span>
-                    </div>
-                    <div className="border border-[#d6d3cc] bg-[#f5f3ef] px-3 py-1.5 text-[#52504c] font-medium">
-                      查询
-                    </div>
-                    <div className="hidden sm:block ml-auto text-[12px] text-[#52504c]">
-                      {isBlocked ? "共 0 条可见数据" : "标签匹配 · 正常放行"}
-                    </div>
-                  </div>
-
                   {/* 简化后台会员列表 */}
                   <div className="border-t border-[#141413] border-b border-[#d6d3cc] bg-[#fcfcfb]">
                     <table className="w-full text-left border-collapse text-[12.5px]">
@@ -214,36 +171,59 @@ export const PermissionStructureSection: React.FC = () => {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#eeebe4] text-[#262523]">
-                        {isBlocked ? (
-                          BACKEND_MOCK_ROWS.map((row) => (
-                            <tr key={row.member}>
-                              <td className="py-2 pl-3 pr-2 font-medium">{row.member}</td>
-                              <td className="py-2 px-2 text-[#52504c]">{row.tag}</td>
-                              <td className="py-2 px-2">{row.name}</td>
-                              <td className="py-2 px-2 hidden sm:table-cell text-[#66635e]">{row.phone}</td>
-                              <td className="py-2 pl-2 pr-3 text-right text-[#52504c]">{row.status}</td>
-                            </tr>
-                          ))
-                        ) : (
-                          <tr>
-                            <td className="py-3 pl-3 pr-2 font-semibold text-[#141413]">player_14</td>
-                            <td className="py-3 px-2 font-semibold text-[#1a365d]">WH1011</td>
-                            <td className="py-3 px-2">陈*宇</td>
-                            <td className="py-3 px-2 hidden sm:table-cell text-[#52504c]">137****6109</td>
-                            <td className="py-3 pl-2 pr-3 text-right font-semibold text-[#1a365d]">正常展示</td>
+                        {BACKEND_MOCK_ROWS.map((row) => (
+                          <tr key={row.member}>
+                            <td className="py-2 pl-3 pr-2 font-medium">{row.member}</td>
+                            <td className="py-2 px-2 text-[#52504c]">{row.tag}</td>
+                            <td className="py-2 px-2">{row.name}</td>
+                            <td className="py-2 px-2 hidden sm:table-cell text-[#66635e]">{row.phone}</td>
+                            <td className="py-2 pl-2 pr-3 text-right text-[#52504c]">{row.status}</td>
                           </tr>
-                        )}
+                        ))}
                       </tbody>
                     </table>
                   </div>
                 </div>
 
-                {/* 居中「暂无权限」弹窗（静态示意） */}
-                {isBlocked && (
+                {/* 前景静态示意：查询栏（非交互）── 箭头指向 ──►「暂无权限」弹窗 */}
+                <div className="relative z-10 w-full max-w-[320px] flex flex-col items-stretch select-none pointer-events-none">
+                  {/* 静态查询输入栏 + 查询按钮 */}
+                  <div className="flex items-stretch border border-[#141413] bg-[#fcfcfb] text-[12.5px]">
+                    <div className="flex-1 min-w-0 flex items-center gap-2 px-3 py-2 text-[#262523]">
+                      <Search className="w-3.5 h-3.5 text-[#66635e] shrink-0" />
+                      <span className="font-medium truncate">player_02</span>
+                      <span className="text-[11.5px] text-[#66635e] shrink-0">非绑定</span>
+                    </div>
+                    <div className="w-[76px] shrink-0 bg-[#1a365d] text-[#fcfcfb] border-l border-[#141413] flex items-center justify-center font-semibold tracking-wide">
+                      查询
+                    </div>
+                  </div>
+
+                  {/* 静态引线：从「查询」按钮底部折线指向弹窗顶部 */}
+                  <div className="relative h-10 w-full" aria-hidden="true">
+                    {/* 起点锚点（对齐查询按钮中心：right-[38px]） */}
+                    <span className="absolute top-0 right-[38px] w-[7px] h-[7px] translate-x-1/2 -translate-y-1/2 bg-[#1a365d]" />
+                    {/* 起点垂直下引 */}
+                    <span className="absolute top-0 right-[38px] h-[16px] w-px translate-x-1/2 bg-[#1a365d]" />
+                    {/* 横向连接至弹窗中线 */}
+                    <span className="absolute top-[16px] right-[38px] left-1/2 h-px -translate-y-1/2 bg-[#1a365d]" />
+                    {/* 横线上的简洁示意标签（自适应任意宽度居中） */}
+                    <div className="absolute top-[16px] left-1/2 right-[38px] -translate-y-1/2 flex items-center justify-center">
+                      <span className="bg-[#f5f3ef]/95 px-1.5 text-[11px] font-semibold text-[#1a365d] whitespace-nowrap leading-none">
+                        触发拦截
+                      </span>
+                    </div>
+                    {/* 中线垂直下引至弹窗顶边 */}
+                    <span className="absolute top-[16px] left-1/2 -translate-x-1/2 bottom-[2px] w-px bg-[#1a365d]" />
+                    {/* 箭头（尖端贴合弹窗上边） */}
+                    <span className="absolute bottom-[1px] left-1/2 -translate-x-1/2 w-2 h-2 border-b border-r border-[#1a365d] rotate-45" />
+                  </div>
+
+                  {/* 「暂无权限」弹窗（静态示意） */}
                   <div
                     role="dialog"
                     aria-label="暂无权限提示弹窗"
-                    className="relative z-10 w-full max-w-[288px] bg-[#fcfcfb] border border-[#141413] px-6 py-5 text-center select-none pointer-events-none"
+                    className="w-full bg-[#fcfcfb] border border-[#141413] px-6 py-5 text-center"
                   >
                     <div className="mx-auto w-9 h-9 border border-[#d6d3cc] bg-[#f5f3ef] flex items-center justify-center mb-3">
                       <Lock className="w-4 h-4 text-[#141413]" />
@@ -255,7 +235,7 @@ export const PermissionStructureSection: React.FC = () => {
                       我知道了
                     </div>
                   </div>
-                )}
+                </div>
               </div>
             </div>
           </div>
@@ -301,7 +281,7 @@ export const PermissionStructureSection: React.FC = () => {
                 <span className="text-[12.5px] font-bold text-[#1a365d] shrink-0">03</span>
                 <p className="text-[#262523]">
                   <strong className="font-bold text-[#141413]">生效结果：</strong>
-                  相同放行；不同弹窗<strong className="font-bold text-[#141413]">「暂无权限」</strong>并清空返回。
+                  标签匹配即放行；不匹配则弹出<strong className="font-bold text-[#141413]">「暂无权限」</strong>并拦截数据返回。
                 </p>
               </div>
             </div>
@@ -312,6 +292,14 @@ export const PermissionStructureSection: React.FC = () => {
                 绑定示例
               </div>
               <table className="w-full min-w-[300px] text-left border-collapse border-t border-[#141413] border-b border-[#141413] text-[12.5px]">
+                <thead>
+                  <tr className="border-b border-[#d6d3cc] text-[11.5px] font-semibold text-[#66635e]">
+                    <th className="py-1.5 pl-0 pr-2">账号</th>
+                    <th className="py-1.5 px-2">角色</th>
+                    <th className="py-1.5 px-2">归属标签</th>
+                    <th className="py-1.5 pl-2 pr-0 text-right">鉴权策略</th>
+                  </tr>
+                </thead>
                 <tbody className="divide-y divide-[#eeebe4]">
                   {CONFIG_EXAMPLE_ROWS.map((row) => (
                     <tr key={row.account}>
@@ -341,20 +329,20 @@ export const PermissionStructureSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
-              "其余部门建议参照同一思路评估：凡「有查询权限、但日常[[只需查部分人]]」的角色，均可套用此模式。"
+              "其余部门建议参照同一思路评估：凡「[[需有查询权限]]、[[但只需查部分人]]」的角色，均可套用此模式；只是[[不同角色绑定关系的逻辑不同]]。"
             )}
           </p>
         </div>
 
         <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413] tabular-nums">
-          <table className="w-full min-w-[700px] text-left border-collapse text-[13.5px]">
+          <table className="w-full min-w-[980px] text-left border-collapse text-[13.5px]">
             <thead>
               <tr className="border-b border-[#141413] text-[#52504c] text-[12.5px]">
-                <th className="py-2.5 pl-0 pr-3 font-semibold w-[16%]">角色类别</th>
-                <th className="py-2.5 px-3 font-semibold w-[29%]">日常查询范围</th>
-                <th className="py-2.5 px-3 font-semibold w-[29%]">关联 / 识别方式</th>
-                <th className="py-2.5 px-3 font-semibold w-[11%]">套用模式</th>
-                <th className="py-2.5 pl-3 pr-0 font-semibold text-right w-[15%]">当前状态</th>
+                <th className="py-2.5 pl-0 pr-3 font-semibold w-[8%] whitespace-nowrap">角色类别</th>
+                <th className="py-2.5 px-3 font-semibold w-[45%] whitespace-nowrap">日常查询范围</th>
+                <th className="py-2.5 px-3 font-semibold w-[16%] whitespace-nowrap">关联 / 识别方式</th>
+                <th className="py-2.5 px-3 font-semibold w-[9%] whitespace-nowrap">套用模式</th>
+                <th className="py-2.5 pl-3 pr-0 font-semibold text-right w-[22%] whitespace-nowrap">当前状态</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#ebe8e1]">
@@ -363,8 +351,8 @@ export const PermissionStructureSection: React.FC = () => {
                   <td className="py-3.5 pl-0 pr-3 font-bold text-[#141413] whitespace-nowrap">
                     {row.roleGroup}
                   </td>
-                  <td className="py-3.5 px-3 text-[#262523]">{row.scope}</td>
-                  <td className="py-3.5 px-3 text-[#1a365d] font-medium">{row.linkKey}</td>
+                  <td className="py-3.5 px-3 text-[#262523] whitespace-nowrap">{row.scope}</td>
+                  <td className="py-3.5 px-3 text-[#1a365d] font-medium whitespace-nowrap">{row.linkKey}</td>
                   <td className="py-3.5 px-3 font-semibold text-[#141413] whitespace-nowrap">
                     {row.mode}
                   </td>
@@ -377,8 +365,8 @@ export const PermissionStructureSection: React.FC = () => {
           </table>
         </div>
 
-        <p className="text-[13px] text-[#52504c] leading-[1.6]">
-          {highlightNumbers("「客服工单」与「VIP 等级」为参考场景；风控稽查、信息安全专岗[[保留全查权限]]并全程留痕日巡。")}
+        <p className="text-[12.5px] text-[#66635e] leading-[1.6]">
+          注：「客服工单」与「VIP 等级」仅作场景示意，推广前需结合各部门实际职责与系统字段核定。
         </p>
       </div>
     </div>

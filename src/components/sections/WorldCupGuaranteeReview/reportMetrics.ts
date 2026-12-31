@@ -132,3 +132,20 @@ export const SECURITY_METRICS = {
   disciplinePeople: 176,
   disciplineU: "30,624 U",
 } as const;
+
+export interface AuditQuarterDatum {
+  quarter: "Q1" | "Q2" | "Q3" | "Q4";
+  label: string;
+  severePeople: number;
+  severeU: number;
+  disciplinePeople: number;
+  disciplineU: number;
+}
+
+/** 暂填示例分季拆分（严格对齐全年核定 16/176/192 人 与 32,799/30,624/63,423 U），待正式台账替换 */
+export const AUDIT_QUARTERLY: readonly AuditQuarterDatum[] = [
+  { quarter: "Q1", label: "26 Q1", severePeople: 3, severeU: 5800, disciplinePeople: 38, disciplineU: 6420 },
+  { quarter: "Q2", label: "26 Q2", severePeople: 5, severeU: 11200, disciplinePeople: 46, disciplineU: 7850 },
+  { quarter: "Q3", label: "26 Q3", severePeople: 5, severeU: 9600, disciplinePeople: 52, disciplineU: 9180 },
+  { quarter: "Q4", label: "26 Q4", severePeople: 3, severeU: 6199, disciplinePeople: 40, disciplineU: 7174 },
+] as const;

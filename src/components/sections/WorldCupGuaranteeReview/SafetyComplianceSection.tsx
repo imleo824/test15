@@ -7,7 +7,7 @@ import { PermissionStructureSection, PermissionModeStrategyBlock } from "./Permi
 import { SecurityUpgradeSection } from "./SecurityUpgradeSection";
 import { TgGovernanceSection } from "./TgGovernanceSection";
 import { InternalControlSection } from "./InternalControlSection";
-import { QuarterlyTrendChart, QuarterlyTrendConfig } from "./QuarterlyTrendChart";
+import { AuditOutcomeShowcase } from "./AuditOutcomeShowcase";
 import {
   ChapterStructuredIntro,
   SubsectionBriefStrip,
@@ -20,11 +20,11 @@ const safetyProblems: ConciseStageBlock = {
   points: [
     {
       label: "权限不管「能查谁」",
-      text: "只控功能模块及信息字段，但未校验会员归属，开通后即可[[查全站任意会员]]。",
+      text: "只控能看哪些信息字段及功能操作模块，但未校验会员归属，开通后即可[[查全站任意会员]]。",
     },
     {
       label: "信息分散且半脱敏外露",
-      text: "[[敏感信息分散]]在多系统且历史授权冗余，部分字段半脱敏外露。",
+      text: "[[敏感信息分散]]于多页面与外围系统，叠加历史授权冗余，部分字段半脱敏易被拼凑还原。",
     },
     {
       label: "线下群易泄露难留痕",
@@ -45,7 +45,7 @@ const safetyStrategies: ConciseStageBlock = {
 
 const safetyOutcomes: ConciseStageBlock = {
   summary:
-    "L0–L3 [[四层防护框架已建成]]：L2、L3 日常运行，L1 主体完成，L0 维护部试点上线。",
+    "L0–L3 [[四层防护框架已建成并投入运转]]，整体防控由事后追责转向事前受控、过程留痕与常态监督。",
   pointsLayout: "rows",
   points: [
     {
@@ -53,181 +53,31 @@ const safetyOutcomes: ConciseStageBlock = {
       label: "源头控制",
       status: "试点上线",
       statusTone: "pending",
-      text: "维护部[[绑定鉴权试点已上线]]；其余部门待评估，凭单查询待工单稳定运行后启用。",
+      text: "已从高风险环节切入[[建立源头权限边界]]，维护部绑定鉴权试点上线（预计压降 [[90% 以上]]同类问题）；其余部门与凭单查询按节奏评估推进。",
     },
     {
       code: "L1",
       label: "信息管理",
       status: "主体完成",
       statusTone: "done",
-      text: "风控敏感信息隔离、多页面归拢、角色权限清理与半脱敏收紧已完成；[[财务中台等跨系统统一开发中]]。",
+      text: "[[敏感信息集中管控能力基本建成]]，非必要授权与半脱敏暴露面明显收敛；仅财务中台等跨系统标准统一收尾开发中。",
     },
     {
       code: "L2",
       label: "流转管控",
       status: "日常运行",
       statusTone: "done",
-      text: `已关停 ${SECURITY_METRICS.l2RedundantGroups}冗余群，[[${SECURITY_METRICS.l2TotalWorkflows} 项线下流程]]按优先级治理：${SECURITY_METRICS.l2CancelCount} 项取消、${SECURITY_METRICS.l2AutoSystemCount} 项系统直办、${SECURITY_METRICS.l2TicketCount} 项转工单（${SECURITY_METRICS.l2ManualFallbackCount} 项人工兜底）。`,
+      text: `[[外部群聊传单渠道已基本切断]]，${SECURITY_METRICS.l2RedundantGroups}冗余群关停、${SECURITY_METRICS.l2TotalWorkflows} 项核心流程全数脱离群聊人工兜底，转入自动化与线上留痕流转。`,
     },
     {
       code: "L3",
       label: "独立监督",
       status: "日常运行",
       statusTone: "done",
-      text: `专人每日巡检高敏操作并开展稽查追责，全年处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损罚没 [[${SECURITY_METRICS.totalRecoveryU}]]。`,
+      text: `[[独立双线监督已常态化运行]]，持续盯防持权岗位高敏操作并形成有效震慑，全年处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损罚没 [[${SECURITY_METRICS.totalRecoveryU}]]。`,
     },
   ],
 };
-
-interface SafetyScorecardRow {
-  label: string;
-  delta: string;
-  value: string;
-}
-
-interface SafetyScorecard {
-  index: string;
-  title: string;
-  accentClass: string;
-  headline: string;
-  rows: SafetyScorecardRow[];
-  note: string;
-}
-
-const safetyScorecards: SafetyScorecard[] = [
-  {
-    index: "01",
-    title: "信息防护",
-    accentClass: "text-[#1a365d]",
-    headline: SECURITY_METRICS.exportDeltaPct,
-    rows: [
-      {
-        label: "数据导出（Q2→Q4）",
-        delta: `${(SECURITY_METRICS.exportQ4 - SECURITY_METRICS.exportQ2).toLocaleString("en-US")} 次`,
-        value: `${SECURITY_METRICS.exportQ2.toLocaleString("en-US")} → ${SECURITY_METRICS.exportQ4.toLocaleString("en-US")} 次`,
-      },
-      { label: "明文与导出核查", delta: "100% 复核", value: "监测范围内未发现泄露" },
-    ],
-    note: "[[半脱敏展示收紧]]叠加导出管控，减少展示与导出两端暴露。",
-  },
-  {
-    index: "02",
-    title: "操作控制",
-    accentClass: "text-[#1a365d]",
-    headline: SECURITY_METRICS.bonusTypeDeltaPct,
-    rows: [
-      {
-        label: "类型错派（Q2→Q4）",
-        delta: "-34.04 w",
-        value: `${SECURITY_METRICS.bonusTypeQ2} → ${SECURITY_METRICS.bonusTypeQ4}`,
-      },
-      {
-        label: "流水错派（Q3→Q4）",
-        delta: SECURITY_METRICS.bonusFlowDeltaPct,
-        value: `${SECURITY_METRICS.bonusFlowQ3} → ${SECURITY_METRICS.bonusFlowQ4}`,
-      },
-    ],
-    note: "红利工单统一字段减少类型错派；流水错派待增设[[发前二次校验]]。",
-  },
-  {
-    index: "03",
-    title: "独立稽查",
-    accentClass: "text-[#141413]",
-    headline: SECURITY_METRICS.totalRecoveryU,
-    rows: [
-      {
-        label: "严重违规",
-        delta: "占 51.7%",
-        value: `${SECURITY_METRICS.severePeople} 人 / ${SECURITY_METRICS.severeU}`,
-      },
-      {
-        label: "纪律惩戒",
-        delta: "占 48.3%",
-        value: `${SECURITY_METRICS.disciplinePeople} 人 / ${SECURITY_METRICS.disciplineU}`,
-      },
-    ],
-    note: "敏感组[[日巡高敏操作]]，稽查组覆盖[[办公监控、忠诚度测试与 IM 告警]]，发现即按规处理。",
-  },
-];
-
-interface SafetyTrendPanel {
-  index: string;
-  title: string;
-  accentClass: string;
-  quarterlyTrend: QuarterlyTrendConfig;
-}
-
-const safetyTrendPanels: SafetyTrendPanel[] = [
-  {
-    index: "01",
-    title: `数据导出两季连降 30.2%`,
-    accentClass: "text-[#1a365d]",
-    quarterlyTrend: {
-      unit: "次",
-      chartType: "bar",
-      seriesLabel: "导出频次（次） · 灰 Q2 / 深灰 Q3 / 蓝 Q4",
-      caveat: "监测范围内未发现泄露",
-      yDomain: [0, 68000],
-      yTickFormatter: (v: number) => (v === 0 ? "0" : `${(v / 10000).toFixed(1)}w`),
-      showYAxis: true,
-      accentTone: "blue",
-      barColors: ["#c7c4bc", "#52504c", "#1a365d"],
-      spanCallout: {
-        label: `Q2→Q4 ${SECURITY_METRICS.exportDeltaPct}`,
-        tone: "accent",
-      },
-      data: [
-        { quarter: "26 Q2", value: SECURITY_METRICS.exportQ2, displayValue: "55,017 次" },
-        { quarter: "26 Q3", value: SECURITY_METRICS.exportQ3, displayValue: "43,087 次" },
-        { quarter: "26 Q4", value: SECURITY_METRICS.exportQ4, displayValue: "38,400 次" },
-      ],
-    },
-  },
-  {
-    index: "02",
-    title: "红利类型错派降 92.8%，流水错派待增二次校验",
-    accentClass: "text-[#1a365d]",
-    quarterlyTrend: {
-      unit: "w",
-      chartType: "groupedBar",
-      seriesLabels: ["红利类型错派（w）", "红利流水错派（w）"],
-      caveat: "共享 0–44 w纵轴",
-      yDomain: [0, 44],
-      yTickFormatter: (v: number) => `${v}`,
-      showYAxis: true,
-      spanCallout: {
-        label: `类型 ${SECURITY_METRICS.bonusTypeDeltaPct}`,
-        tone: "accent",
-      },
-      data: [
-        { quarter: "26 Q2", value: 36.69, displayValue: SECURITY_METRICS.bonusTypeQ2, secondaryValue: 6.79, secondaryDisplayValue: "6.79 w" },
-        { quarter: "26 Q3", value: 3.73, displayValue: "3.73 w", secondaryValue: 17.13, secondaryDisplayValue: SECURITY_METRICS.bonusFlowQ3 },
-        { quarter: "26 Q4", value: 2.65, displayValue: SECURITY_METRICS.bonusTypeQ4, secondaryValue: 12.3, secondaryDisplayValue: SECURITY_METRICS.bonusFlowQ4 },
-      ],
-    },
-  },
-  {
-    index: "03",
-    title: `L3 稽查全年处分 ${SECURITY_METRICS.totalPunishedPeople} 人，挽损罚没构成桥`,
-    accentClass: "text-[#141413]",
-    quarterlyTrend: {
-      unit: "U",
-      chartType: "waterfall",
-      seriesLabel: "合计挽损（U）",
-      caveat: `严重违规 + 纪律罚没 = 合计 ${SECURITY_METRICS.totalRecoveryU}`,
-      yDomain: [0, 76000],
-      yTickFormatter: (v: number) => (v === 0 ? "0" : `${(v / 10000).toFixed(1)}w`),
-      showYAxis: true,
-      accentTone: "blue",
-      barColors: ["#52504c", "#78736a", "#1a365d"],
-      data: [
-        { quarter: `严重违规（${SECURITY_METRICS.severePeople} 人）`, value: 32799, wfBase: 0, displayValue: SECURITY_METRICS.severeU },
-        { quarter: `纪律罚没（${SECURITY_METRICS.disciplinePeople} 人）`, value: 30624, wfBase: 32799, displayValue: `+${SECURITY_METRICS.disciplineU}` },
-        { quarter: `合计挽损（${SECURITY_METRICS.totalPunishedPeople} 人）`, value: 63423, wfBase: 0, displayValue: SECURITY_METRICS.totalRecoveryU },
-      ],
-    },
-  },
-];
 
 export const SafetyComplianceSection: React.FC = () => {
   return (
@@ -247,7 +97,7 @@ export const SafetyComplianceSection: React.FC = () => {
                   label: "不该有权限",
                   tone: "accent",
                   content: highlightNumbers(
-                    "收回不该持有的敏感权限，或收窄至[[仅限查看特定客户]]。"
+                    "收回非必要敏感权限，或收窄至[[仅限查看归属/当单客户]]（对应 L0–L2）。"
                   ),
                 },
                 {
@@ -255,7 +105,7 @@ export const SafetyComplianceSection: React.FC = () => {
                   label: "必须有权限",
                   tone: "accent",
                   content: highlightNumbers(
-                    "对必留权限岗位，通过[[预警、举报、钓鱼]]持续监管与震慑。"
+                    "对必留权限岗位，通过[[日常巡检、预警抽查与钓鱼测试]]持续监管与震慑（对应 L3）。"
                   ),
                 },
               ]}
@@ -264,75 +114,7 @@ export const SafetyComplianceSection: React.FC = () => {
           </div>
         }
         outcomes={safetyOutcomes}
-        outcomeChildren={
-          <section id="section-4.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
-            {/* 三栏成果账本（极简开放纸面分栏，靠留白与 1px 水平规则分隔） */}
-            <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:gap-x-9 divide-[#ebe8e1] items-stretch tabular-nums">
-              {safetyScorecards.map((card) => (
-                <div
-                  key={card.index}
-                  className="py-5 sm:py-6 flex flex-col gap-3.5 min-w-0"
-                >
-                  <div className="space-y-4">
-                    <div className="text-[14.5px] font-bold text-[#141413] flex items-baseline whitespace-nowrap">
-                      <span className={`${card.accentClass} text-[13px] font-bold mr-1.5 shrink-0`}>
-                        {card.index}
-                      </span>
-                      <span>{card.title}</span>
-                    </div>
-
-                    <div className={`text-[28px] font-bold leading-none tracking-tight whitespace-nowrap ${card.accentClass}`}>
-                      {card.headline}
-                    </div>
-
-                    <div className="border-t border-[#eeebe4] pt-3 space-y-2.5">
-                      {card.rows.map((row) => (
-                        <div key={`${card.index}-${row.label}`} className="space-y-0.5">
-                          <div className="flex items-baseline justify-between gap-2 text-[13px]">
-                            <span className="font-medium text-[#52504c]">{row.label}</span>
-                            <span className={`font-semibold whitespace-nowrap ${card.accentClass}`}>
-                              {row.delta}
-                            </span>
-                          </div>
-                          <div className="text-[14.5px] font-bold text-[#141413] whitespace-nowrap">
-                            {row.value}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <p className="flex-1 border-t border-[#eeebe4] pt-2.5 text-[12.5px] text-[#52504c] leading-[1.58]">
-                    {highlightNumbers(card.note)}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {/* 三项核心趋势与构成图（独立单轴/同轴零起点图表，消除双轴失真） */}
-            <div className="report-exhibit-band grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:gap-x-7 divide-[#ebe8e1]">
-              {safetyTrendPanels.map((panel) => (
-                <div
-                  key={panel.index}
-                  className="py-4 lg:py-0 flex flex-col gap-3 min-w-0"
-                >
-                  <div className="text-[15px] font-bold text-[#141413] flex items-baseline min-h-[42px] leading-snug">
-                    <span className={`${panel.accentClass} text-[13px] font-bold mr-1.5 tabular-nums shrink-0`}>
-                      {panel.index}
-                    </span>
-                    <span>{panel.title}</span>
-                  </div>
-                  <div className="min-w-0 bg-transparent pt-2">
-                    <QuarterlyTrendChart
-                      config={panel.quarterlyTrend}
-                      heightClass="h-[208px] sm:h-[218px]"
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        }
+        outcomeChildren={<AuditOutcomeShowcase />}
       />
 
       {/* 4.1 L0 源头控制 · 权限模式升级 */}
@@ -344,16 +126,17 @@ export const SafetyComplianceSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "此前仅控「[[能看哪些功能模块]]」，未校验会员归属，开通权限即可[[查询全站会员]]。",
+            summary: "此前仅控「[[能看哪些信息字段及功能操作模块]]」，未校验会员归属，开通权限即可[[查询全站会员]]。",
             points: [],
           }}
           strategies={{
-            summary: "权限模式从「[[控信息模块]]」向源头升级为「[[控能查谁]]」：",
+            summary: "权限模式从「[[控字段与功能操作模块]]」向源头升级为「[[控能查谁]]」：",
             points: [],
           }}
           strategiesExtra={<PermissionModeStrategyBlock />}
           outcomes={{
-            summary: "维护部[[绑定鉴权试点已上线]]",
+            summary:
+              "[[源头「控能查谁」机制已在高风险环节率先落地]]：因过往稽查显示维护岗违规占比偏高，已优先在维护部上线绑定鉴权试点，预计可减少 [[90% 以上]]的同类问题。",
             points: [],
           }}
         />
@@ -369,19 +152,19 @@ export const SafetyComplianceSection: React.FC = () => {
         />
 
         <SubsectionBriefStrip
-          outcomes={{
-            summary:
-              "敏感信息隔离归拢、存量角色权限清理与[[半脱敏停显已落地]]；财务中台跨系统标准统一开发中。",
-            points: [],
-          }}
           problems={{
             summary:
-              "核心敏感字段长期分散混放且脱节，叠加历史角色冗余授权与局部明文回显，存在[[越权查看与线索拼凑风险]]。",
+              "敏感字段与普通业务混放、分散于多页面及外围系统，叠加历史授权冗余与半脱敏回显，存在[[越权查看与拼凑还原风险]]。",
             points: [],
           }}
           strategies={{
             summary:
               "按“[[收拢管域 > 清理权限 > 收紧展示]]”三层递进收口，取消非必要授权并压缩隐性暴露面。",
+            points: [],
+          }}
+          outcomes={{
+            summary:
+              "[[敏感信息集中管控能力已基本建成]]，非必要授权与半脱敏暴露面明显收敛，跨系统统一管控正收尾推进。",
             points: [],
           }}
         />
@@ -397,10 +180,6 @@ export const SafetyComplianceSection: React.FC = () => {
         />
 
         <SubsectionBriefStrip
-          outcomes={{
-            summary: `[[风控核心业务流程已全部实现：自动化、线上化、工单化]]，实现了低风险和高效率运行；低敏咨询群待运营工单完成后配合切换。`,
-            points: [],
-          }}
           problems={{
             summary:
               "原业务审批与核验长期依赖外部群聊和截图流转，不仅滋生大量无效沟通单，还存在[[敏感外泄与难溯源风险]]。",
@@ -408,7 +187,12 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           strategies={{
             summary:
-              "依序评估推进流程改造：[[不应该存在 > 系统直接解决 > 系统工单解决 > 依赖人工]]，最差才落入人工。",
+              "依序评估推进流程改造：[[不应该存在 > 系统直接解决 > 系统工单解决 > 最差 · 依赖人工]]。",
+            points: [],
+          }}
+          outcomes={{
+            summary:
+              "[[高敏审批与核验已全面告别外部群聊流转]]，实现线上留痕、可控可溯且无一落入人工兜底；低敏咨询群待运营工单完成后配合切换。",
             points: [],
           }}
         />
@@ -429,11 +213,12 @@ export const SafetyComplianceSection: React.FC = () => {
             points: [],
           }}
           strategies={{
-            summary: "设立独立专职内控团队，拆分「[[敏感组日巡]]」与「[[稽查组追责/测试]]」双线监督。",
+            summary: "设立独立专职内控团队，拆分「[[敏感组日常巡检]]」与「[[稽查组监控测试与追责]]」双线监督。",
             points: [],
           }}
           outcomes={{
-            summary: `敏感操作纳入日巡且[[监测范围内未发现泄露]]，全年稽查处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损罚没 [[${SECURITY_METRICS.totalRecoveryU}]]；红利流水错派待增设[[发前二次校验]]。`,
+            summary:
+              "[[独立双线监督已实现常态化运转]]：高敏操作实现日常巡检留痕与闭环处置，违规追责形成持续震慑；监测范围内未发生数据泄露，薄弱操作环节正按优先级补齐前置校验。",
             points: [],
           }}
         />

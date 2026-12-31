@@ -40,19 +40,19 @@ const governedWorkflowItems: GovernedWorkflowItem[] = [
     tier: "system",
     name: "审核扣款",
     tags: ["降本增效"],
-    action: "原需风控人工发群通知，等待测算后再手工录入执行；现通过[[系统接口自动测算并扣款]]，彻底替代人工传话与群内下发指令。",
+    action: "原需风控发群通知、等测算后再手工扣款；现由[[系统接口自动测算并扣款]]，替代人工传话与群内派单。",
   },
   {
     tier: "system",
     name: "场馆解锁",
     tags: ["降本增效"],
-    action: "原体育内嵌玩非体育输光后未自动解锁，产生大量人工解锁申请；现系统识别输光后[[自动解锁]]，压降约 [[15%–20%]] 无效单。",
+    action: "原体育内嵌玩非体育输光后未自动解锁，引发大量人工申请；现系统识别输光后[[自动解锁]]，压降约 [[15%–20%]] 无效单。",
   },
   {
     tier: "system",
     name: "流水不足拒绝",
     tags: ["降本增效"],
-    action: "原提款审核顺序为「挂起 > 人工 > 流水不达标」，命中即拒订单仍会流入人工；现将「流水不达标」[[前移至人工审核前]]（挂起策略不变），命中即自动拒绝，避免无效占用人工。",
+    action: "原提款审核顺序为「挂起 > 人工 > 流水不达标」，命中即拒订单仍流入人工；现将「流水不达标」[[前移至人工前]]（挂起不变），命中即自动拒绝。",
   },
 
   // 第三 · 系统工单解决 · 线上留痕审批
@@ -102,7 +102,7 @@ export const TgGovernanceSection: React.FC = () => {
   return (
     <div id="section-tg-governance" className="report-module-stack scroll-mt-18">
       <ReportSubsectionHeader
-        title="流程分流与源头删减：关停 20+ 个业务群"
+        title={`流程分流与源头删减：关停 ${SECURITY_METRICS.l2RedundantGroups}冗余业务群`}
         rightContent={
           <span className="text-[12px] font-medium text-[#66635e]">
             依序评估 · 第一 &gt; 第二 &gt; 第三 &gt; 第四
@@ -110,12 +110,25 @@ export const TgGovernanceSection: React.FC = () => {
         }
       />
 
+      <div className="report-thesis-rule">
+        <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal tabular-nums">
+          {highlightNumbers(
+            `${SECURITY_METRICS.l2TotalWorkflows} 项核心业务流程已按优先级全部完成治理：[[${SECURITY_METRICS.l2CancelCount} 项取消、${SECURITY_METRICS.l2AutoSystemCount} 项系统直办、${SECURITY_METRICS.l2TicketCount} 项转工单]]（${SECURITY_METRICS.l2ManualFallbackCount} 项落入人工）。`
+          )}
+        </p>
+      </div>
+
       {/* 横向层级台账：左侧固定优先级色带，右侧按对称网格铺开业务项，彻底消除列高失衡与混杂 */}
       <div className="border-t-2 border-t-[#141413] border-b border-b-[#141413] tabular-nums">
         {/* 轻量表头 */}
         <div className="hidden lg:grid lg:grid-cols-[248px_minmax(0,1fr)] bg-[#faf9f6] border-b border-[#d6d3cc] text-[12px] font-semibold text-[#66635e]">
           <div className="px-4 py-2">处理优先级</div>
-          <div className="px-5 py-2 border-l border-[#ebe8e1]">对应业务与治理动作</div>
+          <div className="px-5 py-2 border-l border-[#ebe8e1] flex items-baseline justify-between gap-2">
+            <span>对应业务与治理动作</span>
+            <span className="font-medium text-[#52504c]">
+              共 {SECURITY_METRICS.l2TotalWorkflows} 项：取消 {SECURITY_METRICS.l2CancelCount} · 直办 {SECURITY_METRICS.l2AutoSystemCount} · 工单 {SECURITY_METRICS.l2TicketCount} · 人工 {SECURITY_METRICS.l2ManualFallbackCount}
+            </span>
+          </div>
         </div>
 
         <div className="divide-y divide-[#d6d3cc]">
@@ -257,23 +270,30 @@ export const TgGovernanceSection: React.FC = () => {
             </div>
           </div>
 
-          {/* 第四 · 兜底｜依赖人工（0 项 · 紧凑收尾） */}
+          {/* 第四 · 最差｜依赖人工（0 项） */}
           <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] border-l-[3px] border-dashed border-l-[#b8b4ab] bg-[#f8f7f4]">
-            <div className="px-4 py-3.5 flex items-center justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#e5e2da]">
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="text-[11px] font-bold tracking-wider px-1.5 py-0.5 border border-[#b8b4ab] text-[#66635e] bg-[#ffffff] shrink-0">
-                  第四
-                </span>
-                <span className="text-[14.5px] font-bold text-[#52504c] truncate">依赖人工</span>
+            <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#e5e2da]">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-bold tracking-wider px-1.5 py-0.5 border border-[#b8b4ab] text-[#66635e] bg-[#ffffff] shrink-0">
+                    第四
+                  </span>
+                  <span className="text-[12px] font-semibold text-[#66635e]">
+                    最差 · 依赖人工
+                  </span>
+                </div>
+                <p className="text-[12.5px] text-[#66635e] leading-[1.5] pt-0.5">
+                  仅作无法线上化的最后兜底
+                </p>
               </div>
-              <span className="text-[13px] font-semibold text-[#66635e] whitespace-nowrap">
+              <div className="text-[13px] font-bold text-[#66635e] self-end lg:self-start whitespace-nowrap">
                 {SECURITY_METRICS.l2ManualFallbackCount} 项
-              </span>
+              </div>
             </div>
 
-            <div className="px-5 py-3.5 flex items-center">
+            <div className="px-5 py-4 flex items-center">
               <p className="text-[13px] text-[#66635e] leading-[1.6]">
-                {SECURITY_METRICS.l2TotalWorkflows} 项存量流程均已脱离群聊人工兜底，风控核心业务流程已全部实现：自动化、线上化、工单化。
+                {SECURITY_METRICS.l2TotalWorkflows} 项存量核心流程均已脱离群聊人工兜底：{SECURITY_METRICS.l2CancelCount} 项取消、{SECURITY_METRICS.l2AutoSystemCount} 项系统直办、{SECURITY_METRICS.l2TicketCount} 项转线上工单，无一落入人工。
               </p>
             </div>
           </div>
@@ -281,7 +301,7 @@ export const TgGovernanceSection: React.FC = () => {
       </div>
 
       <p className="text-[12px] text-[#66635e] leading-[1.6]">
-        注：日常讨论群已同步收紧入群与发言权限，仅作沟通、禁传风控单据；高敏审核群涉单业务已全量按上表分流。
+        注：日常低敏咨询群已同步收紧入群与发言权限，仅作沟通、严禁传输风控单据（待运营工单完成后配合切换）；高敏审核群涉单业务已全量按上表分流。
       </p>
     </div>
   );

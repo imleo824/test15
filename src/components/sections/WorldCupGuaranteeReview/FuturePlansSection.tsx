@@ -77,12 +77,12 @@ const committedTracks: CommittedTrack[] = [
     dimensions: ["安全"],
     actions: [
       { label: "更多角色", detail: "「[[绑定关系]]」推至全站并扩面多部门" },
-      { label: "凭单查询", detail: "接单临时开权，[[完结自动收回]]" },
+      { label: "凭单查询", detail: "接单临时开权、完结收回（待评估可行性）" },
     ],
     milestones: [
       { quarter: "27 Q1", stage: "绑定扩面", text: "全站点沟通岗推开绑定关系" },
       { quarter: "27 Q2", stage: "按需开启", text: "其他部门适用角色按需扩面" },
-      { quarter: "27 Q3", stage: "凭单查询", text: "工单稳定后启动，[[完结自动收回]]", conditional: true },
+      { quarter: "27 Q3", stage: "凭单查询", text: "工单稳定后[[评估可行性]]", conditional: true },
     ],
   },
 ];
@@ -1103,7 +1103,7 @@ export const FuturePlansSection: React.FC = () => {
 
             <p className="pt-3 border-t border-[#eeebe4] text-[12.5px] text-[#52504c] leading-[1.58]">
               {highlightNumbers(
-                "上述仅作当前例证；[[新型风险仍在不断涌现]]，防线更新不能停歇。"
+                "上述仅作例子；[[新型风险仍在不断涌现]]，防线更新不能停歇。"
               )}
             </p>
           </div>

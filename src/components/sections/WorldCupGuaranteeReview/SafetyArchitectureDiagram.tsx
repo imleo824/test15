@@ -15,6 +15,7 @@ interface DefenseLayerRow {
   tierTag: string;
   name: string;
   focus: string;
+  statusNote: string;
   anchor: string;
   isAccent?: boolean;
   pillars: DefensePillar[];
@@ -27,7 +28,8 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     level: "L0",
     tierTag: "源头",
     name: "源头控制",
-    focus: "源头不让查",
+    focus: "源头限查谁",
+    statusNote: "试点上线",
     anchor: "#section-4.1",
     pillars: [
       {
@@ -38,8 +40,8 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       },
       {
         ref: "02",
-        name: "凭单临时查询",
-        detail: "平时无权，[[接单临时开通、完结即收回]]，待工单全覆盖后启用。",
+        name: "凭单查询",
+        detail: "平时无权，[[接单临时开通、完结即收回]]，待工单稳定运行后评估可行性。",
         isPending: true,
       },
     ],
@@ -51,12 +53,13 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     tierTag: "集中",
     name: "信息管理",
     focus: "集中防漏管",
+    statusNote: "4 项完成 · 1 项开发中",
     anchor: "#section-4.2",
     pillars: [
       {
         ref: "01",
         name: "分散信息集中隔离",
-        detail: "推进[[风控敏感信息隔离]]、多页面归拢管控，并统一财务中台等独立系统标准。",
+        detail: "推进[[风控敏感信息隔离]]、多页面归拢管控，并统一财务中台等独立系统标准（开发中）。",
         isCore: true,
       },
       {
@@ -77,19 +80,20 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     level: "L2",
     tierTag: "流转",
     name: "流转管控",
-    focus: "严防外传泄露",
+    focus: "严防群外泄",
+    statusNote: "日常运行",
     anchor: "#section-4.3",
     isAccent: true,
     pillars: [
       {
         ref: "01",
         name: "关停冗余群聊",
-        detail: `分类关停 ${SECURITY_METRICS.l2RedundantGroups}冗余群，[[禁止群内传输敏感截图与资料]]。`,
+        detail: `分类关停 ${SECURITY_METRICS.l2RedundantGroups}冗余业务群，[[禁止群内传输敏感截图与资料]]。`,
       },
       {
         ref: "02",
         name: "按优先级分级治理",
-        detail: `${SECURITY_METRICS.l2TotalWorkflows} 项线下流程全治理：[[${SECURITY_METRICS.l2CancelCount} 项取消]]、${SECURITY_METRICS.l2AutoSystemCount} 项系统直办、${SECURITY_METRICS.l2TicketCount} 项转工单。`,
+        detail: `${SECURITY_METRICS.l2TotalWorkflows} 项核心流程全治理：[[${SECURITY_METRICS.l2CancelCount} 项取消]]、${SECURITY_METRICS.l2AutoSystemCount} 项系统直办、${SECURITY_METRICS.l2TicketCount} 项转工单（${SECURITY_METRICS.l2ManualFallbackCount} 项落入人工）。`,
         isCore: true,
       },
     ],
@@ -100,7 +104,8 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     level: "L3",
     tierTag: "震慑",
     name: "独立监督",
-    focus: "巡检盯防持权人",
+    focus: "盯防持权人",
+    statusNote: "日常运行",
     anchor: "#section-4.4",
     isAccent: true,
     pillars: [
@@ -122,9 +127,9 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
 ];
 
 const LAYER_BRIDGES = [
-  { label: "源头卡死能查谁 → 再把分散的权限与敏感信息集中管起来", tone: "ink" as const },
-  { label: "后台集中管理 → 再严控流转渠道，减少群聊外泄", tone: "accent" as const },
-  { label: "流转全程留痕 → 支撑专人巡检，震慑利用职务之便的持权人", tone: "accent" as const },
+  { label: "源头卡死能查谁 → 再把分散的权限与敏感信息集中收口", tone: "ink" as const },
+  { label: "后台集中管控 → 再严控流转渠道，切断群聊外泄", tone: "accent" as const },
+  { label: "流转全程留痕 → 支撑双线巡检，震慑职务违规", tone: "accent" as const },
 ];
 
 const TierElevationMark4: React.FC<{ activeIndex: number }> = ({ activeIndex }) => (
@@ -172,7 +177,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
           L0–L3 分层防护架构
         </span>
         <span className="text-[13px] font-semibold text-[#1a365d]">
-          体系化防护 · 源头不让查 · 集中防漏 · 严防外泄 · 巡检震慑
+          体系化防护 · 源头限查谁 · 集中防漏管 · 严防群外泄 · 盯防持权人
         </span>
       </div>
 
@@ -211,6 +216,13 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                   </div>
                   <div className={`text-[12.5px] font-semibold whitespace-nowrap ${isAccent ? "text-[#1a365d]" : "text-[#52504c]"}`}>
                     {layer.focus}
+                  </div>
+                  <div
+                    className={`text-[11px] font-medium whitespace-nowrap pt-0.5 ${
+                      isAccent ? "text-[#1a365d]/85" : "text-[#66635e]"
+                    }`}
+                  >
+                    {layer.statusNote}
                   </div>
                 </a>
 
