@@ -25,13 +25,13 @@ export const chartSeriesColors = {
 export const chartAxisTick = {
   fill: "#52504c",
   fontWeight: 500,
-  fontSize: 12.5,
+  fontSize: 13,
 };
 
 const chartLabelStyle = {
   fill: "#262523",
   fontWeight: 600,
-  fontSize: 12.5,
+  fontSize: 13,
   fontFamily: "var(--font-sans, sans-serif)",
   paintOrder: "stroke fill",
   stroke: "#fcfcfb",

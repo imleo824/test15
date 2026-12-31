@@ -39,13 +39,13 @@ const safetyProblems: ConciseStageBlock = {
 
 const safetyStrategies: ConciseStageBlock = {
   summary:
-    "跳出单一审单环节限制，由事后追责转向[[体系化源头治理]]，沿 [[L0 源头控制、L1 信息管理、L2 流转管控、L3 独立监督]]四层架构同步推进平台级信息安全治理。",
+    "不再只盯审单环节，从事后追责转向事前管控，沿 [[L0 源头控制、L1 信息管理、L2 流转管控、L3 独立监督]]四层推进平台级信息安全治理。",
   points: [],
 };
 
 const safetyOutcomes: ConciseStageBlock = {
   summary:
-    "L0–L3 [[四层防护框架已建成并投入运转]]，整体防控由事后追责转向事前受控、过程留痕与常态监督。",
+    "核心落在[[信息安全]]（L2 同时[[降本增效]]）：L0–L3 [[四层防护框架已建成运转]]，从出事追责转向事前受控、全程留痕与日常监督。",
   pointsLayout: "rows",
   points: [
     {
@@ -74,7 +74,7 @@ const safetyOutcomes: ConciseStageBlock = {
       label: "独立监督",
       status: "已上线",
       statusTone: "done",
-      text: `[[独立双线监督已常态化运行]]，持续盯防持权岗位高敏操作并形成有效震慑，全年处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损罚没 [[${SECURITY_METRICS.totalRecoveryU}]]。`,
+      text: `[[独立双线监督已日常运行]]，盯防持权岗位高敏操作，全年处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损罚没 [[${SECURITY_METRICS.totalRecoveryU}]]。`,
     },
   ],
 };
@@ -105,7 +105,7 @@ export const SafetyComplianceSection: React.FC = () => {
                   label: "必须有权限",
                   tone: "accent",
                   content: highlightNumbers(
-                    "对必留权限岗位，通过[[日常巡检、预警抽查与钓鱼测试]]持续监管与震慑（对应 L3）。"
+                    "对必留权限岗位，通过[[日常巡检、预警抽查与钓鱼测试]]持续监管（对应 L3）。"
                   ),
                 },
               ]}
@@ -136,7 +136,7 @@ export const SafetyComplianceSection: React.FC = () => {
           strategiesExtra={<PermissionModeStrategyBlock />}
           outcomes={{
             summary:
-              "[[源头「控能查谁」机制已在高风险环节率先落地]]：因过往稽查显示维护岗违规占比偏高，已优先在维护部上线绑定鉴权试点，预计可减少 [[90% 以上]]的同类问题。",
+              "主要优化[[信息安全]]：[[「控能查谁」已在高风险环节上线]]——因过往稽查显示维护岗违规偏高，已优先在维护部试点绑定鉴权，预计可减少 [[90% 以上]]同类问题。",
             points: [],
           }}
         />
@@ -164,7 +164,7 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "[[敏感信息集中管控能力已基本建成]]，非必要授权与半脱敏暴露面明显收敛，跨系统统一管控正收尾推进。",
+              "主要优化[[信息安全]]：[[敏感信息集中管控已基本建成]]，收回非必要授权、压小半脱敏暴露面；跨系统标准统一仍在收尾。",
             points: [],
           }}
         />
@@ -192,7 +192,7 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "[[高敏审批与核验已全面告别外部群聊流转]]，实现线上留痕、可控可溯且无一落入人工兜底；低敏咨询群待运营工单完成后配合切换。",
+              "主要优化[[信息安全与降本增效]]：[[高敏审批与核验已不再走外部群聊]]，全程线上留痕、无一落入人工兜底，同时关停冗余群减少无效沟通；低敏咨询群待运营工单完成后切换。",
             points: [],
           }}
         />
@@ -218,7 +218,7 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "[[独立双线监督已实现常态化运转]]：高敏操作实现日常巡检留痕与闭环处置，违规追责形成持续震慑；监测范围内未发生数据泄露，薄弱操作环节正按优先级补齐前置校验。",
+              "主要优化[[信息安全]]：[[独立双线监督已日常运转]]，高敏操作逐日巡检留痕并追责；监测范围内未发生数据泄露，薄弱环节正按优先级补前置校验。",
             points: [],
           }}
         />

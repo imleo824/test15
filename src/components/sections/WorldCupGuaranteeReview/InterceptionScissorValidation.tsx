@@ -6,8 +6,8 @@ export const InterceptionScissorValidation: React.FC = () => {
     <div className="report-module-stack">
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-          从拦截金额、质检差错金额与风控日常审核看，套利者高点阶段已过、漏控差持续收窄，套利成本抬升，推动整体由「成熟期」迈向「
-          <strong className="font-bold text-[#1a365d]">稳定期：套利者不敢来，来即被发现</strong>
+          从拦截金额、质检差错金额与风控日常审核看，套利者高点阶段已过、漏控差持续收窄，套利成本抬升，推动整体由「成熟期」进入「
+          <strong className="font-semibold text-[#1a365d]">稳定期：套利者不敢来，来即被发现</strong>
           」，将资源集中投向潜力与优质客户。
         </p>
       </div>
@@ -49,14 +49,14 @@ export const InterceptionScissorValidation: React.FC = () => {
           {/* 原来位置 (x=190) */}
           <line x1="190" y1="44" x2="190" y2="258" stroke="#66635e" strokeWidth="1" strokeDasharray="3 3" />
           <rect x="144" y="16" width="92" height="26" fill="#fcfcfb" stroke="#66635e" strokeWidth="1" />
-          <text x="190" y="33.5" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          <text x="190" y="33.5" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
             原来位置
           </text>
 
           {/* 当前位置 (x=466) */}
           <line x1="466" y1="44" x2="466" y2="258" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
           <rect x="416" y="14" width="100" height="30" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.75" />
-          <text x="466" y="33.5" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          <text x="466" y="33.5" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
             当前位置
           </text>
 
@@ -77,7 +77,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             <line x1="711" y1="33.8" x2="715" y2="33.8" stroke="#fcfcfb" strokeWidth="1.2" strokeLinecap="round" />
             <line x1="711.7" y1="35.6" x2="714.3" y2="35.6" stroke="#fcfcfb" strokeWidth="1.2" strokeLinecap="round" />
           </g>
-          <text x="725" y="33.5" textAnchor="start" fill="#fcfcfb" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          <text x="725" y="33.5" textAnchor="start" fill="#fcfcfb" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
             目标方向
           </text>
 
@@ -125,8 +125,8 @@ export const InterceptionScissorValidation: React.FC = () => {
             y="201"
             textAnchor="end"
             fill="#52504c"
-            fontSize="12"
-            fontWeight="700"
+            fontSize="13"
+            fontWeight="600"
             fontFamily="var(--font-sans, sans-serif)"
           >
             差值较宽
@@ -136,7 +136,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             y="216"
             textAnchor="end"
             fill="#66635e"
-            fontSize="12"
+            fontSize="13"
             fontWeight="600"
             fontFamily="var(--font-sans, sans-serif)"
           >
@@ -147,11 +147,11 @@ export const InterceptionScissorValidation: React.FC = () => {
           <circle cx="378" cy="124" r="4.5" fill="#141413" stroke="#fcfcfb" strokeWidth="1.5" />
           <line x1="378" y1="129" x2="378" y2="198" stroke="#52504c" strokeWidth="1" strokeDasharray="2.5 2.5" />
           <rect x="299" y="198" width="158" height="42" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
-          <text x="378" y="216" textAnchor="middle" fill="#141413" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          <text x="378" y="216" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
             套利者高点 · 已回落
           </text>
-          <text x="378" y="233" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
-            常见套利成本与风险显著抬升
+          <text x="378" y="233" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+            常见套利成本与风险明显抬升
           </text>
 
           {/* 当前位置节点 */}
@@ -162,26 +162,26 @@ export const InterceptionScissorValidation: React.FC = () => {
           <line x1="776" y1="205.5" x2="784" y2="205.5" stroke="#1a365d" strokeWidth="1" />
           <line x1="776" y1="213.5" x2="784" y2="213.5" stroke="#1a365d" strokeWidth="1" />
           <line x1="780" y1="205" x2="780" y2="188" stroke="#1a365d" strokeWidth="1" strokeDasharray="2 2" />
-          <text x="780" y="182" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          <text x="780" y="182" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
             差值持续收窄
           </text>
 
           {/* 右侧图线直标 */}
           <g fontFamily="var(--font-sans, sans-serif)">
-            <text x="872" y="96" fill="#66635e" fontSize="13.5" fontWeight="700">
+            <text x="872" y="96" fill="#66635e" fontSize="13.5" fontWeight="600">
               业务规模
             </text>
-            <text x="872" y="114" fill="#66635e" fontSize="12">
+            <text x="872" y="114" fill="#66635e" fontSize="13">
               高位平稳运行
             </text>
 
-            <text x="872" y="212" fill="#141413" fontSize="13" fontWeight="700">
+            <text x="872" y="212" fill="#141413" fontSize="13" fontWeight="600">
               客观套利
             </text>
-            <text x="872" y="232" fill="#1a365d" fontSize="13" fontWeight="700">
+            <text x="872" y="232" fill="#1a365d" fontSize="13" fontWeight="600">
               实际拦截
             </text>
-            <text x="872" y="248" fill="#52504c" fontSize="12">
+            <text x="872" y="248" fill="#52504c" fontSize="13">
               趋近贴合
             </text>
           </g>
@@ -191,21 +191,21 @@ export const InterceptionScissorValidation: React.FC = () => {
             <text x="190" y="286" textAnchor="middle" fill="#52504c" fontSize="14.5" fontWeight="700">
               发展期 · 2025 及以前
             </text>
-            <text x="190" y="308" textAnchor="middle" fill="#66635e" fontSize="12.5">
+            <text x="190" y="308" textAnchor="middle" fill="#66635e" fontSize="13">
               人力逐笔追堵，漏控差值大
             </text>
 
             <text x="466" y="286" textAnchor="middle" fill="#1a365d" fontSize="14.5" fontWeight="700">
               成熟期 · 2026 年内
             </text>
-            <text x="466" y="308" textAnchor="middle" fill="#52504c" fontSize="12.5">
+            <text x="466" y="308" textAnchor="middle" fill="#52504c" fontSize="13">
               阶段高点已过，差值逐步收窄
             </text>
 
             <text x="742" y="286" textAnchor="middle" fill="#1a365d" fontSize="14.5" fontWeight="700">
               稳定期 · 2027 年起
             </text>
-            <text x="742" y="308" textAnchor="middle" fill="#66635e" fontSize="12.5">
+            <text x="742" y="308" textAnchor="middle" fill="#66635e" fontSize="13">
               贴近基准，低风险日常运行
             </text>
           </g>
@@ -215,28 +215,28 @@ export const InterceptionScissorValidation: React.FC = () => {
           <div className="py-3 space-y-1">
             <div className="flex items-baseline justify-between gap-2">
               <span className="font-bold text-[#52504c]">发展期 · 2025 及以前</span>
-              <span className="text-[12px] font-semibold text-[#52504c]">原来位置</span>
+              <span className="text-[13px] font-semibold text-[#52504c]">原来位置</span>
             </div>
             <p className="text-[#52504c]">人力逐笔追堵，实际拦截与客观套利差值较宽。</p>
           </div>
           <div className="py-3 space-y-1">
             <div className="flex items-baseline justify-between gap-2">
               <span className="font-bold text-[#1a365d]">成熟期 · 2026 年内</span>
-              <span className="text-[12px] font-bold text-[#1a365d]">当前位置</span>
+              <span className="text-[13px] font-semibold text-[#1a365d]">当前位置</span>
             </div>
             <p className="text-[#141413]">阶段高点已过并回落，漏控差逐步收窄。</p>
           </div>
           <div className="py-3 space-y-1">
             <div className="flex items-baseline justify-between gap-2">
               <span className="font-bold text-[#1a365d]">稳定期 · 2027 年起</span>
-              <span className="text-[12px] font-bold text-[#1a365d]">目标方向</span>
+              <span className="text-[13px] font-semibold text-[#1a365d]">目标方向</span>
             </div>
             <p className="text-[#262523]">实际拦截贴近基准，保持低风险日常运行。</p>
           </div>
         </div>
 
         <div className="flex justify-end pt-1">
-          <span className="text-[12.5px] font-medium text-[#52504c]">
+          <span className="text-[13px] font-medium text-[#52504c]">
             定性示意 · 非实测数值刻度
           </span>
         </div>

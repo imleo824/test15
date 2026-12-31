@@ -152,7 +152,7 @@ const HeadcountQoqArrow: React.FC<{
   if (curr === prev) {
     return (
       <span
-        className="ml-1 inline-block w-[0.9em] text-center text-[12px] font-bold leading-none text-[#66635e]"
+        className="ml-1 inline-block w-[0.9em] text-center text-[13px] font-semibold leading-none text-[#66635e]"
         title={`较${prevLabel}持平`}
         aria-label={`较${prevLabel}持平`}
       >
@@ -164,7 +164,7 @@ const HeadcountQoqArrow: React.FC<{
   const label = `较${prevLabel}${isUp ? "增加" : "减少"}`;
   return (
     <span
-      className={`ml-1 inline-block w-[0.9em] text-center text-[12.5px] font-bold leading-none ${
+      className={`ml-1 inline-block w-[0.9em] text-center text-[13px] font-semibold leading-none ${
         isUp ? "text-[#52504c]" : "text-[#1a365d]"
       }`}
       title={label}
@@ -216,7 +216,7 @@ const HeadcountWaterfallChart: React.FC = () => {
               y={ty + 4}
               textAnchor="end"
               fill="#52504c"
-              fontSize={12}
+              fontSize={13}
               fontFamily="var(--font-sans, sans-serif)"
             >
               {t}
@@ -234,7 +234,7 @@ const HeadcountWaterfallChart: React.FC = () => {
         railY={22}
         label={`${HEADCOUNT.netPct}（${HEADCOUNT.netDelta} 人）`}
         color="#1a365d"
-        fontSize={12}
+        fontSize={13}
       />
 
       {/* 瀑布步骤与连接细线 */}
@@ -297,7 +297,7 @@ const HeadcountWaterfallChart: React.FC = () => {
               y={chartBottom + 19}
               textAnchor="middle"
               fill={step.isTotal ? "#141413" : "#52504c"}
-              fontSize={12.5}
+              fontSize={13}
               fontWeight={step.isTotal ? 700 : 600}
               fontFamily="var(--font-sans, sans-serif)"
             >
@@ -309,7 +309,7 @@ const HeadcountWaterfallChart: React.FC = () => {
                 y={chartBottom + 36}
                 textAnchor="middle"
                 fill="#52504c"
-                fontSize={12}
+                fontSize={13}
                 fontFamily="var(--font-sans, sans-serif)"
               >
                 {step.sublabel}
@@ -345,14 +345,14 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第二层：前后变化对照 */}
             <div className="py-3.5 border-t border-[#ebe8e1] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 min-h-[68px]">
               <div className="min-w-0">
-                <div className="text-[12px] text-[#66635e] mb-0.5">26 Q1</div>
+                <div className="text-[13px] text-[#66635e] mb-0.5">26 Q1</div>
                 <div className="text-[16px] xl:text-[17px] font-medium text-[#52504c] leading-none whitespace-nowrap">
                   {HEADCOUNT.q1} 人
                 </div>
               </div>
               <span className="text-[#66635e] text-[14px]" aria-hidden="true">→</span>
               <div className="min-w-0 text-right">
-                <div className="text-[12px] font-medium text-[#1a365d] mb-0.5">26 Q4</div>
+                <div className="text-[13px] font-medium text-[#1a365d] mb-0.5">26 Q4</div>
                 <div className="text-[17px] xl:text-[18px] font-bold text-[#141413] leading-none whitespace-nowrap">
                   {HEADCOUNT.q4} 人
                 </div>
@@ -384,14 +384,14 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第二层：前后变化对照 */}
             <div className="py-3.5 border-t border-[#ebe8e1] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 min-h-[68px]">
               <div className="min-w-0">
-                <div className="text-[12px] text-[#66635e] mb-0.5">26 Q1 人均</div>
+                <div className="text-[13px] text-[#66635e] mb-0.5">26 Q1 人均</div>
                 <div className="text-[16px] xl:text-[17px] font-medium text-[#52504c] leading-none whitespace-nowrap">
                   {PER_CAPITA_ORDERS.q1.toLocaleString("en-US")} 单
                 </div>
               </div>
               <span className="text-[#66635e] text-[14px]" aria-hidden="true">→</span>
               <div className="min-w-0 text-right">
-                <div className="text-[12px] font-medium text-[#1a365d] mb-0.5">26 Q4 人均</div>
+                <div className="text-[13px] font-medium text-[#1a365d] mb-0.5">26 Q4 人均</div>
                 <div className="text-[17px] xl:text-[18px] font-bold text-[#141413] leading-none whitespace-nowrap">
                   {PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单
                 </div>
@@ -423,14 +423,14 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第二层：前后机制对照 */}
             <div className="py-3.5 border-t border-[#ebe8e1] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 min-h-[68px]">
               <div className="min-w-0">
-                <div className="text-[12px] text-[#66635e] mb-0.5">原考核规则</div>
+                <div className="text-[13px] text-[#66635e] mb-0.5">原考核规则</div>
                 <div className="text-[16px] xl:text-[17px] font-medium text-[#66635e] leading-none whitespace-nowrap line-through decoration-[#66635e]">
                   单人 · 拦截额
                 </div>
               </div>
               <span className="text-[#66635e] text-[14px]" aria-hidden="true">→</span>
               <div className="min-w-0 text-right">
-                <div className="text-[12px] font-medium text-[#1a365d] mb-0.5">新考核机制</div>
+                <div className="text-[13px] font-medium text-[#1a365d] mb-0.5">新考核机制</div>
                 <div className="text-[17px] xl:text-[18px] font-bold text-[#141413] leading-none whitespace-nowrap">
                   组内排名 · 淘汰
                 </div>
@@ -533,7 +533,7 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-start gap-3.5 tabular-nums">
               <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[13.5px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers(
-                  `已[[稳步完成人员跨区转移与合理配置]]，持续压降运营与安全风险。`
+                  `人员已按计划[[跨区转移并完成配置]]，持续压降运营与信息安全风险。`
                 )}
               </p>
 
@@ -600,7 +600,7 @@ export const PersonnelDistribution: React.FC = () => {
               <table className="w-full lg:h-full border-collapse text-[14.5px] tabular-nums">
                 <thead>
                   <tr className="border-b border-b-[#141413] text-[13px] font-semibold text-[#52504c]">
-                    <th className="py-3 pl-2 pr-2.5 text-left text-[13.5px] font-bold text-[#141413] whitespace-nowrap">
+                    <th className="py-3 pl-2 pr-2.5 text-left text-[13.5px] font-semibold text-[#141413] whitespace-nowrap">
                       地区
                     </th>
                     <th className="py-3 px-2 text-right whitespace-nowrap">Q1</th>

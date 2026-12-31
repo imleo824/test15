@@ -168,7 +168,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                     tickLine={false}
                   />
                   <YAxis
-                    tick={{ ...chartAxisTick, fontSize: 12.5 }}
+                    tick={{ ...chartAxisTick, fontSize: 13 }}
                     axisLine={false}
                     tickLine={false}
                     width={34}
@@ -202,7 +202,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                             y={Number(y) - 7}
                             textAnchor="middle"
                             fill={row.highlight ? chartColors.blue : chartColors.ink}
-                            fontSize={12.5}
+                            fontSize={13}
                             fontWeight={row.highlight ? 700 : 600}
                             fontFamily="var(--font-sans, sans-serif)"
                           >

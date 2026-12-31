@@ -20,7 +20,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 <span className="text-[#1a365d] font-semibold mr-1.5">01</span>
                 有直接关联
               </div>
-              <div className="text-[12.5px] font-semibold text-[#1a365d]">
+              <div className="text-[13px] font-semibold text-[#1a365d]">
                 稳定运行
               </div>
             </div>
@@ -55,7 +55,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                     <g>
                       <rect x="10" y="96" width="126" height="88" fill="none" stroke="#141413" strokeWidth="1" strokeDasharray="4 3" />
                       <rect x="15" y="101" width="116" height="78" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-                      <text x="73" y="133" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                      <text x="73" y="133" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                         站点 A · 账号 1
                       </text>
                       <text x="73" y="156" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
@@ -172,7 +172,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 <span className="text-[#1a365d] font-semibold mr-1.5">02</span>
                 无直接关联
               </div>
-              <div className="text-[12.5px] font-semibold text-[#52504c]">
+              <div className="text-[13px] font-semibold text-[#52504c]">
                 持续优化
               </div>
             </div>

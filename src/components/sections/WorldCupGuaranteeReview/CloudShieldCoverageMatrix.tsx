@@ -288,7 +288,7 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
         } px-1`}
       >
         <HarveyBall status="pending" size={isPillar ? 20 : 15} />
-        <span className="text-[12px] font-bold leading-none whitespace-nowrap">待增</span>
+        <span className="text-[13px] font-semibold leading-none whitespace-nowrap">待增</span>
       </div>
     );
   }
@@ -301,7 +301,7 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
         } px-1`}
       >
         <HarveyBall status={1} size={isPillar ? 20 : 15} />
-        <span className="text-[12px] font-semibold leading-none tabular-nums whitespace-nowrap">
+        <span className="text-[13px] font-semibold leading-none tabular-nums whitespace-nowrap">
           {typeof degree === "number" ? `${degree}%` : "可优"}
         </span>
       </div>
@@ -315,7 +315,7 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
       } px-1`}
     >
       <HarveyBall status={2} size={isPillar ? 20 : 15} />
-      <span className="text-[12px] font-semibold leading-none tabular-nums whitespace-nowrap">
+      <span className="text-[13px] font-semibold leading-none tabular-nums whitespace-nowrap">
         {typeof degree === "number" ? `${degree}%` : "成熟"}
       </span>
     </div>
@@ -364,7 +364,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: `17 维规则表在 26 Q4 稳定运行，系统[[质效同步改善]]，有效场景覆盖率达 [[${MATRIX_STATS.coveredPct}]]，违规套利较难绕过系统审核。`,
+          summary: `17 维规则表在 26 Q4 稳定运行，主要优化[[降本增效与提质]]：有效场景覆盖率达 [[${MATRIX_STATS.coveredPct}]]，低风险单直出降时长，常规违规难以绕过系统审核。`,
           pointsLayout: "rows",
           points: [
             {
@@ -391,7 +391,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           <div className="report-thesis-rule space-y-2.5">
             <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
               {highlightNumbers(
-                "规则矩阵[[整体覆盖率较高]]，多维校验叠加下，违规与套利手法[[较难绕过系统审核]]。"
+                "规则矩阵[[覆盖面较完整]]，多项校验叠加后，常见套利手法[[较难绕过系统审核]]。"
               )}
             </p>
             <ReportBubbleList
@@ -431,7 +431,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             <thead>
               <tr className="border-b border-[#141413] bg-transparent">
                 <th
-                  className="report-sticky-col py-2 pl-0 pr-3 align-bottom text-left text-[13px] font-bold text-[#52504c] border-r border-r-[#ebe8e1]"
+                  className="report-sticky-col py-2 pl-0 pr-3 align-bottom text-left text-[13px] font-semibold text-[#52504c] border-r border-r-[#ebe8e1]"
                 >
                   游戏 ╲ 维度
                 </th>
@@ -446,7 +446,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                         : "px-0.5"
                     } text-center`}
                   >
-                    <div className="text-[12px] font-semibold text-[#66635e] leading-none">
+                    <div className="text-[13px] font-semibold text-[#66635e] leading-none">
                       {col.num}
                     </div>
                     <div className="text-[14px] font-bold text-[#141413] mt-1 leading-tight">
@@ -466,7 +466,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                     } text-center`}
                   >
                     <div
-                      className={`text-[12px] font-semibold leading-none ${
+                      className={`text-[13px] font-semibold leading-none ${
                         col.tag === "通用" ? "text-[#1a365d]" : "text-[#52504c]"
                       }`}
                     >
@@ -492,7 +492,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                       <div className="font-bold text-[15px] text-[#141413] leading-tight whitespace-nowrap">
                         {row.name}
                       </div>
-                      <div className="text-[12px] font-medium text-[#52504c] mt-0.5 leading-none whitespace-nowrap">
+                      <div className="text-[13px] font-medium text-[#52504c] mt-0.5 leading-none whitespace-nowrap">
                         已覆盖 {covered}/{applicable}
                       </div>
                     </td>

@@ -100,7 +100,7 @@ const AgentSupportBridge: React.FC<{ label: string; tone?: "accent" | "ink" }> =
         </svg>
       </div>
       <div className="flex items-center justify-center lg:pl-6">
-        <span className={`text-[12.5px] font-medium whitespace-nowrap ${textColor}`}>
+        <span className={`text-[13px] font-medium whitespace-nowrap ${textColor}`}>
           {label}
         </span>
       </div>
@@ -118,7 +118,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
           代理云盾审核三层架构
         </span>
         <span className="text-[13px] font-semibold text-[#1a365d]">
-          体系化架构 · 自底向上支撑 · 自顶向下执行
+          自底向上支撑 · 自顶向下执行
         </span>
       </div>
 
@@ -129,14 +129,14 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
           <div className="lg:pr-5 lg:border-r lg:border-[#d6dde8] flex flex-col justify-center items-center text-center gap-2">
             <div className="flex items-center justify-center gap-2">
               <AgentTierElevationMark active="top" />
-              <span className="text-[12px] font-semibold text-[#1a365d] whitespace-nowrap">
+              <span className="text-[13px] font-semibold text-[#1a365d] whitespace-nowrap">
                 顶层 · 线上步骤
               </span>
             </div>
             <div className="text-[22px] lg:text-[24px] font-bold text-[#1a365d] leading-tight tracking-tight whitespace-nowrap">
               审核流程
             </div>
-            <div className="text-[12.5px] text-[#52504c] whitespace-nowrap">
+            <div className="text-[13px] text-[#52504c] whitespace-nowrap">
               四步衔接 · 预留复审
             </div>
           </div>
@@ -153,7 +153,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
                     }`}
                   >
                     <span
-                      className={`text-[12px] font-bold leading-none ${
+                      className={`text-[13px] font-semibold leading-none ${
                         node.pending ? "text-[#52504c]" : "text-[#1a365d]"
                       }`}
                     >
@@ -186,14 +186,14 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
           <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-2">
             <div className="flex items-center justify-center gap-2">
               <AgentTierElevationMark active="mid" />
-              <span className="text-[12px] font-semibold text-[#52504c] whitespace-nowrap">
+              <span className="text-[13px] font-semibold text-[#52504c] whitespace-nowrap">
                 中层 · 规则决策
               </span>
             </div>
             <div className="text-[22px] lg:text-[24px] font-bold text-[#141413] leading-tight tracking-tight whitespace-nowrap">
               策略制定
             </div>
-            <div className="text-[12.5px] text-[#52504c] whitespace-nowrap">
+            <div className="text-[13px] text-[#52504c] whitespace-nowrap">
               四类策略 · 协同判定
             </div>
           </div>
@@ -227,7 +227,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
                         {item.name}
                       </span>
                       <span
-                        className={`text-[12.5px] font-bold leading-none shrink-0 tabular-nums ${
+                        className={`text-[13px] font-semibold leading-none shrink-0 tabular-nums ${
                           isCore ? "text-[#1a365d]" : "text-[#52504c]"
                         }`}
                       >
@@ -258,14 +258,14 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
           <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-2">
             <div className="flex items-center justify-center gap-2">
               <AgentTierElevationMark active="bot" />
-              <span className="text-[12px] font-semibold text-[#52504c] whitespace-nowrap">
+              <span className="text-[13px] font-semibold text-[#52504c] whitespace-nowrap">
                 底层 · 基础支撑
               </span>
             </div>
             <div className="text-[22px] lg:text-[24px] font-bold text-[#52504c] leading-tight tracking-tight whitespace-nowrap">
               数据治理
             </div>
-            <div className="text-[12.5px] text-[#52504c] whitespace-nowrap">
+            <div className="text-[13px] text-[#52504c] whitespace-nowrap">
               四项基础 · 统一口径
             </div>
           </div>
@@ -281,7 +281,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
                     <span className="text-[15px] font-bold text-[#141413] whitespace-nowrap">
                       {item.name}
                     </span>
-                    <span className="text-[12.5px] font-bold leading-none text-[#52504c] shrink-0 tabular-nums">
+                    <span className="text-[13px] font-semibold leading-none text-[#52504c] shrink-0 tabular-nums">
                       {item.index}
                     </span>
                   </div>

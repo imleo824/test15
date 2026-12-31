@@ -142,7 +142,7 @@ export const ReportSubmoduleHeader: React.FC<{
         {title}
       </h5>
       {rightContent ? (
-        <div className="shrink-0 text-[12.5px] sm:text-[13px] font-medium text-[#52504c] tabular-nums">
+        <div className="shrink-0 text-[13px] font-medium text-[#52504c] tabular-nums">
           {rightContent}
         </div>
       ) : null}
@@ -163,7 +163,7 @@ export const ReportTableFrame: React.FC<{
     <>
       {scrollHint ? (
         <div
-          className={`report-table-hint mb-1.5 flex items-center justify-end text-[12px] text-[#66635e] ${
+          className={`report-table-hint mb-1.5 flex items-center justify-end text-[13px] text-[#66635e] ${
             wide ? "xl:hidden" : "lg:hidden"
           } print:hidden`}
         >
@@ -276,7 +276,7 @@ export const ReportChartCard: React.FC<{
       </div>
 
       {footnote && (
-        <div className="mt-3 text-[12.5px] sm:text-[13px] text-[#52504c] font-normal leading-[1.6]">
+        <div className="mt-3 text-[13px] text-[#52504c] font-normal leading-[1.6]">
           <span>{footnote}</span>
         </div>
       )}
@@ -335,7 +335,7 @@ export const ReportBubbleList: React.FC<{
               <div className="text-[13.5px] sm:text-[14px] font-semibold text-[#141413] leading-[1.45] whitespace-nowrap">
                 {item.code && (
                   <span
-                    className={`font-semibold text-[12px] tabular-nums ${
+                    className={`font-semibold text-[13px] tabular-nums ${
                       item.label ? "mr-2" : ""
                     } ${isAccent ? "text-[#1a365d]" : "text-[#66635e]"}`}
                   >
@@ -348,7 +348,7 @@ export const ReportBubbleList: React.FC<{
 
             {hasStatus && (
               <div
-                className={`text-[12px] font-medium leading-[1.45] whitespace-nowrap tabular-nums ${
+                className={`text-[13px] font-medium leading-[1.45] whitespace-nowrap tabular-nums ${
                   isAccent ? "text-[#1a365d]" : "text-[#52504c]"
                 }`}
               >

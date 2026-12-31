@@ -287,7 +287,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                     type="category"
                     dataKey="site"
                     width={54}
-                    tick={{ ...chartAxisTick, fontWeight: 600, fontSize: 12.5 }}
+                    tick={{ ...chartAxisTick, fontWeight: 600, fontSize: 13 }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -356,7 +356,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                     <div className="h-2.5 w-full bg-[#eeebe4]">
                       <div className={`h-full ${cat.color}`} style={{ width: `${Math.max(cat.share, 2)}%` }} />
                     </div>
-                    <span className="text-[12.5px] text-[#52504c] sm:text-right whitespace-nowrap">{cat.y4Share}</span>
+                    <span className="text-[13px] text-[#52504c] sm:text-right whitespace-nowrap">{cat.y4Share}</span>
                   </div>
                 </div>
               ))}
@@ -614,7 +614,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
             </table>
           </ReportTableFrame>
 
-          <p className="text-[12.5px] text-[#66635e] leading-[1.6] tabular-nums">
+          <p className="text-[13px] text-[#66635e] leading-[1.6] tabular-nums">
             注：26 Q3 为实绩明细；26 Q1、Q2、Q4 为参照 Q3 结构与季度趋势（Q1–Q2 季均约 4,140 w，Q4 降至约 3,920 w）生成的参考数据，待替换为最新分季明细。各分项因四舍五入可能与合计存在 0.01 尾差。
           </p>
         </div>

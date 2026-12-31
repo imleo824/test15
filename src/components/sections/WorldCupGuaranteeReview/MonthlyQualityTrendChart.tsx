@@ -199,7 +199,7 @@ const renderBottomBarLabel =
         y={y + height - 7}
         textAnchor="middle"
         fill={fill}
-        fontSize={12}
+        fontSize={13}
         fontWeight={600}
         fontFamily="var(--font-sans, sans-serif)"
       >
@@ -219,7 +219,7 @@ const renderRateLineLabel =
         y={y - 10}
         textAnchor="middle"
         fill={accentColor}
-        fontSize={12}
+        fontSize={13}
         fontWeight={isEnd ? 700 : 600}
         fontFamily="var(--font-sans, sans-serif)"
         paintOrder="stroke fill"
@@ -244,7 +244,7 @@ const renderCompactQuarterTick =
           dy={14}
           textAnchor="middle"
           fill={isQ3 && showWorldCupOnQ3 ? "#141413" : "#52504c"}
-          fontSize={12}
+          fontSize={13}
           fontWeight={isQ3 && showWorldCupOnQ3 ? 700 : 600}
           fontFamily="var(--font-sans, sans-serif)"
         >
@@ -257,7 +257,7 @@ const renderCompactQuarterTick =
             dy={28}
             textAnchor="middle"
             fill="#52504c"
-            fontSize={12}
+            fontSize={13}
             fontWeight={500}
             fontFamily="var(--font-sans, sans-serif)"
           >
@@ -300,7 +300,7 @@ const QualitySpanOverlay: React.FC<{ config: PanelConfig }> = ({ config }) => {
       railY={railY}
       label={config.spanLabel}
       color={config.accentColor}
-      fontSize={12}
+      fontSize={13}
     />
   );
 };
@@ -310,18 +310,18 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
     {/* 面板标题与变动摘要 */}
     <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 mb-2">
       <div className="flex items-baseline gap-1.5">
-        <span className="text-[12px] font-bold tabular-nums" style={{ color: config.accentColor }}>
+        <span className="text-[13px] font-semibold tabular-nums" style={{ color: config.accentColor }}>
           {config.index}
         </span>
         <h6 className="text-[15px] font-bold text-[#141413] leading-snug">
           {config.title}
         </h6>
         {config.subnote && (
-          <span className="text-[12px] text-[#66635e]">{config.subnote}</span>
+          <span className="text-[13px] text-[#66635e]">{config.subnote}</span>
         )}
       </div>
       <span
-        className="text-[12px] font-semibold tabular-nums whitespace-nowrap"
+        className="text-[13px] font-semibold tabular-nums whitespace-nowrap"
         style={{ color: config.accentColor }}
       >
         {config.summary}
@@ -329,7 +329,7 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
     </div>
 
     {/* 面板刻度指示（统一采用全图 IBCS 时序色带：Q1–Q2 基线 / Q3 赛事 / Q4 现状） */}
-    <div className="flex items-center justify-between text-[12px] text-[#66635e] mb-1">
+    <div className="flex items-center justify-between text-[13px] text-[#66635e] mb-1">
       <div className="flex items-center gap-1.5">
         <span className="h-2 w-2 shrink-0" style={{ backgroundColor: config.barColor }} />
         <span>差错额（bw）</span>
@@ -360,7 +360,7 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
             yAxisId="left"
             width={28}
             stroke={chartColors.line}
-            tick={{ ...chartAxisTick, fill: "#66635e", fontSize: 12, fontFamily: "var(--font-sans, sans-serif)" }}
+            tick={{ ...chartAxisTick, fill: "#66635e", fontSize: 13, fontFamily: "var(--font-sans, sans-serif)" }}
             tickFormatter={(val) => `${val}`}
             domain={config.amountDomain}
             ticks={config.amountTicks}
@@ -372,7 +372,7 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
             orientation="right"
             width={40}
             stroke={config.accentColor}
-            tick={{ ...chartAxisTick, fill: config.accentColor, fontSize: 12, fontFamily: "var(--font-sans, sans-serif)" }}
+            tick={{ ...chartAxisTick, fill: config.accentColor, fontSize: 13, fontFamily: "var(--font-sans, sans-serif)" }}
             tickFormatter={config.rateTickFormatter}
             domain={config.rateDomain}
             ticks={config.rateTicks}

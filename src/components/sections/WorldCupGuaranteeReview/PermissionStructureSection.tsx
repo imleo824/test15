@@ -99,17 +99,17 @@ export const PermissionModeStrategyBlock: React.FC = () => (
           <div className="space-y-1">
             <div className="flex items-baseline justify-between gap-2">
               <div className="text-[15px] font-bold text-[#141413]">
-                <span className={`font-semibold text-[12.5px] mr-1.5 ${isPilot ? "text-[#1a365d]" : "text-[#66635e]"}`}>
+                <span className={`font-semibold text-[13px] mr-1.5 ${isPilot ? "text-[#1a365d]" : "text-[#66635e]"}`}>
                   0{item.id}
                 </span>
                 {item.name}
               </div>
-              <span className={`text-[12px] font-semibold shrink-0 ${STATUS_TONE_CLASS[item.statusTone]}`}>
+              <span className={`text-[13px] font-semibold shrink-0 ${STATUS_TONE_CLASS[item.statusTone]}`}>
                 {item.status}
               </span>
             </div>
 
-            <div className={`text-[12px] font-semibold ${isPilot ? "text-[#1a365d]" : "text-[#66635e]"}`}>
+            <div className={`text-[13px] font-semibold ${isPilot ? "text-[#1a365d]" : "text-[#66635e]"}`}>
               {scopeLabel}
             </div>
           </div>
@@ -137,7 +137,7 @@ export const PermissionStructureSection: React.FC = () => {
           <div className="min-w-0">
             <div className="border border-[#d6d3cc] bg-[#fcfcfb] overflow-hidden">
               {/* 简化后台顶栏 */}
-              <div className="px-4 py-2.5 border-b border-[#ebe8e1] bg-[#f5f3ef] flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
+              <div className="px-4 py-2.5 border-b border-[#ebe8e1] bg-[#f5f3ef] flex flex-wrap items-center justify-between gap-2 text-[13px]">
                 <div className="flex items-center gap-2 text-[#52504c]">
                   <span className="font-semibold text-[#141413]">会员列表</span>
                   <span className="text-[#d6d3cc]">|</span>
@@ -146,7 +146,7 @@ export const PermissionStructureSection: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="text-[12px] font-medium text-[#52504c]">
+                <div className="text-[13px] font-medium text-[#52504c]">
                   查 <span className="font-semibold text-[#141413]">player_02</span>（非绑定）
                 </div>
               </div>
@@ -160,7 +160,7 @@ export const PermissionStructureSection: React.FC = () => {
                 >
                   {/* 简化后台会员列表 */}
                   <div className="border-t border-[#141413] border-b border-[#d6d3cc] bg-[#fcfcfb]">
-                    <table className="w-full text-left border-collapse text-[12.5px]">
+                    <table className="w-full text-left border-collapse text-[13px]">
                       <thead>
                         <tr className="border-b border-[#d6d3cc] text-[#52504c]">
                           <th className="py-2 pl-3 pr-2 font-semibold">会员账号</th>
@@ -188,11 +188,11 @@ export const PermissionStructureSection: React.FC = () => {
                 {/* 前景静态示意：查询栏（非交互）── 箭头指向 ──►「暂无权限」弹窗 */}
                 <div className="relative z-10 w-full max-w-[320px] flex flex-col items-stretch select-none pointer-events-none">
                   {/* 静态查询输入栏 + 查询按钮 */}
-                  <div className="flex items-stretch border border-[#141413] bg-[#fcfcfb] text-[12.5px]">
+                  <div className="flex items-stretch border border-[#141413] bg-[#fcfcfb] text-[13px]">
                     <div className="flex-1 min-w-0 flex items-center gap-2 px-3 py-2 text-[#262523]">
                       <Search className="w-3.5 h-3.5 text-[#66635e] shrink-0" />
                       <span className="font-medium truncate">player_02</span>
-                      <span className="text-[12px] text-[#66635e] shrink-0">非绑定</span>
+                      <span className="text-[13px] text-[#66635e] shrink-0">非绑定</span>
                     </div>
                     <div className="w-[76px] shrink-0 bg-[#1a365d] text-[#fcfcfb] border-l border-[#141413] flex items-center justify-center font-semibold tracking-wide">
                       查询
@@ -209,7 +209,7 @@ export const PermissionStructureSection: React.FC = () => {
                     <span className="absolute top-[16px] right-[38px] left-1/2 h-px -translate-y-1/2 bg-[#1a365d]" />
                     {/* 横线上的简洁示意标签（自适应任意宽度居中） */}
                     <div className="absolute top-[16px] left-1/2 right-[38px] -translate-y-1/2 flex items-center justify-center">
-                      <span className="bg-[#f5f3ef]/95 px-1.5 text-[12px] font-semibold text-[#1a365d] whitespace-nowrap leading-none">
+                      <span className="bg-[#f5f3ef]/95 px-1.5 text-[13px] font-semibold text-[#1a365d] whitespace-nowrap leading-none">
                         触发拦截
                       </span>
                     </div>
@@ -230,7 +230,7 @@ export const PermissionStructureSection: React.FC = () => {
                     <div className="text-[20px] font-bold text-[#141413] tracking-tight leading-none">
                       暂无权限
                     </div>
-                    <div className="mt-3.5 py-1.5 bg-[#141413] text-[#fcfcfb] text-[12.5px] font-semibold tracking-wide">
+                    <div className="mt-3.5 py-1.5 bg-[#141413] text-[#fcfcfb] text-[13px] font-semibold tracking-wide">
                       我知道了
                     </div>
                   </div>
@@ -263,36 +263,36 @@ export const PermissionStructureSection: React.FC = () => {
 
             <div className="divide-y divide-[#ebe8e1] text-[13.5px] leading-[1.6]">
               <div className="pb-2.5 flex items-baseline gap-2.5">
-                <span className="text-[12.5px] font-bold text-[#1a365d] shrink-0">01</span>
+                <span className="text-[13px] font-semibold text-[#1a365d] shrink-0">01</span>
                 <p className="text-[#262523]">
-                  <strong className="font-bold text-[#141413]">绑定标签：</strong>
+                  <strong className="font-semibold text-[#141413]">绑定标签：</strong>
                   给账号配置负责的归属标签，并开启鉴权开关。
                 </p>
               </div>
               <div className="py-2.5 flex items-baseline gap-2.5">
-                <span className="text-[12.5px] font-bold text-[#1a365d] shrink-0">02</span>
+                <span className="text-[13px] font-semibold text-[#1a365d] shrink-0">02</span>
                 <p className="text-[#262523]">
-                  <strong className="font-bold text-[#141413]">实时核对：</strong>
+                  <strong className="font-semibold text-[#141413]">实时核对：</strong>
                   查询时自动比对「账号标签」与「会员标签」。
                 </p>
               </div>
               <div className="pt-2.5 flex items-baseline gap-2.5">
-                <span className="text-[12.5px] font-bold text-[#1a365d] shrink-0">03</span>
+                <span className="text-[13px] font-semibold text-[#1a365d] shrink-0">03</span>
                 <p className="text-[#262523]">
-                  <strong className="font-bold text-[#141413]">生效结果：</strong>
-                  标签匹配即放行；不匹配则弹出<strong className="font-bold text-[#141413]">「暂无权限」</strong>并拦截数据返回。
+                  <strong className="font-semibold text-[#141413]">生效结果：</strong>
+                  标签匹配即放行；不匹配则弹出<strong className="font-semibold text-[#141413]">「暂无权限」</strong>并拦截数据返回。
                 </p>
               </div>
             </div>
 
             {/* 极简 3 行配置示例 */}
             <div className="pt-1 overflow-x-auto">
-              <div className="text-[12px] font-semibold text-[#52504c] mb-1.5">
+              <div className="text-[13px] font-semibold text-[#52504c] mb-1.5">
                 绑定示例
               </div>
-              <table className="w-full min-w-[300px] text-left border-collapse border-t border-[#141413] border-b border-[#141413] text-[12.5px]">
+              <table className="w-full min-w-[300px] text-left border-collapse border-t border-[#141413] border-b border-[#141413] text-[13px]">
                 <thead>
-                  <tr className="border-b border-[#d6d3cc] text-[12px] font-semibold text-[#66635e]">
+                  <tr className="border-b border-[#d6d3cc] text-[13px] font-semibold text-[#66635e]">
                     <th className="py-1.5 pl-0 pr-2">账号</th>
                     <th className="py-1.5 px-2">角色</th>
                     <th className="py-1.5 px-2">归属标签</th>
@@ -336,7 +336,7 @@ export const PermissionStructureSection: React.FC = () => {
         <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413] tabular-nums">
           <table className="w-full min-w-[980px] text-left border-collapse text-[13.5px]">
             <thead>
-              <tr className="border-b border-[#141413] text-[#52504c] text-[12.5px]">
+              <tr className="border-b border-[#141413] text-[#52504c] text-[13px]">
                 <th className="py-2.5 pl-0 pr-3 font-semibold w-[8%] whitespace-nowrap">角色类别</th>
                 <th className="py-2.5 px-3 font-semibold w-[45%] whitespace-nowrap">日常查询范围</th>
                 <th className="py-2.5 px-3 font-semibold w-[16%] whitespace-nowrap">关联 / 识别方式</th>
@@ -364,7 +364,7 @@ export const PermissionStructureSection: React.FC = () => {
           </table>
         </div>
 
-        <p className="text-[12.5px] text-[#66635e] leading-[1.6]">
+        <p className="text-[13px] text-[#66635e] leading-[1.6]">
           注：「客服工单」与「VIP 等级」仅作场景示意，推广前需结合各部门实际职责与系统字段核定。
         </p>
       </div>

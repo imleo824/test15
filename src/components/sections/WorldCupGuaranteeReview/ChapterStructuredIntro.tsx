@@ -135,7 +135,7 @@ const StageBlock: React.FC<{
                     className={`flex items-center justify-between gap-2 pb-2.5 border-b ${metaBorderClass}`}
                   >
                     <span
-                      className={`text-[12px] font-bold tracking-[0.06em] tabular-nums ${
+                      className={`text-[13px] font-semibold tracking-[0.04em] tabular-nums ${
                         isDoneOutcome || (!isProblem && !isPending)
                           ? "text-[#1a365d]"
                           : "text-[#66635e]"
@@ -146,10 +146,10 @@ const StageBlock: React.FC<{
 
                     {pt.status && (
                       <span
-                        className={`inline-flex items-center gap-1.5 text-[12px] whitespace-nowrap shrink-0 tabular-nums ${
+                        className={`inline-flex items-center gap-1.5 text-[13px] whitespace-nowrap shrink-0 tabular-nums ${
                           isPending
-                            ? "font-semibold text-[#52504c]"
-                            : "font-bold text-[#1a365d]"
+                            ? "font-medium text-[#52504c]"
+                            : "font-semibold text-[#1a365d]"
                         }`}
                       >
                         <span
@@ -311,7 +311,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
           key={row.label}
           className="py-4 sm:py-[18px] grid grid-cols-1 md:grid-cols-[88px_minmax(0,1fr)] gap-y-1.5 md:gap-x-5 items-baseline"
         >
-          <div className={`text-[13px] font-bold tracking-[0.04em] whitespace-nowrap ${row.labelClass}`}>
+          <div className={`text-[13.5px] font-semibold tracking-[0.03em] whitespace-nowrap ${row.labelClass}`}>
             {row.label}
           </div>
 
@@ -356,15 +356,15 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
                       <div key={pt.label} className={`${cellClass} p-3.5 sm:p-4 flex flex-col gap-2.5 min-w-0`}>
                         <div className={`flex items-baseline justify-between gap-2 pb-2 border-b ${headerBorder}`}>
                           <div className="flex items-baseline gap-2 min-w-0">
-                            <span className={`text-[12px] font-bold tabular-nums shrink-0 ${isProblemRow || isPending ? "text-[#66635e]" : "text-[#1a365d]"}`}>
+                            <span className={`text-[13px] font-semibold tabular-nums shrink-0 ${isProblemRow || isPending ? "text-[#66635e]" : "text-[#1a365d]"}`}>
                               {pt.code ?? `0${idx + 1}`}
                             </span>
-                            <span className={`text-[14.5px] font-bold leading-snug ${isProblemRow ? "text-[#141413]" : row.pointLabelClass}`}>
+                            <span className={`text-[14.5px] font-semibold leading-snug ${isProblemRow ? "text-[#141413]" : row.pointLabelClass}`}>
                               {pt.label}
                             </span>
                           </div>
                           {pt.status && (
-                            <span className="text-[12px] font-semibold text-[#52504c] whitespace-nowrap shrink-0 tabular-nums">
+                            <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap shrink-0 tabular-nums">
                               {pt.status}
                             </span>
                           )}
@@ -379,7 +379,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
                                   className="grid grid-cols-1 sm:grid-cols-[58px_minmax(0,1fr)] gap-0.5 sm:gap-2.5 items-baseline"
                                 >
                                   <span
-                                    className={`text-[12px] font-semibold whitespace-nowrap ${
+                                    className={`text-[13px] font-semibold whitespace-nowrap ${
                                       d.accent ? "text-[#1a365d]" : "text-[#52504c]"
                                     }`}
                                   >
@@ -398,13 +398,13 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
                                   {dIdx > 0 && (
                                     <div className="flex items-center gap-2 text-[#78736a]" aria-hidden="true">
                                       <span className="h-[1px] w-3 bg-[#d6dde8]" />
-                                      <span className="text-[12px] leading-none">↓</span>
+                                      <span className="text-[13px] leading-none">↓</span>
                                       <span className="h-[1px] flex-1 bg-[#d6dde8]" />
                                     </div>
                                   )}
                                   <div>
                                     <div
-                                      className={`text-[12px] font-semibold mb-0.5 ${
+                                      className={`text-[13px] font-semibold mb-0.5 ${
                                         d.accent ? "text-[#1a365d]" : "text-[#66635e]"
                                       }`}
                                     >

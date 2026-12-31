@@ -48,13 +48,13 @@ const agentProblems: ConciseStageBlock = {
 
 const agentStrategies: ConciseStageBlock = {
   summary:
-    "围绕代理佣金审核的[[随机派单、五维机审、线上直录与偏差复审]]分步推进系统化改造，并针对隐蔽打负场景开展专项建模。",
+    "围绕代理佣金审核的[[随机派单、五维机审、线上直录与偏差复审]]分步改造，并对隐蔽打负场景做专项建模。",
   points: [],
 };
 
 const agentOutcomes: ConciseStageBlock = {
   summary:
-    "系统派单、线上留痕与业绩刷子识别均已落地；[[人工复审]]待系统审核达标后启用，[[代理打负]]正处专项建模阶段。",
+    "主要优化[[降本增效、提质与信息安全]]：免月底拼表减人耗、自动识别业绩刷子统一口径、随机派单防照顾并全程留痕；[[人工复审]]待机审准确率达标后启用，[[代理打负]]仍在专项建模。",
   points: [
     {
       label: "线下操作转线上",
@@ -320,10 +320,10 @@ const NegativePlayScenarioTopology: React.FC<{ scenarioKey: NegativeScenarioKey 
         </defs>
         {/* 左节点：内部站点 */}
         <rect x="8" y="20" width="152" height="54" fill="#fcfcfb" stroke="#141413" strokeWidth="1.2" />
-        <text x="84" y="42" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+        <text x="84" y="42" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
           内部站点
         </text>
-        <text x="84" y="61" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+        <text x="84" y="61" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
           会员赢钱
         </text>
 
@@ -332,16 +332,16 @@ const NegativePlayScenarioTopology: React.FC<{ scenarioKey: NegativeScenarioKey 
         <line x1="250" y1="47" x2="292" y2="47" stroke="#78736a" strokeWidth="1.2" strokeDasharray="3 3" markerEnd="url(#neg-arrow-muted)" />
         <line x1="230" y1="8" x2="230" y2="86" stroke="#78736a" strokeWidth="1.15" strokeDasharray="3 3" />
         <rect x="195" y="34" width="70" height="26" fill="#fcfcfb" />
-        <text x="230" y="51" textAnchor="middle" fill="#66635e" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+        <text x="230" y="51" textAnchor="middle" fill="#66635e" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
           信息断链
         </text>
 
         {/* 右节点：外部站点 */}
         <rect x="300" y="20" width="152" height="54" fill="#f5f3ef" stroke="#78736a" strokeWidth="1.2" strokeDasharray="4 3" />
-        <text x="376" y="42" textAnchor="middle" fill="#52504c" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+        <text x="376" y="42" textAnchor="middle" fill="#52504c" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
           外部站点
         </text>
-        <text x="376" y="61" textAnchor="middle" fill="#66635e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+        <text x="376" y="61" textAnchor="middle" fill="#66635e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
           代理拿佣
         </text>
       </svg>
@@ -401,8 +401,8 @@ const NegativePlayScenarioTopology: React.FC<{ scenarioKey: NegativeScenarioKey 
         x="20"
         y="10.5"
         fill="#1a365d"
-        fontSize="12"
-        fontWeight="700"
+        fontSize="13"
+        fontWeight="600"
         fontFamily="var(--font-sans, sans-serif)"
       >
         {isSameSite ? "同一站点" : "内部多站体系"}
@@ -410,10 +410,10 @@ const NegativePlayScenarioTopology: React.FC<{ scenarioKey: NegativeScenarioKey 
 
       {/* 左节点 */}
       <rect x="18" y="22" width="146" height="50" fill="#fcfcfb" stroke={isSameSite ? "#1a365d" : "#141413"} strokeWidth="1.15" />
-      <text x="91" y="43" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+      <text x="91" y="43" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
         {isSameSite ? "A 线" : "A 站"}
       </text>
-      <text x="91" y="61" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+      <text x="91" y="61" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
         会员赢钱
       </text>
 
@@ -430,16 +430,16 @@ const NegativePlayScenarioTopology: React.FC<{ scenarioKey: NegativeScenarioKey 
         markerEnd={`url(#neg-arrow-${scenarioKey})`}
       />
       <rect x="195" y="28" width="70" height="15" fill="#f6f8fb" />
-      <text x="230" y="40" textAnchor="middle" fill="#1a365d" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+      <text x="230" y="40" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
         {isSameSite ? "同场比对" : "跨站对敲"}
       </text>
 
       {/* 右节点 */}
       <rect x="296" y="22" width="146" height="50" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.15" />
-      <text x="369" y="43" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+      <text x="369" y="43" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
         {isSameSite ? "B 线" : "B 站"}
       </text>
-      <text x="369" y="61" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+      <text x="369" y="61" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
         代理拿佣
       </text>
     </svg>
@@ -556,8 +556,8 @@ const NegativePlayPentagonChart: React.FC = () => {
         y={cy - 4}
         textAnchor="middle"
         fill="#1a365d"
-        fontSize="12.5"
-        fontWeight="700"
+        fontSize="13"
+        fontWeight="600"
         fontFamily="var(--font-sans, sans-serif)"
       >
         五维交叉
@@ -567,8 +567,8 @@ const NegativePlayPentagonChart: React.FC = () => {
         y={cy + 14}
         textAnchor="middle"
         fill="#141413"
-        fontSize="12.5"
-        fontWeight="700"
+        fontSize="13"
+        fontWeight="600"
         fontFamily="var(--font-sans, sans-serif)"
       >
         异常评分
@@ -591,7 +591,7 @@ const NegativePlayPentagonChart: React.FC = () => {
             textAnchor={v.anchor}
             fill="#141413"
             fontSize="13.5"
-            fontWeight="700"
+            fontWeight="600"
             fontFamily="var(--font-sans, sans-serif)"
           >
             {v.label}
@@ -601,7 +601,7 @@ const NegativePlayPentagonChart: React.FC = () => {
             y={v.y + v.dy + 17}
             textAnchor={v.anchor}
             fill="#66635e"
-            fontSize="12"
+            fontSize="13"
             fontWeight="500"
             fontFamily="var(--font-sans, sans-serif)"
           >
@@ -679,7 +679,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "已实现从系统派单、机审筛查到人工初审的全流程线上串联与留痕，[[人工复审]]待系统审核达标后正式启用。",
+              "主要优化[[信息安全与提质]]：系统派单、机审筛查到人工初审已全部线上留痕，减少线下单点操作隐患；[[人工复审]]待机审达标后正式启用。",
             points: [],
           }}
         />
@@ -700,7 +700,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               {/* 01 系统派单 (x=24..214, cy=146) */}
               <g>
                 <rect x="24" y="96" width="190" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-                <text x="119" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <text x="119" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   01 · 已上线
                 </text>
                 <text x="119" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
@@ -718,7 +718,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               {/* 02 系统审核 (x=260..470, cy=146) */}
               <g>
                 <rect x="260" y="96" width="210" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-                <text x="365" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <text x="365" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   02 · 推进中
                 </text>
                 <text x="365" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
@@ -733,21 +733,21 @@ export const AgentCloudShieldSection: React.FC = () => {
               <path d="M 365 96 V 42 H 996" fill="none" stroke="#1a365d" strokeWidth="1" strokeDasharray="5 4" />
               <polygon points="995.5,39 1002,42 995.5,45" fill="#1a365d" />
               <rect x="444" y="30" width="290" height="22" fill="#fcfcfb" />
-              <text x="589" y="46" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <text x="589" y="46" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 远期目标：高精度达标后逐步替代常规人审
               </text>
 
               {/* 02 -> 03 */}
               <line x1="470" y1="146" x2="516" y2="146" stroke="#52504c" strokeWidth="1" />
               <polygon points="515.5,143 522,146 515.5,149" fill="#52504c" />
-              <text x="496" y="135" textAnchor="middle" fill="#52504c" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <text x="496" y="135" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 复核
               </text>
 
               {/* 03 人工初审 (x=522..722, cy=146) */}
               <g>
                 <rect x="522" y="96" width="200" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-                <text x="622" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <text x="622" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   03 · 已上线
                 </text>
                 <text x="622" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
@@ -770,10 +770,10 @@ export const AgentCloudShieldSection: React.FC = () => {
                   stroke="#1a365d"
                   strokeWidth="1"
                 />
-                <text x="852" y="141" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <text x="852" y="141" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   机审人审
                 </text>
-                <text x="852" y="159" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <text x="852" y="159" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   逐单比对
                 </text>
               </g>
@@ -781,7 +781,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               {/* 网关(结果一致) -> 正常归档 (上右 x=1002, y=18..76) */}
               <path d="M 852 92 V 56 H 996" fill="none" stroke="#52504c" strokeWidth="1" />
               <polygon points="995.5,53 1002,56 995.5,59" fill="#52504c" />
-              <text x="926" y="72" textAnchor="middle" fill="#52504c" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <text x="926" y="72" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 判定一致
               </text>
 
@@ -798,13 +798,13 @@ export const AgentCloudShieldSection: React.FC = () => {
               {/* 网关(系统高危 / 人工放行) -> 04 人工复审 (虚线，待 02 达标启用) */}
               <line x1="930" y1="146" x2="996" y2="146" stroke="#52504c" strokeWidth="1" strokeDasharray="5 3" />
               <polygon points="995.5,143 1002,146 995.5,149" fill="#52504c" />
-              <text x="963" y="135" textAnchor="middle" fill="#52504c" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="963" y="135" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 偏差
               </text>
 
               <g>
                 <rect x="1002" y="96" width="234" height="100" fill="#fcfcfb" stroke="#52504c" strokeWidth="1" strokeDasharray="5 3" />
-                <text x="1119" y="128" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <text x="1119" y="128" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   04 · 待启动
                 </text>
                 <text x="1119" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
@@ -826,7 +826,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 <text x="232" y="295" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   比对偏差样本用于特征调优 → 持续校准 02 规则权重与特征维度
                 </text>
-                <text x="760" y="295" textAnchor="start" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <text x="760" y="295" textAnchor="start" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   → 准确率达标后启动 04 人工复审
                 </text>
               </g>
@@ -844,7 +844,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                     <span className="font-bold text-[#141413]">{row.stage}</span>
                     <span className="block text-[13px] text-[#52504c] mt-0.5">{row.shortNote}</span>
                   </div>
-                  <span className={`text-[12.5px] font-semibold whitespace-nowrap ${st.text}`}>
+                  <span className={`text-[13px] font-semibold whitespace-nowrap ${st.text}`}>
                     {row.status}
                   </span>
                 </div>
@@ -926,7 +926,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "[[已上线]]：系统随机派单、同代理不连审与改派限权留痕均已投用，按现有规则日常运行。",
+              "[[已上线]]，主要优化[[信息安全]]：随机派单、同代理不连审与改派限权留痕已投用，防固定对接和熟人照顾。",
             points: [
               {
                 code: "01",
@@ -1003,7 +1003,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: "[[推进中]]：基础识别维度已成熟并支持识别「业绩刷子」，规则仍需持续与人工审核对齐；「[[代理打负]]」正处专项建模阶段。",
+            summary: "[[推进中]]，主要优化[[降本增效与提质]]：基础维度已可自动筛出「业绩刷子」，减少人工核对并统一口径，规则仍在与人工对齐；「[[代理打负]]」处专项建模阶段。",
             pointsLayout: "rows",
             points: [
               {
@@ -1068,7 +1068,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                         <div className="min-w-0 space-y-1">
                           <div className="flex items-baseline gap-2">
                             <span
-                              className={`text-[12.5px] font-bold ${
+                              className={`text-[13px] font-semibold ${
                                 isSupported ? "text-[#1a365d]" : "text-[#52504c]"
                               }`}
                             >
@@ -1091,7 +1091,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                           }`}
                         >
                           <AgentHarveyBall status={col.status} size={12} />
-                          <span className="text-[12px] font-semibold leading-none whitespace-nowrap">
+                          <span className="text-[13px] font-semibold leading-none whitespace-nowrap">
                             成熟
                           </span>
                         </div>
@@ -1104,7 +1104,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               {/* 中栏：桌面端 SVG 统一汇聚桥接（01–05 统一汇聚后支撑右侧 2 类场景） */}
               <div className="hidden lg:flex flex-col" aria-hidden="true">
                 <div className="py-2.5 border-b border-[#141413] text-center">
-                  <span className="text-[12px] font-bold text-[#1a365d] whitespace-nowrap">
+                  <span className="text-[13px] font-semibold text-[#1a365d] whitespace-nowrap">
                     综合支撑
                   </span>
                 </div>
@@ -1135,17 +1135,17 @@ export const AgentCloudShieldSection: React.FC = () => {
                   </svg>
 
                   {/* 精准落点箭头（不随容器高度拉伸变形） */}
-                  <span className="absolute right-0 top-[25%] -translate-y-1/2 text-[#1a365d] text-[13px] font-bold leading-none">
+                  <span className="absolute right-0 top-[25%] -translate-y-1/2 text-[#1a365d] text-[13px] font-semibold leading-none">
                     ›
                   </span>
-                  <span className="absolute right-0 top-[75%] -translate-y-1/2 text-[#66635e] text-[13px] font-bold leading-none">
+                  <span className="absolute right-0 top-[75%] -translate-y-1/2 text-[#66635e] text-[13px] font-semibold leading-none">
                     ›
                   </span>
                 </div>
               </div>
 
               {/* 移动端过渡提示 */}
-              <div className="lg:hidden border-t border-[#d6d3cc] bg-[#f5f3ef] px-3 py-2 flex items-center justify-center gap-2 text-[12.5px]">
+              <div className="lg:hidden border-t border-[#d6d3cc] bg-[#f5f3ef] px-3 py-2 flex items-center justify-center gap-2 text-[13px]">
                 <span className="font-bold text-[#1a365d]">01–05 维度共同支撑</span>
                 <span className="text-[#d6d3cc]" aria-hidden="true">→</span>
                 <span className="font-semibold text-[#141413]">以下两类识别场景</span>
@@ -1170,7 +1170,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                         <div className="flex items-baseline justify-between gap-3">
                           <div className="flex items-baseline gap-2.5">
                             <span
-                              className={`text-[12.5px] font-bold ${
+                              className={`text-[13px] font-semibold ${
                                 isActive ? "text-[#1a365d]" : "text-[#52504c]"
                               }`}
                             >
@@ -1181,7 +1181,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                             </span>
                           </div>
                           <span
-                            className={`text-[12.5px] font-bold whitespace-nowrap ${
+                            className={`text-[13px] font-semibold whitespace-nowrap ${
                               isActive ? "text-[#1a365d]" : "text-[#52504c]"
                             }`}
                           >
@@ -1221,7 +1221,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "[[已上线]]：下级风控明细直录与原始数据同屏直查已完成改造，彻底告别月底人工汇总与 Excel 导表补数。",
+              "[[已上线]]，主要优化[[降本增效与信息安全]]：下级风控明细直录与原始数据同屏直查已完成，不用再月底人工汇总和 Excel 导表补数，明细线上留痕可随时回查。",
             points: [
               {
                 code: "01",
@@ -1284,7 +1284,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "[[待启动 · 机制已预留]]：待「02 系统审核」准确率稳定对齐人工后正式启用。",
+              "[[待启动 · 机制已预留]]，主要瞄准[[提质与信息安全]]（防漏审与违规放行）：待「02 系统审核」准确率稳定对齐人工后正式启用。",
             points: [],
           }}
         />
@@ -1306,11 +1306,11 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           strategies={{
-            summary: "围绕历史佣金、成员结构、成员关联、成员对打、代理成员关联[[五维交叉印证]]，构建异常识别模型。",
+            summary: "围绕历史佣金、成员结构、成员关联、成员对打、代理成员关联[[五项指标交叉核对]]，搭出异常识别模型。",
             points: [],
           }}
           outcomes={{
-            summary: "已明确三类场景与五项维度，当前处[[专项建模阶段]]，自动识别待后续验证落地。",
+            summary: "主要瞄准[[提质]]（补齐隐蔽对冲套佣识别）：已明确三类场景与五项维度，当前处[[专项建模阶段]]，自动识别待后续验证。",
             points: [],
           }}
         />
@@ -1331,7 +1331,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 </span>
               </div>
               <div className="border-t border-t-[#141413] border-b border-b-[#141413] divide-y divide-[#ebe8e1] bg-[#fcfcfb]">
-                <div className="hidden lg:grid lg:grid-cols-[190px_minmax(0,1.2fr)_minmax(0,1fr)] gap-x-8 py-2.5 text-[12.5px] font-semibold text-[#66635e] border-b border-[#141413]">
+                <div className="hidden lg:grid lg:grid-cols-[190px_minmax(0,1.2fr)_minmax(0,1fr)] gap-x-8 py-2.5 text-[13px] font-semibold text-[#66635e] border-b border-[#141413]">
                   <div>场景与范围</div>
                   <div>对冲拓扑与系统边界</div>
                   <div>核心特征</div>
@@ -1343,10 +1343,10 @@ export const AgentCloudShieldSection: React.FC = () => {
                   >
                     <div className="space-y-1">
                       <div className="flex items-baseline gap-2">
-                        <span className={`text-[12.5px] font-bold ${sc.accent}`}>
+                        <span className={`text-[13px] font-semibold ${sc.accent}`}>
                           {sc.id}
                         </span>
-                        <span className="text-[12px] text-[#66635e]">
+                        <span className="text-[13px] text-[#66635e]">
                           · {sc.scopeLabel}
                         </span>
                       </div>
@@ -1384,7 +1384,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1.12fr)] items-stretch border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
                 <div className="py-5 sm:py-6 lg:pr-6 flex flex-col justify-center gap-2 border-b lg:border-b-0 lg:border-r border-[#ebe8e1]">
                   <NegativePlayPentagonChart />
-                  <p className="text-center text-[12px] text-[#66635e]">
+                  <p className="text-center text-[13px] text-[#66635e]">
                     五维联合判定结构示意 · 权重与阈值待建模阶段校准
                   </p>
                 </div>
@@ -1397,13 +1397,13 @@ export const AgentCloudShieldSection: React.FC = () => {
                         className="py-3.5 space-y-1"
                       >
                         <div className="flex items-baseline gap-2">
-                          <span className="text-[#1a365d] font-bold text-[12.5px]">
+                          <span className="text-[#1a365d] font-semibold text-[13px]">
                             {dim.step}
                           </span>
                           <span className="text-[14.5px] font-bold text-[#141413]">
                             {dim.title}
                           </span>
-                          <span className="text-[12px] text-[#66635e]">
+                          <span className="text-[13px] text-[#66635e]">
                             · {dim.role}
                           </span>
                         </div>

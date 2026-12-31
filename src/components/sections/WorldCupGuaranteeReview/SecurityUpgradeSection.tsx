@@ -34,7 +34,7 @@ const securityDimensions: SecurityDimensionRow[] = [
     category: "收拢管域",
     status: "推进中",
     risk: "财务中台等独立系统各自维护字段展示与账号授权，脱离主站标准，易生[[跨系统绕行查看与闲置权限死角]]。",
-    measure: "打通业务后台与财务中台等独立系统的[[敏感字段与分级授权标准]]，同步清理冗余及闲置账号权限。",
+    measure: "统一业务后台与财务中台等独立系统的[[敏感字段与分级授权标准]]，同步清理冗余及闲置账号权限。",
   },
   {
     code: "04",
@@ -50,7 +50,7 @@ const securityDimensions: SecurityDimensionRow[] = [
     category: "收紧展示",
     status: "已上线",
     risk: "手机号、银行卡号、姓名及风控标签原“半脱敏”保留首尾位数，易被[[结合外部线索在“非法社工库/信息泄露平台”拼凑还原身份]]。",
-    measure: "收紧前后端展示规则，非授权场景[[彻底停止局部位数回显]]（完全遮蔽或隐藏），阻断碎片拼凑路径。",
+    measure: "收紧前后端展示规则，非授权场景[[不再回显局部位数]]（完全遮蔽或隐藏），阻断碎片拼凑。",
   },
 ];
 
@@ -73,7 +73,7 @@ export const SecurityUpgradeSection: React.FC = () => {
       {/* 扁平四列 Booktabs 对照表：治理维度 | 状态 | 原存风险 | 治理措施 */}
       <div className="border-t border-t-[#141413] border-b border-b-[#141413] tabular-nums bg-[#fcfcfb]">
         {/* 桌面端列头 */}
-        <div className="hidden lg:grid lg:grid-cols-[176px_84px_minmax(0,1fr)_minmax(0,1.06fr)] gap-x-6 py-2.5 border-b border-[#141413] text-[12.5px] font-semibold text-[#52504c]">
+        <div className="hidden lg:grid lg:grid-cols-[176px_84px_minmax(0,1fr)_minmax(0,1.06fr)] gap-x-6 py-2.5 border-b border-[#141413] text-[13px] font-semibold text-[#52504c]">
           <div>治理维度</div>
           <div>状态</div>
           <div>原存风险</div>
@@ -92,20 +92,20 @@ export const SecurityUpgradeSection: React.FC = () => {
               >
                 {/* 治理维度 */}
                 <div className="flex items-baseline justify-between lg:grid lg:grid-cols-[20px_minmax(0,1fr)] lg:gap-x-1.5 lg:gap-y-1">
-                  <span className="hidden lg:inline text-[12px] font-semibold text-[#66635e] tabular-nums">
+                  <span className="hidden lg:inline text-[13px] font-semibold text-[#66635e] tabular-nums">
                     {item.code}
                   </span>
                   <div className="text-[14.5px] font-bold text-[#141413]">
-                    <span className="lg:hidden text-[12px] font-semibold text-[#66635e] mr-1.5 tabular-nums">
+                    <span className="lg:hidden text-[13px] font-semibold text-[#66635e] mr-1.5 tabular-nums">
                       {item.code}
                     </span>
                     {item.dimension}
                   </div>
-                  <span className="hidden lg:inline lg:col-start-2 text-[12px] font-medium text-[#66635e]">
+                  <span className="hidden lg:inline lg:col-start-2 text-[13px] font-medium text-[#66635e]">
                     {item.category}
                   </span>
                   <span
-                    className={`lg:hidden inline-flex items-center gap-1.5 text-[12px] font-semibold whitespace-nowrap ${
+                    className={`lg:hidden inline-flex items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap ${
                       isDone ? "text-[#1a365d]" : "text-[#52504c]"
                     }`}
                   >
@@ -122,7 +122,7 @@ export const SecurityUpgradeSection: React.FC = () => {
                 {/* 状态 */}
                 <div className="hidden lg:flex justify-start pt-0.5">
                   <span
-                    className={`inline-flex items-center gap-1.5 text-[12.5px] font-semibold whitespace-nowrap ${
+                    className={`inline-flex items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap ${
                       isDone ? "text-[#1a365d]" : "text-[#52504c]"
                     }`}
                   >

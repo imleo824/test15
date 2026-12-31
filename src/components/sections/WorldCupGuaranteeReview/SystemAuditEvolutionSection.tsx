@@ -39,13 +39,13 @@ const cloudShieldProblems: ConciseStageBlock = {
 
 const cloudShieldStrategies: ConciseStageBlock = {
   summary:
-    "面向高并发提款审单场景，转向系统主导、统一数据口径并用规则替代个人经验，重构「[[预警—机审—派单—初审—复审—复盘]]」六步全线上闭环，实现低风险直出与高风险精细核验。",
+    "针对高并发提款审单，转向系统主导、统一数据口径并用规则替代个人经验，重建「[[预警—机审—派单—初审—复审—复盘]]」六步全线上流程：低风险直出，高风险精细核验。",
   points: [],
 };
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "会员云盾于 [[Q4 正式投用]]，[[人效、时长、质量、资产与灵活度]]五项维度同步改善。",
+    "会员云盾于 [[Q4 正式投用]]，同时服务[[降本增效、提质与信息安全]]三项目标：减员提效降时长、压低差错率、减少群聊与人工交接泄密面，并保留规则参数与弹性配置能力。",
   points: [
     {
       label: "策略需求",
@@ -93,7 +93,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
         value: `${HEADCOUNT.q1} → ${HEADCOUNT.q4} 人`,
       },
     ],
-    note: "通过系统出单及流程优化，实现减员与提效并行，促使[[人效大幅度提升]]。",
+    note: "靠系统直出与流程调整，减员的同时[[人效明显提升]]。",
   },
   {
     index: "02",
@@ -186,8 +186,8 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                     } lg:px-3.5 xl:px-4 lg:first:pl-0 lg:last:pr-0`}
                   >
                     <div className="space-y-4">
-                      <div className="text-[13.5px] xl:text-[14px] font-bold text-[#141413] flex items-baseline min-h-[24px]">
-                        <span className={`${card.accentClass} text-[12.5px] font-bold mr-1.5 shrink-0`}>
+                      <div className="text-[13.5px] xl:text-[14px] font-semibold text-[#141413] flex items-baseline min-h-[24px]">
+                        <span className={`${card.accentClass} text-[13px] font-semibold mr-1.5 shrink-0`}>
                           {card.index}
                         </span>
                         <span className="leading-snug">{card.title}</span>
@@ -208,13 +208,13 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                       <div className="border-t border-[#eeebe4] pt-3 space-y-2.5">
                         {card.rows.map((row) => (
                           <div key={`${card.index}-${row.label}`} className="flex flex-col gap-0.5">
-                            <div className="flex items-baseline justify-between gap-1.5 text-[12px]">
+                            <div className="flex items-baseline justify-between gap-1.5 text-[13px]">
                               <span className="font-medium text-[#52504c] whitespace-nowrap">{row.label}</span>
                               <span className={`font-semibold whitespace-nowrap ${card.accentClass}`}>
                                 {row.delta}
                               </span>
                             </div>
-                            <div className="text-[13px] xl:text-[13.5px] font-bold text-[#141413] leading-snug">
+                            <div className="text-[13px] xl:text-[13.5px] font-semibold text-[#141413] leading-snug">
                               {row.value}
                             </div>
                           </div>
@@ -222,7 +222,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                       </div>
                     </div>
 
-                    <p className="flex-1 border-t border-[#eeebe4] pt-2.5 text-[12.5px] text-[#52504c] leading-[1.58]">
+                    <p className="flex-1 border-t border-[#eeebe4] pt-2.5 text-[13px] text-[#52504c] leading-[1.58]">
                       {highlightNumbers(card.note)}
                     </p>
                   </div>

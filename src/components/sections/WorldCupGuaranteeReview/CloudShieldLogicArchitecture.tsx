@@ -95,7 +95,7 @@ const SupportBridge: React.FC<{ label: string; tone?: "accent" | "ink" }> = ({
         </svg>
       </div>
       <div className="flex items-center justify-center lg:pl-6">
-        <span className={`text-[12.5px] font-medium whitespace-normal sm:whitespace-nowrap text-center ${textColor}`}>
+        <span className={`text-[13px] font-medium whitespace-normal sm:whitespace-nowrap text-center ${textColor}`}>
           {label}
         </span>
       </div>
@@ -113,7 +113,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
             云盾审核三层架构
           </span>
           <span className="text-[13px] font-semibold text-[#1a365d]">
-            三层协同 · 底层数据支撑规则，上层流程闭环执行
+            底层数据支撑规则，上层流程按步流转
           </span>
         </div>
 
@@ -124,14 +124,14 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           <div className="lg:pr-5 lg:border-r lg:border-[#d6dde8] flex flex-col justify-center items-center text-center gap-2">
             <div className="flex items-center justify-center gap-2">
               <TierElevationMark active="top" />
-              <span className="text-[12px] font-semibold text-[#1a365d] whitespace-nowrap">
+              <span className="text-[13px] font-semibold text-[#1a365d] whitespace-nowrap">
                 顶层 · 线上步骤
               </span>
             </div>
             <div className="text-[22px] lg:text-[24px] font-bold text-[#1a365d] leading-tight tracking-tight whitespace-nowrap">
               审核流程
             </div>
-            <div className="text-[12.5px] text-[#52504c] whitespace-nowrap">
+            <div className="text-[13px] text-[#52504c] whitespace-nowrap">
               六步衔接 · 全程留痕
             </div>
           </div>
@@ -142,7 +142,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
               {processNodes.map((node, idx) => (
                 <React.Fragment key={node.step}>
                   <div className="bg-[#fcfcfb] border border-[#d6dde8] border-t border-t-[#1a365d] px-2.5 xl:px-3 py-3 flex flex-col justify-center items-start min-w-0">
-                    <span className="text-[12px] font-bold text-[#1a365d] leading-none">
+                    <span className="text-[13px] font-semibold text-[#1a365d] leading-none">
                       {node.step}
                     </span>
                     <span className="text-[15px] xl:text-[15.5px] font-bold text-[#141413] mt-1.5 leading-tight whitespace-nowrap">
@@ -172,14 +172,14 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-2">
             <div className="flex items-center justify-center gap-2">
               <TierElevationMark active="mid" />
-              <span className="text-[12px] font-semibold text-[#52504c] whitespace-nowrap">
+              <span className="text-[13px] font-semibold text-[#52504c] whitespace-nowrap">
                 中层 · 规则决策
               </span>
             </div>
             <div className="text-[22px] lg:text-[24px] font-bold text-[#141413] leading-tight tracking-tight whitespace-nowrap">
               策略制定
             </div>
-            <div className="text-[12.5px] text-[#52504c] whitespace-nowrap">
+            <div className="text-[13px] text-[#52504c] whitespace-nowrap">
               {ASSETS.rulesQ4} 条规则 · 动态决策
             </div>
           </div>
@@ -211,7 +211,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
                         {item.name}
                       </span>
                       <span
-                        className={`text-[12.5px] font-bold leading-none shrink-0 tabular-nums ${
+                        className={`text-[13px] font-semibold leading-none shrink-0 tabular-nums ${
                           isCore ? "text-[#1a365d]" : "text-[#52504c]"
                         }`}
                       >
@@ -243,14 +243,14 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-2">
             <div className="flex items-center justify-center gap-2">
               <TierElevationMark active="bot" />
-              <span className="text-[12px] font-semibold text-[#52504c] whitespace-nowrap">
+              <span className="text-[13px] font-semibold text-[#52504c] whitespace-nowrap">
                 底层 · 基础支撑
               </span>
             </div>
             <div className="text-[22px] lg:text-[24px] font-bold text-[#52504c] leading-tight tracking-tight whitespace-nowrap">
               数据治理
             </div>
-            <div className="text-[12.5px] text-[#52504c] whitespace-nowrap">
+            <div className="text-[13px] text-[#52504c] whitespace-nowrap">
               四项基础 · 统一口径
             </div>
           </div>
@@ -267,7 +267,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
                     <span className="text-[15px] font-bold text-[#141413] whitespace-nowrap">
                       {item.name}
                     </span>
-                    <span className="text-[12.5px] font-bold leading-none text-[#52504c] shrink-0 tabular-nums">
+                    <span className="text-[13px] font-semibold leading-none text-[#52504c] shrink-0 tabular-nums">
                       {item.index}
                     </span>
                   </div>

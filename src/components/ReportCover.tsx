@@ -135,7 +135,7 @@ const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
               aria-hidden="true"
               className="hidden sm:block flex-1 min-w-[20px] border-b border-dotted border-[#d6d3cc] -translate-y-[3px]"
             />
-            <span className="text-[12.5px] font-semibold text-[#52504c] group-hover:text-[#1a365d] tabular-nums shrink-0">
+            <span className="text-[13px] font-semibold text-[#52504c] group-hover:text-[#1a365d] tabular-nums shrink-0">
               {item.code}
             </span>
           </a>
@@ -146,7 +146,7 @@ const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
                 <li key={sub.code}>
                   <a
                     href={sub.href}
-                    className="group flex items-baseline justify-between gap-2 py-0 text-[12.5px] sm:text-[13px] text-[#52504c] hover:text-[#1a365d] no-underline"
+                    className="group flex items-baseline justify-between gap-2 py-0 text-[13px] text-[#52504c] hover:text-[#1a365d] no-underline"
                   >
                     <span className="min-w-0 leading-[1.35] group-hover:underline underline-offset-3">
                       {sub.title}
@@ -155,7 +155,7 @@ const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
                       aria-hidden="true"
                       className="hidden sm:block flex-1 min-w-[16px] border-b border-dotted border-[#d6d3cc] -translate-y-[3px]"
                     />
-                    <span className="text-[12px] font-medium text-[#66635e] group-hover:text-[#1a365d] tabular-nums shrink-0">
+                    <span className="text-[13px] font-medium text-[#66635e] group-hover:text-[#1a365d] tabular-nums shrink-0">
                       {sub.code}
                     </span>
                   </a>
@@ -179,7 +179,7 @@ export const ReportCover: React.FC = () => {
           <div className="report-cover-title-block">
             <h1>{FA.reportTitle}</h1>
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1 text-[12.5px] sm:text-[13.5px] text-[#52504c] tabular-nums shrink-0">
+          <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1 text-[13px] sm:text-[13.5px] text-[#52504c] tabular-nums shrink-0">
             <span>
               统计周期 <strong className="font-semibold text-[#141413] ml-1">{FA.navTitle}</strong>
             </span>

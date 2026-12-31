@@ -104,7 +104,7 @@ export const TgGovernanceSection: React.FC = () => {
       <ReportSubsectionHeader
         title={`流程分流与源头删减：关停 ${SECURITY_METRICS.l2RedundantGroups}冗余业务群`}
         rightContent={
-          <span className="text-[12px] font-medium text-[#66635e]">
+          <span className="text-[13px] font-medium text-[#66635e]">
             依序评估 · 第一 &gt; 第二 &gt; 第三 &gt; 第四
           </span>
         }
@@ -121,7 +121,7 @@ export const TgGovernanceSection: React.FC = () => {
       {/* 横向层级台账：纯正Booktabs顶线与细框分层，彻底消除左粗竖线与杂色变体 */}
       <div className="border-t border-t-[#141413] border-b border-b-[#141413] tabular-nums">
         {/* 轻量表头 */}
-        <div className="hidden lg:grid lg:grid-cols-[248px_minmax(0,1fr)] bg-[#f5f3ef] border-b border-[#d6d3cc] text-[12.5px] font-semibold text-[#52504c]">
+        <div className="hidden lg:grid lg:grid-cols-[248px_minmax(0,1fr)] bg-[#f5f3ef] border-b border-[#d6d3cc] text-[13px] font-semibold text-[#52504c]">
           <div className="px-4 py-2">处理优先级</div>
           <div className="px-5 py-2 border-l border-[#ebe8e1] flex items-baseline justify-between gap-2">
             <span>对应业务与治理动作</span>
@@ -137,17 +137,17 @@ export const TgGovernanceSection: React.FC = () => {
             <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] bg-[#f5f3ef]/70">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[12px] font-bold tracking-wider px-1.5 py-0.5 bg-[#141413] text-[#fcfcfb] leading-none">
+                  <span className="text-[13px] font-semibold tracking-wider px-1.5 py-0.5 bg-[#141413] text-[#fcfcfb] leading-none">
                     第一
                   </span>
-                  <span className="text-[12px] font-semibold text-[#52504c]">最优 · 做减法</span>
+                  <span className="text-[13px] font-semibold text-[#52504c]">最优 · 做减法</span>
                 </div>
                 <div className="text-[15.5px] font-bold text-[#141413] pt-0.5">不应该存在</div>
-                <p className="text-[12.5px] text-[#66635e] leading-[1.5]">
+                <p className="text-[13px] text-[#66635e] leading-[1.5]">
                   直接取消无增益的冗余核实
                 </p>
               </div>
-              <div className="text-[13px] font-bold text-[#141413] self-end lg:self-start whitespace-nowrap">
+              <div className="text-[13px] font-semibold text-[#141413] self-end lg:self-start whitespace-nowrap">
                 {SECURITY_METRICS.l2CancelCount} 项
               </div>
             </div>
@@ -161,7 +161,7 @@ export const TgGovernanceSection: React.FC = () => {
                       {item.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[12px] font-medium px-1.5 py-0.5 border border-[#d6d3cc] bg-[#f5f3ef] text-[#52504c] leading-none whitespace-nowrap"
+                          className="text-[13px] font-medium px-1.5 py-0.5 border border-[#d6d3cc] bg-[#f5f3ef] text-[#52504c] leading-none whitespace-nowrap"
                         >
                           {tag}
                         </span>
@@ -181,17 +181,17 @@ export const TgGovernanceSection: React.FC = () => {
             <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#d6dde8] bg-[#f6f8fb]">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[12px] font-bold tracking-wider px-1.5 py-0.5 bg-[#1a365d] text-[#fcfcfb] leading-none">
+                  <span className="text-[13px] font-semibold tracking-wider px-1.5 py-0.5 bg-[#1a365d] text-[#fcfcfb] leading-none">
                     第二
                   </span>
-                  <span className="text-[12px] font-semibold text-[#1a365d]">次优 · 自动化</span>
+                  <span className="text-[13px] font-semibold text-[#1a365d]">次优 · 自动化</span>
                 </div>
                 <div className="text-[15.5px] font-bold text-[#1a365d] pt-0.5">系统直接解决</div>
-                <p className="text-[12.5px] text-[#52504c] leading-[1.5]">
+                <p className="text-[13px] text-[#52504c] leading-[1.5]">
                   规则与接口自动判断并执行
                 </p>
               </div>
-              <div className="text-[13px] font-bold text-[#1a365d] self-end lg:self-start whitespace-nowrap">
+              <div className="text-[13px] font-semibold text-[#1a365d] self-end lg:self-start whitespace-nowrap">
                 {SECURITY_METRICS.l2AutoSystemCount} 项
               </div>
             </div>
@@ -205,7 +205,7 @@ export const TgGovernanceSection: React.FC = () => {
                       {item.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[12px] font-medium px-1.5 py-0.5 border border-[#d6dde8] bg-[#fcfcfb] text-[#52504c] leading-none whitespace-nowrap"
+                          className="text-[13px] font-medium px-1.5 py-0.5 border border-[#d6dde8] bg-[#fcfcfb] text-[#52504c] leading-none whitespace-nowrap"
                         >
                           {tag}
                         </span>
@@ -225,19 +225,19 @@ export const TgGovernanceSection: React.FC = () => {
             <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] bg-[#f5f3ef]/70">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[12px] font-bold tracking-wider px-1.5 py-0.5 bg-[#52504c] text-[#fcfcfb] leading-none">
+                  <span className="text-[13px] font-semibold tracking-wider px-1.5 py-0.5 bg-[#52504c] text-[#fcfcfb] leading-none">
                     第三
                   </span>
-                  <span className="text-[12px] font-semibold text-[#52504c]">工单 · 线上留痕</span>
+                  <span className="text-[13px] font-semibold text-[#52504c]">工单 · 线上留痕</span>
                 </div>
                 <div className="text-[15.5px] font-bold text-[#141413] pt-0.5">
                   系统工单解决
                 </div>
-                <p className="text-[12.5px] text-[#66635e] leading-[1.5]">
+                <p className="text-[13px] text-[#66635e] leading-[1.5]">
                   收敛至后台标准工单留档审批
                 </p>
               </div>
-              <div className="text-[13px] font-bold text-[#52504c] self-end lg:self-start whitespace-nowrap">
+              <div className="text-[13px] font-semibold text-[#52504c] self-end lg:self-start whitespace-nowrap">
                 {SECURITY_METRICS.l2TicketCount} 项
               </div>
             </div>
@@ -251,7 +251,7 @@ export const TgGovernanceSection: React.FC = () => {
                       {item.tags.map((tag) => (
                         <span
                           key={tag}
-                          className={`text-[12px] font-medium px-1.5 py-0.5 border leading-none whitespace-nowrap ${
+                          className={`text-[13px] font-medium px-1.5 py-0.5 border leading-none whitespace-nowrap ${
                             tag === "信息安全"
                               ? "border-[#1a365d]/30 bg-[#f6f8fb] text-[#1a365d]"
                               : "border-[#d6d3cc] bg-[#f5f3ef] text-[#52504c]"
@@ -275,18 +275,18 @@ export const TgGovernanceSection: React.FC = () => {
             <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#d6d3cc]">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[12px] font-bold tracking-wider px-1.5 py-0.5 border border-[#c7c4bc] text-[#66635e] bg-[#fcfcfb] leading-none shrink-0">
+                  <span className="text-[13px] font-semibold tracking-wider px-1.5 py-0.5 border border-[#c7c4bc] text-[#66635e] bg-[#fcfcfb] leading-none shrink-0">
                     第四
                   </span>
-                  <span className="text-[12px] font-semibold text-[#66635e]">
+                  <span className="text-[13px] font-semibold text-[#66635e]">
                     最差 · 依赖人工
                   </span>
                 </div>
-                <p className="text-[12.5px] text-[#66635e] leading-[1.5] pt-0.5">
+                <p className="text-[13px] text-[#66635e] leading-[1.5] pt-0.5">
                   仅作无法线上化的最后兜底
                 </p>
               </div>
-              <div className="text-[13px] font-bold text-[#66635e] self-end lg:self-start whitespace-nowrap">
+              <div className="text-[13px] font-semibold text-[#66635e] self-end lg:self-start whitespace-nowrap">
                 {SECURITY_METRICS.l2ManualFallbackCount} 项
               </div>
             </div>
@@ -300,7 +300,7 @@ export const TgGovernanceSection: React.FC = () => {
         </div>
       </div>
 
-      <p className="text-[12px] text-[#66635e] leading-[1.6]">
+      <p className="text-[13px] text-[#66635e] leading-[1.6]">
         注：日常低敏咨询群已同步收紧入群与发言权限，仅作沟通、严禁传输风控单据（待运营工单完成后配合切换）；高敏审核群涉单业务已全量按上表分流。
       </p>
     </div>

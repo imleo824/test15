@@ -153,7 +153,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       <div className="report-thesis-rule space-y-3">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
-            "代理作弊治理以[[佣金套利为核心主战场]]，全年呈现“[[Q3 集中清查冲高、Q4 云盾接管后显著回落]]”的治理轨迹。"
+            "代理作弊治理重点盯防[[佣金套利]]，全年呈“[[Q3 集中清查冲高、Q4 云盾接管后明显回落]]”的走势。"
           )}
         </p>
         <ReportBubbleList
@@ -212,7 +212,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                     tickLine={false}
                   />
                   <YAxis
-                    tick={{ ...chartAxisTick, fontSize: 12.5 }}
+                    tick={{ ...chartAxisTick, fontSize: 13 }}
                     axisLine={false}
                     tickLine={false}
                     width={46}
@@ -236,7 +236,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                       value: "季均 4,434.8",
                       position: "insideTopRight",
                       fill: "#52504c",
-                      fontSize: 12,
+                      fontSize: 13,
                       fontWeight: 600,
                     }}
                   />
@@ -314,7 +314,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                     <div className="flex items-baseline justify-between gap-2 text-[14px]">
                       <span className="font-semibold text-[#141413]">{cat.name}</span>
                       <span className="whitespace-nowrap">
-                        <strong className="text-[#141413] font-bold">{cat.amount}</strong>
+                        <strong className="text-[#141413] font-semibold">{cat.amount}</strong>
                         <span
                           className={`ml-2 inline-block w-[56px] text-right font-semibold ${
                             cat.tone === "blue" ? "text-[#1a365d]" : "text-[#52504c]"

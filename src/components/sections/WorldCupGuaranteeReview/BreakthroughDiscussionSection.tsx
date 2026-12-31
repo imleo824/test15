@@ -44,7 +44,7 @@ const riskObservationRows: RiskObservationRow[] = [
     observation:
       "从同业迁移而来的客户普遍熟悉行业机制，**在多平台间比价流转、对比优惠**的行为较为常见。",
     potentialImpact:
-      "存量竞争下**客户黏性可能偏弱**，需投入更多成本维系与留存，**方有机会兑现客户长期价值**。",
+      "存量竞争下**客户黏性可能偏弱**，需投入更多成本维系与留存，**才留得住客户长期贡献**。",
   },
   {
     groupId: "revenue",
@@ -80,7 +80,7 @@ const riskObservationRows: RiskObservationRow[] = [
     observation:
       "部分客户**无有效流水却通过移分对打套出补贴**，亦有账面负盈利实为红利返水消耗、**未形成真实贡献**。",
     potentialImpact:
-      "若补贴结构与客户分层匹配不够精细，**红利投入难换取有效流水**，实际净利率可能持续承压。",
+      "若补贴结构与客户分层对不上，**红利投入难换来有效流水**，净利率会被持续拉低。",
   },
   {
     groupId: "loss",
@@ -202,7 +202,7 @@ const evaluationPriorityRules = [
     rank: "第三",
     badge: "工单 · 线上留痕",
     title: "应该存在，系统工单解决",
-    desc: "暂无法全自动完结的审批与核验，**统一收敛至后台工单**按标准流转，杜绝群聊派单与无痕沟通。",
+    desc: "暂无法全自动完结的审批与核验，**统一转入后台工单**按标准流转，不再群聊派单、口头沟通。",
     tone: "workflow" as const,
   },
   {
@@ -241,7 +241,7 @@ const discussionQuestions = [
       {
         outcome: "系统替代",
         before: "扣款需风控**人工发群**，下分组等待申请、测算后再手工录入执行。",
-        after: "已全面自动化处理，替代人工传话、测算与手工录入。",
+        after: "已改为自动处理，替代人工传话、测算与手工录入。",
       },
       {
         outcome: "系统替代",
@@ -297,7 +297,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               <span className="mx-1.5 text-[#1a365d] font-normal">−</span>
               <span className="whitespace-nowrap text-[#1a365d]">经营损失</span>
             </div>
-            <span className="text-[12.5px] sm:text-[13px] text-[#52504c]">
+            <span className="text-[13px] text-[#52504c]">
               基于风控日常工作观察整理，具体经营影响待结合各部门数据核实
             </span>
           </div>
@@ -342,7 +342,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                             </div>
                             {row.relatedRole && (
                               <span
-                                className={`inline-block px-1.5 py-0.5 text-[12px] font-semibold leading-tight border ${
+                                className={`inline-block px-1.5 py-0.5 text-[13px] font-semibold leading-tight border ${
                                   row.accentGroup
                                     ? "text-[#1a365d] border-[#1a365d]/30 bg-[#f6f8fb]"
                                     : "text-[#52504c] border-[#d6d3cc] bg-[#f5f3ef]"
@@ -369,7 +369,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                               <div className="text-[15px] font-bold text-[#141413] leading-snug">
                                 {row.subDimension}
                               </div>
-                              <div className="text-[12.5px] font-medium text-[#66635e]">
+                              <div className="text-[13px] font-medium text-[#66635e]">
                                 {row.subTag}
                               </div>
                             </div>
@@ -404,7 +404,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                     {group.title}
                   </span>
                   <span
-                    className={`inline-block px-1.5 py-0.5 text-[12px] font-semibold leading-tight border ${
+                    className={`inline-block px-1.5 py-0.5 text-[13px] font-semibold leading-tight border ${
                       group.accent
                         ? "text-[#1a365d] border-[#1a365d]/30 bg-[#f6f8fb]"
                         : "text-[#52504c] border-[#d6d3cc] bg-[#f5f3ef]"
@@ -428,7 +428,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                             <span className="text-[15px] font-bold text-[#141413]">
                               {item.subDimension}
                             </span>
-                            <span className="text-[12.5px] font-medium text-[#66635e]">
+                            <span className="text-[13px] font-medium text-[#66635e]">
                               {item.subTag}
                             </span>
                           </div>
@@ -471,7 +471,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               tone: "accent",
               content: (
                 <>
-                  内部本身存在较多<strong className="font-bold text-[#141413]">冗余业务流程</strong>，具备优化空间。
+                  内部本身存在较多<strong className="font-semibold text-[#141413]">冗余业务流程</strong>，具备优化空间。
                 </>
               ),
             },
@@ -481,7 +481,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               tone: "accent",
               content: (
                 <>
-                  行业横向对比看，整体<strong className="font-bold text-[#141413]">人效水平</strong>具有提升空间。
+                  行业横向对比看，整体<strong className="font-semibold text-[#141413]">人效水平</strong>具有提升空间。
                 </>
               ),
             },
@@ -492,10 +492,10 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               content: (
                 <>
                   客观看，未来工作形式可能趋向
-                  <strong className="font-bold text-[#141413]">分散、远程或阶段性切换</strong>
+                  <strong className="font-semibold text-[#141413]">分散、远程或阶段性切换</strong>
                   ；若人员规模依然偏大，不仅带来
-                  <strong className="font-bold text-[#141413]">较高综合成本与运行风险</strong>，也对
-                  <strong className="font-bold text-[#141413]">组织管理能力提出更高要求</strong>。
+                  <strong className="font-semibold text-[#141413]">较高综合成本与运行风险</strong>，也对
+                  <strong className="font-semibold text-[#141413]">组织管理能力提出更高要求</strong>。
                 </>
               ),
             },
@@ -517,14 +517,14 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               <span className="text-[14px] font-bold text-[#141413]">
                 典型业务情景 · 多角色链路上的信息往返
               </span>
-              <span className="text-[12.5px] text-[#52504c]">
+              <span className="text-[13px] text-[#52504c]">
                 典型情景示意，实际路径因事项而异
               </span>
             </div>
             <p className="text-[13.5px] text-[#52504c] leading-[1.68]">
               <span className="font-bold text-[#1a365d] mr-1">观察：</span>
               {highlightNumbers(
-                "实际运行中，不少表面看似合理的规则为落地闭环，常牵动前中后台协同承接，**最终可能形成数十至百人规模协同依赖同一套规则的局面**。若规则本身**无正向增益甚至净损益为负**，首要评估的是**其是否应当存在**——剔除无增益规则或精简前置流程后，下游配套与沟通投入也有望同步缩减，实际效果待共同验证。"
+                "实际运行中，不少表面看似合理的规则为了跑通流程，常牵动前中后台一起配合，**最后可能变成数十至百人围绕同一套规则来回衔接**。若规则本身**没有正向收益甚至亏本**，先该问的是**它该不该存在**——删掉无增益规则或精简前置步骤后，下游配套与沟通人力也能跟着减下来，实际效果待共同验证。"
               )}
             </p>
           </div>
@@ -533,7 +533,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
 
             {/* 桌面端：高精度矢量链路（严格对齐下方 5 列 HTML 栏目：col 16.25% + gap 4.6875%） */}
             <div className="hidden lg:block space-y-2">
-              <div className="flex items-center justify-end gap-5 text-[12px] text-[#52504c]">
+              <div className="flex items-center justify-end gap-5 text-[13px] text-[#52504c]">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="inline-block w-4 h-[2.5px] bg-[#141413]" />
                   去 · 逐级转呈
@@ -547,7 +547,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                 viewBox="-1 0 962 178"
                 className="w-full h-auto block select-none"
                 role="img"
-                aria-label="典型沟通情景闭环链路示意图：规则触发后，上方弧线逐级转呈至风控与财务，下方弧线逐级反馈回客户形成闭环"
+                aria-label="典型沟通情景往返示意图：规则触发后，上方弧线逐级转呈至风控与财务，下方弧线逐级反馈回客户"
               >
                 <defs>
                   <marker
@@ -618,7 +618,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                       x={st.boxX + 14}
                       y={98}
                       fill="#52504c"
-                      fontSize="12"
+                      fontSize="13"
                       fontWeight="500"
                       fontFamily="var(--font-sans, sans-serif)"
                     >
@@ -678,13 +678,13 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                     }`}
                   >
                     <div
-                      className={`text-[12.5px] font-bold leading-snug ${
+                      className={`text-[13px] font-semibold leading-snug ${
                         st.accent ? "text-[#1a365d]" : "text-[#141413]"
                       }`}
                     >
                       {st.problemTitle}
                     </div>
-                    <p className="text-[12.5px] text-[#52504c] leading-[1.6]">{st.problem}</p>
+                    <p className="text-[13px] text-[#52504c] leading-[1.6]">{st.problem}</p>
                   </div>
                 ))}
               </div>
@@ -713,9 +713,9 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                         >
                           {st.step} {st.role}
                         </span>
-                        <span className="text-[12px] text-[#52504c]">{st.action}</span>
+                        <span className="text-[13px] text-[#52504c]">{st.action}</span>
                       </div>
-                      <div className="pt-1.5 border-t border-[#ebe8e1] text-[12.5px] leading-[1.58]">
+                      <div className="pt-1.5 border-t border-[#ebe8e1] text-[13px] leading-[1.58]">
                         <span
                           className={`font-bold mr-1.5 ${
                             st.accent ? "text-[#1a365d]" : "text-[#141413]"
@@ -732,7 +732,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                         aria-hidden="true"
                         className="flex items-center justify-center gap-5 py-0.5"
                       >
-                        <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#141413]">
+                        <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#141413]">
                           <svg viewBox="0 0 12 22" className="w-3 h-5 block">
                             <line
                               x1="6"
@@ -748,7 +748,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                           {idx === 0 ? "触发情景" : "去 · 逐级转呈"}
                         </span>
                         {hasBidirectional && (
-                          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#1a365d]">
+                          <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#1a365d]">
                             <svg viewBox="0 0 12 22" className="w-3 h-5 block">
                               <line
                                 x1="6"
@@ -811,7 +811,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between gap-2">
                           <span
-                            className={`text-[12px] font-bold ${
+                            className={`text-[13px] font-semibold ${
                               isSystem
                                 ? "text-[#1a365d]"
                                 : isFallback
@@ -822,7 +822,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                             {rule.rank}
                           </span>
                           <span
-                            className={`text-[12px] font-medium px-1.5 py-0.5 border whitespace-nowrap ${
+                            className={`text-[13px] font-medium px-1.5 py-0.5 border whitespace-nowrap ${
                               isSystem
                                 ? "border-[#1a365d]/30 text-[#1a365d] bg-[#fcfcfb]"
                                 : isFallback
@@ -842,7 +842,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                         </div>
                       </div>
                       <p
-                        className={`text-[12.5px] leading-[1.6] ${
+                        className={`text-[13px] leading-[1.6] ${
                           isFallback ? "text-[#66635e]" : "text-[#52504c]"
                         }`}
                       >
@@ -894,7 +894,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                   >
                     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 leading-[1.5]">
                       <span
-                        className={`text-[12px] font-bold tabular-nums shrink-0 ${
+                        className={`text-[13px] font-semibold tabular-nums shrink-0 ${
                           item.accent ? "text-[#1a365d]" : "text-[#66635e]"
                         }`}
                       >
@@ -912,7 +912,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                           return (
                             <div
                               key={example.before}
-                              className={`border border-t-2 px-3 py-2.5 bg-[#f5f3ef] flex flex-col justify-between gap-1.5 text-[12.5px] leading-[1.58] ${
+                              className={`border border-t-2 px-3 py-2.5 bg-[#f5f3ef] flex flex-col justify-between gap-1.5 text-[13px] leading-[1.58] ${
                                 isSystem
                                   ? "border-[#d6dde8] border-t-[#1a365d]"
                                   : isWorkflow
@@ -938,7 +938,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                                 </span>
                                 <div className="text-[#141413] font-semibold leading-[1.6]">
                                   <span
-                                    className={`inline-block align-baseline px-2 py-0.5 mr-2 text-[12px] font-bold tracking-[0.04em] leading-tight text-[#fcfcfb] ${
+                                    className={`inline-block align-baseline px-2 py-0.5 mr-2 text-[13px] font-semibold tracking-[0.04em] leading-tight text-[#fcfcfb] ${
                                       isSystem
                                         ? "bg-[#1a365d]"
                                         : isWorkflow
@@ -961,7 +961,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="py-3.5 text-[12.5px] text-[#66635e] leading-[1.62]">
+            <div className="py-3.5 text-[13px] text-[#66635e] leading-[1.62]">
               注：既有规则与流程多形成于特定历史阶段，具体是否调整及推进节奏，由业务、产品、财务、风控等相关部门各自评估决定。
             </div>
           </div>

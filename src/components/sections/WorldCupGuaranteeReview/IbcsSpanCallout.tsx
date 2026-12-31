@@ -32,7 +32,7 @@ export const IbcsSpanCalloutSvg: React.FC<IbcsSpanCalloutProps> = ({
   railY,
   label,
   color = "#1a365d",
-  fontSize = 12,
+  fontSize = 13,
 }) => {
   if (
     !Number.isFinite(x1) ||

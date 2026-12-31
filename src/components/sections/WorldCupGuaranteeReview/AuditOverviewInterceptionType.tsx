@@ -277,7 +277,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                           x={Number(x) + Number(width) + 8}
                           y={Number(y) + Number(height) / 2 + 4}
                           fill={row.top3 ? chartColors.blue : chartColors.ink}
-                          fontSize={12.5}
+                          fontSize={13}
                           fontWeight={row.top3 ? 700 : 500}
                           fontFamily="var(--font-sans, sans-serif)"
                         >
@@ -447,7 +447,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
             </tfoot>
           </table>
           </ReportTableFrame>
-          <p className="text-[12.5px] sm:text-[13px] text-[#66635e] leading-[1.6]">
+          <p className="text-[13px] text-[#66635e] leading-[1.6]">
             注：Q1、Q4 分站点数据待补充；当前各类型拆分暂按 Q3 口径列示，后续可同步切换为 Q1–Q4 完整数据。各分项占比因四舍五入可能与合计存在 0.01 尾差。
           </p>
         </div>

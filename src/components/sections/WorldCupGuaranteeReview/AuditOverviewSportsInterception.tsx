@@ -179,7 +179,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
               <div className="col-span-5 sm:col-span-4 text-right text-[14px] whitespace-nowrap">
                 <span className="text-[#52504c]">{item.q2.toFixed(2)}%</span>
                 <span className="mx-1 text-[#52504c]">→</span>
-                <strong className="font-bold text-[#141413]">{item.q3.toFixed(2)}%</strong>
+                <strong className="font-semibold text-[#141413]">{item.q3.toFixed(2)}%</strong>
                 <span
                   className={`ml-2 font-semibold ${
                     item.positive ? "text-[#1a365d]" : "text-[#52504c]"
@@ -193,7 +193,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         })}
       </div>
 
-      <div className="grid grid-cols-12 items-center gap-3 text-[12.5px] text-[#52504c] tabular-nums pt-1">
+      <div className="grid grid-cols-12 items-center gap-3 text-[13px] text-[#52504c] tabular-nums pt-1">
         <div className="col-span-2">区间标尺</div>
         <div className="col-span-5 sm:col-span-6 flex justify-between">
           <span>5.4%</span>
@@ -582,7 +582,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             </table>
           </ReportTableFrame>
 
-          <p className="text-[12.5px] text-[#66635e] leading-[1.6] tabular-nums">
+          <p className="text-[13px] text-[#66635e] leading-[1.6] tabular-nums">
             注：26 Q3 为实绩明细；26 Q1、Q2、Q4 为参照 Q3 结构与季度趋势生成的参考数据，待替换为最新分季明细。各分项因四舍五入可能与合计存在 0.01 尾差。
           </p>
         </div>

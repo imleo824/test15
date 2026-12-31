@@ -50,7 +50,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "人工复审系统功能已[[正式上线]]，双人核验与挂起复核链路已打通，待[[逐步开展试运营]]。",
+          summary: "主要优化[[提质与信息安全]]：人工复审功能已[[正式上线]]，双人核验与挂起复核已就绪，待[[逐步开展试运营]]，在放款前拦住漏放与违规出款。",
           points: [],
         }}
       />
@@ -147,7 +147,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               <text x="68" y="147" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 03 初审通过
               </text>
-              <text x="68" y="168" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="68" y="168" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 初审单边放行
               </text>
 
@@ -164,7 +164,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               <text x="248" y="147" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 复审策略
               </text>
-              <text x="248" y="167" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="248" y="167" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 双维策略动态判
               </text>
 
@@ -178,33 +178,33 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               {/* 主干：转复审 -> 04 人工复审 */}
               <line x1="318" y1="152" x2="386" y2="152" stroke="#1a365d" strokeWidth="1" />
               <polygon points="385,148.8 392,152 385,155.2" fill="#1a365d" />
-              <text x="355" y="141" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="355" y="141" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 转复审
               </text>
 
               {/* 04 人工复审后台工单交叉核验 (x=392..592, y=110..194, cy=152) */}
               <rect x="392" y="110" width="200" height="84" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-              <text x="492" y="135" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="492" y="135" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 04 人工复审
               </text>
               <text x="492" y="157" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 初审人 ≠ 复审人
               </text>
-              <text x="492" y="177" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="492" y="177" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 全程留痕可追溯
               </text>
 
               {/* 04 复审 -> 通过（出款放行） */}
               <path d="M 492 110 V 64 H 954" fill="none" stroke="#1a365d" strokeWidth="1" />
               <polygon points="953,60.8 960,64 953,67.2" fill="#1a365d" />
-              <text x="508" y="54" textAnchor="start" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="508" y="54" textAnchor="start" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 复审通过
               </text>
 
               {/* 04 复审 -> 挂起（水平同轴 cy=152） */}
               <line x1="592" y1="152" x2="682" y2="152" stroke="#141413" strokeWidth="1" />
               <polygon points="681,148.8 688,152 681,155.2" fill="#141413" />
-              <text x="640" y="141" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="640" y="141" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 挂起
               </text>
 
@@ -213,24 +213,24 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               <text x="758" y="147" textAnchor="middle" fill="#1a365d" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 挂起
               </text>
-              <text x="758" y="168" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="758" y="168" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 二次复核裁定
               </text>
 
               {/* 挂起 -> 通过 */}
               <path d="M 758 118 V 94 H 954" fill="none" stroke="#1a365d" strokeWidth="1" />
               <polygon points="953,90.8 960,94 953,97.2" fill="#1a365d" />
-              <text x="891" y="84" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="891" y="84" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 通过
               </text>
 
               {/* 挂起 -> 拒绝 */}
               <path d="M 758 186 V 212 H 954" fill="none" stroke="#141413" strokeWidth="1" />
               <polygon points="953,208.8 960,212 953,215.2" fill="#141413" />
-              <text x="891" y="202" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="891" y="202" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 拒绝
               </text>
-              <text x="891" y="232" textAnchor="middle" fill="#52504c" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+              <text x="891" y="232" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
                 同步质检考核与复盘
               </text>
 
@@ -247,7 +247,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               <text x="1036" y="207" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 拒绝
               </text>
-              <text x="1036" y="227" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1036" y="227" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 放款前截停 · 降损
               </text>
             </svg>
@@ -298,7 +298,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             {/* 柱 01：事后质检（最矮 · 过去） */}
             <div className="lg:min-h-[178px] bg-[#f5f3ef] border-t-2 border-t-[#78736a] border-x border-x-[#d6d3cc] p-5 flex flex-col justify-between gap-4">
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between gap-2 text-[12px] font-semibold text-[#52504c]">
+                <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-[#52504c]">
                   <span>阶段 01 · 过去</span>
                   <span>已经损失</span>
                 </div>
@@ -309,14 +309,14 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   放款后再追查异常
                 </p>
               </div>
-              <div className="pt-2.5 border-t border-[#d6d3cc] space-y-1.5 text-[12.5px]">
+              <div className="pt-2.5 border-t border-[#d6d3cc] space-y-1.5 text-[13px]">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[#66635e]">人力环节</span>
                   <span className="font-medium text-[#52504c]">事后抽查</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[#66635e]">驱动主体</span>
-                  <strong className="font-bold text-[#52504c]">人工质检</strong>
+                  <strong className="font-semibold text-[#52504c]">人工质检</strong>
                 </div>
               </div>
             </div>
@@ -336,7 +336,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             {/* 柱 02：事前复审 + 事后质检（居中 · 当前） */}
             <div className="lg:min-h-[228px] bg-[#fcfcfb] border-t-2 border-t-[#1a365d] border-x border-x-[#1a365d]/45 p-5 flex flex-col justify-between gap-4">
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between gap-2 text-[12px] font-semibold text-[#1a365d]">
+                <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-[#1a365d]">
                   <span>阶段 02 · 当前</span>
                   <span>挽回损失</span>
                 </div>
@@ -347,21 +347,21 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   放款前二次复审拦截，放款后同步事后质检
                 </p>
               </div>
-              <div className="pt-2.5 border-t border-[#d6d3cc] space-y-1.5 text-[12.5px]">
+              <div className="pt-2.5 border-t border-[#d6d3cc] space-y-1.5 text-[13px]">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[#52504c]">核心机制</span>
                   <span className="font-bold text-[#141413]">风险拦截</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[#52504c]">驱动主体</span>
-                  <strong className="font-bold text-[#1a365d]">系统策略 + 人工复审</strong>
+                  <strong className="font-semibold text-[#1a365d]">系统策略 + 人工复审</strong>
                 </div>
               </div>
             </div>
 
             {/* 过渡 02 → 03（核心切换门槛：违规确认准确率 ≥ 70%） */}
             <div className="py-4 lg:py-0 lg:px-3 lg:pb-12 flex flex-col items-center justify-center text-center gap-1">
-              <span className="text-[12px] font-semibold tracking-[0.04em] text-[#1a365d]">
+              <span className="text-[13px] font-semibold tracking-[0.04em] text-[#1a365d]">
                 02 → 03 切换条件
               </span>
               <div className="text-[30px] sm:text-[32px] font-bold text-[#1a365d] leading-none tracking-tight pt-0.5">
@@ -383,7 +383,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             {/* 柱 03：事前拦截（最高 · 长期目标） */}
             <div className="lg:min-h-[282px] bg-[#f6f8fb] border-t-2 border-t-[#1a365d] border-x border-x-[#d6dde8] p-5 flex flex-col justify-between gap-4">
               <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2 text-[12px] font-semibold text-[#1a365d]">
+                <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-[#1a365d]">
                   <span>阶段 03 · 长期目标</span>
                   <span>挽回损失 · 提升人效</span>
                 </div>
@@ -391,10 +391,10 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   事前拦截
                 </div>
                 <p className="text-[13.5px] text-[#262523] leading-[1.58]">
-                  系统<strong className="font-bold text-[#141413]">强制挂起</strong>，转交<strong className="font-bold text-[#141413]">高级别角色</strong>处理
+                  系统<strong className="font-semibold text-[#141413]">强制挂起</strong>，转交<strong className="font-semibold text-[#141413]">高级别角色</strong>处理
                 </p>
               </div>
-              <div className="pt-2.5 border-t border-[#d6dde8] space-y-1.5 text-[12.5px]">
+              <div className="pt-2.5 border-t border-[#d6dde8] space-y-1.5 text-[13px]">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[#52504c]">减少投入</span>
                   <span className="font-semibold text-[#141413]">释放事后质检与人工复审</span>
@@ -405,7 +405,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                 </div>
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[#52504c]">驱动主体</span>
-                  <strong className="font-bold text-[#1a365d]">系统策略</strong>
+                  <strong className="font-semibold text-[#1a365d]">系统策略</strong>
                 </div>
               </div>
             </div>

@@ -123,7 +123,7 @@ const renderQuarterCell = (
     <td className="text-right px-2.5 align-top whitespace-nowrap">
       <div className={`text-[13.5px] leading-snug ${primaryColor}`}>{val.primary}</div>
       {val.secondary && (
-        <div className="text-[12px] leading-snug text-[#66635e] mt-0.5">{val.secondary}</div>
+        <div className="text-[13px] leading-snug text-[#66635e] mt-0.5">{val.secondary}</div>
       )}
     </td>
   );
@@ -167,7 +167,7 @@ export const InternalControlSection: React.FC = () => {
           title="L3.1 敏感信息监控"
           rightContent={
             <div className="flex items-center gap-3 flex-wrap justify-end">
-              <span className="text-[12px] font-medium text-[#66635e] whitespace-nowrap">
+              <span className="text-[13px] font-medium text-[#66635e] whitespace-nowrap">
                 敏感组 · 每日巡检
               </span>
               <SectionTrail nodes={L3_CONTROL_NODES} currentIndex={0} />
@@ -204,7 +204,7 @@ export const InternalControlSection: React.FC = () => {
                 >
                   <td className="align-top whitespace-nowrap font-semibold text-[#141413]">
                     <div>{row.item}</div>
-                    <div className="text-[12px] font-normal text-[#78736a] mt-0.5">
+                    <div className="text-[13px] font-normal text-[#78736a] mt-0.5">
                       {row.group}
                     </div>
                   </td>
@@ -221,7 +221,7 @@ export const InternalControlSection: React.FC = () => {
           </table>
         </ReportTableFrame>
 
-        <p className="text-[12.5px] text-[#66635e] leading-[1.6] tabular-nums">
+        <p className="text-[13px] text-[#66635e] leading-[1.6] tabular-nums">
           注：按信息暴露、红利操作、变更登录三类分组列示；暂无分季数据的条目暂标注「待补录」。
         </p>
       </div>
@@ -232,7 +232,7 @@ export const InternalControlSection: React.FC = () => {
           title="L3.2 稽查违规监控"
           rightContent={
             <div className="flex items-center gap-3 flex-wrap justify-end">
-              <span className="text-[12px] font-medium text-[#66635e] whitespace-nowrap">
+              <span className="text-[13px] font-medium text-[#66635e] whitespace-nowrap">
                 稽查组 · 日常监控
               </span>
               <SectionTrail nodes={L3_CONTROL_NODES} currentIndex={1} />
@@ -297,7 +297,7 @@ export const InternalControlSection: React.FC = () => {
             </table>
           </ReportTableFrame>
 
-          <p className="text-[12.5px] text-[#66635e] leading-[1.6] tabular-nums">
+          <p className="text-[13px] text-[#66635e] leading-[1.6] tabular-nums">
             * Q1–Q4 分季明细暂为示例拆分（合计严格对齐全年核定 {SECURITY_METRICS.totalPunishedPeople} 人 / {SECURITY_METRICS.totalRecoveryU}），待正式分季台账替换。
           </p>
         </div>
@@ -307,7 +307,7 @@ export const InternalControlSection: React.FC = () => {
           <ReportSubmoduleHeader
             title="日常稽查项目对照"
             rightContent={
-              <span className="text-[12px] font-medium text-[#66635e] tabular-nums">
+              <span className="text-[13px] font-medium text-[#66635e] tabular-nums">
                 共 {newAuditRows.length + baselineAuditRows.length} 项 · {newAuditRows.length} 项年内新增 · {baselineAuditRows.length} 项常规巡检
               </span>
             }

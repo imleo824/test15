@@ -26,7 +26,7 @@ export const AgentDispatchExhibit: React.FC = () => {
             <text x="80" y="55" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               代理佣金单入口
             </text>
-            <text x="80" y="77" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+            <text x="80" y="77" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
               AG_xxx 待审订单
             </text>
 
@@ -36,19 +36,19 @@ export const AgentDispatchExhibit: React.FC = () => {
 
             {/* 节点 1：连审隔离 */}
             <rect x="201" y="16" width="214" height="92" fill="#f5f3ef" stroke="#141413" strokeWidth="1" />
-            <text x="308" y="39" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="308" y="39" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               01 · 连审隔离
             </text>
-            <text x="308" y="61" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="308" y="61" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               自动屏蔽上期经办人
             </text>
             {/* 迷你示意：跳过甲 */}
             <rect x="225" y="73" width="54" height="22" fill="#fcfcfb" stroke="#66635e" strokeWidth="1" strokeDasharray="3 2" />
             <line x1="229" y1="92" x2="275" y2="76" stroke="#66635e" strokeWidth="1" />
-            <text x="252" y="88" textAnchor="middle" fill="#66635e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+            <text x="252" y="88" textAnchor="middle" fill="#66635e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
               甲 跳过
             </text>
-            <text x="296" y="88" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+            <text x="296" y="88" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
               保留 → 乙 / 丙 / 丁
             </text>
 
@@ -58,23 +58,23 @@ export const AgentDispatchExhibit: React.FC = () => {
 
             {/* 节点 2：合格池随机派单 */}
             <rect x="460" y="16" width="236" height="92" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" />
-            <text x="578" y="39" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="578" y="39" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               02 · 随机派单
             </text>
-            <text x="578" y="61" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="578" y="61" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               合格在岗池随机抽取
             </text>
             {/* 三个候选节点 */}
             <rect x="484" y="73" width="52" height="22" fill="#fcfcfb" stroke="#66635e" strokeWidth="1" />
-            <text x="510" y="88" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+            <text x="510" y="88" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
               专岗乙
             </text>
             <rect x="552" y="73" width="52" height="22" fill="#1a365d" stroke="#1a365d" strokeWidth="1" />
-            <text x="578" y="88" textAnchor="middle" fill="#fcfcfb" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="578" y="88" textAnchor="middle" fill="#fcfcfb" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               专岗丙
             </text>
             <rect x="620" y="73" width="52" height="22" fill="#fcfcfb" stroke="#66635e" strokeWidth="1" />
-            <text x="646" y="88" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+            <text x="646" y="88" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
               专岗丁
             </text>
 
@@ -87,27 +87,27 @@ export const AgentDispatchExhibit: React.FC = () => {
             <text x="849.5" y="55" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               进入 03 人工初审队列
             </text>
-            <text x="849.5" y="77" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+            <text x="849.5" y="77" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
               初始派单轨迹自动记录
             </text>
 
             {/* 下方异常改派支路 */}
             <path d="M 849.5 96 V 158 H 768" fill="none" stroke="#52504c" strokeWidth="1" strokeDasharray="4 3" />
             <polygon points="771,154.5 763,158 771,161.5" fill="#52504c" />
-            <text x="849.5" y="130" textAnchor="end" dx="-10" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+            <text x="849.5" y="130" textAnchor="end" dx="-10" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
               需改派
             </text>
 
             {/* 03 修改留痕长条 */}
             <rect x="201" y="130" width="562" height="56" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-            <text x="223" y="154" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="223" y="154" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               03 · 修改留痕与权限校验
             </text>
-            <text x="223" y="174" fill="#262523" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+            <text x="223" y="174" fill="#262523" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
               仅限授权管理角色改派 · 强制填写原因 · 同步留痕：原审核人 / 新审核人 / 修改人 / 时间
             </text>
             <line x1="201" y1="158" x2="80" y2="158" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 3" />
-            <text x="140" y="150" textAnchor="middle" fill="#66635e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+            <text x="140" y="150" textAnchor="middle" fill="#66635e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
               全程可追溯
             </text>
             <path d="M 80 158 V 102" fill="none" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 3" />
@@ -153,7 +153,7 @@ export const AgentManualAuditExhibit: React.FC = () => {
           <div className="py-4 sm:py-5 grid grid-cols-1 lg:grid-cols-[136px_minmax(0,1fr)] gap-4 lg:gap-6 items-center">
             <div>
               <div className="text-[13.5px] font-semibold text-[#52504c]">改造前</div>
-              <div className="text-[12px] text-[#66635e] mt-0.5">线下拼接 · 导表</div>
+              <div className="text-[13px] text-[#66635e] mt-0.5">线下拼接 · 导表</div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] gap-2 sm:gap-2.5 items-center">
               {[
@@ -165,7 +165,7 @@ export const AgentManualAuditExhibit: React.FC = () => {
                 <React.Fragment key={node.title}>
                   <div className="border border-dashed border-[#66635e] bg-[#f5f3ef] px-3 py-2.5 text-center sm:text-left">
                     <div className="text-[13.5px] font-semibold text-[#52504c]">{node.title}</div>
-                    <div className="text-[12px] text-[#66635e] mt-0.5">{node.sub}</div>
+                    <div className="text-[13px] text-[#66635e] mt-0.5">{node.sub}</div>
                   </div>
                   {i < arr.length - 1 && (
                     <span className="hidden sm:inline text-[#66635e] text-[13px] text-center" aria-hidden="true">
@@ -181,17 +181,17 @@ export const AgentManualAuditExhibit: React.FC = () => {
           <div className="py-4 sm:py-5 grid grid-cols-1 lg:grid-cols-[136px_minmax(0,1fr)] gap-4 lg:gap-6 items-center">
             <div>
               <div className="text-[13.5px] font-semibold text-[#1a365d]">改造后</div>
-              <div className="text-[12px] text-[#52504c] mt-0.5">线上完成 · 直查</div>
+              <div className="text-[13px] text-[#52504c] mt-0.5">线上完成 · 直查</div>
             </div>
             <div className="border border-[#1a365d] bg-[#f6f8fb] px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
                 <div className="text-[14px] font-bold text-[#1a365d]">线上统一审单工作台</div>
-                <div className="text-[12.5px] text-[#262523] mt-0.5">
+                <div className="text-[13px] text-[#262523] mt-0.5">
                   01 下级风控明细页内直录 · 02 核验原始数据同屏直查
                 </div>
               </div>
-              <span className="text-[12px] font-semibold text-[#1a365d] whitespace-nowrap">
-                告别 Excel 补数与月底汇总
+              <span className="text-[13px] font-semibold text-[#1a365d] whitespace-nowrap">
+                不再导表补数与月底汇总
               </span>
             </div>
           </div>
@@ -223,19 +223,19 @@ export const AgentWarningGateExhibit: React.FC = () => {
           >
             {/* 输入一 */}
             <rect x="4" y="16" width="244" height="58" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" />
-            <text x="126" y="39" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="126" y="39" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               输入一 · 系统侧
             </text>
-            <text x="126" y="60" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="126" y="60" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               02 云盾审核结果
             </text>
 
             {/* 输入二 */}
             <rect x="4" y="96" width="244" height="58" fill="#f5f3ef" stroke="#141413" strokeWidth="1" />
-            <text x="126" y="119" textAnchor="middle" fill="#52504c" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="126" y="119" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               输入二 · 人工侧
             </text>
-            <text x="126" y="140" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="126" y="140" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               03 人工审核结果
             </text>
 
@@ -249,28 +249,28 @@ export const AgentWarningGateExhibit: React.FC = () => {
             <text x="442" y="79" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               逐单偏差比对
             </text>
-            <text x="442" y="102" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+            <text x="442" y="102" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
               识别「系统判高危后人工却放行」
             </text>
 
             {/* 出口 1：触发人工复审（待 02 系统审核达标后启动） */}
             <path d="M 544 85 H 596 V 53 H 647" fill="none" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
             <polygon points="644,49.5 652,53 644,56.5" fill="#1a365d" />
-            <text x="622" y="44" textAnchor="middle" fill="#1a365d" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <text x="622" y="44" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               异常审核
             </text>
             <rect x="652" y="22" width="304" height="62" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" strokeDasharray="5 3" />
             <text x="804" y="48" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               标记异常 → 人工复审队列
             </text>
-            <text x="804" y="69" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+            <text x="804" y="69" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
               02 系统审核达标后即可启动人工复审
             </text>
 
             {/* 出口 2：一致结案 */}
             <path d="M 544 85 H 596 V 121 H 647" fill="none" stroke="#66635e" strokeWidth="1" />
             <polygon points="644,117.5 652,121 644,124.5" fill="#66635e" />
-            <text x="622" y="137" textAnchor="middle" fill="#52504c" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <text x="622" y="137" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               判定一致
             </text>
             <rect x="652" y="96" width="304" height="50" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
@@ -281,7 +281,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
             {/* 底部反馈闭环 */}
             <path d="M 442 121 V 176 H 126 V 80" fill="none" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 3" />
             <polygon points="122.5,82 126,74 129.5,82" fill="#66635e" />
-            <text x="284" y="170" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+            <text x="284" y="170" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
               偏差样本持续回流，校准 02 系统审核特征权重与阈值
             </text>
           </svg>

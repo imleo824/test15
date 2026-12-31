@@ -255,7 +255,7 @@ const DimensionTitleRow: React.FC<{
   index: string;
   title: string;
 }> = ({ index, title }) => (
-  <div className="mb-1.5 flex items-center justify-between gap-2 text-[13.5px] font-bold text-[#141413] leading-[1.35]">
+  <div className="mb-1.5 flex items-center justify-between gap-2 text-[13.5px] font-semibold text-[#141413] leading-[1.35]">
     <div className="flex items-center gap-2.5 min-w-0">
       <span>
         <span className="text-[#1a365d] mr-1.5">{index}</span>
@@ -283,7 +283,7 @@ export const CloudShieldReportSection: React.FC<{
         <div className="w-full max-w-[380px] select-none">
           <div className="w-full border border-[#141413] bg-[#fcfcfb]">
             <div className="px-4 py-2.5 border-b border-[#ebe8e1] bg-[#f5f3ef] flex items-center justify-between gap-2">
-              <span className="text-[13px] font-bold text-[#141413]">
+              <span className="text-[13px] font-semibold text-[#141413]">
                 核验确认
               </span>
               <span aria-hidden="true" className="p-0.5 text-[#52504c]">
@@ -298,10 +298,10 @@ export const CloudShieldReportSection: React.FC<{
             </div>
 
             <div className="px-4 py-2.5 border-t border-[#ebe8e1] bg-[#f5f3ef] flex items-center justify-end gap-2">
-              <span className="px-3 py-1.5 text-[12px] font-medium text-[#52504c] border border-[#d6d3cc] bg-[#fcfcfb] whitespace-nowrap">
+              <span className="px-3 py-1.5 text-[13px] font-medium text-[#52504c] border border-[#d6d3cc] bg-[#fcfcfb] whitespace-nowrap">
                 取消
               </span>
-              <span className="px-3.5 py-1.5 text-[12px] font-semibold text-[#fcfcfb] bg-[#1a365d] whitespace-nowrap">
+              <span className="px-3.5 py-1.5 text-[13px] font-semibold text-[#fcfcfb] bg-[#1a365d] whitespace-nowrap">
                 确认通过
               </span>
             </div>
@@ -309,11 +309,11 @@ export const CloudShieldReportSection: React.FC<{
         </div>
 
         <div className="border border-[#d6dde8] border-t-2 border-t-[#1a365d] bg-[#f6f8fb] px-4 sm:px-5 py-3.5 space-y-1.5">
-          <div className="text-[13px] font-bold text-[#1a365d]">
+          <div className="text-[13px] font-semibold text-[#1a365d]">
             后续人工审核操作标准
           </div>
           <p className="text-[13px] text-[#52504c] leading-[1.68]">
-            该核验确认弹窗为后续人工审单的<strong className="font-bold text-[#141413]">强制必经卡点</strong>：审核员须对照下方《会员云盾报告》<strong className="font-bold text-[#141413]">逐项核验 7 大维度并勾选留痕</strong>，确认无误后方可点击放行，以此统一人工审核标准，杜绝跳步、漏检与不规范操作。
+            该核验确认弹窗为后续人工审单的<strong className="font-semibold text-[#141413]">强制必经卡点</strong>：审核员须对照下方《会员云盾报告》<strong className="font-semibold text-[#141413]">逐项核验 7 大维度并勾选留痕</strong>，确认无误后方可点击放行，以此统一审核标准，减少跳步、漏检与不规范操作。
           </p>
         </div>
       </div>
@@ -326,7 +326,7 @@ export const CloudShieldReportSection: React.FC<{
             <span className="text-[13.5px] text-[#52504c]">样张示例</span>
           </div>
           <div className="text-[13px] sm:text-[13.5px] text-[#52504c]">
-            左侧 <strong className="font-bold text-[#141413]">7 大维度</strong>同页汇总 · 逐项勾选核验
+            左侧 <strong className="font-semibold text-[#141413]">7 大维度</strong>同页汇总 · 逐项勾选核验
           </div>
         </div>
 
@@ -360,46 +360,46 @@ export const CloudShieldReportSection: React.FC<{
               <div className="border-t border-[#141413] border-b border-[#d6d3cc] divide-y divide-[#ebe8e1] text-[13px] leading-[1.42]">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-3.5 gap-y-1.5 py-2">
                   <div className="space-y-0.5">
-                    <div className="text-[#52504c] text-[12px]">会员账号</div>
+                    <div className="text-[#52504c] text-[13px]">会员账号</div>
                     <div className="font-semibold text-[#141413] whitespace-nowrap">
                       cntest289 <span className="text-[#1a365d] font-semibold ml-1">VIP 2</span>
                     </div>
                   </div>
                   <div className="space-y-0.5">
-                    <div className="text-[#52504c] text-[12px]">身份验证</div>
+                    <div className="text-[#52504c] text-[13px]">身份验证</div>
                     <div className="font-medium whitespace-nowrap">
                       <span className="text-[#1a365d]">手机通过</span>{" "}
                       <span className="text-[#141413] font-semibold">银行卡不通过</span>
                     </div>
                   </div>
                   <div className="space-y-0.5">
-                    <div className="text-[#52504c] text-[12px]">上级代理</div>
+                    <div className="text-[#52504c] text-[13px]">上级代理</div>
                     <div className="font-semibold text-[#141413]">agent008</div>
                   </div>
                   <div className="space-y-0.5">
-                    <div className="text-[#52504c] text-[12px]">主玩游戏</div>
+                    <div className="text-[#52504c] text-[13px]">主玩游戏</div>
                     <div className="font-semibold text-[#141413]">体育</div>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-3.5 gap-y-1.5 py-2">
                   <div className="space-y-0.5">
-                    <div className="text-[#52504c] text-[12px]">
+                    <div className="text-[#52504c] text-[13px]">
                       注册时间 <span className="text-[#1a365d] ml-0.5">1 年 11 月 26 天</span>
                     </div>
                     <div className="text-[#141413]">2024-12-10 14:32:18</div>
                   </div>
                   <div className="space-y-0.5">
-                    <div className="text-[#52504c] text-[12px]">
+                    <div className="text-[#52504c] text-[13px]">
                       最近登录 <span className="text-[#141413] font-semibold ml-0.5">5 天未登录</span>
                     </div>
                     <div className="text-[#141413]">2026-12-01 12:45:36</div>
                   </div>
                   <div className="space-y-0.5">
-                    <div className="text-[#52504c] text-[12px]">最近存款</div>
+                    <div className="text-[#52504c] text-[13px]">最近存款</div>
                     <div className="text-[#141413]">2026-11-30 19:28:42</div>
                   </div>
                   <div className="space-y-0.5">
-                    <div className="text-[#52504c] text-[12px]">最近提款</div>
+                    <div className="text-[#52504c] text-[13px]">最近提款</div>
                     <div className="text-[#141413]">2026-12-01 12:18:56</div>
                   </div>
                 </div>
@@ -424,7 +424,7 @@ export const CloudShieldReportSection: React.FC<{
                     <col className="w-[152px]" />
                   </colgroup>
                   <thead>
-                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[12px]">
+                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[13px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">类别</th>
                       <th className="py-1.5 px-2.5 font-semibold">明细</th>
                       <th className="py-1.5 pl-2 pr-0 font-semibold text-right whitespace-nowrap">触发时间</th>
@@ -460,7 +460,7 @@ export const CloudShieldReportSection: React.FC<{
                     <col className="w-[152px]" />
                   </colgroup>
                   <thead>
-                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[12px]">
+                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[13px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">类别</th>
                       <th className="py-1.5 px-2.5 font-semibold">明细</th>
                       <th className="py-1.5 pl-2 pr-0 font-semibold text-right whitespace-nowrap">触发时间</th>
@@ -499,7 +499,7 @@ export const CloudShieldReportSection: React.FC<{
                     <col className="w-[88px]" />
                   </colgroup>
                   <thead>
-                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[12px]">
+                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[13px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">类别</th>
                       <th className="py-1.5 px-2.5 font-semibold">指标</th>
                       <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近 7 天</th>
@@ -556,7 +556,7 @@ export const CloudShieldReportSection: React.FC<{
                     <col />
                   </colgroup>
                   <thead>
-                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[12px]">
+                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[13px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">关联类型</th>
                       <th className="py-1.5 px-2 font-semibold text-center whitespace-nowrap">与被禁用账号</th>
                       <th className="py-1.5 px-2 font-semibold text-center whitespace-nowrap">与高危标签账号</th>
@@ -601,7 +601,7 @@ export const CloudShieldReportSection: React.FC<{
                     <col className="w-[88px]" />
                   </colgroup>
                   <thead>
-                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[12px]">
+                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[13px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">类别</th>
                       <th className="py-1.5 px-2.5 font-semibold">指标</th>
                       <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近 7 天</th>
@@ -664,7 +664,7 @@ export const CloudShieldReportSection: React.FC<{
                     <col className="w-[70px]" />
                   </colgroup>
                   <thead>
-                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[12px]">
+                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[13px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">类别</th>
                       <th className="py-1.5 px-2.5 font-semibold">明细</th>
                       <th className="py-1.5 px-2 font-semibold text-right whitespace-nowrap">操作时间</th>

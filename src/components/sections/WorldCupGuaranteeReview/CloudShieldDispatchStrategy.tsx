@@ -109,7 +109,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "告别订单错配：[[高危与常规各归其位，质量与效率同步向好]]；波峰均衡消化不堆单，并[[阻断固定对接与连审隐患]]。",
+          summary: "主要优化[[降本增效、提质与信息安全]]：减少错配、波峰均衡消化不堆单，高危与常规分岗处理，同时[[阻断固定对接与连审隐患]]。",
           points: [],
         }}
       />
@@ -121,7 +121,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
             <h4>分流与五维实时派单机制</h4>
           </div>
-          <span className="text-[12.5px] sm:text-[13px] font-medium text-[#52504c] tabular-nums">
+          <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
             最新结构 · 清退外包后 100% 场地全职专岗
           </span>
         </div>
@@ -141,13 +141,13 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             {/* 左侧进单入口（跨两行垂直居中，发出分流干线） */}
             <div className="row-span-2 flex items-center relative">
               <div className="w-full border border-[#141413] bg-[#fcfcfb] px-3 py-4 text-center">
-                <div className="text-[12.5px] font-semibold text-[#52504c] leading-tight">
+                <div className="text-[13px] font-semibold text-[#52504c] leading-tight">
                   提款审单入口
                 </div>
                 <div className="text-[20px] font-bold text-[#141413] mt-1 leading-none">
                   100.0%
                 </div>
-                <div className="text-[12px] text-[#66635e] mt-1.5 leading-none">
+                <div className="text-[13px] text-[#66635e] mt-1.5 leading-none">
                   全量提款进单
                 </div>
               </div>
@@ -167,7 +167,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                 <svg width="8" height="10" viewBox="0 0 8 10" className="shrink-0 text-[#1a365d] -ml-px">
                   <polygon points="0,0 8,5 0,10" fill="currentColor" />
                 </svg>
-                <span className="absolute left-2 -top-5 text-[12px] font-bold text-[#1a365d] whitespace-nowrap">
+                <span className="absolute left-2 -top-5 text-[13px] font-semibold text-[#1a365d] whitespace-nowrap">
                   {SYSTEM_RELEASE.currentPct} 低风险
                 </span>
               </div>
@@ -197,7 +197,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                 <svg width="8" height="10" viewBox="0 0 8 10" className="shrink-0 text-[#52504c] -ml-px">
                   <polygon points="0,0 8,5 0,10" fill="currentColor" />
                 </svg>
-                <span className="absolute left-2 -top-5 text-[12px] font-bold text-[#52504c] whitespace-nowrap">
+                <span className="absolute left-2 -top-5 text-[13px] font-semibold text-[#52504c] whitespace-nowrap">
                   {SYSTEM_RELEASE.currentManualPct} 疑难/高危
                 </span>
               </div>
@@ -208,10 +208,10 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               {/* 中核：五维动态匹配引擎（订单 3 维 × 人员 2 维） */}
               <div className="border border-[#141413] bg-[#fcfcfb] flex flex-col">
                 <div className="px-4 py-2 border-b border-[#141413] bg-[#f5f3ef] flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-[13.5px] font-bold text-[#141413]">
+                  <span className="text-[13.5px] font-semibold text-[#141413]">
                     五维动态匹配策略（订单 3 维 × 人员 2 维实时匹配）
                   </span>
-                  <span className="text-[12px] font-medium text-[#1a365d]">
+                  <span className="text-[13px] font-medium text-[#1a365d]">
                     订单到来 · 找到此刻最合适的人接单
                   </span>
                 </div>
@@ -219,7 +219,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                 <div className="grid grid-cols-[minmax(0,1fr)_28px_minmax(0,1fr)] flex-1">
                   {/* 订单侧 01–03 */}
                   <div className="px-3.5 py-2.5 flex flex-col">
-                    <div className="text-[12px] font-bold text-[#1a365d] pb-1.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
+                    <div className="text-[13px] font-semibold text-[#1a365d] pb-1.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
                       <span>订单侧特征（01–03）</span>
                     </div>
                     <div className="divide-y divide-[#ebe8e1] flex-1 flex flex-col justify-between">
@@ -228,12 +228,12 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                         .map((dim) => (
                           <div key={dim.index} className="py-2.5 space-y-1">
                             <div className="flex items-baseline justify-between gap-2">
-                              <span className="text-[13px] font-bold text-[#141413]">
+                              <span className="text-[13px] font-semibold text-[#141413]">
                                 <span className="text-[#1a365d] mr-1">{dim.index}</span>
                                 {dim.name}
                               </span>
                             </div>
-                            <p className="text-[12px] text-[#52504c] leading-[1.48]">
+                            <p className="text-[13px] text-[#52504c] leading-[1.48]">
                               {highlightNumbers(dim.rule)}
                             </p>
                           </div>
@@ -251,7 +251,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
 
                   {/* 人员侧 04–05 */}
                   <div className="px-3.5 py-2.5 flex flex-col">
-                    <div className="text-[12px] font-bold text-[#141413] pb-1.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
+                    <div className="text-[13px] font-semibold text-[#141413] pb-1.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
                       <span>人员侧供给（04–05）</span>
                     </div>
                     <div className="divide-y divide-[#ebe8e1] flex-1 flex flex-col justify-between">
@@ -260,12 +260,12 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                         .map((dim) => (
                           <div key={dim.index} className="py-2.5 space-y-1">
                             <div className="flex items-baseline justify-between gap-2">
-                              <span className="text-[13px] font-bold text-[#141413]">
+                              <span className="text-[13px] font-semibold text-[#141413]">
                                 <span className="text-[#52504c] mr-1">{dim.index}</span>
                                 {dim.name}
                               </span>
                             </div>
-                            <p className="text-[12px] text-[#52504c] leading-[1.48]">
+                            <p className="text-[13px] text-[#52504c] leading-[1.48]">
                               {highlightNumbers(dim.rule)}
                             </p>
                           </div>
@@ -292,18 +292,18 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               {/* 队列去向：专审组 / 常规池 */}
               <div className="grid grid-rows-2 gap-3 h-full">
                 <div className="border border-[#141413] bg-[#fcfcfb] px-4 py-3 flex flex-col justify-center gap-1">
-                  <div className="text-[13.5px] font-bold text-[#141413] leading-snug">
+                  <div className="text-[13.5px] font-semibold text-[#141413] leading-snug">
                     体育专审组
                   </div>
-                  <div className="text-[12px] font-medium text-[#1a365d] leading-snug">
+                  <div className="text-[13px] font-medium text-[#1a365d] leading-snug">
                     合格池内随机派单
                   </div>
                 </div>
                 <div className="border border-[#d6d3cc] bg-[#fcfcfb] px-4 py-3 flex flex-col justify-center gap-1">
-                  <div className="text-[13.5px] font-bold text-[#141413] leading-snug">
+                  <div className="text-[13.5px] font-semibold text-[#141413] leading-snug">
                     常规审核组
                   </div>
-                  <div className="text-[12px] text-[#52504c] leading-snug">
+                  <div className="text-[13px] text-[#52504c] leading-snug">
                     合格池内随机派单
                   </div>
                 </div>
@@ -315,44 +315,44 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           <div className="lg:hidden space-y-3 text-[13.5px]">
             <div className="border border-[#141413] bg-[#fcfcfb] px-3.5 py-2.5 flex items-baseline justify-between gap-3">
               <span className="font-bold text-[#141413]">提款审单入口 · 100.0%</span>
-              <span className="text-[12.5px] text-[#52504c]">风控初筛分流</span>
+              <span className="text-[13px] text-[#52504c]">风控初筛分流</span>
             </div>
 
             <div className="border border-[#1a365d] bg-[#f6f8fb]/70 px-3.5 py-2.5 space-y-0.5">
               <div className="font-bold text-[#1a365d]">低风险 → 系统自动直出（单均 0.25 分）</div>
-              <div className="text-[12.5px] text-[#52504c]">规则直连场馆核验放行，免人工排队</div>
+              <div className="text-[13px] text-[#52504c]">规则直连场馆核验放行，免人工排队</div>
             </div>
 
             <div className="border border-[#141413] bg-[#fcfcfb] p-3.5 space-y-3">
               <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#ebe8e1]">
                 <span className="font-bold text-[#141413]">疑难/高危 → 五维动态匹配引擎</span>
-                <span className="text-[12px] text-[#1a365d]">找到此刻最合适的人接单</span>
+                <span className="text-[13px] text-[#1a365d]">找到此刻最合适的人接单</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <div className="text-[12px] font-bold text-[#1a365d]">订单侧特征（01–03）</div>
+                  <div className="text-[13px] font-semibold text-[#1a365d]">订单侧特征（01–03）</div>
                   {dispatchDimensions
                     .filter((d) => d.side === "订单侧")
                     .map((dim) => (
-                      <div key={dim.index} className="text-[12.5px] text-[#262523]">
+                      <div key={dim.index} className="text-[13px] text-[#262523]">
                         <span className="font-bold text-[#141413] mr-1.5">{dim.index} {dim.name}</span>
                         <span className="text-[#52504c]">{highlightNumbers(dim.rule)}</span>
                       </div>
                     ))}
                 </div>
                 <div className="space-y-1.5">
-                  <div className="text-[12px] font-bold text-[#141413]">人员侧供给（04–05）</div>
+                  <div className="text-[13px] font-semibold text-[#141413]">人员侧供给（04–05）</div>
                   {dispatchDimensions
                     .filter((d) => d.side === "人员侧")
                     .map((dim) => (
-                      <div key={dim.index} className="text-[12.5px] text-[#262523]">
+                      <div key={dim.index} className="text-[13px] text-[#262523]">
                         <span className="font-bold text-[#141413] mr-1.5">{dim.index} {dim.name}</span>
                         <span className="text-[#52504c]">{highlightNumbers(dim.rule)}</span>
                       </div>
                     ))}
                 </div>
               </div>
-              <div className="pt-2 border-t border-[#ebe8e1] grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12.5px]">
+              <div className="pt-2 border-t border-[#ebe8e1] grid grid-cols-1 sm:grid-cols-2 gap-2 text-[13px]">
                 <div className="border border-[#ebe8e1] px-2.5 py-1.5">
                   <span className="font-bold text-[#141413]">体育专审组：</span>
                   <span className="text-[#52504c]">合格池内随机派单</span>
@@ -374,7 +374,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">02</span>
             <h4>四类场景派单例子</h4>
           </div>
-          <span className="text-[12.5px] sm:text-[13px] font-medium text-[#52504c] tabular-nums">
+          <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
             以下为示意数据，方便直观理解派单逻辑
           </span>
         </div>

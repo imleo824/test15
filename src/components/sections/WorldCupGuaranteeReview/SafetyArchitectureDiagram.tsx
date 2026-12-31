@@ -129,7 +129,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
 const LAYER_BRIDGES = [
   { label: "源头卡死能查谁 → 再把分散的权限与敏感信息集中收口", tone: "ink" as const },
   { label: "后台集中管控 → 再严控流转渠道，切断群聊外泄", tone: "accent" as const },
-  { label: "流转全程留痕 → 支撑双线巡检，震慑职务违规", tone: "accent" as const },
+  { label: "流转全程留痕 → 支撑双线巡检，及时发现并追责违规", tone: "accent" as const },
 ];
 
 const TierElevationMark4: React.FC<{ activeIndex: number }> = ({ activeIndex }) => (
@@ -159,7 +159,7 @@ const LayerBridge: React.FC<{ label: string; tone: "accent" | "ink" }> = ({ labe
         </svg>
       </div>
       <div className="flex items-center justify-center lg:pl-6">
-        <span className={`text-[12.5px] font-medium whitespace-normal sm:whitespace-nowrap text-center ${textColor}`}>
+        <span className={`text-[13px] font-medium whitespace-normal sm:whitespace-nowrap text-center ${textColor}`}>
           {label}
         </span>
       </div>
@@ -177,7 +177,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
           L0–L3 分层防护架构
         </span>
         <span className="text-[13px] font-semibold text-[#1a365d]">
-          体系化防护 · 源头限查谁 · 集中防漏管 · 严防群外泄 · 盯防持权人
+          源头限查谁 · 集中防漏管 · 严防群外泄 · 盯防持权人
         </span>
       </div>
 
@@ -203,7 +203,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                 >
                   <div className="flex items-center justify-center gap-2">
                     <TierElevationMark4 activeIndex={idx} />
-                    <span className={`text-[12px] font-semibold whitespace-nowrap ${accentText}`}>
+                    <span className={`text-[13px] font-semibold whitespace-nowrap ${accentText}`}>
                       {layer.level} · {layer.tierTag}
                     </span>
                   </div>
@@ -214,11 +214,11 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                   >
                     {layer.name}
                   </div>
-                  <div className={`text-[12.5px] font-semibold whitespace-nowrap ${isAccent ? "text-[#1a365d]" : "text-[#52504c]"}`}>
+                  <div className={`text-[13px] font-semibold whitespace-nowrap ${isAccent ? "text-[#1a365d]" : "text-[#52504c]"}`}>
                     {layer.focus}
                   </div>
                   <div
-                    className={`text-[12px] font-medium whitespace-nowrap pt-0.5 ${
+                    className={`text-[13px] font-medium whitespace-nowrap pt-0.5 ${
                       isAccent ? "text-[#1a365d]/85" : "text-[#66635e]"
                     }`}
                   >
@@ -261,7 +261,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                             <span className={`text-[15px] font-bold whitespace-nowrap ${titleColorClass}`}>
                               {item.name}
                             </span>
-                            <span className={`text-[12.5px] font-bold leading-none shrink-0 tabular-nums ${refTextClass}`}>
+                            <span className={`text-[13px] font-semibold leading-none shrink-0 tabular-nums ${refTextClass}`}>
                               {item.ref}
                             </span>
                           </div>

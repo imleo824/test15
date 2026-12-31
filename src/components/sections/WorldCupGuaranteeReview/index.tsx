@@ -17,7 +17,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-0.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
           lead={highlightNumbers(
-            "先确立「[[质效优先、系统主导、平台安全、体系沉淀]]」四项理念转向，再对照全年关键指标与外部难度检验落地成色。"
+            "先确立「[[质效优先、系统主导、平台安全、规则留存]]」四项理念转向，再对照全年关键指标与外部难度检验结果。"
           )}
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.88em] align-[0.03em] leading-none">0.0</span>年度总结
@@ -106,7 +106,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
                   label: "长期目标",
                   tone: "accent",
                   content: highlightNumbers(
-                    "抬升套利成本与暴露风险，推动业务迈向「[[稳定期]]」，让套利者不敢来，将资源集中投向[[潜力与优质客户]]。"
+                    "抬升套利成本与暴露风险，推动业务进入「[[稳定期]]」，让套利者不敢来，把资源留给[[潜力与优质客户]]。"
                   ),
                 },
               ]}

@@ -241,7 +241,7 @@ const EffortQuarterlyAnnotations: React.FC = () => {
             x={rightX}
             y={ty + 4}
             fill="#1a365d"
-            fontSize={12}
+            fontSize={13}
             fontWeight={600}
             fontFamily="var(--font-sans, sans-serif)"
           >
@@ -262,7 +262,7 @@ const EffortQuarterlyAnnotations: React.FC = () => {
             x={rightX}
             y={ty + 4}
             fill="#52504c"
-            fontSize={12}
+            fontSize={13}
             fontWeight={500}
             fontFamily="var(--font-sans, sans-serif)"
           >
@@ -362,7 +362,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                   domain={[0, 2900]}
                   ticks={[0, 400, 800]}
                   allowDataOverflow
-                  tick={{ ...chartAxisTick, fontSize: 12, fontFamily: "var(--font-sans, sans-serif)" }}
+                  tick={{ ...chartAxisTick, fontSize: 13, fontFamily: "var(--font-sans, sans-serif)" }}
                   tickFormatter={(val) => (val === 0 ? "0" : `${val}w`)}
                   axisLine={false}
                   tickLine={false}
@@ -498,7 +498,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                       y={isDip ? y + 18 : y - 12}
                       textAnchor="middle"
                       {...getChartLabelStyle(item.durationVal, durationValues, { highlight: "min" })}
-                      fontSize={12}
+                      fontSize={13}
                       paintOrder="stroke fill"
                       stroke={halo}
                       strokeWidth={3.5}
@@ -596,7 +596,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                   width={48}
                   domain={[0, 3.6]}
                   ticks={[0, 1, 2, 3]}
-                  tick={{ ...chartAxisTick, fontSize: 12, fontFamily: "var(--font-sans, sans-serif)" }}
+                  tick={{ ...chartAxisTick, fontSize: 13, fontFamily: "var(--font-sans, sans-serif)" }}
                   tickFormatter={(val) => `${Number(val).toFixed(0)} e`}
                   axisLine={false}
                   tickLine={false}
