@@ -46,9 +46,9 @@ const TOC_CHAPTERS: TocChapter[] = [
         title: "重点专项",
         href: "#section-2.6",
         children: [
-          { code: "2.6.1", title: "体育专项：全新体育风控流程", href: "#section-2.6.1" },
-          { code: "2.6.2", title: "批量专项：显性与隐形的识别", href: "#section-2.6.2" },
-          { code: "2.6.3", title: "云盾报告：单页账号风险报告", href: "#section-2.6.3" },
+          { code: "2.6.1", title: "体育专项", href: "#section-2.6.1" },
+          { code: "2.6.2", title: "批量专项", href: "#section-2.6.2" },
+          { code: "2.6.3", title: "云盾报告", href: "#section-2.6.3" },
         ],
       },
     ],
@@ -68,7 +68,7 @@ const TOC_CHAPTERS: TocChapter[] = [
         title: "重点专项",
         href: "#section-3.6",
         children: [
-          { code: "3.6.1", title: "打负专项：代理打负识别模型", href: "#section-3.6.1" },
+          { code: "3.6.1", title: "打负专项", href: "#section-3.6.1" },
         ],
       },
     ],

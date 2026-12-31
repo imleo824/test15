@@ -269,8 +269,8 @@ export const AuditOverviewSportsInterception: React.FC = () => {
     <div id="section-audit-sports-interception" className="report-module-stack scroll-mt-18">
       {/* 精简指标与判据带 */}
       <div className="bg-transparent border-t border-t-[#141413] pt-5 pb-2 space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:gap-x-8 divide-[#ebe8e1] tabular-nums">
-          <div className="pb-4 md:pb-0 space-y-2">
+        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] tabular-nums">
+          <div className="pb-4 md:pb-0 md:pr-6 space-y-2">
             <div className="text-[13.5px] font-medium text-[#52504c]">全年体育拦截</div>
             <div className="text-[26px] sm:text-[30px] font-bold text-[#1a365d] leading-none tracking-tight">
               {fmtAmt(annualSummary.grandTotal)} w
@@ -279,14 +279,14 @@ export const AuditOverviewSportsInterception: React.FC = () => {
               批量打水占 {fmtPct(annualSummary.catTotals[0], annualSummary.grandTotal)}
             </div>
           </div>
-          <div className="py-4 md:py-0 space-y-2">
+          <div className="py-4 md:py-0 md:px-6 space-y-2">
             <div className="text-[13.5px] font-medium text-[#52504c]">Q3 Top 3 站点集中度</div>
             <div className="text-[26px] sm:text-[30px] font-bold text-[#141413] leading-none tracking-tight">
               59.89%
             </div>
             <div className="text-[13px] text-[#66635e]">8,306.82 w</div>
           </div>
-          <div className="pt-4 md:pt-0 space-y-2">
+          <div className="pt-4 md:pt-0 md:pl-6 space-y-2">
             <div className="text-[13.5px] font-medium text-[#52504c]">Q4 综合体育拦截率</div>
             <div className="text-[26px] sm:text-[30px] font-bold text-[#1a365d] leading-none tracking-tight">
               6.32%
@@ -317,11 +317,12 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       <div className="report-module-stack">
         <ReportSubmoduleHeader
           title="附表 · 体育拦截分类与站点明细"
+          rightContent="单位：w（万元）"
         />
 
         {/* 附表 1：26 Q1–Q4 季度分类汇总 */}
         <div>
-          <ReportTableFrame scrollHint>
+          <ReportTableFrame scrollHint wide>
             <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
               <thead>
                 <tr className="font-semibold text-[#141413]">
@@ -470,7 +471,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             </div>
           </div>
 
-          <ReportTableFrame scrollHint>
+          <ReportTableFrame scrollHint wide>
             <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
               <thead>
                 <tr className="font-semibold text-[#141413]">

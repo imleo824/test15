@@ -121,7 +121,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
             <h4>分流与五维实时派单机制</h4>
           </div>
-          <span className="text-[13px] sm:text-[14px] text-[#52504c]">
+          <span className="text-[12.5px] sm:text-[13px] font-medium text-[#52504c] tabular-nums">
             最新结构 · 清退外包后 100% 场地全职专岗
           </span>
         </div>
@@ -374,7 +374,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">02</span>
             <h4>四类场景派单例子</h4>
           </div>
-          <span className="text-[13px] sm:text-[14px] text-[#52504c]">
+          <span className="text-[12.5px] sm:text-[13px] font-medium text-[#52504c] tabular-nums">
             以下为示意数据，方便直观理解派单逻辑
           </span>
         </div>

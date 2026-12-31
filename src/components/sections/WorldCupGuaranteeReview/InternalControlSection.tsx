@@ -110,7 +110,7 @@ const renderQuarterCell = (
 ) => {
   if (!val) {
     return (
-      <td className="text-right px-2.5 align-top whitespace-nowrap text-[12px] font-normal text-[#a39f97]">
+      <td className="text-right px-2.5 align-top whitespace-nowrap text-[13px] font-normal text-[#78736a]">
         待补录
       </td>
     );

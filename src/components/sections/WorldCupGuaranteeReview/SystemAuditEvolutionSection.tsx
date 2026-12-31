@@ -93,7 +93,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
         value: `${HEADCOUNT.q1} → ${HEADCOUNT.q4} 人`,
       },
     ],
-    note: "系统分流低风险单叠加减员，推高[[单人日均承载]]。",
+    note: "通过系统出单及流程优化，实现减员与提效并行，促使[[人效大幅度提升]]。",
   },
   {
     index: "02",

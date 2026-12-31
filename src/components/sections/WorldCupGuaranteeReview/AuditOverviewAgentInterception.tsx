@@ -117,7 +117,7 @@ const AGENT_QUARTERLY_DATA = [
     reward1_pct: "25.04%",
     sprint_amt: "264.0",
     sprint_pct: "14.89%",
-    other_amt: "-",
+    other_amt: "—",
     other_pct: "0.00%",
     commission: 2423.0,
     head: 105.0,
@@ -347,9 +347,10 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       <div className="report-module-stack">
         <ReportSubmoduleHeader
           title="附表 · 代理拦截季度明细"
+          rightContent="单位：w（万元）"
         />
         <div>
-          <ReportTableFrame scrollHint>
+          <ReportTableFrame scrollHint wide>
             <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
               <thead>
                 <tr className="font-semibold text-[#141413]">

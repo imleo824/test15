@@ -213,22 +213,22 @@ export const AuditOverviewStudioInterception: React.FC = () => {
   return (
     <div id="section-audit-studio-interception" className="report-module-stack scroll-mt-18">
       {/* 开放纸面顶线三栏判据带 */}
-      <div className="border-t border-t-[#141413] pt-5 pb-2 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:gap-x-8 divide-[#ebe8e1] tabular-nums">
-        <div className="space-y-2 pb-4 sm:pb-0">
+      <div className="border-t border-t-[#141413] pt-5 pb-2 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] tabular-nums">
+        <div className="space-y-2 pb-4 sm:pb-0 sm:pr-6">
           <div className="text-[13.5px] font-medium text-[#52504c]">全年工作室拦截</div>
           <div className="text-[26px] sm:text-[30px] font-bold text-[#141413] leading-none tracking-tight">
             {fmtAmt(annualSummary.grandTotal)} w
           </div>
           <div className="text-[13px] text-[#66635e]">Q4 降至 3,920 w</div>
         </div>
-        <div className="space-y-2 py-4 sm:py-0">
+        <div className="space-y-2 py-4 sm:py-0 sm:px-6">
           <div className="text-[13.5px] font-medium text-[#52504c]">Q3 Y4 站占比</div>
           <div className="text-[26px] sm:text-[30px] font-bold text-[#1a365d] leading-none tracking-tight">
             35.92%
           </div>
           <div className="text-[13px] text-[#66635e]">1,618.01 w</div>
         </div>
-        <div className="space-y-2 pt-4 sm:pt-0">
+        <div className="space-y-2 pt-4 sm:pt-0 sm:pl-6">
           <div className="text-[13.5px] font-medium text-[#52504c]">前三大套利类型占比</div>
           <div className="text-[26px] sm:text-[30px] font-bold text-[#141413] leading-none tracking-tight">
             {fmtPct(
@@ -369,6 +369,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       <div className="report-module-stack">
         <ReportSubmoduleHeader
           title="附表 · 工作室拦截季度汇总与站点分类明细"
+          rightContent="单位：w（万元）"
         />
 
         <div>

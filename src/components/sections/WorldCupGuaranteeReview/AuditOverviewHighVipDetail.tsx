@@ -268,9 +268,10 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       <div className="report-module-stack">
         <ReportSubmoduleHeader
           title="附表 · 高等级会员禁用与拦截明细"
+          rightContent="单位：人 / w（万元）"
         />
         <div>
-          <ReportTableFrame scrollHint>
+          <ReportTableFrame scrollHint wide>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
             <thead>
               <tr className="font-semibold text-[#141413]">

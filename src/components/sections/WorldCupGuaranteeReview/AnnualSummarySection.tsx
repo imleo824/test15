@@ -643,7 +643,7 @@ export const AnnualSummarySection: React.FC = () => {
                         <span className="text-[12.5px] font-semibold tracking-[0.04em] text-[#66635e] shrink-0">
                           原重心
                         </span>
-                        <span className="text-[17px] font-medium text-[#78736a] line-through decoration-[#8a867e] decoration-[1.5px] leading-snug">
+                        <span className="text-[17px] font-medium text-[#78736a] line-through decoration-[#78736a] decoration-[1.5px] leading-snug">
                           {concept.fromLabel}
                         </span>
                       </div>
@@ -738,25 +738,21 @@ export const AnnualSummarySection: React.FC = () => {
 
         {/* 外部环境与风控难度背景（验证云盾模式的复杂度前提） */}
         <div className="report-exhibit-band">
-          <div className="border-t border-t-[#141413] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 md:gap-x-8 lg:gap-x-8 items-stretch">
-            {difficultyFactors.map((item, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 items-stretch">
+            {difficultyFactors.map((item) => (
               <div
                 key={item.index}
-                className={`py-5 flex flex-col gap-3 tabular-nums ${
-                  idx > 0 ? "border-t border-[#ebe8e1]" : ""
-                } ${
-                  idx >= 2 ? "md:border-t md:border-t-[#ebe8e1]" : "md:border-t-0"
-                } lg:border-t-0`}
+                className="bg-[#f5f3ef] border border-[#d6d3cc] border-t-2 border-t-[#141413] p-4 flex flex-col gap-3 tabular-nums"
               >
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 pb-2.5 border-b border-[#ebe8e1]">
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="inline-flex items-baseline gap-1.5 text-[14px] font-semibold text-[#52504c]">
-                      <span className="font-bold text-[#66635e]">
+                    <span className="inline-flex items-baseline gap-1.5 text-[13.5px] font-semibold text-[#52504c]">
+                      <span className="font-bold text-[#1a365d]">
                         {item.index}
                       </span>
                       <span>{item.dimension}</span>
                     </span>
-                    <span className="text-[12.5px] font-medium text-[#52504c]">
+                    <span className="text-[12px] font-medium text-[#66635e]">
                       {item.tag}
                     </span>
                   </div>
@@ -878,7 +874,7 @@ export const AnnualSummarySection: React.FC = () => {
                               </div>
                             </td>
                           )}
-                          <td className="py-4 px-3 text-left text-[#262523] font-medium whitespace-nowrap">
+                          <td className="py-3 px-3 text-left text-[#262523] font-medium whitespace-nowrap">
                             <span>{m.metricName}</span>
                             <span className="ml-1.5 text-[12.5px] font-normal text-[#66635e]">
                               （{m.unit}）
@@ -895,20 +891,20 @@ export const AnnualSummarySection: React.FC = () => {
                               q4Label={m.q4SubLabel}
                             />
                           </td>
-                          <td className="py-4 px-3 text-right text-[#141413] font-semibold text-[15.5px] whitespace-nowrap">
+                          <td className="py-3 px-3 text-right text-[#141413] font-semibold text-[15.5px] whitespace-nowrap">
                             {m.deltaValue}
                           </td>
                           <td
-                            className={`py-4 px-3 text-right font-bold text-[16px] whitespace-nowrap ${
+                            className={`py-3 px-3 text-right font-bold text-[16px] whitespace-nowrap ${
                               isAnnualGood ? "text-[#1a365d]" : "text-[#52504c]"
                             }`}
                           >
                             {m.changeValue}
                           </td>
-                          <td className="border-l border-l-[#ebe8e1] py-4 pl-4 pr-3 text-right text-[#52504c] whitespace-nowrap">
+                          <td className="border-l border-l-[#ebe8e1] py-3 pl-4 pr-3 text-right text-[#52504c] whitespace-nowrap">
                             {m.q1Value}
                           </td>
-                          <td className="py-4 px-3 text-right text-[#52504c] whitespace-nowrap">
+                          <td className="py-3 px-3 text-right text-[#52504c] whitespace-nowrap">
                             <span>{m.q2Value}</span>
                             <QoqArrow
                               prev={m.values[0]}
@@ -917,39 +913,43 @@ export const AnnualSummarySection: React.FC = () => {
                               prevLabel="Q1"
                             />
                           </td>
-                          <td className="py-4 px-3 text-right text-[#52504c] whitespace-nowrap">
-                            <span className="relative inline-flex items-baseline justify-end">
-                              <span className={m.q3SubLabel ? "text-[#141413] font-semibold" : undefined}>
-                                {m.q3Value}
+                          <td className="py-3 px-3 text-right text-[#52504c] whitespace-nowrap">
+                            <div className="inline-flex flex-col items-end">
+                              <span className="inline-flex items-baseline justify-end">
+                                <span className={m.q3SubLabel ? "text-[#141413] font-semibold" : undefined}>
+                                  {m.q3Value}
+                                </span>
+                                <QoqArrow
+                                  prev={m.values[1]}
+                                  curr={m.values[2]}
+                                  goodWhen={m.goodWhen}
+                                  prevLabel="Q2"
+                                />
                               </span>
-                              <QoqArrow
-                                prev={m.values[1]}
-                                curr={m.values[2]}
-                                goodWhen={m.goodWhen}
-                                prevLabel="Q2"
-                              />
                               {m.q3SubLabel && (
-                                <span className="absolute right-0 top-full mt-1 pr-[1.2em] text-[12px] font-medium leading-none text-[#52504c] whitespace-nowrap pointer-events-none">
+                                <span className="mt-0.5 pr-[1.2em] text-[12px] font-medium leading-tight text-[#52504c] whitespace-nowrap">
                                   {m.q3SubLabel}
                                 </span>
                               )}
-                            </span>
+                            </div>
                           </td>
-                          <td className="py-4 pl-3 pr-0 text-right font-semibold text-[#141413] whitespace-nowrap">
-                            <span className="relative inline-flex items-baseline justify-end">
-                              <span>{m.q4Value}</span>
-                              <QoqArrow
-                                prev={m.values[2]}
-                                curr={m.values[3]}
-                                goodWhen={m.goodWhen}
-                                prevLabel="Q3"
-                              />
+                          <td className="py-3 pl-3 pr-0 text-right font-semibold text-[#141413] whitespace-nowrap">
+                            <div className="inline-flex flex-col items-end">
+                              <span className="inline-flex items-baseline justify-end">
+                                <span>{m.q4Value}</span>
+                                <QoqArrow
+                                  prev={m.values[2]}
+                                  curr={m.values[3]}
+                                  goodWhen={m.goodWhen}
+                                  prevLabel="Q3"
+                                />
+                              </span>
                               {m.q4SubLabel && (
-                                <span className="absolute right-0 top-full mt-1 pr-[1.2em] text-[12px] font-semibold leading-none text-[#1a365d] whitespace-nowrap pointer-events-none">
+                                <span className="mt-0.5 pr-[1.2em] text-[12px] font-semibold leading-tight text-[#1a365d] whitespace-nowrap">
                                   {m.q4SubLabel}
                                 </span>
                               )}
-                            </span>
+                            </div>
                           </td>
                         </tr>
                       );

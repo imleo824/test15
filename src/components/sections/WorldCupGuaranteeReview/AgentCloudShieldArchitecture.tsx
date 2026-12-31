@@ -208,7 +208,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
                     key={item.ref}
                     className={`border border-t-2 p-3.5 flex flex-col gap-2.5 min-w-0 ${
                       isSpecial
-                        ? "bg-[#faf9f6] border-[#d6d3cc] border-dashed border-t-[#66635e]"
+                        ? "bg-[#f5f3ef] border-[#d6d3cc] border-dashed border-t-[#66635e]"
                         : isCore
                         ? "bg-[#f6f8fb] border-[#c8d4e3] border-t-[#1a365d]"
                         : "bg-[#f5f3ef] border-[#d6d3cc] border-t-[#141413]"

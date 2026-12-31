@@ -97,7 +97,7 @@ const mobileRiskGroups = [
   {
     groupId: "revenue",
     title: "+ 收入",
-    relatedRole: "业绩",
+    relatedRole: "所有业绩岗",
     subtitle: "增量与来源结构",
     accent: false,
     items: riskObservationRows.filter((r) => r.groupId === "revenue"),
@@ -105,15 +105,15 @@ const mobileRiskGroups = [
   {
     groupId: "cost",
     title: "− 成本",
-    relatedRole: "职能",
+    relatedRole: "所有职能岗",
     subtitle: "综合成本与红利成本",
     accent: true,
     items: riskObservationRows.filter((r) => r.groupId === "cost"),
   },
   {
     groupId: "loss",
-    title: "− 经营损失",
-    relatedRole: "风控",
+    title: "− 损失",
+    relatedRole: "风控来兜底",
     subtitle: "异常损耗与口径",
     accent: true,
     items: riskObservationRows.filter((r) => r.groupId === "loss"),
@@ -127,7 +127,7 @@ const relayStations = [
     action: "设定规则与特殊例外",
     boxX: 0,
     fill: "#f5f3ef",
-    stroke: "#8a867e",
+    stroke: "#78736a",
     textColor: "#141413",
     problemTitle: "表面合理但易衍生人工配套",
     problem: "叠加例外与人工兜底后，需多层岗位协同承接。",
@@ -458,7 +458,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
       </div>
 
       {/* 独立承上启下高亮块 */}
-      <div className="my-1 border-l-[3px] border-[#1a365d] bg-[#fcfcfb] pl-5 sm:pl-6 py-2.5 space-y-3">
+      <div className="my-1 border border-[#d6dde8] border-t-2 border-t-[#1a365d] bg-[#f6f8fb] px-5 sm:px-6 py-4 space-y-3">
         <p className="text-[16px] sm:text-[17.5px] font-bold text-[#141413] leading-[1.6]">
           业务增量与回暖周期均具有不确定性，但成本是刚性且持续的——针对成本做出合理优化，就能及时兑现实际价值。因此，长期有效的方式是
           <span className="text-[#1a365d]">先聚焦降本增效，同步等待市场回暖</span>。
@@ -584,7 +584,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                       y1={120}
                       x2={centerX}
                       y2={178}
-                      stroke={st.accent ? "#1a365d" : "#b8b4ac"}
+                      stroke={st.accent ? "#1a365d" : "#c7c4bc"}
                       strokeWidth="1.2"
                       strokeOpacity={st.step === "01" || st.step === "05" ? 0.9 : 0.5}
                       strokeDasharray={st.step === "01" || st.step === "05" ? undefined : "2.5 2.5"}
@@ -674,7 +674,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                   <div
                     key={st.step}
                     className={`pt-2.5 border-t-[2px] space-y-1 ${
-                      st.accent ? "border-[#1a365d]" : "border-[#b8b4ac]"
+                      st.accent ? "border-[#1a365d]" : "border-[#c7c4bc]"
                     }`}
                   >
                     <div
@@ -702,7 +702,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                           ? "border-[#1a365d] bg-[#fcfcfb]"
                           : st.step === "01"
                           ? "border-[#c7c4bc] bg-[#f5f3ef]"
-                          : "border-[#8a867e] bg-[#fcfcfb]"
+                          : "border-[#78736a] bg-[#fcfcfb]"
                       }`}
                     >
                       <div className="flex items-baseline justify-between gap-2">
@@ -807,7 +807,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                           : isBest
                             ? "border-[#141413]/40 bg-[#fcfcfb]"
                             : isFallback
-                              ? "border-dashed border-[#c7c4bc] bg-[#f8f7f4]"
+                              ? "border-dashed border-[#c7c4bc] bg-[#f5f3ef]"
                               : "border-[#d6d3cc] bg-[#fcfcfb]"
                       }`}
                     >
@@ -855,9 +855,21 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                     {idx < evaluationPriorityRules.length - 1 && (
                       <div
                         aria-hidden="true"
-                        className="flex items-center justify-center select-none text-[18px] lg:text-[22px] font-semibold leading-none text-[#52504c] py-0.5 lg:py-0"
+                        className="flex items-center justify-center select-none text-[#66635e] py-1 lg:py-0"
                       >
-                        <span className="inline-block rotate-90 lg:rotate-0">&gt;</span>
+                        <svg
+                          viewBox="0 0 12 20"
+                          className="w-3 h-4 rotate-90 lg:rotate-0"
+                          fill="none"
+                        >
+                          <polyline
+                            points="2.5,3 9.5,10 2.5,17"
+                            stroke="currentColor"
+                            strokeWidth="1.6"
+                            strokeLinecap="square"
+                            strokeLinejoin="miter"
+                          />
+                        </svg>
                       </div>
                     )}
                   </React.Fragment>
@@ -903,12 +915,12 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                           return (
                             <div
                               key={example.before}
-                              className={`border-l-2 pl-3 pr-3 py-2.5 bg-[#f6f5f2] flex flex-col justify-between gap-1.5 text-[12.5px] leading-[1.58] ${
+                              className={`border border-t-2 px-3 py-2.5 bg-[#f5f3ef] flex flex-col justify-between gap-1.5 text-[12.5px] leading-[1.58] ${
                                 isSystem
-                                  ? "border-[#1a365d]"
+                                  ? "border-[#c8d4e3] border-t-[#1a365d]"
                                   : isWorkflow
-                                    ? "border-[#52504c]"
-                                    : "border-[#141413]"
+                                    ? "border-[#d6d3cc] border-t-[#52504c]"
+                                    : "border-[#d6d3cc] border-t-[#141413]"
                               }`}
                             >
                               <div className="grid grid-cols-[34px_minmax(0,1fr)] gap-x-2 items-baseline">

@@ -350,9 +350,10 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       <div className="report-module-stack">
         <ReportSubmoduleHeader
           title="附表 · 各站点拦截类型分布明细"
+          rightContent="单位：w（万元）"
         />
         <div className="space-y-2.5">
-          <ReportTableFrame>
+          <ReportTableFrame scrollHint wide>
           <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
             <thead>
               <tr className="text-[#141413] font-semibold">
@@ -392,14 +393,14 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                 return (
                   <tr key={idx}>
                     <td className="report-sticky-col py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">{row.site}</td>
-                    <td className="py-2.5 px-1.5 text-right text-[#8a867e]">—</td>
-                    <td className="py-2.5 pl-1.5 pr-4 text-right text-[#8a867e]">—</td>
+                    <td className="py-2.5 px-1.5 text-right text-[#78736a]">—</td>
+                    <td className="py-2.5 pl-1.5 pr-4 text-right text-[#78736a]">—</td>
                     <td className="py-2.5 px-1.5 text-right text-[#262523]">{row.q2_amt}</td>
                     <td className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">{row.q2_pct}</td>
                     <td className="py-2.5 px-1.5 text-right font-semibold text-[#141413]">{row.q3_amt}</td>
                     <td className="py-2.5 pl-1.5 pr-4 text-right font-semibold text-[#141413]">{row.q3_pct}</td>
-                    <td className="py-2.5 px-1.5 text-right text-[#8a867e]">—</td>
-                    <td className="py-2.5 pl-1.5 pr-4 text-right text-[#8a867e]">—</td>
+                    <td className="py-2.5 px-1.5 text-right text-[#78736a]">—</td>
+                    <td className="py-2.5 pl-1.5 pr-4 text-right text-[#78736a]">—</td>
                     <td className={`py-2.5 px-1.5 text-right ${isMainAgent ? "font-semibold text-[#1a365d]" : "text-[#262523]"}`}>{row.agent_amt}</td>
                     <td className={`py-2.5 pl-1.5 pr-4 text-right ${isMainAgent ? "font-semibold text-[#1a365d]" : "text-[#52504c]"}`}>{row.agent_pct}</td>
                     <td className={`py-2.5 px-1.5 text-right ${isMainSports ? "font-semibold text-[#141413]" : "text-[#262523]"}`}>{row.sports_amt}</td>
@@ -415,14 +416,14 @@ export const AuditOverviewInterceptionType: React.FC = () => {
             <tfoot className="font-semibold tabular-nums">
               <tr className="bg-transparent">
                 <td className="report-sticky-col py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">合计</td>
-                <td className="py-2.5 px-1.5 text-right text-[#8a867e] font-normal">待补</td>
-                <td className="py-2.5 pl-1.5 pr-4 text-right text-[#8a867e] font-normal">—</td>
+                <td className="py-2.5 px-1.5 text-right text-[#78736a] font-normal">待补</td>
+                <td className="py-2.5 pl-1.5 pr-4 text-right text-[#78736a] font-normal">—</td>
                 <td className="py-2.5 px-1.5 text-right text-[#262523]">27,233.47</td>
                 <td className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">100%</td>
                 <td className="py-2.5 px-1.5 text-right font-semibold text-[#141413]">29,765.92</td>
                 <td className="py-2.5 pl-1.5 pr-4 text-right font-semibold text-[#141413]">100%</td>
                 <td className="py-2.5 px-1.5 text-right text-[#1a365d] font-normal">待补</td>
-                <td className="py-2.5 pl-1.5 pr-4 text-right text-[#8a867e] font-normal">—</td>
+                <td className="py-2.5 pl-1.5 pr-4 text-right text-[#78736a] font-normal">—</td>
                 <td className="py-2.5 px-1.5 text-right text-[#262523]">5,854.86</td>
                 <td className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">100%</td>
                 <td className="py-2.5 px-1.5 text-right text-[#141413]">13,870.01</td>
@@ -434,10 +435,10 @@ export const AuditOverviewInterceptionType: React.FC = () => {
               </tr>
               <tr className="bg-transparent font-semibold">
                 <td className="report-sticky-col py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">占总计比</td>
-                <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right text-[#8a867e] font-normal">—</td>
+                <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right text-[#78736a] font-normal">—</td>
                 <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">100%</td>
                 <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right font-semibold text-[#1a365d]">100%</td>
-                <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right text-[#8a867e] font-normal">—</td>
+                <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right text-[#78736a] font-normal">—</td>
                 <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right text-[#262523]">19.67%</td>
                 <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right font-bold text-[#1a365d]">46.60%</td>
                 <td colSpan={2} className="py-2.5 pl-1.5 pr-4 text-right text-[#262523]">12.49%</td>

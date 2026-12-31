@@ -93,7 +93,7 @@ export const PermissionModeStrategyBlock: React.FC = () => (
           className={`border border-t-2 px-4 py-3.5 flex flex-col justify-between gap-2 ${
             isPilot
               ? "border-[#c8d4e3] border-t-[#1a365d] bg-[#f6f8fb]"
-              : "border-[#d6d3cc] border-t-[#8a867e] border-dashed bg-[#faf9f6]"
+              : "border-[#c7c4bc] border-t-[#78736a] border-dashed bg-[#f5f3ef]"
           }`}
         >
           <div className="space-y-1">
@@ -209,7 +209,7 @@ export const PermissionStructureSection: React.FC = () => {
                     <span className="absolute top-[16px] right-[38px] left-1/2 h-px -translate-y-1/2 bg-[#1a365d]" />
                     {/* 横线上的简洁示意标签（自适应任意宽度居中） */}
                     <div className="absolute top-[16px] left-1/2 right-[38px] -translate-y-1/2 flex items-center justify-center">
-                      <span className="bg-[#f5f3ef]/95 px-1.5 text-[11.5px] font-semibold text-[#1a365d] whitespace-nowrap leading-none">
+                      <span className="bg-[#f5f3ef]/95 px-1.5 text-[12px] font-semibold text-[#1a365d] whitespace-nowrap leading-none">
                         触发拦截
                       </span>
                     </div>

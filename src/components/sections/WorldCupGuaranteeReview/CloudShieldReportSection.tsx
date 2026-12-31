@@ -241,9 +241,9 @@ const MarginCallout: React.FC<{
       {/* 气泡左侧尖角 */}
       <span
         aria-hidden="true"
-        className="hidden lg:block w-2 h-2 shrink-0 mt-[14.5px] -mr-[4.5px] rotate-45 bg-[#ffffff] border-l border-b border-[#1a365d]/40 z-10"
+        className="hidden lg:block w-2 h-2 shrink-0 mt-[14.5px] -mr-[4.5px] rotate-45 bg-[#fcfcfb] border-l border-b border-[#c8d4e3] z-10"
       />
-      <div className="flex-1 min-w-0 border border-[#1a365d]/40 bg-[#ffffff] px-3.5 py-2">
+      <div className="flex-1 min-w-0 border border-[#c8d4e3] bg-[#fcfcfb] px-3.5 py-2">
         <div className="text-[14px] font-bold text-[#1a365d] leading-[1.35]">{title}</div>
         <div className="mt-0.5 text-[13px] font-medium text-[#141413] leading-[1.45]">{hint}</div>
       </div>
@@ -281,8 +281,8 @@ export const CloudShieldReportSection: React.FC<{
       {/* 说明下方、报告上方：左侧确认通过弹窗示意 + 右侧人工审核操作标准说明 */}
       <div className="w-full max-w-[1140px] mx-auto grid grid-cols-1 lg:grid-cols-[380px_minmax(0,1fr)] gap-4 lg:gap-7 items-center pt-1 pb-2 tabular-nums">
         <div className="w-full max-w-[380px] select-none">
-          <div className="w-full border border-[#141413] bg-[#ffffff]">
-            <div className="px-4 py-2.5 border-b border-[#ebe8e1] bg-[#faf9f6] flex items-center justify-between gap-2">
+          <div className="w-full border border-[#141413] bg-[#fcfcfb]">
+            <div className="px-4 py-2.5 border-b border-[#ebe8e1] bg-[#f5f3ef] flex items-center justify-between gap-2">
               <span className="text-[13px] font-bold text-[#141413]">
                 核验确认
               </span>
@@ -297,8 +297,8 @@ export const CloudShieldReportSection: React.FC<{
               </p>
             </div>
 
-            <div className="px-4 py-2.5 border-t border-[#ebe8e1] bg-[#faf9f6] flex items-center justify-end gap-2">
-              <span className="px-3 py-1.5 text-[12px] font-medium text-[#52504c] border border-[#d6d3cc] bg-[#ffffff] whitespace-nowrap">
+            <div className="px-4 py-2.5 border-t border-[#ebe8e1] bg-[#f5f3ef] flex items-center justify-end gap-2">
+              <span className="px-3 py-1.5 text-[12px] font-medium text-[#52504c] border border-[#d6d3cc] bg-[#fcfcfb] whitespace-nowrap">
                 取消
               </span>
               <span className="px-3.5 py-1.5 text-[12px] font-semibold text-[#fcfcfb] bg-[#1a365d] whitespace-nowrap">
@@ -308,8 +308,8 @@ export const CloudShieldReportSection: React.FC<{
           </div>
         </div>
 
-        <div className="border border-[#ebe8e1] border-l-[3px] border-l-[#1a365d] bg-[#faf9f6] px-4 sm:px-5 py-3.5 space-y-1.5">
-          <div className="text-[13px] font-bold text-[#141413]">
+        <div className="border border-[#d6dde8] border-t-2 border-t-[#1a365d] bg-[#f6f8fb] px-4 sm:px-5 py-3.5 space-y-1.5">
+          <div className="text-[13px] font-bold text-[#1a365d]">
             后续人工审核操作标准
           </div>
           <p className="text-[13px] text-[#52504c] leading-[1.68]">
@@ -424,7 +424,7 @@ export const CloudShieldReportSection: React.FC<{
                     <col className="w-[152px]" />
                   </colgroup>
                   <thead>
-                    <tr className="border-t border-b border-[#141413] bg-[#faf9f6] text-[#52504c] text-[12px]">
+                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[12px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">类别</th>
                       <th className="py-1.5 px-2.5 font-semibold">明细</th>
                       <th className="py-1.5 pl-2 pr-0 font-semibold text-right whitespace-nowrap">触发时间</th>
@@ -460,7 +460,7 @@ export const CloudShieldReportSection: React.FC<{
                     <col className="w-[152px]" />
                   </colgroup>
                   <thead>
-                    <tr className="border-t border-b border-[#141413] bg-[#faf9f6] text-[#52504c] text-[12px]">
+                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[12px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">类别</th>
                       <th className="py-1.5 px-2.5 font-semibold">明细</th>
                       <th className="py-1.5 pl-2 pr-0 font-semibold text-right whitespace-nowrap">触发时间</th>
@@ -499,7 +499,7 @@ export const CloudShieldReportSection: React.FC<{
                     <col className="w-[88px]" />
                   </colgroup>
                   <thead>
-                    <tr className="border-t border-b border-[#141413] bg-[#faf9f6] text-[#52504c] text-[12px]">
+                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[12px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">类别</th>
                       <th className="py-1.5 px-2.5 font-semibold">指标</th>
                       <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近 7 天</th>
@@ -515,7 +515,7 @@ export const CloudShieldReportSection: React.FC<{
                       return (
                         <tr
                           key={`${row.group}-${row.metric}`}
-                          className={`${row.isSummary ? "font-semibold bg-[#faf9f6]" : ""}`}
+                          className={`${row.isSummary ? "font-semibold bg-[#f5f3ef]" : ""}`}
                         >
                           {row.rowSpan > 0 && (
                             <td
@@ -556,7 +556,7 @@ export const CloudShieldReportSection: React.FC<{
                     <col />
                   </colgroup>
                   <thead>
-                    <tr className="border-t border-b border-[#141413] bg-[#faf9f6] text-[#52504c] text-[12px]">
+                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[12px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">关联类型</th>
                       <th className="py-1.5 px-2 font-semibold text-center whitespace-nowrap">与被禁用账号</th>
                       <th className="py-1.5 px-2 font-semibold text-center whitespace-nowrap">与高危标签账号</th>
@@ -601,7 +601,7 @@ export const CloudShieldReportSection: React.FC<{
                     <col className="w-[88px]" />
                   </colgroup>
                   <thead>
-                    <tr className="border-t border-b border-[#141413] bg-[#faf9f6] text-[#52504c] text-[12px]">
+                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[12px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">类别</th>
                       <th className="py-1.5 px-2.5 font-semibold">指标</th>
                       <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近 7 天</th>
@@ -623,7 +623,7 @@ export const CloudShieldReportSection: React.FC<{
                       return (
                         <tr
                           key={`${row.metric}-${idx}`}
-                          className={row.isRatio ? "font-semibold bg-[#faf9f6]" : ""}
+                          className={row.isRatio ? "font-semibold bg-[#f5f3ef]" : ""}
                         >
                           {row.rowSpan > 0 && (
                             <td
@@ -664,7 +664,7 @@ export const CloudShieldReportSection: React.FC<{
                     <col className="w-[70px]" />
                   </colgroup>
                   <thead>
-                    <tr className="border-t border-b border-[#141413] bg-[#faf9f6] text-[#52504c] text-[12px]">
+                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[12px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">类别</th>
                       <th className="py-1.5 px-2.5 font-semibold">明细</th>
                       <th className="py-1.5 px-2 font-semibold text-right whitespace-nowrap">操作时间</th>

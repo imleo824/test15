@@ -111,18 +111,17 @@ const StageBlock: React.FC<{
               const cardIndex = pt.code ?? `0${idx + 1}`;
 
               const cardSurfaceClass = isDoneOutcome
-                ? "bg-[#f5f8fc] border border-[#cfd9e8] border-t-2 border-t-[#1a365d]"
+                ? "bg-[#f6f8fb] border border-[#c8d4e3] border-t-2 border-t-[#1a365d]"
                 : isOutcome && isPending
-                  ? "bg-[#f8f7f3] border border-dashed border-[#c7c3b9]"
+                  ? "bg-[#f5f3ef] border border-dashed border-[#c7c4bc]"
                   : isProblem
-                    ? "bg-[#f7f6f2] border border-[#e0ddd4] border-t-2 border-t-[#52504c]"
-                    : "bg-[#f7f8fa] border border-[#d5dce6] border-t-2 border-t-[#1a365d]";
+                    ? "bg-[#f5f3ef] border border-[#d6d3cc] border-t-2 border-t-[#52504c]"
+                    : "bg-[#f6f8fb] border border-[#d6dde8] border-t-2 border-t-[#1a365d]";
 
-              const metaBorderClass = isDoneOutcome
-                ? "border-[#dce4f0]"
-                : isProblem || isPending
-                  ? "border-[#e6e3da]"
-                  : "border-[#dfe5ee]";
+              const metaBorderClass =
+                isDoneOutcome || (!isProblem && !isPending)
+                  ? "border-[#d6dde8]"
+                  : "border-[#ebe8e1]";
 
               return (
                 <div
@@ -346,15 +345,15 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
                     const isPending = pt.statusTone === "pending";
                     const isProblemRow = row.label === "面临问题";
                     const cellClass = isProblemRow
-                      ? "bg-[#f7f6f2] border border-[#e0ddd4]"
+                      ? "bg-[#f5f3ef] border border-[#d6d3cc]"
                       : isPending
-                        ? "bg-[#f8f7f3] border border-dashed border-[#c7c3b9]"
-                        : "bg-[#f5f8fc] border border-[#d6dde8]";
+                        ? "bg-[#f5f3ef] border border-dashed border-[#c7c4bc]"
+                        : "bg-[#f6f8fb] border border-[#d6dde8]";
                     return (
                       <div key={pt.label} className={`${cellClass} p-3.5 space-y-1.5`}>
-                        <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[#e5e3dc]">
+                        <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[#ebe8e1]">
                           <div className="flex items-baseline gap-2 min-w-0">
-                            <span className="text-[11.5px] font-bold text-[#66635e] tabular-nums shrink-0">
+                            <span className="text-[12px] font-bold text-[#66635e] tabular-nums shrink-0">
                               {pt.code ?? `0${idx + 1}`}
                             </span>
                             <span className={`text-[14px] font-bold leading-snug ${row.pointLabelClass}`}>
@@ -363,7 +362,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
                           </div>
                           {pt.status && (
                             <span
-                              className={`text-[11.5px] whitespace-nowrap shrink-0 tabular-nums ${
+                              className={`text-[12px] whitespace-nowrap shrink-0 tabular-nums ${
                                 isPending ? "font-semibold text-[#52504c]" : "font-bold text-[#1a365d]"
                               }`}
                             >

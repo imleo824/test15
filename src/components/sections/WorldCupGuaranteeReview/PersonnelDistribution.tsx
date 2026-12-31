@@ -327,9 +327,9 @@ export const PersonnelDistribution: React.FC = () => {
     <div className="report-chapter-content">
       <div id="section-1.1" className="scroll-mt-18 report-module-stack">
         {/* 1. 三项核心组织重构指标（每列严格三段分层：核心结论 → 前后对照 → 口径说明） */}
-        <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:gap-x-9 divide-[#ebe8e1] items-stretch tabular-nums shrink-0">
+        <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch tabular-nums shrink-0">
           {/* 01 减少人力 */}
-          <div className="py-5 flex flex-col justify-between">
+          <div className="py-5 md:pr-6 flex flex-col justify-between">
             <div className="pb-4 space-y-2">
               <div className="text-[14px] font-bold text-[#141413]">
                 <span className="text-[#1a365d] font-semibold mr-1.5">01</span>减少人力
@@ -362,13 +362,13 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="border-t border-[#ebe8e1] pt-3 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                "外包 131、远程 19、低效 9 人[[有序清退]]，期末转为[[100% 场地全职]]。"
+                "累计[[有序清退]]外包 131、远程 19 及低效 9 人后，目前已实现[[审核人员 100% 场地全职]]管理。"
               )}
             </p>
           </div>
 
           {/* 02 提升人效 */}
-          <div className="py-5 flex flex-col justify-between">
+          <div className="py-5 md:px-6 flex flex-col justify-between">
             <div className="pb-4 space-y-2">
               <div className="text-[14px] font-bold text-[#141413]">
                 <span className="text-[#1a365d] font-semibold mr-1.5">02</span>提升人效
@@ -407,7 +407,7 @@ export const PersonnelDistribution: React.FC = () => {
           </div>
 
           {/* 03 绩效改革：机制转向 */}
-          <div className="py-5 flex flex-col justify-between">
+          <div className="py-5 md:pl-6 flex flex-col justify-between">
             <div className="pb-4 space-y-2">
               <div className="text-[14px] font-bold text-[#141413]">
                 <span className="text-[#1a365d] font-semibold mr-1.5">03</span>绩效改革
@@ -525,6 +525,7 @@ export const PersonnelDistribution: React.FC = () => {
         <div className="report-exhibit-band flex flex-col gap-3 min-w-0">
           <ReportSubmoduleHeader
             title="表 1.1 · 四地人数分布"
+            rightContent="单位：人"
           />
 
           <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[336px]">
@@ -598,29 +599,18 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="lg:col-span-7 py-5 lg:py-6 lg:pl-7 overflow-x-auto tabular-nums min-w-0 flex flex-col justify-center">
               <table className="w-full lg:h-full border-collapse text-[14.5px] tabular-nums">
                 <thead>
-                  <tr className="h-[58px] border-b border-b-[#141413] text-[#52504c]">
-                    <th className="py-3 pl-2 pr-2.5 text-left align-bottom">
-                      <div className="text-[14.5px] font-bold text-[#141413] leading-tight whitespace-nowrap">地区</div>
+                  <tr className="border-b border-b-[#141413] text-[13px] font-semibold text-[#52504c]">
+                    <th className="py-3 pl-2 pr-2.5 text-left text-[13.5px] font-bold text-[#141413] whitespace-nowrap">
+                      地区
                     </th>
-                    <th className="py-3 px-2 text-right align-bottom">
-                      <div className="text-[12.5px] font-semibold text-[#52504c] leading-tight">Q1</div>
-                      <div className="mt-1 text-[13px] font-semibold text-[#66635e] leading-tight">人</div>
+                    <th className="py-3 px-2 text-right whitespace-nowrap">Q1</th>
+                    <th className="py-3 px-2 text-right whitespace-nowrap">Q2</th>
+                    <th className="py-3 px-2 text-right whitespace-nowrap">Q3</th>
+                    <th className="py-3 px-2.5 text-right font-bold text-[#1a365d] whitespace-nowrap">
+                      Q4
                     </th>
-                    <th className="py-3 px-2 text-right align-bottom whitespace-nowrap">
-                      <div className="text-[12.5px] font-semibold text-[#52504c] leading-tight">Q2</div>
-                      <div className="mt-1 text-[13px] font-semibold text-[#66635e] leading-tight">人</div>
-                    </th>
-                    <th className="py-3 px-2 text-right align-bottom whitespace-nowrap">
-                      <div className="text-[12.5px] font-semibold text-[#52504c] leading-tight">Q3</div>
-                      <div className="mt-1 text-[13px] font-semibold text-[#66635e] leading-tight">人</div>
-                    </th>
-                    <th className="py-3 px-2.5 text-right align-bottom whitespace-nowrap">
-                      <div className="text-[12.5px] font-bold text-[#1a365d] leading-tight">Q4</div>
-                      <div className="mt-1 text-[13px] font-bold text-[#1a365d] leading-tight">人</div>
-                    </th>
-                    <th className="py-3 pl-2.5 pr-2 text-right align-bottom">
-                      <div className="text-[12.5px] font-bold text-[#52504c] leading-tight">Q4 占比</div>
-                      <div className="mt-1 text-[13px] font-semibold text-[#66635e] leading-tight">%</div>
+                    <th className="py-3 pl-2.5 pr-2 text-right font-bold text-[#52504c] whitespace-nowrap">
+                      Q4 占比
                     </th>
                   </tr>
                 </thead>

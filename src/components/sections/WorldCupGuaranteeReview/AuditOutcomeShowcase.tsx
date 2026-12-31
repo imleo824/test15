@@ -17,7 +17,6 @@ import {
   chartTooltipItemStyle,
   chartTooltipStyle,
 } from "./chartStyles";
-import { ReportTableFrame } from "../../ReportSections";
 
 const PRIMARY_AMOUNT_COLOR = "#1a365d";
 const SEVERE_COLOR = "#1a365d";
@@ -260,56 +259,9 @@ export const AuditOutcomeShowcase: React.FC = () => {
         </div>
       </div>
 
-      {/* Booktabs Q1–Q4 分季明细表：按金额 / 人数两个维度呈现，不拆分稽查类别 */}
-      <div className="space-y-2.5">
-        <ReportTableFrame>
-          <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[680px]">
-            <thead>
-              <tr>
-                <th className="w-[24%]">统计维度</th>
-                <th className="w-[14.5%] text-right px-3">Q1*</th>
-                <th className="w-[14.5%] text-right px-3">Q2*</th>
-                <th className="w-[14.5%] text-right px-3">Q3*</th>
-                <th className="w-[14.5%] text-right px-3 text-[#1a365d]">Q4*</th>
-                <th className="w-[18%] text-right pl-3">全年合计</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="font-semibold text-[#141413] whitespace-nowrap">
-                  挽损罚没金额（U）
-                </td>
-                {AUDIT_QUARTERLY.map((q) => (
-                  <td key={`amt-${q.quarter}`} className="text-right px-3 whitespace-nowrap text-[#262523]">
-                    {formatU(q.severeU + q.disciplineU)}
-                  </td>
-                ))}
-                <td className="text-right pl-3 whitespace-nowrap font-bold text-[#1a365d]">
-                  {SECURITY_METRICS.totalRecoveryU}
-                </td>
-              </tr>
-
-              <tr>
-                <td className="font-semibold text-[#141413] whitespace-nowrap">
-                  累计处分人数（人）
-                </td>
-                {AUDIT_QUARTERLY.map((q) => (
-                  <td key={`ppl-${q.quarter}`} className="text-right px-3 whitespace-nowrap text-[#262523]">
-                    {formatPeople(q.severePeople + q.disciplinePeople)}
-                  </td>
-                ))}
-                <td className="text-right pl-3 whitespace-nowrap font-bold text-[#141413]">
-                  {SECURITY_METRICS.totalPunishedPeople} 人
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </ReportTableFrame>
-
-        <p className="text-[12.5px] text-[#66635e] leading-[1.6]">
-          * Q1–Q4 分季明细暂为示例拆分（合计严格对齐全年核定 {SECURITY_METRICS.totalPunishedPeople} 人 / {SECURITY_METRICS.totalRecoveryU}），待正式分季台账核定后替换。
-        </p>
-      </div>
+      <p className="text-[12.5px] text-[#66635e] leading-[1.6]">
+        * Q1–Q4 分季柱状图暂为示例拆分（合计严格对齐全年核定 {SECURITY_METRICS.totalPunishedPeople} 人 / {SECURITY_METRICS.totalRecoveryU}）；完整分季台账见下方 4.4 节「Q1–Q4 稽查处理明细」，待正式分季数据核定后同步替换。
+      </p>
     </section>
   );
 };

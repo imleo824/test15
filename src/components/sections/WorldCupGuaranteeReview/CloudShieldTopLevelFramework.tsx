@@ -352,7 +352,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             {/* 违规策略 -> 转稽查组 */}
             <line x1="1174" y1="60" x2="1186" y2="60" stroke="#1a365d" strokeWidth="1.15" strokeDasharray="4 3" />
             <polygon points="1185.5,57 1192,60 1185.5,63" fill="#1a365d" />
-            <text x="1183" y="48" textAnchor="middle" fill="#1a365d" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="1183" y="48" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               命中
             </text>
 
@@ -362,7 +362,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <text x="1230" y="55" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 转稽查组
               </text>
-              <text x="1230" y="74" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1230" y="74" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
                 核实·罚/除
               </text>
             </g>
@@ -408,7 +408,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             <polygon points="1018.5,323.5 1023.5,323.5 1021,329.5" fill="#66635e" />
             <line x1="1230" y1="308" x2="1230" y2="324" stroke="#66635e" strokeWidth="1.15" strokeDasharray="3.5 2.5" />
             <polygon points="1227.5,323.5 1232.5,323.5 1230,329.5" fill="#66635e" />
-            <text x="1126" y="321" textAnchor="middle" fill="#66635e" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <text x="1126" y="321" textAnchor="middle" fill="#66635e" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               样本回溯
             </text>
 
@@ -417,7 +417,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             <polygon points="58,236.5 64,236.5 61,230" fill="#1a365d" />
             <line x1="245" y1="330" x2="245" y2="236" stroke="#1a365d" strokeWidth="1.25" strokeDasharray="4 3" />
             <polygon points="242,236.5 248,236.5 245,230" fill="#1a365d" />
-            <text x="114" y="346" textAnchor="middle" fill="#1a365d" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="114" y="346" textAnchor="middle" fill="#1a365d" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               周度写回
             </text>
 

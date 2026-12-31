@@ -141,7 +141,11 @@ export const ReportSubmoduleHeader: React.FC<{
       <h5 className="font-bold text-[#141413] tracking-tight tabular-nums">
         {title}
       </h5>
-      {rightContent ? <div className="shrink-0 text-[13px] sm:text-[14px] text-[#52504c]">{rightContent}</div> : null}
+      {rightContent ? (
+        <div className="shrink-0 text-[12.5px] sm:text-[13px] font-medium text-[#52504c] tabular-nums">
+          {rightContent}
+        </div>
+      ) : null}
     </div>
   );
 };
@@ -150,14 +154,19 @@ export const ReportTableFrame: React.FC<{
   children: React.ReactNode;
   className?: string;
   scrollHint?: boolean | string;
-}> = ({ children, className = "", scrollHint = false }) => {
+  wide?: boolean;
+}> = ({ children, className = "", scrollHint = false, wide = false }) => {
   const hintText =
     typeof scrollHint === "string" ? scrollHint : "← 左右滑动查看完整明细 →";
 
   return (
     <>
       {scrollHint ? (
-        <div className="report-table-hint mb-1.5 flex items-center justify-end text-[12px] text-[#66635e] lg:hidden print:hidden">
+        <div
+          className={`report-table-hint mb-1.5 flex items-center justify-end text-[12px] text-[#66635e] ${
+            wide ? "xl:hidden" : "lg:hidden"
+          } print:hidden`}
+        >
           {hintText}
         </div>
       ) : null}

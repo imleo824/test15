@@ -231,7 +231,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                   <div className={`grid ${gridColsClass} gap-3 items-stretch`}>
                     {layer.pillars.map((item) => {
                       const surfaceBorderClass = item.isPending
-                        ? "bg-[#faf9f6] border-[#d6d3cc] border-dashed border-t-[#66635e]"
+                        ? "bg-[#f5f3ef] border-[#d6d3cc] border-dashed border-t-[#66635e]"
                         : item.isCore && isAccent
                         ? "bg-[#fcfcfb] border-[#c8d4e3] border-t-[#1a365d]"
                         : item.isCore

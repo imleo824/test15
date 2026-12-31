@@ -319,7 +319,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <div className="report-chart-card pt-2">
         <div className="report-chart-card-head lg:items-center">
           <span className="report-exhibit-title leading-snug min-w-0">
-            人工单量、人工时长、差错率、拦截金
+            人工单量、人工时长、差错率与拦截金额
           </span>
           <div className="shrink-0">
             <ReportChartLegend
@@ -594,7 +594,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                   domain={[0, 3.6]}
                   ticks={[0, 1, 2, 3]}
                   tick={{ ...chartAxisTick, fontSize: 12, fontFamily: "var(--font-sans, sans-serif)" }}
-                  tickFormatter={(val) => `${Number(val).toFixed(0)}e`}
+                  tickFormatter={(val) => `${Number(val).toFixed(0)} e`}
                   axisLine={false}
                   tickLine={false}
                 />

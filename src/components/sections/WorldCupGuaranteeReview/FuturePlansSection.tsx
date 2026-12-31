@@ -43,28 +43,28 @@ const QUARTER_COLUMNS = ["27 Q1", "27 Q2", "27 Q3"] as const;
 const QUARTER_PROGRESSIVE_STYLES = [
   {
     columnBg: "bg-[#1a365d]/[0.025]",
-    columnBorder: "border-[#e5e7ec]",
-    headerText: "text-[#26344a]",
+    columnBorder: "border-[#ebe8e1]",
+    headerText: "text-[#52504c]",
     dotBg: "bg-[#1a365d]/55",
     lineBorder: "border-[#1a365d]/25",
   },
   {
     columnBg: "bg-[#1a365d]/[0.055]",
-    columnBorder: "border-[#dce1ea]",
-    headerText: "text-[#1e3a60]",
+    columnBorder: "border-[#d6dde8]",
+    headerText: "text-[#1a365d]",
     dotBg: "bg-[#1a365d]/80",
     lineBorder: "border-[#1a365d]/45",
   },
   {
     columnBg: "bg-[#1a365d]/[0.095]",
-    columnBorder: "border-[#d2dae6]",
+    columnBorder: "border-[#c8d4e3]",
     headerText: "text-[#1a365d]",
     dotBg: "bg-[#1a365d]",
     lineBorder: "border-[#1a365d]/60",
   },
   {
     columnBg: "bg-[#1a365d]/[0.135]",
-    columnBorder: "border-[#c7d1e0]",
+    columnBorder: "border-[#1a365d]/30",
     headerText: "text-[#1a365d]",
     dotBg: "bg-[#1a365d]",
     lineBorder: "border-[#1a365d]/75",
@@ -847,12 +847,12 @@ export const FuturePlansSection: React.FC = () => {
                                 {m.text}
                               </p>
                               <div
-                                className="relative mt-1.5 h-[7px] w-full bg-[#e3e1da]"
+                                className="relative mt-1.5 h-[7px] w-full bg-[#ebe8e1]"
                                 role="img"
                                 aria-label={`${m.quarter} 系统直出目标 ${m.metricPct}%（基线 ${baseline}%）`}
                               >
                                 <div
-                                  className="absolute inset-y-0 left-0 bg-[#c9c5bc]"
+                                  className="absolute inset-y-0 left-0 bg-[#c7c4bc]"
                                   style={{ width: `${baseline}%` }}
                                 />
                                 <div
@@ -977,7 +977,7 @@ export const FuturePlansSection: React.FC = () => {
                   cy="170"
                   r="122"
                   fill="none"
-                  stroke="#e5e2da"
+                  stroke="#ebe8e1"
                   strokeWidth="1"
                   strokeDasharray="3 4"
                 />
@@ -1036,7 +1036,7 @@ export const FuturePlansSection: React.FC = () => {
                   y="192"
                   textAnchor="middle"
                   fill="#52504c"
-                  fontSize="11.5"
+                  fontSize="12"
                   fontWeight="500"
                   fontFamily="var(--font-sans, sans-serif)"
                 >
@@ -1046,10 +1046,10 @@ export const FuturePlansSection: React.FC = () => {
                 {/* 节点 01：外部变化（顶部，中心 r=122） */}
                 <g transform="translate(210, 48)">
                   <rect x="-60" y="-22" width="120" height="44" fill="#fcfcfb" stroke="#141413" strokeWidth="1.2" />
-                  <text x="0" y="-3" textAnchor="middle" fill="#66635e" fontSize="11" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                  <text x="0" y="-3" textAnchor="middle" fill="#66635e" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                     01
                   </text>
-                  <text x="0" y="13" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                  <text x="0" y="14" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                     外部变化
                   </text>
                 </g>
@@ -1057,10 +1057,10 @@ export const FuturePlansSection: React.FC = () => {
                 {/* 节点 02：规则滞后（右侧，中心 r=122） */}
                 <g transform="translate(332, 170)">
                   <rect x="-56" y="-22" width="112" height="44" fill="#fcfcfb" stroke="#66635e" strokeWidth="1.2" />
-                  <text x="0" y="-3" textAnchor="middle" fill="#66635e" fontSize="11" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                  <text x="0" y="-3" textAnchor="middle" fill="#66635e" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                     02
                   </text>
-                  <text x="0" y="13" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                  <text x="0" y="14" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                     规则滞后
                   </text>
                 </g>
@@ -1068,10 +1068,10 @@ export const FuturePlansSection: React.FC = () => {
                 {/* 节点 03：高频更新（底部核心可控点，唯一普鲁士蓝实底，中心 r=122） */}
                 <g transform="translate(210, 292)">
                   <rect x="-64" y="-24" width="128" height="48" fill="#1a365d" stroke="#1a365d" strokeWidth="1.5" />
-                  <text x="0" y="-4" textAnchor="middle" fill="#d8e2ee" fontSize="11" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                  <text x="0" y="-4" textAnchor="middle" fill="#d6dde8" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                     03 · 核心可控
                   </text>
-                  <text x="0" y="13" textAnchor="middle" fill="#fcfcfb" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                  <text x="0" y="14" textAnchor="middle" fill="#fcfcfb" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                     高频更新
                   </text>
                 </g>
@@ -1079,10 +1079,10 @@ export const FuturePlansSection: React.FC = () => {
                 {/* 节点 04：防线重构（左侧，中心 r=122） */}
                 <g transform="translate(88, 170)">
                   <rect x="-56" y="-22" width="112" height="44" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.35" />
-                  <text x="0" y="-3" textAnchor="middle" fill="#1a365d" fontSize="11" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                  <text x="0" y="-3" textAnchor="middle" fill="#1a365d" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                     04
                   </text>
-                  <text x="0" y="13" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                  <text x="0" y="14" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                     防线重构
                   </text>
                 </g>

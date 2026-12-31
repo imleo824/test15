@@ -76,7 +76,7 @@ const agentOutcomes: ConciseStageBlock = {
     },
     {
       label: "隐蔽代理打负",
-      status: "待启动",
+      status: "建模中",
       statusTone: "pending",
       text: "已明确三类场景与五项维度，当前正处[[专项建模阶段]]。",
     },
@@ -323,7 +323,7 @@ const NegativePlayScenarioTopology: React.FC<{ scenarioKey: NegativeScenarioKey 
             markerHeight="5.5"
             orient="auto"
           >
-            <path d="M1 1.5 L6.5 4 L1 6.5" fill="none" stroke="#8a867e" strokeWidth="1.4" />
+            <path d="M1 1.5 L6.5 4 L1 6.5" fill="none" stroke="#78736a" strokeWidth="1.4" />
           </marker>
         </defs>
         {/* 左节点：内部站点 */}
@@ -336,16 +336,16 @@ const NegativePlayScenarioTopology: React.FC<{ scenarioKey: NegativeScenarioKey 
         </text>
 
         {/* 中部：断链壁垒 */}
-        <line x1="160" y1="47" x2="210" y2="47" stroke="#8a867e" strokeWidth="1.2" strokeDasharray="3 3" />
-        <line x1="250" y1="47" x2="292" y2="47" stroke="#8a867e" strokeWidth="1.2" strokeDasharray="3 3" markerEnd="url(#neg-arrow-muted)" />
-        <line x1="230" y1="8" x2="230" y2="86" stroke="#8a867e" strokeWidth="1.15" strokeDasharray="3 3" />
+        <line x1="160" y1="47" x2="210" y2="47" stroke="#78736a" strokeWidth="1.2" strokeDasharray="3 3" />
+        <line x1="250" y1="47" x2="292" y2="47" stroke="#78736a" strokeWidth="1.2" strokeDasharray="3 3" markerEnd="url(#neg-arrow-muted)" />
+        <line x1="230" y1="8" x2="230" y2="86" stroke="#78736a" strokeWidth="1.15" strokeDasharray="3 3" />
         <rect x="195" y="34" width="70" height="26" fill="#fcfcfb" />
         <text x="230" y="51" textAnchor="middle" fill="#66635e" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
           信息断链
         </text>
 
         {/* 右节点：外部站点 */}
-        <rect x="300" y="20" width="152" height="54" fill="#f5f3ef" stroke="#8a867e" strokeWidth="1.2" strokeDasharray="4 3" />
+        <rect x="300" y="20" width="152" height="54" fill="#f5f3ef" stroke="#78736a" strokeWidth="1.2" strokeDasharray="4 3" />
         <text x="376" y="42" textAnchor="middle" fill="#52504c" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
           外部站点
         </text>
@@ -1191,11 +1191,6 @@ export const AgentCloudShieldSection: React.FC = () => {
         />
 
         <SubsectionBriefStrip
-          outcomes={{
-            summary:
-              "[[已上线]]：下级风控明细直录与原始数据同屏直查已完成改造，彻底告别月底人工汇总与 Excel 导表补数。",
-            points: [],
-          }}
           problems={{
             summary:
               "原线下逐个抄录代理下级风控明细并于月底汇总，[[耗时长、难回查]]；线上审核数据不全，需另用 [[Excel 补数]]。",
@@ -1204,6 +1199,11 @@ export const AgentCloudShieldSection: React.FC = () => {
           strategies={{
             summary:
               "将明细直录与会员账变、红利等原始数据统一嵌入线上审单工作台，实现[[审单、补数与结构化留痕同屏完成]]。",
+            points: [],
+          }}
+          outcomes={{
+            summary:
+              "[[已上线]]：下级风控明细直录与原始数据同屏直查已完成改造，彻底告别月底人工汇总与 Excel 导表补数。",
             points: [],
           }}
         />
@@ -1219,11 +1219,6 @@ export const AgentCloudShieldSection: React.FC = () => {
         />
 
         <SubsectionBriefStrip
-          outcomes={{
-            summary:
-              "[[待启动 · 机制已预留]]：偏差比对接口与复审队列已备，待「02 系统审核」准确率稳定对齐人工后正式启用。",
-            points: [],
-          }}
           problems={{
             summary:
               "漏审、错放或人为违规放行等问题仅靠人工抽查[[难以及时发现]]，缺少机审与人审的[[独立比对复审机制]]。",
@@ -1232,6 +1227,11 @@ export const AgentCloudShieldSection: React.FC = () => {
           strategies={{
             summary:
               "建立[[机审与人审逐单比对网关]]，系统判高危而人工放行的订单自动转入人工复审，偏差样本同步回流校准规则。",
+            points: [],
+          }}
+          outcomes={{
+            summary:
+              "[[待启动 · 机制已预留]]：偏差比对接口与复审队列已备，待「02 系统审核」准确率稳定对齐人工后正式启用。",
             points: [],
           }}
         />
@@ -1249,7 +1249,7 @@ export const AgentCloudShieldSection: React.FC = () => {
         <SubsectionBriefStrip
           problems={{
             summary:
-              "代理打负隐蔽性强、单点规则难识别，集中于[[站内站外、跨站及同站双线]]三类对冲套佣场景：市场上工作室从事此模式进行[[无风险套利]]。",
+              "代理打负隐蔽性强、单点规则难识别，集中于[[站内站外、跨站及同站双线]]三类对冲套佣场景；市场上存在大量工作室依托此类模式进行[[无风险套利]]。",
             points: [],
           }}
           strategies={{
