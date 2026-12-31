@@ -1,42 +1,9 @@
 import React from "react";
 import { ReportSubmoduleHeader } from "../../ReportSections";
-import { highlightNumbers } from "./utils";
 
 /* -------------------------------------------------------------------------- */
 /*  3.2 系统派单                                                               */
 /* -------------------------------------------------------------------------- */
-
-interface DispatchPillar {
-  id: string;
-  item: string;
-  tag: string;
-  before: string;
-  now: string;
-}
-
-const dispatchPillars: DispatchPillar[] = [
-  {
-    id: "01",
-    item: "连审隔离",
-    tag: "回避关联",
-    before: "无连续派单限制，存在[[熟人照顾与违规隐患]]。",
-    now: "强制执行[[同代理不连审]]，同一代理不连续派给同一人审核。",
-  },
-  {
-    id: "02",
-    item: "随机派单",
-    tag: "随机打散",
-    before: "线下人工分配，易出现固定人员长期对接固定代理线。",
-    now: "全部改为[[系统随机分配]]，取消人工指定与线下分单。",
-  },
-  {
-    id: "03",
-    item: "修改留痕",
-    tag: "限权可溯",
-    before: "改派与状态修改多为口头安排，缺统一权限限制与记录，事后难溯源。",
-    now: "仅限授权管理修改审核人，改派[[线上全程留痕]]（原/新审核人、时间及原因）。",
-  },
-];
 
 export const AgentDispatchExhibit: React.FC = () => {
   return (
@@ -164,48 +131,6 @@ export const AgentDispatchExhibit: React.FC = () => {
           </div>
         </div>
       </div>
-
-      {/* 二、三栏改造对照账本（替代原本单薄的 3 行表格） */}
-      <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:gap-x-8 divide-[#ebe8e1] items-stretch">
-        {dispatchPillars.map((pillar) => (
-          <div
-            key={pillar.id}
-            className="py-5 sm:py-6 flex flex-col"
-          >
-            <div className="space-y-3.5">
-              <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#eeebe4]">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums">{pillar.id}</span>
-                  <span className="text-[16px] font-bold text-[#141413]">{pillar.item}</span>
-                </div>
-                <span className="text-[12.5px] font-medium text-[#52504c]">{pillar.tag}</span>
-              </div>
-
-              <div className="space-y-2.5">
-                <div>
-                  <div className="text-[12px] font-semibold text-[#66635e] mb-1">原来做法</div>
-                  <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.64]">
-                    {highlightNumbers(pillar.before)}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2 text-[#66635e]" aria-hidden="true">
-                  <span className="h-[1px] w-4 bg-[#d6d3cc]" />
-                  <span className="text-[12px] leading-none">↓</span>
-                  <span className="h-[1px] flex-1 bg-[#eeebe4]" />
-                </div>
-
-                <div>
-                  <div className="text-[12px] font-semibold text-[#1a365d] mb-1">现在机制</div>
-                  <p className="text-[14px] sm:text-[14.5px] text-[#141413] leading-[1.64]">
-                    {highlightNumbers(pillar.now)}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
     </div>
   );
 };
@@ -213,27 +138,6 @@ export const AgentDispatchExhibit: React.FC = () => {
 /* -------------------------------------------------------------------------- */
 /*  3.4 人工初审                                                               */
 /* -------------------------------------------------------------------------- */
-
-const manualSpecs = [
-  {
-    id: "01",
-    item: "下级风控明细线上直录",
-    tag: "结构化台账",
-    specLabel: "留痕要素",
-    specText: "在审单页直接关联代理 ID、下级会员、风控原因与处置结论，[[自动生成标准台账]]。",
-    effectLabel: "回查方式",
-    effectText: "支持按代理账号、经办人、日期随时检索，[[替代月底人工汇总表]]。",
-  },
-  {
-    id: "02",
-    item: "核验原始数据同屏直查",
-    tag: "免导表补数",
-    specLabel: "接入范围",
-    specText: "将会员账变、红利领取与下级异常明细统一接入审核页。",
-    effectLabel: "作业变化",
-    effectText: "单屏完成核验与定性，[[取消 Excel 导出与手工拼表]]。",
-  },
-];
 
 export const AgentManualAuditExhibit: React.FC = () => {
   return (
@@ -279,61 +183,19 @@ export const AgentManualAuditExhibit: React.FC = () => {
               <div className="text-[13.5px] font-semibold text-[#1a365d]">改造后</div>
               <div className="text-[12px] text-[#52504c] mt-0.5">线上完成 · 直查</div>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-[1.25fr_auto_1fr] gap-2.5 items-center">
-              <div className="border border-[#1a365d] bg-[#f6f8fb] px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                <div>
-                  <div className="text-[14px] font-bold text-[#1a365d]">线上统一审单工作台</div>
-                  <div className="text-[12.5px] text-[#262523] mt-0.5">
-                    01 下级风控明细页内直录 · 02 核验原始数据同屏直查
-                  </div>
+            <div className="border border-[#1a365d] bg-[#f6f8fb] px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <div className="text-[14px] font-bold text-[#1a365d]">线上统一审单工作台</div>
+                <div className="text-[12.5px] text-[#262523] mt-0.5">
+                  01 下级风控明细页内直录 · 02 核验原始数据同屏直查
                 </div>
-                <span className="text-[12px] font-semibold text-[#1a365d] whitespace-nowrap">
-                  告别 Excel 补数
-                </span>
               </div>
-
-              <span className="hidden sm:inline text-[#1a365d] text-[14px] font-bold text-center" aria-hidden="true">
-                →
+              <span className="text-[12px] font-semibold text-[#1a365d] whitespace-nowrap">
+                告别 Excel 补数与月底汇总
               </span>
-
-              <div className="border border-[#141413] bg-[#fcfcfb] px-4 py-3">
-                <div className="text-[14px] font-bold text-[#141413]">结构化留痕台账</div>
-                <div className="text-[12.5px] text-[#52504c] mt-0.5">
-                  取消月底汇总 · 支持按代理随时回查
-                </div>
-              </div>
             </div>
           </div>
         </div>
-      </div>
-
-      {/* 二、双项改造上线明细对照 */}
-      <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-9 divide-[#ebe8e1] items-stretch">
-        {manualSpecs.map((spec) => (
-          <div
-            key={spec.id}
-            className="py-5 sm:py-6 flex flex-col gap-3.5"
-          >
-            <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#eeebe4]">
-              <div className="flex items-baseline gap-2">
-                <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums">{spec.id}</span>
-                <span className="text-[17px] font-bold text-[#141413]">{spec.item}</span>
-              </div>
-              <span className="text-[12.5px] font-medium text-[#52504c]">{spec.tag}</span>
-            </div>
-
-            <div className="space-y-2.5 text-[14px] leading-[1.64]">
-              <div className="grid grid-cols-[64px_minmax(0,1fr)] gap-2 items-baseline">
-                <span className="text-[12.5px] font-semibold text-[#52504c]">{spec.specLabel}</span>
-                <p className="text-[#262523]">{highlightNumbers(spec.specText)}</p>
-              </div>
-              <div className="grid grid-cols-[64px_minmax(0,1fr)] gap-2 items-baseline">
-                <span className="text-[12.5px] font-semibold text-[#1a365d]">{spec.effectLabel}</span>
-                <p className="text-[#141413]">{highlightNumbers(spec.effectText)}</p>
-              </div>
-            </div>
-          </div>
-        ))}
       </div>
     </div>
   );
@@ -365,7 +227,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
               输入一 · 系统侧
             </text>
             <text x="126" y="60" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              02 系统审核判定
+              02 云盾审核结果
             </text>
 
             {/* 输入二 */}
@@ -374,7 +236,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
               输入二 · 人工侧
             </text>
             <text x="126" y="140" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-              03 人工初审实际结果
+              03 人工审核结果
             </text>
 
             {/* 汇入连线 */}

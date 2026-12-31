@@ -31,7 +31,7 @@ const riskObservationRows: RiskObservationRow[] = [
     subDimension: "01 行业新 · 平台新",
     subTag: "纯新增量",
     observation:
-      "受外部政策、舆论及虚拟币、周边服务严管制约，**行业纯新增客户拓展难度上升**，进件占比相对有限。",
+      "受外部政策、舆论及虚拟币交易、周边服务严管制约，**行业纯新增客户拓展难度上升**，进件占比相对有限。",
     potentialImpact:
       "外部纯拉新的**增长空间、预期与行业回暖节奏存在不确定性**，短期获客边际成本可能相对偏高。",
   },
@@ -780,10 +780,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="text-[14px] font-bold text-[#141413]">
-                  优化评估 · 职能侧处理优先级规则
-                </span>
-                <span className="text-[12px] font-medium text-[#52504c]">
-                  供跨部门联合评估参考 · 第一（最优） → 第四（兜底）
+                  业务流程处理优先级评估
                 </span>
               </div>
               <p className="text-[13.5px] text-[#52504c] leading-[1.68]">

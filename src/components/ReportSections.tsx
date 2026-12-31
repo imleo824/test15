@@ -220,7 +220,7 @@ export const ReportChartLegend: React.FC<{
 };
 
 export const ReportChartCard: React.FC<{
-  title: React.ReactNode;
+  title?: React.ReactNode;
   subtitle?: React.ReactNode;
   value?: React.ReactNode;
   badge?: React.ReactNode;
@@ -242,19 +242,23 @@ export const ReportChartCard: React.FC<{
   className = "",
   bodyHeight,
 }) => {
+  const hasHeader = Boolean(title || subtitle || badge || value);
+
   return (
     <div className={`report-chart-card flex flex-col justify-between h-full ${className}`}>
       <div className={bodyHeight ? "flex flex-col min-w-0" : "flex-1 flex flex-col min-h-0 min-w-0"}>
-        <div className="report-chart-card-head">
-          <div className="min-w-0">
-            <span className="report-exhibit-title leading-snug block">{title}</span>
-            {subtitle && <p className="text-[13px] sm:text-[13.5px] text-[#52504c] font-normal mt-0.5">{subtitle}</p>}
+        {hasHeader && (
+          <div className="report-chart-card-head">
+            <div className="min-w-0">
+              {title && <span className="report-exhibit-title leading-snug block">{title}</span>}
+              {subtitle && <p className="text-[13px] sm:text-[13.5px] text-[#52504c] font-normal mt-0.5">{subtitle}</p>}
+            </div>
+            <div className="flex items-baseline gap-2.5 shrink-0">
+              {badge}
+              {value && <strong className="text-[20px] sm:text-[24px] text-[#141413] font-bold tabular-nums tracking-tight">{value}</strong>}
+            </div>
           </div>
-          <div className="flex items-baseline gap-2.5 shrink-0">
-            {badge}
-            {value && <strong className="text-[20px] sm:text-[24px] text-[#141413] font-bold tabular-nums tracking-tight">{value}</strong>}
-          </div>
-        </div>
+        )}
 
         {description && (
           <div className="text-[14px] sm:text-[14.5px] text-[#262523] font-normal leading-[1.64] pb-3 mb-1 block w-full">

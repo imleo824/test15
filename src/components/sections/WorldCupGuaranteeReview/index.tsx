@@ -110,7 +110,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
                   label: "近期目标",
                   tone: "accent",
                   content: highlightNumbers(
-                    "围绕三条主线推进，改善[[人效、时长与质量]]，积累规则与系统资产，并跟进 [[AI 套利]]等新型风险。"
+                    "围绕三条主线推进，持续改善[[人效、时长与质量]]，积累规则与系统资产，并跟进 [[AI 套利]]等新型风险。"
                   ),
                 },
                 {

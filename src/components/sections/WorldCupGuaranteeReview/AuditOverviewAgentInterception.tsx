@@ -19,10 +19,8 @@ import {
 } from "./chartStyles";
 import {
   ReportBubbleList,
-  ReportChartCard,
   ReportChartLegend,
   ReportSubmoduleHeader,
-  ReportSubsectionHeader,
   ReportTableFrame,
 } from "../../ReportSections";
 
@@ -152,10 +150,6 @@ const renderQuarterAxisTick = ({ x, y, payload }: any) => {
 export const AuditOverviewAgentInterception: React.FC = () => {
   return (
     <div id="section-audit-agent-interception" className="report-module-stack scroll-mt-18">
-      <ReportSubsectionHeader
-        title="代理拦截分析"
-      />
-
       <div className="report-thesis-rule space-y-3">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
@@ -186,167 +180,166 @@ export const AuditOverviewAgentInterception: React.FC = () => {
         />
       </div>
 
-      {/* 全宽季度堆叠构成图 */}
-      <ReportChartCard
-        title="代理拦截趋势与构成"
-        bodyHeight="h-[300px]"
-        footnote={highlightNumbers(
-          "注：季度结算口径 Q3 代理类为 5,854.86 w，本表子项口径 26 Q3 合计 5,646.3 w（差 208.56 w / 3.6%，源自跨期结算与尾差）；Q4 合计 [[3,245.0 w]]，较结算口径回落 44.6%（较子项口径回落 42.5%）。"
-        )}
-        legend={
-          <ReportChartLegend
-            compact
-            items={[
-              { label: "佣金（基础+额外）", color: chartColors.blue },
-              { label: "人头费拦截", color: chartColors.ink },
-              { label: "活动与存款类", color: "#c7c4bc" },
-            ]}
-          />
-        }
-      >
-        <div className="w-full h-[300px] min-w-0">
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart
-              data={AGENT_QUARTERLY_DATA}
-              margin={{ top: 32, right: 20, left: 6, bottom: 20 }}
-              barCategoryGap="32%"
-            >
-              <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={false} />
-              <XAxis
-                dataKey="quarter"
-                height={30}
-                tick={renderQuarterAxisTick}
-                axisLine={{ stroke: chartColors.ink, strokeWidth: 1 }}
-                tickLine={false}
-              />
-              <YAxis
-                tick={{ ...chartAxisTick, fontSize: 12.5 }}
-                axisLine={false}
-                tickLine={false}
-                width={56}
-                domain={[0, 6600]}
-                ticks={[0, 2000, 4000, 6000]}
-                tickFormatter={(v) => `${v}`}
-              />
-              <Tooltip
-                cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
-                contentStyle={chartTooltipStyle}
-                itemStyle={chartTooltipItemStyle}
-                formatter={(val: any, name: any) => [`${Number(val).toFixed(1)} w`, name]}
-                labelFormatter={(label) => label}
-              />
-              <ReferenceLine
-                y={4434.8}
-                stroke="#52504c"
-                strokeDasharray="4 3"
-                strokeWidth={1}
-                label={{
-                  value: "季均 4,434.8",
-                  position: "insideTopLeft",
-                  fill: "#52504c",
-                  fontSize: 12.5,
-                  fontWeight: 600,
-                }}
-              />
-              <Bar
-                dataKey="commission"
-                name="佣金（基础+额外）"
-                stackId="agent"
-                fill={chartColors.blue}
-                barSize={72}
-                isAnimationActive={false}
-              />
-              <Bar
-                dataKey="head"
-                name="人头费拦截"
-                stackId="agent"
-                fill={chartColors.ink}
-                barSize={72}
-                isAnimationActive={false}
-              />
-              <Bar
-                dataKey="activity"
-                name="活动与存款类"
-                stackId="agent"
-                fill="#c7c4bc"
-                barSize={72}
-                isAnimationActive={false}
-              >
-                <LabelList
-                  dataKey="totalVal"
-                  position="top"
-                  content={({ x, y, width, value, index }: any) => {
-                    const num = Number(value);
-                    const isMax = num === maxQuarterTotal;
-                    const isQ4 = index === AGENT_QUARTERLY_DATA.length - 1;
-                    return (
-                      <text
-                        x={Number(x) + Number(width) / 2}
-                        y={Number(y) - 8}
-                        textAnchor="middle"
-                        fill={isMax ? "#141413" : isQ4 ? "#1a365d" : chartColors.ink}
-                        fontSize={isMax || isQ4 ? 13.5 : 13}
-                        fontWeight={isMax || isQ4 ? 700 : 600}
-                        fontFamily="var(--font-sans, sans-serif)"
-                      >
-                        {num.toLocaleString("zh-CN", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} w
-                      </text>
-                    );
-                  }}
-                />
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </ReportChartCard>
+      {/* 左右两列：左列季度堆叠柱状图 + 右列七大类作弊构成 */}
+      <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 divide-[#ebe8e1] items-stretch">
+        {/* 左列：季度堆叠柱状图 */}
+        <div className="min-w-0 py-5 lg:pr-8 lg:border-r lg:border-[#ebe8e1] flex flex-col gap-4">
+          <div className="min-h-[30px] pb-2.5 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2">
+            <h5 className="report-exhibit-title">季度对比</h5>
+            <ReportChartLegend
+              compact
+              items={[
+                { label: "佣金（基础+额外）", color: chartColors.blue },
+                { label: "人头费拦截", color: chartColors.ink },
+                { label: "活动与存款类", color: "#c7c4bc" },
+              ]}
+            />
+          </div>
 
-      {/* 七大类作弊结构 */}
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h5 className="report-exhibit-title">代理拦截作弊类型构成</h5>
-          <span className="text-[13px] sm:text-[13.5px] text-[#52504c] tabular-nums">
-            佣金 66.90% · 活动与存款 26.87% · 人头费 6.23%
-          </span>
-        </div>
-        <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-5 sm:py-6 space-y-4 sm:space-y-3.5">
-          {CATEGORY_STRUCTURE_23.map((cat) => {
-            const barColor =
-              cat.tone === "blue"
-                ? "bg-[#1a365d]"
-                : cat.tone === "ink"
-                  ? "bg-[#141413]"
-                  : "bg-[#c7c4bc]";
-            return (
-              <div
-                key={cat.name}
-                className="grid grid-cols-1 sm:grid-cols-[164px_minmax(0,1fr)_172px] items-center gap-1.5 sm:gap-5 tabular-nums text-[14px]"
-              >
-                <span className="font-semibold text-[#141413] truncate">{cat.name}</span>
-                <div className="h-2.5 w-full bg-[#eeebe4]">
-                  <div
-                    className={`h-full ${barColor}`}
-                    style={{ width: `${Math.max(cat.share, 1.5)}%` }}
+            <div className="w-full h-[296px] lg:h-[312px] min-w-0">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart
+                  data={AGENT_QUARTERLY_DATA}
+                  margin={{ top: 28, right: 12, left: 0, bottom: 4 }}
+                  barCategoryGap="28%"
+                >
+                  <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={false} />
+                  <XAxis
+                    dataKey="quarter"
+                    height={28}
+                    tick={renderQuarterAxisTick}
+                    axisLine={{ stroke: chartColors.ink, strokeWidth: 1 }}
+                    tickLine={false}
                   />
-                </div>
-                <span className="text-right whitespace-nowrap">
-                  <strong className="text-[#141413] font-bold">{cat.amount}</strong>
-                  <span
-                    className={`ml-2 inline-block w-[58px] text-right font-semibold ${
-                      cat.tone === "blue" ? "text-[#1a365d]" : "text-[#52504c]"
-                    }`}
+                  <YAxis
+                    tick={{ ...chartAxisTick, fontSize: 12.5 }}
+                    axisLine={false}
+                    tickLine={false}
+                    width={46}
+                    domain={[0, 6600]}
+                    ticks={[0, 2000, 4000, 6000]}
+                    tickFormatter={(v) => `${v}`}
+                  />
+                  <Tooltip
+                    cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
+                    contentStyle={chartTooltipStyle}
+                    itemStyle={chartTooltipItemStyle}
+                    formatter={(val: any, name: any) => [`${Number(val).toFixed(1)} w`, name]}
+                    labelFormatter={(label) => label}
+                  />
+                  <ReferenceLine
+                    y={4434.8}
+                    stroke="#52504c"
+                    strokeDasharray="4 3"
+                    strokeWidth={1}
+                    label={{
+                      value: "季均 4,434.8",
+                      position: "insideTopRight",
+                      fill: "#52504c",
+                      fontSize: 12,
+                      fontWeight: 600,
+                    }}
+                  />
+                  <Bar
+                    dataKey="commission"
+                    name="佣金（基础+额外）"
+                    stackId="agent"
+                    fill={chartColors.blue}
+                    barSize={46}
+                    isAnimationActive={false}
+                  />
+                  <Bar
+                    dataKey="head"
+                    name="人头费拦截"
+                    stackId="agent"
+                    fill={chartColors.ink}
+                    barSize={46}
+                    isAnimationActive={false}
+                  />
+                  <Bar
+                    dataKey="activity"
+                    name="活动与存款类"
+                    stackId="agent"
+                    fill="#c7c4bc"
+                    barSize={46}
+                    isAnimationActive={false}
                   >
-                    {cat.share.toFixed(2)}%
-                  </span>
-                </span>
-              </div>
-            );
-          })}
+                    <LabelList
+                      dataKey="totalVal"
+                      position="top"
+                      content={({ x, y, width, value, index }: any) => {
+                        const num = Number(value);
+                        const isMax = num === maxQuarterTotal;
+                        const isQ4 = index === AGENT_QUARTERLY_DATA.length - 1;
+                        return (
+                          <text
+                            x={Number(x) + Number(width) / 2}
+                            y={Number(y) - 8}
+                            textAnchor="middle"
+                            fill={isMax ? "#141413" : isQ4 ? "#1a365d" : chartColors.ink}
+                            fontSize={isMax || isQ4 ? 13 : 12.5}
+                            fontWeight={isMax || isQ4 ? 700 : 600}
+                            fontFamily="var(--font-sans, sans-serif)"
+                          >
+                            {num.toLocaleString("zh-CN", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} w
+                          </text>
+                        );
+                      }}
+                    />
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          {/* 右列：七大类作弊构成 */}
+          <div className="min-w-0 py-5 lg:pl-8 flex flex-col gap-4">
+            <div className="min-h-[30px] pb-2.5 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2">
+              <h5 className="report-exhibit-title">类型构成</h5>
+              <span className="text-[13px] text-[#52504c] tabular-nums">
+                佣金 66.90% · 活动与存款 26.87% · 人头费 6.23%
+              </span>
+            </div>
+
+            <div className="lg:h-[312px] flex flex-col justify-between gap-3.5 lg:gap-0 py-0.5 tabular-nums">
+              {CATEGORY_STRUCTURE_23.map((cat) => {
+                const barColor =
+                  cat.tone === "blue"
+                    ? "bg-[#1a365d]"
+                    : cat.tone === "ink"
+                      ? "bg-[#141413]"
+                      : "bg-[#c7c4bc]";
+                return (
+                  <div key={cat.name} className="space-y-1.5">
+                    <div className="flex items-baseline justify-between gap-2 text-[14px]">
+                      <span className="font-semibold text-[#141413]">{cat.name}</span>
+                      <span className="whitespace-nowrap">
+                        <strong className="text-[#141413] font-bold">{cat.amount}</strong>
+                        <span
+                          className={`ml-2 inline-block w-[56px] text-right font-semibold ${
+                            cat.tone === "blue" ? "text-[#1a365d]" : "text-[#52504c]"
+                          }`}
+                        >
+                          {cat.share.toFixed(2)}%
+                        </span>
+                      </span>
+                    </div>
+                    <div className="h-2 w-full bg-[#eeebe4]">
+                      <div
+                        className={`h-full ${barColor}`}
+                        style={{ width: `${Math.max(cat.share, 1.5)}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
         </div>
       </div>
 
       <div className="report-module-stack">
         <ReportSubmoduleHeader
-          title="附表 · 代理拦截季度明细"
+          title="季度明细"
           rightContent="单位：w（万元）"
         />
         <div>
