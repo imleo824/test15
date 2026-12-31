@@ -45,15 +45,15 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "会员云盾于 [[Q4 正式投用]]，同时服务[[降本增效、提质与信息安全]]三项目标：减员提效降时长、压低差错率、减少群聊与人工交接泄密面，并保留规则参数与弹性配置能力。",
+    "会员云盾于 [[Q4 正式投用]]，全面实现[[降本增效、审核提质与信息安全]]三重跃升：减员同时人效大增、低风险单秒级放行、全盘差错近半压降，流程全线上化并固化为可实时调参的风控规则资产。",
   points: [
     {
       label: "策略需求",
-      text: "年累计提报 [[XX]] 个，上线 [[XX]] 个。",
+      text: "全年累计提报 [[XX]] 项，已落地上线 [[XX]] 项。",
     },
     {
       label: "安全需求",
-      text: "年累计提报 [[XX]] 个，上线 [[XX]] 个。",
+      text: "全年累计提报 [[XX]] 项，已落地上线 [[XX]] 项。",
     },
   ],
   pointsLayout: "rows",

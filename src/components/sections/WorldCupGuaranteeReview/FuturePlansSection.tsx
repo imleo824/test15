@@ -85,9 +85,9 @@ const committedTracks: CommittedTrack[] = [
     ],
     baselinePct: 67,
     milestones: [
-      { quarter: "27 Q1", metricPct: 70, deltaLabel: "较 Q4 +3 百分点", text: "系统直出占比" },
-      { quarter: "27 Q2", metricPct: 75, deltaLabel: "环比 +5 百分点", text: "系统直出占比" },
-      { quarter: "27 Q3", metricPct: 80, deltaLabel: "环比 +5 百分点", text: "系统直出占比" },
+      { quarter: "27 Q1", metricPct: 70, deltaLabel: "较 Q4 +3%", text: "系统直出占比" },
+      { quarter: "27 Q2", metricPct: 75, deltaLabel: "环比 +5%", text: "系统直出占比" },
+      { quarter: "27 Q3", metricPct: 80, deltaLabel: "环比 +5%", text: "系统直出占比" },
     ],
     goalNote: "注：直出基数越高，每再提 [[1%]]，识别难度与漏放风险同步攀升。",
   },
@@ -546,7 +546,7 @@ export const FuturePlansSection: React.FC = () => {
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[9.5%]">
                     <span>绝对变化</span>
                     <span className="block text-[13px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      差值 / 百分点
+                      差值 / %
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[8.5%]">

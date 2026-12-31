@@ -48,8 +48,8 @@ export const IbcsSpanCalloutSvg: React.FC<IbcsSpanCalloutProps> = ({
   const midX = (x1 + x2) / 2;
   const safeY1 = Math.max(railY + 6, y1);
   const safeY2 = Math.max(railY + 8, y2);
-  const arrowSize = 3.2;
-  const arrowHeadBaseY = safeY2 - 5;
+  const arrowSize = 3.1;
+  const arrowHeadBaseY = safeY2 - 5.5;
 
   // Compute clean rectangular mask width in SVG units so the text legibly interrupts the horizontal rail
   let charUnits = 0;
@@ -64,8 +64,8 @@ export const IbcsSpanCalloutSvg: React.FC<IbcsSpanCalloutProps> = ({
       charUnits += 0.58;
     }
   }
-  const boxWidth = Math.max(44, Math.ceil(charUnits * fontSize + 14));
-  const boxHeight = Math.ceil(fontSize + 7);
+  const boxWidth = Math.max(46, Math.ceil(charUnits * fontSize + 16));
+  const boxHeight = Math.ceil(fontSize + 8);
 
   return (
     <g className="ibcs-span-callout pointer-events-none select-none" aria-hidden="true">
@@ -77,7 +77,7 @@ export const IbcsSpanCalloutSvg: React.FC<IbcsSpanCalloutProps> = ({
         y2={railY}
         stroke={color}
         strokeWidth={1.1}
-        strokeOpacity={0.78}
+        strokeOpacity={0.82}
       />
       <circle cx={x1} cy={safeY1} r={2.2} fill="#fcfcfb" stroke={color} strokeWidth={1.3} />
 
@@ -113,11 +113,12 @@ export const IbcsSpanCalloutSvg: React.FC<IbcsSpanCalloutProps> = ({
         height={boxHeight}
         fill="#fcfcfb"
         stroke={color}
-        strokeWidth={0.9}
+        strokeWidth={0.95}
       />
       <text
         x={midX}
-        y={railY + fontSize * 0.34}
+        y={railY}
+        dominantBaseline="central"
         textAnchor="middle"
         fill={color}
         fontSize={fontSize}

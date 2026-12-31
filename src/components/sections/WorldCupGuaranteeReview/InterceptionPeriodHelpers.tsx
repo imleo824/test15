@@ -135,7 +135,7 @@ export const InterceptionPeriodTabs: React.FC<{
   keyPrefix?: string;
 }> = ({ selectedPeriod, onSelect, ariaLabel, keyPrefix = "period" }) => (
   <div
-    className="flex flex-wrap items-center gap-4 text-[13px] tabular-nums"
+    className="flex flex-wrap items-center gap-x-5 gap-y-1.5 border-b border-[#ebe8e1] text-[13px] tabular-nums"
     role="tablist"
     aria-label={ariaLabel}
   >
@@ -148,10 +148,10 @@ export const InterceptionPeriodTabs: React.FC<{
           role="tab"
           aria-selected={isActive}
           onClick={() => onSelect(tab.key)}
-          className={`cursor-pointer pb-1 border-b whitespace-nowrap ${
+          className={`-mb-px cursor-pointer pb-1.5 border-b-2 whitespace-nowrap shrink-0 ${
             isActive
               ? "border-[#1a365d] font-bold text-[#1a365d]"
-              : "border-transparent font-medium text-[#52504c] hover:text-[#141413]"
+              : "border-transparent font-medium text-[#52504c] hover:text-[#141413] hover:border-[#d6d3cc]"
           }`}
         >
           {tab.label}

@@ -364,16 +364,16 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: `17 维规则表在 26 Q4 稳定运行，主要优化[[降本增效与提质]]：有效场景覆盖率达 [[${MATRIX_STATS.coveredPct}]]，低风险单直出降时长，常规违规难以绕过系统审核。`,
+          summary: `26 Q4 已建成覆盖 [[${MATRIX_STATS.coveredPct}]] 有效场景的机审防线（从过往近乎空白升级为 [[7 类 × 17 维]]规则矩阵）：低风险单自动直出降时长，常规违规难以绕过，兼顾[[提质与降本增效]]。`,
           pointsLayout: "rows",
           points: [
             {
               label: "系统差错率低",
-              text: `26 Q4 系统差错率仅为 [[${QUALITY_METRICS.sysRateQ4.toFixed(3)}%]]。`,
+              text: `26 Q4 系统差错率仅为 [[${QUALITY_METRICS.sysRateQ4.toFixed(3)}%]]，显著低于人工审核口径。`,
             },
             {
               label: "直出占比提高",
-              text: `系统直出占比持续提升，近期达 [[${SYSTEM_RELEASE.currentPct}]]，目标按 27 Q1 ${SYSTEM_RELEASE.q1TargetPct} → Q2 ${SYSTEM_RELEASE.q2TargetPct} → Q3 ${SYSTEM_RELEASE.q3TargetPct} 推进（27 Q4 巩固）。`,
+              text: `系统直出占比升至近期 [[${SYSTEM_RELEASE.currentPct}]]，27 Q1–Q3 目标按 ${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct} 稳步推进（27 Q4 巩固）。`,
             },
           ],
         }}
@@ -421,9 +421,12 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           <table className="w-full min-w-[1080px] border-collapse table-fixed tabular-nums">
             <colgroup>
               <col className="w-[92px]" />
+              <col className="w-[8px]" />
               {GAME_TECH_COLS.map((col) => (
                 <col key={`cg-${col.key}`} />
               ))}
+              <col className="w-[8px]" />
+              <col className="w-[8px]" />
               {GLOBAL_COLS.map((col) => (
                 <col key={`cg-${col.num}`} />
               ))}
@@ -435,44 +438,35 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                 >
                   游戏 ╲ 维度
                 </th>
-                {GAME_TECH_COLS.map((col, idx) => (
+                <th aria-hidden="true" className="p-0" />
+                {GAME_TECH_COLS.map((col) => (
                   <th
                     key={col.key}
-                    className={`py-2 ${
-                      idx === 0
-                        ? "pl-2.5 pr-0.5"
-                        : idx === GAME_TECH_COLS.length - 1
-                        ? "pl-0.5 pr-3"
-                        : "px-0.5"
-                    } text-center`}
+                    className="py-2 px-1 text-center"
                   >
-                    <div className="text-[13px] font-semibold text-[#66635e] leading-none">
+                    <div className="text-[13px] font-semibold text-[#66635e] leading-none whitespace-nowrap">
                       {col.num}
                     </div>
-                    <div className="text-[14px] font-bold text-[#141413] mt-1 leading-tight">
+                    <div className="text-[14px] font-bold text-[#141413] mt-1 leading-tight whitespace-nowrap">
                       {col.name}
                     </div>
                   </th>
                 ))}
-                {GLOBAL_COLS.map((col, cIdx) => (
+                <th aria-hidden="true" className="p-0" />
+                <th aria-hidden="true" className="p-0 border-l border-l-[#d6d3cc]" />
+                {GLOBAL_COLS.map((col) => (
                   <th
                     key={col.num}
-                    className={`py-2 ${
-                      cIdx === 0
-                        ? "pl-3.5 pr-0.5 border-l border-l-[#d6d3cc]"
-                        : cIdx === GLOBAL_COLS.length - 1
-                        ? "pl-0.5 pr-0"
-                        : "px-0.5"
-                    } text-center`}
+                    className="py-2 px-1 text-center"
                   >
                     <div
-                      className={`text-[13px] font-semibold leading-none ${
+                      className={`text-[13px] font-semibold leading-none whitespace-nowrap ${
                         col.tag === "通用" ? "text-[#1a365d]" : "text-[#52504c]"
                       }`}
                     >
                       {col.num}·{col.tag}
                     </div>
-                    <div className="text-[14px] font-bold text-[#141413] mt-1 leading-tight">
+                    <div className="text-[14px] font-bold text-[#141413] mt-1 leading-tight whitespace-nowrap">
                       {col.name}
                     </div>
                   </th>
@@ -496,6 +490,9 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                         已覆盖 {covered}/{applicable}
                       </div>
                     </td>
+                    {rIdx === 0 && (
+                      <td rowSpan={GAME_ROWS.length} aria-hidden="true" className="p-0" />
+                    )}
                     {GAME_TECH_COLS.map((col, idx) => {
                       const cell = row.coverage[col.key];
                       const isFirstCorner = rIdx === 0 && idx === 0;
@@ -503,13 +500,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                       return (
                         <td
                           key={`${row.id}-${col.key}`}
-                          className={`py-1 ${
-                            idx === 0
-                              ? "pl-2.5 pr-1"
-                              : idx === GAME_TECH_COLS.length - 1
-                              ? "pl-1 pr-3"
-                              : "px-1"
-                          } h-[52px] align-middle`}
+                          className="py-1 px-1 h-[52px] align-middle"
                         >
                           {isFirstCorner || isLastCorner ? (
                             <div
@@ -524,24 +515,27 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                         </td>
                       );
                     })}
-                    {rIdx === 0 &&
-                      GLOBAL_COLS.map((col, cIdx) => (
+                    {rIdx === 0 && (
+                      <>
+                        <td rowSpan={GAME_ROWS.length} aria-hidden="true" className="p-0" />
                         <td
-                          key={`pillar-${col.num}`}
                           rowSpan={GAME_ROWS.length}
-                          className={`py-1 ${
-                            cIdx === 0
-                              ? "pl-3.5 pr-1 border-l border-l-[#d6d3cc]"
-                              : cIdx === GLOBAL_COLS.length - 1
-                              ? "pl-1 pr-0"
-                              : "px-1"
-                          } align-middle`}
-                        >
-                          <div style={{ height: `${pillarHeight}px` }}>
-                            {renderStatusCell(col.status, col.degree, true)}
-                          </div>
-                        </td>
-                      ))}
+                          aria-hidden="true"
+                          className="p-0 border-l border-l-[#d6d3cc]"
+                        />
+                        {GLOBAL_COLS.map((col) => (
+                          <td
+                            key={`pillar-${col.num}`}
+                            rowSpan={GAME_ROWS.length}
+                            className="py-1 px-1 align-middle"
+                          >
+                            <div style={{ height: `${pillarHeight}px` }}>
+                              {renderStatusCell(col.status, col.degree, true)}
+                            </div>
+                          </td>
+                        ))}
+                      </>
+                    )}
                   </tr>
                 );
               })}

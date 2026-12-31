@@ -14,7 +14,7 @@ import {
   useXAxisScale,
   useYAxisScale,
 } from "recharts";
-import { ReportChartCard, ReportChartLegend } from "../../ReportSections";
+import { ReportBubbleList, ReportChartCard, ReportChartLegend } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 import {
   chartAxisTick,
@@ -149,7 +149,6 @@ interface PanelConfig {
   key: "system" | "manual" | "total";
   index: string;
   title: string;
-  summary: string;
   spanLabel: string;
   subnote?: string;
   accentColor: string;
@@ -309,40 +308,20 @@ const QualitySpanOverlay: React.FC<{ config: PanelConfig }> = ({ config }) => {
 
 const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
   <div className="flex flex-col py-4 lg:py-5 min-w-0">
-    {/* 面板标题与变动摘要 */}
-    <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 mb-2">
-      <div className="flex items-baseline gap-1.5">
-        <span className="text-[13px] font-semibold tabular-nums" style={{ color: config.accentColor }}>
-          {config.index}
-        </span>
-        <h6 className="text-[15px] font-bold text-[#141413] leading-snug">
-          {config.title}
-        </h6>
-        {config.subnote && (
-          <span className="text-[13px] text-[#66635e]">{config.subnote}</span>
-        )}
-      </div>
-      <span
-        className="text-[13px] font-semibold tabular-nums whitespace-nowrap"
-        style={{ color: config.accentColor }}
-      >
-        {config.summary}
+    {/* 面板标题（单行左对齐，避免与顶部气泡摘要重复） */}
+    <div className="flex items-baseline gap-1.5 min-w-0 mb-2">
+      <span className="text-[13px] font-semibold tabular-nums shrink-0" style={{ color: config.accentColor }}>
+        {config.index}
       </span>
+      <h6 className="text-[15px] font-bold text-[#141413] leading-snug shrink-0">
+        {config.title}
+      </h6>
+      {config.subnote && (
+        <span className="text-[13px] text-[#66635e] truncate">{config.subnote}</span>
+      )}
     </div>
 
-    {/* 面板刻度指示（统一采用全图 IBCS 时序色带：Q1–Q2 基线 / Q3 赛事 / Q4 现状） */}
-    <div className="flex items-center justify-between text-[13px] text-[#66635e] mb-1">
-      <div className="flex items-center gap-1.5">
-        <span className="h-2 w-2 shrink-0" style={{ backgroundColor: config.barColor }} />
-        <span>差错额（bw）</span>
-      </div>
-      <div className="flex items-center gap-1.5" style={{ color: config.accentColor }}>
-        <span className="h-0.5 w-3 inline-block shrink-0" style={{ backgroundColor: config.accentColor }} />
-        <span>差错率（%）</span>
-      </div>
-    </div>
-
-    {/* 柱状 + 折线组合图（各图独立刻度避免折线与柱子交集） */}
+    {/* 柱状 + 折线组合图（各图独立刻度避免折线与柱子交集；图例统一在顶栏展示） */}
     <div className="h-[288px]">
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart
@@ -434,8 +413,8 @@ export const MonthlyQualityTrendChart: React.FC = () => {
     {
       key: "total",
       index: "01",
-      title: "全盘（合计）",
-      summary: `率 ${QUALITY_METRICS.rateDelta} 百分点（${QUALITY_METRICS.ratePct}）· 额 ${QUALITY_METRICS.amountPct}`,
+      title: "合计",
+      subnote: "系统+人工",
       spanLabel: `率 ${QUALITY_METRICS.rateDelta}%`,
       accentColor: ibcsColors.actual,
       barColor: ibcsColors.baseline,
@@ -464,7 +443,6 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       index: "02",
       title: "人工",
       subnote: "含场地/外包/远程",
-      summary: "率 -0.267 百分点（-25.3%）· 额 -44.5%",
       spanLabel: "率 -0.267%",
       accentColor: ibcsColors.ink,
       barColor: ibcsColors.baseline,
@@ -493,7 +471,6 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       index: "03",
       title: "系统",
       subnote: "粗口径 · 独立纵轴",
-      summary: "率 -0.149 百分点（-68.7%）· 额 -32.4%",
       spanLabel: "率 -0.149%",
       accentColor: ibcsColors.actual,
       barColor: ibcsColors.baseline,
@@ -522,17 +499,44 @@ export const MonthlyQualityTrendChart: React.FC = () => {
   return (
     <ReportChartCard
       title="整体差错率与结构趋势"
-      description={highlightNumbers(
-        `整体差错率由 ${QUALITY_METRICS.rateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.rateQ4.toFixed(3)}%]]，差错额由 ${QUALITY_METRICS.amountQ1.toFixed(2)} bw 降至 [[${QUALITY_METRICS.amountQ4.toFixed(2)} bw]]。`
-      )}
-      legend={
+      badge={
         <ReportChartLegend
           compact
           items={[
-            { label: "基线（Q1–Q2）", color: ibcsColors.baseline },
-            { label: "季度值（Q3 峰期）", color: ibcsColors.peak },
-            { label: "期末值（Q4 现状）", color: ibcsColors.actual },
-            { label: "差错率（%）", color: ibcsColors.ink, shape: "line" },
+            { label: "柱 · 差错额（bw）", color: ibcsColors.baseline },
+            { label: "线 · 差错率（%）", color: ibcsColors.ink, shape: "line" },
+          ]}
+        />
+      }
+      description={
+        <ReportBubbleList
+          compact
+          labelWidthClass="sm:grid-cols-[128px_minmax(0,1fr)]"
+          items={[
+            {
+              code: "01",
+              label: "全盘合计",
+              tone: "accent",
+              content: highlightNumbers(
+                `差错率由 ${QUALITY_METRICS.rateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.rateQ4.toFixed(3)}%]]（[[${QUALITY_METRICS.ratePct}]]），差错额由 ${QUALITY_METRICS.amountQ1.toFixed(2)} bw 降至 [[${QUALITY_METRICS.amountQ4.toFixed(2)} bw]]（[[${QUALITY_METRICS.amountPct}]]）。`
+              ),
+            },
+            {
+              code: "02",
+              label: "人工审核",
+              tone: "neutral",
+              content: highlightNumbers(
+                "差错率由 1.055% 降至 [[0.788%]]（[[-25.3%]]），差错额由 10.83 bw 降至 [[6.01 bw]]（[[-44.5%]]）。"
+              ),
+            },
+            {
+              code: "03",
+              label: "系统审核",
+              tone: "accent",
+              content: highlightNumbers(
+                `差错率由 ${QUALITY_METRICS.sysRateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.sysRateQ4.toFixed(3)}%]]（[[-68.7%]]），差错额由 3.09 bw 降至 [[2.09 bw]]（[[-32.4%]]）。`
+              ),
+            },
           ]}
         />
       }

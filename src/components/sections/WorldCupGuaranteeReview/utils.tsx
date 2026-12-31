@@ -17,7 +17,7 @@ const summaryExplicitNumberClass =
   "font-semibold text-[#141413] tabular-nums whitespace-nowrap";
 const summaryCoreClass = "report-core-emphasis font-semibold text-[#141413]";
 
-const UNIT_PATTERN = String.raw`(?:%|个百分点|百分点|人/小时|bw/季|bw/月|bw|万/月|万单|单/月|/月|w/月|W/月|w单|人|场|项|倍|E|e|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年)`;
+const UNIT_PATTERN = String.raw`(?:%|人/小时|bw/季|bw/月|bw|万/月|万单|单/月|/月|w/月|W/月|w单|人|场|项|倍|E|e|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年)`;
 
 const numericPattern = String.raw`[<>≤≥~～]?\s*[+\-]?\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*${UNIT_PATTERN})?(?:\s*[-–~～]\s*\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*${UNIT_PATTERN})?)?`;
 

@@ -160,18 +160,18 @@ const StagePointCard: React.FC<{
   }
 
   return (
-    <div className={`${surfaceClass} p-3.5 sm:p-4 flex flex-col gap-2.5 min-w-0`}>
+      <div className={`${surfaceClass} p-3.5 sm:p-4 flex flex-col gap-2.5 min-w-0`}>
       <div
         className={`flex items-baseline justify-between gap-2 pb-2 border-b ${headerBorderClass}`}
       >
         <div className="flex items-baseline gap-2 min-w-0">
           <span
-            className={`text-[13px] font-semibold tabular-nums shrink-0 ${codeClass}`}
+            className={`text-[13px] font-bold tracking-[0.02em] tabular-nums shrink-0 ${codeClass}`}
           >
             {cardIndex}
           </span>
           <span
-            className={`text-[14.5px] font-semibold leading-snug ${
+            className={`text-[14.5px] font-bold leading-snug tracking-tight ${
               isProblem ? "text-[#141413]" : briefTitleClass
             }`}
           >
@@ -179,8 +179,22 @@ const StagePointCard: React.FC<{
           </span>
         </div>
         {point.status && (
-          <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap shrink-0 tabular-nums">
-            {point.status}
+          <span
+            className={`inline-flex items-center gap-1.5 text-[13px] whitespace-nowrap shrink-0 tabular-nums ${
+              isPending
+                ? "font-medium text-[#52504c]"
+                : "font-semibold text-[#1a365d]"
+            }`}
+          >
+            <span
+              className={`inline-block w-1.5 h-1.5 shrink-0 ${
+                isPending
+                  ? "border border-[#78736a] bg-[#fcfcfb]"
+                  : "bg-[#1a365d]"
+              }`}
+              aria-hidden="true"
+            />
+            <span>{point.status}</span>
           </span>
         )}
       </div>
@@ -191,7 +205,7 @@ const StagePointCard: React.FC<{
             {point.details.map((d) => (
               <div
                 key={d.label}
-                className="grid grid-cols-1 sm:grid-cols-[58px_minmax(0,1fr)] gap-0.5 sm:gap-2.5 items-baseline"
+                className="grid grid-cols-1 sm:grid-cols-[64px_minmax(0,1fr)] gap-0.5 sm:gap-2.5 items-baseline"
               >
                 <span
                   className={`text-[13px] font-semibold whitespace-nowrap ${
@@ -212,12 +226,20 @@ const StagePointCard: React.FC<{
               <React.Fragment key={d.label}>
                 {dIdx > 0 && (
                   <div
-                    className="flex items-center gap-2 text-[#78736a]"
+                    className="flex items-center gap-2 py-0.5 text-[#78736a]"
                     aria-hidden="true"
                   >
-                    <span className="h-[1px] w-3 bg-[#d6dde8]" />
+                    <span
+                      className={`h-[1px] w-3 ${
+                        isProblem ? "bg-[#e4e1d9]" : "bg-[#d6dde8]"
+                      }`}
+                    />
                     <span className="text-[13px] leading-none">↓</span>
-                    <span className="h-[1px] flex-1 bg-[#d6dde8]" />
+                    <span
+                      className={`h-[1px] flex-1 ${
+                        isProblem ? "bg-[#e4e1d9]" : "bg-[#d6dde8]"
+                      }`}
+                    />
                   </div>
                 )}
                 <div>
@@ -229,8 +251,8 @@ const StagePointCard: React.FC<{
                     {d.label}
                   </div>
                   <p
-                    className={`text-[13px] sm:text-[13.5px] leading-[1.6] ${
-                      d.accent ? "text-[#141413]" : "text-[#52504c]"
+                    className={`text-[13px] sm:text-[13.5px] leading-[1.62] ${
+                      d.accent ? "text-[#141413]" : "text-[#262523]"
                     }`}
                   >
                     {highlightNumbers(d.text)}
@@ -397,8 +419,10 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
   strategiesExtra,
 }) => {
   const rows: Array<{
+    index: string;
     label: string;
     isProblem: boolean;
+    indexClass: string;
     labelClass: string;
     summaryClass: string;
     pointLabelClass: string;
@@ -407,8 +431,10 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
     extra?: React.ReactNode;
   }> = [
     {
+      index: "01",
       label: "面临问题",
       isProblem: true,
+      indexClass: "text-[#78736a]",
       labelClass: "text-[#52504c]",
       summaryClass: "text-[14.5px] sm:text-[15px] text-[#52504c] leading-[1.68]",
       pointLabelClass: "text-[#262523]",
@@ -416,8 +442,10 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
       block: problems,
     },
     {
+      index: "02",
       label: "解决策略",
       isProblem: false,
+      indexClass: "text-[#1a365d]/75",
       labelClass: "text-[#1a365d]",
       summaryClass: "text-[14.5px] sm:text-[15px] text-[#262523] font-normal leading-[1.68]",
       pointLabelClass: "text-[#1a365d]",
@@ -426,12 +454,14 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
       extra: strategiesExtra,
     },
     {
+      index: "03",
       label: "阶段成果",
       isProblem: false,
-      labelClass: "text-[#1a365d]",
-      summaryClass: "text-[15px] sm:text-[16px] font-normal text-[#141413] leading-[1.66]",
+      indexClass: "text-[#1a365d]",
+      labelClass: "text-[#1a365d] font-bold",
+      summaryClass: "text-[15px] sm:text-[16px] font-normal text-[#141413] leading-[1.68]",
       pointLabelClass: "text-[#1a365d]",
-      pointTextClass: "text-[#52504c]",
+      pointTextClass: "text-[#262523]",
       block: outcomes,
     },
   ];
@@ -441,10 +471,13 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
       {rows.map((row) => (
         <div
           key={row.label}
-          className="py-4 sm:py-[18px] grid grid-cols-1 md:grid-cols-[88px_minmax(0,1fr)] gap-y-1.5 md:gap-x-5 items-baseline"
+          className="py-4 sm:py-[18px] grid grid-cols-1 md:grid-cols-[104px_minmax(0,1fr)] gap-y-1.5 md:gap-x-5 items-baseline"
         >
-          <div className={`text-[13.5px] font-semibold tracking-[0.03em] whitespace-nowrap ${row.labelClass}`}>
-            {row.label}
+          <div className={`inline-flex items-baseline gap-2 text-[13.5px] font-semibold tracking-[0.02em] whitespace-nowrap ${row.labelClass}`}>
+            <span className={`text-[13px] font-bold tabular-nums ${row.indexClass}`}>
+              {row.index}
+            </span>
+            <span>{row.label}</span>
           </div>
 
           <div className="space-y-2.5 min-w-0 md:border-l md:border-[#ebe8e1] md:pl-6">

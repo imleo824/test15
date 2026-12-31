@@ -45,7 +45,7 @@ const safetyStrategies: ConciseStageBlock = {
 
 const safetyOutcomes: ConciseStageBlock = {
   summary:
-    "核心落在[[信息安全]]（L2 同时[[降本增效]]）：L0–L3 [[四层防护框架已建成运转]]，从出事追责转向事前受控、全程留痕与日常监督。",
+    "L0–L3 [[四层信息安全防护体系已建成运转]]，推动安全治理从出事追责全面转向事前权限受控、过程留痕与日常监督（L2 同步实现[[流转降本增效]]）。",
   pointsLayout: "rows",
   points: [
     {
@@ -53,28 +53,28 @@ const safetyOutcomes: ConciseStageBlock = {
       label: "源头控制",
       status: "推进中",
       statusTone: "pending",
-      text: "已从高风险环节切入[[建立源头权限边界]]，维护部绑定鉴权试点上线（预计压降 [[90% 以上]]同类问题）；其余部门与凭单查询按节奏评估推进。",
+      text: "在高风险环节切入[[建立源头权限边界]]，维护部绑定鉴权试点已上线（预计压降 [[90% 以上]]同类越权问题）；其余部门与凭单查询按序评估推进。",
     },
     {
       code: "L1",
       label: "信息管理",
       status: "已上线",
       statusTone: "done",
-      text: "[[敏感信息集中管控能力主体建成]]，非必要授权与半脱敏暴露面明显收敛；仅财务中台等跨系统标准统一收尾推进中。",
+      text: "[[敏感信息集中管控主体已建成]]，混放剥离、角色权限清理与非授权半脱敏停显均已落地；仅财务中台等跨系统标准统一收尾中。",
     },
     {
       code: "L2",
       label: "流转管控",
       status: "已上线",
       statusTone: "done",
-      text: `[[外部群聊传单渠道已基本切断]]，${SECURITY_METRICS.l2RedundantGroups}冗余群关停、${SECURITY_METRICS.l2TotalWorkflows} 项核心流程全数脱离群聊人工兜底，转入自动化与线上留痕流转。`,
+      text: `[[高敏审批与核验已全部脱离外部群聊]]，关停 ${SECURITY_METRICS.l2RedundantGroups}冗余群，${SECURITY_METRICS.l2TotalWorkflows} 项存量流程按优先级完成取消、系统直办与工单留痕改造（0 项人工兜底）。`,
     },
     {
       code: "L3",
       label: "独立监督",
       status: "已上线",
       statusTone: "done",
-      text: `[[独立双线监督已日常运行]]，盯防持权岗位高敏操作，全年处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损罚没 [[${SECURITY_METRICS.totalRecoveryU}]]。`,
+      text: `[[独立双线监督已日常运转]]，紧盯持权岗位高敏操作并严肃追责，全年累计处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损罚没 [[${SECURITY_METRICS.totalRecoveryU}]]。`,
     },
   ],
 };
@@ -136,7 +136,7 @@ export const SafetyComplianceSection: React.FC = () => {
           strategiesExtra={<PermissionModeStrategyBlock />}
           outcomes={{
             summary:
-              "主要优化[[信息安全]]：[[「控能查谁」已在高风险环节上线]]——过往稽查显示维护违规偏高，优先在维护部试点绑定鉴权，预计减少 [[90% 以上]]同类问题。",
+              "「[[控能查谁]]」源头鉴权已在高风险环节落地：针对过往稽查违规偏高的维护部率先上线[[绑定鉴权试点]]，预计压降 [[90% 以上]]同类越权查数风险，其余部门正按序评估推广。",
             points: [],
           }}
         />
@@ -164,7 +164,7 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "主要优化[[信息安全]]：[[敏感信息集中管控已基本建成]]，收回非必要授权、压小半脱敏暴露面；跨系统标准统一仍在收尾。",
+              "[[风控敏感信息集中管控主体已建成]]：完成混放信息剥离归拢、历史冗余角色权限清理及非授权场景[[半脱敏停显]]，大幅压小越权与拼凑还原敞口；跨系统标准统一收尾中。",
             points: [],
           }}
         />
@@ -192,7 +192,7 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "主要优化[[信息安全与降本增效]]：[[高敏审批与核验已不再走外部群聊]]，全程线上留痕、无一落入人工兜底，同时关停冗余群减少无效沟通；低敏咨询群待运营工单完成后切换。",
+              `[[风控核心业务流程已全面实现自动化、线上化与工单化]]：关停 ${SECURITY_METRICS.l2RedundantGroups}业务群，${SECURITY_METRICS.l2TotalWorkflows} 项存量流程彻底脱离群聊人工兜底并全程留痕；仅余低敏咨询群待运营工单完成后配合切换。`,
             points: [],
           }}
         />
@@ -218,7 +218,7 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "主要优化[[信息安全]]：[[独立双线监督已日常运转]]，高敏操作逐日巡检留痕并追责；监测范围内未发生数据泄露，薄弱环节正按优先级补前置校验。",
+              `[[独立双线监督已常态运转]]（敏感组每日巡检 + 稽查组专项追责），全年处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损罚没 [[${SECURITY_METRICS.totalRecoveryU}]]；监督覆盖范围内未发生数据泄露，薄弱环节正按优先级前置拦截。`,
             points: [],
           }}
         />

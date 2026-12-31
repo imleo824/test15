@@ -205,12 +205,12 @@
 
   /* 标题紧贴所导引正文/摘要/图表（邻近率小于兄弟模块间距） */
   .report-module-stack > .report-section-header + * {
-    margin-top: -12px;
+    margin-top: -6px;
   }
 
   .report-module-stack > .report-subsection-header + *,
   .report-module-stack > .report-submodule-header + * {
-    margin-top: -14px;
+    margin-top: -12px;
   }
 
   .report-module-stack > .report-thesis-rule + * {
@@ -234,7 +234,7 @@
       gap: 24px;
     }
     .report-module-stack > .report-section-header + * {
-      margin-top: -10px;
+      margin-top: -6px;
     }
     .report-module-stack > .report-subsection-header + *,
     .report-module-stack > .report-submodule-header + * {
@@ -262,7 +262,7 @@
       gap: 20px;
     }
     .report-module-stack > .report-section-header + * {
-      margin-top: -6px;
+      margin-top: -4px;
     }
     .report-module-stack > .report-subsection-header + *,
     .report-module-stack > .report-submodule-header + * {
@@ -333,7 +333,8 @@
   }
 
   .report-section-header {
-    padding-bottom: 2px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--report-grid);
     margin-bottom: 0;
   }
 
@@ -363,7 +364,7 @@
   .report-submodule-header {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 6px 16px;
     padding-bottom: 2px;
@@ -385,7 +386,7 @@
       padding-bottom: 10px;
     }
     .report-section-header {
-      padding-bottom: 2px;
+      padding-bottom: 8px;
     }
   }
 
@@ -437,7 +438,7 @@
   .report-chart-card-head {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 6px 16px;
     padding-bottom: 4px;

@@ -794,7 +794,7 @@ export const AnnualSummarySection: React.FC = () => {
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[10%]">
                     <span>绝对变化</span>
                     <span className="block text-[13px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      差值 / 百分点
+                      差值 / %
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[9%]">
@@ -992,7 +992,7 @@ export const AnnualSummarySection: React.FC = () => {
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">质量口径</dt>
               <dd className="text-[#52504c]">
-                {highlightNumbers("单位：% / bw。按系统与人工合并全口径统计；绝对变化中比例差值以百分点计，相对幅度为变化比率。")}
+                {highlightNumbers("单位：% / bw。按系统与人工合并全口径统计；绝对变化为首末差值，相对幅度为变化比率。")}
               </dd>
             </div>
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">

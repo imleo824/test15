@@ -3,7 +3,7 @@ import React from "react";
 const HeaderRightSlot: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
   if (!children) return null;
   return (
-    <div className="shrink-0 max-w-full overflow-x-auto no-scrollbar text-[13px] sm:text-[14px] text-[#52504c]">
+    <div className="min-w-0 max-w-full shrink-0 text-[13px] sm:text-[14px] text-[#52504c] lg:text-right">
       {children}
     </div>
   );
@@ -18,17 +18,17 @@ export const ChapterTitle: React.FC<{
 }> = ({ children, lead, note, rightContent, className = "" }) => {
   return (
     <div className={`report-chapter-title ${className}`}>
-      <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-2.5">
-        <h2>{children}</h2>
+      <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-x-6 gap-y-2">
+        <h2 className="text-balance">{children}</h2>
         <HeaderRightSlot>{rightContent}</HeaderRightSlot>
       </div>
       {lead && (
-        <p className="mt-2.5 sm:mt-3 text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+        <p className="mt-3 sm:mt-3.5 text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.74] font-normal">
           {lead}
         </p>
       )}
       {note && (
-        <div className="mt-3.5 text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
+        <div className="mt-3 pt-2.5 border-t border-[#eeebe4] text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.64]">
           {note}
         </div>
       )}
@@ -59,8 +59,10 @@ export const ReportSubsectionHeader: React.FC<{
   className?: string;
 }> = ({ title, rightContent, className = "" }) => {
   return (
-    <div className={`report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-x-6 gap-y-1.5 sm:gap-y-2 ${className}`}>
-      <h4 className="font-bold text-[#141413] tracking-tight">
+    <div
+      className={`report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-x-6 gap-y-1.5 sm:gap-y-2 ${className}`}
+    >
+      <h4 className="font-bold text-[#141413] tracking-tight text-balance">
         {title}
       </h4>
       <HeaderRightSlot>{rightContent}</HeaderRightSlot>
@@ -81,7 +83,7 @@ export const SectionTrail: React.FC<{
   return (
     <nav
       aria-label="章节节点进度"
-      className={`flex flex-wrap items-baseline gap-y-1 text-[13px] sm:text-[14px] tabular-nums ${className}`}
+      className={`flex flex-wrap items-baseline gap-y-1 text-[13px] sm:text-[13.5px] tabular-nums ${className}`}
     >
       {nodes.map((node, idx) => {
         const isCurrent = idx === currentIndex;
@@ -90,14 +92,14 @@ export const SectionTrail: React.FC<{
         const nodeContent = isCurrent ? (
           <span
             aria-current="step"
-            className="font-bold text-[#1a365d] whitespace-nowrap"
+            className="font-bold text-[#1a365d] border-b border-[#1a365d] pb-[1px] whitespace-nowrap"
           >
             {node.label}
           </span>
         ) : node.href ? (
           <a
             href={node.href}
-            className={`whitespace-nowrap no-underline hover:text-[#1a365d] ${
+            className={`whitespace-nowrap no-underline hover:text-[#1a365d] hover:underline underline-offset-4 decoration-[#1a365d]/45 ${
               isPast ? "text-[#66635e] font-normal" : "text-[#52504c] font-medium"
             }`}
           >
@@ -116,7 +118,7 @@ export const SectionTrail: React.FC<{
         return (
           <React.Fragment key={node.label}>
             {idx > 0 && (
-              <span className="mx-2 text-[#66635e] select-none" aria-hidden="true">
+              <span className="mx-2 text-[#b5b1a8] select-none" aria-hidden="true">
                 ·
               </span>
             )}
@@ -135,11 +137,11 @@ export const ReportSubmoduleHeader: React.FC<{
 }> = ({ title, rightContent, className = "" }) => {
   return (
     <div className={`report-submodule-header ${className}`}>
-      <h5 className="font-bold text-[#141413] tracking-tight tabular-nums">
+      <h5 className="font-bold text-[#141413] tracking-tight tabular-nums text-balance min-w-0">
         {title}
       </h5>
       {rightContent ? (
-        <div className="shrink-0 text-[13px] font-medium text-[#52504c] tabular-nums">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 shrink-0 text-[13px] font-medium text-[#52504c] tabular-nums">
           {rightContent}
         </div>
       ) : null}
@@ -160,7 +162,7 @@ export const ReportTableFrame: React.FC<{
     <div className="min-w-0">
       {scrollHint ? (
         <div
-          className={`report-table-hint mb-1.5 flex items-center justify-end text-[13px] text-[#66635e] ${
+          className={`report-table-hint mb-1.5 pb-1 border-b border-dashed border-[#ebe8e1] flex items-center justify-end gap-1.5 text-[13px] tracking-[0.01em] text-[#66635e] ${
             wide ? "xl:hidden" : "lg:hidden"
           } print:hidden`}
         >
@@ -173,7 +175,6 @@ export const ReportTableFrame: React.FC<{
     </div>
   );
 };
-
 
 export interface ChartLegendItem {
   label: string;
@@ -190,15 +191,15 @@ export const ReportChartLegend: React.FC<{
     <div
       className={`flex flex-wrap items-center ${
         compact ? "gap-x-3.5 gap-y-1 text-[13px]" : "gap-x-5 gap-y-1 text-[13.5px]"
-      } text-[#262523] font-medium leading-snug ${className}`}
+      } text-[#262523] font-medium leading-snug tabular-nums ${className}`}
     >
       {items.map((item) => (
-        <span key={item.label} className="inline-flex items-center gap-1.5">
+        <span key={item.label} className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
           {item.shape === "line" ? (
-            <span className="w-4 h-0.5 inline-block shrink-0" style={{ backgroundColor: item.color }} />
+            <span className="w-4 h-[2px] inline-block shrink-0" style={{ backgroundColor: item.color }} />
           ) : item.shape === "dashed-line" ? (
             <span
-              className="w-4 h-0 border-t-[1.5px] border-dashed inline-block shrink-0"
+              className="w-4 h-0 border-t-[2px] border-dashed inline-block shrink-0"
               style={{ borderColor: item.color }}
             />
           ) : item.shape === "target" ? (
@@ -207,7 +208,10 @@ export const ReportChartLegend: React.FC<{
               style={{ borderColor: item.color }}
             />
           ) : (
-            <span className="w-2.5 h-2.5 inline-block shrink-0" style={{ backgroundColor: item.color }} />
+            <span
+              className="w-2.5 h-2.5 inline-block shrink-0 ring-1 ring-inset ring-black/10"
+              style={{ backgroundColor: item.color }}
+            />
           )}
           <span>{item.label}</span>
         </span>
@@ -247,13 +251,19 @@ export const ReportChartCard: React.FC<{
         {hasHeader && (
           <div className="report-chart-card-head">
             <div className="min-w-0">
-              {title && <span className="report-exhibit-title leading-snug block">{title}</span>}
-              {subtitle && <p className="text-[13px] sm:text-[13.5px] text-[#52504c] font-normal mt-0.5">{subtitle}</p>}
+              {title && <span className="report-exhibit-title leading-snug block text-balance">{title}</span>}
+              {subtitle && <p className="text-[13px] sm:text-[13.5px] text-[#66635e] font-normal mt-0.5">{subtitle}</p>}
             </div>
-            <div className="flex items-baseline gap-2.5 shrink-0">
-              {badge}
-              {value && <strong className="text-[20px] sm:text-[24px] text-[#141413] font-bold tabular-nums tracking-tight">{value}</strong>}
-            </div>
+            {(badge || value) && (
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 shrink-0">
+                {badge}
+                {value && (
+                  <strong className="text-[20px] sm:text-[24px] text-[#141413] font-bold tabular-nums tracking-tight leading-none">
+                    {value}
+                  </strong>
+                )}
+              </div>
+            )}
           </div>
         )}
 
@@ -269,18 +279,19 @@ export const ReportChartCard: React.FC<{
           </div>
         )}
 
-        <div className={`report-chart-card-body w-full min-w-0 ${bodyHeight ? `shrink-0 ${bodyHeight}` : "flex-1"}`}>{children}</div>
+        <div className={`report-chart-card-body w-full min-w-0 ${bodyHeight ? `shrink-0 ${bodyHeight}` : "flex-1"}`}>
+          {children}
+        </div>
       </div>
 
       {footnote && (
-        <div className="mt-3 text-[13px] text-[#52504c] font-normal leading-[1.6]">
+        <div className="mt-3.5 pt-2.5 border-t border-[#eeebe4] text-[13px] text-[#52504c] font-normal leading-[1.62]">
           <span>{footnote}</span>
         </div>
       )}
     </div>
   );
 };
-
 
 export interface ReportBubbleItem {
   code?: string;
@@ -290,7 +301,7 @@ export interface ReportBubbleItem {
   content: React.ReactNode;
 }
 
-/* 全局轻量条目气泡列表：淡雅纸底 + 极细边线，用于提示注记与分层要点 */
+/* 全局轻量条目气泡列表：淡雅纸底 + 极细边线 + 内部纵向细分隔线，用于提示注记与分层要点 */
 export const ReportBubbleList: React.FC<{
   items: ReportBubbleItem[];
   compact?: boolean;
@@ -308,52 +319,59 @@ export const ReportBubbleList: React.FC<{
   const gridCols =
     labelWidthClass ??
     (hasStatus
-      ? "sm:grid-cols-[minmax(128px,auto)_minmax(84px,auto)_minmax(0,1fr)]"
+      ? "sm:grid-cols-[minmax(132px,auto)_minmax(84px,auto)_minmax(0,1fr)]"
       : hasLabel
-        ? "sm:grid-cols-[minmax(124px,auto)_minmax(0,1fr)]"
+        ? "sm:grid-cols-[minmax(128px,auto)_minmax(0,1fr)]"
         : "sm:grid-cols-[minmax(44px,auto)_minmax(0,1fr)]");
 
   return (
     <div className={`space-y-2 tabular-nums ${className}`}>
       {items.map((item, idx) => {
         const isAccent = item.tone === "accent";
+        const hasLeadKey = Boolean(item.code || item.label);
+        const dividerColor = isAccent ? "sm:border-[#d6dde8]" : "sm:border-[#e4e1d9]";
+
         return (
           <div
             key={`${item.code ?? ""}-${item.label ?? idx}`}
-            className={`border grid grid-cols-1 ${gridCols} gap-1.5 sm:gap-4 items-baseline ${
-              compact ? "px-3 py-1.5" : "px-4 py-2.5"
+            className={`border grid grid-cols-1 ${gridCols} gap-y-1 sm:gap-x-4 items-baseline ${
+              compact ? "px-3.5 py-2" : "px-4 py-2.5"
             } ${
               isAccent
                 ? "bg-[#f6f8fb] border-[#d6dde8]"
-                : "bg-[#f5f3ef] border-[#ebe8e1]"
+                : "bg-[#f7f5f1] border-[#e4e1d9]"
             }`}
           >
-            {(item.code || item.label) && (
+            {hasLeadKey && (
               <div className="text-[13.5px] sm:text-[14px] font-semibold text-[#141413] leading-[1.45] whitespace-nowrap">
                 {item.code && (
                   <span
-                    className={`font-semibold text-[13px] tabular-nums ${
+                    className={`inline-block min-w-[20px] font-bold text-[13px] tracking-[0.02em] tabular-nums ${
                       item.label ? "mr-2" : ""
                     } ${isAccent ? "text-[#1a365d]" : "text-[#66635e]"}`}
                   >
                     {item.code}
                   </span>
                 )}
-                {item.label}
+                <span>{item.label}</span>
               </div>
             )}
 
             {hasStatus && (
               <div
-                className={`text-[13px] font-medium leading-[1.45] whitespace-nowrap tabular-nums ${
-                  isAccent ? "text-[#1a365d]" : "text-[#52504c]"
-                }`}
+                className={`text-[13px] font-semibold leading-[1.45] whitespace-nowrap tabular-nums ${
+                  hasLeadKey ? `sm:border-l ${dividerColor} sm:pl-3.5` : ""
+                } ${isAccent ? "text-[#1a365d]" : "text-[#52504c]"}`}
               >
                 {item.status}
               </div>
             )}
 
-            <div className="text-[13.5px] sm:text-[14px] text-[#262523] font-normal leading-[1.48]">
+            <div
+              className={`text-[13.5px] sm:text-[14px] text-[#262523] font-normal leading-[1.52] ${
+                hasLeadKey || hasStatus ? `sm:border-l ${dividerColor} sm:pl-4` : ""
+              }`}
+            >
               {item.content}
             </div>
           </div>
