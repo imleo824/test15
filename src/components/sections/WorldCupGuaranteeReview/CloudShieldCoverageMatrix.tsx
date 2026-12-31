@@ -20,9 +20,9 @@ type GameTechKey =
 /**
  * 覆盖与成熟度状态（图形 + 文字双重标识，打印清晰可辨）：
  * - "none": 暂不涉及（—）
- * - "pending": 暂未覆盖（○ 待增）
- * - 1: 支持可优（◐ 可优）
- * - 2: 成熟可用（● 成熟）
+ * - "pending": 暂未覆盖（✕ 待增）
+ * - 1: 支持可优（✓ 可优，浅色框线未满填）
+ * - 2: 成熟可用（✓ 成熟，深蓝满填对号徽标）
  */
 type CoverageStatus = "none" | "pending" | 1 | 2;
 
@@ -207,65 +207,78 @@ const MATRIX_STATS = (() => {
   };
 })();
 
-const HarveyBall: React.FC<{ status: CoverageStatus; size?: number }> = ({
+const CoverageStatusIcon: React.FC<{ status: CoverageStatus; size?: number }> = ({
   status,
   size = 16,
 }) => {
   if (status === 2) {
     return (
       <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
-        <circle cx="8" cy="8" r="6" fill="currentColor" />
+        <circle cx="8" cy="8" r="6.5" fill="currentColor" />
+        <path
+          d="M4.9 8.2 L7.0 10.3 L11.2 5.9"
+          fill="none"
+          stroke="#1a365d"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     );
   }
   if (status === 1) {
     return (
       <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
-        <circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M8 2.5 A5.5 5.5 0 0 1 8 13.5 Z" fill="currentColor" />
+        <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="1.25" />
+        <path
+          d="M5.1 8.2 L7.1 10.1 L10.9 6.1"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.65"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     );
   }
   if (status === "pending") {
     return (
       <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
-        <circle
-          cx="8"
-          cy="8"
-          r="5.5"
+        <path
+          d="M4.6 4.6 L11.4 11.4 M11.4 4.6 L4.6 11.4"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.6"
-          strokeDasharray="2.8 2"
+          strokeWidth="1.85"
+          strokeLinecap="round"
         />
       </svg>
     );
   }
-  return <span className="text-[14px] text-[#66635e] select-none">—</span>;
+  return <span className="text-[14px] text-[#b4afa6] select-none">—</span>;
 };
 
 const MatrixLegend: React.FC = () => (
   <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#262523]">
-    <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
-      <span className="inline-flex h-4 w-4 items-center justify-center bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb]">
-        <HarveyBall status={2} size={10} />
+    <span className="inline-flex items-center gap-1.5 text-[#1a365d] font-semibold">
+      <span className="inline-flex h-[18px] w-[18px] items-center justify-center bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb]">
+        <CoverageStatusIcon status={2} size={13} />
       </span>
       <span>成熟</span>
     </span>
-    <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
-      <span className="inline-flex h-4 w-4 items-center justify-center bg-[#f6f8fb] border border-[#1a365d] text-[#1a365d]">
-        <HarveyBall status={1} size={10} />
+    <span className="inline-flex items-center gap-1.5 text-[#45648e]">
+      <span className="inline-flex h-[18px] w-[18px] items-center justify-center bg-[#f5f8fc] border border-[#9cb0ca] text-[#45648e]">
+        <CoverageStatusIcon status={1} size={13} />
       </span>
       <span>可优</span>
     </span>
     <span className="inline-flex items-center gap-1.5 text-[#52504c]">
-      <span className="inline-flex h-4 w-4 items-center justify-center bg-[#fcfcfb] border border-dashed border-[#66635e] text-[#52504c]">
-        <HarveyBall status="pending" size={10} />
+      <span className="inline-flex h-[18px] w-[18px] items-center justify-center bg-[#fcfcfb] border border-dashed border-[#8a867e] text-[#52504c]">
+        <CoverageStatusIcon status="pending" size={12} />
       </span>
       <span>待增</span>
     </span>
-    <span className="inline-flex items-center gap-1.5 text-[#66635e]">
-      <span>—</span>
+    <span className="inline-flex items-center gap-1.5 text-[#736f68]">
+      <span className="text-[#b4afa6]">—</span>
       <span>暂不涉及</span>
     </span>
   </div>
@@ -274,7 +287,11 @@ const MatrixLegend: React.FC = () => (
 const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = false) => {
   if (status === "none") {
     return (
-      <div className="h-full w-full flex items-center justify-center text-[#66635e]">
+      <div
+        className="h-full w-full flex items-center justify-center text-[#b4afa6]"
+        title="暂不涉及"
+        aria-label="暂不涉及"
+      >
         <span className="text-[14px] select-none">—</span>
       </div>
     );
@@ -283,41 +300,36 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
   if (status === "pending") {
     return (
       <div
-        className={`h-full w-full bg-[#fcfcfb] border border-dashed border-[#66635e] text-[#141413] flex flex-col items-center justify-center gap-0.5 ${
-          isPillar ? "py-2" : "py-1.5"
-        } px-1`}
+        title="待增"
+        aria-label="待增"
+        className="h-full w-full bg-[#fcfcfb] border border-dashed border-[#8a867e] text-[#52504c] flex items-center justify-center px-1"
       >
-        <HarveyBall status="pending" size={isPillar ? 20 : 15} />
-        <span className="text-[13px] font-semibold leading-none whitespace-nowrap">待增</span>
+        <CoverageStatusIcon status="pending" size={isPillar ? 22 : 16} />
       </div>
     );
   }
 
   if (status === 1) {
+    const label = typeof degree === "number" ? `可优（${degree}%）` : "可优";
     return (
       <div
-        className={`h-full w-full bg-[#f6f8fb] border border-[#1a365d] text-[#1a365d] flex flex-col items-center justify-center gap-0.5 ${
-          isPillar ? "py-2" : "py-1.5"
-        } px-1`}
+        title={label}
+        aria-label={label}
+        className="h-full w-full bg-[#f5f8fc] border border-[#9cb0ca] text-[#45648e] flex items-center justify-center px-1"
       >
-        <HarveyBall status={1} size={isPillar ? 20 : 15} />
-        <span className="text-[13px] font-semibold leading-none tabular-nums whitespace-nowrap">
-          {typeof degree === "number" ? `${degree}%` : "可优"}
-        </span>
+        <CoverageStatusIcon status={1} size={isPillar ? 24 : 17} />
       </div>
     );
   }
 
+  const label = typeof degree === "number" ? `成熟（${degree}%）` : "成熟";
   return (
     <div
-      className={`h-full w-full bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb] flex flex-col items-center justify-center gap-0.5 ${
-        isPillar ? "py-2" : "py-1.5"
-      } px-1`}
+      title={label}
+      aria-label={label}
+      className="h-full w-full bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb] flex items-center justify-center px-1"
     >
-      <HarveyBall status={2} size={isPillar ? 20 : 15} />
-      <span className="text-[13px] font-semibold leading-none tabular-nums whitespace-nowrap">
-        {typeof degree === "number" ? `${degree}%` : "成熟"}
-      </span>
+      <CoverageStatusIcon status={2} size={isPillar ? 24 : 17} />
     </div>
   );
 };
@@ -326,7 +338,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
   const tbodyRef = useRef<HTMLTableSectionElement>(null);
   const firstRowBoxRef = useRef<HTMLDivElement>(null);
   const lastRowBoxRef = useRef<HTMLDivElement>(null);
-  const [pillarHeight, setPillarHeight] = useState<number>(356);
+  const [pillarHeight, setPillarHeight] = useState<number>(300);
 
   useLayoutEffect(() => {
     const syncPillarHeight = () => {
@@ -479,7 +491,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                 const applicable = cells.filter((c) => c.status !== "none").length;
                 const covered = cells.filter((c) => c.status === 1 || c.status === 2).length;
                 return (
-                  <tr key={row.id} className="h-[52px]">
+                  <tr key={row.id} className="h-[44px]">
                     <td
                       className="report-sticky-col py-1 pl-0 pr-3 border-r border-r-[#ebe8e1] align-middle"
                     >
@@ -500,7 +512,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                       return (
                         <td
                           key={`${row.id}-${col.key}`}
-                          className="py-1 px-1 h-[52px] align-middle"
+                          className="py-1 px-1 h-[44px] align-middle"
                         >
                           {isFirstCorner || isLastCorner ? (
                             <div

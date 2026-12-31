@@ -5,20 +5,26 @@ import {
   Bar,
   XAxis,
   YAxis,
+  CartesianGrid,
   Tooltip,
-  Cell,
   LabelList,
+  ReferenceLine,
 } from "recharts";
+import { highlightNumbers } from "./utils";
 import {
-  ReportChartCard,
+  ReportBubbleList,
+  ReportChartLegend,
   ReportSubmoduleHeader,
   ReportTableFrame,
 } from "../../ReportSections";
 import {
   chartAxisTick,
+  chartColors,
   chartTooltipItemStyle,
+  chartTooltipLabelStyle,
   chartTooltipStyle,
-  ibcsColors,
+  type RechartsAxisTickProps,
+  type RechartsLabelProps,
 } from "./chartStyles";
 
 import {
@@ -99,6 +105,26 @@ const STUDIO_QUARTER_DATA: Record<
   ],
 };
 
+const renderQuarterAxisTick = ({ x, y, payload }: RechartsAxisTickProps) => {
+  const isQ4 = payload?.value === "26 Q4";
+  return (
+    <g transform={`translate(${x},${y})`}>
+      <text
+        x={0}
+        y={0}
+        dy={18}
+        textAnchor="middle"
+        fill={isQ4 ? "#1a365d" : "#262523"}
+        fontSize={13.5}
+        fontWeight={isQ4 ? 700 : 600}
+        fontFamily="var(--font-sans, sans-serif)"
+      >
+        {payload?.value}
+      </text>
+    </g>
+  );
+};
+
 export const AuditOverviewStudioInterception: React.FC = () => {
   const [selectedPeriod, setSelectedPeriod] =
     useState<InterceptionPeriodKey>("ALL");
@@ -111,181 +137,258 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       STUDIO_QUARTER_TOTAL_OVERRIDES
     );
 
-  const chartViews = useMemo(() => {
-    const { rows: rawRows, catTotals, periodTotal } = activeSiteDataset;
-    const rankedSites = [...rawRows]
-      .sort((a, b) => b.rowTotal - a.rowTotal)
-      .map((r, idx) => ({
-        site: r.site,
-        amount: Number(r.rowTotal.toFixed(2)),
-        pct: fmtPct(r.rowTotal, periodTotal),
-        highlight: idx < 3,
-      }));
+  const {
+    quarterlyChartData,
+    avgQuarterTotal,
+    maxQuarterTotal,
+    categoryStructure,
+    otherCategoriesPct,
+  } = useMemo(() => {
+    const chartRows = quarterlySummaryRows.map((qRow) => {
+      const sports = Number(qRow.catTotals[0].toFixed(2));
+      const live = Number(qRow.catTotals[1].toFixed(2));
+      const otherRest = Number(Math.max(0, qRow.total - sports - live).toFixed(2));
+      return {
+        quarter: qRow.quarter,
+        sports,
+        live,
+        otherRest,
+        totalVal: Number(qRow.total.toFixed(2)),
+      };
+    });
 
-    const categoryBars = STUDIO_CATEGORIES.map((cat, cIdx) => {
-      const amt = catTotals[cIdx];
-      const site4Val = rawRows.find((r) => r.site === "4")?.vals[cIdx] ?? 0;
-      const bdxkVal = rawRows.find((r) => r.site === "BD+XK")?.vals[cIdx] ?? 0;
-      const multiVal = rawRows.find((r) => r.site === "综合")?.vals[cIdx] ?? 0;
-      const secondaryHint =
-        cat.key === "esports"
-          ? `4 站 ${fmtPct(site4Val, amt)} · 综合 ${fmtPct(multiVal, amt)}`
-          : cat.key === "slot"
-            ? `4 站 ${fmtPct(site4Val, amt)} · BD+XK ${fmtPct(bdxkVal, amt)}`
-            : `4 站占 ${fmtPct(site4Val, amt)}`;
+    const avg = chartRows.reduce((s, r) => s + r.totalVal, 0) / (chartRows.length || 1);
+    const max = Math.max(...chartRows.map((r) => r.totalVal));
+
+    const categories = STUDIO_CATEGORIES.map((cat, idx) => {
+      const amt = annualSummary.catTotals[idx] ?? 0;
+      const share = annualSummary.grandTotal > 0 ? (amt / annualSummary.grandTotal) * 100 : 0;
+      const tone: "blue" | "ink" | "stone" =
+        idx === 0 ? "blue" : idx === 1 ? "ink" : "stone";
       return {
         name: cat.label,
         amount: `${fmtAmt(amt)} w`,
-        share: periodTotal > 0 ? (amt / periodTotal) * 100 : 0,
-        y4Share: secondaryHint,
-        color: cat.color,
-        textBlue: cat.textBlue,
+        share,
+        tone,
       };
     }).sort((a, b) => b.share - a.share);
 
-    return { rankedSites, categoryBars };
-  }, [activeSiteDataset]);
+    const otherAmt = annualSummary.catTotals
+      .slice(2)
+      .reduce((sum, val) => sum + val, 0);
+
+    return {
+      quarterlyChartData: chartRows,
+      avgQuarterTotal: avg,
+      maxQuarterTotal: max,
+      categoryStructure: categories,
+      otherCategoriesPct: fmtPct(otherAmt, annualSummary.grandTotal),
+    };
+  }, [quarterlySummaryRows, annualSummary]);
+
+  const top3Pct = fmtPct(
+    (annualSummary.catTotals[0] ?? 0) +
+      (annualSummary.catTotals[1] ?? 0) +
+      (annualSummary.catTotals[2] ?? 0),
+    annualSummary.grandTotal
+  );
 
   const periodLabel =
     selectedPeriod === "ALL" ? "26 Q1–Q4 全年累计" : selectedPeriod;
 
   return (
     <div id="section-audit-studio-interception" className="report-module-stack scroll-mt-18">
-      {/* 开放纸面顶线三栏判据带 */}
-      <div className="border-t border-t-[#141413] pt-5 pb-2 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#ebe8e1] tabular-nums">
-        <div className="space-y-2 pb-4 sm:pb-0 sm:pr-6">
-          <div className="text-[13.5px] font-medium text-[#52504c]">全年工作室拦截</div>
-          <div className="text-[26px] sm:text-[30px] font-bold text-[#141413] leading-none tracking-tight">
-            {fmtAmt(annualSummary.grandTotal)} w
-          </div>
-          <div className="text-[13px] text-[#66635e]">Q4 降至 3,920 w</div>
-        </div>
-        <div className="space-y-2 py-4 sm:py-0 sm:px-6">
-          <div className="text-[13.5px] font-medium text-[#52504c]">Q3 4 站占比</div>
-          <div className="text-[26px] sm:text-[30px] font-bold text-[#1a365d] leading-none tracking-tight">
-            35.92%
-          </div>
-          <div className="text-[13px] text-[#66635e]">1,618.01 w</div>
-        </div>
-        <div className="space-y-2 pt-4 sm:pt-0 sm:pl-6">
-          <div className="text-[13.5px] font-medium text-[#52504c]">前三大套利类型占比</div>
-          <div className="text-[26px] sm:text-[30px] font-bold text-[#141413] leading-none tracking-tight">
-            {fmtPct(
-              annualSummary.catTotals[0] + annualSummary.catTotals[1] + annualSummary.catTotals[2],
-              annualSummary.grandTotal,
-            )}
-          </div>
-          <div className="text-[13px] text-[#66635e]">体育、真人与彩票批量</div>
-        </div>
+      {/* 批量作弊治理主旨与三项阶段要点（对标代理专项与体育专项结构） */}
+      <div className="report-thesis-rule space-y-3">
+        <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+          {highlightNumbers(
+            "批量作弊治理重点盯防[[体育与真人集群套利]]，全年呈「[[Q3 冲高、Q4 回落]]」走势——跨站显隐关联接管后，提款前自动拦截有效压降风险。"
+          )}
+        </p>
+        <ReportBubbleList
+          items={[
+            {
+              code: "01",
+              label: "体育真人占主体",
+              tone: "accent",
+              content: highlightNumbers(
+                `[[体育批量]]（${fmtPct(annualSummary.catTotals[0], annualSummary.grandTotal)}）与[[真人批量]]（${fmtPct(annualSummary.catTotals[1], annualSummary.grandTotal)}）构成工作室拦截核心，叠加彩票批量前三大类型合占 [[${top3Pct}]]。`
+              ),
+            },
+            {
+              code: "02",
+              label: "Q3 赛事叠加冲高",
+              tone: "accent",
+              content: highlightNumbers(
+                "Q3 [[世界杯与常规赛事叠加]]推高集群套利规模，全季工作室拦截达 [[4,504.27 w]]，体育批量单季拦截同步冲高至 [[1,819.29 w]]。"
+              ),
+            },
+            {
+              code: "03",
+              label: "Q4 显隐协同回落",
+              tone: "accent",
+              content: highlightNumbers(
+                "Q4 提款环节[[显性串查 + 隐形归类]]持续生效，跨站同伙与伪装账号新增规模收窄，全季拦截规模回落至 [[3,920.00 w]]（较 Q3 -12.97%）。"
+              ),
+            },
+          ]}
+        />
       </div>
 
-      {/* 周期切换控栏 + 等宽双栏图表 */}
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <span className="text-[13.5px] text-[#52504c] tabular-nums">
-            统计视图：<strong className="text-[#141413]">{periodLabel}</strong>（合计 {fmtAmt(activeSiteDataset.periodTotal)} w）
-          </span>
-          <InterceptionPeriodTabs
-            selectedPeriod={selectedPeriod}
-            onSelect={setSelectedPeriod}
-            ariaLabel="工作室拦截周期切换"
-            keyPrefix="studio-chart"
-          />
-        </div>
-
-        <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:gap-x-10 divide-[#ebe8e1] items-stretch">
-          <div className="min-w-0 flex flex-col py-5">
-            <ReportChartCard
-              title={`工作室各站点拦截分布（${periodLabel}）`}
-              bodyHeight="h-[300px]"
-            >
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={chartViews.rankedSites}
-                  layout="vertical"
-                  margin={{ top: 4, right: 112, left: 6, bottom: 4 }}
-                  barCategoryGap="22%"
-                >
-                  <XAxis type="number" hide domain={[0, Math.ceil((chartViews.rankedSites[0]?.amount ?? 6000) * 1.15)]} />
-                  <YAxis
-                    type="category"
-                    dataKey="site"
-                    width={54}
-                    tick={{ ...chartAxisTick, fontWeight: 600, fontSize: 13 }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <Tooltip
-                    cursor={{ fill: "rgba(20, 20, 19, 0.035)" }}
-                    contentStyle={chartTooltipStyle}
-                    itemStyle={chartTooltipItemStyle}
-                    formatter={(value, _name, props) => [
-                      `${Number(value ?? 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} w（${(props?.payload as { pct?: string } | undefined)?.pct ?? ""}）`,
-                      "工作室拦截",
-                    ]}
-                  />
-                  <Bar dataKey="amount" barSize={16} radius={[0, 1, 1, 0]} isAnimationActive={false}>
-                    {chartViews.rankedSites.map((entry, idx) => (
-                      <Cell
-                        key={entry.site}
-                        fill={idx === 0 ? ibcsColors.actual : entry.highlight ? ibcsColors.ink : ibcsColors.baseline}
-                      />
-                    ))}
-                    <LabelList
-                      dataKey="amount"
-                      position="right"
-                      content={({ x, y, width, height, value, index }) => {
-                        const rowIndex = Number(index ?? -1);
-                        const row = chartViews.rankedSites[rowIndex];
-                        if (!row) return null;
-                        const isTop3 = rowIndex < 3;
-                        return (
-                          <text
-                            x={Number(x ?? 0) + Number(width ?? 0) + 8}
-                            y={Number(y ?? 0) + Number(height ?? 0) / 2 + 4}
-                            fill={rowIndex === 0 ? "#1a365d" : isTop3 ? "#141413" : "#52504c"}
-                            fontSize={isTop3 ? 12.5 : 12}
-                            fontWeight={isTop3 ? 700 : 500}
-                            fontFamily="var(--font-sans, sans-serif)"
-                          >
-                            {`${Number(value ?? 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}（${row.pct}）`}
-                          </text>
-                        );
-                      }}
-                    />
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </ReportChartCard>
+      {/* 左右两列：左列季度堆叠柱状图 + 右列六大类作弊构成 */}
+      <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 divide-[#ebe8e1] items-stretch">
+        {/* 左列：季度堆叠柱状图 */}
+        <div className="min-w-0 py-5 lg:pr-8 lg:border-r lg:border-[#ebe8e1] flex flex-col gap-4">
+          <div className="min-h-[30px] pb-2.5 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2">
+            <h5 className="report-exhibit-title">季度对比</h5>
+            <ReportChartLegend
+              compact
+              items={[
+                { label: "体育批量", color: chartColors.blue },
+                { label: "真人批量", color: chartColors.ink },
+                { label: "彩票/电子/电竞等", color: "#c7c4bc" },
+              ]}
+            />
           </div>
 
-          <div className="min-w-0 bg-transparent py-5 flex flex-col justify-between gap-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
-              <h5 className="report-exhibit-title">
-                工作室拦截作弊类型分布（{periodLabel}）
-              </h5>
-            </div>
-            <div className="py-1.5 space-y-3.5 flex-1 flex flex-col justify-center">
-              {chartViews.categoryBars.map((cat) => (
-                <div key={cat.name} className="space-y-1.5 tabular-nums">
+          <div className="w-full h-[296px] lg:h-[312px] min-w-0">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={quarterlyChartData}
+                margin={{ top: 28, right: 12, left: 0, bottom: 4 }}
+                barCategoryGap="28%"
+              >
+                <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={false} />
+                <XAxis
+                  dataKey="quarter"
+                  height={28}
+                  tick={renderQuarterAxisTick}
+                  axisLine={{ stroke: chartColors.ink, strokeWidth: 1 }}
+                  tickLine={false}
+                />
+                <YAxis
+                  tick={{ ...chartAxisTick, fontSize: 13 }}
+                  axisLine={false}
+                  tickLine={false}
+                  width={48}
+                  domain={[0, 5200]}
+                  ticks={[0, 1500, 3000, 4500]}
+                  tickFormatter={(v) => `${v}`}
+                />
+                <Tooltip
+                  cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
+                  contentStyle={chartTooltipStyle}
+                  labelStyle={chartTooltipLabelStyle}
+                  itemStyle={chartTooltipItemStyle}
+                  formatter={(val, name) => [`${fmtAmt(Number(val ?? 0))} w`, String(name ?? "")]}
+                  labelFormatter={(label) => label}
+                />
+                <ReferenceLine
+                  y={avgQuarterTotal}
+                  stroke="#52504c"
+                  strokeDasharray="4 3"
+                  strokeWidth={1}
+                  label={{
+                    value: `季均 ${avgQuarterTotal.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`,
+                    position: "insideTopRight",
+                    fill: "#52504c",
+                    fontSize: 13,
+                    fontWeight: 600,
+                  }}
+                />
+                <Bar
+                  dataKey="sports"
+                  name="体育批量"
+                  stackId="studio"
+                  fill={chartColors.blue}
+                  barSize={46}
+                  isAnimationActive={false}
+                />
+                <Bar
+                  dataKey="live"
+                  name="真人批量"
+                  stackId="studio"
+                  fill={chartColors.ink}
+                  barSize={46}
+                  isAnimationActive={false}
+                />
+                <Bar
+                  dataKey="otherRest"
+                  name="彩票/电子/电竞等"
+                  stackId="studio"
+                  fill="#c7c4bc"
+                  barSize={46}
+                  isAnimationActive={false}
+                >
+                  <LabelList
+                    dataKey="totalVal"
+                    position="top"
+                    content={({ x, y, width, value, index }: RechartsLabelProps) => {
+                      const num = Number(value);
+                      const isMax = num === maxQuarterTotal;
+                      const isQ4 = index === quarterlyChartData.length - 1;
+                      return (
+                        <text
+                          x={Number(x) + Number(width) / 2}
+                          y={Number(y) - 8}
+                          textAnchor="middle"
+                          fill={isMax ? "#141413" : isQ4 ? "#1a365d" : chartColors.ink}
+                          fontSize={isMax || isQ4 ? 13 : 12.5}
+                          fontWeight={isMax || isQ4 ? 700 : 600}
+                          fontFamily="var(--font-sans, sans-serif)"
+                        >
+                          {num.toLocaleString("zh-CN", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} w
+                        </text>
+                      );
+                    }}
+                  />
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        {/* 右列：六大类作弊构成 */}
+        <div className="min-w-0 py-5 lg:pl-8 flex flex-col gap-4">
+          <div className="min-h-[30px] pb-2.5 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2">
+            <h5 className="report-exhibit-title">类型构成</h5>
+            <span className="text-[13px] text-[#52504c] tabular-nums">
+              体育批量 {fmtPct(annualSummary.catTotals[0], annualSummary.grandTotal)} · 真人批量 {fmtPct(annualSummary.catTotals[1], annualSummary.grandTotal)} · 其余 {otherCategoriesPct}
+            </span>
+          </div>
+
+          <div className="lg:h-[312px] flex flex-col justify-between gap-3.5 lg:gap-0 py-0.5 tabular-nums">
+            {categoryStructure.map((cat) => {
+              const barColor =
+                cat.tone === "blue"
+                  ? "bg-[#1a365d]"
+                  : cat.tone === "ink"
+                    ? "bg-[#141413]"
+                    : "bg-[#c7c4bc]";
+              return (
+                <div key={cat.name} className="space-y-1.5">
                   <div className="flex items-baseline justify-between gap-2 text-[14px]">
                     <span className="font-semibold text-[#141413]">{cat.name}</span>
-                    <span>
-                      <strong className="text-[#141413]">{cat.amount}</strong>{" "}
-                      <span className={cat.textBlue ? "text-[#1a365d] font-semibold" : "text-[#52504c]"}>
-                        （{cat.share.toFixed(2)}%）
+                    <span className="whitespace-nowrap">
+                      <strong className="text-[#141413] font-semibold">{cat.amount}</strong>
+                      <span
+                        className={`ml-2 inline-block w-[56px] text-right font-semibold ${
+                          cat.tone === "blue" ? "text-[#1a365d]" : "text-[#52504c]"
+                        }`}
+                      >
+                        {cat.share.toFixed(2)}%
                       </span>
                     </span>
                   </div>
-                  <div className="flex flex-col sm:grid sm:grid-cols-[minmax(0,1fr)_172px] sm:items-center gap-1 sm:gap-3">
-                    <div className="h-2.5 w-full bg-[#eeebe4]">
-                      <div className={`h-full ${cat.color}`} style={{ width: `${Math.max(cat.share, 2)}%` }} />
-                    </div>
-                    <span className="text-[13px] text-[#52504c] sm:text-right whitespace-nowrap">{cat.y4Share}</span>
+                  <div className="h-2 w-full bg-[#eeebe4]">
+                    <div
+                      className={`h-full ${barColor}`}
+                      style={{ width: `${Math.max(cat.share, 1.5)}%` }}
+                    />
                   </div>
                 </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
       </div>

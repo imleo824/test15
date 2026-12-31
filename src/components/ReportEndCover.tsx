@@ -35,7 +35,15 @@ export const ReportEndCover: React.FC = () => {
       {/* 底部归档说明 */}
       <div className="pt-4 border-t border-[#d6d3cc] flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 text-[13px] text-[#66635e] tabular-nums">
         <span>数据统计截至 2026.12 · 除非另有说明，各项同比/环比均按同口径计算</span>
-        <span>内部审阅 · 妥善留存</span>
+        <div className="flex items-center gap-3">
+          <span>内部审阅 · 妥善留存</span>
+          <a
+            href="#cover"
+            className="print:hidden font-medium text-[#52504c] hover:text-[#1a365d] hover:underline underline-offset-4 no-underline whitespace-nowrap"
+          >
+            返回目录 ↑
+          </a>
+        </div>
       </div>
     </footer>
   );

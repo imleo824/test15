@@ -264,7 +264,7 @@ const EffortQuarterlyAnnotations: React.FC = () => {
             key={`dur-t-${t.val}`}
             x={rightX}
             y={ty + 4}
-            fill="#52504c"
+            fill="#66635e"
             fontSize={13}
             fontWeight={500}
             fontFamily="var(--font-sans, sans-serif)"
@@ -322,17 +322,16 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <div className="report-chart-card pt-2">
         <div className="report-chart-card-head lg:items-center">
           <span className="report-exhibit-title leading-snug min-w-0">
-            人工单量、人工时长、差错率与拦截金额
+            人工单量、人工时长、差错率与拦截金
           </span>
           <div className="shrink-0">
             <ReportChartLegend
               compact
               items={[
-                { label: "基线（Q1–Q2）", color: ibcsColors.baseline },
-                { label: "季度值（Q3 峰期）", color: ibcsColors.peak },
-                { label: "期末值（Q4 现状）", color: ibcsColors.actual },
-                { label: "人工单均时长（分）", color: chartSeriesColors.trend, shape: "line" },
-                { label: "人工差错率（%）", color: chartSeriesColors.secondary, shape: "line" },
+                { label: "柱 · 人工单量（w）", color: ibcsColors.baseline },
+                { label: "线 · 人工时长（分）", color: "#78736a", shape: "dashed-line" },
+                { label: "线 · 差错率（%）", color: chartSeriesColors.secondary, shape: "line" },
+                { label: "柱 · 拦截金额（e）", color: ibcsColors.baseline },
               ]}
             />
           </div>
@@ -410,13 +409,19 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-5">
-                        <span className="text-[#52504c]">人工单均时长</span>
-                        <span className="font-semibold text-[#141413]">
+                        <span className="inline-flex items-center gap-1.5 text-[#66635e]">
+                          <span aria-hidden="true" className="w-3 border-t-[2px] border-dashed border-[#78736a]" />
+                          人工单均时长
+                        </span>
+                        <span className="font-semibold text-[#52504c]">
                           {row.duration}（{row.durationVal.toFixed(2)} 分）
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-5">
-                        <span className="text-[#1a365d]">人工差错率</span>
+                        <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
+                          <span aria-hidden="true" className="w-3 h-[2px] bg-[#1a365d]" />
+                          人工差错率
+                        </span>
                         <span className="font-bold text-[#1a365d]">
                           {row.manualErrRate.toFixed(3)}%
                         </span>
@@ -454,7 +459,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 ))}
               </Bar>
 
-              {/* 中层：人工单均时长（炭黑折线） */}
+              {/* 中层：人工单均时长（暖灰虚线 + 方形节点，与普鲁士蓝实线明确区分） */}
               <Line
                 yAxisId="dur"
                 type="monotone"
@@ -471,25 +476,28 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 yAxisId="dur"
                 type="monotone"
                 dataKey="durationVal"
-                stroke={chartSeriesColors.trend}
-                strokeWidth={2.25}
+                stroke="#78736a"
+                strokeWidth={2}
+                strokeDasharray="6 4"
                 isAnimationActive={false}
                 dot={({ cx, cy, index }: RechartsDotProps) => {
                   const item = index !== undefined ? quarterlyEffortData[index] : undefined;
                   const isEdge = item?.tone === "actual" || item?.durationVal === Math.min(...durationValues);
+                  const size = isEdge ? 8 : 7;
                   return (
-                    <circle
+                    <rect
                       key={`q-dur-dot-${index}`}
-                      cx={cx}
-                      cy={cy}
-                      r={isEdge ? 4.25 : 3.5}
-                      fill={isEdge ? chartSeriesColors.trend : "#fcfcfb"}
-                      stroke={chartSeriesColors.trend}
-                      strokeWidth={2}
+                      x={Number(cx ?? 0) - size / 2}
+                      y={Number(cy ?? 0) - size / 2}
+                      width={size}
+                      height={size}
+                      fill={isEdge ? "#78736a" : "#fcfcfb"}
+                      stroke="#78736a"
+                      strokeWidth={1.8}
                     />
                   );
                 }}
-                activeDot={{ r: 5, fill: chartSeriesColors.trend, stroke: "#fcfcfb", strokeWidth: 1.5 }}
+                activeDot={{ r: 5, fill: "#78736a", stroke: "#fcfcfb", strokeWidth: 1.5 }}
                 label={({ x, y, index }: RechartsLabelProps) => {
                   const item = index !== undefined ? quarterlyEffortData[index] : undefined;
                   if (!item) return null;
@@ -500,8 +508,10 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                       x={Number(x ?? 0)}
                       y={isDip ? Number(y ?? 0) + 18 : Number(y ?? 0) - 12}
                       textAnchor="middle"
-                      {...getChartLabelStyle(item.durationVal, durationValues, { highlight: "min" })}
+                      fill="#52504c"
                       fontSize={13}
+                      fontWeight={600}
+                      fontFamily="var(--font-sans, sans-serif)"
                       paintOrder="stroke fill"
                       stroke={halo}
                       strokeWidth={3.5}

@@ -26,31 +26,31 @@ const dispatchDimensions: DispatchDimension[] = [
     index: "01",
     side: "订单侧",
     name: "金额分层",
-    rule: "按提款金额分层，[[大额派高权限人员]]，小额进快速队列。",
+    rule: "[[大额派高权限]]，小额进快审队列。",
   },
   {
     index: "02",
     side: "订单侧",
     name: "风险分档",
-    rule: "按风险分与高危标签，[[高危复杂单优先派骨干处理]]。",
+    rule: "高危复杂单[[优先派骨干处理]]。",
   },
   {
     index: "03",
     side: "订单侧",
     name: "专长定向",
-    rule: "体育等高专业度玩法单[[定向派体育专审组]]，降低误判率。",
+    rule: "体育玩法单[[定向派体育专审组]]。",
   },
   {
     index: "04",
     side: "人员侧",
     name: "实时负载",
-    rule: "实时监测在途单量，避开高负载人员，均衡队列消化节奏。",
+    rule: "监测在途单量，[[避开高负载人员]]。",
   },
   {
     index: "05",
     side: "人员侧",
     name: "历史绩效",
-    rule: "综合准确率与时长，高危单[[优先派稳定性高的人员]]。",
+    rule: "综合准确率，[[高危派高稳人员]]。",
   },
 ];
 
@@ -129,7 +129,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
-              `提款进单先经初筛分流（[[${SYSTEM_RELEASE.currentPct}]] 低风险自动直出）；其余 [[${SYSTEM_RELEASE.currentManualPct}]] 疑难/高危单由订单 3 维 × 人员 2 维匹配引擎接管——在进单瞬间[[找到此刻最合适的人]]。`
+              `提款进单先经初筛分流（[[${SYSTEM_RELEASE.currentPct}]] 低风险自动直出）；其余 [[${SYSTEM_RELEASE.currentManualPct}]] 高风险由订单 3 维 × 人员 2 维匹配引擎接管——在进单瞬间[[找到此刻最合适的人]]。`
             )}
           </p>
         </div>
@@ -137,7 +137,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         {/* 桌面端（lg+）一体化全链路图解；移动端清晰纵向流转 */}
         <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-5 sm:py-6">
           {/* Desktop unified flow schematic */}
-          <div className="hidden lg:grid lg:grid-cols-[136px_92px_minmax(0,1fr)] lg:grid-rows-[auto_auto] gap-y-4">
+          <div className="hidden lg:grid lg:grid-cols-[128px_72px_minmax(0,1fr)] lg:grid-rows-[auto_auto] gap-y-4">
             {/* 左侧进单入口（跨两行垂直居中，发出分流干线） */}
             <div className="row-span-2 flex items-center relative">
               <div className="w-full border border-[#141413] bg-[#fcfcfb] px-3 py-4 text-center">
@@ -168,7 +168,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                   <polygon points="0,0 8,5 0,10" fill="currentColor" />
                 </svg>
                 <span className="absolute left-2 -top-5 text-[13px] font-semibold text-[#1a365d] whitespace-nowrap">
-                  {SYSTEM_RELEASE.currentPct} 低风险
+                  低风险
                 </span>
               </div>
             </div>
@@ -198,13 +198,13 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                   <polygon points="0,0 8,5 0,10" fill="currentColor" />
                 </svg>
                 <span className="absolute left-2 -top-5 text-[13px] font-semibold text-[#52504c] whitespace-nowrap">
-                  {SYSTEM_RELEASE.currentManualPct} 疑难/高危
+                  高风险
                 </span>
               </div>
             </div>
 
             {/* 第 2 行右侧：五维动态匹配引擎 → 队列输出 */}
-            <div className="col-start-3 row-start-2 grid grid-cols-[minmax(0,1fr)_32px_228px] items-stretch">
+            <div className="col-start-3 row-start-2 grid grid-cols-[minmax(0,1fr)_28px_204px] items-stretch">
               {/* 中核：五维动态匹配引擎（订单 3 维 × 人员 2 维） */}
               <div className="border border-[#141413] bg-[#fcfcfb] flex flex-col">
                 <div className="px-4 py-2 border-b border-[#141413] bg-[#f5f3ef] flex flex-wrap items-baseline justify-between gap-2">
@@ -233,7 +233,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                                 {dim.name}
                               </span>
                             </div>
-                            <p className="text-[13px] text-[#52504c] leading-[1.48]">
+                            <p className="text-[13px] text-[#52504c] leading-[1.48] lg:whitespace-nowrap">
                               {highlightNumbers(dim.rule)}
                             </p>
                           </div>
@@ -249,27 +249,29 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                     </svg>
                   </div>
 
-                  {/* 人员侧 04–05 */}
+                  {/* 人员侧 04–05（垂直居中） */}
                   <div className="px-3.5 py-2.5 flex flex-col">
                     <div className="text-[13px] font-semibold text-[#141413] pb-1.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
                       <span>人员侧供给（04–05）</span>
                     </div>
-                    <div className="divide-y divide-[#ebe8e1] flex-1 flex flex-col justify-between">
-                      {dispatchDimensions
-                        .filter((d) => d.side === "人员侧")
-                        .map((dim) => (
-                          <div key={dim.index} className="py-2.5 space-y-1">
-                            <div className="flex items-baseline justify-between gap-2">
-                              <span className="text-[13px] font-semibold text-[#141413]">
-                                <span className="text-[#52504c] mr-1">{dim.index}</span>
-                                {dim.name}
-                              </span>
+                    <div className="flex-1 flex flex-col justify-center">
+                      <div className="divide-y divide-[#ebe8e1]">
+                        {dispatchDimensions
+                          .filter((d) => d.side === "人员侧")
+                          .map((dim) => (
+                            <div key={dim.index} className="py-3 space-y-1">
+                              <div className="flex items-baseline justify-between gap-2">
+                                <span className="text-[13px] font-semibold text-[#141413]">
+                                  <span className="text-[#52504c] mr-1">{dim.index}</span>
+                                  {dim.name}
+                                </span>
+                              </div>
+                              <p className="text-[13px] text-[#52504c] leading-[1.48] lg:whitespace-nowrap">
+                                {highlightNumbers(dim.rule)}
+                              </p>
                             </div>
-                            <p className="text-[13px] text-[#52504c] leading-[1.48]">
-                              {highlightNumbers(dim.rule)}
-                            </p>
-                          </div>
-                        ))}
+                          ))}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -325,7 +327,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
 
             <div className="border border-[#141413] bg-[#fcfcfb] p-3.5 space-y-3">
               <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#ebe8e1]">
-                <span className="font-bold text-[#141413]">疑难/高危 → 五维动态匹配引擎</span>
+                <span className="font-bold text-[#141413]">高风险 → 五维动态匹配引擎</span>
                 <span className="text-[13px] text-[#1a365d]">找到此刻最合适的人接单</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

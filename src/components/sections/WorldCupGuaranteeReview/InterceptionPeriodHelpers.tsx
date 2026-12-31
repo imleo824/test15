@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useRef } from "react";
 
 export type InterceptionQuarterKey = "26 Q1" | "26 Q2" | "26 Q3" | "26 Q4";
 export type InterceptionPeriodKey = "ALL" | InterceptionQuarterKey;
@@ -133,30 +133,60 @@ export const InterceptionPeriodTabs: React.FC<{
   onSelect: (period: InterceptionPeriodKey) => void;
   ariaLabel: string;
   keyPrefix?: string;
-}> = ({ selectedPeriod, onSelect, ariaLabel, keyPrefix = "period" }) => (
-  <div
-    className="flex flex-wrap items-center gap-x-5 gap-y-1.5 border-b border-[#ebe8e1] text-[13px] tabular-nums"
-    role="tablist"
-    aria-label={ariaLabel}
-  >
-    {INTERCEPTION_PERIOD_TABS.map((tab) => {
-      const isActive = selectedPeriod === tab.key;
-      return (
-        <button
-          key={`${keyPrefix}-${tab.key}`}
-          type="button"
-          role="tab"
-          aria-selected={isActive}
-          onClick={() => onSelect(tab.key)}
-          className={`-mb-px cursor-pointer pb-1.5 border-b-2 whitespace-nowrap shrink-0 ${
-            isActive
-              ? "border-[#1a365d] font-bold text-[#1a365d]"
-              : "border-transparent font-medium text-[#52504c] hover:text-[#141413] hover:border-[#d6d3cc]"
-          }`}
-        >
-          {tab.label}
-        </button>
-      );
-    })}
-  </div>
-);
+}> = ({ selectedPeriod, onSelect, ariaLabel, keyPrefix = "period" }) => {
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    const count = INTERCEPTION_PERIOD_TABS.length;
+    let nextIdx: number | null = null;
+
+    if (e.key === "ArrowRight") {
+      nextIdx = (idx + 1) % count;
+    } else if (e.key === "ArrowLeft") {
+      nextIdx = (idx - 1 + count) % count;
+    } else if (e.key === "Home") {
+      nextIdx = 0;
+    } else if (e.key === "End") {
+      nextIdx = count - 1;
+    }
+
+    if (nextIdx !== null) {
+      e.preventDefault();
+      onSelect(INTERCEPTION_PERIOD_TABS[nextIdx].key);
+      tabRefs.current[nextIdx]?.focus();
+    }
+  };
+
+  return (
+    <div
+      className="flex flex-wrap items-center gap-x-5 gap-y-1.5 border-b border-[#ebe8e1] text-[13px] tabular-nums"
+      role="tablist"
+      aria-label={ariaLabel}
+    >
+      {INTERCEPTION_PERIOD_TABS.map((tab, idx) => {
+        const isActive = selectedPeriod === tab.key;
+        return (
+          <button
+            key={`${keyPrefix}-${tab.key}`}
+            ref={(el) => {
+              tabRefs.current[idx] = el;
+            }}
+            type="button"
+            role="tab"
+            aria-selected={isActive}
+            tabIndex={isActive ? 0 : -1}
+            onClick={() => onSelect(tab.key)}
+            onKeyDown={(e) => handleKeyDown(e, idx)}
+            className={`-mb-px cursor-pointer pb-1.5 border-b-2 whitespace-nowrap shrink-0 ${
+              isActive
+                ? "border-[#1a365d] font-bold text-[#1a365d]"
+                : "border-transparent font-medium text-[#52504c] hover:text-[#141413] hover:border-[#d6d3cc]"
+            }`}
+          >
+            {tab.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+};

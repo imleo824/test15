@@ -1,30 +1,20 @@
 import React from "react";
-import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  Cell,
-  LabelList,
-} from "recharts";
 import { highlightNumbers, AUDIT_OVERVIEW_NODES } from "./utils";
 import {
   ReportBubbleList,
-  ReportChartCard,
   ReportSubmoduleHeader,
   ReportTableFrame,
   SectionTrail,
 } from "../../ReportSections";
-import {
-  chartAxisTick,
-  chartColors,
-  chartTooltipItemStyle,
-  chartTooltipStyle,
-  ibcsColors,
-  type RechartsLabelProps,
-} from "./chartStyles";
+
+const MAX_SITE_Q3 = 10365.44;
+
+const Q3_DOMAIN_STRUCTURE = [
+  { name: "体育类", amount: "13,870.01 w", share: 46.60, color: "bg-[#1a365d]", accent: true },
+  { name: "其他类", amount: "6,323.78 w", share: 21.25, color: "bg-[#141413]", accent: false },
+  { name: "代理类", amount: "5,854.86 w", share: 19.67, color: "bg-[#52504c]", accent: false },
+  { name: "红利类", amount: "3,717.27 w", share: 12.49, color: "bg-[#c7c4bc]", accent: false },
+] as const;
 
 
 const SITE_PARETO_Q3 = [
@@ -231,123 +221,136 @@ export const AuditOverviewInterceptionType: React.FC = () => {
         />
       </div>
 
-      {/* 等宽双栏：左全网 10 站拦截排行 + 右四大类别与浓度结论 */}
-      <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:gap-x-10 divide-[#ebe8e1] items-stretch">
-        <div className="min-w-0 py-5">
-          <ReportChartCard
-            title="各站点拦截金额分布（含较 Q2 增量）"
-            bodyHeight="h-[290px]"
-          >
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart
-                data={SITE_PARETO_Q3}
-                layout="vertical"
-                margin={{ top: 4, right: 188, left: 4, bottom: 4 }}
-                barSize={15}
-              >
-                <XAxis type="number" hide domain={[0, 12500]} />
-                <YAxis
-                  type="category"
-                  dataKey="site"
-                  width={56}
-                  tick={{ ...chartAxisTick, fontSize: 13.5, fill: chartColors.ink, fontWeight: 600 }}
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <Tooltip
-                  cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
-                  contentStyle={chartTooltipStyle}
-                  itemStyle={chartTooltipItemStyle}
-                  formatter={(val, _n, props) => {
-                    const p = props?.payload as { pct?: string; delta?: string } | undefined;
-                    return [
-                      `${Number(val ?? 0).toFixed(2)} w（占 ${p?.pct ?? ""} · 较 Q2 ${p?.delta ?? ""} w）`,
-                      "Q3 拦截额",
-                    ];
-                  }}
-                />
-                <Bar dataKey="q3" isAnimationActive={false}>
-                  {SITE_PARETO_Q3.map((entry) => (
-                    <Cell key={entry.site} fill={entry.top3 ? chartColors.blue : ibcsColors.baseline} />
-                  ))}
-                  <LabelList
-                    dataKey="q3"
-                    position="right"
-                    content={({ x, y, width, height, index }: RechartsLabelProps) => {
-                      const row = index !== undefined ? SITE_PARETO_Q3[index] : undefined;
-                      if (!row) return null;
-                      return (
-                        <text
-                          x={Number(x) + Number(width) + 8}
-                          y={Number(y) + Number(height) / 2 + 4}
-                          fill={row.top3 ? chartColors.blue : chartColors.ink}
-                          fontSize={13}
-                          fontWeight={row.top3 ? 700 : 500}
-                          fontFamily="var(--font-sans, sans-serif)"
-                        >
-                          {row.q3.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })} w（{row.pct} · {row.delta}）
-                        </text>
-                      );
-                    }}
-                  />
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </ReportChartCard>
-        </div>
-
-        <div className="min-w-0 bg-transparent py-5 flex flex-col justify-between gap-5 tabular-nums">
-          <div className="space-y-4">
-            <div className="pb-4 border-b border-[#ebe8e1] space-y-2">
-              <div className="text-[13.5px] font-medium text-[#52504c]">Q3 拦截总额</div>
-              <div className="text-[26px] sm:text-[30px] font-bold text-[#1a365d] leading-none tracking-tight">
-                29,765.92 w
-              </div>
-              <div className="text-[13px] text-[#66635e]">较 Q2 +9.30%（+2,532.45 w）</div>
-            </div>
-
-            <div className="space-y-3">
-              <div className="text-[14.5px] font-semibold text-[#141413]">Q3 四大作弊域结构</div>
-
-              <div className="flex w-full h-2.5 overflow-hidden bg-[#eeebe4]">
-                <div style={{ width: "46.60%" }} className="bg-[#1a365d]" title="体育类 46.60%" />
-                <div style={{ width: "21.25%" }} className="bg-[#141413]" title="其他类 21.25%" />
-                <div style={{ width: "19.66%" }} className="bg-[#52504c]" title="代理类 19.67%" />
-                <div style={{ width: "12.49%" }} className="bg-[#c7c4bc]" title="红利类 12.49%" />
-              </div>
-
-              <div className="divide-y divide-[#d6d3cc] text-[14px]">
-                <div className="flex items-baseline justify-between gap-3 py-2.5 first:pt-1">
-                  <span className="inline-flex items-center gap-2 text-[#141413] font-semibold">
-                    <span className="w-2.5 h-2.5 bg-[#1a365d] shrink-0" />体育类
-                  </span>
-                  <span className="font-bold text-[#1a365d] whitespace-nowrap">46.60% · 13,870.01 w</span>
-                </div>
-                <div className="flex items-baseline justify-between gap-3 py-2.5">
-                  <span className="inline-flex items-center gap-2 text-[#262523] font-medium">
-                    <span className="w-2.5 h-2.5 bg-[#141413] shrink-0" />其他类
-                  </span>
-                  <span className="font-semibold text-[#141413] whitespace-nowrap">21.25% · 6,323.78 w</span>
-                </div>
-                <div className="flex items-baseline justify-between gap-3 py-2.5">
-                  <span className="inline-flex items-center gap-2 text-[#262523] font-medium">
-                    <span className="w-2.5 h-2.5 bg-[#52504c] shrink-0" />代理类
-                  </span>
-                  <span className="font-semibold text-[#141413] whitespace-nowrap">19.67% · 5,854.86 w</span>
-                </div>
-                <div className="flex items-baseline justify-between gap-3 py-2.5 last:pb-0">
-                  <span className="inline-flex items-center gap-2 text-[#262523] font-medium">
-                    <span className="w-2.5 h-2.5 bg-[#c7c4bc] shrink-0" />红利类
-                  </span>
-                  <span className="font-semibold text-[#141413] whitespace-nowrap">12.49% · 3,717.27 w</span>
-                </div>
-              </div>
-            </div>
+      {/* 等宽双栏：左全网 10 站拦截排行 + 右 Q3 总额与四大作弊域结构（严格对齐列高、表头基线与右对齐数值列） */}
+      <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 divide-[#ebe8e1] items-stretch tabular-nums">
+        {/* 左栏：各站点拦截金额分布 */}
+        <div className="min-w-0 py-5 lg:pr-8 lg:border-r lg:border-[#ebe8e1] flex flex-col gap-4">
+          <div className="min-h-[30px] pb-2.5 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2">
+            <h5 className="report-exhibit-title">各站点拦截金额分布</h5>
+            <span className="text-[13px] text-[#52504c]">
+              Q3 实绩 · 金额 / 占比 / 较 Q2 增量
+            </span>
           </div>
 
-          <p className="text-[14.5px] text-[#52504c] leading-[1.68]">
-            {highlightNumbers("8 站占 Q3 代理拦截 [[36.31%]]，红利类以首存与投注豪礼为主（64%）；Q4 降至 24,760 w，Top 3 集中度稳在 [[58% 左右]]。")}
-          </p>
+          <div className="lg:h-[312px] flex flex-col justify-between gap-2.5 lg:gap-0 py-0.5">
+            {SITE_PARETO_Q3.map((row) => {
+              const barPct = Math.max((row.q3 / MAX_SITE_Q3) * 100, 1.5);
+              const isPositiveDelta = row.delta.startsWith("+");
+              return (
+                <div
+                  key={row.site}
+                  className="grid grid-cols-[50px_minmax(0,1fr)_64px_54px_52px] sm:grid-cols-[52px_minmax(0,1fr)_72px_58px_56px] items-center gap-x-2 text-[13.5px] leading-none"
+                >
+                  <span
+                    className={`truncate ${
+                      row.top3 ? "font-bold text-[#1a365d]" : "font-semibold text-[#141413]"
+                    }`}
+                  >
+                    {row.site}
+                  </span>
+
+                  <div className="h-[10px] w-full bg-[#f2efe9]">
+                    <div
+                      className={`h-full ${row.top3 ? "bg-[#1a365d]" : "bg-[#c7c4bc]"}`}
+                      style={{ width: `${barPct.toFixed(2)}%` }}
+                    />
+                  </div>
+
+                  <span
+                    className={`text-right whitespace-nowrap ${
+                      row.top3 ? "font-bold text-[#1a365d]" : "font-semibold text-[#141413]"
+                    }`}
+                  >
+                    {row.q3.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })} w
+                  </span>
+
+                  <span className="text-right text-[#52504c] whitespace-nowrap">
+                    {row.pct}
+                  </span>
+
+                  <span
+                    className={`text-right whitespace-nowrap font-medium ${
+                      row.top3 && isPositiveDelta
+                        ? "text-[#1a365d] font-semibold"
+                        : isPositiveDelta
+                          ? "text-[#262523]"
+                          : "text-[#66635e]"
+                    }`}
+                  >
+                    {row.delta}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 右栏：Q3 拦截总额与四大作弊域结构 */}
+        <div className="min-w-0 py-5 lg:pl-8 flex flex-col gap-4">
+          <div className="min-h-[30px] pb-2.5 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2">
+            <h5 className="report-exhibit-title">Q3 四大作弊域结构</h5>
+            <span className="text-[13px] text-[#52504c]">
+              Top 3 站点集中度 58.87%
+            </span>
+          </div>
+
+          <div className="lg:h-[312px] flex flex-col justify-between py-0.5">
+            {/* 总额横带 */}
+            <div className="pb-4 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
+              <div>
+                <div className="text-[13px] font-medium text-[#52504c]">Q3 拦截总额</div>
+                <div className="text-[26px] sm:text-[28px] font-bold text-[#1a365d] leading-none tracking-tight mt-1.5">
+                  29,765.92 w
+                </div>
+              </div>
+              <div className="text-[13px] text-[#52504c] text-left sm:text-right">
+                较 Q2 <span className="font-semibold text-[#141413]">+9.30%</span>（+2,532.45 w）
+              </div>
+            </div>
+
+            {/* 比例堆叠条 */}
+            <div className="space-y-3">
+              <div className="flex w-full h-2.5 overflow-hidden bg-[#eeebe4]">
+                {Q3_DOMAIN_STRUCTURE.map((dom) => (
+                  <div
+                    key={dom.name}
+                    style={{ width: `${dom.share.toFixed(2)}%` }}
+                    className={dom.color}
+                    title={`${dom.name} ${dom.share.toFixed(2)}%`}
+                  />
+                ))}
+              </div>
+
+              {/* 四大类别对齐明细表 */}
+              <div className="divide-y divide-[#ebe8e1] text-[14px]">
+                {Q3_DOMAIN_STRUCTURE.map((dom) => (
+                  <div
+                    key={dom.name}
+                    className="grid grid-cols-[minmax(0,1fr)_104px_62px] items-center gap-x-3 py-3 first:pt-2 last:pb-1"
+                  >
+                    <span className="inline-flex items-center gap-2.5 font-semibold text-[#141413] min-w-0">
+                      <span className={`w-2.5 h-2.5 shrink-0 ${dom.color}`} />
+                      <span className={dom.accent ? "text-[#1a365d]" : "text-[#141413]"}>{dom.name}</span>
+                    </span>
+                    <span
+                      className={`text-right whitespace-nowrap ${
+                        dom.accent ? "font-bold text-[#1a365d]" : "font-semibold text-[#141413]"
+                      }`}
+                    >
+                      {dom.amount}
+                    </span>
+                    <span
+                      className={`text-right whitespace-nowrap ${
+                        dom.accent ? "font-bold text-[#1a365d]" : "font-medium text-[#52504c]"
+                      }`}
+                    >
+                      {dom.share.toFixed(2)}%
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>        
+          </div>
         </div>
       </div>
 

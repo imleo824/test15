@@ -108,7 +108,7 @@ const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
   <div className="py-2.5 first:pt-0 last:pb-0">
     <a
       href={chapter.href}
-      className="group flex items-baseline justify-between gap-3 pb-1.5 border-b border-[#141413] no-underline"
+      className="group flex items-baseline justify-between gap-3 pb-1.5 border-b border-[#141413] hover:border-[#1a365d] no-underline"
     >
       <span className="flex items-baseline gap-2 min-w-0">
         <span className="text-[14.5px] sm:text-[15.5px] font-bold text-[#1a365d] tabular-nums shrink-0">
@@ -122,48 +122,48 @@ const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
 
     {chapter.items.length > 0 && (
       <ul className="mt-1.5 space-y-0.5">
-      {chapter.items.map((item) => (
-        <li key={item.code}>
-          <a
-            href={item.href}
-            className="group flex items-baseline justify-between gap-2 py-0 text-[13.5px] sm:text-[14px] text-[#262523] hover:text-[#1a365d] no-underline"
-          >
-            <span className="min-w-0 leading-[1.38] group-hover:underline underline-offset-3">
-              {item.title}
-            </span>
-            <span
-              aria-hidden="true"
-              className="hidden sm:block flex-1 min-w-[20px] border-b border-dotted border-[#d6d3cc] -translate-y-[3px]"
-            />
-            <span className="text-[13px] font-semibold text-[#52504c] group-hover:text-[#1a365d] tabular-nums shrink-0">
-              {item.code}
-            </span>
-          </a>
+        {chapter.items.map((item) => (
+          <li key={item.code}>
+            <a
+              href={item.href}
+              className="group flex items-baseline justify-between gap-2 py-[3px] text-[13.5px] sm:text-[14px] text-[#262523] hover:text-[#1a365d] no-underline"
+            >
+              <span className="min-w-0 leading-[1.38] group-hover:underline underline-offset-4 decoration-[#1a365d]/50">
+                {item.title}
+              </span>
+              <span
+                aria-hidden="true"
+                className="hidden sm:block flex-1 min-w-[20px] border-b border-dotted border-[#d6d3cc] group-hover:border-[#1a365d]/45 -translate-y-[3px]"
+              />
+              <span className="text-[13px] font-semibold text-[#52504c] group-hover:text-[#1a365d] tabular-nums shrink-0">
+                {item.code}
+              </span>
+            </a>
 
-          {item.children && item.children.length > 0 && (
-            <ul className="mt-0.5 pl-3.5 sm:pl-4 space-y-0.5 border-l border-[#ebe8e1]">
-              {item.children.map((sub) => (
-                <li key={sub.code}>
-                  <a
-                    href={sub.href}
-                    className="group flex items-baseline justify-between gap-2 py-0 text-[13px] text-[#52504c] hover:text-[#1a365d] no-underline"
-                  >
-                    <span className="min-w-0 leading-[1.35] group-hover:underline underline-offset-3">
-                      {sub.title}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="hidden sm:block flex-1 min-w-[16px] border-b border-dotted border-[#d6d3cc] -translate-y-[3px]"
-                    />
-                    <span className="text-[13px] font-medium text-[#66635e] group-hover:text-[#1a365d] tabular-nums shrink-0">
-                      {sub.code}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </li>
+            {item.children && item.children.length > 0 && (
+              <ul className="mt-0.5 pl-4 ml-0.5 space-y-0.5 border-l border-[#ebe8e1]">
+                {item.children.map((sub) => (
+                  <li key={sub.code}>
+                    <a
+                      href={sub.href}
+                      className="group flex items-baseline justify-between gap-2 py-[2.5px] text-[13px] text-[#52504c] hover:text-[#1a365d] no-underline"
+                    >
+                      <span className="min-w-0 leading-[1.35] group-hover:underline underline-offset-4 decoration-[#1a365d]/50">
+                        {sub.title}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="hidden sm:block flex-1 min-w-[16px] border-b border-dotted border-[#d6d3cc] group-hover:border-[#1a365d]/45 -translate-y-[3px]"
+                      />
+                      <span className="text-[13px] font-medium text-[#66635e] group-hover:text-[#1a365d] tabular-nums shrink-0">
+                        {sub.code}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
         ))}
       </ul>
     )}

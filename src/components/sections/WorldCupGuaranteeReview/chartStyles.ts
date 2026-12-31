@@ -39,6 +39,7 @@ export const chartAxisTick = {
   fill: "#52504c",
   fontWeight: 500,
   fontSize: 13,
+  fontFamily: "var(--font-sans, sans-serif)",
 };
 
 const chartLabelStyle = {
@@ -82,12 +83,22 @@ export const chartTooltipStyle = {
   borderRadius: "0px",
   border: `1px solid ${chartColors.ink}`,
   boxShadow: "none",
+  padding: "8px 12px",
+  lineHeight: 1.5,
   fontWeight: 500,
   fontSize: "13.5px",
+  fontFamily: "var(--font-sans, sans-serif)",
+};
+
+export const chartTooltipLabelStyle = {
+  color: chartColors.ink,
+  fontWeight: 700,
+  marginBottom: "2px",
 };
 
 export const chartTooltipItemStyle = {
   color: chartColors.ink,
+  padding: "1px 0",
 };
 
 export const chartBarRadius = {

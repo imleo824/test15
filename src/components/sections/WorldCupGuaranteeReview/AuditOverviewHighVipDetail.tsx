@@ -143,13 +143,13 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 xl:grid-cols-2 divide-y xl:divide-y-0 xl:gap-x-10 divide-[#ebe8e1] items-stretch">
         <div className="min-w-0 py-5">
           <ReportChartCard
-            title="高等级会员禁用人数分布"
+            title="人数分布"
             bodyHeight="h-[250px]"
             legend={
               <ReportChartLegend
+                compact
                 items={[
-                  { label: "高集中区间（VIP 6–7）", color: chartColors.blue },
-                  { label: "长尾高等级（VIP 8–10）", color: "#c7c4bc" },
+                  { label: "柱 · 禁用人数（人）", color: chartColors.blue },
                 ]}
               />
             }
@@ -222,7 +222,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
         <div className="min-w-0 bg-transparent py-5 flex flex-col justify-between gap-3 tabular-nums">
           <div className="pb-2">
             <h5 className="report-exhibit-title">
-              高等级会员作弊类型涉案分布
+              类型构成
             </h5>
           </div>
 
@@ -230,10 +230,10 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
             <table className="w-full border-collapse text-[14px]">
               <thead>
                 <tr className="border-b border-b-[#141413] text-[#52504c] text-[13px]">
-                  <th className="py-2 text-left font-semibold">作弊类型</th>
+                  <th className="py-2 text-left font-semibold">违规类型</th>
                   <th className="py-2 text-right font-semibold">人数</th>
-                  <th className="py-2 text-right font-semibold">人均涉案</th>
-                  <th className="py-2 text-right font-semibold">涉案金额</th>
+                  <th className="py-2 text-right font-semibold">人均</th>
+                  <th className="py-2 text-right font-semibold">金额</th>
                   <th className="py-2 text-right font-semibold">占比</th>
                 </tr>
               </thead>

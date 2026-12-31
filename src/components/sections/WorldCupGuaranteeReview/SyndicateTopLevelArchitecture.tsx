@@ -29,7 +29,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
           <div className="lg:py-6 lg:px-5 lg:border-l lg:border-[#ebe8e1] h-full flex items-center">
             <p className="text-[14.5px] text-[#262523] leading-[1.64]">
               {highlightNumbers(
-                "通过设备、IP、姓名、卡号、手机号、虚拟币地址等[[直接关联特征]]跨站串查锁定同伙；结合跨站对打、打负盈利、黑分移分等行为，[[提款环节一并拦截]]。"
+                "通过设备、IP、姓名、卡号、手机号、虚拟币地址等[[直接关联特征]]跨站串查锁定同伙；结合跨站对打、打负盈利、黑分移分等行为，[[提款环节 A+B 12个站点一并拦截]]。"
               )}
             </p>
           </div>

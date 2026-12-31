@@ -454,9 +454,8 @@ export const PersonnelDistribution: React.FC = () => {
               <ReportChartLegend
                 compact
                 items={[
-                  { label: "季度值（Q1–Q3）", color: "#141413" },
-                  { label: "期末值（Q4）", color: "#1a365d" },
-                  { label: "季度净减", color: "#78736a" },
+                  { label: "柱 · 在职人数（人）", color: "#141413" },
+                  { label: "柱 · 季度净减（人）", color: "#78736a" },
                 ]}
               />
             }

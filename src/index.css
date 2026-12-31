@@ -148,8 +148,9 @@
   }
 
   .report-shell a:focus-visible,
-  .report-shell button:focus-visible {
-    outline: 1px solid var(--report-accent);
+  .report-shell button:focus-visible,
+  .report-shell [tabindex="0"]:focus-visible {
+    outline: 2px solid var(--report-accent);
     outline-offset: 2px;
   }
 

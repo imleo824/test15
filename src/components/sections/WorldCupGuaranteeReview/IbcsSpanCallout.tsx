@@ -47,7 +47,7 @@ export const IbcsSpanCalloutSvg: React.FC<IbcsSpanCalloutProps> = ({
 
   const midX = (x1 + x2) / 2;
   const safeY1 = Math.max(railY + 6, y1);
-  const safeY2 = Math.max(railY + 8, y2);
+  const safeY2 = Math.max(railY + 9, y2);
   const arrowSize = 3.1;
   const arrowHeadBaseY = safeY2 - 5.5;
 
@@ -66,6 +66,7 @@ export const IbcsSpanCalloutSvg: React.FC<IbcsSpanCalloutProps> = ({
   }
   const boxWidth = Math.max(46, Math.ceil(charUnits * fontSize + 16));
   const boxHeight = Math.ceil(fontSize + 8);
+  const boxTop = Math.max(0.5, railY - boxHeight / 2);
 
   return (
     <g className="ibcs-span-callout pointer-events-none select-none" aria-hidden="true">
@@ -108,7 +109,7 @@ export const IbcsSpanCalloutSvg: React.FC<IbcsSpanCalloutProps> = ({
       {/* Sharp-cornered archival readout straddling the horizontal rail */}
       <rect
         x={midX - boxWidth / 2}
-        y={railY - boxHeight / 2}
+        y={boxTop}
         width={boxWidth}
         height={boxHeight}
         fill="#fcfcfb"
@@ -117,7 +118,7 @@ export const IbcsSpanCalloutSvg: React.FC<IbcsSpanCalloutProps> = ({
       />
       <text
         x={midX}
-        y={railY}
+        y={boxTop + boxHeight / 2}
         dominantBaseline="central"
         textAnchor="middle"
         fill={color}

@@ -80,52 +80,53 @@ export const SectionTrail: React.FC<{
   currentIndex: number;
   className?: string;
 }> = ({ nodes, currentIndex, className = "" }) => {
+  if (!nodes || nodes.length === 0) return null;
+
   return (
-    <nav
-      aria-label="章节节点进度"
-      className={`flex flex-wrap items-baseline gap-y-1 text-[13px] sm:text-[13.5px] tabular-nums ${className}`}
-    >
-      {nodes.map((node, idx) => {
-        const isCurrent = idx === currentIndex;
-        const isPast = idx < currentIndex;
+    <nav aria-label="章节节点进度" className={className}>
+      <ol className="flex flex-wrap items-center gap-y-1 text-[13px] sm:text-[13.5px] tabular-nums">
+        {nodes.map((node, idx) => {
+          const isCurrent = idx === currentIndex;
+          const isPast = idx < currentIndex;
 
-        const nodeContent = isCurrent ? (
-          <span
-            aria-current="step"
-            className="font-bold text-[#1a365d] border-b border-[#1a365d] pb-[1px] whitespace-nowrap"
-          >
-            {node.label}
-          </span>
-        ) : node.href ? (
-          <a
-            href={node.href}
-            className={`whitespace-nowrap no-underline hover:text-[#1a365d] hover:underline underline-offset-4 decoration-[#1a365d]/45 ${
-              isPast ? "text-[#66635e] font-normal" : "text-[#52504c] font-medium"
-            }`}
-          >
-            {node.label}
-          </a>
-        ) : (
-          <span
-            className={`whitespace-nowrap ${
-              isPast ? "text-[#66635e] font-normal" : "text-[#52504c] font-medium"
-            }`}
-          >
-            {node.label}
-          </span>
-        );
+          const nodeContent = isCurrent ? (
+            <span
+              aria-current="step"
+              className="inline-block py-0.5 font-bold text-[#1a365d] border-b border-[#1a365d] whitespace-nowrap"
+            >
+              {node.label}
+            </span>
+          ) : node.href ? (
+            <a
+              href={node.href}
+              className={`inline-block py-0.5 whitespace-nowrap no-underline hover:text-[#1a365d] hover:underline underline-offset-4 decoration-[#1a365d]/45 ${
+                isPast ? "text-[#66635e] font-normal" : "text-[#52504c] font-medium"
+              }`}
+            >
+              {node.label}
+            </a>
+          ) : (
+            <span
+              className={`inline-block py-0.5 whitespace-nowrap ${
+                isPast ? "text-[#66635e] font-normal" : "text-[#52504c] font-medium"
+              }`}
+            >
+              {node.label}
+            </span>
+          );
 
-        return (
-          <React.Fragment key={node.label}>
-            {idx > 0 && (
-              <span className="mx-2 text-[#b5b1a8] select-none" aria-hidden="true">
-                ·
-              </span>
-            )}
-            {nodeContent}
-          </React.Fragment>
-        );
-      })}
+          return (
+            <li key={node.label} className="inline-flex items-center">
+              {idx > 0 && (
+                <span className="mx-2 text-[#b5b1a8] select-none" aria-hidden="true">
+                  ·
+                </span>
+              )}
+              {nodeContent}
+            </li>
+          );
+        })}
+      </ol>
     </nav>
   );
 };
@@ -141,7 +142,7 @@ export const ReportSubmoduleHeader: React.FC<{
         {title}
       </h5>
       {rightContent ? (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 shrink-0 text-[13px] font-medium text-[#52504c] tabular-nums">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 max-w-full shrink-0 text-[13px] font-medium text-[#52504c] tabular-nums">
           {rightContent}
         </div>
       ) : null}
@@ -154,7 +155,8 @@ export const ReportTableFrame: React.FC<{
   className?: string;
   scrollHint?: boolean | string;
   wide?: boolean;
-}> = ({ children, className = "", scrollHint = false, wide = false }) => {
+  ariaLabel?: string;
+}> = ({ children, className = "", scrollHint = false, wide = false, ariaLabel }) => {
   const hintText =
     typeof scrollHint === "string" ? scrollHint : "← 左右滑动查看完整明细 →";
 
@@ -162,6 +164,7 @@ export const ReportTableFrame: React.FC<{
     <div className="min-w-0">
       {scrollHint ? (
         <div
+          aria-hidden="true"
           className={`report-table-hint mb-1.5 pb-1 border-b border-dashed border-[#ebe8e1] flex items-center justify-end gap-1.5 text-[13px] tracking-[0.01em] text-[#66635e] ${
             wide ? "xl:hidden" : "lg:hidden"
           } print:hidden`}
@@ -169,7 +172,12 @@ export const ReportTableFrame: React.FC<{
           {hintText}
         </div>
       ) : null}
-      <div className={`report-table-frame overflow-x-auto ${className}`}>
+      <div
+        role={scrollHint ? "region" : undefined}
+        aria-label={scrollHint ? ariaLabel ?? "数据明细表（支持左右滑动）" : undefined}
+        tabIndex={scrollHint ? 0 : undefined}
+        className={`report-table-frame overflow-x-auto ${className}`}
+      >
         {children}
       </div>
     </div>
@@ -187,28 +195,39 @@ export const ReportChartLegend: React.FC<{
   compact?: boolean;
   className?: string;
 }> = ({ items, compact = false, className = "" }) => {
+  if (!items || items.length === 0) return null;
+
   return (
     <div
+      role="list"
+      aria-label="图表图例"
       className={`flex flex-wrap items-center ${
         compact ? "gap-x-3.5 gap-y-1 text-[13px]" : "gap-x-5 gap-y-1 text-[13.5px]"
       } text-[#262523] font-medium leading-snug tabular-nums ${className}`}
     >
       {items.map((item) => (
-        <span key={item.label} className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+        <span
+          key={item.label}
+          role="listitem"
+          className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+        >
           {item.shape === "line" ? (
-            <span className="w-4 h-[2px] inline-block shrink-0" style={{ backgroundColor: item.color }} />
+            <span aria-hidden="true" className="w-4 h-[2px] inline-block shrink-0" style={{ backgroundColor: item.color }} />
           ) : item.shape === "dashed-line" ? (
             <span
+              aria-hidden="true"
               className="w-4 h-0 border-t-[2px] border-dashed inline-block shrink-0"
               style={{ borderColor: item.color }}
             />
           ) : item.shape === "target" ? (
             <span
+              aria-hidden="true"
               className="w-2.5 h-2.5 border border-dashed bg-[#fcfcfb] inline-block shrink-0"
               style={{ borderColor: item.color }}
             />
           ) : (
             <span
+              aria-hidden="true"
               className="w-2.5 h-2.5 inline-block shrink-0 ring-1 ring-inset ring-black/10"
               style={{ backgroundColor: item.color }}
             />
@@ -255,7 +274,7 @@ export const ReportChartCard: React.FC<{
               {subtitle && <p className="text-[13px] sm:text-[13.5px] text-[#66635e] font-normal mt-0.5">{subtitle}</p>}
             </div>
             {(badge || value) && (
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 shrink-0">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 max-w-full shrink-0">
                 {badge}
                 {value && (
                   <strong className="text-[20px] sm:text-[24px] text-[#141413] font-bold tabular-nums tracking-tight leading-none">
@@ -274,7 +293,7 @@ export const ReportChartCard: React.FC<{
         )}
 
         {legend && (
-          <div className="flex items-center justify-end pb-2.5 mb-1">
+          <div className="flex flex-wrap items-center justify-end pb-2.5 mb-1">
             {legend}
           </div>
         )}
@@ -313,6 +332,8 @@ export const ReportBubbleList: React.FC<{
   labelWidthClass,
   className = "",
 }) => {
+  if (!items || items.length === 0) return null;
+
   const hasStatus = items.some((item) => Boolean(item.status));
   const hasLabel = items.some((item) => Boolean(item.label));
 
@@ -325,7 +346,7 @@ export const ReportBubbleList: React.FC<{
         : "sm:grid-cols-[minmax(44px,auto)_minmax(0,1fr)]");
 
   return (
-    <div className={`space-y-2 tabular-nums ${className}`}>
+    <div role="list" className={`space-y-2 tabular-nums ${className}`}>
       {items.map((item, idx) => {
         const isAccent = item.tone === "accent";
         const hasLeadKey = Boolean(item.code || item.label);
@@ -333,7 +354,8 @@ export const ReportBubbleList: React.FC<{
 
         return (
           <div
-            key={`${item.code ?? ""}-${item.label ?? idx}`}
+            role="listitem"
+            key={`${item.code ?? ""}-${item.label ?? ""}-${idx}`}
             className={`border grid grid-cols-1 ${gridCols} gap-y-1 sm:gap-x-4 items-baseline ${
               compact ? "px-3.5 py-2" : "px-4 py-2.5"
             } ${
@@ -360,16 +382,16 @@ export const ReportBubbleList: React.FC<{
             {hasStatus && (
               <div
                 className={`text-[13px] font-semibold leading-[1.45] whitespace-nowrap tabular-nums ${
-                  hasLeadKey ? `sm:border-l ${dividerColor} sm:pl-3.5` : ""
+                  hasLeadKey && item.status ? `sm:border-l ${dividerColor} sm:pl-3.5` : ""
                 } ${isAccent ? "text-[#1a365d]" : "text-[#52504c]"}`}
               >
-                {item.status}
+                {item.status ?? null}
               </div>
             )}
 
             <div
               className={`text-[13.5px] sm:text-[14px] text-[#262523] font-normal leading-[1.52] ${
-                hasLeadKey || hasStatus ? `sm:border-l ${dividerColor} sm:pl-4` : ""
+                hasLeadKey || (hasStatus && item.status) ? `sm:border-l ${dividerColor} sm:pl-4` : ""
               }`}
             >
               {item.content}

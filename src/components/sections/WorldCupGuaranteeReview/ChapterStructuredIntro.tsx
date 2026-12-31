@@ -68,6 +68,79 @@ const getStageCardStyle = ({
   };
 };
 
+const StagePointDetails: React.FC<{
+  details: ConcisePointDetail[];
+  detailLayout?: "stack" | "pair";
+  isProblem: boolean;
+}> = ({ details, detailLayout, isProblem }) => {
+  if (detailLayout === "pair") {
+    return (
+      <div className="space-y-2.5 text-[13.5px] leading-[1.62] flex-1">
+        {details.map((d) => (
+          <div
+            key={d.label}
+            className="grid grid-cols-1 sm:grid-cols-[64px_minmax(0,1fr)] gap-0.5 sm:gap-2.5 items-baseline"
+          >
+            <span
+              className={`text-[13px] font-semibold whitespace-nowrap ${
+                d.accent ? "text-[#1a365d]" : "text-[#52504c]"
+              }`}
+            >
+              {d.label}
+            </span>
+            <p className={d.accent ? "text-[#141413]" : "text-[#262523]"}>
+              {highlightNumbers(d.text)}
+            </p>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-2 flex-1 flex flex-col justify-between">
+      {details.map((d, dIdx) => (
+        <React.Fragment key={d.label}>
+          {dIdx > 0 && (
+            <div
+              className="flex items-center gap-2 py-0.5 text-[#78736a]"
+              aria-hidden="true"
+            >
+              <span
+                className={`h-[1px] w-3 ${
+                  isProblem ? "bg-[#e4e1d9]" : "bg-[#d6dde8]"
+                }`}
+              />
+              <span className="text-[13px] leading-none">↓</span>
+              <span
+                className={`h-[1px] flex-1 ${
+                  isProblem ? "bg-[#e4e1d9]" : "bg-[#d6dde8]"
+                }`}
+              />
+            </div>
+          )}
+          <div>
+            <div
+              className={`text-[13px] font-semibold mb-0.5 ${
+                d.accent ? "text-[#1a365d]" : "text-[#66635e]"
+              }`}
+            >
+              {d.label}
+            </div>
+            <p
+              className={`text-[13px] sm:text-[13.5px] leading-[1.62] ${
+                d.accent ? "text-[#141413]" : "text-[#262523]"
+              }`}
+            >
+              {highlightNumbers(d.text)}
+            </p>
+          </div>
+        </React.Fragment>
+      ))}
+    </div>
+  );
+};
+
 const StagePointCard: React.FC<{
   point: ConcisePointItem;
   index: number;
@@ -94,6 +167,26 @@ const StagePointCard: React.FC<{
     withTopAccentOnProblem: isStage,
   });
 
+  const statusBadge = point.status ? (
+    <span
+      className={`inline-flex items-center gap-1.5 text-[13px] whitespace-nowrap shrink-0 tabular-nums ${
+        isPending
+          ? "font-medium text-[#52504c]"
+          : "font-semibold text-[#1a365d]"
+      }`}
+    >
+      <span
+        className={`inline-block w-1.5 h-1.5 shrink-0 ${
+          isPending
+            ? "border border-[#78736a] bg-[#fcfcfb]"
+            : "bg-[#1a365d]"
+        }`}
+        aria-hidden="true"
+      />
+      <span>{point.status}</span>
+    </span>
+  ) : null;
+
   if (isStage) {
     return (
       <div
@@ -105,33 +198,14 @@ const StagePointCard: React.FC<{
           className={`flex items-center justify-between gap-2 pb-2.5 border-b ${headerBorderClass}`}
         >
           <span
-            className={`text-[13px] font-semibold tracking-[0.04em] tabular-nums ${codeClass}`}
+            className={`text-[13px] font-bold tracking-[0.04em] tabular-nums ${codeClass}`}
           >
             {cardIndex}
           </span>
-
-          {point.status && (
-            <span
-              className={`inline-flex items-center gap-1.5 text-[13px] whitespace-nowrap shrink-0 tabular-nums ${
-                isPending
-                  ? "font-medium text-[#52504c]"
-                  : "font-semibold text-[#1a365d]"
-              }`}
-            >
-              <span
-                className={`inline-block w-1.5 h-1.5 shrink-0 ${
-                  isPending
-                    ? "border border-[#78736a] bg-[#fcfcfb]"
-                    : "bg-[#1a365d]"
-                }`}
-                aria-hidden="true"
-              />
-              <span>{point.status}</span>
-            </span>
-          )}
+          {statusBadge}
         </div>
 
-        <div className="space-y-1.5 flex-1">
+        <div className="space-y-1.5 flex-1 flex flex-col">
           <h4
             className={`font-bold leading-snug tracking-tight ${
               isFive
@@ -141,7 +215,13 @@ const StagePointCard: React.FC<{
           >
             {point.label}
           </h4>
-          {point.text && (
+          {point.details && point.details.length > 0 ? (
+            <StagePointDetails
+              details={point.details}
+              detailLayout={point.detailLayout}
+              isProblem={isProblem}
+            />
+          ) : point.text ? (
             <p
               className={`${
                 isFive
@@ -153,14 +233,14 @@ const StagePointCard: React.FC<{
             >
               {highlightNumbers(point.text)}
             </p>
-          )}
+          ) : null}
         </div>
       </div>
     );
   }
 
   return (
-      <div className={`${surfaceClass} p-3.5 sm:p-4 flex flex-col gap-2.5 min-w-0`}>
+    <div className={`${surfaceClass} p-3.5 sm:p-4 flex flex-col gap-2.5 min-w-0`}>
       <div
         className={`flex items-baseline justify-between gap-2 pb-2 border-b ${headerBorderClass}`}
       >
@@ -178,97 +258,20 @@ const StagePointCard: React.FC<{
             {point.label}
           </span>
         </div>
-        {point.status && (
-          <span
-            className={`inline-flex items-center gap-1.5 text-[13px] whitespace-nowrap shrink-0 tabular-nums ${
-              isPending
-                ? "font-medium text-[#52504c]"
-                : "font-semibold text-[#1a365d]"
-            }`}
-          >
-            <span
-              className={`inline-block w-1.5 h-1.5 shrink-0 ${
-                isPending
-                  ? "border border-[#78736a] bg-[#fcfcfb]"
-                  : "bg-[#1a365d]"
-              }`}
-              aria-hidden="true"
-            />
-            <span>{point.status}</span>
-          </span>
-        )}
+        {statusBadge}
       </div>
 
       {point.details && point.details.length > 0 ? (
-        point.detailLayout === "pair" ? (
-          <div className="space-y-2.5 text-[13.5px] leading-[1.62] flex-1">
-            {point.details.map((d) => (
-              <div
-                key={d.label}
-                className="grid grid-cols-1 sm:grid-cols-[64px_minmax(0,1fr)] gap-0.5 sm:gap-2.5 items-baseline"
-              >
-                <span
-                  className={`text-[13px] font-semibold whitespace-nowrap ${
-                    d.accent ? "text-[#1a365d]" : "text-[#52504c]"
-                  }`}
-                >
-                  {d.label}
-                </span>
-                <p className={d.accent ? "text-[#141413]" : "text-[#262523]"}>
-                  {highlightNumbers(d.text)}
-                </p>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="space-y-2 flex-1 flex flex-col justify-between">
-            {point.details.map((d, dIdx) => (
-              <React.Fragment key={d.label}>
-                {dIdx > 0 && (
-                  <div
-                    className="flex items-center gap-2 py-0.5 text-[#78736a]"
-                    aria-hidden="true"
-                  >
-                    <span
-                      className={`h-[1px] w-3 ${
-                        isProblem ? "bg-[#e4e1d9]" : "bg-[#d6dde8]"
-                      }`}
-                    />
-                    <span className="text-[13px] leading-none">↓</span>
-                    <span
-                      className={`h-[1px] flex-1 ${
-                        isProblem ? "bg-[#e4e1d9]" : "bg-[#d6dde8]"
-                      }`}
-                    />
-                  </div>
-                )}
-                <div>
-                  <div
-                    className={`text-[13px] font-semibold mb-0.5 ${
-                      d.accent ? "text-[#1a365d]" : "text-[#66635e]"
-                    }`}
-                  >
-                    {d.label}
-                  </div>
-                  <p
-                    className={`text-[13px] sm:text-[13.5px] leading-[1.62] ${
-                      d.accent ? "text-[#141413]" : "text-[#262523]"
-                    }`}
-                  >
-                    {highlightNumbers(d.text)}
-                  </p>
-                </div>
-              </React.Fragment>
-            ))}
-          </div>
-        )
-      ) : (
-        point.text && (
-          <p className={`text-[13.5px] leading-[1.64] ${briefTextClass}`}>
-            {highlightNumbers(point.text)}
-          </p>
-        )
-      )}
+        <StagePointDetails
+          details={point.details}
+          detailLayout={point.detailLayout}
+          isProblem={isProblem}
+        />
+      ) : point.text ? (
+        <p className={`text-[13.5px] leading-[1.64] ${briefTextClass}`}>
+          {highlightNumbers(point.text)}
+        </p>
+      ) : null}
     </div>
   );
 };
@@ -322,7 +325,7 @@ const StageBlock: React.FC<{
               code: pt.code ?? `0${idx + 1}`,
               label: pt.label,
               status: pt.status,
-              tone: pt.statusTone === "pending" ? "neutral" : "accent",
+              tone: isProblem || pt.statusTone === "pending" ? "neutral" : "accent",
               content: highlightNumbers(pt.text ?? ""),
             }))}
           />
@@ -471,9 +474,11 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
       {rows.map((row) => (
         <div
           key={row.label}
-          className="py-4 sm:py-[18px] grid grid-cols-1 md:grid-cols-[104px_minmax(0,1fr)] gap-y-1.5 md:gap-x-5 items-baseline"
+          className="py-4 sm:py-[18px] grid grid-cols-1 md:grid-cols-[104px_minmax(0,1fr)] gap-y-2 md:gap-x-5 items-baseline"
         >
-          <div className={`inline-flex items-baseline gap-2 text-[13.5px] font-semibold tracking-[0.02em] whitespace-nowrap ${row.labelClass}`}>
+          <div
+            className={`inline-flex items-baseline gap-2 pb-1 border-b border-[#eeebe4] md:pb-0 md:border-b-0 text-[13.5px] font-semibold tracking-[0.02em] whitespace-nowrap ${row.labelClass}`}
+          >
             <span className={`text-[13px] font-bold tabular-nums ${row.indexClass}`}>
               {row.index}
             </span>
@@ -495,7 +500,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
                       code: pt.code ?? `0${idx + 1}`,
                       label: pt.label,
                       status: pt.status,
-                      tone: pt.statusTone === "pending" ? "neutral" : "accent",
+                      tone: row.isProblem || pt.statusTone === "pending" ? "neutral" : "accent",
                       content: highlightNumbers(pt.text ?? ""),
                     }))}
                   />

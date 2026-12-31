@@ -514,12 +514,9 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
             <ReportChartLegend
               compact
               items={[
-                { label: "基线（前期）", color: ibcsColors.baseline },
-                { label: "中间阶段（26 Q4）", color: STAGE_BAR_COLOR },
-                { label: "当前实绩（近期）", color: RECENT_BAR_COLOR },
-                { label: "目标值（27 计划）", color: "#1a365d", shape: "target" },
-                { label: "系统直出走势 ↗", color: "#1a365d", shape: "line" },
-                { label: "系统差错率（%）↘", color: "#141413", shape: "line" },
+                { label: "柱 · 系统直出比例（%）", color: ibcsColors.baseline },
+                { label: "线 · 系统差错率（%）", color: "#141413", shape: "line" },
+                { label: "目标规划（27 计划）", color: "#1a365d", shape: "target" },
               ]}
             />
           </div>
