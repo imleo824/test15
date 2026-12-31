@@ -25,7 +25,7 @@ const riskObservationRows: RiskObservationRow[] = [
     groupSpan: 3,
     operator: "+",
     dimensionTitle: "收入",
-    relatedRole: "业绩",
+    relatedRole: "所有业绩岗",
     accentGroup: false,
     subDimension: "01 行业新 · 平台新",
     subTag: "纯新增量",
@@ -61,7 +61,7 @@ const riskObservationRows: RiskObservationRow[] = [
     groupSpan: 2,
     operator: "−",
     dimensionTitle: "成本",
-    relatedRole: "职能",
+    relatedRole: "所有职能岗",
     accentGroup: true,
     subDimension: "01 综合成本",
     subTag: "协作与多地配套",
@@ -86,7 +86,7 @@ const riskObservationRows: RiskObservationRow[] = [
     groupSpan: 1,
     operator: "−",
     dimensionTitle: "损失",
-    relatedRole: "风控",
+    relatedRole: "风控来兜底",
     accentGroup: true,
     subDimension: "刷量与套利风险",
     subTag: "异常损耗与口径",
@@ -175,7 +175,7 @@ const relayStations = [
   },
   {
     step: "05",
-    role: "风控 · 财务",
+    role: "风控+财务",
     action: "个案核对 · 逐级反馈",
     boxX: 804,
     fill: "#fcfcfb",
@@ -184,10 +184,6 @@ const relayStations = [
     problemTitle: "个案核对需投入工时",
     problem: "个案核对耗费工时，易挤占核心业务精力。",
     accent: true,
-    parallelPeers: [
-      { label: "05 风控", sub: "核查风险并反馈" },
-      { label: "05 财务", sub: "核对账款并反馈" },
-    ],
   },
 ];
 
@@ -208,7 +204,7 @@ const evaluationPriorityRules = [
   },
   {
     rank: "第三",
-    badge: "过渡 · 线上留痕",
+    badge: "工单 · 线上留痕",
     title: "应该存在，系统工单解决",
     desc: "暂无法全自动完结的审批与核验，统一收敛至后台工单按标准流转，杜绝群聊派单与无痕沟通。",
     tone: "workflow" as const,
@@ -230,13 +226,13 @@ const discussionQuestions = [
     examples: [
       {
         outcome: "流程取消",
-        before: "核实款项是否真实到账，需由风控跨部门找财务人工确认。",
-        after: "本不应存在，已取消跨部门确认动作。",
+        before: "核实款项是否真实到账，需由风控跨部门找财务人工逐笔确认。",
+        after: "已由支付系统自动对账覆盖，取消跨部门二次人工确认动作。",
       },
       {
         outcome: "流程取消",
         before: "大额额度代存，需由风控转交运营、再由运营向代理逐层核实。",
-        after: "本不应存在，已免除多环节往返核验。",
+        after: "核对责任已前移至入款前完成，免除下游多环节往返拉群核验。",
       },
     ],
     accent: false,
@@ -518,16 +514,16 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                 </span>
               </div>
               <svg
-                viewBox="-1 0 962 98"
+                viewBox="-1 0 962 178"
                 className="w-full h-auto block select-none"
                 role="img"
-                aria-label="典型沟通情景链路示意图：规则触发后在客户、客服维护、运营与并列的风控、财务之间双向确认"
+                aria-label="典型沟通情景闭环链路示意图：规则触发后，上方弧线逐级转呈至风控与财务，下方弧线逐级反馈回客户形成闭环"
               >
                 <defs>
                   <marker
                     id="relay-go-arrow"
                     viewBox="0 0 10 10"
-                    refX="7.5"
+                    refX="7"
                     refY="5"
                     markerWidth="6.2"
                     markerHeight="6.2"
@@ -538,7 +534,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                   <marker
                     id="relay-back-arrow"
                     viewBox="0 0 10 10"
-                    refX="7.5"
+                    refX="7"
                     refY="5"
                     markerWidth="6.2"
                     markerHeight="6.2"
@@ -548,195 +544,95 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                   </marker>
                 </defs>
 
-                {relayStations.map((st, idx) => {
+                {/* 向下映射刻度线（置于底层，连接各站点与下方 5 列观察） */}
+                {relayStations.map((st) => {
                   const centerX = st.boxX + 78;
-                  const nextX = st.boxX + 156;
-                  const gapEnd = nextX + 45;
-                  const isFirstEdge = idx === 0;
-                  const isMiddleEdge = idx === 1 || idx === 2;
-                  const isParallelSplitEdge = idx === 3;
-                  const isParallelNode = idx === 4;
-
                   return (
-                    <g key={st.step}>
-                      {isParallelNode ? (
-                        <>
-                          {/* 上：05 风控 */}
-                          <rect
-                            x={st.boxX}
-                            y={4}
-                            width={156}
-                            height={34}
-                            fill="#fcfcfb"
-                            stroke="#1a365d"
-                            strokeWidth={1.5}
-                          />
-                          <text
-                            x={st.boxX + 11}
-                            y={25.5}
-                            fill="#1a365d"
-                            fontSize="13.5"
-                            fontWeight="700"
-                            fontFamily="var(--font-sans, sans-serif)"
-                          >
-                            05 风控
-                            <tspan fill="#52504c" fontSize="11.5" fontWeight="500">
-                              {" "}· 核查风险
-                            </tspan>
-                          </text>
+                    <line
+                      key={`tick-${st.step}`}
+                      x1={centerX}
+                      y1={120}
+                      x2={centerX}
+                      y2={178}
+                      stroke={st.accent ? "#1a365d" : "#b8b4ac"}
+                      strokeWidth="1.2"
+                      strokeOpacity={st.step === "01" || st.step === "05" ? 0.9 : 0.5}
+                      strokeDasharray={st.step === "01" || st.step === "05" ? undefined : "2.5 2.5"}
+                    />
+                  );
+                })}
 
-                          {/* 下：05 财务（与风控并列） */}
-                          <rect
-                            x={st.boxX}
-                            y={44}
-                            width={156}
-                            height={34}
-                            fill="#fcfcfb"
-                            stroke="#1a365d"
-                            strokeWidth={1.5}
-                          />
-                          <text
-                            x={st.boxX + 11}
-                            y={65.5}
-                            fill="#1a365d"
-                            fontSize="13.5"
-                            fontWeight="700"
-                            fontFamily="var(--font-sans, sans-serif)"
-                          >
-                            05 财务
-                            <tspan fill="#52504c" fontSize="11.5" fontWeight="500">
-                              {" "}· 核对账款
-                            </tspan>
-                          </text>
-                        </>
-                      ) : (
-                        <>
-                          <rect
-                            x={st.boxX}
-                            y={4}
-                            width={156}
-                            height={74}
-                            fill={st.fill}
-                            stroke={st.stroke}
-                            strokeWidth={st.accent ? 1.5 : 1.15}
-                          />
-                          <text
-                            x={st.boxX + 14}
-                            y={33}
-                            fill={st.textColor}
-                            fontSize="14.5"
-                            fontWeight="700"
-                            fontFamily="var(--font-sans, sans-serif)"
-                          >
-                            {st.step} {st.role}
-                          </text>
-                          <text
-                            x={st.boxX + 14}
-                            y={56}
-                            fill="#52504c"
-                            fontSize="12"
-                            fontWeight="500"
-                            fontFamily="var(--font-sans, sans-serif)"
-                          >
-                            {st.action}
-                          </text>
-                        </>
-                      )}
+                {/* 站点矩形（y = 46..120） */}
+                {relayStations.map((st) => (
+                  <g key={st.step}>
+                    <rect
+                      x={st.boxX}
+                      y={46}
+                      width={156}
+                      height={74}
+                      fill={st.fill}
+                      stroke={st.stroke}
+                      strokeWidth={st.accent ? 1.5 : 1.15}
+                    />
+                    <text
+                      x={st.boxX + 14}
+                      y={75}
+                      fill={st.textColor}
+                      fontSize="14.5"
+                      fontWeight="700"
+                      fontFamily="var(--font-sans, sans-serif)"
+                    >
+                      {st.step} {st.role}
+                    </text>
+                    <text
+                      x={st.boxX + 14}
+                      y={98}
+                      fill="#52504c"
+                      fontSize="12"
+                      fontWeight="500"
+                      fontFamily="var(--font-sans, sans-serif)"
+                    >
+                      {st.action}
+                    </text>
+                  </g>
+                ))}
 
-                      {/* 向下映射刻度线，对接下方 5 列关键观察 */}
-                      <line
-                        x1={centerX}
-                        y1={78}
-                        x2={centerX}
-                        y2={98}
-                        stroke={st.accent ? "#1a365d" : "#b8b4ac"}
-                        strokeWidth="1.5"
+                {/* 上方弧形箭头：去 · 逐级转呈（从矩形上沿引出并弧线接入下一站点上沿） */}
+                {[0, 1, 2, 3].map((idx) => {
+                  const startX = relayStations[idx].boxX + 78 + 14;
+                  const endX = relayStations[idx + 1].boxX + 78 - 14;
+                  const midX = (startX + endX) / 2;
+                  return (
+                    <g key={`arc-go-${idx}`}>
+                      <circle cx={startX} cy={46} r="2.6" fill="#141413" />
+                      <path
+                        d={`M ${startX} 44 Q ${midX} 2 ${endX} 41`}
+                        fill="none"
+                        stroke="#141413"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        markerEnd="url(#relay-go-arrow)"
                       />
+                    </g>
+                  );
+                })}
 
-                      {isFirstEdge && (
-                        <line
-                          x1={nextX + 4}
-                          y1={41}
-                          x2={gapEnd - 5}
-                          y2={41}
-                          stroke="#141413"
-                          strokeWidth="3"
-                          strokeLinecap="round"
-                          markerEnd="url(#relay-go-arrow)"
-                        />
-                      )}
-
-                      {isMiddleEdge && (
-                        <>
-                          <line
-                            x1={nextX + 4}
-                            y1={32}
-                            x2={gapEnd - 5}
-                            y2={32}
-                            stroke="#141413"
-                            strokeWidth="3"
-                            strokeLinecap="round"
-                            markerEnd="url(#relay-go-arrow)"
-                          />
-                          <line
-                            x1={gapEnd - 4}
-                            y1={50}
-                            x2={nextX + 5}
-                            y2={50}
-                            stroke="#1a365d"
-                            strokeWidth="3"
-                            strokeLinecap="round"
-                            markerEnd="url(#relay-back-arrow)"
-                          />
-                        </>
-                      )}
-
-                      {isParallelSplitEdge && (
-                        <>
-                          {/* 运营 ↔ 05 风控（并列上路） */}
-                          <line
-                            x1={nextX + 4}
-                            y1={14}
-                            x2={gapEnd - 5}
-                            y2={14}
-                            stroke="#141413"
-                            strokeWidth="2.8"
-                            strokeLinecap="round"
-                            markerEnd="url(#relay-go-arrow)"
-                          />
-                          <line
-                            x1={gapEnd - 4}
-                            y1={28}
-                            x2={nextX + 5}
-                            y2={28}
-                            stroke="#1a365d"
-                            strokeWidth="2.8"
-                            strokeLinecap="round"
-                            markerEnd="url(#relay-back-arrow)"
-                          />
-                          {/* 运营 ↔ 05 财务（并列下路） */}
-                          <line
-                            x1={nextX + 4}
-                            y1={54}
-                            x2={gapEnd - 5}
-                            y2={54}
-                            stroke="#141413"
-                            strokeWidth="2.8"
-                            strokeLinecap="round"
-                            markerEnd="url(#relay-go-arrow)"
-                          />
-                          <line
-                            x1={gapEnd - 4}
-                            y1={68}
-                            x2={nextX + 5}
-                            y2={68}
-                            stroke="#1a365d"
-                            strokeWidth="2.8"
-                            strokeLinecap="round"
-                            markerEnd="url(#relay-back-arrow)"
-                          />
-                        </>
-                      )}
+                {/* 下方弧形箭头：回 · 逐级反馈（05→04→03→02 从下沿回弧，与上方去路构成闭环） */}
+                {[4, 3, 2].map((idx) => {
+                  const startX = relayStations[idx].boxX + 78 - 14;
+                  const endX = relayStations[idx - 1].boxX + 78 + 14;
+                  const midX = (startX + endX) / 2;
+                  return (
+                    <g key={`arc-back-${idx}`}>
+                      <circle cx={startX} cy={120} r="2.6" fill="#1a365d" />
+                      <path
+                        d={`M ${startX} 122 Q ${midX} 164 ${endX} 125`}
+                        fill="none"
+                        stroke="#1a365d"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        markerEnd="url(#relay-back-arrow)"
+                      />
                     </g>
                   );
                 })}
@@ -779,34 +675,16 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                           : "border-[#8a867e] bg-[#fcfcfb]"
                       }`}
                     >
-                      {"parallelPeers" in st && st.parallelPeers ? (
-                        <div className="grid grid-cols-2 gap-2.5">
-                          {st.parallelPeers.map((peer) => (
-                            <div
-                              key={peer.label}
-                              className="px-2.5 py-2 border border-[#1a365d]/60 bg-[#fcfcfb]"
-                            >
-                              <div className="text-[13.5px] font-bold text-[#1a365d]">
-                                {peer.label}
-                              </div>
-                              <div className="text-[11.5px] text-[#52504c] mt-0.5">
-                                {peer.sub}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <div className="flex items-baseline justify-between gap-2">
-                          <span
-                            className={`text-[14px] font-bold ${
-                              st.accent ? "text-[#1a365d]" : "text-[#141413]"
-                            }`}
-                          >
-                            {st.step} {st.role}
-                          </span>
-                          <span className="text-[12px] text-[#52504c]">{st.action}</span>
-                        </div>
-                      )}
+                      <div className="flex items-baseline justify-between gap-2">
+                        <span
+                          className={`text-[14px] font-bold ${
+                            st.accent ? "text-[#1a365d]" : "text-[#141413]"
+                          }`}
+                        >
+                          {st.step} {st.role}
+                        </span>
+                        <span className="text-[12px] text-[#52504c]">{st.action}</span>
+                      </div>
                       <div className="pt-1.5 border-t border-[#ebe8e1] text-[12.5px] leading-[1.58]">
                         <span
                           className={`font-bold mr-1.5 ${
@@ -868,30 +746,19 @@ export const BreakthroughDiscussionSection: React.FC = () => {
 
         {/* 并列模块二：优化评估框架（职能侧四级优先级规则 ＋ 讨论依据三项风控经验例证） */}
         <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] divide-y divide-[#d6d3cc]">
-          <div className="py-4 sm:py-5 space-y-2">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="text-[14px] font-bold text-[#141413]">
-                优化评估
-              </span>
-              <span className="text-[12.5px] text-[#52504c]">
-                供跨部门联合评估参考
-              </span>
-            </div>
-            <p className="text-[13.5px] text-[#52504c] leading-[1.68]">
-              先梳理高沟通流程，再结合合规与损益判定规则存废；确需保留的按职能侧四级优先级逐级评估处置方式，并选取成熟场景小步试行迭代。
-            </p>
-          </div>
-
-          {/* 职能侧处置优先级规则（第一最优 → 第四最差兜底） */}
-          <div className="py-4 sm:py-5 space-y-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div className="text-[13.5px] font-bold text-[#141413]">
-                职能侧处理优先级规则{" "}
-                <span className="font-normal text-[#66635e] ml-1">· 依序评估，最差才落入人工</span>
+          <div className="py-4 sm:py-5 space-y-4">
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="text-[14px] font-bold text-[#141413]">
+                  优化评估 · 职能侧处理优先级规则
+                </span>
+                <span className="text-[12px] font-medium text-[#52504c]">
+                  供跨部门联合评估参考 · 第一（最优） → 第四（兜底）
+                </span>
               </div>
-              <span className="text-[12px] font-medium text-[#52504c]">
-                第一（最优） → 第四（兜底）
-              </span>
+              <p className="text-[13.5px] text-[#52504c] leading-[1.68]">
+                先梳理高沟通流程，再结合合规与损益判定规则存废；确需保留的按下列四级优先级依序评估处置方式，最差才落入人工，并选取成熟场景小步试行迭代。
+              </p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] gap-y-1.5 lg:gap-x-2.5 lg:gap-y-0 tabular-nums">
@@ -968,15 +835,15 @@ export const BreakthroughDiscussionSection: React.FC = () => {
           </div>
 
           <div className="divide-y divide-[#ebe8e1]">
-            <div className="pt-4 pb-5 space-y-3.5">
-              <div className="text-[13.5px] font-bold text-[#141413]">
-                讨论依据 <span className="font-normal text-[#66635e] ml-1">· 结合风控过往经验的三类典型例证</span>
+            <div className="py-4 sm:py-5 space-y-4">
+              <div className="text-[14px] font-bold text-[#141413]">
+                结合风控过往经验的三类典型例证
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-3 lg:divide-x divide-y lg:divide-y-0 divide-[#ebe8e1]">
                 {discussionQuestions.map((item, idx) => (
                   <div
                     key={item.code}
-                    className={`space-y-2.5 text-[13.5px] leading-[1.62] ${
+                    className={`flex flex-col gap-2.5 text-[13.5px] leading-[1.62] ${
                       idx === 0
                         ? "pb-5 lg:pb-0 lg:pr-6"
                         : idx === 1
@@ -997,14 +864,14 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                       <span className="text-[#262523] font-medium">{item.question}</span>
                     </div>
                     {item.examples && item.examples.length > 0 && (
-                      <div className="space-y-2.5 pt-1">
+                      <div className="grid grid-cols-1 lg:grid-rows-2 gap-2.5 pt-1 flex-1">
                         {item.examples.map((example) => {
                           const isSystem = example.outcome === "系统替代";
                           const isWorkflow = example.outcome === "工单流转";
                           return (
                             <div
                               key={example.before}
-                              className={`border-l-2 pl-3 pr-3 py-2.5 bg-[#f6f5f2] space-y-1.5 text-[12.5px] leading-[1.58] ${
+                              className={`border-l-2 pl-3 pr-3 py-2.5 bg-[#f6f5f2] flex flex-col justify-between gap-1.5 text-[12.5px] leading-[1.58] ${
                                 isSystem
                                   ? "border-[#1a365d]"
                                   : isWorkflow
@@ -1054,7 +921,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
             </div>
 
             <div className="py-3.5 text-[12.5px] text-[#66635e] leading-[1.62]">
-              注：既有规则与流程多形成于特定历史阶段，背后通常有当时的合规、承诺与成本背景；具体是否调整及推进节奏，由业务、产品、财务、风控等相关部门共同评估决定。
+              注：既有规则与流程多形成于特定历史阶段，具体是否调整及推进节奏，由业务、产品、财务、风控等相关部门各自评估决定。
             </div>
           </div>
         </div>

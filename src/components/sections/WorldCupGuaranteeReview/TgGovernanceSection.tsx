@@ -228,7 +228,7 @@ export const TgGovernanceSection: React.FC = () => {
                   <span className="text-[11px] font-bold tracking-wider px-1.5 py-0.5 bg-[#52504c] text-[#ffffff]">
                     第三
                   </span>
-                  <span className="text-[12px] font-semibold text-[#52504c]">过渡 · 线上留痕</span>
+                  <span className="text-[12px] font-semibold text-[#52504c]">工单 · 线上留痕</span>
                 </div>
                 <div className="text-[15.5px] font-bold text-[#141413] pt-0.5">
                   系统工单解决
