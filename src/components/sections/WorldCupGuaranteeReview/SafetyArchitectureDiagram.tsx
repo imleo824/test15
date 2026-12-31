@@ -218,7 +218,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                     {layer.focus}
                   </div>
                   <div
-                    className={`text-[11px] font-medium whitespace-nowrap pt-0.5 ${
+                    className={`text-[12px] font-medium whitespace-nowrap pt-0.5 ${
                       isAccent ? "text-[#1a365d]/85" : "text-[#66635e]"
                     }`}
                   >

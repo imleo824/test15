@@ -213,7 +213,7 @@ export const SafetyComplianceSection: React.FC = () => {
             points: [],
           }}
           strategies={{
-            summary: "设立独立专职内控团队，拆分「[[敏感组日常巡检]]」与「[[稽查组监控测试与追责]]」双线监督。",
+            summary: "设立独立专职内控团队，拆分「[[敏感组日常巡检]]」与「[[稽查组日常监控]]」双线监督。",
             points: [],
           }}
           outcomes={{

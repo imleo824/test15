@@ -123,7 +123,7 @@ const renderQuarterCell = (
     <td className="text-right px-2.5 align-top whitespace-nowrap">
       <div className={`text-[13.5px] leading-snug ${primaryColor}`}>{val.primary}</div>
       {val.secondary && (
-        <div className="text-[11.5px] leading-snug text-[#66635e] mt-0.5">{val.secondary}</div>
+        <div className="text-[12px] leading-snug text-[#66635e] mt-0.5">{val.secondary}</div>
       )}
     </td>
   );
@@ -204,7 +204,7 @@ export const InternalControlSection: React.FC = () => {
                 >
                   <td className="align-top whitespace-nowrap font-semibold text-[#141413]">
                     <div>{row.item}</div>
-                    <div className="text-[11px] font-normal text-[#78736a] mt-0.5">
+                    <div className="text-[12px] font-normal text-[#78736a] mt-0.5">
                       {row.group}
                     </div>
                   </td>
@@ -233,7 +233,7 @@ export const InternalControlSection: React.FC = () => {
           rightContent={
             <div className="flex items-center gap-3 flex-wrap justify-end">
               <span className="text-[12px] font-medium text-[#66635e] whitespace-nowrap">
-                稽查组 · 监控测试与追责
+                稽查组 · 日常监控
               </span>
               <SectionTrail nodes={L3_CONTROL_NODES} currentIndex={1} />
             </div>

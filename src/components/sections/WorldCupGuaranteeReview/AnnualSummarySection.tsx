@@ -441,7 +441,7 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "03",
         label: "时长要看整体",
-        text: "复杂单不宜硬压人工时长[[反而应精审]]，应通过[[系统直出]]拉低整体单均时长。",
+        text: "复杂单不宜硬压人工时长，[[反而应精审]]；应通过[[系统直出]]拉低整体单均时长。",
       },
     ],
     nowPractice:
@@ -720,16 +720,16 @@ export const AnnualSummarySection: React.FC = () => {
 
       </div>
 
-      {/* 0.2 全年：核心指标完成情况 — Q1–Q4 单表合一账本（含环比好坏箭头） */}
+      {/* 0.2 全年：目标完成情况 — Q1–Q4 单表合一账本（含环比好坏箭头） */}
       <div id="section-0.2" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="0.2 核心指标完成情况"
+          title="0.2 目标完成情况"
           rightContent={<SectionTrail nodes={ANNUAL_SUMMARY_NODES} currentIndex={1} />}
         />
 
         <div className="report-thesis-rule space-y-2.5">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-            {highlightNumbers("在高体量、多站点、场馆嵌套及多轨红利叠加环境下，依托 Q4 云盾系统运行，实现了[[减员情况下，其人效、时长与质量仍然同步改善]]，同时沉淀[[流程规则与风控参数资产]]。")}
+            {highlightNumbers("在高体量、多站点、场馆嵌套及多轨红利叠加环境下，依托 Q4 云盾系统运行，实现了[[减员情况下人效、时长与质量仍同步改善]]，同时沉淀[[流程规则与风控参数资产]]。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
             {highlightNumbers("注：后续仍需[[持续末位淘汰]]、[[出款前复审]]与[[统一审核流程]]，压降[[人工差错率]]。")}

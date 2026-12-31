@@ -120,19 +120,19 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
               code: "01",
               label: "区间高度集中",
               tone: "accent",
-              content: highlightNumbers("禁用账号绝大部分集中在 VIP 6–7 区间，VIP 8 及以上呈长尾分布，重点盯防腰部高 V 套利。"),
+              content: highlightNumbers("禁用账号绝大部分集中在 [[VIP 6–7 区间]]，VIP 8 及以上呈长尾分布，重点盯防腰部高 V 套利。"),
             },
             {
               code: "02",
               label: "类型主次分明",
               tone: "accent",
-              content: highlightNumbers("体育与彩金两类占高 V 涉案主体，中高段位中电竞等高单价玩法风险同样突出。"),
+              content: highlightNumbers("[[体育与彩金]]两类占高 V 涉案主体，中高段位中电竞等高单价玩法风险同样突出。"),
             },
             {
               code: "03",
               label: "升级复核时间线",
               tone: "accent",
-              content: highlightNumbers("严守挂单时限红线：0–7 天常规跟踪排查，观察超 7 天交组长加急复核，超 15 天升级主管裁决。"),
+              content: highlightNumbers("严守挂单时限红线：[[0–7 天]]常规跟踪排查，观察[[超 7 天]]交组长加急复核，[[超 15 天]]升级主管裁决。"),
             },
           ]}
         />

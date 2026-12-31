@@ -6,7 +6,7 @@ export const InterceptionScissorValidation: React.FC = () => {
     <div className="report-module-stack">
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-          从拦截金、质检金、以及风控日常审核看，套利者高点阶段已过、漏控差持续收窄，套利成本抬升，推动整体由「成熟期」迈向「
+          从拦截金、质检金与风控日常审核看，套利者高点阶段已过、漏控差持续收窄，套利成本抬升，推动整体由「成熟期」迈向「
           <strong className="font-bold text-[#1a365d]">稳定期：套利者不敢来，来即被发现</strong>
           」，将资源集中投向潜力与优质客户。
         </p>

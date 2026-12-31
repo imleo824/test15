@@ -81,9 +81,9 @@ export const SecurityUpgradeSection: React.FC = () => {
       </div>
 
       {/* 扁平四列 Booktabs 对照表：治理维度 | 状态 | 原存风险 | 治理措施 */}
-      <div className="border-t-2 border-t-[#141413] border-b border-b-[#141413] tabular-nums bg-[#ffffff]">
+      <div className="border-t border-t-[#141413] border-b border-b-[#141413] tabular-nums bg-[#fcfcfb]">
         {/* 桌面端列头 */}
-        <div className="hidden lg:grid lg:grid-cols-[176px_76px_minmax(0,1fr)_minmax(0,1.06fr)] gap-x-6 border-l-[3px] border-l-transparent px-4 py-2.5 bg-[#faf9f6] border-b border-[#d6d3cc] text-[12px] font-semibold text-[#66635e]">
+        <div className="hidden lg:grid lg:grid-cols-[176px_76px_minmax(0,1fr)_minmax(0,1.06fr)] gap-x-6 border-l-[3px] border-l-transparent px-4 py-2.5 bg-[#f5f3ef] border-b border-[#d6d3cc] text-[12px] font-semibold text-[#52504c]">
           <div>治理维度</div>
           <div>状态</div>
           <div>原存风险</div>
@@ -97,33 +97,34 @@ export const SecurityUpgradeSection: React.FC = () => {
               <div
                 key={item.code}
                 className={`border-l-[3px] ${item.spineClass} px-4 py-4 grid grid-cols-1 lg:grid-cols-[176px_76px_minmax(0,1fr)_minmax(0,1.06fr)] gap-y-2 lg:gap-x-6 items-start ${
-                  isDone ? "bg-[#ffffff]" : "bg-[#faf8f3]"
+                  isDone ? "bg-[#fcfcfb]" : "bg-[#f8f5ee]"
                 }`}
               >
                 {/* 治理维度 */}
-                <div className="flex items-baseline justify-between lg:flex-col lg:items-start lg:gap-1">
+                <div className="flex items-baseline justify-between lg:grid lg:grid-cols-[20px_minmax(0,1fr)] lg:gap-x-1.5 lg:gap-y-1">
+                  <span className="hidden lg:inline text-[12px] font-semibold text-[#66635e] tabular-nums">
+                    {item.code}
+                  </span>
                   <div className="text-[14.5px] font-bold text-[#141413]">
-                    <span className="text-[12px] font-semibold text-[#66635e] mr-1.5">
+                    <span className="lg:hidden text-[12px] font-semibold text-[#66635e] mr-1.5 tabular-nums">
                       {item.code}
                     </span>
                     {item.dimension}
                   </div>
-                  <div className="flex items-center gap-2.5">
-                    <span className="hidden lg:inline text-[11.5px] font-medium text-[#66635e] pl-[22px]">
-                      {item.category}
-                    </span>
-                    <span
-                      className={`lg:hidden text-[12px] font-semibold whitespace-nowrap ${
-                        isDone ? "text-[#1a365d]" : "text-[#8a5a14]"
-                      }`}
-                    >
-                      {item.status}
-                    </span>
-                  </div>
+                  <span className="hidden lg:inline lg:col-start-2 text-[12px] font-medium text-[#66635e]">
+                    {item.category}
+                  </span>
+                  <span
+                    className={`lg:hidden text-[12px] font-semibold whitespace-nowrap ${
+                      isDone ? "text-[#1a365d]" : "text-[#8a5a14]"
+                    }`}
+                  >
+                    {item.status}
+                  </span>
                 </div>
 
                 {/* 状态 */}
-                <div className="hidden lg:flex justify-start">
+                <div className="hidden lg:flex justify-start pt-0.5">
                   <span
                     className={`inline-flex items-center gap-1.5 text-[12.5px] font-semibold whitespace-nowrap ${
                       isDone ? "text-[#1a365d]" : "text-[#8a5a14]"

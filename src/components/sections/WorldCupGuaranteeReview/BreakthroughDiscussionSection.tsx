@@ -30,7 +30,7 @@ const riskObservationRows: RiskObservationRow[] = [
     subDimension: "01 行业新 · 平台新",
     subTag: "纯新增量",
     observation:
-      "受外部政策、舆论以及虚拟币、行业上下游周边营销服务严管等环境制约，**行业纯新增客户拓展难度上升**，在日常进件中占比相对有限。",
+      "受外部政策、舆论及虚拟币、周边服务严管制约，**行业纯新增客户拓展难度上升**，进件占比相对有限。",
     potentialImpact:
       "外部纯拉新的**增长空间、预期与行业回暖节奏存在不确定性**，短期获客边际成本可能相对偏高。",
   },
@@ -41,9 +41,9 @@ const riskObservationRows: RiskObservationRow[] = [
     subDimension: "02 行业老 · 平台新",
     subTag: "存量迁移",
     observation:
-      "从同业迁移而来的客户普遍熟悉行业机制，**在不同平台间流转与对比优惠**的行为较为常见。",
+      "从同业迁移而来的客户普遍熟悉行业机制，**在多平台间比价流转、对比优惠**的行为较为常见。",
     potentialImpact:
-      "存量竞争下**客户黏性可能偏弱**，往往需要投入更多成本用于维护与转化留存，**才有机会兑现客户价值**。",
+      "存量竞争下**客户黏性可能偏弱**，需投入更多成本维系与留存，**方有机会兑现客户长期价值**。",
   },
   {
     groupId: "revenue",
@@ -52,9 +52,9 @@ const riskObservationRows: RiskObservationRow[] = [
     subDimension: "03 平台老 · 多账号",
     subTag: "体系内循环",
     observation:
-      "日常审核中观察到部分本体系老客**在多站点间反复开号或跨站参与活动**，部分涉及优惠套利。",
+      "日常审核中常见部分本体系老客**在多站点间反复开号、跨站参与活动**，部分行为涉及优惠套利。",
     potentialImpact:
-      "此类流转**较难产生集团净新增收入**，同时可能重复消耗活动预算、衍生业绩刷子提成成本，并增加审核工作量。",
+      "此类流转**较难带来集团净新增收入**，同时重复消耗活动预算与提成成本，并增加审核负荷。",
   },
   {
     groupId: "cost",
@@ -68,7 +68,7 @@ const riskObservationRows: RiskObservationRow[] = [
     observation:
       "部分规则与业务事项需要客户、客服、运营及风控、财务**多方重复沟通核对**，且涉及多地团队配套。",
     potentialImpact:
-      "**跨环节协调耗时及场地、管理等综合成本**可能同步增加；此类隐性成本与效率投入**带来的业务增益有限，整体 ROI 偏低**。",
+      "**跨环节协调及场地管理等综合成本**同步走高，且此类隐性投入**带来的业务增益有限，ROI 偏低**。",
   },
   {
     groupId: "cost",
@@ -77,9 +77,9 @@ const riskObservationRows: RiskObservationRow[] = [
     subDimension: "02 红利成本",
     subTag: "补贴结构与分层",
     observation:
-      "不同价值客户群体的补贴回报与规则匹配度存在差异；部分客户**几乎不产生有效流水，通过对打、移分套出补贴**，亦有账面负盈利账户**实际多为红利与返水消耗，未形成真实价值**。",
+      "部分客户**无有效流水却通过移分对打套出补贴**，亦有账面负盈利实为红利返水消耗、**未形成真实贡献**。",
     potentialImpact:
-      "若补贴结构与客户分层匹配不够精细，**实际利润率可能受到一定影响**。",
+      "若补贴结构与客户分层匹配不够精细，**红利投入难换取有效流水**，实际净利率可能持续承压。",
   },
   {
     groupId: "loss",
@@ -91,9 +91,9 @@ const riskObservationRows: RiskObservationRow[] = [
     subDimension: "刷量与套利风险",
     subTag: "异常损耗与口径",
     observation:
-      "日常审核中仍可见部分**业绩刷量、异常套利行为**（常规防控见 2.0–5.0 章节）。",
+      "日常审核中仍持续发现**业绩刷量与异常套利行为**，相关常规拦截与防控机制详见 2.0–5.0 章节。",
     potentialImpact:
-      "部分表面业绩可能包含无效增量，使**经营评价与实际净贡献产生一定偏差**。",
+      "部分表面流水与业绩可能包含无效增量，容易使**经营评价与实际净贡献口径**产生一定偏差。",
   },
 ];
 
@@ -192,28 +192,28 @@ const evaluationPriorityRules = [
     rank: "第一",
     badge: "最优 · 直接做减法",
     title: "不应该存在",
-    desc: "先评估规则本身是否带来正向增益；若无增益甚至净损益为负，直接取消规则及下游配套流程。",
+    desc: "先评估规则本身是否带来正向增益；若无增益甚至净损益为负，**直接取消规则及下游配套流程**。",
     tone: "best" as const,
   },
   {
     rank: "第二",
     badge: "次优 · 系统直办",
     title: "应该存在，系统直接解决",
-    desc: "确有必要保留的事项，优先由系统规则自动判断、测算并执行，直接替代人工传话与手工录入。",
+    desc: "确有必要保留的事项，优先由系统规则**自动判断、测算并执行**，替代人工传话与手工录入。",
     tone: "system" as const,
   },
   {
     rank: "第三",
     badge: "工单 · 线上留痕",
     title: "应该存在，系统工单解决",
-    desc: "暂无法全自动完结的审批与核验，统一收敛至后台工单按标准流转，杜绝群聊派单与无痕沟通。",
+    desc: "暂无法全自动完结的审批与核验，**统一收敛至后台工单**按标准流转，杜绝群聊派单与无痕沟通。",
     tone: "workflow" as const,
   },
   {
     rank: "第四",
     badge: "最差兜底 · 严格受控",
     title: "应该存在，依赖人工",
-    desc: "仅前三级均无法覆盖的高复杂或例外个案才兜底交由人工介入，作为最末位选择严控人力投入。",
+    desc: "仅前三级均无法覆盖的高复杂或例外个案才交由人工介入，作为**最末位选择严控人力投入**。",
     tone: "fallback" as const,
   },
 ];
@@ -226,12 +226,12 @@ const discussionQuestions = [
     examples: [
       {
         outcome: "流程取消",
-        before: "核实款项是否真实到账，需由风控跨部门找财务人工逐笔确认。",
+        before: "核实款项是否真实到账，需由风控跨部门找财务**人工逐笔确认**。",
         after: "已由支付系统自动对账覆盖，取消跨部门二次人工确认动作。",
       },
       {
         outcome: "流程取消",
-        before: "大额额度代存，需由风控转交运营、再由运营向代理逐层核实。",
+        before: "大额额度代存，需由风控转交运营、再由运营向代理**逐层核实**。",
         after: "核对责任已前移至入款前完成，免除下游多环节往返拉群核验。",
       },
     ],
@@ -244,12 +244,12 @@ const discussionQuestions = [
     examples: [
       {
         outcome: "系统替代",
-        before: "扣款需风控人工发群，下分组等待申请、测算后再手工录入执行。",
+        before: "扣款需风控**人工发群**，下分组等待申请、测算后再手工录入执行。",
         after: "已全面自动化处理，替代人工传话、测算与手工录入。",
       },
       {
         outcome: "系统替代",
-        before: "体育内嵌玩非体育输光后未自动解锁，产生大量人工解锁申请。",
+        before: "体育内嵌玩非体育输光后**未自动解锁**，产生大量人工解锁申请。",
         after: "系统识别输光后自动解锁，压降约 15%–20% 无效单。",
       },
     ],
@@ -262,12 +262,12 @@ const discussionQuestions = [
     examples: [
       {
         outcome: "工单流转",
-        before: "红利、上标下标与会员禁用等高敏操作，原先靠 TG 群反复报单与口头核对。",
+        before: "红利、上标下标与会员禁用等高敏操作，原先靠 **TG 群反复报单**与口头核对。",
         after: "已全部转入后台工单分级审批，通过后自动执行并 100% 留痕。",
       },
       {
         outcome: "工单流转",
-        before: "实名资料审核与出款复审，原先需跨岗群内传图传递与人工盯办。",
+        before: "实名资料审核与出款复审，原先需跨岗**群内传图传递**与人工盯办。",
         after: "统一走后台工单流转并自动标红高危备注，替代群聊传递与人工催办。",
       },
     ],
@@ -313,8 +313,8 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                 <tr className="border-b border-[#141413] text-[13px] font-semibold text-[#52504c]">
                   <th className="py-3 pl-0 pr-3 w-[10%] whitespace-nowrap">观察维度</th>
                   <th className="py-3 px-3 w-[17%]">细分维度</th>
-                  <th className="py-3 px-4 w-[38%]">风控关注到的现象</th>
-                  <th className="py-3 pl-4 pr-0 w-[35%]">可能的经营影响</th>
+                  <th className="py-3 px-4 w-[38%]">现象说明</th>
+                  <th className="py-3 pl-4 pr-0 w-[35%]">潜在影响</th>
                 </tr>
               </thead>
               <tbody>
@@ -346,7 +346,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                             </div>
                             {row.relatedRole && (
                               <span
-                                className={`inline-block px-1.5 py-0.5 text-[11.5px] font-semibold leading-tight border ${
+                                className={`inline-block px-1.5 py-0.5 text-[12px] font-semibold leading-tight border ${
                                   row.accentGroup
                                     ? "text-[#1a365d] border-[#1a365d]/30 bg-[#f6f8fb]"
                                     : "text-[#52504c] border-[#d6d3cc] bg-[#f5f3ef]"
@@ -397,7 +397,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                     {group.title}
                   </span>
                   <span
-                    className={`inline-block px-1.5 py-0.5 text-[11.5px] font-semibold leading-tight border ${
+                    className={`inline-block px-1.5 py-0.5 text-[12px] font-semibold leading-tight border ${
                       group.accent
                         ? "text-[#1a365d] border-[#1a365d]/30 bg-[#f6f8fb]"
                         : "text-[#52504c] border-[#d6d3cc] bg-[#f5f3ef]"
@@ -440,12 +440,12 @@ export const BreakthroughDiscussionSection: React.FC = () => {
       </div>
 
       {/* 独立承上启下高亮块：为什么聚焦综合成本 */}
-      <div className="my-1 border-l-[3px] border-[#1a365d] bg-[#fcfcfb] pl-5 sm:pl-6 py-2 space-y-2.5">
+      <div className="my-1 border-l-[3px] border-[#1a365d] bg-[#fcfcfb] pl-5 sm:pl-6 py-2.5 space-y-3">
         <div className="text-[12.5px] font-bold tracking-[0.04em] text-[#1a365d]">
           为什么聚焦综合成本
         </div>
         <p className="text-[16px] sm:text-[17.5px] font-bold text-[#141413] leading-[1.58]">
-          业务增量且回暖周期都具有不确定性，但成本却是刚性、持续要付出的——针对成本做出合适优化，就能及时产生实际价值。
+          {highlightNumbers("业务增量与回暖周期均具有不确定性，但成本是刚性且持续的——针对成本做出合理优化，就能及时兑现实际价值。")}
         </p>
         <ReportBubbleList
           items={[
@@ -455,7 +455,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               tone: "accent",
               content: (
                 <>
-                  内部本身存在较多<strong className="font-semibold text-[#141413]">冗余业务流程</strong>，具备直接优化空间。
+                  内部本身存在较多<strong className="font-bold text-[#141413]">冗余业务流程</strong>，具备直接优化空间。
                 </>
               ),
             },
@@ -465,7 +465,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               tone: "accent",
               content: (
                 <>
-                  横向行业对比客观看，整体<strong className="font-semibold text-[#141413]">人效水平</strong>具有提升空间。
+                  横向行业对比客观看，整体<strong className="font-bold text-[#141413]">人效水平</strong>具有提升空间。
                 </>
               ),
             },
@@ -494,7 +494,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
             <p className="text-[13.5px] text-[#52504c] leading-[1.68]">
               <span className="font-bold text-[#1a365d] mr-1">观察：</span>
               {highlightNumbers(
-                "实际运行中，不少表面看似合理的规则为了落地与闭环，往往牵动前中后台协同承接，**最终可能出现几十上百人围绕相关规则与流程运转服务的情况**。若规则本身**未能带来正向增益甚至存在净损益**，首要评估的是**这些规则及流程是否应当存在**——剔除无增益规则或精简前置流程后，下游配套服务与沟通投入也有望同步缩减，实际效果待共同验证。"
+                "实际运行中，不少表面看似合理的规则为落地闭环，常牵动前中后台协同承接，**最终可能出现几十上百人围绕同一套规则运转的情况**。若规则本身**无正向增益甚至净损益为负**，首要评估的是**其是否应当存在**——剔除无增益规则或精简前置流程后，下游配套与沟通投入也有望同步缩减，实际效果待共同验证。"
               )}
             </p>
           </div>
@@ -702,7 +702,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                         aria-hidden="true"
                         className="flex items-center justify-center gap-5 py-0.5"
                       >
-                        <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#141413]">
+                        <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#141413]">
                           <svg viewBox="0 0 12 22" className="w-3 h-5 block">
                             <line
                               x1="6"
@@ -718,7 +718,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                           {idx === 0 ? "触发情景" : "去 · 逐级转呈"}
                         </span>
                         {hasBidirectional && (
-                          <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#1a365d]">
+                          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#1a365d]">
                             <svg viewBox="0 0 12 22" className="w-3 h-5 block">
                               <line
                                 x1="6"
@@ -757,11 +757,13 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                 </span>
               </div>
               <p className="text-[13.5px] text-[#52504c] leading-[1.68]">
-                先梳理高沟通流程，再结合合规与损益判定规则存废；确需保留的按下列四级优先级依序评估处置方式，最差才落入人工，并选取成熟场景小步试行迭代。
+                {highlightNumbers(
+                  "先梳理高沟通流程，再结合**合规与损益**判定规则存废；确需保留的按下列四级优先级**依序评估处置方式**，仅前三级均无法覆盖时才落入**依赖人工**兜底，并选取成熟场景**小步试行迭代**。"
+                )}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] gap-y-1.5 lg:gap-x-2.5 lg:gap-y-0 tabular-nums">
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] gap-y-1.5 lg:gap-x-2.5 lg:gap-y-0 items-stretch tabular-nums">
               {evaluationPriorityRules.map((rule, idx) => {
                 const isBest = rule.tone === "best";
                 const isSystem = rule.tone === "system";
@@ -773,10 +775,10 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                         isSystem
                           ? "border-[#1a365d]/45 bg-[#f6f8fb]"
                           : isBest
-                            ? "border-[#141413]/40 bg-[#ffffff]"
+                            ? "border-[#141413]/40 bg-[#fcfcfb]"
                             : isFallback
                               ? "border-dashed border-[#c7c4bc] bg-[#f8f7f4]"
-                              : "border-[#d6d3cc] bg-[#ffffff]"
+                              : "border-[#d6d3cc] bg-[#fcfcfb]"
                       }`}
                     >
                       <div className="space-y-1.5">
@@ -793,12 +795,12 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                             {rule.rank}
                           </span>
                           <span
-                            className={`text-[11.5px] font-medium px-1.5 py-0.5 border ${
+                            className={`text-[12px] font-medium px-1.5 py-0.5 border whitespace-nowrap ${
                               isSystem
-                                ? "border-[#1a365d]/30 text-[#1a365d] bg-[#ffffff]"
+                                ? "border-[#1a365d]/30 text-[#1a365d] bg-[#fcfcfb]"
                                 : isFallback
-                                  ? "border-[#d6d3cc] text-[#66635e] bg-[#ffffff]"
-                                  : "border-[#d6d3cc] text-[#52504c] bg-[#faf9f6]"
+                                  ? "border-[#d6d3cc] text-[#66635e] bg-[#fcfcfb]"
+                                  : "border-[#d6d3cc] text-[#52504c] bg-[#f5f3ef]"
                             }`}
                           >
                             {rule.badge}
@@ -817,7 +819,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                           isFallback ? "text-[#66635e]" : "text-[#52504c]"
                         }`}
                       >
-                        {rule.desc}
+                        {highlightNumbers(rule.desc)}
                       </p>
                     </div>
                     {idx < evaluationPriorityRules.length - 1 && (
@@ -879,11 +881,11 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                                     : "border-[#141413]"
                               }`}
                             >
-                              <div className="grid grid-cols-[32px_minmax(0,1fr)] gap-x-1.5 items-baseline">
+                              <div className="grid grid-cols-[34px_minmax(0,1fr)] gap-x-2 items-baseline">
                                 <span className="font-semibold text-[#66635e]">原来</span>
-                                <span className="text-[#52504c]">{example.before}</span>
+                                <span className="text-[#52504c]">{highlightNumbers(example.before)}</span>
                               </div>
-                              <div className="grid grid-cols-[32px_minmax(0,1fr)] gap-x-1.5 items-baseline">
+                              <div className="grid grid-cols-[34px_minmax(0,1fr)] gap-x-2 items-baseline">
                                 <span
                                   className={`font-bold ${
                                     isSystem
@@ -897,7 +899,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                                 </span>
                                 <div className="text-[#141413] font-semibold leading-[1.6]">
                                   <span
-                                    className={`inline-block align-baseline px-2 py-0.5 mr-2 text-[11.5px] font-bold tracking-[0.04em] leading-tight text-[#fcfcfb] ${
+                                    className={`inline-block align-baseline px-2 py-0.5 mr-2 text-[12px] font-bold tracking-[0.04em] leading-tight text-[#fcfcfb] ${
                                       isSystem
                                         ? "bg-[#1a365d]"
                                         : isWorkflow

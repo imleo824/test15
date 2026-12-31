@@ -331,7 +331,7 @@ const NegativePlayScenarioTopology: React.FC<{ scenarioKey: NegativeScenarioKey 
         <text x="84" y="42" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
           内部站点
         </text>
-        <text x="84" y="61" textAnchor="middle" fill="#52504c" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+        <text x="84" y="61" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
           会员赢钱
         </text>
 
@@ -339,8 +339,8 @@ const NegativePlayScenarioTopology: React.FC<{ scenarioKey: NegativeScenarioKey 
         <line x1="160" y1="47" x2="210" y2="47" stroke="#8a867e" strokeWidth="1.2" strokeDasharray="3 3" />
         <line x1="250" y1="47" x2="292" y2="47" stroke="#8a867e" strokeWidth="1.2" strokeDasharray="3 3" markerEnd="url(#neg-arrow-muted)" />
         <line x1="230" y1="8" x2="230" y2="86" stroke="#8a867e" strokeWidth="1.15" strokeDasharray="3 3" />
-        <rect x="198" y="34" width="64" height="26" fill="#fcfcfb" />
-        <text x="230" y="51" textAnchor="middle" fill="#66635e" fontSize="11" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+        <rect x="195" y="34" width="70" height="26" fill="#fcfcfb" />
+        <text x="230" y="51" textAnchor="middle" fill="#66635e" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
           信息断链
         </text>
 
@@ -349,7 +349,7 @@ const NegativePlayScenarioTopology: React.FC<{ scenarioKey: NegativeScenarioKey 
         <text x="376" y="42" textAnchor="middle" fill="#52504c" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
           外部站点
         </text>
-        <text x="376" y="61" textAnchor="middle" fill="#66635e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+        <text x="376" y="61" textAnchor="middle" fill="#66635e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
           代理拿佣
         </text>
       </svg>
@@ -404,12 +404,12 @@ const NegativePlayScenarioTopology: React.FC<{ scenarioKey: NegativeScenarioKey 
         strokeWidth={isSameSite ? 1.5 : 1.15}
         strokeDasharray={isSameSite ? undefined : "5 3"}
       />
-      <rect x="16" y="0" width={isSameSite ? 64 : 88} height="13" fill="#fcfcfb" />
+      <rect x="16" y="0" width={isSameSite ? 68 : 94} height="13" fill="#fcfcfb" />
       <text
         x="20"
         y="10.5"
         fill="#1a365d"
-        fontSize="11"
+        fontSize="12"
         fontWeight="700"
         fontFamily="var(--font-sans, sans-serif)"
       >
@@ -421,7 +421,7 @@ const NegativePlayScenarioTopology: React.FC<{ scenarioKey: NegativeScenarioKey 
       <text x="91" y="43" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
         {isSameSite ? "A 线" : "A 站"}
       </text>
-      <text x="91" y="61" textAnchor="middle" fill="#52504c" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+      <text x="91" y="61" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
         会员赢钱
       </text>
 
@@ -437,8 +437,8 @@ const NegativePlayScenarioTopology: React.FC<{ scenarioKey: NegativeScenarioKey 
         markerStart={`url(#neg-arrow-rev-${scenarioKey})`}
         markerEnd={`url(#neg-arrow-${scenarioKey})`}
       />
-      <rect x="198" y="28" width="64" height="15" fill="#f6f8fb" />
-      <text x="230" y="40" textAnchor="middle" fill="#1a365d" fontSize="11" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+      <rect x="195" y="28" width="70" height="15" fill="#f6f8fb" />
+      <text x="230" y="40" textAnchor="middle" fill="#1a365d" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
         {isSameSite ? "同场比对" : "跨站对敲"}
       </text>
 
@@ -447,7 +447,7 @@ const NegativePlayScenarioTopology: React.FC<{ scenarioKey: NegativeScenarioKey 
       <text x="369" y="43" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
         {isSameSite ? "B 线" : "B 站"}
       </text>
-      <text x="369" y="61" textAnchor="middle" fill="#52504c" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+      <text x="369" y="61" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
         代理拿佣
       </text>
     </svg>
@@ -609,7 +609,7 @@ const NegativePlayPentagonChart: React.FC = () => {
             y={v.y + v.dy + 17}
             textAnchor={v.anchor}
             fill="#66635e"
-            fontSize="11.5"
+            fontSize="12"
             fontWeight="500"
             fontFamily="var(--font-sans, sans-serif)"
           >

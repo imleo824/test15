@@ -2,6 +2,7 @@ import React from "react";
 import { ReportSectionHeader, ReportTableFrame, SectionTrail } from "../../ReportSections";
 import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
 import { highlightNumbers, CLOUD_SHIELD_NODES } from "./utils";
+import { SYSTEM_RELEASE } from "./reportMetrics";
 
 interface DispatchDimension {
   index: string;
@@ -128,7 +129,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
-              "提款进单先经风险初筛分流（[[xx%]] 低风险自动直出）；其余 [[xx%]] 高危单由订单侧 3 维 × 人员侧 2 维实时匹配引擎接管——核心在于[[订单到来时，精准找到此刻最合适的人接单]]。"
+              `提款进单先经风险初筛分流（[[${SYSTEM_RELEASE.currentPct}]] 低风险自动直出）；其余 [[${SYSTEM_RELEASE.currentManualPct}]] 疑难/高危单由订单侧 3 维 × 人员侧 2 维实时匹配引擎接管——核心在于[[订单到来时，精准找到此刻最合适的人接单]]。`
             )}
           </p>
         </div>
@@ -167,7 +168,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                   <polygon points="0,0 8,5 0,10" fill="currentColor" />
                 </svg>
                 <span className="absolute left-2 -top-5 text-[12px] font-bold text-[#1a365d] whitespace-nowrap">
-                  xx% 低风险
+                  {SYSTEM_RELEASE.currentPct} 低风险
                 </span>
               </div>
             </div>
@@ -197,7 +198,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                   <polygon points="0,0 8,5 0,10" fill="currentColor" />
                 </svg>
                 <span className="absolute left-2 -top-5 text-[12px] font-bold text-[#52504c] whitespace-nowrap">
-                  xx% 高风险
+                  {SYSTEM_RELEASE.currentManualPct} 疑难/高危
                 </span>
               </div>
             </div>
@@ -354,10 +355,10 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               <div className="pt-2 border-t border-[#ebe8e1] grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12.5px]">
                 <div className="border border-[#ebe8e1] px-2.5 py-1.5">
                   <span className="font-bold text-[#141413]">体育专审组：</span>
-                  <span className="text-[#52504c]">定向派单 · 跳过同人连审</span>
+                  <span className="text-[#52504c]">合格池内随机派单</span>
                 </div>
                 <div className="border border-[#ebe8e1] px-2.5 py-1.5">
-                  <span className="font-bold text-[#141413]">常规全职快速复核池：</span>
+                  <span className="font-bold text-[#141413]">常规审核组：</span>
                   <span className="text-[#52504c]">合格池内随机派单</span>
                 </div>
               </div>

@@ -46,7 +46,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
                   label: "能力导向",
                   tone: "accent",
                   content: highlightNumbers(
-                    "重点引入与培养[[系统、策略、逻辑、策略]]型人才，支撑规则梳理与策略迭代等系统建设。"
+                    "重点引入与培养[[系统、策略、逻辑]]型人才，支撑规则梳理与策略迭代等系统建设。"
                   ),
                 },
               ]}
@@ -117,10 +117,14 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 6.0 潜在风险 */}
       <section id="section-6.0" className="report-chapter-block scroll-mt-18">
         <ChapterTitle
-          lead="除审核质量与业务损失外，日常工作中也关注到影响经营效率的跨部门协作、历史流程与累积成本问题。"
+          lead={highlightNumbers(
+            "除审核质量与业务损失外，日常工作中也关注到影响经营效率的[[跨部门协作、历史流程与累积成本]]问题。"
+          )}
           note={
             <p className="text-[15px] sm:text-[16px] text-[#52504c] leading-[1.72]">
-              本章基于风控观察梳理潜在风险，供相关部门结合实际共同评估与讨论优化思路。
+              {highlightNumbers(
+                "本章基于风控观察梳理[[潜在风险]]，供相关部门结合实际[[共同评估与讨论优化思路]]。"
+              )}
             </p>
           }
         >

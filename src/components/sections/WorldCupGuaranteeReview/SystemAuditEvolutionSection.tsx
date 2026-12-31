@@ -45,7 +45,7 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "会员云盾于[[Q4正式投用]]，实现[[人效、时长、质量、资产与灵活度]]五项维度均有改善。",
+    "会员云盾于 [[Q4 正式投用]]，[[人效、时长、质量、资产与灵活度]]五项维度同步改善。",
   points: [
     {
       label: "策略需求",

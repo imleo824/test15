@@ -192,7 +192,7 @@ export const PermissionStructureSection: React.FC = () => {
                     <div className="flex-1 min-w-0 flex items-center gap-2 px-3 py-2 text-[#262523]">
                       <Search className="w-3.5 h-3.5 text-[#66635e] shrink-0" />
                       <span className="font-medium truncate">player_02</span>
-                      <span className="text-[11.5px] text-[#66635e] shrink-0">非绑定</span>
+                      <span className="text-[12px] text-[#66635e] shrink-0">非绑定</span>
                     </div>
                     <div className="w-[76px] shrink-0 bg-[#1a365d] text-[#fcfcfb] border-l border-[#141413] flex items-center justify-center font-semibold tracking-wide">
                       查询
@@ -209,7 +209,7 @@ export const PermissionStructureSection: React.FC = () => {
                     <span className="absolute top-[16px] right-[38px] left-1/2 h-px -translate-y-1/2 bg-[#1a365d]" />
                     {/* 横线上的简洁示意标签（自适应任意宽度居中） */}
                     <div className="absolute top-[16px] left-1/2 right-[38px] -translate-y-1/2 flex items-center justify-center">
-                      <span className="bg-[#f5f3ef]/95 px-1.5 text-[11px] font-semibold text-[#1a365d] whitespace-nowrap leading-none">
+                      <span className="bg-[#f5f3ef]/95 px-1.5 text-[11.5px] font-semibold text-[#1a365d] whitespace-nowrap leading-none">
                         触发拦截
                       </span>
                     </div>
@@ -293,7 +293,7 @@ export const PermissionStructureSection: React.FC = () => {
               </div>
               <table className="w-full min-w-[300px] text-left border-collapse border-t border-[#141413] border-b border-[#141413] text-[12.5px]">
                 <thead>
-                  <tr className="border-b border-[#d6d3cc] text-[11.5px] font-semibold text-[#66635e]">
+                  <tr className="border-b border-[#d6d3cc] text-[12px] font-semibold text-[#66635e]">
                     <th className="py-1.5 pl-0 pr-2">账号</th>
                     <th className="py-1.5 px-2">角色</th>
                     <th className="py-1.5 px-2">归属标签</th>

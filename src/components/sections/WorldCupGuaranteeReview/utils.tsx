@@ -116,7 +116,7 @@ export const highlightNumbers = (text: string | any) => {
 
 export const ANNUAL_SUMMARY_NODES = [
   { label: "0.1 理念变化", href: "#section-0.1" },
-  { label: "0.2 核心指标", href: "#section-0.2" },
+  { label: "0.2 目标完成", href: "#section-0.2" },
 ];
 
 export const CLOUD_SHIELD_NODES = [

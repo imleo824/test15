@@ -297,19 +297,19 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
               code: "01",
               label: "持续末位淘汰",
               tone: "accent",
-              content: highlightNumbers("常态化追踪审核准确率与稳定性，淘汰高频差错人员，稳住团队质量基线。"),
+              content: highlightNumbers("常态化追踪审核[[准确率与稳定性]]，淘汰高频差错人员，稳住团队质量基线。"),
             },
             {
               code: "02",
               label: "出款前加复审",
               tone: "accent",
-              content: highlightNumbers("对高风险、高盈利及疑似违规放行单落实双人独立复审，在放款前截停错漏。"),
+              content: highlightNumbers("对高风险、高盈利及疑似违规放行单落实[[双人独立复审]]，在放款前截停错漏。"),
             },
             {
               code: "03",
               label: "统一审核流程",
               tone: "accent",
-              content: highlightNumbers("将判定标准固化为线上标准化必经流程，减少因人而异导致的漏判与误判。"),
+              content: highlightNumbers("将判定标准固化为[[线上标准化必经流程]]，减少因人而异导致的漏判与误判。"),
             },
           ]}
         />
@@ -400,7 +400,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                       <div className="flex items-center justify-between gap-5">
                         <span className="text-[#52504c]">人工审单量</span>
                         <span className="font-semibold text-[#141413]">
-                          {row.volume.toFixed(2)} w单
+                          {row.volume.toFixed(2)} w 单
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-5">

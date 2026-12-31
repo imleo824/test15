@@ -521,7 +521,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
     <ReportChartCard
       title="整体差错率与结构趋势"
       description={highlightNumbers(
-        `整体差错率由 ${QUALITY_METRICS.rateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.rateQ4.toFixed(3)}%]]，差错额由 ${QUALITY_METRICS.amountQ1.toFixed(2)} bw降至 [[${QUALITY_METRICS.amountQ4.toFixed(2)} bw]]；`
+        `整体差错率由 ${QUALITY_METRICS.rateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.rateQ4.toFixed(3)}%]]，差错额由 ${QUALITY_METRICS.amountQ1.toFixed(2)} bw 降至 [[${QUALITY_METRICS.amountQ4.toFixed(2)} bw]]。`
       )}
       legend={
         <ReportChartLegend

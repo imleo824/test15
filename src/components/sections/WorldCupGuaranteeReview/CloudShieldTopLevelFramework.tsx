@@ -77,7 +77,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
         <div className="space-y-1 shrink-0">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <span className="text-[16px] font-bold text-[#141413] tracking-tight">
-              提款审核 6 个环节已转入线上运行，多道关卡全程线上留痕、环环校验，违规行为极难穿透全部环节。并按周复盘调整规则；
+              提款审核 6 个环节已全部线上运行，多道关卡全程留痕、环环校验，并按周复盘校准规则
             </span>
             <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
               01 预警上标 → 06 复盘校准
@@ -362,7 +362,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <text x="1230" y="55" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 转稽查组
               </text>
-              <text x="1230" y="74" textAnchor="middle" fill="#52504c" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1230" y="74" textAnchor="middle" fill="#52504c" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
                 核实·罚/除
               </text>
             </g>

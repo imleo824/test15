@@ -313,7 +313,7 @@ export const CloudShieldReportSection: React.FC<{
             后续人工审核操作标准
           </div>
           <p className="text-[13px] text-[#52504c] leading-[1.68]">
-            该核验确认弹窗为后续人工审单的强制必经卡点：审核员须对照下方《会员云盾报告》逐项核验 7 大维度并勾选留痕，确认无误后方可点击放行，以此统一人工审核标准，杜绝跳步、漏检与不规范操作。
+            该核验确认弹窗为后续人工审单的<strong className="font-bold text-[#141413]">强制必经卡点</strong>：审核员须对照下方《会员云盾报告》<strong className="font-bold text-[#141413]">逐项核验 7 大维度并勾选留痕</strong>，确认无误后方可点击放行，以此统一人工审核标准，杜绝跳步、漏检与不规范操作。
           </p>
         </div>
       </div>

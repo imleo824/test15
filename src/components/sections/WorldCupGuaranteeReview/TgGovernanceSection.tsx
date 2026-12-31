@@ -119,9 +119,9 @@ export const TgGovernanceSection: React.FC = () => {
       </div>
 
       {/* 横向层级台账：左侧固定优先级色带，右侧按对称网格铺开业务项，彻底消除列高失衡与混杂 */}
-      <div className="border-t-2 border-t-[#141413] border-b border-b-[#141413] tabular-nums">
+      <div className="border-t border-t-[#141413] border-b border-b-[#141413] tabular-nums">
         {/* 轻量表头 */}
-        <div className="hidden lg:grid lg:grid-cols-[248px_minmax(0,1fr)] bg-[#faf9f6] border-b border-[#d6d3cc] text-[12px] font-semibold text-[#66635e]">
+        <div className="hidden lg:grid lg:grid-cols-[248px_minmax(0,1fr)] bg-[#f5f3ef] border-b border-[#d6d3cc] text-[12px] font-semibold text-[#52504c]">
           <div className="px-4 py-2">处理优先级</div>
           <div className="px-5 py-2 border-l border-[#ebe8e1] flex items-baseline justify-between gap-2">
             <span>对应业务与治理动作</span>
@@ -133,11 +133,11 @@ export const TgGovernanceSection: React.FC = () => {
 
         <div className="divide-y divide-[#d6d3cc]">
           {/* 第一 · 最优｜不应该存在（3 项） */}
-          <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] border-l-[3px] border-l-[#141413] bg-[#ffffff]">
-            <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] bg-[#faf9f6]/60">
+          <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] border-l-[3px] border-l-[#141413] bg-[#fcfcfb]">
+            <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] bg-[#f5f3ef]/60">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold tracking-wider px-1.5 py-0.5 bg-[#141413] text-[#ffffff]">
+                  <span className="text-[12px] font-bold tracking-wider px-1.5 py-0.5 bg-[#141413] text-[#fcfcfb] leading-none">
                     第一
                   </span>
                   <span className="text-[12px] font-semibold text-[#52504c]">最优 · 做减法</span>
@@ -161,7 +161,7 @@ export const TgGovernanceSection: React.FC = () => {
                       {item.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[11px] font-semibold px-1.5 py-0.5 border border-[#d6d3cc] bg-[#faf9f6] text-[#52504c] leading-none whitespace-nowrap"
+                          className="text-[12px] font-medium px-1.5 py-0.5 border border-[#d6d3cc] bg-[#f5f3ef] text-[#52504c] leading-none whitespace-nowrap"
                         >
                           {tag}
                         </span>
@@ -181,7 +181,7 @@ export const TgGovernanceSection: React.FC = () => {
             <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#d6dde8] bg-[#edf2f8]">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold tracking-wider px-1.5 py-0.5 bg-[#1a365d] text-[#ffffff]">
+                  <span className="text-[12px] font-bold tracking-wider px-1.5 py-0.5 bg-[#1a365d] text-[#fcfcfb] leading-none">
                     第二
                   </span>
                   <span className="text-[12px] font-semibold text-[#1a365d]">次优 · 自动化</span>
@@ -205,7 +205,7 @@ export const TgGovernanceSection: React.FC = () => {
                       {item.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[11px] font-semibold px-1.5 py-0.5 border border-[#c8d4e3] bg-[#ffffff] text-[#52504c] leading-none whitespace-nowrap"
+                          className="text-[12px] font-medium px-1.5 py-0.5 border border-[#c8d4e3] bg-[#fcfcfb] text-[#52504c] leading-none whitespace-nowrap"
                         >
                           {tag}
                         </span>
@@ -221,11 +221,11 @@ export const TgGovernanceSection: React.FC = () => {
           </div>
 
           {/* 第三 · 过渡｜系统流程（工单）（6 项，3×2 均衡矩阵） */}
-          <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] border-l-[3px] border-l-[#52504c] bg-[#ffffff]">
-            <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] bg-[#faf9f6]/60">
+          <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] border-l-[3px] border-l-[#52504c] bg-[#fcfcfb]">
+            <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] bg-[#f5f3ef]/60">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold tracking-wider px-1.5 py-0.5 bg-[#52504c] text-[#ffffff]">
+                  <span className="text-[12px] font-bold tracking-wider px-1.5 py-0.5 bg-[#52504c] text-[#fcfcfb] leading-none">
                     第三
                   </span>
                   <span className="text-[12px] font-semibold text-[#52504c]">工单 · 线上留痕</span>
@@ -244,17 +244,17 @@ export const TgGovernanceSection: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 bg-[#eeebe4] gap-px">
               {workflowItems.map((item) => (
-                <div key={item.name} className="bg-[#ffffff] px-5 py-4 space-y-2">
+                <div key={item.name} className="bg-[#fcfcfb] px-5 py-4 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <div className="text-[14.5px] font-bold text-[#141413]">{item.name}</div>
                     <div className="flex items-center gap-1.5 shrink-0">
                       {item.tags.map((tag) => (
                         <span
                           key={tag}
-                          className={`text-[11px] font-semibold px-1.5 py-0.5 border leading-none whitespace-nowrap ${
+                          className={`text-[12px] font-medium px-1.5 py-0.5 border leading-none whitespace-nowrap ${
                             tag === "信息安全"
                               ? "border-[#1a365d]/30 bg-[#f6f8fb] text-[#1a365d]"
-                              : "border-[#d6d3cc] bg-[#faf9f6] text-[#52504c]"
+                              : "border-[#d6d3cc] bg-[#f5f3ef] text-[#52504c]"
                           }`}
                         >
                           {tag}
@@ -275,7 +275,7 @@ export const TgGovernanceSection: React.FC = () => {
             <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#e5e2da]">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold tracking-wider px-1.5 py-0.5 border border-[#b8b4ab] text-[#66635e] bg-[#ffffff] shrink-0">
+                  <span className="text-[12px] font-bold tracking-wider px-1.5 py-0.5 border border-[#b8b4ab] text-[#66635e] bg-[#fcfcfb] leading-none shrink-0">
                     第四
                   </span>
                   <span className="text-[12px] font-semibold text-[#66635e]">

@@ -66,12 +66,12 @@ export const AuditOutcomeShowcase: React.FC = () => {
   return (
     <section
       id="section-4.0-outcomes-proof"
-      className="scroll-mt-18 border-t-2 border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] px-0 pb-5 sm:pb-6 space-y-6 tabular-nums"
+      className="scroll-mt-18 border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] px-0 pb-5 sm:pb-6 space-y-6 tabular-nums"
     >
       {/* 2 个核心关键数字：挽损罚没金额（不分拆类别） & 累计处分人数 */}
       <div className="grid grid-cols-1 md:grid-cols-2 border-b border-[#ebe8e1] divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
         {/* KPI 01：金额（统一口径，不分类别） */}
-        <div className="py-5 md:pr-8 space-y-2.5 min-w-0 flex flex-col justify-center">
+        <div className="py-5 md:pr-8 space-y-3 min-w-0 flex flex-col justify-start">
           <div className="flex items-baseline justify-between gap-2">
             <span className="text-[13.5px] font-semibold text-[#52504c]">
               挽损罚没总金额
@@ -130,7 +130,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
         <div className="space-y-2.5 min-w-0">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div className="text-[14px] font-bold text-[#141413]">分季挽损罚没金额（U）*</div>
-            <span className="text-[11.5px] font-medium text-[#52504c] whitespace-nowrap">
+            <span className="text-[12px] font-medium text-[#52504c] whitespace-nowrap">
               合计金额（U）
             </span>
           </div>
@@ -149,7 +149,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
                   domain={[0, 24000]}
                   axisLine={false}
                   tickLine={false}
-                  tick={{ ...chartAxisTick, fontSize: 11.5 }}
+                  tick={{ ...chartAxisTick, fontSize: 12 }}
                   tickFormatter={(v) => (v === 0 ? "0" : `${(v / 1000).toFixed(0)}k`)}
                   width={42}
                 />
@@ -172,7 +172,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
                     style={{
                       fill: "#141413",
                       fontWeight: 700,
-                      fontSize: 11.5,
+                      fontSize: 12,
                       fontFamily: "var(--font-sans, sans-serif)",
                     }}
                   />
@@ -186,7 +186,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
         <div className="space-y-2.5 min-w-0">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div className="text-[14px] font-bold text-[#141413]">分季处分人数（人）*</div>
-            <div className="flex items-center gap-3 text-[11.5px] font-medium text-[#52504c] whitespace-nowrap">
+            <div className="flex items-center gap-3 text-[12px] font-medium text-[#52504c] whitespace-nowrap">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2 h-2 bg-[#1a365d] shrink-0" />
                 严重违规
@@ -212,7 +212,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
                   domain={[0, 72]}
                   axisLine={false}
                   tickLine={false}
-                  tick={{ ...chartAxisTick, fontSize: 11.5 }}
+                  tick={{ ...chartAxisTick, fontSize: 12 }}
                   width={42}
                 />
                 <Tooltip
@@ -249,7 +249,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
                     style={{
                       fill: "#141413",
                       fontWeight: 700,
-                      fontSize: 11.5,
+                      fontSize: 12,
                       fontFamily: "var(--font-sans, sans-serif)",
                     }}
                   />

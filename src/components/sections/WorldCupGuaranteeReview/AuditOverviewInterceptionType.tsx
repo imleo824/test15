@@ -218,13 +218,13 @@ export const AuditOverviewInterceptionType: React.FC = () => {
               code: "01",
               label: "头部站点集中",
               tone: "accent",
-              content: highlightNumbers("少数主力站点承担了全网过半拦截压力，骨干人力与专项防控优先向头部站点倾斜。"),
+              content: highlightNumbers("少数主力站点承担了[[全网过半拦截压力]]，骨干人力与专项防控优先向头部站点倾斜。"),
             },
             {
               code: "02",
               label: "重点类型突出",
               tone: "accent",
-              content: highlightNumbers("体育与代理是两类最主要的风险来源，分别通过体育专审与代理云盾做针对性管控。"),
+              content: highlightNumbers("[[体育与代理]]是两类最主要的风险来源，分别通过体育专审与代理云盾做针对性管控。"),
             },
           ]}
         />

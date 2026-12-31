@@ -168,19 +168,19 @@ export const AuditOverviewAgentInterception: React.FC = () => {
               code: "01",
               label: "佣金套利占主体",
               tone: "accent",
-              content: highlightNumbers("基础与额外佣金占代理拦截主体，活动与存款类次之，重点盯防高返佣链条套利。"),
+              content: highlightNumbers("[[基础与额外佣金]]占代理拦截主体，活动与存款类次之，重点盯防高返佣链条套利。"),
             },
             {
               code: "02",
               label: "Q3 集中清查达峰",
               tone: "accent",
-              content: highlightNumbers("Q3 杯赛拉新推高人头费拦截，叠加 MK 真人代理佣金专项清查，带动拦截规模阶段性冲高。"),
+              content: highlightNumbers("Q3 [[世界杯拉新]]推高人头费拦截，叠加 MK 真人代理佣金专项清查，带动拦截规模阶段性冲高。"),
             },
             {
               code: "03",
               label: "Q4 云盾接管回落",
               tone: "accent",
-              content: highlightNumbers("Q4 代理云盾上线后前置拦截见效，违规代理新增规模收窄，整体拦截量较峰期明显回落。"),
+              content: highlightNumbers("Q4 代理云盾上线后[[前置拦截见效]]，违规代理新增规模收窄，整体拦截量较峰期明显回落。"),
             },
           ]}
         />

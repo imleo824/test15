@@ -1,5 +1,6 @@
 import React from "react";
 import {
+  ReportBubbleList,
   ReportSectionHeader,
   ReportSubsectionHeader,
   SectionTrail,
@@ -38,6 +39,40 @@ interface CommittedTrack {
 }
 
 const QUARTER_COLUMNS = ["27 Q1", "27 Q2", "27 Q3"] as const;
+
+const QUARTER_PROGRESSIVE_STYLES = [
+  {
+    columnBg: "bg-[#1a365d]/[0.025]",
+    columnBorder: "border-[#e5e7ec]",
+    headerText: "text-[#26344a]",
+    dotBg: "bg-[#1a365d]/55",
+    lineBorder: "border-[#1a365d]/25",
+  },
+  {
+    columnBg: "bg-[#1a365d]/[0.055]",
+    columnBorder: "border-[#dce1ea]",
+    headerText: "text-[#1e3a60]",
+    dotBg: "bg-[#1a365d]/80",
+    lineBorder: "border-[#1a365d]/45",
+  },
+  {
+    columnBg: "bg-[#1a365d]/[0.095]",
+    columnBorder: "border-[#d2dae6]",
+    headerText: "text-[#1a365d]",
+    dotBg: "bg-[#1a365d]",
+    lineBorder: "border-[#1a365d]/60",
+  },
+  {
+    columnBg: "bg-[#1a365d]/[0.135]",
+    columnBorder: "border-[#c7d1e0]",
+    headerText: "text-[#1a365d]",
+    dotBg: "bg-[#1a365d]",
+    lineBorder: "border-[#1a365d]/75",
+  },
+] as const;
+
+const getQuarterTone = (idx: number) =>
+  QUARTER_PROGRESSIVE_STYLES[Math.min(idx, QUARTER_PROGRESSIVE_STYLES.length - 1)];
 
 const committedTracks: CommittedTrack[] = [
   {
@@ -119,7 +154,7 @@ const iterationStages: LoopStage[] = [
     index: "04",
     title: "防线重构",
     summary: "封堵当轮并预判变异",
-    detail: "封堵当前漏洞后归零进入下一轮周期，避免策略长期固化。",
+    detail: "封堵当轮漏洞后沉淀[[新规则与特征]]，随即归零复盘并预判变异手法，避免策略长期固化。",
   },
 ];
 
@@ -244,13 +279,13 @@ const targetDimensions: TargetDimensionBlock[] = [
         metricName: "差错比例",
         unit: "%",
         base26Q4Value: QUALITY_METRICS.rateQ4.toFixed(3),
-        q1Value: "0.284",
-        q2Value: "0.231",
-        q3Value: "0.178",
-        q4Value: "0.125",
-        deltaValue: "-0.212%",
-        changeValue: "-62.9%",
-        values: [QUALITY_METRICS.rateQ4, 0.284, 0.231, 0.178, 0.125],
+        q1Value: "0.290",
+        q2Value: "0.244",
+        q3Value: "0.197",
+        q4Value: "0.150",
+        deltaValue: "-0.187%",
+        changeValue: "-55.5%",
+        values: [QUALITY_METRICS.rateQ4, 0.29, 0.244, 0.197, 0.15],
         goodWhen: "down",
       },
       {
@@ -415,19 +450,46 @@ const PlanTrendSparkline: React.FC<{
 export const FuturePlansSection: React.FC = () => {
   return (
     <div id="section-future-plans" className="report-chapter-content">
-      {/* 5.1 近期目标：完全对齐 0.2 核心指标完成情况格式（4 维度 8 指标，26 Q4 为基线，27 Q1–Q4 季季向好、期末改善 50%） */}
+      {/* 5.1 近期目标：完全对齐 0.2 目标完成情况格式（4 维度 8 指标，26 Q4 为基线，27 Q1–Q4 季季向好、期末改善 50%） */}
       <div id="section-5.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
           title="5.1 近期目标"
           rightContent={<SectionTrail nodes={FUTURE_PLAN_NODES} currentIndex={0} />}
         />
 
-        <div className="report-thesis-rule">
+        <div className="report-thesis-rule space-y-3">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-            {highlightNumbers(
-              "以 [[26 Q4]] 期末实绩为基线，[[质量]]维度锚定 27 年末整体差错金额压降至 [[100 w/月]]（[[3.00 bw/季]]）、全盘稳守 [[0.5%]] 以下并推动人工同步压降，[[人效与时长]]按改善 [[50%]] 测算，均摊拆解至四个季度逐季向好。"
-            )}
+            {highlightNumbers("以 [[26 Q4]] 期末实绩为基线，27 年末围绕三个维度逐季向好：")}
           </p>
+          <ReportBubbleList
+            labelWidthClass="sm:grid-cols-[120px_minmax(0,1fr)]"
+            items={[
+              {
+                code: "01",
+                label: "降本增效",
+                tone: "accent",
+                content: highlightNumbers(
+                  "减员提效 [[50%]] —— 在职压降至 [[178 人]]，人均单量升至 [[20,585 单]]。"
+                ),
+              },
+              {
+                code: "02",
+                label: "审核时长",
+                tone: "accent",
+                content: highlightNumbers(
+                  "同步压降 [[50%]] —— 单均降至 [[1.48 分]]，人工均长降至 [[4.99 分]]。"
+                ),
+              },
+              {
+                code: "03",
+                label: "审核质量",
+                tone: "accent",
+                content: highlightNumbers(
+                  "差错压降 [[55%]] —— 差错率降至 [[0.15%]]，差错金额降至 [[100 w/月]]。"
+                ),
+              },
+            ]}
+          />
         </div>
 
         <div className="report-exhibit-band space-y-2.5">
@@ -644,21 +706,22 @@ export const FuturePlansSection: React.FC = () => {
               <div className="py-2.5 pr-6 font-semibold text-[#52504c]">
                 主线与手段
               </div>
-              {QUARTER_COLUMNS.map((q, qIdx) => (
-                <div
-                  key={q}
-                  className={`py-2.5 px-4 flex items-baseline justify-between border-l border-[#eeebe4] font-bold ${
-                    qIdx === QUARTER_COLUMNS.length - 1 ? "text-[#1a365d] pr-0" : "text-[#141413]"
-                  }`}
-                >
-                  <span>{q}</span>
-                  {qIdx < QUARTER_COLUMNS.length - 1 && (
-                    <span className="text-[11px] font-normal text-[#66635e]" aria-hidden="true">
-                      →
-                    </span>
-                  )}
-                </div>
-              ))}
+              {QUARTER_COLUMNS.map((q, qIdx) => {
+                const tone = getQuarterTone(qIdx);
+                return (
+                  <div
+                    key={q}
+                    className={`py-2.5 px-4 flex items-baseline justify-between border-l font-bold transition-colors ${tone.columnBg} ${tone.columnBorder} ${tone.headerText}`}
+                  >
+                    <span>{q}</span>
+                    {qIdx < QUARTER_COLUMNS.length - 1 && (
+                      <span className="text-[12px] font-normal text-[#66635e]" aria-hidden="true">
+                        →
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
             </div>
 
             {/* 三条推进泳道 */}
@@ -713,20 +776,19 @@ export const FuturePlansSection: React.FC = () => {
                       )}
                     </div>
 
-                    {/* 右侧 3 列：桌面端水平连续时间轨 + 移动端垂直节点 */}
+                    {/* 右侧 3 列：桌面端水平连续时间轨 + 移动端垂直节点（按季度由浅入深递进区隔） */}
                     {track.milestones.map((m, mIdx) => {
                       const isFinal = mIdx === track.milestones.length - 1;
                       const isConditional = Boolean(m.conditional);
                       const baseline = track.baselinePct ?? 0;
                       const target = m.metricPct ?? 0;
                       const gainPct = Math.max(0, target - baseline);
+                      const tone = getQuarterTone(mIdx);
 
                       return (
                         <div
                           key={`${track.index}-${m.quarter}`}
-                          className={`relative border-t lg:border-t-0 lg:border-l border-[#eeebe4] py-4 lg:py-6 lg:px-4 flex flex-col justify-start ${
-                            isFinal ? "lg:pr-0" : ""
-                          }`}
+                          className={`relative border-t lg:border-t-0 lg:border-l px-3.5 py-4 lg:py-6 lg:px-4 flex flex-col justify-start ${tone.columnBg} ${tone.columnBorder}`}
                         >
                           {/* 桌面端统一时间轨锚点 + 水平连接线 */}
                           <div className="hidden lg:flex items-center mb-4 h-3" aria-hidden="true">
@@ -734,9 +796,7 @@ export const FuturePlansSection: React.FC = () => {
                               className={`w-2 h-2 shrink-0 ${
                                 isConditional
                                   ? "bg-[#fcfcfb] border-[1.5px] border-dashed border-[#52504c]"
-                                  : isFinal
-                                    ? "bg-[#1a365d]"
-                                    : "bg-[#1a365d]/80"
+                                  : tone.dotBg
                               }`}
                             />
                             {!isFinal && (
@@ -744,7 +804,7 @@ export const FuturePlansSection: React.FC = () => {
                                 className={`flex-1 ml-1.5 h-0 ${
                                   track.milestones[mIdx + 1]?.conditional
                                     ? "border-t border-dashed border-[#52504c]/70"
-                                    : "border-t border-[#1a365d]/35"
+                                    : `border-t ${tone.lineBorder}`
                                 }`}
                               />
                             )}
@@ -756,11 +816,11 @@ export const FuturePlansSection: React.FC = () => {
                               className={`w-2 h-2 shrink-0 ${
                                 isConditional
                                   ? "bg-[#fcfcfb] border-[1.5px] border-dashed border-[#52504c]"
-                                  : "bg-[#1a365d]"
+                                  : tone.dotBg
                               }`}
                               aria-hidden="true"
                             />
-                            <span className="text-[12.5px] font-bold text-[#141413]">
+                            <span className={`text-[12.5px] font-bold ${tone.headerText}`}>
                               {m.quarter}
                             </span>
                             {isConditional && (
@@ -787,12 +847,12 @@ export const FuturePlansSection: React.FC = () => {
                                 {m.text}
                               </p>
                               <div
-                                className="relative mt-1.5 h-[7px] w-full bg-[#eeebe4]"
+                                className="relative mt-1.5 h-[7px] w-full bg-[#e3e1da]"
                                 role="img"
                                 aria-label={`${m.quarter} 系统直出目标 ${m.metricPct}%（基线 ${baseline}%）`}
                               >
                                 <div
-                                  className="absolute inset-y-0 left-0 bg-[#cfcbc2]"
+                                  className="absolute inset-y-0 left-0 bg-[#c9c5bc]"
                                   style={{ width: `${baseline}%` }}
                                 />
                                 <div
@@ -804,7 +864,7 @@ export const FuturePlansSection: React.FC = () => {
                                   style={{ left: `${baseline}%` }}
                                 />
                               </div>
-                              <div className="flex items-center justify-between text-[11px] text-[#66635e] leading-none pt-0.5">
+                              <div className="flex items-center justify-between text-[12px] text-[#66635e] leading-none pt-0.5">
                                 <span>基线 {baseline}%</span>
                                 <span className="font-medium text-[#1a365d]">+{gainPct}%</span>
                               </div>
@@ -825,7 +885,7 @@ export const FuturePlansSection: React.FC = () => {
                                   {m.stage}
                                 </span>
                                 {isConditional && (
-                                  <span className="hidden lg:inline text-[11.5px] font-medium text-[#52504c]">
+                                  <span className="hidden lg:inline text-[12px] font-medium text-[#52504c]">
                                     条件启动
                                   </span>
                                 )}
