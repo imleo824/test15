@@ -191,6 +191,37 @@ const relayStations = [
   },
 ];
 
+const evaluationPriorityRules = [
+  {
+    rank: "第一",
+    badge: "最优 · 直接做减法",
+    title: "不应该存在",
+    desc: "先评估规则本身是否带来正向增益；若无增益甚至净损益为负，直接取消规则及下游配套流程。",
+    tone: "best" as const,
+  },
+  {
+    rank: "第二",
+    badge: "次优 · 系统直办",
+    title: "应该存在，系统直接解决",
+    desc: "确有必要保留的事项，优先由系统规则自动判断、测算并执行，直接替代人工传话与手工录入。",
+    tone: "system" as const,
+  },
+  {
+    rank: "第三",
+    badge: "过渡 · 线上留痕",
+    title: "应该存在，系统流程（工单）",
+    desc: "暂无法全自动完结的审批与核验，统一收敛至后台工单按标准流转，杜绝群聊派单与无痕沟通。",
+    tone: "workflow" as const,
+  },
+  {
+    rank: "第四",
+    badge: "最差兜底 · 严格受控",
+    title: "应该存在，依赖人工",
+    desc: "仅前三级均无法覆盖的高复杂或例外个案才兜底交由人工介入，作为最末位选择严控人力投入。",
+    tone: "fallback" as const,
+  },
+];
+
 const discussionQuestions = [
   {
     code: "01",
@@ -213,7 +244,7 @@ const discussionQuestions = [
   {
     code: "02",
     topic: "系统替代",
-    question: "必须存在是否可系统替代？",
+    question: "必须存在是否可系统直接解决？",
     examples: [
       {
         outcome: "系统替代",
@@ -227,6 +258,24 @@ const discussionQuestions = [
       },
     ],
     accent: true,
+  },
+  {
+    code: "03",
+    topic: "系统流程",
+    question: "无法直办是否可走工单流转？",
+    examples: [
+      {
+        outcome: "工单流转",
+        before: "红利、上标下标与会员禁用等高敏操作，原先靠 TG 群反复报单与口头核对。",
+        after: "已全部转入后台工单分级审批，通过后自动执行并 100% 留痕。",
+      },
+      {
+        outcome: "工单流转",
+        before: "实名资料审核与出款复审，原先需跨岗群内传图传递与人工盯办。",
+        after: "统一走后台工单流转并自动标红高危备注，替代群聊传递与人工催办。",
+      },
+    ],
+    accent: false,
   },
 ];
 
@@ -261,16 +310,15 @@ export const BreakthroughDiscussionSection: React.FC = () => {
             </span>
           </div>
 
-          {/* 桌面端：五列分组矩阵（观察维度 收入/成本/损失 独立成列） */}
+          {/* 桌面端：四列分组矩阵（关联角色作为标签并入观察维度列） */}
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full border-collapse text-left text-[14.5px] tabular-nums">
               <thead>
                 <tr className="border-b border-[#141413] text-[13px] font-semibold text-[#52504c]">
-                  <th className="py-3 pl-0 pr-3 w-[8.5%] whitespace-nowrap">观察维度</th>
-                  <th className="py-3 px-3 w-[16.5%]">细分维度</th>
-                  <th className="py-3 px-3 w-[9%] text-center whitespace-nowrap">关联角色</th>
-                  <th className="py-3 px-4 w-[35%]">风控关注到的现象</th>
-                  <th className="py-3 pl-4 pr-0 w-[31%]">可能的经营影响</th>
+                  <th className="py-3 pl-0 pr-3 w-[10%] whitespace-nowrap">观察维度</th>
+                  <th className="py-3 px-3 w-[17%]">细分维度</th>
+                  <th className="py-3 px-4 w-[38%]">风控关注到的现象</th>
+                  <th className="py-3 pl-4 pr-0 w-[35%]">可能的经营影响</th>
                 </tr>
               </thead>
               <tbody>
@@ -289,12 +337,29 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                       {isGroupStart && (
                         <td
                           rowSpan={row.groupSpan}
-                          className={`py-4 pl-0 pr-3 align-middle border-r border-[#ebe8e1] text-[14px] font-bold whitespace-nowrap ${
-                            row.accentGroup ? "text-[#1a365d]" : "text-[#141413]"
-                          }`}
+                          className="py-4 pl-0 pr-3 align-middle border-r border-[#ebe8e1] whitespace-nowrap"
                         >
-                          {row.operator && <span className="mr-1">{row.operator}</span>}
-                          {row.dimensionTitle}
+                          <div className="flex flex-col items-start gap-1.5">
+                            <div
+                              className={`text-[14px] font-bold ${
+                                row.accentGroup ? "text-[#1a365d]" : "text-[#141413]"
+                              }`}
+                            >
+                              {row.operator && <span className="mr-1">{row.operator}</span>}
+                              {row.dimensionTitle}
+                            </div>
+                            {row.relatedRole && (
+                              <span
+                                className={`inline-block px-1.5 py-0.5 text-[11.5px] font-semibold leading-tight border ${
+                                  row.accentGroup
+                                    ? "text-[#1a365d] border-[#1a365d]/30 bg-[#f6f8fb]"
+                                    : "text-[#52504c] border-[#d6d3cc] bg-[#f5f3ef]"
+                                }`}
+                              >
+                                {row.relatedRole}
+                              </span>
+                            )}
+                          </div>
                         </td>
                       )}
 
@@ -308,17 +373,6 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                           </div>
                         </div>
                       </td>
-
-                      {isGroupStart && (
-                        <td
-                          rowSpan={row.groupSpan}
-                          className="py-4 px-3 align-middle text-center border-l border-r border-[#ebe8e1] text-[13.5px] font-semibold leading-[1.6]"
-                        >
-                          <span className={row.accentGroup ? "text-[#1a365d]" : "text-[#141413]"}>
-                            {row.relatedRole}
-                          </span>
-                        </td>
-                      )}
 
                       <td className="py-4 px-4 align-top text-[#262523] leading-[1.68]">
                         {highlightNumbers(row.observation)}
@@ -338,7 +392,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
           <div className="md:hidden divide-y divide-[#141413]">
             {mobileRiskGroups.map((group) => (
               <div key={group.groupId} className="py-4 space-y-3">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <span
                     className={`text-[16px] font-bold ${
                       group.accent ? "text-[#1a365d]" : "text-[#141413]"
@@ -346,8 +400,14 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                   >
                     {group.title}
                   </span>
-                  <span className="text-[12.5px] font-semibold text-[#52504c]">
-                    关联：{group.relatedRole}
+                  <span
+                    className={`inline-block px-1.5 py-0.5 text-[11.5px] font-semibold leading-tight border ${
+                      group.accent
+                        ? "text-[#1a365d] border-[#1a365d]/30 bg-[#f6f8fb]"
+                        : "text-[#52504c] border-[#d6d3cc] bg-[#f5f3ef]"
+                    }`}
+                  >
+                    {group.relatedRole}
                   </span>
                 </div>
 
@@ -806,7 +866,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 并列模块二：优化评估框架（顶部整合推进路径 ＋ 下方双栏对照：01 存在前提 / 02 系统替代） */}
+        {/* 并列模块二：优化评估框架（职能侧四级优先级规则 ＋ 讨论依据三项风控经验例证） */}
         <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] divide-y divide-[#d6d3cc]">
           <div className="py-4 sm:py-5 space-y-2">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -818,21 +878,101 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               </span>
             </div>
             <p className="text-[13.5px] text-[#52504c] leading-[1.68]">
-              先梳理高沟通流程，再结合合规与损益判定规则存废；确需保留的评估系统替代或前置简化，并选取成熟场景小步试行迭代。
+              先梳理高沟通流程，再结合合规与损益判定规则存废；确需保留的按职能侧四级优先级逐级评估处置方式，并选取成熟场景小步试行迭代。
             </p>
+          </div>
+
+          {/* 职能侧处置优先级规则（第一最优 → 第四最差兜底） */}
+          <div className="py-4 sm:py-5 space-y-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div className="text-[13.5px] font-bold text-[#141413]">
+                职能侧处理优先级规则{" "}
+                <span className="font-normal text-[#66635e] ml-1">· 依序评估，最差才落入人工</span>
+              </div>
+              <span className="text-[12px] font-medium text-[#52504c]">
+                第一（最优） → 第四（兜底）
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 tabular-nums">
+              {evaluationPriorityRules.map((rule) => {
+                const isBest = rule.tone === "best";
+                const isSystem = rule.tone === "system";
+                const isFallback = rule.tone === "fallback";
+                return (
+                  <div
+                    key={rule.rank}
+                    className={`border p-3.5 flex flex-col justify-between gap-2 ${
+                      isSystem
+                        ? "border-[#1a365d]/45 bg-[#f6f8fb]"
+                        : isBest
+                          ? "border-[#141413]/40 bg-[#ffffff]"
+                          : isFallback
+                            ? "border-dashed border-[#c7c4bc] bg-[#f8f7f4]"
+                            : "border-[#d6d3cc] bg-[#ffffff]"
+                    }`}
+                  >
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`text-[12px] font-bold ${
+                            isSystem
+                              ? "text-[#1a365d]"
+                              : isFallback
+                                ? "text-[#66635e]"
+                                : "text-[#141413]"
+                          }`}
+                        >
+                          {rule.rank}
+                        </span>
+                        <span
+                          className={`text-[11.5px] font-medium px-1.5 py-0.5 border ${
+                            isSystem
+                              ? "border-[#1a365d]/30 text-[#1a365d] bg-[#ffffff]"
+                              : isFallback
+                                ? "border-[#d6d3cc] text-[#66635e] bg-[#ffffff]"
+                                : "border-[#d6d3cc] text-[#52504c] bg-[#faf9f6]"
+                          }`}
+                        >
+                          {rule.badge}
+                        </span>
+                      </div>
+                      <div
+                        className={`text-[14px] font-bold leading-snug ${
+                          isFallback ? "text-[#52504c]" : "text-[#141413]"
+                        }`}
+                      >
+                        {rule.title}
+                      </div>
+                    </div>
+                    <p
+                      className={`text-[12.5px] leading-[1.6] ${
+                        isFallback ? "text-[#66635e]" : "text-[#52504c]"
+                      }`}
+                    >
+                      {rule.desc}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
           <div className="divide-y divide-[#ebe8e1]">
             <div className="pt-4 pb-5 space-y-3.5">
               <div className="text-[13.5px] font-bold text-[#141413]">
-                讨论依据 <span className="font-normal text-[#66635e] ml-1">· 可共同讨论的两个问题</span>
+                讨论依据 <span className="font-normal text-[#66635e] ml-1">· 结合风控过往经验的三类典型例证</span>
               </div>
-              <div className="grid grid-cols-1 lg:grid-cols-2 lg:divide-x divide-y lg:divide-y-0 divide-[#ebe8e1]">
+              <div className="grid grid-cols-1 lg:grid-cols-3 lg:divide-x divide-y lg:divide-y-0 divide-[#ebe8e1]">
                 {discussionQuestions.map((item, idx) => (
                   <div
                     key={item.code}
                     className={`space-y-2.5 text-[13.5px] leading-[1.62] ${
-                      idx === 0 ? "pb-5 lg:pb-0 lg:pr-8" : "pt-5 lg:pt-0 lg:pl-8"
+                      idx === 0
+                        ? "pb-5 lg:pb-0 lg:pr-6"
+                        : idx === 1
+                          ? "py-5 lg:py-0 lg:px-6"
+                          : "pt-5 lg:pt-0 lg:pl-6"
                     }`}
                   >
                     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 leading-[1.5]">
@@ -851,11 +991,16 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                       <div className="space-y-2.5 pt-1">
                         {item.examples.map((example) => {
                           const isSystem = example.outcome === "系统替代";
+                          const isWorkflow = example.outcome === "工单流转";
                           return (
                             <div
                               key={example.before}
                               className={`border-l-2 pl-3 pr-3 py-2.5 bg-[#f6f5f2] space-y-1.5 text-[12.5px] leading-[1.58] ${
-                                isSystem ? "border-[#1a365d]" : "border-[#141413]"
+                                isSystem
+                                  ? "border-[#1a365d]"
+                                  : isWorkflow
+                                    ? "border-[#52504c]"
+                                    : "border-[#141413]"
                               }`}
                             >
                               <div className="grid grid-cols-[32px_minmax(0,1fr)] gap-x-1.5 items-baseline">
@@ -865,7 +1010,11 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                               <div className="grid grid-cols-[32px_minmax(0,1fr)] gap-x-1.5 items-baseline">
                                 <span
                                   className={`font-bold ${
-                                    isSystem ? "text-[#1a365d]" : "text-[#141413]"
+                                    isSystem
+                                      ? "text-[#1a365d]"
+                                      : isWorkflow
+                                        ? "text-[#52504c]"
+                                        : "text-[#141413]"
                                   }`}
                                 >
                                   现在
@@ -873,7 +1022,11 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                                 <div className="text-[#141413] font-semibold leading-[1.6]">
                                   <span
                                     className={`inline-block align-baseline px-2 py-0.5 mr-2 text-[11.5px] font-bold tracking-[0.04em] leading-tight text-[#fcfcfb] ${
-                                      isSystem ? "bg-[#1a365d]" : "bg-[#141413]"
+                                      isSystem
+                                        ? "bg-[#1a365d]"
+                                        : isWorkflow
+                                          ? "bg-[#52504c]"
+                                          : "bg-[#141413]"
                                     }`}
                                   >
                                     {example.outcome}
