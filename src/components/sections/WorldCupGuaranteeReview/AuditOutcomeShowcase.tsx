@@ -130,7 +130,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div className="text-[14px] font-bold text-[#141413]">分季挽损罚没金额（U）*</div>
             <span className="text-[12px] font-medium text-[#52504c] whitespace-nowrap">
-              合计金额（U）
+              合计口径
             </span>
           </div>
 

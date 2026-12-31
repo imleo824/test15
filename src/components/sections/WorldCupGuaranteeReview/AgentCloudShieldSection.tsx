@@ -48,7 +48,7 @@ const agentProblems: ConciseStageBlock = {
 
 const agentStrategies: ConciseStageBlock = {
   summary:
-    "分步推进随机派单、规则机审、线上留痕与人工复审，并同步开展[[打负专项建模]]。",
+    "围绕代理佣金审核的[[随机派单、五维机审、线上直录与偏差复审]]分步推进系统化改造，并针对隐蔽打负场景开展专项建模。",
   points: [],
 };
 
@@ -70,20 +70,20 @@ const agentOutcomes: ConciseStageBlock = {
     },
     {
       label: "凑数刷子识别",
-      status: "优化中",
+      status: "推进中",
       statusTone: "pending",
       text: "基础能力已成熟，已识别业绩刷子；[[与人工规则对齐]]仍需优化。",
     },
     {
       label: "隐蔽代理打负",
-      status: "建模中",
+      status: "推进中",
       statusTone: "pending",
       text: "已明确三类场景与五项维度，当前正处[[专项建模阶段]]。",
     },
   ],
 };
 
-type ProcessStatus = "已上线" | "优化中" | "待启动";
+type ProcessStatus = "已上线" | "推进中" | "待启动";
 
 type ProcessChangeType = "重构" | "新增";
 
@@ -99,7 +99,7 @@ interface ProcessTableRow {
 
 const STATUS_STYLE: Record<ProcessStatus, { text: string }> = {
   已上线: { text: "text-[#1a365d]" },
-  优化中: { text: "text-[#52504c]" },
+  推进中: { text: "text-[#52504c]" },
   待启动: { text: "text-[#52504c]" },
 };
 
@@ -117,7 +117,7 @@ const processRows: ProcessTableRow[] = [
     step: "02",
     stage: "系统审核",
     changeType: "新增",
-    status: "优化中",
+    status: "推进中",
     shortNote: "基础上线 · 需继续优化",
     before: "原[[无系统审核]]，人工核对耗时且尺度不一",
     now: "新建五维机审规则，[[已支持识别业绩刷子]]，继续提准",
@@ -409,7 +409,7 @@ const NegativePlayScenarioTopology: React.FC<{ scenarioKey: NegativeScenarioKey 
       </text>
 
       {/* 左节点 */}
-      <rect x="18" y="22" width="146" height="50" fill="#ffffff" stroke={isSameSite ? "#1a365d" : "#141413"} strokeWidth="1.15" />
+      <rect x="18" y="22" width="146" height="50" fill="#fcfcfb" stroke={isSameSite ? "#1a365d" : "#141413"} strokeWidth="1.15" />
       <text x="91" y="43" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
         {isSameSite ? "A 线" : "A 站"}
       </text>
@@ -435,7 +435,7 @@ const NegativePlayScenarioTopology: React.FC<{ scenarioKey: NegativeScenarioKey 
       </text>
 
       {/* 右节点 */}
-      <rect x="296" y="22" width="146" height="50" fill="#ffffff" stroke="#1a365d" strokeWidth="1.15" />
+      <rect x="296" y="22" width="146" height="50" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.15" />
       <text x="369" y="43" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
         {isSameSite ? "B 线" : "B 站"}
       </text>
@@ -649,7 +649,7 @@ const negativePlayDimensions = [
 export const AgentCloudShieldSection: React.FC = () => {
   return (
     <div id="section-agent-cloud-shield" className="report-chapter-content">
-      {/* 3.0 章节开头结构：01 面临问题 → 02 解决策略（含三层架构图）→ 03 阶段成果 → 3.1–3.5 细项 */}
+      {/* 3.0 章节开头结构：01 面临问题 → 02 解决策略（含三层架构图）→ 03 阶段成果 → 3.1–3.6 细项 */}
       <ChapterStructuredIntro
         sectionIdPrefix="3.0"
         problems={agentProblems}
@@ -719,7 +719,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               <g>
                 <rect x="260" y="96" width="210" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                 <text x="365" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  02 · 优化中
+                  02 · 推进中
                 </text>
                 <text x="365" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   系统审核
@@ -893,10 +893,10 @@ export const AgentCloudShieldSection: React.FC = () => {
                   >
                     {row.status}
                   </td>
-                  <td className="text-[#52504c] align-middle whitespace-nowrap">
+                  <td className="text-[#52504c] align-middle">
                     {highlightNumbers(row.before)}
                   </td>
-                  <td className="text-[#141413] align-middle whitespace-nowrap">
+                  <td className="text-[#141413] align-middle">
                     {highlightNumbers(row.now)}
                   </td>
                 </tr>
@@ -1003,7 +1003,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: "[[优化中]]：基础识别维度已成熟并支持识别「业绩刷子」，规则仍需持续与人工审核对齐；「[[代理打负]]」正处专项建模阶段。",
+            summary: "[[推进中]]：基础识别维度已成熟并支持识别「业绩刷子」，规则仍需持续与人工审核对齐；「[[代理打负]]」正处专项建模阶段。",
             pointsLayout: "rows",
             points: [
               {
@@ -1092,7 +1092,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                         >
                           <AgentHarveyBall status={col.status} size={12} />
                           <span className="text-[12px] font-semibold leading-none whitespace-nowrap">
-                            {isSupported ? "成熟" : "可优"}
+                            成熟
                           </span>
                         </div>
                       </div>

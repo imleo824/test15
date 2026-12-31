@@ -111,7 +111,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       <div className="report-thesis-rule space-y-3">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
-            "高等级会员禁用呈现明显的区间与类型集中特征：[[主力集中在 VIP 6–7 区间，作弊以体育与彩金为主]]；同时对高 V 观察单建立分级升级时限，[[严防长期挂单拖延放损]]。"
+            "高等级会员禁用呈现明显的区间与类型集中特征：[[主力集中在 VIP 6–7 区间，作弊以体育与彩金为主]]；同时对高 VIP 观察单建立分级升级时限，[[严防长期挂单拖延放损]]。"
           )}
         </p>
         <ReportBubbleList
@@ -120,13 +120,13 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
               code: "01",
               label: "区间高度集中",
               tone: "accent",
-              content: highlightNumbers("禁用账号绝大部分集中在 [[VIP 6–7 区间]]，VIP 8 及以上呈长尾分布，重点盯防腰部高 V 套利。"),
+              content: highlightNumbers("禁用账号绝大部分集中在 [[VIP 6–7 区间]]，VIP 8 及以上呈长尾分布，重点盯防腰部高 VIP 套利。"),
             },
             {
               code: "02",
               label: "类型主次分明",
               tone: "accent",
-              content: highlightNumbers("[[体育与彩金]]两类占高 V 涉案主体，中高段位中电竞等高单价玩法风险同样突出。"),
+              content: highlightNumbers("[[体育与彩金]]两类占高 VIP 涉案主体，中高段位中电竞等高单价玩法风险同样突出。"),
             },
             {
               code: "03",

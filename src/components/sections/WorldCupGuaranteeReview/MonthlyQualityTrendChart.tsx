@@ -433,7 +433,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       key: "total",
       index: "01",
       title: "全盘（合计）",
-      summary: `率 ${QUALITY_METRICS.rateDelta}%（${QUALITY_METRICS.ratePct}）· 额 ${QUALITY_METRICS.amountPct}`,
+      summary: `率 ${QUALITY_METRICS.rateDelta} 百分点（${QUALITY_METRICS.ratePct}）· 额 ${QUALITY_METRICS.amountPct}`,
       spanLabel: `率 ${QUALITY_METRICS.rateDelta}%`,
       accentColor: ibcsColors.actual,
       barColor: ibcsColors.baseline,
@@ -462,7 +462,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       index: "02",
       title: "人工",
       subnote: "含场地/外包/远程",
-      summary: "率 -0.267%（-25.3%）· 额 -44.5%",
+      summary: "率 -0.267 百分点（-25.3%）· 额 -44.5%",
       spanLabel: "率 -0.267%",
       accentColor: ibcsColors.ink,
       barColor: ibcsColors.baseline,
@@ -491,7 +491,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       index: "03",
       title: "系统",
       subnote: "粗口径 · 独立纵轴",
-      summary: "率 -0.149%（-68.7%）· 额 -32.4%",
+      summary: "率 -0.149 百分点（-68.7%）· 额 -32.4%",
       spanLabel: "率 -0.149%",
       accentColor: ibcsColors.actual,
       barColor: ibcsColors.baseline,
@@ -536,12 +536,14 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       }
       bodyHeight="h-auto"
       footnote={highlightNumbers(
-        "注：系统差错属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 [[40%]]。"
+        "注：系统差错属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 [[40%]]；分项与合计因四舍五入可能存在 0.01 尾差。"
       )}
     >
-      <div className="grid grid-cols-1 lg:grid-cols-3 divide-y divide-[#ebe8e1] lg:divide-y-0 lg:gap-x-7 pt-2">
+      <div className="grid grid-cols-1 lg:grid-cols-3 divide-y divide-[#ebe8e1] lg:divide-y-0 lg:divide-x lg:divide-[#ebe8e1] pt-2">
         {panels.map((config) => (
-          <DimensionComboPanel key={config.key} config={config} />
+          <div key={config.key} className="lg:px-5 lg:first:pl-0 lg:last:pr-0">
+            <DimensionComboPanel config={config} />
+          </div>
         ))}
       </div>
     </ReportChartCard>

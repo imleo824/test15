@@ -401,7 +401,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="border-t border-[#ebe8e1] pt-3 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                `月均总单 488.5 w 单 ÷ 期末总人数（含系统直出分流）；净减 [[${Math.abs(HEADCOUNT.netDelta)} 人]] 后人均升至 [[${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]。`
+                `月均总单 488.5 万单 ÷ 期末总人数（含系统直出分流）；净减 [[${Math.abs(HEADCOUNT.netDelta)} 人]] 后人均升至 [[${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]。`
               )}
             </p>
           </div>
@@ -412,7 +412,7 @@ export const PersonnelDistribution: React.FC = () => {
               <div className="text-[14px] font-bold text-[#141413]">
                 <span className="text-[#1a365d] font-semibold mr-1.5">03</span>绩效改革
               </div>
-              <div className="text-[28px] xl:text-[32px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
+              <div className="text-[32px] xl:text-[36px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
                 按组考质效
               </div>
               <div className="text-[13px] text-[#66635e] whitespace-nowrap">
@@ -467,7 +467,7 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-start gap-3.5 tabular-nums">
               <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[13.5px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers(
-                  `综合成本预计下降约 [[500 w/月]]，远程及外包清退后[[泄密面收窄]]。`
+                  `综合成本预计下降约 [[500 w/月]]（按当前编制测算），远程及外包清退后[[泄密面收窄]]。`
                 )}
               </p>
 

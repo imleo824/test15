@@ -63,7 +63,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             className="w-full h-full select-none block"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="体育 C+B 审核流程图：01 预警上标前置打标，提款后进入 02 C 端本地策略与 03 B 端风控策略联合校验，经综合判断与派单策略优先分派至 04 体育专审组，输出通过或拒绝（降额、降水、删单、扣款、禁用）；主流程下方独立设置 06 操盘复盘节点，每日复查误漏单并当天写回策略"
+            aria-label="体育 C+B 审核流程图：01 预警上标前置打标，提款后进入 02 C 端本地策略与 03 B 端风控策略联合校验，经综合判断与派单策略分流（非体育交由常规风控组按常规审结，体育单优先分派至 04 体育专审组），输出通过或拒绝（降额、降水、删单、扣款、禁用）；终局样本虚线回溯至底部 06 操盘复盘节点，每日复查误漏单并当日虚线写回 01–03 策略"
           >
             {/* ==================== 第一步：01 预警上标 (x=24..148, cy=188) ==================== */}
             <g>
@@ -173,14 +173,14 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               非体育分流
             </text>
             <g>
-              <rect x="726" y="275" width="112" height="42" fill="#fcfcfb" stroke="#c7c4bc" strokeWidth="1" />
-              <text x="782" y="301" textAnchor="middle" fill="#52504c" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <rect x="720" y="275" width="124" height="50" fill="#fcfcfb" stroke="#c7c4bc" strokeWidth="1" />
+              <text x="782" y="297" textAnchor="middle" fill="#262523" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 常规风控组
               </text>
+              <text x="782" y="315" textAnchor="middle" fill="#66635e" fontSize="12" fontFamily="var(--font-sans, sans-serif)">
+                按常规审结（通过/拒绝）
+              </text>
             </g>
-            {/* 常规风控组 -> 拒绝 (水平下轨 y=306 汇入拒绝) */}
-            <path d="M 838 296 H 1044" fill="none" stroke="#52504c" strokeWidth="1" strokeDasharray="4 2.5" />
-            <polygon points="1043.5,293.2 1050,296 1043.5,298.8" fill="#52504c" />
 
             {/* 派单策略(优先给体育组) -> 04 体育专审组 */}
             <line x1="836" y1="188" x2="872" y2="188" stroke="#1a365d" strokeWidth="1" />
@@ -231,8 +231,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             </g>
 
             <g>
-              <rect x="1052" y="254" width="284" height="66" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <rect x="1056" y="258" width="276" height="58" fill="none" stroke="#141413" strokeWidth="1" />
+              <rect x="1052" y="254" width="284" height="66" fill="#fcfcfb" stroke="#141413" strokeWidth="1.75" />
               <text x="1194" y="282" textAnchor="middle" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 拒绝
               </text>
@@ -241,7 +240,25 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               </text>
             </g>
 
-            {/* ==================== 第六步：06 操盘复盘独立节点 (主流程下方独立节点，无连线穿插) ==================== */}
+            {/* ==================== 第六步：06 操盘复盘闭环节点（与 2.1/3.1 统一虚线回溯及写回箭头） ==================== */}
+            {/* 下行虚线：终局样本回溯进入 06 复盘 */}
+            <line x1="1194" y1="320" x2="1194" y2="346" stroke="#66635e" strokeWidth="1.15" strokeDasharray="3.5 2.5" />
+            <polygon points="1191.2,345.5 1196.8,345.5 1194,351.5" fill="#66635e" />
+            <text x="1204" y="340" textAnchor="start" fill="#66635e" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              样本回溯
+            </text>
+
+            {/* 上行闭环虚线：06 写回 01–03 预警及 C/B 端策略 */}
+            <line x1="86" y1="352" x2="86" y2="240" stroke="#1a365d" strokeWidth="1.15" strokeDasharray="4 3" />
+            <polygon points="83,240.5 89,240.5 86,234.5" fill="#1a365d" />
+            <line x1="259" y1="352" x2="259" y2="240" stroke="#1a365d" strokeWidth="1.15" strokeDasharray="4 3" />
+            <polygon points="256,240.5 262,240.5 259,234.5" fill="#1a365d" />
+            <line x1="458" y1="352" x2="458" y2="240" stroke="#1a365d" strokeWidth="1.15" strokeDasharray="4 3" />
+            <polygon points="455,240.5 461,240.5 458,234.5" fill="#1a365d" />
+            <text x="272" y="340" textAnchor="middle" fill="#1a365d" fontSize="12" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              当日写回规则
+            </text>
+
             <g>
               <rect x="24" y="352" width="1312" height="62" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
               <text x="46" y="388" textAnchor="start" fill="#1a365d" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">

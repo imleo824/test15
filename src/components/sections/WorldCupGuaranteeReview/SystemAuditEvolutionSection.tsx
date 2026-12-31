@@ -39,7 +39,7 @@ const cloudShieldProblems: ConciseStageBlock = {
 
 const cloudShieldStrategies: ConciseStageBlock = {
   summary:
-    "转向系统主导，统一数据口径、线上化流程并用规则替代个人经验，实现[[低风险直出、高风险人工复核]]。",
+    "面向高并发提款审单场景，转向系统主导、统一数据口径并用规则替代个人经验，重构「[[预警—机审—派单—初审—复审—复盘]]」六步全线上闭环，实现低风险直出与高风险精细核验。",
   points: [],
 };
 
@@ -128,15 +128,15 @@ const outcomeScorecards: OutcomeScorecard[] = [
   {
     index: "04",
     title: "资产",
-    accentClass: "text-[#141413]",
-    headline: `${ASSETS.rulesQ4} 规则 · ${ASSETS.paramsQ4} 参数`,
-    headlineSizeClass: "text-[17.5px] xl:text-[19.5px] whitespace-nowrap",
+    accentClass: "text-[#1a365d]",
+    headline: `${ASSETS.rulesQ4} 规则`,
+    headlineSizeClass: "text-[22px] xl:text-[24px] whitespace-nowrap",
     rows: [
-      { label: "流程改造", delta: "线上流转", value: "6 环节全线上" },
+      { label: "流程规则", delta: "较 Q1 增长", value: `${ASSETS.rulesQ1} 条 → ${ASSETS.rulesQ4} 条` },
       {
-        label: "规则参数",
-        delta: `+162.3% · ${ASSETS.rulesQ1 + ASSETS.paramsQ1} → ${ASSETS.rulesQ4 + ASSETS.paramsQ4}`,
-        value: `${ASSETS.rulesQ4} 条规则 · ${ASSETS.paramsQ4} 项参数`,
+        label: "风控参数",
+        delta: "后台可调",
+        value: `${ASSETS.paramsQ1} 项 → ${ASSETS.paramsQ4} 项`,
       },
     ],
     note: "流程线上运行并按周校准，将经验固化为[[可复用规则与参数]]。",
@@ -144,9 +144,9 @@ const outcomeScorecards: OutcomeScorecard[] = [
   {
     index: "05",
     title: "灵活",
-    accentClass: "text-[#141413]",
+    accentClass: "text-[#1a365d]",
     headline: "实时生效",
-    headlineSizeClass: "text-[22px] xl:text-[24px]",
+    headlineSizeClass: "text-[22px] xl:text-[24px] whitespace-nowrap",
     rows: [
       { label: "风控尺度", delta: "动态可调", value: "适配不同阶段目标" },
       { label: "出单比例", delta: "参数切换", value: "调整后实时生效" },
@@ -186,7 +186,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                     } lg:px-3.5 xl:px-4 lg:first:pl-0 lg:last:pr-0`}
                   >
                     <div className="space-y-4">
-                      <div className="text-[13.5px] xl:text-[14px] font-bold text-[#141413] flex items-baseline min-h-[40px] xl:min-h-[24px]">
+                      <div className="text-[13.5px] xl:text-[14px] font-bold text-[#141413] flex items-baseline min-h-[24px]">
                         <span className={`${card.accentClass} text-[12.5px] font-bold mr-1.5 shrink-0`}>
                           {card.index}
                         </span>
@@ -251,7 +251,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
       {/* 2.5 会员云盾：人工复审 */}
       <CloudShieldReviewStrategy />
 
-      {/* 2.6 会员云盾：专项升级 */}
+      {/* 2.6 会员云盾：重点专项 */}
       <SpecialProjectsSection />
     </div>
   );

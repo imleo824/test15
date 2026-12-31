@@ -29,7 +29,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     tierTag: "源头",
     name: "源头控制",
     focus: "源头限查谁",
-    statusNote: "试点上线",
+    statusNote: "推进中 · 试点",
     anchor: "#section-4.1",
     pillars: [
       {
@@ -53,13 +53,13 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     tierTag: "集中",
     name: "信息管理",
     focus: "集中防漏管",
-    statusNote: "4 项完成 · 1 项开发中",
+    statusNote: "4 项已上线 · 1 项推进中",
     anchor: "#section-4.2",
     pillars: [
       {
         ref: "01",
         name: "分散信息集中隔离",
-        detail: "推进[[风控敏感信息隔离]]、多页面归拢管控，并统一财务中台等独立系统标准（开发中）。",
+        detail: "推进[[风控敏感信息隔离]]、多页面归拢管控，并统一财务中台等独立系统标准（推进中）。",
         isCore: true,
       },
       {
@@ -81,7 +81,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     tierTag: "流转",
     name: "流转管控",
     focus: "严防群外泄",
-    statusNote: "日常运行",
+    statusNote: "已上线",
     anchor: "#section-4.3",
     isAccent: true,
     pillars: [
@@ -105,7 +105,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
     tierTag: "震慑",
     name: "独立监督",
     focus: "盯防持权人",
-    statusNote: "日常运行",
+    statusNote: "已上线",
     anchor: "#section-4.4",
     isAccent: true,
     pillars: [
@@ -121,7 +121,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
         detail: "负责日常办公监控、审核预警抽查与外部钓鱼排查，并开展[[忠诚度测试及 IM 告警]]。",
       },
     ],
-    surfaceClass: "bg-[#f6f8fb] border-[#c8d4e3] border-t-2 border-t-[#1a365d]",
+    surfaceClass: "bg-[#f6f8fb] border-[#d6dde8] border-t-2 border-t-[#1a365d]",
     dividerClass: "lg:border-[#d6dde8]",
   },
 ];
@@ -233,7 +233,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                       const surfaceBorderClass = item.isPending
                         ? "bg-[#f5f3ef] border-[#d6d3cc] border-dashed border-t-[#66635e]"
                         : item.isCore && isAccent
-                        ? "bg-[#fcfcfb] border-[#c8d4e3] border-t-[#1a365d]"
+                        ? "bg-[#fcfcfb] border-[#d6dde8] border-t-[#1a365d]"
                         : item.isCore
                         ? "bg-[#fcfcfb] border-[#d6d3cc] border-t-[#141413]"
                         : isAccent

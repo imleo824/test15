@@ -41,50 +41,50 @@ const STUDIO_CATEGORIES = [
 
 const STUDIO_QUARTER_DATA: Record<StudioQuarterKey, StudioSiteRow[]> = {
   "26 Q1": [
-    { site: "Y1", vals: [86.55, 73.74, 50.62, 40.99, 11.23, 29.15] },
-    { site: "Y2", vals: [116.20, 72.89, 51.23, 27.63, 7.01, 21.64] },
-    { site: "Y3", vals: [86.41, 78.84, 58.94, 24.39, 5.15, 35.89] },
-    { site: "Y4", vals: [577.93, 245.30, 208.81, 98.52, 41.05, 241.45] },
-    { site: "Y5", vals: [13.98, 2.81, 1.51, 1.94, 0.49, 2.14] },
-    { site: "Y7", vals: [136.15, 76.76, 53.83, 52.63, 27.37, 60.49] },
-    { site: "Y8", vals: [86.90, 28.48, 23.20, 25.00, 12.16, 7.87] },
-    { site: "Y6+Y9", vals: [181.16, 92.11, 58.77, 50.70, 13.37, 35.28] },
+    { site: "1", vals: [86.55, 73.74, 50.62, 40.99, 11.23, 29.15] },
+    { site: "2", vals: [116.20, 72.89, 51.23, 27.63, 7.01, 21.64] },
+    { site: "3", vals: [86.41, 78.84, 58.94, 24.39, 5.15, 35.89] },
+    { site: "4", vals: [577.93, 245.30, 208.81, 98.52, 41.05, 241.45] },
+    { site: "5", vals: [13.98, 2.81, 1.51, 1.94, 0.49, 2.14] },
+    { site: "7", vals: [136.15, 76.76, 53.83, 52.63, 27.37, 60.49] },
+    { site: "8", vals: [86.90, 28.48, 23.20, 25.00, 12.16, 7.87] },
+    { site: "6+9", vals: [181.16, 92.11, 58.77, 50.70, 13.37, 35.28] },
     { site: "BD+XK", vals: [171.76, 50.69, 64.82, 83.47, 16.99, 37.89] },
     { site: "综合", vals: [106.10, 48.87, 67.11, 40.94, 30.68, 24.02] },
   ],
   "26 Q2": [
-    { site: "Y1", vals: [88.62, 71.78, 49.75, 39.53, 11.38, 28.37] },
-    { site: "Y2", vals: [127.51, 76.04, 53.96, 28.56, 7.60, 22.57] },
-    { site: "Y3", vals: [88.42, 76.70, 57.89, 23.51, 5.21, 34.91] },
-    { site: "Y4", vals: [621.99, 251.00, 215.72, 99.88, 43.70, 247.02] },
-    { site: "Y5", vals: [14.32, 2.74, 1.48, 1.87, 0.49, 2.09] },
-    { site: "Y7", vals: [146.39, 78.47, 55.55, 53.30, 29.11, 61.83] },
-    { site: "Y8", vals: [92.57, 28.84, 23.72, 25.08, 12.81, 7.97] },
-    { site: "Y6+Y9", vals: [194.85, 94.19, 60.67, 51.37, 14.22, 36.07] },
+    { site: "1", vals: [88.62, 71.78, 49.75, 39.53, 11.38, 28.37] },
+    { site: "2", vals: [127.51, 76.04, 53.96, 28.56, 7.60, 22.57] },
+    { site: "3", vals: [88.42, 76.70, 57.89, 23.51, 5.21, 34.91] },
+    { site: "4", vals: [621.99, 251.00, 215.72, 99.88, 43.70, 247.02] },
+    { site: "5", vals: [14.32, 2.74, 1.48, 1.87, 0.49, 2.09] },
+    { site: "7", vals: [146.39, 78.47, 55.55, 53.30, 29.11, 61.83] },
+    { site: "8", vals: [92.57, 28.84, 23.72, 25.08, 12.81, 7.97] },
+    { site: "6+9", vals: [194.85, 94.19, 60.67, 51.37, 14.22, 36.07] },
     { site: "BD+XK", vals: [174.06, 48.84, 63.05, 79.67, 17.03, 36.50] },
     { site: "综合", vals: [109.71, 48.05, 66.61, 39.87, 31.38, 23.61] },
   ],
   "26 Q3": [
-    { site: "Y1", vals: [95.95, 74.67, 52.26, 40.72, 12.07, 29.80] },
-    { site: "Y2", vals: [136.70, 78.33, 56.13, 29.13, 7.99, 23.48] },
-    { site: "Y3", vals: [97.67, 81.40, 62.05, 24.71, 5.64, 37.42] },
-    { site: "Y4", vals: [694.06, 269.10, 233.56, 106.04, 47.79, 267.45] },
-    { site: "Y5", vals: [15.35, 2.82, 1.54, 1.91, 0.52, 2.17] },
-    { site: "Y7", vals: [155.42, 80.04, 57.23, 53.84, 30.29, 63.69] },
-    { site: "Y8", vals: [103.29, 30.92, 25.68, 26.63, 14.01, 8.63] },
-    { site: "Y6+Y9", vals: [210.97, 97.98, 63.74, 52.92, 15.09, 37.89] },
+    { site: "1", vals: [95.95, 74.67, 52.26, 40.72, 12.07, 29.80] },
+    { site: "2", vals: [136.70, 78.33, 56.13, 29.13, 7.99, 23.48] },
+    { site: "3", vals: [97.67, 81.40, 62.05, 24.71, 5.64, 37.42] },
+    { site: "4", vals: [694.06, 269.10, 233.56, 106.04, 47.79, 267.45] },
+    { site: "5", vals: [15.35, 2.82, 1.54, 1.91, 0.52, 2.17] },
+    { site: "7", vals: [155.42, 80.04, 57.23, 53.84, 30.29, 63.69] },
+    { site: "8", vals: [103.29, 30.92, 25.68, 26.63, 14.01, 8.63] },
+    { site: "6+9", vals: [210.97, 97.98, 63.74, 52.92, 15.09, 37.89] },
     { site: "BD+XK", vals: [192.26, 51.83, 67.58, 83.73, 18.44, 39.12] },
     { site: "综合", vals: [117.62, 49.49, 69.29, 40.67, 32.97, 24.56] },
   ],
   "26 Q4": [
-    { site: "Y1", vals: [82.87, 70.66, 50.42, 40.03, 11.53, 27.65] },
-    { site: "Y2", vals: [115.77, 72.69, 53.10, 28.08, 7.49, 21.37] },
-    { site: "Y3", vals: [83.54, 76.29, 59.28, 24.06, 5.34, 34.39] },
-    { site: "Y4", vals: [529.59, 225.00, 199.07, 92.10, 40.35, 219.27] },
-    { site: "Y5", vals: [13.39, 2.69, 1.50, 1.90, 0.50, 2.03] },
-    { site: "Y7", vals: [132.93, 75.01, 54.68, 52.42, 28.66, 58.53] },
-    { site: "Y8", vals: [86.61, 28.41, 24.05, 25.42, 13.00, 7.78] },
-    { site: "Y6+Y9", vals: [171.59, 87.32, 57.91, 49.00, 13.58, 33.11] },
+    { site: "1", vals: [82.87, 70.66, 50.42, 40.03, 11.53, 27.65] },
+    { site: "2", vals: [115.77, 72.69, 53.10, 28.08, 7.49, 21.37] },
+    { site: "3", vals: [83.54, 76.29, 59.28, 24.06, 5.34, 34.39] },
+    { site: "4", vals: [529.59, 225.00, 199.07, 92.10, 40.35, 219.27] },
+    { site: "5", vals: [13.39, 2.69, 1.50, 1.90, 0.50, 2.03] },
+    { site: "7", vals: [132.93, 75.01, 54.68, 52.42, 28.66, 58.53] },
+    { site: "8", vals: [86.61, 28.41, 24.05, 25.42, 13.00, 7.78] },
+    { site: "6+9", vals: [171.59, 87.32, 57.91, 49.00, 13.58, 33.11] },
     { site: "BD+XK", vals: [164.44, 48.57, 64.56, 81.52, 17.45, 35.95] },
     { site: "综合", vals: [103.56, 47.74, 68.14, 40.76, 32.12, 23.23] },
   ],
@@ -172,15 +172,15 @@ export const AuditOverviewStudioInterception: React.FC = () => {
 
     const categoryBars = STUDIO_CATEGORIES.map((cat, cIdx) => {
       const amt = catTotals[cIdx];
-      const y4Val = rawRows.find((r) => r.site === "Y4")?.vals[cIdx] ?? 0;
+      const site4Val = rawRows.find((r) => r.site === "4")?.vals[cIdx] ?? 0;
       const bdxkVal = rawRows.find((r) => r.site === "BD+XK")?.vals[cIdx] ?? 0;
       const multiVal = rawRows.find((r) => r.site === "综合")?.vals[cIdx] ?? 0;
       const secondaryHint =
         cat.key === "esports"
-          ? `Y4 ${fmtPct(y4Val, amt)} · 综合 ${fmtPct(multiVal, amt)}`
+          ? `4 站 ${fmtPct(site4Val, amt)} · 综合 ${fmtPct(multiVal, amt)}`
           : cat.key === "slot"
-            ? `Y4 ${fmtPct(y4Val, amt)} · BD+XK ${fmtPct(bdxkVal, amt)}`
-            : `Y4 占 ${fmtPct(y4Val, amt)}`;
+            ? `4 站 ${fmtPct(site4Val, amt)} · BD+XK ${fmtPct(bdxkVal, amt)}`
+            : `4 站占 ${fmtPct(site4Val, amt)}`;
       return {
         name: cat.label,
         amount: `${fmtAmt(amt)} w`,
@@ -191,7 +191,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       };
     }).sort((a, b) => b.share - a.share);
 
-    const y4Row = rawRows.find((r) => r.site === "Y4");
+    const y4Row = rawRows.find((r) => r.site === "4");
     const top3Sum = rankedSites.slice(0, 3).reduce((s, r) => s + r.amount, 0);
     const topThreeCategoriesSum = catTotals[0] + catTotals[1] + catTotals[2];
 
@@ -222,7 +222,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
           <div className="text-[13px] text-[#66635e]">Q4 降至 3,920 w</div>
         </div>
         <div className="space-y-2 py-4 sm:py-0 sm:px-6">
-          <div className="text-[13.5px] font-medium text-[#52504c]">Q3 Y4 站占比</div>
+          <div className="text-[13.5px] font-medium text-[#52504c]">Q3 4 站占比</div>
           <div className="text-[26px] sm:text-[30px] font-bold text-[#1a365d] leading-none tracking-tight">
             35.92%
           </div>
@@ -540,7 +540,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
               </thead>
               <tbody className="tabular-nums">
                 {activeSiteDataset.rows.map((row) => {
-                  const isSiteY4 = row.site === "Y4";
+                  const isSiteY4 = row.site === "4";
                   return (
                     <tr key={row.site}>
                       <td className="report-sticky-col pl-0 pr-3 py-2.5 text-left font-semibold text-[#141413]">
@@ -615,7 +615,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
           </ReportTableFrame>
 
           <p className="text-[12.5px] text-[#66635e] leading-[1.6] tabular-nums">
-            注：26 Q3 为实绩明细；26 Q1、Q2、Q4 为参照 Q3 结构与季度趋势（Q1–Q2 季均约 4,140 w，Q4 降至约 3,920 w）生成的参考数据，待替换为最新分季明细。
+            注：26 Q3 为实绩明细；26 Q1、Q2、Q4 为参照 Q3 结构与季度趋势（Q1–Q2 季均约 4,140 w，Q4 降至约 3,920 w）生成的参考数据，待替换为最新分季明细。各分项因四舍五入可能与合计存在 0.01 尾差。
           </p>
         </div>
       </div>

@@ -21,7 +21,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 有直接关联
               </div>
               <div className="text-[12.5px] font-semibold text-[#1a365d]">
-                已有且稳定运行
+                稳定运行
               </div>
             </div>
           </div>
@@ -173,7 +173,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                 无直接关联
               </div>
               <div className="text-[12.5px] font-semibold text-[#52504c]">
-                已有但仍需优化
+                持续优化
               </div>
             </div>
           </div>
@@ -221,10 +221,10 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
 
                     {/* 下沉提取虚线 */}
                     <g stroke="#1a365d" strokeWidth="1" strokeDasharray="3 3" fill="none">
-                      <line x1="74.5" y1="107" x2="74.5" y2="125" />
-                      <line x1="211.5" y1="107" x2="211.5" y2="125" />
-                      <line x1="348.5" y1="107" x2="348.5" y2="125" />
-                      <line x1="485.5" y1="107" x2="485.5" y2="125" />
+                      <line x1="74.5" y1="78" x2="74.5" y2="125" />
+                      <line x1="211.5" y1="78" x2="211.5" y2="125" />
+                      <line x1="348.5" y1="78" x2="348.5" y2="125" />
+                      <line x1="485.5" y1="78" x2="485.5" y2="125" />
                     </g>
                     <polygon points="70,122 79,122 74.5,129" fill="#1a365d" />
                     <polygon points="207,122 216,122 211.5,129" fill="#1a365d" />

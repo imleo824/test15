@@ -59,15 +59,7 @@ const StageBlock: React.FC<{
       <ReportSectionHeader
         title={
           <span className="inline-flex items-baseline gap-2.5 tabular-nums">
-            <span
-              className={
-                isProblem
-                  ? "text-[#141413]"
-                  : isOutcome
-                    ? "text-[#1a365d]"
-                    : "text-[#141413]"
-              }
-            >
+            <span className={isOutcome ? "text-[#1a365d]" : "text-[#141413]"}>
               {index}
             </span>
             <span>{title}</span>
@@ -119,7 +111,7 @@ const StageBlock: React.FC<{
               const cardIndex = pt.code ?? `0${idx + 1}`;
 
               const cardSurfaceClass = isDoneOutcome
-                ? "bg-[#f6f8fb] border border-[#c8d4e3] border-t-2 border-t-[#1a365d]"
+                ? "bg-[#f6f8fb] border border-[#d6dde8] border-t-2 border-t-[#1a365d]"
                 : isOutcome && isPending
                   ? "bg-[#f5f3ef] border border-dashed border-[#c7c4bc]"
                   : isProblem
@@ -372,11 +364,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
                             </span>
                           </div>
                           {pt.status && (
-                            <span
-                              className={`text-[12px] whitespace-nowrap shrink-0 tabular-nums ${
-                                isPending ? "font-semibold text-[#52504c]" : "font-semibold text-[#52504c]"
-                              }`}
-                            >
+                            <span className="text-[12px] font-semibold text-[#52504c] whitespace-nowrap shrink-0 tabular-nums">
                               {pt.status}
                             </span>
                           )}
@@ -409,7 +397,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
                                 <React.Fragment key={d.label}>
                                   {dIdx > 0 && (
                                     <div className="flex items-center gap-2 text-[#78736a]" aria-hidden="true">
-                                      <span className="h-[1px] w-3 bg-[#c8d4e3]" />
+                                      <span className="h-[1px] w-3 bg-[#d6dde8]" />
                                       <span className="text-[12px] leading-none">↓</span>
                                       <span className="h-[1px] flex-1 bg-[#d6dde8]" />
                                     </div>

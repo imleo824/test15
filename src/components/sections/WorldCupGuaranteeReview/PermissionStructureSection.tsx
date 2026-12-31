@@ -92,7 +92,7 @@ export const PermissionModeStrategyBlock: React.FC = () => (
           key={item.id}
           className={`border border-t-2 px-4 py-3.5 flex flex-col justify-between gap-2 ${
             isPilot
-              ? "border-[#c8d4e3] border-t-[#1a365d] bg-[#f6f8fb]"
+              ? "border-[#d6dde8] border-t-[#1a365d] bg-[#f6f8fb]"
               : "border-[#c7c4bc] border-t-[#78736a] border-dashed bg-[#f5f3ef]"
           }`}
         >
@@ -221,8 +221,7 @@ export const PermissionStructureSection: React.FC = () => {
 
                   {/* 「暂无权限」弹窗（静态示意） */}
                   <div
-                    role="dialog"
-                    aria-label="暂无权限提示弹窗"
+                    aria-hidden="true"
                     className="w-full bg-[#fcfcfb] border border-[#141413] px-6 py-5 text-center"
                   >
                     <div className="mx-auto w-9 h-9 border border-[#d6d3cc] bg-[#f5f3ef] flex items-center justify-center mb-3">
@@ -351,7 +350,7 @@ export const PermissionStructureSection: React.FC = () => {
                   <td className="py-3.5 pl-0 pr-3 font-bold text-[#141413] whitespace-nowrap">
                     {row.roleGroup}
                   </td>
-                  <td className="py-3.5 px-3 text-[#262523] whitespace-nowrap">{row.scope}</td>
+                  <td className="py-3.5 px-3 text-[#262523] leading-[1.55]">{row.scope}</td>
                   <td className="py-3.5 px-3 text-[#1a365d] font-medium whitespace-nowrap">{row.linkKey}</td>
                   <td className="py-3.5 px-3 font-semibold text-[#141413] whitespace-nowrap">
                     {row.mode}

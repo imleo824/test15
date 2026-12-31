@@ -39,7 +39,7 @@ const safetyProblems: ConciseStageBlock = {
 
 const safetyStrategies: ConciseStageBlock = {
   summary:
-    "由事后追责转向[[体系化源头治理]]，按 L0 源头控制、L1 信息管理、L2 流转管控、L3 独立监督四层同步推进。",
+    "跳出单一审单环节限制，由事后追责转向[[体系化源头治理]]，沿 [[L0 源头控制、L1 信息管理、L2 流转管控、L3 独立监督]]四层架构同步推进平台级信息安全治理。",
   points: [],
 };
 
@@ -51,28 +51,28 @@ const safetyOutcomes: ConciseStageBlock = {
     {
       code: "L0",
       label: "源头控制",
-      status: "试点上线",
+      status: "推进中",
       statusTone: "pending",
       text: "已从高风险环节切入[[建立源头权限边界]]，维护部绑定鉴权试点上线（预计压降 [[90% 以上]]同类问题）；其余部门与凭单查询按节奏评估推进。",
     },
     {
       code: "L1",
       label: "信息管理",
-      status: "主体完成",
+      status: "已上线",
       statusTone: "done",
-      text: "[[敏感信息集中管控能力基本建成]]，非必要授权与半脱敏暴露面明显收敛；仅财务中台等跨系统标准统一收尾开发中。",
+      text: "[[敏感信息集中管控能力主体建成]]，非必要授权与半脱敏暴露面明显收敛；仅财务中台等跨系统标准统一收尾推进中。",
     },
     {
       code: "L2",
       label: "流转管控",
-      status: "日常运行",
+      status: "已上线",
       statusTone: "done",
       text: `[[外部群聊传单渠道已基本切断]]，${SECURITY_METRICS.l2RedundantGroups}冗余群关停、${SECURITY_METRICS.l2TotalWorkflows} 项核心流程全数脱离群聊人工兜底，转入自动化与线上留痕流转。`,
     },
     {
       code: "L3",
       label: "独立监督",
-      status: "日常运行",
+      status: "已上线",
       statusTone: "done",
       text: `[[独立双线监督已常态化运行]]，持续盯防持权岗位高敏操作并形成有效震慑，全年处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损罚没 [[${SECURITY_METRICS.totalRecoveryU}]]。`,
     },

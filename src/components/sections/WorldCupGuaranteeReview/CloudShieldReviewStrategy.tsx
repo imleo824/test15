@@ -340,7 +340,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   <span>阶段 02 · 当前</span>
                   <span>挽回损失</span>
                 </div>
-                <div className="text-[20px] xl:text-[22px] font-bold text-[#141413] tracking-tight leading-tight pt-0.5 whitespace-normal sm:whitespace-nowrap">
+                <div className="text-[20px] xl:text-[22px] font-bold text-[#141413] tracking-tight leading-tight pt-0.5 xl:whitespace-nowrap">
                   事前复审 + 事后质检
                 </div>
                 <p className="text-[13.5px] text-[#262523] leading-[1.58]">
@@ -381,7 +381,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             </div>
 
             {/* 柱 03：事前拦截（最高 · 长期目标） */}
-            <div className="lg:min-h-[282px] bg-[#f6f8fb] border-t-2 border-t-[#1a365d] border-x border-x-[#c8d4e3] p-5 flex flex-col justify-between gap-4">
+            <div className="lg:min-h-[282px] bg-[#f6f8fb] border-t-2 border-t-[#1a365d] border-x border-x-[#d6dde8] p-5 flex flex-col justify-between gap-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2 text-[12px] font-semibold text-[#1a365d]">
                   <span>阶段 03 · 长期目标</span>
@@ -394,7 +394,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   系统<strong className="font-bold text-[#141413]">强制挂起</strong>，转交<strong className="font-bold text-[#141413]">高级别角色</strong>处理
                 </p>
               </div>
-              <div className="pt-2.5 border-t border-[#c8d4e3] space-y-1.5 text-[12.5px]">
+              <div className="pt-2.5 border-t border-[#d6dde8] space-y-1.5 text-[12.5px]">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[#52504c]">减少投入</span>
                   <span className="font-semibold text-[#141413]">释放事后质检与人工复审</span>

@@ -149,7 +149,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
                     className={`bg-[#fcfcfb] px-3.5 py-3 flex flex-col justify-center items-start min-w-0 ${
                       node.pending
                         ? "border border-dashed border-[#66635e]"
-                        : "border border-[#c8d4e3] border-t border-t-[#1a365d]"
+                        : "border border-[#d6dde8] border-t border-t-[#1a365d]"
                     }`}
                   >
                     <span
@@ -210,7 +210,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
                       isSpecial
                         ? "bg-[#f5f3ef] border-[#d6d3cc] border-dashed border-t-[#66635e]"
                         : isCore
-                        ? "bg-[#f6f8fb] border-[#c8d4e3] border-t-[#1a365d]"
+                        ? "bg-[#f6f8fb] border-[#d6dde8] border-t-[#1a365d]"
                         : "bg-[#f5f3ef] border-[#d6d3cc] border-t-[#141413]"
                     }`}
                   >

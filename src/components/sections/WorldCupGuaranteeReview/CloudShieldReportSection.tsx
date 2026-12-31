@@ -133,7 +133,7 @@ const bonusRows = [
     d30: "69.02%",
     all: "77.89%",
     isRatio: true,
-    tone: "red" as const,
+    tone: "ink" as const,
   },
   {
     group: "",
@@ -155,7 +155,7 @@ const bonusRows = [
     d30: "73.88%",
     all: "82.07%",
     isRatio: true,
-    tone: "red" as const,
+    tone: "ink" as const,
   },
 ];
 
@@ -241,9 +241,9 @@ const MarginCallout: React.FC<{
       {/* 气泡左侧尖角 */}
       <span
         aria-hidden="true"
-        className="hidden lg:block w-2 h-2 shrink-0 mt-[14.5px] -mr-[4.5px] rotate-45 bg-[#fcfcfb] border-l border-b border-[#c8d4e3] z-10"
+        className="hidden lg:block w-2 h-2 shrink-0 mt-[14.5px] -mr-[4.5px] rotate-45 bg-[#fcfcfb] border-l border-b border-[#d6dde8] z-10"
       />
-      <div className="flex-1 min-w-0 border border-[#c8d4e3] bg-[#fcfcfb] px-3.5 py-2">
+      <div className="flex-1 min-w-0 border border-[#d6dde8] bg-[#fcfcfb] px-3.5 py-2">
         <div className="text-[14px] font-bold text-[#1a365d] leading-[1.35]">{title}</div>
         <div className="mt-0.5 text-[13px] font-medium text-[#141413] leading-[1.45]">{hint}</div>
       </div>
@@ -279,7 +279,7 @@ export const CloudShieldReportSection: React.FC<{
       {introBrief}
 
       {/* 说明下方、报告上方：左侧确认通过弹窗示意 + 右侧人工审核操作标准说明 */}
-      <div className="w-full max-w-[1140px] mx-auto grid grid-cols-1 lg:grid-cols-[380px_minmax(0,1fr)] gap-4 lg:gap-7 items-center pt-1 pb-2 tabular-nums">
+      <div className="w-full max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-[380px_minmax(0,1fr)] gap-4 lg:gap-7 items-center pt-1 pb-2 tabular-nums">
         <div className="w-full max-w-[380px] select-none">
           <div className="w-full border border-[#141413] bg-[#fcfcfb]">
             <div className="px-4 py-2.5 border-b border-[#ebe8e1] bg-[#f5f3ef] flex items-center justify-between gap-2">
@@ -319,7 +319,7 @@ export const CloudShieldReportSection: React.FC<{
       </div>
 
       {/* 左侧一页纸报告 + 由各维度直接引出的右侧 Check 检查说明（整体水平居中） */}
-      <div className="w-full max-w-[1140px] mx-auto space-y-3 tabular-nums">
+      <div className="w-full max-w-[1320px] mx-auto space-y-3 tabular-nums">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div className="flex flex-wrap items-baseline gap-2.5">
             <span className="text-[17px] font-bold text-[#141413]">云盾报告与核查说明</span>
@@ -333,7 +333,7 @@ export const CloudShieldReportSection: React.FC<{
         {/* 统一双栏网格：适度放大整体宽度与字号，保持单页紧凑感 */}
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.82fr)_minmax(270px,0.78fr)] gap-0">
           {/* Row 0：左侧单页纸报告页眉 / 右侧占位 */}
-          <div className="border-t border-x border-[#d6d3cc] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
+          <div className="border-t border-x border-[#d6d3cc] bg-[#fcfcfb] px-4 sm:px-5 pt-3 pb-2">
             <div className="pb-2 border-b border-[#141413] flex flex-wrap items-baseline justify-between gap-2">
               <div className="flex items-baseline gap-2">
                 <span className="text-[16px] font-bold text-[#141413]">会员云盾报告</span>
@@ -354,7 +354,7 @@ export const CloudShieldReportSection: React.FC<{
           <div className="hidden lg:block" aria-hidden="true" />
 
           {/* Row 1：01 基本信息 */}
-          <div className="border-x border-[#d6d3cc] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
+          <div className="border-x border-[#d6d3cc] bg-[#fcfcfb] px-4 sm:px-5 pt-3 pb-2">
             <div>
               <DimensionTitleRow index="01" title="基本信息" />
               <div className="border-t border-[#141413] border-b border-[#d6d3cc] divide-y divide-[#ebe8e1] text-[13px] leading-[1.42]">
@@ -409,11 +409,11 @@ export const CloudShieldReportSection: React.FC<{
           <MarginCallout
             compactTop
             title="核查 01 · 基本信息"
-            hint="核对身份资质、KYC 状态与近期存提登录异常"
+            hint="核对身份资质、身份验证状态与近期存提登录异常"
           />
 
           {/* Row 2：02 账变信息 */}
-          <div className="border-x border-[#d6d3cc] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
+          <div className="border-x border-[#d6d3cc] bg-[#fcfcfb] px-4 sm:px-5 pt-3 pb-2">
             <div>
               <DimensionTitleRow index="02" title="账变信息" />
               <div className="overflow-x-auto">
@@ -449,7 +449,7 @@ export const CloudShieldReportSection: React.FC<{
           />
 
           {/* Row 3：03 租卖信息 */}
-          <div className="border-x border-[#d6d3cc] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
+          <div className="border-x border-[#d6d3cc] bg-[#fcfcfb] px-4 sm:px-5 pt-3 pb-2">
             <div>
               <DimensionTitleRow index="03" title="租卖信息" />
               <div className="overflow-x-auto">
@@ -485,7 +485,7 @@ export const CloudShieldReportSection: React.FC<{
           />
 
           {/* Row 4：04 输赢信息 */}
-          <div className="border-x border-[#d6d3cc] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
+          <div className="border-x border-[#d6d3cc] bg-[#fcfcfb] px-4 sm:px-5 pt-3 pb-2">
             <div>
               <DimensionTitleRow index="04" title="输赢信息" />
               <div className="overflow-x-auto">
@@ -520,7 +520,7 @@ export const CloudShieldReportSection: React.FC<{
                           {row.rowSpan > 0 && (
                             <td
                               rowSpan={row.rowSpan}
-                              className={`py-1 pl-0 pr-2 font-semibold text-[#141413] align-middle whitespace-nowrap bg-[#ffffff] ${groupBorder}`}
+                              className={`py-1 pl-0 pr-2 font-semibold text-[#141413] align-middle whitespace-nowrap bg-[#fcfcfb] ${groupBorder}`}
                             >
                               {row.group}
                             </td>
@@ -544,7 +544,7 @@ export const CloudShieldReportSection: React.FC<{
           />
 
           {/* Row 5：05 关联信息 */}
-          <div className="border-x border-[#d6d3cc] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
+          <div className="border-x border-[#d6d3cc] bg-[#fcfcfb] px-4 sm:px-5 pt-3 pb-2">
             <div>
               <DimensionTitleRow index="05" title="关联信息" />
               <div className="overflow-x-auto">
@@ -587,7 +587,7 @@ export const CloudShieldReportSection: React.FC<{
           />
 
           {/* Row 6：06 红利信息 */}
-          <div className="border-x border-[#d6d3cc] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-2">
+          <div className="border-x border-[#d6d3cc] bg-[#fcfcfb] px-4 sm:px-5 pt-3 pb-2">
             <div>
               <DimensionTitleRow index="06" title="红利信息" />
               <div className="overflow-x-auto">
@@ -615,7 +615,7 @@ export const CloudShieldReportSection: React.FC<{
                       const isGroupBreak = row.rowSpan > 0 && idx > 0;
                       const groupBorder = isGroupBreak ? "border-t border-[#d6d3cc]" : "";
                       const ratioColor =
-                        row.tone === "red"
+                        row.tone === "ink"
                           ? "text-[#141413] font-bold"
                           : row.tone === "blue"
                           ? "text-[#1a365d] font-bold"
@@ -628,7 +628,7 @@ export const CloudShieldReportSection: React.FC<{
                           {row.rowSpan > 0 && (
                             <td
                               rowSpan={row.rowSpan}
-                              className={`py-1 pl-0 pr-2 font-semibold text-[#141413] align-middle whitespace-nowrap bg-[#ffffff] ${groupBorder}`}
+                              className={`py-1 pl-0 pr-2 font-semibold text-[#141413] align-middle whitespace-nowrap bg-[#fcfcfb] ${groupBorder}`}
                             >
                               {row.group}
                             </td>
@@ -652,7 +652,7 @@ export const CloudShieldReportSection: React.FC<{
           />
 
           {/* Row 7：07 风控信息 */}
-          <div className="border-x border-b border-[#d6d3cc] bg-[#ffffff] px-4 sm:px-5 pt-3 pb-3.5">
+          <div className="border-x border-b border-[#d6d3cc] bg-[#fcfcfb] px-4 sm:px-5 pt-3 pb-3.5">
             <div>
               <DimensionTitleRow index="07" title="风控信息" />
               <div className="overflow-x-auto">
@@ -675,7 +675,7 @@ export const CloudShieldReportSection: React.FC<{
                     {riskTags.map((item, idx) => (
                       <tr key={`tag-${item.name}-${item.time}`}>
                         {idx === 0 && (
-                          <td rowSpan={riskTags.length} className="py-1.5 pl-0 pr-2 font-semibold text-[#141413] align-middle whitespace-nowrap bg-[#ffffff]">
+                          <td rowSpan={riskTags.length} className="py-1.5 pl-0 pr-2 font-semibold text-[#141413] align-middle whitespace-nowrap bg-[#fcfcfb]">
                             风险标签
                           </td>
                         )}
@@ -687,7 +687,7 @@ export const CloudShieldReportSection: React.FC<{
                     {deductionRows.map((item, idx) => (
                       <tr key={`ded-${item.type}-${item.time}`}>
                         {idx === 0 && (
-                          <td rowSpan={deductionRows.length} className="py-1.5 pl-0 pr-2 font-semibold text-[#141413] align-middle border-t border-[#d6d3cc] whitespace-nowrap bg-[#ffffff]">
+                          <td rowSpan={deductionRows.length} className="py-1.5 pl-0 pr-2 font-semibold text-[#141413] align-middle border-t border-[#d6d3cc] whitespace-nowrap bg-[#fcfcfb]">
                             扣款记录
                           </td>
                         )}
@@ -706,7 +706,7 @@ export const CloudShieldReportSection: React.FC<{
                     {riskNotes.map((item, idx) => (
                       <tr key={`note-${item.note}-${item.time}`}>
                         {idx === 0 && (
-                          <td rowSpan={riskNotes.length} className="py-1.5 pl-0 pr-2 font-semibold text-[#141413] align-middle border-t border-[#d6d3cc] whitespace-nowrap bg-[#ffffff]">
+                          <td rowSpan={riskNotes.length} className="py-1.5 pl-0 pr-2 font-semibold text-[#141413] align-middle border-t border-[#d6d3cc] whitespace-nowrap bg-[#fcfcfb]">
                             重要备注
                           </td>
                         )}

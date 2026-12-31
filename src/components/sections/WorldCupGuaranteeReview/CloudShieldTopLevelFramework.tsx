@@ -284,8 +284,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               挂起
             </text>
 
-            {/* ==================== 节点：挂起 (x=928..966? No, x=914..968 -> wait: 挂起 x=924..968? No, adjust 通过/拒绝 x=992!) ==================== */}
-            {/* Re-align: line from 898 to 924 -> box x=924..968 -> 968? Let's place 挂起 at cx=940 (916..964)? No, arrow 898..914 would overlap label. Actually 898->920 with text at 909 works? Even cleaner: 挂起 center at x=940, 通过/拒绝 at x=986! */}
+            {/* ==================== 节点：挂起 (x=920..968, cy=186) ==================== */}
             <g>
               <rect x="920" y="158" width="48" height="56" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.25" />
               <text x="944" y="186" textAnchor="middle" dominantBaseline="central" fill="#1a365d" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
@@ -363,7 +362,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 转稽查组
               </text>
               <text x="1230" y="74" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
-                核实·罚/除
+                核实 · 罚 / 除
               </text>
             </g>
 
@@ -549,10 +548,10 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 >
                   {row.status}
                 </td>
-                <td className="text-[#52504c] align-middle whitespace-nowrap">
+                <td className="text-[#52504c] align-middle">
                   {highlightNumbers(row.before)}
                 </td>
-                <td className="text-[#141413] align-middle whitespace-nowrap">
+                <td className="text-[#141413] align-middle">
                   {highlightNumbers(row.now)}
                 </td>
               </tr>

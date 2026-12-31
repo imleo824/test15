@@ -319,13 +319,13 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             </div>
 
             <div className="border border-[#1a365d] bg-[#f6f8fb]/70 px-3.5 py-2.5 space-y-0.5">
-              <div className="font-bold text-[#1a365d]">67.0% 低风险 → 系统自动直出（单均 0.25 分）</div>
+              <div className="font-bold text-[#1a365d]">低风险 → 系统自动直出（单均 0.25 分）</div>
               <div className="text-[12.5px] text-[#52504c]">规则直连场馆核验放行，免人工排队</div>
             </div>
 
             <div className="border border-[#141413] bg-[#fcfcfb] p-3.5 space-y-3">
               <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#ebe8e1]">
-                <span className="font-bold text-[#141413]">33.0% 疑难/高危 → 五维动态匹配引擎</span>
+                <span className="font-bold text-[#141413]">疑难/高危 → 五维动态匹配引擎</span>
                 <span className="text-[12px] text-[#1a365d]">找到此刻最合适的人接单</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

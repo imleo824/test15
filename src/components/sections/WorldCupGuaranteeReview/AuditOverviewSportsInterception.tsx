@@ -14,15 +14,15 @@ interface RateShiftItem {
 }
 
 const SYSTEM_RATE_SHIFTS: RateShiftItem[] = [
-  { name: "B 系", q2: 6.61, q3: 6.69, deltaLabel: "+0.08%", positive: true },
-  { name: "Y 系", q2: 5.97, q3: 6.07, deltaLabel: "+0.10%", positive: true },
-  { name: "BW", q2: 5.89, q3: 6.01, deltaLabel: "+0.12%", positive: true },
+  { name: "B 系", q2: 6.61, q3: 6.69, deltaLabel: "+0.08", positive: true },
+  { name: "Y 系", q2: 5.97, q3: 6.07, deltaLabel: "+0.10", positive: true },
+  { name: "BW", q2: 5.89, q3: 6.01, deltaLabel: "+0.12", positive: true },
 ];
 
 const VENUE_RATE_SHIFTS: RateShiftItem[] = [
-  { name: "冠名场馆", q2: 6.59, q3: 6.70, deltaLabel: "+0.11%", positive: true },
-  { name: "IM 场馆", q2: 6.24, q3: 6.13, deltaLabel: "-0.11%", positive: false },
-  { name: "熊猫场馆", q2: 5.68, q3: 5.81, deltaLabel: "+0.13%", positive: true },
+  { name: "冠名场馆", q2: 6.59, q3: 6.70, deltaLabel: "+0.11", positive: true },
+  { name: "IM 场馆", q2: 6.24, q3: 6.13, deltaLabel: "-0.11", positive: false },
+  { name: "熊猫场馆", q2: 5.68, q3: 5.81, deltaLabel: "+0.13", positive: true },
 ];
 
 type SportsQuarterKey = "26 Q1" | "26 Q2" | "26 Q3" | "26 Q4";
@@ -125,11 +125,11 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         <h5 className="report-exhibit-title">{title}</h5>
         <div className="flex items-center gap-4 text-[13px] sm:text-[13.5px] text-[#52504c] tabular-nums">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full border border-[#66635e] bg-[#fcfcfb]" />
+            <span className="w-2.5 h-2.5 border border-[#66635e] bg-[#fcfcfb]" />
             <span>Q2</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#1a365d]" />
+            <span className="w-2.5 h-2.5 bg-[#1a365d]" />
             <span>Q3</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
@@ -163,12 +163,12 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                   style={{ left: `${leftPos}%`, width: `${widthPos}%` }}
                 />
                 <span
-                  className="absolute w-2.5 h-2.5 rounded-full border border-[#66635e] bg-[#fcfcfb] -translate-x-1/2"
+                  className="absolute w-2.5 h-2.5 border border-[#66635e] bg-[#fcfcfb] -translate-x-1/2"
                   style={{ left: `${q2Pos}%` }}
                   title={`Q2: ${item.q2.toFixed(2)}%`}
                 />
                 <span
-                  className={`absolute w-3 h-3 rounded-full -translate-x-1/2 ${
+                  className={`absolute w-2.5 h-2.5 -translate-x-1/2 ${
                     item.positive ? "bg-[#1a365d]" : "bg-[#52504c]"
                   }`}
                   style={{ left: `${q3Pos}%` }}
@@ -201,7 +201,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
           <span>6.4%</span>
           <span>6.9%</span>
         </div>
-        <div className="col-span-5 sm:col-span-4 text-right">Q2 → Q3 变动</div>
+        <div className="col-span-5 sm:col-span-4 text-right">Q2 → Q3 变动（百分点）</div>
       </div>
     </div>
   );
@@ -291,11 +291,11 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             <div className="text-[26px] sm:text-[30px] font-bold text-[#1a365d] leading-none tracking-tight">
               6.32%
             </div>
-            <div className="text-[13px] text-[#66635e]">较 Q3 -0.28%</div>
+            <div className="text-[13px] text-[#66635e]">较 Q3 -0.28 百分点</div>
           </div>
         </div>
         <p className="text-[15px] text-[#262523] leading-[1.72] pt-1">
-          {highlightNumbers("套利主要集中于盘口赔率差与小联赛；经批量排查并联动[[降额、降水、删单、扣款与禁用]]，Q2→Q3 各系别与场馆环比波动均控在 [[±0.13% 以内]]。综合体育拦截率于 Q3 触及峰值 6.60% 后，随 Q4 C+B 策略上线及赔率收口回落至 [[6.32%]]。")}
+          {highlightNumbers("套利主要集中于盘口赔率差与小联赛；经批量排查并联动[[降额、降水、删单、扣款与禁用]]，Q2→Q3 各系别与场馆环比波动均控在 [[±0.13 百分点以内]]。综合体育拦截率于 Q3 触及峰值 6.60% 后，随 Q4 C+B 策略上线及赔率收口回落至 [[6.32%]]。")}
         </p>
       </div>
 
@@ -583,7 +583,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
           </ReportTableFrame>
 
           <p className="text-[12.5px] text-[#66635e] leading-[1.6] tabular-nums">
-            注：26 Q3 为实绩明细；26 Q1、Q2、Q4 为参照 Q3 结构与季度趋势生成的参考数据，待替换为最新分季明细。
+            注：26 Q3 为实绩明细；26 Q1、Q2、Q4 为参照 Q3 结构与季度趋势生成的参考数据，待替换为最新分季明细。各分项因四舍五入可能与合计存在 0.01 尾差。
           </p>
         </div>
       </div>

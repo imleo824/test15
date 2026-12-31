@@ -379,8 +379,8 @@
      ========================================================================== */
 
   /* 核心短语仅以沉稳半粗黑墨呈现，全面去掉 AI 教科书式的蓝色下划线 */
-  .report-shell .report-core-underline,
-  .report-core-underline {
+  .report-shell .report-core-emphasis,
+  .report-core-emphasis {
     color: var(--report-ink-deep);
     font-weight: 700;
     display: inline;

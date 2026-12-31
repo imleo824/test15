@@ -115,7 +115,7 @@ export const IbcsSpanCalloutSvg: React.FC<IbcsSpanCalloutProps> = ({
         fontSize={fontSize}
         fontWeight={700}
         fontFamily="var(--font-sans, sans-serif)"
-        style={{ fontVariantNumeric: "tabular-nums" }}
+        className="tabular-nums"
       >
         {label}
       </text>

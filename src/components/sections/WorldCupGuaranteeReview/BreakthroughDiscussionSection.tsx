@@ -258,7 +258,7 @@ const discussionQuestions = [
     examples: [
       {
         outcome: "工单流转",
-        before: "红利、上标下标与会员禁用等高敏操作，原先靠 **TG 群反复报单**与口头核对。",
+        before: "红利、上标下标与会员禁用等高敏操作，原先靠 **外部群聊反复报单**与口头核对。",
         after: "已全部转入后台工单分级审批，通过后自动执行并 100% 留痕。",
       },
       {
@@ -304,7 +304,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
 
           {/* 桌面端：四列分组矩阵（关联角色作为标签并入观察维度列） */}
           <div className="hidden md:block overflow-x-auto">
-            <table className="w-full border-collapse text-left text-[14.5px] tabular-nums">
+            <table className="w-full min-w-[880px] border-collapse text-left text-[14.5px] tabular-nums">
               <thead>
                 <tr className="border-b border-[#141413] text-[13px] font-semibold text-[#52504c]">
                   <th className="py-3 pl-0 pr-3 w-[10%] whitespace-nowrap">观察维度</th>
@@ -524,7 +524,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
             <p className="text-[13.5px] text-[#52504c] leading-[1.68]">
               <span className="font-bold text-[#1a365d] mr-1">观察：</span>
               {highlightNumbers(
-                "实际运行中，不少表面看似合理的规则为落地闭环，常牵动前中后台协同承接，**最终可能出现几十上百人围绕同一套规则运转的情况**。若规则本身**无正向增益甚至净损益为负**，首要评估的是**其是否应当存在**——剔除无增益规则或精简前置流程后，下游配套与沟通投入也有望同步缩减，实际效果待共同验证。"
+                "实际运行中，不少表面看似合理的规则为落地闭环，常牵动前中后台协同承接，**最终可能形成数十至百人规模协同依赖同一套规则的局面**。若规则本身**无正向增益甚至净损益为负**，首要评估的是**其是否应当存在**——剔除无增益规则或精简前置流程后，下游配套与沟通投入也有望同步缩减，实际效果待共同验证。"
               )}
             </p>
           </div>
@@ -780,7 +780,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="text-[14px] font-bold text-[#141413]">
-                  业务流程处理优先级评估
+                  职能侧处理优先级规则 · 依序评估，最差才落入人工
                 </span>
               </div>
               <p className="text-[13.5px] text-[#52504c] leading-[1.68]">
@@ -914,7 +914,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                               key={example.before}
                               className={`border border-t-2 px-3 py-2.5 bg-[#f5f3ef] flex flex-col justify-between gap-1.5 text-[12.5px] leading-[1.58] ${
                                 isSystem
-                                  ? "border-[#c8d4e3] border-t-[#1a365d]"
+                                  ? "border-[#d6dde8] border-t-[#1a365d]"
                                   : isWorkflow
                                     ? "border-[#d6d3cc] border-t-[#52504c]"
                                     : "border-[#d6d3cc] border-t-[#141413]"

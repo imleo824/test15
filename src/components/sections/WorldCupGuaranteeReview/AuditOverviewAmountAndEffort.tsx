@@ -325,6 +325,9 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
             <ReportChartLegend
               compact
               items={[
+                { label: "基线（Q1–Q2）", color: ibcsColors.baseline },
+                { label: "季度值（Q3 峰期）", color: ibcsColors.peak },
+                { label: "期末值（Q4 现状）", color: ibcsColors.actual },
                 { label: "人工单均时长（分）", color: chartSeriesColors.trend, shape: "line" },
                 { label: "人工差错率（%）", color: chartSeriesColors.secondary, shape: "line" },
               ]}
@@ -400,7 +403,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                       <div className="flex items-center justify-between gap-5">
                         <span className="text-[#52504c]">人工审单量</span>
                         <span className="font-semibold text-[#141413]">
-                          {row.volume.toFixed(2)} w 单
+                          {row.volume.toFixed(2)} 万单
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-5">

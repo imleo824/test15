@@ -20,7 +20,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
             "先确立「[[质效优先、系统主导、平台安全、体系沉淀]]」四项理念转向，再对照全年关键指标与外部难度检验落地成色。"
           )}
         >
-          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">0.0</span>年度总结
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.88em] align-[0.03em] leading-none">0.0</span>年度总结
         </ChapterTitle>
         <AnnualSummarySection />
       </section>
@@ -57,43 +57,31 @@ export const WorldCupGuaranteeReview: React.FC = () => {
             />
           }
         >
-          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">1.0</span>组织升级
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.88em] align-[0.03em] leading-none">1.0</span>组织升级
         </ChapterTitle>
         <PersonnelDistribution />
       </section>
 
       {/* 2.0 会员云盾审核 */}
       <section id="section-2.0" className="report-chapter-block scroll-mt-18">
-        <ChapterTitle
-          lead={highlightNumbers(
-            "面向高并发提款审单场景，重构「[[预警—机审—派单—初审—复审—复盘]]」六步全线上闭环，实现低风险直出与高风险精细核验。"
-          )}
-        >
-          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">2.0</span>会员云盾
+        <ChapterTitle>
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.88em] align-[0.03em] leading-none">2.0</span>会员云盾
         </ChapterTitle>
         <SystemAuditEvolutionSection />
       </section>
 
       {/* 3.0 代理云盾审核 */}
       <section id="section-3.0" className="report-chapter-block scroll-mt-18">
-        <ChapterTitle
-          lead={highlightNumbers(
-            "围绕代理佣金审核的[[随机派单、五维机审、线上直录与偏差复审]]推进系统化改造，并针对隐蔽打负场景开展专项建模。"
-          )}
-        >
-          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">3.0</span>代理云盾
+        <ChapterTitle>
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.88em] align-[0.03em] leading-none">3.0</span>代理云盾
         </ChapterTitle>
         <AgentCloudShieldSection />
       </section>
 
       {/* 4.0 信息安全 */}
       <section id="section-4.0" className="report-chapter-block scroll-mt-18">
-        <ChapterTitle
-          lead={highlightNumbers(
-            "跳出单一审单环节限制，沿 [[L0 源头控制、L1 信息管理、L2 流转管控、L3 独立监督]]四层架构推进平台级信息安全治理。"
-          )}
-        >
-          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">4.0</span>信息安全
+        <ChapterTitle>
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.88em] align-[0.03em] leading-none">4.0</span>信息安全
         </ChapterTitle>
         <SafetyComplianceSection />
       </section>
@@ -125,7 +113,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
             />
           }
         >
-          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">5.0</span>年度计划
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.88em] align-[0.03em] leading-none">5.0</span>年度计划
         </ChapterTitle>
         <FuturePlansSection />
       </section>
@@ -144,7 +132,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
             </p>
           }
         >
-          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans">6.0</span>潜在风险
+          <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.88em] align-[0.03em] leading-none">6.0</span>潜在风险
         </ChapterTitle>
         <BreakthroughDiscussionSection />
       </section>

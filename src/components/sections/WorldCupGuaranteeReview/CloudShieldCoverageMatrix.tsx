@@ -373,7 +373,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             },
             {
               label: "直出占比提高",
-              text: `系统直出占比持续提升，近期达 [[${SYSTEM_RELEASE.currentPct}]]，目标按 27 Q1 ${SYSTEM_RELEASE.q1TargetPct} → Q2 ${SYSTEM_RELEASE.q2TargetPct} → Q3 ${SYSTEM_RELEASE.q3TargetPct} 推进。`,
+              text: `系统直出占比持续提升，近期达 [[${SYSTEM_RELEASE.currentPct}]]，目标按 27 Q1 ${SYSTEM_RELEASE.q1TargetPct} → Q2 ${SYSTEM_RELEASE.q2TargetPct} → Q3 ${SYSTEM_RELEASE.q3TargetPct} 推进（27 Q4 巩固）。`,
             },
           ],
         }}

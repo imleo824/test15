@@ -77,7 +77,7 @@ const dimensions: DimensionBlock[] = [
   {
     index: "02",
     title: "时长",
-    statusLabel: "向好",
+    statusLabel: "单均向好",
     metrics: [
       {
         metricName: "单均时长",
@@ -274,7 +274,7 @@ const TrendSparkline: React.FC<{
   const deltaAreaPath = `${linePath} L ${points[3].x.toFixed(1)} ${q1BaselineY.toFixed(1)} L ${points[0].x.toFixed(1)} ${q1BaselineY.toFixed(1)} Z`;
 
   const strokeColor = isOverallGood ? "#1a365d" : "#66635e";
-  const fillColor = isOverallGood ? "rgba(26, 54, 93, 0.14)" : "rgba(124, 120, 112, 0.1)";
+  const fillColor = isOverallGood ? "rgba(26, 54, 93, 0.14)" : "rgba(102, 99, 94, 0.1)";
   const formatVal = (n: number) =>
     Number.isInteger(n) ? n.toLocaleString("en-US") : String(n);
 
@@ -526,7 +526,7 @@ const coreConcepts: ConceptShiftItem[] = [
       },
     ],
     nowPractice:
-      "体系思维的本质就是沉淀[[风控资产]]——从根源架构着手，把治理经验转化为可量化、可复用的[[流程规则、风控参数与系统能力]]。",
+      "体系思维的本质就是——从根源架构着手，把治理经验转化为可量化、可复用的[[流程规则、风控参数与系统能力]]。",
   },
 ];
 
@@ -617,7 +617,7 @@ export const AnnualSummarySection: React.FC = () => {
                         />
                         <svg
                           viewBox="0 0 12 30"
-                          className="w-3 h-7.5 my-1 overflow-visible shrink-0"
+                          className="w-3 h-[30px] my-1 overflow-visible shrink-0"
                           aria-hidden="true"
                         >
                           <line
@@ -729,7 +729,7 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-2.5">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-            {highlightNumbers("在高体量、多站点、场馆嵌套及多轨红利叠加环境下，依托 Q4 云盾系统运行，实现了[[减员情况下人效、时长与质量仍同步改善]]，同时沉淀[[流程规则与风控参数资产]]。")}
+            {highlightNumbers("在高体量、多站点、场馆嵌套及多轨红利叠加环境下，依托 Q4 云盾系统运行，实现了[[减员情况下人效、单均时长与质量同步改善]]（人工均长因疑难单集中而小幅拉长），同时沉淀[[流程规则与风控参数资产]]。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
             {highlightNumbers("注：后续仍需[[持续末位淘汰]]、[[出款前复审]]与[[统一审核流程]]，压降[[人工差错率]]。")}
@@ -794,7 +794,7 @@ export const AnnualSummarySection: React.FC = () => {
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[10%]">
                     <span>绝对变化</span>
                     <span className="block text-[12px] font-medium text-[#66635e] leading-tight mt-0.5">
-                      差值 / %
+                      差值 / 百分点
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[9%]">
@@ -992,7 +992,7 @@ export const AnnualSummarySection: React.FC = () => {
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">质量口径</dt>
               <dd className="text-[#52504c]">
-                {highlightNumbers("单位：% / bw。按系统与人工合并全口径统计。")}
+                {highlightNumbers("单位：% / bw。按系统与人工合并全口径统计；绝对变化中比例差值以百分点计，相对幅度为变化比率。")}
               </dd>
             </div>
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">

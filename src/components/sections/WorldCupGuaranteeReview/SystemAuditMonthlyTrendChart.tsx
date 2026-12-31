@@ -447,7 +447,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               label: "当前进步",
               tone: "accent",
               content: highlightNumbers(
-                `系统直出由前期基线 49.0% 经 Q4 云盾启动（62.6%，+13.6%）升至近期 [[${SYSTEM_RELEASE.currentPct}]]，累计净增 [[+18.0%]]（增幅 [[+36.7%]]）。`
+                `系统直出由前期基线 49.0% 经 Q4 云盾启动（62.6%，+13.6 百分点）升至近期 [[${SYSTEM_RELEASE.currentPct}]]，累计净增 [[+18.0 个百分点]]（增幅 [[+36.7%]]）。`
               ),
             },
             {
@@ -455,7 +455,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               label: "质效同步",
               tone: "accent",
               content: highlightNumbers(
-                "直出提速的同时，系统差错率由 26 Q1 的 0.217% 经 Q4（0.068%）进一步降至近期的 0.064%，累计压降 [[-0.153%]]（[[-70.5%]]），实现「提量降错」同步向好。"
+                "直出提速的同时，系统差错率由 26 Q1 的 0.217% 经 Q4（0.068%）进一步降至近期的 0.064%，累计压降 [[0.153 个百分点]]（[[-70.5%]]），实现「提量降错」同步向好。"
               ),
             },
             {
@@ -466,14 +466,14 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 <div className="space-y-2">
                   <p>
                     {highlightNumbers(
-                      `27 Q1–Q3 直出目标按 [[${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}]]（较近期再增 [[+13.0%]] / +19.4%）推进，差错率每季再降 10% 至 [[${SYSTEM_RELEASE.q3SysErrPct}]]（较近期 -0.017% / -26.6%）；[[越往后每提升 1%，难度呈指数级上升且漏放风险极高]]，须依托周抽检严格控险。后续增量（按理想极限估算）主要来自三项：`
+                      `27 Q1–Q3 直出目标按 [[${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}]]（较近期再增 [[+13.0 个百分点]] / +19.4%）推进（27 Q4 转入目标巩固），差错率每季再降 10% 至 [[${SYSTEM_RELEASE.q3SysErrPct}]]（较近期 -0.017 个百分点 / -26.6%）；[[越往后每提升 1 个百分点，难度呈指数级上升且漏放风险极高]]，须依托周抽检严格控险。后续增量（按理想极限估算）主要来自三项：`
                     )}
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-4 pt-2 border-t border-[#ebe8e1]">
                     <div className="space-y-0.5">
                       <div className="flex items-baseline justify-between gap-2 text-[13px] font-semibold text-[#141413]">
-                        <span>1. 策略优化</span>
-                        <span className="text-[#1a365d] tabular-nums">极限约 +5.0%</span>
+                        <span><span className="text-[#1a365d] tabular-nums mr-1.5">01</span>策略优化</span>
+                        <span className="text-[#1a365d] tabular-nums">极限约 +5.0 百分点</span>
                       </div>
                       <p className="text-[12.5px] text-[#52504c] leading-[1.5]">
                         精调拦截精度、减少正常单误拦，释放直出空间。
@@ -481,8 +481,8 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                     </div>
                     <div className="space-y-0.5">
                       <div className="flex items-baseline justify-between gap-2 text-[13px] font-semibold text-[#141413]">
-                        <span>2. 标签清理</span>
-                        <span className="text-[#1a365d] tabular-nums">极限约 +5.0%</span>
+                        <span><span className="text-[#1a365d] tabular-nums mr-1.5">02</span>标签清理</span>
+                        <span className="text-[#1a365d] tabular-nums">极限约 +5.0 百分点</span>
                       </div>
                       <p className="text-[12.5px] text-[#52504c] leading-[1.5]">
                         排查并清理陈旧历史标签，减少无效拦截。
@@ -490,8 +490,8 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                     </div>
                     <div className="space-y-0.5">
                       <div className="flex items-baseline justify-between gap-2 text-[13px] font-semibold text-[#141413]">
-                        <span>3. 关联清理</span>
-                        <span className="text-[#1a365d] tabular-nums">极限约 +5.0%</span>
+                        <span><span className="text-[#1a365d] tabular-nums mr-1.5">03</span>关联清理</span>
+                        <span className="text-[#1a365d] tabular-nums">极限约 +5.0 百分点</span>
                       </div>
                       <p className="text-[12.5px] text-[#52504c] leading-[1.5]">
                         清理跨站多账号冗余关联链路，释放可直出单量。
@@ -511,8 +511,8 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               compact
               items={[
                 { label: "基线（前期）", color: ibcsColors.baseline },
-                { label: "季度值（阶段）", color: STAGE_BAR_COLOR },
-                { label: "期末值（近期）", color: RECENT_BAR_COLOR },
+                { label: "中间阶段（26 Q4）", color: STAGE_BAR_COLOR },
+                { label: "当前实绩（近期）", color: RECENT_BAR_COLOR },
                 { label: "目标值（27 计划）", color: "#1a365d", shape: "target" },
                 { label: "系统直出走势 ↗", color: "#1a365d", shape: "line" },
                 { label: "系统差错率（%）↘", color: "#141413", shape: "line" },

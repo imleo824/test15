@@ -71,7 +71,7 @@ const AGENT_QUARTERLY_DATA = [
     reward1_pct: "22.57%",
     sprint_amt: "590.0",
     sprint_pct: "33.28%",
-    other_amt: "-",
+    other_amt: "—",
     other_pct: "0.00%",
     commission: 2472.8,
     head: 193.0,
@@ -93,7 +93,7 @@ const AGENT_QUARTERLY_DATA = [
     reward1_pct: "30.30%",
     sprint_amt: "445.4",
     sprint_pct: "25.12%",
-    other_amt: "-",
+    other_amt: "—",
     other_pct: "0.00%",
     commission: 3922.0,
     head: 625.8,
@@ -339,7 +339,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
 
       <div className="report-module-stack">
         <ReportSubmoduleHeader
-          title="季度明细"
+          title="附表 · 季度明细"
           rightContent="单位：w（万元）"
         />
         <div>

@@ -9,7 +9,7 @@ export const ReportEndCover: React.FC = () => {
     >
       {/* 顶部栏：呼应封面页头比例 */}
       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 text-[12.5px] sm:text-[13.5px] text-[#52504c] tabular-nums">
-        <span className="font-display text-[15px] sm:text-[16px] font-bold tracking-[0.02em] text-[#141413]">
+        <span className="font-sans text-[14.5px] sm:text-[15.5px] font-bold tracking-[0.01em] text-[#141413]">
           {FA.reportTitle}
         </span>
         <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1">
@@ -28,7 +28,7 @@ export const ReportEndCover: React.FC = () => {
         <h2 className="report-end-title">感谢审阅</h2>
         <div aria-hidden="true" className="w-12 h-[1px] bg-[#1a365d] mt-6 sm:mt-8 mb-6 sm:mb-7" />
         <p className="text-[16px] sm:text-[18px] text-[#262523] leading-[1.72]">
-          感谢各协同部门配合，特别鸣谢<strong className="font-bold text-[#141413]">技术团队</strong>的大力支持。
+          感谢各协同部门配合，以及<strong className="font-bold text-[#141413]">技术团队</strong>的支持。
         </p>
       </div>
 

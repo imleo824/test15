@@ -1,5 +1,4 @@
 import React from "react";
-import { ReportBubbleList } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 import { ASSETS } from "./reportMetrics";
 
@@ -60,29 +59,6 @@ const governancePillars = [
     index: "04",
     name: "数据准确性",
     detail: "修正算法偏差与人工错记，[[校对规则边界]]，减少误判",
-  },
-];
-
-const confidentialityNotes = [
-  {
-    id: "01",
-    title: "最小范围知晓",
-    desc: "规则严控知晓范围，[[禁止外传]]并存档。",
-  },
-  {
-    id: "02",
-    title: "四段权限隔离",
-    desc: "规则与权重分值分段管控，[[单人无法掌握全貌]]。",
-  },
-  {
-    id: "03",
-    title: "参数每周微调",
-    desc: "对照每周复盘结论，[[动态微调参数]]。",
-  },
-  {
-    id: "04",
-    title: "规则动态更新",
-    desc: "跟踪新型套利手法，按周[[迭代更新规则]]。",
   },
 ];
 
@@ -165,7 +141,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr] gap-2.5 lg:gap-1 items-stretch">
               {processNodes.map((node, idx) => (
                 <React.Fragment key={node.step}>
-                  <div className="bg-[#fcfcfb] border border-[#c8d4e3] border-t border-t-[#1a365d] px-2.5 xl:px-3 py-3 flex flex-col justify-center items-start min-w-0">
+                  <div className="bg-[#fcfcfb] border border-[#d6dde8] border-t border-t-[#1a365d] px-2.5 xl:px-3 py-3 flex flex-col justify-center items-start min-w-0">
                     <span className="text-[12px] font-bold text-[#1a365d] leading-none">
                       {node.step}
                     </span>
@@ -218,7 +194,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
                     key={item.ref}
                     className={`border border-t-2 p-3.5 flex flex-col gap-2.5 min-w-0 ${
                       isCore
-                        ? "bg-[#f6f8fb] border-[#c8d4e3] border-t-[#1a365d]"
+                        ? "bg-[#f6f8fb] border-[#d6dde8] border-t-[#1a365d]"
                         : "bg-[#f5f3ef] border-[#d6d3cc] border-t-[#141413]"
                     }`}
                   >
@@ -311,26 +287,6 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           </div>
         </div>
       </div>
-      </div>
-
-      {/* 体系规则保密与动态校准机制：位于云盾审核三层架构下方 */}
-      <div className="space-y-2.5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <span className="text-[15.5px] font-bold text-[#141413] tracking-tight">
-            云盾安全保障 · 规则保密与动态调整
-          </span>
-        </div>
-
-        <ReportBubbleList
-          compact
-          labelWidthClass="sm:grid-cols-[140px_minmax(0,1fr)]"
-          items={confidentialityNotes.map((item) => ({
-            code: item.id,
-            label: item.title,
-            tone: "accent" as const,
-            content: highlightNumbers(item.desc),
-          }))}
-        />
       </div>
     </div>
   );

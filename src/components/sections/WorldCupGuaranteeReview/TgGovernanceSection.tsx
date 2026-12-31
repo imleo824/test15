@@ -205,7 +205,7 @@ export const TgGovernanceSection: React.FC = () => {
                       {item.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[12px] font-medium px-1.5 py-0.5 border border-[#c8d4e3] bg-[#fcfcfb] text-[#52504c] leading-none whitespace-nowrap"
+                          className="text-[12px] font-medium px-1.5 py-0.5 border border-[#d6dde8] bg-[#fcfcfb] text-[#52504c] leading-none whitespace-nowrap"
                         >
                           {tag}
                         </span>

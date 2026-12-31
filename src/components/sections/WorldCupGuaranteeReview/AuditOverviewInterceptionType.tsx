@@ -308,7 +308,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
               <div className="flex w-full h-2.5 overflow-hidden bg-[#eeebe4]">
                 <div style={{ width: "46.60%" }} className="bg-[#1a365d]" title="体育类 46.60%" />
                 <div style={{ width: "21.25%" }} className="bg-[#141413]" title="其他类 21.25%" />
-                <div style={{ width: "19.67%" }} className="bg-[#52504c]" title="代理类 19.67%" />
+                <div style={{ width: "19.66%" }} className="bg-[#52504c]" title="代理类 19.67%" />
                 <div style={{ width: "12.49%" }} className="bg-[#c7c4bc]" title="红利类 12.49%" />
               </div>
 
@@ -342,7 +342,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           </div>
 
           <p className="text-[14.5px] text-[#52504c] leading-[1.68]">
-            {highlightNumbers("8 站占 Q3 代理拦截 [[36.31%]]，红利类以首存与投注豪礼为主（64%）；Q4 降至 2.476 e，Top 3 集中度稳在 [[58% 左右]]。")}
+            {highlightNumbers("8 站占 Q3 代理拦截 [[36.31%]]，红利类以首存与投注豪礼为主（64%）；Q4 降至 24,760 w，Top 3 集中度稳在 [[58% 左右]]。")}
           </p>
         </div>
       </div>
@@ -448,7 +448,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           </table>
           </ReportTableFrame>
           <p className="text-[12.5px] sm:text-[13px] text-[#66635e] leading-[1.6]">
-            注：Q1、Q4 分站点数据待补充；当前各类型拆分暂按 Q3 口径列示，后续可同步切换为 Q1–Q4 完整数据。
+            注：Q1、Q4 分站点数据待补充；当前各类型拆分暂按 Q3 口径列示，后续可同步切换为 Q1–Q4 完整数据。各分项占比因四舍五入可能与合计存在 0.01 尾差。
           </p>
         </div>
       </div>
