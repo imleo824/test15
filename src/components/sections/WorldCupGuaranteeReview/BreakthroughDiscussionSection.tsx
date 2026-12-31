@@ -13,10 +13,11 @@ interface RiskObservationRow {
   dimensionTitle: string;
   relatedRole?: string;
   accentGroup?: boolean;
-  subDimension: string;
-  subTag: string;
-  observation: string;
-  potentialImpact: string;
+  subDimension?: string;
+  subTag?: string;
+  observation?: string;
+  potentialImpact?: string;
+  summaryNote?: string;
 }
 
 const riskObservationRows: RiskObservationRow[] = [
@@ -68,7 +69,7 @@ const riskObservationRows: RiskObservationRow[] = [
     observation:
       "部分规则与业务事项需要客户、客服、运营及风控、财务**多方重复沟通核对**，且涉及多地团队配套。",
     potentialImpact:
-      "**跨环节协调及场地管理等综合成本**同步走高，且此类隐性投入**带来的业务增益有限，ROI 偏低**。",
+      "需大量人力承接，推高**人力及场地管理等综合成本**且 ROI 偏低；极端迁场或无法现场办公时，更存**业务短期断层风险**。",
   },
   {
     groupId: "cost",
@@ -88,12 +89,7 @@ const riskObservationRows: RiskObservationRow[] = [
     dimensionTitle: "损失",
     relatedRole: "风控来兜底",
     accentGroup: true,
-    subDimension: "刷量与套利风险",
-    subTag: "异常损耗与口径",
-    observation:
-      "日常审核中仍持续发现**业绩刷量与异常套利行为**，相关常规拦截与防控机制详见 2.0–5.0 章节。",
-    potentialImpact:
-      "部分表面流水与业绩可能包含无效增量，容易使**经营评价与实际净贡献口径**产生一定偏差。",
+    summaryNote: "风控年度计划已设定具体目标来**持续止损**。",
   },
 ];
 
@@ -312,9 +308,9 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               <thead>
                 <tr className="border-b border-[#141413] text-[13px] font-semibold text-[#52504c]">
                   <th className="py-3 pl-0 pr-3 w-[10%] whitespace-nowrap">观察维度</th>
-                  <th className="py-3 px-3 w-[17%]">细分维度</th>
-                  <th className="py-3 px-4 w-[38%]">现象说明</th>
-                  <th className="py-3 pl-4 pr-0 w-[35%]">潜在影响</th>
+                  <th className="py-3 px-3 w-[16%]">细分维度</th>
+                  <th className="py-3 px-4 w-[36%]">现象说明</th>
+                  <th className="py-3 pl-4 pr-0 w-[38%]">潜在影响</th>
                 </tr>
               </thead>
               <tbody>
@@ -323,7 +319,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                   const isFirst = idx === 0;
                   return (
                     <tr
-                      key={`${row.groupId}-${row.subDimension}`}
+                      key={`${row.groupId}-${row.subDimension ?? idx}`}
                       className={
                         isGroupStart && !isFirst
                           ? "border-t border-[#141413]"
@@ -359,24 +355,35 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                         </td>
                       )}
 
-                      <td className="py-4 px-3 align-top">
-                        <div className="space-y-1">
-                          <div className="text-[15px] font-bold text-[#141413] leading-snug">
-                            {row.subDimension}
-                          </div>
-                          <div className="text-[12.5px] font-medium text-[#66635e]">
-                            {row.subTag}
-                          </div>
-                        </div>
-                      </td>
+                      {row.summaryNote ? (
+                        <td
+                          colSpan={3}
+                          className="py-4 pl-3 pr-0 align-middle text-[#262523] leading-[1.68]"
+                        >
+                          {highlightNumbers(row.summaryNote)}
+                        </td>
+                      ) : (
+                        <>
+                          <td className="py-4 px-3 align-top">
+                            <div className="space-y-1">
+                              <div className="text-[15px] font-bold text-[#141413] leading-snug">
+                                {row.subDimension}
+                              </div>
+                              <div className="text-[12.5px] font-medium text-[#66635e]">
+                                {row.subTag}
+                              </div>
+                            </div>
+                          </td>
 
-                      <td className="py-4 px-4 align-top text-[#262523] leading-[1.68]">
-                        {highlightNumbers(row.observation)}
-                      </td>
+                          <td className="py-4 px-4 align-top text-[#262523] leading-[1.68]">
+                            {highlightNumbers(row.observation ?? "")}
+                          </td>
 
-                      <td className="py-4 pl-4 pr-0 align-top text-[#262523] leading-[1.68]">
-                        {highlightNumbers(row.potentialImpact)}
-                      </td>
+                          <td className="py-4 pl-4 pr-0 align-top text-[#262523] leading-[1.68]">
+                            {highlightNumbers(row.potentialImpact ?? "")}
+                          </td>
+                        </>
+                      )}
                     </tr>
                   );
                 })}
@@ -408,28 +415,39 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                 </div>
 
                 <div className="divide-y divide-[#ebe8e1] border-t border-[#ebe8e1]">
-                  {group.items.map((item) => (
-                    <div key={item.subDimension} className="py-3.5 space-y-2 text-[14px] leading-[1.66]">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-[15px] font-bold text-[#141413]">
-                          {item.subDimension}
-                        </span>
-                        <span className="text-[12.5px] font-medium text-[#66635e]">
-                          {item.subTag}
-                        </span>
-                      </div>
-                      <div className="space-y-1.5">
-                        <div>
-                          <span className="font-bold text-[#52504c] mr-1.5">观察：</span>
-                          <span className="text-[#262523]">{highlightNumbers(item.observation)}</span>
-                        </div>
-                        <div>
-                          <span className="font-bold text-[#52504c] mr-1.5">可能影响：</span>
-                          <span className="text-[#262523]">
-                            {highlightNumbers(item.potentialImpact)}
-                          </span>
-                        </div>
-                      </div>
+                  {group.items.map((item, itemIdx) => (
+                    <div
+                      key={item.subDimension ?? `${group.groupId}-${itemIdx}`}
+                      className="py-3.5 space-y-2 text-[14px] leading-[1.66]"
+                    >
+                      {item.summaryNote ? (
+                        <div className="text-[#262523]">{highlightNumbers(item.summaryNote)}</div>
+                      ) : (
+                        <>
+                          <div className="flex items-baseline justify-between gap-2">
+                            <span className="text-[15px] font-bold text-[#141413]">
+                              {item.subDimension}
+                            </span>
+                            <span className="text-[12.5px] font-medium text-[#66635e]">
+                              {item.subTag}
+                            </span>
+                          </div>
+                          <div className="space-y-1.5">
+                            <div>
+                              <span className="font-bold text-[#52504c] mr-1.5">观察：</span>
+                              <span className="text-[#262523]">
+                                {highlightNumbers(item.observation ?? "")}
+                              </span>
+                            </div>
+                            <div>
+                              <span className="font-bold text-[#52504c] mr-1.5">可能影响：</span>
+                              <span className="text-[#262523]">
+                                {highlightNumbers(item.potentialImpact ?? "")}
+                              </span>
+                            </div>
+                          </div>
+                        </>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -439,13 +457,11 @@ export const BreakthroughDiscussionSection: React.FC = () => {
         </div>
       </div>
 
-      {/* 独立承上启下高亮块：为什么聚焦综合成本 */}
+      {/* 独立承上启下高亮块 */}
       <div className="my-1 border-l-[3px] border-[#1a365d] bg-[#fcfcfb] pl-5 sm:pl-6 py-2.5 space-y-3">
-        <div className="text-[12.5px] font-bold tracking-[0.04em] text-[#1a365d]">
-          为什么聚焦综合成本
-        </div>
-        <p className="text-[16px] sm:text-[17.5px] font-bold text-[#141413] leading-[1.58]">
-          {highlightNumbers("业务增量与回暖周期均具有不确定性，但成本是刚性且持续的——针对成本做出合理优化，就能及时兑现实际价值。")}
+        <p className="text-[16px] sm:text-[17.5px] font-bold text-[#141413] leading-[1.6]">
+          业务增量与回暖周期均具有不确定性，但成本是刚性且持续的——针对成本做出合理优化，就能及时兑现实际价值。因此，长期有效的方式是
+          <span className="text-[#1a365d]">先聚焦降本增效，同步等待市场回暖</span>。
         </p>
         <ReportBubbleList
           items={[
@@ -455,7 +471,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               tone: "accent",
               content: (
                 <>
-                  内部本身存在较多<strong className="font-bold text-[#141413]">冗余业务流程</strong>，具备直接优化空间。
+                  内部本身存在较多<strong className="font-bold text-[#141413]">冗余业务流程</strong>，具备优化空间。
                 </>
               ),
             },
@@ -465,7 +481,21 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               tone: "accent",
               content: (
                 <>
-                  横向行业对比客观看，整体<strong className="font-bold text-[#141413]">人效水平</strong>具有提升空间。
+                  行业横向对比看，整体<strong className="font-bold text-[#141413]">人效水平</strong>具有提升空间。
+                </>
+              ),
+            },
+            {
+              code: "03",
+              label: "工作形态",
+              tone: "accent",
+              content: (
+                <>
+                  客观看，未来工作形式可能趋向
+                  <strong className="font-bold text-[#141413]">分散、远程或阶段性切换</strong>
+                  ；若人员规模依然偏大，不仅带来
+                  <strong className="font-bold text-[#141413]">较高综合成本与运行风险</strong>，也对
+                  <strong className="font-bold text-[#141413]">组织管理能力提出更高要求</strong>。
                 </>
               ),
             },
