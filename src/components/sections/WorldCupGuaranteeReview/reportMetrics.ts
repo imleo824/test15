@@ -110,10 +110,11 @@ export const ASSETS = {
 
 export const SECURITY_METRICS = {
   l2RedundantGroups: "20+ 个",
-  l2TotalWorkflows: 11,
-  l2TicketCount: 7,
+  l2TotalWorkflows: 12,
   l2CancelCount: 3,
-  l2AutoUnlockCount: 1,
+  l2AutoSystemCount: 3,
+  l2TicketCount: 6,
+  l2ManualFallbackCount: 0,
   exportQ2: 55017,
   exportQ3: 43087,
   exportQ4: 38400,

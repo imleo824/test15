@@ -61,8 +61,8 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       },
       {
         ref: "02",
-        name: "页面权限调整",
-        detail: "梳理各页面权限配置，[[补缺失、收多余]]，保留专岗并全程记日志。",
+        name: "角色权限清理",
+        detail: "重新评估历史已授权角色权限，[[取消非必要授权]]，保留专岗并全程记日志。",
       },
       {
         ref: "03",
@@ -88,8 +88,8 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       },
       {
         ref: "02",
-        name: "高敏转后台工单",
-        detail: `${SECURITY_METRICS.l2TotalWorkflows} 项线下流程全治理：[[${SECURITY_METRICS.l2TicketCount} 项高敏]]转后台工单，${SECURITY_METRICS.l2CancelCount} 项取消、${SECURITY_METRICS.l2AutoUnlockCount} 项自动解锁。`,
+        name: "按优先级分级治理",
+        detail: `${SECURITY_METRICS.l2TotalWorkflows} 项线下流程全治理：[[${SECURITY_METRICS.l2CancelCount} 项取消]]、${SECURITY_METRICS.l2AutoSystemCount} 项系统直办、${SECURITY_METRICS.l2TicketCount} 项转工单。`,
         isCore: true,
       },
     ],

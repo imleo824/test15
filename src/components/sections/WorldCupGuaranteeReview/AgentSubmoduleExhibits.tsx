@@ -395,7 +395,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
             <path d="M 544 85 H 596 V 53 H 647" fill="none" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
             <polygon points="644,49.5 652,53 644,56.5" fill="#1a365d" />
             <text x="622" y="44" textAnchor="middle" fill="#1a365d" fontSize="12" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-              高危却被人放行
+              异常审核
             </text>
             <rect x="652" y="22" width="304" height="62" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" strokeDasharray="5 3" />
             <text x="804" y="48" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">

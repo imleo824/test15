@@ -294,14 +294,12 @@ export const AuditOverviewInterceptionType: React.FC = () => {
 
         <div className="min-w-0 bg-transparent py-5 flex flex-col justify-between gap-5 tabular-nums">
           <div className="space-y-4">
-            <div className="pb-3.5 border-b border-[#ebe8e1]">
-              <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
-                <strong className="text-[28px] sm:text-[32px] font-bold text-[#1a365d] leading-none">
-                  29,765.92 w
-                </strong>
-                <span className="text-[15px] font-semibold text-[#141413]">+9.30%</span>
-                <span className="text-[14px] text-[#52504c]">净增 +2,532.45 w</span>
-              </div>           
+            <div className="pb-4 border-b border-[#ebe8e1] space-y-2">
+              <div className="text-[13.5px] font-medium text-[#52504c]">Q3 拦截总额</div>
+              <div className="text-[26px] sm:text-[30px] font-bold text-[#1a365d] leading-none tracking-tight">
+                29,765.92 w
+              </div>
+              <div className="text-[13px] text-[#66635e]">较 Q2 +9.30%（+2,532.45 w）</div>
             </div>
 
             <div className="space-y-3">

@@ -24,7 +24,7 @@ const safetyProblems: ConciseStageBlock = {
     },
     {
       label: "信息分散且半脱敏外露",
-      text: "[[敏感信息分散]]在多系统且权限失当，部分字段半脱敏外露。",
+      text: "[[敏感信息分散]]在多系统且历史授权冗余，部分字段半脱敏外露。",
     },
     {
       label: "线下群易泄露难留痕",
@@ -60,14 +60,14 @@ const safetyOutcomes: ConciseStageBlock = {
       label: "信息管理",
       status: "主体完成",
       statusTone: "done",
-      text: "风控敏感信息隔离、多页面归拢、页面调权与半脱敏收紧已完成；[[财务中台等跨系统统一开发中]]。",
+      text: "风控敏感信息隔离、多页面归拢、角色权限清理与半脱敏收紧已完成；[[财务中台等跨系统统一开发中]]。",
     },
     {
       code: "L2",
       label: "流转管控",
       status: "日常运行",
       statusTone: "done",
-      text: `已关停 ${SECURITY_METRICS.l2RedundantGroups}冗余群，[[${SECURITY_METRICS.l2TotalWorkflows} 项线下流程]]全治理：${SECURITY_METRICS.l2TicketCount} 项高敏转工单、${SECURITY_METRICS.l2CancelCount} 项取消、${SECURITY_METRICS.l2AutoUnlockCount} 项自动解锁。`,
+      text: `已关停 ${SECURITY_METRICS.l2RedundantGroups}冗余群，[[${SECURITY_METRICS.l2TotalWorkflows} 项线下流程]]按优先级治理：${SECURITY_METRICS.l2CancelCount} 项取消、${SECURITY_METRICS.l2AutoSystemCount} 项系统直办、${SECURITY_METRICS.l2TicketCount} 项转工单（${SECURITY_METRICS.l2ManualFallbackCount} 项人工兜底）。`,
     },
     {
       code: "L3",
@@ -353,7 +353,7 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           strategiesExtra={<PermissionModeStrategyBlock />}
           outcomes={{
-            summary: "维护部[[绑定鉴权已上线]]；凭单查询待工单稳定运行后启用。",
+            summary: "维护部[[绑定鉴权试点已上线]]",
             points: [],
           }}
         />
@@ -371,17 +371,17 @@ export const SafetyComplianceSection: React.FC = () => {
         <SubsectionBriefStrip
           outcomes={{
             summary:
-              "[[阶段收口]]：风控敏感信息隔离、多页面归拢、页面调权与[[半脱敏停显]]已完成；财务中台等跨系统标准统一开发中。",
+              "敏感信息隔离归拢、存量角色权限清理与[[半脱敏停显已落地]]；财务中台跨系统标准统一开发中。",
             points: [],
           }}
           problems={{
             summary:
-              "敏感信息与普通业务混放、分散多页面且独立系统标准脱节；局部存在[[半脱敏回显与页面权限冗余风险]]。",
+              "核心敏感字段长期分散混放且脱节，叠加历史角色冗余授权与局部明文回显，存在[[越权查看与线索拼凑风险]]。",
             points: [],
           }}
           strategies={{
             summary:
-              "围绕[[信息隔离与归拢、页面权限校准、半脱敏停显]]三线推进，并逐步统一业务与财务中台授权标准。",
+              "按“[[收拢管域 > 清理权限 > 收紧展示]]”三层递进收口，取消非必要授权并压缩隐性暴露面。",
             points: [],
           }}
         />
@@ -398,17 +398,17 @@ export const SafetyComplianceSection: React.FC = () => {
 
         <SubsectionBriefStrip
           outcomes={{
-            summary: `[[阶段收口]]：已关停 ${SECURITY_METRICS.l2RedundantGroups}冗余群，[[${SECURITY_METRICS.l2TotalWorkflows} 项]]线下流程全治理完成；仅余 1 类低敏群待 27 Q1 迁出。`,
+            summary: `[[风控核心业务流程已全部实现：自动化、线上化、工单化]]，实现了低风险和高效率运行；低敏咨询群待运营工单完成后配合切换。`,
             points: [],
           }}
           problems={{
             summary:
-              "高敏审批原长期依赖外部群聊与截图流转，既滋生大量无效群单，又存在[[信息外泄与难以溯源风险]]。",
+              "原业务审批与核验长期依赖外部群聊和截图流转，不仅滋生大量无效沟通单，还存在[[敏感外泄与难溯源风险]]。",
             points: [],
           }}
           strategies={{
             summary:
-              `分类关停冗余群并从源头自动解锁减单，将 ${SECURITY_METRICS.l2TicketCount} 项高敏业务全量转入[[后台工单留痕审批]]，低敏项核对取消或自动解锁。`,
+              "依序评估推进流程改造：[[不应该存在 > 系统直接解决 > 系统工单解决 > 依赖人工]]，最差才落入人工。",
             points: [],
           }}
         />

@@ -216,39 +216,29 @@ export const AuditOverviewStudioInterception: React.FC = () => {
     <div id="section-audit-studio-interception" className="report-module-stack scroll-mt-18">
       {/* 开放纸面顶线三栏判据带 */}
       <div className="border-t border-t-[#141413] pt-5 pb-2 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:gap-x-8 divide-[#ebe8e1] tabular-nums">
-        <div className="space-y-1 pb-4 sm:pb-0">
-          <div className="text-[14px] font-medium text-[#52504c]">全年累计 · 工作室拦截（26 Q1–Q4 合计）</div>
-          <div className="text-[24px] sm:text-[28px] font-bold text-[#141413] leading-none">
+        <div className="space-y-2 pb-4 sm:pb-0">
+          <div className="text-[13.5px] font-medium text-[#52504c]">全年工作室拦截</div>
+          <div className="text-[26px] sm:text-[30px] font-bold text-[#141413] leading-none tracking-tight">
             {fmtAmt(annualSummary.grandTotal)} w
           </div>
-          <div className="text-[13.5px] text-[#52504c] pt-0.5">
-            {highlightNumbers("Q1 4,080 · Q2 4,200 · Q3 峰值 4,504.27 · Q4 降至 [[3,920 w]]")}
-          </div>
+          <div className="text-[13px] text-[#66635e]">Q4 降至 3,920 w</div>
         </div>
-        <div className="space-y-1 py-4 sm:py-0">
-          <div className="text-[14px] font-medium text-[#52504c]">最集中站点（Y4 站 · Q3 峰值）</div>
-          <div className="flex items-baseline gap-2.5">
-            <strong className="text-[24px] sm:text-[28px] font-bold text-[#1a365d] leading-none">35.92%</strong>
-            <span className="text-[14px] text-[#52504c]">1,618.01 w</span>
+        <div className="space-y-2 py-4 sm:py-0">
+          <div className="text-[13.5px] font-medium text-[#52504c]">Q3 Y4 站占比</div>
+          <div className="text-[26px] sm:text-[30px] font-bold text-[#1a365d] leading-none tracking-tight">
+            35.92%
           </div>
-          <div className="text-[13.5px] text-[#52504c] pt-0.5">
-            全年 Y4 占 {fmtPct(activeSiteDataset.y4Row ? QUARTER_KEYS.reduce((s, q) => s + STUDIO_QUARTER_DATA[q][3].vals.reduce((a, b) => a + b, 0), 0) : 0, annualSummary.grandTotal)} · 前 3 站占 55.67%
-          </div>
+          <div className="text-[13px] text-[#66635e]">1,618.01 w</div>
         </div>
-        <div className="space-y-1 pt-4 sm:pt-0">
-          <div className="text-[14px] font-medium text-[#52504c]">三大批量套利集中度（Q1–Q4）</div>
-          <div className="flex items-baseline gap-2.5">
-            <strong className="text-[24px] sm:text-[28px] font-bold text-[#141413] leading-none">
-              {fmtPct(
-                annualSummary.catTotals[0] + annualSummary.catTotals[1] + annualSummary.catTotals[2],
-                annualSummary.grandTotal,
-              )}
-            </strong>
-            <span className="text-[14px] text-[#52504c]">
-              {fmtAmt(annualSummary.catTotals[0] + annualSummary.catTotals[1] + annualSummary.catTotals[2])} w
-            </span>
+        <div className="space-y-2 pt-4 sm:pt-0">
+          <div className="text-[13.5px] font-medium text-[#52504c]">前三大套利类型占比</div>
+          <div className="text-[26px] sm:text-[30px] font-bold text-[#141413] leading-none tracking-tight">
+            {fmtPct(
+              annualSummary.catTotals[0] + annualSummary.catTotals[1] + annualSummary.catTotals[2],
+              annualSummary.grandTotal,
+            )}
           </div>
-          <div className="text-[13.5px] text-[#52504c] pt-0.5">体育、真人与彩票批量套利居前三位</div>
+          <div className="text-[13px] text-[#66635e]">体育、真人与彩票批量</div>
         </div>
       </div>
 

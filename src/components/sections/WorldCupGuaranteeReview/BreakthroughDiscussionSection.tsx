@@ -209,7 +209,7 @@ const evaluationPriorityRules = [
   {
     rank: "第三",
     badge: "过渡 · 线上留痕",
-    title: "应该存在，系统流程（工单）",
+    title: "应该存在，系统工单解决",
     desc: "暂无法全自动完结的审批与核验，统一收敛至后台工单按标准流转，杜绝群聊派单与无痕沟通。",
     tone: "workflow" as const,
   },
@@ -894,65 +894,74 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 tabular-nums">
-              {evaluationPriorityRules.map((rule) => {
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] gap-y-1.5 lg:gap-x-2.5 lg:gap-y-0 tabular-nums">
+              {evaluationPriorityRules.map((rule, idx) => {
                 const isBest = rule.tone === "best";
                 const isSystem = rule.tone === "system";
                 const isFallback = rule.tone === "fallback";
                 return (
-                  <div
-                    key={rule.rank}
-                    className={`border p-3.5 flex flex-col justify-between gap-2 ${
-                      isSystem
-                        ? "border-[#1a365d]/45 bg-[#f6f8fb]"
-                        : isBest
-                          ? "border-[#141413]/40 bg-[#ffffff]"
-                          : isFallback
-                            ? "border-dashed border-[#c7c4bc] bg-[#f8f7f4]"
-                            : "border-[#d6d3cc] bg-[#ffffff]"
-                    }`}
-                  >
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={`text-[12px] font-bold ${
-                            isSystem
-                              ? "text-[#1a365d]"
-                              : isFallback
-                                ? "text-[#66635e]"
-                                : "text-[#141413]"
-                          }`}
-                        >
-                          {rule.rank}
-                        </span>
-                        <span
-                          className={`text-[11.5px] font-medium px-1.5 py-0.5 border ${
-                            isSystem
-                              ? "border-[#1a365d]/30 text-[#1a365d] bg-[#ffffff]"
-                              : isFallback
-                                ? "border-[#d6d3cc] text-[#66635e] bg-[#ffffff]"
-                                : "border-[#d6d3cc] text-[#52504c] bg-[#faf9f6]"
-                          }`}
-                        >
-                          {rule.badge}
-                        </span>
-                      </div>
-                      <div
-                        className={`text-[14px] font-bold leading-snug ${
-                          isFallback ? "text-[#52504c]" : "text-[#141413]"
-                        }`}
-                      >
-                        {rule.title}
-                      </div>
-                    </div>
-                    <p
-                      className={`text-[12.5px] leading-[1.6] ${
-                        isFallback ? "text-[#66635e]" : "text-[#52504c]"
+                  <React.Fragment key={rule.rank}>
+                    <div
+                      className={`border p-3.5 flex flex-col justify-between gap-2 ${
+                        isSystem
+                          ? "border-[#1a365d]/45 bg-[#f6f8fb]"
+                          : isBest
+                            ? "border-[#141413]/40 bg-[#ffffff]"
+                            : isFallback
+                              ? "border-dashed border-[#c7c4bc] bg-[#f8f7f4]"
+                              : "border-[#d6d3cc] bg-[#ffffff]"
                       }`}
                     >
-                      {rule.desc}
-                    </p>
-                  </div>
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`text-[12px] font-bold ${
+                              isSystem
+                                ? "text-[#1a365d]"
+                                : isFallback
+                                  ? "text-[#66635e]"
+                                  : "text-[#141413]"
+                            }`}
+                          >
+                            {rule.rank}
+                          </span>
+                          <span
+                            className={`text-[11.5px] font-medium px-1.5 py-0.5 border ${
+                              isSystem
+                                ? "border-[#1a365d]/30 text-[#1a365d] bg-[#ffffff]"
+                                : isFallback
+                                  ? "border-[#d6d3cc] text-[#66635e] bg-[#ffffff]"
+                                  : "border-[#d6d3cc] text-[#52504c] bg-[#faf9f6]"
+                            }`}
+                          >
+                            {rule.badge}
+                          </span>
+                        </div>
+                        <div
+                          className={`text-[14px] font-bold leading-snug ${
+                            isFallback ? "text-[#52504c]" : "text-[#141413]"
+                          }`}
+                        >
+                          {rule.title}
+                        </div>
+                      </div>
+                      <p
+                        className={`text-[12.5px] leading-[1.6] ${
+                          isFallback ? "text-[#66635e]" : "text-[#52504c]"
+                        }`}
+                      >
+                        {rule.desc}
+                      </p>
+                    </div>
+                    {idx < evaluationPriorityRules.length - 1 && (
+                      <div
+                        aria-hidden="true"
+                        className="flex items-center justify-center select-none text-[18px] lg:text-[22px] font-semibold leading-none text-[#52504c] py-0.5 lg:py-0"
+                      >
+                        <span className="inline-block rotate-90 lg:rotate-0">&gt;</span>
+                      </div>
+                    )}
+                  </React.Fragment>
                 );
               })}
             </div>

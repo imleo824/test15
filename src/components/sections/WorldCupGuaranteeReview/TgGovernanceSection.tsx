@@ -1,310 +1,288 @@
 import React from "react";
-import { highlightNumbers, L2_GOVERNANCE_NODES } from "./utils";
+import { highlightNumbers } from "./utils";
 import { SECURITY_METRICS } from "./reportMetrics";
-import {
-  ReportSubmoduleHeader,
-  ReportSubsectionHeader,
-  SectionTrail,
-} from "../../ReportSections";
+import { ReportSubsectionHeader } from "../../ReportSections";
+
+type PriorityTier = "cancel" | "system" | "workflow";
+
+type OutcomeTag = "降本增效" | "信息安全";
 
 interface GovernedWorkflowItem {
-  id: string;
-  riskType: "高风险" | "低风险";
+  tier: PriorityTier;
   name: string;
-  method: "转后台工单留痕" | "核对替代并取消" | "系统自动解锁";
+  tags: OutcomeTag[];
   action: string;
 }
 
-const governanceCategories = [
-  {
-    id: "01",
-    name: "非必要群聊",
-    status: "已关停",
-    isDone: true,
-    measure: `关闭无业务需求或系统可替代群聊 [[${SECURITY_METRICS.l2RedundantGroups}]]，减少私下无痕报单。`,
-  },
-  {
-    id: "02",
-    name: "日常讨论群",
-    status: "已收紧",
-    isDone: true,
-    measure: "控制进群和发言权限，仅作日常沟通，[[禁止在群内传递风控单据]]。",
-  },
-  {
-    id: "03",
-    name: "高敏审核群",
-    status: "已转工单",
-    isDone: true,
-    measure: "红利、扣款、复审、上标、备注、资料及禁用等高敏业务[[全部转入后台工单]]。",
-  },
-  {
-    id: "04",
-    name: "低敏咨询群",
-    status: "待配合切换",
-    isDone: false,
-    measure: "不含敏感信息的催单核对，[[待对接方工单上线后迁出并关群]]。",
-  },
-];
-
-const sourceFixes = [
-  {
-    id: "01",
-    title: "体育内嵌玩非体育输光解锁",
-    status: "已解决",
-    isDone: true,
-    problem: "输光后未自动解锁，产生大量人工解锁申请。",
-    fix: "系统识别输光后自动解锁，压降约 [[15%–20%]] 无效单。",
-  },
-  {
-    id: "02",
-    title: "提款流水咨询与校准",
-    status: "待解决",
-    isDone: false,
-    problem: "流水口径存在差异，引发大量客服咨询与核对。",
-    fix: "校准口径并在前端展示，预计压降约 [[30%]] 无效单（27 Q1）。",
-  },
-];
-
 const governedWorkflowItems: GovernedWorkflowItem[] = [
-  { id: "01", riskType: "高风险", name: "红利审核", method: "转后台工单留痕", action: "关停线下核对红利，全部转入[[后台工单]]处理。" },
-  { id: "02", riskType: "高风险", name: "审核扣款", method: "转后台工单留痕", action: "扣款由[[系统接口自动执行]]，禁止群内下发扣款指令。" },
-  { id: "03", riskType: "高风险", name: "审核复审", method: "转后台工单留痕", action: "出款复审全部走[[后台复审工单]]，100% 留档可查。" },
-  { id: "04", riskType: "高风险", name: "上标下标", method: "转后台工单留痕", action: "上标、下标转入[[后台工单审批]]，通过后自动执行。" },
-  { id: "05", riskType: "高风险", name: "备注审核", method: "转后台工单留痕", action: "转入后台工单并自动[[标红高危备注]]，防止漏看。" },
-  { id: "06", riskType: "高风险", name: "资料审核", method: "转后台工单留痕", action: "实名及隐私资料转入[[工单分级审批]]，全程留痕。" },
-  { id: "07", riskType: "高风险", name: "会员禁用", method: "转后台工单留痕", action: "封号禁用须走[[后台工单审批]]，避免单人私下操作。" },
-  { id: "08", riskType: "低风险", name: "到账核实", method: "核对替代并取消", action: "入款由[[支付系统自动核对]]，取消跨岗二次确认。" },
-  { id: "09", riskType: "低风险", name: "大额代存核实", method: "核对替代并取消", action: "代存真伪改在[[入款前与代理端核对]]，取消拉群确认。" },
-  { id: "10", riskType: "低风险", name: "代存性质核实", method: "核对替代并取消", action: "统一代理端与系统的[[存款口径]]，不再拉群核实。" },
-  { id: "11", riskType: "低风险", name: "场馆解锁", method: "系统自动解锁", action: "内嵌游戏输光后[[自动解锁]]，取消线下申请。" },
+  // 第一 · 不应该存在（取消冗余确认与口径错配导致的核实）
+  {
+    tier: "cancel",
+    name: "财务到账核实",
+    tags: ["降本增效"],
+    action: "原需风控跨部门找财务人工确认是否真实到账；现由支付系统自动对账覆盖，[[直接取消跨岗二次确认]]。",
+  },
+  {
+    tier: "cancel",
+    name: "大额代存核实",
+    tags: ["降本增效"],
+    action: "原需风控转运营、再向代理逐层拉群核实；现将核对责任前移至入款前完成，[[免除下游多环节往返核验]]。",
+  },
+  {
+    tier: "cancel",
+    name: "代存性质核实",
+    tags: ["降本增效"],
+    action: "原代理端与系统存款口径不一，引发反复拉群确认；现统一两端存款口径，[[从源头取消冗余核实流程]]。",
+  },
+
+  // 第二 · 系统直接解决（规则与接口自动完结）
+  {
+    tier: "system",
+    name: "审核扣款",
+    tags: ["降本增效"],
+    action: "原需风控人工发群通知，等待测算后再手工录入执行；现通过[[系统接口自动测算并扣款]]，彻底替代人工传话与群内下发指令。",
+  },
+  {
+    tier: "system",
+    name: "场馆解锁",
+    tags: ["降本增效"],
+    action: "原体育内嵌玩非体育输光后未自动解锁，产生大量人工解锁申请；现系统识别输光后[[自动解锁]]，压降约 [[15%–20%]] 无效单。",
+  },
+  {
+    tier: "system",
+    name: "流水不足拒绝",
+    tags: ["降本增效"],
+    action: "原提款审核顺序为「挂起 > 人工 > 流水不达标」，命中即拒订单仍会流入人工；现将「流水不达标」[[前移至人工审核前]]（挂起策略不变），命中即自动拒绝，避免无效占用人工。",
+  },
+
+  // 第三 · 系统工单解决 · 线上留痕审批
+  {
+    tier: "workflow",
+    name: "审核复审",
+    tags: ["降本增效", "信息安全"],
+    action: "原出款复审需在外部群传图传递与人工盯办；现统一走[[后台复审工单]]流转审批，[[100%]] 留档可查。",
+  },
+  {
+    tier: "workflow",
+    name: "红利审核",
+    tags: ["降本增效", "信息安全"],
+    action: "原红利核对依赖外部群反复报单与口头确认；现关停线下核对渠道，全部转入[[后台工单]]标准化处理。",
+  },
+  {
+    tier: "workflow",
+    name: "资料审核",
+    tags: ["降本增效", "信息安全"],
+    action: "原实名及隐私资料经群聊传图流转，易引发外泄风险；现转入[[工单分级审批]]，严控外传并全程留痕。",
+  },
+  {
+    tier: "workflow",
+    name: "备注审核",
+    tags: ["降本增效", "信息安全"],
+    action: "原风险备注靠群内同步，容易遗漏关键提示；现转入后台工单并自动[[标红高危备注]]，确保直观识别。",
+  },
+  {
+    tier: "workflow",
+    name: "会员禁用",
+    tags: ["降本增效", "信息安全"],
+    action: "原账号封禁依赖群内口头沟通，存在单人私下操作风险；现禁用须经[[后台工单审批]]，明晰权责与留痕。",
+  },
+  {
+    tier: "workflow",
+    name: "上标下标",
+    tags: ["降本增效", "信息安全"],
+    action: "原标签调整靠群内报单与人工修改；现变更须经[[后台工单审批]]，通过后由系统自动执行。",
+  },
 ];
 
 export const TgGovernanceSection: React.FC = () => {
+  const cancelItems = governedWorkflowItems.filter((i) => i.tier === "cancel");
+  const systemItems = governedWorkflowItems.filter((i) => i.tier === "system");
+  const workflowItems = governedWorkflowItems.filter((i) => i.tier === "workflow");
+
   return (
-    <div id="section-tg-governance" className="report-subsection-stack scroll-mt-18">
-      {/* L2.1 群聊分类清理与源头减单 */}
-      <div id="section-l2.1" className="report-module-stack scroll-mt-18">
-        <ReportSubsectionHeader
-          title="L2.1 线下群分类清理与源头减单"
-          rightContent={<SectionTrail nodes={L2_GOVERNANCE_NODES} currentIndex={0} />}
-        />
+    <div id="section-tg-governance" className="report-module-stack scroll-mt-18">
+      <ReportSubsectionHeader
+        title="流程分流与源头删减：关停 20+ 个业务群"
+        rightContent={
+          <span className="text-[12px] font-medium text-[#66635e]">
+            依序评估 · 第一 &gt; 第二 &gt; 第三 &gt; 第四
+          </span>
+        }
+      />
 
-        <div className="space-y-7">
-          {/* 上：线下群分类处置（标题落于纸面，与下方源头减单视觉统一） */}
-          <div className="space-y-3">
-            <ReportSubmoduleHeader
-              title="线下群分类处置"
-            />
-            <div className="bg-[#fcfcfb] border-t border-t-[#141413] border-b border-b-[#141413] divide-y divide-[#eeebe4]">
-              {governanceCategories.map((cat) => (
-                <div
-                  key={cat.id}
-                  className="py-3.5 grid grid-cols-1 sm:grid-cols-[148px_124px_minmax(0,1fr)] gap-1.5 sm:gap-4 items-baseline text-[14.5px]"
-                >
-                  <span className="font-semibold text-[#141413] whitespace-nowrap">
-                    <span className="text-[#66635e] font-semibold text-[13px] mr-1.5 tabular-nums">
-                      {cat.id}
-                    </span>
-                    {cat.name}
+      {/* 横向层级台账：左侧固定优先级色带，右侧按对称网格铺开业务项，彻底消除列高失衡与混杂 */}
+      <div className="border-t-2 border-t-[#141413] border-b border-b-[#141413] tabular-nums">
+        {/* 轻量表头 */}
+        <div className="hidden lg:grid lg:grid-cols-[248px_minmax(0,1fr)] bg-[#faf9f6] border-b border-[#d6d3cc] text-[12px] font-semibold text-[#66635e]">
+          <div className="px-4 py-2">处理优先级</div>
+          <div className="px-5 py-2 border-l border-[#ebe8e1]">对应业务与治理动作</div>
+        </div>
+
+        <div className="divide-y divide-[#d6d3cc]">
+          {/* 第一 · 最优｜不应该存在（3 项） */}
+          <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] border-l-[3px] border-l-[#141413] bg-[#ffffff]">
+            <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] bg-[#faf9f6]/60">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-bold tracking-wider px-1.5 py-0.5 bg-[#141413] text-[#ffffff]">
+                    第一
                   </span>
-                  <span
-                    className={`font-semibold whitespace-nowrap ${
-                      cat.isDone ? "text-[#1a365d]" : "text-[#52504c]"
-                    }`}
-                  >
-                    {cat.status}
-                  </span>
-                  <span className="text-[#262523] leading-[1.64]">
-                    {highlightNumbers(cat.measure)}
-                  </span>
+                  <span className="text-[12px] font-semibold text-[#52504c]">最优 · 做减法</span>
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* 下：从源头减少单量（等高双栏对照） */}
-          <div className="space-y-3">
-            <ReportSubmoduleHeader
-              title="源头减单机制"
-            />
-            <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-9 divide-[#ebe8e1] items-stretch">
-              {sourceFixes.map((item) => (
-                <div
-                  key={item.id}
-                  className="py-5 flex flex-col gap-2.5"
-                >
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-[15.5px] font-bold text-[#141413]">
-                      <span className="text-[#66635e] font-semibold text-[13px] mr-1.5 tabular-nums">
-                        {item.id}
-                      </span>
-                      {item.title}
-                    </span>
-                    <span
-                      className={`text-[13.5px] font-semibold shrink-0 ${
-                        item.isDone ? "text-[#1a365d]" : "text-[#52504c]"
-                      }`}
-                    >
-                      {item.status}
-                    </span>
-                  </div>
-                  <p className="text-[14.5px] text-[#52504c] leading-[1.68]">
-                    <strong className="text-[#141413] font-bold">问题：</strong>
-                    {highlightNumbers(item.problem)}
-                  </p>
-                  <p className="text-[14.5px] text-[#141413] leading-[1.68] tabular-nums">
-                    <strong className="text-[#1a365d] font-bold">方案：</strong>
-                    {highlightNumbers(item.fix)}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* L2.2 高频业务线上工单改造清单 */}
-      <div id="section-l2.2" className="report-module-stack scroll-mt-18">
-        <ReportSubsectionHeader
-          title="L2.2 线下流程改造清单"
-          rightContent={<SectionTrail nodes={L2_GOVERNANCE_NODES} currentIndex={1} />}
-        />
-
-        <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-            {highlightNumbers(
-              `原依赖外部群的 ${SECURITY_METRICS.l2TotalWorkflows} 项线下流程已全部治理完成：${SECURITY_METRICS.l2CancelCount} 项由系统或前置核对替代并取消，${SECURITY_METRICS.l2AutoUnlockCount} 项改为自动解锁，其余 [[${SECURITY_METRICS.l2TicketCount} 项高敏业务]]全部转入后台工单留痕审批。`
-            )}
-          </p>
-        </div>
-
-        {/* 11 项治理结构比例条 */}
-        <div className="space-y-2 tabular-nums">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5 text-[13.5px]">
-            <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-              <span className="inline-flex items-baseline gap-1.5">
-                <span className="w-2.5 h-2.5 bg-[#1a365d] inline-block shrink-0 translate-y-[1px]" aria-hidden="true" />
-                <strong className="text-[#1a365d] font-bold">{SECURITY_METRICS.l2TicketCount} 项</strong>
-                <span className="text-[#141413] font-medium">高风险转后台工单</span>
-              </span>
-              <span className="inline-flex items-baseline gap-1.5">
-                <span className="w-2.5 h-2.5 bg-[#78736a] inline-block shrink-0 translate-y-[1px]" aria-hidden="true" />
-                <strong className="text-[#141413] font-bold">{SECURITY_METRICS.l2CancelCount} 项</strong>
-                <span className="text-[#52504c]">低风险核对后取消</span>
-              </span>
-              <span className="inline-flex items-baseline gap-1.5">
-                <span className="w-2.5 h-2.5 bg-[#52504c] inline-block shrink-0 translate-y-[1px]" aria-hidden="true" />
-                <strong className="text-[#141413] font-bold">{SECURITY_METRICS.l2AutoUnlockCount} 项</strong>
-                <span className="text-[#52504c]">低风险系统自动解锁</span>
-              </span>
-            </div>
-            <span className="text-[12.5px] font-medium text-[#52504c]">
-              共 {SECURITY_METRICS.l2TotalWorkflows} 项 · 已全部治理
-            </span>
-          </div>
-
-          <div className="w-full h-2 flex overflow-hidden bg-[#eeebe4]" aria-hidden="true">
-            <div className="bg-[#1a365d]" style={{ width: "63.64%" }} />
-            <div className="bg-[#78736a]" style={{ width: "27.27%" }} />
-            <div className="bg-[#52504c]" style={{ width: "9.09%" }} />
-          </div>
-        </div>
-
-        {/* 11 项线下流程分组矩阵（与上方比例条一一对应，消除重复标签列） */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.85fr)_minmax(0,1.1fr)_minmax(0,0.85fr)] gap-6 items-stretch tabular-nums">
-          {/* 分组 1：高风险 · 转后台工单留痕（7 项） */}
-          <div className="border-t-2 border-t-[#1a365d] border-b border-b-[#d6d3cc] bg-[#fcfcfb] flex flex-col">
-            <div className="py-2.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
-              <span className="text-[13.5px] font-bold text-[#1a365d]">
-                高风险 · 转后台工单留痕
-              </span>
-              <span className="text-[12.5px] font-semibold text-[#52504c]">
-                {SECURITY_METRICS.l2TicketCount} 项
-              </span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-6 flex-1 content-start">
-              {governedWorkflowItems
-                .filter((i) => i.method === "转后台工单留痕")
-                .map((item, idx) => (
-                  <div
-                    key={item.id}
-                    className={`py-3 space-y-0.5 ${
-                      idx > 0 ? "border-t border-[#eeebe4]" : ""
-                    } ${idx === 1 ? "sm:border-t-0" : ""}`}
-                  >
-                    <div className="text-[14.5px] font-semibold text-[#141413]">
-                      <span className="text-[12px] font-semibold text-[#1a365d] mr-1.5">
-                        {item.id}
-                      </span>
-                      {item.name}
-                    </div>
-                    <p className="text-[13px] text-[#52504c] leading-[1.55]">
-                      {highlightNumbers(item.action)}
-                    </p>
-                  </div>
-                ))}
-            </div>
-          </div>
-
-          {/* 分组 2：低风险 · 核对替代并取消（3 项） */}
-          <div className="border-t-2 border-t-[#78736a] border-b border-b-[#d6d3cc] bg-[#fcfcfb] flex flex-col">
-            <div className="py-2.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
-              <span className="text-[13.5px] font-bold text-[#141413]">
-                低风险 · 核对替代并取消
-              </span>
-              <span className="text-[12.5px] font-semibold text-[#52504c]">
+                <div className="text-[15.5px] font-bold text-[#141413] pt-0.5">不应该存在</div>
+                <p className="text-[12.5px] text-[#66635e] leading-[1.5]">
+                  直接取消无增益的冗余核实
+                </p>
+              </div>
+              <div className="text-[13px] font-bold text-[#141413] self-end lg:self-start whitespace-nowrap">
                 {SECURITY_METRICS.l2CancelCount} 项
-              </span>
+              </div>
             </div>
-            <div className="divide-y divide-[#eeebe4] flex-1">
-              {governedWorkflowItems
-                .filter((i) => i.method === "核对替代并取消")
-                .map((item) => (
-                  <div key={item.id} className="py-3 space-y-0.5">
-                    <div className="text-[14.5px] font-semibold text-[#141413]">
-                      <span className="text-[12px] font-semibold text-[#66635e] mr-1.5">
-                        {item.id}
-                      </span>
-                      {item.name}
+
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#eeebe4]">
+              {cancelItems.map((item) => (
+                <div key={item.name} className="px-5 py-4 space-y-2 flex flex-col justify-start">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <div className="text-[14.5px] font-bold text-[#141413]">{item.name}</div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-[11px] font-semibold px-1.5 py-0.5 border border-[#d6d3cc] bg-[#faf9f6] text-[#52504c] leading-none whitespace-nowrap"
+                        >
+                          {tag}
+                        </span>
+                      ))}
                     </div>
-                    <p className="text-[13px] text-[#52504c] leading-[1.55]">
-                      {highlightNumbers(item.action)}
-                    </p>
                   </div>
-                ))}
+                  <p className="text-[13px] text-[#52504c] leading-[1.6]">
+                    {highlightNumbers(item.action)}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* 分组 3：低风险 · 系统自动解锁（1 项） */}
-          <div className="border-t-2 border-t-[#52504c] border-b border-b-[#d6d3cc] bg-[#fcfcfb] flex flex-col">
-            <div className="py-2.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
-              <span className="text-[13.5px] font-bold text-[#141413]">
-                低风险 · 系统自动解锁
-              </span>
-              <span className="text-[12.5px] font-semibold text-[#52504c]">
-                {SECURITY_METRICS.l2AutoUnlockCount} 项
+          {/* 第二 · 次优｜系统直接解决（3 项） */}
+          <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] border-l-[3px] border-l-[#1a365d] bg-[#f3f6fa]">
+            <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#d6dde8] bg-[#edf2f8]">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-bold tracking-wider px-1.5 py-0.5 bg-[#1a365d] text-[#ffffff]">
+                    第二
+                  </span>
+                  <span className="text-[12px] font-semibold text-[#1a365d]">次优 · 自动化</span>
+                </div>
+                <div className="text-[15.5px] font-bold text-[#1a365d] pt-0.5">系统直接解决</div>
+                <p className="text-[12.5px] text-[#455a75] leading-[1.5]">
+                  规则与接口自动判断并执行
+                </p>
+              </div>
+              <div className="text-[13px] font-bold text-[#1a365d] self-end lg:self-start whitespace-nowrap">
+                {SECURITY_METRICS.l2AutoSystemCount} 项
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#d6dde8]">
+              {systemItems.map((item) => (
+                <div key={item.name} className="px-5 py-4 space-y-2 flex flex-col justify-start">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <div className="text-[14.5px] font-bold text-[#141413]">{item.name}</div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-[11px] font-semibold px-1.5 py-0.5 border border-[#c8d4e3] bg-[#ffffff] text-[#52504c] leading-none whitespace-nowrap"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-[13px] text-[#455a75] leading-[1.6]">
+                    {highlightNumbers(item.action)}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 第三 · 过渡｜系统流程（工单）（6 项，3×2 均衡矩阵） */}
+          <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] border-l-[3px] border-l-[#52504c] bg-[#ffffff]">
+            <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] bg-[#faf9f6]/60">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-bold tracking-wider px-1.5 py-0.5 bg-[#52504c] text-[#ffffff]">
+                    第三
+                  </span>
+                  <span className="text-[12px] font-semibold text-[#52504c]">过渡 · 线上留痕</span>
+                </div>
+                <div className="text-[15.5px] font-bold text-[#141413] pt-0.5">
+                  系统工单解决
+                </div>
+                <p className="text-[12.5px] text-[#66635e] leading-[1.5]">
+                  收敛至后台标准工单留档审批
+                </p>
+              </div>
+              <div className="text-[13px] font-bold text-[#52504c] self-end lg:self-start whitespace-nowrap">
+                {SECURITY_METRICS.l2TicketCount} 项
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 bg-[#eeebe4] gap-px">
+              {workflowItems.map((item) => (
+                <div key={item.name} className="bg-[#ffffff] px-5 py-4 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <div className="text-[14.5px] font-bold text-[#141413]">{item.name}</div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className={`text-[11px] font-semibold px-1.5 py-0.5 border leading-none whitespace-nowrap ${
+                            tag === "信息安全"
+                              ? "border-[#1a365d]/30 bg-[#f6f8fb] text-[#1a365d]"
+                              : "border-[#d6d3cc] bg-[#faf9f6] text-[#52504c]"
+                          }`}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-[13px] text-[#52504c] leading-[1.6]">
+                    {highlightNumbers(item.action)}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 第四 · 兜底｜依赖人工（0 项 · 紧凑收尾） */}
+          <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] border-l-[3px] border-dashed border-l-[#b8b4ab] bg-[#f8f7f4]">
+            <div className="px-4 py-3.5 flex items-center justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#e5e2da]">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="text-[11px] font-bold tracking-wider px-1.5 py-0.5 border border-[#b8b4ab] text-[#66635e] bg-[#ffffff] shrink-0">
+                  第四
+                </span>
+                <span className="text-[14.5px] font-bold text-[#52504c] truncate">依赖人工</span>
+              </div>
+              <span className="text-[13px] font-semibold text-[#66635e] whitespace-nowrap">
+                {SECURITY_METRICS.l2ManualFallbackCount} 项
               </span>
             </div>
-            <div className="divide-y divide-[#eeebe4] flex-1">
-              {governedWorkflowItems
-                .filter((i) => i.method === "系统自动解锁")
-                .map((item) => (
-                  <div key={item.id} className="py-3 space-y-0.5">
-                    <div className="text-[14.5px] font-semibold text-[#141413]">
-                      <span className="text-[12px] font-semibold text-[#66635e] mr-1.5">
-                        {item.id}
-                      </span>
-                      {item.name}
-                    </div>
-                    <p className="text-[13px] text-[#52504c] leading-[1.55]">
-                      {highlightNumbers(item.action)}
-                    </p>
-                  </div>
-                ))}
+
+            <div className="px-5 py-3.5 flex items-center">
+              <p className="text-[13px] text-[#66635e] leading-[1.6]">
+                {SECURITY_METRICS.l2TotalWorkflows} 项存量流程均已脱离群聊人工兜底，风控核心业务流程已全部实现：自动化、线上化、工单化。
+              </p>
             </div>
           </div>
         </div>
       </div>
+
+      <p className="text-[12px] text-[#66635e] leading-[1.6]">
+        注：日常讨论群已同步收紧入群与发言权限，仅作沟通、禁传风控单据；高敏审核群涉单业务已全量按上表分流。
+      </p>
     </div>
   );
 };

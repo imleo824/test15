@@ -258,50 +258,368 @@ const AgentHarveyBall: React.FC<{ status: AgentCoverageStatus; size?: number }> 
   );
 };
 
+type NegativeScenarioKey = "cross_external" | "cross_site" | "same_site";
+
 const negativePlayScenarios: Array<{
   id: string;
+  key: NegativeScenarioKey;
   title: string;
+  scopeLabel: string;
   accent: string;
   memberNode: string;
   agentNode: string;
-  agentTone: string;
-  arrowColor: string;
-  boundary?: string;
   desc: string;
 }> = [
   {
     id: "场景一",
+    key: "cross_external",
     title: "站内站外之间",
+    scopeLabel: "信息断链",
     accent: "text-[#52504c]",
-    memberNode: "内部站点赢钱",
-    agentNode: "外部站点拿佣金",
-    agentTone: "text-[#141413]",
-    arrowColor: "bg-[#52504c]",
+    memberNode: "内部站点",
+    agentNode: "外部站点",
     desc: "赢钱发生于内部站点、返佣在外部站点结算，[[跨平台资金与账号信息互不联通]]。",
   },
   {
     id: "场景二",
+    key: "cross_site",
     title: "站内站点之间",
+    scopeLabel: "跨站同系",
     accent: "text-[#1a365d]",
-    memberNode: "内部 A 站赢钱",
-    agentNode: "内部 B 站拿佣金",
-    agentTone: "text-[#1a365d]",
-    arrowColor: "bg-[#1a365d]",
-    boundary: "A/B 两站同属内部体系，支持跨站[[设备、IP 与资金关联溯源]]。",
+    memberNode: "A 站",
+    agentNode: "B 站",
     desc: "赢钱会员与获佣代理分处内部不同站点，通过[[跨站对敲制造负盈利套佣]]。",
   },
   {
     id: "场景三",
+    key: "same_site",
     title: "同站两条代理线",
+    scopeLabel: "同站同源",
     accent: "text-[#1a365d]",
-    memberNode: "同站 A 线赢钱",
-    agentNode: "同站 B 线拿佣金",
-    agentTone: "text-[#1a365d]",
-    arrowColor: "bg-[#1a365d]",
-    boundary: "双代理线同处单站内，[[可直接逐笔比对同场对打与账户关联]]。",
+    memberNode: "A 线",
+    agentNode: "B 线",
     desc: "同一站点内借由两条代理线分别承接赢钱与套佣，[[账变与注单口径完全一致]]。",
   },
 ];
+
+const NegativePlayScenarioTopology: React.FC<{ scenarioKey: NegativeScenarioKey }> = ({
+  scenarioKey,
+}) => {
+  if (scenarioKey === "cross_external") {
+    return (
+      <svg
+        viewBox="0 0 460 92"
+        className="w-full max-w-[460px] h-auto block select-none"
+        role="img"
+        aria-label="站内站外之间拓扑：内部站点与外部站点之间存在数据壁垒，互不联通"
+      >
+        <defs>
+          <marker
+            id="neg-arrow-muted"
+            viewBox="0 0 8 8"
+            refX="6"
+            refY="4"
+            markerWidth="5.5"
+            markerHeight="5.5"
+            orient="auto"
+          >
+            <path d="M1 1.5 L6.5 4 L1 6.5" fill="none" stroke="#8a867e" strokeWidth="1.4" />
+          </marker>
+        </defs>
+        {/* 左节点：内部站点 */}
+        <rect x="8" y="20" width="152" height="54" fill="#fcfcfb" stroke="#141413" strokeWidth="1.2" />
+        <text x="84" y="42" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          内部站点
+        </text>
+        <text x="84" y="61" textAnchor="middle" fill="#52504c" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+          会员赢钱
+        </text>
+
+        {/* 中部：断链壁垒 */}
+        <line x1="160" y1="47" x2="210" y2="47" stroke="#8a867e" strokeWidth="1.2" strokeDasharray="3 3" />
+        <line x1="250" y1="47" x2="292" y2="47" stroke="#8a867e" strokeWidth="1.2" strokeDasharray="3 3" markerEnd="url(#neg-arrow-muted)" />
+        <line x1="230" y1="8" x2="230" y2="86" stroke="#8a867e" strokeWidth="1.15" strokeDasharray="3 3" />
+        <rect x="198" y="34" width="64" height="26" fill="#fcfcfb" />
+        <text x="230" y="51" textAnchor="middle" fill="#66635e" fontSize="11" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+          信息断链
+        </text>
+
+        {/* 右节点：外部站点 */}
+        <rect x="300" y="20" width="152" height="54" fill="#f5f3ef" stroke="#8a867e" strokeWidth="1.2" strokeDasharray="4 3" />
+        <text x="376" y="42" textAnchor="middle" fill="#52504c" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+          外部站点
+        </text>
+        <text x="376" y="61" textAnchor="middle" fill="#66635e" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+          代理拿佣
+        </text>
+      </svg>
+    );
+  }
+
+  const isSameSite = scenarioKey === "same_site";
+  return (
+    <svg
+      viewBox="0 0 460 92"
+      className="w-full max-w-[460px] h-auto block select-none"
+      role="img"
+      aria-label={
+        isSameSite
+          ? "同站两条代理线拓扑：A 线与 B 线同处同一站点统一边框内"
+          : "站内站点之间拓扑：A 站与 B 站共处内部多站体系虚线边框内"
+      }
+    >
+      <defs>
+        <marker
+          id={`neg-arrow-${scenarioKey}`}
+          viewBox="0 0 8 8"
+          refX="6"
+          refY="4"
+          markerWidth="5.5"
+          markerHeight="5.5"
+          orient="auto"
+        >
+          <path d="M1 1.5 L6.5 4 L1 6.5" fill="none" stroke="#1a365d" strokeWidth="1.5" />
+        </marker>
+        <marker
+          id={`neg-arrow-rev-${scenarioKey}`}
+          viewBox="0 0 8 8"
+          refX="2"
+          refY="4"
+          markerWidth="5.5"
+          markerHeight="5.5"
+          orient="auto"
+        >
+          <path d="M7 1.5 L1.5 4 L7 6.5" fill="none" stroke="#1a365d" strokeWidth="1.5" />
+        </marker>
+      </defs>
+
+      {/* 外层统一边界容器 */}
+      <rect
+        x="4"
+        y="6"
+        width="452"
+        height="80"
+        fill="#f6f8fb"
+        stroke="#1a365d"
+        strokeWidth={isSameSite ? 1.5 : 1.15}
+        strokeDasharray={isSameSite ? undefined : "5 3"}
+      />
+      <rect x="16" y="0" width={isSameSite ? 64 : 88} height="13" fill="#fcfcfb" />
+      <text
+        x="20"
+        y="10.5"
+        fill="#1a365d"
+        fontSize="11"
+        fontWeight="700"
+        fontFamily="var(--font-sans, sans-serif)"
+      >
+        {isSameSite ? "同一站点" : "内部多站体系"}
+      </text>
+
+      {/* 左节点 */}
+      <rect x="18" y="22" width="146" height="50" fill="#ffffff" stroke={isSameSite ? "#1a365d" : "#141413"} strokeWidth="1.15" />
+      <text x="91" y="43" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+        {isSameSite ? "A 线" : "A 站"}
+      </text>
+      <text x="91" y="61" textAnchor="middle" fill="#52504c" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+        会员赢钱
+      </text>
+
+      {/* 中部连接线 */}
+      <line
+        x1="171"
+        y1="47"
+        x2="289"
+        y2="47"
+        stroke="#1a365d"
+        strokeWidth={isSameSite ? 1.6 : 1.3}
+        strokeDasharray={isSameSite ? undefined : "4 2.5"}
+        markerStart={`url(#neg-arrow-rev-${scenarioKey})`}
+        markerEnd={`url(#neg-arrow-${scenarioKey})`}
+      />
+      <rect x="198" y="28" width="64" height="15" fill="#f6f8fb" />
+      <text x="230" y="40" textAnchor="middle" fill="#1a365d" fontSize="11" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+        {isSameSite ? "同场比对" : "跨站对敲"}
+      </text>
+
+      {/* 右节点 */}
+      <rect x="296" y="22" width="146" height="50" fill="#ffffff" stroke="#1a365d" strokeWidth="1.15" />
+      <text x="369" y="43" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+        {isSameSite ? "B 线" : "B 站"}
+      </text>
+      <text x="369" y="61" textAnchor="middle" fill="#52504c" fontSize="11.5" fontFamily="var(--font-sans, sans-serif)">
+        代理拿佣
+      </text>
+    </svg>
+  );
+};
+
+const PENTAGON_VERTICES = [
+  { step: "01", label: "01 历史佣金", role: "趋势基线", angleDeg: -90, anchor: "middle" as const, dx: 0, dy: -26 },
+  { step: "02", label: "02 成员结构", role: "线体画像", angleDeg: -18, anchor: "start" as const, dx: 16, dy: -2 },
+  { step: "03", label: "03 成员关联", role: "同伙聚类", angleDeg: 54, anchor: "start" as const, dx: 12, dy: 20 },
+  { step: "04", label: "04 成员对打", role: "对冲特征", angleDeg: 126, anchor: "end" as const, dx: -12, dy: 20 },
+  { step: "05", label: "05 代理关联", role: "自建关联", angleDeg: 198, anchor: "end" as const, dx: -16, dy: -2 },
+];
+
+const getPolygonPoints = (cx: number, cy: number, radius: number) =>
+  PENTAGON_VERTICES.map((v) => {
+    const rad = (v.angleDeg * Math.PI) / 180;
+    return `${(cx + radius * Math.cos(rad)).toFixed(1)},${(cy + radius * Math.sin(rad)).toFixed(1)}`;
+  }).join(" ");
+
+const NegativePlayPentagonChart: React.FC = () => {
+  const cx = 250;
+  const cy = 200;
+  const outerR = 114;
+
+  const vertexCoords = PENTAGON_VERTICES.map((v) => {
+    const rad = (v.angleDeg * Math.PI) / 180;
+    return {
+      ...v,
+      x: cx + outerR * Math.cos(rad),
+      y: cy + outerR * Math.sin(rad),
+    };
+  });
+
+  // 非相邻顶点连线（呈现五维交叉印证）
+  const crossEdges: Array<[number, number]> = [
+    [0, 2],
+    [0, 3],
+    [1, 3],
+    [1, 4],
+    [2, 4],
+  ];
+
+  return (
+    <svg
+      viewBox="0 0 500 384"
+      className="w-full max-w-[480px] h-auto block mx-auto select-none"
+      role="img"
+      aria-label="代理打负识别五维多边形示意：历史佣金、成员结构、成员关联、成员对打、代理关联五维交叉印证汇聚为异常评分"
+    >
+      {/* 同心辅助参考五边形 */}
+      <polygon
+        points={getPolygonPoints(cx, cy, outerR * 0.36)}
+        fill="none"
+        stroke="#ebe8e1"
+        strokeWidth="1"
+        strokeDasharray="3 3"
+      />
+      <polygon
+        points={getPolygonPoints(cx, cy, outerR * 0.68)}
+        fill="none"
+        stroke="#d6d3cc"
+        strokeWidth="1"
+        strokeDasharray="3 3"
+      />
+
+      {/* 五条径向轴线 */}
+      {vertexCoords.map((v) => (
+        <line
+          key={`axis-${v.step}`}
+          x1={cx}
+          y1={cy}
+          x2={v.x}
+          y2={v.y}
+          stroke="#d6d3cc"
+          strokeWidth="1"
+        />
+      ))}
+
+      {/* 主五边形（五维等权联合判定示意） */}
+      <polygon
+        points={getPolygonPoints(cx, cy, outerR)}
+        fill="#1a365d"
+        fillOpacity="0.06"
+        stroke="#1a365d"
+        strokeWidth="1.75"
+      />
+
+      {/* 交叉印证连线 */}
+      {crossEdges.map(([a, b]) => (
+        <line
+          key={`cross-${a}-${b}`}
+          x1={vertexCoords[a].x}
+          y1={vertexCoords[a].y}
+          x2={vertexCoords[b].x}
+          y2={vertexCoords[b].y}
+          stroke="#1a365d"
+          strokeOpacity="0.16"
+          strokeWidth="1"
+        />
+      ))}
+
+      {/* 中心汇聚锚点 */}
+      <circle
+        cx={cx}
+        cy={cy}
+        r="43"
+        fill="#fcfcfb"
+        stroke="#1a365d"
+        strokeWidth="1.35"
+      />
+      <text
+        x={cx}
+        y={cy - 4}
+        textAnchor="middle"
+        fill="#1a365d"
+        fontSize="12.5"
+        fontWeight="700"
+        fontFamily="var(--font-sans, sans-serif)"
+      >
+        五维交叉
+      </text>
+      <text
+        x={cx}
+        y={cy + 14}
+        textAnchor="middle"
+        fill="#141413"
+        fontSize="12.5"
+        fontWeight="700"
+        fontFamily="var(--font-sans, sans-serif)"
+      >
+        异常评分
+      </text>
+
+      {/* 五个顶点与标签 */}
+      {vertexCoords.map((v) => (
+        <g key={`vertex-${v.step}`}>
+          <circle
+            cx={v.x}
+            cy={v.y}
+            r="5.2"
+            fill="#1a365d"
+            stroke="#fcfcfb"
+            strokeWidth="2"
+          />
+          <text
+            x={v.x + v.dx}
+            y={v.y + v.dy}
+            textAnchor={v.anchor}
+            fill="#141413"
+            fontSize="13.5"
+            fontWeight="700"
+            fontFamily="var(--font-sans, sans-serif)"
+          >
+            {v.label}
+          </text>
+          <text
+            x={v.x + v.dx}
+            y={v.y + v.dy + 17}
+            textAnchor={v.anchor}
+            fill="#66635e"
+            fontSize="11.5"
+            fontWeight="500"
+            fontFamily="var(--font-sans, sans-serif)"
+          >
+            {v.role}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+};
 
 const negativePlayDimensions = [
   {
@@ -950,112 +1268,102 @@ export const AgentCloudShieldSection: React.FC = () => {
             />
 
             <div className="space-y-3">
-              <div className="text-[14.5px] font-bold text-[#141413]">
-                三类重点研究场景
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="text-[14.5px] font-bold text-[#141413]">
+                  三类重点研究场景
+                </span>
+                <span className="text-[13px] text-[#66635e]">
+                  自上而下 · 内部数据可见性逐级提升
+                </span>
               </div>
-              <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:gap-x-9 divide-[#ebe8e1] items-stretch">
+              <div className="border-t border-t-[#141413] border-b border-b-[#141413] divide-y divide-[#ebe8e1] bg-[#fcfcfb]">
+                <div className="hidden lg:grid lg:grid-cols-[190px_minmax(0,1.2fr)_minmax(0,1fr)] gap-x-8 py-2.5 text-[12.5px] font-semibold text-[#66635e] border-b border-[#141413]">
+                  <div>场景与范围</div>
+                  <div>对冲拓扑与系统边界</div>
+                  <div>核心特征</div>
+                </div>
                 {negativePlayScenarios.map((sc) => (
                   <div
                     key={sc.id}
-                    className="py-5 sm:py-6 flex flex-col justify-between gap-3.5"
+                    className="py-5 grid grid-cols-1 lg:grid-cols-[190px_minmax(0,1.2fr)_minmax(0,1fr)] gap-x-8 gap-y-3 items-center"
                   >
-                    <div className="space-y-3.5">
+                    <div className="space-y-1">
                       <div className="flex items-baseline gap-2">
-                        <span className={`text-[13.5px] font-bold ${sc.accent}`}>
+                        <span className={`text-[12.5px] font-bold ${sc.accent}`}>
                           {sc.id}
                         </span>
-                        <span className="text-[17px] font-bold text-[#141413]">
-                          {sc.title}
+                        <span className="text-[12px] text-[#66635e]">
+                          · {sc.scopeLabel}
                         </span>
                       </div>
-
-                      <div className="bg-transparent py-2 flex items-center justify-between gap-3 text-[14.5px]">
-                        <div className="min-w-0">
-                          <div className="text-[12.5px] text-[#52504c]">会员端 · 盈利侧</div>
-                          <div className="font-bold text-[#141413] mt-0.5 leading-snug">
-                            {sc.memberNode}
-                          </div>
-                        </div>
-
-                        <div className="flex-1 flex flex-col items-center gap-0.5 min-w-[44px] max-w-[100px]" aria-hidden="true">
-                          <span className={`text-[12px] font-semibold ${sc.accent}`}>对冲流向</span>
-                          <div className="w-full flex items-center gap-1">
-                            <span className={`h-[1px] flex-1 ${sc.arrowColor}`} />
-                            <span className={`text-[14px] leading-none font-bold ${sc.accent}`}>
-                              ›
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="min-w-0 text-right">
-                          <div className="text-[12.5px] text-[#52504c]">代理端 · 佣金侧</div>
-                          <div className={`font-bold mt-0.5 leading-snug ${sc.agentTone}`}>
-                            {sc.agentNode}
-                          </div>
-                        </div>
+                      <div className="text-[16px] font-bold text-[#141413]">
+                        {sc.title}
                       </div>
-
-                      <p className="text-[14px] text-[#262523] leading-[1.64]">
-                        {highlightNumbers(sc.desc)}
-                      </p>
                     </div>
 
-                    {sc.boundary && (
-                      <div className="mt-auto pt-3 border-t border-[#ebe8e1] text-[13px] text-[#52504c] leading-[1.55]">
-                        <span className={`font-semibold mr-1.5 ${sc.accent}`}>取证边界</span>
-                        <span>{highlightNumbers(sc.boundary)}</span>
-                      </div>
-                    )}
+                    <div className="min-w-0">
+                      <NegativePlayScenarioTopology scenarioKey={sc.key} />
+                    </div>
+
+                    <p className="text-[14px] text-[#262523] leading-[1.64]">
+                      {highlightNumbers(sc.desc)}
+                    </p>
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="space-y-3 tabular-nums">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="text-[14.5px] font-bold text-[#141413]">
-                  打负识别核心维度
-                </span>
-                <span className="text-[13.5px] text-[#52504c]">
-                  单一特征易误杀，须五项维度交叉印证
-                </span>
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="text-[14.5px] font-bold text-[#141413]">
+                    打负识别核心维度
+                  </span>              
+                </div>
+                <p className="text-[13.5px] text-[#52504c] leading-[1.64]">
+                  {highlightNumbers(
+                    "隐蔽打负难以凭单一指标定性，需联动[[历史佣金、成员结构、成员关联、对打行为与代理自建关联]]五维交叉印证，在精准识别异常的同时避免误杀正常代理。"
+                  )}
+                </p>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_264px] items-stretch border-t border-t-[#141413] border-b border-b-[#141413] bg-transparent">
-                <div className="divide-y divide-[#eeebe4] lg:pr-7">
-                  {negativePlayDimensions.map((dim) => (
-                    <div
-                      key={dim.step}
-                      className="grid grid-cols-1 sm:grid-cols-[216px_minmax(0,1fr)] gap-x-4 gap-y-1 py-3.5 items-baseline"
-                    >
-                      <div className="flex items-baseline gap-2 whitespace-nowrap">
-                        <span className="text-[#141413] font-bold text-[13px]">
-                          {dim.step}
-                        </span>
-                        <span className="text-[14.5px] font-bold text-[#141413]">
-                          {dim.title}
-                        </span>
-                        <span className="text-[12.5px] font-medium text-[#66635e]">
-                          · {dim.role}
-                        </span>
-                      </div>
-                      <p className="text-[14px] text-[#262523] leading-[1.6]">
-                        {highlightNumbers(dim.desc)}
-                      </p>
-                    </div>
-                  ))}
+              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1.12fr)] items-stretch border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
+                <div className="py-5 sm:py-6 lg:pr-6 flex flex-col justify-center gap-2 border-b lg:border-b-0 lg:border-r border-[#ebe8e1]">
+                  <NegativePlayPentagonChart />
+                  <p className="text-center text-[12px] text-[#66635e]">
+                    五维联合判定结构示意 · 权重与阈值待建模阶段校准
+                  </p>
                 </div>
 
-                <div className="bg-transparent py-5 lg:pl-7 flex flex-col justify-center gap-2.5 border-t lg:border-t-0 lg:border-l lg:border-[#ebe8e1] border-[#d6d3cc]">
-                  <div className="flex items-center justify-between text-[13px] font-bold text-[#141413]">
-                    <span>五维汇聚 → 交叉判定</span>
+                <div className="flex flex-col justify-between lg:pl-7">
+                  <div className="divide-y divide-[#eeebe4]">
+                    {negativePlayDimensions.map((dim) => (
+                      <div
+                        key={dim.step}
+                        className="py-3.5 space-y-1"
+                      >
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-[#1a365d] font-bold text-[12.5px]">
+                            {dim.step}
+                          </span>
+                          <span className="text-[14.5px] font-bold text-[#141413]">
+                            {dim.title}
+                          </span>
+                          <span className="text-[12px] text-[#66635e]">
+                            · {dim.role}
+                          </span>
+                        </div>
+                        <p className="text-[13.5px] text-[#52504c] leading-[1.6]">
+                          {highlightNumbers(dim.desc)}
+                        </p>
+                      </div>
+                    ))}
                   </div>
-                  <div className="text-[17px] font-bold text-[#141413] leading-snug">
-                    代理打负异常评分
+
+                  <div className="py-3.5 border-t border-[#141413]/20 text-[13px] text-[#52504c] leading-[1.6]">
+                    <span className="font-bold text-[#1a365d] mr-1.5">输出机制</span>
+                    {highlightNumbers("高度可疑组合[[转入人工复审]]并持续[[校准权重]]，达标后纳入日常机审与预警。")}
                   </div>
-                  <p className="text-[13.5px] text-[#52504c] leading-[1.64]">
-                    {highlightNumbers("高度可疑组合[[转入人工复审]]，并用于[[特征权重校准]]，达标后纳入日常机审与预警。")}
-                  </p>
                 </div>
               </div>
             </div>

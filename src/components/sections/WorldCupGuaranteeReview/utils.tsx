@@ -156,11 +156,6 @@ export const SAFETY_COMPLIANCE_NODES = [
   { label: "4.4 L3 独立监督", href: "#section-4.4" },
 ];
 
-export const L2_GOVERNANCE_NODES = [
-  { label: "L2.1 群聊清理", href: "#section-l2.1" },
-  { label: "L2.2 工单改造", href: "#section-l2.2" },
-];
-
 export const L3_CONTROL_NODES = [
   { label: "L3.1 敏感信息", href: "#section-l3.1" },
   { label: "L3.2 稽查违规", href: "#section-l3.2" },

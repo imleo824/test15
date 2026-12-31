@@ -270,39 +270,28 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       {/* 精简指标与判据带 */}
       <div className="bg-transparent border-t border-t-[#141413] pt-5 pb-2 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:gap-x-8 divide-[#ebe8e1] tabular-nums">
-          <div className="pb-4 md:pb-0 space-y-1">
-            <div className="text-[14px] font-medium text-[#52504c]">全年累计 · 体育拦截（26 Q1–Q4 合计）</div>
-            <div className="flex items-baseline gap-2.5">
-              <strong className="text-[24px] sm:text-[28px] font-bold text-[#1a365d] leading-none">
-                {fmtAmt(annualSummary.grandTotal)} w
-              </strong>
-              <span className="text-[13.5px] text-[#52504c]">
-                批量打水占 {fmtPct(annualSummary.catTotals[0], annualSummary.grandTotal)}
-              </span>
+          <div className="pb-4 md:pb-0 space-y-2">
+            <div className="text-[13.5px] font-medium text-[#52504c]">全年体育拦截</div>
+            <div className="text-[26px] sm:text-[30px] font-bold text-[#1a365d] leading-none tracking-tight">
+              {fmtAmt(annualSummary.grandTotal)} w
             </div>
-            <div className="text-[13.5px] text-[#52504c] pt-0.5">
-              Q3 峰值 13,870.01 w · Q4 回落至 11,140.00 w
+            <div className="text-[13px] text-[#66635e]">
+              批量打水占 {fmtPct(annualSummary.catTotals[0], annualSummary.grandTotal)}
             </div>
           </div>
-          <div className="py-4 md:py-0 space-y-1">
-            <div className="text-[14px] font-medium text-[#52504c]">Q3 Top 3 站点集中度（4 / 6+9 / 8 站）</div>
-            <div className="flex items-baseline gap-2.5">
-              <strong className="text-[24px] sm:text-[28px] font-bold text-[#141413] leading-none">59.89%</strong>
-              <span className="text-[13.5px] text-[#52504c]">8,306.82 w · 4 站单站 37.94%</span>
+          <div className="py-4 md:py-0 space-y-2">
+            <div className="text-[13.5px] font-medium text-[#52504c]">Q3 Top 3 站点集中度</div>
+            <div className="text-[26px] sm:text-[30px] font-bold text-[#141413] leading-none tracking-tight">
+              59.89%
             </div>
-            <div className="text-[13.5px] text-[#52504c] pt-0.5">
-              批量打水 + 打负/租卖号合计占 93.00%
-            </div>
+            <div className="text-[13px] text-[#66635e]">8,306.82 w</div>
           </div>
-          <div className="pt-4 md:pt-0 space-y-1">
-            <div className="text-[14px] font-medium text-[#52504c]">综合体育拦截率演变（Q2 → Q3 → Q4）</div>
-            <div className="flex items-baseline gap-2.5">
-              <strong className="text-[24px] sm:text-[28px] font-bold text-[#1a365d] leading-none">6.32%</strong>
-              <span className="text-[13.5px] text-[#52504c]">Q2 6.50% → Q3 6.60% → Q4 -0.28%</span>
+          <div className="pt-4 md:pt-0 space-y-2">
+            <div className="text-[13.5px] font-medium text-[#52504c]">Q4 综合体育拦截率</div>
+            <div className="text-[26px] sm:text-[30px] font-bold text-[#1a365d] leading-none tracking-tight">
+              6.32%
             </div>
-            <div className="text-[13.5px] text-[#52504c] pt-0.5">
-              各系别与场馆 Q2→Q3 环比控在 ±0.13% 内
-            </div>
+            <div className="text-[13px] text-[#66635e]">较 Q3 -0.28%</div>
           </div>
         </div>
         <p className="text-[15px] text-[#262523] leading-[1.72] pt-1">

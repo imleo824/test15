@@ -332,23 +332,15 @@ export const PersonnelDistribution: React.FC = () => {
         <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:gap-x-9 divide-[#ebe8e1] items-stretch tabular-nums shrink-0">
           {/* 01 减少人力 */}
           <div className="py-5 flex flex-col justify-between">
-            {/* 第一层：维度标题 + 视觉焦点主结果 */}
-            <div className="pb-4 space-y-2.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <div className="text-[14.5px] font-bold text-[#141413]">
-                  <span className="text-[#1a365d] font-semibold mr-1.5">01</span>减少人力
-                </div>
-                <span className="text-[12.5px] font-medium text-[#52504c] whitespace-nowrap">
-                  净减 {Math.abs(HEADCOUNT.netDelta)} 人
-                </span>
+            <div className="pb-4 space-y-2">
+              <div className="text-[14px] font-bold text-[#141413]">
+                <span className="text-[#1a365d] font-semibold mr-1.5">01</span>减少人力
               </div>
-              <div className="flex items-baseline gap-2.5 min-h-[42px]">
-                <span className="text-[32px] xl:text-[36px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
-                  {HEADCOUNT.netPct}
-                </span>
-                <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap">
-                  Q1 → Q4
-                </span>
+              <div className="text-[32px] xl:text-[36px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
+                {HEADCOUNT.netPct}
+              </div>
+              <div className="text-[13px] text-[#66635e] whitespace-nowrap">
+                净减 {Math.abs(HEADCOUNT.netDelta)} 人
               </div>
             </div>
 
@@ -379,23 +371,15 @@ export const PersonnelDistribution: React.FC = () => {
 
           {/* 02 提升人效 */}
           <div className="py-5 flex flex-col justify-between">
-            {/* 第一层：维度标题 + 视觉焦点主结果 */}
-            <div className="pb-4 space-y-2.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <div className="text-[14.5px] font-bold text-[#141413]">
-                  <span className="text-[#1a365d] font-semibold mr-1.5">02</span>提升人效
-                </div>
-                <span className="text-[12.5px] font-medium text-[#52504c] whitespace-nowrap">
-                  {PER_CAPITA_ORDERS.delta} 单/人
-                </span>
+            <div className="pb-4 space-y-2">
+              <div className="text-[14px] font-bold text-[#141413]">
+                <span className="text-[#1a365d] font-semibold mr-1.5">02</span>提升人效
               </div>
-              <div className="flex items-baseline gap-2.5 min-h-[42px]">
-                <span className="text-[32px] xl:text-[36px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
-                  {PER_CAPITA_ORDERS.pct}
-                </span>
-                <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap">
-                  人均单量提升
-                </span>
+              <div className="text-[32px] xl:text-[36px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
+                {PER_CAPITA_ORDERS.pct}
+              </div>
+              <div className="text-[13px] text-[#66635e] whitespace-nowrap">
+                {PER_CAPITA_ORDERS.delta} 单/人
               </div>
             </div>
 
@@ -426,23 +410,15 @@ export const PersonnelDistribution: React.FC = () => {
 
           {/* 03 绩效改革：机制转向 */}
           <div className="py-5 flex flex-col justify-between">
-            {/* 第一层：维度标题 + 视觉焦点主结果 */}
-            <div className="pb-4 space-y-2.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <div className="text-[14.5px] font-bold text-[#141413]">
-                  <span className="text-[#1a365d] font-semibold mr-1.5">03</span>绩效改革
-                </div>
-                <span className="text-[12.5px] font-medium text-[#52504c] whitespace-nowrap">
-                  末位淘汰
-                </span>
+            <div className="pb-4 space-y-2">
+              <div className="text-[14px] font-bold text-[#141413]">
+                <span className="text-[#1a365d] font-semibold mr-1.5">03</span>绩效改革
               </div>
-              <div className="flex items-baseline gap-2.5 min-h-[42px]">
-                <span className="text-[28px] xl:text-[32px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
-                  按组考质效
-                </span>
-                <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap">
-                  赛马机制
-                </span>
+              <div className="text-[28px] xl:text-[32px] font-bold text-[#1a365d] leading-none tracking-tight whitespace-nowrap">
+                按组考质效
+              </div>
+              <div className="text-[13px] text-[#66635e] whitespace-nowrap">
+                末位淘汰
               </div>
             </div>
 
@@ -497,16 +473,12 @@ export const PersonnelDistribution: React.FC = () => {
                 )}
               </p>
 
-              <div className="pb-3 border-b border-[#ebe8e1] lg:min-h-[66px] flex flex-col justify-between">
-                <div className="text-[12.5px] font-medium text-[#52504c]">
-                  Q1 → Q4 全年在职净变动（期初 {HEADCOUNT.q1} → 期末 {HEADCOUNT.q4}）
+              <div className="pb-3 border-b border-[#ebe8e1] space-y-1.5">
+                <div className="text-[13px] font-medium text-[#52504c]">全年在职净变动</div>
+                <div className="text-[28px] font-bold text-[#1a365d] leading-none tracking-tight">
+                  {HEADCOUNT.netDelta} 人
                 </div>
-                <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
-                  <strong className="text-[28px] font-bold text-[#1a365d] leading-none tracking-tight">
-                    {HEADCOUNT.netDelta} 人
-                  </strong>
-                  <span className="text-[13.5px] font-semibold text-[#141413]">{HEADCOUNT.netPct}</span>
-                </div>
+                <div className="text-[13px] text-[#66635e]">{HEADCOUNT.netPct}</div>
               </div>
 
               <div className="space-y-2.5 text-[13.5px]">
@@ -566,20 +538,13 @@ export const PersonnelDistribution: React.FC = () => {
                 )}
               </p>
 
-              <div className="pb-3 border-b border-[#ebe8e1] lg:min-h-[66px] flex flex-col justify-between">
-                <div className="text-[12.5px] font-medium text-[#52504c]">
-                  F + T 人数变化（Q1 {ftTotal.q1} → Q4 {ftTotal.q4} 人）
+              <div className="pb-3 border-b border-[#ebe8e1] space-y-1.5">
+                <div className="text-[13px] font-medium text-[#52504c]">F + T 人数变化</div>
+                <div className="text-[28px] font-bold text-[#1a365d] leading-none tracking-tight">
+                  {ftDelta} 人
                 </div>
-                <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
-                  <strong className="text-[28px] font-bold text-[#1a365d] leading-none tracking-tight">
-                    {ftDelta} 人
-                  </strong>
-                  <span className="text-[13.5px] font-semibold text-[#141413]">
-                    {ftDeltaPct}%
-                  </span>
-                  <span className="text-[12.5px] font-medium text-[#52504c]">
-                    占比 {ftShareQ1}% → {ftShareQ4}%（{ftShareDeltaPp}%）
-                  </span>
+                <div className="text-[13px] text-[#66635e]">
+                  占比 {ftShareQ1}% → {ftShareQ4}%
                 </div>
               </div>
 
