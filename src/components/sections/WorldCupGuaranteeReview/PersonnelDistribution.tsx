@@ -362,7 +362,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="border-t border-[#ebe8e1] pt-3 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                "累计清退外包 131、远程 19 及低效 9 人后，已全部转为[[场地全职审核]]。"
+                "累计清退外包 [[131 人]]、远程 [[19 人]]及低效 [[9 人]]，现已全部转为[[场地全职审核]]。"
               )}
             </p>
           </div>
@@ -401,7 +401,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="border-t border-[#ebe8e1] pt-3 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                `月均总单 488.5 万单 ÷ 期末总人数（含系统直出分流）；净减 [[${Math.abs(HEADCOUNT.netDelta)} 人]] 后人均升至 [[${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]。`
+                `月均总单 [[488.5 万单]] ÷ 期末总人数（含系统直出分流）；净减 [[${Math.abs(HEADCOUNT.netDelta)} 人]]后人均升至 [[${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]。`
               )}
             </p>
           </div>
@@ -440,7 +440,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="border-t border-[#ebe8e1] pt-3 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                "取消单人拦截额导向，以小组为单位考核[[差错比例与时效]]，执行末位淘汰。"
+                "取消单人拦截额导向，改以小组为单位考核[[差错比例与时效]]，同步执行[[末位淘汰机制]]。"
               )}
             </p>
           </div>
@@ -449,7 +449,7 @@ export const PersonnelDistribution: React.FC = () => {
         {/* 2. 独立模块 A：图 1.1（左说明 + 右瀑布桥图） */}
         <div className="report-exhibit-band flex flex-col gap-3 min-w-0">
           <ReportSubmoduleHeader
-            title={`图 1.1 · 全年人员规模与结构演变（${HEADCOUNT.q1} → ${HEADCOUNT.q4} 人）`}
+            title="图 1.1 · 全年人员规模与结构演变"
             rightContent={
               <ReportChartLegend
                 compact

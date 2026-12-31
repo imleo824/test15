@@ -223,12 +223,12 @@ const discussionQuestions = [
       {
         outcome: "流程取消",
         before: "核实款项是否真实到账，需由风控跨部门找财务**人工逐笔确认**。",
-        after: "已由支付系统自动对账覆盖，取消跨部门二次人工确认动作。",
+        after: "已由支付系统**自动对账**覆盖，取消跨部门二次人工确认。",
       },
       {
         outcome: "流程取消",
         before: "大额额度代存，需由风控转交运营、再由运营向代理**逐层核实**。",
-        after: "核对责任已前移至入款前完成，免除下游多环节往返拉群核验。",
+        after: "核对责任前移至入款前完成，**免除下游多环节拉群核验**。",
       },
     ],
     accent: false,
@@ -241,12 +241,12 @@ const discussionQuestions = [
       {
         outcome: "系统替代",
         before: "扣款需风控**人工发群**，下分组等待申请、测算后再手工录入执行。",
-        after: "已改为自动处理，替代人工传话、测算与手工录入。",
+        after: "已改为**系统自动处理**，替代人工传话、测算与手工录入。",
       },
       {
         outcome: "系统替代",
         before: "体育内嵌玩非体育输光后**未自动解锁**，产生大量人工解锁申请。",
-        after: "系统识别输光后自动解锁，压降约 15%–20% 无效单。",
+        after: "系统识别输光后**自动解锁**，压降约 **15%–20%** 无效单。",
       },
     ],
     accent: true,
@@ -258,13 +258,13 @@ const discussionQuestions = [
     examples: [
       {
         outcome: "工单流转",
-        before: "红利、上标下标与会员禁用等高敏操作，原先靠 **外部群聊反复报单**与口头核对。",
-        after: "已全部转入后台工单分级审批，通过后自动执行并 100% 留痕。",
+        before: "红利、上标下标与会员禁用等高敏操作，原先靠**外部群聊反复报单**与口头核对。",
+        after: "已全部转入**后台工单分级审批**，通过后自动执行并 **100% 留痕**。",
       },
       {
         outcome: "工单流转",
         before: "实名资料审核与出款复审，原先需跨岗**群内传图传递**与人工盯办。",
-        after: "统一走后台工单流转并自动标红高危备注，替代群聊传递与人工催办。",
+        after: "统一走**后台工单流转**并自动标红高危备注，替代群聊传递。",
       },
     ],
     accent: false,
@@ -684,7 +684,9 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                     >
                       {st.problemTitle}
                     </div>
-                    <p className="text-[13px] text-[#52504c] leading-[1.6]">{st.problem}</p>
+                    <p className="text-[13px] text-[#52504c] leading-[1.6]">
+                      {highlightNumbers(st.problem)}
+                    </p>
                   </div>
                 ))}
               </div>

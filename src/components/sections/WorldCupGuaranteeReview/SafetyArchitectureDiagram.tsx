@@ -35,13 +35,13 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       {
         ref: "01",
         name: "绑定关系鉴权",
-        detail: "按岗位标签校验归属，非绑定会员[[系统直接拒绝查询]]。",
+        detail: "按岗位标签校验会员归属，非绑定客户[[系统直接拒绝查询]]。",
         isCore: true,
       },
       {
         ref: "02",
         name: "凭单查询",
-        detail: "平时无权，[[接单临时开通、完结即收回]]，待工单稳定运行后评估可行性。",
+        detail: "平时无权查看，[[接单临时开通、完结收回]]（待评估可行性）。",
         isPending: true,
       },
     ],
@@ -59,18 +59,18 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       {
         ref: "01",
         name: "分散信息集中隔离",
-        detail: "推进[[风控敏感信息隔离]]、多页面归拢管控，并统一财务中台等独立系统标准（推进中）。",
+        detail: "推进[[风控敏感信息隔离]]与入口归拢，统一财务中台标准（推进中）。",
         isCore: true,
       },
       {
         ref: "02",
         name: "角色权限清理",
-        detail: "重新评估历史已授权角色权限，[[取消非必要授权]]，保留专岗并全程记日志。",
+        detail: "重估历史已授权角色权限，[[取消非必要授权]]并全程记日志。",
       },
       {
         ref: "03",
         name: "半脱敏展示收紧",
-        detail: "停止非授权场景下的风控、手机、卡号及姓名局部位数回显，防范[[结合线索拼凑还原]]。",
+        detail: "非授权场景[[完全隐藏]]风控、手机、卡号与姓名局部位数，防拼凑。",
       },
     ],
     surfaceClass: "bg-[#fcfcfb] border-[#d6d3cc] border-t-2 border-t-[#52504c]",
@@ -88,12 +88,12 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       {
         ref: "01",
         name: "关停冗余群聊",
-        detail: `分类关停 ${SECURITY_METRICS.l2RedundantGroups}冗余业务群，[[禁止群内传输敏感截图与资料]]。`,
+        detail: `分类关停 ${SECURITY_METRICS.l2RedundantGroups} 冗余业务群，[[严禁群内传输敏感截图与资料]]。`,
       },
       {
         ref: "02",
         name: "按优先级分级治理",
-        detail: `${SECURITY_METRICS.l2TotalWorkflows} 项核心流程全治理：[[${SECURITY_METRICS.l2CancelCount} 项取消]]、${SECURITY_METRICS.l2AutoSystemCount} 项系统直办、${SECURITY_METRICS.l2TicketCount} 项转工单（${SECURITY_METRICS.l2ManualFallbackCount} 项落入人工）。`,
+        detail: `${SECURITY_METRICS.l2TotalWorkflows} 项核心流程全治理：[[${SECURITY_METRICS.l2CancelCount} 项取消]]、${SECURITY_METRICS.l2AutoSystemCount} 项系统直办、${SECURITY_METRICS.l2TicketCount} 项转工单（${SECURITY_METRICS.l2ManualFallbackCount} 项人工）。`,
         isCore: true,
       },
     ],
@@ -112,13 +112,13 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       {
         ref: "01",
         name: "敏感组",
-        detail: "每日核查持权岗位明文查看、红利错派、参数/信息修改、[[异常 IP 与导出]]。",
+        detail: "每日核查持权岗位明文查看、红利错派、参数修改、[[异常 IP 与导出]]。",
         isCore: true,
       },
       {
         ref: "02",
         name: "稽查组",
-        detail: "负责日常办公监控、审核预警抽查与外部钓鱼排查，并开展[[忠诚度测试及 IM 告警]]。",
+        detail: "负责日常办公监控、审核预警抽查与外部钓鱼排查，同步开展[[忠诚度测试及告警]]。",
       },
     ],
     surfaceClass: "bg-[#f6f8fb] border-[#d6dde8] border-t-2 border-t-[#1a365d]",

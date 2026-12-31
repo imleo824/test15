@@ -489,7 +489,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                         <span className="text-[#1a365d] tabular-nums">极限约 +5.0%</span>
                       </div>
                       <p className="text-[13px] text-[#52504c] leading-[1.5]">
-                        排查并清理陈旧历史标签，减少无效拦截。
+                        排查并清理陈旧历史标签，减少系统误拦与无效人工。
                       </p>
                     </div>
                     <div className="space-y-0.5">

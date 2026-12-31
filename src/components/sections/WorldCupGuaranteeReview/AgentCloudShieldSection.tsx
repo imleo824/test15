@@ -405,7 +405,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               {
                 code: "02",
                 label: "代理打负",
-                status: "专项建模",
+                status: "建模中",
                 statusTone: "pending",
                 text: "跨站或跨线对冲制造负盈利场景暂不支持自动识别，正处[[专项建模与准确率校准阶段]]。",
               },

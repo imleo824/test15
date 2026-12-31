@@ -156,25 +156,12 @@ export const ReportTableFrame: React.FC<{
   scrollHint?: boolean | string;
   wide?: boolean;
   ariaLabel?: string;
-}> = ({ children, className = "", scrollHint = false, wide = false, ariaLabel }) => {
-  const hintText =
-    typeof scrollHint === "string" ? scrollHint : "← 左右滑动查看完整明细 →";
-
+}> = ({ children, className = "", scrollHint = false, ariaLabel }) => {
   return (
     <div className="min-w-0">
-      {scrollHint ? (
-        <div
-          aria-hidden="true"
-          className={`report-table-hint mb-1.5 pb-1 border-b border-dashed border-[#ebe8e1] flex items-center justify-end gap-1.5 text-[13px] tracking-[0.01em] text-[#66635e] ${
-            wide ? "xl:hidden" : "lg:hidden"
-          } print:hidden`}
-        >
-          {hintText}
-        </div>
-      ) : null}
       <div
         role={scrollHint ? "region" : undefined}
-        aria-label={scrollHint ? ariaLabel ?? "数据明细表（支持左右滑动）" : undefined}
+        aria-label={scrollHint ? ariaLabel ?? "数据明细表" : undefined}
         tabIndex={scrollHint ? 0 : undefined}
         className={`report-table-frame overflow-x-auto ${className}`}
       >

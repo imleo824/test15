@@ -423,13 +423,13 @@ export const AuditOverviewInterceptionType: React.FC = () => {
             <tfoot className="font-semibold tabular-nums">
               <tr className="bg-transparent">
                 <td className="report-sticky-col py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">合计</td>
-                <td className="py-2.5 px-1.5 text-right text-[#78736a] font-normal">待补</td>
+                <td className="py-2.5 px-1.5 text-right text-[#78736a] font-normal">暂缺</td>
                 <td className="py-2.5 pl-1.5 pr-4 text-right text-[#78736a] font-normal">—</td>
                 <td className="py-2.5 px-1.5 text-right text-[#262523]">27,233.47</td>
                 <td className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">100%</td>
                 <td className="py-2.5 px-1.5 text-right font-semibold text-[#141413]">29,765.92</td>
                 <td className="py-2.5 pl-1.5 pr-4 text-right font-semibold text-[#141413]">100%</td>
-                <td className="py-2.5 px-1.5 text-right text-[#1a365d] font-normal">待补</td>
+                <td className="py-2.5 px-1.5 text-right text-[#1a365d] font-normal">暂缺</td>
                 <td className="py-2.5 pl-1.5 pr-4 text-right text-[#78736a] font-normal">—</td>
                 <td className="py-2.5 px-1.5 text-right text-[#262523]">5,854.86</td>
                 <td className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">100%</td>
@@ -455,7 +455,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           </table>
           </ReportTableFrame>
           <p className="text-[13px] text-[#66635e] leading-[1.6]">
-            注：Q1、Q4 分站点数据待补充；当前各类型拆分暂按 Q3 口径列示，后续可同步切换为 Q1–Q4 完整数据。各分项占比因四舍五入可能与合计存在 0.01 尾差。
+            注：Q1、Q4 分站点明细暂未纳入本表（标注「暂缺 / —」）；各作弊类型拆分按 Q3 实绩口径列示，后续随 Q1–Q4 分季台账核定同步更新。各分项因四舍五入可能与合计存在 0.01 尾差。
           </p>
         </div>
       </div>

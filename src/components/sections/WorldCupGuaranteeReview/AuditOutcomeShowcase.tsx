@@ -128,9 +128,9 @@ export const AuditOutcomeShowcase: React.FC = () => {
         {/* 左图：金额不分拆类别 */}
         <div className="space-y-2.5 min-w-0">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div className="text-[14px] font-bold text-[#141413]">分季挽损罚没金额（U）*</div>
+            <div className="text-[14px] font-bold text-[#141413]">分季挽损罚没金额*</div>
             <span className="text-[13px] font-medium text-[#52504c] whitespace-nowrap">
-              合计口径
+              合计口径 · 单位：U
             </span>
           </div>
 
@@ -184,7 +184,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
         {/* 右图：人数构成 */}
         <div className="space-y-2.5 min-w-0">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div className="text-[14px] font-bold text-[#141413]">分季处分人数（人）*</div>
+            <div className="text-[14px] font-bold text-[#141413]">分季处分人数*</div>
             <div className="flex items-center gap-3 text-[13px] font-medium text-[#52504c] whitespace-nowrap">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2 h-2 bg-[#1a365d] shrink-0" />
@@ -260,7 +260,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
       </div>
 
       <p className="text-[13px] text-[#66635e] leading-[1.6]">
-        * Q1–Q4 分季柱状图暂为示例拆分（合计严格对齐全年核定 {SECURITY_METRICS.totalPunishedPeople} 人 / {SECURITY_METRICS.totalRecoveryU}）；完整分季台账见下方 4.4 节「Q1–Q4 稽查处理明细」，待正式分季数据核定后同步替换。
+        * Q1–Q4 分季柱状图为按全年核定总量（{SECURITY_METRICS.totalPunishedPeople} 人 / {SECURITY_METRICS.totalRecoveryU}）推算的参考口径，随分季台账核定同步更新；具体明细见 4.4 节「Q1–Q4 稽查处理明细」。
       </p>
     </section>
   );

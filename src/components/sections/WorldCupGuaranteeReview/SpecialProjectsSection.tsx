@@ -95,7 +95,7 @@ export const SpecialProjectsSection: React.FC = () => {
               <SubsectionBriefStrip
                 problems={{
                   summary:
-                    "此前审核需在资料、账变、租卖、输赢、关联、红利等多窗口页面反复切换，[[效率低、耗时长]]；同时因人而异习惯不同，容易出现跳步略过或判定不一等[[非标乃至违规操作]]。",
+                    "此前审核需在资料、账变、租卖、输赢、关联、红利等多系统窗口间反复切换，[[效率低、耗时长]]；同时因人而异习惯不同，容易出现跳步略过或判定不一等[[非标乃至违规操作]]。",
                   points: [],
                 }}
                 strategies={{
@@ -117,7 +117,7 @@ export const SpecialProjectsSection: React.FC = () => {
                 }}
                 outcomes={{
                   summary:
-                    "[[云盾报告 1.0 已上线投用]]，单页汇齐七维风险数据省去反复切页耗时，并以必经清单约束人工漏查；整体分两阶段推进：",
+                    "[[云盾报告 1.0 已上线投用]]，单页汇齐七维风险数据替代跨系统反复切换，并以核查清单约束人工漏查；整体分两阶段推进：",
                   pointsLayout: "rows",
                   points: [
                     {

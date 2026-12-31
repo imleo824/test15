@@ -413,7 +413,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                   label: "综合覆盖率",
                   tone: "accent",
                   content: highlightNumbers(
-                    `有效场景覆盖率达 [[${MATRIX_STATS.coveredPct}]]（${MATRIX_STATS.covered}/${MATRIX_STATS.applicable} 项），待增 ${MATRIX_STATS.pending} 项（${MATRIX_STATS.pendingPct} · 体育藏分、电竞多钱）`
+                    `有效场景覆盖率达 [[${MATRIX_STATS.coveredPct}]]（[[${MATRIX_STATS.covered}/${MATRIX_STATS.applicable} 项]]），待增 [[${MATRIX_STATS.pending} 项]]（${MATRIX_STATS.pendingPct} · 体育藏分、电竞多钱）`
                   ),
                 },
                 {
@@ -421,7 +421,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                   label: "成熟度拆分",
                   tone: "accent",
                   content: highlightNumbers(
-                    `成熟 ${MATRIX_STATS.support} 项（${MATRIX_STATS.supportPct}）、[[可优 ${MATRIX_STATS.optimizable} 项（${MATRIX_STATS.optimizablePct}）]]、待增 ${MATRIX_STATS.pending} 项（${MATRIX_STATS.pendingPct}）`
+                    `成熟 [[${MATRIX_STATS.support} 项]]（${MATRIX_STATS.supportPct}）、可优 [[${MATRIX_STATS.optimizable} 项]]（${MATRIX_STATS.optimizablePct}）、待增 [[${MATRIX_STATS.pending} 项]]（${MATRIX_STATS.pendingPct}）`
                   ),
                 },
               ]}

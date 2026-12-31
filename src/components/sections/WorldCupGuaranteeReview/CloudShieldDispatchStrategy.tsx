@@ -209,7 +209,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               <div className="border border-[#141413] bg-[#fcfcfb] flex flex-col">
                 <div className="px-4 py-2 border-b border-[#141413] bg-[#f5f3ef] flex flex-wrap items-baseline justify-between gap-2">
                   <span className="text-[13.5px] font-semibold text-[#141413]">
-                    五维动态匹配策略（订单 3 维 × 人员 2 维实时匹配）
+                    五维动态匹配策略
                   </span>
                   <span className="text-[13px] font-medium text-[#1a365d]">
                     订单到来 · 找到此刻最合适的人接单
@@ -220,7 +220,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                   {/* 订单侧 01–03 */}
                   <div className="px-3.5 py-2.5 flex flex-col">
                     <div className="text-[13px] font-semibold text-[#1a365d] pb-1.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
-                      <span>订单侧特征（01–03）</span>
+                      <span>订单侧特征</span>
                     </div>
                     <div className="divide-y divide-[#ebe8e1] flex-1 flex flex-col justify-between">
                       {dispatchDimensions
@@ -252,7 +252,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                   {/* 人员侧 04–05（垂直居中） */}
                   <div className="px-3.5 py-2.5 flex flex-col">
                     <div className="text-[13px] font-semibold text-[#141413] pb-1.5 border-b border-[#ebe8e1] flex items-baseline justify-between gap-2">
-                      <span>人员侧供给（04–05）</span>
+                      <span>人员侧供给</span>
                     </div>
                     <div className="flex-1 flex flex-col justify-center">
                       <div className="divide-y divide-[#ebe8e1]">
@@ -321,8 +321,8 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             </div>
 
             <div className="border border-[#1a365d] bg-[#f6f8fb]/70 px-3.5 py-2.5 space-y-0.5">
-              <div className="font-bold text-[#1a365d]">低风险 → 系统自动直出（单均 0.25 分）</div>
-              <div className="text-[13px] text-[#52504c]">规则直连场馆核验放行，免人工排队</div>
+              <div className="font-bold text-[#1a365d]">低风险 → 系统自动直出</div>
+              <div className="text-[13px] text-[#52504c]">单均 0.25 分 · 规则直连场馆核验放行，免人工排队</div>
             </div>
 
             <div className="border border-[#141413] bg-[#fcfcfb] p-3.5 space-y-3">
@@ -332,7 +332,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <div className="text-[13px] font-semibold text-[#1a365d]">订单侧特征（01–03）</div>
+                  <div className="text-[13px] font-semibold text-[#1a365d]">订单侧特征</div>
                   {dispatchDimensions
                     .filter((d) => d.side === "订单侧")
                     .map((dim) => (
@@ -343,7 +343,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                     ))}
                 </div>
                 <div className="space-y-1.5">
-                  <div className="text-[13px] font-semibold text-[#141413]">人员侧供给（04–05）</div>
+                  <div className="text-[13px] font-semibold text-[#141413]">人员侧供给</div>
                   {dispatchDimensions
                     .filter((d) => d.side === "人员侧")
                     .map((dim) => (
@@ -377,7 +377,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             <h4>四类场景派单例子</h4>
           </div>
           <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
-            以下为示意数据，方便直观理解派单逻辑
+            典型场景派单示例（模拟数据）
           </span>
         </div>
 

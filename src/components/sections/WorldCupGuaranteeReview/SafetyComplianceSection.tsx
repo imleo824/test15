@@ -20,19 +20,19 @@ const safetyProblems: ConciseStageBlock = {
   points: [
     {
       label: "权限不管「能查谁」",
-      text: "仅控字段与功能、未校验归属，开通即可[[查全站任意会员]]。",
+      text: "仅控字段与功能、未校验会员归属，开通即可[[查询全站任意会员]]。",
     },
     {
       label: "信息分散且半脱敏外露",
-      text: "[[敏感信息分散]]且历史授权冗余，半脱敏字段易被拼凑还原。",
+      text: "[[敏感信息分散多处]]且历史授权冗余，半脱敏字段易被拼凑还原。",
     },
     {
       label: "线下群易泄露难留痕",
-      text: "高敏审批依赖群聊、截图等线下方式，有泄密风险且[[难以溯源]]。",
+      text: "高敏审批依赖群聊、截图等线下方式，存在泄密风险且[[难以溯源]]。",
     },
     {
       label: "缺少日常巡检",
-      text: "缺少独立巡检，越权查数与违规操作常在[[出事后才发现]]。",
+      text: "缺少日常独立巡检，越权查数与违规操作常在[[事后才被动发现]]。",
     },
   ],
 };
@@ -60,14 +60,14 @@ const safetyOutcomes: ConciseStageBlock = {
       label: "信息管理",
       status: "已上线",
       statusTone: "done",
-      text: "[[敏感信息集中管控主体已建成]]，混放剥离、角色权限清理与非授权半脱敏停显均已落地；仅财务中台等跨系统标准统一收尾中。",
+      text: "[[敏感信息集中管控主体已建成]]，混放剥离、角色权限清理与非授权场景半脱敏完全隐藏均已落地；仅财务中台等跨系统标准统一收尾中。",
     },
     {
       code: "L2",
       label: "流转管控",
       status: "已上线",
       statusTone: "done",
-      text: `[[高敏审批与核验已全部脱离外部群聊]]，关停 ${SECURITY_METRICS.l2RedundantGroups}冗余群，${SECURITY_METRICS.l2TotalWorkflows} 项存量流程按优先级完成取消、系统直办与工单留痕改造（0 项人工兜底）。`,
+      text: `[[高敏审批与核验已全部脱离外部群聊]]，关停 ${SECURITY_METRICS.l2RedundantGroups} 冗余群，${SECURITY_METRICS.l2TotalWorkflows} 项存量流程按优先级完成取消、系统直办与工单留痕改造（0 项人工兜底）。`,
     },
     {
       code: "L3",
@@ -154,7 +154,7 @@ export const SafetyComplianceSection: React.FC = () => {
         <SubsectionBriefStrip
           problems={{
             summary:
-              "敏感字段与普通业务混放、分散于多页面及外围系统，叠加历史授权冗余与半脱敏回显，存在[[越权查看与拼凑还原风险]]。",
+              "敏感字段与普通业务混放、分散于多模块及外围系统，叠加历史授权冗余与半脱敏局部回显，存在[[越权查看与拼凑还原风险]]。",
             points: [],
           }}
           strategies={{
@@ -164,7 +164,7 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "[[风控敏感信息集中管控主体已建成]]：完成混放信息剥离归拢、历史冗余角色权限清理及非授权场景[[半脱敏停显]]，大幅压小越权与拼凑还原敞口；跨系统标准统一收尾中。",
+              "[[风控敏感信息集中管控主体已建成]]：完成混放信息剥离归拢、历史冗余角色权限清理及非授权场景[[半脱敏完全隐藏]]，大幅压小越权与拼凑还原敞口；跨系统标准统一收尾中。",
             points: [],
           }}
         />
@@ -192,7 +192,7 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              `[[风控核心业务流程已全面实现自动化、线上化与工单化]]：关停 ${SECURITY_METRICS.l2RedundantGroups}业务群，${SECURITY_METRICS.l2TotalWorkflows} 项存量流程彻底脱离群聊人工兜底并全程留痕；仅余低敏咨询群待运营工单完成后配合切换。`,
+              `[[风控核心业务流程已全面实现自动化、线上化与工单化]]：关停 ${SECURITY_METRICS.l2RedundantGroups} 业务群，${SECURITY_METRICS.l2TotalWorkflows} 项存量流程彻底脱离群聊人工兜底并全程留痕；仅余低敏咨询群待运营工单完成后配合切换。`,
             points: [],
           }}
         />

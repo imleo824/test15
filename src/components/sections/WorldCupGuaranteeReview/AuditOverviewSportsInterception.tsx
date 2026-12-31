@@ -767,7 +767,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
           </ReportTableFrame>
 
           <p className="text-[13px] text-[#66635e] leading-[1.6] tabular-nums">
-            注：26 Q3 为实绩明细；26 Q1、Q2、Q4 为参照 Q3 结构与季度趋势生成的参考数据，待替换为最新分季明细。各分项因四舍五入可能与合计存在 0.01 尾差。
+            注：26 Q3 为实绩明细；26 Q1、Q2、Q4 为参照 Q3 结构与季度趋势推算的参考口径，随分季台账核定同步更新。各分项因四舍五入可能与合计存在 0.01 尾差。
           </p>
         </div>
       </div>

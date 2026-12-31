@@ -310,10 +310,10 @@ export const CloudShieldReportSection: React.FC<{
 
         <div className="border border-[#d6dde8] border-t-2 border-t-[#1a365d] bg-[#f6f8fb] px-4 sm:px-5 py-3.5 space-y-1.5">
           <div className="text-[13px] font-semibold text-[#1a365d]">
-            后续人工审核操作标准
+            二期嵌入式审单卡点标准
           </div>
           <p className="text-[13px] text-[#52504c] leading-[1.68]">
-            该核验确认弹窗为后续人工审单的<strong className="font-semibold text-[#141413]">强制必经卡点</strong>：审核员须对照下方《会员云盾报告》<strong className="font-semibold text-[#141413]">逐项核验 7 大维度并勾选留痕</strong>，确认无误后方可点击放行，以此统一审核标准，减少跳步、漏检与不规范操作。
+            该核验确认为二期嵌入人工审单的<strong className="font-semibold text-[#141413]">强制必经卡点</strong>：审核员须对照《会员云盾报告》<strong className="font-semibold text-[#141413]">逐项核验 7 大维度并勾选留痕</strong>，全部确认无误后系统方可放行，以此统一审核尺度，压缩跳步、漏检与不规范操作空间。
           </p>
         </div>
       </div>
@@ -323,7 +323,7 @@ export const CloudShieldReportSection: React.FC<{
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div className="flex flex-wrap items-baseline gap-2.5">
             <span className="text-[17px] font-bold text-[#141413]">云盾报告与核查说明</span>
-            <span className="text-[13.5px] text-[#52504c]">样张示例</span>
+            <span className="text-[13.5px] text-[#52504c]">报告样式示例（模拟数据）</span>
           </div>
           <div className="text-[13px] sm:text-[13.5px] text-[#52504c]">
             左侧 <strong className="font-semibold text-[#141413]">7 大维度</strong>同页汇总 · 逐项勾选核验

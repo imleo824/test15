@@ -445,7 +445,7 @@ const coreConcepts: ConceptShiftItem[] = [
       },
     ],
     nowPractice:
-      "不再只比拦截额和人工速度，改以差错率考核单笔质量、以[[系统自动放行]]缩短整体时长。",
+      "不再只比拦截额和人工速度，改以[[差错率]]考核单笔质量、以[[系统自动放行]]缩短整体时长。",
   },
   {
     index: "02",
@@ -535,29 +535,29 @@ const difficultyFactors = [
     index: "01",
     dimension: "业务规模大",
     tag: "体量更大",
-    highlight: "单一人工模式难以承接",
-    body: "按常规配置，同等体量需 [[1,000 人以上]]。量级放大后，[[管理、一致性与泄密风险]]攀升，纯人工审核难以持续。",
+    highlight: "单一人工模式难承接",
+    body: "按常规配置，同等体量需 [[1,000 人以上]]；规模放大后管理、尺度与泄密风险攀升，[[纯人工难以持续]]。",
   },
   {
     index: "02",
     dimension: "多站点运营",
     tag: "识别更难",
-    highlight: "跨站多账号并行，关联识别难度更高",
-    body: "多站并行，同人跨站多账号套利。相比单站，[[核查难度与耗时]]更高，需解决关联、数据割裂与口径统一。",
+    highlight: "跨站并发关联难识别",
+    body: "多站点并行下同人跨站多号套利频发，[[核查耗时与难度显著高于单站]]，须打通关联并统一口径。",
   },
   {
     index: "03",
     dimension: "场馆复杂度",
     tag: "嵌套交叉",
-    highlight: "同源更名且场馆嵌套，套利空间大",
-    body: "冠名与 DB 同源更名，[[体育内嵌真人、彩票、电子]]等子场馆；多层嵌套拉高识别难度，套利空间随之扩大。",
+    highlight: "同源嵌套套利空间大",
+    body: "冠名与 DB 同源更名，[[体育内嵌真人、彩票、电子]]等子场馆，多层嵌套拉高识别难度与套利空间。",
   },
   {
     index: "04",
     dimension: "红利多且杂",
     tag: "约束更多",
-    highlight: "多渠道规则叠加，判定边界更难把握",
-    body: "线上线下多轨并存，前置、后置与超额限制叠加；边界更难把握，[[过严伤体验、过松易套利]]，空间更小。",
+    highlight: "规则叠加边界难把握",
+    body: "线上线下多轨并行且前置、后置与超额限制叠加，[[过严伤体验、过松易套利]]，可控边界极窄。",
   },
 ];
 
@@ -732,7 +732,7 @@ export const AnnualSummarySection: React.FC = () => {
             {highlightNumbers("在高体量、多站点、场馆嵌套与多轨红利叠加环境下，Q4 云盾上线后紧扣[[降本增效、提质、信息安全]]：减员前提下同步改善[[人效、单均时长与质量]]，并留下流程规则与参数。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
-            {highlightNumbers("注：后续仍需[[持续末位淘汰]]、[[出款前复审]]与[[统一审核流程]]，压降[[人工差错率]]。")}
+            {highlightNumbers("注：后续仍需[[持续末位淘汰]]、[[出款前复审试运营]]与[[统一审核流程嵌入]]，进一步压降[[人工差错率]]。")}
           </p>
         </div>
 
@@ -772,9 +772,6 @@ export const AnnualSummarySection: React.FC = () => {
 
         {/* 图版 A：年度核心指标总览账本（Q1–Q4 与变化幅度合一，附独立缩放走势线与季度环比箭头） */}
         <div className="report-exhibit-band space-y-2.5">
-          <div className="report-table-hint flex items-center justify-end text-[13px] text-[#66635e] lg:hidden print:hidden">
-            ← 左右滑动查看完整明细 →
-          </div>
           <div className="report-table-frame overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413]">
             <table className="w-full min-w-[900px] border-collapse tabular-nums bg-[#fcfcfb] text-[15px]">
               <thead>

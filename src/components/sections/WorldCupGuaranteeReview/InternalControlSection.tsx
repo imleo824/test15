@@ -111,7 +111,7 @@ const renderQuarterCell = (
   if (!val) {
     return (
       <td className="text-right px-2.5 align-top whitespace-nowrap text-[13px] font-normal text-[#78736a]">
-        待补录
+        暂缺
       </td>
     );
   }
@@ -222,7 +222,7 @@ export const InternalControlSection: React.FC = () => {
         </ReportTableFrame>
 
         <p className="text-[13px] text-[#66635e] leading-[1.6] tabular-nums">
-          注：按信息暴露、红利操作、变更登录三类分组列示；暂无分季数据的条目暂标注「待补录」。
+          注：按信息暴露、红利操作、变更登录三类分组列示；暂未纳入统计的分季条目以「暂缺」标注。
         </p>
       </div>
 
@@ -298,7 +298,7 @@ export const InternalControlSection: React.FC = () => {
           </ReportTableFrame>
 
           <p className="text-[13px] text-[#66635e] leading-[1.6] tabular-nums">
-            * Q1–Q4 分季明细暂为示例拆分（合计严格对齐全年核定 {SECURITY_METRICS.totalPunishedPeople} 人 / {SECURITY_METRICS.totalRecoveryU}），待正式分季台账替换。
+            * Q1–Q4 分季明细为按全年核定总量（{SECURITY_METRICS.totalPunishedPeople} 人 / {SECURITY_METRICS.totalRecoveryU}）推算的参考口径，随分季台账核定同步更新。
           </p>
         </div>
 

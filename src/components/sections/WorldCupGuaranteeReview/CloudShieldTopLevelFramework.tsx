@@ -31,7 +31,7 @@ const coreProcessRows = [
     stage: "人工复审",
     status: "新增" as const,
     before: "无二次复审与抽查，初审通过即出款",
-    now: "高危高盈利/红利及抽查强制[[初审≠复审]]，仅通过或[[挂起]]裁定",
+    now: "高危高盈利/红利及抽查强制[[初审≠复审]]，仅通过或[[挂起]]裁定（开发就绪、即将试运营）",
   },
   {
     id: "05",
@@ -67,17 +67,17 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "提款审核 [[6 个环节已全部线上运行]]，彻底取消群聊传单与口头交接；同步按周复盘 [[500+]] 样本校准规则，兼具[[防泄密与防漏检]]双重成效。",
+          summary: "提款审核 [[01–03、05–06 五大环节已线上运行]]，[[04 人工复审功能已开发就绪并即将分批试运营]]；彻底取消群聊传单与口头交接，按周复盘 [[500+]] 样本校准规则，兼具[[防泄密与防漏检]]双重成效。",
           points: [],
         }}
       />
 
-      {/* 流程图画幅（先看全局流转图，再对照下方重构明细表） */}
+      {/* 流程图画幅 */}
       <div className="space-y-3">
         <div className="space-y-1 shrink-0">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <span className="text-[16px] font-bold text-[#141413] tracking-tight">
-              提款审核 6 个环节已全部线上运行，多道关卡全程留痕、环环校验，并按周复盘校准规则
+              提款审核六步全链路闭环已打通（04 人工复审即将分批试运营），多道关卡全程留痕、按周复盘校准
             </span>
             <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
               01 预警上标 → 06 复盘校准

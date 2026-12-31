@@ -52,7 +52,7 @@ const governedWorkflowItems: GovernedWorkflowItem[] = [
     tier: "system",
     name: "流水不足拒绝",
     tags: ["降本增效"],
-    action: "原提款审核顺序为「挂起 > 人工 > 流水不达标」，命中即拒订单仍流入人工；现将「流水不达标」[[前移至人工前]]（挂起不变），命中即自动拒绝。",
+    action: "原审核按「挂起 > 人工 > 流水不达标」走，应拒单仍流入人工；现将其[[前移至人工前]]，命中即自动拒。",
   },
 
   // 第三 · 系统工单解决 · 线上留痕审批
@@ -102,7 +102,7 @@ export const TgGovernanceSection: React.FC = () => {
   return (
     <div id="section-tg-governance" className="report-module-stack scroll-mt-18">
       <ReportSubsectionHeader
-        title={`流程分流与源头删减：关停 ${SECURITY_METRICS.l2RedundantGroups}冗余业务群`}
+        title={`流程分流与源头删减：关停 ${SECURITY_METRICS.l2RedundantGroups} 冗余业务群`}
         rightContent={
           <span className="text-[13px] font-medium text-[#66635e]">
             依序评估 · 第一 &gt; 第二 &gt; 第三 &gt; 第四
@@ -293,7 +293,9 @@ export const TgGovernanceSection: React.FC = () => {
 
             <div className="px-5 py-4 flex items-center">
               <p className="text-[13px] text-[#66635e] leading-[1.6]">
-                {SECURITY_METRICS.l2TotalWorkflows} 项存量核心流程均已脱离群聊人工兜底：{SECURITY_METRICS.l2CancelCount} 项取消、{SECURITY_METRICS.l2AutoSystemCount} 项系统直办、{SECURITY_METRICS.l2TicketCount} 项转线上工单，无一落入人工。
+                {highlightNumbers(
+                  `[[${SECURITY_METRICS.l2TotalWorkflows} 项存量核心流程均已脱离群聊人工兜底]]：${SECURITY_METRICS.l2CancelCount} 项取消、${SECURITY_METRICS.l2AutoSystemCount} 项系统直办、${SECURITY_METRICS.l2TicketCount} 项转线上工单，[[无一落入人工]]。`
+                )}
               </p>
             </div>
           </div>

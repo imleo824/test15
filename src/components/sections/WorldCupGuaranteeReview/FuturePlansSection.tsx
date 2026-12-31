@@ -524,9 +524,6 @@ export const FuturePlansSection: React.FC = () => {
         </div>
 
         <div className="report-exhibit-band space-y-2.5">
-          <div className="report-table-hint flex items-center justify-end text-[13px] text-[#66635e] lg:hidden print:hidden">
-            ← 左右滑动查看完整明细 →
-          </div>
           <div className="report-table-frame overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413]">
             <table className="w-full min-w-[960px] border-collapse tabular-nums bg-[#fcfcfb] text-[15px]">
               <thead>
@@ -714,7 +711,7 @@ export const FuturePlansSection: React.FC = () => {
         {/* 三条推进主线：共享时间轴季度路线图矩阵（消除重复季度标签与双层嵌套） */}
         <div className="report-module-stack tabular-nums">
           <ReportSubsectionHeader
-            title="三条推进主线（27 Q1–Q3 阶段排期）"
+            title="三条推进主线"
             rightContent={
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] font-medium text-[#52504c]">
                 <span className="text-[#66635e]">Q4 转入目标巩固</span>
