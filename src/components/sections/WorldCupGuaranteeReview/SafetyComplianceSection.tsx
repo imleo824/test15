@@ -136,7 +136,7 @@ export const SafetyComplianceSection: React.FC = () => {
           strategiesExtra={<PermissionModeStrategyBlock />}
           outcomes={{
             summary:
-              "主要优化[[信息安全]]：[[「控能查谁」已在高风险环节上线]]——因过往稽查显示维护岗违规偏高，已优先在维护部试点绑定鉴权，预计可减少 [[90% 以上]]同类问题。",
+              "主要优化[[信息安全]]：[[「控能查谁」已在高风险环节上线]]——过往稽查显示维护违规偏高，优先在维护部试点绑定鉴权，预计减少 [[90% 以上]]同类问题。",
             points: [],
           }}
         />
