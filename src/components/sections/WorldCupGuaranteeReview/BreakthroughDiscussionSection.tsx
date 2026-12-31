@@ -33,7 +33,7 @@ const riskObservationRows: RiskObservationRow[] = [
     observation:
       "受外部政策、舆论及虚拟币交易、周边服务严管制约，**行业纯新增客户拓展难度上升**，进件占比相对有限。",
     potentialImpact:
-      "外部纯拉新的**增长空间、预期与行业回暖节奏存在不确定性**，短期获客边际成本可能相对偏高。",
+      "外部纯拉新**增长与回暖节奏不确定**，短期获客成本偏高。",
   },
   {
     groupId: "revenue",
@@ -53,7 +53,7 @@ const riskObservationRows: RiskObservationRow[] = [
     subDimension: "03 平台老 · 多账号",
     subTag: "体系内循环",
     observation:
-      "日常审核中常见部分本体系老客**在多站点间反复开号、跨站参与活动**，部分行为涉及优惠套利。",
+      "日常审核中常见老客在多站点间**反复开号、跨站领优惠**，部分涉及套利。",
     potentialImpact:
       "此类流转**较难带来集团净新增收入**，同时重复消耗活动预算与提成成本，并增加审核负荷。",
   },
@@ -78,7 +78,7 @@ const riskObservationRows: RiskObservationRow[] = [
     subDimension: "02 红利成本",
     subTag: "补贴结构与分层",
     observation:
-      "部分客户**无有效流水却通过移分对打套出补贴**，亦有账面负盈利实为红利返水消耗、**未形成真实贡献**。",
+      "部分客户无有效流水却靠**移分对打套出补贴**，亦有账面负盈利实为返水消耗、未形成真实贡献。",
     potentialImpact:
       "若补贴结构与客户分层对不上，**红利投入难换来有效流水**，净利率会被持续拉低。",
   },
@@ -522,9 +522,9 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               </span>
             </div>
             <p className="text-[13.5px] text-[#52504c] leading-[1.68]">
-              <span className="font-bold text-[#1a365d] mr-1">观察：</span>
+              <span className="font-semibold text-[#1a365d] mr-1">观察：</span>
               {highlightNumbers(
-                "实际运行中，不少表面看似合理的规则为了跑通流程，常牵动前中后台一起配合，**最后可能变成数十至百人围绕同一套规则来回衔接**。若规则本身**没有正向收益甚至亏本**，先该问的是**它该不该存在**——删掉无增益规则或精简前置步骤后，下游配套与沟通人力也能跟着减下来，实际效果待共同验证。"
+                "实际运行中，不少表面看似合理的规则为了跑通流程，常牵动前中后台一起配合，最后变成**数十至百人围绕同一规则来回衔接**。若规则本身**没有正向收益甚至亏本**，先该问它该不该存在——删掉无增益规则或精简前置步骤后，下游配套与沟通人力也能同步减下来。"
               )}
             </p>
           </div>

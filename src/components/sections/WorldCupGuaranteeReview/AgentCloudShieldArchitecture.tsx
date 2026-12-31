@@ -17,7 +17,7 @@ const agentStrategyPillars = [
   {
     ref: "02",
     name: "机审策略",
-    detail: "围绕风控、转代、凑数与关联规则，[[自动筛查刷子代理]]",
+    detail: "基于风控、转代、凑数与关联规则，[[自动筛查刷子代理]]",
   },
   {
     ref: "03",

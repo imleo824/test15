@@ -170,7 +170,7 @@ const emergingAiRisks: EmergingRiskRow[] = [
     code: "01",
     title: "AI 实时动态算率套利",
     riskFeature: "针对轮盘、21 点等实时操作局[[动态计算概率]]，比传统外挂更隐蔽。",
-    defenseGoal: "围绕局内耗时、押注节奏与异常高胜率路径，建立[[行为时序识别]]与复核机制。",
+    defenseGoal: "按局内耗时、押注节奏与异常高胜率路径，建立[[行为时序识别]]与复核机制。",
   },
   {
     code: "02",
@@ -490,7 +490,7 @@ export const FuturePlansSection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-3">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-            {highlightNumbers("以 [[26 Q4]] 期末实绩为基线，27 年末围绕三个维度逐季向好：")}
+            {highlightNumbers("以 [[26 Q4]] 为基线，27 年按季度推进三类目标：")}
           </p>
           <ReportBubbleList
             labelWidthClass="sm:grid-cols-[120px_minmax(0,1fr)]"
@@ -1108,7 +1108,7 @@ export const FuturePlansSection: React.FC = () => {
 
             {/* 底部收束 */}
             <p className="order-8 lg:col-start-2 lg:row-start-4 pt-3 pb-4 lg:pb-0 border-t border-[#eeebe4] text-[13px] text-[#52504c] leading-[1.58]">
-              {highlightNumbers("[[新型风险仍在不断涌现]]，防线更新不能停歇。")}
+              {highlightNumbers("[[新型风险持续出现]]，防线更新不能停。")}
             </p>
 
             {/* ==================== 第 3 列：03 安全保障 ==================== */}

@@ -111,7 +111,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       <div className="report-thesis-rule space-y-3">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
-            "高等级会员禁用呈现明显的区间与类型集中特征：[[主力集中在 VIP 6–7 区间，作弊以体育与彩金为主]]；同时对高 VIP 观察单建立分级升级时限，[[严防长期挂单拖延放损]]。"
+            "高等级会员禁用集中在 [[VIP 6–7]] 区间，作弊以[[体育与彩金]]为主；同时对高 VIP 观察单设分级时限，[[严防长期挂单]]。"
           )}
         </p>
         <ReportBubbleList

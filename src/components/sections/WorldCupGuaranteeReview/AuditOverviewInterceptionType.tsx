@@ -209,7 +209,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       <div className="report-thesis-rule space-y-3">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
-            "拦截分布呈现高度集中特征：[[风险主要聚集在少数头部站点与核心业务类型]]，策略与人力应优先聚焦重点阵地，而非平均用力。"
+            "拦截风险集中在[[少数头部站点与核心业务]]，策略与人力应优先压向重点阵地，不要平均用力。"
           )}
         </p>
         <ReportBubbleList

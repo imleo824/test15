@@ -466,7 +466,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 <div className="space-y-2">
                   <p>
                     {highlightNumbers(
-                      `27 Q1–Q3 直出目标按 [[${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}]]（较近期再增 [[+13.0 个百分点]] / +19.4%）推进（27 Q4 转入巩固），差错率每季再降 10% 至 [[${SYSTEM_RELEASE.q3SysErrPct}]]（较近期 -0.017 个百分点 / -26.6%）；[[越往后每多提 1 个百分点，难度越大、漏放风险越高]]，须靠周抽检盯紧。后续增量（按理想上限估算）主要来自三项：`
+                      `27 Q1–Q3 直出目标按 [[${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}]]（较近期再增 [[+13.0 个百分点]] / +19.4%）推进（27 Q4 转入巩固），差错率每季再降 10% 至 [[${SYSTEM_RELEASE.q3SysErrPct}]]（较近期 -0.017 个百分点 / -26.6%）；越往后每多提 1 个百分点，[[难度与漏放风险陡增]]，须靠周抽检盯紧。后续增量（按理想上限估算）主要来自三项：`
                     )}
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-4 pt-2 border-t border-[#ebe8e1]">

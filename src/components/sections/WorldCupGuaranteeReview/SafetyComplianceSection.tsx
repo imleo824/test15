@@ -39,7 +39,7 @@ const safetyProblems: ConciseStageBlock = {
 
 const safetyStrategies: ConciseStageBlock = {
   summary:
-    "不再只盯审单环节，从事后追责转向事前管控，沿 [[L0 源头控制、L1 信息管理、L2 流转管控、L3 独立监督]]四层推进平台级信息安全治理。",
+    "不再只盯审单环节，从事后追责转向事前管控，沿 L0 源头控制、L1 信息管理、L2 流转管控、L3 独立监督[[四层推进信息安全治理]]。",
   points: [],
 };
 
@@ -88,7 +88,7 @@ export const SafetyComplianceSection: React.FC = () => {
         problems={safetyProblems}
         strategies={safetyStrategies}
         strategyChildren={
-          <div className="space-y-7">
+          <div className="space-y-8">
             <ReportBubbleList
               labelWidthClass="sm:grid-cols-[148px_minmax(0,1fr)]"
               items={[
@@ -159,7 +159,7 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           strategies={{
             summary:
-              "按“[[收拢管域 > 清理权限 > 收紧展示]]”三层递进收口，取消非必要授权并压缩隐性暴露面。",
+              "按“收拢管域 > 清理权限 > 收紧展示”[[三层递进收口]]，取消非必要授权并压小暴露面。",
             points: [],
           }}
           outcomes={{
@@ -187,7 +187,7 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           strategies={{
             summary:
-              "依序评估推进流程改造：[[不应该存在 > 系统直接解决 > 系统工单解决 > 最差 · 依赖人工]]。",
+              "按优先级推进流程改造：不应该存在 > 系统直接解决 > 系统工单解决 > [[最差 · 依赖人工]]。",
             points: [],
           }}
           outcomes={{

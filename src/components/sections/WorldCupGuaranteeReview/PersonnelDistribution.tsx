@@ -362,7 +362,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="border-t border-[#ebe8e1] pt-3 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                "累计[[有序清退]]外包 131、远程 19 及低效 9 人后，目前已实现[[审核人员 100% 场地全职]]管理。"
+                "累计清退外包 131、远程 19 及低效 9 人后，已全部转为[[场地全职审核]]。"
               )}
             </p>
           </div>
@@ -533,7 +533,7 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-start gap-3.5 tabular-nums">
               <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[13.5px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers(
-                  `人员已按计划[[跨区转移并完成配置]]，持续压降运营与信息安全风险。`
+                  `人员已[[跨区转移并完成配置]]，降低运营与信息安全风险。`
                 )}
               </p>
 

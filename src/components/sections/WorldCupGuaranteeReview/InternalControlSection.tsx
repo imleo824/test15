@@ -98,7 +98,7 @@ const sensitiveMonitorRows: SensitiveMonitorRow[] = [
     q2: null,
     q3: { primary: "742+ IP", secondary: "异常 179 条" },
     q4: null,
-    detail: "含 8 月 29 日高频切 IP 110 条及 VPN 跳跃，[[异常 IP 均已封禁拉黑]]。",
+    detail: "含 8 月 29 日高频切 IP 110 条及 VPN 跳跃，异常 IP [[已封禁拉黑]]。",
     tone: "neutral",
   },
 ];

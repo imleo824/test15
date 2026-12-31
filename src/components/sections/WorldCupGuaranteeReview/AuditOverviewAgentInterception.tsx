@@ -153,7 +153,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
       <div className="report-thesis-rule space-y-3">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
-            "代理作弊治理重点盯防[[佣金套利]]，全年呈“[[Q3 集中清查冲高、Q4 云盾接管后明显回落]]”的走势。"
+            "代理作弊治理重点盯防[[佣金套利]]，全年呈「[[Q3 冲高、Q4 回落]]」走势——集中清查达峰后，云盾接管有效压降风险。"
           )}
         </p>
         <ReportBubbleList

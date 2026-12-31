@@ -33,7 +33,7 @@ export const SpecialProjectsSection: React.FC = () => {
               points: [],
             }}
             strategies={{
-              summary: "在提款审核环节由系统[[自动跨站识别潜在的批量账号并进行拦截]]，主要通过显性与隐形两条路径落地：",
+              summary: "在提款环节由系统[[跨站自动识别批量账号]]并拦截，分显性与隐形两条路径：",
               pointsLayout: "rows",
               points: [
                 {

@@ -105,7 +105,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           points: [],
         }}
         strategies={{
-          summary: "取消轮流平均分单与外包混审，[[每笔订单到来时，实时匹配此刻最合适的人接单]]——结合金额、风险、专长、负载与绩效综合择优。",
+          summary: "取消轮流平均分单与外包混审，每笔订单到来时[[实时匹配最合适的人]]——综合金额、风险、专长、负载与绩效择优。",
           points: [],
         }}
         outcomes={{
@@ -129,7 +129,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
-              `提款进单先经风险初筛分流（[[${SYSTEM_RELEASE.currentPct}]] 低风险自动直出）；其余 [[${SYSTEM_RELEASE.currentManualPct}]] 疑难/高危单由订单侧 3 维 × 人员侧 2 维实时匹配引擎接管——核心在于[[订单到来时，精准找到此刻最合适的人接单]]。`
+              `提款进单先经初筛分流（[[${SYSTEM_RELEASE.currentPct}]] 低风险自动直出）；其余 [[${SYSTEM_RELEASE.currentManualPct}]] 疑难/高危单由订单 3 维 × 人员 2 维匹配引擎接管——在进单瞬间[[找到此刻最合适的人]]。`
             )}
           </p>
         </div>

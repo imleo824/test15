@@ -39,7 +39,7 @@ const cloudShieldProblems: ConciseStageBlock = {
 
 const cloudShieldStrategies: ConciseStageBlock = {
   summary:
-    "针对高并发提款审单，转向系统主导、统一数据口径并用规则替代个人经验，重建「[[预警—机审—派单—初审—复审—复盘]]」六步全线上流程：低风险直出，高风险精细核验。",
+    "针对高并发提款审单，转向系统主导、统一数据口径并用规则替代经验，重建「预警—机审—派单—初审—复审—复盘」[[六步全线上流程]]：低风险直出，高风险精细核验。",
   points: [],
 };
 

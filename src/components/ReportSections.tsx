@@ -317,14 +317,14 @@ export const ReportBubbleList: React.FC<{
         : "sm:grid-cols-[52px_minmax(0,1fr)]");
 
   return (
-    <div className={`space-y-1.5 tabular-nums ${className}`}>
+    <div className={`space-y-2 tabular-nums ${className}`}>
       {items.map((item, idx) => {
         const isAccent = item.tone === "accent";
         return (
           <div
             key={`${item.code ?? ""}-${item.label ?? idx}`}
-            className={`border grid grid-cols-1 ${gridCols} gap-1 sm:gap-4 items-baseline ${
-              compact ? "px-3 py-1.5" : "px-3.5 py-2"
+            className={`border grid grid-cols-1 ${gridCols} gap-1.5 sm:gap-4 items-baseline ${
+              compact ? "px-3 py-1.5" : "px-4 py-2.5"
             } ${
               isAccent
                 ? "bg-[#f6f8fb] border-[#d6dde8]"

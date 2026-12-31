@@ -360,7 +360,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           points: [],
         }}
         strategies={{
-          summary: `建立 [[7 类 × 17 维]]规则矩阵（${ASSETS.rulesQ4} 条规则、${ASSETS.paramsQ4} 项参数），同步覆盖 01–10 玩法作弊与 11–17 通用及财务风险，实现低风险直出、高风险复核、[[强关联自动拦截]]。`,
+          summary: `建立 [[7 类 × 17 维]]规则矩阵（${ASSETS.rulesQ4} 条规则、${ASSETS.paramsQ4} 项参数），覆盖 01–10 玩法作弊与 11–17 通用及财务风险：低风险直出、高风险复核、[[强关联自动拦截]]。`,
           points: [],
         }}
         outcomes={{

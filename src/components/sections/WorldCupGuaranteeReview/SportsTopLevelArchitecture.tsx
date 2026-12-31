@@ -24,7 +24,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             {
               code: "01",
               label: "流程完善",
-              text: "打通「01 预警上标 → 06 操盘复盘」全流程，实现预警、核验、分级处置与[[当日写回]]。",
+              text: "打通「01 预警上标 → 06 操盘复盘」流程，涵盖预警、核验、分级处置与[[当日写回]]。",
             },
             {
               code: "02",
@@ -34,7 +34,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             {
               code: "03",
               label: "数据时效",
-              text: "C+B 联动运行，实现[[秒级赔率差扫描]]与危险球实时捕获。",
+              text: "C+B 联动运行，[[秒级赔率差扫描]]与危险球实时捕获。",
             },
             {
               code: "04",

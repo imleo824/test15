@@ -50,7 +50,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "主要优化[[提质与信息安全]]：人工复审功能已[[正式上线]]，双人核验与挂起复核已就绪，待[[逐步开展试运营]]，在放款前拦住漏放与违规出款。",
+          summary: "主要优化[[提质与信息安全]]：人工复审已[[正式上线]]，双人核验与挂起复核就绪，待[[逐步试运营]]，在放款前拦住漏放与违规出款。",
           points: [],
         }}
       />
@@ -79,7 +79,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             </div>
             <p className="text-[14.5px] sm:text-[15px] text-[#262523] leading-[1.68] font-normal">
               {highlightNumbers(
-                "风控节点前移：在 03 初审通过、资金划出前阻断异常单，实现[[放款前截停]]。"
+                "风控节点前移：在 03 初审通过、资金划出前阻断异常单，做到[[放款前截停]]。"
               )}
             </p>
           </div>
