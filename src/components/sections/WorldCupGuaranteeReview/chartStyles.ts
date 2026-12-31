@@ -15,14 +15,6 @@ export const ibcsColors = {
   targetStroke: "#1a365d", // 目标值（普鲁士蓝虚线描边）
 };
 
-export const DATA_SEMANTIC_ITEMS = [
-  { label: "基线（Q1–Q2）", color: ibcsColors.baseline, shape: "rect" as const },
-  { label: "季度值（Q3 峰期）", color: ibcsColors.peak, shape: "rect" as const },
-  { label: "期末值（Q4 现状）", color: ibcsColors.actual, shape: "rect" as const },
-  { label: "全年累计 / 合计", color: ibcsColors.ink, shape: "rect" as const },
-  { label: "目标值（27 计划）", color: ibcsColors.targetStroke, shape: "target" as const },
-];
-
 export const chartSeriesColors = {
   primary: "#141413",
   secondary: "#1a365d",

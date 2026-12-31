@@ -80,7 +80,7 @@ const StageBlock: React.FC<{
         )}
       </div>
 
-      {/* 01 / 02 / 03 统一极简书线多栏或 4 行卡片排版 */}
+      {/* 01 / 02 / 03 结构化行列表或清晰区隔的多栏卡片矩阵 */}
       {block.points.length > 0 &&
         (block.pointsLayout === "rows" ? (
           <ReportBubbleList
@@ -94,81 +94,103 @@ const StageBlock: React.FC<{
           />
         ) : (
           <div
-            className={`border-t border-t-[#141413] ${
-              isProblem || !children ? "border-b border-b-[#d6d3cc]" : ""
-            } grid grid-cols-1 items-stretch ${
+            className={`grid grid-cols-1 items-stretch ${
               block.points.length === 2
-                ? "md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-8 divide-[#ebe8e1]"
+                ? "md:grid-cols-2 gap-3.5 sm:gap-4"
                 : block.points.length === 4
-                  ? "md:grid-cols-2 lg:grid-cols-4 md:gap-x-8"
+                  ? "sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4"
                   : block.points.length === 5
-                    ? "md:grid-cols-3 lg:grid-cols-5 md:gap-x-6"
-                    : "md:grid-cols-3 divide-y md:divide-y-0 md:gap-x-8 divide-[#ebe8e1]"
+                    ? "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-3.5"
+                    : "md:grid-cols-3 gap-3.5 sm:gap-4"
             }`}
           >
             {block.points.map((pt, idx) => {
-              const isFour = block.points.length === 4;
               const isFive = block.points.length === 5;
-              const cellClass = isFour
-                ? `py-5 sm:py-6 flex flex-col gap-2 ${
-                    idx > 0 ? "border-t border-[#ebe8e1]" : ""
-                  } ${
-                    idx >= 2 ? "md:border-t md:border-t-[#ebe8e1]" : "md:border-t-0"
-                  } lg:border-t-0`
-                : isFive
-                  ? `py-5 sm:py-6 flex flex-col gap-2 min-w-0 ${
-                      idx > 0 ? "border-t border-[#ebe8e1]" : ""
-                    } ${
-                      idx >= 3 ? "md:border-t md:border-t-[#ebe8e1]" : "md:border-t-0"
-                    } lg:border-t-0`
-                  : "py-5 sm:py-6 flex flex-col gap-2";
+              const isPending = pt.statusTone === "pending";
+              const isDoneOutcome = isOutcome && !isPending;
+              const cardIndex = pt.code ?? `0${idx + 1}`;
+
+              const cardSurfaceClass = isDoneOutcome
+                ? "bg-[#f5f8fc] border border-[#cfd9e8] border-t-2 border-t-[#1a365d]"
+                : isOutcome && isPending
+                  ? "bg-[#f8f7f3] border border-dashed border-[#c7c3b9]"
+                  : isProblem
+                    ? "bg-[#f7f6f2] border border-[#e0ddd4] border-t-2 border-t-[#52504c]"
+                    : "bg-[#f7f8fa] border border-[#d5dce6] border-t-2 border-t-[#1a365d]";
+
+              const metaBorderClass = isDoneOutcome
+                ? "border-[#dce4f0]"
+                : isProblem || isPending
+                  ? "border-[#e6e3da]"
+                  : "border-[#dfe5ee]";
 
               return (
-                <div key={pt.label} className={cellClass}>
-                  <div className="flex items-baseline justify-between gap-2">
-                    <div
-                      className={`font-bold leading-snug text-[#141413] ${
-                        isFive
-                          ? "text-[14.5px] sm:text-[15px]"
-                          : "text-[15.5px] sm:text-[16px]"
+                <div
+                  key={pt.label}
+                  className={`${cardSurfaceClass} ${
+                    isFive ? "p-3.5 sm:p-4" : "p-4 sm:p-5"
+                  } flex flex-col gap-3 min-w-0`}
+                >
+                  {/* 顶部序号与状态栏（清晰分离编号、状态与标题） */}
+                  <div
+                    className={`flex items-center justify-between gap-2 pb-2.5 border-b ${metaBorderClass}`}
+                  >
+                    <span
+                      className={`text-[12px] font-bold tracking-[0.06em] tabular-nums ${
+                        isDoneOutcome || (!isProblem && !isPending)
+                          ? "text-[#1a365d]"
+                          : "text-[#66635e]"
                       }`}
                     >
-                      <span
-                        className={`font-semibold tabular-nums ${
-                          isFive
-                            ? "text-[12px] sm:text-[12.5px] mr-1.5"
-                            : "text-[12.5px] sm:text-[13px] mr-2"
-                        } ${
-                          isProblem
-                            ? "text-[#66635e]"
-                            : isOutcome && pt.statusTone !== "pending"
-                              ? "text-[#1a365d]"
-                              : "text-[#52504c]"
-                        }`}
-                      >
-                        {pt.code ?? `0${idx + 1}`}
-                      </span>
-                      {pt.label}
-                    </div>
+                      {cardIndex}
+                    </span>
+
                     {pt.status && (
                       <span
-                        className={`text-[12.5px] font-semibold whitespace-nowrap shrink-0 tabular-nums ${
-                          pt.statusTone === "pending" ? "text-[#52504c]" : "text-[#1a365d]"
+                        className={`inline-flex items-center gap-1.5 text-[12px] whitespace-nowrap shrink-0 tabular-nums ${
+                          isPending
+                            ? "font-semibold text-[#52504c]"
+                            : "font-bold text-[#1a365d]"
                         }`}
                       >
-                        {pt.status}
+                        <span
+                          className={`inline-block w-1.5 h-1.5 shrink-0 ${
+                            isPending
+                              ? "border border-[#78736a] bg-[#fcfcfb]"
+                              : "bg-[#1a365d]"
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span>{pt.status}</span>
                       </span>
                     )}
                   </div>
-                  <p
-                    className={`${
-                      isFive
-                        ? "text-[13.5px] sm:text-[14px] leading-[1.64]"
-                        : "text-[14.5px] sm:text-[15px] leading-[1.68]"
-                    } ${isProblem ? "text-[#52504c]" : "text-[#262523]"}`}
-                  >
-                    {highlightNumbers(pt.text)}
-                  </p>
+
+                  {/* 标题与正文 */}
+                  <div className="space-y-1.5 flex-1">
+                    <h5
+                      className={`font-bold leading-snug tracking-tight ${
+                        isFive
+                          ? "text-[14.5px] sm:text-[15px]"
+                          : "text-[15.5px] sm:text-[16px]"
+                      } ${isOutcome && isPending ? "text-[#262523]" : "text-[#141413]"}`}
+                    >
+                      {pt.label}
+                    </h5>
+                    <p
+                      className={`${
+                        isFive
+                          ? "text-[13.5px] leading-[1.64]"
+                          : "text-[13.5px] sm:text-[14px] leading-[1.68]"
+                      } ${
+                        isProblem || (isOutcome && isPending)
+                          ? "text-[#52504c]"
+                          : "text-[#262523]"
+                      }`}
+                    >
+                      {highlightNumbers(pt.text)}
+                    </p>
+                  </div>
                 </div>
               );
             })}
@@ -314,26 +336,47 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
                 </div>
               ) : (
                 <div
-                  className={`grid grid-cols-1 gap-x-6 gap-y-2 pt-0.5 ${
+                  className={`grid grid-cols-1 gap-3 pt-1 ${
                     row.block.points.length === 3
                       ? "md:grid-cols-3"
                       : "sm:grid-cols-2"
                   }`}
                 >
-                  {row.block.points.map((pt, idx) => (
-                    <p
-                      key={pt.label}
-                      className={`text-[13.5px] leading-[1.64] ${row.pointTextClass}`}
-                    >
-                      <span className={`font-bold mr-1 tabular-nums ${row.pointLabelClass}`}>
-                        <span className="text-[#66635e] font-semibold mr-1.5">
-                          0{idx + 1}
-                        </span>
-                        {pt.label}：
-                      </span>
-                      {highlightNumbers(pt.text)}
-                    </p>
-                  ))}
+                  {row.block.points.map((pt, idx) => {
+                    const isPending = pt.statusTone === "pending";
+                    const isProblemRow = row.label === "面临问题";
+                    const cellClass = isProblemRow
+                      ? "bg-[#f7f6f2] border border-[#e0ddd4]"
+                      : isPending
+                        ? "bg-[#f8f7f3] border border-dashed border-[#c7c3b9]"
+                        : "bg-[#f5f8fc] border border-[#d6dde8]";
+                    return (
+                      <div key={pt.label} className={`${cellClass} p-3.5 space-y-1.5`}>
+                        <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[#e5e3dc]">
+                          <div className="flex items-baseline gap-2 min-w-0">
+                            <span className="text-[11.5px] font-bold text-[#66635e] tabular-nums shrink-0">
+                              {pt.code ?? `0${idx + 1}`}
+                            </span>
+                            <span className={`text-[14px] font-bold leading-snug ${row.pointLabelClass}`}>
+                              {pt.label}
+                            </span>
+                          </div>
+                          {pt.status && (
+                            <span
+                              className={`text-[11.5px] whitespace-nowrap shrink-0 tabular-nums ${
+                                isPending ? "font-semibold text-[#52504c]" : "font-bold text-[#1a365d]"
+                              }`}
+                            >
+                              {pt.status}
+                            </span>
+                          )}
+                        </div>
+                        <p className={`text-[13.5px] leading-[1.64] ${row.pointTextClass}`}>
+                          {highlightNumbers(pt.text)}
+                        </p>
+                      </div>
+                    );
+                  })}
                 </div>
               ))}
 

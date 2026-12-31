@@ -210,27 +210,6 @@ export const ReportChartLegend: React.FC<{
   );
 };
 
-/* 全局统一数据语义标识条：约束基线、季度值、期末值、全年累计、目标值及 % / pp 口径 */
-export const ReportDataSemanticsBar: React.FC<{
-  items: ChartLegendItem[];
-  unitNote?: string;
-  className?: string;
-}> = ({ items, unitNote, className = "" }) => {
-  return (
-    <div
-      className={`flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2.5 border-t border-t-[#ebe8e1] text-[12.5px] text-[#52504c] tabular-nums ${className}`}
-    >
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-        <span className="font-semibold text-[#141413] tracking-[0.02em]">数据标识</span>
-        <ReportChartLegend compact items={items} className="text-[12.5px] text-[#52504c]" />
-      </div>
-      {unitNote ? (
-        <span className="text-[12px] text-[#52504c]">{unitNote}</span>
-      ) : null}
-    </div>
-  );
-};
-
 export const ReportChartCard: React.FC<{
   title: React.ReactNode;
   subtitle?: React.ReactNode;

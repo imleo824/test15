@@ -9,7 +9,6 @@ import {
   Cell,
   LabelList,
 } from "recharts";
-import { highlightNumbers } from "./utils";
 import {
   ReportChartCard,
   ReportSubmoduleHeader,
@@ -17,7 +16,6 @@ import {
 } from "../../ReportSections";
 import {
   chartAxisTick,
-  chartColors,
   chartTooltipItemStyle,
   chartTooltipStyle,
   ibcsColors,

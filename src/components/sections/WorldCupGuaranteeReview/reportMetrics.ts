@@ -3,7 +3,6 @@ export const HEADCOUNT = {
   q2: 487,
   q3: 456,
   q4: 356,
-  peak: 524,
   netDelta: -159,
   netPct: "-30.9%",
   /** 场地在职（仅 S/D/F/T 四地全职场地人数；全员在职 = 场地在职 + 非场地外包/远程） */
@@ -18,18 +17,6 @@ export const HEADCOUNT = {
     q2: 366,
     q3: 356,
     q4: 356,
-  },
-  nonOnsiteTotal: {
-    q1: 150,
-    q2: 121,
-    q3: 100,
-    q4: 0,
-  },
-  siteQ4: {
-    S: 211,
-    D: 115,
-    F: 24,
-    T: 6,
   },
 } as const;
 
@@ -75,30 +62,17 @@ export const QUALITY_METRICS = {
 } as const;
 
 export const SYSTEM_RELEASE = {
-  baselineAvgPct: "47.8%",
-  baselineAvgExactPct: "47.83%",
-  baselineManualPct: "52.2%",
   currentPct: "67.0%",
   currentManualPct: "33.0%",
-  deltaFromBaselinePp: "+19.2%",
   q1TargetPct: "70.0%",
   q1DeltaPp: "+3.0%",
-  q1ManualPct: "30.0%",
   q1SysErrPct: "0.058%",
   q2TargetPct: "75.0%",
   q2DeltaPp: "+8.0%",
-  q2ManualPct: "25.0%",
   q2SysErrPct: "0.052%",
   q3TargetPct: "80.0%",
   q3DeltaPp: "+13.0%",
-  q3ManualPct: "20.0%",
   q3SysErrPct: "0.047%",
-  nearTargetPct: "75.0%",
-  nearDeltaPp: "+8.0%",
-  nearManualPct: "25.0%",
-  farTargetPct: "80.0%",
-  farDeltaPp: "+13.0%",
-  farManualPct: "20.0%",
 } as const;
 
 export const ASSETS = {
@@ -128,9 +102,7 @@ export const SECURITY_METRICS = {
   totalPunishedPeople: 192,
   totalRecoveryU: "63,423 U",
   severePeople: 16,
-  severeU: "32,799 U",
   disciplinePeople: 176,
-  disciplineU: "30,624 U",
 } as const;
 
 export interface AuditQuarterDatum {

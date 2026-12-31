@@ -142,9 +142,7 @@ const ftTotal = {
 
 const ftShareQ1 = ((ftTotal.q1 / HEADCOUNT.onsiteTotal.q1) * 100).toFixed(1);
 const ftShareQ4 = ((ftTotal.q4 / HEADCOUNT.onsiteTotal.q4) * 100).toFixed(1);
-const ftShareDeltaPp = (Number(ftShareQ4) - Number(ftShareQ1)).toFixed(1);
 const ftDelta = ftTotal.q4 - ftTotal.q1;
-const ftDeltaPct = ((ftDelta / ftTotal.q1) * 100).toFixed(1);
 
 const HeadcountQoqArrow: React.FC<{
   prev: number;
