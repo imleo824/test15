@@ -451,7 +451,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               label: "当前进步",
               tone: "accent",
               content: highlightNumbers(
-                `系统直出由前期基线 49.0% 经 Q4 云盾启动（62.6%，+13.6%）升至近期 [[${SYSTEM_RELEASE.currentPct}]]，累计净增 [[+18.0%]]（增幅 [[+36.7%]]）。`
+                `系统直出由前期基线 49.0% 经 Q4 云盾启动（62.6%，+13.6%）升至近期 [[${SYSTEM_RELEASE.currentPct}]]，累计净增 [[+18.0%]]（增幅 +36.7%）。`
               ),
             },
             {
@@ -459,7 +459,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               label: "质效同步",
               tone: "accent",
               content: highlightNumbers(
-                "直出提速的同时，系统差错率由 26 Q1 的 0.217% 经 Q4（0.068%）降至近期的 0.064%，累计压降 [[0.153%]]（[[-70.5%]]），[[直出量与准确率同时改善]]。"
+                "直出提速的同时，系统差错率由 26 Q1 的 0.217% 经 Q4（0.068%）降至近期的 [[0.064%]]，累计压降 0.153%（[[-70.5%]]），**直出量与准确率同时改善**。"
               ),
             },
             {
@@ -467,41 +467,94 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               label: "未来目标",
               tone: "neutral",
               content: (
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   <p>
                     {highlightNumbers(
-                      `27 Q1–Q3 直出目标按 [[${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}]]（较近期再增 [[+13.0%]] / +19.4%）推进（27 Q4 转入巩固），差错率每季再降 10% 至 [[${SYSTEM_RELEASE.q3SysErrPct}]]（较近期 -0.017% / -26.6%）；越往后每多提 1%，[[难度与漏放风险陡增]]，须靠周抽检盯紧。后续增量（按理想上限估算）主要来自三项：`
+                      `27 Q1–Q3 直出目标按 **${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}**（较近期再增 +13.0% / +19.4%）推进（27 Q4 转入巩固），差错率每季再降 10% 至 [[${SYSTEM_RELEASE.q3SysErrPct}]]（较近期 -0.017% / -26.6%）。后续增量（按理想上限估算）主要来自三项：`
                     )}
                   </p>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-4 pt-2 border-t border-[#ebe8e1]">
-                    <div className="space-y-0.5">
-                      <div className="flex items-baseline justify-between gap-2 text-[13px] font-semibold text-[#141413]">
-                        <span><span className="text-[#1a365d] tabular-nums mr-1.5">01</span>策略优化</span>
-                        <span className="text-[#1a365d] tabular-nums">极限约 +5.0%</span>
+                  <div className="border border-[#ebe8e1] bg-[#faf9f7] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
+                    {[
+                      {
+                        code: "01",
+                        title: "策略优化",
+                        limitPrefix: "极限约",
+                        limitValue: "+5.0%",
+                        desc: "精调拦截精度、减少正常单误拦，释放直出空间。",
+                      },
+                      {
+                        code: "02",
+                        title: "标签清理",
+                        limitPrefix: "极限约",
+                        limitValue: "+5.0%",
+                        desc: "清理陈旧历史标签，减少系统误拦与无效人工。",
+                      },
+                      {
+                        code: "03",
+                        title: "关联清理",
+                        limitPrefix: "极限约",
+                        limitValue: "+5.0%",
+                        desc: "清理跨站多账号冗余关联链路，释放可直出单量。",
+                      },
+                    ].map((item) => (
+                      <div key={item.code} className="px-3.5 py-2.5 space-y-1">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                          <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums leading-none">
+                            {item.code}
+                          </span>
+                          <span className="text-[14px] font-semibold text-[#141413] tracking-tight leading-snug">
+                            {item.title}
+                          </span>
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#eef2f7] text-[13px] text-[#1a365d] tabular-nums leading-none whitespace-nowrap">
+                            <span className="font-normal text-[#45648e]">{item.limitPrefix}</span>
+                            <span className="font-semibold">{item.limitValue}</span>
+                          </span>
+                        </div>
+                        <p className="text-[13.5px] text-[#52504c] leading-[1.56]">
+                          {item.desc}
+                        </p>
                       </div>
-                      <p className="text-[13px] text-[#52504c] leading-[1.5]">
-                        精调拦截精度、减少正常单误拦，释放直出空间。
-                      </p>
-                    </div>
-                    <div className="space-y-0.5">
-                      <div className="flex items-baseline justify-between gap-2 text-[13px] font-semibold text-[#141413]">
-                        <span><span className="text-[#1a365d] tabular-nums mr-1.5">02</span>标签清理</span>
-                        <span className="text-[#1a365d] tabular-nums">极限约 +5.0%</span>
-                      </div>
-                      <p className="text-[13px] text-[#52504c] leading-[1.5]">
-                        排查并清理陈旧历史标签，减少系统误拦与无效人工。
-                      </p>
-                    </div>
-                    <div className="space-y-0.5">
-                      <div className="flex items-baseline justify-between gap-2 text-[13px] font-semibold text-[#141413]">
-                        <span><span className="text-[#1a365d] tabular-nums mr-1.5">03</span>关联清理</span>
-                        <span className="text-[#1a365d] tabular-nums">极限约 +5.0%</span>
-                      </div>
-                      <p className="text-[13px] text-[#52504c] leading-[1.5]">
-                        清理跨站多账号冗余关联链路，释放可直出单量。
-                      </p>
-                    </div>
+                    ))}
                   </div>
+                </div>
+              ),
+            },
+            {
+              code: "04",
+              label: "面临挑战",
+              tone: "neutral",
+              content: (
+                <div className="border border-[#ebe8e1] bg-[#faf9f7] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
+                  {[
+                    {
+                      code: "01",
+                      title: "边际提效与漏放风险",
+                      desc: highlightNumbers(
+                        "越往后每**多提 1%** 的系统自动出单比例，**实现难度与漏放风险陡增**。"
+                      ),
+                    },
+                    {
+                      code: "02",
+                      title: "复杂度依赖与稳定性要求",
+                      desc: highlightNumbers(
+                        "系统能力越来越强，复杂度与业务依赖度也越来越高，**对技术稳定性要求更高**。"
+                      ),
+                    },
+                  ].map((item) => (
+                    <div key={item.code} className="px-3.5 py-2.5 space-y-1">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <span className="text-[13px] font-semibold text-[#52504c] tabular-nums leading-none">
+                          {item.code}
+                        </span>
+                        <span className="text-[14px] font-semibold text-[#141413] tracking-tight leading-snug">
+                          {item.title}
+                        </span>
+                      </div>
+                      <p className="text-[13.5px] text-[#52504c] leading-[1.56]">
+                        {item.desc}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               ),
             },

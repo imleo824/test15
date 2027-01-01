@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useRef, useState } from "react";
 import { ReportSectionHeader, ReportTableFrame, ReportBubbleList, SectionTrail } from "../../ReportSections";
 import { SubsectionBriefStrip } from "./ChapterStructuredIntro";
 import { highlightNumbers, CLOUD_SHIELD_NODES } from "./utils";
-import { ASSETS, QUALITY_METRICS, SYSTEM_RELEASE } from "./reportMetrics";
+import { ASSETS } from "./reportMetrics";
 import { SystemAuditMonthlyTrendChart } from "./SystemAuditMonthlyTrendChart";
 
 type GameTechKey =
@@ -315,9 +315,9 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
       <div
         title={label}
         aria-label={label}
-        className="h-full w-full bg-[#f5f8fc] border border-[#9cb0ca] text-[#45648e] flex items-center justify-center px-1"
+        className="h-full w-full bg-[#f5f8fc] border border-[#9cb0ca] text-[#45648e] flex items-center justify-center"
       >
-        <CoverageStatusIcon status={1} size={isPillar ? 24 : 17} />
+        <CoverageStatusIcon status={1} size={isPillar ? 24 : 18} />
       </div>
     );
   }
@@ -327,9 +327,9 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
     <div
       title={label}
       aria-label={label}
-      className="h-full w-full bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb] flex items-center justify-center px-1"
+      className="h-full w-full bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb] flex items-center justify-center"
     >
-      <CoverageStatusIcon status={2} size={isPillar ? 24 : 17} />
+      <CoverageStatusIcon status={2} size={isPillar ? 24 : 18} />
     </div>
   );
 };
@@ -377,17 +377,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         }}
         outcomes={{
           summary: `26 Q4 已建成覆盖 [[${MATRIX_STATS.coveredPct}]] 场景的 [[7 类 × 17 维]]规则矩阵：低风险自动放行省时间，常见违规较难绕过，兼顾[[质量与效率]]。`,
-          pointsLayout: "rows",
-          points: [
-            {
-              label: "系统差错率低",
-              text: `26 Q4 系统差错率仅为 [[${QUALITY_METRICS.sysRateQ4.toFixed(3)}%]]，显著低于人工审核口径。`,
-            },
-            {
-              label: "直出占比提高",
-              text: `系统直出占比升至近期 [[${SYSTEM_RELEASE.currentPct}]]，27 Q1–Q3 目标按 ${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct} 稳步推进（27 Q4 巩固）。`,
-            },
-          ],
+          points: [],
         }}
       />
 
@@ -398,7 +388,6 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             <h5 className="report-exhibit-title">
               表 2.2 · 风控规则能力覆盖矩阵
             </h5>
-            <MatrixLegend />
           </div>
           <div className="report-thesis-rule space-y-2.5">
             <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
@@ -413,7 +402,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                   label: "综合覆盖率",
                   tone: "accent",
                   content: highlightNumbers(
-                    `有效场景覆盖率达 [[${MATRIX_STATS.coveredPct}]]（[[${MATRIX_STATS.covered}/${MATRIX_STATS.applicable} 项]]），待增 [[${MATRIX_STATS.pending} 项]]（${MATRIX_STATS.pendingPct} · 体育藏分、电竞多钱）`
+                    `场景覆盖率达 [[${MATRIX_STATS.coveredPct}]]（[[${MATRIX_STATS.covered}/${MATRIX_STATS.applicable} 项]]），待增 [[${MATRIX_STATS.pending} 项]]（${MATRIX_STATS.pendingPct} · 体育藏分、电竞多钱）`
                   ),
                 },
                 {
@@ -429,7 +418,14 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           </div>
         </div>
 
-        <ReportTableFrame scrollHint className="border-t border-t-[#141413] border-b border-b-[#141413] py-3">
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center justify-between lg:justify-end gap-x-4 gap-y-2">
+            <span className="report-table-hint text-[13px] text-[#66635e] lg:hidden print:hidden">
+              ← 左右滑动查看完整明细 →
+            </span>
+            <MatrixLegend />
+          </div>
+          <ReportTableFrame className="border-t border-t-[#141413] border-b border-b-[#141413] py-3.5">
           <table className="w-full min-w-[1080px] border-collapse table-fixed tabular-nums">
             <colgroup>
               <col className="w-[92px]" />
@@ -446,7 +442,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             <thead>
               <tr className="border-b border-[#141413] bg-transparent">
                 <th
-                  className="report-sticky-col py-2 pl-0 pr-3 align-bottom text-left text-[13px] font-semibold text-[#52504c] border-r border-r-[#ebe8e1]"
+                  className="report-sticky-col py-2.5 pl-0 pr-3 align-bottom text-left text-[13px] font-semibold text-[#52504c] border-r border-r-[#ebe8e1]"
                 >
                   游戏 ╲ 维度
                 </th>
@@ -454,7 +450,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                 {GAME_TECH_COLS.map((col) => (
                   <th
                     key={col.key}
-                    className="py-2 px-1 text-center"
+                    className="py-2.5 px-1 text-center"
                   >
                     <div className="text-[13px] font-semibold text-[#66635e] leading-none whitespace-nowrap">
                       {col.num}
@@ -469,7 +465,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                 {GLOBAL_COLS.map((col) => (
                   <th
                     key={col.num}
-                    className="py-2 px-1 text-center"
+                    className="py-2.5 px-1 text-center"
                   >
                     <div
                       className={`text-[13px] font-semibold leading-none whitespace-nowrap ${
@@ -491,9 +487,9 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                 const applicable = cells.filter((c) => c.status !== "none").length;
                 const covered = cells.filter((c) => c.status === 1 || c.status === 2).length;
                 return (
-                  <tr key={row.id} className="h-[44px]">
+                  <tr key={row.id} className="h-[58px]">
                     <td
-                      className="report-sticky-col py-1 pl-0 pr-3 border-r border-r-[#ebe8e1] align-middle"
+                      className="report-sticky-col py-1.5 pl-0 pr-3 border-r border-r-[#ebe8e1] align-middle"
                     >
                       <div className="font-bold text-[15px] text-[#141413] leading-tight whitespace-nowrap">
                         {row.name}
@@ -512,18 +508,14 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                       return (
                         <td
                           key={`${row.id}-${col.key}`}
-                          className="py-1 px-1 h-[44px] align-middle"
+                          className="py-1.5 px-1 h-[58px] align-middle"
                         >
-                          {isFirstCorner || isLastCorner ? (
-                            <div
-                              ref={isFirstCorner ? firstRowBoxRef : lastRowBoxRef}
-                              className="h-full w-full"
-                            >
-                              {renderStatusCell(cell.status, cell.degree)}
-                            </div>
-                          ) : (
-                            renderStatusCell(cell.status, cell.degree)
-                          )}
+                          <div
+                            ref={isFirstCorner ? firstRowBoxRef : isLastCorner ? lastRowBoxRef : undefined}
+                            className="h-[44px] w-[44px] mx-auto"
+                          >
+                            {renderStatusCell(cell.status, cell.degree)}
+                          </div>
                         </td>
                       );
                     })}
@@ -539,9 +531,9 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                           <td
                             key={`pillar-${col.num}`}
                             rowSpan={GAME_ROWS.length}
-                            className="py-1 px-1 align-middle"
+                            className="py-1.5 px-1 align-middle"
                           >
-                            <div style={{ height: `${pillarHeight}px` }}>
+                            <div className="w-[44px] mx-auto" style={{ height: `${pillarHeight}px` }}>
                               {renderStatusCell(col.status, col.degree, true)}
                             </div>
                           </td>
@@ -553,7 +545,8 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
               })}
             </tbody>
           </table>
-        </ReportTableFrame>
+          </ReportTableFrame>
+        </div>
       </div>
 
       {/* 系统出单占比、差错率走势与 27 Q1–Q3 直出规划 */}

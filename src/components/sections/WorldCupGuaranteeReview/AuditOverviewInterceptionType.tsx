@@ -9,7 +9,7 @@ import {
 
 const MAX_SITE_Q3 = 10365.44;
 
-const Q3_DOMAIN_STRUCTURE = [
+const DOMAIN_STRUCTURE = [
   { name: "体育类", amount: "13,870.01 w", share: 46.60, color: "bg-[#1a365d]", accent: true },
   { name: "其他类", amount: "6,323.78 w", share: 21.25, color: "bg-[#141413]", accent: false },
   { name: "代理类", amount: "5,854.86 w", share: 19.67, color: "bg-[#52504c]", accent: false },
@@ -221,7 +221,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
         />
       </div>
 
-      {/* 等宽双栏：左全网 10 站拦截排行 + 右 Q3 总额与四大作弊域结构（严格对齐列高、表头基线与右对齐数值列） */}
+      {/* 等宽双栏：左全网 10 站拦截排行 + 右 26 年总额与四大作弊域结构（严格对齐列高、表头基线与右对齐数值列） */}
       <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 divide-[#ebe8e1] items-stretch tabular-nums">
         {/* 左栏：各站点拦截金额分布 */}
         <div className="min-w-0 py-5 lg:pr-8 lg:border-r lg:border-[#ebe8e1] flex flex-col gap-4">
@@ -285,10 +285,10 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           </div>
         </div>
 
-        {/* 右栏：Q3 拦截总额与四大作弊域结构 */}
+        {/* 右栏：26 年拦截总额与四大作弊域结构 */}
         <div className="min-w-0 py-5 lg:pl-8 flex flex-col gap-4">
           <div className="min-h-[30px] pb-2.5 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2">
-            <h5 className="report-exhibit-title">Q3 四大作弊域结构</h5>
+            <h5 className="report-exhibit-title">26 年四大作弊域结构</h5>
             <span className="text-[13px] text-[#52504c]">
               Top 3 站点集中度 58.87%
             </span>
@@ -298,20 +298,20 @@ export const AuditOverviewInterceptionType: React.FC = () => {
             {/* 总额横带 */}
             <div className="pb-4 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
               <div>
-                <div className="text-[13px] font-medium text-[#52504c]">Q3 拦截总额</div>
+                <div className="text-[13px] font-medium text-[#52504c]">26 年拦截总额（Q1–Q4）</div>
                 <div className="text-[26px] sm:text-[28px] font-bold text-[#1a365d] leading-none tracking-tight mt-1.5">
-                  29,765.92 w
+                  10.59 e
                 </div>
               </div>
               <div className="text-[13px] text-[#52504c] text-left sm:text-right">
-                较 Q2 <span className="font-semibold text-[#141413]">+9.30%</span>（+2,532.45 w）
+                结构按 Q3 实绩 <span className="font-semibold text-[#141413]">29,765.92 w</span> 列示（较 Q2 +9.30%）
               </div>
             </div>
 
             {/* 比例堆叠条 */}
             <div className="space-y-3">
               <div className="flex w-full h-2.5 overflow-hidden bg-[#eeebe4]">
-                {Q3_DOMAIN_STRUCTURE.map((dom) => (
+                {DOMAIN_STRUCTURE.map((dom) => (
                   <div
                     key={dom.name}
                     style={{ width: `${dom.share.toFixed(2)}%` }}
@@ -323,7 +323,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
 
               {/* 四大类别对齐明细表 */}
               <div className="divide-y divide-[#ebe8e1] text-[14px]">
-                {Q3_DOMAIN_STRUCTURE.map((dom) => (
+                {DOMAIN_STRUCTURE.map((dom) => (
                   <div
                     key={dom.name}
                     className="grid grid-cols-[minmax(0,1fr)_104px_62px] items-center gap-x-3 py-3 first:pt-2 last:pb-1"

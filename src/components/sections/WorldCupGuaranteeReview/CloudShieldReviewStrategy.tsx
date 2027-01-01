@@ -46,11 +46,11 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           points: [],
         }}
         strategies={{
-          summary: "新增出款前独立复审，兼顾高危二次止损与随机违规稽查，强制[[初审 ≠ 复审]]、通过方可出款。",
+          summary: "新增出款前独立复审，兼顾高危二次止损与随机违规稽查，复审通过方可出款。",
           points: [],
         }}
         outcomes={{
-          summary: "[[出款前独立复审已开发完成]]（强制初审 ≠ 复审），包含双人核验与随机稽查，即将试运营，在[[放款前拦截错漏]]。",
+          summary: "[[出款前独立复审已开发完成]]，包含双人核验与随机稽查，即将试运营，在[[放款前拦截错漏]]。",
           points: [],
         }}
       />
@@ -288,11 +288,12 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             </p>
             <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.64]">
               {highlightNumbers(
-                "切换门槛：复审命中[[准确率稳定 ≥ 70%]] 后，系统强制挂起并转高级角色处置。"
+                "切换门槛：系统复审策略[[风险识别准确率稳定 ≥ 70%]] 后，系统强制挂起并转高级角色处置。"
               )}
             </p>
           </div>
 
+        <div className="space-y-4">
         <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] pt-7 pb-0">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)_168px_minmax(0,1fr)] items-end gap-0">
             {/* 柱 01：事后质检（最矮 · 过去） */}
@@ -410,6 +411,32 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* 风险识别准确率 · 口径说明与公式 */}
+        <div className="space-y-2 tabular-nums">
+          <div className="text-[13px] font-semibold tracking-[0.04em] text-[#52504c]">
+            口径说明 · 风险识别准确率
+          </div>
+          <dl className="border-t border-[#d6d3cc] border-b border-[#d6d3cc] divide-y divide-[#eeebe4] text-[13.5px] leading-[1.64]">
+            <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
+              <dt className="font-semibold text-[#141413]">计算公式</dt>
+              <dd className="text-[#262523]">
+                {highlightNumbers(
+                  "**风险识别准确率** = 复审策略命中后经复核确认违规单数 ÷ 复审策略命中转复审总单数 × 100%"
+                )}
+              </dd>
+            </div>
+            <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
+              <dt className="font-semibold text-[#141413]">统计口径</dt>
+              <dd className="text-[#52504c]">
+                {highlightNumbers(
+                  "按策略命中订单笔数核算；分子仅计入经 04 人工复审及二次复核最终裁定「违规」的真实风险单，用于衡量策略精准度与误拦控制水平——稳定 [[≥ 70%]] 后即可切换至系统强制挂起。"
+                )}
+              </dd>
+            </div>
+          </dl>
+        </div>
         </div>
         </div>
       </div>

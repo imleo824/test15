@@ -14,17 +14,17 @@ export const SportsTopLevelArchitecture: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去[[缺少体育专项策略与赔率比对]]；懂体育人员少且订单混派，易出现误判与漏拦。",
+          summary: "过去[[缺少体育专项策略]]；懂体育人员少且订单混派，且还需在站点后台、场馆后台、三方站点等交叉比对赔率，易出现误判与漏拦。",
           points: [],
         }}
         strategies={{
-          summary: "建立「01 预警上标 → 02 C 端策略 → 03 B 端策略 → 04 体育专审 → 05 分级处置 → 06 操盘复盘」流程，[[当日写回规则]]。",
+          summary: "建立「01 预警上标 → 02 C 端策略 → 03 B 端策略 → 04 体育专审 → 05 分级处置 → 06 操盘复盘」流程。",
           pointsLayout: "rows",
           points: [
             {
               code: "01",
               label: "流程完善",
-              text: "打通「01 预警上标 → 06 操盘复盘」流程，涵盖预警、核验、分级处置与[[当日写回]]。",
+              text: "打通「01 预警上标 → 06 操盘复盘」流程，涵盖预警、核验、分级处置。",
             },
             {
               code: "02",
@@ -49,7 +49,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
           ],
         }}
         outcomes={{
-          summary: "[[体育六步专审闭环已落地运转]]（一审 20 / 二审 10 人专岗承接）：接入百家赔并跑通 C+B 秒级校验与当日规则写回，有效识别打水、协议、出货对打及危险球，综合体育拦截率于 Q4 稳控在 [[6.32%]]。",
+          summary: "[[体育六步专审闭环已落地运转]]（一审 20 / 二审 10 人专岗承接）：接入百家赔并跑通 C+B 秒级校验，有效识别打水、协议、出货对打及危险球，综合体育拦截率于 Q4 稳控在 [[6.32%]]。",
           points: [],
         }}
       />
@@ -63,7 +63,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             className="w-full h-full select-none block"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="体育 C+B 审核流程图：01 预警上标前置打标，提款后进入 02 C 端本地策略与 03 B 端风控策略联合校验，经综合判断与派单策略分流（非体育交由常规风控组按常规审结，体育单优先分派至 04 体育专审组），输出通过或拒绝（降额、降水、删单、扣款、禁用）；终局样本虚线回溯至底部 06 操盘复盘节点，每日复查误漏单并当日虚线写回 01–03 策略"
+            aria-label="体育 C+B 审核流程图：01 预警上标前置打标，提款后进入 02 C 端本地策略与 03 B 端风控策略联合校验，经综合判断与派单策略分流（非体育交由常规风控组按常规审结，体育单优先分派至 04 体育专审组），输出通过或拒绝（降额、降水、删单、扣款、禁用）；终局样本虚线回溯至底部 06 操盘复盘节点，每日复查误漏单并当日虚线迭代 01–03 策略"
           >
             {/* ==================== 第一步：01 预警上标 (x=24..148, cy=188) ==================== */}
             <g>
@@ -256,7 +256,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             <line x1="458" y1="352" x2="458" y2="240" stroke="#1a365d" strokeWidth="1.15" strokeDasharray="4 3" />
             <polygon points="455,240.5 461,240.5 458,234.5" fill="#1a365d" />
             <text x="272" y="340" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-              当日写回规则
+              迭代
             </text>
 
             <g>
@@ -271,7 +271,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
                 → 核验百家赔差与危险球延迟窗口
               </text>
               <text x="828" y="388" textAnchor="start" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                → 当日写回 01–03 预警及 C/B 端策略
+                → 迭代 01–03 预警及 C/B 端策略
               </text>
             </g>
           </svg>
@@ -317,7 +317,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             <div className="py-3.5 space-y-1">
               <div className="font-bold text-[#141413]">06 操盘复盘</div>
               <div className="text-[#262523]">早盘/滚球抽水 8/10 · 每日复查误拦与漏拦</div>
-              <div className="text-[#1a365d] font-semibold">当日写回 01–03 规则</div>
+              <div className="text-[#1a365d] font-semibold">迭代 01–03 规则</div>
             </div>
           </div>
         </div>

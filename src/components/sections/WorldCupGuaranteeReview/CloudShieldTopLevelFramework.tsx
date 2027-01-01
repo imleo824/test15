@@ -512,7 +512,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             <div className="py-4 sm:pl-2 space-y-1">
               <div className="font-bold text-[#141413]">06 复盘校准</div>
               <div className="text-[#262523]">每周 500+ 样本回溯校准</div>
-              <div className="text-[#1a365d] font-semibold">同步写回更新 01–05 规则</div>
+              <div className="text-[#1a365d] font-semibold">同步迭代更新 01–05 规则</div>
             </div>
           </div>
         </div>
