@@ -349,7 +349,7 @@ export const CloudShieldReportSection: React.FC<{
             <span className="text-[14px] text-[#52504c]">报告样式示例（模拟数据）</span>
           </div>
           <div className="text-[13px] text-[#52504c]">
-            左侧<strong className="font-semibold text-[#141413]">多维风险信息</strong>同页汇总 · 逐项勾选核验
+            左侧<strong className="font-semibold text-[#141413]">多维风险信息</strong>同页汇总 · 人工审核必须逐项勾选核验
           </div>
         </div>
 
