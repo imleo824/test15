@@ -82,7 +82,7 @@ const STATUS_TONE_CLASS: Record<PermissionItem["statusTone"], string> = {
 };
 
 export const PermissionModeStrategyBlock: React.FC = () => (
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 tabular-nums">
+  <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] tabular-nums">
     {permissionItems.map((item, idx) => {
       const isPilot = item.statusTone === "pilot";
       const scopeLabel =
@@ -90,10 +90,8 @@ export const PermissionModeStrategyBlock: React.FC = () => (
       return (
         <div
           key={item.id}
-          className={`border border-t-2 px-4 py-3.5 flex flex-col justify-between gap-2 ${
-            isPilot
-              ? "border-[#d6dde8] border-t-[#1a365d] bg-[#f6f8fb]"
-              : "border-[#c7c4bc] border-t-[#78736a] border-dashed bg-[#f5f3ef]"
+          className={`py-4 flex flex-col justify-between gap-2 ${
+            idx === 0 ? "md:pr-7" : "md:pl-7"
           }`}
         >
           <div className="space-y-1">
@@ -114,7 +112,7 @@ export const PermissionModeStrategyBlock: React.FC = () => (
             </div>
           </div>
 
-          <p className="text-[13.5px] text-[#262523] leading-[1.6]">
+          <p className="text-[13.5px] text-[#262523] leading-[1.62]">
             {highlightNumbers(item.rule)}
           </p>
         </div>
@@ -132,7 +130,7 @@ export const PermissionStructureSection: React.FC = () => {
           title="试点示意 · 维护部门绑定关系鉴权"
         />
 
-        <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-7 grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_auto_minmax(0,0.9fr)] gap-y-5 lg:gap-y-0 items-center tabular-nums">
+        <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-7 grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_auto_minmax(0,0.9fr)] gap-y-5 lg:gap-y-0 items-center tabular-nums">
           {/* 左：核心视觉 — 模拟后台会员列表 + 虚化背景 + 居中「暂无权限」弹窗 */}
           <div className="min-w-0">
             <div className="border border-[#d6d3cc] bg-[#fcfcfb] overflow-hidden">
@@ -328,12 +326,12 @@ export const PermissionStructureSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
-              "其余部门建议参照同一思路评估：凡「[[需有查询权限]]、[[但只需查部分人]]」的角色，均可套用此模式；只是[[不同角色绑定关系的逻辑不同]]。"
+              "其他部门可按同一思路评估：凡「[[只需要查部分客户]]」的岗位均可参考，按业务绑定即可。"
             )}
           </p>
         </div>
 
-        <div className="overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413] tabular-nums">
+        <div className="overflow-x-auto border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] tabular-nums">
           <table className="w-full min-w-[980px] text-left border-collapse text-[13.5px]">
             <thead>
               <tr className="border-b border-[#141413] text-[#52504c] text-[13px]">

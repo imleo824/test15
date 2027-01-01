@@ -29,13 +29,13 @@ export const agentProblems: ConciseStageBlock = {
 
 export const agentStrategies: ConciseStageBlock = {
   summary:
-    "针对代理佣金审核，分步推进随机派单、五维机审、线上直录与偏差复审[[四项改造]]，并对隐蔽打负做专项建模。",
+    "分步推进随机派单、五维机审、线上直录和复审[[四项改造]]，同步开展打负建模。",
   points: [],
 };
 
 export const agentOutcomes: ConciseStageBlock = {
   summary:
-    "代理佣金审核已由线下拼表升级为[[线上随机派单 + 初审留痕 + 五维机审]]，免除月底导表汇总并消除熟人固定对接隐患；「业绩刷子」已支持自动筛查，[[人工复审]]（待机审达标启用）与[[代理打负建模]]正接续推进。",
+    "代理佣金审核已升级为[[线上随机派单 + 初审留痕 + 五维机审]]，免除月底导表汇总并消除熟人对接隐患；「业绩刷子」已支持自动筛查，[[人工复审]]与[[打负建模]]正推进。",
   points: [
     {
       label: "线下操作转线上",

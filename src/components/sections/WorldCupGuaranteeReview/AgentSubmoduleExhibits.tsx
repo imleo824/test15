@@ -14,7 +14,7 @@ export const AgentDispatchExhibit: React.FC = () => {
           title="代理派单与改派机制"
         />
 
-        <div className="hidden md:block border-t border-t-[#141413] border-b border-b-[#141413] py-5">
+        <div className="hidden md:block border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-5">
           <svg
             viewBox="0 0 960 202"
             className="w-full h-auto block select-none"
@@ -116,7 +116,7 @@ export const AgentDispatchExhibit: React.FC = () => {
         </div>
 
         {/* 移动端简洁步骤 */}
-        <div className="md:hidden border-t border-t-[#141413] border-b border-b-[#141413] divide-y divide-[#eeebe4] text-[13.5px]">
+        <div className="md:hidden border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#eeebe4] text-[13.5px]">
           <div className="py-3 flex justify-between gap-3">
             <span className="font-bold text-[#141413]">01 连审隔离</span>
             <span className="text-[#52504c] text-right">屏蔽上期经办人</span>
@@ -148,7 +148,7 @@ export const AgentManualAuditExhibit: React.FC = () => {
           title="人工初审工作台流转对照"
         />
 
-        <div className="border-t border-t-[#141413] border-b border-b-[#141413] divide-y divide-[#ebe8e1]">
+        <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#ebe8e1]">
           {/* 改造前 */}
           <div className="py-4 sm:py-5 grid grid-cols-1 lg:grid-cols-[136px_minmax(0,1fr)] gap-4 lg:gap-6 items-center">
             <div>
@@ -214,7 +214,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
           title="高危却放行触发复审"
         />
 
-        <div className="hidden md:block border-t border-t-[#141413] border-b border-b-[#141413] py-5">
+        <div className="hidden md:block border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-5">
           <svg
             viewBox="0 0 960 198"
             className="w-full h-auto block select-none"
@@ -288,7 +288,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
         </div>
 
         {/* 移动端简洁步骤 */}
-        <div className="md:hidden border-t border-t-[#141413] border-b border-b-[#141413] divide-y divide-[#eeebe4] text-[13.5px]">
+        <div className="md:hidden border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#eeebe4] text-[13.5px]">
           <div className="py-3 flex justify-between gap-3">
             <span className="font-bold text-[#141413]">01 双轨输入</span>
             <span className="text-[#52504c] text-right">02 机审判定与 03 人审结果并行接入</span>

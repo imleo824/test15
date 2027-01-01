@@ -156,7 +156,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
   const benchmarkQ3 = toPercent(6.60);
 
   const renderRateTrackBlock = (title: string, items: RateShiftItem[]) => (
-    <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-5 space-y-5">
+    <div className="bg-transparent border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-5 space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h5 className="report-exhibit-title">{title}</h5>
         <div className="flex items-center gap-4 text-[13px] sm:text-[13.5px] text-[#52504c] tabular-nums">
@@ -307,7 +307,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       <div className="report-thesis-rule space-y-3">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
-            "体育作弊治理重点盯防[[盘口赔率差与小联赛套利]]，全年呈「[[Q3 冲高、Q4 回落]]」走势——赛事高峰达峰后，C+B 策略联动赔率收口有效压降风险。"
+            "体育作弊治理紧盯[[盘口赔率差与小联赛套利]]，全年呈「[[Q3 冲高、Q4 回落]]」走势——赛事达峰后，依托 C+B 策略联动赔率收口并强化专审，有效压降套利风险。"
           )}
         </p>
         <ReportBubbleList
@@ -341,7 +341,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       </div>
 
       {/* 左右两列：左列季度堆叠柱状图 + 右列七大类作弊构成 */}
-      <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 divide-[#ebe8e1] items-stretch">
+      <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 divide-[#ebe8e1] items-stretch">
         {/* 左列：季度堆叠柱状图 */}
         <div className="min-w-0 py-5 lg:pr-8 lg:border-r lg:border-[#ebe8e1] flex flex-col gap-4">
           <div className="min-h-[30px] pb-2.5 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2">

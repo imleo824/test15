@@ -101,7 +101,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去轮流平均分单并混用外包远程，未区分风险与专长，[[订单错配导致效率与质量均非最优]]，固定对接亦存审核隐患。",
+          summary: "过去轮流平均分单并混用外包远程，未区分风险与专长，[[订单错配导致效率与质量均非最优]]，也存在固定审核隐患。",
           points: [],
         }}
         strategies={{
@@ -109,7 +109,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "[[五维实时动态派单已全面投用]]，配合清退外包远程改为 100% 场地全职承接：波峰均衡消化不堆单、高危与常规专岗匹配，并彻底[[阻断固定对接与连审隐患]]。",
+          summary: "[[五维动态派单已投用]]，清退外包转为 100% 场地全职：实现[[订单到来瞬间派给最合适的人审核]]，波峰均衡，并[[阻断固定对接与连审]]。",
           points: [],
         }}
       />
@@ -135,7 +135,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         </div>
 
         {/* 桌面端（lg+）一体化全链路图解；移动端清晰纵向流转 */}
-        <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-5 sm:py-6">
+        <div className="bg-transparent border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-5 sm:py-6">
           {/* Desktop unified flow schematic */}
           <div className="hidden lg:grid lg:grid-cols-[128px_72px_minmax(0,1fr)] lg:grid-rows-[auto_auto] gap-y-4">
             {/* 左侧进单入口（跨两行垂直居中，发出分流干线） */}

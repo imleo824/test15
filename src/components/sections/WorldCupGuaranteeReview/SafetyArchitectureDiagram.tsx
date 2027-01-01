@@ -1,6 +1,7 @@
 import React from "react";
 import { highlightNumbers } from "./utils";
 import { SECURITY_METRICS } from "./reportMetrics";
+import { ArchitectureBridge } from "./ArchitectureBridge";
 
 interface DefensePillar {
   ref: string;
@@ -45,7 +46,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
         isPending: true,
       },
     ],
-    surfaceClass: "bg-[#f5f3ef] border-[#d6d3cc] border-t-2 border-t-[#66635e]",
+    surfaceClass: "bg-[#f5f3ef]/60",
     dividerClass: "lg:border-[#ebe8e1]",
   },
   {
@@ -73,7 +74,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
         detail: "非授权场景[[完全隐藏]]风控、手机、卡号与姓名局部位数，防拼凑。",
       },
     ],
-    surfaceClass: "bg-[#fcfcfb] border-[#d6d3cc] border-t-2 border-t-[#52504c]",
+    surfaceClass: "bg-[#fcfcfb]",
     dividerClass: "lg:border-[#ebe8e1]",
   },
   {
@@ -97,7 +98,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
         isCore: true,
       },
     ],
-    surfaceClass: "bg-[#f6f8fb] border-[#d6dde8] border-t-2 border-t-[#1a365d]",
+    surfaceClass: "bg-[#f6f8fb]/55",
     dividerClass: "lg:border-[#d6dde8]",
   },
   {
@@ -118,10 +119,10 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       {
         ref: "02",
         name: "稽查组",
-        detail: "负责日常办公监控、审核预警抽查与外部钓鱼排查，同步开展[[忠诚度测试及告警]]。",
+        detail: "负责办公监控、预警抽查与钓鱼排查，开展[[忠诚度测试及告警]]。",
       },
     ],
-    surfaceClass: "bg-[#f6f8fb] border-[#d6dde8] border-t-2 border-t-[#1a365d]",
+    surfaceClass: "bg-[#f6f8fb]/55",
     dividerClass: "lg:border-[#d6dde8]",
   },
 ];
@@ -146,27 +147,6 @@ const TierElevationMark4: React.FC<{ activeIndex: number }> = ({ activeIndex }) 
   </svg>
 );
 
-const LayerBridge: React.FC<{ label: string; tone: "accent" | "ink" }> = ({ label, tone }) => {
-  const strokeColor = tone === "accent" ? "#1a365d" : "#66635e";
-  const textColor = tone === "accent" ? "text-[#1a365d]" : "text-[#52504c]";
-
-  return (
-    <div className="px-4 sm:px-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] items-center py-2.5">
-      <div className="hidden lg:flex justify-center lg:pr-5" aria-hidden="true">
-        <svg width="10" height="18" viewBox="0 0 10 18" fill="none" aria-hidden="true">
-          <line x1="5" y1="0" x2="5" y2="14" stroke={strokeColor} strokeWidth="1" strokeDasharray="2 2" />
-          <path d="M1.5 11.5L5 15.5L8.5 11.5" stroke={strokeColor} strokeWidth="1" fill="none" />
-        </svg>
-      </div>
-      <div className="flex items-center justify-center lg:pl-6">
-        <span className={`text-[13px] font-medium whitespace-normal sm:whitespace-nowrap text-center ${textColor}`}>
-          {label}
-        </span>
-      </div>
-    </div>
-  );
-};
-
 export const SafetyArchitectureDiagram: React.FC = () => {
   return (
     <div id="section-4.0-arch" className="report-module-stack scroll-mt-18 tabular-nums">
@@ -181,8 +161,8 @@ export const SafetyArchitectureDiagram: React.FC = () => {
         </span>
       </div>
 
-      {/* 出版级四层架构栈：微妙纸色阶梯 + 1px 细框 + 3px 左侧层级脊线 + 层间传导箭头 */}
-      <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-5 space-y-0">
+      {/* 出版级四层架构栈：Booktabs 横向细线分层，消除盒套盒边框堆砌 */}
+      <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#d6d3cc]">
         {DEFENSE_LAYERS.map((layer, idx) => {
           const isAccent = Boolean(layer.isAccent);
           const accentText = isAccent ? "text-[#1a365d]" : "text-[#52504c]";
@@ -194,12 +174,12 @@ export const SafetyArchitectureDiagram: React.FC = () => {
           return (
             <React.Fragment key={layer.level}>
               <div
-                className={`${layer.surfaceClass} border px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch`}
+                className={`${layer.surfaceClass} px-3 sm:px-4 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch`}
               >
                 {/* 左侧层级脊柱：与 2.0 / 3.0 架构保持一致 */}
                 <a
                   href={layer.anchor}
-                  className={`group no-underline lg:pr-5 lg:border-r ${layer.dividerClass} flex flex-col justify-center items-center text-center gap-2`}
+                  className={`group no-underline lg:pr-5 lg:border-r ${layer.dividerClass} flex flex-col justify-center items-center text-center gap-1.5`}
                 >
                   <div className="flex items-center justify-center gap-2">
                     <TierElevationMark4 activeIndex={idx} />
@@ -226,19 +206,15 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                   </div>
                 </a>
 
-                {/* 右侧模块化管控点 */}
+                {/* 右侧无框顶线分栏 */}
                 <div className="lg:pl-6 flex flex-col justify-center">
-                  <div className={`grid ${gridColsClass} gap-3 items-stretch`}>
+                  <div className={`grid ${gridColsClass} gap-y-4 md:gap-y-0 md:gap-x-6 items-stretch`}>
                     {layer.pillars.map((item) => {
-                      const surfaceBorderClass = item.isPending
-                        ? "bg-[#f5f3ef] border-[#d6d3cc] border-dashed border-t-[#66635e]"
+                      const topRuleClass = item.isPending
+                        ? "border-dashed border-t-[#78736a]"
                         : item.isCore && isAccent
-                        ? "bg-[#fcfcfb] border-[#d6dde8] border-t-[#1a365d]"
-                        : item.isCore
-                        ? "bg-[#fcfcfb] border-[#d6d3cc] border-t-[#141413]"
-                        : isAccent
-                        ? "bg-[#fcfcfb] border-[#d6dde8] border-t-[#52504c]"
-                        : "bg-[#fcfcfb] border-[#d6d3cc] border-t-[#66635e]";
+                        ? "border-t-[#1a365d]"
+                        : "border-t-[#d6d3cc]";
 
                       const titleColorClass =
                         item.isCore && isAccent
@@ -250,14 +226,14 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                       const refTextClass =
                         item.isCore && isAccent
                           ? "text-[#1a365d]"
-                          : "text-[#52504c]";
+                          : "text-[#66635e]";
 
                       return (
                         <div
                           key={`${layer.level}-${item.ref}`}
-                          className={`border border-t-2 p-3.5 flex flex-col gap-2 min-w-0 ${surfaceBorderClass}`}
+                          className={`border-t pt-2.5 flex flex-col gap-1.5 min-w-0 ${topRuleClass}`}
                         >
-                          <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#ebe8e1]">
+                          <div className="flex items-baseline justify-between gap-2">
                             <span className={`text-[15px] font-bold whitespace-nowrap ${titleColorClass}`}>
                               {item.name}
                             </span>
@@ -276,8 +252,9 @@ export const SafetyArchitectureDiagram: React.FC = () => {
               </div>
 
               {idx < DEFENSE_LAYERS.length - 1 && (
-                <LayerBridge
+                <ArchitectureBridge
                   label={LAYER_BRIDGES[idx].label}
+                  direction="down"
                   tone={LAYER_BRIDGES[idx].tone}
                 />
               )}

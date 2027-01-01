@@ -8,7 +8,6 @@ import {
 import { highlightNumbers, FUTURE_PLAN_NODES } from "./utils";
 import {
   HEADCOUNT,
-  PER_CAPITA_ORDERS,
   TIMING_METRICS,
   QUALITY_METRICS,
 } from "./reportMetrics";
@@ -176,7 +175,7 @@ const emergingAiRisks: EmergingRiskRow[] = [
     code: "02",
     title: "AI 直接接管电脑操作",
     riskFeature: "如 [[OpenAI Skydive]] 实时看屏操控键鼠，行为近真人、传统脚本检测易失效。",
-    defenseGoal: "研究针对[[接管式操作]]的行为序列识别与反制思路。",
+    defenseGoal: "围绕操作间隔、轨迹特征与响应节奏，研究[[接管式操作]]的序列识别与反制。",
   },
 ];
 
@@ -185,25 +184,25 @@ const confidentialityNotes = [
     id: "01",
     group: "规则保密",
     title: "最小范围知晓",
-    desc: "规则严控知晓范围，[[禁止外传]]并存档。",
+    desc: "规则仅限核心岗位按需知晓，[[严禁截屏外传]]，查阅与变更留痕存档。",
   },
   {
     id: "02",
     group: "规则保密",
     title: "四段权限隔离",
-    desc: "规则与权重分值分段管控，[[单人无法掌握全貌]]。",
+    desc: "规则、特征与权重分值分四段独立管控，[[单人仅见局部]]，难掌握全貌。",
   },
   {
     id: "03",
     group: "动态更新",
     title: "参数每周微调",
-    desc: "对照每周复盘结论，[[动态微调参数]]。",
+    desc: "对照每周抽样复盘结论，[[动态微调阈值与权重]]，同步记录调整差异。",
   },
   {
     id: "04",
     group: "动态更新",
     title: "规则动态更新",
-    desc: "跟踪新型套利手法，按周[[迭代更新规则]]。",
+    desc: "持续跟踪新型套利手法与误拦样本，按周[[迭代更新规则]]并校验效果。",
   },
 ];
 
@@ -225,17 +224,13 @@ interface TargetLedgerRow {
 interface TargetDimensionBlock {
   index: string;
   title: string;
-  statusLabel: string;
   metrics: TargetLedgerRow[];
 }
-
-const fmtComma = (n: number) => n.toLocaleString("en-US");
 
 const targetDimensions: TargetDimensionBlock[] = [
   {
     index: "01",
     title: "人效",
-    statusLabel: "向好",
     metrics: [
       {
         metricName: "在职人数",
@@ -250,25 +245,11 @@ const targetDimensions: TargetDimensionBlock[] = [
         values: [HEADCOUNT.q4, 312, 267, 223, 178],
         goodWhen: "down",
       },
-      {
-        metricName: "人均单量",
-        unit: "单",
-        base26Q4Value: fmtComma(PER_CAPITA_ORDERS.q4),
-        q1Value: fmtComma(15439),
-        q2Value: fmtComma(17154),
-        q3Value: fmtComma(18870),
-        q4Value: fmtComma(20585),
-        deltaValue: "+6,862",
-        changeValue: "+50.0%",
-        values: [PER_CAPITA_ORDERS.q4, 15439, 17154, 18870, 20585],
-        goodWhen: "up",
-      },
     ],
   },
   {
     index: "02",
     title: "时长",
-    statusLabel: "向好",
     metrics: [
       {
         metricName: "单均时长",
@@ -302,7 +283,6 @@ const targetDimensions: TargetDimensionBlock[] = [
   {
     index: "03",
     title: "质量",
-    statusLabel: "向好",
     metrics: [
       {
         metricName: "差错比例",
@@ -481,7 +461,7 @@ const PlanTrendSparkline: React.FC<{
 export const FuturePlansSection: React.FC = () => {
   return (
     <div id="section-future-plans" className="report-chapter-content">
-      {/* 5.1 近期目标：对齐 0.2 目标完成情况格式（3 维度 6 指标，26 Q4 为基线，27 Q1–Q4 季季向好） */}
+      {/* 5.1 近期目标：对齐 0.2 目标完成情况格式（3 维度 5 指标，26 Q4 为基线，27 Q1–Q4 季季向好） */}
       <div id="section-5.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
           title="5.1 近期目标"
@@ -490,7 +470,7 @@ export const FuturePlansSection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-3">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-            {highlightNumbers("以 [[26 Q4]] 为基线，27 年按季度推进三类目标：")}
+            {highlightNumbers("以 [[26 Q4]] 为基线，27 年按季度推进三类目标，推进中随业务与市场变化动态调整：")}
           </p>
           <ReportBubbleList
             labelWidthClass="sm:grid-cols-[120px_minmax(0,1fr)]"
@@ -500,7 +480,7 @@ export const FuturePlansSection: React.FC = () => {
                 label: "降本增效",
                 tone: "accent",
                 content: highlightNumbers(
-                  "减人数提效率 [[50%]] —— 在职压降至 [[178 人]]，人均单量升至 [[20,585 单]]。"
+                  "在职人数压降 [[50.0%]]（降至 [[178 人]]）。"
                 ),
               },
               {
@@ -615,23 +595,6 @@ export const FuturePlansSection: React.FC = () => {
                                   {dim.index}
                                 </span>
                                 <span>{dim.title}</span>
-                                <span className="col-start-2 mt-1.5 inline-flex items-center gap-1 text-[13px] font-semibold tracking-[0.04em] text-[#1a365d] leading-tight">
-                                  <svg
-                                    viewBox="0 0 12 12"
-                                    className="w-2.5 h-2.5 shrink-0"
-                                    fill="none"
-                                    aria-hidden="true"
-                                  >
-                                    <polyline
-                                      points="2.2,6.4 4.9,9 9.8,3.2"
-                                      stroke="currentColor"
-                                      strokeWidth="1.75"
-                                      strokeLinecap="square"
-                                      strokeLinejoin="miter"
-                                    />
-                                  </svg>
-                                  <span>{dim.statusLabel}</span>
-                                </span>
                               </div>
                             </td>
                           )}
@@ -730,9 +693,9 @@ export const FuturePlansSection: React.FC = () => {
             }
           />
 
-          <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
+          <div className="report-exhibit-band border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] bg-[#fcfcfb]">
             {/* 桌面端共享表头（单次声明季度坐标） */}
-            <div className="hidden lg:grid lg:grid-cols-[minmax(0,35%)_repeat(3,minmax(0,1fr))] border-b border-[#141413] text-[13px] tracking-[0.02em]">
+            <div className="hidden lg:grid lg:grid-cols-[minmax(0,35%)_repeat(3,minmax(0,1fr))] border-b border-[#d6d3cc] text-[13px] tracking-[0.02em]">
               <div className="py-2.5 pr-6 font-semibold text-[#52504c]">
                 主线与手段
               </div>
@@ -950,7 +913,7 @@ export const FuturePlansSection: React.FC = () => {
         <InterceptionScissorValidation />
 
         {/* 攻防演进闭环：顶部同级展板标题 + 左侧 SVG 周期示意 + 中列四步迭代节奏 + 右列新型风险例证 */}
-        <div className="report-exhibit-band flex flex-col border-t border-t-[#141413] border-b border-b-[#141413] pt-5 sm:pt-6 bg-[#fcfcfb] tabular-nums">
+        <div className="report-exhibit-band flex flex-col border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] pt-5 sm:pt-6 bg-[#fcfcfb] tabular-nums">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pb-2.5 border-b border-[#ebe8e1]">
             <h5 className="report-exhibit-title">
               框架搭好不代表可以停下来：防御总是慢于新手法，必须按周更新并严控规则保密。
@@ -960,109 +923,119 @@ export const FuturePlansSection: React.FC = () => {
             </span>
           </div>
 
-          <div className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-3 lg:grid-rows-[auto_1fr_1fr_auto] gap-y-3.5 lg:gap-x-5 items-stretch">
+          <div className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-3 lg:grid-rows-[auto_1fr_1fr_auto] items-stretch">
             {/* ==================== 第 1 列：01 持续迭代 ==================== */}
             {/* 列头 */}
-            <div className="order-1 lg:col-start-1 lg:row-start-1 flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#d6d3cc]">
-              <h6 className="flex items-baseline gap-2 min-w-0 text-[14px] font-bold text-[#141413] tracking-tight">
-                <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums shrink-0">01</span>
-                <span>持续迭代</span>
-              </h6>
-              <span className="text-[13px] text-[#66635e] shrink-0">
-                按周迭代
-              </span>
-            </div>
-
-            {/* 上层卡片：外部触发与规则滞后 */}
-            <div className="order-2 lg:col-start-1 lg:row-start-2 bg-[#f5f3ef] border border-[#d6d3cc] border-t-2 border-t-[#52504c] p-4 flex flex-col gap-3 min-w-0">
-              <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#ebe8e1]">
-                <span className="text-[14px] font-bold text-[#141413] leading-snug">
-                  滞后规律
+            <div className="order-1 lg:col-start-1 lg:row-start-1 lg:pr-6 lg:border-r lg:border-[#d6d3cc] pb-3 flex items-baseline justify-between gap-2">
+              <div className="w-full pb-2.5 border-b border-[#141413] flex items-baseline justify-between gap-2">
+                <h6 className="flex items-baseline gap-2 min-w-0 text-[15px] font-bold text-[#141413] tracking-tight">
+                  <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums shrink-0">01</span>
+                  <span>持续迭代</span>
+                </h6>
+                <span className="text-[13px] text-[#66635e] shrink-0">
+                  按周迭代
                 </span>
-                <span className="text-[13px] font-medium text-[#66635e] shrink-0">
-                  外部变化 · 总是慢半拍
-                </span>
-              </div>
-              <div className="flex-1 flex flex-col justify-between divide-y divide-[#ebe8e1]">
-                {iterationStages.slice(0, 2).map((stage) => (
-                  <div key={stage.index} className="py-2.5 first:pt-0 last:pb-0 space-y-1">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <div className="flex items-baseline gap-2 min-w-0">
-                        <span className="text-[13px] font-semibold text-[#52504c] tabular-nums shrink-0">
-                          {stage.index}
-                        </span>
-                        <span className="text-[13.5px] font-semibold text-[#141413] leading-snug">
-                          {stage.title}
-                        </span>
-                      </div>
-                      <span className="text-[13px] text-[#66635e] shrink-0">
-                        {stage.summary}
-                      </span>
-                    </div>
-                    <p className="text-[13px] text-[#262523] leading-[1.6] pl-[22px]">
-                      {highlightNumbers(stage.detail)}
-                    </p>
-                  </div>
-                ))}
               </div>
             </div>
 
-            {/* 下层卡片：高频更新与防线重构 */}
-            <div className="order-3 lg:col-start-1 lg:row-start-3 bg-[#f6f8fb] border border-[#d6dde8] border-t-2 border-t-[#1a365d] p-4 flex flex-col gap-3 min-w-0">
-              <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#d6dde8]">
-                <span className="text-[14px] font-bold text-[#1a365d] leading-snug">
-                  每周校准
-                </span>
-                <span className="text-[13px] font-medium text-[#52504c] shrink-0">
-                  主动更新 · 及时调整
-                </span>
-              </div>
-              <div className="flex-1 flex flex-col justify-between divide-y divide-[#d6dde8]/70">
-                {iterationStages.slice(2, 4).map((stage) => (
-                  <div key={stage.index} className="py-2.5 first:pt-0 last:pb-0 space-y-1">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <div className="flex items-baseline gap-2 min-w-0">
-                        <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums shrink-0">
-                          {stage.index}
-                        </span>
-                        <span
-                          className={`text-[13.5px] font-semibold leading-snug ${
-                            stage.isFocus ? "text-[#1a365d]" : "text-[#141413]"
-                          }`}
-                        >
-                          {stage.title}
+            {/* 上层模块：外部触发与规则滞后 */}
+            <div className="order-2 lg:col-start-1 lg:row-start-2 lg:pr-6 lg:border-r lg:border-[#d6d3cc] py-2 flex flex-col">
+              <div className="flex-1 bg-[#f5f3ef] border border-[#e4e1d9] p-4 flex flex-col gap-3 min-w-0">
+                <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#dfdacf]">
+                  <span className="text-[14px] font-bold text-[#141413] leading-snug">
+                    滞后规律
+                  </span>
+                  <span className="text-[13px] font-medium text-[#66635e] shrink-0">
+                    外部变化 · 慢半拍
+                  </span>
+                </div>
+                <div className="flex-1 flex flex-col justify-between divide-y divide-[#e4e1d9]">
+                  {iterationStages.slice(0, 2).map((stage) => (
+                    <div key={stage.index} className="py-2.5 first:pt-0 last:pb-0 space-y-1">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <div className="flex items-baseline gap-2 min-w-0">
+                          <span className="text-[13px] font-semibold text-[#66635e] tabular-nums shrink-0">
+                            {stage.index}
+                          </span>
+                          <span className="text-[13.5px] font-semibold text-[#141413] leading-snug">
+                            {stage.title}
+                          </span>
+                        </div>
+                        <span className="text-[13px] text-[#66635e] shrink-0">
+                          {stage.summary}
                         </span>
                       </div>
-                      <span className="text-[13px] text-[#52504c] shrink-0">
-                        {stage.summary}
-                      </span>
+                      <p className="text-[13px] text-[#262523] leading-[1.6] pl-[22px]">
+                        {highlightNumbers(stage.detail)}
+                      </p>
                     </div>
-                    <p className="text-[13px] text-[#262523] leading-[1.6] pl-[22px]">
-                      {highlightNumbers(stage.detail)}
-                    </p>
-                  </div>
-                ))}
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* 下层模块：高频更新与防线重构 */}
+            <div className="order-3 lg:col-start-1 lg:row-start-3 lg:pr-6 lg:border-r lg:border-[#d6d3cc] py-2 flex flex-col">
+              <div className="flex-1 bg-[#f6f8fb] border border-[#d6dde8] p-4 flex flex-col gap-3 min-w-0">
+                <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#cfd7e4]">
+                  <span className="text-[14px] font-bold text-[#1a365d] leading-snug">
+                    每周校准
+                  </span>
+                  <span className="text-[13px] font-medium text-[#1a365d]/80 shrink-0">
+                    主动更新 · 及时调整
+                  </span>
+                </div>
+                <div className="flex-1 flex flex-col justify-between divide-y divide-[#d6dde8]">
+                  {iterationStages.slice(2, 4).map((stage) => (
+                    <div key={stage.index} className="py-2.5 first:pt-0 last:pb-0 space-y-1">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <div className="flex items-baseline gap-2 min-w-0">
+                          <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums shrink-0">
+                            {stage.index}
+                          </span>
+                          <span
+                            className={`text-[13.5px] font-semibold leading-snug ${
+                              stage.isFocus ? "text-[#1a365d]" : "text-[#141413]"
+                            }`}
+                          >
+                            {stage.title}
+                          </span>
+                        </div>
+                        <span className="text-[13px] text-[#52504c] shrink-0">
+                          {stage.summary}
+                        </span>
+                      </div>
+                      <p className="text-[13px] text-[#262523] leading-[1.6] pl-[22px]">
+                        {highlightNumbers(stage.detail)}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
             {/* 底部收束 */}
-            <p className="order-4 lg:col-start-1 lg:row-start-4 pt-3 pb-4 lg:pb-0 border-t border-[#eeebe4] text-[13px] text-[#52504c] leading-[1.58]">
-              {highlightNumbers("[[专人按周复盘更新]]，防止策略长期不动。")}
-            </p>
+            <div className="order-4 lg:col-start-1 lg:row-start-4 lg:pr-6 lg:border-r lg:border-[#d6d3cc] pt-3 pb-6 lg:pb-0">
+              <p className="pt-2.5 border-t border-[#d6d3cc] text-[13px] text-[#52504c] leading-[1.58]">
+                {highlightNumbers("[[专人按周复盘更新]]，防止策略长期不动。")}
+              </p>
+            </div>
 
             {/* ==================== 第 2 列：02 新型风险 ==================== */}
             {/* 列头 */}
-            <div className="order-5 lg:col-start-2 lg:row-start-1 pt-2 lg:pt-0 flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#d6d3cc]">
-              <h6 className="flex items-baseline gap-2 min-w-0 text-[14px] font-bold text-[#141413] tracking-tight">
-                <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums shrink-0">02</span>
-                <span>新型风险</span>
-              </h6>
-              <span className="text-[13px] text-[#66635e] shrink-0">
-                AI 风险
-              </span>
+            <div className="order-5 lg:col-start-2 lg:row-start-1 lg:px-6 lg:border-r lg:border-[#d6d3cc] pb-3 flex items-baseline justify-between gap-2">
+              <div className="w-full pb-2.5 border-b border-[#141413] flex items-baseline justify-between gap-2">
+                <h6 className="flex items-baseline gap-2 min-w-0 text-[15px] font-bold text-[#141413] tracking-tight">
+                  <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums shrink-0">02</span>
+                  <span>新型风险</span>
+                </h6>
+                <span className="text-[13px] text-[#66635e] shrink-0">
+                  AI 风险
+                </span>
+              </div>
             </div>
 
-            {/* 上层与下层卡片：两条 AI 风险例证（与左右列上下卡像素对齐） */}
+            {/* 上层与下层模块：两条 AI 风险例证（与左右列上下块水平齐平） */}
             {emergingAiRisks.map((risk, idx) => (
               <div
                 key={risk.code}
@@ -1070,122 +1043,134 @@ export const FuturePlansSection: React.FC = () => {
                   idx === 0
                     ? "order-6 lg:col-start-2 lg:row-start-2"
                     : "order-7 lg:col-start-2 lg:row-start-3"
-                } bg-[#f5f3ef] border border-[#d6d3cc] border-t-2 border-t-[#52504c] p-4 flex flex-col gap-3 min-w-0`}
+                } lg:px-6 lg:border-r lg:border-[#d6d3cc] py-2 flex flex-col`}
               >
-                <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#ebe8e1]">
-                  <div className="flex items-baseline gap-2 min-w-0">
-                    <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums shrink-0">
-                      {risk.code}
-                    </span>
-                    <span className="text-[14px] font-bold text-[#141413] leading-snug">
-                      {risk.title}
+                <div className="flex-1 bg-[#f5f3ef] border border-[#e4e1d9] p-4 flex flex-col gap-3 min-w-0">
+                  <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#dfdacf]">
+                    <div className="flex items-baseline gap-2 min-w-0">
+                      <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums shrink-0">
+                        {risk.code}
+                      </span>
+                      <span className="text-[14px] font-bold text-[#141413] leading-snug">
+                        {risk.title}
+                      </span>
+                    </div>
+                    <span className="text-[13px] font-medium text-[#66635e] shrink-0">
+                      重点观察
                     </span>
                   </div>
-                  <span className="text-[13px] font-medium text-[#66635e] shrink-0">
-                    重点观察
-                  </span>
-                </div>
 
-                <div className="flex-1 flex flex-col justify-between divide-y divide-[#ebe8e1] text-[13px] leading-[1.6]">
-                  <div className="py-2.5 first:pt-0 grid grid-cols-[36px_minmax(0,1fr)] gap-x-2 items-baseline">
-                    <span className="font-semibold text-[#52504c]">特征</span>
-                    <p className="text-[#262523]">
-                      {highlightNumbers(risk.riskFeature)}
-                    </p>
-                  </div>
-                  <div className="py-2.5 last:pb-0 grid grid-cols-[36px_minmax(0,1fr)] gap-x-2 items-baseline">
-                    <span className="font-semibold text-[#1a365d]">应对</span>
-                    <p className="text-[#141413]">
-                      {highlightNumbers(risk.defenseGoal)}
-                    </p>
+                  <div className="flex-1 flex flex-col justify-between divide-y divide-[#e4e1d9] text-[13px] leading-[1.6]">
+                    <div className="py-2.5 first:pt-0 grid grid-cols-[36px_minmax(0,1fr)] gap-x-2 items-baseline">
+                      <span className="font-semibold text-[#52504c]">特征</span>
+                      <p className="text-[#262523]">
+                        {highlightNumbers(risk.riskFeature)}
+                      </p>
+                    </div>
+                    <div className="py-2.5 last:pb-0 grid grid-cols-[36px_minmax(0,1fr)] gap-x-2 items-baseline">
+                      <span className="font-semibold text-[#1a365d]">应对</span>
+                      <p className="text-[#141413]">
+                        {highlightNumbers(risk.defenseGoal)}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
             ))}
 
             {/* 底部收束 */}
-            <p className="order-8 lg:col-start-2 lg:row-start-4 pt-3 pb-4 lg:pb-0 border-t border-[#eeebe4] text-[13px] text-[#52504c] leading-[1.58]">
-              {highlightNumbers("[[新型风险持续出现]]，防线更新不能停。")}
-            </p>
+            <div className="order-8 lg:col-start-2 lg:row-start-4 lg:px-6 lg:border-r lg:border-[#d6d3cc] pt-3 pb-6 lg:pb-0">
+              <p className="pt-2.5 border-t border-[#d6d3cc] text-[13px] text-[#52504c] leading-[1.58]">
+                {highlightNumbers("[[新型风险持续出现]]，防线更新不能停。")}
+              </p>
+            </div>
 
             {/* ==================== 第 3 列：03 安全保障 ==================== */}
             {/* 列头 */}
-            <div className="order-9 lg:col-start-3 lg:row-start-1 pt-2 lg:pt-0 flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#d6d3cc]">
-              <h6 className="flex items-baseline gap-2 min-w-0 text-[14px] font-bold text-[#141413] tracking-tight">
-                <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums shrink-0">03</span>
-                <span>安全保障</span>
-              </h6>
-              <span className="text-[13px] text-[#66635e] shrink-0">
-                规则保密
-              </span>
-            </div>
-
-            {/* 上层卡片：严控保密 */}
-            <div className="order-10 lg:col-start-3 lg:row-start-2 bg-[#f5f3ef] border border-[#d6d3cc] border-t-2 border-t-[#52504c] p-4 flex flex-col gap-3 min-w-0">
-              <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#ebe8e1]">
-                <span className="text-[14px] font-bold text-[#141413] leading-snug">
-                  严控保密
+            <div className="order-9 lg:col-start-3 lg:row-start-1 lg:pl-6 pb-3 flex items-baseline justify-between gap-2">
+              <div className="w-full pb-2.5 border-b border-[#141413] flex items-baseline justify-between gap-2">
+                <h6 className="flex items-baseline gap-2 min-w-0 text-[15px] font-bold text-[#141413] tracking-tight">
+                  <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums shrink-0">03</span>
+                  <span>安全保障</span>
+                </h6>
+                <span className="text-[13px] text-[#66635e] shrink-0">
+                  规则保密
                 </span>
-                <span className="text-[13px] font-medium text-[#66635e] shrink-0">
-                  限知晓范围 · 分段管控
-                </span>
-              </div>
-              <div className="flex-1 flex flex-col justify-between divide-y divide-[#ebe8e1]">
-                {confidentialityNotes
-                  .filter((item) => item.group === "规则保密")
-                  .map((item) => (
-                    <div key={item.id} className="py-2.5 first:pt-0 last:pb-0 space-y-1">
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-[13px] font-semibold text-[#52504c] tabular-nums shrink-0">
-                          {item.id}
-                        </span>
-                        <span className="text-[13.5px] font-semibold text-[#141413] leading-snug">
-                          {item.title}
-                        </span>
-                      </div>
-                      <p className="text-[13px] text-[#262523] leading-[1.6] pl-[22px]">
-                        {highlightNumbers(item.desc)}
-                      </p>
-                    </div>
-                  ))}
               </div>
             </div>
 
-            {/* 下层卡片：动态更新 */}
-            <div className="order-11 lg:col-start-3 lg:row-start-3 bg-[#f6f8fb] border border-[#d6dde8] border-t-2 border-t-[#1a365d] p-4 flex flex-col gap-3 min-w-0">
-              <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#d6dde8]">
-                <span className="text-[14px] font-bold text-[#1a365d] leading-snug">
-                  动态更新
-                </span>
-                <span className="text-[13px] font-medium text-[#52504c] shrink-0">
-                  按周微调 · 跟进新手法
-                </span>
-              </div>
-              <div className="flex-1 flex flex-col justify-between divide-y divide-[#d6dde8]/70">
-                {confidentialityNotes
-                  .filter((item) => item.group === "动态更新")
-                  .map((item) => (
-                    <div key={item.id} className="py-2.5 first:pt-0 last:pb-0 space-y-1">
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums shrink-0">
-                          {item.id}
-                        </span>
-                        <span className="text-[13.5px] font-semibold text-[#141413] leading-snug">
-                          {item.title}
-                        </span>
+            {/* 上层模块：严控保密 */}
+            <div className="order-10 lg:col-start-3 lg:row-start-2 lg:pl-6 py-2 flex flex-col">
+              <div className="flex-1 bg-[#f5f3ef] border border-[#e4e1d9] p-4 flex flex-col gap-3 min-w-0">
+                <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#dfdacf]">
+                  <span className="text-[14px] font-bold text-[#141413] leading-snug">
+                    严控保密
+                  </span>
+                  <span className="text-[13px] font-medium text-[#66635e] shrink-0">
+                    限知晓范围 · 分段管控
+                  </span>
+                </div>
+                <div className="flex-1 flex flex-col justify-between divide-y divide-[#e4e1d9]">
+                  {confidentialityNotes
+                    .filter((item) => item.group === "规则保密")
+                    .map((item) => (
+                      <div key={item.id} className="py-2.5 first:pt-0 last:pb-0 space-y-1">
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-[13px] font-semibold text-[#66635e] tabular-nums shrink-0">
+                            {item.id}
+                          </span>
+                          <span className="text-[13.5px] font-semibold text-[#141413] leading-snug">
+                            {item.title}
+                          </span>
+                        </div>
+                        <p className="text-[13px] text-[#262523] leading-[1.6] pl-[22px]">
+                          {highlightNumbers(item.desc)}
+                        </p>
                       </div>
-                      <p className="text-[13px] text-[#262523] leading-[1.6] pl-[22px]">
-                        {highlightNumbers(item.desc)}
-                      </p>
-                    </div>
-                  ))}
+                    ))}
+                </div>
+              </div>
+            </div>
+
+            {/* 下层模块：动态更新 */}
+            <div className="order-11 lg:col-start-3 lg:row-start-3 lg:pl-6 py-2 flex flex-col">
+              <div className="flex-1 bg-[#f6f8fb] border border-[#d6dde8] p-4 flex flex-col gap-3 min-w-0">
+                <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#cfd7e4]">
+                  <span className="text-[14px] font-bold text-[#1a365d] leading-snug">
+                    动态更新
+                  </span>
+                  <span className="text-[13px] font-medium text-[#1a365d]/80 shrink-0">
+                    按周微调 · 跟进新手法
+                  </span>
+                </div>
+                <div className="flex-1 flex flex-col justify-between divide-y divide-[#d6dde8]">
+                  {confidentialityNotes
+                    .filter((item) => item.group === "动态更新")
+                    .map((item) => (
+                      <div key={item.id} className="py-2.5 first:pt-0 last:pb-0 space-y-1">
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums shrink-0">
+                            {item.id}
+                          </span>
+                          <span className="text-[13.5px] font-semibold text-[#141413] leading-snug">
+                            {item.title}
+                          </span>
+                        </div>
+                        <p className="text-[13px] text-[#262523] leading-[1.6] pl-[22px]">
+                          {highlightNumbers(item.desc)}
+                        </p>
+                      </div>
+                    ))}
+                </div>
               </div>
             </div>
 
             {/* 底部收束 */}
-            <p className="order-12 lg:col-start-3 lg:row-start-4 pt-3 border-t border-[#eeebe4] text-[13px] text-[#52504c] leading-[1.58]">
-              {highlightNumbers("规则一边[[按周更新]]，一边[[严控知晓范围]]。")}
-            </p>
+            <div className="order-12 lg:col-start-3 lg:row-start-4 lg:pl-6 pt-3">
+              <p className="pt-2.5 border-t border-[#d6d3cc] text-[13px] text-[#52504c] leading-[1.58]">
+                {highlightNumbers("规则一边[[按周更新]]，一边[[严控知晓范围]]。")}
+              </p>
+            </div>
           </div>
         </div>
       </div>

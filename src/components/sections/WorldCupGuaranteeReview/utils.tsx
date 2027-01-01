@@ -15,7 +15,9 @@ export {
 const summaryNumberClass = "report-number tabular-nums";
 const summaryExplicitNumberClass =
   "font-semibold text-[#141413] tabular-nums whitespace-nowrap";
-const summaryCoreClass = "report-core-emphasis font-semibold text-[#141413]";
+const summaryExplicitLongNumberClass =
+  "font-semibold text-[#141413] tabular-nums";
+const summaryCoreClass = "report-core-emphasis font-medium text-[#141413]";
 
 const UNIT_PATTERN = String.raw`(?:%|人/小时|bw/季|bw/月|bw|万/月|万单|单/月|/月|w/月|W/月|w单|人|场|项|倍|E|e|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年)`;
 
@@ -48,7 +50,9 @@ const getCorePhraseClass = (phrase: string) => {
 
   if (isClassificationPhrase) return summaryCoreClass;
   if (quantifiedOutcomePhrasePattern.test(normalizedPhrase)) {
-    return summaryExplicitNumberClass;
+    return normalizedPhrase.length <= 10
+      ? summaryExplicitNumberClass
+      : summaryExplicitLongNumberClass;
   }
   return summaryCoreClass;
 };
@@ -87,7 +91,14 @@ export const highlightNumbers = (text: React.ReactNode): React.ReactNode => {
 
       if (isNumber && !isDatePhrase) {
         result.push(
-          <span key={match.index} className={summaryExplicitNumberClass}>
+          <span
+            key={match.index}
+            className={
+              phrase.trim().length <= 10
+                ? summaryExplicitNumberClass
+                : summaryExplicitLongNumberClass
+            }
+          >
             {phrase}
           </span>,
         );

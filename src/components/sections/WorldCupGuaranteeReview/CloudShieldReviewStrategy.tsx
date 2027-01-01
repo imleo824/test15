@@ -50,7 +50,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "[[出款前独立人工复审功能已开发就绪]]（强制初审 ≠ 复审，涵盖高危双人核验与随机合规稽查），即将分批试运营，把漏放与违规止损线[[前移至放款之前]]。",
+          summary: "[[出款前独立复审已开发完成]]（强制初审 ≠ 复审），包含双人核验与随机稽查，即将试运营，在[[放款前拦截错漏]]。",
           points: [],
         }}
       />
@@ -94,7 +94,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-10 divide-[#ebe8e1]">
+          <div className="bg-transparent border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-10 divide-[#ebe8e1]">
             {triggerTracks.map((track) => (
               <div
                 key={track.index}
@@ -133,7 +133,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </span>
         </div>
 
-        <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-5">
+        <div className="bg-transparent border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-5">
           {/* 桌面端流程图（参照会员审核流程：复审仅通过或挂起，挂起后再判定通过或拒绝） */}
           <div className="hidden lg:block">
             <svg
@@ -283,20 +283,20 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           <div className="report-thesis-rule space-y-2">
             <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
               {highlightNumbers(
-                "原来只有[[放款后常规质检]]，当前处于[[事前复审与事后质检并行期]]，核心目标始终是[[放款前降损与人效提升]]。"
+                "原仅[[放款后常规质检]]，现处[[事前与事后并行期]]，目标为[[放款前降损与提效]]。"
               )}
             </p>
             <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.64]">
               {highlightNumbers(
-                "切换门槛：命中复审单的[[风险识别准确率]]稳定达到 [[≥ 70%]] 后，系统直接强制挂起并转高级别角色处置。"
+                "切换门槛：复审命中[[准确率稳定 ≥ 70%]] 后，系统强制挂起并转高级角色处置。"
               )}
             </p>
           </div>
 
-        <div className="border-t border-t-[#141413] border-b border-b-[#141413] pt-7 pb-0">
+        <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] pt-7 pb-0">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)_168px_minmax(0,1fr)] items-end gap-0">
             {/* 柱 01：事后质检（最矮 · 过去） */}
-            <div className="lg:min-h-[178px] bg-[#f5f3ef] border-t-2 border-t-[#78736a] border-x border-x-[#d6d3cc] p-5 flex flex-col justify-between gap-4">
+            <div className="lg:min-h-[178px] bg-[#f5f3ef]/70 border-t border-t-[#78736a] border-x border-x-[#e4e1d9] p-5 flex flex-col justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-[#52504c]">
                   <span>阶段 01 · 过去</span>
@@ -334,7 +334,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             </div>
 
             {/* 柱 02：事前复审 + 事后质检（居中 · 当前） */}
-            <div className="lg:min-h-[228px] bg-[#fcfcfb] border-t-2 border-t-[#1a365d] border-x border-x-[#1a365d]/45 p-5 flex flex-col justify-between gap-4">
+            <div className="lg:min-h-[228px] bg-[#fcfcfb] border-t border-t-[#1a365d] border-x border-x-[#d6dde8] p-5 flex flex-col justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-[#1a365d]">
                   <span>阶段 02 · 当前</span>
@@ -381,7 +381,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             </div>
 
             {/* 柱 03：事前拦截（最高 · 长期目标） */}
-            <div className="lg:min-h-[282px] bg-[#f6f8fb] border-t-2 border-t-[#1a365d] border-x border-x-[#d6dde8] p-5 flex flex-col justify-between gap-4">
+            <div className="lg:min-h-[282px] bg-[#f6f8fb]/80 border-t border-t-[#1a365d] border-x border-x-[#d6dde8] p-5 flex flex-col justify-between gap-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-[#1a365d]">
                   <span>阶段 03 · 长期目标</span>

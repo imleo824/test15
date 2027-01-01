@@ -1,6 +1,7 @@
 import React from "react";
 import { highlightNumbers } from "./utils";
 import { ASSETS } from "./reportMetrics";
+import { ArchitectureBridge } from "./ArchitectureBridge";
 
 const processNodes = [
   { step: "01", name: "预警上标" },
@@ -15,21 +16,21 @@ const strategyPillars = [
   {
     ref: "01",
     name: "上标策略",
-    detail: "提款前对超额、野鸡等[[自动前置打标]]",
+    detail: "提款前对超额、野鸡、租卖等[[自动前置打标]]",
   },
   {
     ref: "02",
-    name: "系统审核",
+    name: "审核策略",
     detail: `[[7×17]] 规则表（${ASSETS.rulesQ4} 条），自动放行或转审`,
   },
   {
     ref: "03",
-    name: "系统派单",
+    name: "派单策略",
     detail: "按订单与人员 5 维条件[[动态匹配专员]]",
   },
   {
     ref: "04",
-    name: "人工复审",
+    name: "复审策略",
     detail: "拦截高危与异常初审单，[[放款前双审]]",
   },
   {
@@ -79,30 +80,6 @@ const FlowArrow: React.FC = () => (
   </div>
 );
 
-const SupportBridge: React.FC<{ label: string; tone?: "accent" | "ink" }> = ({
-  label,
-  tone = "ink",
-}) => {
-  const strokeColor = tone === "accent" ? "#1a365d" : "#66635e";
-  const textColor = tone === "accent" ? "text-[#1a365d]" : "text-[#52504c]";
-
-  return (
-    <div className="px-4 sm:px-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] items-center py-2.5">
-      <div className="hidden lg:flex justify-center lg:pr-5" aria-hidden="true">
-        <svg width="10" height="22" viewBox="0 0 10 22" fill="none" aria-hidden="true">
-          <line x1="5" y1="22" x2="5" y2="2" stroke={strokeColor} strokeWidth="1" strokeDasharray="2 2" />
-          <path d="M1.5 5.5L5 1.5L8.5 5.5" stroke={strokeColor} strokeWidth="1" fill="none" />
-        </svg>
-      </div>
-      <div className="flex items-center justify-center lg:pl-6">
-        <span className={`text-[13px] font-medium whitespace-normal sm:whitespace-nowrap text-center ${textColor}`}>
-          {label}
-        </span>
-      </div>
-    </div>
-  );
-};
-
 export const CloudShieldLogicArchitecture: React.FC = () => {
   return (
     <div id="section-2.0-arch" className="report-module-stack scroll-mt-18">
@@ -117,11 +94,11 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           </span>
         </div>
 
-      {/* 出版级三层架构栈：微妙纸色阶梯 + 1px 细框 + 2px 顶层层级线 */}
-      <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-5 tabular-nums space-y-0">
+      {/* 出版级三层架构栈：Booktabs 横向细线分层，消除盒套盒嵌套边框与粗顶彩条 */}
+      <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#d6d3cc] tabular-nums">
         {/* ==================== 顶层：线上审核流程 ==================== */}
-        <div className="bg-[#f6f8fb] border border-[#d6dde8] border-t-2 border-t-[#1a365d] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
-          <div className="lg:pr-5 lg:border-r lg:border-[#d6dde8] flex flex-col justify-center items-center text-center gap-2">
+        <div className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch bg-[#f6f8fb]/55 px-3 sm:px-4">
+          <div className="lg:pr-5 lg:border-r lg:border-[#d6dde8] flex flex-col justify-center items-center text-center gap-1.5">
             <div className="flex items-center justify-center gap-2">
               <TierElevationMark active="top" />
               <span className="text-[13px] font-semibold text-[#1a365d] whitespace-nowrap">
@@ -137,11 +114,10 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           </div>
 
           <div className="lg:pl-6 flex flex-col justify-between gap-4">
-            {/* 六步 1px 白底线框流水节点 + 1px 箭头（从淡蓝灰底面微微浮出） */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr] gap-2.5 lg:gap-1 items-stretch">
               {processNodes.map((node, idx) => (
                 <React.Fragment key={node.step}>
-                  <div className="bg-[#fcfcfb] border border-[#d6dde8] border-t border-t-[#1a365d] px-2.5 xl:px-3 py-3 flex flex-col justify-center items-start min-w-0">
+                  <div className="bg-[#fcfcfb] border border-[#d6dde8] px-2.5 xl:px-3 py-3 flex flex-col justify-center items-start min-w-0">
                     <span className="text-[13px] font-semibold text-[#1a365d] leading-none">
                       {node.step}
                     </span>
@@ -154,7 +130,6 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
               ))}
             </div>
 
-            {/* 次级语境：改造前问题 */}
             <p className="text-[13px] leading-[1.64] text-[#52504c]">
               <span className="font-semibold text-[#141413] mr-2">改造前问题</span>
               {highlightNumbers(
@@ -165,11 +140,11 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
         </div>
 
         {/* 层间支撑箭头：中层 → 顶层 */}
-        <SupportBridge label="规则驱动 · 支撑上层质量与时长" tone="accent" />
+        <ArchitectureBridge label="规则驱动 · 支撑上层质量与时长" direction="up" tone="accent" />
 
         {/* ==================== 中层：策略制定 ==================== */}
-        <div className="bg-[#fcfcfb] border border-[#d6d3cc] border-t-2 border-t-[#141413] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
-          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-2">
+        <div className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch px-3 sm:px-4">
+          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-1.5">
             <div className="flex items-center justify-center gap-2">
               <TierElevationMark active="mid" />
               <span className="text-[13px] font-semibold text-[#52504c] whitespace-nowrap">
@@ -185,24 +160,17 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           </div>
 
           <div className="lg:pl-6 flex flex-col justify-between gap-4">
-            {/* 五列独立策略模块卡：显性边线与标题分隔线拉开区隔，核心「系统审核」普鲁士蓝强调 */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-stretch">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-y-4 lg:gap-y-0 lg:gap-x-5 items-stretch">
               {strategyPillars.map((item) => {
                 const isCore = item.ref === "02";
                 return (
                   <div
                     key={item.ref}
-                    className={`border border-t-2 p-3.5 flex flex-col gap-2.5 min-w-0 ${
-                      isCore
-                        ? "bg-[#f6f8fb] border-[#d6dde8] border-t-[#1a365d]"
-                        : "bg-[#f5f3ef] border-[#d6d3cc] border-t-[#141413]"
+                    className={`pt-2.5 border-t flex flex-col gap-2 min-w-0 ${
+                      isCore ? "border-t-[#1a365d]" : "border-t-[#d6d3cc]"
                     }`}
                   >
-                    <div
-                      className={`flex items-baseline justify-between gap-2 pb-2 border-b ${
-                        isCore ? "border-[#d6dde8]" : "border-[#ebe8e1]"
-                      }`}
-                    >
+                    <div className="flex items-baseline justify-between gap-2">
                       <span
                         className={`text-[15px] font-bold whitespace-nowrap ${
                           isCore ? "text-[#1a365d]" : "text-[#141413]"
@@ -212,7 +180,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
                       </span>
                       <span
                         className={`text-[13px] font-semibold leading-none shrink-0 tabular-nums ${
-                          isCore ? "text-[#1a365d]" : "text-[#52504c]"
+                          isCore ? "text-[#1a365d]" : "text-[#66635e]"
                         }`}
                       >
                         {item.ref}
@@ -236,11 +204,11 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
         </div>
 
         {/* 层间支撑箭头：底层 → 中层 */}
-        <SupportBridge label="统一数据口径 · 支撑规则计算与判定" tone="ink" />
+        <ArchitectureBridge label="统一数据口径 · 支撑规则计算与判定" direction="up" tone="ink" />
 
         {/* ==================== 底层：数据治理 ==================== */}
-        <div className="bg-[#f5f3ef] border border-[#d6d3cc] border-t-2 border-t-[#66635e] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
-          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-2">
+        <div className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch bg-[#f5f3ef]/60 px-3 sm:px-4">
+          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-1.5">
             <div className="flex items-center justify-center gap-2">
               <TierElevationMark active="bot" />
               <span className="text-[13px] font-semibold text-[#52504c] whitespace-nowrap">
@@ -256,18 +224,17 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           </div>
 
           <div className="lg:pl-6 flex flex-col justify-between gap-4">
-            {/* 四列底座模块卡：白底微框落于暖灰底层之上 */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-4 lg:gap-y-0 lg:gap-x-5 items-stretch">
               {governancePillars.map((item) => (
                 <div
                   key={item.index}
-                  className="bg-[#fcfcfb] border border-[#d6d3cc] border-t-2 border-t-[#52504c] p-3.5 flex flex-col gap-2.5 min-w-0"
+                  className="pt-2.5 border-t border-t-[#78736a]/50 flex flex-col gap-2 min-w-0"
                 >
-                  <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#ebe8e1]">
+                  <div className="flex items-baseline justify-between gap-2">
                     <span className="text-[15px] font-bold text-[#141413] whitespace-nowrap">
                       {item.name}
                     </span>
-                    <span className="text-[13px] font-semibold leading-none text-[#52504c] shrink-0 tabular-nums">
+                    <span className="text-[13px] font-semibold leading-none text-[#66635e] shrink-0 tabular-nums">
                       {item.index}
                     </span>
                   </div>

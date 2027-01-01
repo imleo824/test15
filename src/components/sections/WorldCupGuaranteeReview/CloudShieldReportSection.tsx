@@ -308,11 +308,11 @@ export const CloudShieldReportSection: React.FC<{
           </div>
         </div>
 
-        <div className="border border-[#d6dde8] border-t-2 border-t-[#1a365d] bg-[#f6f8fb] px-4 sm:px-5 py-3.5 space-y-1.5">
+        <div className="border-t border-t-[#1a365d] border-b border-b-[#d6dde8] py-3.5 space-y-1.5">
           <div className="text-[13px] font-semibold text-[#1a365d]">
             二期嵌入式审单卡点标准
           </div>
-          <p className="text-[13px] text-[#52504c] leading-[1.68]">
+          <p className="max-w-[54rem] text-[13px] text-[#52504c] leading-[1.68]">
             该核验确认为二期嵌入人工审单的<strong className="font-semibold text-[#141413]">强制必经卡点</strong>：审核员须对照《会员云盾报告》<strong className="font-semibold text-[#141413]">逐项核验 7 大维度并勾选留痕</strong>，全部确认无误后系统方可放行，以此统一审核尺度，压缩跳步、漏检与不规范操作空间。
           </p>
         </div>

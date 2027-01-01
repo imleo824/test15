@@ -436,12 +436,12 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "02",
         label: "拦截容易带偏动作",
-        text: "唯拦截额易导向[[先放后拦与指标虚高]]，甚至诱发移分风险；质量到位，拦截只是自然结果。",
+        text: "唯拦截额易导向[[先放后拦与指标虚高]]，以及存在被移分风险；质量到位，拦截只是自然结果。",
       },
       {
         num: "03",
         label: "时长要看整体",
-        text: "复杂单不宜硬压人工时长，[[反而应精审]]；应通过[[系统直出]]拉低整体单均时长。",
+        text: "不宜硬压人工时长，[[反而应精审]]；应通过[[系统直出]]拉低单均时长，用户提款体验是提升的。",
       },
     ],
     nowPractice:
@@ -499,7 +499,7 @@ const coreConcepts: ConceptShiftItem[] = [
       },
     ],
     nowPractice:
-      "按 L0 源头分权、L1 信息管理、L2 工单留痕、L3 独立巡检[[四层共建平台安全防线]]。",
+      "按 L0 源头分权、L1 信息管理、L2 工单留痕、L3 独立巡检[[四层共建全平台安全防线]]。",
   },
   {
     index: "04",
@@ -557,7 +557,7 @@ const difficultyFactors = [
     dimension: "红利多且杂",
     tag: "约束更多",
     highlight: "规则叠加边界难把握",
-    body: "线上线下多轨并行且前置、后置与超额限制叠加，[[过严伤体验、过松易套利]]，可控边界极窄。",
+    body: "线上线下多轨并行且前置、后置与超额限制叠加，[[过严伤体验、过松易套利]]，规则可控边界极窄。",
   },
 ];
 
@@ -574,15 +574,15 @@ export const AnnualSummarySection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
-              "推进考核、系统与安全改造前，先统一[[风控理念与评价口径]]；方向错了，后面的投入都是[[白花力气]]。"
+              "推进考核、系统与安全改造前，先统一[[风控理念与评估标准]]，避免后续做无用功。"
             )}
           </p>
         </div>
 
         {/* 统一理念转型对照矩阵：两栏 Booktabs 结构（理念转型与现在做法 | 为什么变） */}
-        <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
+        <div className="report-exhibit-band border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] bg-[#fcfcfb]">
           {/* 桌面端统一表头 */}
-          <div className="hidden lg:grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-x-10 border-b border-b-[#141413] text-[13px] font-semibold tracking-[0.04em]">
+          <div className="hidden lg:grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-x-10 border-b border-b-[#d6d3cc] text-[13px] font-semibold tracking-[0.04em]">
             <div className="py-3 text-[#1a365d]">
               理念转变
             </div>
@@ -729,22 +729,24 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-2.5">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-            {highlightNumbers("在高体量、多站点、场馆嵌套与多轨红利叠加环境下，Q4 云盾上线后紧扣[[降本增效、提质、信息安全]]：减员前提下同步改善[[人效、单均时长与质量]]，并留下流程规则与参数。")}
+            {highlightNumbers("在高体量、多站点、场馆嵌套与多轨红利叠加环境下，Q4 云盾上线后紧扣[[降本、增效、提质与信息安全]]：减员下同步改善[[人效、时长与质量]]，并留下云盾挣个风控体系资产。")}
           </p>
           <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.6]">
             {highlightNumbers("注：后续仍需[[持续末位淘汰]]、[[出款前复审试运营]]与[[统一审核流程嵌入]]，进一步压降[[人工差错率]]。")}
           </p>
         </div>
 
-        {/* 外部环境与风控难度背景（验证云盾模式的复杂度前提） */}
-        <div className="report-exhibit-band">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 items-stretch">
-            {difficultyFactors.map((item) => (
+        {/* 外部环境与风控难度背景（Booktabs 细线四栏分列，消除灰底卡片堆砌） */}
+        <div className="report-exhibit-band border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-6 lg:gap-y-0 lg:divide-x divide-[#ebe8e1] items-stretch">
+            {difficultyFactors.map((item, idx) => (
               <div
                 key={item.index}
-                className="bg-[#f5f3ef] border border-[#d6d3cc] border-t-2 border-t-[#141413] p-4 flex flex-col gap-3 tabular-nums"
+                className={`flex flex-col gap-2.5 tabular-nums ${
+                  idx === 0 ? "lg:pr-6" : idx === difficultyFactors.length - 1 ? "lg:pl-6" : "lg:px-6"
+                }`}
               >
-                <div className="space-y-1.5 pb-2.5 border-b border-[#ebe8e1]">
+                <div className="space-y-1.5">
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="inline-flex items-baseline gap-1.5 text-[13.5px] font-semibold text-[#52504c]">
                       <span className="font-bold text-[#1a365d]">

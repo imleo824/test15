@@ -23,7 +23,7 @@ interface RiskObservationRow {
 const riskObservationRows: RiskObservationRow[] = [
   {
     groupId: "revenue",
-    groupSpan: 3,
+    groupSpan: 4,
     operator: "+",
     dimensionTitle: "收入",
     relatedRole: "所有业绩岗",
@@ -50,12 +50,23 @@ const riskObservationRows: RiskObservationRow[] = [
     groupId: "revenue",
     dimensionTitle: "收入",
     accentGroup: false,
-    subDimension: "03 平台老 · 多账号",
+    subDimension: "03 平台老 · 单账号",
+    subTag: "核心存量",
+    observation:
+      "持续在单一主账号稳定参与、记录清晰的老客户，是**日常业务中最核心的基本盘**。",
+    potentialImpact:
+      "该部分**来源清晰、留存与贡献相对确定**，需重点保障体验并把资源优先留给此类客户。",
+  },
+  {
+    groupId: "revenue",
+    dimensionTitle: "收入",
+    accentGroup: false,
+    subDimension: "04 平台老 · 多账号",
     subTag: "体系内循环",
     observation:
       "日常审核中常见老客在多站点间**反复开号、跨站领优惠**，部分涉及套利。",
     potentialImpact:
-      "此类流转**较难带来集团净新增收入**，同时重复消耗活动预算与提成成本，并增加审核负荷。",
+      "此类流转**对集团净新增收入具有不确定性**，同时重复消耗活动预算与提成成本，并增加审核负荷。",
   },
   {
     groupId: "cost",
@@ -89,7 +100,7 @@ const riskObservationRows: RiskObservationRow[] = [
     dimensionTitle: "损失",
     relatedRole: "风控来兜底",
     accentGroup: true,
-    summaryNote: "风控年度计划已设定具体目标来**持续止损**。",
+    summaryNote: "风控年度计划已设定具体目标来**持续提升质量**。",
   },
 ];
 
@@ -281,7 +292,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
           rightContent={<SectionTrail nodes={BREAKTHROUGH_DISCUSSION_NODES} currentIndex={0} />}
         />
 
-        <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
+        <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] bg-[#fcfcfb]">
           {/* 简化经营分析框架表头说明 */}
           <div className="py-4 border-b border-[#d6d3cc] flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 tabular-nums">
             <div className="text-[16px] sm:text-[17px] font-bold text-[#141413] leading-relaxed">
@@ -457,9 +468,9 @@ export const BreakthroughDiscussionSection: React.FC = () => {
         </div>
       </div>
 
-      {/* 独立承上启下高亮块 */}
-      <div className="my-1 border border-[#d6dde8] border-t-2 border-t-[#1a365d] bg-[#f6f8fb] px-5 sm:px-6 py-4 space-y-3">
-        <p className="text-[16px] sm:text-[17.5px] font-bold text-[#141413] leading-[1.6]">
+      {/* 独立承上启下引论带：Booktabs 上下细线，去除闭合蓝底盒子 */}
+      <div className="my-1 border-t border-t-[#1a365d] border-b border-b-[#d6d3cc] py-5 space-y-4">
+        <p className="max-w-[54rem] text-[16px] sm:text-[17.5px] font-bold text-[#141413] leading-[1.62]">
           业务增量与回暖周期均具有不确定性，但成本是刚性且持续的——针对成本做出合理优化，就能及时兑现实际价值。因此，长期有效的方式是
           <span className="text-[#1a365d]">先聚焦降本增效，同步等待市场回暖</span>。
         </p>
@@ -511,7 +522,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
         />
 
         {/* 视觉中心二：典型情景（双向链路图）＋ 观察导语 */}
-        <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] divide-y divide-[#d6d3cc]">
+        <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] bg-[#fcfcfb] divide-y divide-[#d6d3cc]">
           <div className="py-4 sm:py-5 space-y-2">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="text-[14px] font-bold text-[#141413]">
@@ -673,8 +684,8 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                 {relayStations.map((st) => (
                   <div
                     key={st.step}
-                    className={`pt-2.5 border-t-[2px] space-y-1 ${
-                      st.accent ? "border-[#1a365d]" : "border-[#c7c4bc]"
+                    className={`pt-2.5 border-t space-y-1 ${
+                      st.accent ? "border-[#1a365d]" : "border-[#d6d3cc]"
                     }`}
                   >
                     <div
@@ -777,7 +788,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
         </div>
 
         {/* 并列模块二：优化评估框架（职能侧四级优先级规则 ＋ 讨论依据三项风控经验例证） */}
-        <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] divide-y divide-[#d6d3cc]">
+        <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] bg-[#fcfcfb] divide-y divide-[#d6d3cc]">
           <div className="py-4 sm:py-5 space-y-4">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -800,18 +811,18 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                 return (
                   <React.Fragment key={rule.rank}>
                     <div
-                      className={`border p-3.5 flex flex-col justify-between gap-2 ${
+                      className={`border-t pt-3.5 pb-1 flex flex-col justify-between gap-2 ${
                         isSystem
-                          ? "border-[#1a365d]/45 bg-[#f6f8fb]"
+                          ? "border-t-[#1a365d]"
                           : isBest
-                            ? "border-[#141413]/40 bg-[#fcfcfb]"
+                            ? "border-t-[#141413]"
                             : isFallback
-                              ? "border-dashed border-[#c7c4bc] bg-[#f5f3ef]"
-                              : "border-[#d6d3cc] bg-[#fcfcfb]"
+                              ? "border-dashed border-t-[#78736a]"
+                              : "border-t-[#d6d3cc]"
                       }`}
                     >
                       <div className="space-y-1.5">
-                        <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-baseline justify-between gap-2">
                           <span
                             className={`text-[13px] font-semibold ${
                               isSystem
@@ -824,12 +835,12 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                             {rule.rank}
                           </span>
                           <span
-                            className={`text-[13px] font-medium px-1.5 py-0.5 border whitespace-nowrap ${
+                            className={`text-[13px] font-medium whitespace-nowrap ${
                               isSystem
-                                ? "border-[#1a365d]/30 text-[#1a365d] bg-[#fcfcfb]"
+                                ? "text-[#1a365d]"
                                 : isFallback
-                                  ? "border-[#d6d3cc] text-[#66635e] bg-[#fcfcfb]"
-                                  : "border-[#d6d3cc] text-[#52504c] bg-[#f5f3ef]"
+                                  ? "text-[#78736a]"
+                                  : "text-[#66635e]"
                             }`}
                           >
                             {rule.badge}
@@ -915,12 +926,12 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                           return (
                             <div
                               key={example.before}
-                              className={`border border-t-2 px-3 py-2.5 bg-[#f5f3ef] flex flex-col justify-between gap-1.5 text-[13px] leading-[1.58] ${
+                              className={`border-t pt-2.5 pb-1 flex flex-col justify-between gap-1.5 text-[13px] leading-[1.58] ${
                                 isSystem
-                                  ? "border-[#d6dde8] border-t-[#1a365d]"
+                                  ? "border-t-[#1a365d]"
                                   : isWorkflow
-                                    ? "border-[#d6d3cc] border-t-[#52504c]"
-                                    : "border-[#d6d3cc] border-t-[#141413]"
+                                    ? "border-t-[#78736a]"
+                                    : "border-t-[#d6d3cc]"
                               }`}
                             >
                               <div className="grid grid-cols-[34px_minmax(0,1fr)] gap-x-2 items-baseline">
@@ -941,15 +952,15 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                                 </span>
                                 <div className="text-[#141413] font-semibold leading-[1.6]">
                                   <span
-                                    className={`inline-block align-baseline px-2 py-0.5 mr-2 text-[13px] font-semibold tracking-[0.04em] leading-tight text-[#fcfcfb] ${
+                                    className={`font-bold ${
                                       isSystem
-                                        ? "bg-[#1a365d]"
+                                        ? "text-[#1a365d]"
                                         : isWorkflow
-                                          ? "bg-[#52504c]"
-                                          : "bg-[#141413]"
+                                          ? "text-[#52504c]"
+                                          : "text-[#141413]"
                                     }`}
                                   >
-                                    {example.outcome}
+                                    {example.outcome} ·{" "}
                                   </span>
                                   <span>{highlightNumbers(example.after)}</span>
                                 </div>

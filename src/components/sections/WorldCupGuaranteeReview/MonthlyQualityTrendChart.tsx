@@ -503,8 +503,8 @@ export const MonthlyQualityTrendChart: React.FC = () => {
         <ReportChartLegend
           compact
           items={[
-            { label: "柱 · 差错额（bw）", color: ibcsColors.baseline },
-            { label: "线 · 差错率（%）", color: ibcsColors.ink, shape: "line" },
+            { label: "差错额（bw）", color: ibcsColors.baseline },
+            { label: "差错率（%）", color: ibcsColors.ink, shape: "line" },
           ]}
         />
       }

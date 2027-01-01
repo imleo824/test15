@@ -60,25 +60,25 @@ const governedWorkflowItems: GovernedWorkflowItem[] = [
     tier: "workflow",
     name: "审核复审",
     tags: ["降本增效", "信息安全"],
-    action: "原出款复审需在外部群传图传递与人工盯办；现统一走[[后台复审工单]]流转审批，[[100%]] 留档可查。",
+    action: "原出款复审需在外部群反复传图与人工盯办；现统一转入[[后台复审工单]]分级审批并 [[100%]] 留档可查。",
   },
   {
     tier: "workflow",
     name: "红利审核",
     tags: ["降本增效", "信息安全"],
-    action: "原红利核对依赖外部群反复报单与口头确认；现关停线下核对渠道，全部转入[[后台工单]]标准化处理。",
+    action: "原红利核对依赖外部群反复报单与口头确认；现关停线下核对渠道，全部转入[[后台工单]]按标准流程处理。",
   },
   {
     tier: "workflow",
     name: "资料审核",
     tags: ["降本增效", "信息安全"],
-    action: "原实名及隐私资料经群聊传图流转，易引发外泄风险；现转入[[工单分级审批]]，严控外传并全程留痕。",
+    action: "原实名及隐私资料经群聊传图流转，极易引发外泄风险；现转入[[工单分级审批]]，严控外传并全程留痕。",
   },
   {
     tier: "workflow",
     name: "备注审核",
     tags: ["降本增效", "信息安全"],
-    action: "原风险备注靠群内同步，容易遗漏关键提示；现转入后台工单并自动[[标红高危备注]]，确保直观识别。",
+    action: "原风险备注仅靠群内同步，容易遗漏关键提示；现转入后台工单并自动[[标红高危备注]]，便于直观识别。",
   },
   {
     tier: "workflow",
@@ -90,7 +90,7 @@ const governedWorkflowItems: GovernedWorkflowItem[] = [
     tier: "workflow",
     name: "上标下标",
     tags: ["降本增效", "信息安全"],
-    action: "原标签调整靠群内报单与人工修改；现变更须经[[后台工单审批]]，通过后由系统自动执行。",
+    action: "原风险标签调整依赖群内反复报单与人工逐笔修改；现须经[[后台工单审批]]，通过后由系统自动执行。",
   },
 ];
 
@@ -113,13 +113,13 @@ export const TgGovernanceSection: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal tabular-nums">
           {highlightNumbers(
-            `${SECURITY_METRICS.l2TotalWorkflows} 项核心业务流程已按优先级全部完成治理：[[${SECURITY_METRICS.l2CancelCount} 项取消、${SECURITY_METRICS.l2AutoSystemCount} 项系统直办、${SECURITY_METRICS.l2TicketCount} 项转工单]]（${SECURITY_METRICS.l2ManualFallbackCount} 项落入人工）。`
+            `${SECURITY_METRICS.l2TotalWorkflows} 项核心流程已按优先级全部治理：[[${SECURITY_METRICS.l2CancelCount} 项取消、${SECURITY_METRICS.l2AutoSystemCount} 项直办、${SECURITY_METRICS.l2TicketCount} 项转工单]]（${SECURITY_METRICS.l2ManualFallbackCount} 项人工）。`
           )}
         </p>
       </div>
 
       {/* 横向层级台账：纯正Booktabs顶线与细框分层，彻底消除左粗竖线与杂色变体 */}
-      <div className="border-t border-t-[#141413] border-b border-b-[#141413] tabular-nums">
+      <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] tabular-nums">
         {/* 轻量表头 */}
         <div className="hidden lg:grid lg:grid-cols-[248px_minmax(0,1fr)] bg-[#f5f3ef] border-b border-[#d6d3cc] text-[13px] font-semibold text-[#52504c]">
           <div className="px-4 py-2">处理优先级</div>
@@ -134,13 +134,12 @@ export const TgGovernanceSection: React.FC = () => {
         <div className="divide-y divide-[#d6d3cc]">
           {/* 第一 · 最优｜不应该存在（3 项） */}
           <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] bg-[#fcfcfb]">
-            <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] bg-[#f5f3ef]/70">
+            <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] bg-[#f5f3ef]/50">
               <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="text-[13px] font-semibold tracking-wider px-1.5 py-0.5 bg-[#141413] text-[#fcfcfb] leading-none">
-                    第一
-                  </span>
-                  <span className="text-[13px] font-semibold text-[#52504c]">最优 · 做减法</span>
+                <div className="flex items-baseline gap-2 text-[13px]">
+                  <span className="font-bold text-[#141413] tracking-wider">第一</span>
+                  <span className="text-[#c7c4bc]" aria-hidden="true">·</span>
+                  <span className="font-medium text-[#52504c]">最优 · 做减法</span>
                 </div>
                 <div className="text-[15.5px] font-bold text-[#141413] pt-0.5">不应该存在</div>
                 <p className="text-[13px] text-[#66635e] leading-[1.5]">
@@ -155,17 +154,10 @@ export const TgGovernanceSection: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#eeebe4]">
               {cancelItems.map((item) => (
                 <div key={item.name} className="px-5 py-4 space-y-2 flex flex-col justify-start">
-                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                     <div className="text-[14.5px] font-bold text-[#141413]">{item.name}</div>
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      {item.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-[13px] font-medium px-1.5 py-0.5 border border-[#d6d3cc] bg-[#f5f3ef] text-[#52504c] leading-none whitespace-nowrap"
-                        >
-                          {tag}
-                        </span>
-                      ))}
+                    <div className="text-[13px] font-medium text-[#66635e] whitespace-nowrap shrink-0">
+                      {item.tags.join(" · ")}
                     </div>
                   </div>
                   <p className="text-[13px] text-[#52504c] leading-[1.6]">
@@ -177,14 +169,13 @@ export const TgGovernanceSection: React.FC = () => {
           </div>
 
           {/* 第二 · 次优｜系统直接解决（3 项） */}
-          <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] border-t-2 border-t-[#1a365d] bg-[#f6f8fb]">
-            <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#d6dde8] bg-[#f6f8fb]">
+          <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] border-t border-t-[#1a365d] bg-[#f6f8fb]/65">
+            <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#d6dde8]">
               <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="text-[13px] font-semibold tracking-wider px-1.5 py-0.5 bg-[#1a365d] text-[#fcfcfb] leading-none">
-                    第二
-                  </span>
-                  <span className="text-[13px] font-semibold text-[#1a365d]">次优 · 自动化</span>
+                <div className="flex items-baseline gap-2 text-[13px]">
+                  <span className="font-bold text-[#1a365d] tracking-wider">第二</span>
+                  <span className="text-[#c7c4bc]" aria-hidden="true">·</span>
+                  <span className="font-medium text-[#1a365d]">次优 · 自动化</span>
                 </div>
                 <div className="text-[15.5px] font-bold text-[#1a365d] pt-0.5">系统直接解决</div>
                 <p className="text-[13px] text-[#52504c] leading-[1.5]">
@@ -199,17 +190,10 @@ export const TgGovernanceSection: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#d6dde8]">
               {systemItems.map((item) => (
                 <div key={item.name} className="px-5 py-4 space-y-2 flex flex-col justify-start">
-                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                     <div className="text-[14.5px] font-bold text-[#141413]">{item.name}</div>
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      {item.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-[13px] font-medium px-1.5 py-0.5 border border-[#d6dde8] bg-[#fcfcfb] text-[#52504c] leading-none whitespace-nowrap"
-                        >
-                          {tag}
-                        </span>
-                      ))}
+                    <div className="text-[13px] font-medium text-[#52504c] whitespace-nowrap shrink-0">
+                      {item.tags.join(" · ")}
                     </div>
                   </div>
                   <p className="text-[13px] text-[#52504c] leading-[1.6]">
@@ -222,13 +206,12 @@ export const TgGovernanceSection: React.FC = () => {
 
           {/* 第三 · 过渡｜系统流程（工单）（6 项，3×2 均衡矩阵） */}
           <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] bg-[#fcfcfb]">
-            <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] bg-[#f5f3ef]/70">
+            <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] bg-[#f5f3ef]/50">
               <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="text-[13px] font-semibold tracking-wider px-1.5 py-0.5 bg-[#52504c] text-[#fcfcfb] leading-none">
-                    第三
-                  </span>
-                  <span className="text-[13px] font-semibold text-[#52504c]">工单 · 线上留痕</span>
+                <div className="flex items-baseline gap-2 text-[13px]">
+                  <span className="font-bold text-[#262523] tracking-wider">第三</span>
+                  <span className="text-[#c7c4bc]" aria-hidden="true">·</span>
+                  <span className="font-medium text-[#52504c]">工单 · 线上留痕</span>
                 </div>
                 <div className="text-[15.5px] font-bold text-[#141413] pt-0.5">
                   系统工单解决
@@ -245,20 +228,16 @@ export const TgGovernanceSection: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 bg-[#eeebe4] gap-px">
               {workflowItems.map((item) => (
                 <div key={item.name} className="bg-[#fcfcfb] px-5 py-4 space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                     <div className="text-[14.5px] font-bold text-[#141413]">{item.name}</div>
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      {item.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className={`text-[13px] font-medium px-1.5 py-0.5 border leading-none whitespace-nowrap ${
-                            tag === "信息安全"
-                              ? "border-[#1a365d]/30 bg-[#f6f8fb] text-[#1a365d]"
-                              : "border-[#d6d3cc] bg-[#f5f3ef] text-[#52504c]"
-                          }`}
-                        >
-                          {tag}
-                        </span>
+                    <div className="text-[13px] font-medium whitespace-nowrap shrink-0">
+                      {item.tags.map((tag, tagIdx) => (
+                        <React.Fragment key={tag}>
+                          {tagIdx > 0 && <span className="text-[#c7c4bc] mx-1">·</span>}
+                          <span className={tag === "信息安全" ? "text-[#1a365d]" : "text-[#66635e]"}>
+                            {tag}
+                          </span>
+                        </React.Fragment>
                       ))}
                     </div>
                   </div>
@@ -271,16 +250,13 @@ export const TgGovernanceSection: React.FC = () => {
           </div>
 
           {/* 第四 · 最差｜依赖人工（0 项） */}
-          <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] bg-[#f5f3ef]">
+          <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] bg-[#f5f3ef]/60">
             <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#d6d3cc]">
               <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="text-[13px] font-semibold tracking-wider px-1.5 py-0.5 border border-[#c7c4bc] text-[#66635e] bg-[#fcfcfb] leading-none shrink-0">
-                    第四
-                  </span>
-                  <span className="text-[13px] font-semibold text-[#66635e]">
-                    最差 · 依赖人工
-                  </span>
+                <div className="flex items-baseline gap-2 text-[13px]">
+                  <span className="font-bold text-[#66635e] tracking-wider">第四</span>
+                  <span className="text-[#c7c4bc]" aria-hidden="true">·</span>
+                  <span className="font-medium text-[#66635e]">最差 · 依赖人工</span>
                 </div>
                 <p className="text-[13px] text-[#66635e] leading-[1.5] pt-0.5">
                   仅作无法线上化的最后兜底

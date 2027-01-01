@@ -68,14 +68,14 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "派单、机审到人工初审已实现[[全链条线上留痕]]，彻底替代人工指定与线下汇总表；[[04 人工复审]]已完成流程预留，待机审准确率达标后接续启用。",
+              "派单至初审已[[全链条线上留痕]]，替代人工指定与汇总表；[[04 人工复审]]已预留，待达标启用。",
             points: [],
           }}
         />
 
         {/* 流程图画幅（参照 2.1 会员云盾流程图视觉语法） */}
         <div className="space-y-3">
-          <div className="w-full flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-4 lg:py-5 gap-3">
+          <div className="w-full flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-4 lg:py-5 gap-3">
 
           {/* 桌面端：1260x350 零交叉流程图 */}
           <div className="hidden lg:flex items-center justify-center min-h-0">
@@ -392,7 +392,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: "[[五维机审基础能力已落地]]，可自动筛出「业绩刷子」并统一核对口径，当前正持续与人工规则校准提准；「[[代理打负]]」已确立研究框架，正处专项建模。",
+            summary: "[[五维机审已上线]]，可自动筛查「业绩刷子」并统一核对标准，仍在校准准确率；「[[代理打负]]」正在建模中。",
             pointsLayout: "rows",
             points: [
               {
@@ -421,8 +421,10 @@ export const AgentCloudShieldSection: React.FC = () => {
                 表 3.3 · 代理风控识别能力矩阵
               </h5>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#262523]">
-                <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
-                  <AgentHarveyBall status={2} size={13} />
+                <span className="inline-flex items-center gap-1.5 text-[#1a365d] font-semibold">
+                  <span className="inline-flex h-[18px] w-[18px] items-center justify-center bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb]">
+                    <AgentHarveyBall status={2} size={13} />
+                  </span>
                   <span>成熟</span>
                 </span>
               </div>
@@ -437,7 +439,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           </div>
 
           <div className="space-y-3">
-            <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_88px_minmax(0,1.08fr)] items-stretch">
+            <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_88px_minmax(0,1.08fr)] items-stretch">
               {/* 左栏：01–05 五项识别维度（共同作用于右侧两类场景） */}
               <div className="flex flex-col">
                 <div className="py-2.5 lg:pr-6 border-b border-[#141413] flex items-baseline justify-between gap-2">
@@ -473,16 +475,15 @@ export const AgentCloudShieldSection: React.FC = () => {
                         </div>
 
                         <div
-                          className={`w-[78px] h-[30px] shrink-0 flex items-center justify-center gap-1.5 border ${
+                          title={isSupported ? "成熟" : "可优"}
+                          aria-label={isSupported ? "成熟" : "可优"}
+                          className={`w-[38px] h-[38px] shrink-0 flex items-center justify-center border ${
                             isSupported
                               ? "bg-[#1a365d] border-[#1a365d] text-[#fcfcfb]"
-                              : "bg-[#fcfcfb] border-[#1a365d] text-[#1a365d]"
+                              : "bg-[#f5f8fc] border-[#9cb0ca] text-[#45648e]"
                           }`}
                         >
-                          <AgentHarveyBall status={col.status} size={12} />
-                          <span className="text-[13px] font-semibold leading-none whitespace-nowrap">
-                            成熟
-                          </span>
+                          <AgentHarveyBall status={col.status} size={18} />
                         </div>
                       </div>
                     );
@@ -611,7 +612,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "[[线上审单台账与原始数据同屏直查已投用]]，下级风控明细在线直录并支持随时检索回查，彻底免除月底人工汇总与 Excel 导表补数。",
+              "[[线上台账与原始数据同屏直查已投用]]，明细在线直录可回查，免除月底汇总与导表补数。",
             points: [
               {
                 code: "01",
@@ -674,7 +675,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "[[偏差比对与独立复审机制已预留就绪]]，待「02 系统审核」准确率稳定对齐人工后正式开启，专门拦截系统高危而人工放行的漏判与违规订单。",
+              "[[偏差比对与复审已预留就绪]]，待系统审核准确率对齐人工后启用，拦截高危漏判单。",
             points: [],
           }}
         />
@@ -692,7 +693,7 @@ export const AgentCloudShieldSection: React.FC = () => {
         <SubsectionBriefStrip
           problems={{
             summary:
-              "代理打负隐蔽性强、单点规则难识别，集中在[[站内站外、跨站、同站双线]]三类对冲套佣场景；市场上有大量工作室靠这类模式[[无风险套利]]。",
+              "代理打负隐蔽性强、单点难识别，集中在[[站内站外、跨站、同站双线]]套佣场景；大量工作室靠此[[无风险套利]]。",
             points: [],
           }}
           strategies={{
@@ -700,7 +701,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: "[[代理打负专项建模已确立研究框架]]：完成站内站外、跨站与同站双线三类场景拆解，以及五项交叉指标设计，正推进样本验证与自动识别落地。",
+            summary: "[[代理打负建模已搭好研究框架]]：已完成三类场景拆解和五项交叉指标设计，正在推进样本验证。",
             points: [],
           }}
         />
@@ -720,7 +721,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                   自上而下 · 内部数据可见性逐级提升
                 </span>
               </div>
-              <div className="border-t border-t-[#141413] border-b border-b-[#141413] divide-y divide-[#ebe8e1] bg-[#fcfcfb]">
+              <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#ebe8e1] bg-[#fcfcfb]">
                 <div className="hidden lg:grid lg:grid-cols-[190px_minmax(0,1.2fr)_minmax(0,1fr)] gap-x-8 py-2.5 text-[13px] font-semibold text-[#66635e] border-b border-[#141413]">
                   <div>场景与范围</div>
                   <div>对冲拓扑与系统边界</div>
@@ -771,7 +772,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1.12fr)] items-stretch border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
+              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1.12fr)] items-stretch border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] bg-[#fcfcfb]">
                 <div className="py-5 sm:py-6 lg:pr-6 flex flex-col justify-center gap-2 border-b lg:border-b-0 lg:border-r border-[#ebe8e1]">
                   <NegativePlayPentagonChart />
                   <p className="text-center text-[13px] text-[#66635e]">

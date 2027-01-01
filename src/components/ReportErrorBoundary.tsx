@@ -35,7 +35,7 @@ export class ReportErrorBoundary extends React.Component<
       return (
         <div
           role="alert"
-          className="border-t-2 border-t-[#1a365d] border-b border-b-[#d6d3cc] bg-[#f5f3ef] px-6 py-10 text-center space-y-3 tabular-nums"
+          className="border-t border-t-[#1a365d] border-b border-b-[#d6d3cc] bg-[#f5f3ef] px-6 py-10 text-center space-y-3 tabular-nums"
         >
           <p className="text-[16px] font-bold text-[#141413]">
             报告部分内容加载异常

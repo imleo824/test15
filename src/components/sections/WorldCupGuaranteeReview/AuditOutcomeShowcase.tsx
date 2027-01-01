@@ -65,7 +65,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
   return (
     <section
       id="section-4.0-outcomes-proof"
-      className="scroll-mt-18 border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb] px-0 pb-5 sm:pb-6 space-y-6 tabular-nums"
+      className="scroll-mt-18 border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] bg-[#fcfcfb] px-0 pb-5 sm:pb-6 space-y-6 tabular-nums"
     >
       {/* 2 个核心关键数字：挽损罚没金额（不分拆类别） & 累计处分人数 */}
       <div className="grid grid-cols-1 md:grid-cols-2 border-b border-[#ebe8e1] divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
@@ -194,6 +194,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
                 <span className="w-2 h-2 bg-[#78736a] shrink-0" />
                 纪律惩戒
               </span>
+              <span className="text-[#78736a]">· 单位：人</span>
             </div>
           </div>
 

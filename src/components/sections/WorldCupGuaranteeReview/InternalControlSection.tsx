@@ -244,14 +244,17 @@ export const InternalControlSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal tabular-nums">
             {highlightNumbers(
-              `全年处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]（严重违规 ${SECURITY_METRICS.severePeople} 人、纪律惩戒 ${SECURITY_METRICS.disciplinePeople} 人），合计挽损罚没 [[${SECURITY_METRICS.totalRecoveryU}]]；监督重心持续聚焦高敏岗位与重大违规。`
+              `全年处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]（严重 ${SECURITY_METRICS.severePeople}、纪律 ${SECURITY_METRICS.disciplinePeople}），合计挽损 [[${SECURITY_METRICS.totalRecoveryU}]]，聚焦高敏岗位与重大违规。`
             )}
           </p>
         </div>
 
         {/* Q1–Q4 稽查处理明细：按金额 / 人数两个维度呈现，不拆分稽查类别 */}
         <div className="report-module-stack">
-          <ReportSubmoduleHeader title="Q1–Q4 稽查处理明细" />
+          <ReportSubmoduleHeader
+            title="Q1–Q4 稽查处理明细"
+            rightContent="单位：U / 人"
+          />
 
           <ReportTableFrame>
             <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[680px]">
@@ -326,10 +329,7 @@ export const InternalControlSection: React.FC = () => {
                 {newAuditRows.map((row) => (
                   <tr key={row.title}>
                     <td className="font-semibold text-[#1a365d] whitespace-nowrap align-top">
-                      <span className="inline-flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 bg-[#1a365d] shrink-0" aria-hidden="true" />
-                        年内新增
-                      </span>
+                      年内新增
                     </td>
                     <td className="font-semibold text-[#141413] whitespace-nowrap align-top">{row.title}</td>
                     <td className="text-[#262523] leading-[1.64] align-top">{highlightNumbers(row.content)}</td>
@@ -338,10 +338,7 @@ export const InternalControlSection: React.FC = () => {
                 {baselineAuditRows.map((row, idx) => (
                   <tr key={row.title} className={idx === 0 ? "border-t border-t-[#d6d3cc]" : ""}>
                     <td className="font-medium text-[#52504c] whitespace-nowrap align-top">
-                      <span className="inline-flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 bg-[#78736a] shrink-0" aria-hidden="true" />
-                        常规巡检
-                      </span>
+                      常规巡检
                     </td>
                     <td className="font-semibold text-[#141413] whitespace-nowrap align-top">{row.title}</td>
                     <td className="text-[#52504c] leading-[1.64] align-top">{highlightNumbers(row.content)}</td>

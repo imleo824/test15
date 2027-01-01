@@ -15,7 +15,7 @@ interface TocChapter {
   items: TocSubItem[];
 }
 
-const TOC_CHAPTERS: TocChapter[] = [
+export const TOC_CHAPTERS: TocChapter[] = [
   {
     code: "0.0",
     title: "年度总结",
@@ -105,18 +105,16 @@ const TOC_CHAPTERS: TocChapter[] = [
 ];
 
 const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
-  <div className="py-2.5 first:pt-0 last:pb-0">
+  <div className="py-3 first:pt-0 last:pb-0">
     <a
       href={chapter.href}
       className="group flex items-baseline justify-between gap-3 pb-1.5 border-b border-[#141413] hover:border-[#1a365d] no-underline"
     >
-      <span className="flex items-baseline gap-2 min-w-0">
-        <span className="text-[14.5px] sm:text-[15.5px] font-bold text-[#1a365d] tabular-nums shrink-0">
-          {chapter.code}
-        </span>
-        <span className="font-display text-[16px] sm:text-[18px] font-bold text-[#141413] group-hover:text-[#1a365d] tracking-[-0.01em] leading-snug">
-          {chapter.title}
-        </span>
+      <span className="font-display text-[17px] sm:text-[18.5px] font-bold text-[#141413] group-hover:text-[#1a365d] tracking-[-0.012em] leading-snug">
+        {chapter.title}
+      </span>
+      <span className="text-[14px] sm:text-[14.5px] font-bold text-[#1a365d] tabular-nums shrink-0">
+        {chapter.code}
       </span>
     </a>
 
@@ -172,39 +170,48 @@ const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
 
 export const ReportCover: React.FC = () => {
   return (
-    <div className="report-cover-page pt-3 sm:pt-5 lg:pb-4 print:min-h-0 print:py-0 print:gap-4 flex flex-col gap-4 sm:gap-5">
-      {/* 上部：经典出版物封面头（标题与时间同行） */}
-      <div className="pb-3 sm:pb-4 border-b border-[#141413]">
-        <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-x-6 gap-y-2 pt-0.5 sm:pt-1">
-          <div className="report-cover-title-block">
+    <div className="report-cover-page pt-4 sm:pt-8 lg:pt-10 pb-4 lg:pb-8 print:min-h-0 print:py-0 print:gap-6 flex flex-col gap-10 sm:gap-14 lg:gap-16">
+      {/* 上部：大报档案刊头（充裕呼吸留白 + 衬线主标 + 克制副题） */}
+      <header className="pt-8 sm:pt-12 lg:pt-14 pb-8 sm:pb-10 lg:pb-12 border-t border-t-[#141413] border-b border-b-[#141413]">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-x-10 gap-y-6">
+          <div className="report-cover-title-block space-y-4">
+            <div className="text-[13px] font-medium tracking-[0.18em] text-[#66635e]">
+              风控体系年度审阅档案
+            </div>
             <h1>{FA.reportTitle}</h1>
+            <p className="report-pull-quote text-[16px] sm:text-[18px] text-[#52504c] max-w-[38rem] pt-1">
+              围绕云盾体系、信息安全与资产沉淀，完整复盘全年治理成效与下年规划。
+            </p>
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1 text-[13px] sm:text-[13.5px] text-[#52504c] tabular-nums shrink-0">
-            <span>
-              统计周期 <strong className="font-semibold text-[#141413] ml-1">{FA.navTitle}</strong>
-            </span>
-            <span aria-hidden="true" className="text-[#66635e]">|</span>
-            <span>
-              报告日期 <strong className="font-semibold text-[#141413] ml-1">{FA.reportDate}</strong>
-            </span>
-          </div>
+
+          <dl className="flex flex-wrap items-end gap-x-10 gap-y-3 text-[13px] sm:text-[13.5px] text-[#52504c] tabular-nums shrink-0 lg:text-right">
+            <div>
+              <dt className="text-[13px] tracking-[0.06em] text-[#66635e] mb-1">统计周期</dt>
+              <dd className="font-semibold text-[#141413]">{FA.navTitle}</dd>
+            </div>
+            <div>
+              <dt className="text-[13px] tracking-[0.06em] text-[#66635e] mb-1">归档日期</dt>
+              <dd className="font-semibold text-[#141413]">{FA.reportDate}</dd>
+            </div>
+          </dl>
         </div>
-      </div>
+      </header>
 
-      {/* 中部：传统报告目录结构（单列紧凑编排，支持直达各章节） */}
-      <nav aria-label="报告目录" className="flex-1 flex flex-col justify-start gap-6 tabular-nums">
-        <div className="space-y-2.5 sm:space-y-3">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 className="font-display text-[20px] sm:text-[24px] font-bold text-[#141413] tracking-[-0.015em]">
-              目录
-            </h2>
-          </div>
+      {/* 中部：单列出版物目录 */}
+      <nav aria-label="报告目录" className="flex-1 flex flex-col justify-start gap-5 tabular-nums">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 className="font-display text-[22px] sm:text-[26px] font-bold text-[#141413] tracking-[-0.015em]">
+            目录
+          </h2>
+          <span className="text-[13px] tracking-[0.04em] text-[#66635e]">
+            共七章 · 全年回顾与下年规划
+          </span>
+        </div>
 
-          <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-3 sm:py-4 divide-y divide-[#ebe8e1]">
-            {TOC_CHAPTERS.map((chapter) => (
-              <TocChapterBlock key={chapter.code} chapter={chapter} />
-            ))}
-          </div>
+        <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-4 sm:py-5 divide-y divide-[#ebe8e1]">
+          {TOC_CHAPTERS.map((chapter) => (
+            <TocChapterBlock key={chapter.code} chapter={chapter} />
+          ))}
         </div>
       </nav>
     </div>

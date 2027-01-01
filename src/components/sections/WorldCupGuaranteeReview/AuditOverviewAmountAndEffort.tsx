@@ -291,7 +291,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <div className="report-thesis-rule space-y-3">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
-            "低风险单由系统直出后，留存人工队列的多为复杂单——[[不强行压缩人工审核时长]]，将重心集中于[[抓人工审核质量]]。客观来看，人工差错率虽较前期回落，但仍有压降空间，后续持续通过以下三项手段推进："
+            "低风险单系统直出后，人工队列多为复杂单——[[不强压人工审核时长]]，将重心集中于[[抓审核质量]]。人工差错率虽已回落但仍有较大[[提升空间]]，后续持续推进三项手段："
           )}
         </p>
         <ReportBubbleList
@@ -306,7 +306,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
               code: "02",
               label: "出款前加复审",
               tone: "accent",
-              content: highlightNumbers("对高风险、高盈利及疑似违规放行单落实[[双人独立复审]]，在放款前截停错漏。"),
+              content: highlightNumbers("对高风险、高盈利及疑似违规放行单落实[[独立复审]]，在放款前截停错漏。"),
             },
             {
               code: "03",
@@ -328,10 +328,10 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
             <ReportChartLegend
               compact
               items={[
-                { label: "柱 · 人工单量（w）", color: ibcsColors.baseline },
-                { label: "线 · 人工时长（分）", color: "#78736a", shape: "dashed-line" },
-                { label: "线 · 差错率（%）", color: chartSeriesColors.secondary, shape: "line" },
-                { label: "柱 · 拦截金额（e）", color: ibcsColors.baseline },
+                { label: "人工单量（w）", color: ibcsColors.baseline },
+                { label: "人工时长（分）", color: "#78736a", shape: "dashed-line" },
+                { label: "差错率（%）", color: chartSeriesColors.secondary, shape: "line" },
+                { label: "拦截金额（e）", color: ibcsColors.baseline },
               ]}
             />
           </div>

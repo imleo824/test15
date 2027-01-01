@@ -1,5 +1,6 @@
 import React from "react";
 import { highlightNumbers } from "./utils";
+import { ArchitectureBridge } from "./ArchitectureBridge";
 
 const agentProcessNodes = [
   { step: "01", name: "系统派单", pending: false },
@@ -84,30 +85,6 @@ const AgentFlowArrow: React.FC<{ dashed?: boolean }> = ({ dashed = false }) => (
   </div>
 );
 
-const AgentSupportBridge: React.FC<{ label: string; tone?: "accent" | "ink" }> = ({
-  label,
-  tone = "ink",
-}) => {
-  const strokeColor = tone === "accent" ? "#1a365d" : "#66635e";
-  const textColor = tone === "accent" ? "text-[#1a365d]" : "text-[#52504c]";
-
-  return (
-    <div className="px-4 sm:px-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] items-center py-2.5">
-      <div className="hidden lg:flex justify-center lg:pr-5" aria-hidden="true">
-        <svg width="10" height="22" viewBox="0 0 10 22" fill="none" aria-hidden="true">
-          <line x1="5" y1="22" x2="5" y2="2" stroke={strokeColor} strokeWidth="1" strokeDasharray="2 2" />
-          <path d="M1.5 5.5L5 1.5L8.5 5.5" stroke={strokeColor} strokeWidth="1" fill="none" />
-        </svg>
-      </div>
-      <div className="flex items-center justify-center lg:pl-6">
-        <span className={`text-[13px] font-medium whitespace-nowrap ${textColor}`}>
-          {label}
-        </span>
-      </div>
-    </div>
-  );
-};
-
 export const AgentCloudShieldArchitecture: React.FC = () => {
   return (
     <div id="section-3.0-arch" className="report-module-stack scroll-mt-18">
@@ -122,11 +99,11 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
         </span>
       </div>
 
-      {/* 三层架构栈 */}
-      <div className="border-t border-t-[#141413] border-b border-b-[#141413] py-5 tabular-nums space-y-0">
+      {/* 三层架构栈：Booktabs 横向细线分层，消除盒套盒嵌套边框 */}
+      <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#d6d3cc] tabular-nums">
         {/* ==================== 顶层：审核流程 ==================== */}
-        <div className="bg-[#f6f8fb] border border-[#d6dde8] border-t-2 border-t-[#1a365d] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
-          <div className="lg:pr-5 lg:border-r lg:border-[#d6dde8] flex flex-col justify-center items-center text-center gap-2">
+        <div className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch bg-[#f6f8fb]/55 px-3 sm:px-4">
+          <div className="lg:pr-5 lg:border-r lg:border-[#d6dde8] flex flex-col justify-center items-center text-center gap-1.5">
             <div className="flex items-center justify-center gap-2">
               <AgentTierElevationMark active="top" />
               <span className="text-[13px] font-semibold text-[#1a365d] whitespace-nowrap">
@@ -148,8 +125,8 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
                   <div
                     className={`bg-[#fcfcfb] px-3.5 py-3 flex flex-col justify-center items-start min-w-0 ${
                       node.pending
-                        ? "border border-dashed border-[#66635e]"
-                        : "border border-[#d6dde8] border-t border-t-[#1a365d]"
+                        ? "border border-dashed border-[#78736a]"
+                        : "border border-[#d6dde8]"
                     }`}
                   >
                     <span
@@ -179,11 +156,11 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
           </div>
         </div>
 
-        <AgentSupportBridge label="规则驱动 · 支撑审核流转与风险识别" tone="accent" />
+        <ArchitectureBridge label="规则驱动 · 支撑审核流转与风险识别" direction="up" tone="accent" />
 
         {/* ==================== 中层：策略制定 ==================== */}
-        <div className="bg-[#fcfcfb] border border-[#d6d3cc] border-t-2 border-t-[#141413] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
-          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-2">
+        <div className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch px-3 sm:px-4">
+          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-1.5">
             <div className="flex items-center justify-center gap-2">
               <AgentTierElevationMark active="mid" />
               <span className="text-[13px] font-semibold text-[#52504c] whitespace-nowrap">
@@ -199,26 +176,22 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
           </div>
 
           <div className="lg:pl-6 flex flex-col justify-between gap-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-4 lg:gap-y-0 lg:gap-x-5 items-stretch">
               {agentStrategyPillars.map((item) => {
                 const isSpecial = item.ref === "04";
                 const isCore = item.ref === "02";
                 return (
                   <div
                     key={item.ref}
-                    className={`border border-t-2 p-3.5 flex flex-col gap-2.5 min-w-0 ${
+                    className={`pt-2.5 border-t flex flex-col gap-2 min-w-0 ${
                       isSpecial
-                        ? "bg-[#f5f3ef] border-[#d6d3cc] border-dashed border-t-[#66635e]"
+                        ? "border-dashed border-t-[#78736a]"
                         : isCore
-                        ? "bg-[#f6f8fb] border-[#d6dde8] border-t-[#1a365d]"
-                        : "bg-[#f5f3ef] border-[#d6d3cc] border-t-[#141413]"
+                        ? "border-t-[#1a365d]"
+                        : "border-t-[#d6d3cc]"
                     }`}
                   >
-                    <div
-                      className={`flex items-baseline justify-between gap-2 pb-2 border-b ${
-                        isCore ? "border-[#d6dde8]" : "border-[#ebe8e1]"
-                      }`}
-                    >
+                    <div className="flex items-baseline justify-between gap-2">
                       <span
                         className={`text-[15px] font-bold whitespace-nowrap ${
                           isCore ? "text-[#1a365d]" : "text-[#141413]"
@@ -228,7 +201,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
                       </span>
                       <span
                         className={`text-[13px] font-semibold leading-none shrink-0 tabular-nums ${
-                          isCore ? "text-[#1a365d]" : "text-[#52504c]"
+                          isCore ? "text-[#1a365d]" : "text-[#66635e]"
                         }`}
                       >
                         {item.ref}
@@ -251,11 +224,11 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
           </div>
         </div>
 
-        <AgentSupportBridge label="统一数据口径 · 支撑跨站关联与规则校准" tone="ink" />
+        <ArchitectureBridge label="统一数据口径 · 支撑跨站关联与规则校准" direction="up" tone="ink" />
 
         {/* ==================== 底层：数据治理 ==================== */}
-        <div className="bg-[#f5f3ef] border border-[#d6d3cc] border-t-2 border-t-[#66635e] px-4 sm:px-5 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch">
-          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-2">
+        <div className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch bg-[#f5f3ef]/60 px-3 sm:px-4">
+          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-1.5">
             <div className="flex items-center justify-center gap-2">
               <AgentTierElevationMark active="bot" />
               <span className="text-[13px] font-semibold text-[#52504c] whitespace-nowrap">
@@ -271,17 +244,17 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
           </div>
 
           <div className="lg:pl-6 flex flex-col justify-between gap-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-4 lg:gap-y-0 lg:gap-x-5 items-stretch">
               {agentGovernancePillars.map((item) => (
                 <div
                   key={item.index}
-                  className="bg-[#fcfcfb] border border-[#d6d3cc] border-t-2 border-t-[#52504c] p-3.5 flex flex-col gap-2.5 min-w-0"
+                  className="pt-2.5 border-t border-t-[#78736a]/50 flex flex-col gap-2 min-w-0"
                 >
-                  <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#ebe8e1]">
+                  <div className="flex items-baseline justify-between gap-2">
                     <span className="text-[15px] font-bold text-[#141413] whitespace-nowrap">
                       {item.name}
                     </span>
-                    <span className="text-[13px] font-semibold leading-none text-[#52504c] shrink-0 tabular-nums">
+                    <span className="text-[13px] font-semibold leading-none text-[#66635e] shrink-0 tabular-nums">
                       {item.index}
                     </span>
                   </div>

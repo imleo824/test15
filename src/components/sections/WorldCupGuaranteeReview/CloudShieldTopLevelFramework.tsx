@@ -10,7 +10,7 @@ const coreProcessRows = [
     stage: "预警上标",
     status: "重构" as const,
     before: "提款到门槛才查，上下标靠群聊报备",
-    now: "提款前超额、野鸡等[[自动打标]]，全部转[[后台工单]]审批留痕",
+    now: "提款前超额、野鸡、租卖等[[自动打标]]，全部转[[后台工单]]审批留痕",
   },
   {
     id: "02",
@@ -31,21 +31,21 @@ const coreProcessRows = [
     stage: "人工复审",
     status: "新增" as const,
     before: "无二次复审与抽查，初审通过即出款",
-    now: "高危高盈利/红利及抽查强制[[初审≠复审]]，仅通过或[[挂起]]裁定（开发就绪、即将试运营）",
+    now: "命中高危、高盈利/红利等策略的单据触发[[复审抽查]]，[[初审与复审分离]]（即将试运营）",
   },
   {
     id: "05",
     stage: "违规预警",
     status: "新增" as const,
-    before: "出款后无核查机制，处罚缺少留痕",
+    before: "出款后无核查机制，缺失必要稽查手段",
     now: "持续扫描出款单，疑似[[违规出款]]转稽查核实，确认[[罚款、开除]]",
   },
   {
     id: "06",
     stage: "复盘校准",
     status: "新增" as const,
-    before: "规则长期固化，漏放与误拦发现滞后",
-    now: "[[每周回溯 500+]] 通过/拒绝/预警样本，写回校准 01–05 规则",
+    before: "规则长期固化，没有对历史审核进行复盘迭代习惯",
+    now: "[[每周回溯 500+]] 通过/拒绝/预警样本，迭代校准 01–05 策略及参数",
   },
 ];
 
@@ -85,7 +85,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </div>       
         </div>
 
-        <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-b-[#141413] py-4 lg:py-5">
+        <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-4 lg:py-5">
 
         {/* 桌面端：1280x390 紧凑高可读全链路流程图（06 复盘通过虚线与 01–05 形成闭环校准） */}
         <div className="hidden lg:flex flex-1 items-center justify-center min-h-0">
@@ -417,7 +417,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             <line x1="245" y1="330" x2="245" y2="236" stroke="#1a365d" strokeWidth="1.25" strokeDasharray="4 3" />
             <polygon points="242,236.5 248,236.5 245,230" fill="#1a365d" />
             <text x="114" y="346" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-              周度写回
+              迭代
             </text>
 
             {/* 06 复盘校准主体横条 (x=186..1268, y=330..382) */}
@@ -433,7 +433,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 → 校准风险分阈值、派单权重与新特征
               </text>
               <text x="954" y="361" textAnchor="start" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                → 灰度验证并写回 01–05 规则
+                → 灰度验证并迭代 01–05 规则
               </text>
             </g>
           </svg>

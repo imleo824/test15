@@ -112,7 +112,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       <div className="report-thesis-rule space-y-3">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
           {highlightNumbers(
-            "高等级会员禁用集中在 [[VIP 6–7]] 区间，作弊以[[体育与彩金]]为主；同时对高 VIP 观察单设分级时限，[[严防长期挂单]]。"
+            "高等级禁用集中在 [[VIP 6–7]]，以[[体育与彩金]]为主；高 VIP 观察单设时限[[避免长期挂单]]。"
           )}
         </p>
         <ReportBubbleList
@@ -140,7 +140,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
       </div>
 
       {/* 等宽双栏：左 V6–V10 人数断崖柱图 + 右五大类强度账本 */}
-      <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 xl:grid-cols-2 divide-y xl:divide-y-0 xl:gap-x-10 divide-[#ebe8e1] items-stretch">
+      <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] grid grid-cols-1 xl:grid-cols-2 divide-y xl:divide-y-0 xl:gap-x-10 divide-[#ebe8e1] items-stretch">
         <div className="min-w-0 py-5">
           <ReportChartCard
             title="人数分布"
@@ -149,7 +149,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
               <ReportChartLegend
                 compact
                 items={[
-                  { label: "柱 · 禁用人数（人）", color: chartColors.blue },
+                  { label: "禁用人数（人）", color: chartColors.blue },
                 ]}
               />
             }

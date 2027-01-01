@@ -222,7 +222,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       </div>
 
       {/* 等宽双栏：左全网 10 站拦截排行 + 右 Q3 总额与四大作弊域结构（严格对齐列高、表头基线与右对齐数值列） */}
-      <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 divide-[#ebe8e1] items-stretch tabular-nums">
+      <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 divide-[#ebe8e1] items-stretch tabular-nums">
         {/* 左栏：各站点拦截金额分布 */}
         <div className="min-w-0 py-5 lg:pr-8 lg:border-r lg:border-[#ebe8e1] flex flex-col gap-4">
           <div className="min-h-[30px] pb-2.5 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2">

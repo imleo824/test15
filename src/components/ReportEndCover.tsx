@@ -27,16 +27,36 @@ export const ReportEndCover: React.FC = () => {
       <div className="flex-1 flex flex-col justify-center py-12 sm:py-16">
         <h2 className="report-end-title">感谢审阅</h2>
         <div aria-hidden="true" className="w-12 h-[1px] bg-[#1a365d] mt-6 sm:mt-8 mb-6 sm:mb-7" />
-        <p className="text-[16px] sm:text-[18px] text-[#262523] leading-[1.72]">
+        <p className="report-pull-quote text-[16.5px] sm:text-[18.5px] text-[#262523]">
           感谢各协同部门配合，以及<strong className="font-semibold text-[#141413]">技术团队</strong>的支持。
         </p>
       </div>
 
-      {/* 底部归档说明 */}
-      <div className="pt-4 border-t border-[#d6d3cc] flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 text-[13px] text-[#66635e] tabular-nums">
-        <span>数据统计截至 2026.12 · 除非另有说明，各项同比/环比均按同口径计算</span>
-        <div className="flex items-center gap-3">
-          <span>内部审阅 · 妥善留存</span>
+      {/* 底部版权与归档栏（三列式书末版权页结构） */}
+      <div className="pt-5 border-t border-[#d6d3cc] space-y-5 tabular-nums">
+        <dl className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-4 text-[13px] leading-[1.6]">
+          <div>
+            <dt className="font-semibold text-[#141413] mb-1">统计口径</dt>
+            <dd className="text-[#52504c]">
+              数据截至 2026.12。除非另有说明，各项同比与环比均按同口径测算。
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-[#141413] mb-1">体例规范</dt>
+            <dd className="text-[#52504c]">
+              全篇遵循统一数据定义与三线表格式，涉及金额、人数与比例处均已交叉复核。
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-[#141413] mb-1">归档要求</dt>
+            <dd className="text-[#52504c]">
+              本档案仅供内部审阅与复盘留存，未经授权严禁外传或截取敏感数据。
+            </dd>
+          </div>
+        </dl>
+
+        <div className="pt-3.5 border-t border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2 text-[13px] text-[#66635e]">
+          <span>{FA.reportTitle} · {FA.navTitle}</span>
           <a
             href="#cover"
             className="print:hidden font-medium text-[#52504c] hover:text-[#1a365d] hover:underline underline-offset-4 no-underline whitespace-nowrap"

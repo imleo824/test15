@@ -51,7 +51,7 @@ export const SpecialProjectsSection: React.FC = () => {
               ],
             }}
             outcomes={{
-              summary: "提款环节已上线「[[显性 + 隐形]]」[[跨站批量自动识别]]，替代过去人工逐笔串查的低效作业，自动拦截工作室集群套利；当前仍重点推进两项调优：",
+              summary: "已上线「[[显性 + 隐形]]」[[跨站批量自动识别]]，自动拦截集群套利；当前正推进两项调优：",
               pointsLayout: "rows",
               points: [
                 {
@@ -95,7 +95,7 @@ export const SpecialProjectsSection: React.FC = () => {
               <SubsectionBriefStrip
                 problems={{
                   summary:
-                    "此前审核需在资料、账变、租卖、输赢、关联、红利等多系统窗口间反复切换，[[效率低、耗时长]]；同时因人而异习惯不同，容易出现跳步略过或判定不一等[[非标乃至违规操作]]。",
+                    "此前需在资料、账变、红利等多系统间反复切换，[[效率低、耗时长]]；且习惯各异易跳步或[[非标操作]]。",
                   points: [],
                 }}
                 strategies={{

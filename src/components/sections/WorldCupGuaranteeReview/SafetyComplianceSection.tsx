@@ -39,13 +39,13 @@ const safetyProblems: ConciseStageBlock = {
 
 const safetyStrategies: ConciseStageBlock = {
   summary:
-    "不再只盯审单环节，从事后追责转向事前管控，沿 L0 源头控制、L1 信息管理、L2 流转管控、L3 独立监督[[四层推进信息安全治理]]。",
+    "从事后追责转向事前管控，沿 L0 源头、L1 信息、L2 流转、L3 监督[[四层推进治理]]。",
   points: [],
 };
 
 const safetyOutcomes: ConciseStageBlock = {
   summary:
-    "L0–L3 [[四层信息安全防护体系已建成运转]]，推动安全治理从出事追责全面转向事前权限受控、过程留痕与日常监督（L2 同步实现[[流转降本增效]]）。",
+    "L0–L3 [[四层防护体系已基本建成]]，安全管理从出事后追责转向事前控权、过程留痕与日常监督；同时 L2 取消了冗余群聊审批，降低了人工沟通成本。",
   pointsLayout: "rows",
   points: [
     {
@@ -136,7 +136,7 @@ export const SafetyComplianceSection: React.FC = () => {
           strategiesExtra={<PermissionModeStrategyBlock />}
           outcomes={{
             summary:
-              "「[[控能查谁]]」源头鉴权已在高风险环节落地：针对过往稽查违规偏高的维护部率先上线[[绑定鉴权试点]]，预计压降 [[90% 以上]]同类越权查数风险，其余部门正按序评估推广。",
+              "「[[控能查谁]]」已在维护部上线[[绑定鉴权试点]]，预计减少 [[90% 以上]]同类越权查数，其他部门正评估推广。",
             points: [],
           }}
         />
@@ -164,7 +164,7 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "[[风控敏感信息集中管控主体已建成]]：完成混放信息剥离归拢、历史冗余角色权限清理及非授权场景[[半脱敏完全隐藏]]，大幅压小越权与拼凑还原敞口；跨系统标准统一收尾中。",
+              "[[敏感信息集中管控已基本完成]]：剥离归拢、权限清理与[[半脱敏完全隐藏]]已上线，跨系统标准统一收尾中。",
             points: [],
           }}
         />
@@ -192,7 +192,7 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              `[[风控核心业务流程已全面实现自动化、线上化与工单化]]：关停 ${SECURITY_METRICS.l2RedundantGroups} 业务群，${SECURITY_METRICS.l2TotalWorkflows} 项存量流程彻底脱离群聊人工兜底并全程留痕；仅余低敏咨询群待运营工单完成后配合切换。`,
+              `[[核心流程已改为线上或工单流转]]：关停 ${SECURITY_METRICS.l2RedundantGroups} 业务群，${SECURITY_METRICS.l2TotalWorkflows} 项流程已不再依赖群聊兜底，剩余低敏群待后续切换。`,
             points: [],
           }}
         />
@@ -218,7 +218,7 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              `[[独立双线监督已常态运转]]（敏感组每日巡检 + 稽查组专项追责），全年处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损罚没 [[${SECURITY_METRICS.totalRecoveryU}]]；监督覆盖范围内未发生数据泄露，薄弱环节正按优先级前置拦截。`,
+              `[[独立双线监督已日常运行]]，全年处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损 [[${SECURITY_METRICS.totalRecoveryU}]]；监测范围内未发生泄露，薄弱环节正提前整改。`,
             points: [],
           }}
         />

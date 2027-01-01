@@ -14,7 +14,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去系统[[几乎没有体育专项风控策略与流程]]，缺赛前预警与赔率比对能力；同时[[懂体育风控的人工很少]]，订单与普通单混派，识别准确度低且易出现误判与漏拦。",
+          summary: "过去[[缺少体育专项策略与赔率比对]]；懂体育人员少且订单混派，易出现误判与漏拦。",
           points: [],
         }}
         strategies={{

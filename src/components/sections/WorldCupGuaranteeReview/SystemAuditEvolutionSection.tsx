@@ -16,7 +16,7 @@ import {
 
 const cloudShieldProblems: ConciseStageBlock = {
   summary:
-    "过去依赖[[人工逐笔审核]]并混用外包与远程，尺度难统一、差错率偏高，且存在信息泄露隐患。",
+    "过去依赖[[人工逐笔审核]]并混用外包与远程，尺度难统一、差错率高，且存在信息泄露隐患。",
   points: [
     {
       label: "依赖人海逐笔审核",
@@ -39,24 +39,14 @@ const cloudShieldProblems: ConciseStageBlock = {
 
 const cloudShieldStrategies: ConciseStageBlock = {
   summary:
-    "针对高并发提款审单，转向系统主导、统一数据口径并用规则替代经验，重建「预警—机审—派单—初审—复审—复盘」[[六步全线上流程]]：低风险直出，高风险精细核验。",
+    "针对高并发提款，转向系统主导、统一口径并用规则替代经验，重建「预警—机审—派单—初审—复审—复盘」[[六步全线上流程]]：低风险直出，高风险精细核验。",
   points: [],
 };
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "会员云盾于 [[Q4 正式投用]]，全面实现[[降本增效、审核提质与信息安全]]三重跃升：减员同时人效大增、低风险单秒级放行、全盘差错近半压降，流程全线上化并固化为可实时调参的风控规则资产。",
-  points: [
-    {
-      label: "策略规则落地",
-      text: `流程规则由 Q1 [[${ASSETS.rulesQ1} 条]]增至 Q4 [[${ASSETS.rulesQ4} 条]]，后台可调风控参数由 [[${ASSETS.paramsQ1} 项]]扩至 [[${ASSETS.paramsQ4} 项]]，关键场景覆盖达 [[98.3%]]（[[118/120 项]]）。`,
-    },
-    {
-      label: "安全配套落地",
-      text: "风险隔离、权限清理与半脱敏完全隐藏等 [[4 项安全能力已上线]]，高敏审单与审批环节 [[100% 脱离群聊]]转工单留痕。",
-    },
-  ],
-  pointsLayout: "rows",
+    "会员云盾于 [[Q4 正式投用]]，同步改善了[[人效、时长、质量与信息安全]]：人员精简后效率提升、低风险单自动放行、整体差错明显下降，规则参数可随时调整即时生效。",
+  points: [],
 };
 
 interface OutcomeScorecardRow {
@@ -168,7 +158,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         outcomeChildren={
           <section id="section-2.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
             {/* 五列统一成果记分卡：直接落于档案纸面，上下 1px 书线收口 */}
-            <div className="border-t border-t-[#141413] border-b border-b-[#141413] bg-transparent tabular-nums">
+            <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] bg-transparent tabular-nums">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
                 {outcomeScorecards.map((card, idx) => (
                   <div

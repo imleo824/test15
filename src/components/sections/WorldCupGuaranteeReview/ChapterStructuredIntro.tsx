@@ -49,21 +49,22 @@ interface StageCardStyleOptions {
 const getStageCardStyle = ({
   isProblem,
   isPending,
-  withTopAccentOnProblem = false,
 }: StageCardStyleOptions) => {
   const isAccent = !isProblem && !isPending;
   const surfaceClass = isAccent
-    ? "bg-[#f6f8fb] border border-[#d6dde8] border-t-2 border-t-[#1a365d]"
+    ? "bg-[#f6f8fb]/90 border border-[#d6dde8] border-t-[#1a365d]"
     : isPending
-      ? "bg-[#f5f3ef] border border-dashed border-[#c7c4bc]"
-      : withTopAccentOnProblem
-        ? "bg-[#f5f3ef] border border-[#d6d3cc] border-t-2 border-t-[#52504c]"
-        : "bg-[#f5f3ef] border border-[#d6d3cc]";
+      ? "bg-[#fcfcfb] border border-dashed border-[#c7c4bc] border-t-[#78736a]"
+      : "bg-[#f5f3ef]/85 border border-[#e4e1d9] border-t-[#78736a]";
 
   return {
     isAccent,
     surfaceClass,
-    headerBorderClass: isAccent ? "border-[#d6dde8]" : "border-[#ebe8e1]",
+    headerBorderClass: isAccent
+      ? "border-[#cfd7e4]"
+      : isPending
+        ? "border-[#e4e1d9]"
+        : "border-[#dfdacf]",
     codeClass: isAccent ? "text-[#1a365d]" : "text-[#66635e]",
   };
 };
@@ -98,44 +99,27 @@ const StagePointDetails: React.FC<{
   }
 
   return (
-    <div className="space-y-2 flex-1 flex flex-col justify-between">
+    <div className="space-y-3 flex-1 flex flex-col justify-start">
       {details.map((d, dIdx) => (
-        <React.Fragment key={d.label}>
-          {dIdx > 0 && (
-            <div
-              className="flex items-center gap-2 py-0.5 text-[#78736a]"
-              aria-hidden="true"
-            >
-              <span
-                className={`h-[1px] w-3 ${
-                  isProblem ? "bg-[#e4e1d9]" : "bg-[#d6dde8]"
-                }`}
-              />
-              <span className="text-[13px] leading-none">↓</span>
-              <span
-                className={`h-[1px] flex-1 ${
-                  isProblem ? "bg-[#e4e1d9]" : "bg-[#d6dde8]"
-                }`}
-              />
-            </div>
-          )}
-          <div>
-            <div
-              className={`text-[13px] font-semibold mb-0.5 ${
-                d.accent ? "text-[#1a365d]" : "text-[#66635e]"
-              }`}
-            >
-              {d.label}
-            </div>
-            <p
-              className={`text-[13px] sm:text-[13.5px] leading-[1.62] ${
-                d.accent ? "text-[#141413]" : "text-[#262523]"
-              }`}
-            >
-              {highlightNumbers(d.text)}
-            </p>
+        <div
+          key={d.label}
+          className={dIdx > 0 ? `pt-2.5 border-t ${isProblem ? "border-[#ebe8e1]" : "border-[#d6dde8]/80"}` : ""}
+        >
+          <div
+            className={`text-[13px] font-semibold mb-0.5 ${
+              d.accent ? "text-[#1a365d]" : "text-[#66635e]"
+            }`}
+          >
+            {d.label}
           </div>
-        </React.Fragment>
+          <p
+            className={`text-[13px] sm:text-[13.5px] leading-[1.62] ${
+              d.accent ? "text-[#141413]" : "text-[#262523]"
+            }`}
+          >
+            {highlightNumbers(d.text)}
+          </p>
+        </div>
       ))}
     </div>
   );
@@ -169,21 +153,13 @@ const StagePointCard: React.FC<{
 
   const statusBadge = point.status ? (
     <span
-      className={`inline-flex items-center gap-1.5 text-[13px] whitespace-nowrap shrink-0 tabular-nums ${
+      className={`text-[13px] whitespace-nowrap shrink-0 tabular-nums ${
         isPending
-          ? "font-medium text-[#52504c]"
+          ? "font-medium text-[#66635e]"
           : "font-semibold text-[#1a365d]"
       }`}
     >
-      <span
-        className={`inline-block w-1.5 h-1.5 shrink-0 ${
-          isPending
-            ? "border border-[#78736a] bg-[#fcfcfb]"
-            : "bg-[#1a365d]"
-        }`}
-        aria-hidden="true"
-      />
-      <span>{point.status}</span>
+      {point.status}
     </span>
   ) : null;
 
@@ -191,11 +167,11 @@ const StagePointCard: React.FC<{
     return (
       <div
         className={`${surfaceClass} ${
-          isFive ? "p-3.5 sm:p-4" : "p-4 sm:p-5"
-        } flex flex-col gap-3 min-w-0`}
+          isFive ? "p-4" : "p-4 xl:p-[18px]"
+        } flex flex-col gap-2.5 min-w-0 h-full`}
       >
         <div
-          className={`flex items-center justify-between gap-2 pb-2.5 border-b ${headerBorderClass}`}
+          className={`flex items-center justify-between gap-2 pb-2 border-b ${headerBorderClass}`}
         >
           <span
             className={`text-[13px] font-bold tracking-[0.04em] tabular-nums ${codeClass}`}
@@ -223,10 +199,8 @@ const StagePointCard: React.FC<{
             />
           ) : point.text ? (
             <p
-              className={`${
-                isFive
-                  ? "text-[13.5px] leading-[1.64]"
-                  : "text-[13.5px] sm:text-[14px] leading-[1.68]"
+              className={`text-[13.5px] ${
+                isFive ? "leading-[1.64]" : "leading-[1.68]"
               } ${
                 isProblem || isPending ? "text-[#52504c]" : "text-[#262523]"
               }`}
@@ -240,7 +214,7 @@ const StagePointCard: React.FC<{
   }
 
   return (
-    <div className={`${surfaceClass} p-3.5 sm:p-4 flex flex-col gap-2.5 min-w-0`}>
+    <div className={`${surfaceClass} p-4 flex flex-col gap-2 min-w-0 h-full`}>
       <div
         className={`flex items-baseline justify-between gap-2 pb-2 border-b ${headerBorderClass}`}
       >
@@ -333,12 +307,12 @@ const StageBlock: React.FC<{
           <div
             className={`grid grid-cols-1 items-stretch ${
               block.points.length === 2
-                ? "md:grid-cols-2 gap-3.5 sm:gap-4"
+                ? "md:grid-cols-2 gap-4 sm:gap-5"
                 : block.points.length === 4
-                  ? "sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4"
+                  ? "sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-5"
                   : isFive
-                    ? "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-3.5"
-                    : "md:grid-cols-3 gap-3.5 sm:gap-4"
+                    ? "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5 xl:gap-4"
+                    : "md:grid-cols-3 gap-4 sm:gap-5"
             }`}
           >
             {block.points.map((pt, idx) => (
@@ -507,7 +481,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
                 </div>
               ) : (
                 <div
-                  className={`grid grid-cols-1 gap-3 pt-1 ${
+                  className={`grid grid-cols-1 gap-x-6 gap-y-4 pt-1 ${
                     row.block.points.length === 3
                       ? "lg:grid-cols-3"
                       : "sm:grid-cols-2"

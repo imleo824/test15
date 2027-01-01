@@ -65,13 +65,13 @@ export const SecurityUpgradeSection: React.FC = () => {
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal tabular-nums">
           {highlightNumbers(
-            "风控隔离、入口归拢、权限清理与[[半脱敏完全隐藏（4 项）已上线]]；财务中台跨系统标准统一（1 项）推进中。"
+            "隔离、归拢、清理与[[半脱敏隐藏（4 项）已上线]]；财务跨系统标准（1 项）推进中。"
           )}
         </p>
       </div>
 
       {/* 扁平四列 Booktabs 对照表：治理维度 | 状态 | 原存风险 | 治理措施 */}
-      <div className="border-t border-t-[#141413] border-b border-b-[#141413] tabular-nums bg-[#fcfcfb]">
+      <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] tabular-nums bg-[#fcfcfb]">
         {/* 桌面端列头 */}
         <div className="hidden lg:grid lg:grid-cols-[176px_84px_minmax(0,1fr)_minmax(0,1.06fr)] gap-x-6 py-2.5 border-b border-[#141413] text-[13px] font-semibold text-[#52504c]">
           <div>治理维度</div>
@@ -105,16 +105,10 @@ export const SecurityUpgradeSection: React.FC = () => {
                     {item.category}
                   </span>
                   <span
-                    className={`lg:hidden inline-flex items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap ${
+                    className={`lg:hidden text-[13px] font-semibold whitespace-nowrap ${
                       isDone ? "text-[#1a365d]" : "text-[#52504c]"
                     }`}
                   >
-                    <span
-                      aria-hidden="true"
-                      className={`w-1.5 h-1.5 shrink-0 ${
-                        isDone ? "bg-[#1a365d]" : "border border-[#78736a] bg-[#fcfcfb]"
-                      }`}
-                    />
                     {item.status}
                   </span>
                 </div>
@@ -122,16 +116,10 @@ export const SecurityUpgradeSection: React.FC = () => {
                 {/* 状态 */}
                 <div className="hidden lg:flex justify-start pt-0.5">
                   <span
-                    className={`inline-flex items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap ${
+                    className={`text-[13px] font-semibold whitespace-nowrap ${
                       isDone ? "text-[#1a365d]" : "text-[#52504c]"
                     }`}
                   >
-                    <span
-                      aria-hidden="true"
-                      className={`w-1.5 h-1.5 shrink-0 ${
-                        isDone ? "bg-[#1a365d]" : "border border-[#78736a] bg-[#fcfcfb]"
-                      }`}
-                    />
                     {item.status}
                   </span>
                 </div>

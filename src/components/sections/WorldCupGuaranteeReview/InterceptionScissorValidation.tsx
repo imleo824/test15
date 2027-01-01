@@ -6,14 +6,14 @@ export const InterceptionScissorValidation: React.FC = () => {
     <div className="report-module-stack">
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
-          从拦截金额、质检差错金额与风控日常审核看，套利者高点阶段已过、漏控差持续收窄，套利成本抬升，推动整体由「成熟期」进入「
+          从拦截金额、差错金额与日常审核看，套利高点已过、漏控差持续收窄，成本抬升推动整体进入「
           <strong className="font-semibold text-[#1a365d]">稳定期：套利者不敢来，来即被发现</strong>
-          」，将资源集中投向潜力与优质客户。
+          」，把资源留给潜力与优质客户。
         </p>
       </div>
 
       {/* 定性阶段演进示意图（纯白档案纸面 + 单一普鲁士蓝重点） */}
-      <div className="report-exhibit-band flex flex-col gap-4 border-t border-t-[#141413] border-b border-b-[#141413] py-5 sm:py-6 bg-[#fcfcfb]">
+      <div className="report-exhibit-band flex flex-col gap-4 border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-5 sm:py-6 bg-[#fcfcfb]">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pb-2.5 border-b border-[#ebe8e1]">
           <h5 className="report-exhibit-title">
             风控阶段演进与收敛趋势：「套利者不敢来，来即被发现」

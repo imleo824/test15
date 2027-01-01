@@ -327,7 +327,7 @@ export const PersonnelDistribution: React.FC = () => {
     <div className="report-chapter-content">
       <div id="section-1.1" className="scroll-mt-18 report-module-stack">
         {/* 1. 三项核心组织重构指标（每列严格三段分层：核心结论 → 前后对照 → 口径说明） */}
-        <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch tabular-nums shrink-0">
+        <div className="report-exhibit-band border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] items-stretch tabular-nums shrink-0">
           {/* 01 减少人力 */}
           <div className="py-5 md:pr-6 flex flex-col justify-between">
             <div className="pb-4 space-y-2">
@@ -454,19 +454,19 @@ export const PersonnelDistribution: React.FC = () => {
               <ReportChartLegend
                 compact
                 items={[
-                  { label: "柱 · 在职人数（人）", color: "#141413" },
-                  { label: "柱 · 季度净减（人）", color: "#78736a" },
+                  { label: "在职人数（人）", color: "#141413" },
+                  { label: "季度净减（人）", color: "#78736a" },
                 ]}
               />
             }
           />
 
-          <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[336px]">
+          <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[336px]">
             {/* 左列：图表口径与季度变动拆解 */}
             <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-start gap-3.5 tabular-nums">
               <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[13.5px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers(
-                  `综合成本预计下降约 [[500 w/月]]（按当前编制测算），远程及外包清退后[[泄密面收窄]]。`
+                  `综合成本预计下降约 [[500 w/月]]，远程及外包清退后[[泄密面收窄]]。`
                 )}
               </p>
 
@@ -527,12 +527,12 @@ export const PersonnelDistribution: React.FC = () => {
             rightContent="单位：人"
           />
 
-          <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[336px]">
+          <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[336px]">
             {/* 左列：重点强调 F 与 T 人数变化（逐步转移、降低业务风险） */}
             <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-start gap-3.5 tabular-nums">
               <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[13.5px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers(
-                  `人员已[[跨区转移并完成配置]]，降低运营与信息安全风险。`
+                  `及时基于政策做[[合理转移]]，确保极端情况下的业务稳定与信息安全风险。`
                 )}
               </p>
 

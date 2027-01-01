@@ -12,10 +12,11 @@ const HeaderRightSlot: React.FC<{ children?: React.ReactNode }> = ({ children })
 export const ChapterTitle: React.FC<{
   children: React.ReactNode;
   lead?: React.ReactNode;
+  meta?: React.ReactNode;
   note?: React.ReactNode;
   rightContent?: React.ReactNode;
   className?: string;
-}> = ({ children, lead, note, rightContent, className = "" }) => {
+}> = ({ children, lead, meta, note, rightContent, className = "" }) => {
   return (
     <div className={`report-chapter-title ${className}`}>
       <div className="flex flex-col lg:flex-row lg:items-baseline justify-between gap-x-6 gap-y-2">
@@ -23,12 +24,17 @@ export const ChapterTitle: React.FC<{
         <HeaderRightSlot>{rightContent}</HeaderRightSlot>
       </div>
       {lead && (
-        <p className="mt-3 sm:mt-3.5 text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.74] font-normal">
+        <p className="report-pull-quote mt-4 sm:mt-5 max-w-[52rem] text-[16.5px] sm:text-[18.5px] text-[#262523] leading-[1.72]">
           {lead}
         </p>
       )}
+      {meta && (
+        <div className="mt-2.5 max-w-[52rem] text-[13px] tracking-[0.02em] text-[#66635e] leading-[1.6] tabular-nums">
+          {meta}
+        </div>
+      )}
       {note && (
-        <div className="mt-3 pt-2.5 border-t border-[#eeebe4] text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.64]">
+        <div className="mt-3 pt-2.5 border-t border-[#eeebe4] max-w-[52rem] text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.64]">
           {note}
         </div>
       )}
@@ -291,7 +297,7 @@ export const ReportChartCard: React.FC<{
       </div>
 
       {footnote && (
-        <div className="mt-3.5 pt-2.5 border-t border-[#eeebe4] text-[13px] text-[#52504c] font-normal leading-[1.62]">
+        <div className="mt-3.5 pt-2.5 border-t border-[#eeebe4] text-[13px] text-[#66635e] font-normal leading-[1.62]">
           <span>{footnote}</span>
         </div>
       )}
@@ -307,7 +313,7 @@ export interface ReportBubbleItem {
   content: React.ReactNode;
 }
 
-/* 全局轻量条目气泡列表：淡雅纸底 + 极细边线 + 内部纵向细分隔线，用于提示注记与分层要点 */
+/* 全局轻量条目台账：Booktabs 极细水平分隔线，去除重复盒装气泡框 */
 export const ReportBubbleList: React.FC<{
   items: ReportBubbleItem[];
   compact?: boolean;
@@ -333,26 +339,24 @@ export const ReportBubbleList: React.FC<{
         : "sm:grid-cols-[minmax(44px,auto)_minmax(0,1fr)]");
 
   return (
-    <div role="list" className={`space-y-2 tabular-nums ${className}`}>
+    <div
+      role="list"
+      className={`border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#ebe8e1] tabular-nums ${className}`}
+    >
       {items.map((item, idx) => {
         const isAccent = item.tone === "accent";
         const hasLeadKey = Boolean(item.code || item.label);
-        const dividerColor = isAccent ? "sm:border-[#d6dde8]" : "sm:border-[#e4e1d9]";
 
         return (
           <div
             role="listitem"
             key={`${item.code ?? ""}-${item.label ?? ""}-${idx}`}
-            className={`border grid grid-cols-1 ${gridCols} gap-y-1 sm:gap-x-4 items-baseline ${
-              compact ? "px-3.5 py-2" : "px-4 py-2.5"
-            } ${
-              isAccent
-                ? "bg-[#f6f8fb] border-[#d6dde8]"
-                : "bg-[#f7f5f1] border-[#e4e1d9]"
+            className={`grid grid-cols-1 ${gridCols} gap-y-1 sm:gap-x-5 items-baseline ${
+              compact ? "py-2" : "py-2.5 sm:py-3"
             }`}
           >
             {hasLeadKey && (
-              <div className="text-[13.5px] sm:text-[14px] font-semibold text-[#141413] leading-[1.45] whitespace-nowrap">
+              <div className="text-[13.5px] sm:text-[14px] font-semibold text-[#141413] leading-[1.48] whitespace-nowrap">
                 {item.code && (
                   <span
                     className={`inline-block min-w-[20px] font-bold text-[13px] tracking-[0.02em] tabular-nums ${
@@ -368,19 +372,15 @@ export const ReportBubbleList: React.FC<{
 
             {hasStatus && (
               <div
-                className={`text-[13px] font-semibold leading-[1.45] whitespace-nowrap tabular-nums ${
-                  hasLeadKey && item.status ? `sm:border-l ${dividerColor} sm:pl-3.5` : ""
-                } ${isAccent ? "text-[#1a365d]" : "text-[#52504c]"}`}
+                className={`text-[13px] font-semibold leading-[1.48] whitespace-nowrap tabular-nums ${
+                  isAccent ? "text-[#1a365d]" : "text-[#52504c]"
+                }`}
               >
                 {item.status ?? null}
               </div>
             )}
 
-            <div
-              className={`text-[13.5px] sm:text-[14px] text-[#262523] font-normal leading-[1.52] ${
-                hasLeadKey || (hasStatus && item.status) ? `sm:border-l ${dividerColor} sm:pl-4` : ""
-              }`}
-            >
+            <div className="text-[13.5px] sm:text-[14px] text-[#262523] font-normal leading-[1.58]">
               {item.content}
             </div>
           </div>

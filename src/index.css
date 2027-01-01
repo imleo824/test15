@@ -92,7 +92,8 @@
     color: var(--report-ink);
     font-family: var(--font-sans);
     font-size: var(--report-font-body);
-    line-height: 1.74;
+    line-height: 1.78;
+    letter-spacing: 0.005em;
     font-variant-numeric: tabular-nums;
   }
 
@@ -112,6 +113,7 @@
 
   p, li, dd, dt {
     margin: 0;
+    text-wrap: pretty;
   }
 }
 
@@ -142,9 +144,15 @@
   .report-shell *::before,
   .report-shell *::after {
     animation: none !important;
-    transition: none !important;
     scroll-behavior: auto !important;
     box-shadow: none !important;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .report-shell a,
+    .report-shell button {
+      transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
   }
 
   .report-shell a:focus-visible,
@@ -167,7 +175,7 @@
   }
 
   .report-shell [id^="section-"] {
-    scroll-margin-top: 72px;
+    scroll-margin-top: 84px;
   }
 
   /* ==========================================================================
@@ -314,7 +322,7 @@
   }
 
   .report-chapter-title > div:first-child {
-    padding-bottom: 14px;
+    padding-bottom: 16px;
     border-bottom: 1px solid var(--report-ink-deep);
   }
 
@@ -330,7 +338,16 @@
 
   .report-chapter-title > p {
     width: 100%;
-    max-width: none;
+    max-width: 54rem;
+  }
+
+  .report-pull-quote {
+    font-family: var(--font-display);
+    color: var(--report-ink-deep);
+    font-weight: 400;
+    letter-spacing: -0.008em;
+    line-height: 1.66;
+    text-wrap: pretty;
   }
 
   .report-section-header {
@@ -395,11 +412,11 @@
      5. 编辑正文（取消「荧光笔下划线」与随机蓝字，回归杂志级阅读感）
      ========================================================================== */
 
-  /* 核心短语仅以沉稳半粗黑墨呈现，全面去掉 AI 教科书式的蓝色下划线 */
+  /* 核心短语仅以沉稳中黑墨呈现，告别处处加粗造成的视觉疲劳 */
   .report-shell .report-core-emphasis,
   .report-core-emphasis {
     color: var(--report-ink-deep);
-    font-weight: 600;
+    font-weight: 500;
     display: inline;
     text-decoration: none;
   }
@@ -421,7 +438,7 @@
   }
 
   .report-thesis-rule > p {
-    max-width: none;
+    max-width: 54rem;
   }
 
   /* ==========================================================================
@@ -670,6 +687,7 @@
      ========================================================================== */
   .report-shell .recharts-cartesian-grid line {
     stroke: var(--report-line-subtle) !important;
+    stroke-width: 0.75px;
   }
 
   .report-shell .recharts-cartesian-axis-tick-value {
@@ -704,7 +722,31 @@
 /* 打印与 PDF 导出规范（BIS / The Economist 印刷版面校准） */
 @media print {
   @page {
-    margin: 14mm 15mm;
+    margin: 16mm 15mm 17mm;
+    @top-left {
+      content: "2026 年度报告";
+      font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+      font-size: 7.5pt;
+      color: #66635e;
+      letter-spacing: 0.08em;
+    }
+    @bottom-left {
+      content: "内部审阅档案";
+      font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+      font-size: 7.5pt;
+      color: #78736a;
+    }
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font-family: "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+      font-size: 7.5pt;
+      color: #52504c;
+    }
+  }
+  @page :first {
+    @top-left { content: none; }
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
   }
   :root {
     --report-font-body: 10pt;

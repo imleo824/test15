@@ -5,8 +5,8 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
   return (
     <div className="report-module-stack">
       {/* 两个独立方向：响应式三栏网格（类型 / 识别方法 / 识别示意） */}
-      <div className="border-t border-t-[#141413] border-b border-b-[#141413] divide-y divide-[#ebe8e1]">
-        <div className="hidden lg:grid lg:grid-cols-[210px_minmax(0,0.9fr)_minmax(0,1.4fr)] border-b border-b-[#141413] text-[13px] font-semibold tracking-[0.04em] text-[#52504c]">
+      <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#ebe8e1]">
+        <div className="hidden lg:grid lg:grid-cols-[210px_minmax(0,0.9fr)_minmax(0,1.4fr)] border-b border-b-[#d6d3cc] text-[13px] font-semibold tracking-[0.04em] text-[#52504c]">
           <div className="py-3 pr-5">识别类型</div>
           <div className="py-3 px-5">识别方法</div>
           <div className="py-3 pl-5">识别示意</div>

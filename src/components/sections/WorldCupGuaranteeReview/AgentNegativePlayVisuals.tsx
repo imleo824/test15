@@ -7,7 +7,7 @@ import type {
 export const AgentHarveyBall: React.FC<{
   status: AgentCoverageStatus;
   size?: number;
-}> = ({ status, size = 15 }) => {
+}> = ({ status, size = 16 }) => {
   if (status === 2) {
     return (
       <svg
@@ -17,7 +17,15 @@ export const AgentHarveyBall: React.FC<{
         aria-hidden="true"
         className="shrink-0"
       >
-        <circle cx="8" cy="8" r="6" fill="currentColor" />
+        <circle cx="8" cy="8" r="6.5" fill="currentColor" />
+        <path
+          d="M4.9 8.2 L7.0 10.3 L11.2 5.9"
+          fill="none"
+          stroke="#1a365d"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     );
   }
@@ -32,12 +40,19 @@ export const AgentHarveyBall: React.FC<{
       <circle
         cx="8"
         cy="8"
-        r="5.5"
+        r="6"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1.25"
       />
-      <path d="M8 2.5 A5.5 5.5 0 0 1 8 13.5 Z" fill="currentColor" />
+      <path
+        d="M5.1 8.2 L7.1 10.1 L10.9 6.1"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.65"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 };
