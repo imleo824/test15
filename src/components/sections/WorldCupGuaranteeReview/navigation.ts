@@ -37,7 +37,7 @@ export const AGENT_CLOUD_SHIELD_NODES: SectionTrailNode[] = [
 
 export const SAFETY_COMPLIANCE_NODES: SectionTrailNode[] = [
   { label: "4.1 L0 源头控制", href: "#section-4.1" },
-  { label: "4.2 L1 信息管理", href: "#section-4.2" },
+  { label: "4.2 L1 信息治理", href: "#section-4.2" },
   { label: "4.3 L2 流转管控", href: "#section-4.3" },
   { label: "4.4 L3 独立监督", href: "#section-4.4" },
 ];

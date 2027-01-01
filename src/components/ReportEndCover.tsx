@@ -32,19 +32,13 @@ export const ReportEndCover: React.FC = () => {
         </p>
       </div>
 
-      {/* 底部版权与归档栏（三列式书末版权页结构） */}
+      {/* 底部版权与归档栏（两列式书末版权页结构） */}
       <div className="pt-5 border-t border-[#d6d3cc] space-y-5 tabular-nums">
-        <dl className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-4 text-[13px] leading-[1.6]">
+        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 text-[13px] leading-[1.6]">
           <div>
             <dt className="font-semibold text-[#141413] mb-1">统计口径</dt>
             <dd className="text-[#52504c]">
               数据截至 2026.12。除非另有说明，各项同比与环比均按同口径测算。
-            </dd>
-          </div>
-          <div>
-            <dt className="font-semibold text-[#141413] mb-1">体例规范</dt>
-            <dd className="text-[#52504c]">
-              全篇遵循统一数据定义与三线表格式，涉及金额、人数与比例处均已交叉复核。
             </dd>
           </div>
           <div>
@@ -57,12 +51,6 @@ export const ReportEndCover: React.FC = () => {
 
         <div className="pt-3.5 border-t border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2 text-[13px] text-[#66635e]">
           <span>{FA.reportTitle} · {FA.navTitle}</span>
-          <a
-            href="#cover"
-            className="print:hidden font-medium text-[#52504c] hover:text-[#1a365d] hover:underline underline-offset-4 no-underline whitespace-nowrap"
-          >
-            返回目录 ↑
-          </a>
         </div>
       </div>
     </footer>

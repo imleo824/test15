@@ -79,7 +79,7 @@ export const TOC_CHAPTERS: TocChapter[] = [
     href: "#section-4.0",
     items: [
       { code: "4.1", title: "L0 源头控制", href: "#section-4.1" },
-      { code: "4.2", title: "L1 信息管理", href: "#section-4.2" },
+      { code: "4.2", title: "L1 信息治理", href: "#section-4.2" },
       { code: "4.3", title: "L2 流转管控", href: "#section-4.3" },
       { code: "4.4", title: "L3 独立监督", href: "#section-4.4" },
     ],
@@ -174,10 +174,7 @@ export const ReportCover: React.FC = () => {
       {/* 上部：大报档案刊头（充裕呼吸留白 + 衬线主标 + 克制副题） */}
       <header className="pt-8 sm:pt-12 lg:pt-14 pb-8 sm:pb-10 lg:pb-12 border-t border-t-[#141413] border-b border-b-[#141413]">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-x-10 gap-y-6">
-          <div className="report-cover-title-block space-y-4">
-            <div className="text-[13px] font-medium tracking-[0.18em] text-[#66635e]">
-              风控体系年度审阅档案
-            </div>
+          <div className="report-cover-title-block space-y-4">          
             <h1>{FA.reportTitle}</h1>
             <p className="report-pull-quote text-[16px] sm:text-[18px] text-[#52504c] max-w-[38rem] pt-1">
               围绕云盾体系、信息安全与资产沉淀，完整复盘全年治理成效与下年规划。

@@ -211,7 +211,7 @@ const evaluationPriorityRules = [
   },
   {
     rank: "第三",
-    badge: "工单 · 线上留痕",
+    badge: "工单 · 线上化",
     title: "应该存在，系统工单解决",
     desc: "暂无法全自动完结的审批与核验，**统一转入后台工单**按标准流转，不再群聊派单、口头沟通。",
     tone: "workflow" as const,

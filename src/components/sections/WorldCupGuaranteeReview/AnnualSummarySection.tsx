@@ -499,7 +499,7 @@ const coreConcepts: ConceptShiftItem[] = [
       },
     ],
     nowPractice:
-      "按 L0 源头分权、L1 信息管理、L2 工单留痕、L3 独立巡检[[四层共建全平台安全防线]]。",
+      "按 L0 源头分权、L1 信息治理、L2 工单留痕、L3 独立巡检[[四层共建全平台安全防线]]。",
   },
   {
     index: "04",

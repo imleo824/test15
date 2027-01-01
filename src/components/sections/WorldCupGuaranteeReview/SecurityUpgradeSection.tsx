@@ -6,7 +6,7 @@ interface SecurityDimensionRow {
   code: string;
   dimension: string;
   category: string;
-  status: "已上线" | "推进中";
+  status: "已上线" | "开发中";
   risk: string;
   measure: string;
 }
@@ -32,9 +32,9 @@ const securityDimensions: SecurityDimensionRow[] = [
     code: "03",
     dimension: "跨系统标准统一",
     category: "收拢管域",
-    status: "推进中",
-    risk: "财务中台等独立系统各自维护字段展示与账号授权，脱离主站标准，易生[[跨系统绕行查看与闲置权限死角]]。",
-    measure: "统一业务后台与财务中台等独立系统的[[敏感字段与分级授权标准]]，同步清理冗余及闲置账号权限。",
+    status: "开发中",
+    risk: "财务中台等多独立系统各自维护字段展示与账号授权，脱离主站标准，易出现[[跨系统绕行查看与闲置权限死角]]。",
+    measure: "统一业务后台与财务中台等多独立系统的[[敏感字段展示与分级授权标准]]，同步清理冗余及闲置账号权限。",
   },
   {
     code: "04",
@@ -42,15 +42,15 @@ const securityDimensions: SecurityDimensionRow[] = [
     category: "清理权限",
     status: "已上线",
     risk: "阶段性授予的历史角色权限长期未回收，非必要岗位及兼岗人员仍持有[[敏感查看权]]。",
-    measure: "重新评估全量已授权角色权限，[[批量取消非必要历史授权]]，仅按最小必要保留专岗并全程记日志。",
+    measure: "重新评估全量已授权角色权限，[[批量取消非必要历史授权]]，仅按最小必要原则保留专岗权限并全程记录日志。",
   },
   {
     code: "05",
     dimension: "字段半脱敏收紧",
     category: "收紧展示",
     status: "已上线",
-    risk: "手机号、银行卡号、姓名及风控标签原“半脱敏”保留首尾位数，易结合外部线索（社工库/泄露平台）[[拼凑还原身份]]。",
-    measure: "收紧系统展示规则，非授权场景[[完全隐藏局部位数]]，阻断外部碎片信息拼凑还原。",
+    risk: "手机号、银行卡号、姓名及风控标签原「半脱敏」保留首尾位数，易结合外部泄露线索[[开盒拼凑还原身份]]。",
+    measure: "收紧系统展示规则，非授权场景[[完全隐藏敏感字段局部位数]]，阻断外部碎片信息[[开盒拼凑还原身份]]。",
   },
 ];
 
@@ -58,14 +58,14 @@ export const SecurityUpgradeSection: React.FC = () => {
   return (
     <div id="section-security-upgrade" className="report-module-stack scroll-mt-18">
       <ReportSubmoduleHeader
-        title="L1 信息管理治理对照"
-        rightContent="共 5 项 · 4 项已上线 · 1 项推进中"
+        title="L1 信息治理对照"
+        rightContent="共 5 项 · 4 项已上线 · 1 项开发中"
       />
 
       <div className="report-thesis-rule">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal tabular-nums">
           {highlightNumbers(
-            "隔离、归拢、清理与[[半脱敏隐藏（4 项）已上线]]；财务跨系统标准（1 项）推进中。"
+            "混放隔离、入口归拢、权限清理与[[半脱敏完全隐藏（4 项）已上线]]；跨系统标准统一（1 项）开发中。"
           )}
         </p>
       </div>

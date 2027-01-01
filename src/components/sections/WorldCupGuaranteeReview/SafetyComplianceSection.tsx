@@ -57,10 +57,10 @@ const safetyOutcomes: ConciseStageBlock = {
     },
     {
       code: "L1",
-      label: "信息管理",
+      label: "信息治理",
       status: "已上线",
       statusTone: "done",
-      text: "[[敏感信息集中管控主体已建成]]，混放剥离、角色权限清理与非授权场景半脱敏完全隐藏均已落地；仅财务中台等跨系统标准统一收尾中。",
+      text: "[[信息治理主体已上线（4/5 项）]]：完成信息混放隔离、分散入口归拢、历史权限清理与半脱敏完全隐藏；跨系统标准统一开发中。",
     },
     {
       code: "L2",
@@ -154,27 +154,27 @@ export const SafetyComplianceSection: React.FC = () => {
         <PermissionStructureSection />
       </section>
 
-      {/* 4.2 L1 敏感信息治理 · 跨体系收口与权限收紧 */}
+      {/* 4.2 L1 信息治理 · 跨体系收口与权限收紧 */}
       <section id="section-4.2" className="scroll-mt-18 report-module-stack">
         <ReportSectionHeader
-          title="4.2 L1 信息管理"
+          title="4.2 L1 信息治理"
           rightContent={<SectionTrail nodes={SAFETY_COMPLIANCE_NODES} currentIndex={1} />}
         />
 
         <SubsectionBriefStrip
           problems={{
             summary:
-              "敏感字段与普通业务混放、分散于多模块及外围系统，叠加历史授权冗余与半脱敏局部回显，存在[[越权查看与拼凑还原风险]]。",
+              "敏感字段与普通业务混放，且分散于多模块及多独立系统，叠加历史授权冗余与半脱敏局部回显，存在[[越权查看与开盒拼凑还原身份风险]]。",
             points: [],
           }}
           strategies={{
             summary:
-              "按“收拢管域 > 清理权限 > 收紧展示”[[三层递进收口]]，取消非必要授权并压小暴露面。",
+              "按「收拢管域 · 清理权限 · 收紧展示」[[三步推进信息治理]]，回收非必要授权并缩小敏感信息暴露面。",
             points: [],
           }}
           outcomes={{
             summary:
-              "[[敏感信息集中管控已基本完成]]：剥离归拢、权限清理与[[半脱敏完全隐藏]]已上线，跨系统标准统一收尾中。",
+              "[[4 项核心治理已上线]]：完成信息混放隔离、分散入口归拢、历史权限清理与[[半脱敏完全隐藏]]；跨系统标准统一开发中。",
             points: [],
           }}
         />
@@ -197,7 +197,7 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           strategies={{
             summary:
-              "按优先级推进流程改造：不应该存在 > 系统直接解决 > 系统工单解决 > [[最差 · 依赖人工]]。",
+              "按优先级推进流程改造：[[不应该存在 > 系统直接解决 > 系统工单解决 > 最差 · 依赖人工]]。",
             points: [],
           }}
           outcomes={{
@@ -228,7 +228,7 @@ export const SafetyComplianceSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              `[[独立双线监督已日常运行]]，全年处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损 [[${SECURITY_METRICS.totalRecoveryU}]]；监测范围内未发生泄露，薄弱环节正提前整改。`,
+              `[[独立双线监督已日常运行]]，全年处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]、挽损 [[${SECURITY_METRICS.totalRecoveryU}]]。`,
             points: [],
           }}
         />

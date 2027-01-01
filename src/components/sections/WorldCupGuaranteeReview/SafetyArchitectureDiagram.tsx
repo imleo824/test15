@@ -52,26 +52,26 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
   {
     level: "L1",
     tierTag: "集中",
-    name: "信息管理",
+    name: "信息治理",
     focus: "集中防漏管",
-    statusNote: "4 项已上线 · 1 项推进中",
+    statusNote: "4 项已上线 · 1 项开发中",
     anchor: "#section-4.2",
     pillars: [
       {
         ref: "01",
         name: "分散信息集中隔离",
-        detail: "推进[[风控敏感信息隔离]]与入口归拢，统一财务中台标准（推进中）。",
+        detail: "已完成[[信息混放隔离]]与入口归拢，财务中台等跨系统标准统一（开发中）。",
         isCore: true,
       },
       {
         ref: "02",
         name: "角色权限清理",
-        detail: "重估历史已授权角色权限，[[取消非必要授权]]并全程记日志。",
+        detail: "重估历史已授权角色权限，[[取消非必要授权]]并全程记录日志。",
       },
       {
         ref: "03",
         name: "半脱敏展示收紧",
-        detail: "非授权场景[[完全隐藏]]风控、手机、卡号与姓名局部位数，防[[拼凑开盒]]。",
+        detail: "非授权场景[[完全隐藏]]风控、手机、卡号与姓名局部位数，防[[开盒拼凑还原身份]]。",
       },
     ],
     surfaceClass: "bg-[#fcfcfb]",
@@ -89,7 +89,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       {
         ref: "01",
         name: "关停冗余群聊",
-        detail: `分类关停 ${SECURITY_METRICS.l2RedundantGroups} 冗余业务群，[[严禁群内传输敏感截图与资料]]。`,
+        detail: `分类关停 ${SECURITY_METRICS.l2RedundantGroups} 冗余业务对接群，[[严禁群内传输敏感截图与资料]]。`,
       },
       {
         ref: "02",

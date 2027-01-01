@@ -84,7 +84,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-4.0" className="report-chapter-block report-lazy-section scroll-mt-20">
         <ChapterTitle
           lead="从盯审核违规到平台信息安全，从事后向事前规避，从源头、信息、流转和监督四层补齐安全管控。"
-          meta="4.1 L0 源头控制 · 4.2 L1 信息管理 · 4.3 L2 流转管控 · 4.4 L3 独立监督"
+          meta="4.1 L0 源头控制 · 4.2 L1 信息治理 · 4.3 L2 流转管控 · 4.4 L3 独立监督"
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.86em] align-[0.04em] leading-none">4.0</span>信息安全
         </ChapterTitle>
@@ -94,7 +94,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 5.0 年度计划 */}
       <section id="section-5.0" className="report-chapter-block report-lazy-section scroll-mt-20">
         <ChapterTitle
-          lead="三套基础框架已搭好，下年沿三条主线继续提效，并按周更新应对新风险。"
+          lead="三套基础框架已搭好，27年沿三条主线继续优化，持续迭代更新应对新风险。"
           meta="5.1 近期目标 · 5.2 长期目标"
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.86em] align-[0.04em] leading-none">5.0</span>年度计划
