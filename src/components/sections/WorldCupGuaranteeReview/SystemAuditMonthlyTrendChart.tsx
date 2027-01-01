@@ -537,7 +537,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                       code: "02",
                       title: "复杂度依赖与稳定性要求",
                       desc: highlightNumbers(
-                        "系统能力越来越强，复杂度与业务依赖度也越来越高，**对技术稳定性要求更高**。"
+                        "系统越来越强，复杂度与依赖度也越来越高，**对技术稳定性要求更高**。"
                       ),
                     },
                   ].map((item) => (
