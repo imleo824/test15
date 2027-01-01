@@ -55,7 +55,19 @@ export const SportsTopLevelArchitecture: React.FC = () => {
       />
 
       {/* 流程图画幅 */}
-      <div className="report-module-stack">
+      <div className="space-y-3">
+        <div className="space-y-1 shrink-0">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <span className="text-[16px] font-bold text-[#141413] tracking-tight">
+              体育审核六步专审闭环已落地运转（一审 28 / 二审 12 人专岗承接），C+B 秒级联动、持续操盘复盘
+            </span>
+            <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
+              01 预警上标 → 06 操盘复盘
+            </span>
+          </div>
+        </div>
+
+        <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-4 lg:py-5">
         {/* 桌面端：1360x426 零交叉体育流程图（06 操盘复盘独立置于主流程下方） */}
         <div className="hidden lg:flex flex-1 items-center justify-center min-h-0">
           <svg
@@ -63,7 +75,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             className="w-full h-full select-none block"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="体育 C+B 审核流程图：01 预警上标前置打标，提款后进入 02 C 端本地策略与 03 B 端风控策略联合校验，经综合判断与派单策略分流（非体育交由常规风控组按常规审结，体育单优先分派至 04 体育专审组），输出通过或拒绝（降额、降水、删单、扣款、禁用）；终局样本虚线回溯至底部 06 操盘复盘节点，每日复查误漏单并当日虚线迭代 01–03 策略"
+            aria-label="体育 C+B 审核流程图：01 预警上标前置打标，提款后进入 02 C 端本地策略与 03 B 端风控策略联合校验，经综合判断与派单策略分流（非体育交由常规风控组按常规审结，体育单优先分派至 04 体育专审组），输出通过或拒绝（降额、降水、删单、扣款、禁用）；终局样本虚线回溯至底部 06 操盘复盘节点，定期复查误漏单并持续虚线迭代 01–03 策略"
           >
             {/* ==================== 第一步：01 预警上标 (x=24..148, cy=188) ==================== */}
             <g>
@@ -101,7 +113,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             <line x1="338" y1="188" x2="368" y2="188" stroke="#1a365d" strokeWidth="1" />
             <polygon points="367.5,185 374,188 367.5,191" fill="#1a365d" />
             <text x="356" y="177" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-              联动
+              API
             </text>
 
             {/* ==================== 第三步：03 B 端 API 直连策略 (x=374..542, cy=188) ==================== */}
@@ -265,7 +277,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
                 06 操盘复盘
               </text>
               <text x="156" y="388" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                早盘/滚球抽水 8/10 对接 · 每日复查误拦与漏拦体育单
+                早盘/滚球抽水 8/10 对接 · 定期复查误拦与漏拦体育单
               </text>
               <text x="556" y="388" textAnchor="start" fill="#52504c" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
                 → 核验百家赔差与危险球延迟窗口
@@ -316,10 +328,11 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             </div>
             <div className="py-3.5 space-y-1">
               <div className="font-bold text-[#141413]">06 操盘复盘</div>
-              <div className="text-[#262523]">早盘/滚球抽水 8/10 · 每日复查误拦与漏拦</div>
+              <div className="text-[#262523]">早盘/滚球抽水 8/10 · 定期复查误拦与漏拦</div>
               <div className="text-[#1a365d] font-semibold">迭代 01–03 规则</div>
             </div>
           </div>
+        </div>
         </div>
       </div>
 

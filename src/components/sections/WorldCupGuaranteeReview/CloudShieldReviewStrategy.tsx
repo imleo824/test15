@@ -140,7 +140,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               viewBox="0 0 1120 256"
               className="w-full h-auto select-none block"
               role="img"
-              aria-label="复审流程图：03 初审通过进入复审策略网关，无需复审则直接通过出款；命中策略后进入 04 人工复审，结果仅为通过或挂起；挂起单经二次复核后再判定通过（出款放行）或拒绝（放款前截停降损并同步质检考核与复盘）"
+              aria-label="复审流程图：03 初审通过进入复审策略网关，无需复审则直接通过出款；命中策略后进入 04 人工复审，结果仅为通过或挂起；挂起单经二次复核后再判定通过（出款放行）或拒绝（放款前截停降损）"
             >
               {/* 03 初审通过 (cy=152) */}
               <rect x="2" y="118" width="132" height="68" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
@@ -211,7 +211,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               {/* 挂起节点 (x=688..828, y=118..186, cy=152) */}
               <rect x="688" y="118" width="140" height="68" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
               <text x="758" y="147" textAnchor="middle" fill="#1a365d" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                挂起
+                高级别复核
               </text>
               <text x="758" y="168" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 二次复核裁定
@@ -230,10 +230,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               <text x="891" y="202" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 拒绝
               </text>
-              <text x="891" y="232" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
-                同步质检考核与复盘
-              </text>
-
+             
               {/* 右侧终局节点 */}
               <rect x="960" y="18" width="152" height="92" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
               <text x="1036" y="58" textAnchor="middle" fill="#1a365d" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">

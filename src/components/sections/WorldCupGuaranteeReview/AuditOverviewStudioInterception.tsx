@@ -198,6 +198,10 @@ export const AuditOverviewStudioInterception: React.FC = () => {
 
   return (
     <div id="section-audit-studio-interception" className="report-module-stack scroll-mt-18">
+      <ReportSubmoduleHeader
+        title="批量刷子数据复盘"
+        rightContent="全年走势 · 季度与站点构成"
+      />
       {/* 批量作弊治理主旨与三项阶段要点（对标代理专项与体育专项结构） */}
       <div className="report-thesis-rule space-y-3">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">

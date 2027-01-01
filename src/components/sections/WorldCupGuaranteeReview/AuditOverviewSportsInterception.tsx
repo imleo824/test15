@@ -303,6 +303,10 @@ export const AuditOverviewSportsInterception: React.FC = () => {
 
   return (
     <div id="section-audit-sports-interception" className="report-module-stack scroll-mt-18">
+      <ReportSubmoduleHeader
+        title="体育套利数据复盘"
+        rightContent="全年走势 · 赔率收口与站点明细"
+      />
       {/* 体育作弊治理主旨与三项阶段要点（对标代理专项结构） */}
       <div className="report-thesis-rule space-y-3">
         <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">

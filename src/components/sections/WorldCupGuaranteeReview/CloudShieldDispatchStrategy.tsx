@@ -137,7 +137,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         {/* 桌面端（lg+）一体化全链路图解；移动端清晰纵向流转 */}
         <div className="bg-transparent border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-5 sm:py-6">
           {/* Desktop unified flow schematic */}
-          <div className="hidden lg:grid lg:grid-cols-[128px_72px_minmax(0,1fr)] lg:grid-rows-[auto_auto] gap-y-4">
+          <div className="hidden lg:grid max-w-[1024px] mx-auto lg:grid-cols-[144px_76px_minmax(0,1fr)] lg:grid-rows-[auto_auto] gap-y-4">
             {/* 左侧进单入口（跨两行垂直居中，发出分流干线） */}
             <div className="row-span-2 flex items-center relative">
               <div className="w-full border border-[#141413] bg-[#fcfcfb] px-3 py-4 text-center">
@@ -204,7 +204,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             </div>
 
             {/* 第 2 行右侧：五维动态匹配引擎 → 队列输出 */}
-            <div className="col-start-3 row-start-2 grid grid-cols-[minmax(0,1fr)_28px_204px] items-stretch">
+            <div className="col-start-3 row-start-2 grid grid-cols-[minmax(0,536px)_36px_minmax(180px,1fr)] items-stretch">
               {/* 中核：五维动态匹配引擎（订单 3 维 × 人员 2 维） */}
               <div className="border border-[#141413] bg-[#fcfcfb] flex flex-col">
                 <div className="px-4 py-2 border-b border-[#141413] bg-[#f5f3ef] flex flex-wrap items-baseline justify-between gap-2">
@@ -233,7 +233,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                                 {dim.name}
                               </span>
                             </div>
-                            <p className="text-[13px] text-[#52504c] leading-[1.48] lg:whitespace-nowrap">
+                            <p className="text-[13px] text-[#52504c] leading-[1.48] xl:whitespace-nowrap">
                               {highlightNumbers(dim.rule)}
                             </p>
                           </div>
@@ -243,7 +243,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
 
                   {/* 匹配算子 × */}
                   <div className="flex items-center justify-center border-x border-[#ebe8e1] bg-[#f5f3ef]/60" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#1a365d]" fill="none" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 text-[#1a365d]" fill="none" aria-hidden="true">
                       <line x1="5" y1="5" x2="19" y2="19" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" />
                       <line x1="19" y1="5" x2="5" y2="19" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" />
                     </svg>
@@ -266,7 +266,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                                   {dim.name}
                                 </span>
                               </div>
-                              <p className="text-[13px] text-[#52504c] leading-[1.48] lg:whitespace-nowrap">
+                              <p className="text-[13px] text-[#52504c] leading-[1.48] xl:whitespace-nowrap">
                                 {highlightNumbers(dim.rule)}
                               </p>
                             </div>
