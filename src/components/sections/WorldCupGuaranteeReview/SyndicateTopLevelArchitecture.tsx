@@ -37,126 +37,114 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
           <div className="pb-6 lg:py-5 lg:pl-5 lg:border-l lg:border-[#ebe8e1]">
             <div className="w-full max-w-[540px] mx-auto bg-transparent">
                   <svg
-                    viewBox="0 0 560 280"
+                    viewBox="0 0 560 320"
                     className="w-full h-auto select-none block"
                     role="img"
-                    aria-label="有直接关联批量号单点异常快速锁定关联账号示意图"
+                    aria-label="有直接关联批量号以异常触发账号为中心向四周圆周辐射锁定关联账号示意图"
                   >
                     <defs>
-                      <marker id="syn1-trigger-arrow" markerWidth="6.5" markerHeight="6.5" refX="5.5" refY="3.25" orient="auto">
-                        <polygon points="0,0.5 6.5,3.25 0,6" fill="#141413" />
-                      </marker>
                       <marker id="syn1-lock-arrow" markerWidth="6.5" markerHeight="6.5" refX="5.5" refY="3.25" orient="auto">
                         <polygon points="0,0.5 6.5,3.25 0,6" fill="#1a365d" />
                       </marker>
                     </defs>
 
-                    {/* 左侧触发源：站点 A · 账号 1 */}
+                    {/* 外围圆周关联轨道 */}
+                    <circle
+                      cx="280"
+                      cy="160"
+                      r="106"
+                      fill="none"
+                      stroke="#1a365d"
+                      strokeWidth="1"
+                      strokeDasharray="4 4"
+                      strokeOpacity="0.45"
+                    />
+
+                    {/* 四向辐射连线：从中心账号向四周直接关联账号扩散锁定 */}
+                    <line x1="228" y1="130" x2="135" y2="77" stroke="#1a365d" strokeWidth="1.2" markerEnd="url(#syn1-lock-arrow)" />
+                    <line x1="332" y1="130" x2="425" y2="77" stroke="#1a365d" strokeWidth="1.2" markerEnd="url(#syn1-lock-arrow)" />
+                    <line x1="228" y1="190" x2="135" y2="243" stroke="#1a365d" strokeWidth="1.2" markerEnd="url(#syn1-lock-arrow)" />
+                    <line x1="332" y1="190" x2="425" y2="243" stroke="#1a365d" strokeWidth="1.2" markerEnd="url(#syn1-lock-arrow)" />
+
+                    {/* 中心枢纽：异常触发首报账号 */}
                     <g>
-                      <rect x="10" y="96" width="126" height="88" fill="none" stroke="#141413" strokeWidth="1" strokeDasharray="4 3" />
-                      <rect x="15" y="101" width="116" height="78" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-                      <text x="73" y="133" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                      <circle cx="280" cy="160" r="60" fill="none" stroke="#1a365d" strokeWidth="1" strokeOpacity="0.35" />
+                      <circle cx="280" cy="160" r="54" fill="#1a365d" stroke="#1a365d" strokeWidth="1" />
+                      <text x="280" y="154" textAnchor="middle" fill="#fcfcfb" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                         站点 A · 账号 1
                       </text>
-                      <text x="73" y="156" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
-                        异常触发首报
+                      <text x="280" y="174" textAnchor="middle" fill="#d6dde8" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+                        主动查询+提款触发
                       </text>
                     </g>
 
-                    {/* 触发源 -> 中心穿透枢纽 */}
-                    <text x="157" y="128" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                      关联串查
-                    </text>
-                    <line
-                      x1="136"
-                      y1="140"
-                      x2="177"
-                      y2="140"
-                      stroke="#141413"
-                      strokeWidth="1"
-                      markerEnd="url(#syn1-trigger-arrow)"
-                    />
-
-                    {/* 中心枢纽：跨站串查 */}
-                    <circle cx="226" cy="140" r="44" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-                    <text x="226" y="135" textAnchor="middle" fill="#1a365d" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                      跨站串查
-                    </text>
-                    <text x="226" y="156" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                      串联关联号
-                    </text>
-
-                    {/* 中心枢纽 -> 三条正交分流线 */}
-                    <path
-                      d="M 270 140 H 288 V 52 H 392"
-                      fill="none"
-                      stroke="#1a365d"
-                      strokeWidth="1"
-                      markerEnd="url(#syn1-lock-arrow)"
-                    />
-                    <line
-                      x1="270"
-                      y1="140"
-                      x2="392"
-                      y2="140"
-                      stroke="#1a365d"
-                      strokeWidth="1"
-                      markerEnd="url(#syn1-lock-arrow)"
-                    />
-                    <path
-                      d="M 270 140 H 288 V 228 H 392"
-                      fill="none"
-                      stroke="#1a365d"
-                      strokeWidth="1"
-                      markerEnd="url(#syn1-lock-arrow)"
-                    />
-
-                    {/* 关联线索标签 */}
-                    <rect x="294" y="39" width="92" height="26" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-                    <text x="340" y="57" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                      设备 / IP
-                    </text>
-
-                    <rect x="294" y="127" width="92" height="26" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-                    <text x="340" y="145" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                      姓名 / 手机
-                    </text>
-
-                    <rect x="294" y="215" width="92" height="26" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-                    <text x="340" y="233" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                      卡号 / 币址
-                    </text>
-
-                    {/* 右侧节点 B */}
+                    {/* 圆周轨道上的直接关联特征标签 */}
                     <g>
-                      <rect x="398" y="21" width="152" height="62" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-                      <text x="474" y="47" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                      <rect x="144" y="95" width="88" height="24" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+                      <text x="188" y="112" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                        设备 / IP
+                      </text>
+                    </g>
+
+                    <g>
+                      <rect x="328" y="95" width="88" height="24" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+                      <text x="372" y="112" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                        姓名 / 手机
+                      </text>
+                    </g>
+
+                    <g>
+                      <rect x="144" y="201" width="88" height="24" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+                      <text x="188" y="218" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                        卡号 / 币址
+                      </text>
+                    </g>
+
+                    <g>
+                      <rect x="328" y="201" width="88" height="24" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+                      <text x="372" y="218" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                        多维串查
+                      </text>
+                    </g>
+
+                    {/* 四周直接关联账号节点 */}
+                    <g>
+                      <rect x="12" y="20" width="144" height="56" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+                      <text x="84" y="43" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                         站点 B · 账号 2
                       </text>
-                      <text x="474" y="67" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                      <text x="84" y="63" textAnchor="middle" fill="#262523" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
                         锁定 · 跨站对打
                       </text>
                     </g>
 
-                    {/* 右侧节点 C */}
                     <g>
-                      <rect x="398" y="109" width="152" height="62" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-                      <text x="474" y="135" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                      <rect x="404" y="20" width="144" height="56" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+                      <text x="476" y="43" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                         站点 C · 账号 3
                       </text>
-                      <text x="474" y="155" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                      <text x="476" y="63" textAnchor="middle" fill="#262523" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
                         锁定 · 打负盈利
                       </text>
                     </g>
 
-                    {/* 右侧节点 D */}
                     <g>
-                      <rect x="398" y="197" width="152" height="62" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-                      <text x="474" y="223" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                      <rect x="12" y="244" width="144" height="56" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+                      <text x="84" y="267" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                         站点 D · 账号 4
                       </text>
-                      <text x="474" y="243" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                      <text x="84" y="287" textAnchor="middle" fill="#262523" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
                         锁定 · 黑分移分
+                      </text>
+                    </g>
+
+                    <g>
+                      <rect x="404" y="244" width="144" height="56" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+                      <text x="476" y="267" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                        其余关联站点
+                      </text>
+                      <text x="476" y="287" textAnchor="middle" fill="#262523" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+                        A+B 12 站一并拦截
                       </text>
                     </g>
                   </svg>
@@ -181,7 +169,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
           <div className="lg:py-6 lg:px-5 lg:border-l lg:border-[#ebe8e1] h-full flex items-center">
             <p className="text-[14.5px] text-[#262523] leading-[1.64]">
               {highlightNumbers(
-                "账号表面无直接关联时，系统实时分析注册域名、存款/游戏/红利模式等[[行为特征]]，识别手法一致的潜在同伙，[[自动归入疑似批量群组]]。"
+                "账号表面无直接关联时，系统实时分析注册域名、存款/游戏/红利模式等[[行为特征]]，识别手法一致的潜在同伙，[[自动归入疑似批量套利]]。"
               )}
             </p>
           </div>

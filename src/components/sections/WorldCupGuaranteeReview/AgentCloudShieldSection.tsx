@@ -68,7 +68,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "派单至初审已[[全链条线上留痕]]，替代人工指定与汇总表；[[04 人工复审]]已预留，待达标启用。",
+              "机审、派单至初审已[[全链条线上留痕]]，替代人工指定审核与线下汇总审核数据表；[[04 人工复审]]已预留，待达标启用后联动稽查组。",
             points: [],
           }}
         />
@@ -80,142 +80,162 @@ export const AgentCloudShieldSection: React.FC = () => {
           {/* 桌面端：1260x350 零交叉流程图 */}
           <div className="hidden lg:flex items-center justify-center min-h-0">
             <svg
-              viewBox="0 0 1260 350"
+              viewBox="0 0 1280 350"
               className="w-full h-full select-none block"
               preserveAspectRatio="xMidYMid meet"
               role="img"
-              aria-label="代理审核流程图：01 系统派单随机分配且同代理不连审，02 系统审核基于五个识别维度自动识别风险，03 人工初审线上留痕并补齐原始数据，系统判高危而人工放行则在 02 达标后触发 04 人工复审；下方比对偏差样本持续校准规则权重与特征维度"
+              aria-label="代理审核流程图：01 系统审核基于五个识别维度自动识别风险，02 系统派单随机分配且同代理不连审，03 人工初审线上留痕并补齐原始数据，系统判高危而人工放行则在 01 达标后触发 04 人工复审，确认违规移交稽查组核实处置；下方比对偏差样本持续校准规则权重与特征维度"
             >
-              {/* 01 系统派单 (x=24..214, cy=146) */}
+              {/* 01 系统审核 (x=16..204, cy=146) */}
               <g>
-                <rect x="24" y="96" width="190" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-                <text x="119" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                  01 · 已上线
+                <rect x="16" y="96" width="188" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+                <text x="110" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                  01 · 优化中
                 </text>
-                <text x="119" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
-                  系统派单
-                </text>
-                <text x="119" y="178" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                  随机 · 不连审 · 限权留痕
-                </text>
-              </g>
-
-              {/* 01 -> 02 */}
-              <line x1="214" y1="146" x2="254" y2="146" stroke="#52504c" strokeWidth="1" />
-              <polygon points="253.5,143 260,146 253.5,149" fill="#52504c" />
-
-              {/* 02 系统审核 (x=260..470, cy=146) */}
-              <g>
-                <rect x="260" y="96" width="210" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-                <text x="365" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                  02 · 推进中
-                </text>
-                <text x="365" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <text x="110" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   系统审核
                 </text>
-                <text x="365" y="178" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+                <text x="110" y="178" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                   5 项维度 · 已支持业绩刷子
                 </text>
               </g>
 
-              {/* 02 远期高准确率后直出目标线（上轨虚线） */}
-              <path d="M 365 96 V 42 H 996" fill="none" stroke="#1a365d" strokeWidth="1" strokeDasharray="5 4" />
-              <polygon points="995.5,39 1002,42 995.5,45" fill="#1a365d" />
-              <rect x="444" y="30" width="290" height="22" fill="#fcfcfb" />
-              <text x="589" y="46" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              {/* 01 -> 02 */}
+              <line x1="204" y1="146" x2="234" y2="146" stroke="#52504c" strokeWidth="1" />
+              <polygon points="233.5,143 240,146 233.5,149" fill="#52504c" />
+
+              {/* 02 系统派单 (x=240..416, cy=146) */}
+              <g>
+                <rect x="240" y="96" width="176" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+                <text x="328" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                  02 · 已上线
+                </text>
+                <text x="328" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                  系统派单
+                </text>
+                <text x="328" y="178" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+                  随机 · 不连审 · 限权留痕
+                </text>
+              </g>
+
+              {/* 01 远期高准确率后直出目标线（上轨虚线） */}
+              <path d="M 110 96 V 36 H 870" fill="none" stroke="#1a365d" strokeWidth="1" strokeDasharray="5 4" />
+              <polygon points="869.5,33 876,36 869.5,39" fill="#1a365d" />
+              <rect x="295" y="24" width="290" height="22" fill="#fcfcfb" />
+              <text x="440" y="40" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 远期目标：高精度达标后逐步替代常规人审
               </text>
 
               {/* 02 -> 03 */}
-              <line x1="470" y1="146" x2="516" y2="146" stroke="#52504c" strokeWidth="1" />
-              <polygon points="515.5,143 522,146 515.5,149" fill="#52504c" />
-              <text x="496" y="135" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <line x1="416" y1="146" x2="454" y2="146" stroke="#52504c" strokeWidth="1" />
+              <polygon points="453.5,143 460,146 453.5,149" fill="#52504c" />
+              <text x="438" y="135" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 复核
               </text>
 
-              {/* 03 人工初审 (x=522..722, cy=146) */}
+              {/* 03 人工初审 (x=460..642, cy=146) */}
               <g>
-                <rect x="522" y="96" width="200" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-                <text x="622" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <rect x="460" y="96" width="182" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
+                <text x="551" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   03 · 已上线
                 </text>
-                <text x="622" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <text x="551" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   人工初审
                 </text>
-                <text x="622" y="178" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+                <text x="551" y="178" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                   线上留痕 · 补齐原始数据
                 </text>
               </g>
 
               {/* 03 -> 比对网关 */}
-              <line x1="722" y1="146" x2="768" y2="146" stroke="#52504c" strokeWidth="1" />
-              <polygon points="767.5,143 774,146 767.5,149" fill="#52504c" />
+              <line x1="642" y1="146" x2="676" y2="146" stroke="#52504c" strokeWidth="1" />
+              <polygon points="675.5,143 682,146 675.5,149" fill="#52504c" />
 
-              {/* 比对网关钻石 (cx=852, cy=146) */}
+              {/* 比对网关钻石 (cx=748, cy=146) */}
               <g>
                 <polygon
-                  points="852,92 930,146 852,200 774,146"
+                  points="748,96 814,146 748,196 682,146"
                   fill="#fcfcfb"
                   stroke="#1a365d"
                   strokeWidth="1"
                 />
-                <text x="852" y="141" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <text x="748" y="141" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   机审人审
                 </text>
-                <text x="852" y="159" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <text x="748" y="159" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   逐单比对
                 </text>
               </g>
 
-              {/* 网关(结果一致) -> 正常归档 (上右 x=1002, y=18..76) */}
-              <path d="M 852 92 V 56 H 996" fill="none" stroke="#52504c" strokeWidth="1" />
-              <polygon points="995.5,53 1002,56 995.5,59" fill="#52504c" />
-              <text x="926" y="72" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              {/* 网关(结果一致) -> 正常归档 (上右 x=876, y=20..86) */}
+              <path d="M 748 96 V 66 H 870" fill="none" stroke="#52504c" strokeWidth="1" />
+              <polygon points="869.5,63 876,66 869.5,69" fill="#52504c" />
+              <text x="812" y="80" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 判定一致
               </text>
 
               <g>
-                <rect x="1002" y="20" width="234" height="66" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-                <text x="1119" y="48" textAnchor="middle" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <rect x="876" y="20" width="212" height="66" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+                <text x="982" y="48" textAnchor="middle" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   佣金审核通过
                 </text>
-                <text x="1119" y="70" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+                <text x="982" y="70" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                   线上明细留痕可回查
                 </text>
               </g>
 
-              {/* 网关(系统高危 / 人工放行) -> 04 人工复审 (虚线，待 02 达标启用) */}
-              <line x1="930" y1="146" x2="996" y2="146" stroke="#52504c" strokeWidth="1" strokeDasharray="5 3" />
-              <polygon points="995.5,143 1002,146 995.5,149" fill="#52504c" />
-              <text x="963" y="135" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              {/* 网关(系统高危 / 人工放行) -> 04 人工复审 (虚线，待 01 达标启用) */}
+              <line x1="814" y1="146" x2="870" y2="146" stroke="#52504c" strokeWidth="1" strokeDasharray="5 3" />
+              <polygon points="869.5,143 876,146 869.5,149" fill="#52504c" />
+              <text x="845" y="135" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 偏差
               </text>
 
               <g>
-                <rect x="1002" y="96" width="234" height="100" fill="#fcfcfb" stroke="#52504c" strokeWidth="1" strokeDasharray="5 3" />
-                <text x="1119" y="128" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <rect x="876" y="96" width="212" height="100" fill="#fcfcfb" stroke="#52504c" strokeWidth="1" strokeDasharray="5 3" />
+                <text x="982" y="128" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   04 · 待启动
                 </text>
-                <text x="1119" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <text x="982" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   人工复审
                 </text>
-                <text x="1119" y="178" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                  系统高危 · 人工放行 → 独立复审
+                <text x="982" y="178" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+                  高危放行 → 独立复审
                 </text>
               </g>
 
-              {/* 底部反馈闭环：校准 02 系统审核规则 */}
-              <path d="M 1119 196 V 230 H 365 V 202" fill="none" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 3" />
-              <polygon points="362,203 365,196 368,203" fill="#78736a" />
+              {/* 04 人工复审 -> 稽查组 */}
+              <line x1="1088" y1="146" x2="1146" y2="146" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
+              <polygon points="1145.5,143 1152,146 1145.5,149" fill="#1a365d" />
+              <text x="1120" y="135" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                确认违规
+              </text>
+
               <g>
-                <rect x="24" y="256" width="1212" height="68" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-                <text x="46" y="295" textAnchor="start" fill="#1a365d" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <rect x="1152" y="96" width="112" height="100" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+                <text x="1208" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                  违规追责
+                </text>
+                <text x="1208" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                  稽查组
+                </text>
+                <text x="1208" y="178" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+                  核实 · 罚 / 除
+                </text>
+              </g>
+
+              {/* 底部反馈闭环：校准 01 系统审核规则 */}
+              <path d="M 982 196 V 230 H 110 V 202" fill="none" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 3" />
+              <polygon points="107,203 110,196 113,203" fill="#78736a" />
+              <g>
+                <rect x="16" y="256" width="1248" height="68" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+                <text x="38" y="295" textAnchor="start" fill="#1a365d" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   持续校准与策略迭代
                 </text>
-                <text x="232" y="295" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                  比对偏差样本用于特征调优 → 持续校准 02 规则权重与特征维度
+                <text x="224" y="295" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                  比对偏差样本用于特征调优 → 持续校准 01 规则权重与特征维度
                 </text>
-                <text x="760" y="295" textAnchor="start" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <text x="752" y="295" textAnchor="start" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   → 准确率达标后启动 04 人工复审
                 </text>
               </g>
@@ -277,7 +297,9 @@ export const AgentCloudShieldSection: React.FC = () => {
                     className={`align-middle whitespace-nowrap ${
                       row.status === "已上线"
                         ? "font-semibold text-[#1a365d]"
-                        : "font-medium text-[#52504c]"
+                        : row.status === "优化中"
+                          ? "font-semibold text-[#45648e]"
+                          : "font-medium text-[#52504c]"
                     }`}
                   >
                     {row.status}
@@ -295,91 +317,11 @@ export const AgentCloudShieldSection: React.FC = () => {
         </ReportTableFrame>
       </section>
 
-      {/* ==================== 3.2 系统派单 ==================== */}
+      {/* ==================== 3.2 系统审核 ==================== */}
       <section id="section-3.2" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="3.2 系统派单"
+          title="3.2 系统审核"
           rightContent={<SectionTrail nodes={AGENT_CLOUD_SHIELD_NODES} currentIndex={1} />}
-        />
-
-        <SubsectionBriefStrip
-          problems={{
-            summary:
-              "过去线下人工分单易形成固定人员对接同一代理线，且改派缺少权限约束与记录，存在[[熟人照顾与违规隐患]]。",
-            points: [],
-          }}
-          strategies={{
-            summary:
-              "全部改为[[系统随机分配]]并强制[[同代理不连审]]，仅限授权管理改派且必填原因、全程线上留痕。",
-            points: [],
-          }}
-          outcomes={{
-            summary:
-              "[[随机派单已全面上线]]，强制[[同代理不连审]]、改派限权审批并全程线上留痕，从机制上阻断固定对接与熟人照顾隐患。",
-            points: [
-              {
-                code: "01",
-                label: "连审隔离",
-                status: "回避关联",
-                detailLayout: "stack",
-                details: [
-                  {
-                    label: "原来做法",
-                    text: "无连审限制，存在[[熟人照顾]]隐患。",
-                  },
-                  {
-                    label: "现在机制",
-                    text: "强制[[同代理不连审]]，不连派同一人。",
-                    accent: true,
-                  },
-                ],
-              },
-              {
-                code: "02",
-                label: "随机派单",
-                status: "随机打散",
-                detailLayout: "stack",
-                details: [
-                  {
-                    label: "原来做法",
-                    text: "人工分单，易[[固定对接]]同一代理。",
-                  },
-                  {
-                    label: "现在机制",
-                    text: "[[系统随机分配]]，取消人工指定。",
-                    accent: true,
-                  },
-                ],
-              },
-              {
-                code: "03",
-                label: "修改留痕",
-                status: "限权可溯",
-                detailLayout: "stack",
-                details: [
-                  {
-                    label: "原来做法",
-                    text: "口头改派，缺权限记录[[难溯源]]。",
-                  },
-                  {
-                    label: "现在机制",
-                    text: "[[仅授权改派]]，全程留痕可追溯。",
-                    accent: true,
-                  },
-                ],
-              },
-            ],
-          }}
-        />
-
-        <AgentDispatchExhibit />
-      </section>
-
-      {/* ==================== 3.3 系统审核 ==================== */}
-      <section id="section-3.3" className="report-module-stack scroll-mt-18">
-        <ReportSectionHeader
-          title="3.3 系统审核"
-          rightContent={<SectionTrail nodes={AGENT_CLOUD_SHIELD_NODES} currentIndex={2} />}
         />
 
         <SubsectionBriefStrip
@@ -392,7 +334,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: "[[五维机审已上线]]，可自动筛查「业绩刷子」并统一核对标准，仍在校准准确率；「[[代理打负]]」正在建模中。",
+            summary: "[[系统审核已上线]]，可自动筛查「业绩刷子」并统一核对标准，仍在校准准确率；「[[代理打负]]」正在建模中。",
             pointsLayout: "rows",
             points: [
               {
@@ -418,7 +360,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
               <h5 className="report-exhibit-title">
-                表 3.3 · 代理风控识别能力矩阵
+                表 3.2 · 代理风控识别能力矩阵
               </h5>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#262523]">
                 <span className="inline-flex items-center gap-1.5 text-[#1a365d] font-semibold">
@@ -592,6 +534,86 @@ export const AgentCloudShieldSection: React.FC = () => {
         </div>
       </section>
 
+      {/* ==================== 3.3 系统派单 ==================== */}
+      <section id="section-3.3" className="report-module-stack scroll-mt-18">
+        <ReportSectionHeader
+          title="3.3 系统派单"
+          rightContent={<SectionTrail nodes={AGENT_CLOUD_SHIELD_NODES} currentIndex={2} />}
+        />
+
+        <SubsectionBriefStrip
+          problems={{
+            summary:
+              "过去线下人工分单易形成固定人员对接同一代理线，且改派缺少权限约束与记录，存在[[熟人照顾与违规隐患]]。",
+            points: [],
+          }}
+          strategies={{
+            summary:
+              "全部改为[[系统随机分配]]并强制[[同代理不连审]]，仅限授权管理改派且必填原因、全程线上留痕。",
+            points: [],
+          }}
+          outcomes={{
+            summary:
+              "[[随机派单已全面上线]]，强制[[同代理不连审]]、改派限权审批并全程线上留痕，从机制上阻断固定对接与熟人照顾隐患。",
+            points: [
+              {
+                code: "01",
+                label: "连审隔离",
+                status: "回避关联",
+                detailLayout: "stack",
+                details: [
+                  {
+                    label: "原来做法",
+                    text: "无连审限制，存在[[熟人照顾]]隐患。",
+                  },
+                  {
+                    label: "现在机制",
+                    text: "强制[[同代理不连审]]，不连派同一人。",
+                    accent: true,
+                  },
+                ],
+              },
+              {
+                code: "02",
+                label: "随机派单",
+                status: "随机打散",
+                detailLayout: "stack",
+                details: [
+                  {
+                    label: "原来做法",
+                    text: "人工分单，易[[固定对接]]同一代理。",
+                  },
+                  {
+                    label: "现在机制",
+                    text: "[[系统随机分配]]，取消人工指定。",
+                    accent: true,
+                  },
+                ],
+              },
+              {
+                code: "03",
+                label: "修改留痕",
+                status: "限权可溯",
+                detailLayout: "stack",
+                details: [
+                  {
+                    label: "原来做法",
+                    text: "口头改派，缺权限记录[[难溯源]]。",
+                  },
+                  {
+                    label: "现在机制",
+                    text: "[[仅授权改派]]，全程留痕可追溯。",
+                    accent: true,
+                  },
+                ],
+              },
+            ],
+          }}
+        />
+
+        <AgentDispatchExhibit />
+      </section>
+
       {/* ==================== 3.4 人工初审 ==================== */}
       <section id="section-3.4" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
@@ -602,17 +624,17 @@ export const AgentCloudShieldSection: React.FC = () => {
         <SubsectionBriefStrip
           problems={{
             summary:
-              "原线下逐个抄录代理下级风控明细并于月底汇总，[[耗时长、难回查]]；线上审核数据不全，需另用 [[Excel 补数]]。",
+              "过去下级风控明细需线下手工记录、月底再人工汇总，[[耗时长且难回查]]；同时线上审单字段不全，还需导出 [[Excel 补数]]。",
             points: [],
           }}
           strategies={{
             summary:
-              "把明细直录与会员账变、红利等原始数据嵌入线上审单工作台，[[审单、补数与留痕同屏完成]]。",
+              "将下级风控直录与核验原始数据嵌入线上审单工作台，实现[[调数、审单与留痕全线上完成]]。",
             points: [],
           }}
           outcomes={{
             summary:
-              "[[线上台账与原始数据同屏直查已投用]]，明细在线直录可回查，免除月底汇总与导表补数。",
+              "[[线上台账直录与原始数据直查已投用]]，异常明细随审随存、随时可查，彻底取消月底手工汇总与导表补数。",
             points: [
               {
                 code: "01",
@@ -622,28 +644,28 @@ export const AgentCloudShieldSection: React.FC = () => {
                 details: [
                   {
                     label: "留痕要素",
-                    text: "在审单页直接关联代理 ID、下级会员、风控原因与处置结论，[[自动生成标准台账]]。",
+                    text: "每笔佣金审单内直录并展示下级异常，[[自动沉淀明细]]。",
                   },
                   {
                     label: "回查方式",
-                    text: "支持按代理账号、经办人、日期随时检索，[[替代月底人工汇总表]]。",
+                    text: "支持按代理账号、经办人及日期随时检索，[[彻底替代月底汇总表]]。",
                     accent: true,
                   },
                 ],
               },
               {
                 code: "02",
-                label: "核验原始数据同屏直查",
+                label: "核验原始数据直查",
                 status: "免导表补数",
                 detailLayout: "pair",
                 details: [
                   {
                     label: "接入范围",
-                    text: "将会员账变、红利领取与下级异常明细统一接入审核页。",
+                    text: "将会员账变、红利领取与下级异常明细[[统一接入审单工作台]]。",
                   },
                   {
                     label: "作业变化",
-                    text: "单屏完成核验与定性，[[免 Excel 导表]]与手工拼表。",
+                    text: "单屏即可完成核验与定性，[[告别 Excel 导表与手工拼表]]。",
                     accent: true,
                   },
                 ],
@@ -670,7 +692,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
           strategies={{
             summary:
-              "建立[[机审与人审逐单比对网关]]，系统判高危而人工放行的订单自动转入人工复审，偏差样本同步回流校准规则。",
+              "建立[[机审与人审逐单比对网关]]，系统判高危而人工放行的订单自动转入人工复审，确认违规移交稽查组核实处置，偏差样本同步回流校准规则。",
             points: [],
           }}
           outcomes={{
@@ -718,43 +740,60 @@ export const AgentCloudShieldSection: React.FC = () => {
                   三类重点研究场景
                 </span>
                 <span className="text-[13px] text-[#66635e]">
-                  自上而下 · 内部数据可见性逐级提升
+                  自上而下 · 内部数据可见性逐级提升 · 识别难度逐级降低
                 </span>
               </div>
               <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#ebe8e1] bg-[#fcfcfb]">
-                <div className="hidden lg:grid lg:grid-cols-[190px_minmax(0,1.2fr)_minmax(0,1fr)] gap-x-8 py-2.5 text-[13px] font-semibold text-[#66635e] border-b border-[#141413]">
+                <div className="hidden lg:grid lg:grid-cols-[200px_minmax(0,1.2fr)_minmax(0,1fr)] gap-x-8 py-2.5 text-[13px] font-semibold text-[#66635e] border-b border-[#141413]">
                   <div>场景与范围</div>
                   <div>对冲拓扑与系统边界</div>
                   <div>核心特征</div>
                 </div>
-                {negativePlayScenarios.map((sc) => (
-                  <div
-                    key={sc.id}
-                    className="py-5 grid grid-cols-1 lg:grid-cols-[190px_minmax(0,1.2fr)_minmax(0,1fr)] gap-x-8 gap-y-3 items-center"
-                  >
-                    <div className="space-y-1">
-                      <div className="flex items-baseline gap-2">
-                        <span className={`text-[13px] font-semibold ${sc.accent}`}>
-                          {sc.id}
-                        </span>
-                        <span className="text-[13px] text-[#66635e]">
-                          · {sc.scopeLabel}
-                        </span>
+                {negativePlayScenarios.map((sc) => {
+                  const diffBadgeClass =
+                    sc.difficultyLevel === "very_hard"
+                      ? "border-[#141413] bg-[#f5f3ef] text-[#141413]"
+                      : sc.difficultyLevel === "medium_hard"
+                        ? "border-[#9cb0ca] bg-[#f6f8fb] text-[#1a365d]"
+                        : "border-[#d6d3cc] bg-[#fcfcfb] text-[#52504c]";
+                  return (
+                    <div
+                      key={sc.id}
+                      className="py-5 grid grid-cols-1 lg:grid-cols-[200px_minmax(0,1.2fr)_minmax(0,1fr)] gap-x-8 gap-y-3 items-center"
+                    >
+                      <div className="space-y-1.5">
+                        <div className="flex items-baseline gap-2">
+                          <span className={`text-[13px] font-semibold ${sc.accent}`}>
+                            {sc.id}
+                          </span>
+                          <span className="text-[13px] text-[#66635e]">
+                            · {sc.scopeLabel}
+                          </span>
+                        </div>
+                        <div className="text-[16px] font-bold text-[#141413]">
+                          {sc.title}
+                        </div>
+                        <div className="pt-0.5">
+                          <span
+                            className={`inline-flex items-center gap-1.5 border px-2 py-0.5 text-[13px] leading-tight whitespace-nowrap ${diffBadgeClass}`}
+                          >
+                            <span className="text-[#66635e] font-normal">难度</span>
+                            <span className="text-[#d6d3cc]" aria-hidden="true">|</span>
+                            <span className="font-semibold">{sc.difficultyLabel}</span>
+                          </span>
+                        </div>
                       </div>
-                      <div className="text-[16px] font-bold text-[#141413]">
-                        {sc.title}
+
+                      <div className="min-w-0">
+                        <NegativePlayScenarioTopology scenarioKey={sc.key} />
                       </div>
-                    </div>
 
-                    <div className="min-w-0">
-                      <NegativePlayScenarioTopology scenarioKey={sc.key} />
+                      <p className="text-[14px] text-[#262523] leading-[1.64]">
+                        {highlightNumbers(sc.desc)}
+                      </p>
                     </div>
-
-                    <p className="text-[14px] text-[#262523] leading-[1.64]">
-                      {highlightNumbers(sc.desc)}
-                    </p>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 

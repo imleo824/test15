@@ -308,7 +308,7 @@ export const ReportChartCard: React.FC<{
 export interface ReportBubbleItem {
   code?: string;
   label?: string;
-  status?: string;
+  status?: React.ReactNode;
   tone?: "accent" | "neutral";
   content: React.ReactNode;
 }

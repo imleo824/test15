@@ -59,8 +59,8 @@ export const TOC_CHAPTERS: TocChapter[] = [
     href: "#section-3.0",
     items: [
       { code: "3.1", title: "审核流程", href: "#section-3.1" },
-      { code: "3.2", title: "系统派单", href: "#section-3.2" },
-      { code: "3.3", title: "系统审核", href: "#section-3.3" },
+      { code: "3.2", title: "系统审核", href: "#section-3.2" },
+      { code: "3.3", title: "系统派单", href: "#section-3.3" },
       { code: "3.4", title: "人工初审", href: "#section-3.4" },
       { code: "3.5", title: "人工复审", href: "#section-3.5" },
       {

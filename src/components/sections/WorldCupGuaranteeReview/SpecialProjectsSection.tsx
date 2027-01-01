@@ -51,7 +51,7 @@ export const SpecialProjectsSection: React.FC = () => {
               ],
             }}
             outcomes={{
-              summary: "已上线「[[显性 + 隐形]]」[[跨站批量自动识别]]，自动拦截集群套利；当前正推进两项调优：",
+              summary: "已具备「[[显性 + 隐形]]」[[跨站批量识别]]基础，自动拦截团伙等批量套利；仍需持续进行调优：",
               pointsLayout: "rows",
               points: [
                 {
@@ -100,7 +100,7 @@ export const SpecialProjectsSection: React.FC = () => {
                 }}
                 strategies={{
                   summary:
-                    "输入账号自动生成[[七维单页账号风险报告]]，配套强制逐项核查清单，兼顾效率提升与流程约束：",
+                    "输入账号自动生成[[单页账号风险报告]]，配套强制逐项核查清单，兼顾效率提升与流程约束：",
                   pointsLayout: "rows",
                   points: [
                     {
@@ -117,7 +117,7 @@ export const SpecialProjectsSection: React.FC = () => {
                 }}
                 outcomes={{
                   summary:
-                    "[[云盾报告 1.0 已上线投用]]，单页汇齐七维风险数据替代跨系统反复切换，并以核查清单约束人工漏查；整体分两阶段推进：",
+                    "[[云盾报告 1.0 已上线投用]]，单页汇齐核心风险数据替代跨模块反复切换，并以核查清单约束人工漏查；整体分两阶段推进：",
                   pointsLayout: "rows",
                   points: [
                     {
@@ -128,7 +128,7 @@ export const SpecialProjectsSection: React.FC = () => {
                     {
                       code: "02",
                       label: "第二阶段",
-                      text: "[[深度嵌入审单流程]]（规划推进中）：将其固化为人工审单必经步骤，系统校验后方可提交结论。",
+                      text: "[[深度嵌入审单流程]]（待开发）：将其固化为人工审单必经步骤，系统校验后方可提交结论。",
                     },
                   ],
                 }}

@@ -2,7 +2,7 @@ import React from "react";
 import { ReportSubmoduleHeader } from "../../ReportSections";
 
 /* -------------------------------------------------------------------------- */
-/*  3.2 系统派单                                                               */
+/*  3.3 系统派单                                                               */
 /* -------------------------------------------------------------------------- */
 
 export const AgentDispatchExhibit: React.FC = () => {
@@ -159,7 +159,7 @@ export const AgentManualAuditExhibit: React.FC = () => {
               {[
                 { title: "线上审单页", sub: "数据展示不全" },
                 { title: "Excel 补数", sub: "导出原始数据" },
-                { title: "线下风控表", sub: "逐个手工抄录" },
+                { title: "线下风控表", sub: "逐笔手工抄录" },
                 { title: "月底汇总", sub: "耗时长 · 难回查" },
               ].map((node, i, arr) => (
                 <React.Fragment key={node.title}>
@@ -187,11 +187,11 @@ export const AgentManualAuditExhibit: React.FC = () => {
               <div>
                 <div className="text-[14px] font-bold text-[#1a365d]">线上统一审单工作台</div>
                 <div className="text-[13px] text-[#262523] mt-0.5">
-                  01 下级风控明细页内直录 · 02 核验原始数据同屏直查
+                  01 下级风控明细直录展示 · 02 核验原始数据同屏直查
                 </div>
               </div>
               <span className="text-[13px] font-semibold text-[#1a365d] whitespace-nowrap">
-                不再导表补数与月底汇总
+                免导表补数 · 免月底汇总
               </span>
             </div>
           </div>
@@ -216,73 +216,91 @@ export const AgentWarningGateExhibit: React.FC = () => {
 
         <div className="hidden md:block border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-5">
           <svg
-            viewBox="0 0 960 198"
+            viewBox="0 0 1120 202"
             className="w-full h-auto block select-none"
             role="img"
-            aria-label="人工复审机制图：02 系统审核判定与 03 人工初审结果并行输入后逐单比对；待 02 系统审核达标后即可启动，对判定高危却人工放行的订单自动转入人工复审，结论一致的正常归档，偏差样本回流用于校准规则。"
+            aria-label="人工复审机制图：03 人工初审结果与 01 系统审核判定并行输入后逐单比对；待 01 系统审核达标后即可启动，对判定高危却人工放行的订单自动转入人工复审队列，确认违规后移交稽查组核实处置，结论一致的正常归档，偏差样本由底部回流至 01 云盾审核校准规则。"
           >
-            {/* 输入一 */}
-            <rect x="4" y="16" width="244" height="58" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" />
-            <text x="126" y="39" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-              输入一 · 系统侧
+            {/* 输入一：人工侧（置顶，避免底部反馈虚线穿框交叉） */}
+            <rect x="4" y="16" width="224" height="58" fill="#f5f3ef" stroke="#141413" strokeWidth="1" />
+            <text x="116" y="39" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              输入一 · 人工侧
             </text>
-            <text x="126" y="60" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-              02 云盾审核结果
-            </text>
-
-            {/* 输入二 */}
-            <rect x="4" y="96" width="244" height="58" fill="#f5f3ef" stroke="#141413" strokeWidth="1" />
-            <text x="126" y="119" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-              输入二 · 人工侧
-            </text>
-            <text x="126" y="140" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <text x="116" y="60" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               03 人工审核结果
             </text>
 
+            {/* 输入二：系统侧（置底，直接承接底部反馈校准线） */}
+            <rect x="4" y="96" width="224" height="58" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" />
+            <text x="116" y="119" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              输入二 · 系统侧
+            </text>
+            <text x="116" y="140" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              01 云盾审核结果
+            </text>
+
             {/* 汇入连线 */}
-            <path d="M 248 45 H 294 V 85 H 335" fill="none" stroke="#1a365d" strokeWidth="1" />
-            <path d="M 248 125 H 294 V 85" fill="none" stroke="#141413" strokeWidth="1" />
-            <polygon points="332,81.5 340,85 332,88.5" fill="#141413" />
+            <path d="M 228 45 H 274 V 85" fill="none" stroke="#141413" strokeWidth="1" />
+            <path d="M 228 125 H 274 V 85" fill="none" stroke="#1a365d" strokeWidth="1" />
+            <line x1="274" y1="85" x2="315" y2="85" stroke="#141413" strokeWidth="1" />
+            <polygon points="312,81.5 320,85 312,88.5" fill="#141413" />
 
             {/* 逐单比对节点 */}
-            <rect x="340" y="49" width="204" height="72" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-            <text x="442" y="79" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <rect x="320" y="49" width="204" height="72" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+            <text x="422" y="79" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               逐单偏差比对
             </text>
-            <text x="442" y="102" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+            <text x="422" y="102" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
               识别「系统判高危后人工却放行」
             </text>
 
-            {/* 出口 1：触发人工复审（待 02 系统审核达标后启动） */}
-            <path d="M 544 85 H 596 V 53 H 647" fill="none" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
-            <polygon points="644,49.5 652,53 644,56.5" fill="#1a365d" />
-            <text x="622" y="44" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            {/* 出口 1：触发人工复审（待 01 系统审核达标后启动） -> 稽查组 */}
+            <path d="M 524 85 H 576 V 47 H 627" fill="none" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
+            <polygon points="624,43.5 632,47 624,50.5" fill="#1a365d" />
+            <text x="602" y="38" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               异常审核
             </text>
-            <rect x="652" y="22" width="304" height="62" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" strokeDasharray="5 3" />
-            <text x="804" y="48" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <rect x="632" y="16" width="256" height="62" fill="#f6f8fb" stroke="#1a365d" strokeWidth="1" strokeDasharray="5 3" />
+            <text x="760" y="42" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               标记异常 → 人工复审队列
             </text>
-            <text x="804" y="69" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-              02 系统审核达标后即可启动人工复审
+            <text x="760" y="63" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+              01 系统审核达标后即可启动
+            </text>
+
+            {/* 人工复审队列 -> 稽查组 */}
+            <line x1="888" y1="47" x2="951" y2="47" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
+            <polygon points="948,43.5 956,47 948,50.5" fill="#1a365d" />
+            <text x="922" y="38" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              确认违规
+            </text>
+            <rect x="956" y="16" width="160" height="62" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
+            <text x="1036" y="42" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              稽查组
+            </text>
+            <text x="1036" y="63" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+              核实 · 罚 / 除
             </text>
 
             {/* 出口 2：一致结案 */}
-            <path d="M 544 85 H 596 V 121 H 647" fill="none" stroke="#66635e" strokeWidth="1" />
-            <polygon points="644,117.5 652,121 644,124.5" fill="#66635e" />
-            <text x="622" y="137" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <path d="M 524 85 H 576 V 123 H 627" fill="none" stroke="#66635e" strokeWidth="1" />
+            <polygon points="624,119.5 632,123 624,126.5" fill="#66635e" />
+            <text x="602" y="139" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               判定一致
             </text>
-            <rect x="652" y="96" width="304" height="50" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
-            <text x="804" y="126" textAnchor="middle" fill="#52504c" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <rect x="632" y="92" width="256" height="62" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
+            <text x="760" y="118" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               结论一致 → 正常审核通过
             </text>
+            <text x="760" y="139" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+              机审人审结论一致，常规归档
+            </text>
 
-            {/* 底部反馈闭环 */}
-            <path d="M 442 121 V 176 H 126 V 80" fill="none" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 3" />
-            <polygon points="122.5,82 126,74 129.5,82" fill="#66635e" />
-            <text x="284" y="170" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-              偏差样本持续回流，校准 02 系统审核特征权重与阈值
+            {/* 底部反馈闭环：直连下方 01 云盾审核结果底边，零交叉 */}
+            <path d="M 422 121 V 182 H 116 V 160" fill="none" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 3" />
+            <polygon points="112.5,162 116,154 119.5,162" fill="#66635e" />
+            <text x="269" y="175" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+              偏差样本持续回流，校准 01 系统审核特征权重与阈值
             </text>
           </svg>
         </div>
@@ -291,7 +309,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
         <div className="md:hidden border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#eeebe4] text-[13.5px]">
           <div className="py-3 flex justify-between gap-3">
             <span className="font-bold text-[#141413]">01 双轨输入</span>
-            <span className="text-[#52504c] text-right">02 机审判定与 03 人审结果并行接入</span>
+            <span className="text-[#52504c] text-right">03 人审结果与 01 机审判定并行接入</span>
           </div>
           <div className="py-3 flex justify-between gap-3">
             <span className="font-bold text-[#141413]">02 逐单比对</span>
@@ -299,11 +317,11 @@ export const AgentWarningGateExhibit: React.FC = () => {
           </div>
           <div className="py-3 flex justify-between gap-3">
             <span className="font-bold text-[#1a365d]">03 分流处置</span>
-            <span className="text-[#52504c] text-right">高危放行转人工复审；一致则归档</span>
+            <span className="text-[#52504c] text-right">高危放行转人工复审，确认违规移交稽查组；一致则归档</span>
           </div>
           <div className="py-3 flex justify-between gap-3">
             <span className="font-bold text-[#52504c]">04 样本回流</span>
-            <span className="text-[#52504c] text-right">校准 02 系统审核权重与阈值</span>
+            <span className="text-[#52504c] text-right">校准 01 系统审核权重与阈值</span>
           </div>
         </div>
       </div>

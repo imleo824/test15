@@ -71,7 +71,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       {
         ref: "03",
         name: "半脱敏展示收紧",
-        detail: "非授权场景[[完全隐藏]]风控、手机、卡号与姓名局部位数，防拼凑。",
+        detail: "非授权场景[[完全隐藏]]风控、手机、卡号与姓名局部位数，防[[拼凑开盒]]。",
       },
     ],
     surfaceClass: "bg-[#fcfcfb]",

@@ -90,22 +90,32 @@ export const SafetyComplianceSection: React.FC = () => {
         strategyChildren={
           <div className="space-y-8">
             <ReportBubbleList
-              labelWidthClass="sm:grid-cols-[148px_minmax(0,1fr)]"
+              labelWidthClass="sm:grid-cols-[136px_102px_minmax(0,1fr)]"
               items={[
                 {
                   code: "01",
                   label: "不该有权限",
+                  status: (
+                    <span className="inline-block border border-[#9cb0ca] bg-[#f6f8fb] px-2 py-0.5 text-[13px] font-semibold text-[#1a365d] leading-tight">
+                      对应 L0–L1
+                    </span>
+                  ),
                   tone: "accent",
                   content: highlightNumbers(
-                    "收回非必要敏感权限，或收窄至[[仅限查看归属/当单客户]]（对应 L0–L2）。"
+                    "收回非必要敏感权限，或收窄至[[仅限查看归属/当单客户]]。"
                   ),
                 },
                 {
                   code: "02",
                   label: "必须有权限",
+                  status: (
+                    <span className="inline-block border border-[#9cb0ca] bg-[#f6f8fb] px-2 py-0.5 text-[13px] font-semibold text-[#1a365d] leading-tight">
+                      对应 L2–L3
+                    </span>
+                  ),
                   tone: "accent",
                   content: highlightNumbers(
-                    "对必留权限岗位，通过[[日常巡检、预警抽查与钓鱼测试]]持续监管（对应 L3）。"
+                    "对必留权限岗位，通过[[日常巡检、预警抽查与钓鱼测试]]持续监管。"
                   ),
                 },
               ]}

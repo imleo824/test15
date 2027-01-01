@@ -3,8 +3,8 @@ import { highlightNumbers } from "./utils";
 import { ArchitectureBridge } from "./ArchitectureBridge";
 
 const agentProcessNodes = [
-  { step: "01", name: "系统派单", pending: false },
-  { step: "02", name: "系统审核", pending: false },
+  { step: "01", name: "系统审核", pending: false },
+  { step: "02", name: "系统派单", pending: false },
   { step: "03", name: "人工初审", pending: false },
   { step: "04", name: "人工复审", pending: true },
 ];
@@ -12,13 +12,13 @@ const agentProcessNodes = [
 const agentStrategyPillars = [
   {
     ref: "01",
-    name: "派单策略",
-    detail: "系统随机分单且[[同代理不连审]]，严控改派权限并全程留痕",
+    name: "机审策略",
+    detail: "基于风控、转代、凑数与关联规则，[[自动筛查刷子代理]]",
   },
   {
     ref: "02",
-    name: "机审策略",
-    detail: "基于风控、转代、凑数与关联规则，[[自动筛查刷子代理]]",
+    name: "派单策略",
+    detail: "系统随机分单且[[同代理不连审]]，严控改派权限并全程留痕",
   },
   {
     ref: "03",
@@ -179,7 +179,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-4 lg:gap-y-0 lg:gap-x-5 items-stretch">
               {agentStrategyPillars.map((item) => {
                 const isSpecial = item.ref === "04";
-                const isCore = item.ref === "02";
+                const isCore = item.ref === "01";
                 return (
                   <div
                     key={item.ref}

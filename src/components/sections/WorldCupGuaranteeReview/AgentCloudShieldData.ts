@@ -13,7 +13,7 @@ export const agentProblems: ConciseStageBlock = {
       text: "人工分单易形成[[固定对接与私下改派]]，存照顾隐患。",
     },
     {
-      label: "多站重复凑数刷子",
+      label: "多账号凑业绩",
       text: "同一账号可在多站[[反复用于凑数]]，虚增新增与活跃。",
     },
     {
@@ -29,13 +29,13 @@ export const agentProblems: ConciseStageBlock = {
 
 export const agentStrategies: ConciseStageBlock = {
   summary:
-    "分步推进随机派单、五维机审、线上直录和复审[[四项改造]]，同步开展打负建模。",
+    "分步推进系统审核、随机派单、线上直录和复审[[四项改造]]，同步开展打负建模。",
   points: [],
 };
 
 export const agentOutcomes: ConciseStageBlock = {
   summary:
-    "代理佣金审核已升级为[[线上随机派单 + 初审留痕 + 五维机审]]，免除月底导表汇总并消除熟人对接隐患；「业绩刷子」已支持自动筛查，[[人工复审]]与[[打负建模]]正推进。",
+    "代理佣金审核已升级为[[系统审核 + 线上随机派单 + 初审留痕]]，免除月底导表汇总并消除熟人对接隐患；「业绩刷子」已支持自动筛查，[[人工复审]]与[[打负建模]]正推进。",
   points: [
     {
       label: "线下操作转线上",
@@ -51,8 +51,8 @@ export const agentOutcomes: ConciseStageBlock = {
     },
     {
       label: "凑数刷子识别",
-      status: "推进中",
-      statusTone: "pending",
+      status: "优化中",
+      statusTone: "done",
       text: "五维基础机审已自动筛出业绩刷子、统一口径，正持续[[校准对齐人工规则]]。",
     },
     {
@@ -64,7 +64,7 @@ export const agentOutcomes: ConciseStageBlock = {
   ],
 };
 
-export type ProcessStatus = "已上线" | "推进中" | "待启动";
+export type ProcessStatus = "已上线" | "优化中" | "待启动";
 
 export type ProcessChangeType = "重构" | "新增";
 
@@ -80,28 +80,28 @@ export interface ProcessTableRow {
 
 export const STATUS_STYLE: Record<ProcessStatus, { text: string }> = {
   已上线: { text: "text-[#1a365d]" },
-  推进中: { text: "text-[#52504c]" },
+  优化中: { text: "text-[#45648e]" },
   待启动: { text: "text-[#52504c]" },
 };
 
 export const processRows: ProcessTableRow[] = [
   {
     step: "01",
+    stage: "系统审核",
+    changeType: "新增",
+    status: "优化中",
+    shortNote: "基础上线 · 需继续优化",
+    before: "原[[无系统审核]]，人工核对耗时且尺度不一",
+    now: "新建佣金系统审核规则，[[已可识别风控以及刷子]]，继续提准",
+  },
+  {
+    step: "02",
     stage: "系统派单",
     changeType: "重构",
     status: "已上线",
     shortNote: "系统随机 · 限权留痕",
     before: "线下人工分单易固定对接，改派缺留痕约束",
     now: "[[随机派单、同代理不连审]]，改派限权并全程线上留痕",
-  },
-  {
-    step: "02",
-    stage: "系统审核",
-    changeType: "新增",
-    status: "推进中",
-    shortNote: "基础上线 · 需继续优化",
-    before: "原[[无系统审核]]，人工核对耗时且尺度不一",
-    now: "新建五维机审规则，[[已支持识别业绩刷子]]，继续提准",
   },
   {
     step: "03",
@@ -117,9 +117,9 @@ export const processRows: ProcessTableRow[] = [
     stage: "人工复审",
     changeType: "新增",
     status: "待启动",
-    shortNote: "02 达标后启用",
+    shortNote: "01 达标后启用 · 联动稽查组",
     before: "漏审、错放或违规放行靠抽查[[难以及时发现]]",
-    now: "机审高危而人审放行[[自动转复审]]，待 02 达标后启用",
+    now: "机审高危而人审放行[[自动转复审]]，确认违规移交稽查组，待 01 达标后启用",
   },
 ];
 
@@ -172,7 +172,7 @@ export const agentProcessCols: AgentProcessCol[] = [
     title: "成员关联",
     group: "supported",
     status: 2,
-    desc: "排查下级设备、IP、收款及行为关联特征，[[定位批量串联]]。",
+    desc: "排查下级设备、IP、存提地址及行为等关联特征，[[定位批量串联]]。",
   },
   {
     key: "agentLink",
@@ -199,7 +199,7 @@ export const agentIdentifiedOutcomes: AgentIdentifiedOutcome[] = [
     step: "01",
     label: "业绩刷子",
     desc: "虚增新增、活跃及有效投注套佣，或借成员转代、小额凑单及[[跨站重复凑数]]骗取奖励。",
-    supportState: "已支持识别",
+    supportState: "持续优化中",
     statusTone: "active",
   },
   {
@@ -214,11 +214,15 @@ export const agentIdentifiedOutcomes: AgentIdentifiedOutcome[] = [
 
 export type NegativeScenarioKey = "cross_external" | "cross_site" | "same_site";
 
+export type NegativeDifficultyLevel = "very_hard" | "medium_hard" | "easy";
+
 export interface NegativePlayScenarioItem {
   id: string;
   key: NegativeScenarioKey;
   title: string;
   scopeLabel: string;
+  difficultyLabel: string;
+  difficultyLevel: NegativeDifficultyLevel;
   accent: string;
   memberNode: string;
   agentNode: string;
@@ -231,6 +235,8 @@ export const negativePlayScenarios: NegativePlayScenarioItem[] = [
     key: "cross_external",
     title: "站内站外之间",
     scopeLabel: "信息断链",
+    difficultyLabel: "非常困难",
+    difficultyLevel: "very_hard",
     accent: "text-[#52504c]",
     memberNode: "内部站点",
     agentNode: "外部站点",
@@ -241,6 +247,8 @@ export const negativePlayScenarios: NegativePlayScenarioItem[] = [
     key: "cross_site",
     title: "站内站点之间",
     scopeLabel: "跨站同系",
+    difficultyLabel: "相对较难",
+    difficultyLevel: "medium_hard",
     accent: "text-[#1a365d]",
     memberNode: "A 站",
     agentNode: "B 站",
@@ -251,6 +259,8 @@ export const negativePlayScenarios: NegativePlayScenarioItem[] = [
     key: "same_site",
     title: "同站两条代理线",
     scopeLabel: "同站同源",
+    difficultyLabel: "相对容易",
+    difficultyLevel: "easy",
     accent: "text-[#1a365d]",
     memberNode: "A 线",
     agentNode: "B 线",

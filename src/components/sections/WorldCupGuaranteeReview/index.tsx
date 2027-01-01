@@ -72,8 +72,8 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 3.0 代理云盾审核 */}
       <section id="section-3.0" className="report-chapter-block report-lazy-section scroll-mt-20">
         <ChapterTitle
-          lead="推动代理审核升级为线上随机派单、五维机审与留痕，并专项推进打负风险建模。"
-          meta="3.1 审核流程 · 3.2 系统派单 · 3.3 系统审核 · 3.4 人工初审 · 3.5 人工复审 · 3.6 重点专项"
+          lead="推动代理审核升级为系统审核、线上随机派单与操作留痕，并专项推进打负风险建模。"
+          meta="3.1 审核流程 · 3.2 系统审核 · 3.3 系统派单 · 3.4 人工初审 · 3.5 人工复审 · 3.6 重点专项"
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.86em] align-[0.04em] leading-none">3.0</span>代理云盾
         </ChapterTitle>
@@ -83,7 +83,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 4.0 信息安全 */}
       <section id="section-4.0" className="report-chapter-block report-lazy-section scroll-mt-20">
         <ChapterTitle
-          lead="从事后追责转向事前管控，从源头、信息、流转和监督四层补齐安全管控。"
+          lead="从盯审核违规到平台信息安全，从事后向事前规避，从源头、信息、流转和监督四层补齐安全管控。"
           meta="4.1 L0 源头控制 · 4.2 L1 信息管理 · 4.3 L2 流转管控 · 4.4 L3 独立监督"
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.86em] align-[0.04em] leading-none">4.0</span>信息安全

@@ -44,12 +44,12 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             {
               code: "05",
               label: "体育专审",
-              text: "落地[[体育小组专审]]（一审 20 / 二审 10 人），由专岗人员集中审理，提升体育单研判准确度。",
+              text: "进行全员体育专业培训，选拔合格人员进入[[体育小组专审]]（一审 28 / 二审 12 人），提升体育单研判准确度。",
             },
           ],
         }}
         outcomes={{
-          summary: "[[体育六步专审闭环已落地运转]]（一审 20 / 二审 10 人专岗承接）：接入百家赔并跑通 C+B 秒级校验，有效识别打水、协议、出货对打及危险球，综合体育拦截率于 Q4 稳控在 [[6.32%]]。",
+          summary: "[[体育六步专审闭环已落地运转]]（一审 28 / 二审 12 人专岗承接）：接入百家赔并跑通 C+B 秒级校验，有效识别打水、协议、出货对打及危险球，综合体育拦截率于 Q4 稳控在 [[6.32%]]。",
           points: [],
         }}
       />
@@ -178,7 +178,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
                 常规风控组
               </text>
               <text x="782" y="315" textAnchor="middle" fill="#66635e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                按常规审结（通过/拒绝）
+                按常规审
               </text>
             </g>
 
@@ -201,7 +201,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
                 体育专审组
               </text>
               <text x="946" y="219" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                一审 20 / 二审 10
+                一审 28 / 二审 12
               </text>
             </g>
 
@@ -303,7 +303,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               </div>
               <div>
                 <span className="text-[#52504c]">转人工核查</span>
-                <div className="font-bold text-[#141413] mt-0.5">→ 优先体育专审组（一审 20 / 二审 10 人）</div>
+                <div className="font-bold text-[#141413] mt-0.5">→ 优先体育专审组（一审 28 / 二审 12 人）</div>
               </div>
             </div>
           </div>

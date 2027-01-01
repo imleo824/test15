@@ -1,5 +1,5 @@
 import React from "react";
-import { Lock, Search } from "lucide-react";
+import { Lock, Search, X } from "lucide-react";
 import { ReportSubsectionHeader } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
@@ -14,17 +14,17 @@ interface PermissionItem {
 const permissionItems: PermissionItem[] = [
   {
     id: 1,
-    name: "绑定关系权限",
+    name: "长期绑定权限",
     status: "维护试点已上线",
     statusTone: "pilot",
-    rule: "配置标签并启用后仅查绑定玩家，[[非绑定会员系统直接拦截]]。",
+    rule: "按岗位服务范围建立固定绑定（如维护部按「[[维护标签]]」、其他角色按「[[会员等级]]」），仅查职责内会员，[[非绑定会员直接拦截]]。",
   },
   {
     id: 2,
-    name: "凭单查询",
+    name: "凭单临时绑定",
     status: "待工单稳定后评估可行性",
     statusTone: "pending",
-    rule: "平时无查看权；仅受理具体工单时临时开放，[[完结即收回]]。",
+    rule: "平时无查看权；仅名下存在待处理工单时，才可按「[[我的工单 ↔ 会员账号]]」查询对应会员，[[无工单或完结即收回]]。",
   },
 ];
 
@@ -39,11 +39,10 @@ interface ConfigExampleRow {
 const CONFIG_EXAMPLE_ROWS: ConfigExampleRow[] = [
   { account: "wh_01", role: "维护专员", tag: "WH1011", enabled: true, note: "仅查本组" },
   { account: "wh_03", role: "维护组长", tag: "WH1011、WH3075", enabled: true, note: "可查两组" },
-  { account: "risk_01", role: "风控专岗", tag: "不限", enabled: false, note: "留痕全查" },
 ];
 
 const BACKEND_MOCK_ROWS = [
-  { member: "player_02", tag: "WH3075", name: "张*明", phone: "138****9021", status: "正常" },
+  { member: "player_02", tag: "WH1234", name: "张*明", phone: "138****9021", status: "正常" },
   { member: "player_05", tag: "WH3075", name: "李*华", phone: "139****4418", status: "正常" },
   { member: "player_09", tag: "WH2080", name: "王*强", phone: "136****7720", status: "锁定" },
   { member: "player_14", tag: "WH1011", name: "陈*宇", phone: "137****6109", status: "正常" },
@@ -53,24 +52,21 @@ const BACKEND_MOCK_ROWS = [
 interface DeptAssessmentRow {
   roleGroup: string;
   scope: string;
-  linkKey: string;
-  mode: string;
+  bindingRelation: string;
   status: string;
 }
 
 const DEPT_ASSESSMENT_ROWS: DeptAssessmentRow[] = [
   {
     roleGroup: "客服角色",
-    scope: "如客服 001 受理玩家 A 工单时，仅可查看玩家 A，无法查看其他玩家",
-    linkKey: "工单 ↔ 玩家账号",
-    mode: "凭单查询",
+    scope: "仅可查询本人名下待处理工单对应的会员（如手头有会员 A 工单即可查 A）；无对应工单的其他会员一律不可查，完结即收回",
+    bindingRelation: "我的工单 ↔ 会员账号",
     status: "待工单稳定后评估可行性",
   },
   {
     roleGroup: "其他角色",
-    scope: "如账号 001 仅负责 V0–V3 玩家，系统限制仅可查询对应等级",
-    linkKey: "账号范围 ↔ VIP 等级",
-    mode: "绑定关系",
+    scope: "限定该后台角色仅服务指定会员等级（如仅服务 V0–V3 会员，则系统仅开放对应等级查询，其余等级拦截）",
+    bindingRelation: "服务范围 ↔ 会员等级",
     status: "待梳理评估",
   },
 ];
@@ -86,7 +82,9 @@ export const PermissionModeStrategyBlock: React.FC = () => (
     {permissionItems.map((item, idx) => {
       const isPilot = item.statusTone === "pilot";
       const scopeLabel =
-        idx === 0 ? "权限边界：仅绑定归属玩家" : "权限边界：仅单张工单处理期间";
+        idx === 0
+          ? "权限边界：按岗位服务范围长期绑定（如维护标签、会员等级）"
+          : "权限边界：仅限名下待处理工单关联的会员";
       return (
         <div
           key={item.id}
@@ -127,7 +125,7 @@ export const PermissionStructureSection: React.FC = () => {
       {/* 首个试点示意图：以「虚化后台 + 暂无权限弹窗」为核心，引出简洁的绑定与生效说明 */}
       <div id="section-4.1-pilot" className="report-module-stack scroll-mt-18">
         <ReportSubsectionHeader
-          title="试点示意 · 维护部门绑定关系鉴权"
+          title="试点示意 · 维护部（WH）维护标签绑定鉴权"
         />
 
         <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-7 grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_auto_minmax(0,0.9fr)] gap-y-5 lg:gap-y-0 items-center tabular-nums">
@@ -135,22 +133,30 @@ export const PermissionStructureSection: React.FC = () => {
           <div className="min-w-0">
             <div className="border border-[#d6d3cc] bg-[#fcfcfb] overflow-hidden">
               {/* 简化后台顶栏 */}
-              <div className="px-4 py-2.5 border-b border-[#ebe8e1] bg-[#f5f3ef] flex flex-wrap items-center justify-between gap-2 text-[13px]">
+              <div className="px-4 py-2.5 border-b border-[#ebe8e1] bg-[#f5f3ef] flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-[13px]">
                 <div className="flex items-center gap-2 text-[#52504c]">
                   <span className="font-semibold text-[#141413]">会员列表</span>
-                  <span className="text-[#d6d3cc]">|</span>
+                  <span className="text-[#d6d3cc]" aria-hidden="true">|</span>
                   <span>
-                    当前账号 <strong className="text-[#1a365d]">wh_01</strong>（WH1011）
+                    后台账号 <strong className="text-[#1a365d]">wh_01</strong>（WH1011）
                   </span>
                 </div>
 
+                <div
+                  className="inline-flex items-center gap-1.5 px-2 py-0.5 border border-[#141413] bg-[#fcfcfb] text-[#141413]"
+                  aria-label="标签不匹配"
+                >
+                  <X className="w-5 h-5 text-[#141413] shrink-0" strokeWidth={3} aria-hidden="true" />
+                  <span className="text-[13px] font-bold leading-none whitespace-nowrap">标签不匹配</span>
+                </div>
+
                 <div className="text-[13px] font-medium text-[#52504c]">
-                  查 <span className="font-semibold text-[#141413]">player_02</span>（非绑定）
+                  查询会员 <span className="font-semibold text-[#141413]">player_02</span>（WH1234）
                 </div>
               </div>
 
               {/* 后台主体视口 */}
-              <div className="relative min-h-[304px] bg-[#f5f3ef] overflow-hidden flex items-center justify-center p-4 sm:p-5">
+              <div className="relative min-h-[332px] bg-[#f5f3ef] overflow-hidden flex items-center justify-center p-4 sm:p-5">
                 {/* 后台内容层：非绑定查询时虚化作为背景 */}
                 <div
                   aria-hidden="true"
@@ -184,13 +190,13 @@ export const PermissionStructureSection: React.FC = () => {
                 </div>
 
                 {/* 前景静态示意：查询栏（非交互）── 箭头指向 ──►「暂无权限」弹窗 */}
-                <div className="relative z-10 w-full max-w-[320px] flex flex-col items-stretch select-none pointer-events-none">
+                <div className="relative z-10 w-full max-w-[348px] flex flex-col items-stretch select-none pointer-events-none">
                   {/* 静态查询输入栏 + 查询按钮 */}
                   <div className="flex items-stretch border border-[#141413] bg-[#fcfcfb] text-[13px]">
                     <div className="flex-1 min-w-0 flex items-center gap-2 px-3 py-2 text-[#262523]">
                       <Search className="w-3.5 h-3.5 text-[#66635e] shrink-0" />
                       <span className="font-medium truncate">player_02</span>
-                      <span className="text-[13px] text-[#66635e] shrink-0">非绑定</span>
+                      <span className="text-[13px] text-[#52504c] shrink-0">WH1234</span>
                     </div>
                     <div className="w-[76px] shrink-0 bg-[#1a365d] text-[#fcfcfb] border-l border-[#141413] flex items-center justify-center font-semibold tracking-wide">
                       查询
@@ -228,6 +234,10 @@ export const PermissionStructureSection: React.FC = () => {
                     <div className="text-[20px] font-bold text-[#141413] tracking-tight leading-none">
                       暂无权限
                     </div>
+                    <p className="mt-2.5 text-[13px] text-[#52504c] leading-[1.55]">
+                      账号标签 <strong className="font-semibold text-[#1a365d]">WH1011</strong> 与会员标签{" "}
+                      <strong className="font-semibold text-[#141413]">WH1234</strong> 不匹配
+                    </p>
                     <div className="mt-3.5 py-1.5 bg-[#141413] text-[#fcfcfb] text-[13px] font-semibold tracking-wide">
                       我知道了
                     </div>
@@ -256,29 +266,29 @@ export const PermissionStructureSection: React.FC = () => {
           {/* 右：弹窗引出的简洁绑定与生效说明 */}
           <div className="min-w-0 space-y-4">
             <div className="text-[15px] font-bold text-[#141413]">
-              绑定与生效机制
+              绑定与生效机制（以 WH「维护标签」为例）
             </div>
 
             <div className="divide-y divide-[#ebe8e1] text-[13.5px] leading-[1.6]">
               <div className="pb-2.5 flex items-baseline gap-2.5">
                 <span className="text-[13px] font-semibold text-[#1a365d] shrink-0">01</span>
                 <p className="text-[#262523]">
-                  <strong className="font-semibold text-[#141413]">绑定标签：</strong>
-                  给账号配置负责的归属标签，并开启鉴权开关。
+                  <strong className="font-semibold text-[#141413]">绑定维护标签：</strong>
+                  维护部以「维护标签 ↔ 会员账号」建立绑定，为账号配置负责标签并开启鉴权。
                 </p>
               </div>
               <div className="py-2.5 flex items-baseline gap-2.5">
                 <span className="text-[13px] font-semibold text-[#1a365d] shrink-0">02</span>
                 <p className="text-[#262523]">
                   <strong className="font-semibold text-[#141413]">实时核对：</strong>
-                  查询时自动比对「账号标签」与「会员标签」。
+                  查询时自动比对「账号维护标签」与「会员归属标签」。
                 </p>
               </div>
               <div className="pt-2.5 flex items-baseline gap-2.5">
                 <span className="text-[13px] font-semibold text-[#1a365d] shrink-0">03</span>
                 <p className="text-[#262523]">
                   <strong className="font-semibold text-[#141413]">生效结果：</strong>
-                  标签匹配即放行；不匹配则弹出<strong className="font-semibold text-[#141413]">「暂无权限」</strong>并拦截数据返回。
+                  标签匹配即放行；不匹配（如 WH1011 ≠ WH1234）则弹出<strong className="font-semibold text-[#141413]">「暂无权限」</strong>并拦截数据返回。
                 </p>
               </div>
             </div>
@@ -293,7 +303,7 @@ export const PermissionStructureSection: React.FC = () => {
                   <tr className="border-b border-[#d6d3cc] text-[13px] font-semibold text-[#66635e]">
                     <th className="py-1.5 pl-0 pr-2">账号</th>
                     <th className="py-1.5 px-2">角色</th>
-                    <th className="py-1.5 px-2">归属标签</th>
+                    <th className="py-1.5 px-2">维护标签</th>
                     <th className="py-1.5 pl-2 pr-0 text-right">鉴权策略</th>
                   </tr>
                 </thead>
@@ -326,19 +336,18 @@ export const PermissionStructureSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
             {highlightNumbers(
-              "其他部门可按同一思路评估：凡「[[只需要查部分客户]]」的岗位均可参考，按业务绑定即可。"
+              "WH 维护部仅以「[[维护标签]]」作试点示范；其他部门无需照搬标签，凡「[[只需服务或查询部分会员]]」的岗位，均可按实际业务关系建立绑定。"
             )}
           </p>
         </div>
 
         <div className="overflow-x-auto border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] tabular-nums">
-          <table className="w-full min-w-[980px] text-left border-collapse text-[13.5px]">
+          <table className="w-full min-w-[780px] text-left border-collapse text-[13.5px]">
             <thead>
               <tr className="border-b border-[#141413] text-[#52504c] text-[13px]">
-                <th className="py-2.5 pl-0 pr-3 font-semibold w-[8%] whitespace-nowrap">角色类别</th>
-                <th className="py-2.5 px-3 font-semibold w-[45%] whitespace-nowrap">日常查询范围</th>
-                <th className="py-2.5 px-3 font-semibold w-[16%] whitespace-nowrap">关联 / 识别方式</th>
-                <th className="py-2.5 px-3 font-semibold w-[9%] whitespace-nowrap">套用模式</th>
+                <th className="py-2.5 pl-0 pr-3 font-semibold w-[11%] whitespace-nowrap">角色类别</th>
+                <th className="py-2.5 px-3 font-semibold w-[47%] whitespace-nowrap">日常查询范围</th>
+                <th className="py-2.5 px-3 font-semibold w-[20%] whitespace-nowrap">绑定关系</th>
                 <th className="py-2.5 pl-3 pr-0 font-semibold text-right w-[22%] whitespace-nowrap">当前状态</th>
               </tr>
             </thead>
@@ -349,9 +358,8 @@ export const PermissionStructureSection: React.FC = () => {
                     {row.roleGroup}
                   </td>
                   <td className="py-3.5 px-3 text-[#262523] leading-[1.55]">{row.scope}</td>
-                  <td className="py-3.5 px-3 text-[#1a365d] font-medium whitespace-nowrap">{row.linkKey}</td>
-                  <td className="py-3.5 px-3 font-semibold text-[#141413] whitespace-nowrap">
-                    {row.mode}
+                  <td className="py-3.5 px-3 text-[#1a365d] font-semibold whitespace-nowrap">
+                    {row.bindingRelation}
                   </td>
                   <td className="py-3.5 pl-3 pr-0 text-right font-semibold text-[#52504c] whitespace-nowrap">
                     {row.status}
@@ -363,7 +371,7 @@ export const PermissionStructureSection: React.FC = () => {
         </div>
 
         <p className="text-[13px] text-[#66635e] leading-[1.6]">
-          注：「客服工单」与「VIP 等级」仅作场景示意，推广前需结合各部门实际职责与系统字段核定。
+          注：WH 维护部采用「维护标签 ↔ 会员账号」绑定；上表「我的工单 ↔ 会员账号」与「服务范围 ↔ 会员等级」仅作同类绑定示意，推广前需结合各部门实际职责与系统字段核定。
         </p>
       </div>
     </div>
