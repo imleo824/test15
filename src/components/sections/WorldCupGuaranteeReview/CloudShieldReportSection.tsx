@@ -230,26 +230,49 @@ const MarginCallout: React.FC<{
   title: string;
   hint: string;
   compactTop?: boolean;
-}> = ({ title, hint, compactTop = false }) => (
-  <div className={`pt-1 pb-2 ${compactTop ? "lg:pt-0" : "lg:pt-0.5"} lg:pb-1.5 flex items-start gap-0`}>
-    {/* 由左侧报告维度边缘引出的水平引导线 */}
-    <div className="hidden lg:flex items-center w-6 shrink-0 mt-[18px] -mr-[2px]" aria-hidden="true">
-      <span className="h-[1px] w-full bg-[#1a365d]/75" />
-    </div>
+  variant?: "check" | "auto";
+}> = ({ title, hint, compactTop = false, variant = "check" }) => {
+  const isAuto = variant === "auto";
+  const bubbleBg = isAuto ? "bg-[#f6f8fb]" : "bg-[#fcfcfb]";
+  const bubbleBorder = isAuto ? "border-[#9cb0ca]" : "border-[#d6dde8]";
+  const lineBg = isAuto ? "bg-[#1a365d]" : "bg-[#1a365d]/75";
 
-    <div className="flex-1 min-w-0 relative flex items-start">
-      {/* 气泡左侧尖角 */}
-      <span
+  return (
+    <div
+      className={`pt-1 pb-2 ${
+        isAuto ? "lg:pt-1.5" : compactTop ? "lg:pt-0" : "lg:pt-0.5"
+      } lg:pb-1.5 flex items-start gap-0`}
+    >
+      {/* 由左侧报告维度边缘引出的水平引导线 */}
+      <div
+        className="hidden lg:flex items-center w-6 shrink-0 mt-[18px] -mr-[2px]"
         aria-hidden="true"
-        className="hidden lg:block w-2 h-2 shrink-0 mt-[14.5px] -mr-[4.5px] rotate-45 bg-[#fcfcfb] border-l border-b border-[#d6dde8] z-10"
-      />
-      <div className="flex-1 min-w-0 border border-[#d6dde8] bg-[#fcfcfb] px-3.5 py-2">
-        <div className="text-[14px] font-bold text-[#1a365d] leading-[1.35]">{title}</div>
-        <div className="mt-0.5 text-[13px] font-medium text-[#141413] leading-[1.45]">{hint}</div>
+      >
+        <span className={`h-[1px] w-full ${lineBg}`} />
+      </div>
+
+      <div className="flex-1 min-w-0 relative flex items-start">
+        {/* 气泡左侧尖角 */}
+        <span
+          aria-hidden="true"
+          className={`hidden lg:block w-2 h-2 shrink-0 mt-[14.5px] -mr-[4.5px] rotate-45 ${bubbleBg} border-l border-b ${bubbleBorder} z-10`}
+        />
+        <div
+          className={`flex-1 min-w-0 border ${bubbleBorder} ${bubbleBg} px-3.5 ${
+            isAuto ? "py-1.5" : "py-2"
+          }`}
+        >
+          <div className="text-[14px] font-bold text-[#1a365d] leading-[1.35]">
+            {title}
+          </div>
+          <div className="mt-0.5 text-[13px] font-medium text-[#141413] leading-[1.45]">
+            {hint}
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 const DimensionTitleRow: React.FC<{
   index: string;
@@ -346,12 +369,17 @@ export const CloudShieldReportSection: React.FC<{
                 <span className="text-[#d6d3cc]" aria-hidden="true">|</span>
                 <span>
                   <span className="text-[#52504c] mr-1">综合风险</span>
-                  <span className="font-bold text-[#141413]">较高</span>
+                  <span className="font-bold text-[#141413]">300分</span>
+                  <span className="font-bold text-[#141413] ml-1.5">较高</span>
                 </span>
               </div>
             </div>
           </div>
-          <div className="hidden lg:block" aria-hidden="true" />
+          <MarginCallout
+            variant="auto"
+            title="综合风险评估"
+            hint="基于多维度数据风险模型，自动给出风险评估结果"
+          />
 
           {/* Row 1：01 基本信息 */}
           <div className="border-x border-[#d6d3cc] bg-[#fcfcfb] px-4 sm:px-5 pt-3 pb-2">
