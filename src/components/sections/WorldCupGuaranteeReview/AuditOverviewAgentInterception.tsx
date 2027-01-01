@@ -203,7 +203,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                 <BarChart
                   data={AGENT_QUARTERLY_DATA}
                   margin={{ top: 28, right: 12, left: 0, bottom: 4 }}
-                  barCategoryGap="28%"
+                  barCategoryGap="16%"
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={false} />
                   <XAxis
@@ -247,7 +247,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                     name="佣金（基础+额外）"
                     stackId="agent"
                     fill={chartColors.blue}
-                    barSize={46}
+                    maxBarSize={76}
                     isAnimationActive={false}
                   />
                   <Bar
@@ -255,7 +255,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                     name="人头费拦截"
                     stackId="agent"
                     fill={chartColors.ink}
-                    barSize={46}
+                    maxBarSize={76}
                     isAnimationActive={false}
                   />
                   <Bar
@@ -263,7 +263,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                     name="活动与存款类"
                     stackId="agent"
                     fill="#c7c4bc"
-                    barSize={46}
+                    maxBarSize={76}
                     isAnimationActive={false}
                   >
                     <LabelList

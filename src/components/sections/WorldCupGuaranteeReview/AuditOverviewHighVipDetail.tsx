@@ -159,7 +159,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                 <BarChart
                   data={VIP_CLIFF_SERIES}
                   margin={{ top: 28, right: 12, left: 4, bottom: 8 }}
-                  barCategoryGap="28%"
+                  barCategoryGap="16%"
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={false} />
                   <XAxis
@@ -184,7 +184,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                       "禁用人数",
                     ]}
                   />
-                  <Bar dataKey="people" name="禁用人数" isAnimationActive={false}>
+                  <Bar dataKey="people" name="禁用人数" maxBarSize={76} isAnimationActive={false}>
                     {VIP_CLIFF_SERIES.map((entry) => (
                       <Cell
                         key={entry.level}

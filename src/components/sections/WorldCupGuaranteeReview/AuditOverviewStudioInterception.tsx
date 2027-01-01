@@ -260,7 +260,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
               <BarChart
                 data={quarterlyChartData}
                 margin={{ top: 28, right: 12, left: 0, bottom: 4 }}
-                barCategoryGap="28%"
+                barCategoryGap="16%"
               >
                 <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={false} />
                 <XAxis
@@ -305,7 +305,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                   name="体育批量"
                   stackId="studio"
                   fill={chartColors.blue}
-                  barSize={46}
+                  maxBarSize={76}
                   isAnimationActive={false}
                 />
                 <Bar
@@ -313,7 +313,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                   name="真人批量"
                   stackId="studio"
                   fill={chartColors.ink}
-                  barSize={46}
+                  maxBarSize={76}
                   isAnimationActive={false}
                 />
                 <Bar
@@ -321,7 +321,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                   name="彩票/电子/电竞等"
                   stackId="studio"
                   fill="#c7c4bc"
-                  barSize={46}
+                  maxBarSize={76}
                   isAnimationActive={false}
                 >
                   <LabelList

@@ -344,6 +344,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart
                 data={quarterlyEffortData}
+                barCategoryGap="16%"
                 margin={{ top: 24, right: 56, left: 4, bottom: 16 }}
               >
                 <Customized component={EffortQuarterlyBackdrop} />
@@ -435,7 +436,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
               <Bar
                 yAxisId="vol"
                 dataKey="volume"
-                barSize={44}
+                maxBarSize={72}
                 radius={chartBarRadius.standard}
                 isAnimationActive={false}
                 label={({ x, y, width, value }: RechartsLabelProps) => {
@@ -595,7 +596,11 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
           <div>
             <div className="h-[440px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={quarterlyAmountData} margin={{ top: 36, right: 20, left: 4, bottom: 16 }}>
+              <BarChart
+                data={quarterlyAmountData}
+                barCategoryGap="16%"
+                margin={{ top: 36, right: 20, left: 4, bottom: 16 }}
+              >
                 <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
                 <XAxis
                   dataKey="quarter"
@@ -624,7 +629,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 <Bar
                   dataKey="amount"
                   radius={chartBarRadius.standard}
-                  barSize={54}
+                  maxBarSize={76}
                   isAnimationActive={false}
                   label={({ x, y, width, value }: RechartsLabelProps) => {
                     const numericValue = Number(value ?? 0);

@@ -365,7 +365,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
               <BarChart
                 data={quarterlyChartData}
                 margin={{ top: 28, right: 12, left: 0, bottom: 4 }}
-                barCategoryGap="28%"
+                barCategoryGap="16%"
               >
                 <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={false} />
                 <XAxis
@@ -410,7 +410,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                   name="批量打水"
                   stackId="sports"
                   fill={chartColors.blue}
-                  barSize={46}
+                  maxBarSize={76}
                   isAnimationActive={false}
                 />
                 <Bar
@@ -418,7 +418,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                   name="打负、租卖号"
                   stackId="sports"
                   fill={chartColors.ink}
-                  barSize={46}
+                  maxBarSize={76}
                   isAnimationActive={false}
                 />
                 <Bar
@@ -426,7 +426,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                   name="其他（含出货/快资讯）"
                   stackId="sports"
                   fill="#c7c4bc"
-                  barSize={46}
+                  maxBarSize={76}
                   isAnimationActive={false}
                 >
                   <LabelList

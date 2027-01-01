@@ -579,7 +579,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart
               data={trendData}
-              barSize={48}
+              barCategoryGap="16%"
               margin={{ top: 40, right: 18, left: 10, bottom: 18 }}
             >
               <defs>
@@ -656,6 +656,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 yAxisId="left"
                 dataKey="autoRate"
                 name="系统直出比例"
+                maxBarSize={72}
                 shape={renderCustomBar}
                 isAnimationActive={false}
               >

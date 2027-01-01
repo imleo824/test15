@@ -185,7 +185,7 @@ const HeadcountWaterfallChart: React.FC = () => {
   const yOf = (v: number) => chartBottom - (v / maxVal) * chartHeight;
   const ticks = [0, 150, 300, 450, 600];
   const slotWidth = (chartRight - chartLeft) / waterfallSteps.length;
-  const barWidth = 42;
+  const barWidth = 54;
   const q1CenterX = chartLeft + slotWidth * 0.5;
   const q4CenterX = chartLeft + slotWidth * 6.5;
 

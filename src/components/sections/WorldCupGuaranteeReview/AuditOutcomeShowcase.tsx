@@ -136,7 +136,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
 
           <div className="h-[220px] sm:h-[236px] w-full tabular-nums">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={amountChartData} margin={{ top: 24, right: 12, left: 0, bottom: 4 }} barCategoryGap="30%">
+              <BarChart data={amountChartData} margin={{ top: 24, right: 12, left: 0, bottom: 4 }} barCategoryGap="18%">
                 <CartesianGrid vertical={false} stroke={chartColors.grid} />
                 <XAxis
                   dataKey="label"
@@ -161,6 +161,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
                 <Bar
                   dataKey="total"
                   fill={PRIMARY_AMOUNT_COLOR}
+                  maxBarSize={92}
                   radius={chartBarRadius.standard}
                   isAnimationActive={false}
                 >
@@ -200,7 +201,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
 
           <div className="h-[220px] sm:h-[236px] w-full tabular-nums">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={peopleChartData} margin={{ top: 24, right: 12, left: 0, bottom: 4 }} barCategoryGap="30%">
+              <BarChart data={peopleChartData} margin={{ top: 24, right: 12, left: 0, bottom: 4 }} barCategoryGap="18%">
                 <CartesianGrid vertical={false} stroke={chartColors.grid} />
                 <XAxis
                   dataKey="label"
@@ -232,6 +233,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
                   dataKey="severe"
                   stackId="people"
                   fill={SEVERE_COLOR}
+                  maxBarSize={92}
                   radius={chartBarRadius.standard}
                   isAnimationActive={false}
                 />
@@ -239,6 +241,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
                   dataKey="discipline"
                   stackId="people"
                   fill={DISCIPLINE_COLOR}
+                  maxBarSize={92}
                   radius={chartBarRadius.standard}
                   isAnimationActive={false}
                 >

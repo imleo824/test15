@@ -326,7 +326,7 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart
           data={config.data}
-          barSize={32}
+          barCategoryGap="10%"
           margin={{ top: 46, right: 4, left: 2, bottom: 28 }}
         >
           <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
@@ -365,6 +365,7 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
             dataKey="amount"
             name="差错金额"
             fill={config.barColor}
+            maxBarSize={56}
             radius={chartBarRadius.standard}
             isAnimationActive={false}
           >
@@ -547,7 +548,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 divide-y divide-[#ebe8e1] lg:divide-y-0 lg:divide-x lg:divide-[#ebe8e1] pt-2">
         {panels.map((config) => (
-          <div key={config.key} className="lg:px-5 lg:first:pl-0 lg:last:pr-0">
+          <div key={config.key} className="lg:px-3.5 lg:first:pl-0 lg:last:pr-0">
             <DimensionComboPanel config={config} />
           </div>
         ))}
