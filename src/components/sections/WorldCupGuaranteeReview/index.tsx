@@ -16,7 +16,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 0.0 年度总结 */}
       <section id="section-0.0" className="report-chapter-block scroll-mt-20">
         <ChapterTitle
-          lead="先确立质效优先、系统主导、平台安全与规则留存理念，再结合全年指标检验成果。"
+          lead="先确立质效优先、系统主导、平台安全与资产沉淀，再结合全年指标检验成果。"
           meta="0.1 年初理念变化 · 0.2 目标完成情况"
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.86em] align-[0.04em] leading-none">0.0</span>年度总结
@@ -102,7 +102,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 5.0 年度计划 */}
       <section id="section-5.0" className="report-chapter-block report-lazy-section scroll-mt-20">
         <ChapterTitle
-          lead="三套基础框架已搭好，27 年沿质效优先、系统主导、平台安全与规则留存主线继续优化，持续迭代更新应对新风险。"
+          lead="三套基础框架已搭好，27 年沿质效优先、系统主导、平台安全与资产沉淀主线继续优化，持续迭代更新应对新风险。"
           meta="5.1 近期目标 · 5.2 长期目标"
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.86em] align-[0.04em] leading-none">5.0</span>年度计划

@@ -170,7 +170,7 @@ export const ReportCover: React.FC = () => {
           <div className="report-cover-title-block space-y-4">          
             <h1>{FA.reportTitle}</h1>
             <p className="report-pull-quote text-[16px] sm:text-[18px] text-[#52504c] max-w-[38rem] pt-1">
-              围绕质效优先、系统主导、平台安全与规则留存，完整复盘全年治理成效与 27 年规划。
+              围绕质效优先、系统主导、平台安全与资产沉淀，完整复盘全年治理成效与 27 年规划。
             </p>
           </div>
 
