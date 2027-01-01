@@ -254,7 +254,7 @@ const CoverageStatusIcon: React.FC<{ status: CoverageStatus; size?: number }> = 
       </svg>
     );
   }
-  return <span className="text-[14px] text-[#b4afa6] select-none">—</span>;
+  return <span className="text-[14px] text-[#c7c4bc] select-none">—</span>;
 };
 
 const MatrixLegend: React.FC = () => (
@@ -266,19 +266,19 @@ const MatrixLegend: React.FC = () => (
       <span>成熟</span>
     </span>
     <span className="inline-flex items-center gap-1.5 text-[#45648e]">
-      <span className="inline-flex h-[18px] w-[18px] items-center justify-center bg-[#f5f8fc] border border-[#9cb0ca] text-[#45648e]">
+      <span className="inline-flex h-[18px] w-[18px] items-center justify-center bg-[#f6f8fb] border border-[#9cb0ca] text-[#45648e]">
         <CoverageStatusIcon status={1} size={13} />
       </span>
       <span>可优</span>
     </span>
     <span className="inline-flex items-center gap-1.5 text-[#52504c]">
-      <span className="inline-flex h-[18px] w-[18px] items-center justify-center bg-[#fcfcfb] border border-dashed border-[#8a867e] text-[#52504c]">
+      <span className="inline-flex h-[18px] w-[18px] items-center justify-center bg-[#fcfcfb] border border-dashed border-[#78736a] text-[#52504c]">
         <CoverageStatusIcon status="pending" size={12} />
       </span>
       <span>待增</span>
     </span>
-    <span className="inline-flex items-center gap-1.5 text-[#736f68]">
-      <span className="text-[#b4afa6]">—</span>
+    <span className="inline-flex items-center gap-1.5 text-[#66635e]">
+      <span className="text-[#c7c4bc]">—</span>
       <span>暂不涉及</span>
     </span>
   </div>
@@ -288,7 +288,7 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
   if (status === "none") {
     return (
       <div
-        className="h-full w-full flex items-center justify-center text-[#b4afa6]"
+        className="h-full w-full flex items-center justify-center text-[#c7c4bc]"
         title="暂不涉及"
         aria-label="暂不涉及"
       >
@@ -302,7 +302,7 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
       <div
         title="待增"
         aria-label="待增"
-        className="h-full w-full bg-[#fcfcfb] border border-dashed border-[#8a867e] text-[#52504c] flex items-center justify-center px-1"
+        className="h-full w-full bg-[#fcfcfb] border border-dashed border-[#78736a] text-[#52504c] flex items-center justify-center px-1"
       >
         <CoverageStatusIcon status="pending" size={isPillar ? 22 : 16} />
       </div>
@@ -315,7 +315,7 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
       <div
         title={label}
         aria-label={label}
-        className="h-full w-full bg-[#f5f8fc] border border-[#9cb0ca] text-[#45648e] flex items-center justify-center"
+        className="h-full w-full bg-[#f6f8fb] border border-[#9cb0ca] text-[#45648e] flex items-center justify-center"
       >
         <CoverageStatusIcon status={1} size={isPillar ? 24 : 18} />
       </div>
@@ -386,11 +386,11 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
             <h5 className="report-exhibit-title">
-              风控规则能力覆盖矩阵
+              系统审核能力矩阵
             </h5>
           </div>
           <div className="report-thesis-rule space-y-2.5">
-            <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+            <p>
               {highlightNumbers(
                 "规则矩阵[[覆盖面较完整]]，多项校验叠加后，常见套利手法[[较难绕过系统审核]]。"
               )}
@@ -425,7 +425,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             </span>
             <MatrixLegend />
           </div>
-          <ReportTableFrame className="border-t border-t-[#141413] border-b border-b-[#141413] py-3.5">
+          <ReportTableFrame scrollHint wide ariaLabel="云盾维度覆盖矩阵" className="border-t border-t-[#141413] border-b border-b-[#141413] py-3.5">
           <table className="w-full min-w-[1080px] border-collapse table-fixed tabular-nums">
             <colgroup>
               <col className="w-[92px]" />

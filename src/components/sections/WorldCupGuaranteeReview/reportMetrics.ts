@@ -105,7 +105,7 @@ export const SECURITY_METRICS = {
   disciplinePeople: 176,
 } as const;
 
-export interface AuditQuarterDatum {
+interface AuditQuarterDatum {
   quarter: "Q1" | "Q2" | "Q3" | "Q4";
   label: string;
   severePeople: number;

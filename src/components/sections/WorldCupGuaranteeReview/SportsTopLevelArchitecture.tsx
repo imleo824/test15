@@ -80,7 +80,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             {/* ==================== 第一步：01 预警上标 (x=24..148, cy=188) ==================== */}
             <g>
               <rect x="24" y="142" width="124" height="92" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <text x="86" y="174" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <text x="86" y="174" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 01
               </text>
               <text x="86" y="198" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
@@ -101,7 +101,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               <text x="259" y="172" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 02 C 端本地策略
               </text>
-              <text x="259" y="196" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="259" y="196" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 13 条规则 · 同局关联
               </text>
               <text x="259" y="218" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
@@ -122,7 +122,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               <text x="458" y="172" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 03 B 端风控策略
               </text>
-              <text x="458" y="196" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="458" y="196" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 百家赔 · 卡危险球
               </text>
               <text x="458" y="218" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
@@ -186,7 +186,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             </text>
             <g>
               <rect x="720" y="275" width="124" height="50" fill="#fcfcfb" stroke="#c7c4bc" strokeWidth="1" />
-              <text x="782" y="297" textAnchor="middle" fill="#262523" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <text x="782" y="297" textAnchor="middle" fill="#262523" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 常规风控组
               </text>
               <text x="782" y="315" textAnchor="middle" fill="#66635e" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
@@ -209,7 +209,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
               </text>
               <circle cx="904" cy="190" r="5.5" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
               <path d="M 896 204 C 896 198, 912 198, 912 204" fill="none" stroke="#141413" strokeWidth="1" strokeLinecap="round" />
-              <text x="958" y="197" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="958" y="197" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 体育专审组
               </text>
               <text x="946" y="219" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
@@ -234,7 +234,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             {/* ==================== 终局节点：通过 & 拒绝 (x=1052..1336，与下方 06 右缘对齐) ==================== */}
             <g>
               <rect x="1052" y="42" width="284" height="62" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-              <text x="1194" y="69" textAnchor="middle" fill="#1a365d" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1194" y="69" textAnchor="middle" fill="#1a365d" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 通过
               </text>
               <text x="1194" y="90" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
@@ -244,7 +244,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
 
             <g>
               <rect x="1052" y="254" width="284" height="66" fill="#fcfcfb" stroke="#141413" strokeWidth="1.75" />
-              <text x="1194" y="282" textAnchor="middle" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1194" y="282" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 拒绝
               </text>
               <text x="1194" y="304" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
@@ -273,16 +273,16 @@ export const SportsTopLevelArchitecture: React.FC = () => {
 
             <g>
               <rect x="24" y="352" width="1312" height="62" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <text x="46" y="388" textAnchor="start" fill="#1a365d" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="46" y="388" textAnchor="start" fill="#1a365d" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 06 操盘复盘
               </text>
               <text x="156" y="388" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 早盘/滚球抽水 8/10 对接 · 定期复查误拦与漏拦体育单
               </text>
-              <text x="556" y="388" textAnchor="start" fill="#52504c" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="556" y="388" textAnchor="start" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 → 核验百家赔差与危险球延迟窗口
               </text>
-              <text x="828" y="388" textAnchor="start" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <text x="828" y="388" textAnchor="start" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 → 迭代 01–03 预警及 C/B 端策略
               </text>
             </g>
@@ -292,23 +292,23 @@ export const SportsTopLevelArchitecture: React.FC = () => {
         {/* 移动端 / 平板端：01–06 体育 C+B 纵向细线流程清单 */}
         <div className="lg:hidden divide-y divide-[#ebe8e1]">
           <div className="py-3.5">
-            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">01 预警上标</div>
-            <div className="text-[15.5px] font-bold text-[#141413] mt-1">赛前 5/3/1h 盘口预警 · 提款前自动打标</div>
+            <div className="text-[14px] font-semibold text-[#1a365d] tabular-nums">01 预警上标</div>
+            <div className="text-[16px] font-bold text-[#141413] mt-1">赛前 5/3/1h 盘口预警 · 提款前自动打标</div>
           </div>
 
           <div className="py-3.5">
-            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">02 C 端本地策略</div>
-            <div className="text-[15.5px] font-bold text-[#141413] mt-1">13 条体育规则 · 跨站同局关联排查</div>
+            <div className="text-[14px] font-semibold text-[#1a365d] tabular-nums">02 C 端本地策略</div>
+            <div className="text-[16px] font-bold text-[#141413] mt-1">13 条体育规则 · 跨站同局关联排查</div>
           </div>
 
           <div className="py-3.5">
-            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">03 B 端风控策略</div>
-            <div className="text-[15.5px] font-bold text-[#141413] mt-1">B 端直连 + 百家赔（3–5s）· 卡危险球延迟匹配</div>
+            <div className="text-[14px] font-semibold text-[#1a365d] tabular-nums">03 B 端风控策略</div>
+            <div className="text-[16px] font-bold text-[#141413] mt-1">B 端直连 + 百家赔（3–5s）· 卡危险球延迟匹配</div>
           </div>
 
           <div className="py-3.5 space-y-2">
-            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">综合判断 → 派单策略 → 04 体育专审</div>
-            <div className="grid grid-cols-2 gap-3 text-[14.5px]">
+            <div className="text-[14px] font-semibold text-[#1a365d] tabular-nums">综合判断 → 派单策略 → 04 体育专审</div>
+            <div className="grid grid-cols-2 gap-3 text-[15px]">
               <div>
                 <span className="text-[#52504c]">未触发</span>
                 <div className="font-bold text-[#1a365d] mt-0.5">→ 低风险体验直放</div>
@@ -320,7 +320,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:gap-x-8 divide-[#ebe8e1] text-[14.5px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:gap-x-8 divide-[#ebe8e1] text-[15px]">
             <div className="py-3.5 space-y-1">
               <div className="font-bold text-[#1a365d]">05 分级处置</div>
               <div className="text-[#141413] font-semibold">通过：正常放行</div>

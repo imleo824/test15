@@ -115,7 +115,7 @@ const renderQuarterAxisTick = ({ x, y, payload }: RechartsAxisTickProps) => {
         dy={18}
         textAnchor="middle"
         fill={isQ4 ? "#1a365d" : "#262523"}
-        fontSize={13.5}
+        fontSize={13}
         fontWeight={isQ4 ? 700 : 600}
         fontFamily="var(--font-sans, sans-serif)"
       >
@@ -204,7 +204,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       />
       {/* 批量作弊治理主旨与三项阶段要点（对标代理专项与体育专项结构） */}
       <div className="report-thesis-rule space-y-3">
-        <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+        <p>
           {highlightNumbers(
             "批量作弊治理重点关注[[体育与真人集群套利]]，全年呈「[[Q3 冲高、Q4 回落]]」走势——跨站显隐关联上线后，可在提款前自动识别并拦截集群风险。"
           )}
@@ -384,7 +384,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                       </span>
                     </span>
                   </div>
-                  <div className="h-2 w-full bg-[#eeebe4]">
+                  <div className="h-2 w-full bg-[#ebe8e1]">
                     <div
                       className={`h-full ${barColor}`}
                       style={{ width: `${Math.max(cat.share, 1.5)}%` }}
@@ -405,8 +405,8 @@ export const AuditOverviewStudioInterception: React.FC = () => {
         />
 
         <div>
-          <ReportTableFrame scrollHint>
-            <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
+          <ReportTableFrame scrollHint wide ariaLabel="批量刷子拦截季度明细表">
+            <table className="w-full report-data-table border-collapse whitespace-nowrap">
               <thead>
                 <tr className="font-semibold text-[#141413]">
                   <th rowSpan={2} className="report-sticky-col py-2.5 pl-0 pr-3 text-left">季度</th>
@@ -417,7 +417,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                     </th>
                   ))}
                 </tr>
-                <tr className="text-[#52504c] font-medium text-[13.5px]">
+                <tr className="text-[#52504c] font-medium text-[13px]">
                   {STUDIO_CATEGORIES.map((cat, idx) => (
                     <React.Fragment key={cat.key}>
                       <th className="px-1.5 py-1.5 text-right">金额</th>
@@ -519,7 +519,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
         {/* 附表 2：分站点 × 分类明细（支持 Q1–Q4 累计及单季切换） */}
         <div className="space-y-3 pt-2">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <span className="text-[14.5px] font-bold text-[#141413] tabular-nums">
+            <span className="text-[15px] font-bold text-[#141413] tabular-nums">
               分站点 × 分类拦截明细
             </span>
             <InterceptionPeriodTabs
@@ -530,8 +530,8 @@ export const AuditOverviewStudioInterception: React.FC = () => {
             />
           </div>
 
-          <ReportTableFrame scrollHint>
-            <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
+          <ReportTableFrame scrollHint wide ariaLabel="批量刷子站点明细表">
+            <table className="w-full report-data-table border-collapse whitespace-nowrap">
               <thead>
                 <tr className="font-semibold text-[#141413]">
                   <th rowSpan={2} className="report-sticky-col py-2.5 pl-0 pr-3 text-left">站点</th>
@@ -542,7 +542,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                     </th>
                   ))}
                 </tr>
-                <tr className="text-[#52504c] font-medium text-[13.5px]">
+                <tr className="text-[#52504c] font-medium text-[13px]">
                   <th className="px-1.5 py-1.5 text-right text-[#141413]">金额</th>
                   <th className="pl-1.5 pr-4 py-1.5 text-right text-[#141413]">占比</th>
                   {STUDIO_CATEGORIES.map((cat, idx) => (

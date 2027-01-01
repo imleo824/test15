@@ -1,4 +1,4 @@
-export interface ReportConfig {
+interface ReportConfig {
   navTitle: string;
   reportTitle: string;
   pageTitle: string;

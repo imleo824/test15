@@ -63,7 +63,7 @@ export const SecurityUpgradeSection: React.FC = () => {
       />
 
       <div className="report-thesis-rule">
-        <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal tabular-nums">
+        <p className="tabular-nums">
           {highlightNumbers(
             "混放隔离、入口归拢、权限清理与[[半脱敏完全隐藏（4 项）已上线]]；跨系统标准统一（1 项）开发中。"
           )}
@@ -95,7 +95,7 @@ export const SecurityUpgradeSection: React.FC = () => {
                   <span className="hidden lg:inline text-[13px] font-semibold text-[#66635e] tabular-nums">
                     {item.code}
                   </span>
-                  <div className="text-[14.5px] font-bold text-[#141413]">
+                  <div className="text-[15px] font-bold text-[#141413]">
                     <span className="lg:hidden text-[13px] font-semibold text-[#66635e] mr-1.5 tabular-nums">
                       {item.code}
                     </span>
@@ -125,7 +125,7 @@ export const SecurityUpgradeSection: React.FC = () => {
                 </div>
 
                 {/* 原存风险 */}
-                <p className="text-[13.5px] text-[#52504c] leading-[1.65]">
+                <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.65]">
                   <span className="font-semibold text-[#66635e] lg:hidden mr-1">
                     原存风险：
                   </span>
@@ -133,7 +133,7 @@ export const SecurityUpgradeSection: React.FC = () => {
                 </p>
 
                 {/* 治理措施 */}
-                <p className="text-[13.5px] text-[#262523] leading-[1.65]">
+                <p className="text-[14px] sm:text-[15px] text-[#262523] leading-[1.65]">
                   <span className="font-semibold text-[#1a365d] lg:hidden mr-1">
                     治理措施：
                   </span>

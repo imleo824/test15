@@ -159,10 +159,10 @@ export const AgentCloudShieldSection: React.FC = () => {
                   stroke="#1a365d"
                   strokeWidth="1"
                 />
-                <text x="748" y="141" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <text x="748" y="141" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   机审人审
                 </text>
-                <text x="748" y="159" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <text x="748" y="159" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   逐单比对
                 </text>
               </g>
@@ -176,7 +176,7 @@ export const AgentCloudShieldSection: React.FC = () => {
 
               <g>
                 <rect x="876" y="20" width="212" height="66" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-                <text x="982" y="48" textAnchor="middle" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                <text x="982" y="48" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   佣金审核通过
                 </text>
                 <text x="982" y="70" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
@@ -198,10 +198,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 </text>
                 <text x="982" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   人工复审
-                </text>
-                <text x="982" y="178" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-                  高危放行 → 独立复审
-                </text>
+                </text>              
               </g>
 
               {/* 04 人工复审 -> 稽查组 */}
@@ -235,7 +232,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 <text x="224" y="295" textAnchor="start" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   比对偏差样本用于特征调优 → 持续校准 01 规则权重与特征维度
                 </text>
-                <text x="752" y="295" textAnchor="start" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+                <text x="752" y="295" textAnchor="start" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                   → 01 准确度对齐人工后启用 04 人工复审
                 </text>
               </g>
@@ -243,7 +240,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           </div>
 
           {/* 移动端 / 平板端纵向流程图 */}
-          <div className="lg:hidden bg-[#fcfcfb] divide-y divide-[#eeebe4] text-[14px]">
+          <div className="lg:hidden bg-[#fcfcfb] divide-y divide-[#ebe8e1] text-[14px]">
             {processRows.map((row) => {
               const st = STATUS_STYLE[row.status];
               return (
@@ -264,11 +261,11 @@ export const AgentCloudShieldSection: React.FC = () => {
         </div>
 
         {/* 逐环节对照总表 */}
-        <ReportTableFrame>
-          <table className="report-standard-table report-standard-table--compact report-standard-table--dense w-full text-left border-collapse min-w-[960px] text-[14.5px]">
+        <ReportTableFrame scrollHint wide ariaLabel="代理云盾逐环节对照表">
+          <table className="report-standard-table report-standard-table--compact report-standard-table--dense w-full text-left border-collapse min-w-[960px]">
             <thead>
               <tr>
-                <th className="w-[11%] whitespace-nowrap">环节</th>
+                <th className="report-sticky-col w-[11%] whitespace-nowrap">环节</th>
                 <th className="w-[6%] whitespace-nowrap">状态</th>
                 <th className="w-[7%] whitespace-nowrap">进度</th>
                 <th className="w-[34%] whitespace-nowrap">原来做法</th>
@@ -278,8 +275,8 @@ export const AgentCloudShieldSection: React.FC = () => {
             <tbody className="tabular-nums">
               {processRows.map((row) => (
                 <tr key={row.step}>
-                  <td className="align-middle font-bold text-[#141413] whitespace-nowrap">
-                    <span className="text-[#1a365d] font-semibold text-[13.5px] mr-1.5">
+                  <td className="report-sticky-col align-middle font-bold text-[#141413] whitespace-nowrap">
+                    <span className="text-[#1a365d] font-semibold text-[14px] mr-1.5">
                       {row.step}
                     </span>
                     {row.stage}
@@ -372,7 +369,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               </div>
             </div>
             <div className="report-thesis-rule">
-              <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+              <p>
                 {highlightNumbers(
                   "[[五项基础维度已上线]]，可自动识别业绩刷子；与人工规则对齐及隐蔽打负建模仍在优化。"
                 )}
@@ -407,11 +404,11 @@ export const AgentCloudShieldSection: React.FC = () => {
                             >
                               {col.step}
                             </span>
-                            <span className="text-[15.5px] font-bold text-[#141413]">
+                            <span className="text-[16px] font-bold text-[#141413]">
                               {col.title}
                             </span>
                           </div>
-                          <p className="text-[13px] text-[#52504c] leading-[1.55]">
+                          <p className="text-[14px] text-[#262523] leading-[1.6]">
                             {highlightNumbers(col.desc)}
                           </p>
                         </div>
@@ -422,7 +419,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                           className={`w-[38px] h-[38px] shrink-0 flex items-center justify-center border ${
                             isSupported
                               ? "bg-[#1a365d] border-[#1a365d] text-[#fcfcfb]"
-                              : "bg-[#f5f8fc] border-[#9cb0ca] text-[#45648e]"
+                              : "bg-[#f6f8fb] border-[#9cb0ca] text-[#45648e]"
                           }`}
                         >
                           <AgentHarveyBall status={col.status} size={18} />
@@ -521,7 +518,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                             {item.supportState}
                           </span>
                         </div>
-                        <p className="text-[13.5px] text-[#52504c] leading-[1.64]">
+                        <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.64]">
                           {highlightNumbers(item.desc)}
                         </p>
                       </div>
@@ -736,7 +733,7 @@ export const AgentCloudShieldSection: React.FC = () => {
 
             <div className="space-y-3">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="text-[14.5px] font-bold text-[#141413]">
+                <span className="text-[15px] font-bold text-[#141413]">
                   三类重点研究场景
                 </span>
                 <span className="text-[13px] text-[#66635e]">
@@ -800,11 +797,11 @@ export const AgentCloudShieldSection: React.FC = () => {
             <div className="space-y-3 tabular-nums">
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-[14.5px] font-bold text-[#141413]">
+                  <span className="text-[15px] font-bold text-[#141413]">
                     打负识别模型
                   </span>              
                 </div>
-                <p className="text-[13.5px] text-[#52504c] leading-[1.64]">
+                <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.64]">
                   {highlightNumbers(
                     "隐蔽打负难凭单一指标定性，需联动历史佣金、成员结构、成员关联、成员对打与代理成员关联[[五项指标交叉核对]]，避免误伤正常代理；高度可疑代理[[转入人工专查]]，按核查结果校准权重与阈值，达标后纳入日常预警。"
                   )}
@@ -820,7 +817,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 </div>
 
                 <div className="flex flex-col justify-center lg:pl-7">
-                  <div className="divide-y divide-[#eeebe4]">
+                  <div className="divide-y divide-[#ebe8e1]">
                     {negativePlayDimensions.map((dim) => (
                       <div
                         key={dim.step}
@@ -830,14 +827,14 @@ export const AgentCloudShieldSection: React.FC = () => {
                           <span className="text-[#1a365d] font-semibold text-[13px]">
                             {dim.step}
                           </span>
-                          <span className="text-[14.5px] font-bold text-[#141413]">
+                          <span className="text-[15px] font-bold text-[#141413]">
                             {dim.title}
                           </span>
                           <span className="text-[13px] text-[#66635e]">
                             · {dim.role}
                           </span>
                         </div>
-                        <p className="text-[13.5px] text-[#52504c] leading-[1.6]">
+                        <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.6]">
                           {highlightNumbers(dim.desc)}
                         </p>
                       </div>

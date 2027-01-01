@@ -33,7 +33,7 @@ const riskObservationRows: RiskObservationRow[] = [
     observation:
       "受外部政策、舆论及虚拟币交易、周边服务严管制约，**行业纯新增客户拓展难度上升**，进件占比相对有限。",
     potentialImpact:
-      "外部纯拉新**增长与回暖节奏不确定**，短期获客成本偏高。",
+      "外部纯拉新**增长与回暖节奏不确定**，短期获客成本偏高、投入产出比承压，**短期较难支撑规模化增量**。",
   },
   {
     groupId: "revenue",
@@ -66,7 +66,7 @@ const riskObservationRows: RiskObservationRow[] = [
     observation:
       "日常审核中常见老客在多站点间**反复开号、跨站领优惠**，部分涉及套利。",
     potentialImpact:
-      "此类流转**对集团净新增收入具有不确定性**，同时重复消耗活动预算与提成成本，并增加审核负荷。",
+      "此类流转**对集团净新增收入具有不确定性**，同时重复消耗活动预算与业绩成本，并增加审核负荷。",
   },
   {
     groupId: "cost",
@@ -158,7 +158,7 @@ const relayStations = [
   },
   {
     step: "03",
-    role: "客服 / 维护",
+    role: "客服 / 维护 / 代理",
     action: "安抚沟通 · 转传核实",
     boxX: 402,
     fill: "#fcfcfb",
@@ -314,11 +314,15 @@ export const BreakthroughDiscussionSection: React.FC = () => {
           </div>
 
           {/* 桌面端：四列分组矩阵（关联角色作为标签并入观察维度列） */}
-          <div className="hidden md:block overflow-x-auto">
-            <table className="w-full min-w-[880px] border-collapse text-left text-[14.5px] tabular-nums">
-              <thead>
-                <tr className="border-b border-[#141413] text-[13px] font-semibold text-[#52504c]">
-                  <th className="py-3 pl-0 pr-3 w-[10%] whitespace-nowrap">观察维度</th>
+          <div className="hidden md:block">
+            <div className="report-table-hint" aria-hidden="true">
+              <span>可左右滑动查看完整列 →</span>
+            </div>
+            <div role="region" aria-label="潜在风险观察矩阵" tabIndex={0} className="report-table-frame overflow-x-auto overscroll-x-contain">
+              <table className="report-standard-table report-standard-table--compact w-full min-w-[880px] border-collapse text-left tabular-nums">
+                <thead>
+                  <tr>
+                    <th className="report-sticky-col w-[10%] whitespace-nowrap">观察维度</th>
                   <th className="py-3 px-3 w-[16%]">细分维度</th>
                   <th className="py-3 px-4 w-[36%]">现象说明</th>
                   <th className="py-3 pl-4 pr-0 w-[38%]">潜在影响</th>
@@ -398,8 +402,9 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                     </tr>
                   );
                 })}
-              </tbody>
-            </table>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           {/* 移动端：按收入、成本、经营损失分组纵向展示，免去横向滚动 */}
@@ -468,71 +473,70 @@ export const BreakthroughDiscussionSection: React.FC = () => {
         </div>
       </div>
 
-      {/* 独立承上启下引论带：Booktabs 上下细线，去除闭合蓝底盒子 */}
-      <div className="my-1 border-t border-t-[#1a365d] border-b border-b-[#d6d3cc] py-5 space-y-4">
-        <p className="max-w-[54rem] text-[16px] sm:text-[17.5px] font-bold text-[#141413] leading-[1.62]">
-          业务增量与回暖周期均具有不确定性，但成本是刚性且持续的——针对成本做出合理优化，就能及时兑现实际价值。因此，长期有效的方式是
-          <span className="text-[#1a365d]">先聚焦降本增效，同步等待市场回暖</span>。
-        </p>
-        <ReportBubbleList
-          items={[
-            {
-              code: "01",
-              label: "流程冗余",
-              tone: "accent",
-              content: (
-                <>
-                  内部本身存在较多<strong className="font-semibold text-[#141413]">冗余业务流程</strong>，具备优化空间。
-                </>
-              ),
-            },
-            {
-              code: "02",
-              label: "人效对比",
-              tone: "accent",
-              content: (
-                <>
-                  行业横向对比看，整体<strong className="font-semibold text-[#141413]">人效水平</strong>具有提升空间。
-                </>
-              ),
-            },
-            {
-              code: "03",
-              label: "工作形态",
-              tone: "accent",
-              content: (
-                <>
-                  客观看，未来工作形式可能趋向
-                  <strong className="font-semibold text-[#141413]">分散、远程或阶段性切换</strong>
-                  ；若人员规模依然偏大，不仅带来
-                  <strong className="font-semibold text-[#141413]">较高综合成本与运行风险</strong>，也对
-                  <strong className="font-semibold text-[#141413]">组织管理能力提出更高要求</strong>。
-                </>
-              ),
-            },
-          ]}
-        />
-      </div>
-
-      {/* 6.2 应对思路（第二视觉中心：双向沟通链路图 ＋ 轻量结论与评估模块） */}
+      {/* 6.2 切入方向（降本增效引论 ＋ 典型业务情景 · 多角色链路上的信息往返） */}
       <div id="section-6.2" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="6.2 应对思路"
+          title="6.2 切入方向"
           rightContent={<SectionTrail nodes={BREAKTHROUGH_DISCUSSION_NODES} currentIndex={1} />}
         />
 
+        {/* 切入方向引论带：顶部普鲁士蓝细线收束（底部由 ReportBubbleList 单线收口，避免重线） */}
+        <div className="my-1 border-t border-t-[#1a365d] pt-5 pb-2 space-y-4">
+          <div className="report-thesis-rule">
+            <p>
+              业务增量与回暖周期均具有不确定性，但成本是刚性且持续的——针对成本做出合理优化来提升组织效率，可及时兑现实际价值。因此，长期有效的方式是
+              <strong className="font-semibold text-[#1a365d]">先聚焦降本增效，同步等待市场回暖</strong>。
+            </p>
+          </div>
+          <ReportBubbleList
+            items={[
+              {
+                code: "01",
+                label: "流程冗余",
+                tone: "accent",
+                content: (
+                  <>
+                    内部本身存在较多<strong className="font-semibold text-[#141413]">冗余业务流程</strong>，具备优化空间。
+                  </>
+                ),
+              },
+              {
+                code: "02",
+                label: "人效对比",
+                tone: "accent",
+                content: (
+                  <>
+                    行业横向对比看，整体<strong className="font-semibold text-[#141413]">人效水平</strong>具有提升空间。
+                  </>
+                ),
+              },
+              {
+                code: "03",
+                label: "组织形态",
+                tone: "accent",
+                content: (
+                  <>
+                    客观看，未来组织形式可能趋向
+                    <strong className="font-semibold text-[#141413]">分散、远程或阶段性切换</strong>
+                    ；若人员规模依然偏大，不仅带来
+                    <strong className="font-semibold text-[#141413]">较高综合成本与运行风险</strong>，也对
+                    <strong className="font-semibold text-[#141413]">组织管理能力提出更高要求</strong>。
+                  </>
+                ),
+              },
+            ]}
+          />
+        </div>
+
         {/* 视觉中心二：典型情景（双向链路图）＋ 观察导语 */}
-        <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] bg-[#fcfcfb] divide-y divide-[#d6d3cc]">
+        <div className="border-b border-b-[#d6d3cc] bg-[#fcfcfb] divide-y divide-[#d6d3cc]">
           <div className="py-4 sm:py-5 space-y-2">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="text-[14px] font-bold text-[#141413]">
+              <span className="text-[16px] font-bold text-[#141413] tracking-tight">
                 典型业务情景 · 多角色链路上的信息往返
               </span>
-              <span className="text-[13px] text-[#52504c]">
-                典型情景示意，实际路径因事项而异
-              </span>
             </div>
-            <p className="text-[13.5px] text-[#52504c] leading-[1.68]">
+            <p className="text-[14px] sm:text-[15px] text-[#262523] leading-[1.7]">
               <span className="font-semibold text-[#1a365d] mr-1">观察：</span>
               {highlightNumbers(
                 "实际运行中，不少表面看似合理的规则为了跑通流程，常牵动前中后台一起配合，最后变成**数十至百人围绕同一规则来回衔接**。若规则本身**没有正向收益甚至亏本**，先该问它该不该存在——删掉无增益规则或精简前置步骤后，下游配套与沟通人力也能同步减下来。"
@@ -541,10 +545,9 @@ export const BreakthroughDiscussionSection: React.FC = () => {
           </div>
 
           <div className="py-5 space-y-4">
-
-            {/* 桌面端：高精度矢量链路（严格对齐下方 5 列 HTML 栏目：col 16.25% + gap 4.6875%） */}
-            <div className="hidden lg:block space-y-2">
-              <div className="flex items-center justify-end gap-5 text-[13px] text-[#52504c]">
+            <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-[13px] text-[#52504c]">
+              <span>典型情景示意，实际路径因事项而异</span>
+              <div className="hidden lg:flex items-center gap-5">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="inline-block w-4 h-[2.5px] bg-[#141413]" />
                   去 · 逐级转呈
@@ -554,6 +557,10 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                   回 · 逐级反馈
                 </span>
               </div>
+            </div>
+
+            {/* 桌面端：高精度矢量链路（严格对齐下方 5 列 HTML 栏目：col 16.25% + gap 4.6875%） */}
+            <div className="hidden lg:block space-y-2">
               <svg
                 viewBox="-1 0 962 178"
                 className="w-full h-auto block select-none"
@@ -619,7 +626,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                       x={st.boxX + 14}
                       y={75}
                       fill={st.textColor}
-                      fontSize="14.5"
+                      fontSize="14"
                       fontWeight="700"
                       fontFamily="var(--font-sans, sans-serif)"
                     >
@@ -689,13 +696,13 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                     }`}
                   >
                     <div
-                      className={`text-[13px] font-semibold leading-snug ${
+                      className={`text-[14px] font-semibold leading-snug ${
                         st.accent ? "text-[#1a365d]" : "text-[#141413]"
                       }`}
                     >
                       {st.problemTitle}
                     </div>
-                    <p className="text-[13px] text-[#52504c] leading-[1.6]">
+                    <p className="text-[14px] text-[#262523] leading-[1.62]">
                       {highlightNumbers(st.problem)}
                     </p>
                   </div>
@@ -728,7 +735,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                         </span>
                         <span className="text-[13px] text-[#52504c]">{st.action}</span>
                       </div>
-                      <div className="pt-1.5 border-t border-[#ebe8e1] text-[13px] leading-[1.58]">
+                      <div className="pt-1.5 border-t border-[#ebe8e1] text-[14px] leading-[1.6]">
                         <span
                           className={`font-bold mr-1.5 ${
                             st.accent ? "text-[#1a365d]" : "text-[#141413]"
@@ -736,7 +743,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                         >
                           {st.problemTitle}：
                         </span>
-                        <span className="text-[#52504c]">{st.problem}</span>
+                        <span className="text-[#262523]">{st.problem}</span>
                       </div>
                     </div>
 
@@ -786,23 +793,26 @@ export const BreakthroughDiscussionSection: React.FC = () => {
 
           </div>
         </div>
+      </div>
 
-        {/* 并列模块二：优化评估框架（职能侧四级优先级规则 ＋ 讨论依据三项风控经验例证） */}
+      {/* 6.3 应对思路（职能侧四级优先级规则 ＋ 讨论依据三项风控经验例证） */}
+      <div id="section-6.3" className="report-module-stack scroll-mt-18">
+        <ReportSectionHeader
+          title="6.3 应对思路"
+          rightContent={<SectionTrail nodes={BREAKTHROUGH_DISCUSSION_NODES} currentIndex={2} />}
+        />
+
+        <div className="report-thesis-rule">
+          <p>
+            {highlightNumbers(
+              "先梳理高沟通流程，再结合**合规与损益**判定规则存废；确需保留的按下列四级优先级**依序评估处置方式**，仅前三级均无法覆盖时才落入**依赖人工**兜底，并选取成熟场景**小步试行迭代**。"
+            )}
+          </p>
+        </div>
+
+        {/* 并列模块：优化评估框架（职能侧四级优先级规则 ＋ 讨论依据三项风控经验例证） */}
         <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] bg-[#fcfcfb] divide-y divide-[#d6d3cc]">
           <div className="py-4 sm:py-5 space-y-4">
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="text-[14px] font-bold text-[#141413]">
-                  职能侧处理优先级规则 · 依序评估，最差才落入人工
-                </span>
-              </div>
-              <p className="text-[13.5px] text-[#52504c] leading-[1.68]">
-                {highlightNumbers(
-                  "先梳理高沟通流程，再结合**合规与损益**判定规则存废；确需保留的按下列四级优先级**依序评估处置方式**，仅前三级均无法覆盖时才落入**依赖人工**兜底，并选取成熟场景**小步试行迭代**。"
-                )}
-              </p>
-            </div>
-
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] gap-y-1.5 lg:gap-x-2.5 lg:gap-y-0 items-stretch tabular-nums">
               {evaluationPriorityRules.map((rule, idx) => {
                 const isBest = rule.tone === "best";
@@ -898,7 +908,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                 {discussionQuestions.map((item, idx) => (
                   <div
                     key={item.code}
-                    className={`flex flex-col gap-2.5 text-[13.5px] leading-[1.62] ${
+                    className={`flex flex-col gap-2.5 text-[14px] sm:text-[15px] leading-[1.62] ${
                       idx === 0
                         ? "pb-5 lg:pb-0 lg:pr-6"
                         : idx === 1

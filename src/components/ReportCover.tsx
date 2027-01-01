@@ -99,7 +99,8 @@ export const TOC_CHAPTERS: TocChapter[] = [
     href: "#section-6.0",
     items: [
       { code: "6.1", title: "风险观察", href: "#section-6.1" },
-      { code: "6.2", title: "应对思路", href: "#section-6.2" },
+      { code: "6.2", title: "切入方向", href: "#section-6.2" },
+      { code: "6.3", title: "应对思路", href: "#section-6.3" },
     ],
   },
 ];
@@ -113,7 +114,7 @@ const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
       <span className="w-[2.4rem] text-[15px] sm:text-[16px] font-bold text-[#1a365d] tabular-nums shrink-0">
         {chapter.code}
       </span>
-      <span className="font-display text-[17px] sm:text-[18.5px] font-bold text-[#141413] group-hover:text-[#1a365d] tracking-[-0.012em] leading-snug">
+      <span className="font-display text-[17px] sm:text-[18px] font-bold text-[#141413] group-hover:text-[#1a365d] tracking-[-0.012em] leading-snug">
         {chapter.title}
       </span>
     </a>
@@ -124,7 +125,7 @@ const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
           <li key={item.code}>
             <a
               href={item.href}
-              className="group flex items-baseline gap-2 py-[3px] text-[13.5px] sm:text-[14px] text-[#262523] hover:text-[#1a365d] no-underline"
+              className="group flex items-baseline gap-2 py-[3px] text-[14px] text-[#262523] hover:text-[#1a365d] no-underline"
             >
               <span className="w-[2.4rem] text-[13px] font-semibold text-[#52504c] group-hover:text-[#1a365d] tabular-nums shrink-0">
                 {item.code}
@@ -173,7 +174,7 @@ export const ReportCover: React.FC = () => {
             </p>
           </div>
 
-          <dl className="flex flex-wrap items-end gap-x-10 gap-y-3 text-[13px] sm:text-[13.5px] text-[#52504c] tabular-nums shrink-0 lg:text-right">
+          <dl className="flex flex-wrap items-end gap-x-10 gap-y-3 text-[13px] text-[#52504c] tabular-nums shrink-0 lg:text-right">
             <div>
               <dt className="text-[13px] tracking-[0.06em] text-[#66635e] mb-1">统计周期</dt>
               <dd className="font-semibold text-[#141413]">{FA.navTitle}</dd>

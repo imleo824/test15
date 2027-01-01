@@ -27,7 +27,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
           </div>
 
           <div className="lg:py-6 lg:px-5 lg:border-l lg:border-[#ebe8e1] h-full flex items-center">
-            <p className="text-[14.5px] text-[#262523] leading-[1.64]">
+            <p className="text-[15px] text-[#262523] leading-[1.64]">
               {highlightNumbers(
                 "通过设备、IP、姓名、卡号、手机号、虚拟币地址等[[直接关联特征]]跨站串查锁定同伙；结合跨站对打、打负盈利、黑分移分等行为，[[提款环节 A+B 共 12 个站点一并拦截]]。"
               )}
@@ -73,10 +73,10 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                       <text x="280" y="147" textAnchor="middle" fill="#fcfcfb" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                         站点 A · 账号 1
                       </text>
-                      <text x="280" y="167" textAnchor="middle" fill="#d6dde8" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+                      <text x="280" y="167" textAnchor="middle" fill="#d6dde8" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
                         主动查询 +
                       </text>
-                      <text x="280" y="185" textAnchor="middle" fill="#d6dde8" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+                      <text x="280" y="185" textAnchor="middle" fill="#d6dde8" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
                         提款触发
                       </text>
                     </g>
@@ -113,7 +113,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                     {/* 四周直接关联账号节点 */}
                     <g>
                       <rect x="12" y="20" width="144" height="56" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-                      <text x="84" y="43" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                      <text x="84" y="43" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                         站点 B · 账号 2
                       </text>
                       <text x="84" y="63" textAnchor="middle" fill="#262523" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
@@ -123,7 +123,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
 
                     <g>
                       <rect x="404" y="20" width="144" height="56" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-                      <text x="476" y="43" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                      <text x="476" y="43" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                         站点 C · 账号 3
                       </text>
                       <text x="476" y="63" textAnchor="middle" fill="#262523" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
@@ -133,7 +133,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
 
                     <g>
                       <rect x="12" y="244" width="144" height="56" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-                      <text x="84" y="267" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                      <text x="84" y="267" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                         站点 D · 账号 4
                       </text>
                       <text x="84" y="287" textAnchor="middle" fill="#262523" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
@@ -143,7 +143,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
 
                     <g>
                       <rect x="404" y="244" width="144" height="56" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
-                      <text x="476" y="267" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+                      <text x="476" y="267" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                         其余关联站点
                       </text>
                       <text x="476" y="287" textAnchor="middle" fill="#262523" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
@@ -170,7 +170,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
           </div>
 
           <div className="lg:py-6 lg:px-5 lg:border-l lg:border-[#ebe8e1] h-full flex items-center">
-            <p className="text-[14.5px] text-[#262523] leading-[1.64]">
+            <p className="text-[15px] text-[#262523] leading-[1.64]">
               {highlightNumbers(
                 "账号表面无直接关联时，系统实时分析注册域名、存款/游戏/红利模式等[[行为特征]]，识别手法一致的潜在同伙，[[自动归入疑似批量套利]]。"
               )}
@@ -206,9 +206,9 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                       <text x="485.5" y="52" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">账号 4</text>
                     </g>
 
-                    <text x="143" y="52" textAnchor="middle" fill="#52504c" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
-                    <text x="280" y="52" textAnchor="middle" fill="#52504c" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
-                    <text x="417" y="52" textAnchor="middle" fill="#52504c" fontSize="14.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>                 
+                    <text x="143" y="52" textAnchor="middle" fill="#52504c" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
+                    <text x="280" y="52" textAnchor="middle" fill="#52504c" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>
+                    <text x="417" y="52" textAnchor="middle" fill="#52504c" fontSize="14" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">≠</text>                 
 
                     {/* 下沉提取虚线 */}
                     <g stroke="#1a365d" strokeWidth="1" strokeDasharray="3 3" fill="none">

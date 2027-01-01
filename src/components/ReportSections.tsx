@@ -3,7 +3,7 @@ import React from "react";
 const HeaderRightSlot: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
   if (!children) return null;
   return (
-    <div className="min-w-0 max-w-full shrink-0 text-[13px] sm:text-[14px] text-[#52504c] lg:text-right">
+    <div className="min-w-0 max-w-full shrink-0 text-[13px] text-[#52504c] lg:text-right">
       {children}
     </div>
   );
@@ -24,7 +24,7 @@ export const ChapterTitle: React.FC<{
         <HeaderRightSlot>{rightContent}</HeaderRightSlot>
       </div>
       {lead && (
-        <p className="report-pull-quote mt-4 sm:mt-5 max-w-[52rem] text-[16.5px] sm:text-[18.5px] text-[#262523] leading-[1.72]">
+        <p className="report-pull-quote mt-4 sm:mt-5 max-w-[52rem] text-[17px] sm:text-[18px] text-[#262523] leading-[1.72]">
           {lead}
         </p>
       )}
@@ -34,7 +34,7 @@ export const ChapterTitle: React.FC<{
         </div>
       )}
       {note && (
-        <div className="mt-3 pt-2.5 border-t border-[#eeebe4] max-w-[52rem] text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.64]">
+        <div className="mt-3 pt-2.5 border-t border-[#ebe8e1] max-w-[52rem] text-[14px] text-[#52504c] leading-[1.64]">
           {note}
         </div>
       )}
@@ -90,7 +90,7 @@ export const SectionTrail: React.FC<{
 
   return (
     <nav aria-label="章节节点进度" className={className}>
-      <ol className="flex flex-wrap items-center gap-y-1 text-[13px] sm:text-[13.5px] tabular-nums">
+      <ol className="flex flex-wrap items-center gap-y-1 text-[13px] tabular-nums">
         {nodes.map((node, idx) => {
           const isCurrent = idx === currentIndex;
           const isPast = idx < currentIndex;
@@ -124,7 +124,7 @@ export const SectionTrail: React.FC<{
           return (
             <li key={node.label} className="inline-flex items-center">
               {idx > 0 && (
-                <span className="mx-2 text-[#b5b1a8] select-none" aria-hidden="true">
+                <span className="mx-2 text-[#c7c4bc] select-none" aria-hidden="true">
                   ·
                 </span>
               )}
@@ -162,14 +162,22 @@ export const ReportTableFrame: React.FC<{
   scrollHint?: boolean | string;
   wide?: boolean;
   ariaLabel?: string;
-}> = ({ children, className = "", scrollHint = false, ariaLabel }) => {
+}> = ({ children, className = "", scrollHint = false, wide = false, ariaLabel }) => {
+  const showHint = Boolean(scrollHint || wide);
+  const hintText = typeof scrollHint === "string" ? scrollHint : "可左右滑动查看完整列 →";
+
   return (
     <div className="min-w-0">
+      {showHint && (
+        <div className="report-table-hint" aria-hidden="true">
+          <span>{hintText}</span>
+        </div>
+      )}
       <div
-        role={scrollHint ? "region" : undefined}
-        aria-label={scrollHint ? ariaLabel ?? "数据明细表" : undefined}
-        tabIndex={scrollHint ? 0 : undefined}
-        className={`report-table-frame overflow-x-auto ${className}`}
+        role={showHint ? "region" : undefined}
+        aria-label={showHint ? ariaLabel ?? "数据明细表" : undefined}
+        tabIndex={showHint ? 0 : undefined}
+        className={`report-table-frame overflow-x-auto overscroll-x-contain ${className}`}
       >
         {children}
       </div>
@@ -177,7 +185,7 @@ export const ReportTableFrame: React.FC<{
   );
 };
 
-export interface ChartLegendItem {
+interface ChartLegendItem {
   label: string;
   color: string;
   shape?: "rect" | "line" | "target" | "dashed-line";
@@ -195,8 +203,8 @@ export const ReportChartLegend: React.FC<{
       role="list"
       aria-label="图表图例"
       className={`flex flex-wrap items-center ${
-        compact ? "gap-x-3.5 gap-y-1 text-[13px]" : "gap-x-5 gap-y-1 text-[13.5px]"
-      } text-[#262523] font-medium leading-snug tabular-nums ${className}`}
+        compact ? "gap-x-3.5 gap-y-1" : "gap-x-5 gap-y-1"
+      } text-[13px] text-[#262523] font-medium leading-snug tabular-nums ${className}`}
     >
       {items.map((item) => (
         <span
@@ -264,7 +272,7 @@ export const ReportChartCard: React.FC<{
           <div className="report-chart-card-head">
             <div className="min-w-0">
               {title && <span className="report-exhibit-title leading-snug block text-balance">{title}</span>}
-              {subtitle && <p className="text-[13px] sm:text-[13.5px] text-[#66635e] font-normal mt-0.5">{subtitle}</p>}
+              {subtitle && <p className="text-[13px] text-[#66635e] font-normal mt-0.5">{subtitle}</p>}
             </div>
             {(badge || value) && (
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 max-w-full shrink-0">
@@ -280,7 +288,7 @@ export const ReportChartCard: React.FC<{
         )}
 
         {description && (
-          <div className="text-[14px] sm:text-[14.5px] text-[#262523] font-normal leading-[1.64] pb-3 mb-1 block w-full">
+          <div className="text-[14px] sm:text-[15px] text-[#262523] font-normal leading-[1.66] pb-3 mb-1 block w-full">
             {description}
           </div>
         )}
@@ -297,7 +305,7 @@ export const ReportChartCard: React.FC<{
       </div>
 
       {footnote && (
-        <div className="mt-3.5 pt-2.5 border-t border-[#eeebe4] text-[13px] text-[#66635e] font-normal leading-[1.62]">
+        <div className="mt-3.5 pt-2.5 border-t border-[#ebe8e1] text-[13px] text-[#66635e] font-normal leading-[1.62]">
           <span>{footnote}</span>
         </div>
       )}
@@ -305,7 +313,7 @@ export const ReportChartCard: React.FC<{
   );
 };
 
-export interface ReportBubbleItem {
+interface ReportBubbleItem {
   code?: string;
   label?: string;
   status?: React.ReactNode;
@@ -356,7 +364,7 @@ export const ReportBubbleList: React.FC<{
             }`}
           >
             {hasLeadKey && (
-              <div className="text-[13.5px] sm:text-[14px] font-semibold text-[#141413] leading-[1.48] whitespace-nowrap">
+              <div className="text-[14px] sm:text-[15px] font-semibold text-[#141413] leading-[1.52] whitespace-nowrap">
                 {item.code && (
                   <span
                     className={`inline-block min-w-[20px] font-bold text-[13px] tracking-[0.02em] tabular-nums ${
@@ -372,7 +380,7 @@ export const ReportBubbleList: React.FC<{
 
             {hasStatus && (
               <div
-                className={`text-[13px] font-semibold leading-[1.48] whitespace-nowrap tabular-nums ${
+                className={`text-[13px] font-semibold leading-[1.52] whitespace-nowrap tabular-nums ${
                   isAccent ? "text-[#1a365d]" : "text-[#52504c]"
                 }`}
               >
@@ -380,7 +388,7 @@ export const ReportBubbleList: React.FC<{
               </div>
             )}
 
-            <div className="text-[13.5px] sm:text-[14px] text-[#262523] font-normal leading-[1.58]">
+            <div className="text-[14px] sm:text-[15px] text-[#262523] font-normal leading-[1.66]">
               {item.content}
             </div>
           </div>

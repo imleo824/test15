@@ -110,7 +110,7 @@ const renderQuarterCell = (
 ) => {
   if (!val) {
     return (
-      <td className="text-right px-2.5 align-top whitespace-nowrap text-[13px] font-normal text-[#78736a]">
+      <td className="text-right px-2.5 align-top whitespace-nowrap text-[13px] font-normal text-[#66635e]">
         暂缺
       </td>
     );
@@ -121,7 +121,7 @@ const renderQuarterCell = (
 
   return (
     <td className="text-right px-2.5 align-top whitespace-nowrap">
-      <div className={`text-[13.5px] leading-snug ${primaryColor}`}>{val.primary}</div>
+      <div className={`text-[14px] leading-snug ${primaryColor}`}>{val.primary}</div>
       {val.secondary && (
         <div className="text-[13px] leading-snug text-[#66635e] mt-0.5">{val.secondary}</div>
       )}
@@ -177,14 +177,14 @@ export const InternalControlSection: React.FC = () => {
 
         {/* 核心风控结论：聚焦定性态势与唯一待补强项 */}
         <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal tabular-nums">
+          <p className="tabular-nums">
             {highlightNumbers(
               `监测范围内[[未发现数据泄露]]，导出频次连续两季回落、红利类型错派大幅压降；当前重点待补强项为[[红利流水错派]]（Q4 为 ${SECURITY_METRICS.bonusFlowQ4}），须优先增设发前二次校验。`
             )}
           </p>
         </div>
 
-        <ReportTableFrame>
+        <ReportTableFrame scrollHint ariaLabel="信息安全监测指标表">
           <table className="report-standard-table w-full text-left border-collapse min-w-[820px]">
             <thead>
               <tr>
@@ -204,7 +204,7 @@ export const InternalControlSection: React.FC = () => {
                 >
                   <td className="align-top whitespace-nowrap font-semibold text-[#141413]">
                     <div>{row.item}</div>
-                    <div className="text-[13px] font-normal text-[#78736a] mt-0.5">
+                    <div className="text-[13px] font-normal text-[#66635e] mt-0.5">
                       {row.group}
                     </div>
                   </td>
@@ -242,7 +242,7 @@ export const InternalControlSection: React.FC = () => {
 
         {/* 核心稽查结论 */}
         <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal tabular-nums">
+          <p className="tabular-nums">
             {highlightNumbers(
               `全年处分 [[${SECURITY_METRICS.totalPunishedPeople} 人]]（严重 ${SECURITY_METRICS.severePeople}、纪律 ${SECURITY_METRICS.disciplinePeople}），合计挽损 [[${SECURITY_METRICS.totalRecoveryU}]]，聚焦高敏岗位与重大违规。`
             )}
@@ -256,7 +256,7 @@ export const InternalControlSection: React.FC = () => {
             rightContent="单位：U / 人"
           />
 
-          <ReportTableFrame>
+          <ReportTableFrame scrollHint ariaLabel="全年处分与挽损汇总表">
             <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[680px]">
               <thead>
                 <tr>
@@ -316,7 +316,7 @@ export const InternalControlSection: React.FC = () => {
             }
           />
 
-          <ReportTableFrame>
+          <ReportTableFrame scrollHint ariaLabel="红利差错专项明细表">
             <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[660px]">
               <thead>
                 <tr>

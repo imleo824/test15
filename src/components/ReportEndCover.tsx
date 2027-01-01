@@ -8,8 +8,8 @@ export const ReportEndCover: React.FC = () => {
       className="report-end-page scroll-mt-18 border-t border-[#141413] pt-5 sm:pt-6 pb-6 sm:pb-8 lg:min-h-[calc(100svh-104px)] flex flex-col justify-between gap-12 sm:gap-16"
     >
       {/* 顶部栏：呼应封面页头比例 */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 text-[13px] sm:text-[13.5px] text-[#52504c] tabular-nums">
-        <span className="font-sans text-[14.5px] sm:text-[15.5px] font-bold tracking-[0.01em] text-[#141413]">
+      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 text-[13px] text-[#52504c] tabular-nums">
+        <span className="font-sans text-[15px] font-bold tracking-[0.01em] text-[#141413]">
           {FA.reportTitle}
         </span>
         <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1">
@@ -27,7 +27,7 @@ export const ReportEndCover: React.FC = () => {
       <div className="flex-1 flex flex-col justify-center py-12 sm:py-16">
         <h2 className="report-end-title">感谢审阅</h2>
         <div aria-hidden="true" className="w-12 h-[1px] bg-[#1a365d] mt-6 sm:mt-8 mb-6 sm:mb-7" />
-        <p className="report-pull-quote text-[16.5px] sm:text-[18.5px] text-[#262523]">
+        <p className="report-pull-quote text-[17px] sm:text-[18px] text-[#262523]">
           感谢各协同部门配合，以及<strong className="font-semibold text-[#141413]">技术团队</strong>的支持。
         </p>
         <p className="mt-4 text-[13px] tracking-[0.08em] text-[#66635e]">

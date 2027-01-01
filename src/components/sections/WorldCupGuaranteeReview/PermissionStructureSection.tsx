@@ -1,6 +1,6 @@
 import React from "react";
 import { Lock, Search, X } from "lucide-react";
-import { ReportSubsectionHeader } from "../../ReportSections";
+import { ReportSubsectionHeader, ReportTableFrame } from "../../ReportSections";
 import { highlightNumbers } from "./utils";
 
 interface PermissionItem {
@@ -110,7 +110,7 @@ export const PermissionModeStrategyBlock: React.FC = () => (
             </div>
           </div>
 
-          <p className="text-[13.5px] text-[#262523] leading-[1.62]">
+          <p className="text-[14px] sm:text-[15px] text-[#262523] leading-[1.62]">
             {highlightNumbers(item.rule)}
           </p>
         </div>
@@ -164,7 +164,7 @@ export const PermissionStructureSection: React.FC = () => {
                 >
                   {/* 简化后台会员列表 */}
                   <div className="border-t border-[#141413] border-b border-[#d6d3cc] bg-[#fcfcfb]">
-                    <table className="w-full text-left border-collapse text-[13px]">
+                    <table className="w-full text-left border-collapse text-[14px]">
                       <thead>
                         <tr className="border-b border-[#d6d3cc] text-[#52504c]">
                           <th className="py-2 pl-3 pr-2 font-semibold">会员账号</th>
@@ -174,7 +174,7 @@ export const PermissionStructureSection: React.FC = () => {
                           <th className="py-2 pl-2 pr-3 font-semibold text-right">状态</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#eeebe4] text-[#262523]">
+                      <tbody className="divide-y divide-[#ebe8e1] text-[#262523]">
                         {BACKEND_MOCK_ROWS.map((row) => (
                           <tr key={row.member}>
                             <td className="py-2 pl-3 pr-2 font-medium">{row.member}</td>
@@ -234,7 +234,7 @@ export const PermissionStructureSection: React.FC = () => {
                     <div className="text-[20px] font-bold text-[#141413] tracking-tight leading-none">
                       暂无权限
                     </div>
-                    <p className="mt-2.5 text-[13px] text-[#52504c] leading-[1.55]">
+                    <p className="mt-2.5 text-[14px] text-[#262523] leading-[1.58]">
                       账号标签 <strong className="font-semibold text-[#1a365d]">WH1011</strong> 与会员标签{" "}
                       <strong className="font-semibold text-[#141413]">WH1234</strong> 不匹配
                     </p>
@@ -269,7 +269,7 @@ export const PermissionStructureSection: React.FC = () => {
               绑定与生效机制（以 WH「维护标签」为例）
             </div>
 
-            <div className="divide-y divide-[#ebe8e1] text-[13.5px] leading-[1.6]">
+            <div className="divide-y divide-[#ebe8e1] text-[14px] sm:text-[15px] leading-[1.6]">
               <div className="pb-2.5 flex items-baseline gap-2.5">
                 <span className="text-[13px] font-semibold text-[#1a365d] shrink-0">01</span>
                 <p className="text-[#262523]">
@@ -298,7 +298,7 @@ export const PermissionStructureSection: React.FC = () => {
               <div className="text-[13px] font-semibold text-[#52504c] mb-1.5">
                 绑定示例
               </div>
-              <table className="w-full min-w-[300px] text-left border-collapse border-t border-[#141413] border-b border-[#141413] text-[13px]">
+              <table className="w-full min-w-[300px] text-left border-collapse border-t border-[#141413] border-b border-[#141413] text-[14px]">
                 <thead>
                   <tr className="border-b border-[#d6d3cc] text-[13px] font-semibold text-[#66635e]">
                     <th className="py-1.5 pl-0 pr-2">账号</th>
@@ -307,7 +307,7 @@ export const PermissionStructureSection: React.FC = () => {
                     <th className="py-1.5 pl-2 pr-0 text-right">鉴权策略</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#eeebe4]">
+                <tbody className="divide-y divide-[#ebe8e1]">
                   {CONFIG_EXAMPLE_ROWS.map((row) => (
                     <tr key={row.account}>
                       <td className="py-2 pl-0 pr-2 font-medium text-[#141413] whitespace-nowrap">{row.account}</td>
@@ -334,41 +334,41 @@ export const PermissionStructureSection: React.FC = () => {
         />
 
         <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+          <p>
             {highlightNumbers(
               "WH 维护部仅以「[[维护标签]]」作试点示范；其他部门无需照搬标签，凡「[[只需服务或查询部分会员]]」的岗位，均可按实际业务关系建立绑定。"
             )}
           </p>
         </div>
 
-        <div className="overflow-x-auto border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] tabular-nums">
-          <table className="w-full min-w-[780px] text-left border-collapse text-[13.5px]">
+        <ReportTableFrame scrollHint ariaLabel="部门查询权限评估表">
+          <table className="report-standard-table report-standard-table--compact w-full min-w-[780px] text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#141413] text-[#52504c] text-[13px]">
-                <th className="py-2.5 pl-0 pr-3 font-semibold w-[11%] whitespace-nowrap">角色类别</th>
-                <th className="py-2.5 px-3 font-semibold w-[47%] whitespace-nowrap">日常查询范围</th>
-                <th className="py-2.5 px-3 font-semibold w-[20%] whitespace-nowrap">绑定关系</th>
-                <th className="py-2.5 pl-3 pr-0 font-semibold text-right w-[22%] whitespace-nowrap">当前状态</th>
+              <tr>
+                <th className="w-[11%] whitespace-nowrap">角色类别</th>
+                <th className="w-[47%] whitespace-nowrap">日常查询范围</th>
+                <th className="w-[20%] whitespace-nowrap">绑定关系</th>
+                <th className="text-right w-[22%] whitespace-nowrap">当前状态</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#ebe8e1]">
+            <tbody>
               {DEPT_ASSESSMENT_ROWS.map((row) => (
                 <tr key={row.roleGroup}>
-                  <td className="py-3.5 pl-0 pr-3 font-bold text-[#141413] whitespace-nowrap">
+                  <td className="font-bold text-[#141413] whitespace-nowrap">
                     {row.roleGroup}
                   </td>
-                  <td className="py-3.5 px-3 text-[#262523] leading-[1.55]">{row.scope}</td>
-                  <td className="py-3.5 px-3 text-[#1a365d] font-semibold whitespace-nowrap">
+                  <td className="text-[#262523] leading-[1.55]">{row.scope}</td>
+                  <td className="text-[#1a365d] font-semibold whitespace-nowrap">
                     {row.bindingRelation}
                   </td>
-                  <td className="py-3.5 pl-3 pr-0 text-right font-semibold text-[#52504c] whitespace-nowrap">
+                  <td className="text-right font-semibold text-[#52504c] whitespace-nowrap">
                     {row.status}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
+        </ReportTableFrame>
 
         <p className="text-[13px] text-[#66635e] leading-[1.6]">
           注：WH 维护部采用「维护标签 ↔ 会员账号」绑定；上表「我的工单 ↔ 会员账号」与「服务范围 ↔ 会员等级」仅作同类绑定示意，推广前需结合各部门实际职责与系统字段核定。

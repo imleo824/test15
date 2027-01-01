@@ -8,14 +8,14 @@ export interface InterceptionSiteRow {
   vals: readonly number[];
 }
 
-export const INTERCEPTION_QUARTER_KEYS: InterceptionQuarterKey[] = [
+const INTERCEPTION_QUARTER_KEYS: InterceptionQuarterKey[] = [
   "26 Q1",
   "26 Q2",
   "26 Q3",
   "26 Q4",
 ];
 
-export const INTERCEPTION_PERIOD_TABS: Array<{
+const INTERCEPTION_PERIOD_TABS: Array<{
   key: InterceptionPeriodKey;
   label: string;
 }> = [
@@ -35,7 +35,7 @@ export const fmtAmt = (val: number) =>
 export const fmtPct = (part: number, total: number) =>
   total > 0 ? `${((part / total) * 100).toFixed(2)}%` : "0.00%";
 
-export interface InterceptionPeriodSummary {
+interface InterceptionPeriodSummary {
   quarterlySummaryRows: Array<{
     quarter: InterceptionQuarterKey;
     total: number;

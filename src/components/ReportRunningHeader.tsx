@@ -146,7 +146,7 @@ export const ReportRunningHeader: React.FC = () => {
           />
           <aside className="relative z-10 w-full max-w-[360px] h-full bg-[#fcfcfb] border-l border-[#d6d3cc] flex flex-col tabular-nums">
             <div className="px-6 py-4 border-b border-[#141413] flex items-baseline justify-between gap-4">
-              <h2 className="font-display text-[19px] font-bold text-[#141413] tracking-[-0.01em]">
+              <h2 className="font-display text-[20px] font-bold text-[#141413] tracking-[-0.01em]">
                 目录
               </h2>
               <button
@@ -164,7 +164,7 @@ export const ReportRunningHeader: React.FC = () => {
               <a
                 href="#cover"
                 onClick={() => setDrawerOpen(false)}
-                className={`block pb-2 border-b border-[#ebe8e1] text-[13.5px] no-underline ${
+                className={`block pb-2 border-b border-[#ebe8e1] text-[14px] no-underline ${
                   activeId === "cover"
                     ? "font-bold text-[#1a365d]"
                     : "text-[#52504c] hover:text-[#1a365d]"
@@ -187,7 +187,7 @@ export const ReportRunningHeader: React.FC = () => {
                           : "border-[#ebe8e1] text-[#141413] hover:text-[#1a365d]"
                       }`}
                     >
-                      <span className="font-display text-[15.5px] font-bold tracking-[-0.01em]">
+                      <span className="font-display text-[16px] font-bold tracking-[-0.01em]">
                         {ch.title}
                       </span>
                       <span
@@ -205,12 +205,12 @@ export const ReportRunningHeader: React.FC = () => {
                             <a
                               href={item.href}
                               onClick={() => setDrawerOpen(false)}
-                              className="flex items-baseline justify-between gap-2 py-0.5 text-[13px] text-[#52504c] hover:text-[#1a365d] no-underline"
+                              className="flex items-baseline gap-2.5 py-0.5 text-[13px] text-[#52504c] hover:text-[#1a365d] no-underline"
                             >
-                              <span>{item.title}</span>
-                              <span className="text-[#78736a] shrink-0">
+                              <span className="w-[26px] shrink-0 text-[#66635e] tabular-nums">
                                 {item.code}
                               </span>
+                              <span>{item.title}</span>
                             </a>
                             {item.children && item.children.length > 0 && (
                               <ul className="pl-3 ml-1 border-l border-[#ebe8e1] space-y-0.5 py-0.5">
@@ -219,12 +219,12 @@ export const ReportRunningHeader: React.FC = () => {
                                     <a
                                       href={sub.href}
                                       onClick={() => setDrawerOpen(false)}
-                                      className="flex items-baseline justify-between gap-2 py-0.5 text-[13px] text-[#66635e] hover:text-[#1a365d] no-underline"
+                                      className="flex items-baseline gap-2 py-0.5 text-[13px] text-[#66635e] hover:text-[#1a365d] no-underline"
                                     >
-                                      <span>{sub.title}</span>
-                                      <span className="text-[#78736a] shrink-0">
+                                      <span className="w-[38px] shrink-0 text-[#66635e] tabular-nums">
                                         {sub.code}
                                       </span>
+                                      <span>{sub.title}</span>
                                     </a>
                                   </li>
                                 ))}
@@ -241,7 +241,7 @@ export const ReportRunningHeader: React.FC = () => {
               <a
                 href="#end-cover"
                 onClick={() => setDrawerOpen(false)}
-                className={`block pt-2 border-t border-[#ebe8e1] text-[13.5px] no-underline ${
+                className={`block pt-2 border-t border-[#ebe8e1] text-[14px] no-underline ${
                   activeId === "end-cover"
                     ? "font-bold text-[#1a365d]"
                     : "text-[#52504c] hover:text-[#1a365d]"

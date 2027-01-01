@@ -118,7 +118,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       <div className="report-module-stack tabular-nums">
         <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div className="flex flex-wrap items-baseline gap-2.5">
-            <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
+            <span className="text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
             <h4>分流与五维实时派单机制</h4>
           </div>
           <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
@@ -127,7 +127,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         </div>
 
         <div className="report-thesis-rule">
-          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+          <p>
             {highlightNumbers(
               `提款进单先经初筛分流（[[${SYSTEM_RELEASE.currentPct}]] 低风险自动直出）；其余 [[${SYSTEM_RELEASE.currentManualPct}]] 高风险由订单 3 维 × 人员 2 维匹配引擎接管——在进单瞬间[[找到此刻最合适的人]]。`
             )}
@@ -177,7 +177,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
             <div className="col-start-3 row-start-1">
               <div className="border-[1.5px] border-[#1a365d] bg-[#f6f8fb] px-5 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
                 <div className="flex items-baseline gap-2.5">
-                  <span className="text-[14.5px] font-bold text-[#1a365d]">
+                  <span className="text-[15px] font-bold text-[#1a365d]">
                     系统自动直出放行 · 单均 0.25 分
                   </span>
                 </div>
@@ -208,7 +208,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               {/* 中核：五维动态匹配引擎（订单 3 维 × 人员 2 维） */}
               <div className="border border-[#141413] bg-[#fcfcfb] flex flex-col">
                 <div className="px-4 py-2 border-b border-[#141413] bg-[#f5f3ef] flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-[13.5px] font-semibold text-[#141413]">
+                  <span className="text-[14px] font-semibold text-[#141413]">
                     五维动态匹配策略
                   </span>
                   <span className="text-[13px] font-medium text-[#1a365d]">
@@ -294,7 +294,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               {/* 队列去向：专审组 / 常规池 */}
               <div className="grid grid-rows-2 gap-3 h-full">
                 <div className="border border-[#141413] bg-[#fcfcfb] px-4 py-3 flex flex-col justify-center gap-1">
-                  <div className="text-[13.5px] font-semibold text-[#141413] leading-snug">
+                  <div className="text-[14px] font-semibold text-[#141413] leading-snug">
                     体育专审组
                   </div>
                   <div className="text-[13px] font-medium text-[#1a365d] leading-snug">
@@ -302,7 +302,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
                   </div>
                 </div>
                 <div className="border border-[#d6d3cc] bg-[#fcfcfb] px-4 py-3 flex flex-col justify-center gap-1">
-                  <div className="text-[13.5px] font-semibold text-[#141413] leading-snug">
+                  <div className="text-[14px] font-semibold text-[#141413] leading-snug">
                     常规审核组
                   </div>
                   <div className="text-[13px] text-[#52504c] leading-snug">
@@ -314,7 +314,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           </div>
 
           {/* 移动端 / 平板纵向一体化视图 */}
-          <div className="lg:hidden space-y-3 text-[13.5px]">
+          <div className="lg:hidden space-y-3 text-[14px]">
             <div className="border border-[#141413] bg-[#fcfcfb] px-3.5 py-2.5 flex items-baseline justify-between gap-3">
               <span className="font-bold text-[#141413]">提款审单入口 · 100.0%</span>
               <span className="text-[13px] text-[#52504c]">风控初筛分流</span>
@@ -373,7 +373,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
       <div className="report-module-stack">
         <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div className="flex flex-wrap items-baseline gap-2.5">
-            <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">02</span>
+            <span className="text-[14px] font-semibold text-[#1a365d] tabular-nums">02</span>
             <h4>四类场景派单例子</h4>
           </div>
           <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
@@ -381,7 +381,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
           </span>
         </div>
 
-        <ReportTableFrame>
+        <ReportTableFrame scrollHint ariaLabel="四类场景派单示例表">
           <table className="report-standard-table report-standard-table--compact w-full text-left border-collapse min-w-[860px]">
             <thead>
               <tr>

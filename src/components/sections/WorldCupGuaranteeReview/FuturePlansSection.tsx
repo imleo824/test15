@@ -469,7 +469,7 @@ export const FuturePlansSection: React.FC = () => {
         />
 
         <div className="report-thesis-rule space-y-3">
-          <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+          <p>
             {highlightNumbers("以 [[26 Q4]] 为基线，27 年按季度推进三类目标，推进中随业务与市场变化动态调整：")}
           </p>
           <ReportBubbleList
@@ -504,8 +504,11 @@ export const FuturePlansSection: React.FC = () => {
         </div>
 
         <div className="report-exhibit-band space-y-2.5">
-          <div className="report-table-frame overflow-x-auto border-t border-t-[#141413] border-b border-b-[#141413]">
-            <table className="w-full min-w-[960px] border-collapse tabular-nums bg-[#fcfcfb] text-[15px]">
+          <div className="report-table-hint" aria-hidden="true">
+            <span>可左右滑动查看完整列 →</span>
+          </div>
+          <div role="region" aria-label="2027 年规划指标总览表" tabIndex={0} className="report-table-frame overflow-x-auto overscroll-x-contain border-t border-t-[#141413] border-b border-b-[#141413]">
+            <table className="w-full min-w-[960px] border-collapse tabular-nums bg-[#fcfcfb] text-[14px]">
               <thead>
                 <tr className="border-b border-[#141413] text-[13px] tracking-wide">
                   <th className="report-sticky-col py-2.5 pl-0 pr-3 text-left align-bottom font-semibold text-[#52504c] w-[10%]">
@@ -579,12 +582,12 @@ export const FuturePlansSection: React.FC = () => {
                       const rowBorder = isLastInDim && dIdx < targetDimensions.length - 1
                         ? "border-b border-[#d6d3cc]"
                         : !isLastInDim
-                          ? "border-b border-[#eeebe4]"
+                          ? "border-b border-[#ebe8e1]"
                           : "";
                       const isAnnualUp = m.deltaValue.startsWith("+");
                       const isAnnualGood = m.goodWhen === "up" ? isAnnualUp : !isAnnualUp;
                       return (
-                        <tr key={`${dim.index}-${m.metricName}`} className={rowBorder}>
+                        <tr key={`${dim.index}-${m.metricName}`} className={`${rowBorder} hover:bg-[#f6f8fb]`}>
                           {isFirstInDim && (
                             <td
                               rowSpan={dim.metrics.length}
@@ -612,7 +615,7 @@ export const FuturePlansSection: React.FC = () => {
                               titleOverride={m.sparklineTitle}
                             />
                           </td>
-                          <td className="py-4 px-3 text-right text-[#141413] font-semibold text-[15.5px] whitespace-nowrap">
+                          <td className="py-4 px-3 text-right text-[#141413] font-semibold text-[15px] whitespace-nowrap">
                             {m.deltaValue}
                           </td>
                           <td
@@ -730,7 +733,7 @@ export const FuturePlansSection: React.FC = () => {
                     <div className="py-6 lg:pr-6 flex flex-col justify-between gap-3">
                       <div className="space-y-3">
                         <div className="flex items-baseline justify-between gap-3">
-                          <h5 className="text-[17px] font-bold text-[#141413] tracking-tight whitespace-nowrap">
+                          <h5 className="text-[18px] font-bold text-[#141413] tracking-tight whitespace-nowrap">
                             <span
                               className={`text-[13px] font-semibold mr-2 ${
                                 isLastTrack ? "text-[#52504c]" : "text-[#1a365d]"
@@ -745,7 +748,7 @@ export const FuturePlansSection: React.FC = () => {
                           </span>
                         </div>
 
-                        <dl className="space-y-1.5 text-[13.5px] leading-[1.55]">
+                        <dl className="space-y-1.5 text-[14px] sm:text-[15px] leading-[1.55]">
                           {track.actions.map((action) => (
                             <div
                               key={action.label}
@@ -836,7 +839,7 @@ export const FuturePlansSection: React.FC = () => {
                                   {m.deltaLabel}
                                 </span>
                               </div>
-                              <p className="text-[13px] text-[#52504c] leading-[1.45]">
+                              <p className="text-[14px] text-[#262523] leading-[1.52]">
                                 {m.text}
                               </p>
                               <div
@@ -867,7 +870,7 @@ export const FuturePlansSection: React.FC = () => {
                             <div className="space-y-1.5">
                               <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                                 <span
-                                  className={`text-[15.5px] font-bold leading-snug ${
+                                  className={`text-[16px] font-bold leading-snug ${
                                     isConditional
                                       ? "text-[#52504c]"
                                       : isFinal
@@ -884,7 +887,7 @@ export const FuturePlansSection: React.FC = () => {
                                 )}
                               </div>
                               <p
-                                className={`text-[13.5px] leading-[1.6] ${
+                                className={`text-[14px] sm:text-[15px] leading-[1.6] ${
                                   isConditional ? "text-[#52504c]" : "text-[#262523]"
                                 }`}
                               >
@@ -940,8 +943,8 @@ export const FuturePlansSection: React.FC = () => {
 
             {/* 上层模块：外部触发与规则滞后 */}
             <div className="order-2 lg:col-start-1 lg:row-start-2 lg:pr-6 lg:border-r lg:border-[#d6d3cc] py-2 flex flex-col">
-              <div className="flex-1 bg-[#f5f3ef] border border-[#e4e1d9] p-4 flex flex-col gap-3 min-w-0">
-                <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#dfdacf]">
+              <div className="flex-1 bg-[#f5f3ef] border border-[#ebe8e1] p-4 flex flex-col gap-3 min-w-0">
+                <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#d6d3cc]">
                   <span className="text-[14px] font-bold text-[#141413] leading-snug">
                     滞后规律
                   </span>
@@ -949,7 +952,7 @@ export const FuturePlansSection: React.FC = () => {
                     外部变化 · 慢半拍
                   </span>
                 </div>
-                <div className="flex-1 flex flex-col justify-between divide-y divide-[#e4e1d9]">
+                <div className="flex-1 flex flex-col justify-between divide-y divide-[#ebe8e1]">
                   {iterationStages.slice(0, 2).map((stage) => (
                     <div key={stage.index} className="py-2.5 first:pt-0 last:pb-0 space-y-1">
                       <div className="flex items-baseline justify-between gap-2">
@@ -957,7 +960,7 @@ export const FuturePlansSection: React.FC = () => {
                           <span className="text-[13px] font-semibold text-[#66635e] tabular-nums shrink-0">
                             {stage.index}
                           </span>
-                          <span className="text-[13.5px] font-semibold text-[#141413] leading-snug">
+                          <span className="text-[14px] font-semibold text-[#141413] leading-snug">
                             {stage.title}
                           </span>
                         </div>
@@ -965,7 +968,7 @@ export const FuturePlansSection: React.FC = () => {
                           {stage.summary}
                         </span>
                       </div>
-                      <p className="text-[13px] text-[#262523] leading-[1.6] pl-[22px]">
+                      <p className="text-[14px] text-[#262523] leading-[1.62] pl-[22px]">
                         {highlightNumbers(stage.detail)}
                       </p>
                     </div>
@@ -977,7 +980,7 @@ export const FuturePlansSection: React.FC = () => {
             {/* 下层模块：高频更新与防线重构 */}
             <div className="order-3 lg:col-start-1 lg:row-start-3 lg:pr-6 lg:border-r lg:border-[#d6d3cc] py-2 flex flex-col">
               <div className="flex-1 bg-[#f6f8fb] border border-[#d6dde8] p-4 flex flex-col gap-3 min-w-0">
-                <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#cfd7e4]">
+                <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#d6dde8]">
                   <span className="text-[14px] font-bold text-[#1a365d] leading-snug">
                     持续校准
                   </span>
@@ -994,7 +997,7 @@ export const FuturePlansSection: React.FC = () => {
                             {stage.index}
                           </span>
                           <span
-                            className={`text-[13.5px] font-semibold leading-snug ${
+                            className={`text-[14px] font-semibold leading-snug ${
                               stage.isFocus ? "text-[#1a365d]" : "text-[#141413]"
                             }`}
                           >
@@ -1005,7 +1008,7 @@ export const FuturePlansSection: React.FC = () => {
                           {stage.summary}
                         </span>
                       </div>
-                      <p className="text-[13px] text-[#262523] leading-[1.6] pl-[22px]">
+                      <p className="text-[14px] text-[#262523] leading-[1.62] pl-[22px]">
                         {highlightNumbers(stage.detail)}
                       </p>
                     </div>
@@ -1016,7 +1019,7 @@ export const FuturePlansSection: React.FC = () => {
 
             {/* 底部收束 */}
             <div className="order-4 lg:col-start-1 lg:row-start-4 lg:pr-6 lg:border-r lg:border-[#d6d3cc] pt-3 pb-6 lg:pb-0">
-              <p className="pt-2.5 border-t border-[#d6d3cc] text-[13px] text-[#52504c] leading-[1.58]">
+              <p className="pt-2.5 border-t border-[#d6d3cc] text-[14px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers("[[专人定期复盘更新]]，防止策略长期不动。")}
               </p>
             </div>
@@ -1045,8 +1048,8 @@ export const FuturePlansSection: React.FC = () => {
                     : "order-7 lg:col-start-2 lg:row-start-3"
                 } lg:px-6 lg:border-r lg:border-[#d6d3cc] py-2 flex flex-col`}
               >
-                <div className="flex-1 bg-[#f5f3ef] border border-[#e4e1d9] p-4 flex flex-col gap-3 min-w-0">
-                  <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#dfdacf]">
+                <div className="flex-1 bg-[#f5f3ef] border border-[#ebe8e1] p-4 flex flex-col gap-3 min-w-0">
+                  <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#d6d3cc]">
                     <div className="flex items-baseline gap-2 min-w-0">
                       <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums shrink-0">
                         {risk.code}
@@ -1060,7 +1063,7 @@ export const FuturePlansSection: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="flex-1 flex flex-col justify-between divide-y divide-[#e4e1d9] text-[13px] leading-[1.6]">
+                  <div className="flex-1 flex flex-col justify-between divide-y divide-[#ebe8e1] text-[13px] leading-[1.6]">
                     <div className="py-2.5 first:pt-0 grid grid-cols-[36px_minmax(0,1fr)] gap-x-2 items-baseline">
                       <span className="font-semibold text-[#52504c]">特征</span>
                       <p className="text-[#262523]">
@@ -1080,7 +1083,7 @@ export const FuturePlansSection: React.FC = () => {
 
             {/* 底部收束 */}
             <div className="order-8 lg:col-start-2 lg:row-start-4 lg:px-6 lg:border-r lg:border-[#d6d3cc] pt-3 pb-6 lg:pb-0">
-              <p className="pt-2.5 border-t border-[#d6d3cc] text-[13px] text-[#52504c] leading-[1.58]">
+              <p className="pt-2.5 border-t border-[#d6d3cc] text-[14px] text-[#262523] leading-[1.6]">
                 {highlightNumbers("[[新型风险持续出现]]，防线更新不能停。")}
               </p>
             </div>
@@ -1101,8 +1104,8 @@ export const FuturePlansSection: React.FC = () => {
 
             {/* 上层模块：严控保密 */}
             <div className="order-10 lg:col-start-3 lg:row-start-2 lg:pl-6 py-2 flex flex-col">
-              <div className="flex-1 bg-[#f5f3ef] border border-[#e4e1d9] p-4 flex flex-col gap-3 min-w-0">
-                <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#dfdacf]">
+              <div className="flex-1 bg-[#f5f3ef] border border-[#ebe8e1] p-4 flex flex-col gap-3 min-w-0">
+                <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#d6d3cc]">
                   <span className="text-[14px] font-bold text-[#141413] leading-snug">
                     严控保密
                   </span>
@@ -1110,7 +1113,7 @@ export const FuturePlansSection: React.FC = () => {
                     限知晓范围 · 分段管控
                   </span>
                 </div>
-                <div className="flex-1 flex flex-col justify-between divide-y divide-[#e4e1d9]">
+                <div className="flex-1 flex flex-col justify-between divide-y divide-[#ebe8e1]">
                   {confidentialityNotes
                     .filter((item) => item.group === "规则保密")
                     .map((item) => (
@@ -1119,11 +1122,11 @@ export const FuturePlansSection: React.FC = () => {
                           <span className="text-[13px] font-semibold text-[#66635e] tabular-nums shrink-0">
                             {item.id}
                           </span>
-                          <span className="text-[13.5px] font-semibold text-[#141413] leading-snug">
+                          <span className="text-[14px] font-semibold text-[#141413] leading-snug">
                             {item.title}
                           </span>
                         </div>
-                        <p className="text-[13px] text-[#262523] leading-[1.6] pl-[22px]">
+                        <p className="text-[14px] text-[#262523] leading-[1.62] pl-[22px]">
                           {highlightNumbers(item.desc)}
                         </p>
                       </div>
@@ -1135,7 +1138,7 @@ export const FuturePlansSection: React.FC = () => {
             {/* 下层模块：动态更新 */}
             <div className="order-11 lg:col-start-3 lg:row-start-3 lg:pl-6 py-2 flex flex-col">
               <div className="flex-1 bg-[#f6f8fb] border border-[#d6dde8] p-4 flex flex-col gap-3 min-w-0">
-                <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#cfd7e4]">
+                <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#d6dde8]">
                   <span className="text-[14px] font-bold text-[#1a365d] leading-snug">
                     动态更新
                   </span>
@@ -1152,11 +1155,11 @@ export const FuturePlansSection: React.FC = () => {
                           <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums shrink-0">
                             {item.id}
                           </span>
-                          <span className="text-[13.5px] font-semibold text-[#141413] leading-snug">
+                          <span className="text-[14px] font-semibold text-[#141413] leading-snug">
                             {item.title}
                           </span>
                         </div>
-                        <p className="text-[13px] text-[#262523] leading-[1.6] pl-[22px]">
+                        <p className="text-[14px] text-[#262523] leading-[1.62] pl-[22px]">
                           {highlightNumbers(item.desc)}
                         </p>
                       </div>
@@ -1167,7 +1170,7 @@ export const FuturePlansSection: React.FC = () => {
 
             {/* 底部收束 */}
             <div className="order-12 lg:col-start-3 lg:row-start-4 lg:pl-6 pt-3">
-              <p className="pt-2.5 border-t border-[#d6d3cc] text-[13px] text-[#52504c] leading-[1.58]">
+              <p className="pt-2.5 border-t border-[#d6d3cc] text-[14px] text-[#262523] leading-[1.6]">
                 {highlightNumbers("规则一边[[持续更新]]，一边[[严控知晓范围]]。")}
               </p>
             </div>

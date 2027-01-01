@@ -1,6 +1,6 @@
 import React from "react";
 
-export interface IbcsSpanCalloutProps {
+interface IbcsSpanCalloutProps {
   /** X coordinate of start column center */
   x1: number;
   /** Y coordinate just above start column value label */

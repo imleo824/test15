@@ -139,7 +139,7 @@ const renderQuarterAxisTick = ({ x, y, payload }: RechartsAxisTickProps) => {
         dy={18}
         textAnchor="middle"
         fill={isQ4 ? "#1a365d" : "#262523"}
-        fontSize={13.5}
+        fontSize={13}
         fontWeight={isQ4 ? 700 : 600}
         fontFamily="var(--font-sans, sans-serif)"
       >
@@ -153,7 +153,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
   return (
     <div id="section-audit-agent-interception" className="report-module-stack scroll-mt-18">
       <div className="report-thesis-rule space-y-3">
-        <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+        <p>
           {highlightNumbers(
             "代理作弊治理聚焦[[佣金套利]]，全年呈「[[Q3 冲高、Q4 回落]]」，云盾上线后风险回落。"
           )}
@@ -326,7 +326,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                         </span>
                       </span>
                     </div>
-                    <div className="h-2 w-full bg-[#eeebe4]">
+                    <div className="h-2 w-full bg-[#ebe8e1]">
                       <div
                         className={`h-full ${barColor}`}
                         style={{ width: `${Math.max(cat.share, 1.5)}%` }}
@@ -345,8 +345,8 @@ export const AuditOverviewAgentInterception: React.FC = () => {
           rightContent="单位：w（万元）"
         />
         <div>
-          <ReportTableFrame scrollHint wide>
-            <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
+          <ReportTableFrame scrollHint wide ariaLabel="代理专项拦截季度与类型明细表">
+            <table className="w-full report-data-table border-collapse whitespace-nowrap">
               <thead>
                 <tr className="font-semibold text-[#141413]">
                   <th rowSpan={2} className="report-sticky-col py-2.5 pl-0 pr-3 text-left">季度</th>
@@ -359,7 +359,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                   <th colSpan={2} className="py-2 px-1.5 text-center">新增冲刺</th>
                   <th colSpan={2} className="py-2 px-1.5 text-center">其他</th>
                 </tr>
-                <tr className="text-[#52504c] font-medium text-[13.5px]">
+                <tr className="text-[#52504c] font-medium text-[13px]">
                   <th className="px-1.5 py-1.5 text-right">金额</th>
                   <th className="pl-1.5 pr-4 py-1.5 text-right">占比</th>
                   <th className="px-1.5 py-1.5 text-right">金额</th>

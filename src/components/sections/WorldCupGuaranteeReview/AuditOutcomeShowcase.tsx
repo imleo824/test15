@@ -72,7 +72,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
         {/* KPI 01：金额（统一口径，不分类别） */}
         <div className="py-5 md:pr-8 space-y-3 min-w-0 flex flex-col justify-start">
           <div className="flex items-baseline justify-between gap-2">
-            <span className="text-[13.5px] font-semibold text-[#52504c]">
+            <span className="text-[14px] font-semibold text-[#52504c]">
               挽损罚没总金额
             </span>
             <span className="text-[13px] text-[#66635e]">2026 全年合计</span>
@@ -90,7 +90,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
         {/* KPI 02：人数 */}
         <div className="py-5 md:pl-8 space-y-3 min-w-0">
           <div className="flex items-baseline justify-between gap-2">
-            <span className="text-[13.5px] font-semibold text-[#52504c]">
+            <span className="text-[14px] font-semibold text-[#52504c]">
               累计处分人数
             </span>
             <span className="text-[13px] text-[#66635e]">2026 全年合计</span>
@@ -101,7 +101,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
           </div>
 
           <div className="space-y-2">
-            <div className="flex w-full h-2 overflow-hidden bg-[#eeebe4]">
+            <div className="flex w-full h-2 overflow-hidden bg-[#ebe8e1]">
               <div style={{ width: `${severePeoplePct}%` }} className="bg-[#1a365d]" />
               <div style={{ width: `${disciplinePeoplePct}%` }} className="bg-[#78736a]" />
             </div>

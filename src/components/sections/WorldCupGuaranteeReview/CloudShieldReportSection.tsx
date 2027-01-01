@@ -255,7 +255,7 @@ const DimensionTitleRow: React.FC<{
   index: string;
   title: string;
 }> = ({ index, title }) => (
-  <div className="mb-1.5 flex items-center justify-between gap-2 text-[13.5px] font-semibold text-[#141413] leading-[1.35]">
+  <div className="mb-1.5 flex items-center justify-between gap-2 text-[14px] font-semibold text-[#141413] leading-[1.35]">
     <div className="flex items-center gap-2.5 min-w-0">
       <span>
         <span className="text-[#1a365d] mr-1.5">{index}</span>
@@ -312,7 +312,7 @@ export const CloudShieldReportSection: React.FC<{
           <div className="text-[13px] font-semibold text-[#1a365d]">
             二期标准人工审核流程
           </div>
-          <p className="max-w-[54rem] text-[13px] text-[#52504c] leading-[1.68]">
+          <p className="max-w-[54rem] text-[14px] sm:text-[15px] text-[#52504c] leading-[1.68]">
             该核验确认将固化为二期人工审单的<strong className="font-semibold text-[#141413]">标准必经步骤</strong>：审核员须对照《会员云盾报告》<strong className="font-semibold text-[#141413]">逐项核验各风险维度并勾选留痕</strong>，全部确认无误后系统方可放行，以此统一审核尺度，压缩跳步、漏检与不规范操作空间。
           </p>
         </div>
@@ -323,9 +323,9 @@ export const CloudShieldReportSection: React.FC<{
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div className="flex flex-wrap items-baseline gap-2.5">
             <span className="text-[17px] font-bold text-[#141413]">云盾报告与核查说明</span>
-            <span className="text-[13.5px] text-[#52504c]">报告样式示例（模拟数据）</span>
+            <span className="text-[14px] text-[#52504c]">报告样式示例（模拟数据）</span>
           </div>
-          <div className="text-[13px] sm:text-[13.5px] text-[#52504c]">
+          <div className="text-[13px] text-[#52504c]">
             左侧<strong className="font-semibold text-[#141413]">多维风险信息</strong>同页汇总 · 逐项勾选核验
           </div>
         </div>

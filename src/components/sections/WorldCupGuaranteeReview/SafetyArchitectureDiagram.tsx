@@ -208,8 +208,12 @@ export const SafetyArchitectureDiagram: React.FC = () => {
 
                 {/* 右侧无框顶线分栏 */}
                 <div className="lg:pl-6 flex flex-col justify-center">
-                  <div className={`grid ${gridColsClass} gap-y-4 md:gap-y-0 md:gap-x-6 items-stretch`}>
-                    {layer.pillars.map((item) => {
+                  <div
+                    className={`grid ${gridColsClass} gap-y-4 md:gap-y-0 md:gap-x-0 md:divide-x ${
+                      isAccent ? "md:divide-[#d6dde8]" : "md:divide-[#d6d3cc]"
+                    } items-stretch`}
+                  >
+                    {layer.pillars.map((item, pIdx) => {
                       const topRuleClass = item.isPending
                         ? "border-dashed border-t-[#78736a]"
                         : item.isCore && isAccent
@@ -228,10 +232,19 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                           ? "text-[#1a365d]"
                           : "text-[#66635e]";
 
+                      const padClass =
+                        pIdx === 0
+                          ? "md:pr-5"
+                          : pIdx === layer.pillars.length - 1
+                          ? "md:pl-5"
+                          : "md:px-5";
+
                       return (
                         <div
                           key={`${layer.level}-${item.ref}`}
-                          className={`border-t pt-2.5 flex flex-col gap-1.5 min-w-0 ${topRuleClass}`}
+                          className={`border-t pt-2.5 pb-2 flex flex-col gap-1.5 min-w-0 ${padClass} ${topRuleClass} ${
+                            item.isCore && isAccent ? "bg-[#f6f8fb] px-3 sm:px-3.5 md:px-5" : ""
+                          }`}
                         >
                           <div className="flex items-baseline justify-between gap-2">
                             <span className={`text-[15px] font-bold whitespace-nowrap ${titleColorClass}`}>
@@ -241,7 +254,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                               {item.ref}
                             </span>
                           </div>
-                          <p className="text-[13.5px] text-[#52504c] leading-[1.6]">
+                          <p className="text-[14px] text-[#262523] leading-[1.62]">
                             {highlightNumbers(item.detail)}
                           </p>
                         </div>

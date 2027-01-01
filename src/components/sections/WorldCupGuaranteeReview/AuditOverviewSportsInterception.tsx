@@ -136,7 +136,7 @@ const renderQuarterAxisTick = ({ x, y, payload }: RechartsAxisTickProps) => {
         dy={18}
         textAnchor="middle"
         fill={isQ4 ? "#1a365d" : "#262523"}
-        fontSize={13.5}
+        fontSize={13}
         fontWeight={isQ4 ? 700 : 600}
         fontFamily="var(--font-sans, sans-serif)"
       >
@@ -159,7 +159,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
     <div className="bg-transparent border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-5 space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h5 className="report-exhibit-title">{title}</h5>
-        <div className="flex items-center gap-4 text-[13px] sm:text-[13.5px] text-[#52504c] tabular-nums">
+        <div className="flex items-center gap-4 text-[13px] text-[#52504c] tabular-nums">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 border border-[#66635e] bg-[#fcfcfb]" />
             <span>Q2</span>
@@ -183,7 +183,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
           const q3Pos = toPercent(item.q3);
           return (
             <div key={item.name} className="grid grid-cols-12 items-center gap-3 tabular-nums">
-              <div className="col-span-2 text-[14.5px] font-semibold text-[#141413]">
+              <div className="col-span-2 text-[15px] font-semibold text-[#141413]">
                 {item.name}
               </div>
 
@@ -309,7 +309,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       />
       {/* 体育作弊治理主旨与三项阶段要点（对标代理专项结构） */}
       <div className="report-thesis-rule space-y-3">
-        <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+        <p>
           {highlightNumbers(
             "体育作弊治理紧盯[[盘口赔率差与小联赛套利]]，全年呈「[[Q3 冲高、Q4 回落]]」走势——赛事达峰后，依托 C+B 策略联动赔率收口并强化专审，有效压降套利风险。"
           )}
@@ -489,7 +489,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                       </span>
                     </span>
                   </div>
-                  <div className="h-2 w-full bg-[#eeebe4]">
+                  <div className="h-2 w-full bg-[#ebe8e1]">
                     <div
                       className={`h-full ${barColor}`}
                       style={{ width: `${Math.max(cat.share, 1.5)}%` }}
@@ -525,8 +525,8 @@ export const AuditOverviewSportsInterception: React.FC = () => {
 
         {/* 附表 1：26 Q1–Q4 季度分类汇总 */}
         <div>
-          <ReportTableFrame scrollHint wide>
-            <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
+          <ReportTableFrame scrollHint wide ariaLabel="体育套利拦截季度明细表">
+            <table className="w-full report-data-table border-collapse whitespace-nowrap">
               <thead>
                 <tr className="font-semibold text-[#141413]">
                   <th rowSpan={3} className="report-sticky-col py-2.5 pl-0 pr-3 text-left">季度</th>
@@ -536,7 +536,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                   <th colSpan={2} className="text-center py-2 px-1.5">快资讯</th>
                   <th colSpan={2} className="text-center py-2 px-1.5">其他</th>
                 </tr>
-                <tr className="font-semibold text-[#262523] text-[13.5px]">
+                <tr className="font-semibold text-[#262523] text-[13px]">
                   <th colSpan={2} className="text-center py-1.5 px-1">批量打水</th>
                   <th colSpan={2} className="text-center py-1.5 px-1">打负、租卖号</th>
                   <th colSpan={2} className="text-center py-1.5 px-1">其他打水</th>
@@ -545,7 +545,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                   <th colSpan={2} className="text-center py-1.5 px-1">夹盘、卡进球</th>
                   <th colSpan={2} className="text-center py-1.5 px-1">其他</th>
                 </tr>
-                <tr className="text-[#52504c] font-medium text-[13.5px]">
+                <tr className="text-[#52504c] font-medium text-[13px]">
                   {SPORTS_CATEGORY_COLUMNS.map((col, index) => {
                     const isLastCol = index === SPORTS_CATEGORY_COLUMNS.length - 1;
                     return (
@@ -648,7 +648,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         {/* 附表 2：分站点 × 7 分类明细（支持 Q1–Q4 累计及单季切换） */}
         <div className="space-y-3 pt-2">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <span className="text-[14.5px] font-bold text-[#141413] tabular-nums">
+            <span className="text-[15px] font-bold text-[#141413] tabular-nums">
               分站点 × 分类拦截明细
             </span>
             <InterceptionPeriodTabs
@@ -659,8 +659,8 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             />
           </div>
 
-          <ReportTableFrame scrollHint wide>
-            <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
+          <ReportTableFrame scrollHint wide ariaLabel="体育套利站点明细表">
+            <table className="w-full report-data-table border-collapse whitespace-nowrap">
               <thead>
                 <tr className="font-semibold text-[#141413]">
                   <th rowSpan={3} className="report-sticky-col py-2.5 pl-0 pr-3 text-left">站点</th>
@@ -670,7 +670,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                   <th colSpan={2} className="text-center py-2 px-1.5">快资讯</th>
                   <th colSpan={2} className="text-center py-2 px-1.5">其他</th>
                 </tr>
-                <tr className="font-semibold text-[#262523] text-[13.5px]">
+                <tr className="font-semibold text-[#262523] text-[13px]">
                   <th colSpan={2} className="text-center py-1.5 px-1">批量打水</th>
                   <th colSpan={2} className="text-center py-1.5 px-1">打负、租卖号</th>
                   <th colSpan={2} className="text-center py-1.5 px-1">其他打水</th>
@@ -679,7 +679,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                   <th colSpan={2} className="text-center py-1.5 px-1">夹盘、卡进球</th>
                   <th colSpan={2} className="text-center py-1.5 px-1">其他</th>
                 </tr>
-                <tr className="text-[#52504c] font-medium text-[13.5px]">
+                <tr className="text-[#52504c] font-medium text-[13px]">
                   {SPORTS_CATEGORY_COLUMNS.map((col, index) => {
                     const isLastCol = index === SPORTS_CATEGORY_COLUMNS.length - 1;
                     return (

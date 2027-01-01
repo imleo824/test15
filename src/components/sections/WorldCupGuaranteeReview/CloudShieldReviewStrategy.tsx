@@ -60,7 +60,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
         <div className="report-module-stack tabular-nums">
           <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <div className="flex items-baseline gap-2.5">
-              <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
+              <span className="text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
               <h4>为什么增加复审</h4>
             </div>
           </div>
@@ -77,7 +77,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                 放款前直接减少损失
               </strong>
             </div>
-            <p className="text-[14.5px] sm:text-[15px] text-[#262523] leading-[1.68] font-normal">
+            <p className="text-[14px] sm:text-[15px] text-[#262523] leading-[1.68] font-normal">
               {highlightNumbers(
                 "风控节点前移：在 03 初审通过、资金划出前阻断异常单，做到[[放款前截停]]。"
               )}
@@ -89,7 +89,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
         <div className="report-module-stack tabular-nums">
           <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <div className="flex items-baseline gap-2.5">
-              <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">02</span>
+              <span className="text-[14px] font-semibold text-[#1a365d] tabular-nums">02</span>
               <h4>哪些订单被复审</h4>
             </div>
           </div>
@@ -103,16 +103,16 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                 <div className="flex flex-wrap items-baseline gap-2">
                   <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums">{track.index}</span>
                   <span className="text-[17px] font-bold text-[#141413]">{track.title}</span>
-                  <span className="text-[13.5px] text-[#52504c]">· {track.subtitle}</span>
+                  <span className="text-[14px] text-[#52504c]">· {track.subtitle}</span>
                 </div>
 
-                <div className="space-y-2.5 text-[14.5px] leading-[1.68]">
+                <div className="space-y-2.5 text-[15px] leading-[1.68]">
                   <div className="grid grid-cols-[68px_minmax(0,1fr)] gap-2 items-baseline">
-                    <span className="text-[13.5px] font-semibold text-[#52504c]">触发依据</span>
+                    <span className="text-[14px] font-semibold text-[#52504c]">触发依据</span>
                     <p className="text-[#262523]">{highlightNumbers(track.basis)}</p>
                   </div>
                   <div className="grid grid-cols-[68px_minmax(0,1fr)] gap-2 items-baseline">
-                    <span className="text-[13.5px] font-semibold text-[#1a365d]">拦截去向</span>
+                    <span className="text-[14px] font-semibold text-[#1a365d]">拦截去向</span>
                     <p className="text-[#262523] font-normal">{highlightNumbers(track.goal)}</p>
                   </div>
                 </div>
@@ -125,7 +125,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
         <div className="report-module-stack tabular-nums">
           <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div className="flex items-baseline gap-2.5">
-            <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">03</span>
+            <span className="text-[14px] font-semibold text-[#1a365d] tabular-nums">03</span>
             <h4>复审核心流程</h4>
           </div>
           <span className="text-[13px] sm:text-[14px] text-[#52504c]">
@@ -144,7 +144,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             >
               {/* 03 初审通过 (cy=152) */}
               <rect x="2" y="118" width="132" height="68" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-              <text x="68" y="147" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="68" y="147" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 03 初审通过
               </text>
               <text x="68" y="168" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
@@ -171,7 +171,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               {/* 上支路：无需复审 -> 通过出款 */}
               <path d="M 248 106 V 34 H 954" fill="none" stroke="#52504c" strokeWidth="1" />
               <polygon points="953,30.8 960,34 953,37.2" fill="#52504c" />
-              <text x="264" y="24" textAnchor="start" fill="#262523" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <text x="264" y="24" textAnchor="start" fill="#262523" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 无需复审
               </text>
 
@@ -187,7 +187,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               <text x="492" y="135" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 04 人工复审
               </text>
-              <text x="492" y="157" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="492" y="157" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 初审人 ≠ 复审人
               </text>
               <text x="492" y="177" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
@@ -197,7 +197,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               {/* 04 复审 -> 通过（出款放行） */}
               <path d="M 492 110 V 64 H 954" fill="none" stroke="#1a365d" strokeWidth="1" />
               <polygon points="953,60.8 960,64 953,67.2" fill="#1a365d" />
-              <text x="508" y="54" textAnchor="start" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <text x="508" y="54" textAnchor="start" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 复审通过
               </text>
 
@@ -272,18 +272,18 @@ export const CloudShieldReviewStrategy: React.FC = () => {
         <div className="report-module-stack tabular-nums">
           <div className="report-subsection-header flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <div className="flex items-baseline gap-2.5">
-              <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">04</span>
+              <span className="text-[14px] font-semibold text-[#1a365d] tabular-nums">04</span>
               <h4>长期目标规划</h4>
             </div>
           </div>
 
           <div className="report-thesis-rule space-y-2">
-            <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+            <p>
               {highlightNumbers(
                 "原仅[[放款后常规质检]]，现处[[事前与事后并行期]]，目标为[[放款前降损与提效]]。"
               )}
             </p>
-            <p className="text-[13.5px] sm:text-[14px] text-[#52504c] leading-[1.64]">
+            <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.64]">
               {highlightNumbers(
                 "切换门槛：系统复审策略[[风险识别准确率稳定 ≥ 70%]] 后，系统强制挂起并转高级角色处置。"
               )}
@@ -294,7 +294,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
         <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] pt-7 pb-0">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)_168px_minmax(0,1fr)] items-end gap-0">
             {/* 柱 01：事后质检（最矮 · 过去） */}
-            <div className="lg:min-h-[178px] bg-[#f5f3ef]/70 border-t border-t-[#78736a] border-x border-x-[#e4e1d9] p-5 flex flex-col justify-between gap-4">
+            <div className="lg:min-h-[178px] bg-[#f5f3ef]/70 border-t border-t-[#78736a] border-x border-x-[#ebe8e1] p-5 flex flex-col justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-[#52504c]">
                   <span>阶段 01 · 过去</span>
@@ -303,7 +303,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                 <div className="text-[20px] xl:text-[22px] font-bold text-[#52504c] tracking-tight leading-tight pt-0.5">
                   单一事后质检
                 </div>
-                <p className="text-[13.5px] text-[#52504c] leading-[1.58]">
+                <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.58]">
                   放款后再追查异常
                 </p>
               </div>
@@ -341,7 +341,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                 <div className="text-[20px] xl:text-[22px] font-bold text-[#141413] tracking-tight leading-tight pt-0.5 xl:whitespace-nowrap">
                   事前复审 + 事后质检
                 </div>
-                <p className="text-[13.5px] text-[#262523] leading-[1.58]">
+                <p className="text-[14px] sm:text-[15px] text-[#262523] leading-[1.58]">
                   放款前二次复审拦截，放款后同步事后质检
                 </p>
               </div>
@@ -388,7 +388,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                 <div className="text-[20px] xl:text-[22px] font-bold text-[#1a365d] tracking-tight leading-tight pt-0.5">
                   事前拦截
                 </div>
-                <p className="text-[13.5px] text-[#262523] leading-[1.58]">
+                <p className="text-[14px] sm:text-[15px] text-[#262523] leading-[1.58]">
                   系统<strong className="font-semibold text-[#141413]">强制挂起</strong>，转交<strong className="font-semibold text-[#141413]">高级别角色</strong>处理
                 </p>
               </div>
@@ -415,7 +415,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           <div className="text-[13px] font-semibold tracking-[0.04em] text-[#52504c]">
             口径说明 · 风险识别准确率
           </div>
-          <dl className="border-t border-[#d6d3cc] border-b border-[#d6d3cc] divide-y divide-[#eeebe4] text-[13.5px] leading-[1.64]">
+          <dl className="border-t border-[#d6d3cc] border-b border-[#d6d3cc] divide-y divide-[#ebe8e1] text-[14px] sm:text-[15px] leading-[1.64]">
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-semibold text-[#141413]">计算公式</dt>
               <dd className="text-[#262523]">

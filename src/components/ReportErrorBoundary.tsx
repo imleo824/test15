@@ -47,14 +47,14 @@ export class ReportErrorBoundary extends React.Component<
             <button
               type="button"
               onClick={this.handleReset}
-              className="inline-flex items-center px-4 py-1.5 border border-[#d6d3cc] bg-[#fcfcfb] text-[13.5px] font-semibold text-[#262523] hover:border-[#141413] hover:text-[#141413] cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center px-4 py-1.5 border border-[#d6d3cc] bg-[#fcfcfb] text-[13px] font-semibold text-[#262523] hover:border-[#141413] hover:text-[#141413] cursor-pointer whitespace-nowrap"
             >
               尝试恢复视图
             </button>
             <button
               type="button"
               onClick={this.handleReload}
-              className="inline-flex items-center px-4 py-1.5 border border-[#141413] bg-[#141413] text-[13.5px] font-semibold text-[#fcfcfb] hover:bg-[#1a365d] hover:border-[#1a365d] cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center px-4 py-1.5 border border-[#141413] bg-[#141413] text-[13px] font-semibold text-[#fcfcfb] hover:bg-[#1a365d] hover:border-[#1a365d] cursor-pointer whitespace-nowrap"
             >
               刷新页面
             </button>

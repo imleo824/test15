@@ -121,7 +121,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
                     <span className="text-[13px] font-semibold text-[#1a365d] leading-none">
                       {node.step}
                     </span>
-                    <span className="text-[15px] xl:text-[15.5px] font-bold text-[#141413] mt-1.5 leading-tight whitespace-nowrap">
+                    <span className="text-[15px] font-bold text-[#141413] mt-1.5 leading-tight whitespace-nowrap">
                       {node.name}
                     </span>
                   </div>
@@ -130,7 +130,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
               ))}
             </div>
 
-            <p className="text-[13px] leading-[1.64] text-[#52504c]">
+            <p className="text-[14px] leading-[1.64] text-[#262523]">
               <span className="font-semibold text-[#141413] mr-2">改造前问题</span>
               {highlightNumbers(
                 "过去以线下审核为主，上标与违规处理依赖 [[群聊对接]]，缺少复审与复盘，[[流程断层难追溯]]。"
@@ -160,14 +160,18 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           </div>
 
           <div className="lg:pl-6 flex flex-col justify-between gap-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-y-4 lg:gap-y-0 lg:gap-x-5 items-stretch">
-              {strategyPillars.map((item) => {
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-y-4 sm:gap-x-5 lg:gap-x-0 lg:gap-y-0 lg:divide-x lg:divide-[#d6d3cc] items-stretch">
+              {strategyPillars.map((item, idx) => {
                 const isCore = item.ref === "02";
                 return (
                   <div
                     key={item.ref}
-                    className={`pt-2.5 border-t flex flex-col gap-2 min-w-0 ${
-                      isCore ? "border-t-[#1a365d]" : "border-t-[#d6d3cc]"
+                    className={`pt-2.5 pb-2 border-t flex flex-col gap-2 min-w-0 ${
+                      idx === 0 ? "lg:pr-4" : idx === strategyPillars.length - 1 ? "lg:pl-4" : "lg:px-4"
+                    } ${
+                      isCore
+                        ? "border-t-[#1a365d] bg-[#f6f8fb] px-3 sm:px-3.5 lg:px-4"
+                        : "border-t-[#d6d3cc]"
                     }`}
                   >
                     <div className="flex items-baseline justify-between gap-2">
@@ -186,7 +190,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
                         {item.ref}
                       </span>
                     </div>
-                    <p className="text-[13px] text-[#262523] leading-[1.62]">
+                    <p className="text-[14px] text-[#262523] leading-[1.62]">
                       {highlightNumbers(item.detail)}
                     </p>
                   </div>
@@ -194,7 +198,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
               })}
             </div>
 
-            <p className="text-[13px] leading-[1.64] text-[#52504c]">
+            <p className="pt-3 border-t border-[#ebe8e1] text-[14px] leading-[1.64] text-[#262523]">
               <span className="font-semibold text-[#141413] mr-2">改造前问题</span>
               {highlightNumbers(
                 "无自动算分与动态派单，主要依赖[[个人经验与口头规则]]，审核尺度不一、规则固化难调整。"
@@ -208,7 +212,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
 
         {/* ==================== 底层：数据治理 ==================== */}
         <div className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch bg-[#f5f3ef]/60 px-3 sm:px-4">
-          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-1.5">
+          <div className="lg:pr-5 lg:border-r lg:border-[#d6d3cc] flex flex-col justify-center items-center text-center gap-1.5">
             <div className="flex items-center justify-center gap-2">
               <TierElevationMark active="bot" />
               <span className="text-[13px] font-semibold text-[#52504c] whitespace-nowrap">
@@ -224,11 +228,13 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
           </div>
 
           <div className="lg:pl-6 flex flex-col justify-between gap-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-4 lg:gap-y-0 lg:gap-x-5 items-stretch">
-              {governancePillars.map((item) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-4 sm:gap-x-5 lg:gap-x-0 lg:gap-y-0 lg:divide-x lg:divide-[#c7c4bc]/75 items-stretch">
+              {governancePillars.map((item, idx) => (
                 <div
                   key={item.index}
-                  className="pt-2.5 border-t border-t-[#78736a]/50 flex flex-col gap-2 min-w-0"
+                  className={`pt-2.5 pb-2 border-t border-t-[#78736a]/70 flex flex-col gap-2 min-w-0 ${
+                    idx === 0 ? "lg:pr-5" : idx === governancePillars.length - 1 ? "lg:pl-5" : "lg:px-5"
+                  }`}
                 >
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="text-[15px] font-bold text-[#141413] whitespace-nowrap">
@@ -238,14 +244,14 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
                       {item.index}
                     </span>
                   </div>
-                  <p className="text-[13px] text-[#52504c] leading-[1.62]">
+                  <p className="text-[14px] text-[#262523] leading-[1.62]">
                     {highlightNumbers(item.detail)}
                   </p>
                 </div>
               ))}
             </div>
 
-            <p className="text-[13px] leading-[1.64] text-[#52504c]">
+            <p className="pt-3 border-t border-[#d6d3cc] text-[14px] leading-[1.64] text-[#262523]">
               <span className="font-semibold text-[#141413] mr-2">改造前问题</span>
               {highlightNumbers(
                 "人工流程与特殊规则未入系统，数据[[处于割裂状态]]：缺固定格式、散落表格群聊、线上分散难关联。"

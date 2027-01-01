@@ -5,7 +5,7 @@ export const InterceptionScissorValidation: React.FC = () => {
   return (
     <div className="report-module-stack">
       <div className="report-thesis-rule">
-        <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+        <p>
           从拦截金额、差错金额与日常审核看，套利高点已过、漏控差持续收窄，成本抬升推动整体进入「
           <strong className="font-semibold text-[#1a365d]">稳定期：套利者不敢来，来即被发现</strong>
           」，把资源留给潜力与优质客户。
@@ -56,7 +56,7 @@ export const InterceptionScissorValidation: React.FC = () => {
           {/* 当前位置 (x=466) */}
           <line x1="466" y1="44" x2="466" y2="258" stroke="#1a365d" strokeWidth="1" strokeDasharray="4 3" />
           <rect x="416" y="14" width="100" height="30" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.75" />
-          <text x="466" y="33.5" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+          <text x="466" y="33.5" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
             当前位置
           </text>
 
@@ -168,7 +168,7 @@ export const InterceptionScissorValidation: React.FC = () => {
 
           {/* 右侧图线直标 */}
           <g fontFamily="var(--font-sans, sans-serif)">
-            <text x="872" y="96" fill="#66635e" fontSize="13.5" fontWeight="600">
+            <text x="872" y="96" fill="#66635e" fontSize="13" fontWeight="600">
               业务规模
             </text>
             <text x="872" y="114" fill="#66635e" fontSize="13">
@@ -188,21 +188,21 @@ export const InterceptionScissorValidation: React.FC = () => {
 
           {/* 底部三阶段标题与释义（严格对齐 190 / 466 / 742） */}
           <g fontFamily="var(--font-sans, sans-serif)">
-            <text x="190" y="286" textAnchor="middle" fill="#52504c" fontSize="14.5" fontWeight="700">
+            <text x="190" y="286" textAnchor="middle" fill="#52504c" fontSize="14" fontWeight="700">
               发展期 · 2025 及以前
             </text>
             <text x="190" y="308" textAnchor="middle" fill="#66635e" fontSize="13">
               人力逐笔追堵，漏控差值大
             </text>
 
-            <text x="466" y="286" textAnchor="middle" fill="#1a365d" fontSize="14.5" fontWeight="700">
+            <text x="466" y="286" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700">
               成熟期 · 2026 年内
             </text>
             <text x="466" y="308" textAnchor="middle" fill="#52504c" fontSize="13">
               阶段高点已过，差值逐步收窄
             </text>
 
-            <text x="742" y="286" textAnchor="middle" fill="#1a365d" fontSize="14.5" fontWeight="700">
+            <text x="742" y="286" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700">
               稳定期 · 2027 年起
             </text>
             <text x="742" y="308" textAnchor="middle" fill="#66635e" fontSize="13">

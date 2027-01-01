@@ -189,7 +189,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
     <div id="section-audit-interception-type" className="report-module-stack scroll-mt-18">
       <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-x-6 gap-y-1.5 sm:gap-y-2">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">02</span>
+          <span className="text-[14px] font-semibold text-[#1a365d] tabular-nums">02</span>
           <h4>
             拦截类型与站点分布
           </h4>
@@ -198,7 +198,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       </div>
 
       <div className="report-thesis-rule space-y-3">
-        <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+        <p>
           {highlightNumbers(
             "拦截风险集中在[[少数头部站点与核心业务]]，策略与人力应优先压向重点阵地，不要平均用力。"
           )}
@@ -239,7 +239,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
               return (
                 <div
                   key={row.site}
-                  className="grid grid-cols-[50px_minmax(0,1fr)_64px_54px_52px] sm:grid-cols-[52px_minmax(0,1fr)_72px_58px_56px] items-center gap-x-2 text-[13.5px] leading-none"
+                  className="grid grid-cols-[50px_minmax(0,1fr)_64px_54px_52px] sm:grid-cols-[52px_minmax(0,1fr)_72px_58px_56px] items-center gap-x-2 text-[13px] leading-none"
                 >
                   <span
                     className={`truncate ${
@@ -249,7 +249,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                     {row.site}
                   </span>
 
-                  <div className="h-[10px] w-full bg-[#f2efe9]">
+                  <div className="h-[10px] w-full bg-[#f5f3ef]">
                     <div
                       className={`h-full ${row.top3 ? "bg-[#1a365d]" : "bg-[#c7c4bc]"}`}
                       style={{ width: `${barPct.toFixed(2)}%` }}
@@ -310,7 +310,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
 
             {/* 比例堆叠条 */}
             <div className="space-y-3">
-              <div className="flex w-full h-2.5 overflow-hidden bg-[#eeebe4]">
+              <div className="flex w-full h-2.5 overflow-hidden bg-[#ebe8e1]">
                 {DOMAIN_STRUCTURE.map((dom) => (
                   <div
                     key={dom.name}
@@ -360,8 +360,8 @@ export const AuditOverviewInterceptionType: React.FC = () => {
           rightContent="单位：w（万元）"
         />
         <div className="space-y-2.5">
-          <ReportTableFrame scrollHint wide>
-          <table className="w-full report-data-table border-collapse whitespace-nowrap text-[14px]">
+          <ReportTableFrame scrollHint wide ariaLabel="拦截类型与站点年度明细表">
+          <table className="w-full report-data-table border-collapse whitespace-nowrap">
             <thead>
               <tr className="text-[#141413] font-semibold">
                 <th rowSpan={2} className="report-sticky-col py-2.5 pl-0 pr-3 text-left">站点</th>
@@ -374,7 +374,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                 <th colSpan={2} className="py-2 px-2 text-center">红利类</th>
                 <th colSpan={2} className="py-2 px-2 text-center">其他类</th>
               </tr>
-              <tr className="text-[#52504c] font-medium text-[13.5px]">
+              <tr className="text-[#52504c] font-medium text-[13px]">
                 <th className="py-1.5 px-1.5 text-right text-[#66635e]">金额</th>
                 <th className="py-1.5 pl-1.5 pr-4 text-right text-[#66635e]">占比</th>
                 <th className="py-1.5 px-1.5 text-right">金额</th>
@@ -423,8 +423,8 @@ export const AuditOverviewInterceptionType: React.FC = () => {
             <tfoot className="font-semibold tabular-nums">
               <tr className="bg-transparent">
                 <td className="report-sticky-col py-2.5 pl-0 pr-3 text-left font-semibold text-[#141413]">合计</td>
-                <td className="py-2.5 px-1.5 text-right text-[#78736a] font-normal">暂缺</td>
-                <td className="py-2.5 pl-1.5 pr-4 text-right text-[#78736a] font-normal">—</td>
+                <td className="py-2.5 px-1.5 text-right text-[#66635e] font-normal">暂缺</td>
+                <td className="py-2.5 pl-1.5 pr-4 text-right text-[#66635e] font-normal">—</td>
                 <td className="py-2.5 px-1.5 text-right text-[#262523]">27,233.47</td>
                 <td className="py-2.5 pl-1.5 pr-4 text-right text-[#52504c]">100%</td>
                 <td className="py-2.5 px-1.5 text-right font-semibold text-[#141413]">29,765.92</td>

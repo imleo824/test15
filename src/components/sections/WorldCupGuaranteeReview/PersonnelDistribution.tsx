@@ -360,7 +360,7 @@ export const PersonnelDistribution: React.FC = () => {
             </div>
 
             {/* 第三层：口径说明 */}
-            <p className="border-t border-[#ebe8e1] pt-3 text-[13px] text-[#52504c] leading-[1.64] flex-1">
+            <p className="border-t border-[#ebe8e1] pt-3 text-[14px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
                 "累计清退外包 [[131 人]]、远程 [[19 人]]及低效 [[9 人]]，现已全部转为[[场地全职审核]]。"
               )}
@@ -399,7 +399,7 @@ export const PersonnelDistribution: React.FC = () => {
             </div>
 
             {/* 第三层：口径说明 */}
-            <p className="border-t border-[#ebe8e1] pt-3 text-[13px] text-[#52504c] leading-[1.64] flex-1">
+            <p className="border-t border-[#ebe8e1] pt-3 text-[14px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
                 `月均总单 [[488.5 万单]] ÷ 期末总人数（含系统直出分流）；净减 [[${Math.abs(HEADCOUNT.netDelta)} 人]]后人均升至 [[${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]。`
               )}
@@ -438,7 +438,7 @@ export const PersonnelDistribution: React.FC = () => {
             </div>
 
             {/* 第三层：口径说明 */}
-            <p className="border-t border-[#ebe8e1] pt-3 text-[13px] text-[#52504c] leading-[1.64] flex-1">
+            <p className="border-t border-[#ebe8e1] pt-3 text-[14px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
                 "取消单人拦截额导向，改以小组为单位考核[[差错率与时效]]，同步执行[[末位淘汰机制]]。"
               )}
@@ -464,7 +464,7 @@ export const PersonnelDistribution: React.FC = () => {
           <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[336px]">
             {/* 左列：图表口径与季度变动拆解 */}
             <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-start gap-3.5 tabular-nums">
-              <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[13.5px] text-[#52504c] leading-[1.6]">
+              <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[14px] sm:text-[15px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers(
                   `综合成本预计下降约 [[500 w/月]]，远程及外包清退后[[泄密面收窄]]。`
                 )}
@@ -478,7 +478,7 @@ export const PersonnelDistribution: React.FC = () => {
                 <div className="text-[13px] text-[#66635e]">{HEADCOUNT.netPct}</div>
               </div>
 
-              <div className="space-y-2.5 text-[13.5px]">
+              <div className="space-y-2.5 text-[14px]">
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="font-medium text-[#262523]">
                     Q1 → Q2 <span className="font-normal text-[#66635e] ml-1">{HEADCOUNT.q1} → {HEADCOUNT.q2} 人 · 占净减 17.6%</span>
@@ -530,7 +530,7 @@ export const PersonnelDistribution: React.FC = () => {
           <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[336px]">
             {/* 左列：重点强调 F 与 T 人数变化（逐步转移、降低业务风险） */}
             <div className="lg:col-span-5 py-5 lg:py-6 lg:pr-7 border-b lg:border-b-0 lg:border-r border-[#ebe8e1] flex flex-col justify-start gap-3.5 tabular-nums">
-              <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[13.5px] text-[#52504c] leading-[1.6]">
+              <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[14px] sm:text-[15px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers(
                   `及时基于政策做[[合理转移]]，确保极端情况下的业务稳定与信息安全风险。`
                 )}
@@ -546,7 +546,7 @@ export const PersonnelDistribution: React.FC = () => {
                 </div>
               </div>
 
-              <div className="space-y-2.5 text-[13.5px]">
+              <div className="space-y-2.5 text-[14px]">
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="font-semibold text-[#1a365d]">
                     F 地区{" "}
@@ -596,10 +596,10 @@ export const PersonnelDistribution: React.FC = () => {
 
             {/* 右列：四个地区分季明细表 */}
             <div className="lg:col-span-7 py-5 lg:py-6 lg:pl-7 overflow-x-auto tabular-nums min-w-0 flex flex-col justify-center">
-              <table className="w-full lg:h-full border-collapse text-[14.5px] tabular-nums">
+              <table className="w-full lg:h-full border-collapse text-[14px] tabular-nums">
                 <thead>
                   <tr className="border-b border-b-[#141413] text-[13px] font-semibold text-[#52504c]">
-                    <th className="py-3 pl-2 pr-2.5 text-left text-[13.5px] font-semibold text-[#141413] whitespace-nowrap">
+                    <th className="report-sticky-col py-3 pl-2 pr-2.5 text-left text-[13px] font-semibold text-[#141413] whitespace-nowrap">
                       地区
                     </th>
                     <th className="py-3 px-2 text-right whitespace-nowrap">Q1</th>
@@ -613,13 +613,13 @@ export const PersonnelDistribution: React.FC = () => {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#eeebe4]">
+                <tbody className="divide-y divide-[#ebe8e1]">
                   {fourRegions.map((region) => (
                     <tr
                       key={region.name}
-                      className={region.isFocus ? "bg-[#f6f8fb]" : ""}
+                      className={region.isFocus ? "bg-[#f6f8fb]" : "hover:bg-[#f9f8f5]"}
                     >
-                      <td className="py-3 pl-2 pr-2.5 text-left whitespace-nowrap">
+                      <td className={`report-sticky-col py-3 pl-2 pr-2.5 text-left whitespace-nowrap ${region.isFocus ? "bg-[#f6f8fb]" : ""}`}>
                         <div className="flex items-center gap-2">
                           <span
                             className="w-2.5 h-2.5 shrink-0 inline-block"
@@ -667,7 +667,7 @@ export const PersonnelDistribution: React.FC = () => {
                       </td>
                       <td className="py-3 pl-2.5 pr-2 text-right">
                         <div className="flex items-center justify-end gap-2">
-                          <div className="w-14 h-1.5 bg-[#eeebe4] hidden sm:block overflow-hidden">
+                          <div className="w-14 h-1.5 bg-[#ebe8e1] hidden sm:block overflow-hidden">
                             <div
                               className="h-full"
                               style={{ width: `${Math.min(100, (region.pct / 60) * 100)}%`, backgroundColor: region.color }}

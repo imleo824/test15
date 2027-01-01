@@ -1,4 +1,4 @@
-export const reportPalette = {
+const reportPalette = {
   ink: "#141413",
   body: "#262523",
   muted: "#52504c",
@@ -86,7 +86,7 @@ export const chartTooltipStyle = {
   padding: "8px 12px",
   lineHeight: 1.5,
   fontWeight: 500,
-  fontSize: "13.5px",
+  fontSize: "13px",
   fontFamily: "var(--font-sans, sans-serif)",
 };
 

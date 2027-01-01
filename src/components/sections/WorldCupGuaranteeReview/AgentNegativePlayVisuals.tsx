@@ -101,7 +101,7 @@ export const NegativePlayScenarioTopology: React.FC<{
           y="42"
           textAnchor="middle"
           fill="#141413"
-          fontSize="13.5"
+          fontSize="13"
           fontWeight="600"
           fontFamily="var(--font-sans, sans-serif)"
         >
@@ -176,7 +176,7 @@ export const NegativePlayScenarioTopology: React.FC<{
           y="42"
           textAnchor="middle"
           fill="#52504c"
-          fontSize="13.5"
+          fontSize="13"
           fontWeight="600"
           fontFamily="var(--font-sans, sans-serif)"
         >
@@ -287,7 +287,7 @@ export const NegativePlayScenarioTopology: React.FC<{
         y="43"
         textAnchor="middle"
         fill="#141413"
-        fontSize="13.5"
+        fontSize="13"
         fontWeight="600"
         fontFamily="var(--font-sans, sans-serif)"
       >
@@ -344,7 +344,7 @@ export const NegativePlayScenarioTopology: React.FC<{
         y="43"
         textAnchor="middle"
         fill="#1a365d"
-        fontSize="13.5"
+        fontSize="13"
         fontWeight="600"
         fontFamily="var(--font-sans, sans-serif)"
       >
@@ -551,7 +551,7 @@ export const NegativePlayPentagonChart: React.FC = () => {
             y={v.y + v.dy}
             textAnchor={v.anchor}
             fill="#141413"
-            fontSize="13.5"
+            fontSize="13"
             fontWeight="600"
             fontFamily="var(--font-sans, sans-serif)"
           >

@@ -136,7 +136,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
                     >
                       {node.step}
                     </span>
-                    <span className="text-[15.5px] font-bold text-[#141413] mt-1.5 leading-tight whitespace-nowrap">
+                    <span className="text-[16px] font-bold text-[#141413] mt-1.5 leading-tight whitespace-nowrap">
                       {node.name}
                     </span>
                   </div>
@@ -147,7 +147,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
               ))}
             </div>
 
-            <p className="text-[13px] leading-[1.64] text-[#52504c]">
+            <p className="text-[14px] leading-[1.64] text-[#262523]">
               <span className="font-semibold text-[#141413] mr-2">改造前问题</span>
               {highlightNumbers(
                 "依赖人工分配与线下汇总，[[缺少机审与人审比对复审]]，违规风险高。"
@@ -176,18 +176,20 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
           </div>
 
           <div className="lg:pl-6 flex flex-col justify-between gap-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-4 lg:gap-y-0 lg:gap-x-5 items-stretch">
-              {agentStrategyPillars.map((item) => {
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-4 sm:gap-x-5 lg:gap-x-0 lg:gap-y-0 lg:divide-x lg:divide-[#d6d3cc] items-stretch">
+              {agentStrategyPillars.map((item, idx) => {
                 const isSpecial = item.ref === "04";
                 const isCore = item.ref === "01";
                 return (
                   <div
                     key={item.ref}
-                    className={`pt-2.5 border-t flex flex-col gap-2 min-w-0 ${
+                    className={`pt-2.5 pb-2 border-t flex flex-col gap-2 min-w-0 ${
+                      idx === 0 ? "lg:pr-5" : idx === agentStrategyPillars.length - 1 ? "lg:pl-5" : "lg:px-5"
+                    } ${
                       isSpecial
                         ? "border-dashed border-t-[#78736a]"
                         : isCore
-                        ? "border-t-[#1a365d]"
+                        ? "border-t-[#1a365d] bg-[#f6f8fb] px-3 sm:px-3.5 lg:px-5"
                         : "border-t-[#d6d3cc]"
                     }`}
                   >
@@ -207,7 +209,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
                         {item.ref}
                       </span>
                     </div>
-                    <p className="text-[13px] text-[#262523] leading-[1.62]">
+                    <p className="text-[14px] text-[#262523] leading-[1.62]">
                       {highlightNumbers(item.detail)}
                     </p>
                   </div>
@@ -215,7 +217,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
               })}
             </div>
 
-            <p className="text-[13px] leading-[1.64] text-[#52504c]">
+            <p className="pt-3 border-t border-[#ebe8e1] text-[14px] leading-[1.64] text-[#262523]">
               <span className="font-semibold text-[#141413] mr-2">改造前问题</span>
               {highlightNumbers(
                 "人工逐条核对且尺度不一，跨站[[重复凑数与隐蔽打负]]难识别。"
@@ -228,7 +230,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
 
         {/* ==================== 底层：数据治理 ==================== */}
         <div className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch bg-[#f5f3ef]/60 px-3 sm:px-4">
-          <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-1.5">
+          <div className="lg:pr-5 lg:border-r lg:border-[#d6d3cc] flex flex-col justify-center items-center text-center gap-1.5">
             <div className="flex items-center justify-center gap-2">
               <AgentTierElevationMark active="bot" />
               <span className="text-[13px] font-semibold text-[#52504c] whitespace-nowrap">
@@ -244,11 +246,13 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
           </div>
 
           <div className="lg:pl-6 flex flex-col justify-between gap-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-4 lg:gap-y-0 lg:gap-x-5 items-stretch">
-              {agentGovernancePillars.map((item) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-4 sm:gap-x-5 lg:gap-x-0 lg:gap-y-0 lg:divide-x lg:divide-[#c7c4bc]/75 items-stretch">
+              {agentGovernancePillars.map((item, idx) => (
                 <div
                   key={item.index}
-                  className="pt-2.5 border-t border-t-[#78736a]/50 flex flex-col gap-2 min-w-0"
+                  className={`pt-2.5 pb-2 border-t border-t-[#78736a]/70 flex flex-col gap-2 min-w-0 ${
+                    idx === 0 ? "lg:pr-5" : idx === agentGovernancePillars.length - 1 ? "lg:pl-5" : "lg:px-5"
+                  }`}
                 >
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="text-[15px] font-bold text-[#141413] whitespace-nowrap">
@@ -258,14 +262,14 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
                       {item.index}
                     </span>
                   </div>
-                  <p className="text-[13px] text-[#52504c] leading-[1.62]">
+                  <p className="text-[14px] text-[#262523] leading-[1.62]">
                     {highlightNumbers(item.detail)}
                   </p>
                 </div>
               ))}
             </div>
 
-            <p className="text-[13px] leading-[1.64] text-[#52504c]">
+            <p className="pt-3 border-t border-[#d6d3cc] text-[14px] leading-[1.64] text-[#262523]">
               <span className="font-semibold text-[#141413] mr-2">改造前问题</span>
               {highlightNumbers(
                 "风控明细依赖[[线下记录与月底汇总]]，审核原始数据不全，需用 Excel 导表补数。"

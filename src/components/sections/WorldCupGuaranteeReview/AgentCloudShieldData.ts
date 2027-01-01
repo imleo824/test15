@@ -64,11 +64,11 @@ export const agentOutcomes: ConciseStageBlock = {
   ],
 };
 
-export type ProcessStatus = "已上线" | "优化中" | "待启动";
+type ProcessStatus = "已上线" | "优化中" | "待启动";
 
-export type ProcessChangeType = "重构" | "新增";
+type ProcessChangeType = "重构" | "新增";
 
-export interface ProcessTableRow {
+interface ProcessTableRow {
   step: string;
   stage: string;
   changeType: ProcessChangeType;
@@ -125,14 +125,14 @@ export const processRows: ProcessTableRow[] = [
 
 export type AgentCoverageStatus = 1 | 2;
 
-export type AgentProcessKey =
+type AgentProcessKey =
   | "risk"
   | "transfer"
   | "dataStitching"
   | "memberLink"
   | "agentLink";
 
-export interface AgentProcessCol {
+interface AgentProcessCol {
   key: AgentProcessKey;
   step: string;
   title: string;
@@ -184,7 +184,7 @@ export const agentProcessCols: AgentProcessCol[] = [
   },
 ];
 
-export interface AgentIdentifiedOutcome {
+interface AgentIdentifiedOutcome {
   id: string;
   step: string;
   label: string;
@@ -214,9 +214,9 @@ export const agentIdentifiedOutcomes: AgentIdentifiedOutcome[] = [
 
 export type NegativeScenarioKey = "cross_external" | "cross_site" | "same_site";
 
-export type NegativeDifficultyLevel = "very_hard" | "medium_hard" | "easy";
+type NegativeDifficultyLevel = "very_hard" | "medium_hard" | "easy";
 
-export interface NegativePlayScenarioItem {
+interface NegativePlayScenarioItem {
   id: string;
   key: NegativeScenarioKey;
   title: string;

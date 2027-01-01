@@ -54,5 +54,6 @@ export const FUTURE_PLAN_NODES: SectionTrailNode[] = [
 
 export const BREAKTHROUGH_DISCUSSION_NODES: SectionTrailNode[] = [
   { label: "6.1 风险观察", href: "#section-6.1" },
-  { label: "6.2 应对思路", href: "#section-6.2" },
+  { label: "6.2 切入方向", href: "#section-6.2" },
+  { label: "6.3 应对思路", href: "#section-6.3" },
 ];

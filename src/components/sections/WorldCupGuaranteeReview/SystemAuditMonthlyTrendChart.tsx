@@ -473,7 +473,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                       `27 Q1–Q3 直出目标按 **${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}**（较近期再增 +13.0% / +19.4%）推进（27 Q4 转入巩固），差错率每季再降 10% 至 [[${SYSTEM_RELEASE.q3SysErrPct}]]（较近期 -0.017% / -26.6%）。后续增量（按理想上限估算）主要来自三项：`
                     )}
                   </p>
-                  <div className="border border-[#ebe8e1] bg-[#faf9f7] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
+                  <div className="border border-[#ebe8e1] bg-[#f9f8f5] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
                     {[
                       {
                         code: "01",
@@ -505,12 +505,12 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                           <span className="text-[14px] font-semibold text-[#141413] tracking-tight leading-snug">
                             {item.title}
                           </span>
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#eef2f7] text-[13px] text-[#1a365d] tabular-nums leading-none whitespace-nowrap">
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#f6f8fb] text-[13px] text-[#1a365d] tabular-nums leading-none whitespace-nowrap">
                             <span className="font-normal text-[#45648e]">{item.limitPrefix}</span>
                             <span className="font-semibold">{item.limitValue}</span>
                           </span>
                         </div>
-                        <p className="text-[13.5px] text-[#52504c] leading-[1.56]">
+                        <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.56]">
                           {item.desc}
                         </p>
                       </div>
@@ -524,7 +524,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               label: "面临挑战",
               tone: "neutral",
               content: (
-                <div className="border border-[#ebe8e1] bg-[#faf9f7] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
+                <div className="border border-[#ebe8e1] bg-[#f9f8f5] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
                   {[
                     {
                       code: "01",
@@ -550,7 +550,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                           {item.title}
                         </span>
                       </div>
-                      <p className="text-[13.5px] text-[#52504c] leading-[1.56]">
+                      <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.56]">
                         {item.desc}
                       </p>
                     </div>
@@ -609,7 +609,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 width={52}
                 axisLine={false}
                 tickLine={false}
-                tick={{ ...chartAxisTick, fill: "#1a365d", fontSize: 13.5, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
+                tick={{ ...chartAxisTick, fill: "#1a365d", fontSize: 13, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
                 tickFormatter={(val) => `${val}%`}
                 domain={[0, 150]}
                 ticks={[0, 25, 50, 75, 100]}
@@ -621,7 +621,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 width={62}
                 axisLine={false}
                 tickLine={false}
-                tick={{ ...chartAxisTick, fill: "#141413", fontSize: 13.5, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
+                tick={{ ...chartAxisTick, fill: "#141413", fontSize: 13, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
                 tickFormatter={(val) => `${Number(val).toFixed(2)}%`}
                 domain={[-0.35, 0.25]}
                 ticks={[0, 0.05, 0.10, 0.15, 0.20, 0.25]}

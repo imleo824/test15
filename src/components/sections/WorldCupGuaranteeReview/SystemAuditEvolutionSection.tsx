@@ -176,7 +176,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                     } lg:px-3.5 xl:px-4 lg:first:pl-0 lg:last:pr-0`}
                   >
                     <div className="space-y-4">
-                      <div className="text-[13.5px] xl:text-[14px] font-semibold text-[#141413] flex items-baseline min-h-[24px]">
+                      <div className="text-[14px] font-semibold text-[#141413] flex items-baseline min-h-[24px]">
                         <span className={`${card.accentClass} text-[13px] font-semibold mr-1.5 shrink-0`}>
                           {card.index}
                         </span>
@@ -195,7 +195,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                         </span>
                       </div>
 
-                      <div className="border-t border-[#eeebe4] pt-3 space-y-2.5">
+                      <div className="border-t border-[#ebe8e1] pt-3 space-y-2.5">
                         {card.rows.map((row) => (
                           <div key={`${card.index}-${row.label}`} className="flex flex-col gap-0.5">
                             <div className="flex items-baseline justify-between gap-1.5 text-[13px]">
@@ -204,7 +204,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                                 {row.delta}
                               </span>
                             </div>
-                            <div className="text-[13px] xl:text-[13.5px] font-semibold text-[#141413] leading-snug">
+                            <div className="text-[13px] font-semibold text-[#141413] leading-snug">
                               {row.value}
                             </div>
                           </div>
@@ -212,7 +212,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
                       </div>
                     </div>
 
-                    <p className="flex-1 border-t border-[#eeebe4] pt-2.5 text-[13px] text-[#52504c] leading-[1.58]">
+                    <p className="flex-1 border-t border-[#ebe8e1] pt-2.5 text-[14px] text-[#262523] leading-[1.6]">
                       {highlightNumbers(card.note)}
                     </p>
                   </div>

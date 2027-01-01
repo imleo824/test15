@@ -133,8 +133,8 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       {/* 6.0 潜在风险 */}
       <section id="section-6.0" className="report-chapter-block report-lazy-section scroll-mt-20">
         <ChapterTitle
-          lead="日常做风控业务过程中，观察到除审单之外，还有一些业务与流程点值得讨论。"
-          meta="6.1 风险观察 · 6.2 应对思路"
+          lead="日常做风控业务过程中，观察到除审单之外，还有一些业务的潜在风险值得讨论；天晴时修屋顶。"
+          meta="6.1 风险观察 · 6.2 切入方向 · 6.3 应对思路"
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.86em] align-[0.04em] leading-none">6.0</span>潜在风险
         </ChapterTitle>

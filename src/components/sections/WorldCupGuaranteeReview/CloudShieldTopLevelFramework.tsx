@@ -99,10 +99,10 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             {/* ==================== 第一步：01 预警上标 (x=14..110, cy=200) ==================== */}
             <g>
               <rect x="14" y="154" width="96" height="92" fill="#fcfcfb" stroke="#141413" strokeWidth="1.25" />
-              <text x="62" y="181" textAnchor="middle" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <text x="62" y="181" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 01
               </text>
-              <text x="62" y="206" textAnchor="middle" fill="#141413" fontSize="15.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="62" y="206" textAnchor="middle" fill="#141413" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 预警上标
               </text>
               <text x="62" y="229" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
@@ -148,7 +148,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <text x="240" y="181" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 02 系统审核
               </text>
-              <text x="240" y="206" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="240" y="206" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 {ASSETS.rulesQ4} 条规则直连
               </text>
               <text x="240" y="229" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
@@ -177,7 +177,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             <path d="M 362 156 V 44 H 1077" fill="none" stroke="#1a365d" strokeWidth="1.15" />
             <polygon points="1076.5,41 1083,44 1076.5,47" fill="#1a365d" />
             <rect x="374" y="28" width="122" height="22" fill="#fcfcfb" />
-            <text x="378" y="44" textAnchor="start" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <text x="378" y="44" textAnchor="start" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               低风险自动放行
             </text>
 
@@ -191,7 +191,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             {/* ==================== 节点：派单策略 (x=462..546, y=166..234) ==================== */}
             <g>
               <rect x="462" y="166" width="84" height="68" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.25" />
-              <text x="504" y="194" textAnchor="middle" fill="#1a365d" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="504" y="194" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 派单策略
               </text>
               <text x="504" y="218" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
@@ -211,7 +211,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               </text>
               <circle cx="579" cy="206" r="5" fill="#fcfcfb" stroke="#141413" strokeWidth="1.1" />
               <path d="M 571 220 C 571 214, 587 214, 587 220" fill="none" stroke="#141413" strokeWidth="1.1" strokeLinecap="round" />
-              <text x="628" y="213" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="628" y="213" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 风控初审
               </text>
             </g>
@@ -265,7 +265,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               </text>
               <circle cx="877" cy="206" r="5" fill="#fcfcfb" stroke="#141413" strokeWidth="1.1" />
               <path d="M 869 220 C 869 214, 885 214, 885 220" fill="none" stroke="#141413" strokeWidth="1.1" strokeLinecap="round" />
-              <text x="926" y="213" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="926" y="213" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 二次核验
               </text>
             </g>
@@ -287,7 +287,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             {/* ==================== 节点：挂起 (x=1012..1068, y=172..228) ==================== */}
             <g>
               <rect x="1012" y="172" width="56" height="56" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1.25" />
-              <text x="1040" y="200" textAnchor="middle" dominantBaseline="central" fill="#1a365d" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1040" y="200" textAnchor="middle" dominantBaseline="central" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 挂起
               </text>
             </g>
@@ -361,7 +361,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <text x="1368" y="56" textAnchor="middle" fill="#1a365d" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 转稽查组
               </text>
-              <text x="1368" y="76" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1368" y="76" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 核实 · 罚/除
               </text>
             </g>
@@ -378,7 +378,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             {/* 警告记档 (x=1326..1410, y=172..228) */}
             <g>
               <rect x="1326" y="172" width="84" height="56" fill="#fcfcfb" stroke="#c7c4bc" strokeWidth="1.25" />
-              <text x="1368" y="200" textAnchor="middle" dominantBaseline="central" fill="#262523" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1368" y="200" textAnchor="middle" dominantBaseline="central" fill="#262523" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 警告记档
               </text>
             </g>
@@ -393,10 +393,10 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
             {/* 风控处理 (x=1326..1410, y=270..330, single 1.75px frame) */}
             <g>
               <rect x="1326" y="270" width="84" height="60" fill="#fcfcfb" stroke="#141413" strokeWidth="1.75" />
-              <text x="1368" y="296" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1368" y="296" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 风控处理
               </text>
-              <text x="1368" y="317" textAnchor="middle" fill="#52504c" fontSize="12.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1368" y="317" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 扣款 / 禁用
               </text>
             </g>
@@ -426,13 +426,13 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               <text x="204" y="392" textAnchor="start" fill="#1a365d" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                 06 复盘校准
               </text>
-              <text x="330" y="392" textAnchor="start" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <text x="330" y="392" textAnchor="start" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 每周 500+ 通过 / 拒绝 / 预警样本回溯归因
               </text>
-              <text x="690" y="392" textAnchor="start" fill="#52504c" fontSize="13.5" fontFamily="var(--font-sans, sans-serif)">
+              <text x="690" y="392" textAnchor="start" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
                 → 校准风险分阈值、派单权重与新特征
               </text>
-              <text x="1040" y="392" textAnchor="start" fill="#1a365d" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+              <text x="1040" y="392" textAnchor="start" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
                 → 灰度验证并迭代 01–05 规则
               </text>
             </g>
@@ -442,7 +442,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
         {/* 移动端 / 平板端：01–06 统一细线纵向流程清单（取消多块套叠） */}
         <div className="lg:hidden bg-[#fcfcfb] divide-y divide-[#ebe8e1]">
           <div className="p-4">
-            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">01 预警上标</div>
+            <div className="text-[14px] font-semibold text-[#1a365d] tabular-nums">01 预警上标</div>
             <div className="text-[15px] font-bold text-[#141413] mt-0.5">提款前自动打标</div>
           </div>
 
@@ -454,13 +454,13 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
               </svg>
             </span>
             <div>
-              <div className="text-[14.5px] font-bold text-[#141413]">会员提款</div>
-              <div className="text-[13.5px] text-[#52504c]">发起提款申请，进入系统风险算分</div>
+              <div className="text-[15px] font-bold text-[#141413]">会员提款</div>
+              <div className="text-[14px] text-[#52504c]">发起提款申请，进入系统风险算分</div>
             </div>
           </div>
 
           <div className="p-4 space-y-2">
-            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">
+            <div className="text-[14px] font-semibold text-[#1a365d] tabular-nums">
               02 系统审核（{ASSETS.rulesQ4} 条规则 / 场馆直连）→ 机审判定
             </div>
             <div className="grid grid-cols-2 gap-3 text-[14px]">
@@ -476,7 +476,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </div>
 
           <div className="p-4 space-y-2">
-            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">派单策略 → 03 人工初审</div>
+            <div className="text-[14px] font-semibold text-[#1a365d] tabular-nums">派单策略 → 03 人工初审</div>
             <div className="grid grid-cols-2 gap-3 text-[14px]">
               <div>
                 <span className="text-[#52504c]">初审拒绝</span>
@@ -490,7 +490,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </div>
 
           <div className="p-4 space-y-2">
-            <div className="text-[13.5px] font-semibold text-[#1a365d] tabular-nums">复审策略 → 04 人工复审</div>
+            <div className="text-[14px] font-semibold text-[#1a365d] tabular-nums">复审策略 → 04 人工复审</div>
             <div className="grid grid-cols-2 gap-3 text-[14px]">
               <div>
                 <span className="text-[#52504c]">无需复审 / 复审通过</span>
@@ -520,11 +520,11 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
       </div>
 
       {/* 六步流程改造明细对照表 */}
-      <ReportTableFrame>
-        <table className="report-standard-table report-standard-table--compact report-standard-table--dense w-full text-left border-collapse min-w-[920px] text-[14.5px]">
+      <ReportTableFrame scrollHint wide ariaLabel="提款审核六步流程改造对照表">
+        <table className="report-standard-table report-standard-table--compact report-standard-table--dense w-full text-left border-collapse min-w-[920px]">
           <thead>
             <tr>
-              <th className="w-[10%] whitespace-nowrap">核心流程</th>
+              <th className="report-sticky-col w-[10%] whitespace-nowrap">核心流程</th>
               <th className="w-[6%] whitespace-nowrap">状态</th>
               <th className="w-[33%] whitespace-nowrap">原来做法</th>
               <th className="w-[51%] whitespace-nowrap">现在机制</th>
@@ -533,8 +533,8 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           <tbody className="tabular-nums">
             {coreProcessRows.map((row) => (
               <tr key={row.id}>
-                <td className="align-middle font-bold text-[#141413] whitespace-nowrap">
-                  <span className="text-[#1a365d] font-semibold text-[13.5px] mr-1.5">
+                <td className="report-sticky-col align-middle font-bold text-[#141413] whitespace-nowrap">
+                  <span className="text-[#1a365d] font-semibold text-[14px] mr-1.5">
                     {row.id}
                   </span>
                   {row.stage}

@@ -282,14 +282,14 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
     <div id="section-audit-amount-effort" className="report-module-stack scroll-mt-18">
       <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-x-6 gap-y-1.5 sm:gap-y-2">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
+          <span className="text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
           <h4>拦截金额与处理时长</h4>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={0} />
       </div>
 
       <div className="report-thesis-rule space-y-3">
-        <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+        <p>
           {highlightNumbers(
             "低风险单系统直出后，人工队列多为复杂单——[[不强压人工审核时长]]，将重心集中于[[抓审核质量]]。人工差错率虽已回落但仍有较大[[提升空间]]，后续持续推进三项手段："
           )}

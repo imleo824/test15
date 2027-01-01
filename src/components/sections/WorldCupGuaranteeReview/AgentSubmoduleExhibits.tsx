@@ -39,7 +39,7 @@ export const AgentDispatchExhibit: React.FC = () => {
             <text x="308" y="39" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               01 · 连审隔离
             </text>
-            <text x="308" y="61" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <text x="308" y="61" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               自动屏蔽上期经办人
             </text>
             {/* 迷你示意：跳过甲 */}
@@ -61,7 +61,7 @@ export const AgentDispatchExhibit: React.FC = () => {
             <text x="578" y="39" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               02 · 随机派单
             </text>
-            <text x="578" y="61" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <text x="578" y="61" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               合格在岗池随机抽取
             </text>
             {/* 三个候选节点 */}
@@ -116,7 +116,7 @@ export const AgentDispatchExhibit: React.FC = () => {
         </div>
 
         {/* 移动端简洁步骤 */}
-        <div className="md:hidden border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#eeebe4] text-[13.5px]">
+        <div className="md:hidden border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#ebe8e1] text-[14px]">
           <div className="py-3 flex justify-between gap-3">
             <span className="font-bold text-[#141413]">01 连审隔离</span>
             <span className="text-[#52504c] text-right">屏蔽上期经办人</span>
@@ -152,7 +152,7 @@ export const AgentManualAuditExhibit: React.FC = () => {
           {/* 改造前 */}
           <div className="py-4 sm:py-5 grid grid-cols-1 lg:grid-cols-[136px_minmax(0,1fr)] gap-4 lg:gap-6 items-center">
             <div>
-              <div className="text-[13.5px] font-semibold text-[#52504c]">改造前</div>
+              <div className="text-[14px] font-semibold text-[#52504c]">改造前</div>
               <div className="text-[13px] text-[#66635e] mt-0.5">线下拼接 · 导表</div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] gap-2 sm:gap-2.5 items-center">
@@ -164,7 +164,7 @@ export const AgentManualAuditExhibit: React.FC = () => {
               ].map((node, i, arr) => (
                 <React.Fragment key={node.title}>
                   <div className="border border-dashed border-[#66635e] bg-[#f5f3ef] px-3 py-2.5 text-center sm:text-left">
-                    <div className="text-[13.5px] font-semibold text-[#52504c]">{node.title}</div>
+                    <div className="text-[14px] font-semibold text-[#52504c]">{node.title}</div>
                     <div className="text-[13px] text-[#66635e] mt-0.5">{node.sub}</div>
                   </div>
                   {i < arr.length - 1 && (
@@ -180,7 +180,7 @@ export const AgentManualAuditExhibit: React.FC = () => {
           {/* 改造后 */}
           <div className="py-4 sm:py-5 grid grid-cols-1 lg:grid-cols-[136px_minmax(0,1fr)] gap-4 lg:gap-6 items-center">
             <div>
-              <div className="text-[13.5px] font-semibold text-[#1a365d]">改造后</div>
+              <div className="text-[14px] font-semibold text-[#1a365d]">改造后</div>
               <div className="text-[13px] text-[#52504c] mt-0.5">线上完成 · 直查</div>
             </div>
             <div className="border border-[#1a365d] bg-[#f6f8fb] px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
@@ -226,7 +226,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
             <text x="116" y="39" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               输入一 · 人工侧
             </text>
-            <text x="116" y="60" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <text x="116" y="60" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               03 人工审核结果
             </text>
 
@@ -235,7 +235,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
             <text x="116" y="119" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               输入二 · 系统侧
             </text>
-            <text x="116" y="140" textAnchor="middle" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+            <text x="116" y="140" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
               01 云盾审核结果
             </text>
 
@@ -247,7 +247,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
 
             {/* 逐单比对节点 */}
             <rect x="320" y="49" width="204" height="72" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
-            <text x="422" y="79" textAnchor="middle" fill="#141413" fontSize="14.5" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
+            <text x="422" y="79" textAnchor="middle" fill="#141413" fontSize="14" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
               逐单偏差比对
             </text>
             <text x="422" y="102" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
@@ -306,7 +306,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
         </div>
 
         {/* 移动端简洁步骤 */}
-        <div className="md:hidden border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#eeebe4] text-[13.5px]">
+        <div className="md:hidden border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#ebe8e1] text-[14px]">
           <div className="py-3 flex justify-between gap-3">
             <span className="font-bold text-[#141413]">01 双轨输入</span>
             <span className="text-[#52504c] text-right">03 人审结果与 01 机审判定并行接入</span>

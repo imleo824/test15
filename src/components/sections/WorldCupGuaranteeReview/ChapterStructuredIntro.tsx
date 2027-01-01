@@ -8,13 +8,13 @@ const getChapterStageNodes = (prefix: string): SectionTrailNode[] => [
   { label: "03 阶段成果", href: `#section-${prefix}-outcomes` },
 ];
 
-export interface ConcisePointDetail {
+interface ConcisePointDetail {
   label: string;
   text: string;
   accent?: boolean;
 }
 
-export interface ConcisePointItem {
+interface ConcisePointItem {
   code?: string;
   label: string;
   text?: string;
@@ -31,7 +31,7 @@ export interface ConciseStageBlock {
   pointsLayout?: "grid" | "rows";
 }
 
-export interface ChapterStructuredIntroProps {
+interface ChapterStructuredIntroProps {
   sectionIdPrefix: string;
   problems: ConciseStageBlock;
   strategies: ConciseStageBlock;
@@ -55,16 +55,16 @@ const getStageCardStyle = ({
     ? "bg-[#f6f8fb]/90 border border-[#d6dde8] border-t-[#1a365d]"
     : isPending
       ? "bg-[#fcfcfb] border border-dashed border-[#c7c4bc] border-t-[#78736a]"
-      : "bg-[#f5f3ef]/85 border border-[#e4e1d9] border-t-[#78736a]";
+      : "bg-[#f5f3ef]/85 border border-[#ebe8e1] border-t-[#78736a]";
 
   return {
     isAccent,
     surfaceClass,
     headerBorderClass: isAccent
-      ? "border-[#cfd7e4]"
+      ? "border-[#d6dde8]"
       : isPending
-        ? "border-[#e4e1d9]"
-        : "border-[#dfdacf]",
+        ? "border-[#ebe8e1]"
+        : "border-[#d6d3cc]",
     codeClass: isAccent ? "text-[#1a365d]" : "text-[#66635e]",
   };
 };
@@ -76,7 +76,7 @@ const StagePointDetails: React.FC<{
 }> = ({ details, detailLayout, isProblem }) => {
   if (detailLayout === "pair") {
     return (
-      <div className="space-y-2.5 text-[13.5px] leading-[1.62] flex-1">
+      <div className="space-y-2.5 text-[14px] sm:text-[15px] leading-[1.62] flex-1">
         {details.map((d) => (
           <div
             key={d.label}
@@ -113,7 +113,7 @@ const StagePointDetails: React.FC<{
             {d.label}
           </div>
           <p
-            className={`text-[13px] sm:text-[13.5px] leading-[1.62] ${
+            className={`text-[13px] leading-[1.62] ${
               d.accent ? "text-[#141413]" : "text-[#262523]"
             }`}
           >
@@ -185,8 +185,8 @@ const StagePointCard: React.FC<{
           <h4
             className={`font-bold leading-snug tracking-tight ${
               isFive
-                ? "text-[14.5px] sm:text-[15px]"
-                : "text-[15.5px] sm:text-[16px]"
+                ? "text-[14px] sm:text-[15px]"
+                : "text-[15px] sm:text-[16px]"
             } ${!isProblem && isPending ? "text-[#262523]" : "text-[#141413]"}`}
           >
             {point.label}
@@ -199,7 +199,7 @@ const StagePointCard: React.FC<{
             />
           ) : point.text ? (
             <p
-              className={`text-[13.5px] ${
+              className={`text-[14px] ${
                 isFive ? "leading-[1.64]" : "leading-[1.68]"
               } ${
                 isProblem || isPending ? "text-[#52504c]" : "text-[#262523]"
@@ -225,7 +225,7 @@ const StagePointCard: React.FC<{
             {cardIndex}
           </span>
           <span
-            className={`text-[14.5px] font-bold leading-snug tracking-tight ${
+            className={`text-[15px] font-bold leading-snug tracking-tight ${
               isProblem ? "text-[#141413]" : briefTitleClass
             }`}
           >
@@ -242,7 +242,7 @@ const StagePointCard: React.FC<{
           isProblem={isProblem}
         />
       ) : point.text ? (
-        <p className={`text-[13.5px] leading-[1.64] ${briefTextClass}`}>
+        <p className={`text-[14px] sm:text-[15px] leading-[1.64] ${briefTextClass}`}>
           {highlightNumbers(point.text)}
         </p>
       ) : null}
@@ -281,7 +281,7 @@ const StageBlock: React.FC<{
 
       {/* 导语主旨句 */}
       <div className="report-thesis-rule space-y-2">
-        <p className="text-[15.5px] sm:text-[17px] text-[#262523] leading-[1.72] font-normal">
+        <p>
           {highlightNumbers(block.summary)}
         </p>
         {block.note && (
@@ -382,7 +382,7 @@ export const ChapterStructuredIntro: React.FC<ChapterStructuredIntroProps> = ({
   );
 };
 
-export interface SubsectionBriefStripProps {
+interface SubsectionBriefStripProps {
   problems: ConciseStageBlock;
   strategies: ConciseStageBlock;
   outcomes: ConciseStageBlock;
@@ -413,7 +413,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
       isProblem: true,
       indexClass: "text-[#78736a]",
       labelClass: "text-[#52504c]",
-      summaryClass: "text-[14.5px] sm:text-[15px] text-[#52504c] leading-[1.68]",
+      summaryClass: "text-[14px] sm:text-[15px] text-[#52504c] leading-[1.68]",
       pointLabelClass: "text-[#262523]",
       pointTextClass: "text-[#52504c]",
       block: problems,
@@ -424,7 +424,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
       isProblem: false,
       indexClass: "text-[#1a365d]/75",
       labelClass: "text-[#1a365d]",
-      summaryClass: "text-[14.5px] sm:text-[15px] text-[#262523] font-normal leading-[1.68]",
+      summaryClass: "text-[14px] sm:text-[15px] text-[#262523] font-normal leading-[1.68]",
       pointLabelClass: "text-[#1a365d]",
       pointTextClass: "text-[#262523]",
       block: strategies,
@@ -451,7 +451,7 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
           className="py-4 sm:py-[18px] grid grid-cols-1 md:grid-cols-[104px_minmax(0,1fr)] gap-y-2 md:gap-x-5 items-baseline"
         >
           <div
-            className={`inline-flex items-baseline gap-2 pb-1 border-b border-[#eeebe4] md:pb-0 md:border-b-0 text-[13.5px] font-semibold tracking-[0.02em] whitespace-nowrap ${row.labelClass}`}
+            className={`inline-flex items-baseline gap-2 pb-1 border-b border-[#ebe8e1] md:pb-0 md:border-b-0 text-[13px] font-semibold tracking-[0.02em] whitespace-nowrap ${row.labelClass}`}
           >
             <span className={`text-[13px] font-bold tabular-nums ${row.indexClass}`}>
               {row.index}
