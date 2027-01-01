@@ -386,7 +386,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
             <h5 className="report-exhibit-title">
-              表 2.2 · 风控规则能力覆盖矩阵
+              风控规则能力覆盖矩阵
             </h5>
           </div>
           <div className="report-thesis-rule space-y-2.5">

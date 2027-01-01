@@ -113,7 +113,7 @@ const trendData: TrendPoint[] = [
   {
     period: "27 Q1",
     periodLabel: "27 Q1",
-    subRange: `规划 ${SYSTEM_RELEASE.q1DeltaPp}`,
+    subRange: `规划 ${SYSTEM_RELEASE.q1DeltaPct}`,
     autoRate: 70.0,
     autoRateLabel: SYSTEM_RELEASE.q1TargetPct,
     autoTrendActual: null,
@@ -127,7 +127,7 @@ const trendData: TrendPoint[] = [
   {
     period: "27 Q2",
     periodLabel: "27 Q2",
-    subRange: `规划 ${SYSTEM_RELEASE.q2DeltaPp}`,
+    subRange: `规划 ${SYSTEM_RELEASE.q2DeltaPct}`,
     autoRate: 75.0,
     autoRateLabel: SYSTEM_RELEASE.q2TargetPct,
     autoTrendActual: null,
@@ -141,7 +141,7 @@ const trendData: TrendPoint[] = [
   {
     period: "27 Q3",
     periodLabel: "27 Q3",
-    subRange: `规划 ${SYSTEM_RELEASE.q3DeltaPp}`,
+    subRange: `规划 ${SYSTEM_RELEASE.q3DeltaPct}`,
     autoRate: 80.0,
     autoRateLabel: SYSTEM_RELEASE.q3TargetPct,
     autoTrendActual: null,

@@ -2,7 +2,7 @@ import type { ConciseStageBlock } from "./ChapterStructuredIntro";
 
 export const agentProblems: ConciseStageBlock = {
   summary:
-    "代理佣金审核原以[[人工核对与线下表格]]为主，支持人工指定审核人，操作与违规风险突出。",
+    "代理佣金审核原以[[人工核对与线下表格]]为主，并允许人工指定审核人，易形成固定对接与合规风险。",
   points: [
     {
       label: "依赖人工线下操作",
@@ -50,10 +50,10 @@ export const agentOutcomes: ConciseStageBlock = {
       text: "全面落地[[随机分配与同代理不连审]]，改派限权审批并全程留痕防照顾。",
     },
     {
-      label: "凑数刷子识别",
+      label: "业绩刷子识别",
       status: "优化中",
       statusTone: "done",
-      text: "五维基础机审已自动筛出业绩刷子、统一口径，正持续[[校准对齐人工规则]]。",
+      text: "五维基础机审已上线并可自动筛出业绩刷子，当前正处[[准确率校准阶段]]，逐步对齐人工规则。",
     },
     {
       label: "隐蔽代理打负",
@@ -90,9 +90,9 @@ export const processRows: ProcessTableRow[] = [
     stage: "系统审核",
     changeType: "新增",
     status: "优化中",
-    shortNote: "基础上线 · 需继续优化",
+    shortNote: "基础已上线 · 准确率校准中",
     before: "原[[无系统审核]]，人工核对耗时且尺度不一",
-    now: "新建佣金系统审核规则，[[已可识别风控以及刷子]]，继续提准",
+    now: "新建佣金系统审核规则，[[基础能力已上线可识别业绩刷子]]，正持续校准准确率",
   },
   {
     step: "02",
@@ -117,9 +117,9 @@ export const processRows: ProcessTableRow[] = [
     stage: "人工复审",
     changeType: "新增",
     status: "待启动",
-    shortNote: "01 达标后启用 · 联动稽查组",
+    shortNote: "待 01 机审准确度对齐人工后启用 · 联动稽查组",
     before: "漏审、错放或违规放行靠抽查[[难以及时发现]]",
-    now: "机审高危而人审放行[[自动转复审]]，确认违规移交稽查组，待 01 达标后启用",
+    now: "机审高危而人审放行[[自动转复审]]，确认违规移交稽查组，待 01 机审准确度对齐人工后启用",
   },
 ];
 
@@ -199,7 +199,7 @@ export const agentIdentifiedOutcomes: AgentIdentifiedOutcome[] = [
     step: "01",
     label: "业绩刷子",
     desc: "虚增新增、活跃及有效投注套佣，或借成员转代、小额凑单及[[跨站重复凑数]]骗取奖励。",
-    supportState: "持续优化中",
+    supportState: "基础已上线 · 校准中",
     statusTone: "active",
   },
   {
@@ -235,7 +235,7 @@ export const negativePlayScenarios: NegativePlayScenarioItem[] = [
     key: "cross_external",
     title: "站内站外之间",
     scopeLabel: "信息断链",
-    difficultyLabel: "非常困难",
+    difficultyLabel: "极高",
     difficultyLevel: "very_hard",
     accent: "text-[#52504c]",
     memberNode: "内部站点",
@@ -247,7 +247,7 @@ export const negativePlayScenarios: NegativePlayScenarioItem[] = [
     key: "cross_site",
     title: "站内站点之间",
     scopeLabel: "跨站同系",
-    difficultyLabel: "相对较难",
+    difficultyLabel: "较高",
     difficultyLevel: "medium_hard",
     accent: "text-[#1a365d]",
     memberNode: "A 站",
@@ -259,7 +259,7 @@ export const negativePlayScenarios: NegativePlayScenarioItem[] = [
     key: "same_site",
     title: "同站两条代理线",
     scopeLabel: "同站同源",
-    difficultyLabel: "相对容易",
+    difficultyLabel: "可控",
     difficultyLevel: "easy",
     accent: "text-[#1a365d]",
     memberNode: "A 线",

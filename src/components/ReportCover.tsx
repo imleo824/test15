@@ -108,13 +108,13 @@ const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
   <div className="py-3 first:pt-0 last:pb-0">
     <a
       href={chapter.href}
-      className="group flex items-baseline justify-between gap-3 pb-1.5 border-b border-[#141413] hover:border-[#1a365d] no-underline"
+      className="group flex items-baseline gap-2 pb-1.5 border-b border-[#141413] hover:border-[#1a365d] no-underline"
     >
+      <span className="w-[2.4rem] text-[15px] sm:text-[16px] font-bold text-[#1a365d] tabular-nums shrink-0">
+        {chapter.code}
+      </span>
       <span className="font-display text-[17px] sm:text-[18.5px] font-bold text-[#141413] group-hover:text-[#1a365d] tracking-[-0.012em] leading-snug">
         {chapter.title}
-      </span>
-      <span className="text-[14px] sm:text-[14.5px] font-bold text-[#1a365d] tabular-nums shrink-0">
-        {chapter.code}
       </span>
     </a>
 
@@ -124,37 +124,29 @@ const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
           <li key={item.code}>
             <a
               href={item.href}
-              className="group flex items-baseline justify-between gap-2 py-[3px] text-[13.5px] sm:text-[14px] text-[#262523] hover:text-[#1a365d] no-underline"
+              className="group flex items-baseline gap-2 py-[3px] text-[13.5px] sm:text-[14px] text-[#262523] hover:text-[#1a365d] no-underline"
             >
+              <span className="w-[2.4rem] text-[13px] font-semibold text-[#52504c] group-hover:text-[#1a365d] tabular-nums shrink-0">
+                {item.code}
+              </span>
               <span className="min-w-0 leading-[1.38] group-hover:underline underline-offset-4 decoration-[#1a365d]/50">
                 {item.title}
-              </span>
-              <span
-                aria-hidden="true"
-                className="hidden sm:block flex-1 min-w-[20px] border-b border-dotted border-[#d6d3cc] group-hover:border-[#1a365d]/45 -translate-y-[3px]"
-              />
-              <span className="text-[13px] font-semibold text-[#52504c] group-hover:text-[#1a365d] tabular-nums shrink-0">
-                {item.code}
               </span>
             </a>
 
             {item.children && item.children.length > 0 && (
-              <ul className="mt-0.5 pl-4 ml-0.5 space-y-0.5 border-l border-[#ebe8e1]">
+              <ul className="mt-0.5 pl-4 ml-1 space-y-0.5 border-l border-[#ebe8e1]">
                 {item.children.map((sub) => (
                   <li key={sub.code}>
                     <a
                       href={sub.href}
-                      className="group flex items-baseline justify-between gap-2 py-[2.5px] text-[13px] text-[#52504c] hover:text-[#1a365d] no-underline"
+                      className="group flex items-baseline gap-2 py-[2.5px] text-[13px] text-[#52504c] hover:text-[#1a365d] no-underline"
                     >
+                      <span className="w-[2.9rem] text-[13px] font-medium text-[#66635e] group-hover:text-[#1a365d] tabular-nums shrink-0">
+                        {sub.code}
+                      </span>
                       <span className="min-w-0 leading-[1.35] group-hover:underline underline-offset-4 decoration-[#1a365d]/50">
                         {sub.title}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className="hidden sm:block flex-1 min-w-[16px] border-b border-dotted border-[#d6d3cc] group-hover:border-[#1a365d]/45 -translate-y-[3px]"
-                      />
-                      <span className="text-[13px] font-medium text-[#66635e] group-hover:text-[#1a365d] tabular-nums shrink-0">
-                        {sub.code}
                       </span>
                     </a>
                   </li>
@@ -177,7 +169,7 @@ export const ReportCover: React.FC = () => {
           <div className="report-cover-title-block space-y-4">          
             <h1>{FA.reportTitle}</h1>
             <p className="report-pull-quote text-[16px] sm:text-[18px] text-[#52504c] max-w-[38rem] pt-1">
-              围绕云盾体系、信息安全与资产沉淀，完整复盘全年治理成效与下年规划。
+              围绕质效优先、系统主导、平台安全与规则留存，完整复盘全年治理成效与 27 年规划。
             </p>
           </div>
 
@@ -201,7 +193,7 @@ export const ReportCover: React.FC = () => {
             目录
           </h2>
           <span className="text-[13px] tracking-[0.04em] text-[#66635e]">
-            共七章 · 全年回顾与下年规划
+            共七章 · 26 年回顾与 27 年规划
           </span>
         </div>
 

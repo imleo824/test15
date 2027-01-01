@@ -30,6 +30,9 @@ export const ReportEndCover: React.FC = () => {
         <p className="report-pull-quote text-[16.5px] sm:text-[18.5px] text-[#262523]">
           感谢各协同部门配合，以及<strong className="font-semibold text-[#141413]">技术团队</strong>的支持。
         </p>
+        <p className="mt-4 text-[13px] tracking-[0.08em] text-[#66635e]">
+          质效优先 · 系统主导 · 平台安全 · 规则留存
+        </p>
       </div>
 
       {/* 底部版权与归档栏（两列式书末版权页结构） */}

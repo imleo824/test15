@@ -145,8 +145,8 @@ const iterationStages: LoopStage[] = [
   {
     index: "03",
     title: "高频更新",
-    summary: "纳入每周固定节奏",
-    detail: "按周[[抽样复盘、回流样本与调整参数]]，保持识别率和响应速度。",
+    summary: "纳入持续更新节奏",
+    detail: "定期[[抽样复盘、回流样本与调整参数]]，保持识别率和响应速度。",
     isFocus: true,
   },
   {
@@ -195,14 +195,14 @@ const confidentialityNotes = [
   {
     id: "03",
     group: "动态更新",
-    title: "参数每周微调",
-    desc: "对照每周抽样复盘结论，[[动态微调阈值与权重]]，同步记录调整差异。",
+    title: "参数动态微调",
+    desc: "对照定期抽样复盘结论，[[动态微调阈值与权重]]，同步记录调整差异。",
   },
   {
     id: "04",
     group: "动态更新",
     title: "规则动态更新",
-    desc: "持续跟踪新型套利手法与误拦样本，按周[[迭代更新规则]]并校验效果。",
+    desc: "持续跟踪新型套利手法与误拦样本，持续[[迭代更新规则]]并校验效果。",
   },
 ];
 
@@ -285,7 +285,7 @@ const targetDimensions: TargetDimensionBlock[] = [
     title: "质量",
     metrics: [
       {
-        metricName: "差错比例",
+        metricName: "差错率",
         unit: "%",
         base26Q4Value: QUALITY_METRICS.rateQ4.toFixed(3),
         q1Value: "0.290",
@@ -496,7 +496,7 @@ export const FuturePlansSection: React.FC = () => {
                 label: "审核质量",
                 tone: "accent",
                 content: highlightNumbers(
-                  "差错比例压降 [[55.5%]]（降至 [[0.150%]]），差错金额压降 [[63.0%]]（降至 [[100 w/月]] / 3.00 bw/季）。"
+                  "差错率压降 [[55.5%]]（降至 [[0.150%]]），差错金额压降 [[63.0%]]（降至 [[100 w/月]] / 3.00 bw/季）。"
                 ),
               },
             ]}
@@ -916,7 +916,7 @@ export const FuturePlansSection: React.FC = () => {
         <div className="report-exhibit-band flex flex-col border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] pt-5 sm:pt-6 bg-[#fcfcfb] tabular-nums">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pb-2.5 border-b border-[#ebe8e1]">
             <h5 className="report-exhibit-title">
-              框架搭好不代表可以停下来：防御总是慢于新手法，必须按周更新并严控规则保密。
+              框架搭好不代表可以停下来：防御总是慢于新手法，必须持续更新并严控规则保密。
             </h5>
             <span className="text-[13px] font-semibold text-[#1a365d] shrink-0">
               持续更新 · 严控保密
@@ -933,7 +933,7 @@ export const FuturePlansSection: React.FC = () => {
                   <span>持续迭代</span>
                 </h6>
                 <span className="text-[13px] text-[#66635e] shrink-0">
-                  按周迭代
+                  持续迭代
                 </span>
               </div>
             </div>
@@ -979,7 +979,7 @@ export const FuturePlansSection: React.FC = () => {
               <div className="flex-1 bg-[#f6f8fb] border border-[#d6dde8] p-4 flex flex-col gap-3 min-w-0">
                 <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#cfd7e4]">
                   <span className="text-[14px] font-bold text-[#1a365d] leading-snug">
-                    每周校准
+                    持续校准
                   </span>
                   <span className="text-[13px] font-medium text-[#1a365d]/80 shrink-0">
                     主动更新 · 及时调整
@@ -1017,7 +1017,7 @@ export const FuturePlansSection: React.FC = () => {
             {/* 底部收束 */}
             <div className="order-4 lg:col-start-1 lg:row-start-4 lg:pr-6 lg:border-r lg:border-[#d6d3cc] pt-3 pb-6 lg:pb-0">
               <p className="pt-2.5 border-t border-[#d6d3cc] text-[13px] text-[#52504c] leading-[1.58]">
-                {highlightNumbers("[[专人按周复盘更新]]，防止策略长期不动。")}
+                {highlightNumbers("[[专人定期复盘更新]]，防止策略长期不动。")}
               </p>
             </div>
 
@@ -1140,7 +1140,7 @@ export const FuturePlansSection: React.FC = () => {
                     动态更新
                   </span>
                   <span className="text-[13px] font-medium text-[#1a365d]/80 shrink-0">
-                    按周微调 · 跟进新手法
+                    动态微调 · 跟进新手法
                   </span>
                 </div>
                 <div className="flex-1 flex flex-col justify-between divide-y divide-[#d6dde8]">
@@ -1168,7 +1168,7 @@ export const FuturePlansSection: React.FC = () => {
             {/* 底部收束 */}
             <div className="order-12 lg:col-start-3 lg:row-start-4 lg:pl-6 pt-3">
               <p className="pt-2.5 border-t border-[#d6d3cc] text-[13px] text-[#52504c] leading-[1.58]">
-                {highlightNumbers("规则一边[[按周更新]]，一边[[严控知晓范围]]。")}
+                {highlightNumbers("规则一边[[持续更新]]，一边[[严控知晓范围]]。")}
               </p>
             </div>
           </div>

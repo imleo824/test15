@@ -65,13 +65,13 @@ export const SYSTEM_RELEASE = {
   currentPct: "67.0%",
   currentManualPct: "33.0%",
   q1TargetPct: "70.0%",
-  q1DeltaPp: "+3.0%",
+  q1DeltaPct: "+3.0%",
   q1SysErrPct: "0.058%",
   q2TargetPct: "75.0%",
-  q2DeltaPp: "+8.0%",
+  q2DeltaPct: "+8.0%",
   q2SysErrPct: "0.052%",
   q3TargetPct: "80.0%",
-  q3DeltaPp: "+13.0%",
+  q3DeltaPct: "+13.0%",
   q3SysErrPct: "0.047%",
 } as const;
 

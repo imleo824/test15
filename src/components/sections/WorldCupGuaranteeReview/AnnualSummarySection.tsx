@@ -123,7 +123,7 @@ const dimensions: DimensionBlock[] = [
     statusLabel: "向好",
     metrics: [
       {
-        metricName: "差错比例",
+        metricName: "差错率",
         unit: "%",
         q1Value: QUALITY_METRICS.rateQ1.toFixed(3),
         q2Value: QUALITY_METRICS.rateQ2.toFixed(3),
@@ -991,7 +991,7 @@ export const AnnualSummarySection: React.FC = () => {
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-bold text-[#141413]">质量口径</dt>
               <dd className="text-[#52504c]">
-                {highlightNumbers("单位：% / bw。按系统与人工合并全口径统计；绝对变化为首末差值，相对幅度为变化比率。")}
+                {highlightNumbers("单位：% / bw。按系统与人工合并全口径统计；绝对变化为首末差值，相对幅度为变化比率。分项与合计因四舍五入可能存在 0.01 尾差。")}
               </dd>
             </div>
             <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">

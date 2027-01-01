@@ -440,16 +440,16 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="border-t border-[#ebe8e1] pt-3 text-[13px] text-[#52504c] leading-[1.64] flex-1">
               {highlightNumbers(
-                "取消单人拦截额导向，改以小组为单位考核[[差错比例与时效]]，同步执行[[末位淘汰机制]]。"
+                "取消单人拦截额导向，改以小组为单位考核[[差错率与时效]]，同步执行[[末位淘汰机制]]。"
               )}
             </p>
           </div>
         </div>
 
-        {/* 2. 独立模块 A：图 1.1（左说明 + 右瀑布桥图） */}
+        {/* 2. 独立模块 A：全年人员规模与结构演变（左说明 + 右瀑布桥图） */}
         <div className="report-exhibit-band flex flex-col gap-3 min-w-0">
           <ReportSubmoduleHeader
-            title="图 1.1 · 全年人员规模与结构演变"
+            title="全年人员规模与结构演变"
             rightContent={
               <ReportChartLegend
                 compact
@@ -520,10 +520,10 @@ export const PersonnelDistribution: React.FC = () => {
           </div>
         </div>
 
-        {/* 3. 独立模块 B：表 1.1（四个地区分布，重点强调 F 与 T 的人数变化） */}
+        {/* 3. 独立模块 B：四地人数分布（重点强调 F 与 T 的人数变化） */}
         <div className="report-exhibit-band flex flex-col gap-3 min-w-0">
           <ReportSubmoduleHeader
-            title="表 1.1 · 四地人数分布"
+            title="四地人数分布"
             rightContent="单位：人"
           />
 

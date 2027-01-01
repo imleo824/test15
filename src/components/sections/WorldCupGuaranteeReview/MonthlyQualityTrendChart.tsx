@@ -363,7 +363,7 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
           <Bar
             yAxisId="left"
             dataKey="amount"
-            name="差错额"
+            name="差错金额"
             fill={config.barColor}
             radius={chartBarRadius.standard}
             isAnimationActive={false}
@@ -503,7 +503,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
         <ReportChartLegend
           compact
           items={[
-            { label: "差错额（bw）", color: ibcsColors.baseline },
+            { label: "差错金额（bw）", color: ibcsColors.baseline },
             { label: "差错率（%）", color: ibcsColors.ink, shape: "line" },
           ]}
         />
@@ -518,7 +518,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
               label: "全盘合计",
               tone: "accent",
               content: highlightNumbers(
-                `差错率由 ${QUALITY_METRICS.rateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.rateQ4.toFixed(3)}%]]（[[${QUALITY_METRICS.ratePct}]]），差错额由 ${QUALITY_METRICS.amountQ1.toFixed(2)} bw 降至 [[${QUALITY_METRICS.amountQ4.toFixed(2)} bw]]（[[${QUALITY_METRICS.amountPct}]]）。`
+                `差错率由 ${QUALITY_METRICS.rateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.rateQ4.toFixed(3)}%]]（[[${QUALITY_METRICS.ratePct}]]），差错金额由 ${QUALITY_METRICS.amountQ1.toFixed(2)} bw 降至 [[${QUALITY_METRICS.amountQ4.toFixed(2)} bw]]（[[${QUALITY_METRICS.amountPct}]]）。`
               ),
             },
             {
@@ -526,7 +526,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
               label: "人工审核",
               tone: "neutral",
               content: highlightNumbers(
-                "差错率由 1.055% 降至 [[0.788%]]（[[-25.3%]]），差错额由 10.83 bw 降至 [[6.01 bw]]（[[-44.5%]]）。"
+                "差错率由 1.055% 降至 [[0.788%]]（[[-25.3%]]），差错金额由 10.83 bw 降至 [[6.01 bw]]（[[-44.5%]]）。"
               ),
             },
             {
@@ -534,7 +534,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
               label: "系统审核",
               tone: "accent",
               content: highlightNumbers(
-                `差错率由 ${QUALITY_METRICS.sysRateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.sysRateQ4.toFixed(3)}%]]（[[-68.7%]]），差错额由 3.09 bw 降至 [[2.09 bw]]（[[-32.4%]]）。`
+                `差错率由 ${QUALITY_METRICS.sysRateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.sysRateQ4.toFixed(3)}%]]（[[-68.7%]]），差错金额由 3.09 bw 降至 [[2.09 bw]]（[[-32.4%]]）。`
               ),
             },
           ]}

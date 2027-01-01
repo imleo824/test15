@@ -103,7 +103,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
     headline: QUALITY_METRICS.ratePct,
     rows: [
       {
-        label: "差错比例",
+        label: "差错率",
         delta: `${QUALITY_METRICS.rateDelta}% · ${QUALITY_METRICS.ratePct}`,
         value: `${QUALITY_METRICS.rateQ1.toFixed(3)}% → ${QUALITY_METRICS.rateQ4.toFixed(3)}%`,
       },
@@ -129,7 +129,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
         value: `${ASSETS.paramsQ1} 项 → ${ASSETS.paramsQ4} 项`,
       },
     ],
-    note: "流程线上运行并按周校准，将经验固化为[[可复用规则与参数]]。",
+    note: "流程线上运行并持续校准，将经验固化为[[可复用规则与参数]]。",
   },
   {
     index: "05",

@@ -84,13 +84,13 @@ export const AgentCloudShieldSection: React.FC = () => {
               className="w-full h-full select-none block"
               preserveAspectRatio="xMidYMid meet"
               role="img"
-              aria-label="代理审核流程图：01 系统审核基于五个识别维度自动识别风险，02 系统派单随机分配且同代理不连审，03 人工初审线上留痕并补齐原始数据，系统判高危而人工放行则在 01 达标后触发 04 人工复审，确认违规移交稽查组核实处置；下方比对偏差样本持续校准规则权重与特征维度"
+              aria-label="代理审核流程图：01 系统审核基于五个识别维度自动识别风险，02 系统派单随机分配且同代理不连审，03 人工初审线上留痕并补齐原始数据，系统判高危而人工放行则待 01 机审准确度对齐人工后触发 04 人工复审，确认违规移交稽查组核实处置；下方比对偏差样本持续校准规则权重与特征维度"
             >
               {/* 01 系统审核 (x=16..204, cy=146) */}
               <g>
                 <rect x="16" y="96" width="188" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
                 <text x="110" y="128" textAnchor="middle" fill="#1a365d" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                  01 · 优化中
+                  01 · 校准中
                 </text>
                 <text x="110" y="155" textAnchor="middle" fill="#141413" fontSize="16" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                   系统审核
@@ -184,7 +184,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 </text>
               </g>
 
-              {/* 网关(系统高危 / 人工放行) -> 04 人工复审 (虚线，待 01 达标启用) */}
+              {/* 网关(系统高危 / 人工放行) -> 04 人工复审 (虚线，待 01 机审准确度对齐人工后启用) */}
               <line x1="814" y1="146" x2="870" y2="146" stroke="#52504c" strokeWidth="1" strokeDasharray="5 3" />
               <polygon points="869.5,143 876,146 869.5,149" fill="#52504c" />
               <text x="845" y="135" textAnchor="middle" fill="#52504c" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
@@ -236,7 +236,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                   比对偏差样本用于特征调优 → 持续校准 01 规则权重与特征维度
                 </text>
                 <text x="752" y="295" textAnchor="start" fill="#141413" fontSize="13.5" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
-                  → 准确率达标后启动 04 人工复审
+                  → 01 准确度对齐人工后启用 04 人工复审
                 </text>
               </g>
             </svg>
@@ -360,7 +360,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
               <h5 className="report-exhibit-title">
-                表 3.2 · 代理风控识别能力矩阵
+                代理风控识别能力矩阵
               </h5>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#262523]">
                 <span className="inline-flex items-center gap-1.5 text-[#1a365d] font-semibold">
