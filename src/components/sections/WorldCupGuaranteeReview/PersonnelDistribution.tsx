@@ -231,7 +231,7 @@ const HeadcountWaterfallChart: React.FC = () => {
       viewBox="0 0 662 288"
       className="w-full h-auto lg:max-h-[288px] mx-auto block select-none"
       role="img"
-      aria-label={`25 Q4 至 26 Q4 全员人数变化瀑布桥图：25 Q4 基线 ${HEADCOUNT.baseline25Q4} 人，经 26 Q1 降至 ${HEADCOUNT.q1} 人（-${qoqReductions.d01}）、Q2 降至 ${HEADCOUNT.q2} 人（-${qoqReductions.d12}）、Q3 降至 ${HEADCOUNT.q3} 人（-${qoqReductions.d23}）、Q4 降至 ${HEADCOUNT.q4} 人（-${qoqReductions.d34}），较 25 Q4 累计净减 ${qoqReductions.total} 人（${HEADCOUNT.netPct}）。`}
+      aria-label={`25 Q4 至 26 Q4 全员人数变化瀑布桥图：25 Q4 基线 ${HEADCOUNT.baseline25Q4} 人，经 26 Q1 降至 ${HEADCOUNT.q1} 人（-${qoqReductions.d01}）、Q2 降至 ${HEADCOUNT.q2} 人（-${qoqReductions.d12}）、Q3 降至 ${HEADCOUNT.q3} 人（-${qoqReductions.d23}）、Q4 因云盾启动降至 ${HEADCOUNT.q4} 人（-${qoqReductions.d34}），较 25 Q4 累计净减 ${qoqReductions.total} 人（${HEADCOUNT.netPct}）。`}
     >
       {/* 水平基准网格与真实 0 起点 Y 轴刻度 */}
       {ticks.map((t) => {
@@ -288,6 +288,15 @@ const HeadcountWaterfallChart: React.FC = () => {
         const nextX = nextStep
           ? chartLeft + slotWidth * (idx + 1) + slotWidth / 2 - barWidth / 2
           : null;
+        const isD34 = step.key === "d34";
+        const bubbleW = 70;
+        const bubbleH = 24;
+        const bubbleR = 3;
+        const bubbleX = centerX - bubbleW / 2;
+        const bubbleBottom = yTop - 28;
+        const bubbleTop = bubbleBottom - bubbleH;
+        const pointerTipY = bubbleBottom + 5.5;
+        const bubblePath = `M ${bubbleX + bubbleR} ${bubbleTop} H ${bubbleX + bubbleW - bubbleR} Q ${bubbleX + bubbleW} ${bubbleTop} ${bubbleX + bubbleW} ${bubbleTop + bubbleR} V ${bubbleBottom - bubbleR} Q ${bubbleX + bubbleW} ${bubbleBottom} ${bubbleX + bubbleW - bubbleR} ${bubbleBottom} H ${centerX + 4.5} L ${centerX} ${pointerTipY} L ${centerX - 4.5} ${bubbleBottom} H ${bubbleX + bubbleR} Q ${bubbleX} ${bubbleBottom} ${bubbleX} ${bubbleBottom - bubbleR} V ${bubbleTop + bubbleR} Q ${bubbleX} ${bubbleTop} ${bubbleX + bubbleR} ${bubbleTop} Z`;
 
         return (
           <g key={step.key}>
@@ -311,6 +320,30 @@ const HeadcountWaterfallChart: React.FC = () => {
               height={height}
               fill={step.fill}
             />
+
+            {/* Q3→Q4 (−140) 关键节点气泡说明 */}
+            {isD34 && (
+              <g className="pointer-events-none select-none">
+                <path
+                  d={bubblePath}
+                  fill="#f4f7fa"
+                  stroke="#1a365d"
+                  strokeWidth={1}
+                />
+                <text
+                  x={centerX}
+                  y={bubbleTop + bubbleH / 2}
+                  dominantBaseline="central"
+                  textAnchor="middle"
+                  fill="#1a365d"
+                  fontSize={13}
+                  fontWeight={600}
+                  fontFamily="var(--font-sans, sans-serif)"
+                >
+                  云盾启动
+                </text>
+              </g>
+            )}
 
             {/* 数值直标 */}
             <text
@@ -440,7 +473,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="text-[15px] text-[#2b2a27] leading-[1.72] flex-1">
               {highlightNumbers(
-                `月均总单 [[488.5 万单]] ÷ 期末总人数；较 25 Q4 减员 [[${qoqReductions.total} 人]]后人均升至 [[${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]。`
+                `Q4 月均总单 [[456.0 万单]] ÷ 期末总人数；较 25 Q4 减员 [[${qoqReductions.total} 人]]后人均升至 [[${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]。`
               )}
             </p>
           </div>
@@ -480,7 +513,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="text-[15px] text-[#2b2a27] leading-[1.72] flex-1">
               {highlightNumbers(
-                "取消单人拦截额导向，改以小组为单位考核[[差错率与时效]]，同步执行[[末位淘汰机制]]。"
+                "取消单人拦截额导向，改以小组为单位考核[[质检订单率与时效]]，同步执行[[末位淘汰机制]]。"
               )}
             </p>
           </div>
@@ -808,9 +841,6 @@ export const PersonnelDistribution: React.FC = () => {
               </table>
             </div>
           </div>
-          <p className="text-[14px] text-[#66635e] leading-[1.68] tabular-nums">
-            注：26 Q4 期末总人数 {HEADCOUNT.q4} 人（外包 0 人、远程 0 人），其中 S/D/F/T 四地合计 {HEADCOUNT.onsiteTotal.q4} 人（26 Q1 与 Q4 各含 2 名未归属上述四地统计口径人员）。
-          </p>
         </div>
       </div>
     </div>

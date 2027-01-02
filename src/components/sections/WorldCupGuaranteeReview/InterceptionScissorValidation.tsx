@@ -7,7 +7,7 @@ export const InterceptionScissorValidation: React.FC = () => {
       <div className="pt-2 pb-7 sm:pt-3 sm:pb-8">
         <div className="report-thesis-rule">
           <p>
-            从拦截金额、差错金额与日常审核看，套利高点已过、漏控差持续收窄，成本抬升推动整体进入「
+            从拦截金额、质检金额与日常审核看，套利高点已过、漏控差持续收窄，成本抬升推动整体进入「
             <strong className="font-semibold text-[#1a365d]">稳定期：套利者不敢来，来即被发现</strong>
             」，把资源留给潜力与优质客户。
           </p>

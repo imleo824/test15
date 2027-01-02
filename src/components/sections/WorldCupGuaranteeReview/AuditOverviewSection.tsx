@@ -16,7 +16,7 @@ export const AuditOverviewSection: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "审核尺度依赖个人经验、操作习惯各异，缺少[[统一必经审核步骤]]，易跳步漏查推高[[人工差错率]]。",
+          summary: "审核尺度依赖个人经验、操作习惯各异，缺少[[统一必经审核步骤]]，易跳步漏查推高[[人工质检订单率]]。",
           points: [],
         }}
         strategies={{
@@ -24,7 +24,7 @@ export const AuditOverviewSection: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "禁用、上标、备注、扣款等高频工具及[[云盾报告 1.0 独立查询已上线]]，审单免去多模块反复切换，同步推行标准化核查清单与末位淘汰，推动人工差错率由 1.055% 降至 [[0.788%]]。",
+          summary: "禁用、上标、备注、扣款等高频工具及[[云盾报告 1.0 独立查询已上线]]，审单免去多模块反复切换，同步推行标准化核查清单与末位淘汰，推动人工质检订单率由 1.055% 降至 [[0.768%]]。",
           points: [],
         }}
       />

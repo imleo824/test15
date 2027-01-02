@@ -36,9 +36,9 @@ interface RoleMetrics {
 interface QuarterlyQualityItem {
   quarter: string;
   periodNote: string;
-  manualErrorMillion: number; // 人工差错金额（百万，涵盖总部/外包/远程）
-  systemErrorMillion: number; // 系统差错金额（百万）
-  totalErrorMillion: number; // 合计差错金额（百万）
+  manualErrorMillion: number; // 人工质检金额（百万，涵盖总部/外包/远程）
+  systemErrorMillion: number; // 系统质检金额（百万）
+  totalErrorMillion: number; // 合计质检金额（百万）
   totalAmountLabel: string; // 柱顶金额文案（百万）
   totalChangeLabel: string; // 较 Q1 总额变化比例文案
   systemChangeVsQ1: string; // 系统较 Q1 系统变动比例
@@ -123,22 +123,22 @@ const quarterlyQualityData: QuarterlyQualityItem[] = [
   {
     quarter: "26 Q4",
     periodNote: "10–12 月合计",
-    manualErrorMillion: 6.01,
-    systemErrorMillion: 2.09,
+    manualErrorMillion: 5.61,
+    systemErrorMillion: 1.71,
     totalErrorMillion: QUALITY_METRICS.amountQ4,
     totalAmountLabel: QUALITY_METRICS.amountQ4.toFixed(2),
     totalChangeLabel: QUALITY_METRICS.amountPct,
-    systemChangeVsQ1: "-32.4%",
-    totalOrders: 13673116,
+    systemChangeVsQ1: "-44.7%",
+    totalOrders: 13680837,
     total: {
-      overallErrors: 46101,
+      overallErrors: 44279,
       overallRate: QUALITY_METRICS.rateQ4,
       overallRateLabel: `${QUALITY_METRICS.rateQ4.toFixed(3)}%`,
       systemRate: QUALITY_METRICS.sysRateQ4,
       systemRateLabel: `${QUALITY_METRICS.sysRateQ4.toFixed(3)}%`,
       roles: {
-        system: { orders: 8563216, errors: 5847, rate: QUALITY_METRICS.sysRateQ4, rateLabel: `${QUALITY_METRICS.sysRateQ4.toFixed(3)}%` },
-        manual: { orders: 5109900, errors: 40254, rate: 0.788, rateLabel: "0.788%" },
+        system: { orders: 8608428, errors: 5321, rate: QUALITY_METRICS.sysRateQ4, rateLabel: `${QUALITY_METRICS.sysRateQ4.toFixed(3)}%` },
+        manual: { orders: 5072409, errors: 38958, rate: 0.768, rateLabel: "0.768%" },
       },
     },
   },
@@ -363,7 +363,7 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
           <Bar
             yAxisId="left"
             dataKey="amount"
-            name="差错金额"
+            name="质检金额"
             fill={config.barColor}
             maxBarSize={56}
             radius={chartBarRadius.standard}
@@ -390,7 +390,7 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
             yAxisId="right"
             type="monotone"
             dataKey="rate"
-            name="差错率"
+            name="质检订单率"
             stroke={config.accentColor}
             strokeWidth={2.2}
             dot={{ r: 3.5, fill: "#fcfcfb", stroke: config.accentColor, strokeWidth: 2 }}
@@ -444,7 +444,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       index: "02",
       title: "人工",
       subnote: "含场地/外包/远程",
-      spanLabel: "率 -0.267%",
+      spanLabel: "率 -0.287%",
       accentColor: ibcsColors.ink,
       barColor: ibcsColors.baseline,
       q3BarColor: ibcsColors.peak,
@@ -472,7 +472,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       index: "03",
       title: "系统",
       subnote: "粗口径 · 独立纵轴",
-      spanLabel: "率 -0.149%",
+      spanLabel: "率 -0.155%",
       accentColor: ibcsColors.actual,
       barColor: ibcsColors.baseline,
       q3BarColor: ibcsColors.peak,
@@ -499,13 +499,13 @@ export const MonthlyQualityTrendChart: React.FC = () => {
 
   return (
     <ReportChartCard
-      title="整体差错率与结构趋势"
+      title="整体质检订单率与结构趋势"
       badge={
         <ReportChartLegend
           compact
           items={[
-            { label: "差错金额（bw）", color: ibcsColors.baseline },
-            { label: "差错率（%）", color: ibcsColors.ink, shape: "line" },
+            { label: "质检金额（bw）", color: ibcsColors.baseline },
+            { label: "质检订单率（%）", color: ibcsColors.ink, shape: "line" },
           ]}
         />
       }
@@ -519,7 +519,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
               label: "全盘合计",
               tone: "accent",
               content: highlightNumbers(
-                `差错率由 ${QUALITY_METRICS.rateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.rateQ4.toFixed(3)}%]]（[[${QUALITY_METRICS.ratePct}]]），差错金额由 ${QUALITY_METRICS.amountQ1.toFixed(2)} bw 降至 [[${QUALITY_METRICS.amountQ4.toFixed(2)} bw]]（[[${QUALITY_METRICS.amountPct}]]）。`
+                `质检订单率由 ${QUALITY_METRICS.rateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.rateQ4.toFixed(3)}%]]（[[${QUALITY_METRICS.ratePct}]]），质检金额由 ${QUALITY_METRICS.amountQ1.toFixed(2)} bw 降至 [[${QUALITY_METRICS.amountQ4.toFixed(2)} bw]]（[[${QUALITY_METRICS.amountPct}]]）。`
               ),
             },
             {
@@ -527,7 +527,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
               label: "人工审核",
               tone: "neutral",
               content: highlightNumbers(
-                "差错率由 1.055% 降至 [[0.788%]]（[[-25.3%]]），差错金额由 10.83 bw 降至 [[6.01 bw]]（[[-44.5%]]）。"
+                "质检订单率由 1.055% 降至 [[0.768%]]（[[-27.2%]]），质检金额由 10.83 bw 降至 [[5.61 bw]]（[[-48.2%]]）。"
               ),
             },
             {
@@ -535,7 +535,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
               label: "系统审核",
               tone: "accent",
               content: highlightNumbers(
-                `差错率由 ${QUALITY_METRICS.sysRateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.sysRateQ4.toFixed(3)}%]]（[[-68.7%]]），差错金额由 3.09 bw 降至 [[2.09 bw]]（[[-32.4%]]）。`
+                `质检订单率由 ${QUALITY_METRICS.sysRateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.sysRateQ4.toFixed(3)}%]]（[[-71.4%]]），质检金额由 3.09 bw 降至 [[1.71 bw]]（[[-44.7%]]）。`
               ),
             },
           ]}

@@ -214,6 +214,7 @@ interface TargetLedgerRow {
   values: [number, number, number, number, number];
   goodWhen: "up" | "down";
   sparklineTitle?: string;
+  isSubRow?: boolean;
 }
 
 interface TargetDimensionBlock {
@@ -231,10 +232,10 @@ const targetDimensions: TargetDimensionBlock[] = [
         metricName: "在职人数",
         unit: "人",
         base26Q4Value: String(HEADCOUNT.q4),
-        q1Value: "300",
-        q2Value: "275",
-        q3Value: "240",
-        q4Value: "200",
+        q1Value: "< 300",
+        q2Value: "< 275",
+        q3Value: "< 240",
+        q4Value: "< 200",
         deltaValue: "-116",
         changeValue: "-36.7%",
         values: [HEADCOUNT.q4, 300, 275, 240, 200],
@@ -247,30 +248,90 @@ const targetDimensions: TargetDimensionBlock[] = [
     title: "质量",
     metrics: [
       {
-        metricName: "差错率",
+        metricName: "质检订单率",
         unit: "%",
         base26Q4Value: QUALITY_METRICS.rateQ4.toFixed(3),
-        q1Value: "0.290",
-        q2Value: "0.244",
-        q3Value: "0.197",
-        q4Value: "0.150",
-        deltaValue: "-0.187%",
-        changeValue: "-55.5%",
-        values: [QUALITY_METRICS.rateQ4, 0.29, 0.244, 0.197, 0.15],
+        q1Value: "< 0.300",
+        q2Value: "< 0.270",
+        q3Value: "< 0.240",
+        q4Value: "< 0.200",
+        deltaValue: "-0.124%",
+        changeValue: "-38.3%",
+        values: [QUALITY_METRICS.rateQ4, 0.3, 0.27, 0.24, 0.2],
         goodWhen: "down",
       },
       {
-        metricName: "差错金额",
+        metricName: "系统",
+        unit: "%",
+        base26Q4Value: QUALITY_METRICS.sysRateQ4.toFixed(3),
+        q1Value: "< 0.050",
+        q2Value: "< 0.045",
+        q3Value: "< 0.040",
+        q4Value: "< 0.035",
+        deltaValue: "-0.027%",
+        changeValue: "-43.5%",
+        values: [QUALITY_METRICS.sysRateQ4, 0.05, 0.045, 0.04, 0.035],
+        goodWhen: "down",
+        isSubRow: true,
+        sparklineTitle: "系统质检订单率：26 Q4 0.062% → 27 Q1 0.050% → 27 Q2 0.045% → 27 Q3 0.040% → 27 Q4 0.035%（近期实绩 0.044%）",
+      },
+      {
+        metricName: "人工",
+        unit: "%",
+        base26Q4Value: "0.768",
+        q1Value: "< 0.700",
+        q2Value: "< 0.600",
+        q3Value: "< 0.450",
+        q4Value: "< 0.300",
+        deltaValue: "-0.468%",
+        changeValue: "-60.9%",
+        values: [0.768, 0.7, 0.6, 0.45, 0.3],
+        goodWhen: "down",
+        isSubRow: true,
+        sparklineTitle: "人工质检订单率：26 Q4 0.768% → 27 Q1 0.700% → 27 Q2 0.600% → 27 Q3 0.450% → 27 Q4 0.300%（近期实绩 0.617%）",
+      },
+      {
+        metricName: "质检金额",
         unit: "bw/季",
         base26Q4Value: QUALITY_METRICS.amountQ4.toFixed(2),
-        q1Value: "6.83",
-        q2Value: "5.55",
-        q3Value: "4.28",
-        q4Value: "3.00",
-        deltaValue: "-5.10",
-        changeValue: "-63.0%",
-        values: [QUALITY_METRICS.amountQ4, 6.83, 5.55, 4.28, 3.0],
+        q1Value: "< 6.50",
+        q2Value: "< 5.50",
+        q3Value: "< 4.40",
+        q4Value: "< 3.00",
+        deltaValue: "-4.32",
+        changeValue: "-59.0%",
+        values: [QUALITY_METRICS.amountQ4, 6.5, 5.5, 4.4, 3.0],
         goodWhen: "down",
+      },
+      {
+        metricName: "系统",
+        unit: "bw/季",
+        base26Q4Value: "1.71",
+        q1Value: "< 1.60",
+        q2Value: "< 1.50",
+        q3Value: "< 1.40",
+        q4Value: "< 1.20",
+        deltaValue: "-0.51",
+        changeValue: "-29.8%",
+        values: [1.71, 1.6, 1.5, 1.4, 1.2],
+        goodWhen: "down",
+        isSubRow: true,
+        sparklineTitle: "系统质检金额：26 Q4 1.71 → 27 Q1 1.60 → 27 Q2 1.50 → 27 Q3 1.40 → 27 Q4 1.20 bw/季",
+      },
+      {
+        metricName: "人工",
+        unit: "bw/季",
+        base26Q4Value: "5.61",
+        q1Value: "< 4.90",
+        q2Value: "< 4.00",
+        q3Value: "< 3.00",
+        q4Value: "< 1.80",
+        deltaValue: "-3.81",
+        changeValue: "-67.9%",
+        values: [5.61, 4.9, 4.0, 3.0, 1.8],
+        goodWhen: "down",
+        isSubRow: true,
+        sparklineTitle: "人工质检金额：26 Q4 5.61 → 27 Q1 4.90 → 27 Q2 4.00 → 27 Q3 3.00 → 27 Q4 1.80 bw/季",
       },
     ],
   },
@@ -282,10 +343,10 @@ const targetDimensions: TargetDimensionBlock[] = [
         metricName: "单均时长",
         unit: "分",
         base26Q4Value: TIMING_METRICS.overallQ4.toFixed(2),
-        q1Value: "2.74",
-        q2Value: "2.52",
-        q3Value: "2.29",
-        q4Value: "2.07",
+        q1Value: "< 2.74",
+        q2Value: "< 2.52",
+        q3Value: "< 2.29",
+        q4Value: "< 2.07",
         deltaValue: "-0.89",
         changeValue: "-30.0%",
         values: [TIMING_METRICS.overallQ4, 2.74, 2.52, 2.29, 2.07],
@@ -295,15 +356,15 @@ const targetDimensions: TargetDimensionBlock[] = [
         metricName: "人工均长",
         unit: "分",
         base26Q4Value: TIMING_METRICS.manualQ4.toFixed(2),
-        q1Value: "< 10",
-        q2Value: "< 10",
-        q3Value: "< 10",
-        q4Value: "< 10",
+        q1Value: "< 12",
+        q2Value: "< 12",
+        q3Value: "< 12",
+        q4Value: "< 12",
         deltaValue: "—",
-        changeValue: "< 10",
+        changeValue: "< 12",
         values: [TIMING_METRICS.manualQ4, TIMING_METRICS.manualQ4, TIMING_METRICS.manualQ4, TIMING_METRICS.manualQ4, TIMING_METRICS.manualQ4],
         goodWhen: "down",
-        sparklineTitle: `人工均长：26 Q4 ${TIMING_METRICS.manualQ4.toFixed(2)} 分 → 27 Q1–Q4 控制在 10 分以内`,
+        sparklineTitle: `人工均长：26 Q4 ${TIMING_METRICS.manualQ4.toFixed(2)} 分 → 27 Q1–Q4 控制在 12 分以内`,
       },
     ],
   },
@@ -477,21 +538,21 @@ export const FuturePlansSection: React.FC = () => {
                   code: "01",
                   title: "降本增效",
                   metrics: [{ label: "在职人数", value: "−36.7%" }],
-                  kicker: "目标 200 人",
+                  kicker: "目标 316人 减少到 200 人",
                   cardClass: "bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8]",
                   codeClass: "text-[#66635e]",
                   valueClass: "text-[#141413]",
                   kickerClass: "text-[#52504c]",
                   dividerClass: "border-[#e5e1d8]",
                   valueSize: "text-[36px] sm:text-[40px]",
-                  desc: "系统直出提至 [[80%]]，压降 [[36.7%]] 至 [[200 人]]，预计综合成本降低 [[500 w/月]]。",
+                  desc: "系统直出提至 [[80%]]，[[316 人]]压降 [[36.7%]] 至 [[200 人]]，预计综合成本降低 [[500 w/月]]。",
                 },
                 {
                   code: "02",
                   title: "审核质量",
                   metrics: [
-                    { label: "差错率", value: "−55.5%" },
-                    { label: "差错额", value: "−63.0%" },
+                    { label: "质检订单率", value: "−38.3%" },
+                    { label: "质检金额", value: "−59.0%" },
                   ],
                   kicker: "双项压降",
                   cardClass: "bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8]",
@@ -500,7 +561,10 @@ export const FuturePlansSection: React.FC = () => {
                   kickerClass: "text-[#52504c]",
                   dividerClass: "border-[#e5e1d8]",
                   valueSize: "text-[28px] sm:text-[32px]",
-                  desc: "差错率压降 [[55.5%]]（降至 [[0.150%]]），差错金额压降 [[63.0%]]（降至 [[100 w/月]] / 3.00 bw/季）。",
+                  desc: [
+                    "订单率 [[< 0.200%]]（系统 0.035% / 人工 0.300%）",
+                    "金额 [[< 3.00 bw/季]]（系统 1.20 / 人工 1.80）",
+                  ],
                 },
                 {
                   code: "03",
@@ -513,7 +577,7 @@ export const FuturePlansSection: React.FC = () => {
                   kickerClass: "text-[#52504c]",
                   dividerClass: "border-[#e5e1d8]",
                   valueSize: "text-[36px] sm:text-[40px]",
-                  desc: "单均时长压降 [[30.0%]]（降至 [[2.07 分]]），人工均长控制在 [[10 分钟以内]]。",
+                  desc: "单均时长压降 [[30.0%]]（降至 [[2.07 分]]），人工均长控制在 [[12 分钟以内]]。",
                 },
               ].map((card) => (
                 <div
@@ -550,9 +614,19 @@ export const FuturePlansSection: React.FC = () => {
                       ))}
                     </div>
                   </div>
-                  <p className={`text-[15px] text-[#2b2a27] leading-[1.74] pt-4 border-t ${card.dividerClass}`}>
-                    {highlightNumbers(card.desc)}
-                  </p>
+                  {Array.isArray(card.desc) ? (
+                    <div className={`text-[14px] text-[#2b2a27] leading-[1.72] pt-4 border-t space-y-0.5 ${card.dividerClass}`}>
+                      {card.desc.map((line) => (
+                        <p key={line} className="sm:whitespace-nowrap">
+                          {highlightNumbers(line)}
+                        </p>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className={`text-[15px] text-[#2b2a27] leading-[1.74] pt-4 border-t ${card.dividerClass}`}>
+                      {highlightNumbers(card.desc)}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>
@@ -642,15 +716,21 @@ export const FuturePlansSection: React.FC = () => {
                     {dim.metrics.map((m, mIdx) => {
                       const isFirstInDim = mIdx === 0;
                       const isLastInDim = mIdx === dim.metrics.length - 1;
+                      const nextRow = dim.metrics[mIdx + 1];
                       const rowBorder = isLastInDim && dIdx < targetDimensions.length - 1
                         ? "border-b border-[#d6d3cc]"
                         : !isLastInDim
-                          ? "border-b border-[#ebe8e1]"
+                          ? nextRow?.isSubRow
+                            ? "border-b border-[#f0ede6]"
+                            : "border-b border-[#e5e1d8]"
                           : "";
                       const isAnnualUp = m.deltaValue.startsWith("+");
                       const isAnnualGood = m.goodWhen === "up" ? isAnnualUp : !isAnnualUp;
                       return (
-                        <tr key={`${dim.index}-${m.metricName}`} className={`${rowBorder} hover:bg-[#faf9f6]`}>
+                        <tr
+                          key={`${dim.index}-${m.metricName}-${mIdx}`}
+                          className={`${rowBorder} ${m.isSubRow ? "bg-[#fcfcfb]/60" : ""} hover:bg-[#faf9f6]`}
+                        >
                           {isFirstInDim && (
                             <td
                               rowSpan={dim.metrics.length}
@@ -664,13 +744,24 @@ export const FuturePlansSection: React.FC = () => {
                               </div>
                             </td>
                           )}
-                          <td className="py-4 px-3 text-left text-[#262523] font-medium whitespace-nowrap">
+                          <td
+                            className={`${
+                              m.isSubRow
+                                ? "py-2.5 pl-6 pr-3 text-[#52504c] font-normal text-[13.5px]"
+                                : "py-4 px-3 text-[#262523] font-medium"
+                            } text-left whitespace-nowrap`}
+                          >
+                            {m.isSubRow && (
+                              <span className="mr-1.5 text-[#a8a399] select-none" aria-hidden="true">
+                                └
+                              </span>
+                            )}
                             <span>{m.metricName}</span>
-                            <span className="ml-1.5 text-[14px] font-normal text-[#66635e]">
+                            <span className={`ml-1.5 font-normal text-[#66635e] ${m.isSubRow ? "text-[13px]" : "text-[14px]"}`}>
                               （{m.unit}）
                             </span>
                           </td>
-                          <td className="border-l border-l-[#ebe8e1] py-3 pl-4 pr-3 text-center whitespace-nowrap">
+                          <td className={`border-l border-l-[#ebe8e1] ${m.isSubRow ? "py-1.5" : "py-3"} pl-4 pr-3 text-center whitespace-nowrap`}>
                             <PlanTrendSparkline
                               values={m.values}
                               goodWhen={m.goodWhen}
@@ -678,20 +769,20 @@ export const FuturePlansSection: React.FC = () => {
                               titleOverride={m.sparklineTitle}
                             />
                           </td>
-                          <td className="py-4 px-3 text-right text-[#141413] font-semibold text-[15px] whitespace-nowrap">
+                          <td className={`${m.isSubRow ? "py-2.5 text-[14px] font-medium text-[#52504c]" : "py-4 text-[15px] font-semibold text-[#141413]"} px-3 text-right whitespace-nowrap`}>
                             {m.deltaValue}
                           </td>
                           <td
-                            className={`py-4 px-3 text-right font-bold text-[16px] whitespace-nowrap ${
+                            className={`${m.isSubRow ? "py-2.5 text-[14.5px] font-semibold" : "py-4 text-[16px] font-bold"} px-3 text-right whitespace-nowrap ${
                               isAnnualGood ? "text-[#1a365d]" : "text-[#52504c]"
                             }`}
                           >
                             {m.changeValue}
                           </td>
-                          <td className="border-l border-l-[#ebe8e1] py-4 pl-4 pr-3 text-right text-[#52504c] whitespace-nowrap">
+                          <td className={`border-l border-l-[#ebe8e1] ${m.isSubRow ? "py-2.5 text-[13.5px]" : "py-4"} pl-4 pr-3 text-right text-[#52504c] whitespace-nowrap`}>
                             {m.base26Q4Value}
                           </td>
-                          <td className="py-4 px-2.5 text-right text-[#52504c] whitespace-nowrap">
+                          <td className={`${m.isSubRow ? "py-2.5 text-[13.5px]" : "py-4"} px-2.5 text-right text-[#52504c] whitespace-nowrap`}>
                             <span>{m.q1Value}</span>
                             <PlanQoqArrow
                               prev={m.values[0]}
@@ -700,7 +791,7 @@ export const FuturePlansSection: React.FC = () => {
                               prevLabel="26 Q4"
                             />
                           </td>
-                          <td className="py-4 px-2.5 text-right text-[#52504c] whitespace-nowrap">
+                          <td className={`${m.isSubRow ? "py-2.5 text-[13.5px]" : "py-4"} px-2.5 text-right text-[#52504c] whitespace-nowrap`}>
                             <span>{m.q2Value}</span>
                             <PlanQoqArrow
                               prev={m.values[1]}
@@ -709,7 +800,7 @@ export const FuturePlansSection: React.FC = () => {
                               prevLabel="27 Q1"
                             />
                           </td>
-                          <td className="py-4 px-2.5 text-right text-[#52504c] whitespace-nowrap">
+                          <td className={`${m.isSubRow ? "py-2.5 text-[13.5px]" : "py-4"} px-2.5 text-right text-[#52504c] whitespace-nowrap`}>
                             <span>{m.q3Value}</span>
                             <PlanQoqArrow
                               prev={m.values[2]}
@@ -718,7 +809,7 @@ export const FuturePlansSection: React.FC = () => {
                               prevLabel="27 Q2"
                             />
                           </td>
-                          <td className="py-4 pl-2.5 pr-4 text-right font-semibold text-[#141413] whitespace-nowrap">
+                          <td className={`${m.isSubRow ? "py-2.5 text-[13.5px] font-medium text-[#262523]" : "py-4 font-semibold text-[#141413]"} pl-2.5 pr-4 text-right whitespace-nowrap`}>
                             <span>{m.q4Value}</span>
                             <PlanQoqArrow
                               prev={m.values[3]}

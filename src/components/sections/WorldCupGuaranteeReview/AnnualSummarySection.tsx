@@ -130,7 +130,7 @@ const dimensions: DimensionBlock[] = [
     statusLabel: "向好",
     metrics: [
       {
-        metricName: "差错率",
+        metricName: "质检订单率",
         unit: "%",
         q1Value: QUALITY_METRICS.rateQ1.toFixed(3),
         q2Value: QUALITY_METRICS.rateQ2.toFixed(3),
@@ -150,7 +150,7 @@ const dimensions: DimensionBlock[] = [
         goodWhen: "down",
       },
       {
-        metricName: "差错金额",
+        metricName: "质检金额",
         unit: "bw",
         q1Value: QUALITY_METRICS.amountQ1.toFixed(2),
         q2Value: QUALITY_METRICS.amountQ2.toFixed(2),
@@ -441,7 +441,7 @@ const coreConcepts: ConceptShiftItem[] = [
       },
     ],
     nowPractice:
-      "不再只比拦截额和人工速度，改以[[差错率]]考核单笔质量、以[[系统自动放行]]缩短整体时长。",
+      "不再只比拦截额和人工速度，改以[[质检订单率]]考核单笔质量、以[[系统自动放行]]缩短整体时长。",
   },
   {
     index: "02",
@@ -728,7 +728,7 @@ export const AnnualSummarySection: React.FC = () => {
             {highlightNumbers("高体量、多站点、场馆嵌套与多轨红利叠加下，Q4 云盾上线紧扣[[降本、增效、提质与信息安全]]：减员下改善[[人效、时长与质量]]，沉淀体系资产。")}
           </p>
           <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.7]">
-            {highlightNumbers("注：后续仍需[[持续末位淘汰]]、[[出款前复审试运营]]与[[统一人工审核流程]]，进一步压降[[人工差错率]]。")}
+            {highlightNumbers("注：后续仍需[[持续末位淘汰]]、[[出款前复审试运营]]与[[统一人工审核流程]]，进一步压降[[人工质检订单率]]。")}
           </p>
         </div>
 
@@ -989,14 +989,14 @@ export const AnnualSummarySection: React.FC = () => {
               <dt className="font-bold text-[#141413]">人数口径</dt>
               <dd className="text-[#52504c]">
                 {highlightNumbers(
-                  "单位：人。[[全员在职]] = 场地全职 + 非场地外包/远程（按期末在职口径统计）；在职人数与人均单量以 [[25 Q4]]（523 人 / 9,341 单）为变化对比基线，其余维度以 [[26 Q1]] 为基线。",
+                  "单位：人。[[全员在职]] = 场地全职 + 非场地外包/远程（按期末在职口径统计）；在职人数与人均单量以 [[25 Q4]]（523 人 / 8,719 单）为变化对比基线，其余维度以 [[26 Q1]] 为基线。",
                 )}
               </dd>
             </div>
             <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1.5 sm:gap-5 items-baseline">
               <dt className="font-bold text-[#141413]">人效口径</dt>
               <dd className="text-[#52504c]">
-                {highlightNumbers("单位：单。[[人均单量]] = 月均审核总单量 ÷ 期末在职总人数。")}
+                {highlightNumbers("单位：单。[[人均单量]] = Q4 月均审核总单量（456.0 万单）÷ 期末在职总人数。")}
               </dd>
             </div>
             <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1.5 sm:gap-5 items-baseline">
@@ -1010,7 +1010,7 @@ export const AnnualSummarySection: React.FC = () => {
             <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1.5 sm:gap-5 items-baseline">
               <dt className="font-bold text-[#141413]">质量口径</dt>
               <dd className="text-[#52504c]">
-                {highlightNumbers("单位：% / bw。按系统与人工合并全口径统计；绝对变化为首末差值，相对幅度为变化比率。分项与合计因四舍五入可能存在 0.01 尾差。")}
+                {highlightNumbers("单位：% / bw。按系统与人工合并全口径（总错误，带流水）统计；绝对变化为首末差值，相对幅度为变化比率。分项与合计因四舍五入可能存在 0.01 尾差。")}
               </dd>
             </div>
             <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1.5 sm:gap-5 items-baseline">

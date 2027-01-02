@@ -37,12 +37,12 @@ export const HEADCOUNT = {
 } as const;
 
 export const PER_CAPITA_ORDERS = {
-  baseline25Q4: 9341,
-  q1: 9713,
-  q2: 10094,
-  q3: 10714,
-  q4: 15460,
-  delta: "+6,119",
+  baseline25Q4: 8719,
+  q1: 9066,
+  q2: 9422,
+  q3: 10001,
+  q4: 14431,
+  delta: "+5,712",
   pct: "+65.5%",
 } as const;
 
@@ -65,17 +65,17 @@ export const QUALITY_METRICS = {
   rateQ1: 0.644,
   rateQ2: 0.550,
   rateQ3: 0.637,
-  rateQ4: 0.337,
-  rateDelta: "-0.307",
-  ratePct: "-47.7%",
+  rateQ4: 0.324,
+  rateDelta: "-0.320",
+  ratePct: "-49.7%",
   amountQ1: 13.92,
   amountQ2: 10.12,
   amountQ3: 14.48,
-  amountQ4: 8.10,
-  amountDelta: "-5.82",
-  amountPct: "-41.8%",
+  amountQ4: 7.32,
+  amountDelta: "-6.60",
+  amountPct: "-47.4%",
   sysRateQ1: 0.217,
-  sysRateQ4: 0.068,
+  sysRateQ4: 0.062,
 } as const;
 
 export const SYSTEM_RELEASE = {
@@ -83,13 +83,14 @@ export const SYSTEM_RELEASE = {
   currentManualPct: "33.0%",
   q1TargetPct: "70.0%",
   q1DeltaPct: "+3.0%",
-  q1SysErrPct: "0.058%",
+  q1SysErrPct: "0.050%",
   q2TargetPct: "75.0%",
   q2DeltaPct: "+8.0%",
-  q2SysErrPct: "0.052%",
+  q2SysErrPct: "0.045%",
   q3TargetPct: "80.0%",
   q3DeltaPct: "+13.0%",
-  q3SysErrPct: "0.047%",
+  q3SysErrPct: "0.040%",
+  q4SysErrPct: "0.035%",
 } as const;
 
 export const ASSETS = {

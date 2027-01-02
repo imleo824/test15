@@ -16,11 +16,11 @@ import {
 
 const cloudShieldProblems: ConciseStageBlock = {
   summary:
-    "过去依赖[[人工逐笔审核]]并混用外包与远程，尺度难统一、差错率高，且存在信息泄露隐患。",
+    "过去依赖[[人工逐笔审核]]并混用外包与远程，尺度难统一、质检订单率高，且存在信息泄露隐患。",
   points: [
     {
       label: "依赖人海逐笔审核",
-      text: "多数订单人工核验，外包远程差错率达 [[1.831%]]，存泄密风险。",
+      text: "多数订单人工核验，外包远程质检订单率达 [[1.831%]]，存泄密风险。",
     },
     {
       label: "依赖经验、难复用",
@@ -103,12 +103,12 @@ const outcomeScorecards: OutcomeScorecard[] = [
     headline: QUALITY_METRICS.ratePct,
     rows: [
       {
-        label: "差错率",
+        label: "质检订单率",
         delta: `${QUALITY_METRICS.rateDelta}% · ${QUALITY_METRICS.ratePct}`,
         value: `${QUALITY_METRICS.rateQ1.toFixed(3)}% → ${QUALITY_METRICS.rateQ4.toFixed(3)}%`,
       },
       {
-        label: "差错金额",
+        label: "质检金额",
         delta: `${QUALITY_METRICS.amountDelta} · ${QUALITY_METRICS.amountPct}`,
         value: `${QUALITY_METRICS.amountQ1.toFixed(2)} → ${QUALITY_METRICS.amountQ4.toFixed(2)} bw`,
       },
@@ -210,7 +210,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
               ))}
             </div>
 
-            {/* 季度差错金额与差错率趋势 */}
+            {/* 季度质检金额与质检订单率趋势 */}
             <MonthlyQualityTrendChart />
           </section>
         }
