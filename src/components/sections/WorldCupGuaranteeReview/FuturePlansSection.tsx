@@ -123,7 +123,7 @@ const committedTracks: CommittedTrack[] = [
 interface LoopStage {
   index: string;
   title: string;
-  summary: string;
+  summary?: string;
   detail: string;
   isFocus?: boolean;
 }
@@ -132,26 +132,22 @@ const iterationStages: LoopStage[] = [
   {
     index: "01",
     title: "外部变化",
-    summary: "新玩法与新工具出现",
     detail: "[[新游戏、新人员、新技术、新政策]]不断变化，带来新的套利手法。",
   },
   {
     index: "02",
     title: "规则滞后",
-    summary: "防御慢于新手法",
     detail: "规则基于已知样本制定，面对新手法总有[[识别窗口期]]，旧阈值会慢慢失效。",
   },
   {
     index: "03",
     title: "高频更新",
-    summary: "纳入持续更新节奏",
     detail: "定期[[抽样复盘、回流样本与调整参数]]，保持识别率和响应速度。",
     isFocus: true,
   },
   {
     index: "04",
     title: "防线重构",
-    summary: "堵住当轮并看下一步",
     detail: "堵住当轮漏洞后补进[[新规则与特征]]，随即复盘推演可能出现的变种，避免策略僵化。",
   },
 ];
@@ -248,6 +244,38 @@ const targetDimensions: TargetDimensionBlock[] = [
   },
   {
     index: "02",
+    title: "质量",
+    metrics: [
+      {
+        metricName: "差错率",
+        unit: "%",
+        base26Q4Value: QUALITY_METRICS.rateQ4.toFixed(3),
+        q1Value: "0.290",
+        q2Value: "0.244",
+        q3Value: "0.197",
+        q4Value: "0.150",
+        deltaValue: "-0.187%",
+        changeValue: "-55.5%",
+        values: [QUALITY_METRICS.rateQ4, 0.29, 0.244, 0.197, 0.15],
+        goodWhen: "down",
+      },
+      {
+        metricName: "差错金额",
+        unit: "bw/季",
+        base26Q4Value: QUALITY_METRICS.amountQ4.toFixed(2),
+        q1Value: "6.83",
+        q2Value: "5.55",
+        q3Value: "4.28",
+        q4Value: "3.00",
+        deltaValue: "-5.10",
+        changeValue: "-63.0%",
+        values: [QUALITY_METRICS.amountQ4, 6.83, 5.55, 4.28, 3.0],
+        goodWhen: "down",
+      },
+    ],
+  },
+  {
+    index: "03",
     title: "时长",
     metrics: [
       {
@@ -276,38 +304,6 @@ const targetDimensions: TargetDimensionBlock[] = [
         values: [TIMING_METRICS.manualQ4, TIMING_METRICS.manualQ4, TIMING_METRICS.manualQ4, TIMING_METRICS.manualQ4, TIMING_METRICS.manualQ4],
         goodWhen: "down",
         sparklineTitle: `人工均长：26 Q4 ${TIMING_METRICS.manualQ4.toFixed(2)} 分 → 27 Q1–Q4 控制在 10 分以内`,
-      },
-    ],
-  },
-  {
-    index: "03",
-    title: "质量",
-    metrics: [
-      {
-        metricName: "差错率",
-        unit: "%",
-        base26Q4Value: QUALITY_METRICS.rateQ4.toFixed(3),
-        q1Value: "0.290",
-        q2Value: "0.244",
-        q3Value: "0.197",
-        q4Value: "0.150",
-        deltaValue: "-0.187%",
-        changeValue: "-55.5%",
-        values: [QUALITY_METRICS.rateQ4, 0.29, 0.244, 0.197, 0.15],
-        goodWhen: "down",
-      },
-      {
-        metricName: "差错金额",
-        unit: "bw/季",
-        base26Q4Value: QUALITY_METRICS.amountQ4.toFixed(2),
-        q1Value: "6.83",
-        q2Value: "5.55",
-        q3Value: "4.28",
-        q4Value: "3.00",
-        deltaValue: "-5.10",
-        changeValue: "-63.0%",
-        values: [QUALITY_METRICS.amountQ4, 6.83, 5.55, 4.28, 3.0],
-        goodWhen: "down",
       },
     ],
   },
@@ -488,23 +484,10 @@ export const FuturePlansSection: React.FC = () => {
                   kickerClass: "text-[#52504c]",
                   dividerClass: "border-[#e5e1d8]",
                   valueSize: "text-[36px] sm:text-[40px]",
-                  desc: "在职人数较基线压降 [[50.0%]]（降至 [[178 人]]），通过系统直出占比提升至 [[80%]] 推动达成。",
+                  desc: "系统直出提至 [[80%]]，压降 [[50.0%]] 至 [[178 人]]，预计综合成本降低 [[500 w/月]]。",
                 },
                 {
                   code: "02",
-                  title: "审核时长",
-                  metrics: [{ label: "单均时长", value: "−30.0%" }],
-                  kicker: "目标 2.07 分",
-                  cardClass: "bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8]",
-                  codeClass: "text-[#66635e]",
-                  valueClass: "text-[#141413]",
-                  kickerClass: "text-[#52504c]",
-                  dividerClass: "border-[#e5e1d8]",
-                  valueSize: "text-[36px] sm:text-[40px]",
-                  desc: "单均时长压降 [[30.0%]]（降至 [[2.07 分]]），人工均长控制在 [[10 分钟以内]]。",
-                },
-                {
-                  code: "03",
                   title: "审核质量",
                   metrics: [
                     { label: "差错率", value: "−55.5%" },
@@ -518,6 +501,19 @@ export const FuturePlansSection: React.FC = () => {
                   dividerClass: "border-[#e5e1d8]",
                   valueSize: "text-[28px] sm:text-[32px]",
                   desc: "差错率压降 [[55.5%]]（降至 [[0.150%]]），差错金额压降 [[63.0%]]（降至 [[100 w/月]] / 3.00 bw/季）。",
+                },
+                {
+                  code: "03",
+                  title: "审核时长",
+                  metrics: [{ label: "单均时长", value: "−30.0%" }],
+                  kicker: "目标 2.07 分",
+                  cardClass: "bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8]",
+                  codeClass: "text-[#66635e]",
+                  valueClass: "text-[#141413]",
+                  kickerClass: "text-[#52504c]",
+                  dividerClass: "border-[#e5e1d8]",
+                  valueSize: "text-[36px] sm:text-[40px]",
+                  desc: "单均时长压降 [[30.0%]]（降至 [[2.07 分]]），人工均长控制在 [[10 分钟以内]]。",
                 },
               ].map((card) => (
                 <div

@@ -341,7 +341,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 label: "业绩刷子",
                 status: "已支持",
                 statusTone: "done",
-                text: "自动识别虚增新增、活跃与有效投注，以及[[成员转代、小额凑单、跨站重复凑数]]等套佣骗奖行为，已纳入日常机审筛查。",
+                text: "自动识别虚增新增、活跃与有效投注，以及[[成员转代、小额凑单、跨站重复凑数]]等套佣骗奖行为。",
               },
               {
                 code: "02",
@@ -660,11 +660,11 @@ export const AgentCloudShieldSection: React.FC = () => {
                 details: [
                   {
                     label: "接入范围",
-                    text: "将会员账变、红利领取与下级异常明细[[统一接入审单工作台]]。",
+                    text: "将会员账变、红利领取与下级明细[[接入审单工作台]]。",
                   },
                   {
                     label: "作业变化",
-                    text: "单屏即可完成核验与定性，[[告别 Excel 导表与手工拼表]]。",
+                    text: "单屏可完成核验，[[告别 Excel 导表与手工拼表]]。",
                     accent: true,
                   },
                 ],

@@ -300,7 +300,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
             <path d="M 422 121 V 182 H 116 V 160" fill="none" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 3" />
             <polygon points="112.5,162 116,154 119.5,162" fill="#66635e" />
             <text x="269" y="175" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
-              偏差样本持续回流，校准 01 系统审核特征权重与阈值
+              偏差样本回流，校准 01 系统审核特征权重与阈值
             </text>
           </svg>
         </div>
