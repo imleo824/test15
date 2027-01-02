@@ -52,7 +52,7 @@ const dimensions: DimensionBlock[] = [
         q3Value: String(HEADCOUNT.q3),
         q4Value: String(HEADCOUNT.q4),
         q4SubLabel: "云盾",
-        deltaValue: String(HEADCOUNT.netDelta),
+        deltaValue: String(HEADCOUNT.netDelta).replace("-", "−"),
         deltaSubLabel: "较 25 Q4",
         changeValue: HEADCOUNT.netPct,
         values: [HEADCOUNT.baseline25Q4, HEADCOUNT.q1, HEADCOUNT.q2, HEADCOUNT.q3, HEADCOUNT.q4],
@@ -391,7 +391,7 @@ const coreConcepts: ConceptShiftItem[] = [
     name: "从盯拦截，改为看质效",
     fromLabel: "盯拦截",
     toLabel: "每单质效",
-    problemTitle: "以拦截为核心或压缩人工时长，[[指标失真且偏离目标]]。",
+    problemTitle: "以拦截为核心或压缩人工均长，[[指标失真且偏离目标]]。",
     whyPoints: [
       {
         num: "01",
@@ -414,7 +414,7 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "03",
         label: "时长要看整体",
-        text: "不宜硬压人工时长，[[而应精审]]；靠[[系统直出]]拉低单均时长，体验同步提升。",
+        text: "不宜硬压人工均长，[[而应精审]]；靠[[系统直出]]拉低单均时长，体验同步提升。",
       },
     ],
     nowPractice:
@@ -970,21 +970,23 @@ export const AnnualSummarySection: React.FC = () => {
               <dt className="font-bold text-[#141413]">人数口径</dt>
               <dd className="text-[#52504c]">
                 {highlightNumbers(
-                  `单位：人。[[全员在职]] = 场地全职 + 非场地外包/远程（按期末在职口径统计）；在职人数、人均单量与质量指标均已补充 [[25 Q4]] 基线列并按 25 Q4 对比变化，时长暂无 25 Q4 数据暂留空，以 [[26 Q1]] 为基线。`,
+                  "单位：人。[[全员在职]] = 场地全职 + 非场地外包/远程（按当季期末在职人数统计），以 [[25 Q4]] 为对比基线。",
                 )}
               </dd>
             </div>
             <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1.5 sm:gap-5 items-baseline">
               <dt className="font-bold text-[#141413]">人效口径</dt>
               <dd className="text-[#52504c]">
-                {highlightNumbers("单位：单。[[人均单量]] = Q4 月均审核总单量（456.0 万单）÷ 期末在职总人数。")}
+                {highlightNumbers(
+                  "单位：单。[[人均单量]] = 当季月均审核总单量 ÷ 当季期末在职总人数（各季按当季实绩单独计算），以 [[25 Q4]] 为对比基线。",
+                )}
               </dd>
             </div>
             <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1.5 sm:gap-5 items-baseline">
               <dt className="font-bold text-[#141413]">时长口径</dt>
               <dd className="text-[#52504c]">
                 {highlightNumbers(
-                  "单位：分。[[单均时长]] = 系统直出与人工加权平均耗时；[[人工均长]]仅含留存人工初审复杂单的实测耗时。",
+                  "单位：分。[[单均时长]] = 系统直出与人工加权平均耗时；[[人工均长]]仅含留存人工初审复杂单的实测耗时；暂无 25 Q4 数据暂留空，以 [[26 Q1]] 为对比基线。",
                 )}
               </dd>
             </div>
@@ -992,7 +994,7 @@ export const AnnualSummarySection: React.FC = () => {
               <dt className="font-bold text-[#141413]">质量口径</dt>
               <dd className="text-[#52504c]">
                 {highlightNumbers(
-                  `单位：% / bw。按系统与人工合并全口径（总错误，带流水）统计；25 Q4 汇总自 10–12 月原始明细（总单量 1,485.1 万单，错误 96,949 单 = [[${QUALITY_METRICS.rateBaseline25Q4.toFixed(3)}%]]，金额 [[${QUALITY_METRICS.amountBaseline25Q4.toFixed(2)} bw]]）；分项与合计因四舍五入可能存在 0.01 尾差。`,
+                  "单位：% / bw。[[质检订单率]] = 总错误单量 ÷ 审核总单量，[[质检金额]] = 总错误金额（均按系统与人工合并、总错误带流水全口径统计），以 [[25 Q4]] 为对比基线。",
                 )}
               </dd>
             </div>

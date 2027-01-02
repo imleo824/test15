@@ -5,7 +5,7 @@ export const HEADCOUNT = {
   q3: 456,
   q4: 316,
   netDelta: -207,
-  netPct: "-39.6%",
+  netPct: "−39.6%",
   outsourceByQuarter: {
     q0_25Q4: 133,
     q1: 131,
@@ -43,12 +43,12 @@ const roundTo = (n: number, decimals: number) => {
 
 const formatSignedPct = (from: number, to: number, decimals = 1) => {
   const pct = ((to - from) / from) * 100;
-  return `${pct >= 0 ? "+" : ""}${pct.toFixed(decimals)}%`;
+  return `${pct >= 0 ? "+" : "−"}${Math.abs(pct).toFixed(decimals)}%`;
 };
 
 const formatSignedDiff = (from: number, to: number, decimals: number) => {
   const diff = to - from;
-  return `${diff >= 0 ? "+" : ""}${diff.toFixed(decimals)}`;
+  return `${diff >= 0 ? "+" : "−"}${Math.abs(diff).toFixed(decimals)}`;
 };
 
 type RoleEntry = {
@@ -375,14 +375,14 @@ export const RAW_2026_MONTHLY: readonly MonthlyAuditRaw2026[] = [
     manual: { orders: 1477192, errorAmountYuan: 1233496 },
     totalAmountYuan: 1527570,
     totalErrorsWithFlow: {
-      system: { errors: 1194, ratePct: 0.043 },
+      system: { errors: 1194, ratePct: 0.044 },
       hq: { errors: 9094, ratePct: 0.616 },
       remote: { errors: 0, ratePct: 0 },
       outsource: { errors: 0, ratePct: 0 },
       manual: { errors: 9094, ratePct: 0.616 },
     },
     arbitrageErrorsNoFlow: {
-      system: { errors: 949, ratePct: 0.034 },
+      system: { errors: 949, ratePct: 0.035 },
       hq: { errors: 2030, ratePct: 0.137 },
       remote: { errors: 0, ratePct: 0 },
       outsource: { errors: 0, ratePct: 0 },
@@ -506,24 +506,11 @@ export const PLAN_2027 = {
   manualVolumeQ4CapWan: 300,
   recentActual: {
     autoReleasePct: 67.0,
-    sysRatePct: 0.043,
+    sysRatePct: 0.044,
     manualRatePct: 0.616,
   },
 } as const;
 
-const Q4_MONTHLY_TOTAL_ORDERS = QUARTER_METRICS.q4.totalOrders / 3;
-const pcBaseline = Math.round(Q4_MONTHLY_TOTAL_ORDERS / HEADCOUNT.baseline25Q4);
-const pcQ4 = Math.round(Q4_MONTHLY_TOTAL_ORDERS / HEADCOUNT.q4);
-
-export const PER_CAPITA_ORDERS = {
-  baseline25Q4: pcBaseline,
-  q1: Math.round(Q4_MONTHLY_TOTAL_ORDERS / HEADCOUNT.q1),
-  q2: Math.round(Q4_MONTHLY_TOTAL_ORDERS / HEADCOUNT.q2),
-  q3: Math.round(Q4_MONTHLY_TOTAL_ORDERS / HEADCOUNT.q3),
-  q4: pcQ4,
-  delta: `+${(pcQ4 - pcBaseline).toLocaleString("en-US")}`,
-  pct: formatSignedPct(pcBaseline, pcQ4),
-} as const;
 
 export const TIMING_METRICS = {
   overallQ1: 4.16,
@@ -619,6 +606,41 @@ export const QUARTER_25Q4 = {
   manual: q25Man,
 } as const;
 
+const pcBaseline = Math.round((QUARTER_25Q4.totalOrders / 3) / HEADCOUNT.baseline25Q4);
+const pcQ4 = Math.round((QUARTER_METRICS.q4.totalOrders / 3) / HEADCOUNT.q4);
+const q4MonthlyAvgOrders = QUARTER_METRICS.q4.totalOrders / 3;
+const pc27Q1 = Math.round(q4MonthlyAvgOrders / PLAN_2027.headcount.q1);
+const pc27Q2 = Math.round(q4MonthlyAvgOrders / PLAN_2027.headcount.q2);
+const pc27Q3 = Math.round(q4MonthlyAvgOrders / PLAN_2027.headcount.q3);
+const pc27Q4 = Math.round(q4MonthlyAvgOrders / PLAN_2027.headcount.q4);
+
+/** 人均单量（各季按当季月均审核总单量 ÷ 当季期末在职总人数单独计算；27 年规划沿用 26 Q4 月均总单量测算） */
+export const PER_CAPITA_ORDERS = {
+  baseline25Q4: pcBaseline,
+  q1: Math.round((QUARTER_METRICS.q1.totalOrders / 3) / HEADCOUNT.q1),
+  q2: Math.round((QUARTER_METRICS.q2.totalOrders / 3) / HEADCOUNT.q2),
+  q3: Math.round((QUARTER_METRICS.q3.totalOrders / 3) / HEADCOUNT.q3),
+  q4: pcQ4,
+  delta: `+${(pcQ4 - pcBaseline).toLocaleString("en-US")}`,
+  pct: formatSignedPct(pcBaseline, pcQ4),
+  monthlyAvgWan: {
+    baseline25Q4: roundTo(QUARTER_25Q4.totalOrders / 3 / 10000, 1),
+    q1: roundTo(QUARTER_METRICS.q1.totalOrders / 3 / 10000, 1),
+    q2: roundTo(QUARTER_METRICS.q2.totalOrders / 3 / 10000, 1),
+    q3: roundTo(QUARTER_METRICS.q3.totalOrders / 3 / 10000, 1),
+    q4: roundTo(q4MonthlyAvgOrders / 10000, 1),
+  },
+  plan2027: {
+    assumedMonthlyAvgWan: roundTo(q4MonthlyAvgOrders / 10000, 1),
+    q1: pc27Q1,
+    q2: pc27Q2,
+    q3: pc27Q3,
+    q4: pc27Q4,
+    delta: `+${(pc27Q4 - pcQ4).toLocaleString("en-US")}`,
+    pct: formatSignedPct(pcQ4, pc27Q4),
+  },
+} as const;
+
 
 export const QUALITY_METRICS = {
   rateBaseline25Q4: QUARTER_25Q4.totalRate,
@@ -694,9 +716,9 @@ export const SYSTEM_RELEASE = {
 
 export const ASSETS = {
   rulesQ1: 21,
-  rulesQ4: 52,
+  rulesQ4: "100+",
   paramsQ1: 40,
-  paramsQ4: 108,
+  paramsQ4: "1,300+",
 } as const;
 
 export const SECURITY_METRICS = {

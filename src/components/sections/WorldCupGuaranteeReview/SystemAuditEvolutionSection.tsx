@@ -20,7 +20,7 @@ const cloudShieldProblems: ConciseStageBlock = {
   points: [
     {
       label: "依赖人海逐笔审核",
-      text: "多数订单人工核验，外包远程质检订单率达 [[1.831%]]，存泄密风险。",
+      text: "多数订单人工核验，26 Q1–Q3 外包远程质检订单率达 [[1.831%]]，存泄密风险。",
     },
     {
       label: "依赖经验、难复用",
@@ -45,7 +45,7 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    `会员云盾于 [[Q4 正式投用]]，同步改善了[[人效、质量、时长与信息安全]]：人员精简后效率提升、低风险单自动放行、整体差错明显下降；并将经验沉淀为 [[${ASSETS.rulesQ4} 条]]流程规则与 [[${ASSETS.paramsQ4} 项]]风控参数（较 Q1 ${ASSETS.rulesQ1} 条 / ${ASSETS.paramsQ1} 项），风控尺度与出单比例支持[[后台调参、实时生效]]，无需停线改码即可适配不同阶段目标。`,
+    `会员云盾于 [[Q4 正式投用]]，同步改善了[[人效、质量、时长与信息安全]]：人员精简后效率提升、低风险单自动放行、整体质检订单率明显下降；并将经验沉淀为 [[${ASSETS.rulesQ4} 条]]流程规则与 [[${ASSETS.paramsQ4} 项]]风控参数（较 Q1 ${ASSETS.rulesQ1} 条 / ${ASSETS.paramsQ1} 项），风控尺度与系统直出占比支持[[后台调参、实时生效]]，无需停线改码即可适配不同阶段目标。`,
   points: [],
 };
 
@@ -63,21 +63,21 @@ interface OutcomeScorecard {
   desc: string | string[];
 }
 
-const fmtMinus = (val: string) => val.replace(/^-/, "−");
+const fmtMinus = (val: string | number) => String(val).replace(/-/g, "−");
 
 const outcomeScorecards: OutcomeScorecard[] = [
   {
     code: "01",
     title: "人效",
-    kicker: `基线 25 Q4 → 26 Q4`,
+    kicker: `基线 25 Q4 → 26 Q4（对应裁剪 ${fmtMinus(HEADCOUNT.netPct)}）`,
     valueSize: "text-[28px] sm:text-[32px]",
     metrics: [
       { label: "在职人数", value: fmtMinus(HEADCOUNT.netPct) },
-      { label: "人均单量", value: fmtMinus(PER_CAPITA_ORDERS.pct) },
+      { label: "人均单量", value: PER_CAPITA_ORDERS.pct },
     ],
     desc: [
-      `在职人数 [[${HEADCOUNT.baseline25Q4} → ${HEADCOUNT.q4} 人]]（${HEADCOUNT.netDelta} 人）`,
-      `人均单量 [[${PER_CAPITA_ORDERS.baseline25Q4.toLocaleString("en-US")} → ${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]（${PER_CAPITA_ORDERS.delta}）`,
+      `在职人数 [[${HEADCOUNT.baseline25Q4} → ${HEADCOUNT.q4} 人]]（${fmtMinus(HEADCOUNT.netDelta)} 人）`,
+      `人均单量 [[${PER_CAPITA_ORDERS.baseline25Q4.toLocaleString("en-US")} → ${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]（${PER_CAPITA_ORDERS.delta} 单，当季月均审核总单量 ÷ 当季期末在职总人数）`,
     ],
   },
   {
@@ -97,10 +97,10 @@ const outcomeScorecards: OutcomeScorecard[] = [
   {
     code: "03",
     title: "时长",
-    kicker: "优质单自动放行",
+    kicker: "对比原人工处理",
     valueSize: "text-[36px] sm:text-[40px]",
-    metrics: [{ label: "优质单耗时", value: "−96.9%" }],
-    desc: "优质单耗时由 [[8.00 分 → 0.25 分]]（[[480 秒 → 15 秒]]），低风险单自动放行、省去人工排队。",
+    metrics: [{ label: "系统直出耗时", value: "−96.9%" }],
+    desc: "优质单改走自动直出后耗时由 [[8.00 分 → 0.25 分]]（[[480 秒 → 15 秒]]）；全盘单均时长与人工均长见 0.2。",
   },
 ];
 

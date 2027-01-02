@@ -512,7 +512,7 @@ const EffortQuarterlyAnnotations: React.FC = () => {
               x2={x27}
               y2={Math.max(railY + 10, y27Dot - 26)}
               railY={railY}
-              label="较 26 Q4 -60.9%（-0.468%）"
+              label={`较 26 Q4 ${(((PLAN_2027.manualRatePct.q4 - QUALITY_METRICS.manualRateQ4) / QUALITY_METRICS.manualRateQ4) * 100 >= 0 ? "+" : "−")}${Math.abs(((PLAN_2027.manualRatePct.q4 - QUALITY_METRICS.manualRateQ4) / QUALITY_METRICS.manualRateQ4) * 100).toFixed(1)}%（${PLAN_2027.manualRatePct.q4 - QUALITY_METRICS.manualRateQ4 >= 0 ? "+" : "−"}${Math.abs(PLAN_2027.manualRatePct.q4 - QUALITY_METRICS.manualRateQ4).toFixed(3)}%）`}
               color="#1a365d"
               fontSize={12.5}
             />
@@ -568,7 +568,7 @@ const ManualErrorAmountSpanCallout: React.FC = () => {
         x2={x27}
         y2={Math.max(railY + 10, y27Bar - 24)}
         railY={railY}
-        label="较 26 Q4 -67.9%（-3.81 bw）"
+        label={`较 26 Q4 ${(((PLAN_2027.manualAmountBw.q4 - QUALITY_METRICS.manualAmountQ4) / QUALITY_METRICS.manualAmountQ4) * 100 >= 0 ? "+" : "−")}${Math.abs(((PLAN_2027.manualAmountBw.q4 - QUALITY_METRICS.manualAmountQ4) / QUALITY_METRICS.manualAmountQ4) * 100).toFixed(1)}%（${PLAN_2027.manualAmountBw.q4 - QUALITY_METRICS.manualAmountQ4 >= 0 ? "+" : "−"}${Math.abs(PLAN_2027.manualAmountBw.q4 - QUALITY_METRICS.manualAmountQ4).toFixed(2)} bw）`}
         color="#1a365d"
         fontSize={12.5}
       />
@@ -590,7 +590,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <div className="report-thesis-rule space-y-3">
         <p>
           {highlightNumbers(
-            `低风险直出后，人工多审复杂单——[[不强压人工时长]]（保持 [[< ${PLAN_2027.manualDurationCapMin} 分]]），重心[[抓质量]]。质检订单率由 Q1 的 ${QUARTER_METRICS.q1.manual.rateLabel} 经近期 [[${PLAN_2027.recentActual.manualRatePct.toFixed(3)}%]] 规划压至 27 Q4 的 [[${PLAN_2027.manualRatePct.q4.toFixed(3)}%]]，推进三项手段：`
+            `低风险直出后，人工多审复杂单——[[不强压人工均长]]（保持 [[< ${PLAN_2027.manualDurationCapMin} 分]]），重心[[抓质量]]。质检订单率由 25 Q4 基线 ${QUALITY_METRICS.manualRateBaseline25Q4.toFixed(3)}% 经 26 Q4（${QUALITY_METRICS.manualRateQ4.toFixed(3)}%）与近期 [[${PLAN_2027.recentActual.manualRatePct.toFixed(3)}%]] 规划压至 27 Q4 的 [[${PLAN_2027.manualRatePct.q4.toFixed(3)}%]]，推进三项手段：`
           )}
         </p>
         <ReportBubbleList
@@ -621,7 +621,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <div className="report-chart-card pt-2 space-y-5">
         <div className="report-chart-card-head lg:items-center">
           <span className="report-exhibit-title leading-[1.4] min-w-0">
-            人工单量、人工时长、质检订单率
+            人工单量、人工均长、质检订单率
           </span>
         </div>
 
@@ -630,13 +630,13 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-baseline gap-2">
               <span className="text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
-              <span className="text-[15px] font-bold text-[#141413]">人工单量、人工时长与质检订单率</span>
+              <span className="text-[15px] font-bold text-[#141413]">人工单量、人工均长与质检订单率</span>
             </div>
             <ReportChartLegend
               compact
               items={[
                 { label: "人工单量（w）", color: ibcsColors.baseline },
-                { label: "人工时长（分）", color: "#78736a", shape: "dashed-line" },
+                { label: "人工均长（分）", color: "#78736a", shape: "dashed-line" },
                 { label: "质检订单率（%）", color: chartSeriesColors.secondary, shape: "line" },
                 { label: "27 规划", color: "#1a365d", shape: "target" },
               ]}
@@ -741,7 +741,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                         <div className="flex items-center justify-between gap-5">
                           <span className="inline-flex items-center gap-1.5 text-[#66635e]">
                             <span aria-hidden="true" className="w-3 border-t-[2px] border-dashed border-[#78736a]" />
-                            人工单均时长
+                            人工均长
                           </span>
                           <span className="font-semibold text-[#52504c]">
                             {row.durationVal !== null
@@ -800,7 +800,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                   ))}
                 </Bar>
 
-                {/* 中层：人工单均时长（仅实绩至 26 Q4，暖灰虚线 + 方形节点；后续保持 < 12 分） */}
+                {/* 中层：人工均长（仅实绩至 26 Q4，暖灰虚线 + 方形节点；后续保持 < 12 分） */}
                 <Line
                   yAxisId="dur"
                   type="monotone"
@@ -1135,7 +1135,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
 
         <p className="text-[14px] text-[#66635e] leading-[1.68] border-t border-[#ebe8e1] pt-3">
           {highlightNumbers(
-            `注：图表已纳入 [[25 Q4]] 基线节点（10–12 月汇总，人工时长暂无记录故自 26 Q1 起绘）；近期人工质检订单率 [[${PLAN_2027.recentActual.manualRatePct.toFixed(3)}%]] 取 12 月最新实绩；27 Q1–Q3 人工单量柱高仅示意[[下降趋势]]，27 Q4 目标控制在 [[< ${PLAN_2027.manualVolumeQ4CapWan}w]]；人工时长目标保持 [[< ${PLAN_2027.manualDurationCapMin} 分]]；人工质检订单率目标按 ${PLAN_2027.manualRatePct.q1.toFixed(3)}% → ${PLAN_2027.manualRatePct.q2.toFixed(3)}% → ${PLAN_2027.manualRatePct.q3.toFixed(3)}% → [[${PLAN_2027.manualRatePct.q4.toFixed(3)}%]]，人工质检金额目标按 ${PLAN_2027.manualAmountBw.q1.toFixed(2)} → ${PLAN_2027.manualAmountBw.q2.toFixed(2)} → ${PLAN_2027.manualAmountBw.q3.toFixed(2)} → [[${PLAN_2027.manualAmountBw.q4.toFixed(2)} bw/季]]（对齐 2027 年规划指标总览表）。`
+            `注：图表已纳入 [[25 Q4]] 基线节点（10–12 月汇总，人工均长暂无记录故自 26 Q1 起绘）；近期人工质检订单率 [[${PLAN_2027.recentActual.manualRatePct.toFixed(3)}%]] 取 12 月最新实绩；27 Q1–Q3 人工单量柱高仅示意[[下降趋势]]，27 Q4 目标控制在 [[< ${PLAN_2027.manualVolumeQ4CapWan}w]]；人工均长目标保持 [[< ${PLAN_2027.manualDurationCapMin} 分]]；人工质检订单率目标按 ${PLAN_2027.manualRatePct.q1.toFixed(3)}% → ${PLAN_2027.manualRatePct.q2.toFixed(3)}% → ${PLAN_2027.manualRatePct.q3.toFixed(3)}% → [[${PLAN_2027.manualRatePct.q4.toFixed(3)}%]]，人工质检金额目标按 ${PLAN_2027.manualAmountBw.q1.toFixed(2)} → ${PLAN_2027.manualAmountBw.q2.toFixed(2)} → ${PLAN_2027.manualAmountBw.q3.toFixed(2)} → [[${PLAN_2027.manualAmountBw.q4.toFixed(2)} bw/季]]（对齐 2027 年规划指标总览表）。`
           )}
         </p>
       </div>

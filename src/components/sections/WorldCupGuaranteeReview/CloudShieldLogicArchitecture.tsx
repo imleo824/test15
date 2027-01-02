@@ -97,7 +97,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
       {/* 出版级三层架构栈：Booktabs 横向细线分层 */}
       <div className="border-t border-t-[#141413] border-b border-b-[#d6d3cc] divide-y divide-[#d6d3cc] tabular-nums">
         {/* ==================== 顶层：线上审核流程 ==================== */}
-        <div className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch bg-[#faf9f6] px-4 sm:px-6">
+        <div className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-[176px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch bg-[#faf9f6] px-4 sm:px-6">
           <div className="lg:pr-5 lg:border-r lg:border-[#e5e1d8] flex flex-col justify-center items-center text-center gap-1.5">
             <div className="flex items-center justify-center gap-2">
               <TierElevationMark active="top" />
@@ -143,7 +143,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
         <ArchitectureBridge label="规则驱动 · 支撑上层质量与时长" direction="up" tone="accent" />
 
         {/* ==================== 中层：策略制定 ==================== */}
-        <div className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch px-4 sm:px-6">
+        <div className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-[176px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch px-4 sm:px-6">
           <div className="lg:pr-5 lg:border-r lg:border-[#ebe8e1] flex flex-col justify-center items-center text-center gap-1.5">
             <div className="flex items-center justify-center gap-2">
               <TierElevationMark active="mid" />
@@ -196,7 +196,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
         <ArchitectureBridge label="统一数据口径 · 支撑规则计算与判定" direction="up" tone="ink" />
 
         {/* ==================== 底层：数据治理 ==================== */}
-        <div className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch bg-[#faf9f6] px-4 sm:px-6">
+        <div className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-[176px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch bg-[#faf9f6] px-4 sm:px-6">
           <div className="lg:pr-5 lg:border-r lg:border-[#d6d3cc] flex flex-col justify-center items-center text-center gap-1.5">
             <div className="flex items-center justify-center gap-2">
               <TierElevationMark active="bot" />

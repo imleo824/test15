@@ -21,7 +21,7 @@ const summaryCoreClass = "report-core-emphasis font-semibold text-[#141413]";
 
 const UNIT_PATTERN = String.raw`(?:%|人/小时|bw/季|bw/月|bw|万/月|万单|单/月|/月|w/月|W/月|w单|人|场|项|倍|E|e|W|w|万|亿|万元|亿元|元|h|ms|min|k|个|单|条|站|分|分钟|秒|天|月|年)`;
 
-const numericPattern = String.raw`[<>≤≥~～]?\s*[+\-]?\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*${UNIT_PATTERN})?(?:\s*[-–~～]\s*\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*${UNIT_PATTERN})?)?`;
+const numericPattern = String.raw`[<>≤≥~～]?\s*[+\-−]?\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*${UNIT_PATTERN})?(?:\s*[-–~～]\s*\d+(?:[.,:：]\d+)*(?:\+)?(?:\s*${UNIT_PATTERN})?)?`;
 
 const numericOnlyPattern = new RegExp(`^\\s*${numericPattern}\\s*$`);
 const highlightPattern = new RegExp(
@@ -37,7 +37,7 @@ const stationPhrasePattern = /^\d+(?:\+\d+)?站/;
 const vipPhrasePattern = /^V\d+(?:及V\d+)?/;
 const monthPhrasePattern = /^\d{1,2}月/;
 const quantifiedOutcomePhrasePattern = new RegExp(
-  `^(?:(?:几十|几百|几千|数十|数百|数千|近|约|大约|超过|不低于|高于|低于)?\\s*[+\\-]?\\d+(?:[.,:：]\\d+)*(?:\\+)?${UNIT_PATTERN}|(?:几|几十|几百|几千|数十|数百|数千)(?:倍|分钟|秒|小时|天|月|年))$`,
+  `^(?:(?:几十|几百|几千|数十|数百|数千|近|约|大约|超过|不低于|高于|低于)?\\s*[+\\-−]?\\d+(?:[.,:：]\\d+)*(?:\\+)?${UNIT_PATTERN}|(?:几|几十|几百|几千|数十|数百|数千)(?:倍|分钟|秒|小时|天|月|年))$`,
 );
 
 const getCorePhraseClass = (phrase: string) => {

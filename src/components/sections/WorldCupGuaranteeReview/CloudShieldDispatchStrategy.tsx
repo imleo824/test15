@@ -178,7 +178,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               <div className="border border-[#1a365d] bg-[#faf9f6] px-5 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
                 <div className="flex items-baseline gap-2.5">
                   <span className="text-[16px] font-bold text-[#1a365d]">
-                    系统自动直出放行 · 单均 0.25 分
+                    系统自动直出放行 · 系统直出耗时 0.25 分
                   </span>
                 </div>
                 <span className="text-[14px] text-[#52504c]">
@@ -322,7 +322,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
 
             <div className="border border-[#1a365d] bg-[#faf9f6] px-3.5 py-2.5 space-y-0.5">
               <div className="font-bold text-[#1a365d]">低风险 → 系统自动直出</div>
-              <div className="text-[14px] text-[#52504c] leading-[1.6]">单均 0.25 分 · 规则直连场馆核验放行，免人工排队</div>
+              <div className="text-[14px] text-[#52504c] leading-[1.6]">系统直出耗时 0.25 分 · 规则直连场馆核验放行，免人工排队</div>
             </div>
 
             <div className="border border-[#141413] bg-[#fcfcfb] p-3.5 space-y-3">

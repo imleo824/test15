@@ -93,7 +93,7 @@ const trendData: TrendPoint[] = [
   {
     period: QUARTER_METRICS.q3.quarter,
     periodLabel: QUARTER_METRICS.q3.quarter,
-    subRange: "",
+    subRange: QUARTER_METRICS.q3.subRange,
     autoRate: QUARTER_METRICS.q3.sysSharePct,
     autoRateLabel: QUARTER_METRICS.q3.sysShareLabel,
     autoTrendActual: QUARTER_METRICS.q3.sysSharePct,
@@ -340,7 +340,7 @@ const SystemErrorRateSpanCallout: React.FC = () => {
   const x27 = xScale("27 Q4", { position: "middle" });
   const y25Dot = yScale(QUALITY_METRICS.sysRateBaseline25Q4);
   const y26Dot = yScale(QUALITY_METRICS.sysRateQ4);
-  const y27Dot = yScale(0.035);
+  const y27Dot = yScale(PLAN_2027.sysRatePct.q4);
 
   if (
     x25 === undefined ||
@@ -372,7 +372,7 @@ const SystemErrorRateSpanCallout: React.FC = () => {
         x2={x27}
         y2={Math.max(railY + 10, y27Dot - 26)}
         railY={railY}
-        label="较 26 Q4 -43.5%（-0.027%）"
+        label={`较 26 Q4 ${(((PLAN_2027.sysRatePct.q4 - QUALITY_METRICS.sysRateQ4) / QUALITY_METRICS.sysRateQ4) * 100 >= 0 ? "+" : "−")}${Math.abs(((PLAN_2027.sysRatePct.q4 - QUALITY_METRICS.sysRateQ4) / QUALITY_METRICS.sysRateQ4) * 100).toFixed(1)}%（${PLAN_2027.sysRatePct.q4 - QUALITY_METRICS.sysRateQ4 >= 0 ? "+" : "−"}${Math.abs(PLAN_2027.sysRatePct.q4 - QUALITY_METRICS.sysRateQ4).toFixed(3)}%）`}
         color="#1a365d"
         fontSize={12.5}
       />
@@ -425,7 +425,7 @@ const SystemErrorAmountSpanCallout: React.FC = () => {
         x2={x27}
         y2={Math.max(railY + 10, y27Bar - 26)}
         railY={railY}
-        label="较 26 Q4 -29.8%（-0.51 bw）"
+        label={`较 26 Q4 ${(((PLAN_2027.sysAmountBw.q4 - QUALITY_METRICS.sysAmountQ4) / QUALITY_METRICS.sysAmountQ4) * 100 >= 0 ? "+" : "−")}${Math.abs(((PLAN_2027.sysAmountBw.q4 - QUALITY_METRICS.sysAmountQ4) / QUALITY_METRICS.sysAmountQ4) * 100).toFixed(1)}%（${PLAN_2027.sysAmountBw.q4 - QUALITY_METRICS.sysAmountQ4 >= 0 ? "+" : "−"}${Math.abs(PLAN_2027.sysAmountBw.q4 - QUALITY_METRICS.sysAmountQ4).toFixed(2)} bw）`}
         color="#1a365d"
         fontSize={12.5}
       />
@@ -700,10 +700,10 @@ const renderCustomXAxisTick = ({ x, y, payload }: RechartsAxisTickProps) => {
 export const SystemAuditMonthlyTrendChart: React.FC = () => {
   return (
     <ReportChartCard
-      title="系统比例、质检订单率"
+      title="系统直出占比、质检订单率"
       bodyHeight="h-auto"
       footnote={highlightNumbers(
-        `注：图表已纳入 [[25 Q4]] 基线节点（10–12 月汇总）；系统差错属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 [[40%]]；27 Q1–Q3 直出规划增量（${SYSTEM_RELEASE.q1DeltaPct} / ${SYSTEM_RELEASE.q2DeltaPct} / ${SYSTEM_RELEASE.q3DeltaPct}）以近期实绩 [[${SYSTEM_RELEASE.currentPct}]] 为对比基线（较 26 Q4 实绩 ${QUARTER_METRICS.q4.sysShareLabel} 分别 +${(PLAN_2027.autoReleasePct.q1 - QUARTER_METRICS.q4.sysSharePct).toFixed(1)}% / +${(PLAN_2027.autoReleasePct.q2 - QUARTER_METRICS.q4.sysSharePct).toFixed(1)}% / +${(PLAN_2027.autoReleasePct.q3 - QUARTER_METRICS.q4.sysSharePct).toFixed(1)}%）；27 Q1–Q4 系统质检订单率目标按 < ${SYSTEM_RELEASE.q1SysErrPct} → < ${SYSTEM_RELEASE.q2SysErrPct} → < ${SYSTEM_RELEASE.q3SysErrPct} → [[< ${SYSTEM_RELEASE.q4SysErrPct}]]，系统质检金额目标按 < ${PLAN_2027.sysAmountBw.q1.toFixed(2)} → < ${PLAN_2027.sysAmountBw.q2.toFixed(2)} → < ${PLAN_2027.sysAmountBw.q3.toFixed(2)} → [[< ${PLAN_2027.sysAmountBw.q4.toFixed(2)} bw/季]]（对齐 2027 年规划指标总览表）。`
+        `注：图表已纳入 [[25 Q4]] 基线节点（10–12 月汇总）；系统质检订单率属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 [[40%]]；27 Q1–Q3 直出规划增量（${SYSTEM_RELEASE.q1DeltaPct} / ${SYSTEM_RELEASE.q2DeltaPct} / ${SYSTEM_RELEASE.q3DeltaPct}）以近期实绩 [[${SYSTEM_RELEASE.currentPct}]] 为对比基线（较 26 Q4 实绩 ${QUARTER_METRICS.q4.sysShareLabel} 分别 +${(PLAN_2027.autoReleasePct.q1 - QUARTER_METRICS.q4.sysSharePct).toFixed(1)}% / +${(PLAN_2027.autoReleasePct.q2 - QUARTER_METRICS.q4.sysSharePct).toFixed(1)}% / +${(PLAN_2027.autoReleasePct.q3 - QUARTER_METRICS.q4.sysSharePct).toFixed(1)}%）；27 Q1–Q4 系统质检订单率目标按 < ${SYSTEM_RELEASE.q1SysErrPct} → < ${SYSTEM_RELEASE.q2SysErrPct} → < ${SYSTEM_RELEASE.q3SysErrPct} → [[< ${SYSTEM_RELEASE.q4SysErrPct}]]，系统质检金额目标按 < ${PLAN_2027.sysAmountBw.q1.toFixed(2)} → < ${PLAN_2027.sysAmountBw.q2.toFixed(2)} → < ${PLAN_2027.sysAmountBw.q3.toFixed(2)} → [[< ${PLAN_2027.sysAmountBw.q4.toFixed(2)} bw/季]]（对齐 2027 年规划指标总览表）。`
       )}
     >
       <div className="space-y-4">
@@ -715,7 +715,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               label: "当前进步",
               tone: "accent",
               content: highlightNumbers(
-                `系统直出由前期基线 ${QUARTER_METRICS.q1.sysShareLabel} 经 Q4 云盾启动（${QUARTER_METRICS.q4.sysShareLabel}，+${(QUARTER_METRICS.q4.sysSharePct - QUARTER_METRICS.q1.sysSharePct).toFixed(1)}%）升至近期 [[${SYSTEM_RELEASE.currentPct}]]，累计净增 [[+${(PLAN_2027.recentActual.autoReleasePct - QUARTER_METRICS.q1.sysSharePct).toFixed(1)}%]]（增幅 +${(((PLAN_2027.recentActual.autoReleasePct - QUARTER_METRICS.q1.sysSharePct) / QUARTER_METRICS.q1.sysSharePct) * 100).toFixed(1)}%）。`
+                `系统直出占比由 25 Q4 基线 ${QUARTER_25Q4.sysShareLabel} 经 26 Q4 云盾启动（${QUARTER_METRICS.q4.sysShareLabel}，+${(QUARTER_METRICS.q4.sysSharePct - QUARTER_25Q4.sysSharePct).toFixed(1)}%）升至近期 [[${SYSTEM_RELEASE.currentPct}]]，累计净增 [[+${(PLAN_2027.recentActual.autoReleasePct - QUARTER_25Q4.sysSharePct).toFixed(1)}%]]（增幅 +${(((PLAN_2027.recentActual.autoReleasePct - QUARTER_25Q4.sysSharePct) / QUARTER_25Q4.sysSharePct) * 100).toFixed(1)}%）。`
               ),
             },
             {
@@ -723,7 +723,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               label: "质效同步",
               tone: "accent",
               content: highlightNumbers(
-                `直出提速的同时，系统质检订单率由 Q1 的 ${QUALITY_METRICS.sysRateQ1.toFixed(3)}% 经 Q4（${QUALITY_METRICS.sysRateQ4.toFixed(3)}%）降至近期 [[${PLAN_2027.recentActual.sysRatePct.toFixed(3)}%]]，累计压降 ${(QUALITY_METRICS.sysRateQ1 - PLAN_2027.recentActual.sysRatePct).toFixed(3)}%（[[${(((PLAN_2027.recentActual.sysRatePct - QUALITY_METRICS.sysRateQ1) / QUALITY_METRICS.sysRateQ1) * 100).toFixed(1)}%]]），**量质齐升**。`
+                `直出提速的同时，系统质检订单率由 25 Q4 的 ${QUALITY_METRICS.sysRateBaseline25Q4.toFixed(3)}% 经 26 Q4（${QUALITY_METRICS.sysRateQ4.toFixed(3)}%）降至近期 [[${PLAN_2027.recentActual.sysRatePct.toFixed(3)}%]]，累计压降 ${(QUALITY_METRICS.sysRateBaseline25Q4 - PLAN_2027.recentActual.sysRatePct).toFixed(3)}%（[[−${Math.abs(((PLAN_2027.recentActual.sysRatePct - QUALITY_METRICS.sysRateBaseline25Q4) / QUALITY_METRICS.sysRateBaseline25Q4) * 100).toFixed(1)}%]]），**量质齐升**。`
               ),
             },
             {
@@ -734,7 +734,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 <div className="space-y-2.5">
                   <p>
                     {highlightNumbers(
-                      `27 Q1–Q3 直出目标按 **${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}**（较近期再增 ${SYSTEM_RELEASE.q3DeltaPct} / +${(((PLAN_2027.autoReleasePct.q3 - PLAN_2027.recentActual.autoReleasePct) / PLAN_2027.recentActual.autoReleasePct) * 100).toFixed(1)}%）推进（27 Q4 转入巩固），系统质检订单率按 **${SYSTEM_RELEASE.q1SysErrPct} → ${SYSTEM_RELEASE.q2SysErrPct} → ${SYSTEM_RELEASE.q3SysErrPct} → ${SYSTEM_RELEASE.q4SysErrPct}** 逐步压至 [[${SYSTEM_RELEASE.q4SysErrPct}]]（较近期 ${(PLAN_2027.sysRatePct.q4 - PLAN_2027.recentActual.sysRatePct).toFixed(3)}% / ${(((PLAN_2027.sysRatePct.q4 - PLAN_2027.recentActual.sysRatePct) / PLAN_2027.recentActual.sysRatePct) * 100).toFixed(1)}%）。后续增量（按理想上限估算）主要来自三项：`
+                      `27 Q1–Q3 系统直出占比目标按 **${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}**（较近期再增 ${SYSTEM_RELEASE.q3DeltaPct} / +${(((PLAN_2027.autoReleasePct.q3 - PLAN_2027.recentActual.autoReleasePct) / PLAN_2027.recentActual.autoReleasePct) * 100).toFixed(1)}%）推进（27 Q4 转入巩固），系统质检订单率按 **${SYSTEM_RELEASE.q1SysErrPct} → ${SYSTEM_RELEASE.q2SysErrPct} → ${SYSTEM_RELEASE.q3SysErrPct} → ${SYSTEM_RELEASE.q4SysErrPct}** 逐步压至 [[${SYSTEM_RELEASE.q4SysErrPct}]]（较近期 −${Math.abs(PLAN_2027.sysRatePct.q4 - PLAN_2027.recentActual.sysRatePct).toFixed(3)}% / −${Math.abs(((PLAN_2027.sysRatePct.q4 - PLAN_2027.recentActual.sysRatePct) / PLAN_2027.recentActual.sysRatePct) * 100).toFixed(1)}%）。后续增量（按理想上限估算）主要来自三项：`
                     )}
                   </p>
                   <div className="border-t border-t-[#141413] border-b border-b-[#e5e1d8] bg-[#faf9f6] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
@@ -832,19 +832,19 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
             <div className="flex items-baseline gap-2">
               <span className="text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
-              <span className="text-[15px] font-bold text-[#141413]">系统比例、质检订单率</span>
+              <span className="text-[15px] font-bold text-[#141413]">系统直出占比、质检订单率</span>
             </div>
             <ReportChartLegend
               compact
               items={[
-                { label: "系统直出比例（%）", color: ibcsColors.baseline },
+                { label: "系统直出占比（%）", color: ibcsColors.baseline },
                 { label: "系统质检订单率（%）", color: "#141413", shape: "line" },
                 { label: "目标规划（27 计划）", color: "#1a365d", shape: "target" },
               ]}
             />
           </div>
 
-          {/* 单图错位双轴：左轴直出柱+走势线居下（0–100%），右轴质检订单率居上（0.00%–0.25%），折线与柱状零交集 */}
+          {/* 单图错位双轴：左轴直出柱+走势线居下（0–100%），右轴质检订单率居上（0.00%–0.30%，实际域 [-0.45, 0.35]），折线与柱状零交集 */}
           <div className="h-[410px]">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart
@@ -903,8 +903,8 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                   if (val === null || val === undefined) return [null, null];
                   const isPlan = (item?.payload as TrendPoint | undefined)?.tone === "plan";
                   const label = String(name ?? "");
-                  if (label === "系统直出比例") {
-                    return [`${String(val)}%`, isPlan ? "系统直出目标" : "系统直出比例"];
+                  if (label === "系统直出占比") {
+                    return [`${String(val)}%`, isPlan ? "系统直出目标" : "系统直出占比"];
                   }
                   if (label === "系统质检订单率（实绩）") {
                     return [`${String(val)}%`, "系统质检订单率（实绩）"];
@@ -925,7 +925,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               <Bar
                 yAxisId="left"
                 dataKey="autoRate"
-                name="系统直出比例"
+                name="系统直出占比"
                 maxBarSize={72}
                 shape={renderCustomBar}
                 isAnimationActive={false}

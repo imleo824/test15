@@ -549,7 +549,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
         </div>
       </div>
 
-      {/* 系统出单占比、质检订单率走势与 27 Q1–Q3 直出规划 */}
+      {/* 系统直出占比、质检订单率走势与 27 Q1–Q3 直出规划 */}
       <SystemAuditMonthlyTrendChart />
     </section>
   );

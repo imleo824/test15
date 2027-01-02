@@ -120,7 +120,7 @@ const waterfallSteps: WaterfallStep[] = [
 ];
 
 const sitePct = (count: number) => Number(((count / HEADCOUNT.onsiteTotal.q4) * 100).toFixed(1));
-const formatSignedDelta = (n: number) => (n > 0 ? `+${n}` : `${n}`);
+const formatSignedDelta = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : "0");
 
 const fourRegions = [
   {
@@ -449,21 +449,21 @@ export const PersonnelDistribution: React.FC = () => {
                 {PER_CAPITA_ORDERS.pct}
               </div>
               <div className="text-[14px] font-medium text-[#52504c] whitespace-nowrap">
-                {PER_CAPITA_ORDERS.delta} 单/人
+                人均单量 {PER_CAPITA_ORDERS.delta} 单
               </div>
             </div>
 
             {/* 第二层：前后变化对照 */}
             <div className="py-3.5 border-t border-b border-[#e5e1d8] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 min-h-[68px]">
               <div className="min-w-0">
-                <div className="text-[14px] text-[#66635e] mb-0.5">25 Q4 人均</div>
+                <div className="text-[14px] text-[#66635e] mb-0.5">25 Q4 人均单量</div>
                 <div className="text-[17px] font-medium text-[#52504c] leading-none whitespace-nowrap">
                   {PER_CAPITA_ORDERS.baseline25Q4.toLocaleString("en-US")} 单
                 </div>
               </div>
               <span className="text-[#66635e] text-[14px]" aria-hidden="true">→</span>
               <div className="min-w-0 text-right">
-                <div className="text-[14px] font-medium text-[#141413] mb-0.5">26 Q4 人均</div>
+                <div className="text-[14px] font-medium text-[#141413] mb-0.5">26 Q4 人均单量</div>
                 <div className="text-[18px] font-bold text-[#141413] leading-none whitespace-nowrap">
                   {PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单
                 </div>
@@ -473,7 +473,7 @@ export const PersonnelDistribution: React.FC = () => {
             {/* 第三层：口径说明 */}
             <p className="text-[15px] text-[#2b2a27] leading-[1.72] flex-1">
               {highlightNumbers(
-                `Q4 月均总单 [[456.0 万单]] ÷ 期末总人数；较 25 Q4 减员 [[${qoqReductions.total} 人]]后人均升至 [[${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]。`
+                `[[人均单量]] = 当季月均审核总单量 ÷ 当季期末在职总人数（25 Q4 月均 [[${PER_CAPITA_ORDERS.monthlyAvgWan.baseline25Q4.toFixed(1)} 万单]] → 26 Q4 [[${PER_CAPITA_ORDERS.monthlyAvgWan.q4.toFixed(1)} 万单]]）；减员 [[${qoqReductions.total} 人]]后升至 [[${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]。`
               )}
             </p>
           </div>
@@ -580,14 +580,14 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="lg:col-span-5 bg-[#faf9f6] p-5 lg:p-6 border-b lg:border-b-0 lg:border-r border-[#e5e1d8] flex flex-col justify-start gap-3.5 tabular-nums">
               <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[14px] text-[#52504c] leading-[1.68]">
                 {highlightNumbers(
-                  `26 Q4 起实现全员零外包、零远程；综合成本预计下降约 [[600 w/月]]，[[泄密面收窄]]。`
+                  `26 Q4 起实现全员零外包、零远程；综合成本预计下降约 [[600 w/月]]（按人均综合成本约 2.9 w/月估算），[[泄密面收窄]]。`
                 )}
               </p>
 
               <div className="pb-3 border-b border-[#ebe8e1] space-y-1.5">
                 <div className="text-[14px] font-medium text-[#52504c]">较 25 Q4 在职净变动</div>
                 <div className="text-[28px] font-bold text-[#1a365d] leading-none tracking-tight">
-                  {HEADCOUNT.netDelta} 人
+                  {String(HEADCOUNT.netDelta).replace("-", "−")} 人
                 </div>
                 <div className="text-[14px] text-[#66635e]">{HEADCOUNT.netPct}（{HEADCOUNT.baseline25Q4} → {HEADCOUNT.q4} 人）</div>
               </div>
@@ -597,35 +597,35 @@ export const PersonnelDistribution: React.FC = () => {
                   <span className="font-medium text-[#262523]">
                     25 Q4 → 26 Q1 <span className="font-normal text-[#66635e] ml-1">{HEADCOUNT.baseline25Q4} → {HEADCOUNT.q1} 人 · 占 {qoqShare(qoqReductions.d01)}</span>
                   </span>
-                  <span className="font-semibold text-[#141413] whitespace-nowrap">-{qoqReductions.d01} 人</span>
+                  <span className="font-semibold text-[#141413] whitespace-nowrap">−{qoqReductions.d01} 人</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="font-medium text-[#262523]">
                     26 Q1 → Q2 <span className="font-normal text-[#66635e] ml-1">{HEADCOUNT.q1} → {HEADCOUNT.q2} 人 · 占 {qoqShare(qoqReductions.d12)}</span>
                   </span>
-                  <span className="font-semibold text-[#141413] whitespace-nowrap">-{qoqReductions.d12} 人</span>
+                  <span className="font-semibold text-[#141413] whitespace-nowrap">−{qoqReductions.d12} 人</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="font-medium text-[#262523]">
                     26 Q2 → Q3 <span className="font-normal text-[#66635e] ml-1">{HEADCOUNT.q2} → {HEADCOUNT.q3} 人 · 占 {qoqShare(qoqReductions.d23)}</span>
                   </span>
-                  <span className="font-semibold text-[#141413] whitespace-nowrap">-{qoqReductions.d23} 人</span>
+                  <span className="font-semibold text-[#141413] whitespace-nowrap">−{qoqReductions.d23} 人</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="font-semibold text-[#141413]">
                     26 Q3 → Q4 <span className="font-normal text-[#66635e] ml-1">{HEADCOUNT.q3} → {HEADCOUNT.q4} 人 · 占 {qoqShare(qoqReductions.d34)}</span>
                   </span>
-                  <span className="font-bold text-[#1a365d] whitespace-nowrap">-{qoqReductions.d34} 人</span>
+                  <span className="font-bold text-[#1a365d] whitespace-nowrap">−{qoqReductions.d34} 人</span>
                 </div>
                 <div className="pt-2 border-t border-[#ebe8e1] flex items-baseline justify-between gap-3">
                   <span className="font-medium text-[#262523]">
                     变动构成{" "}
                     <span className="font-normal text-[#66635e] ml-1 whitespace-nowrap">
-                      外包 -{outsourceCleared} · 远程 -{remoteCleared} · 全职 {formatSignedDelta(fulltimeDelta)}
+                      外包 −{outsourceCleared} · 远程 −{remoteCleared} · 全职 {formatSignedDelta(fulltimeDelta).replace("-", "−")}
                     </span>
                   </span>
                   <span className="font-bold text-[#1a365d] whitespace-nowrap">
-                    {HEADCOUNT.netDelta} 人
+                    {String(HEADCOUNT.netDelta).replace("-", "−")} 人
                   </span>
                 </div>
               </div>

@@ -125,8 +125,8 @@ const quarterlyQualityData: QuarterlyQualityItem[] = [
     systemErrorMillion: QUARTER_METRICS.q2.system.amountBw,
     totalErrorMillion: QUARTER_METRICS.q2.totalAmountBw,
     totalAmountLabel: QUARTER_METRICS.q2.totalAmountBw.toFixed(2),
-    totalChangeLabel: "-27.3%",
-    systemChangeVsQ1: "-12.1%",
+    totalChangeLabel: "−27.3%",
+    systemChangeVsQ1: "−12.1%",
     totalOrders: QUARTER_METRICS.q2.totalOrders,
     total: {
       overallErrors: QUARTER_METRICS.q2.totalErrors,
@@ -158,7 +158,7 @@ const quarterlyQualityData: QuarterlyQualityItem[] = [
     totalErrorMillion: QUARTER_METRICS.q3.totalAmountBw,
     totalAmountLabel: QUARTER_METRICS.q3.totalAmountBw.toFixed(2),
     totalChangeLabel: "+4.1%",
-    systemChangeVsQ1: "-39.9%",
+    systemChangeVsQ1: "−39.9%",
     totalOrders: QUARTER_METRICS.q3.totalOrders,
     total: {
       overallErrors: QUARTER_METRICS.q3.totalErrors,
@@ -310,7 +310,7 @@ const renderRateLineLabel =
 const renderCompactQuarterTick =
   (showWorldCupOnQ3: boolean) =>
   ({ x, y, payload }: RechartsAxisTickProps) => {
-    const isQ3 = payload?.value === "26Q3";
+    const isQ3 = payload?.value === "26 Q3";
     return (
       <g transform={`translate(${x},${y})`}>
         <text
@@ -465,9 +465,9 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
               <Cell
                 key={`${config.key}-bar-${entry.shortQuarter}`}
                 fill={
-                  (entry.shortQuarter === "25Q4" || entry.shortQuarter === "26Q4") && config.q4BarColor
+                  (entry.shortQuarter === "25 Q4" || entry.shortQuarter === "26 Q4") && config.q4BarColor
                     ? config.q4BarColor
-                    : entry.shortQuarter === "26Q3" && config.q3BarColor
+                    : entry.shortQuarter === "26 Q3" && config.q3BarColor
                       ? config.q3BarColor
                       : config.barColor
                 }
@@ -502,7 +502,7 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
 );
 
 export const MonthlyQualityTrendChart: React.FC = () => {
-  const toShortQuarter = (q: string) => q.replace(" ", "");
+  const toShortQuarter = (q: string) => q;
 
   const panels: PanelConfig[] = [
     {
@@ -634,7 +634,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       }
       bodyHeight="h-auto"
       footnote={highlightNumbers(
-        "注：三图均以 [[25 Q4]] 为对比基线（10–12 月汇总）；系统差错属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 [[40%]]；分项与合计因四舍五入可能存在 0.01 尾差。"
+        "注：三图均以 [[25 Q4]] 为对比基线（10–12 月汇总）；系统质检订单率属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 [[40%]]；分项与合计因四舍五入可能存在 0.01 bw 尾差。"
       )}
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 divide-y divide-[#ebe8e1] lg:divide-y-0 lg:divide-x lg:divide-[#ebe8e1] pt-2">

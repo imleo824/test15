@@ -237,31 +237,10 @@ const targetDimensions: TargetDimensionBlock[] = [
         q2Value: `< ${PLAN_2027.headcount.q2}`,
         q3Value: `< ${PLAN_2027.headcount.q3}`,
         q4Value: `< ${PLAN_2027.headcount.q4}`,
-        deltaValue: `${PLAN_2027.headcount.q4 - HEADCOUNT.q4}`,
-        changeValue: `${(((PLAN_2027.headcount.q4 - HEADCOUNT.q4) / HEADCOUNT.q4) * 100).toFixed(1)}%`,
+        deltaValue: `−${Math.abs(PLAN_2027.headcount.q4 - HEADCOUNT.q4)}`,
+        changeValue: `−${Math.abs(((PLAN_2027.headcount.q4 - HEADCOUNT.q4) / HEADCOUNT.q4) * 100).toFixed(1)}%`,
         values: [HEADCOUNT.q4, PLAN_2027.headcount.q1, PLAN_2027.headcount.q2, PLAN_2027.headcount.q3, PLAN_2027.headcount.q4],
         goodWhen: "down",
-      },
-      {
-        metricName: "裁剪比例",
-        unit: "%",
-        base26Q4Value: "—",
-        q1Value: `-${Math.abs(((PLAN_2027.headcount.q1 - HEADCOUNT.q4) / HEADCOUNT.q4) * 100).toFixed(1)}%`,
-        q2Value: `-${Math.abs(((PLAN_2027.headcount.q2 - HEADCOUNT.q4) / HEADCOUNT.q4) * 100).toFixed(1)}%`,
-        q3Value: `-${Math.abs(((PLAN_2027.headcount.q3 - HEADCOUNT.q4) / HEADCOUNT.q4) * 100).toFixed(1)}%`,
-        q4Value: `-${Math.abs(((PLAN_2027.headcount.q4 - HEADCOUNT.q4) / HEADCOUNT.q4) * 100).toFixed(1)}%`,
-        deltaValue: `-${Math.abs(((PLAN_2027.headcount.q4 - HEADCOUNT.q4) / HEADCOUNT.q4) * 100).toFixed(1)}%`,
-        changeValue: "—",
-        values: [
-          0,
-          Number((((PLAN_2027.headcount.q1 - HEADCOUNT.q4) / HEADCOUNT.q4) * 100).toFixed(1)),
-          Number((((PLAN_2027.headcount.q2 - HEADCOUNT.q4) / HEADCOUNT.q4) * 100).toFixed(1)),
-          Number((((PLAN_2027.headcount.q3 - HEADCOUNT.q4) / HEADCOUNT.q4) * 100).toFixed(1)),
-          Number((((PLAN_2027.headcount.q4 - HEADCOUNT.q4) / HEADCOUNT.q4) * 100).toFixed(1)),
-        ],
-        goodWhen: "down",
-        isSubRow: true,
-        sparklineTitle: `累计裁剪比例（较 26 Q4 ${HEADCOUNT.q4} 人）：27 Q1 ${(((PLAN_2027.headcount.q1 - HEADCOUNT.q4) / HEADCOUNT.q4) * 100).toFixed(1)}% → 27 Q2 ${(((PLAN_2027.headcount.q2 - HEADCOUNT.q4) / HEADCOUNT.q4) * 100).toFixed(1)}% → 27 Q3 ${(((PLAN_2027.headcount.q3 - HEADCOUNT.q4) / HEADCOUNT.q4) * 100).toFixed(1)}% → 27 Q4 ${(((PLAN_2027.headcount.q4 - HEADCOUNT.q4) / HEADCOUNT.q4) * 100).toFixed(1)}%`,
       },
     ],
   },
@@ -277,8 +256,8 @@ const targetDimensions: TargetDimensionBlock[] = [
         q2Value: `< ${PLAN_2027.totalRatePct.q2.toFixed(3)}`,
         q3Value: `< ${PLAN_2027.totalRatePct.q3.toFixed(3)}`,
         q4Value: `< ${PLAN_2027.totalRatePct.q4.toFixed(3)}`,
-        deltaValue: `${(PLAN_2027.totalRatePct.q4 - QUALITY_METRICS.rateQ4).toFixed(3)}%`,
-        changeValue: `${(((PLAN_2027.totalRatePct.q4 - QUALITY_METRICS.rateQ4) / QUALITY_METRICS.rateQ4) * 100).toFixed(1)}%`,
+        deltaValue: `−${Math.abs(PLAN_2027.totalRatePct.q4 - QUALITY_METRICS.rateQ4).toFixed(3)}%`,
+        changeValue: `−${Math.abs(((PLAN_2027.totalRatePct.q4 - QUALITY_METRICS.rateQ4) / QUALITY_METRICS.rateQ4) * 100).toFixed(1)}%`,
         values: [QUALITY_METRICS.rateQ4, PLAN_2027.totalRatePct.q1, PLAN_2027.totalRatePct.q2, PLAN_2027.totalRatePct.q3, PLAN_2027.totalRatePct.q4],
         goodWhen: "down",
       },
@@ -290,8 +269,8 @@ const targetDimensions: TargetDimensionBlock[] = [
         q2Value: `< ${PLAN_2027.sysRatePct.q2.toFixed(3)}`,
         q3Value: `< ${PLAN_2027.sysRatePct.q3.toFixed(3)}`,
         q4Value: `< ${PLAN_2027.sysRatePct.q4.toFixed(3)}`,
-        deltaValue: `${(PLAN_2027.sysRatePct.q4 - QUALITY_METRICS.sysRateQ4).toFixed(3)}%`,
-        changeValue: `${(((PLAN_2027.sysRatePct.q4 - QUALITY_METRICS.sysRateQ4) / QUALITY_METRICS.sysRateQ4) * 100).toFixed(1)}%`,
+        deltaValue: `−${Math.abs(PLAN_2027.sysRatePct.q4 - QUALITY_METRICS.sysRateQ4).toFixed(3)}%`,
+        changeValue: `−${Math.abs(((PLAN_2027.sysRatePct.q4 - QUALITY_METRICS.sysRateQ4) / QUALITY_METRICS.sysRateQ4) * 100).toFixed(1)}%`,
         values: [QUALITY_METRICS.sysRateQ4, PLAN_2027.sysRatePct.q1, PLAN_2027.sysRatePct.q2, PLAN_2027.sysRatePct.q3, PLAN_2027.sysRatePct.q4],
         goodWhen: "down",
         isSubRow: true,
@@ -305,8 +284,8 @@ const targetDimensions: TargetDimensionBlock[] = [
         q2Value: `< ${PLAN_2027.manualRatePct.q2.toFixed(3)}`,
         q3Value: `< ${PLAN_2027.manualRatePct.q3.toFixed(3)}`,
         q4Value: `< ${PLAN_2027.manualRatePct.q4.toFixed(3)}`,
-        deltaValue: `${(PLAN_2027.manualRatePct.q4 - QUALITY_METRICS.manualRateQ4).toFixed(3)}%`,
-        changeValue: `${(((PLAN_2027.manualRatePct.q4 - QUALITY_METRICS.manualRateQ4) / QUALITY_METRICS.manualRateQ4) * 100).toFixed(1)}%`,
+        deltaValue: `−${Math.abs(PLAN_2027.manualRatePct.q4 - QUALITY_METRICS.manualRateQ4).toFixed(3)}%`,
+        changeValue: `−${Math.abs(((PLAN_2027.manualRatePct.q4 - QUALITY_METRICS.manualRateQ4) / QUALITY_METRICS.manualRateQ4) * 100).toFixed(1)}%`,
         values: [QUALITY_METRICS.manualRateQ4, PLAN_2027.manualRatePct.q1, PLAN_2027.manualRatePct.q2, PLAN_2027.manualRatePct.q3, PLAN_2027.manualRatePct.q4],
         goodWhen: "down",
         isSubRow: true,
@@ -320,8 +299,8 @@ const targetDimensions: TargetDimensionBlock[] = [
         q2Value: `< ${PLAN_2027.totalAmountBw.q2.toFixed(2)}`,
         q3Value: `< ${PLAN_2027.totalAmountBw.q3.toFixed(2)}`,
         q4Value: `< ${PLAN_2027.totalAmountBw.q4.toFixed(2)}`,
-        deltaValue: (PLAN_2027.totalAmountBw.q4 - QUALITY_METRICS.amountQ4).toFixed(2),
-        changeValue: `${(((PLAN_2027.totalAmountBw.q4 - QUALITY_METRICS.amountQ4) / QUALITY_METRICS.amountQ4) * 100).toFixed(1)}%`,
+        deltaValue: `−${Math.abs(PLAN_2027.totalAmountBw.q4 - QUALITY_METRICS.amountQ4).toFixed(2)}`,
+        changeValue: `−${Math.abs(((PLAN_2027.totalAmountBw.q4 - QUALITY_METRICS.amountQ4) / QUALITY_METRICS.amountQ4) * 100).toFixed(1)}%`,
         values: [QUALITY_METRICS.amountQ4, PLAN_2027.totalAmountBw.q1, PLAN_2027.totalAmountBw.q2, PLAN_2027.totalAmountBw.q3, PLAN_2027.totalAmountBw.q4],
         goodWhen: "down",
       },
@@ -333,8 +312,8 @@ const targetDimensions: TargetDimensionBlock[] = [
         q2Value: `< ${PLAN_2027.sysAmountBw.q2.toFixed(2)}`,
         q3Value: `< ${PLAN_2027.sysAmountBw.q3.toFixed(2)}`,
         q4Value: `< ${PLAN_2027.sysAmountBw.q4.toFixed(2)}`,
-        deltaValue: (PLAN_2027.sysAmountBw.q4 - QUALITY_METRICS.sysAmountQ4).toFixed(2),
-        changeValue: `${(((PLAN_2027.sysAmountBw.q4 - QUALITY_METRICS.sysAmountQ4) / QUALITY_METRICS.sysAmountQ4) * 100).toFixed(1)}%`,
+        deltaValue: `−${Math.abs(PLAN_2027.sysAmountBw.q4 - QUALITY_METRICS.sysAmountQ4).toFixed(2)}`,
+        changeValue: `−${Math.abs(((PLAN_2027.sysAmountBw.q4 - QUALITY_METRICS.sysAmountQ4) / QUALITY_METRICS.sysAmountQ4) * 100).toFixed(1)}%`,
         values: [QUALITY_METRICS.sysAmountQ4, PLAN_2027.sysAmountBw.q1, PLAN_2027.sysAmountBw.q2, PLAN_2027.sysAmountBw.q3, PLAN_2027.sysAmountBw.q4],
         goodWhen: "down",
         isSubRow: true,
@@ -348,8 +327,8 @@ const targetDimensions: TargetDimensionBlock[] = [
         q2Value: `< ${PLAN_2027.manualAmountBw.q2.toFixed(2)}`,
         q3Value: `< ${PLAN_2027.manualAmountBw.q3.toFixed(2)}`,
         q4Value: `< ${PLAN_2027.manualAmountBw.q4.toFixed(2)}`,
-        deltaValue: (PLAN_2027.manualAmountBw.q4 - QUALITY_METRICS.manualAmountQ4).toFixed(2),
-        changeValue: `${(((PLAN_2027.manualAmountBw.q4 - QUALITY_METRICS.manualAmountQ4) / QUALITY_METRICS.manualAmountQ4) * 100).toFixed(1)}%`,
+        deltaValue: `−${Math.abs(PLAN_2027.manualAmountBw.q4 - QUALITY_METRICS.manualAmountQ4).toFixed(2)}`,
+        changeValue: `−${Math.abs(((PLAN_2027.manualAmountBw.q4 - QUALITY_METRICS.manualAmountQ4) / QUALITY_METRICS.manualAmountQ4) * 100).toFixed(1)}%`,
         values: [QUALITY_METRICS.manualAmountQ4, PLAN_2027.manualAmountBw.q1, PLAN_2027.manualAmountBw.q2, PLAN_2027.manualAmountBw.q3, PLAN_2027.manualAmountBw.q4],
         goodWhen: "down",
         isSubRow: true,
@@ -369,8 +348,8 @@ const targetDimensions: TargetDimensionBlock[] = [
         q2Value: `< ${PLAN_2027.overallDurationMin.q2.toFixed(2)}`,
         q3Value: `< ${PLAN_2027.overallDurationMin.q3.toFixed(2)}`,
         q4Value: `< ${PLAN_2027.overallDurationMin.q4.toFixed(2)}`,
-        deltaValue: (PLAN_2027.overallDurationMin.q4 - TIMING_METRICS.overallQ4).toFixed(2),
-        changeValue: `${(((PLAN_2027.overallDurationMin.q4 - TIMING_METRICS.overallQ4) / TIMING_METRICS.overallQ4) * 100).toFixed(1)}%`,
+        deltaValue: `−${Math.abs(PLAN_2027.overallDurationMin.q4 - TIMING_METRICS.overallQ4).toFixed(2)}`,
+        changeValue: `−${Math.abs(((PLAN_2027.overallDurationMin.q4 - TIMING_METRICS.overallQ4) / TIMING_METRICS.overallQ4) * 100).toFixed(1)}%`,
         values: [TIMING_METRICS.overallQ4, PLAN_2027.overallDurationMin.q1, PLAN_2027.overallDurationMin.q2, PLAN_2027.overallDurationMin.q3, PLAN_2027.overallDurationMin.q4],
         goodWhen: "down",
       },
@@ -539,7 +518,7 @@ const PlanTrendSparkline: React.FC<{
 export const FuturePlansSection: React.FC = () => {
   return (
     <div id="section-future-plans" className="report-chapter-content">
-      {/* 5.1 近期目标：对齐 0.2 目标完成情况格式（3 维度 5 指标，26 Q4 为基线，27 Q1–Q4 季季向好） */}
+      {/* 5.1 近期目标：对齐 0.2 目标完成情况格式（3 维度 6 指标，26 Q4 为基线，27 Q1–Q4 季季向好） */}
       <div id="section-5.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
           title="5.1 近期目标"
@@ -563,14 +542,14 @@ export const FuturePlansSection: React.FC = () => {
                     { label: "在职人数", value: `< ${PLAN_2027.headcount.q4} 人` },
                     { label: "裁剪比例", value: `−${Math.abs(((PLAN_2027.headcount.q4 - HEADCOUNT.q4) / HEADCOUNT.q4) * 100).toFixed(1)}%` },
                   ],
-                  kicker: `目标减员 ${HEADCOUNT.q4 - PLAN_2027.headcount.q4} 人`,
+                  kicker: `基线 26 Q4 · 减员 ${HEADCOUNT.q4 - PLAN_2027.headcount.q4} 人`,
                   cardClass: "bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8]",
                   codeClass: "text-[#66635e]",
                   valueClass: "text-[#141413]",
                   kickerClass: "text-[#52504c]",
                   dividerClass: "border-[#e5e1d8]",
                   valueSize: "text-[26px] xl:text-[30px] whitespace-nowrap",
-                  desc: `系统直出提至 [[${PLAN_2027.autoReleasePct.q3.toFixed(0)}%]]，[[${HEADCOUNT.q4} 人]]压降 [[${Math.abs(((PLAN_2027.headcount.q4 - HEADCOUNT.q4) / HEADCOUNT.q4) * 100).toFixed(1)}%]] 至 [[${PLAN_2027.headcount.q4} 人]]，预计综合成本降低 [[300 w/月]]。`,
+                  desc: `系统直出占比提至 [[${PLAN_2027.autoReleasePct.q3.toFixed(0)}%]]，在职由 [[${HEADCOUNT.q4} → < ${PLAN_2027.headcount.q4} 人]]（裁剪幅度 [[${Math.abs(((PLAN_2027.headcount.q4 - HEADCOUNT.q4) / HEADCOUNT.q4) * 100).toFixed(1)}%]]），预计降本 [[300 w/月]]。`,
                 },
                 {
                   code: "02",
@@ -602,7 +581,7 @@ export const FuturePlansSection: React.FC = () => {
                   kickerClass: "text-[#52504c]",
                   dividerClass: "border-[#e5e1d8]",
                   valueSize: "text-[36px] sm:text-[40px]",
-                  desc: `单均时长压降 [[${Math.abs(((PLAN_2027.overallDurationMin.q4 - TIMING_METRICS.overallQ4) / TIMING_METRICS.overallQ4) * 100).toFixed(1)}%]]（降至 [[${PLAN_2027.overallDurationMin.q4.toFixed(2)} 分]]），人工均长控制在 [[${PLAN_2027.manualDurationCapMin} 分钟以内]]。`,
+                  desc: `单均时长压降 [[${Math.abs(((PLAN_2027.overallDurationMin.q4 - TIMING_METRICS.overallQ4) / TIMING_METRICS.overallQ4) * 100).toFixed(1)}%]]（降至 [[${PLAN_2027.overallDurationMin.q4.toFixed(2)} 分]]），人工均长控制在 [[${PLAN_2027.manualDurationCapMin} 分以内]]。`,
                 },
               ].map((card) => (
                 <div
@@ -1177,10 +1156,6 @@ export const FuturePlansSection: React.FC = () => {
                   </div>
                 </div>
               </div>
-
-              <p className="mt-auto pt-4 border-t border-[#e5e1d8] text-[15px] font-medium text-[#141413] leading-[1.7]">
-                {highlightNumbers("[[专人定期复盘更新]]，防止策略长期不动。")}
-              </p>
             </div>
 
             {/* ==================== 第 2 列：02 新型风险 ==================== */}
@@ -1263,10 +1238,6 @@ export const FuturePlansSection: React.FC = () => {
                   );
                 })}
               </div>
-
-              <p className="mt-auto pt-4 border-t border-[#e5e1d8] text-[15px] font-medium text-[#141413] leading-[1.7]">
-                {highlightNumbers("[[新型风险持续出现]]，防线更新不能停。")}
-              </p>
             </div>
 
             {/* ==================== 第 3 列：03 安全保障 ==================== */}
@@ -1336,10 +1307,6 @@ export const FuturePlansSection: React.FC = () => {
                   </div>
                 </div>
               </div>
-
-              <p className="mt-auto pt-4 border-t border-[#e5e1d8] text-[15px] font-medium text-[#141413] leading-[1.7]">
-                {highlightNumbers("规则一边[[持续更新]]，一边[[严控知晓范围]]。")}
-              </p>
             </div>
           </div>
         </div>
