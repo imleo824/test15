@@ -1,7 +1,5 @@
 import React from "react";
-import { ChapterTitle, ReportBubbleList } from "../../ReportSections";
-import { highlightNumbers } from "./utils";
-
+import { ChapterTitle } from "../../ReportSections";
 import { AnnualSummarySection } from "./AnnualSummarySection";
 import { PersonnelDistribution } from "./PersonnelDistribution";
 import { SafetyComplianceSection } from "./SafetyComplianceSection";
@@ -30,39 +28,11 @@ export const WorldCupGuaranteeReview: React.FC = () => {
         className="report-chapter-block scroll-mt-20"
       >
         <ChapterTitle
-          lead="依托系统实行低风险直出、高风险复核，清退外包远程，转为场地全职按组考核。"
-          meta="组织原则 · 人员结构 · 人效演变 · 绩效改革"
+          lead="年初即按计划分步推进：前三季小幅减员、同步优化系统；Q4 云盾正式上线替代大部分人工后，集中清退外包远程与低效人员，转为场地全职按组考核。"
+          meta="核心成效 · 组织原则 · 人员结构 · 四地分布"
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.86em] align-[0.04em] leading-none">1.0</span>组织升级
         </ChapterTitle>
-        <ReportBubbleList
-          items={[
-            {
-              code: "01",
-              label: "地区倾向",
-              tone: "accent",
-              content: highlightNumbers(
-                "非必要不招中国籍，优先招聘[[马来西亚、台湾]]等中文沟通流利的华裔人员。"
-              ),
-            },
-            {
-              code: "02",
-              label: "人员导向",
-              tone: "accent",
-              content: highlightNumbers(
-                "重点引入与培养[[系统、策略、逻辑]]型人才，支撑规则梳理与策略迭代等系统建设。"
-              ),
-            },
-            {
-              code: "03",
-              label: "风险预防",
-              tone: "accent",
-              content: highlightNumbers(
-                "针对极端情况预留保障：即使[[大部分人无法正常办公]]，依托系统审核业务仍可[[正常运行]]。"
-              ),
-            },
-          ]}
-        />
         <PersonnelDistribution />
       </section>
 

@@ -1,32 +1,49 @@
 export const HEADCOUNT = {
-  q1: 515,
-  q2: 487,
+  baseline25Q4: 523,
+  q1: 503,
+  q2: 484,
   q3: 456,
-  q4: 356,
-  netDelta: -159,
-  netPct: "-30.9%",
-  /** 场地在职（仅 S/D/F/T 四地全职场地人数；全员在职 = 场地在职 + 非场地外包/远程） */
+  q4: 316,
+  netDelta: -207,
+  netPct: "-39.6%",
+  outsourceByQuarter: {
+    q0_25Q4: 133,
+    q1: 131,
+    q2: 119,
+    q3: 100,
+    q4: 0,
+  },
+  remoteByQuarter: {
+    q0_25Q4: 85,
+    q1: 5,
+    q2: 0,
+    q3: 0,
+    q4: 0,
+  },
+  /** 场地在职（仅 S/D/F/T 四地统计人数；25 Q4 为对比基线） */
   siteByQuarter: {
-    S: { q1: 215, q2: 216, q3: 212, q4: 211 },
-    D: { q1: 118, q2: 119, q3: 114, q4: 115 },
-    F: { q1: 25, q2: 25, q3: 24, q4: 24 },
-    T: { q1: 7, q2: 6, q3: 6, q4: 6 },
+    S: { q0_25Q4: 146, q1: 218, q2: 239, q3: 211, q4: 180 },
+    D: { q0_25Q4: 80, q1: 76, q2: 71, q3: 115, q4: 131 },
+    F: { q0_25Q4: 35, q1: 50, q2: 52, q3: 24, q4: 1 },
+    T: { q0_25Q4: 44, q1: 21, q2: 3, q3: 6, q4: 2 },
   },
   onsiteTotal: {
+    q0_25Q4: 305,
     q1: 365,
-    q2: 366,
+    q2: 365,
     q3: 356,
-    q4: 356,
+    q4: 314,
   },
 } as const;
 
 export const PER_CAPITA_ORDERS = {
-  q1: 9486,
-  q2: 10032,
+  baseline25Q4: 9341,
+  q1: 9713,
+  q2: 10094,
   q3: 10714,
-  q4: 13723,
-  delta: "+4,237",
-  pct: "+44.7%",
+  q4: 15460,
+  delta: "+6,119",
+  pct: "+65.5%",
 } as const;
 
 export const TIMING_METRICS = {

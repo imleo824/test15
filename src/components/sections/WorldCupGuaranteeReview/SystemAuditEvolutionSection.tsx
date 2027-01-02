@@ -75,12 +75,12 @@ const outcomeScorecards: OutcomeScorecard[] = [
       {
         label: "人均单量",
         delta: `${PER_CAPITA_ORDERS.delta} 单`,
-        value: `${PER_CAPITA_ORDERS.q1.toLocaleString("en-US")} → ${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单`,
+        value: `25 Q4 ${PER_CAPITA_ORDERS.baseline25Q4.toLocaleString("en-US")} → ${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单`,
       },
       {
         label: "在职人数",
         delta: `${HEADCOUNT.netDelta} 人 · ${HEADCOUNT.netPct}`,
-        value: `${HEADCOUNT.q1} → ${HEADCOUNT.q4} 人`,
+        value: `25 Q4 ${HEADCOUNT.baseline25Q4} → ${HEADCOUNT.q4} 人`,
       },
     ],
     note: "靠系统直出与流程调整，减员的同时[[人效明显提升]]。",

@@ -13,6 +13,7 @@ interface MetricLedgerRow {
   metricName: string;
   unit: string;
   q1Value: string;
+  q1SubLabel?: string;
   q2Value: string;
   q3Value: string;
   q3SubLabel?: string;
@@ -22,7 +23,8 @@ interface MetricLedgerRow {
   q4SubLabel?: string;
   changeValue: string;
   deltaValue: string;
-  values: [number, number, number, number];
+  deltaSubLabel?: string;
+  values: number[];
   goodWhen: "up" | "down";
 }
 
@@ -45,26 +47,31 @@ const dimensions: DimensionBlock[] = [
         metricName: "在职人数",
         unit: "人",
         q1Value: String(HEADCOUNT.q1),
+        q1SubLabel: `25 Q4: ${HEADCOUNT.baseline25Q4}`,
         q2Value: String(HEADCOUNT.q2),
         q3Value: String(HEADCOUNT.q3),
         q4Value: String(HEADCOUNT.q4),
         q4SubLabel: "云盾",
         deltaValue: String(HEADCOUNT.netDelta),
+        deltaSubLabel: "较 25 Q4",
         changeValue: HEADCOUNT.netPct,
-        values: [HEADCOUNT.q1, HEADCOUNT.q2, HEADCOUNT.q3, HEADCOUNT.q4],
+        values: [HEADCOUNT.baseline25Q4, HEADCOUNT.q1, HEADCOUNT.q2, HEADCOUNT.q3, HEADCOUNT.q4],
         goodWhen: "down",
       },
       {
         metricName: "人均单量",
         unit: "单",
         q1Value: fmtComma(PER_CAPITA_ORDERS.q1),
+        q1SubLabel: `25 Q4: ${fmtComma(PER_CAPITA_ORDERS.baseline25Q4)}`,
         q2Value: fmtComma(PER_CAPITA_ORDERS.q2),
         q3Value: fmtComma(PER_CAPITA_ORDERS.q3),
         q4Value: fmtComma(PER_CAPITA_ORDERS.q4),
         q4SubLabel: "云盾",
         deltaValue: PER_CAPITA_ORDERS.delta,
+        deltaSubLabel: "较 25 Q4",
         changeValue: PER_CAPITA_ORDERS.pct,
         values: [
+          PER_CAPITA_ORDERS.baseline25Q4,
           PER_CAPITA_ORDERS.q1,
           PER_CAPITA_ORDERS.q2,
           PER_CAPITA_ORDERS.q3,
@@ -232,7 +239,7 @@ const QoqArrow: React.FC<{
 };
 
 const TrendSparkline: React.FC<{
-  values: [number, number, number, number];
+  values: number[];
   goodWhen: "up" | "down";
   metricName: string;
   q3Label?: string;
@@ -246,8 +253,10 @@ const TrendSparkline: React.FC<{
   const padY = 6;
   const plotW = width - padX * 2;
   const plotH = height - padY * 2;
+  const lastIdx = values.length - 1;
+  const q3Idx = values.length === 5 ? 3 : 2;
 
-  const isOverallUp = values[3] > values[0];
+  const isOverallUp = values[lastIdx] > values[0];
   const isOverallGood = goodWhen === "up" ? isOverallUp : !isOverallUp;
 
   const minVal = Math.min(...values);
@@ -260,18 +269,18 @@ const TrendSparkline: React.FC<{
   const domainSpan = domainMax - domainMin || 1;
 
   const points = values.map((v, i) => ({
-    x: padX + (i / (values.length - 1)) * plotW,
+    x: padX + (i / lastIdx) * plotW,
     y: padY + (1 - (v - domainMin) / domainSpan) * plotH,
     v,
   }));
 
-  const q1BaselineY = points[0].y;
+  const baselineY = points[0].y;
   const linePath = points
     .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
     .join(" ");
 
-  // 填充折线与 Q1 基准虚线之间的差值区域，突出变动幅度
-  const deltaAreaPath = `${linePath} L ${points[3].x.toFixed(1)} ${q1BaselineY.toFixed(1)} L ${points[0].x.toFixed(1)} ${q1BaselineY.toFixed(1)} Z`;
+  // 填充折线与基线虚线之间的差值区域，突出变动幅度
+  const deltaAreaPath = `${linePath} L ${points[lastIdx].x.toFixed(1)} ${baselineY.toFixed(1)} L ${points[0].x.toFixed(1)} ${baselineY.toFixed(1)} Z`;
 
   const strokeColor = isOverallGood ? "#1a365d" : "#66635e";
   const fillColor = isOverallGood ? "rgba(26, 54, 93, 0.14)" : "rgba(102, 99, 94, 0.1)";
@@ -283,10 +292,10 @@ const TrendSparkline: React.FC<{
       viewBox={`0 0 ${width} ${height}`}
       className="inline-block w-[124px] h-[46px] align-middle overflow-visible"
       role="img"
-      aria-label={`${metricName} Q1 至 Q4 走势`}
+      aria-label={`${metricName} 走势`}
     >
       <title>
-        {`${metricName}：Q1 ${formatVal(values[0])} → Q2 ${formatVal(values[1])} → Q3 ${formatVal(values[2])} → Q4 ${formatVal(values[3])}（纵轴区间 ${formatVal(Number(domainMin.toFixed(2)))}–${formatVal(Number(domainMax.toFixed(2)))}）`}
+        {`${metricName}：${values.map((v) => formatVal(v)).join(" → ")}（纵轴区间 ${formatVal(Number(domainMin.toFixed(2)))}–${formatVal(Number(domainMax.toFixed(2)))}）`}
       </title>
       <line
         x1={padX}
@@ -307,9 +316,9 @@ const TrendSparkline: React.FC<{
       <path d={deltaAreaPath} fill={fillColor} />
       <line
         x1={padX}
-        y1={q1BaselineY}
+        y1={baselineY}
         x2={width - padX}
-        y2={q1BaselineY}
+        y2={baselineY}
         stroke="#78736a"
         strokeWidth={1}
         strokeDasharray="2.5 2.5"
@@ -322,37 +331,24 @@ const TrendSparkline: React.FC<{
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle
-        cx={points[0].x}
-        cy={points[0].y}
-        r={2.4}
-        fill="#fcfcfb"
-        stroke={strokeColor}
-        strokeWidth={1.6}
-      />
-      <circle
-        cx={points[1].x}
-        cy={points[1].y}
-        r={2.2}
-        fill="#fcfcfb"
-        stroke={strokeColor}
-        strokeWidth={1.5}
-      />
-      <circle
-        cx={points[2].x}
-        cy={points[2].y}
-        r={2.4}
-        fill="#fcfcfb"
-        stroke={q3Label === "世界杯" ? "#52504c" : strokeColor}
-        strokeWidth={1.6}
-      />
+      {points.slice(0, lastIdx).map((pt, idx) => (
+        <circle
+          key={`pt-${idx}`}
+          cx={pt.x}
+          cy={pt.y}
+          r={idx === q3Idx ? 2.4 : 2.2}
+          fill="#fcfcfb"
+          stroke={idx === q3Idx && q3Label === "世界杯" ? "#52504c" : strokeColor}
+          strokeWidth={idx === 0 || idx === q3Idx ? 1.6 : 1.5}
+        />
+      ))}
       {q3Label && (
         <text
-          x={points[2].x}
+          x={points[q3Idx].x}
           y={
             q3LabelPos === "below"
-              ? points[2].y + (q3LabelOffset ?? 13)
-              : points[2].y - (q3LabelOffset ?? 6.5)
+              ? points[q3Idx].y + (q3LabelOffset ?? 13)
+              : points[q3Idx].y - (q3LabelOffset ?? 6.5)
           }
           textAnchor="middle"
           fill="#52504c"
@@ -369,8 +365,8 @@ const TrendSparkline: React.FC<{
       )}
       {q4Label && (
         <text
-          x={points[3].x - 6}
-          y={points[3].y + 3}
+          x={points[lastIdx].x - 6}
+          y={points[lastIdx].y + 3}
           textAnchor="end"
           fill="#1a365d"
           fontSize={13}
@@ -385,8 +381,8 @@ const TrendSparkline: React.FC<{
         </text>
       )}
       <circle
-        cx={points[3].x}
-        cy={points[3].y}
+        cx={points[lastIdx].x}
+        cy={points[lastIdx].y}
         r={3.5}
         fill={strokeColor}
       />
@@ -892,7 +888,12 @@ export const AnnualSummarySection: React.FC = () => {
                             />
                           </td>
                           <td className="py-3 px-3 text-right text-[#141413] font-semibold text-[15px] whitespace-nowrap">
-                            {m.deltaValue}
+                            <div>{m.deltaValue}</div>
+                            {m.deltaSubLabel && (
+                              <div className="mt-0.5 text-[13.5px] font-medium leading-[1.45] text-[#66635e]">
+                                {m.deltaSubLabel}
+                              </div>
+                            )}
                           </td>
                           <td
                             className={`py-3 px-3 text-right font-bold text-[16px] whitespace-nowrap ${
@@ -902,13 +903,30 @@ export const AnnualSummarySection: React.FC = () => {
                             {m.changeValue}
                           </td>
                           <td className="border-l border-l-[#ebe8e1] py-3 pl-4 pr-3 text-right text-[#52504c] whitespace-nowrap">
-                            {m.q1Value}
+                            {m.q1SubLabel ? (
+                              <div className="inline-flex flex-col items-end">
+                                <span className="inline-flex items-baseline justify-end">
+                                  <span>{m.q1Value}</span>
+                                  <QoqArrow
+                                    prev={m.values[0]}
+                                    curr={m.values[1]}
+                                    goodWhen={m.goodWhen}
+                                    prevLabel="25 Q4"
+                                  />
+                                </span>
+                                <span className="mt-0.5 pr-[1.2em] text-[13.5px] font-medium leading-[1.45] text-[#66635e] whitespace-nowrap">
+                                  {m.q1SubLabel}
+                                </span>
+                              </div>
+                            ) : (
+                              m.q1Value
+                            )}
                           </td>
                           <td className="py-3 px-3 text-right text-[#52504c] whitespace-nowrap">
                             <span>{m.q2Value}</span>
                             <QoqArrow
-                              prev={m.values[0]}
-                              curr={m.values[1]}
+                              prev={m.values[m.values.length === 5 ? 1 : 0]}
+                              curr={m.values[m.values.length === 5 ? 2 : 1]}
                               goodWhen={m.goodWhen}
                               prevLabel="Q1"
                             />
@@ -920,8 +938,8 @@ export const AnnualSummarySection: React.FC = () => {
                                   {m.q3Value}
                                 </span>
                                 <QoqArrow
-                                  prev={m.values[1]}
-                                  curr={m.values[2]}
+                                  prev={m.values[m.values.length === 5 ? 2 : 1]}
+                                  curr={m.values[m.values.length === 5 ? 3 : 2]}
                                   goodWhen={m.goodWhen}
                                   prevLabel="Q2"
                                 />
@@ -938,8 +956,8 @@ export const AnnualSummarySection: React.FC = () => {
                               <span className="inline-flex items-baseline justify-end">
                                 <span>{m.q4Value}</span>
                                 <QoqArrow
-                                  prev={m.values[2]}
-                                  curr={m.values[3]}
+                                  prev={m.values[m.values.length === 5 ? 3 : 2]}
+                                  curr={m.values[m.values.length === 5 ? 4 : 3]}
                                   goodWhen={m.goodWhen}
                                   prevLabel="Q3"
                                 />
@@ -971,7 +989,7 @@ export const AnnualSummarySection: React.FC = () => {
               <dt className="font-bold text-[#141413]">人数口径</dt>
               <dd className="text-[#52504c]">
                 {highlightNumbers(
-                  "单位：人。[[全员在职]] = 场地全职 + 非场地外包/远程（均按各季度期末在职口径统计）。",
+                  "单位：人。[[全员在职]] = 场地全职 + 非场地外包/远程（按期末在职口径统计）；在职人数与人均单量以 [[25 Q4]]（523 人 / 9,341 单）为变化对比基线，其余维度以 [[26 Q1]] 为基线。",
                 )}
               </dd>
             </div>
