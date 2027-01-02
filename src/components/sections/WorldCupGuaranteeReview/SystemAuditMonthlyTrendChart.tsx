@@ -473,7 +473,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                       `27 Q1–Q3 直出目标按 **${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}**（较近期再增 +13.0% / +19.4%）推进（27 Q4 转入巩固），差错率每季再降 10% 至 [[${SYSTEM_RELEASE.q3SysErrPct}]]（较近期 -0.017% / -26.6%）。后续增量（按理想上限估算）主要来自三项：`
                     )}
                   </p>
-                  <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] bg-[#faf9f6] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
+                  <div className="border-t border-t-[#141413] border-b border-b-[#e5e1d8] bg-[#faf9f6] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
                     {[
                       {
                         code: "01",
@@ -526,7 +526,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               label: "面临挑战",
               tone: "neutral",
               content: (
-                <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] bg-[#faf9f6] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
+                <div className="border-t border-t-[#141413] border-b border-b-[#e5e1d8] bg-[#faf9f6] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
                   {[
                     {
                       code: "01",

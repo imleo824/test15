@@ -580,9 +580,9 @@ export const AnnualSummarySection: React.FC = () => {
         </div>
 
         {/* 统一理念转型对照矩阵：两栏 Booktabs 结构（理念转型与现在做法 | 为什么变） */}
-        <div className="report-exhibit-band border-b-[1.5px] border-b-[#141413] bg-[#fcfcfb]">
+        <div className="report-exhibit-band border-b border-b-[#d6d3cc] bg-[#fcfcfb]">
           {/* 桌面端统一表头 */}
-          <div className="hidden lg:grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-x-10 border-b-[1.5px] border-b-[#141413] text-[14px] font-bold tracking-[0.03em]">
+          <div className="hidden lg:grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-x-10 border-b border-b-[#141413] text-[14px] font-bold tracking-[0.03em]">
             <div className="py-3.5 text-[#1a365d]">
               理念转变
             </div>
@@ -775,10 +775,10 @@ export const AnnualSummarySection: React.FC = () => {
           <div className="report-table-hint" aria-hidden="true">
             <span>可左右滑动查看完整列 →</span>
           </div>
-          <div role="region" aria-label="年度核心指标总览表" tabIndex={0} className="report-table-frame overflow-x-auto overscroll-x-contain border-t-[1.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413]">
+          <div role="region" aria-label="年度核心指标总览表" tabIndex={0} className="report-table-frame overflow-x-auto overscroll-x-contain border-t border-t-[#141413] border-b border-b-[#141413]">
             <table className="w-full min-w-[900px] border-collapse tabular-nums bg-[#fcfcfb] text-[15px]">
               <thead>
-                <tr className="bg-[#fcfcfb] border-b-[1.5px] border-[#141413] text-[14px] tracking-wide">
+                <tr className="bg-[#fcfcfb] border-b border-[#141413] text-[14px] tracking-wide">
                   <th className="report-sticky-col py-3.5 pl-3 pr-3 text-left align-bottom font-bold text-[#141413] w-[10%]">
                     维度
                   </th>
@@ -787,43 +787,43 @@ export const AnnualSummarySection: React.FC = () => {
                   </th>
                   <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-center align-bottom font-semibold text-[#1a365d] w-[14%]">
                     <span>走势</span>
-                    <span className="block text-[13px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
+                    <span className="block text-[13.5px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
                       Q1 → Q4
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[10%]">
                     <span>绝对变化</span>
-                    <span className="block text-[13px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
+                    <span className="block text-[13.5px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
                       差值 / %
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[9%]">
                     <span>相对幅度</span>
-                    <span className="block text-[13px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
+                    <span className="block text-[13.5px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
                       %
                     </span>
                   </th>
                   <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#52504c] w-[10%]">
                     <span>Q1</span>
-                    <span className="block text-[13px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
+                    <span className="block text-[13.5px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
                       基线
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[10%]">
                     <span>Q2</span>
-                    <span className="block text-[13px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
+                    <span className="block text-[13.5px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
                       季度值
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[10%]">
                     <span>Q3</span>
-                    <span className="block text-[13px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
+                    <span className="block text-[13.5px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
                       季度值
                     </span>
                   </th>
                   <th className="py-2.5 pl-3 pr-0 text-right align-bottom font-semibold text-[#1a365d] w-[11%]">
                     <span>Q4</span>
-                    <span className="block text-[13px] font-medium text-[#1a365d] leading-[1.45] mt-0.5">
+                    <span className="block text-[13.5px] font-medium text-[#1a365d] leading-[1.45] mt-0.5">
                       期末值
                     </span>
                   </th>
@@ -843,7 +843,7 @@ export const AnnualSummarySection: React.FC = () => {
                       const isAnnualUp = m.deltaValue.startsWith("+");
                       const isAnnualGood = m.goodWhen === "up" ? isAnnualUp : !isAnnualUp;
                       return (
-                        <tr key={`${dim.index}-${m.metricName}`} className={`${rowBorder} hover:bg-[#f4f7fa]`}>
+                        <tr key={`${dim.index}-${m.metricName}`} className={`${rowBorder} hover:bg-[#faf9f6]`}>
                           {isFirstInDim && (
                             <td
                               rowSpan={dim.metrics.length}
@@ -874,9 +874,9 @@ export const AnnualSummarySection: React.FC = () => {
                               </div>
                             </td>
                           )}
-                          <td className="py-3 px-3 text-left text-[#262523] font-medium whitespace-nowrap">
+                          <td className="py-3.5 px-3 text-left text-[#262523] font-medium whitespace-nowrap">
                             <span>{m.metricName}</span>
-                            <span className="ml-1.5 text-[13px] font-normal text-[#66635e]">
+                            <span className="ml-1.5 text-[14px] font-normal text-[#66635e]">
                               （{m.unit}）
                             </span>
                           </td>
@@ -927,13 +927,13 @@ export const AnnualSummarySection: React.FC = () => {
                                 />
                               </span>
                               {m.q3SubLabel && (
-                                <span className="mt-0.5 pr-[1.2em] text-[13px] font-medium leading-[1.45] text-[#52504c] whitespace-nowrap">
+                                <span className="mt-0.5 pr-[1.2em] text-[13.5px] font-medium leading-[1.45] text-[#52504c] whitespace-nowrap">
                                   {m.q3SubLabel}
                                 </span>
                               )}
                             </div>
                           </td>
-                          <td className="py-3 pl-3 pr-0 text-right font-semibold text-[#141413] whitespace-nowrap">
+                          <td className="py-3.5 pl-3 pr-0 text-right font-semibold text-[#141413] whitespace-nowrap">
                             <div className="inline-flex flex-col items-end">
                               <span className="inline-flex items-baseline justify-end">
                                 <span>{m.q4Value}</span>
@@ -945,7 +945,7 @@ export const AnnualSummarySection: React.FC = () => {
                                 />
                               </span>
                               {m.q4SubLabel && (
-                                <span className="mt-0.5 pr-[1.2em] text-[13px] font-semibold leading-[1.45] text-[#1a365d] whitespace-nowrap">
+                                <span className="mt-0.5 pr-[1.2em] text-[13.5px] font-semibold leading-[1.45] text-[#1a365d] whitespace-nowrap">
                                   {m.q4SubLabel}
                                 </span>
                               )}
@@ -966,7 +966,7 @@ export const AnnualSummarySection: React.FC = () => {
           <div className="text-[14px] font-semibold tracking-[0.02em] text-[#52504c]">
             统计口径说明
           </div>
-          <dl className="border-t-[1.5px] border-[#141413] border-b border-b-[#e5e1d8] divide-y divide-[#ebe8e1] text-[15px] leading-[1.74]">
+          <dl className="border-t border-[#141413] border-b border-b-[#e5e1d8] divide-y divide-[#ebe8e1] text-[15px] leading-[1.74]">
             <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1.5 sm:gap-5 items-baseline">
               <dt className="font-bold text-[#141413]">人数口径</dt>
               <dd className="text-[#52504c]">

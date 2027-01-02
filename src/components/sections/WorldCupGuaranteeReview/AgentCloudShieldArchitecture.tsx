@@ -100,10 +100,10 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
       </div>
 
       {/* 三层架构栈：Booktabs 横向细线分层 */}
-      <div className="border-t-[1.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413] divide-y divide-[#d6d3cc] tabular-nums">
+      <div className="border-t border-t-[#141413] border-b border-b-[#141413] divide-y divide-[#d6d3cc] tabular-nums">
         {/* ==================== 顶层：审核流程 ==================== */}
-        <div className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch bg-[#f4f7fa]/85 px-4 sm:px-6">
-          <div className="lg:pr-5 lg:border-r lg:border-[#d4dde8] flex flex-col justify-center items-center text-center gap-1.5">
+        <div className="py-5 sm:py-6 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch bg-[#faf9f6] px-4 sm:px-6">
+          <div className="lg:pr-5 lg:border-r lg:border-[#e5e1d8] flex flex-col justify-center items-center text-center gap-1.5">
             <div className="flex items-center justify-center gap-2">
               <AgentTierElevationMark active="top" />
               <span className="text-[14px] font-semibold text-[#1a365d] whitespace-nowrap">
@@ -126,7 +126,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
                     className={`bg-[#fcfcfb] px-3.5 py-3 flex flex-col justify-center items-start min-w-0 ${
                       node.pending
                         ? "border border-dashed border-[#8c877d]"
-                        : "border border-[#d4dde8]"
+                        : "border border-[#d6d3cc]"
                     }`}
                   >
                     <span
@@ -239,7 +239,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
               {agentGovernancePillars.map((item, idx) => (
                 <div
                   key={item.index}
-                  className={`pt-3 pb-2 border-t-[1.5px] border-t-[#8c877d] flex flex-col gap-2 min-w-0 ${
+                  className={`pt-3 pb-2 border-t border-t-[#8c877d] flex flex-col gap-2 min-w-0 ${
                     idx === 0 ? "lg:pr-5" : idx === agentGovernancePillars.length - 1 ? "lg:pl-5" : "lg:px-5"
                   }`}
                 >

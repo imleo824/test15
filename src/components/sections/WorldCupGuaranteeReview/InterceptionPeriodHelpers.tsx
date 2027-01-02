@@ -159,7 +159,7 @@ export const InterceptionPeriodTabs: React.FC<{
 
   return (
     <div
-      className="flex flex-wrap items-center gap-x-5 gap-y-1.5 border-b border-[#ebe8e1] text-[13px] tabular-nums"
+      className="flex flex-wrap items-center gap-x-5 gap-y-1.5 border-b border-[#ebe8e1] text-[14px] tabular-nums"
       role="tablist"
       aria-label={ariaLabel}
     >

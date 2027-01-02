@@ -374,7 +374,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                 <th colSpan={2} className="py-2 px-2 text-center">红利类</th>
                 <th colSpan={2} className="py-2 px-2 text-center">其他类</th>
               </tr>
-              <tr className="text-[#52504c] font-medium text-[13px]">
+              <tr className="text-[#52504c] font-medium text-[13.5px]">
                 <th className="py-1.5 px-1.5 text-right text-[#66635e]">金额</th>
                 <th className="py-1.5 pl-1.5 pr-4 text-right text-[#66635e]">占比</th>
                 <th className="py-1.5 px-1.5 text-right">金额</th>
@@ -454,7 +454,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
             </tfoot>
           </table>
           </ReportTableFrame>
-          <p className="text-[13px] text-[#66635e] leading-[1.6]">
+          <p className="text-[14px] text-[#66635e] leading-[1.6]">
             注：Q1、Q4 分站点明细暂未纳入本表（标注「暂缺 / —」）；各作弊类型拆分按 Q3 实绩口径列示，后续随 Q1–Q4 分季台账核定同步更新。各分项因四舍五入可能与合计存在 0.01 尾差。
           </p>
         </div>

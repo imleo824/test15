@@ -85,7 +85,7 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
           </div>       
         </div>
 
-        <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] py-5 lg:py-6">
+        <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-b-[#e5e1d8] py-5 lg:py-6">
 
         {/* 桌面端：1420x430 宽裕零遮挡全链路流程图（06 复盘通过虚线与 01–05 形成闭环校准） */}
         <div className="hidden lg:block overflow-x-auto overscroll-x-contain min-h-0">

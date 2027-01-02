@@ -52,7 +52,7 @@ const getStageCardStyle = ({
 }: StageCardStyleOptions) => {
   const isAccent = !isProblem && !isPending;
   const surfaceClass = isAccent
-    ? "bg-[#f4f7fa] border-t border-t-[#1a365d] border-b border-b-[#d4dde8]"
+    ? "bg-[#faf9f6] border-t border-t-[#1a365d] border-b border-b-[#e5e1d8]"
     : isPending
       ? "bg-[#faf9f6] border-t [border-top-style:dashed] border-t-[#8c877d] border-b border-b-[#e5e1d8]"
       : "bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8]";
@@ -60,9 +60,7 @@ const getStageCardStyle = ({
   return {
     isAccent,
     surfaceClass,
-    headerBorderClass: isAccent
-      ? "border-[#d4dde8]"
-      : "border-[#e5e1d8]",
+    headerBorderClass: "border-[#e5e1d8]",
     codeClass: isAccent ? "text-[#1a365d]" : "text-[#66635e]",
   };
 };
@@ -101,7 +99,7 @@ const StagePointDetails: React.FC<{
       {details.map((d, dIdx) => (
         <div
           key={d.label}
-          className={dIdx > 0 ? `pt-2.5 border-t ${isProblem ? "border-[#ebe8e1]" : "border-[#d4dde8]"}` : ""}
+          className={dIdx > 0 ? "pt-2.5 border-t border-[#ebe8e1]" : ""}
         >
           <div
             className={`text-[14px] font-semibold mb-0.5 ${
@@ -446,8 +444,8 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
       {rows.map((row) => (
         <div
           key={row.label}
-          className={`py-6 sm:py-7 px-2 sm:px-3.5 grid grid-cols-1 md:grid-cols-[124px_minmax(0,1fr)] gap-y-2.5 md:gap-x-6 items-baseline ${
-            row.index === "03" ? "bg-[#f4f7fa]" : ""
+          className={`py-6 sm:py-7 px-3 sm:px-5 grid grid-cols-1 md:grid-cols-[124px_minmax(0,1fr)] gap-y-2.5 md:gap-x-6 items-baseline ${
+            row.index === "03" ? "bg-[#faf9f6]" : ""
           }`}
         >
           <div

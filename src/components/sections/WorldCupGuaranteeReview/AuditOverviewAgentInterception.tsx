@@ -359,7 +359,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                   <th colSpan={2} className="py-2 px-1.5 text-center">新增冲刺</th>
                   <th colSpan={2} className="py-2 px-1.5 text-center">其他</th>
                 </tr>
-                <tr className="text-[#52504c] font-medium text-[13px]">
+                <tr className="text-[#52504c] font-medium text-[13.5px]">
                   <th className="px-1.5 py-1.5 text-right">金额</th>
                   <th className="pl-1.5 pr-4 py-1.5 text-right">占比</th>
                   <th className="px-1.5 py-1.5 text-right">金额</th>

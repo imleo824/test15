@@ -133,7 +133,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </span>
         </div>
 
-        <div className="bg-transparent border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] py-6">
+        <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#e5e1d8] py-6">
           {/* 桌面端流程图（参照会员审核流程：复审仅通过或挂起，挂起后再判定通过或拒绝） */}
           <div className="hidden lg:block">
             <svg
@@ -291,7 +291,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </div>
 
         <div className="space-y-4">
-        <div className="border-b-[1.5px] border-b-[#141413] pt-4 pb-0">
+        <div className="border-b border-b-[#141413] pt-4 pb-0">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)_168px_minmax(0,1fr)] items-end gap-0">
             {/* 柱 01：事后质检（最矮 · 过去） */}
             <div className="lg:min-h-[178px] bg-[#faf9f6] border-t border-t-[#8c877d] p-5 sm:p-6 flex flex-col justify-between gap-4">
@@ -379,7 +379,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             </div>
 
             {/* 柱 03：事前拦截（最高 · 长期目标） */}
-            <div className="lg:min-h-[282px] bg-[#f4f7fa] border-t border-t-[#1a365d] p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div className="lg:min-h-[282px] bg-[#faf9f6] border-t border-t-[#1a365d] p-5 sm:p-6 flex flex-col justify-between gap-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2 text-[14px] font-semibold text-[#1a365d]">
                   <span>阶段 03 · 长期目标</span>
@@ -392,7 +392,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                   系统<strong className="font-semibold text-[#141413]">强制挂起</strong>，转交<strong className="font-semibold text-[#141413]">高级别角色</strong>处理
                 </p>
               </div>
-              <div className="pt-2.5 border-t border-[#d4dde8] space-y-2 text-[14px]">
+              <div className="pt-2.5 border-t border-[#e5e1d8] space-y-2 text-[14px]">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[#52504c]">减少投入</span>
                   <span className="font-semibold text-[#141413]">释放事后质检与人工复审</span>
@@ -415,7 +415,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           <div className="text-[14px] font-semibold tracking-[0.02em] text-[#52504c]">
             口径说明 · 风险识别准确率
           </div>
-          <dl className="border-t-[1.5px] border-[#141413] border-b border-b-[#e5e1d8] divide-y divide-[#ebe8e1] text-[15px] leading-[1.72]">
+          <dl className="border-t border-[#141413] border-b border-b-[#e5e1d8] divide-y divide-[#ebe8e1] text-[15px] leading-[1.72]">
             <div className="py-3 grid grid-cols-1 sm:grid-cols-[92px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-semibold text-[#141413]">计算公式</dt>
               <dd className="text-[#262523]">

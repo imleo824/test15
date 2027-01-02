@@ -48,14 +48,14 @@ const QUARTER_PROGRESSIVE_STYLES = [
   },
   {
     columnBg: "bg-[#1a365d]/[0.035]",
-    columnBorder: "border-[#d4dde8]",
+    columnBorder: "border-[#e5e1d8]",
     headerText: "text-[#1a365d]",
     dotBg: "bg-[#1a365d]/78",
     lineBorder: "border-[#1a365d]/40",
   },
   {
     columnBg: "bg-[#1a365d]/[0.06]",
-    columnBorder: "border-[#d4dde8]",
+    columnBorder: "border-[#d6d3cc]",
     headerText: "text-[#1a365d]",
     dotBg: "bg-[#1a365d]",
     lineBorder: "border-[#1a365d]/58",
@@ -318,7 +318,7 @@ const PlanQoqArrow: React.FC<{
   if (curr === prev) {
     return (
       <span
-        className="ml-1 inline-block w-[0.9em] text-center text-[13px] font-semibold leading-none text-[#66635e]"
+        className="ml-1 inline-block w-[0.9em] text-center text-[13.5px] font-semibold leading-none text-[#66635e]"
         title={`较${prevLabel}持平`}
         aria-label={`较${prevLabel}持平`}
       >
@@ -332,7 +332,7 @@ const PlanQoqArrow: React.FC<{
 
   return (
     <span
-      className={`ml-1 inline-block w-[0.9em] text-center text-[13px] font-semibold leading-none ${
+      className={`ml-1 inline-block w-[0.9em] text-center text-[13.5px] font-semibold leading-none ${
         isGood ? "text-[#1a365d]" : "text-[#52504c]"
       }`}
       title={label}
@@ -465,8 +465,8 @@ export const FuturePlansSection: React.FC = () => {
 
         <div className="bg-[#fcfcfb]">
           <div className="pt-2 pb-6 sm:pt-3 sm:pb-8 space-y-8">
-            <div className="bg-[#f4f7fa] border-l-[1.5px] border-l-[#a6b7ce] pl-5 pr-4 py-3.5 sm:py-4">
-              <p className="text-[15px] sm:text-[16px] text-[#2b2a27] leading-[1.78]">
+            <div className="report-thesis-rule">
+              <p>
                 {highlightNumbers("以 [[26 Q4]] 为基线，27 年按季度推进三类目标，推进中随业务与市场变化动态调整：")}
               </p>
             </div>
@@ -570,10 +570,10 @@ export const FuturePlansSection: React.FC = () => {
             <div className="report-table-hint" aria-hidden="true">
               <span>可左右滑动查看完整列 →</span>
             </div>
-            <div role="region" aria-label="2027 年规划指标总览表" tabIndex={0} className="report-table-frame overflow-x-auto overscroll-x-contain border-t-[1.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413]">
+            <div role="region" aria-label="2027 年规划指标总览表" tabIndex={0} className="report-table-frame overflow-x-auto overscroll-x-contain border-t border-t-[#141413] border-b border-b-[#141413]">
               <table className="w-full min-w-[960px] border-collapse tabular-nums bg-[#fcfcfb] text-[14px]">
                 <thead>
-                  <tr className="bg-[#fcfcfb] border-b-[1.5px] border-[#141413] text-[14px] tracking-[0.02em]">
+                  <tr className="bg-[#fcfcfb] border-b border-[#141413] text-[14px] tracking-[0.02em]">
                     <th className="report-sticky-col py-4 pl-4 pr-3 text-left align-bottom font-bold text-[#141413] w-[10.5%]">
                       维度
                     </th>
@@ -582,43 +582,43 @@ export const FuturePlansSection: React.FC = () => {
                     </th>
                   <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-center align-bottom font-semibold text-[#1a365d] w-[13.5%]">
                     <span>走势</span>
-                    <span className="block text-[13px] font-medium text-[#66635e] leading-[1.35] mt-0.5">
+                    <span className="block text-[13.5px] font-medium text-[#66635e] leading-[1.35] mt-0.5">
                       26 Q4 → 27 Q4
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[9.5%]">
                     <span>绝对变化</span>
-                    <span className="block text-[13px] font-medium text-[#66635e] leading-[1.35] mt-0.5">
+                    <span className="block text-[13.5px] font-medium text-[#66635e] leading-[1.35] mt-0.5">
                       差值 / %
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[8.5%]">
                     <span>相对幅度</span>
-                    <span className="block text-[13px] font-medium text-[#66635e] leading-[1.35] mt-0.5">
+                    <span className="block text-[13.5px] font-medium text-[#66635e] leading-[1.35] mt-0.5">
                       %
                     </span>
                   </th>
                   <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#52504c] w-[9%]">
                     <span>26 Q4</span>
-                    <span className="block text-[13px] font-medium text-[#66635e] leading-[1.35] mt-0.5">
+                    <span className="block text-[13.5px] font-medium text-[#66635e] leading-[1.35] mt-0.5">
                       基线
                     </span>
                   </th>
                   <th className="py-2.5 px-2.5 text-right align-bottom font-medium text-[#52504c] w-[8.75%]">
                     <span>27 Q1</span>
-                    <span className="block text-[13px] font-normal text-[#66635e] leading-[1.35] mt-0.5">
+                    <span className="block text-[13.5px] font-normal text-[#66635e] leading-[1.35] mt-0.5">
                       季度目标
                     </span>
                   </th>
                   <th className="py-2.5 px-2.5 text-right align-bottom font-medium text-[#52504c] w-[8.75%]">
                     <span>27 Q2</span>
-                    <span className="block text-[13px] font-normal text-[#66635e] leading-[1.35] mt-0.5">
+                    <span className="block text-[13.5px] font-normal text-[#66635e] leading-[1.35] mt-0.5">
                       季度目标
                     </span>
                   </th>
                   <th className="py-2.5 px-2.5 text-right align-bottom font-medium text-[#52504c] w-[8.75%]">
                     <span>27 Q3</span>
-                    <span className="block text-[13px] font-normal text-[#66635e] leading-[1.35] mt-0.5">
+                    <span className="block text-[13.5px] font-normal text-[#66635e] leading-[1.35] mt-0.5">
                       季度目标
                     </span>
                   </th>
@@ -630,7 +630,7 @@ export const FuturePlansSection: React.FC = () => {
                       />
                       <span>27 Q4</span>
                     </span>
-                    <span className="block text-[13px] font-medium text-[#1a365d] leading-[1.35] mt-0.5">
+                    <span className="block text-[13.5px] font-medium text-[#1a365d] leading-[1.35] mt-0.5">
                       期末目标
                     </span>
                   </th>
@@ -650,7 +650,7 @@ export const FuturePlansSection: React.FC = () => {
                       const isAnnualUp = m.deltaValue.startsWith("+");
                       const isAnnualGood = m.goodWhen === "up" ? isAnnualUp : !isAnnualUp;
                       return (
-                        <tr key={`${dim.index}-${m.metricName}`} className={`${rowBorder} hover:bg-[#f4f7fa]`}>
+                        <tr key={`${dim.index}-${m.metricName}`} className={`${rowBorder} hover:bg-[#faf9f6]`}>
                           {isFirstInDim && (
                             <td
                               rowSpan={dim.metrics.length}
@@ -760,9 +760,9 @@ export const FuturePlansSection: React.FC = () => {
             }
           />
 
-          <div className="report-exhibit-band border-t-[1.5px] border-t-[#141413] border-b border-b-[#d6d3cc] bg-[#fcfcfb]">
+          <div className="report-exhibit-band border-t border-t-[#141413] border-b border-b-[#d6d3cc] bg-[#fcfcfb]">
             {/* 桌面端共享表头（单次声明季度坐标） */}
-            <div className="hidden lg:grid lg:grid-cols-[minmax(0,35%)_repeat(3,minmax(0,1fr))] border-b-[1.5px] border-[#141413] text-[14px] tracking-[0.02em] bg-[#fcfcfb]">
+            <div className="hidden lg:grid lg:grid-cols-[minmax(0,35%)_repeat(3,minmax(0,1fr))] border-b border-[#141413] text-[14px] tracking-[0.02em] bg-[#fcfcfb]">
               <div className="py-4 pl-6 pr-6 font-bold text-[#141413]">
                 主线与手段
               </div>
@@ -787,7 +787,7 @@ export const FuturePlansSection: React.FC = () => {
             {/* 三条推进泳道 */}
             <div className="divide-y divide-[#d6d3cc]">
               {committedTracks.map((track) => {
-                const accentBar = "border-l-[1.5px] border-l-[#c7c4bc] bg-[#faf9f6]";
+                const accentBar = "border-l border-l-[#d6d3cc] bg-[#faf9f6]";
                 const dividerCls = "border-[#e5e1d8]";
                 return (
                   <article

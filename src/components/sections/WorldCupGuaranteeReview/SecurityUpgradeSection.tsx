@@ -71,9 +71,9 @@ export const SecurityUpgradeSection: React.FC = () => {
       </div>
 
       {/* 扁平四列对照表：治理维度 | 状态 | 原存风险 | 治理措施 */}
-      <div className="border-t-[1.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413] tabular-nums bg-[#fcfcfb]">
+      <div className="border-t border-t-[#141413] border-b border-b-[#141413] tabular-nums bg-[#fcfcfb]">
         {/* 桌面端列头 */}
-        <div className="hidden lg:grid lg:grid-cols-[184px_88px_minmax(0,1fr)_minmax(0,1.06fr)] gap-x-6 py-3.5 border-b-[1.5px] border-[#141413] text-[14px] font-bold text-[#141413]">
+        <div className="hidden lg:grid lg:grid-cols-[184px_88px_minmax(0,1fr)_minmax(0,1.06fr)] gap-x-6 py-3.5 border-b border-[#141413] text-[14px] font-bold text-[#141413]">
           <div>治理维度</div>
           <div>状态</div>
           <div>原存风险</div>

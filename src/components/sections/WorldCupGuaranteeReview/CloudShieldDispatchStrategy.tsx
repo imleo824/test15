@@ -135,7 +135,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
         </div>
 
         {/* 桌面端（lg+）一体化全链路图解；移动端清晰纵向流转 */}
-        <div className="bg-transparent border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] py-6 sm:py-7">
+        <div className="bg-transparent border-t border-t-[#141413] border-b border-b-[#e5e1d8] py-6 sm:py-7">
           {/* Desktop unified flow schematic */}
           <div className="hidden lg:grid max-w-[1024px] mx-auto lg:grid-cols-[144px_76px_minmax(0,1fr)] lg:grid-rows-[auto_auto] gap-y-4">
             {/* 左侧进单入口（跨两行垂直居中，发出分流干线） */}
@@ -175,7 +175,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
 
             {/* 第 1 行右侧：系统自动直出通道 */}
             <div className="col-start-3 row-start-1">
-              <div className="border-[1.5px] border-[#1a365d] bg-[#f6f8fb] px-5 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+              <div className="border border-[#1a365d] bg-[#faf9f6] px-5 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
                 <div className="flex items-baseline gap-2.5">
                   <span className="text-[16px] font-bold text-[#1a365d]">
                     系统自动直出放行 · 单均 0.25 分
@@ -320,7 +320,7 @@ export const CloudShieldDispatchStrategy: React.FC = () => {
               <span className="text-[14px] text-[#52504c]">风控初筛分流</span>
             </div>
 
-            <div className="border border-[#1a365d] bg-[#f6f8fb]/70 px-3.5 py-2.5 space-y-0.5">
+            <div className="border border-[#1a365d] bg-[#faf9f6] px-3.5 py-2.5 space-y-0.5">
               <div className="font-bold text-[#1a365d]">低风险 → 系统自动直出</div>
               <div className="text-[14px] text-[#52504c] leading-[1.6]">单均 0.25 分 · 规则直连场馆核验放行，免人工排队</div>
             </div>

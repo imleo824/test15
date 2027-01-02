@@ -123,7 +123,7 @@ const renderQuarterCell = (
     <td className="text-right px-2.5 align-top whitespace-nowrap">
       <div className={`text-[14px] leading-[1.45] ${primaryColor}`}>{val.primary}</div>
       {val.secondary && (
-        <div className="text-[13px] leading-[1.45] text-[#66635e] mt-0.5">{val.secondary}</div>
+        <div className="text-[13.5px] leading-[1.45] text-[#66635e] mt-0.5">{val.secondary}</div>
       )}
     </td>
   );
@@ -200,7 +200,7 @@ export const InternalControlSection: React.FC = () => {
               {sensitiveMonitorRows.map((row) => (
                 <tr
                   key={row.item}
-                  className={row.groupStart ? "border-t-[1.5px] border-t-[#141413]" : ""}
+                  className={row.groupStart ? "border-t border-t-[#141413]" : ""}
                 >
                   <td className="align-top whitespace-nowrap font-semibold text-[#141413]">
                     <div>{row.item}</div>
@@ -221,7 +221,7 @@ export const InternalControlSection: React.FC = () => {
           </table>
         </ReportTableFrame>
 
-        <p className="text-[13px] text-[#66635e] leading-[1.6] tabular-nums">
+        <p className="text-[14px] text-[#66635e] leading-[1.6] tabular-nums">
           注：按信息暴露、红利操作、变更登录三类分组列示；暂未纳入统计的分季条目以「暂缺」标注。
         </p>
       </div>
@@ -300,7 +300,7 @@ export const InternalControlSection: React.FC = () => {
             </table>
           </ReportTableFrame>
 
-          <p className="text-[13px] text-[#66635e] leading-[1.6] tabular-nums">
+          <p className="text-[14px] text-[#66635e] leading-[1.6] tabular-nums">
             * Q1–Q4 分季明细为按全年核定总量（{SECURITY_METRICS.totalPunishedPeople} 人 / {SECURITY_METRICS.totalRecoveryU}）推算的参考口径，随分季台账核定同步更新。
           </p>
         </div>
@@ -336,7 +336,7 @@ export const InternalControlSection: React.FC = () => {
                   </tr>
                 ))}
                 {baselineAuditRows.map((row, idx) => (
-                  <tr key={row.title} className={idx === 0 ? "border-t-[1.5px] border-t-[#141413]" : ""}>
+                  <tr key={row.title} className={idx === 0 ? "border-t border-t-[#141413]" : ""}>
                     <td className="font-medium text-[#52504c] whitespace-nowrap align-top">
                       常规巡检
                     </td>

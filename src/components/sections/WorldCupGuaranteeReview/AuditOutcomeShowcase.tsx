@@ -70,8 +70,8 @@ export const AuditOutcomeShowcase: React.FC = () => {
       {/* 2 个核心关键数字（开放式顶栏双列）：挽损罚没金额 & 累计处分人数 */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-9 items-stretch">
         {/* KPI 01：金额（统一口径，不分类别） */}
-        <div className="bg-[#f4f7fa] border-t border-t-[#1a365d] border-b border-b-[#d4dde8] px-5 py-6 sm:px-6 sm:py-7 space-y-3 min-w-0 flex flex-col justify-between">
-          <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-[#d4dde8]">
+        <div className="bg-[#faf9f6] border-t border-t-[#1a365d] border-b border-b-[#e5e1d8] px-5 py-6 sm:px-6 sm:py-7 space-y-3 min-w-0 flex flex-col justify-between">
+          <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-[#e5e1d8]">
             <span className="text-[17px] sm:text-[18px] font-bold text-[#1a365d]">
               挽损罚没总金额
             </span>
@@ -263,7 +263,7 @@ export const AuditOutcomeShowcase: React.FC = () => {
         </div>
       </div>
 
-      <p className="text-[13px] text-[#66635e] leading-[1.68]">
+      <p className="text-[14px] text-[#66635e] leading-[1.68]">
         * Q1–Q4 分季柱状图为按全年核定总量（{SECURITY_METRICS.totalPunishedPeople} 人 / {SECURITY_METRICS.totalRecoveryU}）推算的参考口径，随分季台账核定同步更新；具体明细见 4.4 节「Q1–Q4 稽查处理明细」。
       </p>
     </section>

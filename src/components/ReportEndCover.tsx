@@ -30,7 +30,7 @@ export const ReportEndCover: React.FC = () => {
         <p className="report-pull-quote text-[17px] sm:text-[18px] text-[#262523]">
           感谢各协同部门配合，以及<strong className="font-semibold text-[#141413]">技术团队</strong>的支持。
         </p>
-        <p className="mt-4 text-[13px] tracking-[0.08em] text-[#66635e]">
+        <p className="mt-4 text-[14px] tracking-[0.08em] text-[#52504c]">
           质效优先 · 系统主导 · 平台安全 · 精细运营
         </p>
       </div>
@@ -52,7 +52,7 @@ export const ReportEndCover: React.FC = () => {
           </div>
         </dl>
 
-        <div className="pt-3.5 border-t border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2 text-[13px] text-[#66635e]">
+        <div className="pt-3.5 border-t border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2 text-[14px] text-[#66635e]">
           <span>{FA.reportTitle} · {FA.navTitle}</span>
         </div>
       </div>

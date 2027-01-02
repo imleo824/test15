@@ -191,7 +191,7 @@ export const ReportRunningHeader: React.FC = () => {
                         {ch.title}
                       </span>
                       <span
-                        className={`text-[13px] font-semibold shrink-0 ${
+                        className={`text-[14px] font-semibold shrink-0 ${
                           isActive ? "text-[#1a365d]" : "text-[#66635e]"
                         }`}
                       >
@@ -251,7 +251,7 @@ export const ReportRunningHeader: React.FC = () => {
               </a>
             </nav>
 
-            <div className="px-6 py-3.5 border-t border-[#ebe8e1] text-[13px] text-[#66635e] flex items-center justify-between">
+            <div className="px-6 py-3.5 border-t border-[#ebe8e1] text-[14px] text-[#66635e] flex items-center justify-between">
               <span>{FA.navTitle}</span>
               <span>{FA.reportDate}</span>
             </div>

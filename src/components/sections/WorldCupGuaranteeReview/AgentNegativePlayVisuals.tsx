@@ -249,7 +249,7 @@ export const NegativePlayScenarioTopology: React.FC<{
         y="6"
         width="452"
         height="80"
-        fill="#f6f8fb"
+        fill="#faf9f6"
         stroke="#1a365d"
         strokeWidth={isSameSite ? 1.5 : 1.15}
         strokeDasharray={isSameSite ? undefined : "5 3"}
@@ -316,7 +316,7 @@ export const NegativePlayScenarioTopology: React.FC<{
         markerStart={`url(#neg-arrow-rev-${scenarioKey})`}
         markerEnd={`url(#neg-arrow-${scenarioKey})`}
       />
-      <rect x="195" y="28" width="70" height="15" fill="#f6f8fb" />
+      <rect x="195" y="28" width="70" height="15" fill="#faf9f6" />
       <text
         x="230"
         y="40"

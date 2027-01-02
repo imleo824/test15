@@ -73,10 +73,10 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                       <text x="280" y="147" textAnchor="middle" fill="#fcfcfb" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                         站点 A · 账号 1
                       </text>
-                      <text x="280" y="167" textAnchor="middle" fill="#d4dde8" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+                      <text x="280" y="167" textAnchor="middle" fill="#e5e1d8" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
                         主动查询 +
                       </text>
-                      <text x="280" y="185" textAnchor="middle" fill="#d4dde8" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+                      <text x="280" y="185" textAnchor="middle" fill="#e5e1d8" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
                         提款触发
                       </text>
                     </g>

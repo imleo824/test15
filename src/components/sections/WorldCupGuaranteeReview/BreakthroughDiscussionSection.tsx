@@ -368,9 +368,9 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               <span>可左右滑动查看完整列 →</span>
             </div>
             <div role="region" aria-label="潜在风险观察矩阵" tabIndex={0} className="report-table-frame overflow-x-auto overscroll-x-contain">
-              <table className="report-standard-table report-standard-table--compact !border-t-0 !border-b-[1.5px] !border-b-[#141413] w-full min-w-[880px] border-collapse text-left tabular-nums">
+              <table className="report-standard-table report-standard-table--compact !border-t-0 !border-b !border-b-[#141413] w-full min-w-[880px] border-collapse text-left tabular-nums">
                 <thead>
-                  <tr className="bg-[#fcfcfb] border-b-[1.5px] border-[#141413] text-[#141413]">
+                  <tr className="bg-[#fcfcfb] border-b border-[#141413] text-[#141413]">
                     <th className="report-sticky-col w-[14.5%] whitespace-nowrap py-4 pl-6 pr-4 text-[14px] font-bold tracking-[0.02em]">观察维度</th>
                     <th className="py-4 px-4 w-[18.5%] text-[14px] font-bold tracking-[0.02em]">细分维度</th>
                     <th className="py-4 px-5 w-[32.5%] text-[14px] font-bold tracking-[0.02em]">现象说明</th>
@@ -381,15 +381,13 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                   {riskObservationRows.map((row, idx) => {
                     const isGroupStart = Boolean(row.groupSpan);
                     const isFirst = idx === 0;
-                    const groupCellTone = row.accentGroup
-                      ? "bg-[#f4f7fa] border-r border-[#d4dde8]"
-                      : "bg-[#faf9f6] border-r border-[#e5e1d8]";
+                    const groupCellTone = "bg-[#faf9f6] border-r border-[#e5e1d8]";
                     return (
                       <tr
                         key={`${row.groupId}-${row.subDimension ?? idx}`}
                         className={
                           isGroupStart && !isFirst
-                            ? "border-t-[1.5px] border-[#141413]"
+                            ? "border-t border-[#141413]"
                             : "border-t border-[#ebe8e1]"
                         }
                       >
@@ -470,7 +468,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                 key={group.groupId}
                 className={`border-t border-b px-5 py-5 space-y-4 ${
                   group.accent
-                    ? "bg-[#f4f7fa] border-t-[#1a365d] border-b-[#d4dde8]"
+                    ? "bg-[#faf9f6] border-t-[#1a365d] border-b-[#e5e1d8]"
                     : "bg-[#faf9f6] border-t-[#141413] border-b-[#e5e1d8]"
                 }`}
               >
@@ -556,12 +554,12 @@ export const BreakthroughDiscussionSection: React.FC = () => {
         {/* 切入方向引论带：顶部精炼墨色细线 ＋ 三列核心论据卡 */}
         <div className="bg-[#fcfcfb]">
           <div className="pt-2 pb-6 sm:pt-3 sm:pb-8 space-y-8">
-            <div className="bg-[#f4f7fa] border-l-[1.5px] border-l-[#a6b7ce] pl-5 pr-4 py-4 space-y-3">
-              <p className="text-[15px] sm:text-[16px] text-[#2b2a27] leading-[1.78]">
+            <div className="report-thesis-rule space-y-3">
+              <p>
                 业务增量与回暖周期均具有不确定性，但成本是刚性且持续的——针对成本做出合理优化来提升组织效率，可及时兑现实际价值。因此，长期有效的方式是
                 <strong className="font-semibold text-[#1a365d]">先聚焦降本增效，同步等待市场回暖</strong>。
               </p>
-              <p className="pt-3 border-t border-[#d4dde8] text-[14px] sm:text-[15px] text-[#52504c] leading-[1.72]">
+              <p className="pt-3 border-t border-[#e5e1d8] !text-[14px] sm:!text-[15px] !text-[#52504c] leading-[1.72]">
                 <span className="font-semibold text-[#1a365d] mr-1.5">注：</span>
                 {highlightNumbers(
                   "降本增效并非简单粗暴地削减人力，而是在充分理解自身业务的基础上衡量**资源投入 ROI**——**人效正是组织管理能力最核心的指标**。同等业务别人用 **10 人**、我们用 **100 人**，在行业高速增长期或许感触不深；一旦步入**存量市场搏杀**阶段，**人效就是最关键的存活保障**。"
@@ -642,8 +640,8 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                   典型情景示意，实际路径因事项而异
                 </span>
               </div>
-              <div className="bg-[#faf9f6] border-l-[1.5px] border-l-[#c7c4bc] pl-5 pr-4 py-4 space-y-3">
-                <p className="text-[15px] sm:text-[16px] text-[#2b2a27] leading-[1.78]">
+              <div className="bg-[#faf9f6] border-t border-t-[#8c877d] border-b border-b-[#e5e1d8] px-6 py-4 space-y-3">
+                <p className="text-[16px] sm:text-[17px] text-[#2b2a27] leading-[1.78]">
                   <span className="font-semibold text-[#1a365d] mr-1.5">观察：</span>
                   {highlightNumbers(
                     "实际运行中，不少表面看似合理的规则为了跑通流程，常牵动前中后台一起配合，最后变成**数十至百人围绕同一规则来回衔接**。若规则本身**没有正向收益甚至亏本**，先该问它该不该存在——删掉无增益规则或精简前置步骤后，下游配套与沟通人力也能同步减下来。"
@@ -736,9 +734,9 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                         y={46}
                         width={156}
                         height={74}
-                        fill={st.accent ? "#f4f7fa" : st.step === "01" ? "#faf9f6" : "#fcfcfb"}
-                        stroke={st.accent ? "#9cb0ca" : "#d6d3cc"}
-                        strokeWidth={1.25}
+                        fill={st.accent ? "#faf9f6" : st.step === "01" ? "#f5f3ef" : "#fcfcfb"}
+                        stroke={st.accent ? "#1a365d" : "#d6d3cc"}
+                        strokeWidth={1.15}
                       />
                       <rect
                         x={st.boxX}
@@ -818,7 +816,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                       key={st.step}
                       className={`px-3.5 py-4 border-t border-b flex flex-col gap-2 ${
                         st.accent
-                          ? "bg-[#f4f7fa] border-t-[#1a365d] border-b-[#d4dde8]"
+                          ? "bg-[#faf9f6] border-t-[#1a365d] border-b-[#e5e1d8]"
                           : "bg-[#faf9f6] border-t-[#8c877d] border-b-[#e5e1d8]"
                       }`}
                     >
@@ -846,7 +844,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                       <div
                         className={`px-5 py-5 border-t border-b space-y-3 ${
                           st.accent
-                            ? "border-t-[#1a365d] border-b-[#d4dde8] bg-[#f4f7fa]"
+                            ? "border-t-[#1a365d] border-b-[#e5e1d8] bg-[#faf9f6]"
                             : "border-t-[#8c877d] border-b-[#e5e1d8] bg-[#faf9f6]"
                         }`}
                       >
@@ -930,8 +928,8 @@ export const BreakthroughDiscussionSection: React.FC = () => {
         {/* 并列模块：优化评估框架（导语 ＋ 职能侧四级优先级规则 ＋ 讨论依据四项风控经验例证） */}
         <div className="bg-[#fcfcfb]">
           <div className="pt-2 pb-6 sm:pt-3 sm:pb-8 space-y-8">
-            <div className="bg-[#f4f7fa] border-l-[1.5px] border-l-[#a6b7ce] pl-5 pr-4 py-3.5 sm:py-4">
-              <p className="text-[15px] sm:text-[16px] text-[#2b2a27] leading-[1.78]">
+            <div className="report-thesis-rule">
+              <p>
                 {highlightNumbers(
                   "先梳理高沟通流程，再结合**合规与损益**判定规则存废；确需保留的按下列四级优先级**依序评估处置方式**，仅前三级均无法覆盖时才落入**依赖人工**兜底，并选取成熟场景**小步试行迭代**。"
                 )}
@@ -955,7 +953,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                 const isFallback = rule.tone === "fallback";
 
                 const cardClass = isBest
-                  ? "bg-[#f4f7fa] border-t border-t-[#1a365d] border-b border-b-[#d4dde8]"
+                  ? "bg-[#faf9f6] border-t border-t-[#1a365d] border-b border-b-[#e5e1d8]"
                   : isSystem
                     ? "bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8]"
                     : isWorkflow
@@ -971,11 +969,11 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                       : "text-[#66635e]";
 
                 const badgeClass = isBest
-                  ? "bg-[#1a365d] text-[#fcfcfb]"
+                  ? "text-[#1a365d]"
                   : isSystem
-                    ? "bg-[#141413] text-[#fcfcfb]"
+                    ? "text-[#141413]"
                     : isWorkflow
-                      ? "bg-[#f4f7fa] text-[#1a365d]"
+                      ? "text-[#45648e]"
                       : "text-[#66635e]";
 
                 const titleClass = isBest
@@ -986,7 +984,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                       ? "text-[#141413]"
                       : "text-[#52504c]";
 
-                const dividerClass = isBest ? "border-[#d4dde8]" : "border-[#e5e1d8]";
+                const dividerClass = "border-[#e5e1d8]";
                 const descClass = isFallback ? "text-[#52504c]" : "text-[#2b2a27]";
 
                 const chevronClass = isBest
@@ -1007,7 +1005,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                           {rule.rank}
                         </span>
                         <span
-                          className={`inline-block py-[4px] ${isFallback ? "px-0" : "px-2.5"} text-[14px] font-medium leading-[1.3] whitespace-nowrap ${badgeClass}`}
+                          className={`text-[14px] font-semibold leading-[1.35] whitespace-nowrap ${badgeClass}`}
                         >
                           {rule.badge}
                         </span>
@@ -1065,7 +1063,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                 const isFallback = item.tone === "fallback";
 
                 const cardClass = isFirst
-                  ? "bg-[#f4f7fa] border-t border-t-[#1a365d] border-b border-b-[#d4dde8]"
+                  ? "bg-[#faf9f6] border-t border-t-[#1a365d] border-b border-b-[#e5e1d8]"
                   : isSystem
                     ? "bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8]"
                     : isFallback
@@ -1102,7 +1100,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                     ? "text-[#52504c]"
                     : "text-[#141413]";
 
-                const dividerClass = isFirst ? "border-[#d4dde8]" : "border-[#e5e1d8]";
+                const dividerClass = "border-[#e5e1d8]";
                 const nowTextClass = isFirst
                   ? "text-[#1a365d]"
                   : isSystem
@@ -1171,7 +1169,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               })}
             </div>
 
-            <p className="pt-2 text-[13px] text-[#66635e] leading-[1.68]">
+            <p className="pt-2 text-[14px] text-[#66635e] leading-[1.68]">
               注：既有规则与流程多形成于特定历史阶段，具体是否调整及推进节奏，由业务、产品、财务、风控等相关部门各自评估决定。
             </p>
           </div>

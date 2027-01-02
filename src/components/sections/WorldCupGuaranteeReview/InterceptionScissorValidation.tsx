@@ -5,8 +5,8 @@ export const InterceptionScissorValidation: React.FC = () => {
   return (
     <div className="bg-[#fcfcfb] divide-y divide-[#e5e1d8]">
       <div className="pt-2 pb-7 sm:pt-3 sm:pb-8">
-        <div className="bg-[#f4f7fa] border-l-[1.5px] border-l-[#a6b7ce] pl-5 pr-4 py-3.5 sm:py-4">
-          <p className="text-[16px] sm:text-[17px] text-[#2b2a27] leading-[1.78]">
+        <div className="report-thesis-rule">
+          <p>
             从拦截金额、差错金额与日常审核看，套利高点已过、漏控差持续收窄，成本抬升推动整体进入「
             <strong className="font-semibold text-[#1a365d]">稳定期：套利者不敢来，来即被发现</strong>
             」，把资源留给潜力与优质客户。
@@ -224,7 +224,7 @@ export const InterceptionScissorValidation: React.FC = () => {
             <p className="text-[15px] text-[#52504c] leading-[1.72]">人力逐笔追堵，实际拦截与客观套利差值较宽。</p>
           </div>
           <div className="bg-[#faf9f6] border-t border-t-[#45648e] border-b border-b-[#e5e1d8] px-5 py-5 space-y-2.5">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-[#d4dde8]">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-[#e5e1d8]">
               <span className="text-[17px] font-bold text-[#1a365d]">成熟期 · 2026 年内</span>
               <span className="text-[14px] font-semibold text-[#45648e]">
                 当前位置
@@ -232,10 +232,10 @@ export const InterceptionScissorValidation: React.FC = () => {
             </div>
             <p className="text-[15px] text-[#2b2a27] leading-[1.72]">阶段高点已过并回落，漏控差逐步收窄。</p>
           </div>
-          <div className="bg-[#f4f7fa] border-t border-t-[#1a365d] border-b border-b-[#d4dde8] px-5 py-5 space-y-2.5">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-[#d4dde8]">
+          <div className="bg-[#faf9f6] border-t border-t-[#1a365d] border-b border-b-[#e5e1d8] px-5 py-5 space-y-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-[#e5e1d8]">
               <span className="text-[17px] font-bold text-[#1a365d]">稳定期 · 2027 年起</span>
-              <span className="inline-block px-2.5 py-[4px] text-[14px] font-medium bg-[#1a365d] text-[#fcfcfb] leading-[1.35]">
+              <span className="text-[14px] font-semibold text-[#1a365d]">
                 目标方向
               </span>
             </div>
@@ -244,7 +244,7 @@ export const InterceptionScissorValidation: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center justify-end pt-1">
-          <span className="text-[13px] text-[#66635e]">
+          <span className="text-[14px] text-[#66635e]">
             定性示意 · 非实测数值刻度
           </span>
         </div>

@@ -90,11 +90,11 @@ export const PermissionModeStrategyBlock: React.FC = () => (
           key={item.id}
           className={`px-5 py-5 border-t border-b flex flex-col justify-between gap-3 ${
             isPilot
-              ? "bg-[#f4f7fa] border-t-[#1a365d] border-b-[#d4dde8]"
+              ? "bg-[#faf9f6] border-t-[#1a365d] border-b-[#e5e1d8]"
               : "bg-[#faf9f6] [border-top-style:dashed] border-t-[#8c877d] border-b-[#e5e1d8]"
           }`}
         >
-          <div className={`space-y-1.5 pb-2.5 border-b ${isPilot ? "border-[#d4dde8]" : "border-[#e5e1d8]"}`}>
+          <div className="space-y-1.5 pb-2.5 border-b border-[#e5e1d8]">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div className={`text-[18px] sm:text-[19px] font-bold tracking-[-0.01em] ${isPilot ? "text-[#1a365d]" : "text-[#141413]"}`}>
                 <span className={`font-semibold text-[14px] tracking-[0.04em] mr-2 ${isPilot ? "text-[#1a365d]" : "text-[#66635e]"}`}>
@@ -130,12 +130,12 @@ export const PermissionStructureSection: React.FC = () => {
           title="试点示意 · 维护部（WH）维护标签绑定鉴权"
         />
 
-        <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] py-7 grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_auto_minmax(0,0.9fr)] gap-y-5 lg:gap-y-0 items-center tabular-nums">
+        <div className="border-t border-t-[#141413] border-b border-b-[#e5e1d8] py-7 grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_auto_minmax(0,0.9fr)] gap-y-5 lg:gap-y-0 items-center tabular-nums">
           {/* 左：核心视觉 — 模拟后台会员列表 + 虚化背景 + 居中「暂无权限」弹窗 */}
           <div className="min-w-0">
             <div className="border border-[#d6d3cc] bg-[#fcfcfb] overflow-hidden">
               {/* 简化后台顶栏 */}
-              <div className="px-4 py-2.5 border-b border-[#ebe8e1] bg-[#f5f3ef] flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-[13px]">
+              <div className="px-4 py-2.5 border-b border-[#ebe8e1] bg-[#f5f3ef] flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-[13.5px]">
                 <div className="flex items-center gap-2 text-[#52504c]">
                   <span className="font-semibold text-[#141413]">会员列表</span>
                   <span className="text-[#d6d3cc]" aria-hidden="true">|</span>
@@ -149,10 +149,10 @@ export const PermissionStructureSection: React.FC = () => {
                   aria-label="标签不匹配"
                 >
                   <X className="w-5 h-5 text-[#141413] shrink-0" strokeWidth={3} aria-hidden="true" />
-                  <span className="text-[13px] font-bold leading-none whitespace-nowrap">标签不匹配</span>
+                  <span className="text-[13.5px] font-bold leading-none whitespace-nowrap">标签不匹配</span>
                 </div>
 
-                <div className="text-[13px] font-medium text-[#52504c]">
+                <div className="text-[13.5px] font-medium text-[#52504c]">
                   查询会员 <span className="font-semibold text-[#141413]">player_02</span>（WH1234）
                 </div>
               </div>
@@ -194,11 +194,11 @@ export const PermissionStructureSection: React.FC = () => {
                 {/* 前景静态示意：查询栏（非交互）── 箭头指向 ──►「暂无权限」弹窗 */}
                 <div className="relative z-10 w-full max-w-[348px] flex flex-col items-stretch select-none pointer-events-none">
                   {/* 静态查询输入栏 + 查询按钮 */}
-                  <div className="flex items-stretch border border-[#141413] bg-[#fcfcfb] text-[13px]">
+                  <div className="flex items-stretch border border-[#141413] bg-[#fcfcfb] text-[13.5px]">
                     <div className="flex-1 min-w-0 flex items-center gap-2 px-3 py-2 text-[#262523]">
                       <Search className="w-3.5 h-3.5 text-[#66635e] shrink-0" />
                       <span className="font-medium truncate">player_02</span>
-                      <span className="text-[13px] text-[#52504c] shrink-0">WH1234</span>
+                      <span className="text-[13.5px] text-[#52504c] shrink-0">WH1234</span>
                     </div>
                     <div className="w-[76px] shrink-0 bg-[#1a365d] text-[#fcfcfb] border-l border-[#141413] flex items-center justify-center font-semibold tracking-wide">
                       查询
@@ -215,7 +215,7 @@ export const PermissionStructureSection: React.FC = () => {
                     <span className="absolute top-[16px] right-[38px] left-1/2 h-px -translate-y-1/2 bg-[#1a365d]" />
                     {/* 横线上的简洁示意标签（自适应任意宽度居中） */}
                     <div className="absolute top-[16px] left-1/2 right-[38px] -translate-y-1/2 flex items-center justify-center">
-                      <span className="bg-[#f5f3ef]/95 px-1.5 text-[13px] font-semibold text-[#1a365d] whitespace-nowrap leading-none">
+                      <span className="bg-[#f5f3ef]/95 px-1.5 text-[13.5px] font-semibold text-[#1a365d] whitespace-nowrap leading-none">
                         触发拦截
                       </span>
                     </div>
@@ -240,7 +240,7 @@ export const PermissionStructureSection: React.FC = () => {
                       账号标签 <strong className="font-semibold text-[#1a365d]">WH1011</strong> 与会员标签{" "}
                       <strong className="font-semibold text-[#141413]">WH1234</strong> 不匹配
                     </p>
-                    <div className="mt-3.5 py-1.5 bg-[#141413] text-[#fcfcfb] text-[13px] font-semibold tracking-wide">
+                    <div className="mt-3.5 py-1.5 bg-[#141413] text-[#fcfcfb] text-[13.5px] font-semibold tracking-wide">
                       我知道了
                     </div>
                   </div>
@@ -372,7 +372,7 @@ export const PermissionStructureSection: React.FC = () => {
           </table>
         </ReportTableFrame>
 
-        <p className="text-[13px] text-[#66635e] leading-[1.68]">
+        <p className="text-[14px] text-[#66635e] leading-[1.68]">
           注：WH 维护部采用「维护标签 ↔ 会员账号」绑定；上表「我的工单 ↔ 会员账号」与「服务范围 ↔ 会员等级」仅作同类绑定示意，推广前需结合各部门实际职责与系统字段核定。
         </p>
       </div>

@@ -229,7 +229,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         })}
       </div>
 
-      <div className="grid grid-cols-12 items-center gap-3 text-[13px] text-[#52504c] tabular-nums pt-1">
+      <div className="grid grid-cols-12 items-center gap-3 text-[13.5px] text-[#52504c] tabular-nums pt-1">
         <div className="col-span-2">区间标尺</div>
         <div className="col-span-5 sm:col-span-6 flex justify-between">
           <span>5.4%</span>
@@ -536,7 +536,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                   <th colSpan={2} className="text-center py-2 px-1.5">快资讯</th>
                   <th colSpan={2} className="text-center py-2 px-1.5">其他</th>
                 </tr>
-                <tr className="font-semibold text-[#262523] text-[13px]">
+                <tr className="font-semibold text-[#262523] text-[13.5px]">
                   <th colSpan={2} className="text-center py-1.5 px-1">批量打水</th>
                   <th colSpan={2} className="text-center py-1.5 px-1">打负、租卖号</th>
                   <th colSpan={2} className="text-center py-1.5 px-1">其他打水</th>
@@ -545,7 +545,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                   <th colSpan={2} className="text-center py-1.5 px-1">夹盘、卡进球</th>
                   <th colSpan={2} className="text-center py-1.5 px-1">其他</th>
                 </tr>
-                <tr className="text-[#52504c] font-medium text-[13px]">
+                <tr className="text-[#52504c] font-medium text-[13.5px]">
                   {SPORTS_CATEGORY_COLUMNS.map((col, index) => {
                     const isLastCol = index === SPORTS_CATEGORY_COLUMNS.length - 1;
                     return (
@@ -670,7 +670,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                   <th colSpan={2} className="text-center py-2 px-1.5">快资讯</th>
                   <th colSpan={2} className="text-center py-2 px-1.5">其他</th>
                 </tr>
-                <tr className="font-semibold text-[#262523] text-[13px]">
+                <tr className="font-semibold text-[#262523] text-[13.5px]">
                   <th colSpan={2} className="text-center py-1.5 px-1">批量打水</th>
                   <th colSpan={2} className="text-center py-1.5 px-1">打负、租卖号</th>
                   <th colSpan={2} className="text-center py-1.5 px-1">其他打水</th>
@@ -679,7 +679,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                   <th colSpan={2} className="text-center py-1.5 px-1">夹盘、卡进球</th>
                   <th colSpan={2} className="text-center py-1.5 px-1">其他</th>
                 </tr>
-                <tr className="text-[#52504c] font-medium text-[13px]">
+                <tr className="text-[#52504c] font-medium text-[13.5px]">
                   {SPORTS_CATEGORY_COLUMNS.map((col, index) => {
                     const isLastCol = index === SPORTS_CATEGORY_COLUMNS.length - 1;
                     return (
@@ -770,7 +770,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
             </table>
           </ReportTableFrame>
 
-          <p className="text-[13px] text-[#66635e] leading-[1.6] tabular-nums">
+          <p className="text-[14px] text-[#66635e] leading-[1.6] tabular-nums">
             注：26 Q3 为实绩明细；26 Q1、Q2、Q4 为参照 Q3 结构与季度趋势推算的参考口径，随分季台账核定同步更新。各分项因四舍五入可能与合计存在 0.01 尾差。
           </p>
         </div>

@@ -154,7 +154,7 @@ const EffortQuarterlyBackdrop: React.FC = () => {
           y={plotArea.y}
           width={plotArea.x + plotArea.width - q4Left}
           height={plotArea.height}
-          fill="#f6f8fb"
+          fill="#faf9f6"
         />
       )}
       {[vol400Y, vol800Y].map((yy, i) =>
@@ -398,7 +398,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                   return (
                     <div
                       style={{ ...chartTooltipStyle, padding: "10px 12px" }}
-                      className="space-y-1.5 text-[13px] tabular-nums"
+                      className="space-y-1.5 text-[14px] tabular-nums"
                     >
                       <div className="font-bold text-[#141413] border-b border-[#ebe8e1] pb-1">
                         {row.quarter}
@@ -502,7 +502,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 label={({ x, y, index }: RechartsLabelProps) => {
                   const item = index !== undefined ? quarterlyEffortData[index] : undefined;
                   if (!item) return null;
-                  const halo = item.tone === "actual" ? "#f6f8fb" : "#fcfcfb";
+                  const halo = item.tone === "actual" ? "#faf9f6" : "#fcfcfb";
                   const isDip = item.quarter === "26 Q2";
                   return (
                     <text
@@ -565,7 +565,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                   if (!item) return null;
                   const isBest = item.manualErrRate === Math.min(...manualErrValues);
                   const isDip = item.quarter === "26 Q2";
-                  const halo = item.tone === "actual" ? "#f6f8fb" : "#fcfcfb";
+                  const halo = item.tone === "actual" ? "#faf9f6" : "#fcfcfb";
                   return (
                     <text
                       x={Number(x ?? 0)}

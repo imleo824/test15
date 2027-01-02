@@ -305,7 +305,7 @@ export const ReportChartCard: React.FC<{
       </div>
 
       {footnote && (
-        <div className="mt-4 pt-3 border-t border-[#ebe8e1] text-[13px] text-[#66635e] font-normal leading-[1.68]">
+        <div className="mt-4 pt-3 border-t border-[#ebe8e1] text-[14px] text-[#66635e] font-normal leading-[1.68]">
           <span>{footnote}</span>
         </div>
       )}

@@ -98,8 +98,8 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
         isCore: true,
       },
     ],
-    surfaceClass: "bg-[#f4f7fa]/85",
-    dividerClass: "lg:border-[#d4dde8]",
+    surfaceClass: "bg-[#faf9f6]",
+    dividerClass: "lg:border-[#e5e1d8]",
   },
   {
     level: "L3",
@@ -122,8 +122,8 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
         detail: "负责办公监控、预警抽查与钓鱼排查，开展[[忠诚度测试及告警]]。",
       },
     ],
-    surfaceClass: "bg-[#f4f7fa]/85",
-    dividerClass: "lg:border-[#d4dde8]",
+    surfaceClass: "bg-[#faf9f6]",
+    dividerClass: "lg:border-[#e5e1d8]",
   },
 ];
 
@@ -162,7 +162,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
       </div>
 
       {/* 出版级四层架构栈：Booktabs 横向细线分层 */}
-      <div className="border-t-[1.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413] divide-y divide-[#d6d3cc]">
+      <div className="border-t border-t-[#141413] border-b border-b-[#141413] divide-y divide-[#d6d3cc]">
         {DEFENSE_LAYERS.map((layer, idx) => {
           const isAccent = Boolean(layer.isAccent);
           const accentText = isAccent ? "text-[#1a365d]" : "text-[#52504c]";
@@ -210,7 +210,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                 <div className="lg:pl-6 flex flex-col justify-center">
                   <div
                     className={`grid ${gridColsClass} gap-y-4 md:gap-y-0 md:gap-x-0 md:divide-x ${
-                      isAccent ? "md:divide-[#d4dde8]" : "md:divide-[#d6d3cc]"
+                      isAccent ? "md:divide-[#e5e1d8]" : "md:divide-[#d6d3cc]"
                     } items-stretch`}
                   >
                     {layer.pillars.map((item, pIdx) => {

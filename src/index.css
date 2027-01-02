@@ -5,8 +5,8 @@
   --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
 
   /* 报告字号梯队：克制、清晰的出版级层级 */
-  --text-2xs: 0.8125rem; /* 13px · 全局最小字号底线 */
-  --text-xs: 0.8125rem;  /* 13px */
+  --text-2xs: 0.84375rem; /* 13.5px · 全局紧凑表头底线 */
+  --text-xs: 0.875rem;    /* 14px */
   --text-sm: 0.875rem;    /* 14px */
   --text-base: 1rem;      /* 16px */
   --text-lg: 1.125rem;    /* 18px */
@@ -30,7 +30,7 @@
     --report-line: #d6d3cc;
     --report-line-subtle: #ebe8e1;
 
-    --report-font-meta: 13px;
+    --report-font-meta: 13.5px;
     --report-font-data: 14px;
     --report-font-prose: 15px;
     --report-font-body: 16px;
@@ -61,8 +61,8 @@
 
   @media (max-width: 640px) {
     :root {
-      --report-font-meta: 13px;
-      --report-font-prose: 14px;
+      --report-font-meta: 13.5px;
+      --report-font-prose: 14.5px;
       --report-font-body: 15px;
       --report-font-lead: 16px;
       --report-font-submodule-title: 17px;
@@ -194,19 +194,19 @@
   .report-chapter-content {
     display: flex;
     flex-direction: column;
-    gap: 80px;
+    gap: 84px;
   }
 
   .report-subsection-stack {
     display: flex;
     flex-direction: column;
-    gap: 52px;
+    gap: 56px;
   }
 
   .report-module-stack {
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 34px;
   }
 
   /* 标题与所引导正文/摘要/图表保持清晰舒适的出版级间距 */
@@ -216,7 +216,7 @@
 
   .report-module-stack > .report-subsection-header + *,
   .report-module-stack > .report-submodule-header + * {
-    margin-top: -2px;
+    margin-top: 0;
   }
 
   .report-module-stack > .report-thesis-rule + * {
@@ -231,20 +231,20 @@
       gap: 32px;
     }
     .report-chapter-content {
-      gap: 56px;
+      gap: 60px;
     }
     .report-subsection-stack {
-      gap: 40px;
+      gap: 44px;
     }
     .report-module-stack {
-      gap: 24px;
+      gap: 26px;
     }
     .report-module-stack > .report-section-header + * {
       margin-top: 0;
     }
     .report-module-stack > .report-subsection-header + *,
     .report-module-stack > .report-submodule-header + * {
-      margin-top: -2px;
+      margin-top: 0;
     }
     .report-module-stack > .report-thesis-rule + * {
       margin-top: 0;
@@ -259,13 +259,13 @@
       gap: 26px;
     }
     .report-chapter-content {
-      gap: 46px;
+      gap: 50px;
     }
     .report-subsection-stack {
-      gap: 34px;
+      gap: 36px;
     }
     .report-module-stack {
-      gap: 20px;
+      gap: 22px;
     }
     .report-module-stack > .report-section-header + * {
       margin-top: 0;
@@ -428,9 +428,10 @@
   }
 
   .report-thesis-rule {
-    background: #f4f7fa;
-    border-left: 1.5px solid #a6b7ce;
-    padding: 18px 22px 18px 24px;
+    background: #faf9f6;
+    border-top: 1px solid #1a365d;
+    border-bottom: 1px solid #e5e1d8;
+    padding: 18px 24px;
     color: #262523;
     font-size: var(--report-font-lead);
     line-height: 1.8;
@@ -447,7 +448,7 @@
 
   @media (max-width: 640px) {
     .report-thesis-rule {
-      padding: 13px 14px 13px 16px;
+      padding: 14px 16px;
       line-height: 1.72;
     }
   }
@@ -668,11 +669,11 @@
   }
 
   .report-data-table tbody tr:hover td {
-    background-color: #f4f7fa;
+    background-color: #faf9f6;
   }
 
   .report-data-table tbody tr:hover .report-sticky-col {
-    background-color: #f4f7fa;
+    background-color: #faf9f6;
   }
 
   .report-data-table tbody tr:last-child td {
@@ -718,7 +719,7 @@
       line-height: 1.64;
     }
     .report-standard-table thead th {
-      font-size: 13px;
+      font-size: 13.5px;
       padding: 10px 10px;
     }
     .report-standard-table td {
@@ -732,7 +733,7 @@
       padding: 11px 10px;
     }
     .report-data-table {
-      font-size: 13px;
+      font-size: 13.5px;
       line-height: 1.62;
     }
   }
@@ -923,9 +924,11 @@
     page-break-inside: avoid;
   }
   .report-thesis-rule {
-    padding: 6pt 10pt 6pt 12pt !important;
-    border-left: 1pt solid #9cb0ca !important;
-    background: #f6f8fb !important;
+    padding: 6pt 10pt !important;
+    border-top: 1pt solid #1a365d !important;
+    border-bottom: 1pt solid #e5e1d8 !important;
+    border-left: 0 !important;
+    background: #faf9f6 !important;
   }
   .report-table-hint {
     display: none !important;

@@ -75,7 +75,7 @@ export const AgentCloudShieldSection: React.FC = () => {
 
         {/* 流程图画幅（参照 2.1 会员云盾流程图视觉语法） */}
         <div className="space-y-3">
-          <div className="w-full flex flex-col justify-between min-h-0 bg-transparent border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] py-5 lg:py-6 gap-3">
+          <div className="w-full flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#141413] border-b border-b-[#e5e1d8] py-5 lg:py-6 gap-3">
 
           {/* 桌面端：1260x350 零交叉流程图 */}
           <div className="hidden lg:block overflow-x-auto overscroll-x-contain min-h-0">
@@ -380,10 +380,10 @@ export const AgentCloudShieldSection: React.FC = () => {
           </div>
 
           <div className="space-y-3">
-            <div className="border-t-[1.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413] grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_88px_minmax(0,1.08fr)] items-stretch">
+            <div className="border-t border-t-[#141413] border-b border-b-[#141413] grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_88px_minmax(0,1.08fr)] items-stretch">
               {/* 左栏：01–05 五项识别维度（共同作用于右侧两类场景） */}
               <div className="flex flex-col">
-                <div className="py-3 lg:pr-6 border-b-[1.5px] border-[#141413] flex items-baseline justify-between gap-2">
+                <div className="py-3 lg:pr-6 border-b border-[#141413] flex items-baseline justify-between gap-2">
                   <span className="text-[14px] font-bold text-[#141413] tracking-[0.04em]">
                     识别维度
                   </span>
@@ -421,7 +421,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                           className={`w-[38px] h-[38px] shrink-0 flex items-center justify-center border ${
                             isSupported
                               ? "bg-[#1a365d] border-[#1a365d] text-[#fcfcfb]"
-                              : "bg-[#f6f8fb] border-[#9cb0ca] text-[#45648e]"
+                              : "bg-[#1a365d]/[0.06] border-[#1a365d]/35 text-[#1a365d]"
                           }`}
                         >
                           <AgentHarveyBall status={col.status} size={18} />
@@ -434,7 +434,7 @@ export const AgentCloudShieldSection: React.FC = () => {
 
               {/* 中栏：桌面端 SVG 统一汇聚桥接（01–05 统一汇聚后支撑右侧 2 类场景） */}
               <div className="hidden lg:flex flex-col" aria-hidden="true">
-                <div className="py-3 border-b-[1.5px] border-[#141413] text-center">
+                <div className="py-3 border-b border-[#141413] text-center">
                   <span className="text-[14px] font-bold text-[#1a365d] whitespace-nowrap">
                     综合支撑
                   </span>
@@ -485,7 +485,7 @@ export const AgentCloudShieldSection: React.FC = () => {
 
               {/* 右栏：两类识别场景及当前支持情况 */}
               <div className="flex flex-col border-t lg:border-t-0 border-[#ebe8e1]">
-                <div className="py-3 lg:pl-6 border-b-[1.5px] border-[#141413] flex items-baseline justify-between gap-2">
+                <div className="py-3 lg:pl-6 border-b border-[#141413] flex items-baseline justify-between gap-2">
                   <span className="text-[14px] font-bold text-[#1a365d] tracking-[0.04em]">
                     两类识别场景
                   </span>
@@ -742,8 +742,8 @@ export const AgentCloudShieldSection: React.FC = () => {
                   自上而下 · 内部数据可见性逐级提升 · 识别难度逐级降低
                 </span>
               </div>
-              <div className="border-t-[1.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413] divide-y divide-[#e5e1d8] bg-[#fcfcfb]">
-                <div className="hidden lg:grid lg:grid-cols-[200px_minmax(0,1.2fr)_minmax(0,1fr)] gap-x-8 py-3 text-[14px] font-bold text-[#52504c] border-b-[1.5px] border-[#141413]">
+              <div className="border-t border-t-[#141413] border-b border-b-[#141413] divide-y divide-[#e5e1d8] bg-[#fcfcfb]">
+                <div className="hidden lg:grid lg:grid-cols-[200px_minmax(0,1.2fr)_minmax(0,1fr)] gap-x-8 py-3 text-[14px] font-bold text-[#52504c] border-b border-[#141413]">
                   <div>场景与范围</div>
                   <div>对冲拓扑与系统边界</div>
                   <div>核心特征</div>
@@ -805,7 +805,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1.12fr)] items-stretch border-t-[1.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413] bg-[#fcfcfb]">
+              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1.12fr)] items-stretch border-t border-t-[#141413] border-b border-b-[#141413] bg-[#fcfcfb]">
                 <div className="bg-[#faf9f6] p-5 sm:p-6 flex flex-col justify-center gap-2 border-b lg:border-b-0 lg:border-r border-[#e5e1d8]">
                   <NegativePlayPentagonChart />
                   <p className="text-center text-[14px] text-[#66635e]">

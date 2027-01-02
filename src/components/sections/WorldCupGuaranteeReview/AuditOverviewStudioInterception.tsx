@@ -417,7 +417,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                     </th>
                   ))}
                 </tr>
-                <tr className="text-[#52504c] font-medium text-[13px]">
+                <tr className="text-[#52504c] font-medium text-[13.5px]">
                   {STUDIO_CATEGORIES.map((cat, idx) => (
                     <React.Fragment key={cat.key}>
                       <th className="px-1.5 py-1.5 text-right">金额</th>
@@ -542,7 +542,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                     </th>
                   ))}
                 </tr>
-                <tr className="text-[#52504c] font-medium text-[13px]">
+                <tr className="text-[#52504c] font-medium text-[13.5px]">
                   <th className="px-1.5 py-1.5 text-right text-[#141413]">金额</th>
                   <th className="pl-1.5 pr-4 py-1.5 text-right text-[#141413]">占比</th>
                   {STUDIO_CATEGORIES.map((cat, idx) => (
@@ -631,7 +631,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
             </table>
           </ReportTableFrame>
 
-          <p className="text-[13px] text-[#66635e] leading-[1.6] tabular-nums">
+          <p className="text-[14px] text-[#66635e] leading-[1.6] tabular-nums">
             注：26 Q3 为实绩明细；26 Q1、Q2、Q4 为参照 Q3 结构与季度趋势（Q1–Q2 季均约 4,140 w，Q4 降至约 3,920 w）推算的参考口径，随分季台账核定同步更新。各分项因四舍五入可能与合计存在 0.01 尾差。
           </p>
         </div>

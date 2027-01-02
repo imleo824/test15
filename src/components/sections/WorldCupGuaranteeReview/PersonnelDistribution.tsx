@@ -464,7 +464,7 @@ export const PersonnelDistribution: React.FC = () => {
             }
           />
 
-          <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[336px]">
+          <div className="border-t border-t-[#141413] border-b border-b-[#e5e1d8] grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[336px]">
             {/* 左列：图表口径与季度变动拆解 */}
             <div className="lg:col-span-5 bg-[#faf9f6] p-5 lg:p-6 border-b lg:border-b-0 lg:border-r border-[#e5e1d8] flex flex-col justify-start gap-3.5 tabular-nums">
               <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[14px] sm:text-[15px] text-[#52504c] leading-[1.68]">
@@ -530,7 +530,7 @@ export const PersonnelDistribution: React.FC = () => {
             rightContent="单位：人"
           />
 
-          <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[336px]">
+          <div className="border-t border-t-[#141413] border-b border-b-[#e5e1d8] grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[336px]">
             {/* 左列：重点强调 F 与 T 人数变化（逐步转移、降低业务风险） */}
             <div className="lg:col-span-5 bg-[#faf9f6] p-5 lg:p-6 border-b lg:border-b-0 lg:border-r border-[#e5e1d8] flex flex-col justify-start gap-3.5 tabular-nums">
               <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[14px] sm:text-[15px] text-[#52504c] leading-[1.6]">
@@ -601,7 +601,7 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="lg:col-span-7 py-5 lg:py-6 lg:pl-7 overflow-x-auto tabular-nums min-w-0 flex flex-col justify-center">
               <table className="w-full lg:h-full border-collapse text-[14px] tabular-nums">
                 <thead>
-                  <tr className="border-b-[1.5px] border-b-[#141413] text-[14px] font-bold text-[#52504c]">
+                  <tr className="border-b border-b-[#141413] text-[14px] font-bold text-[#52504c]">
                     <th className="report-sticky-col py-3 pl-2 pr-2.5 text-left text-[14px] font-semibold text-[#141413] whitespace-nowrap">
                       地区
                     </th>
@@ -620,9 +620,9 @@ export const PersonnelDistribution: React.FC = () => {
                   {fourRegions.map((region) => (
                     <tr
                       key={region.name}
-                      className={region.isFocus ? "bg-[#f4f7fa]" : "hover:bg-[#faf9f6]"}
+                      className={region.isFocus ? "bg-[#f5f3ef]/80" : "hover:bg-[#faf9f6]"}
                     >
-                      <td className={`report-sticky-col py-3 pl-2 pr-2.5 text-left whitespace-nowrap ${region.isFocus ? "bg-[#f4f7fa]" : ""}`}>
+                      <td className={`report-sticky-col py-3 pl-2 pr-2.5 text-left whitespace-nowrap ${region.isFocus ? "bg-[#f5f3ef]/80" : ""}`}>
                         <div className="flex items-center gap-2">
                           <span
                             className="w-2.5 h-2.5 shrink-0 inline-block"
@@ -688,7 +688,7 @@ export const PersonnelDistribution: React.FC = () => {
                     </tr>
                   ))}
                   {/* 合计 */}
-                  <tr className="border-t-[1.5px] border-t-[#141413] bg-[#faf9f6]">
+                  <tr className="border-t border-t-[#141413] bg-[#faf9f6]">
                     <td className="py-3 pl-2 pr-2.5 text-left font-bold text-[#141413] whitespace-nowrap">
                       合计
                     </td>

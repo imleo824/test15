@@ -106,7 +106,7 @@ export const TOC_CHAPTERS: TocChapter[] = [
 ];
 
 const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
-  <div className="py-3.5 first:pt-0 last:pb-0">
+  <div className="py-4 first:pt-0 last:pb-0">
     <a
       href={chapter.href}
       className="group flex items-baseline gap-2.5 pb-2 border-b border-[#141413] hover:border-[#1a365d] no-underline"
@@ -143,7 +143,7 @@ const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
                       href={sub.href}
                       className="group flex items-baseline gap-2 py-[4px] text-[14px] text-[#52504c] hover:text-[#1a365d] no-underline"
                     >
-                      <span className="w-[3.2rem] text-[13px] font-medium text-[#66635e] group-hover:text-[#1a365d] tabular-nums shrink-0">
+                      <span className="w-[3.4rem] text-[14px] font-medium text-[#66635e] group-hover:text-[#1a365d] tabular-nums shrink-0">
                         {sub.code}
                       </span>
                       <span className="min-w-0 leading-[1.55] group-hover:underline underline-offset-4 decoration-[#1a365d]/50">
@@ -176,11 +176,11 @@ export const ReportCover: React.FC = () => {
 
           <dl className="flex flex-wrap items-end gap-x-10 gap-y-3 text-[14px] text-[#52504c] tabular-nums shrink-0 lg:text-right">
             <div>
-              <dt className="text-[13px] tracking-[0.06em] text-[#66635e] mb-1">统计周期</dt>
+              <dt className="text-[14px] tracking-[0.04em] text-[#66635e] mb-1">统计周期</dt>
               <dd className="font-semibold text-[#141413]">{FA.navTitle}</dd>
             </div>
             <div>
-              <dt className="text-[13px] tracking-[0.06em] text-[#66635e] mb-1">归档日期</dt>
+              <dt className="text-[14px] tracking-[0.04em] text-[#66635e] mb-1">归档日期</dt>
               <dd className="font-semibold text-[#141413]">{FA.reportDate}</dd>
             </div>
           </dl>
@@ -193,7 +193,7 @@ export const ReportCover: React.FC = () => {
           <h2 className="font-display text-[22px] sm:text-[26px] font-bold text-[#141413] tracking-[-0.015em]">
             目录
           </h2>
-          <span className="text-[13px] tracking-[0.04em] text-[#66635e]">
+          <span className="text-[14px] tracking-[0.04em] text-[#66635e]">
             共七章 · 26 年回顾与 27 年规划
           </span>
         </div>

@@ -284,7 +284,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
                 <th colSpan={3} className="py-2 px-1.5 text-center">彩金</th>
                 <th colSpan={3} className="py-2 px-1.5 text-center">软件</th>
               </tr>
-              <tr className="text-[#52504c] font-medium text-[13px]">
+              <tr className="text-[#52504c] font-medium text-[13.5px]">
                 <th className="px-1.5 py-1.5 text-right text-[#141413]">人数</th>
                 <th className="pl-1.5 pr-4 py-1.5 text-right text-[#141413]">占比</th>
 

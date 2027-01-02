@@ -265,8 +265,8 @@ const MatrixLegend: React.FC = () => (
       </span>
       <span>成熟</span>
     </span>
-    <span className="inline-flex items-center gap-1.5 text-[#45648e]">
-      <span className="inline-flex h-[18px] w-[18px] items-center justify-center bg-[#f6f8fb] border border-[#9cb0ca] text-[#45648e]">
+    <span className="inline-flex items-center gap-1.5 text-[#1a365d]">
+      <span className="inline-flex h-[18px] w-[18px] items-center justify-center bg-[#1a365d]/[0.06] border border-[#1a365d]/35 text-[#1a365d]">
         <CoverageStatusIcon status={1} size={13} />
       </span>
       <span>可优</span>
@@ -315,7 +315,7 @@ const renderStatusCell = (status: CoverageStatus, degree?: number, isPillar = fa
       <div
         title={label}
         aria-label={label}
-        className="h-full w-full bg-[#f6f8fb] border border-[#9cb0ca] text-[#45648e] flex items-center justify-center"
+        className="h-full w-full bg-[#1a365d]/[0.06] border border-[#1a365d]/35 text-[#1a365d] flex items-center justify-center"
       >
         <CoverageStatusIcon status={1} size={isPillar ? 24 : 18} />
       </div>
@@ -425,7 +425,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
             </span>
             <MatrixLegend />
           </div>
-          <ReportTableFrame scrollHint wide ariaLabel="云盾维度覆盖矩阵" className="border-t-[1.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413] py-4">
+          <ReportTableFrame scrollHint wide ariaLabel="云盾维度覆盖矩阵" className="border-t border-t-[#141413] border-b border-b-[#141413] py-4">
           <table className="w-full min-w-[1080px] border-collapse table-fixed tabular-nums">
             <colgroup>
               <col className="w-[92px]" />
@@ -440,7 +440,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
               ))}
             </colgroup>
             <thead>
-              <tr className="border-b-[1.5px] border-[#141413] bg-transparent">
+              <tr className="border-b border-[#141413] bg-transparent">
                 <th
                   className="report-sticky-col py-2.5 pl-0 pr-3 align-bottom text-left text-[14px] font-semibold text-[#52504c] border-r border-r-[#ebe8e1]"
                 >
@@ -452,7 +452,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                     key={col.key}
                     className="py-2.5 px-1 text-center"
                   >
-                    <div className="text-[13px] font-semibold text-[#66635e] leading-none whitespace-nowrap">
+                    <div className="text-[13.5px] font-semibold text-[#66635e] leading-none whitespace-nowrap">
                       {col.num}
                     </div>
                     <div className="text-[14px] font-bold text-[#141413] mt-1 leading-[1.45] whitespace-nowrap">
@@ -468,7 +468,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                     className="py-2.5 px-1 text-center"
                   >
                     <div
-                      className={`text-[13px] font-semibold leading-none whitespace-nowrap ${
+                      className={`text-[13.5px] font-semibold leading-none whitespace-nowrap ${
                         col.tag === "通用" ? "text-[#1a365d]" : "text-[#52504c]"
                       }`}
                     >

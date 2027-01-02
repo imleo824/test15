@@ -119,9 +119,9 @@ export const TgGovernanceSection: React.FC = () => {
       </div>
 
       {/* 横向层级台账：纯正出版级分层，呼应 6.3 四级优先级 */}
-      <div className="border-t-[1.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413] tabular-nums bg-[#fcfcfb]">
+      <div className="border-t border-t-[#141413] border-b border-b-[#141413] tabular-nums bg-[#fcfcfb]">
         {/* 轻量表头 */}
-        <div className="hidden lg:grid lg:grid-cols-[256px_minmax(0,1fr)] border-b-[1.5px] border-[#141413] text-[14px] font-bold text-[#141413]">
+        <div className="hidden lg:grid lg:grid-cols-[256px_minmax(0,1fr)] border-b border-[#141413] text-[14px] font-bold text-[#141413]">
           <div className="px-5 py-3.5 bg-[#faf9f6] border-r border-r-[#e5e1d8]">处理优先级</div>
           <div className="px-6 py-3.5 bg-[#fcfcfb] flex items-baseline justify-between gap-2">
             <span>对应业务与治理动作</span>
@@ -133,12 +133,12 @@ export const TgGovernanceSection: React.FC = () => {
 
         <div>
           {/* 第一 · 最优｜不应该存在（3 项） */}
-          <div className="grid grid-cols-1 lg:grid-cols-[256px_minmax(0,1fr)] bg-[#f4f7fa]/60">
-            <div className="px-5 py-5 flex lg:flex-col justify-between gap-2.5 border-b lg:border-b-0 lg:border-r border-[#d4dde8] bg-[#f4f7fa]">
+          <div className="grid grid-cols-1 lg:grid-cols-[256px_minmax(0,1fr)] bg-[#faf9f6]/65">
+            <div className="px-5 py-5 flex lg:flex-col justify-between gap-2.5 border-b lg:border-b-0 lg:border-r border-[#e5e1d8] bg-[#faf9f6]">
               <div className="space-y-1.5">
                 <div className="flex items-baseline gap-2 text-[14px]">
                   <span className="font-bold text-[#1a365d] tracking-[0.04em]">第一</span>
-                  <span className="text-[#9cb0ca]" aria-hidden="true">·</span>
+                  <span className="text-[#c7c4bc]" aria-hidden="true">·</span>
                   <span className="font-medium text-[#1a365d]">最优 · 做减法</span>
                 </div>
                 <div className="text-[19px] font-bold text-[#1a365d] pt-0.5 tracking-[-0.01em]">不应该存在</div>
@@ -151,7 +151,7 @@ export const TgGovernanceSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#d4dde8]">
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e5e1d8]">
               {cancelItems.map((item) => (
                 <div key={item.name} className="px-5 py-5 sm:px-6 space-y-2.5 flex flex-col justify-start">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
@@ -250,7 +250,7 @@ export const TgGovernanceSection: React.FC = () => {
           </div>
 
           {/* 第四 · 最差｜依赖人工（0 项） */}
-          <div className="grid grid-cols-1 lg:grid-cols-[256px_minmax(0,1fr)] border-t-[1.5px] [border-top-style:dashed] border-t-[#9c978d] bg-[#f5f3ef]">
+          <div className="grid grid-cols-1 lg:grid-cols-[256px_minmax(0,1fr)] border-t [border-top-style:dashed] border-t-[#9c978d] bg-[#f5f3ef]">
             <div className="px-5 py-5 flex lg:flex-col justify-between gap-2.5 border-b lg:border-b-0 lg:border-r border-[#e5e1d8] bg-[#f5f3ef]">
               <div className="space-y-1.5">
                 <div className="flex items-baseline gap-2 text-[14px]">
@@ -278,7 +278,7 @@ export const TgGovernanceSection: React.FC = () => {
         </div>
       </div>
 
-      <p className="text-[13px] text-[#66635e] leading-[1.68]">
+      <p className="text-[14px] text-[#66635e] leading-[1.68]">
         注：日常低敏咨询群已同步收紧入群与发言权限，仅作沟通、严禁传输敏感信息（待运营工单完成后配合切换）；高敏审核群涉单业务已全量按上表分流。
       </p>
     </div>
