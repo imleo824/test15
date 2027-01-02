@@ -30,7 +30,7 @@ import {
   type RechartsDotProps,
   type RechartsLabelProps,
 } from "./chartStyles";
-import { PLAN_2027, QUARTER_METRICS, TIMING_METRICS } from "./reportMetrics";
+import { PLAN_2027, QUARTER_25Q4, QUARTER_METRICS, QUALITY_METRICS, TIMING_METRICS } from "./reportMetrics";
 import { IbcsSpanCalloutSvg } from "./IbcsSpanCallout";
 
 
@@ -55,9 +55,10 @@ interface QuarterlyEffortDatum {
 
 
 const quarterlyManualErrorAmountData: QuarterlyErrorAmountDatum[] = [
+  { quarter: QUARTER_25Q4.quarter, subRange: "基线", amount: QUARTER_25Q4.manual.amountBw, tone: "actual" },
   { quarter: QUARTER_METRICS.q1.quarter, subRange: QUARTER_METRICS.q1.subRange, amount: QUARTER_METRICS.q1.manual.amountBw, tone: "baseline" },
   { quarter: QUARTER_METRICS.q2.quarter, subRange: QUARTER_METRICS.q2.subRange, amount: QUARTER_METRICS.q2.manual.amountBw, tone: "baseline" },
-  { quarter: QUARTER_METRICS.q3.quarter, subRange: QUARTER_METRICS.q3.subRange, amount: QUARTER_METRICS.q3.manual.amountBw, tone: "peak" },
+  { quarter: QUARTER_METRICS.q3.quarter, subRange: QUARTER_METRICS.q3.subRange, amount: QUARTER_METRICS.q3.manual.amountBw, tone: "baseline" },
   { quarter: QUARTER_METRICS.q4.quarter, subRange: QUARTER_METRICS.q4.subRange, amount: QUARTER_METRICS.q4.manual.amountBw, tone: "actual" },
   { quarter: "27 Q1", subRange: "规划", amount: PLAN_2027.manualAmountBw.q1, tone: "plan" },
   { quarter: "27 Q2", subRange: "规划", amount: PLAN_2027.manualAmountBw.q2, tone: "plan" },
@@ -66,6 +67,17 @@ const quarterlyManualErrorAmountData: QuarterlyErrorAmountDatum[] = [
 ];
 
 const quarterlyEffortData: QuarterlyEffortDatum[] = [
+  {
+    quarter: QUARTER_25Q4.quarter,
+    subRange: "基线",
+    volume: QUARTER_25Q4.manual.volumeWan,
+    volumeLabel: QUARTER_25Q4.manual.volumeLabel,
+    duration: null,
+    durationVal: null,
+    manualErrRateActual: QUARTER_25Q4.manual.rate,
+    manualErrRateTarget: null,
+    tone: "actual",
+  },
   {
     quarter: QUARTER_METRICS.q1.quarter,
     subRange: QUARTER_METRICS.q1.subRange,
@@ -97,7 +109,7 @@ const quarterlyEffortData: QuarterlyEffortDatum[] = [
     durationVal: TIMING_METRICS.manualQ3, // 9.15
     manualErrRateActual: QUARTER_METRICS.q3.manual.rate,
     manualErrRateTarget: null,
-    tone: "peak",
+    tone: "baseline",
   },
   {
     quarter: QUARTER_METRICS.q4.quarter,
@@ -180,7 +192,7 @@ const renderPlanAwareQuarterTick =
           x={0}
           y={16}
           textAnchor="middle"
-          fill={isPlan ? "#1a365d" : isActual ? "#141413" : "#52504c"}
+          fill={isActual || isPlan ? "#1a365d" : "#52504c"}
           fontSize={13}
           fontWeight={isActual || isPlan ? 700 : 500}
           fontFamily="var(--font-sans, sans-serif)"
@@ -192,9 +204,9 @@ const renderPlanAwareQuarterTick =
             x={0}
             y={33}
             textAnchor="middle"
-            fill={isPlan ? "#1a365d" : "#66635e"}
+            fill={isActual || isPlan ? "#1a365d" : "#66635e"}
             fontSize={13}
-            fontWeight={isPlan ? 600 : 400}
+            fontWeight={isActual || isPlan ? 600 : 400}
             fontFamily="var(--font-sans, sans-serif)"
           >
             {item.subRange}
@@ -205,7 +217,7 @@ const renderPlanAwareQuarterTick =
   };
 
 const createHatchedBarRenderer =
-  <T extends { tone?: "baseline" | "peak" | "actual" | "plan" }>(patternId: string) =>
+  <T extends { tone?: "baseline" | "peak" | "actual" | "plan"; quarter?: string }>(patternId: string) =>
   (props: RechartsBarShapeProps<T>) => {
     const { x, y, width, height, payload } = props;
     if (
@@ -220,6 +232,14 @@ const createHatchedBarRenderer =
 
     const tone = payload?.tone ?? "baseline";
     if (tone === "plan") {
+      if (payload?.quarter === "27 Q4") {
+        return (
+          <path
+            d={`M${x},${y + 2} Q${x},${y} ${x + 2},${y} L${x + width - 2},${y} Q${x + width},${y} ${x + width},${y + 2} L${x + width},${y + height} L${x},${y + height} Z`}
+            fill={ibcsColors.actual}
+          />
+        );
+      }
       return (
         <g>
           <rect
@@ -457,37 +477,53 @@ const EffortQuarterlyAnnotations: React.FC = () => {
       )}
 
       {(() => {
-        const q4ActualX = xScale("26 Q4", { position: "middle" });
-        const q4PlanXPos = xScale("27 Q4", { position: "middle" });
-        const y1Dot = yErrScale(0.768);
-        const y2Dot = yErrScale(0.300);
+        const x25 = xScale("25 Q4", { position: "middle" });
+        const x26 = xScale("26 Q4", { position: "middle" });
+        const x27 = xScale("27 Q4", { position: "middle" });
+        const y25Dot = yErrScale(QUALITY_METRICS.manualRateBaseline25Q4);
+        const y26Dot = yErrScale(QUALITY_METRICS.manualRateQ4);
+        const y27Dot = yErrScale(PLAN_2027.manualRatePct.q4);
         if (
-          q4ActualX === undefined ||
-          q4PlanXPos === undefined ||
-          y1Dot === undefined ||
-          y2Dot === undefined
+          x25 === undefined ||
+          x26 === undefined ||
+          x27 === undefined ||
+          y25Dot === undefined ||
+          y26Dot === undefined ||
+          y27Dot === undefined
         ) {
           return null;
         }
-        const railY = Math.max(18, Math.min(y1Dot, y2Dot) - 56);
+        const railY = 18;
         return (
-          <IbcsSpanCalloutSvg
-            x1={q4ActualX}
-            y1={Math.max(railY + 8, y1Dot - 26)}
-            x2={q4PlanXPos}
-            y2={Math.max(railY + 10, y2Dot - 26)}
-            railY={railY}
-            label="较 26 Q4 -60.9%（-0.468%）"
-            color="#1a365d"
-            fontSize={13}
-          />
+          <g>
+            <IbcsSpanCalloutSvg
+              x1={x25}
+              y1={Math.max(railY + 8, y25Dot - 28)}
+              x2={x26 - 4}
+              y2={Math.max(railY + 10, y26Dot - 26)}
+              railY={railY}
+              label={`较 25 Q4 ${QUALITY_METRICS.manualRatePctVs25Q4}（${QUALITY_METRICS.manualRateDeltaVs25Q4}%）`}
+              color="#1a365d"
+              fontSize={12.5}
+            />
+            <IbcsSpanCalloutSvg
+              x1={x26 + 4}
+              y1={Math.max(railY + 8, y26Dot - 26)}
+              x2={x27}
+              y2={Math.max(railY + 10, y27Dot - 26)}
+              railY={railY}
+              label="较 26 Q4 -60.9%（-0.468%）"
+              color="#1a365d"
+              fontSize={12.5}
+            />
+          </g>
         );
       })()}
     </g>
   );
 };
 
-/** 26 Q4 → 27 Q4 人工质检金额跨度变幅尺 */
+/** 25 Q4 → 26 Q4 & 26 Q4 → 27 Q4 人工质检金额跨度变幅尺 */
 const ManualErrorAmountSpanCallout: React.FC = () => {
   const plotArea = usePlotArea();
   const xScale = useXAxisScale();
@@ -495,27 +531,48 @@ const ManualErrorAmountSpanCallout: React.FC = () => {
 
   if (!plotArea || !xScale || !yScale) return null;
 
-  const x1 = xScale("26 Q4", { position: "middle" });
-  const x2 = xScale("27 Q4", { position: "middle" });
-  const y1Bar = yScale(5.61);
-  const y2Bar = yScale(1.80);
+  const x25 = xScale("25 Q4", { position: "middle" });
+  const x26 = xScale("26 Q4", { position: "middle" });
+  const x27 = xScale("27 Q4", { position: "middle" });
+  const y25Bar = yScale(QUALITY_METRICS.manualAmountBaseline25Q4);
+  const y26Bar = yScale(QUALITY_METRICS.manualAmountQ4);
+  const y27Bar = yScale(PLAN_2027.manualAmountBw.q4);
 
-  if (x1 === undefined || x2 === undefined || y1Bar === undefined || y2Bar === undefined) {
+  if (
+    x25 === undefined ||
+    x26 === undefined ||
+    x27 === undefined ||
+    y25Bar === undefined ||
+    y26Bar === undefined ||
+    y27Bar === undefined
+  ) {
     return null;
   }
 
-  const railY = Math.max(16, Math.min(y1Bar, y2Bar) - 62);
+  const railY = 18;
   return (
-    <IbcsSpanCalloutSvg
-      x1={x1}
-      y1={Math.max(railY + 8, y1Bar - 24)}
-      x2={x2}
-      y2={Math.max(railY + 10, y2Bar - 24)}
-      railY={railY}
-      label="较 26 Q4 -67.9%（-3.81 bw）"
-      color="#1a365d"
-      fontSize={13}
-    />
+    <g>
+      <IbcsSpanCalloutSvg
+        x1={x25}
+        y1={Math.max(railY + 8, y25Bar - 26)}
+        x2={x26 - 4}
+        y2={Math.max(railY + 10, y26Bar - 24)}
+        railY={railY}
+        label={`较 25 Q4 ${QUALITY_METRICS.manualAmountPctVs25Q4}（${QUALITY_METRICS.manualAmountDeltaVs25Q4} bw）`}
+        color="#1a365d"
+        fontSize={12.5}
+      />
+      <IbcsSpanCalloutSvg
+        x1={x26 + 4}
+        y1={Math.max(railY + 8, y26Bar - 24)}
+        x2={x27}
+        y2={Math.max(railY + 10, y27Bar - 24)}
+        railY={railY}
+        label="较 26 Q4 -67.9%（-3.81 bw）"
+        color="#1a365d"
+        fontSize={12.5}
+      />
+    </g>
   );
 };
 
@@ -589,8 +646,8 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart
                 data={quarterlyEffortData}
-                barCategoryGap="22%"
-                margin={{ top: 48, right: 56, left: 6, bottom: 20 }}
+                barCategoryGap="18%"
+                margin={{ top: 56, right: 56, left: 6, bottom: 20 }}
               >
                 <defs>
                   <pattern
@@ -650,7 +707,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                   yAxisId="err"
                   orientation="right"
                   hide
-                  domain={[-2.1, 1.28]}
+                  domain={[-2.1, 1.34]}
                   ticks={[0.3, 0.7, 1.1]}
                   allowDataOverflow
                 />
@@ -689,7 +746,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                           <span className="font-semibold text-[#52504c]">
                             {row.durationVal !== null
                               ? `${row.duration}（${row.durationVal.toFixed(2)} 分）`
-                              : row.duration}
+                              : (row.duration ?? "暂无记录")}
                           </span>
                         </div>
                         {errVal !== null && (
@@ -979,8 +1036,8 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={quarterlyManualErrorAmountData}
-                barCategoryGap="22%"
-                margin={{ top: 36, right: 56, left: 6, bottom: 20 }}
+                barCategoryGap="18%"
+                margin={{ top: 52, right: 56, left: 6, bottom: 20 }}
               >
                 <defs>
                   <pattern
@@ -1015,7 +1072,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                 />
                 <YAxis
                   width={50}
-                  domain={[0, 15]}
+                  domain={[0, 17]}
                   ticks={[0, 5, 10, 15]}
                   tick={{ ...chartAxisTick, fontSize: 13, fontFamily: "var(--font-sans, sans-serif)" }}
                   tickFormatter={(val) => `${Number(val).toFixed(0)}`}
@@ -1078,7 +1135,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
 
         <p className="text-[14px] text-[#66635e] leading-[1.68] border-t border-[#ebe8e1] pt-3">
           {highlightNumbers(
-            `注：近期人工质检订单率 [[${PLAN_2027.recentActual.manualRatePct.toFixed(3)}%]] 取 12 月最新实绩；27 Q1–Q3 人工单量柱高仅示意[[下降趋势]]，27 Q4 目标控制在 [[< ${PLAN_2027.manualVolumeQ4CapWan}w]]；人工时长目标保持 [[< ${PLAN_2027.manualDurationCapMin} 分]]；人工质检订单率目标按 ${PLAN_2027.manualRatePct.q1.toFixed(3)}% → ${PLAN_2027.manualRatePct.q2.toFixed(3)}% → ${PLAN_2027.manualRatePct.q3.toFixed(3)}% → [[${PLAN_2027.manualRatePct.q4.toFixed(3)}%]]，人工质检金额目标按 ${PLAN_2027.manualAmountBw.q1.toFixed(2)} → ${PLAN_2027.manualAmountBw.q2.toFixed(2)} → ${PLAN_2027.manualAmountBw.q3.toFixed(2)} → [[${PLAN_2027.manualAmountBw.q4.toFixed(2)} bw/季]]（对齐 2027 年规划指标总览表）。`
+            `注：图表已纳入 [[25 Q4]] 基线节点（10–12 月汇总，人工时长暂无记录故自 26 Q1 起绘）；近期人工质检订单率 [[${PLAN_2027.recentActual.manualRatePct.toFixed(3)}%]] 取 12 月最新实绩；27 Q1–Q3 人工单量柱高仅示意[[下降趋势]]，27 Q4 目标控制在 [[< ${PLAN_2027.manualVolumeQ4CapWan}w]]；人工时长目标保持 [[< ${PLAN_2027.manualDurationCapMin} 分]]；人工质检订单率目标按 ${PLAN_2027.manualRatePct.q1.toFixed(3)}% → ${PLAN_2027.manualRatePct.q2.toFixed(3)}% → ${PLAN_2027.manualRatePct.q3.toFixed(3)}% → [[${PLAN_2027.manualRatePct.q4.toFixed(3)}%]]，人工质检金额目标按 ${PLAN_2027.manualAmountBw.q1.toFixed(2)} → ${PLAN_2027.manualAmountBw.q2.toFixed(2)} → ${PLAN_2027.manualAmountBw.q3.toFixed(2)} → [[${PLAN_2027.manualAmountBw.q4.toFixed(2)} bw/季]]（对齐 2027 年规划指标总览表）。`
           )}
         </p>
       </div>

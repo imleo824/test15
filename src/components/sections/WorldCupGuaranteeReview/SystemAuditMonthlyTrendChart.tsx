@@ -29,7 +29,7 @@ import {
   type RechartsDotProps,
   type RechartsLabelProps,
 } from "./chartStyles";
-import { PLAN_2027, QUARTER_METRICS, QUALITY_METRICS, SYSTEM_RELEASE } from "./reportMetrics";
+import { PLAN_2027, QUARTER_25Q4, QUARTER_METRICS, QUALITY_METRICS, SYSTEM_RELEASE } from "./reportMetrics";
 import { IbcsSpanCalloutSvg } from "./IbcsSpanCallout";
 
 interface TrendPoint {
@@ -48,6 +48,20 @@ interface TrendPoint {
 }
 
 const trendData: TrendPoint[] = [
+  {
+    period: QUARTER_25Q4.quarter,
+    periodLabel: QUARTER_25Q4.quarter,
+    subRange: "基线",
+    autoRate: QUARTER_25Q4.sysSharePct,
+    autoRateLabel: QUARTER_25Q4.sysShareLabel,
+    autoTrendActual: QUARTER_25Q4.sysSharePct,
+    autoTrendTarget: null,
+    errorRateActual: QUARTER_25Q4.system.rate,
+    errorRateActualLabel: QUARTER_25Q4.system.rateLabel,
+    errorRateTarget: null,
+    errorRateTargetLabel: null,
+    tone: "q4",
+  },
   {
     period: QUARTER_METRICS.q1.quarter,
     periodLabel: QUARTER_METRICS.q1.quarter,
@@ -170,6 +184,7 @@ interface SystemErrorAmountDatum {
 }
 
 const quarterlySystemErrorAmountData: SystemErrorAmountDatum[] = [
+  { quarter: QUARTER_25Q4.quarter, subRange: "基线", amount: QUARTER_25Q4.system.amountBw, tone: "q4" },
   { quarter: QUARTER_METRICS.q1.quarter, subRange: QUARTER_METRICS.q1.subRange, amount: QUARTER_METRICS.q1.system.amountBw, tone: "baseline" },
   { quarter: QUARTER_METRICS.q2.quarter, subRange: QUARTER_METRICS.q2.subRange, amount: QUARTER_METRICS.q2.system.amountBw, tone: "baseline" },
   { quarter: QUARTER_METRICS.q3.quarter, subRange: QUARTER_METRICS.q3.subRange, amount: QUARTER_METRICS.q3.system.amountBw, tone: "baseline" },
@@ -203,6 +218,14 @@ const renderCustomBar = (props: RechartsBarShapeProps<TrendPoint>) => {
 
   const tone: TrendPoint["tone"] = payload?.tone ?? "baseline";
   if (tone === "plan") {
+    if (payload?.period === "27 Q4") {
+      return (
+        <path
+          d={`M${x},${y + 2} Q${x},${y} ${x + 2},${y} L${x + width - 2},${y} Q${x + width},${y} ${x + width},${y + 2} L${x + width},${y + height} L${x},${y + height} Z`}
+          fill={RECENT_BAR_COLOR}
+        />
+      );
+    }
     return (
       <g>
         <rect
@@ -243,6 +266,14 @@ const renderSysErrorAmountBar = (props: RechartsBarShapeProps<SystemErrorAmountD
 
   const tone = payload?.tone ?? "baseline";
   if (tone === "plan") {
+    if (payload?.quarter === "27 Q4") {
+      return (
+        <path
+          d={`M${x},${y + 2} Q${x},${y} ${x + 2},${y} L${x + width - 2},${y} Q${x + width},${y} ${x + width},${y + 2} L${x + width},${y + height} L${x},${y + height} Z`}
+          fill={RECENT_BAR_COLOR}
+        />
+      );
+    }
     return (
       <g>
         <rect
@@ -296,7 +327,7 @@ const SysErrorAmountPlanBackdrop: React.FC = () => {
   );
 };
 
-/** 26 Q4 → 27 Q4 系统质检订单率跨度变幅尺 */
+/** 25 Q4 → 26 Q4 & 26 Q4 → 27 Q4 系统质检订单率跨度变幅尺 */
 const SystemErrorRateSpanCallout: React.FC = () => {
   const plotArea = usePlotArea();
   const xScale = useXAxisScale();
@@ -304,31 +335,52 @@ const SystemErrorRateSpanCallout: React.FC = () => {
 
   if (!plotArea || !xScale || !yScale) return null;
 
-  const x1 = xScale("26 Q4", { position: "middle" });
-  const x2 = xScale("27 Q4", { position: "middle" });
-  const y1Dot = yScale(QUALITY_METRICS.sysRateQ4);
-  const y2Dot = yScale(0.035);
+  const x25 = xScale("25 Q4", { position: "middle" });
+  const x26 = xScale("26 Q4", { position: "middle" });
+  const x27 = xScale("27 Q4", { position: "middle" });
+  const y25Dot = yScale(QUALITY_METRICS.sysRateBaseline25Q4);
+  const y26Dot = yScale(QUALITY_METRICS.sysRateQ4);
+  const y27Dot = yScale(0.035);
 
-  if (x1 === undefined || x2 === undefined || y1Dot === undefined || y2Dot === undefined) {
+  if (
+    x25 === undefined ||
+    x26 === undefined ||
+    x27 === undefined ||
+    y25Dot === undefined ||
+    y26Dot === undefined ||
+    y27Dot === undefined
+  ) {
     return null;
   }
 
-  const railY = Math.max(plotArea.y + 18, Math.min(y1Dot, y2Dot) - 62);
+  const railY = 18;
   return (
-    <IbcsSpanCalloutSvg
-      x1={x1}
-      y1={Math.max(railY + 8, y1Dot - 26)}
-      x2={x2}
-      y2={Math.max(railY + 10, y2Dot - 26)}
-      railY={railY}
-      label="较 26 Q4 -43.5%（-0.027%）"
-      color="#1a365d"
-      fontSize={13}
-    />
+    <g>
+      <IbcsSpanCalloutSvg
+        x1={x25}
+        y1={Math.max(railY + 8, y25Dot - 28)}
+        x2={x26 - 4}
+        y2={Math.max(railY + 10, y26Dot - 26)}
+        railY={railY}
+        label={`较 25 Q4 ${QUALITY_METRICS.sysRatePctVs25Q4}（${QUALITY_METRICS.sysRateDeltaVs25Q4}%）`}
+        color="#1a365d"
+        fontSize={12.5}
+      />
+      <IbcsSpanCalloutSvg
+        x1={x26 + 4}
+        y1={Math.max(railY + 8, y26Dot - 26)}
+        x2={x27}
+        y2={Math.max(railY + 10, y27Dot - 26)}
+        railY={railY}
+        label="较 26 Q4 -43.5%（-0.027%）"
+        color="#1a365d"
+        fontSize={12.5}
+      />
+    </g>
   );
 };
 
-/** 26 Q4 → 27 Q4 系统质检金额跨度变幅尺 */
+/** 25 Q4 → 26 Q4 & 26 Q4 → 27 Q4 系统质检金额跨度变幅尺 */
 const SystemErrorAmountSpanCallout: React.FC = () => {
   const plotArea = usePlotArea();
   const xScale = useXAxisScale();
@@ -336,27 +388,48 @@ const SystemErrorAmountSpanCallout: React.FC = () => {
 
   if (!plotArea || !xScale || !yScale) return null;
 
-  const x1 = xScale("26 Q4", { position: "middle" });
-  const x2 = xScale("27 Q4", { position: "middle" });
-  const y1Bar = yScale(1.71);
-  const y2Bar = yScale(1.20);
+  const x25 = xScale("25 Q4", { position: "middle" });
+  const x26 = xScale("26 Q4", { position: "middle" });
+  const x27 = xScale("27 Q4", { position: "middle" });
+  const y25Bar = yScale(QUALITY_METRICS.sysAmountBaseline25Q4);
+  const y26Bar = yScale(QUALITY_METRICS.sysAmountQ4);
+  const y27Bar = yScale(PLAN_2027.sysAmountBw.q4);
 
-  if (x1 === undefined || x2 === undefined || y1Bar === undefined || y2Bar === undefined) {
+  if (
+    x25 === undefined ||
+    x26 === undefined ||
+    x27 === undefined ||
+    y25Bar === undefined ||
+    y26Bar === undefined ||
+    y27Bar === undefined
+  ) {
     return null;
   }
 
-  const railY = Math.max(18, Math.min(y1Bar, y2Bar) - 60);
+  const railY = 18;
   return (
-    <IbcsSpanCalloutSvg
-      x1={x1}
-      y1={Math.max(railY + 8, y1Bar - 26)}
-      x2={x2}
-      y2={Math.max(railY + 10, y2Bar - 26)}
-      railY={railY}
-      label="较 26 Q4 -29.8%（-0.51 bw）"
-      color="#1a365d"
-      fontSize={13}
-    />
+    <g>
+      <IbcsSpanCalloutSvg
+        x1={x25}
+        y1={Math.max(railY + 8, y25Bar - 26)}
+        x2={x26 - 4}
+        y2={Math.max(railY + 10, y26Bar - 26)}
+        railY={railY}
+        label={`较 25 Q4 ${QUALITY_METRICS.sysAmountPctVs25Q4}（${QUALITY_METRICS.sysAmountDeltaVs25Q4} bw）`}
+        color="#1a365d"
+        fontSize={12.5}
+      />
+      <IbcsSpanCalloutSvg
+        x1={x26 + 4}
+        y1={Math.max(railY + 8, y26Bar - 26)}
+        x2={x27}
+        y2={Math.max(railY + 10, y27Bar - 26)}
+        railY={railY}
+        label="较 26 Q4 -29.8%（-0.51 bw）"
+        color="#1a365d"
+        fontSize={12.5}
+      />
+    </g>
   );
 };
 
@@ -370,7 +443,7 @@ const renderSysErrorAmountTick = ({ x, y, payload }: RechartsAxisTickProps) => {
         x={0}
         y={16}
         textAnchor="middle"
-        fill={isPlan ? "#1a365d" : isQ4 ? "#141413" : "#52504c"}
+        fill={isQ4 || isPlan ? "#1a365d" : "#52504c"}
         fontSize={13}
         fontWeight={isQ4 || isPlan ? 700 : 500}
         fontFamily="var(--font-sans, sans-serif)"
@@ -382,9 +455,9 @@ const renderSysErrorAmountTick = ({ x, y, payload }: RechartsAxisTickProps) => {
           x={0}
           y={33}
           textAnchor="middle"
-          fill={isPlan ? "#1a365d" : "#66635e"}
+          fill={isQ4 || isPlan ? "#1a365d" : "#66635e"}
           fontSize={13}
-          fontWeight={isPlan ? 600 : 400}
+          fontWeight={isQ4 || isPlan ? 600 : 400}
           fontFamily="var(--font-sans, sans-serif)"
         >
           {item.subRange}
@@ -600,7 +673,7 @@ const renderCustomXAxisTick = ({ x, y, payload }: RechartsAxisTickProps) => {
         x={0}
         y={16}
         textAnchor="middle"
-        fill={isPlan ? "#1a365d" : isLatest || isQ4 ? "#141413" : "#52504c"}
+        fill={isQ4 || isPlan ? "#1a365d" : isLatest ? "#141413" : "#52504c"}
         fontSize={13}
         fontWeight={isLatest || isQ4 || isPlan ? 700 : 500}
         fontFamily="var(--font-sans, sans-serif)"
@@ -612,9 +685,9 @@ const renderCustomXAxisTick = ({ x, y, payload }: RechartsAxisTickProps) => {
           x={0}
           y={33}
           textAnchor="middle"
-          fill={isPlan || isLatest ? "#1a365d" : "#66635e"}
+          fill={isQ4 || isPlan || isLatest ? "#1a365d" : "#66635e"}
           fontSize={13}
-          fontWeight={isPlan || isLatest ? 600 : 400}
+          fontWeight={isQ4 || isPlan || isLatest ? 600 : 400}
           fontFamily="var(--font-sans, sans-serif)"
         >
           {item.subRange}
@@ -630,7 +703,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
       title="系统比例、质检订单率"
       bodyHeight="h-auto"
       footnote={highlightNumbers(
-        `注：系统差错属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 [[40%]]；27 Q1–Q3 直出规划增量（${SYSTEM_RELEASE.q1DeltaPct} / ${SYSTEM_RELEASE.q2DeltaPct} / ${SYSTEM_RELEASE.q3DeltaPct}）以近期实绩 [[${SYSTEM_RELEASE.currentPct}]] 为对比基线（较 26 Q4 实绩 ${QUARTER_METRICS.q4.sysShareLabel} 分别 +${(PLAN_2027.autoReleasePct.q1 - QUARTER_METRICS.q4.sysSharePct).toFixed(1)}% / +${(PLAN_2027.autoReleasePct.q2 - QUARTER_METRICS.q4.sysSharePct).toFixed(1)}% / +${(PLAN_2027.autoReleasePct.q3 - QUARTER_METRICS.q4.sysSharePct).toFixed(1)}%）；27 Q1–Q4 系统质检订单率目标按 < ${SYSTEM_RELEASE.q1SysErrPct} → < ${SYSTEM_RELEASE.q2SysErrPct} → < ${SYSTEM_RELEASE.q3SysErrPct} → [[< ${SYSTEM_RELEASE.q4SysErrPct}]]，系统质检金额目标按 < ${PLAN_2027.sysAmountBw.q1.toFixed(2)} → < ${PLAN_2027.sysAmountBw.q2.toFixed(2)} → < ${PLAN_2027.sysAmountBw.q3.toFixed(2)} → [[< ${PLAN_2027.sysAmountBw.q4.toFixed(2)} bw/季]]（对齐 2027 年规划指标总览表）。`
+        `注：图表已纳入 [[25 Q4]] 基线节点（10–12 月汇总）；系统差错属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 [[40%]]；27 Q1–Q3 直出规划增量（${SYSTEM_RELEASE.q1DeltaPct} / ${SYSTEM_RELEASE.q2DeltaPct} / ${SYSTEM_RELEASE.q3DeltaPct}）以近期实绩 [[${SYSTEM_RELEASE.currentPct}]] 为对比基线（较 26 Q4 实绩 ${QUARTER_METRICS.q4.sysShareLabel} 分别 +${(PLAN_2027.autoReleasePct.q1 - QUARTER_METRICS.q4.sysSharePct).toFixed(1)}% / +${(PLAN_2027.autoReleasePct.q2 - QUARTER_METRICS.q4.sysSharePct).toFixed(1)}% / +${(PLAN_2027.autoReleasePct.q3 - QUARTER_METRICS.q4.sysSharePct).toFixed(1)}%）；27 Q1–Q4 系统质检订单率目标按 < ${SYSTEM_RELEASE.q1SysErrPct} → < ${SYSTEM_RELEASE.q2SysErrPct} → < ${SYSTEM_RELEASE.q3SysErrPct} → [[< ${SYSTEM_RELEASE.q4SysErrPct}]]，系统质检金额目标按 < ${PLAN_2027.sysAmountBw.q1.toFixed(2)} → < ${PLAN_2027.sysAmountBw.q2.toFixed(2)} → < ${PLAN_2027.sysAmountBw.q3.toFixed(2)} → [[< ${PLAN_2027.sysAmountBw.q4.toFixed(2)} bw/季]]（对齐 2027 年规划指标总览表）。`
       )}
     >
       <div className="space-y-4">
@@ -776,8 +849,8 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart
               data={trendData}
-              barCategoryGap="16%"
-              margin={{ top: 40, right: 18, left: 10, bottom: 18 }}
+              barCategoryGap="14%"
+              margin={{ top: 56, right: 18, left: 10, bottom: 18 }}
             >
               <defs>
                 <pattern
@@ -820,8 +893,8 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 tickLine={false}
                 tick={{ ...chartAxisTick, fill: "#141413", fontSize: 13, fontWeight: 600, fontFamily: "var(--font-sans, sans-serif)" }}
                 tickFormatter={(val) => `${Number(val).toFixed(2)}%`}
-                domain={[-0.35, 0.25]}
-                ticks={[0, 0.05, 0.10, 0.15, 0.20, 0.25]}
+                domain={[-0.45, 0.35]}
+                ticks={[0, 0.10, 0.20, 0.30]}
               />
 
               <Tooltip
@@ -1001,8 +1074,8 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={quarterlySystemErrorAmountData}
-                barCategoryGap="16%"
-                margin={{ top: 36, right: 18, left: 10, bottom: 18 }}
+                barCategoryGap="14%"
+                margin={{ top: 52, right: 18, left: 10, bottom: 18 }}
               >
                 <defs>
                   <pattern
@@ -1037,8 +1110,8 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 <YAxis
                   yAxisId="left"
                   width={52}
-                  domain={[0, 3.6]}
-                  ticks={[0, 1, 2, 3]}
+                  domain={[0, 4.8]}
+                  ticks={[0, 1, 2, 3, 4]}
                   tick={{ ...chartAxisTick, fontSize: 13, fontFamily: "var(--font-sans, sans-serif)" }}
                   tickFormatter={(val) => `${Number(val).toFixed(0)}`}
                   axisLine={false}

@@ -29,8 +29,8 @@ const waterfallSteps: WaterfallStep[] = [
     start: 0,
     end: HEADCOUNT.baseline25Q4,
     deltaText: `${HEADCOUNT.baseline25Q4}`,
-    fill: "#52504c",
-    labelColor: "#52504c",
+    fill: "#1a365d",
+    labelColor: "#1a365d",
     isTotal: true,
   },
   {
@@ -366,7 +366,7 @@ const HeadcountWaterfallChart: React.FC = () => {
               x={centerX}
               y={chartBottom + 19}
               textAnchor="middle"
-              fill={step.isTotal ? "#141413" : "#52504c"}
+              fill={step.key === "25q4" || step.key === "q4" ? "#1a365d" : step.isTotal ? "#141413" : "#52504c"}
               fontSize={13}
               fontWeight={step.isTotal ? 700 : 600}
               fontFamily="var(--font-sans, sans-serif)"

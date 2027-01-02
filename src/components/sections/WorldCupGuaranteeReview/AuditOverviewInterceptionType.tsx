@@ -41,7 +41,7 @@ interface QuarterlyAmountItem {
 const QUARTERLY_INTERCEPTION_AMOUNT: QuarterlyAmountItem[] = [
   { quarter: "26 Q1", amount: 2.410, note: "", tone: "baseline" },
   { quarter: "26 Q2", amount: 2.724, note: "", tone: "baseline" },
-  { quarter: "26 Q3", amount: 2.977, note: "世界杯", tone: "peak" },
+  { quarter: "26 Q3", amount: 2.977, note: "世界杯", tone: "baseline" },
   { quarter: "26 Q4", amount: 2.476, note: "", tone: "actual" },
 ];
 
@@ -372,7 +372,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       {/* 整合视图：上行「01 季度拦截金额 | 02 拦截金额构成」，下行全宽「03 各站点拦截金额分布」（同比例双列各 5 站） */}
       <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] bg-[#fcfcfb] tabular-nums divide-y divide-[#ebe8e1]">
         {/* 上行：总量趋势 + 四大域构成 */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch">
           {/* 01 季度拦截金额（26 Q1–Q4） */}
           <div className="min-w-0 py-5 lg:pr-8 flex flex-col gap-4">
             <div className="min-h-[30px] pb-2.5 border-b border-[#ebe8e1] flex flex-wrap items-center justify-between gap-2">
@@ -520,10 +520,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
             <div className="flex items-baseline gap-2">
               <span className="text-[14px] font-semibold text-[#1a365d]">03</span>
               <h5 className="report-exhibit-title">各站点拦截金额分布</h5>
-            </div>
-            <span className="text-[14px] text-[#66635e]">
-              Q3 实绩 · 金额 / 占比 / 较 Q2 增量 · <span className="font-semibold text-[#1a365d]">Top 3 集中度 58.87%</span>
-            </span>
+            </div>        
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-5 lg:gap-y-0 lg:gap-x-10 items-start">
