@@ -61,9 +61,9 @@ const riskObservationRows: RiskObservationRow[] = [
     dimensionTitle: "收入",
     accentGroup: false,
     subDimension: "04 平台老 · 多账号",
-    subTag: "体系内循环",
+    subTag: "多站循环",
     observation:
-      "日常审核中常见老客在多站点间**反复开号、跨站领优惠**，部分涉及套利。",
+      "日常审核中常见老客在多站点间**反复开号、跨站领优惠**，这个比例较高，部分涉及套利。",
     potentialImpact:
       "此类流转**对集团净新增收入具有不确定性**，同时重复消耗活动预算与业绩成本，并增加审核负荷。",
   },
@@ -139,7 +139,7 @@ const relayStations = [
     fill: "#f5f3ef",
     stroke: "#78736a",
     textColor: "#141413",
-    problemTitle: "表面合理但易衍生人工配套",
+    problemTitle: "易衍生多人工配套",
     problem: "叠加例外与人工兜底后，需多层岗位协同承接。",
     accent: false,
   },
@@ -234,13 +234,9 @@ interface DiscussionQuestionItem {
   code: string;
   topic: string;
   question: string;
-  examples?: DiscussionExample[];
-  manualStatus?: {
-    label: string;
-    items: { name: string; detail: string }[];
-    remarkLabel: string;
-    remark: string;
-  };
+  beforeLabel?: string;
+  afterLabel?: string;
+  examples: DiscussionExample[];
   tone: "best" | "system" | "workflow" | "fallback";
 }
 
@@ -252,12 +248,12 @@ const discussionQuestions: DiscussionQuestionItem[] = [
     examples: [
       {
         outcome: "流程取消",
-        before: "核实款项是否真实到账，需由风控跨部门找财务**人工逐笔确认**。",
+        before: "核实是否真实到账，需由风控跨岗找财务**人工逐笔确认**。",
         after: "已由支付系统**自动对账**覆盖，取消跨部门二次人工确认。",
       },
       {
         outcome: "流程取消",
-        before: "大额额度代存，需由风控转交运营、再由运营向代理**逐层核实**。",
+        before: "大额额度代存，需风控转运营、再向代理**逐层拉群核实**。",
         after: "核对责任前移至入款前完成，**免除下游多环节拉群核验**。",
       },
     ],
@@ -270,12 +266,12 @@ const discussionQuestions: DiscussionQuestionItem[] = [
     examples: [
       {
         outcome: "系统替代",
-        before: "扣款需风控**人工发群**，下分组等待申请、测算后再手工录入执行。",
+        before: "扣款需风控**发群**，下分组等申请、测算后再手工录入执行。",
         after: "已改为**系统自动处理**，替代人工传话、测算与手工录入。",
       },
       {
         outcome: "系统替代",
-        before: "体育内嵌玩非体育输光后**未自动解锁**，产生大量人工解锁申请。",
+        before: "体育内嵌非体育输光**未自动解锁**，致大量人工解锁申请。",
         after: "系统识别输光后**自动解锁**，压降约 **15%–20%** 无效单。",
       },
     ],
@@ -288,12 +284,12 @@ const discussionQuestions: DiscussionQuestionItem[] = [
     examples: [
       {
         outcome: "工单流转",
-        before: "红利、上标下标与会员禁用等高敏操作，原先靠**外部群聊反复报单**与口头核对。",
-        after: "已全部转入**后台工单分级审批**，通过后自动执行并 **100% 留痕**。",
+        before: "红利、上标下标与禁用，原靠**外部群聊报单**与口头核对。",
+        after: "已转入**后台工单分级审批**，通过后自动执行并 **100% 留痕**。",
       },
       {
         outcome: "工单流转",
-        before: "实名资料审核与出款复审，原先需跨岗**群内传图传递**与人工盯办。",
+        before: "实名审核与出款复审，原需跨岗**群内传图**与人工盯办。",
         after: "统一走**后台工单流转**并自动标红高危备注，替代群聊传递。",
       },
     ],
@@ -303,21 +299,20 @@ const discussionQuestions: DiscussionQuestionItem[] = [
     code: "04",
     topic: "依赖人工",
     question: "前三级暂无法覆盖时怎么处置？",
-    manualStatus: {
-      label: "现状",
-      items: [
-        {
-          name: "风控扣款",
-          detail: "决定**是否扣款**及**扣多少**，当前仍需人工综合判断并操作。",
-        },
-        {
-          name: "账号禁用",
-          detail: "决定**要不要禁用**，具体处置操作当前仍依赖人工执行。",
-        },
-      ],
-      remarkLabel: "备注",
-      remark: "**目标也是要通过系统完成**，只是阶段性还做不到，但**一定要做到系统处理**。",
-    },
+    beforeLabel: "现状",
+    afterLabel: "目标",
+    examples: [
+      {
+        outcome: "风控扣款",
+        before: "**风控扣款**：是否扣款及扣多少，目前仍需人工判断并操作。",
+        after: "通过**系统自动测算扣款**，阶段性未做到但一定要落地。",
+      },
+      {
+        outcome: "账号禁用",
+        before: "**账号禁用**：是否禁用及处置，目前仍依赖人工判断并执行。",
+        after: "通过**系统自动判定禁用**，阶段性未做到但一定要落地。",
+      },
+    ],
     tone: "fallback",
   },
 ];
@@ -358,7 +353,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                 </span>
                 <span className="text-[20px] font-medium text-[#1a365d] px-0.5">−</span>
                 <span className="text-[20px] sm:text-[22px] font-bold tracking-[-0.015em] text-[#1a365d] whitespace-nowrap">
-                  经营损失
+                  损失
                 </span>
               </div>
             </div>
@@ -473,7 +468,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
             {mobileRiskGroups.map((group) => (
               <div
                 key={group.groupId}
-                className={`border-t-[2px] border-b px-5 py-5 space-y-4 ${
+                className={`border-t border-b px-5 py-5 space-y-4 ${
                   group.accent
                     ? "bg-[#f4f7fa] border-t-[#1a365d] border-b-[#d4dde8]"
                     : "bg-[#faf9f6] border-t-[#141413] border-b-[#e5e1d8]"
@@ -561,7 +556,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
         {/* 切入方向引论带：顶部精炼墨色细线 ＋ 三列核心论据卡 */}
         <div className="bg-[#fcfcfb]">
           <div className="pt-2 pb-6 sm:pt-3 sm:pb-8 space-y-8">
-            <div className="bg-[#f6f8fb] border-l-[1.5px] border-l-[#9cb0ca] pl-5 pr-4 py-4 space-y-3">
+            <div className="bg-[#f4f7fa] border-l-[1.5px] border-l-[#a6b7ce] pl-5 pr-4 py-4 space-y-3">
               <p className="text-[15px] sm:text-[16px] text-[#2b2a27] leading-[1.78]">
                 业务增量与回暖周期均具有不确定性，但成本是刚性且持续的——针对成本做出合理优化来提升组织效率，可及时兑现实际价值。因此，长期有效的方式是
                 <strong className="font-semibold text-[#1a365d]">先聚焦降本增效，同步等待市场回暖</strong>。
@@ -579,43 +574,39 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                 {
                   code: "01",
                   title: "流程冗余",
-                  cardClass: "bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8]",
+                  cardClass: "bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8]",
                   codeClass: "text-[#66635e]",
                   titleClass: "text-[#141413]",
                   dividerClass: "border-[#e5e1d8]",
                   content: (
                     <>
-                      内部本身存在较多<strong className="font-semibold text-[#141413]">冗余业务流程</strong>，具备优化空间。
+                      内部存在较多<strong className="font-semibold text-[#141413]">冗余业务流程</strong>，跨岗传话与重复核验仍有<strong className="font-semibold text-[#141413]">压缩空间</strong>。
                     </>
                   ),
                 },
                 {
                   code: "02",
                   title: "人效对比",
-                  cardClass: "bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8]",
+                  cardClass: "bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8]",
                   codeClass: "text-[#66635e]",
                   titleClass: "text-[#141413]",
                   dividerClass: "border-[#e5e1d8]",
                   content: (
                     <>
-                      行业横向对比看，整体<strong className="font-semibold text-[#141413]">人效水平</strong>具有提升空间。
+                      从行业横向对比看，当前整体<strong className="font-semibold text-[#141413]">人效水平</strong>与标杆相比仍有<strong className="font-semibold text-[#141413]">提升空间</strong>。
                     </>
                   ),
                 },
                 {
                   code: "03",
                   title: "组织形态",
-                  cardClass: "bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8]",
+                  cardClass: "bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8]",
                   codeClass: "text-[#66635e]",
                   titleClass: "text-[#141413]",
                   dividerClass: "border-[#e5e1d8]",
                   content: (
                     <>
-                      客观看，未来组织形式必然趋向
-                      <strong className="font-semibold text-[#141413]">远程为主</strong>
-                      ；若人员规模依然偏大，不仅带来
-                      <strong className="font-semibold text-[#141413]">较高综合成本与运行风险</strong>，也对
-                      <strong className="font-semibold text-[#141413]">组织管理能力提出更高要求</strong>。
+                      未来组织趋向<strong className="font-semibold text-[#141413]">远程为主</strong>；规模仍偏大将推高成本风险并考验<strong className="font-semibold text-[#141413]">管理能力</strong>。
                     </>
                   ),
                 },
@@ -825,7 +816,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                   {relayStations.map((st) => (
                     <div
                       key={st.step}
-                      className={`px-3.5 py-4 border-t-[2px] border-b flex flex-col gap-2 ${
+                      className={`px-3.5 py-4 border-t border-b flex flex-col gap-2 ${
                         st.accent
                           ? "bg-[#f4f7fa] border-t-[#1a365d] border-b-[#d4dde8]"
                           : "bg-[#faf9f6] border-t-[#8c877d] border-b-[#e5e1d8]"
@@ -853,7 +844,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                   return (
                     <div key={st.step} className="space-y-2.5">
                       <div
-                        className={`px-5 py-5 border-t-[2px] border-b space-y-3 ${
+                        className={`px-5 py-5 border-t border-b space-y-3 ${
                           st.accent
                             ? "border-t-[#1a365d] border-b-[#d4dde8] bg-[#f4f7fa]"
                             : "border-t-[#8c877d] border-b-[#e5e1d8] bg-[#faf9f6]"
@@ -939,7 +930,7 @@ export const BreakthroughDiscussionSection: React.FC = () => {
         {/* 并列模块：优化评估框架（导语 ＋ 职能侧四级优先级规则 ＋ 讨论依据四项风控经验例证） */}
         <div className="bg-[#fcfcfb]">
           <div className="pt-2 pb-6 sm:pt-3 sm:pb-8 space-y-8">
-            <div className="bg-[#f6f8fb] border-l-[1.5px] border-l-[#9cb0ca] pl-5 pr-4 py-3.5 sm:py-4">
+            <div className="bg-[#f4f7fa] border-l-[1.5px] border-l-[#a6b7ce] pl-5 pr-4 py-3.5 sm:py-4">
               <p className="text-[15px] sm:text-[16px] text-[#2b2a27] leading-[1.78]">
                 {highlightNumbers(
                   "先梳理高沟通流程，再结合**合规与损益**判定规则存废；确需保留的按下列四级优先级**依序评估处置方式**，仅前三级均无法覆盖时才落入**依赖人工**兜底，并选取成熟场景**小步试行迭代**。"
@@ -964,12 +955,12 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                 const isFallback = rule.tone === "fallback";
 
                 const cardClass = isBest
-                  ? "bg-[#f4f7fa] border-t-[2px] border-t-[#1a365d] border-b border-b-[#d4dde8]"
+                  ? "bg-[#f4f7fa] border-t border-t-[#1a365d] border-b border-b-[#d4dde8]"
                   : isSystem
-                    ? "bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8]"
+                    ? "bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8]"
                     : isWorkflow
-                      ? "bg-[#faf9f6] border-t-[2px] border-t-[#45648e] border-b border-b-[#e5e1d8]"
-                      : "bg-[#f5f3ef] border-t-[2px] [border-top-style:dashed] border-t-[#9c978d] border-b border-b-[#e5e1d8]";
+                      ? "bg-[#faf9f6] border-t border-t-[#45648e] border-b border-b-[#e5e1d8]"
+                      : "bg-[#f5f3ef] border-t [border-top-style:dashed] border-t-[#9c978d] border-b border-b-[#e5e1d8]";
 
                 const rankClass = isBest
                   ? "text-[#1a365d]"
@@ -1074,12 +1065,12 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                 const isFallback = item.tone === "fallback";
 
                 const cardClass = isFirst
-                  ? "bg-[#f4f7fa] border-t-[2px] border-t-[#1a365d] border-b border-b-[#d4dde8]"
+                  ? "bg-[#f4f7fa] border-t border-t-[#1a365d] border-b border-b-[#d4dde8]"
                   : isSystem
-                    ? "bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8]"
+                    ? "bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8]"
                     : isFallback
-                      ? "bg-[#f5f3ef] border-t-[2px] [border-top-style:dashed] border-t-[#9c978d] border-b border-b-[#e5e1d8]"
-                      : "bg-[#faf9f6] border-t-[2px] border-t-[#45648e] border-b border-b-[#e5e1d8]";
+                      ? "bg-[#f5f3ef] border-t [border-top-style:dashed] border-t-[#9c978d] border-b border-b-[#e5e1d8]"
+                      : "bg-[#faf9f6] border-t border-t-[#45648e] border-b border-b-[#e5e1d8]";
 
                 const codeClass = isFirst
                   ? "text-[#1a365d]"
@@ -1116,7 +1107,9 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                   ? "text-[#1a365d]"
                   : isSystem
                     ? "text-[#141413]"
-                    : "text-[#45648e]";
+                    : isFallback
+                      ? "text-[#1a365d]"
+                      : "text-[#45648e]";
 
                 return (
                   <div
@@ -1146,70 +1139,33 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                       </div>
                     </div>
 
-                    {item.examples && item.examples.length > 0 && (
-                      <div className={`divide-y ${dividerClass} border-t ${dividerClass} flex-1 flex flex-col lg:grid lg:grid-rows-2`}>
-                        {item.examples.map((example) => (
-                          <div
-                            key={example.before}
-                            className="py-4 xl:py-5 first:pt-4 xl:first:pt-5 last:pb-0 flex flex-col justify-start gap-2.5"
-                          >
-                            <div className="grid grid-cols-[40px_minmax(0,1fr)] gap-x-2 items-baseline">
-                              <span className="text-[14px] font-semibold text-[#66635e] whitespace-nowrap">
-                                原来
-                              </span>
-                              <span className="text-[14px] xl:text-[15px] text-[#52504c] leading-[1.68]">
-                                {highlightNumbers(example.before)}
-                              </span>
-                            </div>
-                            <div className="grid grid-cols-[40px_minmax(0,1fr)] gap-x-2 items-baseline">
-                              <span
-                                className={`text-[14px] font-bold whitespace-nowrap ${nowTextClass}`}
-                              >
-                                现在
-                              </span>
-                              <div className="text-[14px] xl:text-[15px] text-[#141413] font-medium leading-[1.7]">
-                                {highlightNumbers(example.after)}
-                              </div>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {item.manualStatus && (
-                      <div className={`divide-y ${dividerClass} border-t ${dividerClass} flex-1 flex flex-col lg:grid lg:grid-rows-2`}>
-                        <div className="py-4 xl:py-5 first:pt-4 xl:first:pt-5 flex flex-col justify-start gap-2.5">
+                    <div className={`divide-y ${dividerClass} border-t ${dividerClass} flex-1 flex flex-col lg:grid lg:grid-rows-2`}>
+                      {item.examples.map((example) => (
+                        <div
+                          key={example.before}
+                          className="py-4 xl:py-5 first:pt-4 xl:first:pt-5 last:pb-0 flex flex-col justify-start gap-2.5"
+                        >
                           <div className="grid grid-cols-[40px_minmax(0,1fr)] gap-x-2 items-baseline">
                             <span className="text-[14px] font-semibold text-[#66635e] whitespace-nowrap">
-                              {item.manualStatus.label}
+                              {item.beforeLabel ?? "原来"}
                             </span>
-                            <div className="space-y-3">
-                              {item.manualStatus.items.map((entry) => (
-                                <div key={entry.name} className="space-y-0.5">
-                                  <div className="text-[14px] xl:text-[15px] font-bold text-[#141413] leading-[1.45]">
-                                    {entry.name}
-                                  </div>
-                                  <p className="text-[14px] xl:text-[15px] text-[#52504c] leading-[1.68]">
-                                    {highlightNumbers(entry.detail)}
-                                  </p>
-                                </div>
-                              ))}
-                            </div>
+                            <span className="text-[14px] xl:text-[15px] text-[#52504c] leading-[1.68]">
+                              {highlightNumbers(example.before)}
+                            </span>
                           </div>
-                        </div>
-
-                        <div className="py-4 xl:py-5 last:pb-0 flex flex-col justify-start gap-2.5">
                           <div className="grid grid-cols-[40px_minmax(0,1fr)] gap-x-2 items-baseline">
-                            <span className="text-[14px] font-bold text-[#1a365d] whitespace-nowrap">
-                              {item.manualStatus.remarkLabel}
+                            <span
+                              className={`text-[14px] font-bold whitespace-nowrap ${nowTextClass}`}
+                            >
+                              {item.afterLabel ?? "现在"}
                             </span>
                             <div className="text-[14px] xl:text-[15px] text-[#141413] font-medium leading-[1.7]">
-                              {highlightNumbers(item.manualStatus.remark)}
+                              {highlightNumbers(example.after)}
                             </div>
                           </div>
                         </div>
-                      </div>
-                    )}
+                      ))}
+                    </div>
                   </div>
                 );
               })}

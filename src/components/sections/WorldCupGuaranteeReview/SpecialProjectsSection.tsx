@@ -51,7 +51,7 @@ export const SpecialProjectsSection: React.FC = () => {
               ],
             }}
             outcomes={{
-              summary: "已具备「[[显性 + 隐形]]」[[跨站批量识别]]基础，自动拦截团伙等批量套利；仍需持续进行调优：",
+              summary: "已具备「显性 + 隐形」[[跨站批量识别]]基础，自动拦截团伙等批量套利；仍需持续进行调优：",
               pointsLayout: "rows",
               points: [
                 {

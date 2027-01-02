@@ -17,7 +17,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
       <section id="section-0.0" className="report-chapter-block scroll-mt-20">
         <ChapterTitle
           lead="先确立质效优先、系统主导、平台安全与资产沉淀，再结合全年指标检验成果。"
-          meta="0.1 年初理念变化 · 0.2 目标完成情况"
+          meta="0.1 理念升级 · 0.2 目标说明"
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.86em] align-[0.04em] leading-none">0.0</span>年度总结
         </ChapterTitle>
@@ -47,7 +47,7 @@ export const WorldCupGuaranteeReview: React.FC = () => {
             },
             {
               code: "02",
-              label: "能力导向",
+              label: "人员导向",
               tone: "accent",
               content: highlightNumbers(
                 "重点引入与培养[[系统、策略、逻辑]]型人才，支撑规则梳理与策略迭代等系统建设。"

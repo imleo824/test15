@@ -17,14 +17,14 @@ const permissionItems: PermissionItem[] = [
     name: "长期绑定权限",
     status: "维护试点已上线",
     statusTone: "pilot",
-    rule: "按岗位服务范围建立固定绑定（如维护部按「[[维护标签]]」、其他角色按「[[会员等级]]」），仅查职责内会员，[[非绑定会员直接拦截]]。",
+    rule: "按岗位服务范围建立固定绑定（如维护部按[[维护标签]]、其他角色按[[会员等级]]），仅查职责内会员，[[非绑定会员直接拦截]]。",
   },
   {
     id: 2,
     name: "凭单临时绑定",
     status: "待工单稳定后评估可行性",
     statusTone: "pending",
-    rule: "平时无查看权；仅名下存在待处理工单时，才可按「[[我的工单 ↔ 会员账号]]」查询对应会员，[[无工单或完结即收回]]。",
+    rule: "平时无查看权；仅名下存在待处理工单时，才可按[[我的工单 ↔ 会员账号]]查询对应会员，[[无工单或完结即收回]]。",
   },
 ];
 
@@ -88,7 +88,7 @@ export const PermissionModeStrategyBlock: React.FC = () => (
       return (
         <div
           key={item.id}
-          className={`px-5 py-5 border-t-[2px] border-b flex flex-col justify-between gap-3 ${
+          className={`px-5 py-5 border-t border-b flex flex-col justify-between gap-3 ${
             isPilot
               ? "bg-[#f4f7fa] border-t-[#1a365d] border-b-[#d4dde8]"
               : "bg-[#faf9f6] [border-top-style:dashed] border-t-[#8c877d] border-b-[#e5e1d8]"
@@ -268,7 +268,7 @@ export const PermissionStructureSection: React.FC = () => {
           {/* 右：弹窗引出的简洁绑定与生效说明 */}
           <div className="min-w-0 space-y-4">
             <div className="text-[16px] sm:text-[17px] font-bold text-[#141413] tracking-[-0.01em]">
-              绑定与生效机制（以 WH「维护标签」为例）
+              绑定与生效机制（以 WH 维护标签为例）
             </div>
 
             <div className="divide-y divide-[#ebe8e1] text-[15px] leading-[1.68]">
@@ -338,7 +338,7 @@ export const PermissionStructureSection: React.FC = () => {
         <div className="report-thesis-rule">
           <p>
             {highlightNumbers(
-              "WH 维护部仅以「[[维护标签]]」作试点示范；其他部门无需照搬标签，凡「[[只需服务或查询部分会员]]」的岗位，均可按实际业务关系建立绑定。"
+              "WH 维护部仅以[[维护标签]]作试点示范；其他部门无需照搬标签，凡[[只需服务或查询部分会员]]的岗位，均可按实际业务关系建立绑定。"
             )}
           </p>
         </div>

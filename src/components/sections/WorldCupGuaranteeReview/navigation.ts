@@ -1,8 +1,8 @@
 import type { SectionTrailNode } from "../../ReportSections";
 
 export const ANNUAL_SUMMARY_NODES: SectionTrailNode[] = [
-  { label: "0.1 理念变化", href: "#section-0.1" },
-  { label: "0.2 目标完成", href: "#section-0.2" },
+  { label: "0.1 理念升级", href: "#section-0.1" },
+  { label: "0.2 目标情况", href: "#section-0.2" },
 ];
 
 export const CLOUD_SHIELD_NODES: SectionTrailNode[] = [

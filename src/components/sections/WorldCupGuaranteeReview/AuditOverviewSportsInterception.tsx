@@ -311,7 +311,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
       <div className="report-thesis-rule space-y-3">
         <p>
           {highlightNumbers(
-            "体育作弊治理紧盯[[盘口赔率差与小联赛套利]]，全年呈「[[Q3 冲高、Q4 回落]]」走势——赛事达峰后，依托 C+B 策略联动赔率收口并强化专审，有效压降套利风险。"
+            "体育治理紧盯[[盘口赔率差与小联赛套利]]，呈[[Q3 冲高、Q4 回落]]——达峰后靠 C+B 联动赔率收口与专审压降风险。"
           )}
         </p>
         <ReportBubbleList
@@ -321,7 +321,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
               label: "批量打水占主体",
               tone: "accent",
               content: highlightNumbers(
-                `[[批量打水]]（${fmtPct(annualSummary.catTotals[0], annualSummary.grandTotal)}）与[[打负、租卖号]]（${fmtPct(annualSummary.catTotals[1], annualSummary.grandTotal)}）构成体育拦截主体，体育打水合计占 [[${sportsArbPct}]]，联动降额、降水、删单、扣款与禁用处置。`
+                `[[批量打水]]（${fmtPct(annualSummary.catTotals[0], annualSummary.grandTotal)}）与[[打负、租卖号]]（${fmtPct(annualSummary.catTotals[1], annualSummary.grandTotal)}）占主体，体育打水合占 [[${sportsArbPct}]]，联动降额、降水、删单、扣款与禁用。`
               ),
             },
             {
@@ -329,7 +329,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
               label: "Q3 赛事高峰冲高",
               tone: "accent",
               content: highlightNumbers(
-                "Q3 [[世界杯叠加小联赛]]高发推高批量打水规模，全季拦截达 [[13,870.01 w]]，综合体育拦截率触及峰值 [[6.60%]]，各系别与场馆波动均控在 [[±0.13% 以内]]。"
+                "Q3 [[世界杯叠加小联赛]]高发推高批量打水，全季拦截 [[13,870.01 w]]，体育拦截率达峰值 [[6.60%]]，各系别波动控在 [[±0.13% 以内]]。"
               ),
             },
             {

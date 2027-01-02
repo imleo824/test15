@@ -329,7 +329,7 @@ export const PersonnelDistribution: React.FC = () => {
         {/* 1. 三项核心组织重构指标（开放式顶栏三列：核心结论 → 前后对照 → 口径说明） */}
         <div className="report-exhibit-band grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-9 items-stretch tabular-nums shrink-0">
           {/* 01 减少人力 */}
-          <div className="bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8] px-5 py-6 sm:px-6 sm:py-7 flex flex-col justify-between gap-4">
+          <div className="bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8] px-5 py-6 sm:px-6 sm:py-7 flex flex-col justify-between gap-4">
             <div className="space-y-2.5">
               <div className="flex items-baseline gap-2">
                 <span className="text-[14px] font-semibold tracking-[0.04em] text-[#66635e] leading-none">01</span>
@@ -369,7 +369,7 @@ export const PersonnelDistribution: React.FC = () => {
           </div>
 
           {/* 02 提升人效 */}
-          <div className="bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8] px-5 py-6 sm:px-6 sm:py-7 flex flex-col justify-between gap-4">
+          <div className="bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8] px-5 py-6 sm:px-6 sm:py-7 flex flex-col justify-between gap-4">
             <div className="space-y-2.5">
               <div className="flex items-baseline gap-2">
                 <span className="text-[14px] font-semibold tracking-[0.04em] text-[#66635e] leading-none">02</span>
@@ -409,7 +409,7 @@ export const PersonnelDistribution: React.FC = () => {
           </div>
 
           {/* 03 绩效改革：机制转向 */}
-          <div className="bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8] px-5 py-6 sm:px-6 sm:py-7 flex flex-col justify-between gap-4">
+          <div className="bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8] px-5 py-6 sm:px-6 sm:py-7 flex flex-col justify-between gap-4">
             <div className="space-y-2.5">
               <div className="flex items-baseline gap-2">
                 <span className="text-[14px] font-semibold tracking-[0.04em] text-[#66635e] leading-none">03</span>
@@ -535,7 +535,7 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="lg:col-span-5 bg-[#faf9f6] p-5 lg:p-6 border-b lg:border-b-0 lg:border-r border-[#e5e1d8] flex flex-col justify-start gap-3.5 tabular-nums">
               <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[14px] sm:text-[15px] text-[#52504c] leading-[1.6]">
                 {highlightNumbers(
-                  `及时基于政策做[[合理转移]]，确保极端情况下的业务稳定与信息安全风险。`
+                  `基于政策做[[合理转移]]，确保极端情况下的业务稳定与信息安全。`
                 )}
               </p>
 
@@ -620,9 +620,9 @@ export const PersonnelDistribution: React.FC = () => {
                   {fourRegions.map((region) => (
                     <tr
                       key={region.name}
-                      className={region.isFocus ? "bg-[#f6f8fb]" : "hover:bg-[#faf9f6]"}
+                      className={region.isFocus ? "bg-[#f4f7fa]" : "hover:bg-[#faf9f6]"}
                     >
-                      <td className={`report-sticky-col py-3 pl-2 pr-2.5 text-left whitespace-nowrap ${region.isFocus ? "bg-[#f6f8fb]" : ""}`}>
+                      <td className={`report-sticky-col py-3 pl-2 pr-2.5 text-left whitespace-nowrap ${region.isFocus ? "bg-[#f4f7fa]" : ""}`}>
                         <div className="flex items-center gap-2">
                           <span
                             className="w-2.5 h-2.5 shrink-0 inline-block"

@@ -291,7 +291,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <div className="report-thesis-rule space-y-3">
         <p>
           {highlightNumbers(
-            "低风险单系统直出后，人工队列多为复杂单——[[不强压人工审核时长]]，将重心集中于[[抓审核质量]]。人工差错率虽已回落但仍有较大[[提升空间]]，后续持续推进三项手段："
+            "低风险直出后，人工多审复杂单——[[不强压人工时长]]，重心[[抓质量]]。差错率虽回落仍有[[提升空间]]，后续推进三项手段："
           )}
         </p>
         <ReportBubbleList

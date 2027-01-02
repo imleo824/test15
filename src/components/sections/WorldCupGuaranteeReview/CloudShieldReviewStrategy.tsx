@@ -17,7 +17,7 @@ const triggerTracks: ReviewTriggerTrack[] = [
     title: "高危风险订单",
     subtitle: "止损 · 复核大额赔付",
     basis:
-      "初审通过后，系统判为「高风险」且「盈利多或红利高」的订单[[转入复审]]。",
+      "初审通过后，高风险且盈利多/红利高订单[[转入复审]]。",
     goal:
       "二次审核通过后方可出款；发现异常则[[挂起并转二次复核]]裁定。",
   },
@@ -26,7 +26,7 @@ const triggerTracks: ReviewTriggerTrack[] = [
     title: "可能违规的出款单",
     subtitle: "稽查 · 随机抽查与追责",
     basis:
-      "对疑似违规出款增加[[随机抽查]]（结论背离算分、审单过快、短时连过等）。",
+      "疑似违规出款[[随机抽查]]（背离算分、过快、短时连过）。",
     goal:
       "及时识别违规出款，处置[[高频差错人员]]，并纳入质检与复盘。",
   },
@@ -98,7 +98,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             {triggerTracks.map((track) => (
               <div
                 key={track.index}
-                className="px-5 py-6 sm:px-6 sm:py-7 bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8] flex flex-col gap-4"
+                className="px-5 py-6 sm:px-6 sm:py-7 bg-[#faf9f6] border-t border-t-[#141413] border-b border-b-[#e5e1d8] flex flex-col gap-4"
               >
                 <div className="flex flex-wrap items-baseline gap-2 pb-3 border-b border-[#e5e1d8]">
                   <span className="text-[14px] font-semibold tracking-[0.04em] tabular-nums text-[#66635e]">{track.index}</span>
@@ -294,7 +294,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
         <div className="border-b-[1.5px] border-b-[#141413] pt-4 pb-0">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)_168px_minmax(0,1fr)] items-end gap-0">
             {/* 柱 01：事后质检（最矮 · 过去） */}
-            <div className="lg:min-h-[178px] bg-[#faf9f6] border-t-[2px] border-t-[#8c877d] p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div className="lg:min-h-[178px] bg-[#faf9f6] border-t border-t-[#8c877d] p-5 sm:p-6 flex flex-col justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2 text-[14px] font-semibold text-[#52504c]">
                   <span>阶段 01 · 过去</span>
@@ -332,7 +332,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             </div>
 
             {/* 柱 02：事前复审 + 事后质检（居中 · 当前） */}
-            <div className="lg:min-h-[228px] bg-[#faf9f6] border-t-[2px] border-t-[#45648e] p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div className="lg:min-h-[228px] bg-[#faf9f6] border-t border-t-[#45648e] p-5 sm:p-6 flex flex-col justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2 text-[14px] font-semibold text-[#1a365d]">
                   <span>阶段 02 · 当前</span>
@@ -379,7 +379,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             </div>
 
             {/* 柱 03：事前拦截（最高 · 长期目标） */}
-            <div className="lg:min-h-[282px] bg-[#f4f7fa] border-t-[2px] border-t-[#1a365d] p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div className="lg:min-h-[282px] bg-[#f4f7fa] border-t border-t-[#1a365d] p-5 sm:p-6 flex flex-col justify-between gap-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2 text-[14px] font-semibold text-[#1a365d]">
                   <span>阶段 03 · 长期目标</span>

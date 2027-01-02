@@ -436,12 +436,12 @@ const coreConcepts: ConceptShiftItem[] = [
       {
         num: "02",
         label: "拦截容易带偏动作",
-        text: "唯拦截额易导向[[先放后拦与指标虚高]]，以及存在被移分风险；质量到位，拦截只是自然结果。",
+        text: "唯拦截额易导向[[先放后拦、指标虚高]]与移分风险；质量到位，拦截自会下降。",
       },
       {
         num: "03",
         label: "时长要看整体",
-        text: "不宜硬压人工时长，[[反而应精审]]；应通过[[系统直出]]拉低单均时长，用户提款体验是提升的。",
+        text: "不宜硬压人工时长，[[而应精审]]；靠[[系统直出]]拉低单均时长，体验同步提升。",
       },
     ],
     nowPractice:
@@ -507,7 +507,7 @@ const coreConcepts: ConceptShiftItem[] = [
     name: "从单点救火，改为体系思维",
     fromLabel: "单点救火",
     toLabel: "体系思维",
-    problemTitle: "点状补漏只能应急，经验散在个人手里，[[无法转为长期规则]]，同类风险反复发生。",
+    problemTitle: "点状补漏只能应急，经验[[难转为长期规则]]，同类风险反复。",
     whyPoints: [
       {
         num: "01",
@@ -567,7 +567,7 @@ export const AnnualSummarySection: React.FC = () => {
       {/* 0.1 年初：推动四个理念变化 — 两栏转型过渡账本（理念转型与现在做法合一 | 为什么变） */}
       <div id="section-0.1" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="0.1 年初理念变化"
+          title="0.1 理念升级"
           rightContent={<SectionTrail nodes={ANNUAL_SUMMARY_NODES} currentIndex={0} />}
         />
 
@@ -723,13 +723,13 @@ export const AnnualSummarySection: React.FC = () => {
       {/* 0.2 全年：目标完成情况 — Q1–Q4 单表合一账本（含环比好坏箭头） */}
       <div id="section-0.2" className="report-module-stack scroll-mt-18">
         <ReportSectionHeader
-          title="0.2 目标完成情况"
+          title="0.2 目标情况"
           rightContent={<SectionTrail nodes={ANNUAL_SUMMARY_NODES} currentIndex={1} />}
         />
 
         <div className="report-thesis-rule space-y-2.5">
           <p>
-            {highlightNumbers("在高体量、多站点、场馆嵌套与多轨红利叠加环境下，Q4 云盾上线后紧扣[[降本、增效、提质与信息安全]]：减员下同步改善[[人效、时长与质量]]，并留下云盾整个风控体系资产。")}
+            {highlightNumbers("高体量、多站点、场馆嵌套与多轨红利叠加下，Q4 云盾上线紧扣[[降本、增效、提质与信息安全]]：减员下改善[[人效、时长与质量]]，沉淀体系资产。")}
           </p>
           <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.7]">
             {highlightNumbers("注：后续仍需[[持续末位淘汰]]、[[出款前复审试运营]]与[[统一人工审核流程]]，进一步压降[[人工差错率]]。")}
@@ -742,7 +742,7 @@ export const AnnualSummarySection: React.FC = () => {
             {difficultyFactors.map((item) => (
               <div
                 key={item.index}
-                className="flex flex-col gap-3.5 px-5 py-5 sm:py-6 bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8] tabular-nums"
+                className="flex flex-col gap-3.5 px-5 py-5 sm:py-6 bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8] tabular-nums"
               >
                 <div className="space-y-2 pb-3 border-b border-[#e5e1d8]">
                   <div className="flex items-baseline justify-between gap-2">
@@ -843,7 +843,7 @@ export const AnnualSummarySection: React.FC = () => {
                       const isAnnualUp = m.deltaValue.startsWith("+");
                       const isAnnualGood = m.goodWhen === "up" ? isAnnualUp : !isAnnualUp;
                       return (
-                        <tr key={`${dim.index}-${m.metricName}`} className={`${rowBorder} hover:bg-[#f6f8fb]`}>
+                        <tr key={`${dim.index}-${m.metricName}`} className={`${rowBorder} hover:bg-[#f4f7fa]`}>
                           {isFirstInDim && (
                             <td
                               rowSpan={dim.metrics.length}

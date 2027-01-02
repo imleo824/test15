@@ -206,7 +206,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
       <div className="report-thesis-rule space-y-3">
         <p>
           {highlightNumbers(
-            "批量作弊治理重点关注[[体育与真人集群套利]]，全年呈「[[Q3 冲高、Q4 回落]]」走势——跨站显隐关联上线后，可在提款前自动识别并拦截集群风险。"
+            "批量作弊治理重点关注[[体育与真人集群套利]]，全年呈[[Q3 冲高、Q4 回落]]走势——跨站显隐关联上线后，可在提款前自动识别并拦截集群风险。"
           )}
         </p>
         <ReportBubbleList

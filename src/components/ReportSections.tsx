@@ -349,7 +349,7 @@ export const ReportBubbleList: React.FC<{
   return (
     <div
       role="list"
-      className={`border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] divide-y divide-[#ebe8e1] tabular-nums ${className}`}
+      className={`border-t border-t-[#141413] border-b border-b-[#e5e1d8] divide-y divide-[#ebe8e1] tabular-nums ${className}`}
     >
       {items.map((item, idx) => {
         const isAccent = item.tone === "accent";
@@ -360,7 +360,7 @@ export const ReportBubbleList: React.FC<{
             role="listitem"
             key={`${item.code ?? ""}-${item.label ?? ""}-${idx}`}
             className={`grid grid-cols-1 ${gridCols} gap-y-1.5 sm:gap-x-6 items-baseline ${
-              compact ? "py-3" : "py-4 sm:py-[18px]"
+              compact ? "py-3.5" : "py-4 sm:py-5"
             }`}
           >
             {hasLeadKey && (

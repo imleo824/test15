@@ -45,7 +45,7 @@ const safetyStrategies: ConciseStageBlock = {
 
 const safetyOutcomes: ConciseStageBlock = {
   summary:
-    "L0–L3 [[四层防护体系已基本建成]]，安全管理从出事后追责转向事前控权、过程留痕与日常监督；同时 L2 取消了冗余群聊审批，降低了人工沟通成本。",
+    "L0–L3 [[四层防护已基本建成]]，转向事前控权、过程留痕与日常监督；L2 取消冗余群聊审批，压降沟通成本。",
   pointsLayout: "rows",
   points: [
     {
@@ -53,21 +53,21 @@ const safetyOutcomes: ConciseStageBlock = {
       label: "源头控制",
       status: "推进中",
       statusTone: "pending",
-      text: "在高风险环节切入[[建立源头权限边界]]，维护部绑定鉴权试点已上线（预计压降 [[90% 以上]]同类越权问题）；其余部门与凭单查询按序评估推进。",
+      text: "在高风险环节[[建立源头边界]]，维护部绑定鉴权试点已上线（预计压降 [[90% 以上]]同类越权）；其余按序推进。",
     },
     {
       code: "L1",
       label: "信息治理",
       status: "已上线",
       statusTone: "done",
-      text: "[[信息治理主体已上线（4/5 项）]]：完成信息混放隔离、分散入口归拢、历史权限清理与半脱敏完全隐藏；跨系统标准统一开发中。",
+      text: "[[信息治理主体上线（4/5 项）]]：完成混放隔离、入口归拢、权限清理与半脱敏隐藏；跨系统标准统一开发中。",
     },
     {
       code: "L2",
       label: "流转管控",
       status: "已上线",
       statusTone: "done",
-      text: `[[高敏审批与核验已全部脱离外部群聊]]，关停 ${SECURITY_METRICS.l2RedundantGroups} 冗余群，${SECURITY_METRICS.l2TotalWorkflows} 项存量流程按优先级完成取消、系统直办与工单留痕改造（0 项人工兜底）。`,
+      text: `[[高敏审批与核验已脱离外部群聊]]，关停 ${SECURITY_METRICS.l2RedundantGroups} 冗余群，${SECURITY_METRICS.l2TotalWorkflows} 项流程按优先级完成取消、直办与工单留痕改造。`,
     },
     {
       code: "L3",
@@ -136,7 +136,7 @@ export const SafetyComplianceSection: React.FC = () => {
 
         <SubsectionBriefStrip
           problems={{
-            summary: "此前仅控「[[能看哪些信息字段及功能操作模块]]」，未校验会员归属，开通权限即可[[查询全站会员]]。",
+            summary: "此前仅控「能看哪些信息字段及功能操作模块」，未校验会员归属，开通权限即可[[查询全站会员]]。",
             points: [],
           }}
           strategies={{
@@ -146,7 +146,7 @@ export const SafetyComplianceSection: React.FC = () => {
           strategiesExtra={<PermissionModeStrategyBlock />}
           outcomes={{
             summary:
-              "「[[控能查谁]]」已在维护部上线[[绑定鉴权试点]]，预计减少 [[90% 以上]]同类越权查数，其他部门正评估推广。",
+              "「控能查谁」已在维护部上线[[绑定鉴权试点]]，预计减少 [[90% 以上]]同类越权查数，其他部门正评估推广。",
             points: [],
           }}
         />
@@ -164,7 +164,7 @@ export const SafetyComplianceSection: React.FC = () => {
         <SubsectionBriefStrip
           problems={{
             summary:
-              "敏感字段与普通业务混放，且分散于多模块及多独立系统，叠加历史授权冗余与半脱敏局部回显，存在[[越权查看与开盒拼凑还原身份风险]]。",
+              "敏感字段与常规业务混放且分散多模块、多系统，叠加历史授权冗余与半脱敏回显，存[[越权查看与开盒还原身份风险]]。",
             points: [],
           }}
           strategies={{
@@ -223,7 +223,7 @@ export const SafetyComplianceSection: React.FC = () => {
             points: [],
           }}
           strategies={{
-            summary: "设立独立专职内控团队，拆分「[[敏感组日常巡检]]」与「[[稽查组日常监控]]」双线监督。",
+            summary: "设立独立专职内控团队，拆分[[敏感组日常巡检]]与[[稽查组日常监控]]双线监督。",
             points: [],
           }}
           outcomes={{

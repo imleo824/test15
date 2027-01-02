@@ -52,10 +52,10 @@ const getStageCardStyle = ({
 }: StageCardStyleOptions) => {
   const isAccent = !isProblem && !isPending;
   const surfaceClass = isAccent
-    ? "bg-[#f4f7fa] border-t-[2px] border-t-[#1a365d] border-b border-b-[#d4dde8]"
+    ? "bg-[#f4f7fa] border-t border-t-[#1a365d] border-b border-b-[#d4dde8]"
     : isPending
-      ? "bg-[#faf9f6] border-t-[2px] [border-top-style:dashed] border-t-[#8c877d] border-b border-b-[#e5e1d8]"
-      : "bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8]";
+      ? "bg-[#faf9f6] border-t [border-top-style:dashed] border-t-[#8c877d] border-b border-b-[#e5e1d8]"
+      : "bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8]";
 
   return {
     isAccent,
@@ -442,12 +442,12 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
   ];
 
   return (
-    <div className="border-b-[1.5px] border-b-[#141413] divide-y divide-[#e5e1d8] tabular-nums bg-[#fcfcfb]">
+    <div className="border-b border-b-[#d6d3cc] divide-y divide-[#e5e1d8] tabular-nums bg-[#fcfcfb]">
       {rows.map((row) => (
         <div
           key={row.label}
-          className={`py-5 sm:py-6 px-2 sm:px-3.5 grid grid-cols-1 md:grid-cols-[124px_minmax(0,1fr)] gap-y-2.5 md:gap-x-6 items-baseline ${
-            row.index === "03" ? "bg-[#f6f8fb]" : ""
+          className={`py-6 sm:py-7 px-2 sm:px-3.5 grid grid-cols-1 md:grid-cols-[124px_minmax(0,1fr)] gap-y-2.5 md:gap-x-6 items-baseline ${
+            row.index === "03" ? "bg-[#f4f7fa]" : ""
           }`}
         >
           <div

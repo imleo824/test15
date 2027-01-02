@@ -182,7 +182,7 @@ export const AgentCloudShieldArchitecture: React.FC = () => {
                 return (
                   <div
                     key={item.ref}
-                    className={`pt-3 pb-2 border-t-[2px] flex flex-col gap-2 min-w-0 ${
+                    className={`pt-3 pb-2 border-t flex flex-col gap-2 min-w-0 ${
                       idx === 0 ? "lg:pr-5" : idx === agentStrategyPillars.length - 1 ? "lg:pl-5" : "lg:px-5"
                     } ${
                       isSpecial

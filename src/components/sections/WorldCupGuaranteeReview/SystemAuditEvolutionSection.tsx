@@ -20,19 +20,19 @@ const cloudShieldProblems: ConciseStageBlock = {
   points: [
     {
       label: "依赖人海逐笔审核",
-      text: "大部分订单人工核验，外包和远程差错率达 [[1.831%]]，且存在信息泄露风险。",
+      text: "多数订单人工核验，外包远程差错率达 [[1.831%]]，存泄密风险。",
     },
     {
       label: "依赖经验、难复用",
-      text: "依赖个人经验与口头传递，[[判断尺度因人而异]]，优秀做法难以沉淀复用。",
+      text: "依赖个人经验与口头传递，[[尺度因人而异]]，优秀做法难复用。",
     },
     {
       label: "数据不结构化",
-      text: "数据分散在各场馆与三方后台，口径不一且[[缺乏结构化标准]]，无法直接入模。",
+      text: "数据分散在各场馆与三方后台，[[口径不一且缺标准]]，难入模。",
     },
     {
       label: "系统基础较差",
-      text: "自动化策略与线上流转能力缺失，上标、派单等环节仍依赖[[群聊和表格]]。",
+      text: "自动化策略与线上流转缺失，上标、派单仍靠[[群聊和表格]]。",
     },
   ],
 };
@@ -94,7 +94,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "优质单耗时", delta: "-7.75 分", value: "8.00 分 → 0.25 分" },
       { label: "折合秒数", delta: "自动放行", value: "480 秒 → 15 秒" },
     ],
-    note: "低风险单由系统自动校验放行，省去[[人工排队与核验耗时]]。",
+    note: "低风险单系统自动放行，省去[[人工排队耗时]]。",
   },
   {
     index: "03",
@@ -113,7 +113,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
         value: `${QUALITY_METRICS.amountQ1.toFixed(2)} → ${QUALITY_METRICS.amountQ4.toFixed(2)} bw`,
       },
     ],
-    note: "清退高差错外包与远程，机审统一尺度减少[[人为漏误判]]。",
+    note: "清退高差错外包与远程，机审统一尺度[[降漏判]]。",
   },
   {
     index: "04",
@@ -129,7 +129,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
         value: `${ASSETS.paramsQ1} 项 → ${ASSETS.paramsQ4} 项`,
       },
     ],
-    note: "流程线上运行并持续校准，将经验固化为[[可复用规则与参数]]。",
+    note: "流程线上校准，经验沉淀为[[可复用规则参数]]。",
   },
   {
     index: "05",
@@ -141,7 +141,7 @@ const outcomeScorecards: OutcomeScorecard[] = [
       { label: "风控尺度", delta: "动态可调", value: "适配不同阶段目标" },
       { label: "出单比例", delta: "参数切换", value: "调整后实时生效" },
     ],
-    note: "风控目标调整只需[[后台调参]]，无需停线改码即可切换。",
+    note: "目标调整只需[[后台调参]]，无需停线改码即可切换。",
   },
 ];
 
@@ -162,7 +162,7 @@ export const SystemAuditEvolutionSection: React.FC = () => {
               {outcomeScorecards.map((card) => (
                 <div
                   key={card.index}
-                  className="px-4 xl:px-5 py-6 bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8] flex flex-col gap-4 min-w-0"
+                  className="px-4 xl:px-5 py-6 bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8] flex flex-col gap-4 min-w-0"
                 >
                   <div className="space-y-3.5">
                     <div className="flex items-baseline gap-1.5 min-h-[24px]">

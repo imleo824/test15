@@ -88,14 +88,15 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
         <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] py-5 lg:py-6">
 
         {/* 桌面端：1420x430 宽裕零遮挡全链路流程图（06 复盘通过虚线与 01–05 形成闭环校准） */}
-        <div className="hidden lg:flex flex-1 items-center justify-center min-h-0">
-          <svg
-            viewBox="0 0 1420 430"
-            className="w-full h-full select-none block"
-            preserveAspectRatio="xMidYMid meet"
-            role="img"
-            aria-label="云盾审核流程图：01 预警上标前置打标，会员发起提款后进入 02 系统审核，经机审判定菱形分流（低风险自动放行，转人工进入派单策略后分派至 03 人工初审），初审通过经复审策略判定（无需复审通过，转复审至 04 人工复审），复审结果仅通过或挂起，挂起后再判定通过或拒绝；通过后衔接 05 违规策略，疑似违规出款转稽查组核实，确认违规执行罚款、开除；另衔接警告记档与会员侧风控处理；主流程下方 06 复盘校准节点每周回溯 500+ 样本并通过虚线回流至 01–05 规则持续更新"
-          >
+        <div className="hidden lg:block overflow-x-auto overscroll-x-contain min-h-0">
+          <div className="min-w-[1160px] w-full">
+            <svg
+              viewBox="0 0 1420 430"
+              className="w-full h-auto select-none block"
+              preserveAspectRatio="xMidYMid meet"
+              role="img"
+              aria-label="云盾审核流程图：01 预警上标前置打标，会员发起提款后进入 02 系统审核，经机审判定菱形分流（低风险自动放行，转人工进入派单策略后分派至 03 人工初审），初审通过经复审策略判定（无需复审通过，转复审至 04 人工复审），复审结果仅通过或挂起，挂起后再判定通过或拒绝；通过后衔接 05 违规策略，疑似违规出款转稽查组核实，确认违规执行罚款、开除；另衔接警告记档与会员侧风控处理；主流程下方 06 复盘校准节点每周回溯 500+ 样本并通过虚线回流至 01–05 规则持续更新"
+            >
             {/* ==================== 第一步：01 预警上标 (x=14..110, cy=200) ==================== */}
             <g>
               <rect x="14" y="154" width="96" height="92" fill="#fcfcfb" stroke="#141413" strokeWidth="1.25" />
@@ -436,7 +437,8 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
                 → 灰度验证并迭代 01–05 规则
               </text>
             </g>
-          </svg>
+            </svg>
+          </div>
         </div>
 
         {/* 移动端 / 平板端：01–06 统一细线纵向流程清单（取消多块套叠） */}

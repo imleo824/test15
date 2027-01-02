@@ -368,7 +368,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去几乎没有系统审核，仅靠[[超额转人工、前 N 次必审]]等简单门槛分流，[[缺乏套利与违规审核策略]]，查作弊全靠人工经验与口头规则。",
+          summary: "过去几乎没有系统审核，仅靠[[超额转人工、前 N 次必审]]等门槛分流，[[缺乏套利与违规策略]]，全靠人工经验判断。",
           points: [],
         }}
         strategies={{
@@ -376,7 +376,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: `26 Q4 已建成覆盖 [[${MATRIX_STATS.coveredPct}]] 场景的 [[7 类 × 17 维]]规则矩阵（${ASSETS.rulesQ4} 条规则、${ASSETS.paramsQ4} 项参数）：低风险自动放行省时间，常见违规较难绕过，兼顾[[质量与效率]]。`,
+          summary: `26 Q4 建成覆盖 [[${MATRIX_STATS.coveredPct}]] 场景的 [[7 类 × 17 维]]矩阵（${ASSETS.rulesQ4} 规则、${ASSETS.paramsQ4} 参数）：低风险直出省时，常见违规难绕过，兼顾[[质效]]。`,
           points: [],
         }}
       />

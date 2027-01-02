@@ -68,7 +68,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
           outcomes={{
             summary:
-              "机审、派单至初审已[[全链条线上留痕]]，替代人工指定审核与线下汇总审核数据表；[[04 人工复审]]已预留，待达标启用后联动稽查组。",
+              "机审、派单至初审已[[全链条线上留痕]]，替代人工指定与线下汇总表；[[04 人工复审]]已预留，达标后联动稽查组。",
             points: [],
           }}
         />
@@ -78,14 +78,15 @@ export const AgentCloudShieldSection: React.FC = () => {
           <div className="w-full flex flex-col justify-between min-h-0 bg-transparent border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] py-5 lg:py-6 gap-3">
 
           {/* 桌面端：1260x350 零交叉流程图 */}
-          <div className="hidden lg:flex items-center justify-center min-h-0">
-            <svg
-              viewBox="0 0 1280 350"
-              className="w-full h-full select-none block"
-              preserveAspectRatio="xMidYMid meet"
-              role="img"
-              aria-label="代理审核流程图：01 系统审核基于五个识别维度自动识别风险，02 系统派单随机分配且同代理不连审，03 人工初审线上留痕并补齐原始数据，系统判高危而人工放行则待 01 机审准确度对齐人工后触发 04 人工复审，确认违规移交稽查组核实处置；下方比对偏差样本持续校准规则权重与特征维度"
-            >
+          <div className="hidden lg:block overflow-x-auto overscroll-x-contain min-h-0">
+            <div className="min-w-[1060px] w-full">
+              <svg
+                viewBox="0 0 1280 350"
+                className="w-full h-auto select-none block"
+                preserveAspectRatio="xMidYMid meet"
+                role="img"
+                aria-label="代理审核流程图：01 系统审核基于五个识别维度自动识别风险，02 系统派单随机分配且同代理不连审，03 人工初审线上留痕并补齐原始数据，系统判高危而人工放行则待 01 机审准确度对齐人工后触发 04 人工复审，确认违规移交稽查组核实处置；下方比对偏差样本持续校准规则权重与特征维度"
+              >
               {/* 01 系统审核 (x=16..204, cy=146) */}
               <g>
                 <rect x="16" y="96" width="188" height="100" fill="#fcfcfb" stroke="#1a365d" strokeWidth="1" />
@@ -236,7 +237,8 @@ export const AgentCloudShieldSection: React.FC = () => {
                   → 01 准确度对齐人工后启用 04 人工复审
                 </text>
               </g>
-            </svg>
+              </svg>
+            </div>
           </div>
 
           {/* 移动端 / 平板端纵向流程图 */}
@@ -331,7 +333,7 @@ export const AgentCloudShieldSection: React.FC = () => {
             points: [],
           }}
           outcomes={{
-            summary: "[[系统审核已上线]]，可自动筛查「业绩刷子」并统一核对标准，仍在校准准确率；「[[代理打负]]」正在建模中。",
+            summary: "[[系统审核已上线]]，可自动筛查「业绩刷子」并统一核对标准，仍在校准准确率；[[代理打负]]正在建模中。",
             pointsLayout: "rows",
             points: [
               {
@@ -645,7 +647,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                   },
                   {
                     label: "回查方式",
-                    text: "支持按代理账号、经办人及日期随时检索，[[彻底替代月底汇总表]]。",
+                    text: "按代理账号、经办人及日期检索，[[替代月底汇总表]]。",
                     accent: true,
                   },
                 ],
@@ -689,7 +691,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           }}
           strategies={{
             summary:
-              "建立[[机审与人审逐单比对网关]]，系统判高危而人工放行的订单自动转入人工复审，确认违规移交稽查组核实处置，偏差样本同步回流校准规则。",
+              "建立[[机审与人审逐单比对网关]]，判高危却人工放行自动转复审，确认违规移交稽查，偏差样本回流校准。",
             points: [],
           }}
           outcomes={{
@@ -793,7 +795,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="report-exhibit-title">
-                    打负识别模型
+                    打负识别模型：预计Q3投入使用
                   </span>              
                 </div>
                 <p className="text-[15px] text-[#52504c] leading-[1.68]">

@@ -20,7 +20,7 @@ export const AuditOverviewSection: React.FC = () => {
           points: [],
         }}
         strategies={{
-          summary: "通过「[[云盾报告]]」固化[[必经审核流程]]，并配套[[末位淘汰]]与[[出款前复审]]防线。",
+          summary: "通过[[云盾报告]]固化[[必经审核流程]]，并配套[[末位淘汰]]与[[出款前复审]]防线。",
           points: [],
         }}
         outcomes={{

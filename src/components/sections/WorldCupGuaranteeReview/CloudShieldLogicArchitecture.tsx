@@ -31,7 +31,7 @@ const strategyPillars = [
   {
     ref: "04",
     name: "复审策略",
-    detail: "拦截高危与异常初审单，[[放款前双审]]",
+    detail: "拦截高危与异常初审单，[[放款前双人复核]]",
   },
   {
     ref: "05",
@@ -164,7 +164,7 @@ export const CloudShieldLogicArchitecture: React.FC = () => {
               {strategyPillars.map((item, idx) => (
                 <div
                   key={item.ref}
-                  className={`pt-3 pb-2 border-t-[2px] border-t-[#45648e] flex flex-col gap-2 min-w-0 ${
+                  className={`pt-3 pb-2 border-t border-t-[#45648e] flex flex-col gap-2 min-w-0 ${
                     idx === 0 ? "lg:pr-4" : idx === strategyPillars.length - 1 ? "lg:pl-4" : "lg:px-4"
                   }`}
                 >

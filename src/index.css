@@ -34,10 +34,10 @@
     --report-font-data: 14px;
     --report-font-prose: 15px;
     --report-font-body: 16px;
-    --report-font-lead: 17px;
+    --report-font-lead: 17.5px;
     --report-font-submodule-title: 19px;
     --report-font-emphasis: 22px;
-    --report-font-section-title: 26px;
+    --report-font-section-title: 27px;
     --report-font-chapter-title: 38px;
     --report-font-cover-title: 56px;
     --report-chart-height: 348px;
@@ -49,7 +49,7 @@
       --report-font-data: 14px;
       --report-font-prose: 15px;
       --report-font-body: 16px;
-      --report-font-lead: 16px;
+      --report-font-lead: 16.5px;
       --report-font-submodule-title: 18px;
       --report-font-emphasis: 20px;
       --report-font-section-title: 23px;
@@ -216,7 +216,7 @@
 
   .report-module-stack > .report-subsection-header + *,
   .report-module-stack > .report-submodule-header + * {
-    margin-top: -6px;
+    margin-top: -2px;
   }
 
   .report-module-stack > .report-thesis-rule + * {
@@ -244,7 +244,7 @@
     }
     .report-module-stack > .report-subsection-header + *,
     .report-module-stack > .report-submodule-header + * {
-      margin-top: -6px;
+      margin-top: -2px;
     }
     .report-module-stack > .report-thesis-rule + * {
       margin-top: 0;
@@ -272,7 +272,7 @@
     }
     .report-module-stack > .report-subsection-header + *,
     .report-module-stack > .report-submodule-header + * {
-      margin-top: -4px;
+      margin-top: 0;
     }
     .report-module-stack > .report-thesis-rule + * {
       margin-top: 0;
@@ -428,12 +428,12 @@
   }
 
   .report-thesis-rule {
-    background: #f6f8fb;
-    border-left: 1.5px solid #9cb0ca;
-    padding: 16px 20px 16px 22px;
-    color: #2b2a27;
+    background: #f4f7fa;
+    border-left: 1.5px solid #a6b7ce;
+    padding: 18px 22px 18px 24px;
+    color: #262523;
     font-size: var(--report-font-lead);
-    line-height: 1.78;
+    line-height: 1.8;
     font-weight: 400;
   }
 
@@ -441,7 +441,7 @@
     max-width: 60rem;
     font-size: var(--report-font-lead);
     line-height: 1.78;
-    color: #2b2a27;
+    color: #262523;
     font-weight: 400;
   }
 
@@ -546,7 +546,7 @@
   }
 
   .report-standard-table td {
-    padding: 15px 14px;
+    padding: 16px 14px;
     border-bottom: 1px solid var(--report-line-subtle);
     vertical-align: top;
     color: var(--report-body);
@@ -668,11 +668,11 @@
   }
 
   .report-data-table tbody tr:hover td {
-    background-color: #f6f8fb;
+    background-color: #f4f7fa;
   }
 
   .report-data-table tbody tr:hover .report-sticky-col {
-    background-color: #f6f8fb;
+    background-color: #f4f7fa;
   }
 
   .report-data-table tbody tr:last-child td {
@@ -725,15 +725,15 @@
       padding: 12px 10px;
     }
     .report-standard-table--compact {
-      font-size: 13px;
-      line-height: 1.6;
+      font-size: 13.5px;
+      line-height: 1.62;
     }
     .report-standard-table--compact td {
-      padding: 10px 10px;
+      padding: 11px 10px;
     }
     .report-data-table {
       font-size: 13px;
-      line-height: 1.56;
+      line-height: 1.62;
     }
   }
 

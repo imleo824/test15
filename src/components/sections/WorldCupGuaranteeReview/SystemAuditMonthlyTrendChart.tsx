@@ -459,7 +459,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               label: "质效同步",
               tone: "accent",
               content: highlightNumbers(
-                "直出提速的同时，系统差错率由 26 Q1 的 0.217% 经 Q4（0.068%）降至近期的 [[0.064%]]，累计压降 0.153%（[[-70.5%]]），**直出量与准确率同时改善**。"
+                "直出提速的同时，系统差错率由 Q1 的 0.217% 经 Q4（0.068%）降至 [[0.064%]]，压降 0.153%（[[-70.5%]]），**量质齐升**。"
               ),
             },
             {
@@ -480,21 +480,21 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                         title: "策略优化",
                         limitPrefix: "极限约",
                         limitValue: "+5.0%",
-                        desc: "精调拦截精度、减少正常单误拦，释放直出空间。",
+                        desc: "精调拦截精度、减少正常单误拦。",
                       },
                       {
                         code: "02",
                         title: "标签清理",
                         limitPrefix: "极限约",
                         limitValue: "+5.0%",
-                        desc: "清理陈旧历史标签，减少系统误拦与无效人工。",
+                        desc: "清理陈旧标签，减少误拦与无效人工。",
                       },
                       {
                         code: "03",
                         title: "关联清理",
                         limitPrefix: "极限约",
                         limitValue: "+5.0%",
-                        desc: "清理跨站多账号冗余关联链路，释放可直出单量。",
+                        desc: "清理多账号关联链路，释放直出单量。",
                       },
                     ].map((item) => (
                       <div key={item.code} className="px-4 py-4 space-y-2">
@@ -532,14 +532,14 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                       code: "01",
                       title: "边际提效与漏放风险",
                       desc: highlightNumbers(
-                        "越往后每**多提 1%** 的系统自动出单比例，**实现难度与漏放风险陡增**。"
+                        "越往后每**多提 1%** 系统直出，**实现难度与漏放风险陡增**。"
                       ),
                     },
                     {
                       code: "02",
                       title: "复杂度依赖与稳定性要求",
                       desc: highlightNumbers(
-                        "系统越来越强，复杂度与依赖度也越来越高，**对技术稳定性要求更高**。"
+                        "系统越强、复杂度与依赖度越高，**对技术稳定性要求更高**。"
                       ),
                     },
                   ].map((item) => (

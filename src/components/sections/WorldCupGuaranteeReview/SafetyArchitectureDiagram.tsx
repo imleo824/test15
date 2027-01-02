@@ -94,7 +94,7 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
       {
         ref: "02",
         name: "按优先级分级治理",
-        detail: `${SECURITY_METRICS.l2TotalWorkflows} 项核心流程全治理：[[${SECURITY_METRICS.l2CancelCount} 项取消]]、${SECURITY_METRICS.l2AutoSystemCount} 项系统直办、${SECURITY_METRICS.l2TicketCount} 项转工单（${SECURITY_METRICS.l2ManualFallbackCount} 项人工）。`,
+        detail: `${SECURITY_METRICS.l2TotalWorkflows} 项核心流程全治理：[[${SECURITY_METRICS.l2CancelCount} 项取消]]、${SECURITY_METRICS.l2AutoSystemCount} 项直办、${SECURITY_METRICS.l2TicketCount} 项转工单（${SECURITY_METRICS.l2ManualFallbackCount} 项人工）。`,
         isCore: true,
       },
     ],
@@ -234,7 +234,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                       return (
                         <div
                           key={`${layer.level}-${item.ref}`}
-                          className={`border-t-[2px] pt-3 pb-2 flex flex-col gap-1.5 min-w-0 ${padClass} ${topRuleClass}`}
+                          className={`border-t pt-3 pb-2 flex flex-col gap-1.5 min-w-0 ${padClass} ${topRuleClass}`}
                         >
                           <div className="flex items-baseline justify-between gap-2">
                             <span className={`text-[16px] font-bold whitespace-nowrap ${titleColorClass}`}>

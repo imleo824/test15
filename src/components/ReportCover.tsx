@@ -21,8 +21,8 @@ export const TOC_CHAPTERS: TocChapter[] = [
     title: "年度总结",
     href: "#section-0.0",
     items: [
-      { code: "0.1", title: "年初理念变化", href: "#section-0.1" },
-      { code: "0.2", title: "目标完成情况", href: "#section-0.2" },
+      { code: "0.1", title: "理念升级", href: "#section-0.1" },
+      { code: "0.2", title: "目标情况", href: "#section-0.2" },
     ],
   },
   {

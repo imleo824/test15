@@ -445,14 +445,14 @@ export const CloudShieldReportSection: React.FC<{
             <div>
               <DimensionTitleRow index="02" title="账变信息" />
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.58]">
+                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[14px] leading-[1.64]">
                   <colgroup>
                     <col className="w-[126px]" />
                     <col />
                     <col className="w-[152px]" />
                   </colgroup>
                   <thead>
-                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[13px]">
+                    <tr className="border-t border-b border-[#141413] text-[#52504c] text-[13px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">类别</th>
                       <th className="py-1.5 px-2.5 font-semibold">明细</th>
                       <th className="py-1.5 pl-2 pr-0 font-semibold text-right whitespace-nowrap">触发时间</th>
@@ -481,14 +481,14 @@ export const CloudShieldReportSection: React.FC<{
             <div>
               <DimensionTitleRow index="03" title="租卖信息" />
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.58]">
+                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[14px] leading-[1.64]">
                   <colgroup>
                     <col className="w-[126px]" />
                     <col />
                     <col className="w-[152px]" />
                   </colgroup>
                   <thead>
-                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[13px]">
+                    <tr className="border-t border-b border-[#141413] text-[#52504c] text-[13px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">类别</th>
                       <th className="py-1.5 px-2.5 font-semibold">明细</th>
                       <th className="py-1.5 pl-2 pr-0 font-semibold text-right whitespace-nowrap">触发时间</th>
@@ -517,7 +517,7 @@ export const CloudShieldReportSection: React.FC<{
             <div>
               <DimensionTitleRow index="04" title="输赢信息" />
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.58]">
+                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[14px] leading-[1.64]">
                   <colgroup>
                     <col className="w-[126px]" />
                     <col />
@@ -527,7 +527,7 @@ export const CloudShieldReportSection: React.FC<{
                     <col className="w-[88px]" />
                   </colgroup>
                   <thead>
-                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[13px]">
+                    <tr className="border-t border-b border-[#141413] text-[#52504c] text-[13px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">类别</th>
                       <th className="py-1.5 px-2.5 font-semibold">指标</th>
                       <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近 7 天</th>
@@ -576,7 +576,7 @@ export const CloudShieldReportSection: React.FC<{
             <div>
               <DimensionTitleRow index="05" title="关联信息" />
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.58]">
+                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[14px] leading-[1.64]">
                   <colgroup>
                     <col className="w-[126px]" />
                     <col />
@@ -584,7 +584,7 @@ export const CloudShieldReportSection: React.FC<{
                     <col />
                   </colgroup>
                   <thead>
-                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[13px]">
+                    <tr className="border-t border-b border-[#141413] text-[#52504c] text-[13px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">关联类型</th>
                       <th className="py-1.5 px-2 font-semibold text-center whitespace-nowrap">与被禁用账号</th>
                       <th className="py-1.5 px-2 font-semibold text-center whitespace-nowrap">与高危标签账号</th>
@@ -619,7 +619,7 @@ export const CloudShieldReportSection: React.FC<{
             <div>
               <DimensionTitleRow index="06" title="红利信息" />
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.58]">
+                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[14px] leading-[1.64]">
                   <colgroup>
                     <col className="w-[126px]" />
                     <col />
@@ -629,7 +629,7 @@ export const CloudShieldReportSection: React.FC<{
                     <col className="w-[88px]" />
                   </colgroup>
                   <thead>
-                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[13px]">
+                    <tr className="border-t border-b border-[#141413] text-[#52504c] text-[13px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">类别</th>
                       <th className="py-1.5 px-2.5 font-semibold">指标</th>
                       <th className="py-1.5 px-1.5 font-semibold text-right whitespace-nowrap">近 7 天</th>
@@ -684,7 +684,7 @@ export const CloudShieldReportSection: React.FC<{
             <div>
               <DimensionTitleRow index="07" title="风控信息" />
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.58]">
+                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[14px] leading-[1.64]">
                   <colgroup>
                     <col className="w-[126px]" />
                     <col />
@@ -692,7 +692,7 @@ export const CloudShieldReportSection: React.FC<{
                     <col className="w-[70px]" />
                   </colgroup>
                   <thead>
-                    <tr className="border-t border-b border-[#141413] bg-[#f5f3ef] text-[#52504c] text-[13px]">
+                    <tr className="border-t border-b border-[#141413] text-[#52504c] text-[13px]">
                       <th className="py-1.5 pl-0 pr-2 font-semibold">类别</th>
                       <th className="py-1.5 px-2.5 font-semibold">明细</th>
                       <th className="py-1.5 px-2 font-semibold text-right whitespace-nowrap">操作时间</th>

@@ -109,7 +109,7 @@ const committedTracks: CommittedTrack[] = [
     name: "信息安全",
     dimensions: ["安全"],
     actions: [
-      { label: "更多角色", detail: "「[[绑定关系]]」推至全站并扩面多部门" },
+      { label: "更多角色", detail: "[[绑定关系]]推至全站并扩面多部门" },
       { label: "凭单查询", detail: "接单临时开权、完结收回（待评估可行性）" },
     ],
     milestones: [
@@ -469,7 +469,7 @@ export const FuturePlansSection: React.FC = () => {
 
         <div className="bg-[#fcfcfb]">
           <div className="pt-2 pb-6 sm:pt-3 sm:pb-8 space-y-8">
-            <div className="bg-[#f6f8fb] border-l-[1.5px] border-l-[#9cb0ca] pl-5 pr-4 py-3.5 sm:py-4">
+            <div className="bg-[#f4f7fa] border-l-[1.5px] border-l-[#a6b7ce] pl-5 pr-4 py-3.5 sm:py-4">
               <p className="text-[15px] sm:text-[16px] text-[#2b2a27] leading-[1.78]">
                 {highlightNumbers("以 [[26 Q4]] 为基线，27 年按季度推进三类目标，推进中随业务与市场变化动态调整：")}
               </p>
@@ -482,7 +482,7 @@ export const FuturePlansSection: React.FC = () => {
                   title: "降本增效",
                   metrics: [{ label: "在职人数", value: "−50.0%" }],
                   kicker: "目标 178 人",
-                  cardClass: "bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8]",
+                  cardClass: "bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8]",
                   codeClass: "text-[#66635e]",
                   valueClass: "text-[#141413]",
                   kickerClass: "text-[#52504c]",
@@ -495,7 +495,7 @@ export const FuturePlansSection: React.FC = () => {
                   title: "审核时长",
                   metrics: [{ label: "单均时长", value: "−30.0%" }],
                   kicker: "目标 2.07 分",
-                  cardClass: "bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8]",
+                  cardClass: "bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8]",
                   codeClass: "text-[#66635e]",
                   valueClass: "text-[#141413]",
                   kickerClass: "text-[#52504c]",
@@ -511,7 +511,7 @@ export const FuturePlansSection: React.FC = () => {
                     { label: "差错额", value: "−63.0%" },
                   ],
                   kicker: "双项压降",
-                  cardClass: "bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8]",
+                  cardClass: "bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8]",
                   codeClass: "text-[#66635e]",
                   valueClass: "text-[#141413]",
                   kickerClass: "text-[#52504c]",
@@ -654,7 +654,7 @@ export const FuturePlansSection: React.FC = () => {
                       const isAnnualUp = m.deltaValue.startsWith("+");
                       const isAnnualGood = m.goodWhen === "up" ? isAnnualUp : !isAnnualUp;
                       return (
-                        <tr key={`${dim.index}-${m.metricName}`} className={`${rowBorder} hover:bg-[#f6f8fb]`}>
+                        <tr key={`${dim.index}-${m.metricName}`} className={`${rowBorder} hover:bg-[#f4f7fa]`}>
                           {isFirstInDim && (
                             <td
                               rowSpan={dim.metrics.length}
@@ -981,8 +981,8 @@ export const FuturePlansSection: React.FC = () => {
         <InterceptionScissorValidation />
 
         {/* 攻防演进闭环：无框顶部主色标栏三列等高机制展板 */}
-        <div className="border-t-[1.5px] border-t-[#141413] bg-[#fcfcfb] divide-y divide-[#e5e1d8] tabular-nums">
-          <div className="py-7 sm:py-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <div className="border-t border-t-[#d6d3cc] bg-[#fcfcfb] tabular-nums">
+          <div className="pt-7 pb-5 sm:pt-8 sm:pb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <h5 className="report-exhibit-title leading-[1.45]">
               框架搭好不代表可以停下来：防御总是慢于新手法，必须持续更新并严控规则保密。
             </h5>
@@ -991,9 +991,9 @@ export const FuturePlansSection: React.FC = () => {
             </span>
           </div>
 
-          <div className="pt-8 pb-4 sm:pt-10 sm:pb-6 grid grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-9 items-stretch">
+          <div className="pt-0 pb-4 sm:pb-6 grid grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-9 items-stretch">
             {/* ==================== 第 1 列：01 持续迭代 ==================== */}
-            <div className="bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8] px-5 py-6 sm:px-6 sm:py-7 flex flex-col gap-6">
+            <div className="bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8] px-5 py-6 sm:px-6 sm:py-7 flex flex-col gap-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3.5 border-b border-[#e5e1d8]">
                 <h6 className="flex items-baseline gap-2 min-w-0">
                   <span className="text-[14px] font-semibold tracking-[0.04em] text-[#66635e] leading-none shrink-0">
@@ -1072,7 +1072,7 @@ export const FuturePlansSection: React.FC = () => {
             </div>
 
             {/* ==================== 第 2 列：02 新型风险 ==================== */}
-            <div className="bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8] px-5 py-6 sm:px-6 sm:py-7 flex flex-col gap-6">
+            <div className="bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8] px-5 py-6 sm:px-6 sm:py-7 flex flex-col gap-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3.5 border-b border-[#e5e1d8]">
                 <h6 className="flex items-baseline gap-2 min-w-0">
                   <span className="text-[14px] font-semibold tracking-[0.04em] text-[#66635e] leading-none shrink-0">
@@ -1158,7 +1158,7 @@ export const FuturePlansSection: React.FC = () => {
             </div>
 
             {/* ==================== 第 3 列：03 安全保障 ==================== */}
-            <div className="bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8] px-5 py-6 sm:px-6 sm:py-7 flex flex-col gap-6">
+            <div className="bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8] px-5 py-6 sm:px-6 sm:py-7 flex flex-col gap-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3.5 border-b border-[#e5e1d8]">
                 <h6 className="flex items-baseline gap-2 min-w-0">
                   <span className="text-[14px] font-semibold tracking-[0.04em] text-[#66635e] leading-none shrink-0">

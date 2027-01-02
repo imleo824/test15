@@ -14,7 +14,7 @@ export const SportsTopLevelArchitecture: React.FC = () => {
 
       <SubsectionBriefStrip
         problems={{
-          summary: "过去[[缺少体育专项策略]]；懂体育人员少且订单混派，且还需在站点后台、场馆后台、三方站点等交叉比对赔率，易出现误判与漏拦。",
+          summary: "过去[[缺少体育专项策略]]；懂体育人员少且订单混派，还需跨站点、场馆与三方后台核对赔率，易误判漏拦。",
           points: [],
         }}
         strategies={{
@@ -69,14 +69,15 @@ export const SportsTopLevelArchitecture: React.FC = () => {
 
         <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-4 lg:py-5">
         {/* 桌面端：1360x426 零交叉体育流程图（06 操盘复盘独立置于主流程下方） */}
-        <div className="hidden lg:flex flex-1 items-center justify-center min-h-0">
-          <svg
-            viewBox="0 0 1360 426"
-            className="w-full h-full select-none block"
-            preserveAspectRatio="xMidYMid meet"
-            role="img"
-            aria-label="体育 C+B 审核流程图：01 预警上标前置打标，提款后进入 02 C 端本地策略与 03 B 端风控策略联合校验，经综合判断与派单策略分流（非体育交由常规风控组按常规审结，体育单优先分派至 04 体育专审组），输出通过或拒绝（降额、降水、删单、扣款、禁用）；终局样本虚线回溯至底部 06 操盘复盘节点，定期复查误漏单并持续虚线迭代 01–03 策略"
-          >
+        <div className="hidden lg:block overflow-x-auto overscroll-x-contain min-h-0">
+          <div className="min-w-[1120px] w-full">
+            <svg
+              viewBox="0 0 1360 426"
+              className="w-full h-auto select-none block"
+              preserveAspectRatio="xMidYMid meet"
+              role="img"
+              aria-label="体育 C+B 审核流程图：01 预警上标前置打标，提款后进入 02 C 端本地策略与 03 B 端风控策略联合校验，经综合判断与派单策略分流（非体育交由常规风控组按常规审结，体育单优先分派至 04 体育专审组），输出通过或拒绝（降额、降水、删单、扣款、禁用）；终局样本虚线回溯至底部 06 操盘复盘节点，定期复查误漏单并持续虚线迭代 01–03 策略"
+            >
             {/* ==================== 第一步：01 预警上标 (x=24..148, cy=188) ==================== */}
             <g>
               <rect x="24" y="142" width="124" height="92" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
@@ -286,7 +287,8 @@ export const SportsTopLevelArchitecture: React.FC = () => {
                 → 迭代 01–03 预警及 C/B 端策略
               </text>
             </g>
-          </svg>
+            </svg>
+          </div>
         </div>
 
         {/* 移动端 / 平板端：01–06 体育 C+B 纵向细线流程清单 */}
