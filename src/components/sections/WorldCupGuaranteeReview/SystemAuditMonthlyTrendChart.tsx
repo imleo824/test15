@@ -29,7 +29,7 @@ import {
   type RechartsDotProps,
   type RechartsLabelProps,
 } from "./chartStyles";
-import { QUALITY_METRICS, SYSTEM_RELEASE } from "./reportMetrics";
+import { PLAN_2027, QUARTER_METRICS, QUALITY_METRICS, SYSTEM_RELEASE } from "./reportMetrics";
 import { IbcsSpanCalloutSvg } from "./IbcsSpanCallout";
 
 interface TrendPoint {
@@ -49,58 +49,58 @@ interface TrendPoint {
 
 const trendData: TrendPoint[] = [
   {
-    period: "26 Q1",
-    periodLabel: "26 Q1",
-    subRange: "",
-    autoRate: 49.0,
-    autoRateLabel: "49.0%",
-    autoTrendActual: 49.0,
+    period: QUARTER_METRICS.q1.quarter,
+    periodLabel: QUARTER_METRICS.q1.quarter,
+    subRange: QUARTER_METRICS.q1.subRange,
+    autoRate: QUARTER_METRICS.q1.sysSharePct,
+    autoRateLabel: QUARTER_METRICS.q1.sysShareLabel,
+    autoTrendActual: QUARTER_METRICS.q1.sysSharePct,
     autoTrendTarget: null,
-    errorRateActual: QUALITY_METRICS.sysRateQ1,
-    errorRateActualLabel: `${QUALITY_METRICS.sysRateQ1.toFixed(3)}%`,
+    errorRateActual: QUARTER_METRICS.q1.system.rate,
+    errorRateActualLabel: QUARTER_METRICS.q1.system.rateLabel,
     errorRateTarget: null,
     errorRateTargetLabel: null,
     tone: "baseline",
   },
   {
-    period: "26 Q2",
-    periodLabel: "26 Q2",
-    subRange: "",
-    autoRate: 50.73,
-    autoRateLabel: "50.7%",
-    autoTrendActual: 50.73,
+    period: QUARTER_METRICS.q2.quarter,
+    periodLabel: QUARTER_METRICS.q2.quarter,
+    subRange: QUARTER_METRICS.q2.subRange,
+    autoRate: QUARTER_METRICS.q2.sysSharePct,
+    autoRateLabel: QUARTER_METRICS.q2.sysShareLabel,
+    autoTrendActual: QUARTER_METRICS.q2.sysSharePct,
     autoTrendTarget: null,
-    errorRateActual: 0.104,
-    errorRateActualLabel: "0.104%",
+    errorRateActual: QUARTER_METRICS.q2.system.rate,
+    errorRateActualLabel: QUARTER_METRICS.q2.system.rateLabel,
     errorRateTarget: null,
     errorRateTargetLabel: null,
     tone: "baseline",
   },
   {
-    period: "26 Q3",
-    periodLabel: "26 Q3",
+    period: QUARTER_METRICS.q3.quarter,
+    periodLabel: QUARTER_METRICS.q3.quarter,
     subRange: "",
-    autoRate: 47.34,
-    autoRateLabel: "47.3%",
-    autoTrendActual: 47.34,
+    autoRate: QUARTER_METRICS.q3.sysSharePct,
+    autoRateLabel: QUARTER_METRICS.q3.sysShareLabel,
+    autoTrendActual: QUARTER_METRICS.q3.sysSharePct,
     autoTrendTarget: null,
-    errorRateActual: 0.102,
-    errorRateActualLabel: "0.102%",
+    errorRateActual: QUARTER_METRICS.q3.system.rate,
+    errorRateActualLabel: QUARTER_METRICS.q3.system.rateLabel,
     errorRateTarget: null,
     errorRateTargetLabel: null,
     tone: "baseline",
   },
   {
-    period: "26 Q4",
-    periodLabel: "26 Q4",
-    subRange: "云盾启动",
-    autoRate: 62.92,
-    autoRateLabel: "62.9%",
-    autoTrendActual: 62.92,
-    autoTrendTarget: 62.92,
-    errorRateActual: QUALITY_METRICS.sysRateQ4,
-    errorRateActualLabel: `${QUALITY_METRICS.sysRateQ4.toFixed(3)}%`,
-    errorRateTarget: QUALITY_METRICS.sysRateQ4,
+    period: QUARTER_METRICS.q4.quarter,
+    periodLabel: QUARTER_METRICS.q4.quarter,
+    subRange: QUARTER_METRICS.q4.subRange,
+    autoRate: QUARTER_METRICS.q4.sysSharePct,
+    autoRateLabel: QUARTER_METRICS.q4.sysShareLabel,
+    autoTrendActual: QUARTER_METRICS.q4.sysSharePct,
+    autoTrendTarget: QUARTER_METRICS.q4.sysSharePct,
+    errorRateActual: QUARTER_METRICS.q4.system.rate,
+    errorRateActualLabel: QUARTER_METRICS.q4.system.rateLabel,
+    errorRateTarget: QUARTER_METRICS.q4.system.rate,
     errorRateTargetLabel: null,
     tone: "q4",
   },
@@ -108,13 +108,13 @@ const trendData: TrendPoint[] = [
     period: "27 Q1",
     periodLabel: "27 Q1",
     subRange: `规划 ${SYSTEM_RELEASE.q1DeltaPct}`,
-    autoRate: 70.0,
+    autoRate: PLAN_2027.autoReleasePct.q1,
     autoRateLabel: SYSTEM_RELEASE.q1TargetPct,
     autoTrendActual: null,
-    autoTrendTarget: 70.0,
+    autoTrendTarget: PLAN_2027.autoReleasePct.q1,
     errorRateActual: null,
     errorRateActualLabel: null,
-    errorRateTarget: 0.050,
+    errorRateTarget: PLAN_2027.sysRatePct.q1,
     errorRateTargetLabel: SYSTEM_RELEASE.q1SysErrPct,
     tone: "plan",
   },
@@ -122,13 +122,13 @@ const trendData: TrendPoint[] = [
     period: "27 Q2",
     periodLabel: "27 Q2",
     subRange: `规划 ${SYSTEM_RELEASE.q2DeltaPct}`,
-    autoRate: 75.0,
+    autoRate: PLAN_2027.autoReleasePct.q2,
     autoRateLabel: SYSTEM_RELEASE.q2TargetPct,
     autoTrendActual: null,
-    autoTrendTarget: 75.0,
+    autoTrendTarget: PLAN_2027.autoReleasePct.q2,
     errorRateActual: null,
     errorRateActualLabel: null,
-    errorRateTarget: 0.045,
+    errorRateTarget: PLAN_2027.sysRatePct.q2,
     errorRateTargetLabel: SYSTEM_RELEASE.q2SysErrPct,
     tone: "plan",
   },
@@ -136,13 +136,13 @@ const trendData: TrendPoint[] = [
     period: "27 Q3",
     periodLabel: "27 Q3",
     subRange: `规划 ${SYSTEM_RELEASE.q3DeltaPct}`,
-    autoRate: 80.0,
+    autoRate: PLAN_2027.autoReleasePct.q3,
     autoRateLabel: SYSTEM_RELEASE.q3TargetPct,
     autoTrendActual: null,
-    autoTrendTarget: 80.0,
+    autoTrendTarget: PLAN_2027.autoReleasePct.q3,
     errorRateActual: null,
     errorRateActualLabel: null,
-    errorRateTarget: 0.040,
+    errorRateTarget: PLAN_2027.sysRatePct.q3,
     errorRateTargetLabel: SYSTEM_RELEASE.q3SysErrPct,
     tone: "plan",
   },
@@ -150,13 +150,13 @@ const trendData: TrendPoint[] = [
     period: "27 Q4",
     periodLabel: "27 Q4",
     subRange: "目标巩固",
-    autoRate: 80.0,
+    autoRate: PLAN_2027.autoReleasePct.q4,
     autoRateLabel: SYSTEM_RELEASE.q3TargetPct,
     autoTrendActual: null,
-    autoTrendTarget: 80.0,
+    autoTrendTarget: PLAN_2027.autoReleasePct.q4,
     errorRateActual: null,
     errorRateActualLabel: null,
-    errorRateTarget: 0.035,
+    errorRateTarget: PLAN_2027.sysRatePct.q4,
     errorRateTargetLabel: SYSTEM_RELEASE.q4SysErrPct,
     tone: "plan",
   },
@@ -170,14 +170,14 @@ interface SystemErrorAmountDatum {
 }
 
 const quarterlySystemErrorAmountData: SystemErrorAmountDatum[] = [
-  { quarter: "26 Q1", subRange: "", amount: 3.09, tone: "baseline" },
-  { quarter: "26 Q2", subRange: "", amount: 2.72, tone: "baseline" },
-  { quarter: "26 Q3", subRange: "世界杯", amount: 1.86, tone: "baseline" },
-  { quarter: "26 Q4", subRange: "云盾启动", amount: 1.71, tone: "q4" },
-  { quarter: "27 Q1", subRange: "规划", amount: 1.60, tone: "plan" },
-  { quarter: "27 Q2", subRange: "规划", amount: 1.50, tone: "plan" },
-  { quarter: "27 Q3", subRange: "规划", amount: 1.40, tone: "plan" },
-  { quarter: "27 Q4", subRange: "规划", amount: 1.20, tone: "plan" },
+  { quarter: QUARTER_METRICS.q1.quarter, subRange: QUARTER_METRICS.q1.subRange, amount: QUARTER_METRICS.q1.system.amountBw, tone: "baseline" },
+  { quarter: QUARTER_METRICS.q2.quarter, subRange: QUARTER_METRICS.q2.subRange, amount: QUARTER_METRICS.q2.system.amountBw, tone: "baseline" },
+  { quarter: QUARTER_METRICS.q3.quarter, subRange: QUARTER_METRICS.q3.subRange, amount: QUARTER_METRICS.q3.system.amountBw, tone: "baseline" },
+  { quarter: QUARTER_METRICS.q4.quarter, subRange: QUARTER_METRICS.q4.subRange, amount: QUARTER_METRICS.q4.system.amountBw, tone: "q4" },
+  { quarter: "27 Q1", subRange: "规划", amount: PLAN_2027.sysAmountBw.q1, tone: "plan" },
+  { quarter: "27 Q2", subRange: "规划", amount: PLAN_2027.sysAmountBw.q2, tone: "plan" },
+  { quarter: "27 Q3", subRange: "规划", amount: PLAN_2027.sysAmountBw.q3, tone: "plan" },
+  { quarter: "27 Q4", subRange: "规划", amount: PLAN_2027.sysAmountBw.q4, tone: "plan" },
 ];
 
 const sysErrorAmountValues = quarterlySystemErrorAmountData.map((d) => d.amount);
@@ -630,7 +630,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
       title="系统比例、质检订单率"
       bodyHeight="h-auto"
       footnote={highlightNumbers(
-        "注：系统差错属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 [[40%]]；27 Q1–Q4 系统质检订单率目标按 < 0.050% → < 0.045% → < 0.040% → [[< 0.035%]]，系统质检金额目标按 < 1.60 → < 1.50 → < 1.40 → [[< 1.20 bw/季]]（对齐 2027 年规划指标总览表）。"
+        `注：系统差错属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 [[40%]]；27 Q1–Q3 直出规划增量（${SYSTEM_RELEASE.q1DeltaPct} / ${SYSTEM_RELEASE.q2DeltaPct} / ${SYSTEM_RELEASE.q3DeltaPct}）以近期实绩 [[${SYSTEM_RELEASE.currentPct}]] 为对比基线（较 26 Q4 实绩 ${QUARTER_METRICS.q4.sysShareLabel} 分别 +${(PLAN_2027.autoReleasePct.q1 - QUARTER_METRICS.q4.sysSharePct).toFixed(1)}% / +${(PLAN_2027.autoReleasePct.q2 - QUARTER_METRICS.q4.sysSharePct).toFixed(1)}% / +${(PLAN_2027.autoReleasePct.q3 - QUARTER_METRICS.q4.sysSharePct).toFixed(1)}%）；27 Q1–Q4 系统质检订单率目标按 < ${SYSTEM_RELEASE.q1SysErrPct} → < ${SYSTEM_RELEASE.q2SysErrPct} → < ${SYSTEM_RELEASE.q3SysErrPct} → [[< ${SYSTEM_RELEASE.q4SysErrPct}]]，系统质检金额目标按 < ${PLAN_2027.sysAmountBw.q1.toFixed(2)} → < ${PLAN_2027.sysAmountBw.q2.toFixed(2)} → < ${PLAN_2027.sysAmountBw.q3.toFixed(2)} → [[< ${PLAN_2027.sysAmountBw.q4.toFixed(2)} bw/季]]（对齐 2027 年规划指标总览表）。`
       )}
     >
       <div className="space-y-4">
@@ -642,7 +642,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               label: "当前进步",
               tone: "accent",
               content: highlightNumbers(
-                `系统直出由前期基线 49.0% 经 Q4 云盾启动（62.9%，+13.9%）升至近期 [[${SYSTEM_RELEASE.currentPct}]]，累计净增 [[+18.0%]]（增幅 +36.7%）。`
+                `系统直出由前期基线 ${QUARTER_METRICS.q1.sysShareLabel} 经 Q4 云盾启动（${QUARTER_METRICS.q4.sysShareLabel}，+${(QUARTER_METRICS.q4.sysSharePct - QUARTER_METRICS.q1.sysSharePct).toFixed(1)}%）升至近期 [[${SYSTEM_RELEASE.currentPct}]]，累计净增 [[+${(PLAN_2027.recentActual.autoReleasePct - QUARTER_METRICS.q1.sysSharePct).toFixed(1)}%]]（增幅 +${(((PLAN_2027.recentActual.autoReleasePct - QUARTER_METRICS.q1.sysSharePct) / QUARTER_METRICS.q1.sysSharePct) * 100).toFixed(1)}%）。`
               ),
             },
             {
@@ -650,7 +650,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               label: "质效同步",
               tone: "accent",
               content: highlightNumbers(
-                `直出提速的同时，系统质检订单率由 Q1 的 0.217% 经 Q4（${QUALITY_METRICS.sysRateQ4.toFixed(3)}%）降至近期 [[0.044%]]，累计压降 0.173%（[[-79.7%]]），**量质齐升**。`
+                `直出提速的同时，系统质检订单率由 Q1 的 ${QUALITY_METRICS.sysRateQ1.toFixed(3)}% 经 Q4（${QUALITY_METRICS.sysRateQ4.toFixed(3)}%）降至近期 [[${PLAN_2027.recentActual.sysRatePct.toFixed(3)}%]]，累计压降 ${(QUALITY_METRICS.sysRateQ1 - PLAN_2027.recentActual.sysRatePct).toFixed(3)}%（[[${(((PLAN_2027.recentActual.sysRatePct - QUALITY_METRICS.sysRateQ1) / QUALITY_METRICS.sysRateQ1) * 100).toFixed(1)}%]]），**量质齐升**。`
               ),
             },
             {
@@ -661,7 +661,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                 <div className="space-y-2.5">
                   <p>
                     {highlightNumbers(
-                      `27 Q1–Q3 直出目标按 **${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}**（较近期再增 +13.0% / +19.4%）推进（27 Q4 转入巩固），系统质检订单率按 **0.050% → 0.045% → 0.040% → ${SYSTEM_RELEASE.q4SysErrPct}** 逐步压至 [[${SYSTEM_RELEASE.q4SysErrPct}]]（较近期 -0.009% / -20.5%）。后续增量（按理想上限估算）主要来自三项：`
+                      `27 Q1–Q3 直出目标按 **${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}**（较近期再增 ${SYSTEM_RELEASE.q3DeltaPct} / +${(((PLAN_2027.autoReleasePct.q3 - PLAN_2027.recentActual.autoReleasePct) / PLAN_2027.recentActual.autoReleasePct) * 100).toFixed(1)}%）推进（27 Q4 转入巩固），系统质检订单率按 **${SYSTEM_RELEASE.q1SysErrPct} → ${SYSTEM_RELEASE.q2SysErrPct} → ${SYSTEM_RELEASE.q3SysErrPct} → ${SYSTEM_RELEASE.q4SysErrPct}** 逐步压至 [[${SYSTEM_RELEASE.q4SysErrPct}]]（较近期 ${(PLAN_2027.sysRatePct.q4 - PLAN_2027.recentActual.sysRatePct).toFixed(3)}% / ${(((PLAN_2027.sysRatePct.q4 - PLAN_2027.recentActual.sysRatePct) / PLAN_2027.recentActual.sysRatePct) * 100).toFixed(1)}%）。后续增量（按理想上限估算）主要来自三项：`
                     )}
                   </p>
                   <div className="border-t border-t-[#141413] border-b border-b-[#e5e1d8] bg-[#faf9f6] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">

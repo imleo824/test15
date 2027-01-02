@@ -17,12 +17,15 @@ interface IbcsSpanCalloutProps {
   color?: string;
   /** Optional subtle box padding around text */
   fontSize?: number;
+  /** Direction of vertical witness lines from rail toward target anchors */
+  direction?: "down" | "up";
 }
 
 /**
  * IBCS 标准起止跨度变幅尺（Span Callout）：
  * 从起始柱顶（或标签上方）与终止柱顶各引出垂直参照引线，于上方水平横尺正中直标净变幅，
  * 终点引线末端以实心三角箭头指向落点，形成“基期 → 现期”视觉重心。
+ * 当 direction="up" 时，横尺置于基线下方并向上引线指向目标柱底。
  */
 export const IbcsSpanCalloutSvg: React.FC<IbcsSpanCalloutProps> = ({
   x1,
@@ -33,6 +36,7 @@ export const IbcsSpanCalloutSvg: React.FC<IbcsSpanCalloutProps> = ({
   label,
   color = "#1a365d",
   fontSize = 13,
+  direction = "down",
 }) => {
   if (
     !Number.isFinite(x1) ||
@@ -46,10 +50,11 @@ export const IbcsSpanCalloutSvg: React.FC<IbcsSpanCalloutProps> = ({
   }
 
   const midX = (x1 + x2) / 2;
-  const safeY1 = Math.max(railY + 6, y1);
-  const safeY2 = Math.max(railY + 9, y2);
+  const isUp = direction === "up";
+  const safeY1 = isUp ? Math.min(railY - 6, y1) : Math.max(railY + 6, y1);
+  const safeY2 = isUp ? Math.min(railY - 9, y2) : Math.max(railY + 9, y2);
   const arrowSize = 3.1;
-  const arrowHeadBaseY = safeY2 - 5.5;
+  const arrowHeadBaseY = isUp ? safeY2 + 5.5 : safeY2 - 5.5;
 
   // Compute clean rectangular mask width in SVG units so the text legibly interrupts the horizontal rail
   let charUnits = 0;
@@ -66,7 +71,7 @@ export const IbcsSpanCalloutSvg: React.FC<IbcsSpanCalloutProps> = ({
   }
   const boxWidth = Math.max(46, Math.ceil(charUnits * fontSize + 16));
   const boxHeight = Math.ceil(fontSize + 8);
-  const boxTop = Math.max(0.5, railY - boxHeight / 2);
+  const boxTop = isUp ? railY - boxHeight / 2 : Math.max(0.5, railY - boxHeight / 2);
 
   return (
     <g className="ibcs-span-callout pointer-events-none select-none" aria-hidden="true">
@@ -82,7 +87,7 @@ export const IbcsSpanCalloutSvg: React.FC<IbcsSpanCalloutProps> = ({
       />
       <circle cx={x1} cy={safeY1} r={2.2} fill="#fcfcfb" stroke={color} strokeWidth={1.3} />
 
-      {/* Top horizontal span rail */}
+      {/* Horizontal span rail */}
       <line
         x1={x1}
         y1={railY}
@@ -92,7 +97,7 @@ export const IbcsSpanCalloutSvg: React.FC<IbcsSpanCalloutProps> = ({
         strokeWidth={1.25}
       />
 
-      {/* End vertical witness line + downward pointer arrow */}
+      {/* End vertical witness line + pointer arrow */}
       <line
         x1={x2}
         y1={railY}

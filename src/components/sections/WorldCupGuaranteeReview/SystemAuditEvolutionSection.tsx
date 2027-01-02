@@ -45,103 +45,62 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    "会员云盾于 [[Q4 正式投用]]，同步改善了[[人效、时长、质量与信息安全]]：人员精简后效率提升、低风险单自动放行、整体差错明显下降，规则参数可随时调整即时生效。",
+    `会员云盾于 [[Q4 正式投用]]，同步改善了[[人效、质量、时长与信息安全]]：人员精简后效率提升、低风险单自动放行、整体差错明显下降；并将经验沉淀为 [[${ASSETS.rulesQ4} 条]]流程规则与 [[${ASSETS.paramsQ4} 项]]风控参数（较 Q1 ${ASSETS.rulesQ1} 条 / ${ASSETS.paramsQ1} 项），风控尺度与出单比例支持[[后台调参、实时生效]]，无需停线改码即可适配不同阶段目标。`,
   points: [],
 };
 
-interface OutcomeScorecardRow {
+interface OutcomeScorecardMetric {
   label: string;
-  delta: string;
   value: string;
 }
 
 interface OutcomeScorecard {
-  index: string;
+  code: string;
   title: string;
-  accentClass: string;
-  headline: string;
-  headlineSizeClass?: string;
-  rows: OutcomeScorecardRow[];
-  note: string;
+  kicker: string;
+  metrics: OutcomeScorecardMetric[];
+  valueSize: string;
+  desc: string | string[];
 }
+
+const fmtMinus = (val: string) => val.replace(/^-/, "−");
 
 const outcomeScorecards: OutcomeScorecard[] = [
   {
-    index: "01",
+    code: "01",
     title: "人效",
-    accentClass: "text-[#1a365d]",
-    headline: PER_CAPITA_ORDERS.pct,
-    rows: [
-      {
-        label: "人均单量",
-        delta: `${PER_CAPITA_ORDERS.delta} 单`,
-        value: `25 Q4 ${PER_CAPITA_ORDERS.baseline25Q4.toLocaleString("en-US")} → ${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单`,
-      },
-      {
-        label: "在职人数",
-        delta: `${HEADCOUNT.netDelta} 人 · ${HEADCOUNT.netPct}`,
-        value: `25 Q4 ${HEADCOUNT.baseline25Q4} → ${HEADCOUNT.q4} 人`,
-      },
+    kicker: `基线 25 Q4 → 26 Q4`,
+    valueSize: "text-[28px] sm:text-[32px]",
+    metrics: [
+      { label: "在职人数", value: fmtMinus(HEADCOUNT.netPct) },
+      { label: "人均单量", value: fmtMinus(PER_CAPITA_ORDERS.pct) },
     ],
-    note: "靠系统直出与流程调整，减员的同时[[人效明显提升]]。",
+    desc: [
+      `在职人数 [[${HEADCOUNT.baseline25Q4} → ${HEADCOUNT.q4} 人]]（${HEADCOUNT.netDelta} 人）`,
+      `人均单量 [[${PER_CAPITA_ORDERS.baseline25Q4.toLocaleString("en-US")} → ${PER_CAPITA_ORDERS.q4.toLocaleString("en-US")} 单]]（${PER_CAPITA_ORDERS.delta}）`,
+    ],
   },
   {
-    index: "02",
-    title: "时长",
-    accentClass: "text-[#1a365d]",
-    headline: "-96.9%",
-    rows: [
-      { label: "优质单耗时", delta: "-7.75 分", value: "8.00 分 → 0.25 分" },
-      { label: "折合秒数", delta: "自动放行", value: "480 秒 → 15 秒" },
-    ],
-    note: "低风险单系统自动放行，省去[[人工排队耗时]]。",
-  },
-  {
-    index: "03",
+    code: "02",
     title: "质量",
-    accentClass: "text-[#1a365d]",
-    headline: QUALITY_METRICS.ratePct,
-    rows: [
-      {
-        label: "质检订单率",
-        delta: `${QUALITY_METRICS.rateDelta}% · ${QUALITY_METRICS.ratePct}`,
-        value: `${QUALITY_METRICS.rateQ1.toFixed(3)}% → ${QUALITY_METRICS.rateQ4.toFixed(3)}%`,
-      },
-      {
-        label: "质检金额",
-        delta: `${QUALITY_METRICS.amountDelta} · ${QUALITY_METRICS.amountPct}`,
-        value: `${QUALITY_METRICS.amountQ1.toFixed(2)} → ${QUALITY_METRICS.amountQ4.toFixed(2)} bw`,
-      },
+    kicker: "双项压降",
+    valueSize: "text-[28px] sm:text-[32px]",
+    metrics: [
+      { label: "质检订单率", value: fmtMinus(QUALITY_METRICS.ratePctVs25Q4) },
+      { label: "质检金额", value: fmtMinus(QUALITY_METRICS.amountPctVs25Q4) },
     ],
-    note: "清退高差错外包与远程，机审统一尺度[[降漏判]]。",
+    desc: [
+      `订单率 [[${QUALITY_METRICS.rateBaseline25Q4.toFixed(3)}% → ${QUALITY_METRICS.rateQ4.toFixed(3)}%]]（${QUALITY_METRICS.rateDeltaVs25Q4}%）`,
+      `金额 [[${QUALITY_METRICS.amountBaseline25Q4.toFixed(2)} → ${QUALITY_METRICS.amountQ4.toFixed(2)} bw]]（${QUALITY_METRICS.amountDeltaVs25Q4}）`,
+    ],
   },
   {
-    index: "04",
-    title: "资产",
-    accentClass: "text-[#1a365d]",
-    headline: `${ASSETS.rulesQ4} 规则`,
-    headlineSizeClass: "text-[22px] xl:text-[24px] whitespace-nowrap",
-    rows: [
-      { label: "流程规则", delta: "较 Q1 增长", value: `${ASSETS.rulesQ1} 条 → ${ASSETS.rulesQ4} 条` },
-      {
-        label: "风控参数",
-        delta: "后台可调",
-        value: `${ASSETS.paramsQ1} 项 → ${ASSETS.paramsQ4} 项`,
-      },
-    ],
-    note: "流程线上校准，经验沉淀为[[可复用规则参数]]。",
-  },
-  {
-    index: "05",
-    title: "灵活",
-    accentClass: "text-[#1a365d]",
-    headline: "实时生效",
-    headlineSizeClass: "text-[22px] xl:text-[24px] whitespace-nowrap",
-    rows: [
-      { label: "风控尺度", delta: "动态可调", value: "适配不同阶段目标" },
-      { label: "出单比例", delta: "参数切换", value: "调整后实时生效" },
-    ],
-    note: "目标调整只需[[后台调参]]，无需停线改码即可切换。",
+    code: "03",
+    title: "时长",
+    kicker: "优质单自动放行",
+    valueSize: "text-[36px] sm:text-[40px]",
+    metrics: [{ label: "优质单耗时", value: "−96.9%" }],
+    desc: "优质单耗时由 [[8.00 分 → 0.25 分]]（[[480 秒 → 15 秒]]），低风险单自动放行、省去人工排队。",
   },
 ];
 
@@ -157,55 +116,54 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         outcomes={cloudShieldOutcomes}
         outcomeChildren={
           <section id="section-2.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
-            {/* 五列统一成果记分卡（开放式顶栏列） */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 xl:gap-6 items-stretch tabular-nums">
+            {/* 三列成果指标卡（结构对齐 5.1 近期目标） */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-9 items-stretch tabular-nums">
               {outcomeScorecards.map((card) => (
                 <div
-                  key={card.index}
-                  className="px-4 xl:px-5 py-6 bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8] flex flex-col gap-4 min-w-0"
+                  key={card.code}
+                  className="px-5 py-6 sm:px-6 sm:py-7 flex flex-col justify-between gap-6 bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8]"
                 >
-                  <div className="space-y-3.5">
-                    <div className="flex items-baseline gap-1.5 min-h-[24px]">
-                      <span className="text-[#66635e] text-[14px] font-semibold tracking-[0.04em] shrink-0">
-                        {card.index}
-                      </span>
-                      <span className="text-[17px] font-bold leading-[1.45] text-[#141413]">
-                        {card.title}
-                      </span>
-                    </div>
-
-                    <div className="min-h-[36px] flex items-baseline">
-                      <span
-                        className={`font-bold leading-none tracking-[-0.02em] ${
-                          card.headlineSizeClass
-                            ? `${card.headlineSizeClass} xl:whitespace-nowrap`
-                            : "text-[24px] xl:text-[26px] whitespace-nowrap"
-                        } text-[#141413]`}
-                      >
-                        {card.headline}
+                  <div className="space-y-6">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3.5 border-b border-[#e5e1d8]">
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-[14px] font-semibold tracking-[0.04em] leading-none text-[#66635e]">
+                          {card.code}
+                        </span>
+                        <span className="text-[18px] sm:text-[19px] font-bold tracking-[-0.01em] text-[#141413]">
+                          {card.title}
+                        </span>
+                      </div>
+                      <span className="text-[14px] leading-none whitespace-nowrap text-[#52504c]">
+                        {card.kicker}
                       </span>
                     </div>
-
-                    <div className="border-t border-[#e5e1d8] pt-3 space-y-2.5">
-                      {card.rows.map((row) => (
-                        <div key={`${card.index}-${row.label}`} className="flex flex-col gap-0.5">
-                          <div className="flex items-baseline justify-between gap-1.5 text-[14px]">
-                            <span className="font-medium text-[#52504c] whitespace-nowrap">{row.label}</span>
-                            <span className={`font-semibold whitespace-nowrap ${card.accentClass}`}>
-                              {row.delta}
-                            </span>
+                    <div className="flex items-stretch gap-x-5">
+                      {card.metrics.map((m, mIdx) => (
+                        <div
+                          key={m.label}
+                          className={`space-y-2.5 ${mIdx > 0 ? "pl-5 border-l border-[#e5e1d8]" : ""}`}
+                        >
+                          <div className="text-[14px] font-medium text-[#66635e] leading-none">
+                            {m.label}
                           </div>
-                          <div className="text-[14px] font-semibold text-[#141413] leading-[1.48]">
-                            {row.value}
+                          <div className={`${card.valueSize} font-bold tracking-[-0.035em] leading-none text-[#141413]`}>
+                            {m.value}
                           </div>
                         </div>
                       ))}
                     </div>
                   </div>
-
-                  <p className="flex-1 border-t border-[#e5e1d8] pt-3 text-[14px] xl:text-[15px] text-[#2b2a27] leading-[1.72]">
-                    {highlightNumbers(card.note)}
-                  </p>
+                  {Array.isArray(card.desc) ? (
+                    <div className="text-[14px] text-[#2b2a27] leading-[1.72] pt-4 border-t border-[#e5e1d8] space-y-0.5">
+                      {card.desc.map((line) => (
+                        <p key={line}>{highlightNumbers(line)}</p>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-[15px] text-[#2b2a27] leading-[1.74] pt-4 border-t border-[#e5e1d8]">
+                      {highlightNumbers(card.desc)}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>

@@ -1,13 +1,92 @@
 import React from "react";
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Cell,
+} from "recharts";
 import { highlightNumbers, AUDIT_OVERVIEW_NODES } from "./utils";
 import {
   ReportBubbleList,
+  ReportChartLegend,
   ReportSubmoduleHeader,
   ReportTableFrame,
   SectionTrail,
 } from "../../ReportSections";
+import {
+  chartAxisTick,
+  chartBarRadius,
+  chartColors,
+  chartTooltipItemStyle,
+  chartTooltipStyle,
+  getChartLabelStyle,
+  ibcsColors,
+  type RechartsAxisTickProps,
+  type RechartsLabelProps,
+} from "./chartStyles";
 
 const MAX_SITE_Q3 = 10365.44;
+
+interface QuarterlyAmountItem {
+  quarter: string;
+  amount: number;
+  note: string;
+  tone: "baseline" | "peak" | "actual";
+}
+
+const QUARTERLY_INTERCEPTION_AMOUNT: QuarterlyAmountItem[] = [
+  { quarter: "26 Q1", amount: 2.410, note: "", tone: "baseline" },
+  { quarter: "26 Q2", amount: 2.724, note: "", tone: "baseline" },
+  { quarter: "26 Q3", amount: 2.977, note: "世界杯", tone: "peak" },
+  { quarter: "26 Q4", amount: 2.476, note: "", tone: "actual" },
+];
+
+const QUARTERLY_AMOUNT_VALUES = QUARTERLY_INTERCEPTION_AMOUNT.map((d) => d.amount);
+const ANNUAL_INTERCEPTION_TOTAL = QUARTERLY_AMOUNT_VALUES.reduce((acc, v) => acc + v, 0);
+
+const getQuarterBarFill = (tone: QuarterlyAmountItem["tone"]) => {
+  if (tone === "actual") return ibcsColors.actual;
+  if (tone === "peak") return ibcsColors.peak;
+  return ibcsColors.baseline;
+};
+
+const renderQuarterlyAmountTick = ({ x, y, payload }: RechartsAxisTickProps) => {
+  const item = QUARTERLY_INTERCEPTION_AMOUNT.find((d) => d.quarter === payload?.value);
+  const isActual = item?.tone === "actual";
+  const isPeak = item?.tone === "peak";
+  return (
+    <g transform={`translate(${x},${y})`}>
+      <text
+        x={0}
+        y={14}
+        textAnchor="middle"
+        fill={isActual ? "#1a365d" : isPeak ? "#141413" : "#52504c"}
+        fontSize={12.5}
+        fontWeight={isActual || isPeak ? 700 : 600}
+        fontFamily="var(--font-sans, sans-serif)"
+      >
+        {payload?.value}
+      </text>
+      {item?.note && (
+        <text
+          x={0}
+          y={29}
+          textAnchor="middle"
+          fill={isActual ? "#1a365d" : "#66635e"}
+          fontSize={12}
+          fontWeight={isActual ? 600 : 500}
+          fontFamily="var(--font-sans, sans-serif)"
+        >
+          {item.note}
+        </text>
+      )}
+    </g>
+  );
+};
 
 const DOMAIN_STRUCTURE = [
   { name: "体育类", amount: "13,870.01 w", share: 46.60, color: "bg-[#1a365d]", accent: true },
@@ -16,19 +95,88 @@ const DOMAIN_STRUCTURE = [
   { name: "红利类", amount: "3,717.27 w", share: 12.49, color: "bg-[#c7c4bc]", accent: false },
 ] as const;
 
-
 const SITE_PARETO_Q3 = [
-  { site: "4 站", q3: 10365.44, pct: "34.82%", delta: "+1,375", top3: true },
-  { site: "8 站", q3: 3979.42, pct: "13.37%", delta: "+1,069", top3: true },
-  { site: "6+9 站", q3: 3179.07, pct: "10.68%", delta: "+601", top3: true },
-  { site: "BD+XK", q3: 2590.76, pct: "8.70%", delta: "-63", top3: false },
-  { site: "综合", q3: 2275.93, pct: "7.65%", delta: "-49", top3: false },
-  { site: "7 站", q3: 1957.11, pct: "6.58%", delta: "-405", top3: false },
-  { site: "3 站", q3: 1827.58, pct: "6.14%", delta: "+28", top3: false },
-  { site: "1 站", q3: 1722.59, pct: "5.79%", delta: "-60", top3: false },
-  { site: "2 站", q3: 1629.15, pct: "5.47%", delta: "-50", top3: false },
-  { site: "5 站", q3: 238.87, pct: "0.80%", delta: "+86", top3: false },
+  { rank: "01", site: "4 站", q3: 10365.44, pct: "34.82%", delta: "+1,375", top3: true },
+  { rank: "02", site: "8 站", q3: 3979.42, pct: "13.37%", delta: "+1,069", top3: true },
+  { rank: "03", site: "6+9 站", q3: 3179.07, pct: "10.68%", delta: "+601", top3: true },
+  { rank: "04", site: "BD+XK", q3: 2590.76, pct: "8.70%", delta: "-63", top3: false },
+  { rank: "05", site: "综合", q3: 2275.93, pct: "7.65%", delta: "-49", top3: false },
+  { rank: "06", site: "7 站", q3: 1957.11, pct: "6.58%", delta: "-405", top3: false },
+  { rank: "07", site: "3 站", q3: 1827.58, pct: "6.14%", delta: "+28", top3: false },
+  { rank: "08", site: "1 站", q3: 1722.59, pct: "5.79%", delta: "-60", top3: false },
+  { rank: "09", site: "2 站", q3: 1629.15, pct: "5.47%", delta: "-50", top3: false },
+  { rank: "10", site: "5 站", q3: 238.87, pct: "0.80%", delta: "+86", top3: false },
 ];
+
+const SITE_LEFT_COL = SITE_PARETO_Q3.slice(0, 5);
+const SITE_RIGHT_COL = SITE_PARETO_Q3.slice(5);
+
+const SiteRankingColumn: React.FC<{ rows: typeof SITE_PARETO_Q3 }> = ({ rows }) => (
+  <div className="space-y-3">
+    <div className="grid grid-cols-[22px_54px_minmax(0,1fr)_68px_54px_54px] sm:grid-cols-[24px_58px_minmax(0,1fr)_74px_60px_56px] items-center gap-x-2 text-[13px] font-medium text-[#66635e] pb-1 border-b border-[#f0ede6]">
+      <span>#</span>
+      <span>站点</span>
+      <span>分布比例</span>
+      <span className="text-right">金额</span>
+      <span className="text-right">占比</span>
+      <span className="text-right">较 Q2</span>
+    </div>
+    <div className="space-y-3.5">
+      {rows.map((row) => {
+        const barPct = Math.max((row.q3 / MAX_SITE_Q3) * 100, 1.5);
+        const isPositiveDelta = row.delta.startsWith("+");
+        return (
+          <div
+            key={row.site}
+            className="grid grid-cols-[22px_54px_minmax(0,1fr)_68px_54px_54px] sm:grid-cols-[24px_58px_minmax(0,1fr)_74px_60px_56px] items-center gap-x-2 text-[14px] leading-[1.4]"
+          >
+            <span className={`text-[13px] tabular-nums ${row.top3 ? "font-bold text-[#1a365d]" : "text-[#66635e]"}`}>
+              {row.rank}
+            </span>
+            <span
+              className={`truncate ${
+                row.top3 ? "font-bold text-[#1a365d]" : "font-semibold text-[#141413]"
+              }`}
+            >
+              {row.site}
+            </span>
+
+            <div className="h-[10px] w-full bg-[#f5f3ef]">
+              <div
+                className={`h-full ${row.top3 ? "bg-[#1a365d]" : "bg-[#c7c4bc]"}`}
+                style={{ width: `${barPct.toFixed(2)}%` }}
+              />
+            </div>
+
+            <span
+              className={`text-right whitespace-nowrap ${
+                row.top3 ? "font-bold text-[#1a365d]" : "font-semibold text-[#141413]"
+              }`}
+            >
+              {row.q3.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })} w
+            </span>
+
+            <span className="text-right text-[#52504c] whitespace-nowrap">
+              {row.pct}
+            </span>
+
+            <span
+              className={`text-right whitespace-nowrap font-medium ${
+                row.top3 && isPositiveDelta
+                  ? "text-[#1a365d] font-semibold"
+                  : isPositiveDelta
+                    ? "text-[#262523]"
+                    : "text-[#66635e]"
+              }`}
+            >
+              {row.delta}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+);
 
 export const AuditOverviewInterceptionType: React.FC = () => {
 
@@ -200,7 +348,7 @@ export const AuditOverviewInterceptionType: React.FC = () => {
       <div className="report-thesis-rule space-y-3">
         <p>
           {highlightNumbers(
-            "拦截风险集中在[[少数头部站点与核心业务]]，策略与人力应优先压向重点阵地，不要平均用力。"
+            `26 年人工拦截总额达 [[${ANNUAL_INTERCEPTION_TOTAL.toFixed(2)} e]]（Q3 世界杯峰值 2.98 e），风险集中在[[少数头部站点与核心业务]]，策略与人力应优先压向重点阵地。`
           )}
         </p>
         <ReportBubbleList
@@ -221,96 +369,109 @@ export const AuditOverviewInterceptionType: React.FC = () => {
         />
       </div>
 
-      {/* 等宽双栏：左全网 10 站拦截排行 + 右 26 年总额与四大作弊域结构（严格对齐列高、表头基线与右对齐数值列） */}
-      <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 divide-[#ebe8e1] items-stretch tabular-nums">
-        {/* 左栏：各站点拦截金额分布 */}
-        <div className="min-w-0 py-5 lg:pr-8 lg:border-r lg:border-[#ebe8e1] flex flex-col gap-4">
-          <div className="min-h-[30px] pb-2.5 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2">
-            <h5 className="report-exhibit-title">各站点拦截金额分布</h5>
-            <span className="text-[14px] text-[#66635e]">
-              Q3 实绩 · 金额 / 占比 / 较 Q2 增量
-            </span>
-          </div>
-
-          <div className="lg:h-[324px] flex flex-col justify-between gap-3 lg:gap-0 py-0.5">
-            {SITE_PARETO_Q3.map((row) => {
-              const barPct = Math.max((row.q3 / MAX_SITE_Q3) * 100, 1.5);
-              const isPositiveDelta = row.delta.startsWith("+");
-              return (
-                <div
-                  key={row.site}
-                  className="grid grid-cols-[54px_minmax(0,1fr)_68px_56px_54px] sm:grid-cols-[58px_minmax(0,1fr)_76px_62px_58px] items-center gap-x-2 text-[14px] leading-[1.4]"
-                >
-                  <span
-                    className={`truncate ${
-                      row.top3 ? "font-bold text-[#1a365d]" : "font-semibold text-[#141413]"
-                    }`}
-                  >
-                    {row.site}
-                  </span>
-
-                  <div className="h-[10px] w-full bg-[#f5f3ef]">
-                    <div
-                      className={`h-full ${row.top3 ? "bg-[#1a365d]" : "bg-[#c7c4bc]"}`}
-                      style={{ width: `${barPct.toFixed(2)}%` }}
-                    />
-                  </div>
-
-                  <span
-                    className={`text-right whitespace-nowrap ${
-                      row.top3 ? "font-bold text-[#1a365d]" : "font-semibold text-[#141413]"
-                    }`}
-                  >
-                    {row.q3.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })} w
-                  </span>
-
-                  <span className="text-right text-[#52504c] whitespace-nowrap">
-                    {row.pct}
-                  </span>
-
-                  <span
-                    className={`text-right whitespace-nowrap font-medium ${
-                      row.top3 && isPositiveDelta
-                        ? "text-[#1a365d] font-semibold"
-                        : isPositiveDelta
-                          ? "text-[#262523]"
-                          : "text-[#66635e]"
-                    }`}
-                  >
-                    {row.delta}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* 右栏：26 年拦截总额与四大作弊域结构 */}
-        <div className="min-w-0 py-5 lg:pl-8 flex flex-col gap-4">
-          <div className="min-h-[30px] pb-2.5 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2">
-            <h5 className="report-exhibit-title">26 年四大作弊域结构</h5>
-            <span className="text-[14px] text-[#66635e]">
-              Top 3 站点集中度 58.87%
-            </span>
-          </div>
-
-          <div className="lg:h-[324px] flex flex-col justify-between py-0.5">
-            {/* 总额横带 */}
-            <div className="pb-4 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
-              <div>
-                <div className="text-[14px] font-medium text-[#52504c]">26 年拦截总额（Q1–Q4）</div>
-                <div className="text-[26px] sm:text-[28px] font-bold text-[#1a365d] leading-none tracking-tight mt-1.5">
-                  10.59 e
-                </div>
+      {/* 整合视图：上行「01 季度拦截金额 | 02 拦截金额构成」，下行全宽「03 各站点拦截金额分布」（同比例双列各 5 站） */}
+      <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] bg-[#fcfcfb] tabular-nums divide-y divide-[#ebe8e1]">
+        {/* 上行：总量趋势 + 四大域构成 */}
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] divide-y lg:divide-y-0 lg:divide-x divide-[#ebe8e1] items-stretch">
+          {/* 01 季度拦截金额（26 Q1–Q4） */}
+          <div className="min-w-0 py-5 lg:pr-8 flex flex-col gap-4">
+            <div className="min-h-[30px] pb-2.5 border-b border-[#ebe8e1] flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-baseline gap-2">
+                <span className="text-[14px] font-semibold text-[#1a365d]">01</span>
+                <h5 className="report-exhibit-title">季度拦截金额</h5>
+                <span className="text-[14px] text-[#66635e]">e / 季</span>
               </div>
-              <div className="text-[14px] text-[#52504c] text-left sm:text-right">
-                结构按 Q3 实绩 <span className="font-semibold text-[#141413]">29,765.92 w</span> 列示（较 Q2 +9.30%）
-              </div>
+              <ReportChartLegend
+                compact
+                items={[{ label: "拦截金额（e）", color: ibcsColors.baseline }]}
+              />
             </div>
 
-            {/* 比例堆叠条 */}
-            <div className="space-y-3">
-              <div className="flex w-full h-2.5 overflow-hidden bg-[#ebe8e1]">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <div className="flex items-baseline gap-2.5">
+                <span className="text-[28px] font-bold text-[#1a365d] leading-none tracking-tight">
+                  {ANNUAL_INTERCEPTION_TOTAL.toFixed(2)} e
+                </span>
+                <span className="text-[14px] font-medium text-[#52504c]">
+                  26 年合计（Q1–Q4）
+                </span>
+              </div> 
+            </div>
+
+            <div className="h-[214px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart
+                  data={QUARTERLY_INTERCEPTION_AMOUNT}
+                  barCategoryGap="24%"
+                  margin={{ top: 26, right: 12, left: 0, bottom: 16 }}
+                >
+                  <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
+                  <XAxis
+                    dataKey="quarter"
+                    height={36}
+                    padding={{ left: 16, right: 16 }}
+                    tick={renderQuarterlyAmountTick}
+                    axisLine={{ stroke: chartColors.ink, strokeWidth: 1 }}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    width={44}
+                    domain={[0, 3.6]}
+                    ticks={[0, 1, 2, 3]}
+                    tick={{ ...chartAxisTick, fontSize: 12.5, fontFamily: "var(--font-sans, sans-serif)" }}
+                    tickFormatter={(val) => `${Number(val).toFixed(0)} e`}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <Tooltip
+                    cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
+                    contentStyle={chartTooltipStyle}
+                    itemStyle={chartTooltipItemStyle}
+                    formatter={(val) => [`${Number(val ?? 0).toFixed(3)} e`, "季度拦截金额"]}
+                    labelFormatter={(label) => label}
+                  />
+                  <Bar
+                    dataKey="amount"
+                    radius={chartBarRadius.standard}
+                    maxBarSize={58}
+                    isAnimationActive={false}
+                    label={({ x, y, width, value }: RechartsLabelProps) => {
+                      const numericValue = Number(value ?? 0);
+                      const isMax = numericValue === Math.max(...QUARTERLY_AMOUNT_VALUES);
+                      return (
+                        <text
+                          x={Number(x ?? 0) + Number(width ?? 0) / 2}
+                          y={Number(y ?? 0) - 8}
+                          textAnchor="middle"
+                          {...getChartLabelStyle(numericValue, QUARTERLY_AMOUNT_VALUES, { highlight: "max" })}
+                          fontSize={isMax ? 13.5 : 12.5}
+                        >
+                          {numericValue.toFixed(2)} e
+                        </text>
+                      );
+                    }}
+                  >
+                    {QUARTERLY_INTERCEPTION_AMOUNT.map((entry) => (
+                      <Cell key={entry.quarter} fill={getQuarterBarFill(entry.tone)} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          {/* 02 拦截金额构成（四大作弊域） */}
+          <div className="min-w-0 py-5 lg:pl-8 flex flex-col gap-4">
+            <div className="min-h-[30px] pb-2.5 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2">
+              <div className="flex items-baseline gap-2">
+                <span className="text-[14px] font-semibold text-[#1a365d]">02</span>
+                <h5 className="report-exhibit-title">拦截金额构成</h5>
+              </div>         
+            </div>
+
+            <div className="flex-1 flex flex-col justify-between gap-4 py-0.5">
+              {/* 比例堆叠条 */}
+              <div className="flex w-full h-3 overflow-hidden bg-[#ebe8e1]">
                 {DOMAIN_STRUCTURE.map((dom) => (
                   <div
                     key={dom.name}
@@ -349,7 +510,25 @@ export const AuditOverviewInterceptionType: React.FC = () => {
                   </div>
                 ))}
               </div>
-            </div>        
+            </div>
+          </div>
+        </div>
+
+        {/* 下行：各站点拦截金额分布（同比例双列，各 5 站） */}
+        <div className="py-5 space-y-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="flex items-baseline gap-2">
+              <span className="text-[14px] font-semibold text-[#1a365d]">03</span>
+              <h5 className="report-exhibit-title">各站点拦截金额分布</h5>
+            </div>
+            <span className="text-[14px] text-[#66635e]">
+              Q3 实绩 · 金额 / 占比 / 较 Q2 增量 · <span className="font-semibold text-[#1a365d]">Top 3 集中度 58.87%</span>
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-5 lg:gap-y-0 lg:gap-x-10 items-start">
+            <SiteRankingColumn rows={SITE_LEFT_COL} />
+            <SiteRankingColumn rows={SITE_RIGHT_COL} />
           </div>
         </div>
       </div>

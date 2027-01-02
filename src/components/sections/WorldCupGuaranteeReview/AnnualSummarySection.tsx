@@ -6,12 +6,12 @@ import {
   PER_CAPITA_ORDERS,
   TIMING_METRICS,
   QUALITY_METRICS,
-  ASSETS,
 } from "./reportMetrics";
 
 interface MetricLedgerRow {
   metricName: string;
   unit: string;
+  baseline25Q4Value?: string;
   q1Value: string;
   q1SubLabel?: string;
   q2Value: string;
@@ -46,8 +46,8 @@ const dimensions: DimensionBlock[] = [
       {
         metricName: "在职人数",
         unit: "人",
+        baseline25Q4Value: String(HEADCOUNT.baseline25Q4),
         q1Value: String(HEADCOUNT.q1),
-        q1SubLabel: `25 Q4: ${HEADCOUNT.baseline25Q4}`,
         q2Value: String(HEADCOUNT.q2),
         q3Value: String(HEADCOUNT.q3),
         q4Value: String(HEADCOUNT.q4),
@@ -61,8 +61,8 @@ const dimensions: DimensionBlock[] = [
       {
         metricName: "人均单量",
         unit: "单",
+        baseline25Q4Value: fmtComma(PER_CAPITA_ORDERS.baseline25Q4),
         q1Value: fmtComma(PER_CAPITA_ORDERS.q1),
-        q1SubLabel: `25 Q4: ${fmtComma(PER_CAPITA_ORDERS.baseline25Q4)}`,
         q2Value: fmtComma(PER_CAPITA_ORDERS.q2),
         q3Value: fmtComma(PER_CAPITA_ORDERS.q3),
         q4Value: fmtComma(PER_CAPITA_ORDERS.q4),
@@ -83,6 +83,59 @@ const dimensions: DimensionBlock[] = [
   },
   {
     index: "02",
+    title: "质量",
+    statusLabel: "向好",
+    metrics: [
+      {
+        metricName: "质检订单率",
+        unit: "%",
+        baseline25Q4Value: QUALITY_METRICS.rateBaseline25Q4.toFixed(3),
+        q1Value: QUALITY_METRICS.rateQ1.toFixed(3),
+        q2Value: QUALITY_METRICS.rateQ2.toFixed(3),
+        q3Value: QUALITY_METRICS.rateQ3.toFixed(3),
+        q3SubLabel: "世界杯",
+        q3LabelPos: "above",
+        q4Value: QUALITY_METRICS.rateQ4.toFixed(3),
+        q4SubLabel: "云盾",
+        deltaValue: `${QUALITY_METRICS.rateDeltaVs25Q4}%`,
+        deltaSubLabel: "较 25 Q4",
+        changeValue: QUALITY_METRICS.ratePctVs25Q4,
+        values: [
+          QUALITY_METRICS.rateBaseline25Q4,
+          QUALITY_METRICS.rateQ1,
+          QUALITY_METRICS.rateQ2,
+          QUALITY_METRICS.rateQ3,
+          QUALITY_METRICS.rateQ4,
+        ],
+        goodWhen: "down",
+      },
+      {
+        metricName: "质检金额",
+        unit: "bw",
+        baseline25Q4Value: QUALITY_METRICS.amountBaseline25Q4.toFixed(2),
+        q1Value: QUALITY_METRICS.amountQ1.toFixed(2),
+        q2Value: QUALITY_METRICS.amountQ2.toFixed(2),
+        q3Value: QUALITY_METRICS.amountQ3.toFixed(2),
+        q3SubLabel: "世界杯",
+        q3LabelPos: "above",
+        q4Value: QUALITY_METRICS.amountQ4.toFixed(2),
+        q4SubLabel: "云盾",
+        deltaValue: QUALITY_METRICS.amountDeltaVs25Q4,
+        deltaSubLabel: "较 25 Q4",
+        changeValue: QUALITY_METRICS.amountPctVs25Q4,
+        values: [
+          QUALITY_METRICS.amountBaseline25Q4,
+          QUALITY_METRICS.amountQ1,
+          QUALITY_METRICS.amountQ2,
+          QUALITY_METRICS.amountQ3,
+          QUALITY_METRICS.amountQ4,
+        ],
+        goodWhen: "down",
+      },
+    ],
+  },
+  {
+    index: "03",
     title: "时长",
     statusLabel: "单均向好",
     metrics: [
@@ -95,6 +148,7 @@ const dimensions: DimensionBlock[] = [
         q4Value: TIMING_METRICS.overallQ4.toFixed(2),
         q4SubLabel: "云盾",
         deltaValue: TIMING_METRICS.overallDelta,
+        deltaSubLabel: "较 Q1",
         changeValue: TIMING_METRICS.overallPct,
         values: [
           TIMING_METRICS.overallQ1,
@@ -113,6 +167,7 @@ const dimensions: DimensionBlock[] = [
         q4Value: TIMING_METRICS.manualQ4.toFixed(2),
         q4SubLabel: "云盾",
         deltaValue: TIMING_METRICS.manualDelta,
+        deltaSubLabel: "较 Q1",
         changeValue: TIMING_METRICS.manualPct,
         values: [
           TIMING_METRICS.manualQ1,
@@ -121,84 +176,6 @@ const dimensions: DimensionBlock[] = [
           TIMING_METRICS.manualQ4,
         ],
         goodWhen: "down",
-      },
-    ],
-  },
-  {
-    index: "03",
-    title: "质量",
-    statusLabel: "向好",
-    metrics: [
-      {
-        metricName: "质检订单率",
-        unit: "%",
-        q1Value: QUALITY_METRICS.rateQ1.toFixed(3),
-        q2Value: QUALITY_METRICS.rateQ2.toFixed(3),
-        q3Value: QUALITY_METRICS.rateQ3.toFixed(3),
-        q3SubLabel: "世界杯",
-        q3LabelPos: "above",
-        q4Value: QUALITY_METRICS.rateQ4.toFixed(3),
-        q4SubLabel: "云盾",
-        deltaValue: `${QUALITY_METRICS.rateDelta}%`,
-        changeValue: QUALITY_METRICS.ratePct,
-        values: [
-          QUALITY_METRICS.rateQ1,
-          QUALITY_METRICS.rateQ2,
-          QUALITY_METRICS.rateQ3,
-          QUALITY_METRICS.rateQ4,
-        ],
-        goodWhen: "down",
-      },
-      {
-        metricName: "质检金额",
-        unit: "bw",
-        q1Value: QUALITY_METRICS.amountQ1.toFixed(2),
-        q2Value: QUALITY_METRICS.amountQ2.toFixed(2),
-        q3Value: QUALITY_METRICS.amountQ3.toFixed(2),
-        q3SubLabel: "世界杯",
-        q3LabelPos: "above",
-        q4Value: QUALITY_METRICS.amountQ4.toFixed(2),
-        q4SubLabel: "云盾",
-        deltaValue: QUALITY_METRICS.amountDelta,
-        changeValue: QUALITY_METRICS.amountPct,
-        values: [
-          QUALITY_METRICS.amountQ1,
-          QUALITY_METRICS.amountQ2,
-          QUALITY_METRICS.amountQ3,
-          QUALITY_METRICS.amountQ4,
-        ],
-        goodWhen: "down",
-      },
-    ],
-  },
-  {
-    index: "04",
-    title: "资产",
-    statusLabel: "向好",
-    metrics: [
-      {
-        metricName: "流程规则",
-        unit: "条",
-        q1Value: String(ASSETS.rulesQ1),
-        q2Value: "33",
-        q3Value: "46",
-        q4Value: String(ASSETS.rulesQ4),
-        deltaValue: `+${ASSETS.rulesQ4 - ASSETS.rulesQ1}`,
-        changeValue: "+147.6%",
-        values: [ASSETS.rulesQ1, 33, 46, ASSETS.rulesQ4],
-        goodWhen: "up",
-      },
-      {
-        metricName: "风控参数",
-        unit: "项",
-        q1Value: String(ASSETS.paramsQ1),
-        q2Value: "62",
-        q3Value: "94",
-        q4Value: String(ASSETS.paramsQ4),
-        deltaValue: `+${ASSETS.paramsQ4 - ASSETS.paramsQ1}`,
-        changeValue: "+170.0%",
-        values: [ASSETS.paramsQ1, 62, 94, ASSETS.paramsQ4],
-        goodWhen: "up",
       },
     ],
   },
@@ -725,7 +702,7 @@ export const AnnualSummarySection: React.FC = () => {
 
         <div className="report-thesis-rule space-y-2.5">
           <p>
-            {highlightNumbers("高体量、多站点、场馆嵌套与多轨红利叠加下，Q4 云盾上线紧扣[[降本、增效、提质与信息安全]]：减员下改善[[人效、时长与质量]]，沉淀体系资产。")}
+            {highlightNumbers("高体量、多站点、场馆嵌套与多轨红利叠加下，Q4 云盾上线紧扣[[降本、增效、提质与信息安全]]：减员下改善[[人效、质量与时长]]。")}
           </p>
           <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.7]">
             {highlightNumbers("注：后续仍需[[持续末位淘汰]]、[[出款前复审试运营]]与[[统一人工审核流程]]，进一步压降[[人工质检订单率]]。")}
@@ -772,22 +749,22 @@ export const AnnualSummarySection: React.FC = () => {
             <span>可左右滑动查看完整列 →</span>
           </div>
           <div role="region" aria-label="年度核心指标总览表" tabIndex={0} className="report-table-frame overflow-x-auto overscroll-x-contain border-t border-t-[#141413] border-b border-b-[#141413]">
-            <table className="w-full min-w-[900px] border-collapse tabular-nums bg-[#fcfcfb] text-[15px]">
+            <table className="w-full min-w-[980px] border-collapse tabular-nums bg-[#fcfcfb] text-[15px]">
               <thead>
                 <tr className="bg-[#fcfcfb] border-b border-[#141413] text-[14px] tracking-wide">
-                  <th className="report-sticky-col py-3.5 pl-3 pr-3 text-left align-bottom font-bold text-[#141413] w-[10%]">
+                  <th className="report-sticky-col py-3.5 pl-3 pr-3 text-left align-bottom font-bold text-[#141413] w-[9%]">
                     维度
                   </th>
-                  <th className="py-3.5 px-3 text-left align-bottom font-bold text-[#141413] w-[16%]">
+                  <th className="py-3.5 px-3 text-left align-bottom font-bold text-[#141413] w-[14%]">
                     指标名称
                   </th>
-                  <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-center align-bottom font-semibold text-[#1a365d] w-[14%]">
+                  <th className="border-l border-l-[#ebe8e1] py-2.5 pl-3 pr-3 text-center align-bottom font-semibold text-[#1a365d] w-[13%]">
                     <span>走势</span>
                     <span className="block text-[13.5px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
-                      Q1 → Q4
+                      基线 → Q4
                     </span>
                   </th>
-                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[10%]">
+                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[9%]">
                     <span>绝对变化</span>
                     <span className="block text-[13.5px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
                       差值 / %
@@ -799,26 +776,32 @@ export const AnnualSummarySection: React.FC = () => {
                       %
                     </span>
                   </th>
-                  <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#52504c] w-[10%]">
-                    <span>Q1</span>
+                  <th className="border-l border-l-[#ebe8e1] py-2.5 pl-3 pr-3 text-right align-bottom font-semibold text-[#66635e] w-[9%]">
+                    <span>25 Q4</span>
                     <span className="block text-[13.5px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
                       基线
                     </span>
                   </th>
-                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[10%]">
-                    <span>Q2</span>
+                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[9%]">
+                    <span>26 Q1</span>
                     <span className="block text-[13.5px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
                       季度值
                     </span>
                   </th>
-                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[10%]">
-                    <span>Q3</span>
+                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[9%]">
+                    <span>26 Q2</span>
                     <span className="block text-[13.5px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
                       季度值
                     </span>
                   </th>
-                  <th className="py-2.5 pl-3 pr-0 text-right align-bottom font-semibold text-[#1a365d] w-[11%]">
-                    <span>Q4</span>
+                  <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[9%]">
+                    <span>26 Q3</span>
+                    <span className="block text-[13.5px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
+                      季度值
+                    </span>
+                  </th>
+                  <th className="py-2.5 pl-3 pr-0 text-right align-bottom font-semibold text-[#1a365d] w-[10%]">
+                    <span>26 Q4</span>
                     <span className="block text-[13.5px] font-medium text-[#1a365d] leading-[1.45] mt-0.5">
                       期末值
                     </span>
@@ -902,22 +885,20 @@ export const AnnualSummarySection: React.FC = () => {
                           >
                             {m.changeValue}
                           </td>
-                          <td className="border-l border-l-[#ebe8e1] py-3 pl-4 pr-3 text-right text-[#52504c] whitespace-nowrap">
-                            {m.q1SubLabel ? (
-                              <div className="inline-flex flex-col items-end">
-                                <span className="inline-flex items-baseline justify-end">
-                                  <span>{m.q1Value}</span>
-                                  <QoqArrow
-                                    prev={m.values[0]}
-                                    curr={m.values[1]}
-                                    goodWhen={m.goodWhen}
-                                    prevLabel="25 Q4"
-                                  />
-                                </span>
-                                <span className="mt-0.5 pr-[1.2em] text-[13.5px] font-medium leading-[1.45] text-[#66635e] whitespace-nowrap">
-                                  {m.q1SubLabel}
-                                </span>
-                              </div>
+                          <td className="border-l border-l-[#ebe8e1] py-3 pl-3 pr-3 text-right text-[#66635e] whitespace-nowrap">
+                            {m.baseline25Q4Value ?? ""}
+                          </td>
+                          <td className="py-3 px-3 text-right text-[#52504c] whitespace-nowrap">
+                            {m.baseline25Q4Value !== undefined ? (
+                              <span className="inline-flex items-baseline justify-end">
+                                <span>{m.q1Value}</span>
+                                <QoqArrow
+                                  prev={m.values[0]}
+                                  curr={m.values[1]}
+                                  goodWhen={m.goodWhen}
+                                  prevLabel="25 Q4"
+                                />
+                              </span>
                             ) : (
                               m.q1Value
                             )}
@@ -989,7 +970,7 @@ export const AnnualSummarySection: React.FC = () => {
               <dt className="font-bold text-[#141413]">人数口径</dt>
               <dd className="text-[#52504c]">
                 {highlightNumbers(
-                  "单位：人。[[全员在职]] = 场地全职 + 非场地外包/远程（按期末在职口径统计）；在职人数与人均单量以 [[25 Q4]]（523 人 / 8,719 单）为变化对比基线，其余维度以 [[26 Q1]] 为基线。",
+                  `单位：人。[[全员在职]] = 场地全职 + 非场地外包/远程（按期末在职口径统计）；在职人数、人均单量与质量指标均已补充 [[25 Q4]] 基线列并按 25 Q4 对比变化，时长暂无 25 Q4 数据暂留空，以 [[26 Q1]] 为基线。`,
                 )}
               </dd>
             </div>
@@ -1010,13 +991,9 @@ export const AnnualSummarySection: React.FC = () => {
             <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1.5 sm:gap-5 items-baseline">
               <dt className="font-bold text-[#141413]">质量口径</dt>
               <dd className="text-[#52504c]">
-                {highlightNumbers("单位：% / bw。按系统与人工合并全口径（总错误，带流水）统计；绝对变化为首末差值，相对幅度为变化比率。分项与合计因四舍五入可能存在 0.01 尾差。")}
-              </dd>
-            </div>
-            <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1.5 sm:gap-5 items-baseline">
-              <dt className="font-bold text-[#141413]">资产口径</dt>
-              <dd className="text-[#52504c]">
-                {highlightNumbers("单位：流程规则为条，风控参数为项。[[流程规则]] = 已上线运行的风控策略与流程规则总数；[[风控参数]] = 已接入风控系统、支持配置与调整的参数总数。")}
+                {highlightNumbers(
+                  `单位：% / bw。按系统与人工合并全口径（总错误，带流水）统计；25 Q4 汇总自 10–12 月原始明细（总单量 1,485.1 万单，错误 96,949 单 = [[${QUALITY_METRICS.rateBaseline25Q4.toFixed(3)}%]]，金额 [[${QUALITY_METRICS.amountBaseline25Q4.toFixed(2)} bw]]）；分项与合计因四舍五入可能存在 0.01 尾差。`,
+                )}
               </dd>
             </div>
           </dl>

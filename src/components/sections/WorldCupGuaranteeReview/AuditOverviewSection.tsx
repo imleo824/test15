@@ -5,6 +5,7 @@ import { CLOUD_SHIELD_NODES } from "./utils";
 import { AuditOverviewAmountAndEffort } from "./AuditOverviewAmountAndEffort";
 import { AuditOverviewInterceptionType } from "./AuditOverviewInterceptionType";
 import { AuditOverviewHighVipDetail } from "./AuditOverviewHighVipDetail";
+import { QUALITY_METRICS } from "./reportMetrics";
 
 export const AuditOverviewSection: React.FC = () => {
   return (
@@ -24,7 +25,7 @@ export const AuditOverviewSection: React.FC = () => {
           points: [],
         }}
         outcomes={{
-          summary: "禁用、上标、备注、扣款等高频工具及[[云盾报告 1.0 独立查询已上线]]，审单免去多模块反复切换，同步推行标准化核查清单与末位淘汰，推动人工质检订单率由 1.055% 降至 [[0.768%]]。",
+          summary: `禁用、上标、备注、扣款等高频工具及[[云盾报告 1.0 独立查询已上线]]，审单免去多模块反复切换，同步推行标准化核查清单与末位淘汰，推动人工质检订单率由 ${QUALITY_METRICS.manualRateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.manualRateQ4.toFixed(3)}%]]。`,
           points: [],
         }}
       />

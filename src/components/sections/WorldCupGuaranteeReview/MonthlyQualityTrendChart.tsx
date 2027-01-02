@@ -24,7 +24,7 @@ import {
   type RechartsAxisTickProps,
   type RechartsLabelProps,
 } from "./chartStyles";
-import { QUALITY_METRICS } from "./reportMetrics";
+import { QUARTER_25Q4, QUARTER_METRICS, QUALITY_METRICS } from "./reportMetrics";
 import { IbcsSpanCalloutSvg } from "./IbcsSpanCallout";
 
 
@@ -55,90 +55,162 @@ interface QuarterlyQualityItem {
 
 const quarterlyQualityData: QuarterlyQualityItem[] = [
   {
-    quarter: "26 Q1",
-    periodNote: "1–3 月合计",
-    manualErrorMillion: 10.83,
-    systemErrorMillion: 3.09,
-    totalErrorMillion: QUALITY_METRICS.amountQ1,
-    totalAmountLabel: QUALITY_METRICS.amountQ1.toFixed(2),
+    quarter: QUARTER_25Q4.quarter,
+    periodNote: QUARTER_25Q4.periodNote,
+    manualErrorMillion: QUARTER_25Q4.manual.amountBw,
+    systemErrorMillion: QUARTER_25Q4.system.amountBw,
+    totalErrorMillion: QUARTER_25Q4.totalAmountBw,
+    totalAmountLabel: QUARTER_25Q4.totalAmountBw.toFixed(2),
     totalChangeLabel: "基线",
     systemChangeVsQ1: "基线",
-    totalOrders: 13202176,
+    totalOrders: QUARTER_25Q4.totalOrders,
     total: {
-      overallErrors: 85081,
-      overallRate: QUALITY_METRICS.rateQ1,
-      overallRateLabel: `${QUALITY_METRICS.rateQ1.toFixed(3)}%`,
-      systemRate: QUALITY_METRICS.sysRateQ1,
-      systemRateLabel: `${QUALITY_METRICS.sysRateQ1.toFixed(3)}%`,
+      overallErrors: QUARTER_25Q4.totalErrors,
+      overallRate: QUARTER_25Q4.totalRate,
+      overallRateLabel: QUARTER_25Q4.totalRateLabel,
+      systemRate: QUARTER_25Q4.system.rate,
+      systemRateLabel: QUARTER_25Q4.system.rateLabel,
       roles: {
-        system: { orders: 6469188, errors: 14027, rate: QUALITY_METRICS.sysRateQ1, rateLabel: `${QUALITY_METRICS.sysRateQ1.toFixed(3)}%` },
-        manual: { orders: 6732988, errors: 71054, rate: 1.055, rateLabel: "1.055%" },
+        system: {
+          orders: QUARTER_25Q4.system.orders,
+          errors: QUARTER_25Q4.system.errors,
+          rate: QUARTER_25Q4.system.rate,
+          rateLabel: QUARTER_25Q4.system.rateLabel,
+        },
+        manual: {
+          orders: QUARTER_25Q4.manual.orders,
+          errors: QUARTER_25Q4.manual.errors,
+          rate: QUARTER_25Q4.manual.rate,
+          rateLabel: QUARTER_25Q4.manual.rateLabel,
+        },
       },
     },
   },
   {
-    quarter: "26 Q2",
-    periodNote: "4–6 月合计",
-    manualErrorMillion: 7.40,
-    systemErrorMillion: 2.72,
-    totalErrorMillion: QUALITY_METRICS.amountQ2,
-    totalAmountLabel: QUALITY_METRICS.amountQ2.toFixed(2),
+    quarter: QUARTER_METRICS.q1.quarter,
+    periodNote: QUARTER_METRICS.q1.periodNote,
+    manualErrorMillion: QUARTER_METRICS.q1.manual.amountBw,
+    systemErrorMillion: QUARTER_METRICS.q1.system.amountBw,
+    totalErrorMillion: QUARTER_METRICS.q1.totalAmountBw,
+    totalAmountLabel: QUARTER_METRICS.q1.totalAmountBw.toFixed(2),
+    totalChangeLabel: "基线",
+    systemChangeVsQ1: "基线",
+    totalOrders: QUARTER_METRICS.q1.totalOrders,
+    total: {
+      overallErrors: QUARTER_METRICS.q1.totalErrors,
+      overallRate: QUARTER_METRICS.q1.totalRate,
+      overallRateLabel: `${QUARTER_METRICS.q1.totalRate.toFixed(3)}%`,
+      systemRate: QUARTER_METRICS.q1.system.rate,
+      systemRateLabel: QUARTER_METRICS.q1.system.rateLabel,
+      roles: {
+        system: {
+          orders: QUARTER_METRICS.q1.system.orders,
+          errors: QUARTER_METRICS.q1.system.errors,
+          rate: QUARTER_METRICS.q1.system.rate,
+          rateLabel: QUARTER_METRICS.q1.system.rateLabel,
+        },
+        manual: {
+          orders: QUARTER_METRICS.q1.manual.orders,
+          errors: QUARTER_METRICS.q1.manual.errors,
+          rate: QUARTER_METRICS.q1.manual.rate,
+          rateLabel: QUARTER_METRICS.q1.manual.rateLabel,
+        },
+      },
+    },
+  },
+  {
+    quarter: QUARTER_METRICS.q2.quarter,
+    periodNote: QUARTER_METRICS.q2.periodNote,
+    manualErrorMillion: QUARTER_METRICS.q2.manual.amountBw,
+    systemErrorMillion: QUARTER_METRICS.q2.system.amountBw,
+    totalErrorMillion: QUARTER_METRICS.q2.totalAmountBw,
+    totalAmountLabel: QUARTER_METRICS.q2.totalAmountBw.toFixed(2),
     totalChangeLabel: "-27.3%",
     systemChangeVsQ1: "-12.1%",
-    totalOrders: 15075436,
+    totalOrders: QUARTER_METRICS.q2.totalOrders,
     total: {
-      overallErrors: 82868,
-      overallRate: QUALITY_METRICS.rateQ2,
-      overallRateLabel: `${QUALITY_METRICS.rateQ2.toFixed(3)}%`,
-      systemRate: 0.104,
-      systemRateLabel: "0.104%",
+      overallErrors: QUARTER_METRICS.q2.totalErrors,
+      overallRate: QUARTER_METRICS.q2.totalRate,
+      overallRateLabel: `${QUARTER_METRICS.q2.totalRate.toFixed(3)}%`,
+      systemRate: QUARTER_METRICS.q2.system.rate,
+      systemRateLabel: QUARTER_METRICS.q2.system.rateLabel,
       roles: {
-        system: { orders: 7647948, errors: 7988, rate: 0.104, rateLabel: "0.104%" },
-        manual: { orders: 7427488, errors: 74880, rate: 1.008, rateLabel: "1.008%" },
+        system: {
+          orders: QUARTER_METRICS.q2.system.orders,
+          errors: QUARTER_METRICS.q2.system.errors,
+          rate: QUARTER_METRICS.q2.system.rate,
+          rateLabel: QUARTER_METRICS.q2.system.rateLabel,
+        },
+        manual: {
+          orders: QUARTER_METRICS.q2.manual.orders,
+          errors: QUARTER_METRICS.q2.manual.errors,
+          rate: QUARTER_METRICS.q2.manual.rate,
+          rateLabel: QUARTER_METRICS.q2.manual.rateLabel,
+        },
       },
     },
   },
   {
-    quarter: "26 Q3",
-    periodNote: "7–9 月合计",
-    manualErrorMillion: 12.63,
-    systemErrorMillion: 1.86,
-    totalErrorMillion: QUALITY_METRICS.amountQ3,
-    totalAmountLabel: QUALITY_METRICS.amountQ3.toFixed(2),
+    quarter: QUARTER_METRICS.q3.quarter,
+    periodNote: QUARTER_METRICS.q3.periodNote,
+    manualErrorMillion: QUARTER_METRICS.q3.manual.amountBw,
+    systemErrorMillion: QUARTER_METRICS.q3.system.amountBw,
+    totalErrorMillion: QUARTER_METRICS.q3.totalAmountBw,
+    totalAmountLabel: QUARTER_METRICS.q3.totalAmountBw.toFixed(2),
     totalChangeLabel: "+4.1%",
     systemChangeVsQ1: "-39.9%",
-    totalOrders: 15199846,
+    totalOrders: QUARTER_METRICS.q3.totalOrders,
     total: {
-      overallErrors: 96854,
-      overallRate: QUALITY_METRICS.rateQ3,
-      overallRateLabel: `${QUALITY_METRICS.rateQ3.toFixed(3)}%`,
-      systemRate: 0.102,
-      systemRateLabel: "0.102%",
+      overallErrors: QUARTER_METRICS.q3.totalErrors,
+      overallRate: QUARTER_METRICS.q3.totalRate,
+      overallRateLabel: `${QUARTER_METRICS.q3.totalRate.toFixed(3)}%`,
+      systemRate: QUARTER_METRICS.q3.system.rate,
+      systemRateLabel: QUARTER_METRICS.q3.system.rateLabel,
       roles: {
-        system: { orders: 7195604, errors: 7334, rate: 0.102, rateLabel: "0.102%" },
-        manual: { orders: 8004242, errors: 89520, rate: 1.118, rateLabel: "1.118%" },
+        system: {
+          orders: QUARTER_METRICS.q3.system.orders,
+          errors: QUARTER_METRICS.q3.system.errors,
+          rate: QUARTER_METRICS.q3.system.rate,
+          rateLabel: QUARTER_METRICS.q3.system.rateLabel,
+        },
+        manual: {
+          orders: QUARTER_METRICS.q3.manual.orders,
+          errors: QUARTER_METRICS.q3.manual.errors,
+          rate: QUARTER_METRICS.q3.manual.rate,
+          rateLabel: QUARTER_METRICS.q3.manual.rateLabel,
+        },
       },
     },
   },
   {
-    quarter: "26 Q4",
-    periodNote: "10–12 月合计",
-    manualErrorMillion: 5.61,
-    systemErrorMillion: 1.71,
-    totalErrorMillion: QUALITY_METRICS.amountQ4,
-    totalAmountLabel: QUALITY_METRICS.amountQ4.toFixed(2),
+    quarter: QUARTER_METRICS.q4.quarter,
+    periodNote: QUARTER_METRICS.q4.periodNote,
+    manualErrorMillion: QUARTER_METRICS.q4.manual.amountBw,
+    systemErrorMillion: QUARTER_METRICS.q4.system.amountBw,
+    totalErrorMillion: QUARTER_METRICS.q4.totalAmountBw,
+    totalAmountLabel: QUARTER_METRICS.q4.totalAmountBw.toFixed(2),
     totalChangeLabel: QUALITY_METRICS.amountPct,
-    systemChangeVsQ1: "-44.7%",
-    totalOrders: 13680837,
+    systemChangeVsQ1: QUALITY_METRICS.sysAmountPct,
+    totalOrders: QUARTER_METRICS.q4.totalOrders,
     total: {
-      overallErrors: 44279,
-      overallRate: QUALITY_METRICS.rateQ4,
-      overallRateLabel: `${QUALITY_METRICS.rateQ4.toFixed(3)}%`,
-      systemRate: QUALITY_METRICS.sysRateQ4,
-      systemRateLabel: `${QUALITY_METRICS.sysRateQ4.toFixed(3)}%`,
+      overallErrors: QUARTER_METRICS.q4.totalErrors,
+      overallRate: QUARTER_METRICS.q4.totalRate,
+      overallRateLabel: `${QUARTER_METRICS.q4.totalRate.toFixed(3)}%`,
+      systemRate: QUARTER_METRICS.q4.system.rate,
+      systemRateLabel: QUARTER_METRICS.q4.system.rateLabel,
       roles: {
-        system: { orders: 8608428, errors: 5321, rate: QUALITY_METRICS.sysRateQ4, rateLabel: `${QUALITY_METRICS.sysRateQ4.toFixed(3)}%` },
-        manual: { orders: 5072409, errors: 38958, rate: 0.768, rateLabel: "0.768%" },
+        system: {
+          orders: QUARTER_METRICS.q4.system.orders,
+          errors: QUARTER_METRICS.q4.system.errors,
+          rate: QUARTER_METRICS.q4.system.rate,
+          rateLabel: QUARTER_METRICS.q4.system.rateLabel,
+        },
+        manual: {
+          orders: QUARTER_METRICS.q4.manual.orders,
+          errors: QUARTER_METRICS.q4.manual.errors,
+          rate: QUARTER_METRICS.q4.manual.rate,
+          rateLabel: QUARTER_METRICS.q4.manual.rateLabel,
+        },
       },
     },
   },
@@ -150,6 +222,7 @@ interface PanelConfig {
   index: string;
   title: string;
   spanLabel: string;
+  amountSpanLabel: string;
   subnote?: string;
   accentColor: string;
   barColor: string;
@@ -186,10 +259,11 @@ const renderBottomBarLabel =
     ) {
       return null;
     }
-    const isQ3 = index === 2;
-    const isQ4 = index === 3;
+    const isBaseline = index === 0;
+    const isQ3 = index === 3;
+    const isQ4 = index === 4;
     const fill =
-      isQ4 && q4BarTextColor
+      (isBaseline || isQ4) && q4BarTextColor
         ? q4BarTextColor
         : isQ3 && q3BarTextColor
           ? q3BarTextColor
@@ -200,7 +274,7 @@ const renderBottomBarLabel =
         y={y + height - 7}
         textAnchor="middle"
         fill={fill}
-        fontSize={13}
+        fontSize={12}
         fontWeight={600}
         fontFamily="var(--font-sans, sans-serif)"
       >
@@ -213,14 +287,14 @@ const renderRateLineLabel =
   (accentColor: string) =>
   ({ x, y, value, index }: RechartsLabelProps) => {
     if (typeof x !== "number" || typeof y !== "number" || value === undefined) return null;
-    const isEnd = index === 0 || index === 3;
+    const isEnd = index === 0 || index === 4;
     return (
       <text
         x={x}
         y={y - 10}
         textAnchor="middle"
         fill={accentColor}
-        fontSize={13}
+        fontSize={12}
         fontWeight={isEnd ? 700 : 600}
         fontFamily="var(--font-sans, sans-serif)"
         paintOrder="stroke fill"
@@ -236,16 +310,16 @@ const renderRateLineLabel =
 const renderCompactQuarterTick =
   (showWorldCupOnQ3: boolean) =>
   ({ x, y, payload }: RechartsAxisTickProps) => {
-    const isQ3 = payload?.value === "Q3";
+    const isQ3 = payload?.value === "26Q3";
     return (
       <g transform={`translate(${x},${y})`}>
         <text
           x={0}
           y={0}
-          dy={14}
+          dy={10}
           textAnchor="middle"
           fill={isQ3 && showWorldCupOnQ3 ? "#141413" : "#52504c"}
-          fontSize={13}
+          fontSize={12}
           fontWeight={isQ3 && showWorldCupOnQ3 ? 700 : 600}
           fontFamily="var(--font-sans, sans-serif)"
         >
@@ -255,10 +329,10 @@ const renderCompactQuarterTick =
           <text
             x={0}
             y={0}
-            dy={28}
+            dy={24}
             textAnchor="middle"
             fill="#52504c"
-            fontSize={13}
+            fontSize={12}
             fontWeight={500}
             fontFamily="var(--font-sans, sans-serif)"
           >
@@ -292,17 +366,34 @@ const QualitySpanOverlay: React.FC<{ config: PanelConfig }> = ({ config }) => {
   const y1 = Math.max(railY + 8, y1Dot - 24);
   const y2 = Math.max(railY + 10, y2Dot - 24);
 
+  const xAxisBaseY = plotArea.y + plotArea.height;
+  const amountAnchorY = xAxisBaseY + 24;
+  const amountRailY = xAxisBaseY + 52;
+
   return (
-    <IbcsSpanCalloutSvg
-      x1={x1}
-      y1={y1}
-      x2={x2}
-      y2={y2}
-      railY={railY}
-      label={config.spanLabel}
-      color={config.accentColor}
-      fontSize={13}
-    />
+    <g>
+      <IbcsSpanCalloutSvg
+        x1={x1}
+        y1={y1}
+        x2={x2}
+        y2={y2}
+        railY={railY}
+        label={config.spanLabel}
+        color={config.accentColor}
+        fontSize={11}
+      />
+      <IbcsSpanCalloutSvg
+        x1={x1}
+        y1={amountAnchorY}
+        x2={x2}
+        y2={amountAnchorY}
+        railY={amountRailY}
+        label={config.amountSpanLabel}
+        color="#52504c"
+        fontSize={11}
+        direction="up"
+      />
+    </g>
   );
 };
 
@@ -322,17 +413,18 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
     </div>
 
     {/* 柱状 + 折线组合图（各图独立刻度避免折线与柱子交集；图例统一在顶栏展示） */}
-    <div className="h-[288px]">
+    <div className="h-[312px]">
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart
           data={config.data}
-          barCategoryGap="10%"
-          margin={{ top: 46, right: 4, left: 2, bottom: 28 }}
+          barCategoryGap="8%"
+          margin={{ top: 46, right: 4, left: 2, bottom: 44 }}
         >
           <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
           <XAxis
             dataKey="shortQuarter"
             scale="band"
+            interval={0}
             stroke={chartColors.line}
             tick={renderCompactQuarterTick(config.showWorldCupOnQ3)}
             tickLine={false}
@@ -373,9 +465,9 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
               <Cell
                 key={`${config.key}-bar-${entry.shortQuarter}`}
                 fill={
-                  entry.shortQuarter === "Q4" && config.q4BarColor
+                  (entry.shortQuarter === "25Q4" || entry.shortQuarter === "26Q4") && config.q4BarColor
                     ? config.q4BarColor
-                    : entry.shortQuarter === "Q3" && config.q3BarColor
+                    : entry.shortQuarter === "26Q3" && config.q3BarColor
                       ? config.q3BarColor
                       : config.barColor
                 }
@@ -410,13 +502,16 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
 );
 
 export const MonthlyQualityTrendChart: React.FC = () => {
+  const toShortQuarter = (q: string) => q.replace(" ", "");
+
   const panels: PanelConfig[] = [
     {
       key: "total",
       index: "01",
       title: "合计",
       subnote: "系统+人工",
-      spanLabel: `率 ${QUALITY_METRICS.rateDelta}%`,
+      spanLabel: `率 ${QUALITY_METRICS.rateDeltaVs25Q4}% · ${QUALITY_METRICS.ratePctVs25Q4}`,
+      amountSpanLabel: `额 ${QUALITY_METRICS.amountDeltaVs25Q4} bw · ${QUALITY_METRICS.amountPctVs25Q4}`,
       accentColor: ibcsColors.actual,
       barColor: ibcsColors.baseline,
       q3BarColor: ibcsColors.peak,
@@ -432,7 +527,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       showWorldCupOnQ3: true,
       data: quarterlyQualityData.map((d) => ({
         quarter: d.quarter,
-        shortQuarter: d.quarter.replace("26 ", ""),
+        shortQuarter: toShortQuarter(d.quarter),
         amount: d.totalErrorMillion,
         amountLabel: d.totalAmountLabel,
         rate: d.total.overallRate,
@@ -444,7 +539,8 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       index: "02",
       title: "人工",
       subnote: "含场地/外包/远程",
-      spanLabel: "率 -0.287%",
+      spanLabel: `率 ${QUALITY_METRICS.manualRateDeltaVs25Q4}% · ${QUALITY_METRICS.manualRatePctVs25Q4}`,
+      amountSpanLabel: `额 ${QUALITY_METRICS.manualAmountDeltaVs25Q4} bw · ${QUALITY_METRICS.manualAmountPctVs25Q4}`,
       accentColor: ibcsColors.ink,
       barColor: ibcsColors.baseline,
       q3BarColor: ibcsColors.peak,
@@ -460,7 +556,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       showWorldCupOnQ3: true,
       data: quarterlyQualityData.map((d) => ({
         quarter: d.quarter,
-        shortQuarter: d.quarter.replace("26 ", ""),
+        shortQuarter: toShortQuarter(d.quarter),
         amount: d.manualErrorMillion,
         amountLabel: d.manualErrorMillion.toFixed(2),
         rate: d.total.roles.manual.rate,
@@ -472,7 +568,8 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       index: "03",
       title: "系统",
       subnote: "粗口径 · 独立纵轴",
-      spanLabel: "率 -0.155%",
+      spanLabel: `率 ${QUALITY_METRICS.sysRateDeltaVs25Q4}% · ${QUALITY_METRICS.sysRatePctVs25Q4}`,
+      amountSpanLabel: `额 ${QUALITY_METRICS.sysAmountDeltaVs25Q4} bw · ${QUALITY_METRICS.sysAmountPctVs25Q4}`,
       accentColor: ibcsColors.actual,
       barColor: ibcsColors.baseline,
       q3BarColor: ibcsColors.peak,
@@ -482,13 +579,13 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       q4BarTextColor: "#fcfcfb",
       amountDomain: [0, 15],
       amountTicks: [0, 5, 10, 15],
-      rateDomain: [0, 0.24],
-      rateTicks: [0, 0.12, 0.24],
+      rateDomain: [0, 0.36],
+      rateTicks: [0, 0.18, 0.36],
       rateTickFormatter: (val) => `${Number(val).toFixed(2)}%`,
       showWorldCupOnQ3: false,
       data: quarterlyQualityData.map((d) => ({
         quarter: d.quarter,
-        shortQuarter: d.quarter.replace("26 ", ""),
+        shortQuarter: toShortQuarter(d.quarter),
         amount: d.systemErrorMillion,
         amountLabel: d.systemErrorMillion.toFixed(2),
         rate: d.total.systemRate,
@@ -499,8 +596,8 @@ export const MonthlyQualityTrendChart: React.FC = () => {
 
   return (
     <ReportChartCard
-      title="整体质检订单率与结构趋势"
-      badge={
+      title="质检订单率与金额"
+      legend={
         <ReportChartLegend
           compact
           items={[
@@ -519,7 +616,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
               label: "全盘合计",
               tone: "accent",
               content: highlightNumbers(
-                `质检订单率由 ${QUALITY_METRICS.rateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.rateQ4.toFixed(3)}%]]（[[${QUALITY_METRICS.ratePct}]]），质检金额由 ${QUALITY_METRICS.amountQ1.toFixed(2)} bw 降至 [[${QUALITY_METRICS.amountQ4.toFixed(2)} bw]]（[[${QUALITY_METRICS.amountPct}]]）。`
+                `较 25 Q4 基线，质检订单率由 ${QUALITY_METRICS.rateBaseline25Q4.toFixed(3)}% 降至 [[${QUALITY_METRICS.rateQ4.toFixed(3)}%]]（[[${QUALITY_METRICS.ratePctVs25Q4}]]），质检金额由 ${QUALITY_METRICS.amountBaseline25Q4.toFixed(2)} bw 降至 [[${QUALITY_METRICS.amountQ4.toFixed(2)} bw]]（[[${QUALITY_METRICS.amountPctVs25Q4}]]）。`
               ),
             },
             {
@@ -527,7 +624,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
               label: "人工审核",
               tone: "neutral",
               content: highlightNumbers(
-                "质检订单率由 1.055% 降至 [[0.768%]]（[[-27.2%]]），质检金额由 10.83 bw 降至 [[5.61 bw]]（[[-48.2%]]）。"
+                `较 25 Q4 基线，质检订单率由 ${QUALITY_METRICS.manualRateBaseline25Q4.toFixed(3)}% 降至 [[${QUALITY_METRICS.manualRateQ4.toFixed(3)}%]]（[[${QUALITY_METRICS.manualRatePctVs25Q4}]]），质检金额由 ${QUALITY_METRICS.manualAmountBaseline25Q4.toFixed(2)} bw 降至 [[${QUALITY_METRICS.manualAmountQ4.toFixed(2)} bw]]（[[${QUALITY_METRICS.manualAmountPctVs25Q4}]]）。`
               ),
             },
             {
@@ -535,7 +632,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
               label: "系统审核",
               tone: "accent",
               content: highlightNumbers(
-                `质检订单率由 ${QUALITY_METRICS.sysRateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.sysRateQ4.toFixed(3)}%]]（[[-71.4%]]），质检金额由 3.09 bw 降至 [[1.71 bw]]（[[-44.7%]]）。`
+                `较 25 Q4 基线，质检订单率由 ${QUALITY_METRICS.sysRateBaseline25Q4.toFixed(3)}% 降至 [[${QUALITY_METRICS.sysRateQ4.toFixed(3)}%]]（[[${QUALITY_METRICS.sysRatePctVs25Q4}]]），质检金额由 ${QUALITY_METRICS.sysAmountBaseline25Q4.toFixed(2)} bw 降至 [[${QUALITY_METRICS.sysAmountQ4.toFixed(2)} bw]]（[[${QUALITY_METRICS.sysAmountPctVs25Q4}]]）。`
               ),
             },
           ]}
@@ -543,7 +640,7 @@ export const MonthlyQualityTrendChart: React.FC = () => {
       }
       bodyHeight="h-auto"
       footnote={highlightNumbers(
-        "注：系统差错属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 [[40%]]；分项与合计因四舍五入可能存在 0.01 尾差。"
+        "注：三图均以 [[25 Q4]] 为对比基线（10–12 月汇总）；系统差错属粗口径统计，包含人工操作不规范导致的系统出错，此部分约占 [[40%]]；分项与合计因四舍五入可能存在 0.01 尾差。"
       )}
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 divide-y divide-[#ebe8e1] lg:divide-y-0 lg:divide-x lg:divide-[#ebe8e1] pt-2">

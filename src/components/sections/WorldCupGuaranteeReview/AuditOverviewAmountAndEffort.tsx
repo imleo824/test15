@@ -21,7 +21,6 @@ import {
   chartAxisTick,
   chartBarRadius,
   chartColors,
-  getChartLabelStyle,
   chartSeriesColors,
   chartTooltipItemStyle,
   chartTooltipStyle,
@@ -31,14 +30,9 @@ import {
   type RechartsDotProps,
   type RechartsLabelProps,
 } from "./chartStyles";
-import { TIMING_METRICS } from "./reportMetrics";
+import { PLAN_2027, QUARTER_METRICS, TIMING_METRICS } from "./reportMetrics";
 import { IbcsSpanCalloutSvg } from "./IbcsSpanCallout";
 
-interface QuarterlyAmountDatum {
-  quarter: string;
-  amount: number;
-  tone: "baseline" | "peak" | "actual";
-}
 
 interface QuarterlyErrorAmountDatum {
   quarter: string;
@@ -59,67 +53,61 @@ interface QuarterlyEffortDatum {
   tone: "baseline" | "peak" | "actual" | "plan";
 }
 
-const quarterlyAmountData: QuarterlyAmountDatum[] = [
-  { quarter: "26 Q1", amount: 2.410, tone: "baseline" },
-  { quarter: "26 Q2", amount: 2.724, tone: "baseline" },
-  { quarter: "26 Q3", amount: 2.977, tone: "peak" },
-  { quarter: "26 Q4", amount: 2.476, tone: "actual" },
-];
 
 const quarterlyManualErrorAmountData: QuarterlyErrorAmountDatum[] = [
-  { quarter: "26 Q1", subRange: "", amount: 10.83, tone: "baseline" },
-  { quarter: "26 Q2", subRange: "", amount: 7.40, tone: "baseline" },
-  { quarter: "26 Q3", subRange: "世界杯", amount: 12.63, tone: "peak" },
-  { quarter: "26 Q4", subRange: "云盾启动", amount: 5.61, tone: "actual" },
-  { quarter: "27 Q1", subRange: "规划", amount: 4.90, tone: "plan" },
-  { quarter: "27 Q2", subRange: "规划", amount: 4.00, tone: "plan" },
-  { quarter: "27 Q3", subRange: "规划", amount: 3.00, tone: "plan" },
-  { quarter: "27 Q4", subRange: "规划", amount: 1.80, tone: "plan" },
+  { quarter: QUARTER_METRICS.q1.quarter, subRange: QUARTER_METRICS.q1.subRange, amount: QUARTER_METRICS.q1.manual.amountBw, tone: "baseline" },
+  { quarter: QUARTER_METRICS.q2.quarter, subRange: QUARTER_METRICS.q2.subRange, amount: QUARTER_METRICS.q2.manual.amountBw, tone: "baseline" },
+  { quarter: QUARTER_METRICS.q3.quarter, subRange: QUARTER_METRICS.q3.subRange, amount: QUARTER_METRICS.q3.manual.amountBw, tone: "peak" },
+  { quarter: QUARTER_METRICS.q4.quarter, subRange: QUARTER_METRICS.q4.subRange, amount: QUARTER_METRICS.q4.manual.amountBw, tone: "actual" },
+  { quarter: "27 Q1", subRange: "规划", amount: PLAN_2027.manualAmountBw.q1, tone: "plan" },
+  { quarter: "27 Q2", subRange: "规划", amount: PLAN_2027.manualAmountBw.q2, tone: "plan" },
+  { quarter: "27 Q3", subRange: "规划", amount: PLAN_2027.manualAmountBw.q3, tone: "plan" },
+  { quarter: "27 Q4", subRange: "规划", amount: PLAN_2027.manualAmountBw.q4, tone: "plan" },
 ];
 
 const quarterlyEffortData: QuarterlyEffortDatum[] = [
   {
-    quarter: "26 Q1",
-    subRange: "",
-    volume: 735.75,
-    volumeLabel: "736w",
+    quarter: QUARTER_METRICS.q1.quarter,
+    subRange: QUARTER_METRICS.q1.subRange,
+    volume: QUARTER_METRICS.q1.manual.volumeWan,
+    volumeLabel: QUARTER_METRICS.q1.manual.volumeLabel,
     duration: "09:26",
     durationVal: TIMING_METRICS.manualQ1, // 9.43
-    manualErrRateActual: 1.055,
+    manualErrRateActual: QUARTER_METRICS.q1.manual.rate,
     manualErrRateTarget: null,
     tone: "baseline",
   },
   {
-    quarter: "26 Q2",
-    subRange: "",
-    volume: 753.56,
-    volumeLabel: "754w",
+    quarter: QUARTER_METRICS.q2.quarter,
+    subRange: QUARTER_METRICS.q2.subRange,
+    volume: QUARTER_METRICS.q2.manual.volumeWan,
+    volumeLabel: QUARTER_METRICS.q2.manual.volumeLabel,
     duration: "08:42",
     durationVal: TIMING_METRICS.manualQ2, // 8.70
-    manualErrRateActual: 1.008,
+    manualErrRateActual: QUARTER_METRICS.q2.manual.rate,
     manualErrRateTarget: null,
     tone: "baseline",
   },
   {
-    quarter: "26 Q3",
-    subRange: "世界杯",
-    volume: 803.14,
-    volumeLabel: "803w",
+    quarter: QUARTER_METRICS.q3.quarter,
+    subRange: QUARTER_METRICS.q3.subRange,
+    volume: QUARTER_METRICS.q3.manual.volumeWan,
+    volumeLabel: QUARTER_METRICS.q3.manual.volumeLabel,
     duration: "09:09",
     durationVal: TIMING_METRICS.manualQ3, // 9.15
-    manualErrRateActual: 1.118,
+    manualErrRateActual: QUARTER_METRICS.q3.manual.rate,
     manualErrRateTarget: null,
     tone: "peak",
   },
   {
-    quarter: "26 Q4",
-    subRange: "云盾启动",
-    volume: 540.08,
-    volumeLabel: "540w",
+    quarter: QUARTER_METRICS.q4.quarter,
+    subRange: QUARTER_METRICS.q4.subRange,
+    volume: QUARTER_METRICS.q4.manual.volumeWan,
+    volumeLabel: QUARTER_METRICS.q4.manual.volumeLabel,
     duration: "09:58",
     durationVal: TIMING_METRICS.manualQ4, // 9.97
-    manualErrRateActual: 0.768,
-    manualErrRateTarget: 0.768,
+    manualErrRateActual: QUARTER_METRICS.q4.manual.rate,
+    manualErrRateTarget: QUARTER_METRICS.q4.manual.rate,
     tone: "actual",
   },
   {
@@ -127,10 +115,10 @@ const quarterlyEffortData: QuarterlyEffortDatum[] = [
     subRange: "规划",
     volume: 436.96,
     volumeLabel: "",
-    duration: "< 12分",
+    duration: `< ${PLAN_2027.manualDurationCapMin}分`,
     durationVal: null,
     manualErrRateActual: null,
-    manualErrRateTarget: 0.700,
+    manualErrRateTarget: PLAN_2027.manualRatePct.q1,
     tone: "plan",
   },
   {
@@ -138,10 +126,10 @@ const quarterlyEffortData: QuarterlyEffortDatum[] = [
     subRange: "规划",
     volume: 364.13,
     volumeLabel: "",
-    duration: "< 12分",
+    duration: `< ${PLAN_2027.manualDurationCapMin}分`,
     durationVal: null,
     manualErrRateActual: null,
-    manualErrRateTarget: 0.600,
+    manualErrRateTarget: PLAN_2027.manualRatePct.q2,
     tone: "plan",
   },
   {
@@ -149,26 +137,25 @@ const quarterlyEffortData: QuarterlyEffortDatum[] = [
     subRange: "规划",
     volume: 291.31,
     volumeLabel: "",
-    duration: "< 12分",
+    duration: `< ${PLAN_2027.manualDurationCapMin}分`,
     durationVal: null,
     manualErrRateActual: null,
-    manualErrRateTarget: 0.450,
+    manualErrRateTarget: PLAN_2027.manualRatePct.q3,
     tone: "plan",
   },
   {
     quarter: "27 Q4",
     subRange: "规划",
     volume: 291.31,
-    volumeLabel: "< 300w",
-    duration: "< 12分",
+    volumeLabel: `< ${PLAN_2027.manualVolumeQ4CapWan}w`,
+    duration: `< ${PLAN_2027.manualDurationCapMin}分`,
     durationVal: null,
     manualErrRateActual: null,
-    manualErrRateTarget: 0.300,
+    manualErrRateTarget: PLAN_2027.manualRatePct.q4,
     tone: "plan",
   },
 ];
 
-const amountValues = quarterlyAmountData.map((item) => item.amount);
 const volumeValues = quarterlyEffortData.map((item) => item.volume);
 const errorAmountValues = quarterlyManualErrorAmountData.map((item) => item.amount);
 const durationValues = quarterlyEffortData
@@ -180,29 +167,6 @@ const getQuarterFill = (tone: "baseline" | "peak" | "actual" | "plan") => {
   if (tone === "peak") return ibcsColors.peak;
   return ibcsColors.baseline;
 };
-
-const renderAmountQuarterTick =
-  (data: ReadonlyArray<{ quarter: string; tone: "baseline" | "peak" | "actual" }>) =>
-  ({ x, y, payload }: RechartsAxisTickProps) => {
-    const item = data.find((d) => d.quarter === payload?.value);
-    const isActual = item?.tone === "actual";
-    return (
-      <g transform={`translate(${x},${y})`}>
-        <text
-          x={0}
-          y={0}
-          dy={18}
-          textAnchor="middle"
-          fill={isActual ? "#1a365d" : "#262523"}
-          fontSize={13}
-          fontWeight={isActual ? 700 : 600}
-          fontFamily="var(--font-sans, sans-serif)"
-        >
-          {payload?.value}
-        </text>
-      </g>
-    );
-  };
 
 const renderPlanAwareQuarterTick =
   (data: ReadonlyArray<{ quarter: string; subRange: string; tone: "baseline" | "peak" | "actual" | "plan" }>) =>
@@ -561,7 +525,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <div className="report-subsection-header flex flex-col lg:flex-row lg:items-baseline justify-between gap-x-6 gap-y-1.5 sm:gap-y-2">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="text-[14px] font-semibold text-[#1a365d] tabular-nums">01</span>
-          <h4>拦截金额与处理时长</h4>
+          <h4>人工单量、时长与质检</h4>
         </div>
         <SectionTrail nodes={AUDIT_OVERVIEW_NODES} currentIndex={0} />
       </div>
@@ -569,7 +533,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       <div className="report-thesis-rule space-y-3">
         <p>
           {highlightNumbers(
-            "低风险直出后，人工多审复杂单——[[不强压人工时长]]（保持 [[< 12 分]]），重心[[抓质量]]。质检订单率由 Q1 的 1.055% 经近期 [[0.617%]] 规划压至 27 Q4 的 [[0.300%]]，推进三项手段："
+            `低风险直出后，人工多审复杂单——[[不强压人工时长]]（保持 [[< ${PLAN_2027.manualDurationCapMin} 分]]），重心[[抓质量]]。质检订单率由 Q1 的 ${QUARTER_METRICS.q1.manual.rateLabel} 经近期 [[${PLAN_2027.recentActual.manualRatePct.toFixed(3)}%]] 规划压至 27 Q4 的 [[${PLAN_2027.manualRatePct.q4.toFixed(3)}%]]，推进三项手段：`
           )}
         </p>
         <ReportBubbleList
@@ -596,7 +560,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
         />
       </div>
 
-      {/* 单一合并展图：第 1 行全宽展示单量/时长/质检订单率三泳道图，第 2 行双列等宽展示质检金额（含 27 规划）与拦截金额 */}
+      {/* 单一合并展图：第 1 行全宽展示单量/时长/质检订单率三泳道图，第 2 行全宽展示人工质检金额（含 27 规划） */}
       <div className="report-chart-card pt-2 space-y-5">
         <div className="report-chart-card-head lg:items-center">
           <span className="report-exhibit-title leading-[1.4] min-w-0">
@@ -714,7 +678,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                               ? "< 300 万单"
                               : isPlan
                                 ? "趋势下降"
-                                : `${row.volume.toFixed(0)} 万单`}
+                                : `${row.volume.toFixed(2)} 万单`}
                           </span>
                         </div>
                         <div className="flex items-center justify-between gap-5">
@@ -1112,84 +1076,9 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
           </div>
         </div>
 
-        {/* 第三行：全宽展示人工拦截金额趋势 */}
-        <div className="border-t border-[#ebe8e1] pt-6 space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-baseline gap-2">
-              <span className="text-[14px] font-semibold text-[#1a365d] tabular-nums">03</span>
-              <span className="text-[15px] font-bold text-[#141413]">人工拦截金额</span>
-              <span className="text-[14px] text-[#66635e]">e / 季</span>
-            </div>
-            <ReportChartLegend
-              compact
-              items={[{ label: "拦截金额（e）", color: ibcsColors.baseline }]}
-            />
-          </div>
-          <div className="h-[300px] w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart
-                data={quarterlyAmountData}
-                barCategoryGap="24%"
-                margin={{ top: 28, right: 56, left: 6, bottom: 20 }}
-              >
-                <CartesianGrid vertical={false} strokeDasharray="3 3" stroke={chartColors.grid} />
-                <XAxis
-                  dataKey="quarter"
-                  height={42}
-                  padding={{ left: 20, right: 20 }}
-                  tick={renderAmountQuarterTick(quarterlyAmountData)}
-                  axisLine={{ stroke: chartColors.ink, strokeWidth: 1 }}
-                  tickLine={false}
-                />
-                <YAxis
-                  width={50}
-                  domain={[0, 3.6]}
-                  ticks={[0, 1, 2, 3]}
-                  tick={{ ...chartAxisTick, fontSize: 13, fontFamily: "var(--font-sans, sans-serif)" }}
-                  tickFormatter={(val) => `${Number(val).toFixed(0)} e`}
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <Tooltip
-                    cursor={{ fill: "rgba(20, 20, 19, 0.04)" }}
-                    contentStyle={chartTooltipStyle}
-                    itemStyle={chartTooltipItemStyle}
-                    formatter={(val) => [`${Number(val ?? 0).toFixed(3)} e`, "季度拦截金额"]}
-                    labelFormatter={(label) => label}
-                  />
-                  <Bar
-                    dataKey="amount"
-                    radius={chartBarRadius.standard}
-                    maxBarSize={68}
-                    isAnimationActive={false}
-                    label={({ x, y, width, value }: RechartsLabelProps) => {
-                      const numericValue = Number(value ?? 0);
-                      const isMax = numericValue === Math.max(...amountValues);
-                      return (
-                        <text
-                          x={Number(x ?? 0) + Number(width ?? 0) / 2}
-                          y={Number(y ?? 0) - 9}
-                          textAnchor="middle"
-                          {...getChartLabelStyle(numericValue, amountValues, { highlight: "max" })}
-                          fontSize={isMax ? 14 : 13}
-                        >
-                          {numericValue.toFixed(2)} e
-                        </text>
-                      );
-                    }}
-                  >
-                    {quarterlyAmountData.map((entry) => (
-                      <Cell key={entry.quarter} fill={getQuarterFill(entry.tone)} />
-                    ))}
-                  </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
         <p className="text-[14px] text-[#66635e] leading-[1.68] border-t border-[#ebe8e1] pt-3">
           {highlightNumbers(
-            "注：近期人工质检订单率 [[0.617%]] 取 12 月最新实绩；27 Q1–Q3 人工单量柱高仅示意[[下降趋势]]，27 Q4 目标控制在 [[< 300w]]；人工时长目标保持 [[< 12 分]]；人工质检订单率目标按 0.700% → 0.600% → 0.450% → [[0.300%]]，人工质检金额目标按 4.90 → 4.00 → 3.00 → [[1.80 bw/季]]（对齐 2027 年规划指标总览表）。"
+            `注：近期人工质检订单率 [[${PLAN_2027.recentActual.manualRatePct.toFixed(3)}%]] 取 12 月最新实绩；27 Q1–Q3 人工单量柱高仅示意[[下降趋势]]，27 Q4 目标控制在 [[< ${PLAN_2027.manualVolumeQ4CapWan}w]]；人工时长目标保持 [[< ${PLAN_2027.manualDurationCapMin} 分]]；人工质检订单率目标按 ${PLAN_2027.manualRatePct.q1.toFixed(3)}% → ${PLAN_2027.manualRatePct.q2.toFixed(3)}% → ${PLAN_2027.manualRatePct.q3.toFixed(3)}% → [[${PLAN_2027.manualRatePct.q4.toFixed(3)}%]]，人工质检金额目标按 ${PLAN_2027.manualAmountBw.q1.toFixed(2)} → ${PLAN_2027.manualAmountBw.q2.toFixed(2)} → ${PLAN_2027.manualAmountBw.q3.toFixed(2)} → [[${PLAN_2027.manualAmountBw.q4.toFixed(2)} bw/季]]（对齐 2027 年规划指标总览表）。`
           )}
         </p>
       </div>

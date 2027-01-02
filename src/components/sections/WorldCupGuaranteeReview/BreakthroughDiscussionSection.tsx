@@ -936,11 +936,14 @@ export const BreakthroughDiscussionSection: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pt-1">
-              <div className="report-exhibit-title">
-                核心评估原则 · 处置方式四级优先级
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5 pt-2">
+              <div className="flex items-baseline gap-2.5">
+                <span className="inline-block w-1.5 h-5 bg-[#1a365d] self-center shrink-0" aria-hidden="true" />
+                <div className="font-display text-[20px] sm:text-[22px] font-bold tracking-[-0.015em] text-[#141413]">
+                  核心评估原则 · 处置方式四级优先级
+                </div>
               </div>
-              <span className="text-[14px] text-[#66635e]">
+              <span className="text-[14px] sm:text-[15px] font-medium text-[#52504c]">
                 按序逐级评估，前一级可解决则不再下沉
               </span>
             </div>
@@ -953,12 +956,12 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                 const isFallback = rule.tone === "fallback";
 
                 const cardClass = isBest
-                  ? "bg-[#faf9f6] border-t border-t-[#1a365d] border-b border-b-[#e5e1d8]"
+                  ? "bg-[#f6f8fb] border-t-[3px] border-t-[#1a365d] border-b border-b-[#d6dde8]"
                   : isSystem
-                    ? "bg-[#faf9f6] border-t border-t-[#262523] border-b border-b-[#e5e1d8]"
+                    ? "bg-[#faf9f6] border-t-[3px] border-t-[#141413] border-b border-b-[#d6d3cc]"
                     : isWorkflow
-                      ? "bg-[#faf9f6] border-t border-t-[#45648e] border-b border-b-[#e5e1d8]"
-                      : "bg-[#f5f3ef] border-t [border-top-style:dashed] border-t-[#9c978d] border-b border-b-[#e5e1d8]";
+                      ? "bg-[#faf9f6] border-t-[3px] border-t-[#45648e] border-b border-b-[#d6d3cc]"
+                      : "bg-[#f5f3ef] border-t-[2px] [border-top-style:dashed] border-t-[#9c978d] border-b border-b-[#d6d3cc]";
 
                 const rankClass = isBest
                   ? "text-[#1a365d]"
@@ -984,56 +987,56 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                       ? "text-[#141413]"
                       : "text-[#52504c]";
 
-                const dividerClass = "border-[#e5e1d8]";
-                const descClass = isFallback ? "text-[#52504c]" : "text-[#2b2a27]";
+                const dividerClass = isBest ? "border-[#d6dde8]" : "border-[#dcd8ce]";
+                const descClass = isFallback ? "text-[#52504c]" : "text-[#262523]";
 
                 const chevronClass = isBest
                   ? "text-[#1a365d]"
                   : isSystem
-                    ? "text-[#66635e]"
-                    : "text-[#c7c4bc]";
+                    ? "text-[#52504c]"
+                    : "text-[#b6b2a9]";
 
                 return (
                   <React.Fragment key={rule.rank}>
                     <div
-                      className={`px-5 py-6 flex flex-col gap-4 ${cardClass}`}
+                      className={`px-6 py-7 xl:px-7 xl:py-8 flex flex-col gap-5 ${cardClass}`}
                     >
-                      <div className="flex flex-col items-start gap-2.5">
+                      <div className="flex flex-col items-start gap-3">
                         <span
-                          className={`text-[28px] sm:text-[30px] font-bold tracking-[-0.03em] leading-none ${rankClass}`}
+                          className={`font-display text-[36px] sm:text-[42px] font-bold tracking-[-0.03em] leading-none ${rankClass}`}
                         >
                           {rule.rank}
                         </span>
                         <span
-                          className={`text-[14px] font-semibold leading-[1.35] whitespace-nowrap ${badgeClass}`}
+                          className={`text-[15px] sm:text-[16px] font-bold leading-[1.35] tracking-[0.01em] whitespace-nowrap ${badgeClass}`}
                         >
                           {rule.badge}
                         </span>
                       </div>
                       <div
-                        className={`pt-4 border-t ${dividerClass} text-[18px] sm:text-[19px] font-bold leading-[1.45] tracking-[-0.01em] ${titleClass}`}
+                        className={`pt-5 border-t-[1.5px] ${dividerClass} text-[21px] sm:text-[23px] font-bold leading-[1.38] tracking-[-0.015em] ${titleClass}`}
                       >
                         {rule.title}
                       </div>
-                      <p className={`text-[15px] leading-[1.74] ${descClass}`}>
+                      <p className={`text-[15px] sm:text-[16px] leading-[1.76] ${descClass}`}>
                         {highlightNumbers(rule.desc)}
                       </p>
                     </div>
                     {idx < evaluationPriorityRules.length - 1 && (
                       <div
                         aria-hidden="true"
-                        className={`flex items-center justify-center select-none py-0.5 lg:py-0 ${chevronClass}`}
+                        className={`flex items-center justify-center select-none py-1 lg:py-0 ${chevronClass}`}
                       >
                         <svg
-                          viewBox="0 0 12 22"
-                          className="w-3 h-5 rotate-90 lg:rotate-0"
+                          viewBox="0 0 14 26"
+                          className="w-3.5 h-6 rotate-90 lg:rotate-0"
                           fill="none"
                           aria-hidden="true"
                         >
                           <polyline
-                            points="2.5,3 9.5,11 2.5,19"
+                            points="2.5,3 11,13 2.5,23"
                             stroke="currentColor"
-                            strokeWidth="1.75"
+                            strokeWidth="2.1"
                             strokeLinecap="square"
                             strokeLinejoin="miter"
                           />

@@ -580,7 +580,7 @@ export const PersonnelDistribution: React.FC = () => {
             <div className="lg:col-span-5 bg-[#faf9f6] p-5 lg:p-6 border-b lg:border-b-0 lg:border-r border-[#e5e1d8] flex flex-col justify-start gap-3.5 tabular-nums">
               <p className="pb-3 border-b border-[#ebe8e1] lg:min-h-[58px] text-[14px] text-[#52504c] leading-[1.68]">
                 {highlightNumbers(
-                  `26 Q4 起实现全员零外包、零远程；综合成本预计下降约 [[500 w/月]]，[[泄密面收窄]]。`
+                  `26 Q4 起实现全员零外包、零远程；综合成本预计下降约 [[600 w/月]]，[[泄密面收窄]]。`
                 )}
               </p>
 
@@ -643,7 +643,7 @@ export const PersonnelDistribution: React.FC = () => {
         {/* 3. 独立模块 B：四地人数分布（对比 25 Q4 参照基线，重点强调 F 与 T 的人数转移） */}
         <div className="report-exhibit-band flex flex-col gap-3 min-w-0">
           <ReportSubmoduleHeader
-            title="四地人数分布"
+            title="人数分布"
             rightContent="对比基线：25 Q4 · 单位：人"
           />
 
@@ -816,7 +816,7 @@ export const PersonnelDistribution: React.FC = () => {
                   {/* 合计 */}
                   <tr className="border-t border-t-[#141413] bg-[#faf9f6]">
                     <td className="py-3 pl-2 pr-2.5 text-left font-bold text-[#141413] whitespace-nowrap">
-                      四地合计
+                    合计
                     </td>
                     <td className="py-3 px-2 text-right font-bold text-[#66635e] whitespace-nowrap">{HEADCOUNT.onsiteTotal.q0_25Q4}</td>
                     <td className="py-3 px-2 text-right font-bold text-[#52504c] whitespace-nowrap">

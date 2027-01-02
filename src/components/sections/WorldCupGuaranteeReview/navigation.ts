@@ -15,8 +15,8 @@ export const CLOUD_SHIELD_NODES: SectionTrailNode[] = [
 ];
 
 export const AUDIT_OVERVIEW_NODES: SectionTrailNode[] = [
-  { label: "01 总额与耗时", href: "#section-audit-amount-effort" },
-  { label: "02 站点与类型", href: "#section-audit-interception-type" },
+  { label: "01 单量时长与质检", href: "#section-audit-amount-effort" },
+  { label: "02 拦截金额与分布", href: "#section-audit-interception-type" },
   { label: "03 高等级会员", href: "#section-audit-high-vip-detail" },
 ];
 
