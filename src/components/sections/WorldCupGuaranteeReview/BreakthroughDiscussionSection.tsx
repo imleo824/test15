@@ -76,9 +76,9 @@ const riskObservationRows: RiskObservationRow[] = [
     relatedRole: "所有职能岗",
     accentGroup: true,
     subDimension: "01 综合成本",
-    subTag: "协作与多地配套",
+    subTag: "协作与多人配套",
     observation:
-      "部分事项需多方**重复核对**、多地配套；冗余人员易生多余流程，看似多一人实则拉高**多方配套成本**。",
+      "部分事项需多方**重复核对**、多人配套；冗余人员易生多余流程，看似多一人实则拉高**多方配套成本**。",
     potentialImpact:
       "需大量人力承接，推高**人力及场地管理等综合成本**且 ROI 偏低；极端迁场或无法现场办公时，更存**业务短期断层风险**。",
   },
@@ -91,7 +91,7 @@ const riskObservationRows: RiskObservationRow[] = [
     observation:
       "部分客户无有效流水却靠**移分对打套出补贴**，亦有账面负盈利实为返水消耗、未形成真实贡献。",
     potentialImpact:
-      "若补贴结构与客户分层对不上，**红利投入难换来有效流水**，净利率会被持续拉低。",
+      "若**补贴结构与客户价值分层对不上**，**红利投入难换来有效流水**，净利率会被持续被拉低。",
   },
   {
     groupId: "loss",
@@ -516,8 +516,8 @@ export const BreakthroughDiscussionSection: React.FC = () => {
                 tone: "accent",
                 content: (
                   <>
-                    客观看，未来组织形式可能趋向
-                    <strong className="font-semibold text-[#141413]">分散、远程或阶段性切换</strong>
+                    客观看，未来组织形式必然趋向
+                    <strong className="font-semibold text-[#141413]">远程为主</strong>
                     ；若人员规模依然偏大，不仅带来
                     <strong className="font-semibold text-[#141413]">较高综合成本与运行风险</strong>，也对
                     <strong className="font-semibold text-[#141413]">组织管理能力提出更高要求</strong>。

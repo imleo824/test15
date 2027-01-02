@@ -462,7 +462,7 @@ const coreConcepts: ConceptShiftItem[] = [
       },
       {
         num: "02",
-        label: "环境变化，迁移难度高",
+        label: "环境变化，迁移难度高，综合成本高",
         text: "遇环境或政策变化需调整办公时，大团队[[难快速迁移]]，易中断日常审核。",
       },
       {
