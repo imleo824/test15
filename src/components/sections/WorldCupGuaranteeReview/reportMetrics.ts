@@ -715,10 +715,24 @@ export const SYSTEM_RELEASE = {
 } as const;
 
 export const ASSETS = {
-  rulesQ1: 21,
   rulesQ4: "100+",
-  paramsQ1: 40,
   paramsQ4: "1,300+",
+} as const;
+
+/** 26 年会员云盾全年需求/问题交付统计 */
+export const DEMAND_METRICS = {
+  total: {
+    submitted: "250+",
+    launched: "200+",
+  },
+  strategy: {
+    submitted: "100+",
+    launched: "70+",
+  },
+  security: {
+    submitted: "30+",
+    launched: "20+",
+  },
 } as const;
 
 export const SECURITY_METRICS = {

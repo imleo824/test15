@@ -464,6 +464,12 @@ export const SubsectionBriefStrip: React.FC<SubsectionBriefStripProps> = ({
               </p>
             )}
 
+            {row.block.note && (
+              <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.7]">
+                {highlightNumbers(row.block.note)}
+              </p>
+            )}
+
             {row.block.points.length > 0 &&
               (row.block.pointsLayout === "rows" ? (
                 <div className="pt-0.5">

@@ -1,11 +1,16 @@
 import React from "react";
 import { highlightNumbers, ANNUAL_SUMMARY_NODES } from "./utils";
-import { ReportSectionHeader, SectionTrail } from "../../ReportSections";
+import {
+  ReportSectionHeader,
+  SectionTrail,
+} from "../../ReportSections";
 import {
   HEADCOUNT,
   PER_CAPITA_ORDERS,
   TIMING_METRICS,
   QUALITY_METRICS,
+  DEMAND_METRICS,
+  ASSETS,
 } from "./reportMetrics";
 
 interface MetricLedgerRow {
@@ -700,12 +705,11 @@ export const AnnualSummarySection: React.FC = () => {
           rightContent={<SectionTrail nodes={ANNUAL_SUMMARY_NODES} currentIndex={1} />}
         />
 
-        <div className="report-thesis-rule space-y-2.5">
+        <div className="report-thesis-rule">
           <p>
-            {highlightNumbers("高体量、多站点、场馆嵌套与多轨红利叠加下，Q4 云盾上线紧扣[[降本、增效、提质与信息安全]]：减员下改善[[人效、质量与时长]]。")}
-          </p>
-          <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.7]">
-            {highlightNumbers("注：后续仍需[[持续末位淘汰]]、[[出款前复审试运营]]与[[统一人工审核流程]]，进一步压降[[人工质检订单率]]。")}
+            {highlightNumbers(
+              `面对高体量、多站点、场馆嵌套与多轨红利叠加带来的严峻风控挑战与高复杂度审单压力，推进云盾体系建设：紧扣[[降本、增效、提质与信息安全]]主线，全年需求及问题累计提出 [[${DEMAND_METRICS.total.submitted} 项]]、已上线 [[${DEMAND_METRICS.total.launched} 项]]（其中策略类累计提出 [[${DEMAND_METRICS.strategy.submitted} 项]]、已上线 [[${DEMAND_METRICS.strategy.launched} 项]]，安全类累计提出 [[${DEMAND_METRICS.security.submitted} 项]]、已上线 [[${DEMAND_METRICS.security.launched} 项]]），持续将治理规则固化进系统，并将经验沉淀为 [[${ASSETS.rulesQ4} 条]]流程规则与 [[${ASSETS.paramsQ4} 项]]风控参数；最终推动 [[Q4 云盾]]正式投用，在减员情况下实现[[人效、质量、时长与信息安全]]各项核心指标同步向好。`,
+            )}
           </p>
         </div>
 

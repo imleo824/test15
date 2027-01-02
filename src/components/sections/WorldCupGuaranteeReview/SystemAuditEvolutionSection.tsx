@@ -45,7 +45,7 @@ const cloudShieldStrategies: ConciseStageBlock = {
 
 const cloudShieldOutcomes: ConciseStageBlock = {
   summary:
-    `会员云盾于 [[Q4 正式投用]]，同步改善了[[人效、质量、时长与信息安全]]：人员精简后效率提升、低风险单自动放行、整体质检订单率明显下降；并将经验沉淀为 [[${ASSETS.rulesQ4} 条]]流程规则与 [[${ASSETS.paramsQ4} 项]]风控参数（较 Q1 ${ASSETS.rulesQ1} 条 / ${ASSETS.paramsQ1} 项），风控尺度与系统直出占比支持[[后台调参、实时生效]]，无需停线改码即可适配不同阶段目标。`,
+    `会员云盾于 [[Q4 正式投用]]，同步改善了[[人效、质量、时长与信息安全]]：人员精简后效率提升、低风险单自动放行、整体质检订单率明显下降；风控尺度与系统直出占比支持[[后台调参、实时生效]]，无需停线改码即可适配不同阶段目标。`,
   points: [],
 };
 

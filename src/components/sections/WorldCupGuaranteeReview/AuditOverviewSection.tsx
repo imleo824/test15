@@ -26,6 +26,7 @@ export const AuditOverviewSection: React.FC = () => {
         }}
         outcomes={{
           summary: `禁用、上标、备注、扣款等高频工具及[[云盾报告 1.0 独立查询已上线]]，审单免去多模块反复切换，同步推行标准化核查清单与末位淘汰，推动人工质检订单率由 ${QUALITY_METRICS.manualRateQ1.toFixed(3)}% 降至 [[${QUALITY_METRICS.manualRateQ4.toFixed(3)}%]]。`,
+          note: "注：后续仍需[[持续末位淘汰]]、[[出款前复审试运营]]与[[统一人工审核流程]]，进一步压降[[人工质检订单率]]。",
           points: [],
         }}
       />
