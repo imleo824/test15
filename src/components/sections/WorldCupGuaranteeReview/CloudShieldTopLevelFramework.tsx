@@ -76,16 +76,16 @@ export const CloudShieldTopLevelFramework: React.FC = () => {
       <div className="space-y-3">
         <div className="space-y-1 shrink-0">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <span className="text-[16px] font-bold text-[#141413] tracking-tight">
+            <span className="report-exhibit-title">
               提款审核六步全链路闭环已打通（04 人工复审即将分批试运营），多道关卡全程留痕、定期复盘校准
             </span>
-            <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
+            <span className="text-[14px] font-medium text-[#66635e] tabular-nums">
               01 预警上标 → 06 复盘校准
             </span>
           </div>       
         </div>
 
-        <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-4 lg:py-5">
+        <div className="w-full flex-1 flex flex-col justify-between min-h-0 bg-transparent border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] py-5 lg:py-6">
 
         {/* 桌面端：1420x430 宽裕零遮挡全链路流程图（06 复盘通过虚线与 01–05 形成闭环校准） */}
         <div className="hidden lg:flex flex-1 items-center justify-center min-h-0">

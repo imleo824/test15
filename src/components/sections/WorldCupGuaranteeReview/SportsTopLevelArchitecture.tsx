@@ -58,10 +58,10 @@ export const SportsTopLevelArchitecture: React.FC = () => {
       <div className="space-y-3">
         <div className="space-y-1 shrink-0">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <span className="text-[16px] font-bold text-[#141413] tracking-tight">
+            <span className="report-exhibit-title">
               体育审核六步专审闭环已落地运转（一审 28 / 二审 12 人专岗承接），C+B 秒级联动、持续操盘复盘
             </span>
-            <span className="text-[13px] font-medium text-[#52504c] tabular-nums">
+            <span className="text-[14px] font-medium text-[#66635e] tabular-nums">
               01 预警上标 → 06 操盘复盘
             </span>
           </div>

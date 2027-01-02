@@ -82,9 +82,9 @@ export const ReportRunningHeader: React.FC = () => {
           scrolled ? "border-[#ebe8e1]" : "border-transparent"
         }`}
       >
-        <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-10 lg:px-14 h-10 flex items-center justify-between gap-4 tabular-nums">
+        <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-10 lg:px-14 h-11 flex items-center justify-between gap-4 tabular-nums">
           {/* 左侧：刊名 · 当前章节坐标 */}
-          <div className="flex items-baseline gap-2.5 min-w-0 text-[13px] leading-none">
+          <div className="flex items-baseline gap-2.5 min-w-0 text-[14px] leading-none">
             <a
               href="#cover"
               className="font-semibold text-[#141413] hover:text-[#1a365d] no-underline whitespace-nowrap shrink-0 tracking-[0.02em]"
@@ -114,9 +114,9 @@ export const ReportRunningHeader: React.FC = () => {
             onClick={() => setDrawerOpen(true)}
             aria-expanded={drawerOpen}
             aria-controls="report-toc-drawer"
-            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#52504c] hover:text-[#1a365d] cursor-pointer whitespace-nowrap shrink-0 py-1 px-1 -mr-1"
+            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#52504c] hover:text-[#1a365d] cursor-pointer whitespace-nowrap shrink-0 py-1 px-1 -mr-1"
           >
-            <Menu className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <Menu className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
             <span>目录</span>
           </button>
         </div>
@@ -153,14 +153,14 @@ export const ReportRunningHeader: React.FC = () => {
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="关闭目录"
-                className="inline-flex items-center gap-1 text-[13px] font-medium text-[#52504c] hover:text-[#1a365d] cursor-pointer py-0.5"
+                className="inline-flex items-center gap-1 text-[14px] font-medium text-[#52504c] hover:text-[#1a365d] cursor-pointer py-0.5"
               >
                 <X className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
                 <span>关闭</span>
               </button>
             </div>
 
-            <nav className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+            <nav className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
               <a
                 href="#cover"
                 onClick={() => setDrawerOpen(false)}
@@ -199,29 +199,29 @@ export const ReportRunningHeader: React.FC = () => {
                       </span>
                     </a>
                     {ch.items.length > 0 && (
-                      <ul className="pl-2 pt-0.5 space-y-0.5">
+                      <ul className="pl-2 pt-1 space-y-1">
                         {ch.items.map((item) => (
                           <li key={item.code}>
                             <a
                               href={item.href}
                               onClick={() => setDrawerOpen(false)}
-                              className="flex items-baseline gap-2.5 py-0.5 text-[13px] text-[#52504c] hover:text-[#1a365d] no-underline"
+                              className="flex items-baseline gap-2.5 py-1 text-[14px] text-[#52504c] hover:text-[#1a365d] no-underline"
                             >
-                              <span className="w-[26px] shrink-0 text-[#66635e] tabular-nums">
+                              <span className="w-[28px] shrink-0 text-[14px] text-[#66635e] tabular-nums">
                                 {item.code}
                               </span>
                               <span>{item.title}</span>
                             </a>
                             {item.children && item.children.length > 0 && (
-                              <ul className="pl-3 ml-1 border-l border-[#ebe8e1] space-y-0.5 py-0.5">
+                              <ul className="pl-3 ml-1 border-l border-[#ebe8e1] space-y-0.5 py-1">
                                 {item.children.map((sub) => (
                                   <li key={sub.code}>
                                     <a
                                       href={sub.href}
                                       onClick={() => setDrawerOpen(false)}
-                                      className="flex items-baseline gap-2 py-0.5 text-[13px] text-[#66635e] hover:text-[#1a365d] no-underline"
+                                      className="flex items-baseline gap-2 py-1 text-[14px] text-[#52504c] hover:text-[#1a365d] no-underline"
                                     >
-                                      <span className="w-[38px] shrink-0 text-[#66635e] tabular-nums">
+                                      <span className="w-[42px] shrink-0 text-[#66635e] tabular-nums">
                                         {sub.code}
                                       </span>
                                       <span>{sub.title}</span>

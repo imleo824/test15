@@ -234,7 +234,7 @@ const MarginCallout: React.FC<{
 }> = ({ title, hint, compactTop = false, variant = "check" }) => {
   const isAuto = variant === "auto";
   const bubbleBg = isAuto ? "bg-[#f6f8fb]" : "bg-[#fcfcfb]";
-  const bubbleBorder = isAuto ? "border-[#9cb0ca]" : "border-[#d6dde8]";
+  const bubbleBorder = isAuto ? "border-[#9cb0ca]" : "border-[#d4dde8]";
   const lineBg = isAuto ? "bg-[#1a365d]" : "bg-[#1a365d]/75";
 
   return (
@@ -262,10 +262,10 @@ const MarginCallout: React.FC<{
             isAuto ? "py-1.5" : "py-2"
           }`}
         >
-          <div className="text-[14px] font-bold text-[#1a365d] leading-[1.35]">
+          <div className="text-[14px] font-bold text-[#1a365d] leading-[1.52]">
             {title}
           </div>
-          <div className="mt-0.5 text-[13px] font-medium text-[#141413] leading-[1.45]">
+          <div className="mt-0.5 text-[14px] font-medium text-[#141413] leading-[1.62]">
             {hint}
           </div>
         </div>
@@ -278,7 +278,7 @@ const DimensionTitleRow: React.FC<{
   index: string;
   title: string;
 }> = ({ index, title }) => (
-  <div className="mb-1.5 flex items-center justify-between gap-2 text-[14px] font-semibold text-[#141413] leading-[1.35]">
+  <div className="mb-1.5 flex items-center justify-between gap-2 text-[15px] font-semibold text-[#141413] leading-[1.52]">
     <div className="flex items-center gap-2.5 min-w-0">
       <span>
         <span className="text-[#1a365d] mr-1.5">{index}</span>
@@ -306,7 +306,7 @@ export const CloudShieldReportSection: React.FC<{
         <div className="w-full max-w-[380px] select-none">
           <div className="w-full border border-[#141413] bg-[#fcfcfb]">
             <div className="px-4 py-2.5 border-b border-[#ebe8e1] bg-[#f5f3ef] flex items-center justify-between gap-2">
-              <span className="text-[13px] font-semibold text-[#141413]">
+              <span className="text-[14px] font-semibold text-[#141413]">
                 核验确认
               </span>
               <span aria-hidden="true" className="p-0.5 text-[#52504c]">
@@ -315,27 +315,27 @@ export const CloudShieldReportSection: React.FC<{
             </div>
 
             <div className="px-4 py-3.5">
-              <p className="text-[14px] font-medium text-[#141413] leading-[1.45]">
+              <p className="text-[15px] font-medium text-[#141413] leading-[1.58]">
                 是否确认审核通过？
               </p>
             </div>
 
             <div className="px-4 py-2.5 border-t border-[#ebe8e1] bg-[#f5f3ef] flex items-center justify-end gap-2">
-              <span className="px-3 py-1.5 text-[13px] font-medium text-[#52504c] border border-[#d6d3cc] bg-[#fcfcfb] whitespace-nowrap">
+              <span className="px-3 py-1.5 text-[14px] font-medium text-[#52504c] border border-[#d6d3cc] bg-[#fcfcfb] whitespace-nowrap">
                 取消
               </span>
-              <span className="px-3.5 py-1.5 text-[13px] font-semibold text-[#fcfcfb] bg-[#1a365d] whitespace-nowrap">
+              <span className="px-3.5 py-1.5 text-[14px] font-semibold text-[#fcfcfb] bg-[#1a365d] whitespace-nowrap">
                 确认通过
               </span>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-t-[#1a365d] border-b border-b-[#d6dde8] py-3.5 space-y-1.5">
-          <div className="text-[13px] font-semibold text-[#1a365d]">
+        <div className="border-t border-t-[#1a365d] border-b border-b-[#d4dde8] py-3.5 space-y-1.5">
+          <div className="text-[14px] font-semibold text-[#1a365d]">
             二期标准人工审核流程
           </div>
-          <p className="max-w-[54rem] text-[14px] sm:text-[15px] text-[#52504c] leading-[1.68]">
+          <p className="max-w-[54rem] text-[15px] text-[#52504c] leading-[1.7]">
             该核验确认将固化为二期人工审单的<strong className="font-semibold text-[#141413]">标准必经步骤</strong>：审核员须对照《会员云盾报告》<strong className="font-semibold text-[#141413]">逐项核验各风险维度并勾选留痕</strong>，全部确认无误后系统方可放行，以此统一审核尺度，压缩跳步、漏检与不规范操作空间。
           </p>
         </div>
@@ -345,10 +345,10 @@ export const CloudShieldReportSection: React.FC<{
       <div className="w-full max-w-[1320px] mx-auto space-y-3 tabular-nums">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div className="flex flex-wrap items-baseline gap-2.5">
-            <span className="text-[17px] font-bold text-[#141413]">云盾报告与核查说明</span>
-            <span className="text-[14px] text-[#52504c]">报告样式示例（模拟数据）</span>
+            <span className="report-exhibit-title">云盾报告与核查说明</span>
+            <span className="text-[14px] text-[#66635e]">报告样式示例（模拟数据）</span>
           </div>
-          <div className="text-[13px] text-[#52504c]">
+          <div className="text-[14px] text-[#52504c]">
             左侧<strong className="font-semibold text-[#141413]">多维风险信息</strong>同页汇总 · 人工审核必须逐项勾选核验
           </div>
         </div>
@@ -359,9 +359,9 @@ export const CloudShieldReportSection: React.FC<{
           <div className="border-t border-x border-[#d6d3cc] bg-[#fcfcfb] px-4 sm:px-5 pt-3 pb-2">
             <div className="pb-2 border-b border-[#141413] flex flex-wrap items-baseline justify-between gap-2">
               <div className="flex items-baseline gap-2">
-                <span className="text-[16px] font-bold text-[#141413]">会员云盾报告</span>
+                <span className="text-[17px] font-bold text-[#141413]">会员云盾报告</span>
               </div>
-              <div className="flex items-baseline gap-3 text-[13px]">
+              <div className="flex items-baseline gap-3 text-[14px]">
                 <span>
                   <span className="text-[#52504c] mr-1">账号</span>
                   <span className="font-bold text-[#141413]">cntest289</span>
@@ -385,7 +385,7 @@ export const CloudShieldReportSection: React.FC<{
           <div className="border-x border-[#d6d3cc] bg-[#fcfcfb] px-4 sm:px-5 pt-3 pb-2">
             <div>
               <DimensionTitleRow index="01" title="基本信息" />
-              <div className="border-t border-[#141413] border-b border-[#d6d3cc] divide-y divide-[#ebe8e1] text-[13px] leading-[1.42]">
+              <div className="border-t border-[#141413] border-b border-[#d6d3cc] divide-y divide-[#ebe8e1] text-[13px] leading-[1.58]">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-3.5 gap-y-1.5 py-2">
                   <div className="space-y-0.5">
                     <div className="text-[#52504c] text-[13px]">会员账号</div>
@@ -445,7 +445,7 @@ export const CloudShieldReportSection: React.FC<{
             <div>
               <DimensionTitleRow index="02" title="账变信息" />
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.42]">
+                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.58]">
                   <colgroup>
                     <col className="w-[126px]" />
                     <col />
@@ -481,7 +481,7 @@ export const CloudShieldReportSection: React.FC<{
             <div>
               <DimensionTitleRow index="03" title="租卖信息" />
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.42]">
+                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.58]">
                   <colgroup>
                     <col className="w-[126px]" />
                     <col />
@@ -517,7 +517,7 @@ export const CloudShieldReportSection: React.FC<{
             <div>
               <DimensionTitleRow index="04" title="输赢信息" />
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.38]">
+                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.58]">
                   <colgroup>
                     <col className="w-[126px]" />
                     <col />
@@ -576,7 +576,7 @@ export const CloudShieldReportSection: React.FC<{
             <div>
               <DimensionTitleRow index="05" title="关联信息" />
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.38]">
+                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.58]">
                   <colgroup>
                     <col className="w-[126px]" />
                     <col />
@@ -619,7 +619,7 @@ export const CloudShieldReportSection: React.FC<{
             <div>
               <DimensionTitleRow index="06" title="红利信息" />
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.38]">
+                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.58]">
                   <colgroup>
                     <col className="w-[126px]" />
                     <col />
@@ -684,7 +684,7 @@ export const CloudShieldReportSection: React.FC<{
             <div>
               <DimensionTitleRow index="07" title="风控信息" />
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.38]">
+                <table className="w-full min-w-[560px] table-fixed text-left border-collapse text-[13px] leading-[1.58]">
                   <colgroup>
                     <col className="w-[126px]" />
                     <col />

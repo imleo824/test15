@@ -258,7 +258,7 @@ const CoverageStatusIcon: React.FC<{ status: CoverageStatus; size?: number }> = 
 };
 
 const MatrixLegend: React.FC = () => (
-  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#262523]">
+  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[14px] font-medium text-[#262523]">
     <span className="inline-flex items-center gap-1.5 text-[#1a365d] font-semibold">
       <span className="inline-flex h-[18px] w-[18px] items-center justify-center bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb]">
         <CoverageStatusIcon status={2} size={13} />
@@ -372,11 +372,11 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
           points: [],
         }}
         strategies={{
-          summary: `建立 [[7 类 × 17 维]]矩阵（${ASSETS.rulesQ4} 条规则、${ASSETS.paramsQ4} 项参数），覆盖 01–17 风险维：低风险直出、高风险复核、[[强关联拦截]]。`,
+          summary: "系统梳理并拆解全部已知套利手段，围绕[[游戏典型特征、通用作弊手段与内控违规]]等综合维度，将其全部沉淀为[[系统规则与可调参数]]，并按风险分级自动处置（低风险直出、高风险复核、强关联拦截）。",
           points: [],
         }}
         outcomes={{
-          summary: `26 Q4 已建成覆盖 [[${MATRIX_STATS.coveredPct}]] 场景的 [[7 类 × 17 维]]规则矩阵：低风险自动放行省时间，常见违规较难绕过，兼顾[[质量与效率]]。`,
+          summary: `26 Q4 已建成覆盖 [[${MATRIX_STATS.coveredPct}]] 场景的 [[7 类 × 17 维]]规则矩阵（${ASSETS.rulesQ4} 条规则、${ASSETS.paramsQ4} 项参数）：低风险自动放行省时间，常见违规较难绕过，兼顾[[质量与效率]]。`,
           points: [],
         }}
       />
@@ -420,12 +420,12 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
 
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between lg:justify-end gap-x-4 gap-y-2">
-            <span className="report-table-hint text-[13px] text-[#66635e] lg:hidden print:hidden">
+            <span className="report-table-hint text-[14px] text-[#66635e] lg:hidden print:hidden">
               ← 左右滑动查看完整明细 →
             </span>
             <MatrixLegend />
           </div>
-          <ReportTableFrame scrollHint wide ariaLabel="云盾维度覆盖矩阵" className="border-t border-t-[#141413] border-b border-b-[#141413] py-3.5">
+          <ReportTableFrame scrollHint wide ariaLabel="云盾维度覆盖矩阵" className="border-t-[1.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413] py-4">
           <table className="w-full min-w-[1080px] border-collapse table-fixed tabular-nums">
             <colgroup>
               <col className="w-[92px]" />
@@ -440,9 +440,9 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
               ))}
             </colgroup>
             <thead>
-              <tr className="border-b border-[#141413] bg-transparent">
+              <tr className="border-b-[1.5px] border-[#141413] bg-transparent">
                 <th
-                  className="report-sticky-col py-2.5 pl-0 pr-3 align-bottom text-left text-[13px] font-semibold text-[#52504c] border-r border-r-[#ebe8e1]"
+                  className="report-sticky-col py-2.5 pl-0 pr-3 align-bottom text-left text-[14px] font-semibold text-[#52504c] border-r border-r-[#ebe8e1]"
                 >
                   游戏 ╲ 维度
                 </th>
@@ -455,7 +455,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                     <div className="text-[13px] font-semibold text-[#66635e] leading-none whitespace-nowrap">
                       {col.num}
                     </div>
-                    <div className="text-[14px] font-bold text-[#141413] mt-1 leading-tight whitespace-nowrap">
+                    <div className="text-[14px] font-bold text-[#141413] mt-1 leading-[1.45] whitespace-nowrap">
                       {col.name}
                     </div>
                   </th>
@@ -474,7 +474,7 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                     >
                       {col.num}·{col.tag}
                     </div>
-                    <div className="text-[14px] font-bold text-[#141413] mt-1 leading-tight whitespace-nowrap">
+                    <div className="text-[14px] font-bold text-[#141413] mt-1 leading-[1.45] whitespace-nowrap">
                       {col.name}
                     </div>
                   </th>
@@ -491,10 +491,10 @@ export const CloudShieldCoverageMatrix: React.FC = () => {
                     <td
                       className="report-sticky-col py-1.5 pl-0 pr-3 border-r border-r-[#ebe8e1] align-middle"
                     >
-                      <div className="font-bold text-[15px] text-[#141413] leading-tight whitespace-nowrap">
+                      <div className="font-bold text-[16px] text-[#141413] leading-[1.4] whitespace-nowrap">
                         {row.name}
                       </div>
-                      <div className="text-[13px] font-medium text-[#52504c] mt-0.5 leading-none whitespace-nowrap">
+                      <div className="text-[14px] font-medium text-[#52504c] mt-1 leading-[1.35] whitespace-nowrap">
                         已覆盖 {covered}/{applicable}
                       </div>
                     </td>

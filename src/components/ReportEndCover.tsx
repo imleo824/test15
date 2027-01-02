@@ -8,7 +8,7 @@ export const ReportEndCover: React.FC = () => {
       className="report-end-page scroll-mt-18 border-t border-[#141413] pt-5 sm:pt-6 pb-6 sm:pb-8 lg:min-h-[calc(100svh-104px)] flex flex-col justify-between gap-12 sm:gap-16"
     >
       {/* 顶部栏：呼应封面页头比例 */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 text-[13px] text-[#52504c] tabular-nums">
+      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 text-[14px] text-[#52504c] tabular-nums">
         <span className="font-sans text-[15px] font-bold tracking-[0.01em] text-[#141413]">
           {FA.reportTitle}
         </span>
@@ -37,7 +37,7 @@ export const ReportEndCover: React.FC = () => {
 
       {/* 底部版权与归档栏（两列式书末版权页结构） */}
       <div className="pt-5 border-t border-[#d6d3cc] space-y-5 tabular-nums">
-        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 text-[13px] leading-[1.6]">
+        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 text-[14px] leading-[1.68]">
           <div>
             <dt className="font-semibold text-[#141413] mb-1">统计口径</dt>
             <dd className="text-[#52504c]">

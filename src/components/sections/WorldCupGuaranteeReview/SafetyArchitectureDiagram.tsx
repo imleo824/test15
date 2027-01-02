@@ -46,8 +46,8 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
         isPending: true,
       },
     ],
-    surfaceClass: "bg-[#f5f3ef]/60",
-    dividerClass: "lg:border-[#ebe8e1]",
+    surfaceClass: "bg-[#faf9f6]",
+    dividerClass: "lg:border-[#e5e1d8]",
   },
   {
     level: "L1",
@@ -98,8 +98,8 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
         isCore: true,
       },
     ],
-    surfaceClass: "bg-[#f6f8fb]/55",
-    dividerClass: "lg:border-[#d6dde8]",
+    surfaceClass: "bg-[#f4f7fa]/85",
+    dividerClass: "lg:border-[#d4dde8]",
   },
   {
     level: "L3",
@@ -122,8 +122,8 @@ const DEFENSE_LAYERS: DefenseLayerRow[] = [
         detail: "负责办公监控、预警抽查与钓鱼排查，开展[[忠诚度测试及告警]]。",
       },
     ],
-    surfaceClass: "bg-[#f6f8fb]/55",
-    dividerClass: "lg:border-[#d6dde8]",
+    surfaceClass: "bg-[#f4f7fa]/85",
+    dividerClass: "lg:border-[#d4dde8]",
   },
 ];
 
@@ -153,16 +153,16 @@ export const SafetyArchitectureDiagram: React.FC = () => {
       <div className="space-y-2.5">
       {/* 标题行：对齐 2.0 / 3.0 三层架构风格 */}
       <div className="flex flex-wrap items-baseline gap-2.5">
-        <span className="text-[17px] font-bold text-[#141413] tracking-tight">
+        <span className="report-exhibit-title">
           L0–L3 分层防护架构
         </span>
-        <span className="text-[13px] font-semibold text-[#1a365d]">
+        <span className="text-[14px] font-semibold text-[#1a365d]">
           源头限查谁 · 集中防漏管 · 严防群外泄 · 盯防持权人
         </span>
       </div>
 
-      {/* 出版级四层架构栈：Booktabs 横向细线分层，消除盒套盒边框堆砌 */}
-      <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#d6d3cc]">
+      {/* 出版级四层架构栈：Booktabs 横向细线分层 */}
+      <div className="border-t-[1.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413] divide-y divide-[#d6d3cc]">
         {DEFENSE_LAYERS.map((layer, idx) => {
           const isAccent = Boolean(layer.isAccent);
           const accentText = isAccent ? "text-[#1a365d]" : "text-[#52504c]";
@@ -174,7 +174,7 @@ export const SafetyArchitectureDiagram: React.FC = () => {
           return (
             <React.Fragment key={layer.level}>
               <div
-                className={`${layer.surfaceClass} px-3 sm:px-4 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch`}
+                className={`${layer.surfaceClass} px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-[164px_minmax(0,1fr)] gap-4 lg:gap-0 items-stretch`}
               >
                 {/* 左侧层级脊柱：与 2.0 / 3.0 架构保持一致 */}
                 <a
@@ -183,22 +183,22 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                 >
                   <div className="flex items-center justify-center gap-2">
                     <TierElevationMark4 activeIndex={idx} />
-                    <span className={`text-[13px] font-semibold whitespace-nowrap ${accentText}`}>
+                    <span className={`text-[14px] font-semibold whitespace-nowrap ${accentText}`}>
                       {layer.level} · {layer.tierTag}
                     </span>
                   </div>
                   <div
-                    className={`text-[22px] lg:text-[24px] font-bold leading-tight tracking-tight whitespace-nowrap group-hover:text-[#1a365d] ${
+                    className={`text-[22px] lg:text-[24px] font-bold leading-[1.28] tracking-tight whitespace-nowrap group-hover:text-[#1a365d] ${
                       isAccent ? "text-[#1a365d]" : "text-[#141413]"
                     }`}
                   >
                     {layer.name}
                   </div>
-                  <div className={`text-[13px] font-semibold whitespace-nowrap ${isAccent ? "text-[#1a365d]" : "text-[#52504c]"}`}>
+                  <div className={`text-[14px] font-semibold whitespace-nowrap ${isAccent ? "text-[#1a365d]" : "text-[#52504c]"}`}>
                     {layer.focus}
                   </div>
                   <div
-                    className={`text-[13px] font-medium whitespace-nowrap pt-0.5 ${
+                    className={`text-[14px] font-medium whitespace-nowrap pt-0.5 ${
                       isAccent ? "text-[#1a365d]/85" : "text-[#66635e]"
                     }`}
                   >
@@ -210,27 +210,19 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                 <div className="lg:pl-6 flex flex-col justify-center">
                   <div
                     className={`grid ${gridColsClass} gap-y-4 md:gap-y-0 md:gap-x-0 md:divide-x ${
-                      isAccent ? "md:divide-[#d6dde8]" : "md:divide-[#d6d3cc]"
+                      isAccent ? "md:divide-[#d4dde8]" : "md:divide-[#d6d3cc]"
                     } items-stretch`}
                   >
                     {layer.pillars.map((item, pIdx) => {
                       const topRuleClass = item.isPending
-                        ? "border-dashed border-t-[#78736a]"
-                        : item.isCore && isAccent
-                        ? "border-t-[#1a365d]"
-                        : "border-t-[#d6d3cc]";
+                        ? "[border-top-style:dashed] border-t-[#8c877d]"
+                        : "border-t-[#45648e]";
 
-                      const titleColorClass =
-                        item.isCore && isAccent
-                          ? "text-[#1a365d]"
-                          : item.isPending
-                          ? "text-[#52504c]"
-                          : "text-[#141413]";
+                      const titleColorClass = item.isPending
+                        ? "text-[#52504c]"
+                        : "text-[#141413]";
 
-                      const refTextClass =
-                        item.isCore && isAccent
-                          ? "text-[#1a365d]"
-                          : "text-[#66635e]";
+                      const refTextClass = "text-[#66635e]";
 
                       const padClass =
                         pIdx === 0
@@ -242,19 +234,17 @@ export const SafetyArchitectureDiagram: React.FC = () => {
                       return (
                         <div
                           key={`${layer.level}-${item.ref}`}
-                          className={`border-t pt-2.5 pb-2 flex flex-col gap-1.5 min-w-0 ${padClass} ${topRuleClass} ${
-                            item.isCore && isAccent ? "bg-[#f6f8fb] px-3 sm:px-3.5 md:px-5" : ""
-                          }`}
+                          className={`border-t-[2px] pt-3 pb-2 flex flex-col gap-1.5 min-w-0 ${padClass} ${topRuleClass}`}
                         >
                           <div className="flex items-baseline justify-between gap-2">
-                            <span className={`text-[15px] font-bold whitespace-nowrap ${titleColorClass}`}>
+                            <span className={`text-[16px] font-bold whitespace-nowrap ${titleColorClass}`}>
                               {item.name}
                             </span>
-                            <span className={`text-[13px] font-semibold leading-none shrink-0 tabular-nums ${refTextClass}`}>
+                            <span className={`text-[14px] font-semibold leading-none shrink-0 tabular-nums ${refTextClass}`}>
                               {item.ref}
                             </span>
                           </div>
-                          <p className="text-[14px] text-[#262523] leading-[1.62]">
+                          <p className="text-[14px] sm:text-[15px] text-[#262523] leading-[1.68]">
                             {highlightNumbers(item.detail)}
                           </p>
                         </div>

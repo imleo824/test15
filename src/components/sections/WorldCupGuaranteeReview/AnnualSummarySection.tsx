@@ -580,13 +580,13 @@ export const AnnualSummarySection: React.FC = () => {
         </div>
 
         {/* 统一理念转型对照矩阵：两栏 Booktabs 结构（理念转型与现在做法 | 为什么变） */}
-        <div className="report-exhibit-band border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] bg-[#fcfcfb]">
+        <div className="report-exhibit-band border-b-[1.5px] border-b-[#141413] bg-[#fcfcfb]">
           {/* 桌面端统一表头 */}
-          <div className="hidden lg:grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-x-10 border-b border-b-[#d6d3cc] text-[13px] font-semibold tracking-[0.04em]">
-            <div className="py-3 text-[#1a365d]">
+          <div className="hidden lg:grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-x-10 border-b-[1.5px] border-b-[#141413] text-[14px] font-bold tracking-[0.03em]">
+            <div className="py-3.5 text-[#1a365d]">
               理念转变
             </div>
-            <div className="py-3 text-[#52504c]">
+            <div className="py-3.5 text-[#52504c]">
               为什么变
             </div>
           </div>
@@ -602,7 +602,7 @@ export const AnnualSummarySection: React.FC = () => {
               >
                 {/* 1. 合并列：纵向范式演进轴（□ 原重心 ──▶ ■ 新理念 · 现在做法） */}
                 <div className="py-7 lg:py-8 flex flex-col justify-start gap-3.5 border-b border-[#ebe8e1] lg:border-b-0">
-                  <div className="text-[13px] font-semibold tracking-[0.04em] text-[#1a365d] tabular-nums">
+                  <div className="text-[14px] font-semibold tracking-[0.04em] text-[#1a365d] tabular-nums">
                     理念 {concept.index}
                   </div>
 
@@ -640,10 +640,10 @@ export const AnnualSummarySection: React.FC = () => {
                         </svg>
                       </div>
                       <div className="pb-2.5 flex items-baseline gap-3 min-w-0">
-                        <span className="text-[13px] font-semibold tracking-[0.04em] text-[#66635e] shrink-0">
+                        <span className="text-[14px] font-semibold tracking-[0.03em] text-[#66635e] shrink-0">
                           原重心
                         </span>
-                        <span className="text-[17px] font-medium text-[#78736a] line-through decoration-[#78736a] decoration-[1.5px] leading-snug">
+                        <span className="text-[17px] font-medium text-[#66635e] line-through decoration-[#66635e] decoration-[1.25px] leading-[1.45]">
                           {concept.fromLabel}
                         </span>
                       </div>
@@ -664,17 +664,17 @@ export const AnnualSummarySection: React.FC = () => {
 
                       <div className="space-y-3.5 min-w-0">
                         <div className="flex items-baseline gap-3">
-                          <span className="text-[13px] font-semibold tracking-[0.04em] text-[#1a365d] shrink-0">
+                          <span className="text-[14px] font-semibold tracking-[0.03em] text-[#1a365d] shrink-0">
                             新理念
                           </span>
-                          <h4 className="text-[20px] font-bold text-[#141413] leading-none tracking-tight">
+                          <h4 className="text-[20px] font-bold text-[#141413] leading-[1.35] tracking-tight">
                             {concept.toLabel}
                           </h4>
                         </div>
 
                         {/* 现在做法：开放细线排印，去除侧边彩框与底色 */}
                         <div className="border-t border-[#ebe8e1] pt-3">
-                          <p className="text-[15px] text-[#262523] leading-[1.72]">
+                          <p className="text-[15px] sm:text-[16px] text-[#262523] leading-[1.72]">
                             <span className="font-semibold text-[#1a365d] mr-1">现在做法：</span>
                             {highlightNumbers(concept.nowPractice)}
                           </p>
@@ -686,23 +686,23 @@ export const AnnualSummarySection: React.FC = () => {
 
                 {/* 2. 为什么变（一句导语 + 三个维度说明） */}
                 <div className="py-7 lg:py-8 flex flex-col justify-start gap-3.5">
-                  <span className="lg:hidden text-[13px] font-semibold tracking-[0.04em] text-[#52504c]">
+                  <span className="lg:hidden text-[14px] font-semibold tracking-[0.04em] text-[#52504c]">
                     为什么变
                   </span>
-                  <p className="text-[16px] font-normal text-[#262523] leading-[1.58]">
+                  <p className="text-[16px] sm:text-[17px] font-normal text-[#262523] leading-[1.68]">
                     {highlightNumbers(concept.problemTitle)}
                   </p>
-                  <ol className="space-y-3 text-[14px] leading-[1.68] tabular-nums">
+                  <ol className="space-y-3.5 text-[15px] leading-[1.72] tabular-nums">
                     {concept.whyPoints.map((pt) => (
                       <li
                         key={`${concept.index}-${pt.label}`}
-                        className="grid grid-cols-[20px_minmax(0,1fr)] gap-x-2.5 items-baseline"
+                        className="grid grid-cols-[22px_minmax(0,1fr)] gap-x-2.5 items-baseline"
                       >
-                        <span className="text-[13px] font-semibold text-[#66635e] tabular-nums">
+                        <span className="text-[14px] font-semibold text-[#66635e] tabular-nums">
                           {pt.num}
                         </span>
                         <div className="space-y-0.5 min-w-0">
-                          <div className="text-[15px] font-bold text-[#141413] leading-[1.45]">
+                          <div className="text-[15px] sm:text-[16px] font-bold text-[#141413] leading-[1.55]">
                             {pt.label}
                           </div>
                           <p className="text-[#52504c]">
@@ -731,40 +731,38 @@ export const AnnualSummarySection: React.FC = () => {
           <p>
             {highlightNumbers("在高体量、多站点、场馆嵌套与多轨红利叠加环境下，Q4 云盾上线后紧扣[[降本、增效、提质与信息安全]]：减员下同步改善[[人效、时长与质量]]，并留下云盾整个风控体系资产。")}
           </p>
-          <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.64]">
+          <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.7]">
             {highlightNumbers("注：后续仍需[[持续末位淘汰]]、[[出款前复审试运营]]与[[统一人工审核流程]]，进一步压降[[人工差错率]]。")}
           </p>
         </div>
 
-        {/* 外部环境与风控难度背景（Booktabs 细线四栏分列，消除灰底卡片堆砌） */}
-        <div className="report-exhibit-band border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-5">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-6 lg:gap-y-0 lg:divide-x divide-[#ebe8e1] items-stretch">
-            {difficultyFactors.map((item, idx) => (
+        {/* 外部环境与风控难度背景（开放式顶栏四列） */}
+        <div className="report-exhibit-band">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7 items-stretch">
+            {difficultyFactors.map((item) => (
               <div
                 key={item.index}
-                className={`flex flex-col gap-2.5 tabular-nums ${
-                  idx === 0 ? "lg:pr-6" : idx === difficultyFactors.length - 1 ? "lg:pl-6" : "lg:px-6"
-                }`}
+                className="flex flex-col gap-3.5 px-5 py-5 sm:py-6 bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8] tabular-nums"
               >
-                <div className="space-y-1.5">
+                <div className="space-y-2 pb-3 border-b border-[#e5e1d8]">
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="inline-flex items-baseline gap-1.5 text-[14px] font-semibold text-[#52504c]">
-                      <span className="font-bold text-[#1a365d]">
+                    <span className="inline-flex items-baseline gap-1.5 text-[14px] font-semibold tracking-[0.02em] text-[#52504c]">
+                      <span className="text-[#66635e]">
                         {item.index}
                       </span>
                       <span>{item.dimension}</span>
                     </span>
-                    <span className="text-[13px] font-medium text-[#66635e]">
+                    <span className="text-[14px] font-medium text-[#66635e]">
                       {item.tag}
                     </span>
                   </div>
 
-                  <div className="text-[16px] font-bold text-[#141413] leading-snug">
+                  <div className="text-[17px] font-bold leading-[1.45] tracking-[-0.01em] text-[#141413]">
                     {item.highlight}
                   </div>
                 </div>
 
-                <p className="text-[14px] text-[#262523] leading-[1.68]">
+                <p className="text-[15px] text-[#2b2a27] leading-[1.74]">
                   {highlightNumbers(item.body)}
                 </p>
               </div>
@@ -777,55 +775,55 @@ export const AnnualSummarySection: React.FC = () => {
           <div className="report-table-hint" aria-hidden="true">
             <span>可左右滑动查看完整列 →</span>
           </div>
-          <div role="region" aria-label="年度核心指标总览表" tabIndex={0} className="report-table-frame overflow-x-auto overscroll-x-contain border-t border-t-[#141413] border-b border-b-[#141413]">
-            <table className="w-full min-w-[900px] border-collapse tabular-nums bg-[#fcfcfb] text-[14px]">
+          <div role="region" aria-label="年度核心指标总览表" tabIndex={0} className="report-table-frame overflow-x-auto overscroll-x-contain border-t-[1.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413]">
+            <table className="w-full min-w-[900px] border-collapse tabular-nums bg-[#fcfcfb] text-[15px]">
               <thead>
-                <tr className="border-b border-[#141413] text-[13px] tracking-wide">
-                  <th className="report-sticky-col py-2.5 pl-0 pr-3 text-left align-bottom font-semibold text-[#52504c] w-[10%]">
+                <tr className="bg-[#fcfcfb] border-b-[1.5px] border-[#141413] text-[14px] tracking-wide">
+                  <th className="report-sticky-col py-3.5 pl-3 pr-3 text-left align-bottom font-bold text-[#141413] w-[10%]">
                     维度
                   </th>
-                  <th className="py-2.5 px-3 text-left align-bottom font-semibold text-[#52504c] w-[16%]">
+                  <th className="py-3.5 px-3 text-left align-bottom font-bold text-[#141413] w-[16%]">
                     指标名称
                   </th>
                   <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-center align-bottom font-semibold text-[#1a365d] w-[14%]">
                     <span>走势</span>
-                    <span className="block text-[13px] font-medium text-[#66635e] leading-tight mt-0.5">
+                    <span className="block text-[13px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
                       Q1 → Q4
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[10%]">
                     <span>绝对变化</span>
-                    <span className="block text-[13px] font-medium text-[#66635e] leading-tight mt-0.5">
+                    <span className="block text-[13px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
                       差值 / %
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#1a365d] w-[9%]">
                     <span>相对幅度</span>
-                    <span className="block text-[13px] font-medium text-[#66635e] leading-tight mt-0.5">
+                    <span className="block text-[13px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
                       %
                     </span>
                   </th>
                   <th className="border-l border-l-[#ebe8e1] py-2.5 pl-4 pr-3 text-right align-bottom font-semibold text-[#52504c] w-[10%]">
                     <span>Q1</span>
-                    <span className="block text-[13px] font-medium text-[#66635e] leading-tight mt-0.5">
+                    <span className="block text-[13px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
                       基线
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[10%]">
                     <span>Q2</span>
-                    <span className="block text-[13px] font-medium text-[#66635e] leading-tight mt-0.5">
+                    <span className="block text-[13px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
                       季度值
                     </span>
                   </th>
                   <th className="py-2.5 px-3 text-right align-bottom font-semibold text-[#52504c] w-[10%]">
                     <span>Q3</span>
-                    <span className="block text-[13px] font-medium text-[#66635e] leading-tight mt-0.5">
+                    <span className="block text-[13px] font-medium text-[#66635e] leading-[1.45] mt-0.5">
                       季度值
                     </span>
                   </th>
                   <th className="py-2.5 pl-3 pr-0 text-right align-bottom font-semibold text-[#1a365d] w-[11%]">
                     <span>Q4</span>
-                    <span className="block text-[13px] font-medium text-[#1a365d] leading-tight mt-0.5">
+                    <span className="block text-[13px] font-medium text-[#1a365d] leading-[1.45] mt-0.5">
                       期末值
                     </span>
                   </th>
@@ -849,14 +847,14 @@ export const AnnualSummarySection: React.FC = () => {
                           {isFirstInDim && (
                             <td
                               rowSpan={dim.metrics.length}
-                              className="report-sticky-col py-4 pl-0 pr-3 align-top text-left font-bold text-[#141413] whitespace-nowrap"
+                              className="report-sticky-col py-4 pl-3 pr-3 bg-[#faf9f6] border-r border-r-[#e5e1d8] align-top text-left font-bold text-[#141413] whitespace-nowrap"
                             >
-                              <div className="grid grid-cols-[20px_auto] gap-x-1.5 items-baseline">
-                                <span className="text-[#1a365d] text-[13px] font-semibold tabular-nums">
+                              <div className="grid grid-cols-[22px_auto] gap-x-1.5 items-baseline">
+                                <span className="text-[#1a365d] text-[14px] font-semibold tabular-nums">
                                   {dim.index}
                                 </span>
                                 <span>{dim.title}</span>
-                                <span className="col-start-2 mt-1.5 inline-flex items-center gap-1 text-[13px] font-semibold tracking-[0.04em] text-[#1a365d] leading-tight">
+                                <span className="col-start-2 mt-1.5 inline-flex items-center gap-1 text-[14px] font-semibold tracking-[0.03em] text-[#1a365d] leading-[1.45]">
                                   <svg
                                     viewBox="0 0 12 12"
                                     className="w-2.5 h-2.5 shrink-0"
@@ -929,7 +927,7 @@ export const AnnualSummarySection: React.FC = () => {
                                 />
                               </span>
                               {m.q3SubLabel && (
-                                <span className="mt-0.5 pr-[1.2em] text-[13px] font-medium leading-tight text-[#52504c] whitespace-nowrap">
+                                <span className="mt-0.5 pr-[1.2em] text-[13px] font-medium leading-[1.45] text-[#52504c] whitespace-nowrap">
                                   {m.q3SubLabel}
                                 </span>
                               )}
@@ -947,7 +945,7 @@ export const AnnualSummarySection: React.FC = () => {
                                 />
                               </span>
                               {m.q4SubLabel && (
-                                <span className="mt-0.5 pr-[1.2em] text-[13px] font-semibold leading-tight text-[#1a365d] whitespace-nowrap">
+                                <span className="mt-0.5 pr-[1.2em] text-[13px] font-semibold leading-[1.45] text-[#1a365d] whitespace-nowrap">
                                   {m.q4SubLabel}
                                 </span>
                               )}
@@ -965,11 +963,11 @@ export const AnnualSummarySection: React.FC = () => {
 
         {/* 统计口径说明账本（仅保留单位与公式定义） */}
         <div className="report-exhibit-band space-y-2.5 bg-[#fcfcfb] tabular-nums">
-          <div className="text-[13px] font-semibold tracking-[0.04em] text-[#52504c]">
+          <div className="text-[14px] font-semibold tracking-[0.02em] text-[#52504c]">
             统计口径说明
           </div>
-          <dl className="border-t border-[#d6d3cc] divide-y divide-[#ebe8e1] text-[14px] sm:text-[15px] leading-[1.68]">
-            <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
+          <dl className="border-t-[1.5px] border-[#141413] border-b border-b-[#e5e1d8] divide-y divide-[#ebe8e1] text-[15px] leading-[1.74]">
+            <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1.5 sm:gap-5 items-baseline">
               <dt className="font-bold text-[#141413]">人数口径</dt>
               <dd className="text-[#52504c]">
                 {highlightNumbers(
@@ -977,13 +975,13 @@ export const AnnualSummarySection: React.FC = () => {
                 )}
               </dd>
             </div>
-            <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
+            <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1.5 sm:gap-5 items-baseline">
               <dt className="font-bold text-[#141413]">人效口径</dt>
               <dd className="text-[#52504c]">
                 {highlightNumbers("单位：单。[[人均单量]] = 月均审核总单量 ÷ 期末在职总人数。")}
               </dd>
             </div>
-            <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
+            <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1.5 sm:gap-5 items-baseline">
               <dt className="font-bold text-[#141413]">时长口径</dt>
               <dd className="text-[#52504c]">
                 {highlightNumbers(
@@ -991,13 +989,13 @@ export const AnnualSummarySection: React.FC = () => {
                 )}
               </dd>
             </div>
-            <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
+            <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1.5 sm:gap-5 items-baseline">
               <dt className="font-bold text-[#141413]">质量口径</dt>
               <dd className="text-[#52504c]">
                 {highlightNumbers("单位：% / bw。按系统与人工合并全口径统计；绝对变化为首末差值，相对幅度为变化比率。分项与合计因四舍五入可能存在 0.01 尾差。")}
               </dd>
             </div>
-            <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
+            <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1.5 sm:gap-5 items-baseline">
               <dt className="font-bold text-[#141413]">资产口径</dt>
               <dd className="text-[#52504c]">
                 {highlightNumbers("单位：流程规则为条，风控参数为项。[[流程规则]] = 已上线运行的风控策略与流程规则总数；[[风控参数]] = 已接入风控系统、支持配置与调整的参数总数。")}

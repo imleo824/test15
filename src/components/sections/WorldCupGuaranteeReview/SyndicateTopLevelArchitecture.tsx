@@ -6,7 +6,7 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
     <div className="report-module-stack">
       {/* 两个独立方向：响应式三栏网格（类型 / 识别方法 / 识别示意） */}
       <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#ebe8e1]">
-        <div className="hidden lg:grid lg:grid-cols-[210px_minmax(0,0.9fr)_minmax(0,1.4fr)] border-b border-b-[#d6d3cc] text-[13px] font-semibold tracking-[0.04em] text-[#52504c]">
+        <div className="hidden lg:grid lg:grid-cols-[210px_minmax(0,0.9fr)_minmax(0,1.4fr)] border-b border-b-[#d6d3cc] text-[14px] font-semibold tracking-[0.04em] text-[#52504c]">
           <div className="py-3 pr-5">识别类型</div>
           <div className="py-3 px-5">识别方法</div>
           <div className="py-3 pl-5">识别示意</div>
@@ -16,18 +16,18 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
         <article className="grid grid-cols-1 lg:grid-cols-[210px_minmax(0,0.9fr)_minmax(0,1.4fr)] items-center gap-y-4 lg:gap-y-0">
           <div className="pt-6 lg:py-6 lg:pr-5">
             <div className="space-y-1.5">
-              <div className="text-[15px] font-bold text-[#141413] leading-[1.5] tabular-nums">
+              <div className="text-[16px] font-bold text-[#141413] leading-[1.58] tabular-nums">
                 <span className="text-[#1a365d] font-semibold mr-1.5">01</span>
                 有直接关联
               </div>
-              <div className="text-[13px] font-semibold text-[#1a365d]">
+              <div className="text-[14px] font-semibold text-[#1a365d]">
                 稳定运行
               </div>
             </div>
           </div>
 
           <div className="lg:py-6 lg:px-5 lg:border-l lg:border-[#ebe8e1] h-full flex items-center">
-            <p className="text-[15px] text-[#262523] leading-[1.64]">
+            <p className="text-[15px] text-[#262523] leading-[1.7]">
               {highlightNumbers(
                 "通过设备、IP、姓名、卡号、手机号、虚拟币地址等[[直接关联特征]]跨站串查锁定同伙；结合跨站对打、打负盈利、黑分移分等行为，[[提款环节 A+B 共 12 个站点一并拦截]]。"
               )}
@@ -73,10 +73,10 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
                       <text x="280" y="147" textAnchor="middle" fill="#fcfcfb" fontSize="13" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
                         站点 A · 账号 1
                       </text>
-                      <text x="280" y="167" textAnchor="middle" fill="#d6dde8" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+                      <text x="280" y="167" textAnchor="middle" fill="#d4dde8" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
                         主动查询 +
                       </text>
-                      <text x="280" y="185" textAnchor="middle" fill="#d6dde8" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
+                      <text x="280" y="185" textAnchor="middle" fill="#d4dde8" fontSize="13" fontWeight="500" fontFamily="var(--font-sans, sans-serif)">
                         提款触发
                       </text>
                     </g>
@@ -159,18 +159,18 @@ export const SyndicateTopLevelArchitecture: React.FC = () => {
         <article className="grid grid-cols-1 lg:grid-cols-[210px_minmax(0,0.9fr)_minmax(0,1.4fr)] items-center gap-y-4 lg:gap-y-0">
           <div className="pt-6 lg:py-6 lg:pr-5">
             <div className="space-y-1.5">
-              <div className="text-[15px] font-bold text-[#141413] leading-[1.5] tabular-nums">
+              <div className="text-[16px] font-bold text-[#141413] leading-[1.58] tabular-nums">
                 <span className="text-[#1a365d] font-semibold mr-1.5">02</span>
                 无直接关联
               </div>
-              <div className="text-[13px] font-semibold text-[#52504c]">
+              <div className="text-[14px] font-semibold text-[#52504c]">
                 持续优化
               </div>
             </div>
           </div>
 
           <div className="lg:py-6 lg:px-5 lg:border-l lg:border-[#ebe8e1] h-full flex items-center">
-            <p className="text-[15px] text-[#262523] leading-[1.64]">
+            <p className="text-[15px] text-[#262523] leading-[1.7]">
               {highlightNumbers(
                 "账号表面无直接关联时，系统实时分析注册域名、存款/游戏/红利模式等[[行为特征]]，识别手法一致的潜在同伙，[[自动归入疑似批量套利]]。"
               )}

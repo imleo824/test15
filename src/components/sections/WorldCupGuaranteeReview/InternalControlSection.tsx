@@ -110,7 +110,7 @@ const renderQuarterCell = (
 ) => {
   if (!val) {
     return (
-      <td className="text-right px-2.5 align-top whitespace-nowrap text-[13px] font-normal text-[#66635e]">
+      <td className="text-right px-2.5 align-top whitespace-nowrap text-[14px] font-normal text-[#66635e]">
         暂缺
       </td>
     );
@@ -121,9 +121,9 @@ const renderQuarterCell = (
 
   return (
     <td className="text-right px-2.5 align-top whitespace-nowrap">
-      <div className={`text-[14px] leading-snug ${primaryColor}`}>{val.primary}</div>
+      <div className={`text-[14px] leading-[1.45] ${primaryColor}`}>{val.primary}</div>
       {val.secondary && (
-        <div className="text-[13px] leading-snug text-[#66635e] mt-0.5">{val.secondary}</div>
+        <div className="text-[13px] leading-[1.45] text-[#66635e] mt-0.5">{val.secondary}</div>
       )}
     </td>
   );
@@ -167,7 +167,7 @@ export const InternalControlSection: React.FC = () => {
           title="L3.1 敏感信息监控"
           rightContent={
             <div className="flex items-center gap-3 flex-wrap justify-end">
-              <span className="text-[13px] font-medium text-[#66635e] whitespace-nowrap">
+              <span className="text-[14px] font-medium text-[#66635e] whitespace-nowrap">
                 敏感组 · 每日巡检
               </span>
               <SectionTrail nodes={L3_CONTROL_NODES} currentIndex={0} />
@@ -200,11 +200,11 @@ export const InternalControlSection: React.FC = () => {
               {sensitiveMonitorRows.map((row) => (
                 <tr
                   key={row.item}
-                  className={row.groupStart ? "border-t border-t-[#d6d3cc]" : ""}
+                  className={row.groupStart ? "border-t-[1.5px] border-t-[#141413]" : ""}
                 >
                   <td className="align-top whitespace-nowrap font-semibold text-[#141413]">
                     <div>{row.item}</div>
-                    <div className="text-[13px] font-normal text-[#66635e] mt-0.5">
+                    <div className="text-[14px] font-normal text-[#66635e] mt-0.5">
                       {row.group}
                     </div>
                   </td>
@@ -232,7 +232,7 @@ export const InternalControlSection: React.FC = () => {
           title="L3.2 稽查违规监控"
           rightContent={
             <div className="flex items-center gap-3 flex-wrap justify-end">
-              <span className="text-[13px] font-medium text-[#66635e] whitespace-nowrap">
+              <span className="text-[14px] font-medium text-[#66635e] whitespace-nowrap">
                 稽查组 · 日常监控
               </span>
               <SectionTrail nodes={L3_CONTROL_NODES} currentIndex={1} />
@@ -310,7 +310,7 @@ export const InternalControlSection: React.FC = () => {
           <ReportSubmoduleHeader
             title="日常稽查项目对照"
             rightContent={
-              <span className="text-[13px] font-medium text-[#66635e] tabular-nums">
+              <span className="text-[14px] font-medium text-[#66635e] tabular-nums">
                 共 {newAuditRows.length + baselineAuditRows.length} 项 · {newAuditRows.length} 项年内新增 · {baselineAuditRows.length} 项常规巡检
               </span>
             }
@@ -336,7 +336,7 @@ export const InternalControlSection: React.FC = () => {
                   </tr>
                 ))}
                 {baselineAuditRows.map((row, idx) => (
-                  <tr key={row.title} className={idx === 0 ? "border-t border-t-[#d6d3cc]" : ""}>
+                  <tr key={row.title} className={idx === 0 ? "border-t-[1.5px] border-t-[#141413]" : ""}>
                     <td className="font-medium text-[#52504c] whitespace-nowrap align-top">
                       常规巡检
                     </td>

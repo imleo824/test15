@@ -3,18 +3,20 @@ import { ReportChartLegend } from "../../ReportSections";
 
 export const InterceptionScissorValidation: React.FC = () => {
   return (
-    <div className="report-module-stack">
-      <div className="report-thesis-rule">
-        <p>
-          从拦截金额、差错金额与日常审核看，套利高点已过、漏控差持续收窄，成本抬升推动整体进入「
-          <strong className="font-semibold text-[#1a365d]">稳定期：套利者不敢来，来即被发现</strong>
-          」，把资源留给潜力与优质客户。
-        </p>
+    <div className="bg-[#fcfcfb] divide-y divide-[#e5e1d8]">
+      <div className="pt-2 pb-7 sm:pt-3 sm:pb-8">
+        <div className="bg-[#f6f8fb] border-l-[1.5px] border-l-[#9cb0ca] pl-5 pr-4 py-3.5 sm:py-4">
+          <p className="text-[16px] sm:text-[17px] text-[#2b2a27] leading-[1.78]">
+            从拦截金额、差错金额与日常审核看，套利高点已过、漏控差持续收窄，成本抬升推动整体进入「
+            <strong className="font-semibold text-[#1a365d]">稳定期：套利者不敢来，来即被发现</strong>
+            」，把资源留给潜力与优质客户。
+          </p>
+        </div>
       </div>
 
       {/* 定性阶段演进示意图（纯白档案纸面 + 单一普鲁士蓝重点） */}
-      <div className="report-exhibit-band flex flex-col gap-4 border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-5 sm:py-6 bg-[#fcfcfb]">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pb-2.5 border-b border-[#ebe8e1]">
+      <div className="flex flex-col gap-6 pt-8 pb-3 sm:pt-10 sm:pb-4 bg-[#fcfcfb]">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pb-3.5 border-b border-[#e5e1d8]">
           <h5 className="report-exhibit-title">
             风控阶段演进与收敛趋势：「套利者不敢来，来即被发现」
           </h5>
@@ -143,14 +145,14 @@ export const InterceptionScissorValidation: React.FC = () => {
             逐步收窄 →
           </text>
 
-          {/* 峰值关键拐点（明确标注已跨过，右侧留白于 x=466 竖线前） */}
+          {/* 峰值关键拐点（加宽标签盒确保左右留白充足，右侧停于 x=458，距 x=466 竖线留白 8px） */}
           <circle cx="378" cy="124" r="4.5" fill="#141413" stroke="#fcfcfb" strokeWidth="1.5" />
-          <line x1="378" y1="129" x2="378" y2="198" stroke="#52504c" strokeWidth="1" strokeDasharray="2.5 2.5" />
-          <rect x="299" y="198" width="158" height="42" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
-          <text x="378" y="216" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
+          <line x1="378" y1="129" x2="378" y2="196" stroke="#52504c" strokeWidth="1" strokeDasharray="2.5 2.5" />
+          <rect x="266" y="196" width="192" height="46" fill="#fcfcfb" stroke="#d6d3cc" strokeWidth="1" />
+          <text x="362" y="215" textAnchor="middle" fill="#141413" fontSize="13" fontWeight="600" fontFamily="var(--font-sans, sans-serif)">
             套利者高点 · 已回落
           </text>
-          <text x="378" y="233" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
+          <text x="362" y="233" textAnchor="middle" fill="#52504c" fontSize="13" fontFamily="var(--font-sans, sans-serif)">
             常见套利成本与风险明显抬升
           </text>
 
@@ -211,32 +213,38 @@ export const InterceptionScissorValidation: React.FC = () => {
           </g>
         </svg>
 
-        <div className="md:hidden divide-y divide-[#ebe8e1] text-[14px]">
-          <div className="py-3 space-y-1">
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="font-bold text-[#52504c]">发展期 · 2025 及以前</span>
-              <span className="text-[13px] font-semibold text-[#52504c]">原来位置</span>
+        <div className="md:hidden space-y-5">
+          <div className="bg-[#faf9f6] border-t-[2px] border-t-[#8c877d] border-b border-b-[#e5e1d8] px-5 py-5 space-y-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-[#e5e1d8]">
+              <span className="text-[17px] font-bold text-[#52504c]">发展期 · 2025 及以前</span>
+              <span className="text-[14px] font-medium text-[#66635e]">
+                原来位置
+              </span>
             </div>
-            <p className="text-[#52504c]">人力逐笔追堵，实际拦截与客观套利差值较宽。</p>
+            <p className="text-[15px] text-[#52504c] leading-[1.72]">人力逐笔追堵，实际拦截与客观套利差值较宽。</p>
           </div>
-          <div className="py-3 space-y-1">
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="font-bold text-[#1a365d]">成熟期 · 2026 年内</span>
-              <span className="text-[13px] font-semibold text-[#1a365d]">当前位置</span>
+          <div className="bg-[#faf9f6] border-t-[2px] border-t-[#45648e] border-b border-b-[#e5e1d8] px-5 py-5 space-y-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-[#d4dde8]">
+              <span className="text-[17px] font-bold text-[#1a365d]">成熟期 · 2026 年内</span>
+              <span className="text-[14px] font-semibold text-[#45648e]">
+                当前位置
+              </span>
             </div>
-            <p className="text-[#141413]">阶段高点已过并回落，漏控差逐步收窄。</p>
+            <p className="text-[15px] text-[#2b2a27] leading-[1.72]">阶段高点已过并回落，漏控差逐步收窄。</p>
           </div>
-          <div className="py-3 space-y-1">
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="font-bold text-[#1a365d]">稳定期 · 2027 年起</span>
-              <span className="text-[13px] font-semibold text-[#1a365d]">目标方向</span>
+          <div className="bg-[#f4f7fa] border-t-[2px] border-t-[#1a365d] border-b border-b-[#d4dde8] px-5 py-5 space-y-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-[#d4dde8]">
+              <span className="text-[17px] font-bold text-[#1a365d]">稳定期 · 2027 年起</span>
+              <span className="inline-block px-2.5 py-[4px] text-[14px] font-medium bg-[#1a365d] text-[#fcfcfb] leading-[1.35]">
+                目标方向
+              </span>
             </div>
-            <p className="text-[#262523]">实际拦截贴近基准，保持低风险日常运行。</p>
+            <p className="text-[15px] text-[#2b2a27] leading-[1.72]">实际拦截贴近基准，保持低风险日常运行。</p>
           </div>
         </div>
 
-        <div className="flex justify-end pt-1">
-          <span className="text-[13px] font-medium text-[#52504c]">
+        <div className="flex flex-wrap items-center justify-end pt-1">
+          <span className="text-[13px] text-[#66635e]">
             定性示意 · 非实测数值刻度
           </span>
         </div>

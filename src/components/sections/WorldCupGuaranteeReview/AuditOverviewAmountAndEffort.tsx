@@ -321,7 +321,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
       {/* 单一合并展图：标题居左、统一图例居右，下方左右双图保持原样并排 */}
       <div className="report-chart-card pt-2">
         <div className="report-chart-card-head lg:items-center">
-          <span className="report-exhibit-title leading-snug min-w-0">
+          <span className="report-exhibit-title leading-[1.4] min-w-0">
             人工单量、人工时长、差错率与拦截金
           </span>
           <div className="shrink-0">
@@ -448,7 +448,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                       y={Number(y ?? 0) - 8}
                       textAnchor="middle"
                       {...getChartLabelStyle(numericValue, volumeValues, { highlight: "max" })}
-                      fontSize={isMax ? 13 : 12.5}
+                      fontSize={isMax ? 14 : 13}
                     >
                       {numericValue.toFixed(0)} w
                     </text>
@@ -572,7 +572,7 @@ export const AuditOverviewAmountAndEffort: React.FC = () => {
                       y={isDip ? Number(y ?? 0) + 18 : Number(y ?? 0) - 12}
                       textAnchor="middle"
                       fill={isBest ? "#1a365d" : "#262523"}
-                      fontSize={isBest ? 13 : 12.5}
+                      fontSize={isBest ? 14 : 13}
                       fontWeight={isBest ? 700 : 600}
                       fontFamily="var(--font-sans, sans-serif)"
                       paintOrder="stroke fill"

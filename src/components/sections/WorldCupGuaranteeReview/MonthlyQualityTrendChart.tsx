@@ -310,14 +310,14 @@ const DimensionComboPanel: React.FC<{ config: PanelConfig }> = ({ config }) => (
   <div className="flex flex-col py-4 lg:py-5 min-w-0">
     {/* 面板标题（单行左对齐，避免与顶部气泡摘要重复） */}
     <div className="flex items-baseline gap-1.5 min-w-0 mb-2">
-      <span className="text-[13px] font-semibold tabular-nums shrink-0" style={{ color: config.accentColor }}>
+      <span className="text-[14px] font-semibold tabular-nums shrink-0" style={{ color: config.accentColor }}>
         {config.index}
       </span>
-      <h6 className="text-[15px] font-bold text-[#141413] leading-snug shrink-0">
+      <h6 className="text-[16px] font-bold text-[#141413] leading-[1.45] shrink-0">
         {config.title}
       </h6>
       {config.subnote && (
-        <span className="text-[13px] text-[#66635e] truncate">{config.subnote}</span>
+        <span className="text-[14px] text-[#66635e] truncate">{config.subnote}</span>
       )}
     </div>
 

@@ -73,11 +73,11 @@ export const ArchitectureBridge: React.FC<ArchitectureBridgeProps> = ({
   );
 
   return (
-    <div className="px-3 sm:px-4 py-2.5 bg-[#fcfcfb]">
+    <div className="px-4 sm:px-6 py-3 bg-[#fcfcfb]">
       {/* 移动端：箭头与文字紧邻同行 */}
       <div className="flex lg:hidden items-center gap-2 min-w-0">
         {arrowSvg}
-        <span className={`text-[13px] font-semibold leading-snug ${textColor}`}>
+        <span className={`text-[14px] font-semibold leading-[1.45] ${textColor}`}>
           {label}
         </span>
       </div>
@@ -88,7 +88,7 @@ export const ArchitectureBridge: React.FC<ArchitectureBridgeProps> = ({
           {arrowSvg}
         </div>
         <div className="flex items-center justify-start min-w-0">
-          <span className={`text-[13px] font-semibold leading-snug ${textColor}`}>
+          <span className={`text-[14px] font-semibold leading-[1.45] ${textColor}`}>
             {label}
           </span>
         </div>

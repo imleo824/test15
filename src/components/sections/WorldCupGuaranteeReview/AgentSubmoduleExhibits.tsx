@@ -14,7 +14,7 @@ export const AgentDispatchExhibit: React.FC = () => {
           title="代理派单与改派机制"
         />
 
-        <div className="hidden md:block border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-5">
+        <div className="hidden md:block border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] py-5">
           <svg
             viewBox="0 0 960 202"
             className="w-full h-auto block select-none"
@@ -116,7 +116,7 @@ export const AgentDispatchExhibit: React.FC = () => {
         </div>
 
         {/* 移动端简洁步骤 */}
-        <div className="md:hidden border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#ebe8e1] text-[14px]">
+        <div className="md:hidden border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] divide-y divide-[#e5e1d8] text-[15px]">
           <div className="py-3 flex justify-between gap-3">
             <span className="font-bold text-[#141413]">01 连审隔离</span>
             <span className="text-[#52504c] text-right">屏蔽上期经办人</span>
@@ -148,12 +148,12 @@ export const AgentManualAuditExhibit: React.FC = () => {
           title="人工初审工作台流转对照"
         />
 
-        <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#ebe8e1]">
+        <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] divide-y divide-[#e5e1d8]">
           {/* 改造前 */}
           <div className="py-4 sm:py-5 grid grid-cols-1 lg:grid-cols-[136px_minmax(0,1fr)] gap-4 lg:gap-6 items-center">
             <div>
-              <div className="text-[14px] font-semibold text-[#52504c]">改造前</div>
-              <div className="text-[13px] text-[#66635e] mt-0.5">线下拼接 · 导表</div>
+              <div className="text-[15px] font-semibold text-[#52504c]">改造前</div>
+              <div className="text-[14px] text-[#66635e] mt-0.5">线下拼接 · 导表</div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] gap-2 sm:gap-2.5 items-center">
               {[
@@ -163,12 +163,12 @@ export const AgentManualAuditExhibit: React.FC = () => {
                 { title: "月底汇总", sub: "耗时长 · 难回查" },
               ].map((node, i, arr) => (
                 <React.Fragment key={node.title}>
-                  <div className="border border-dashed border-[#66635e] bg-[#f5f3ef] px-3 py-2.5 text-center sm:text-left">
-                    <div className="text-[14px] font-semibold text-[#52504c]">{node.title}</div>
-                    <div className="text-[13px] text-[#66635e] mt-0.5">{node.sub}</div>
+                  <div className="border border-dashed border-[#66635e] bg-[#f5f3ef] px-3 py-3 text-center sm:text-left">
+                    <div className="text-[15px] font-semibold text-[#52504c]">{node.title}</div>
+                    <div className="text-[14px] text-[#66635e] mt-0.5 leading-[1.45]">{node.sub}</div>
                   </div>
                   {i < arr.length - 1 && (
-                    <span className="hidden sm:inline text-[#66635e] text-[13px] text-center" aria-hidden="true">
+                    <span className="hidden sm:inline text-[#66635e] text-[14px] text-center" aria-hidden="true">
                       →
                     </span>
                   )}
@@ -180,17 +180,17 @@ export const AgentManualAuditExhibit: React.FC = () => {
           {/* 改造后 */}
           <div className="py-4 sm:py-5 grid grid-cols-1 lg:grid-cols-[136px_minmax(0,1fr)] gap-4 lg:gap-6 items-center">
             <div>
-              <div className="text-[14px] font-semibold text-[#1a365d]">改造后</div>
-              <div className="text-[13px] text-[#52504c] mt-0.5">线上完成 · 直查</div>
+              <div className="text-[15px] font-semibold text-[#1a365d]">改造后</div>
+              <div className="text-[14px] text-[#52504c] mt-0.5">线上完成 · 直查</div>
             </div>
             <div className="border border-[#1a365d] bg-[#f6f8fb] px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
-                <div className="text-[14px] font-bold text-[#1a365d]">线上统一审单工作台</div>
-                <div className="text-[13px] text-[#262523] mt-0.5">
+                <div className="text-[15px] font-bold text-[#1a365d]">线上统一审单工作台</div>
+                <div className="text-[14px] text-[#262523] mt-0.5 leading-[1.55]">
                   01 下级风控明细直录展示 · 02 核验原始数据同屏直查
                 </div>
               </div>
-              <span className="text-[13px] font-semibold text-[#1a365d] whitespace-nowrap">
+              <span className="text-[14px] font-semibold text-[#1a365d] whitespace-nowrap">
                 免导表补数 · 免月底汇总
               </span>
             </div>
@@ -214,7 +214,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
           title="高危却放行触发复审"
         />
 
-        <div className="hidden md:block border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-5">
+        <div className="hidden md:block border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] py-5">
           <svg
             viewBox="0 0 1120 202"
             className="w-full h-auto block select-none"
@@ -306,7 +306,7 @@ export const AgentWarningGateExhibit: React.FC = () => {
         </div>
 
         {/* 移动端简洁步骤 */}
-        <div className="md:hidden border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#ebe8e1] text-[14px]">
+        <div className="md:hidden border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] divide-y divide-[#e5e1d8] text-[15px]">
           <div className="py-3 flex justify-between gap-3">
             <span className="font-bold text-[#141413]">01 双轨输入</span>
             <span className="text-[#52504c] text-right">03 人审结果与 01 机审判定并行接入</span>

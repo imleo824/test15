@@ -107,26 +107,6 @@ export const WorldCupGuaranteeReview: React.FC = () => {
         >
           <span className="text-[#1a365d] mr-2.5 tabular-nums font-sans text-[0.86em] align-[0.04em] leading-none">5.0</span>年度计划
         </ChapterTitle>
-        <ReportBubbleList
-          items={[
-            {
-              code: "01",
-              label: "近期目标",
-              tone: "accent",
-              content: highlightNumbers(
-                "按三条主线推进，持续改善[[人效、时长与质量]]，留存规则与系统资产，并跟进 [[AI 套利]]等新型风险。"
-              ),
-            },
-            {
-              code: "02",
-              label: "长期目标",
-              tone: "accent",
-              content: highlightNumbers(
-                "抬升套利成本与暴露风险，推动业务进入「[[稳定期]]」，让套利者不敢来，把资源留给[[潜力与优质客户]]。"
-              ),
-            },
-          ]}
-        />
         <FuturePlansSection />
       </section>
 

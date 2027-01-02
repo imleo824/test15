@@ -78,7 +78,7 @@ const STATUS_TONE_CLASS: Record<PermissionItem["statusTone"], string> = {
 };
 
 export const PermissionModeStrategyBlock: React.FC = () => (
-  <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1] tabular-nums">
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7 items-stretch tabular-nums pt-1">
     {permissionItems.map((item, idx) => {
       const isPilot = item.statusTone === "pilot";
       const scopeLabel =
@@ -88,29 +88,31 @@ export const PermissionModeStrategyBlock: React.FC = () => (
       return (
         <div
           key={item.id}
-          className={`py-4 flex flex-col justify-between gap-2 ${
-            idx === 0 ? "md:pr-7" : "md:pl-7"
+          className={`px-5 py-5 border-t-[2px] border-b flex flex-col justify-between gap-3 ${
+            isPilot
+              ? "bg-[#f4f7fa] border-t-[#1a365d] border-b-[#d4dde8]"
+              : "bg-[#faf9f6] [border-top-style:dashed] border-t-[#8c877d] border-b-[#e5e1d8]"
           }`}
         >
-          <div className="space-y-1">
-            <div className="flex items-baseline justify-between gap-2">
-              <div className="text-[15px] font-bold text-[#141413]">
-                <span className={`font-semibold text-[13px] mr-1.5 ${isPilot ? "text-[#1a365d]" : "text-[#66635e]"}`}>
+          <div className={`space-y-1.5 pb-2.5 border-b ${isPilot ? "border-[#d4dde8]" : "border-[#e5e1d8]"}`}>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div className={`text-[18px] sm:text-[19px] font-bold tracking-[-0.01em] ${isPilot ? "text-[#1a365d]" : "text-[#141413]"}`}>
+                <span className={`font-semibold text-[14px] tracking-[0.04em] mr-2 ${isPilot ? "text-[#1a365d]" : "text-[#66635e]"}`}>
                   0{item.id}
                 </span>
                 {item.name}
               </div>
-              <span className={`text-[13px] font-semibold shrink-0 ${STATUS_TONE_CLASS[item.statusTone]}`}>
+              <span className={`text-[14px] font-semibold shrink-0 ${STATUS_TONE_CLASS[item.statusTone]}`}>
                 {item.status}
               </span>
             </div>
 
-            <div className={`text-[13px] font-semibold ${isPilot ? "text-[#1a365d]" : "text-[#66635e]"}`}>
+            <div className={`text-[14px] font-medium ${isPilot ? "text-[#45648e]" : "text-[#66635e]"}`}>
               {scopeLabel}
             </div>
           </div>
 
-          <p className="text-[14px] sm:text-[15px] text-[#262523] leading-[1.62]">
+          <p className="text-[15px] text-[#2b2a27] leading-[1.74]">
             {highlightNumbers(item.rule)}
           </p>
         </div>
@@ -128,7 +130,7 @@ export const PermissionStructureSection: React.FC = () => {
           title="试点示意 · 维护部（WH）维护标签绑定鉴权"
         />
 
-        <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-7 grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_auto_minmax(0,0.9fr)] gap-y-5 lg:gap-y-0 items-center tabular-nums">
+        <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] py-7 grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_auto_minmax(0,0.9fr)] gap-y-5 lg:gap-y-0 items-center tabular-nums">
           {/* 左：核心视觉 — 模拟后台会员列表 + 虚化背景 + 居中「暂无权限」弹窗 */}
           <div className="min-w-0">
             <div className="border border-[#d6d3cc] bg-[#fcfcfb] overflow-hidden">
@@ -234,7 +236,7 @@ export const PermissionStructureSection: React.FC = () => {
                     <div className="text-[20px] font-bold text-[#141413] tracking-tight leading-none">
                       暂无权限
                     </div>
-                    <p className="mt-2.5 text-[14px] text-[#262523] leading-[1.58]">
+                    <p className="mt-2.5 text-[14px] text-[#262523] leading-[1.68]">
                       账号标签 <strong className="font-semibold text-[#1a365d]">WH1011</strong> 与会员标签{" "}
                       <strong className="font-semibold text-[#141413]">WH1234</strong> 不匹配
                     </p>
@@ -265,27 +267,27 @@ export const PermissionStructureSection: React.FC = () => {
 
           {/* 右：弹窗引出的简洁绑定与生效说明 */}
           <div className="min-w-0 space-y-4">
-            <div className="text-[15px] font-bold text-[#141413]">
+            <div className="text-[16px] sm:text-[17px] font-bold text-[#141413] tracking-[-0.01em]">
               绑定与生效机制（以 WH「维护标签」为例）
             </div>
 
-            <div className="divide-y divide-[#ebe8e1] text-[14px] sm:text-[15px] leading-[1.6]">
-              <div className="pb-2.5 flex items-baseline gap-2.5">
-                <span className="text-[13px] font-semibold text-[#1a365d] shrink-0">01</span>
+            <div className="divide-y divide-[#ebe8e1] text-[15px] leading-[1.68]">
+              <div className="pb-3 flex items-baseline gap-2.5">
+                <span className="text-[14px] font-semibold text-[#1a365d] shrink-0">01</span>
                 <p className="text-[#262523]">
                   <strong className="font-semibold text-[#141413]">绑定维护标签：</strong>
                   维护部以「维护标签 ↔ 会员账号」建立绑定，为账号配置负责标签并开启鉴权。
                 </p>
               </div>
-              <div className="py-2.5 flex items-baseline gap-2.5">
-                <span className="text-[13px] font-semibold text-[#1a365d] shrink-0">02</span>
+              <div className="py-3 flex items-baseline gap-2.5">
+                <span className="text-[14px] font-semibold text-[#1a365d] shrink-0">02</span>
                 <p className="text-[#262523]">
                   <strong className="font-semibold text-[#141413]">实时核对：</strong>
                   查询时自动比对「账号维护标签」与「会员归属标签」。
                 </p>
               </div>
-              <div className="pt-2.5 flex items-baseline gap-2.5">
-                <span className="text-[13px] font-semibold text-[#1a365d] shrink-0">03</span>
+              <div className="pt-3 flex items-baseline gap-2.5">
+                <span className="text-[14px] font-semibold text-[#1a365d] shrink-0">03</span>
                 <p className="text-[#262523]">
                   <strong className="font-semibold text-[#141413]">生效结果：</strong>
                   标签匹配即放行；不匹配（如 WH1011 ≠ WH1234）则弹出<strong className="font-semibold text-[#141413]">「暂无权限」</strong>并拦截数据返回。
@@ -295,12 +297,12 @@ export const PermissionStructureSection: React.FC = () => {
 
             {/* 极简 3 行配置示例 */}
             <div className="pt-1 overflow-x-auto">
-              <div className="text-[13px] font-semibold text-[#52504c] mb-1.5">
+              <div className="text-[14px] font-semibold text-[#52504c] mb-1.5">
                 绑定示例
               </div>
               <table className="w-full min-w-[300px] text-left border-collapse border-t border-[#141413] border-b border-[#141413] text-[14px]">
                 <thead>
-                  <tr className="border-b border-[#d6d3cc] text-[13px] font-semibold text-[#66635e]">
+                  <tr className="border-b border-[#d6d3cc] text-[14px] font-semibold text-[#66635e]">
                     <th className="py-1.5 pl-0 pr-2">账号</th>
                     <th className="py-1.5 px-2">角色</th>
                     <th className="py-1.5 px-2">维护标签</th>
@@ -357,7 +359,7 @@ export const PermissionStructureSection: React.FC = () => {
                   <td className="font-bold text-[#141413] whitespace-nowrap">
                     {row.roleGroup}
                   </td>
-                  <td className="text-[#262523] leading-[1.55]">{row.scope}</td>
+                  <td className="text-[#262523] leading-[1.66]">{row.scope}</td>
                   <td className="text-[#1a365d] font-semibold whitespace-nowrap">
                     {row.bindingRelation}
                   </td>
@@ -370,7 +372,7 @@ export const PermissionStructureSection: React.FC = () => {
           </table>
         </ReportTableFrame>
 
-        <p className="text-[13px] text-[#66635e] leading-[1.6]">
+        <p className="text-[13px] text-[#66635e] leading-[1.68]">
           注：WH 维护部采用「维护标签 ↔ 会员账号」绑定；上表「我的工单 ↔ 会员账号」与「服务范围 ↔ 会员等级」仅作同类绑定示意，推广前需结合各部门实际职责与系统字段核定。
         </p>
       </div>

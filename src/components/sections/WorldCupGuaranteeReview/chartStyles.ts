@@ -86,7 +86,7 @@ export const chartTooltipStyle = {
   padding: "8px 12px",
   lineHeight: 1.5,
   fontWeight: 500,
-  fontSize: "13px",
+  fontSize: "14px",
   fontFamily: "var(--font-sans, sans-serif)",
 };
 

@@ -229,7 +229,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
           <div className="overflow-x-auto flex-1 flex flex-col justify-center">
             <table className="w-full border-collapse text-[14px]">
               <thead>
-                <tr className="border-b border-b-[#141413] text-[#52504c] text-[13px]">
+                <tr className="border-b border-b-[#141413] text-[#52504c] text-[14px]">
                   <th className="py-2 text-left font-semibold">违规类型</th>
                   <th className="py-2 text-right font-semibold">人数</th>
                   <th className="py-2 text-right font-semibold">人均</th>
@@ -239,7 +239,7 @@ export const AuditOverviewHighVipDetail: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-[#ebe8e1]">
                 {VIP_CHEAT_CATEGORIES.map((cat) => (
-                  <tr key={cat.name} className="hover:bg-[#f9f8f5]">
+                  <tr key={cat.name} className="hover:bg-[#faf9f6]">
                     <td className="py-3 text-left font-semibold text-[#141413]">{cat.name}</td>
                     <td className="py-3 text-right text-[#262523]">{cat.people} 人</td>
                     <td className="py-3 text-right text-[#52504c]">{cat.perCapita}</td>

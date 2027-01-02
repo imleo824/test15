@@ -96,7 +96,7 @@ export const SafetyComplianceSection: React.FC = () => {
                   code: "01",
                   label: "不该有权限",
                   status: (
-                    <span className="inline-block border border-[#9cb0ca] bg-[#f6f8fb] px-2 py-0.5 text-[13px] font-semibold text-[#1a365d] leading-tight">
+                    <span className="text-[14px] font-semibold text-[#1a365d] leading-[1.4] whitespace-nowrap">
                       对应 L0–L1
                     </span>
                   ),
@@ -109,7 +109,7 @@ export const SafetyComplianceSection: React.FC = () => {
                   code: "02",
                   label: "必须有权限",
                   status: (
-                    <span className="inline-block border border-[#9cb0ca] bg-[#f6f8fb] px-2 py-0.5 text-[13px] font-semibold text-[#1a365d] leading-tight">
+                    <span className="text-[14px] font-semibold text-[#1a365d] leading-[1.4] whitespace-nowrap">
                       对应 L2–L3
                     </span>
                   ),

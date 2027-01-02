@@ -279,7 +279,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
                             y={Number(y) - 8}
                             textAnchor="middle"
                             fill={isMax ? "#141413" : isQ4 ? "#1a365d" : chartColors.ink}
-                            fontSize={isMax || isQ4 ? 13 : 12.5}
+                            fontSize={isMax || isQ4 ? 14 : 13}
                             fontWeight={isMax || isQ4 ? 700 : 600}
                             fontFamily="var(--font-sans, sans-serif)"
                           >
@@ -298,7 +298,7 @@ export const AuditOverviewAgentInterception: React.FC = () => {
           <div className="min-w-0 py-5 lg:pl-8 flex flex-col gap-4">
             <div className="min-h-[30px] pb-2.5 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2">
               <h5 className="report-exhibit-title">类型构成</h5>
-              <span className="text-[13px] text-[#52504c] tabular-nums">
+              <span className="text-[14px] text-[#66635e] tabular-nums">
                 佣金 66.90% · 活动与存款 26.87% · 人头费 6.23%
               </span>
             </div>

@@ -104,7 +104,7 @@ export const TgGovernanceSection: React.FC = () => {
       <ReportSubsectionHeader
         title={`流程分流与源头删减`}
         rightContent={
-          <span className="text-[13px] font-medium text-[#66635e]">
+          <span className="text-[14px] font-medium text-[#66635e]">
             依序评估 · 第一 &gt; 第二 &gt; 第三 &gt; 第四
           </span>
         }
@@ -118,12 +118,12 @@ export const TgGovernanceSection: React.FC = () => {
         </p>
       </div>
 
-      {/* 横向层级台账：纯正Booktabs顶线与细框分层，彻底消除左粗竖线与杂色变体 */}
-      <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] tabular-nums">
+      {/* 横向层级台账：纯正出版级分层，呼应 6.3 四级优先级 */}
+      <div className="border-t-[1.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413] tabular-nums bg-[#fcfcfb]">
         {/* 轻量表头 */}
-        <div className="hidden lg:grid lg:grid-cols-[248px_minmax(0,1fr)] border-b border-[#c7c4bc] text-[13px] font-semibold text-[#52504c]">
-          <div className="px-4 py-2 bg-[#ebe8e1] border-r border-r-[#c7c4bc]">处理优先级</div>
-          <div className="px-5 py-2 bg-[#f5f3ef] flex items-baseline justify-between gap-2">
+        <div className="hidden lg:grid lg:grid-cols-[256px_minmax(0,1fr)] border-b-[1.5px] border-[#141413] text-[14px] font-bold text-[#141413]">
+          <div className="px-5 py-3.5 bg-[#faf9f6] border-r border-r-[#e5e1d8]">处理优先级</div>
+          <div className="px-6 py-3.5 bg-[#fcfcfb] flex items-baseline justify-between gap-2">
             <span>对应业务与治理动作</span>
             <span className="font-medium text-[#52504c]">
               共 {SECURITY_METRICS.l2TotalWorkflows} 项：取消 {SECURITY_METRICS.l2CancelCount} · 直办 {SECURITY_METRICS.l2AutoSystemCount} · 工单 {SECURITY_METRICS.l2TicketCount} · 人工 {SECURITY_METRICS.l2ManualFallbackCount}
@@ -131,36 +131,36 @@ export const TgGovernanceSection: React.FC = () => {
           </div>
         </div>
 
-        <div className="divide-y divide-[#d6d3cc]">
+        <div>
           {/* 第一 · 最优｜不应该存在（3 项） */}
-          <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] bg-[#fcfcfb]">
-            <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#c7c4bc] bg-[#f5f3ef]">
-              <div className="space-y-1">
-                <div className="flex items-baseline gap-2 text-[13px]">
-                  <span className="font-bold text-[#141413] tracking-wider">第一</span>
-                  <span className="text-[#c7c4bc]" aria-hidden="true">·</span>
-                  <span className="font-medium text-[#52504c]">最优 · 做减法</span>
+          <div className="grid grid-cols-1 lg:grid-cols-[256px_minmax(0,1fr)] bg-[#f4f7fa]/60">
+            <div className="px-5 py-5 flex lg:flex-col justify-between gap-2.5 border-b lg:border-b-0 lg:border-r border-[#d4dde8] bg-[#f4f7fa]">
+              <div className="space-y-1.5">
+                <div className="flex items-baseline gap-2 text-[14px]">
+                  <span className="font-bold text-[#1a365d] tracking-[0.04em]">第一</span>
+                  <span className="text-[#9cb0ca]" aria-hidden="true">·</span>
+                  <span className="font-medium text-[#1a365d]">最优 · 做减法</span>
                 </div>
-                <div className="text-[16px] font-bold text-[#141413] pt-0.5">不应该存在</div>
-                <p className="text-[13px] text-[#66635e] leading-[1.5]">
+                <div className="text-[19px] font-bold text-[#1a365d] pt-0.5 tracking-[-0.01em]">不应该存在</div>
+                <p className="text-[14px] sm:text-[15px] text-[#45648e] leading-[1.64]">
                   直接取消无增益的冗余核实
                 </p>
               </div>
-              <div className="text-[13px] font-semibold text-[#141413] self-end lg:self-start whitespace-nowrap">
+              <div className="text-[14px] font-semibold text-[#1a365d] self-end lg:self-start whitespace-nowrap">
                 {SECURITY_METRICS.l2CancelCount} 项
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#d4dde8]">
               {cancelItems.map((item) => (
-                <div key={item.name} className="px-5 py-4 space-y-2 flex flex-col justify-start">
+                <div key={item.name} className="px-5 py-5 sm:px-6 space-y-2.5 flex flex-col justify-start">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-                    <div className="text-[15px] font-bold text-[#141413]">{item.name}</div>
-                    <div className="text-[13px] font-medium text-[#66635e] whitespace-nowrap shrink-0">
+                    <div className="text-[17px] font-bold text-[#1a365d]">{item.name}</div>
+                    <div className="text-[14px] font-medium text-[#45648e] whitespace-nowrap shrink-0">
                       {item.tags.join(" · ")}
                     </div>
                   </div>
-                  <p className="text-[14px] text-[#52504c] leading-[1.62]">
+                  <p className="text-[15px] text-[#2b2a27] leading-[1.72]">
                     {highlightNumbers(item.action)}
                   </p>
                 </div>
@@ -169,34 +169,34 @@ export const TgGovernanceSection: React.FC = () => {
           </div>
 
           {/* 第二 · 次优｜系统直接解决（3 项） */}
-          <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] border-t border-t-[#1a365d] bg-[#f6f8fb]/65">
-            <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#9cb0ca] bg-[#f6f8fb]">
-              <div className="space-y-1">
-                <div className="flex items-baseline gap-2 text-[13px]">
-                  <span className="font-bold text-[#1a365d] tracking-wider">第二</span>
+          <div className="grid grid-cols-1 lg:grid-cols-[256px_minmax(0,1fr)] border-t border-t-[#e5e1d8] bg-[#fcfcfb]">
+            <div className="px-5 py-5 flex lg:flex-col justify-between gap-2.5 border-b lg:border-b-0 lg:border-r border-[#e5e1d8] bg-[#faf9f6]">
+              <div className="space-y-1.5">
+                <div className="flex items-baseline gap-2 text-[14px]">
+                  <span className="font-bold text-[#141413] tracking-[0.04em]">第二</span>
                   <span className="text-[#c7c4bc]" aria-hidden="true">·</span>
-                  <span className="font-medium text-[#1a365d]">次优 · 自动化</span>
+                  <span className="font-medium text-[#52504c]">次优 · 自动化</span>
                 </div>
-                <div className="text-[16px] font-bold text-[#1a365d] pt-0.5">系统直接解决</div>
-                <p className="text-[13px] text-[#52504c] leading-[1.55]">
+                <div className="text-[19px] font-bold text-[#141413] pt-0.5 tracking-[-0.01em]">系统直接解决</div>
+                <p className="text-[14px] sm:text-[15px] text-[#66635e] leading-[1.64]">
                   规则与接口自动判断并执行
                 </p>
               </div>
-              <div className="text-[13px] font-semibold text-[#1a365d] self-end lg:self-start whitespace-nowrap">
+              <div className="text-[14px] font-semibold text-[#141413] self-end lg:self-start whitespace-nowrap">
                 {SECURITY_METRICS.l2AutoSystemCount} 项
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#d6dde8]">
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e5e1d8]">
               {systemItems.map((item) => (
-                <div key={item.name} className="px-5 py-4 space-y-2 flex flex-col justify-start">
+                <div key={item.name} className="px-5 py-5 sm:px-6 space-y-2.5 flex flex-col justify-start">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-                    <div className="text-[15px] font-bold text-[#141413]">{item.name}</div>
-                    <div className="text-[13px] font-medium text-[#52504c] whitespace-nowrap shrink-0">
+                    <div className="text-[17px] font-bold text-[#141413]">{item.name}</div>
+                    <div className="text-[14px] font-medium text-[#66635e] whitespace-nowrap shrink-0">
                       {item.tags.join(" · ")}
                     </div>
                   </div>
-                  <p className="text-[14px] text-[#52504c] leading-[1.62]">
+                  <p className="text-[15px] text-[#2b2a27] leading-[1.72]">
                     {highlightNumbers(item.action)}
                   </p>
                 </div>
@@ -205,32 +205,32 @@ export const TgGovernanceSection: React.FC = () => {
           </div>
 
           {/* 第三 · 过渡｜系统流程（工单）（6 项，3×2 均衡矩阵） */}
-          <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] bg-[#fcfcfb]">
-            <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#c7c4bc] bg-[#f5f3ef]">
-              <div className="space-y-1">
-                <div className="flex items-baseline gap-2 text-[13px]">
-                  <span className="font-bold text-[#262523] tracking-wider">第三</span>
+          <div className="grid grid-cols-1 lg:grid-cols-[256px_minmax(0,1fr)] border-t border-t-[#e5e1d8] bg-[#fcfcfb]">
+            <div className="px-5 py-5 flex lg:flex-col justify-between gap-2.5 border-b lg:border-b-0 lg:border-r border-[#e5e1d8] bg-[#faf9f6]">
+              <div className="space-y-1.5">
+                <div className="flex items-baseline gap-2 text-[14px]">
+                  <span className="font-bold text-[#45648e] tracking-[0.04em]">第三</span>
                   <span className="text-[#c7c4bc]" aria-hidden="true">·</span>
-                  <span className="font-medium text-[#52504c]">工单 · 线上化</span>
+                  <span className="font-medium text-[#45648e]">工单 · 线上化</span>
                 </div>
-                <div className="text-[16px] font-bold text-[#141413] pt-0.5">
+                <div className="text-[19px] font-bold text-[#141413] pt-0.5 tracking-[-0.01em]">
                   系统工单解决
                 </div>
-                <p className="text-[13px] text-[#66635e] leading-[1.5]">
+                <p className="text-[14px] sm:text-[15px] text-[#66635e] leading-[1.64]">
                   收敛至后台标准工单留档审批
                 </p>
               </div>
-              <div className="text-[13px] font-semibold text-[#52504c] self-end lg:self-start whitespace-nowrap">
+              <div className="text-[14px] font-semibold text-[#45648e] self-end lg:self-start whitespace-nowrap">
                 {SECURITY_METRICS.l2TicketCount} 项
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 bg-[#ebe8e1] gap-px">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 bg-[#e5e1d8] gap-px">
               {workflowItems.map((item) => (
-                <div key={item.name} className="bg-[#fcfcfb] px-5 py-4 space-y-2">
+                <div key={item.name} className="bg-[#fcfcfb] px-5 py-5 sm:px-6 space-y-2.5">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-                    <div className="text-[15px] font-bold text-[#141413]">{item.name}</div>
-                    <div className="text-[13px] font-medium whitespace-nowrap shrink-0">
+                    <div className="text-[17px] font-bold text-[#141413]">{item.name}</div>
+                    <div className="text-[14px] font-medium whitespace-nowrap shrink-0">
                       {item.tags.map((tag, tagIdx) => (
                         <React.Fragment key={tag}>
                           {tagIdx > 0 && <span className="text-[#c7c4bc] mx-1">·</span>}
@@ -241,7 +241,7 @@ export const TgGovernanceSection: React.FC = () => {
                       ))}
                     </div>
                   </div>
-                  <p className="text-[14px] text-[#52504c] leading-[1.62]">
+                  <p className="text-[15px] text-[#2b2a27] leading-[1.72]">
                     {highlightNumbers(item.action)}
                   </p>
                 </div>
@@ -250,25 +250,25 @@ export const TgGovernanceSection: React.FC = () => {
           </div>
 
           {/* 第四 · 最差｜依赖人工（0 项） */}
-          <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)] bg-[#f5f3ef]/60">
-            <div className="px-4 py-4 flex lg:flex-col justify-between gap-2 border-b lg:border-b-0 lg:border-r border-[#c7c4bc] bg-[#ebe8e1]/75">
-              <div className="space-y-1">
-                <div className="flex items-baseline gap-2 text-[13px]">
-                  <span className="font-bold text-[#66635e] tracking-wider">第四</span>
+          <div className="grid grid-cols-1 lg:grid-cols-[256px_minmax(0,1fr)] border-t-[1.5px] [border-top-style:dashed] border-t-[#9c978d] bg-[#f5f3ef]">
+            <div className="px-5 py-5 flex lg:flex-col justify-between gap-2.5 border-b lg:border-b-0 lg:border-r border-[#e5e1d8] bg-[#f5f3ef]">
+              <div className="space-y-1.5">
+                <div className="flex items-baseline gap-2 text-[14px]">
+                  <span className="font-bold text-[#66635e] tracking-[0.04em]">第四</span>
                   <span className="text-[#c7c4bc]" aria-hidden="true">·</span>
                   <span className="font-medium text-[#66635e]">最差 · 依赖人工</span>
                 </div>
-                <p className="text-[13px] text-[#66635e] leading-[1.5] pt-0.5">
+                <p className="text-[14px] sm:text-[15px] text-[#66635e] leading-[1.64] pt-0.5">
                   仅作无法线上化的最后兜底
                 </p>
               </div>
-              <div className="text-[13px] font-semibold text-[#66635e] self-end lg:self-start whitespace-nowrap">
+              <div className="text-[14px] font-semibold text-[#66635e] self-end lg:self-start whitespace-nowrap">
                 {SECURITY_METRICS.l2ManualFallbackCount} 项
               </div>
             </div>
 
-            <div className="px-5 py-4 flex items-center">
-              <p className="text-[13px] text-[#66635e] leading-[1.6]">
+            <div className="px-5 py-5 sm:px-6 flex items-center">
+              <p className="text-[15px] text-[#52504c] leading-[1.72]">
                 {highlightNumbers(
                   `[[${SECURITY_METRICS.l2TotalWorkflows} 项存量核心流程均已脱离群聊人工兜底]]：${SECURITY_METRICS.l2CancelCount} 项取消、${SECURITY_METRICS.l2AutoSystemCount} 项系统直办、${SECURITY_METRICS.l2TicketCount} 项转线上工单，[[无一落入人工]]。`
                 )}
@@ -278,7 +278,7 @@ export const TgGovernanceSection: React.FC = () => {
         </div>
       </div>
 
-      <p className="text-[13px] text-[#66635e] leading-[1.6]">
+      <p className="text-[13px] text-[#66635e] leading-[1.68]">
         注：日常低敏咨询群已同步收紧入群与发言权限，仅作沟通、严禁传输敏感信息（待运营工单完成后配合切换）；高敏审核群涉单业务已全量按上表分流。
       </p>
     </div>

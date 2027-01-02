@@ -159,7 +159,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
     <div className="bg-transparent border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-5 space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h5 className="report-exhibit-title">{title}</h5>
-        <div className="flex items-center gap-4 text-[13px] text-[#52504c] tabular-nums">
+        <div className="flex items-center gap-4 text-[14px] text-[#52504c] tabular-nums">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 border border-[#66635e] bg-[#fcfcfb]" />
             <span>Q2</span>
@@ -442,7 +442,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
                           y={Number(y) - 8}
                           textAnchor="middle"
                           fill={isMax ? "#141413" : isQ4 ? "#1a365d" : chartColors.ink}
-                          fontSize={isMax || isQ4 ? 13 : 12.5}
+                          fontSize={isMax || isQ4 ? 14 : 13}
                           fontWeight={isMax || isQ4 ? 700 : 600}
                           fontFamily="var(--font-sans, sans-serif)"
                         >
@@ -461,7 +461,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         <div className="min-w-0 py-5 lg:pl-8 flex flex-col gap-4">
           <div className="min-h-[30px] pb-2.5 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2">
             <h5 className="report-exhibit-title">类型构成</h5>
-            <span className="text-[13px] text-[#52504c] tabular-nums">
+            <span className="text-[14px] text-[#66635e] tabular-nums">
               批量打水 {fmtPct(annualSummary.catTotals[0], annualSummary.grandTotal)} · 打负、租卖号 {fmtPct(annualSummary.catTotals[1], annualSummary.grandTotal)} · 其余 {otherCategoriesPct}
             </span>
           </div>
@@ -648,7 +648,7 @@ export const AuditOverviewSportsInterception: React.FC = () => {
         {/* 附表 2：分站点 × 7 分类明细（支持 Q1–Q4 累计及单季切换） */}
         <div className="space-y-3 pt-2">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <span className="text-[15px] font-bold text-[#141413] tabular-nums">
+            <span className="report-exhibit-title tabular-nums">
               分站点 × 分类拦截明细
             </span>
             <InterceptionPeriodTabs

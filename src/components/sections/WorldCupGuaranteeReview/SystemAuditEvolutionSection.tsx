@@ -157,67 +157,57 @@ export const SystemAuditEvolutionSection: React.FC = () => {
         outcomes={cloudShieldOutcomes}
         outcomeChildren={
           <section id="section-2.0-outcomes-proof" className="scroll-mt-18 report-module-stack">
-            {/* 五列统一成果记分卡：直接落于档案纸面，上下 1px 书线收口 */}
-            <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] bg-transparent tabular-nums">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
-                {outcomeScorecards.map((card, idx) => (
-                  <div
-                    key={card.index}
-                    className={`py-5 sm:py-6 flex flex-col gap-3.5 min-w-0 ${
-                      idx > 0 ? "border-t border-[#ebe8e1]" : ""
-                    } ${
-                      idx >= 2 ? "sm:border-t sm:border-t-[#ebe8e1]" : "sm:border-t-0"
-                    } ${
-                      idx % 2 === 1
-                        ? "sm:border-l sm:border-l-[#ebe8e1] sm:pl-5 sm:pr-0"
-                        : "sm:pl-0 sm:pr-5"
-                    } lg:border-t-0 ${
-                      idx > 0 ? "lg:border-l lg:border-l-[#ebe8e1]" : "lg:border-l-0"
-                    } lg:px-3.5 xl:px-4 lg:first:pl-0 lg:last:pr-0`}
-                  >
-                    <div className="space-y-4">
-                      <div className="text-[14px] font-semibold text-[#141413] flex items-baseline min-h-[24px]">
-                        <span className={`${card.accentClass} text-[13px] font-semibold mr-1.5 shrink-0`}>
-                          {card.index}
-                        </span>
-                        <span className="leading-snug">{card.title}</span>
-                      </div>
-
-                      <div className="min-h-[36px] flex items-baseline">
-                        <span
-                          className={`font-bold leading-none tracking-tight ${
-                            card.headlineSizeClass
-                              ? `${card.headlineSizeClass} xl:whitespace-nowrap`
-                              : "text-[22px] xl:text-[24px] whitespace-nowrap"
-                          } ${card.accentClass}`}
-                        >
-                          {card.headline}
-                        </span>
-                      </div>
-
-                      <div className="border-t border-[#ebe8e1] pt-3 space-y-2.5">
-                        {card.rows.map((row) => (
-                          <div key={`${card.index}-${row.label}`} className="flex flex-col gap-0.5">
-                            <div className="flex items-baseline justify-between gap-1.5 text-[13px]">
-                              <span className="font-medium text-[#52504c] whitespace-nowrap">{row.label}</span>
-                              <span className={`font-semibold whitespace-nowrap ${card.accentClass}`}>
-                                {row.delta}
-                              </span>
-                            </div>
-                            <div className="text-[13px] font-semibold text-[#141413] leading-snug">
-                              {row.value}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
+            {/* 五列统一成果记分卡（开放式顶栏列） */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 xl:gap-6 items-stretch tabular-nums">
+              {outcomeScorecards.map((card) => (
+                <div
+                  key={card.index}
+                  className="px-4 xl:px-5 py-6 bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8] flex flex-col gap-4 min-w-0"
+                >
+                  <div className="space-y-3.5">
+                    <div className="flex items-baseline gap-1.5 min-h-[24px]">
+                      <span className="text-[#66635e] text-[14px] font-semibold tracking-[0.04em] shrink-0">
+                        {card.index}
+                      </span>
+                      <span className="text-[17px] font-bold leading-[1.45] text-[#141413]">
+                        {card.title}
+                      </span>
                     </div>
 
-                    <p className="flex-1 border-t border-[#ebe8e1] pt-2.5 text-[14px] text-[#262523] leading-[1.6]">
-                      {highlightNumbers(card.note)}
-                    </p>
+                    <div className="min-h-[36px] flex items-baseline">
+                      <span
+                        className={`font-bold leading-none tracking-[-0.02em] ${
+                          card.headlineSizeClass
+                            ? `${card.headlineSizeClass} xl:whitespace-nowrap`
+                            : "text-[24px] xl:text-[26px] whitespace-nowrap"
+                        } text-[#141413]`}
+                      >
+                        {card.headline}
+                      </span>
+                    </div>
+
+                    <div className="border-t border-[#e5e1d8] pt-3 space-y-2.5">
+                      {card.rows.map((row) => (
+                        <div key={`${card.index}-${row.label}`} className="flex flex-col gap-0.5">
+                          <div className="flex items-baseline justify-between gap-1.5 text-[14px]">
+                            <span className="font-medium text-[#52504c] whitespace-nowrap">{row.label}</span>
+                            <span className={`font-semibold whitespace-nowrap ${card.accentClass}`}>
+                              {row.delta}
+                            </span>
+                          </div>
+                          <div className="text-[14px] font-semibold text-[#141413] leading-[1.48]">
+                            {row.value}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                ))}
-              </div>
+
+                  <p className="flex-1 border-t border-[#e5e1d8] pt-3 text-[14px] xl:text-[15px] text-[#2b2a27] leading-[1.72]">
+                    {highlightNumbers(card.note)}
+                  </p>
+                </div>
+              ))}
             </div>
 
             {/* 季度差错金额与差错率趋势 */}

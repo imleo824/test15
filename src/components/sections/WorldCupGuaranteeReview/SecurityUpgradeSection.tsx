@@ -70,42 +70,42 @@ export const SecurityUpgradeSection: React.FC = () => {
         </p>
       </div>
 
-      {/* 扁平四列 Booktabs 对照表：治理维度 | 状态 | 原存风险 | 治理措施 */}
-      <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] tabular-nums bg-[#fcfcfb]">
+      {/* 扁平四列对照表：治理维度 | 状态 | 原存风险 | 治理措施 */}
+      <div className="border-t-[1.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413] tabular-nums bg-[#fcfcfb]">
         {/* 桌面端列头 */}
-        <div className="hidden lg:grid lg:grid-cols-[176px_84px_minmax(0,1fr)_minmax(0,1.06fr)] gap-x-6 py-2.5 border-b border-[#141413] text-[13px] font-semibold text-[#52504c]">
+        <div className="hidden lg:grid lg:grid-cols-[184px_88px_minmax(0,1fr)_minmax(0,1.06fr)] gap-x-6 py-3.5 border-b-[1.5px] border-[#141413] text-[14px] font-bold text-[#141413]">
           <div>治理维度</div>
           <div>状态</div>
           <div>原存风险</div>
           <div>治理措施</div>
         </div>
 
-        <div className="divide-y divide-[#ebe8e1]">
+        <div className="divide-y divide-[#e5e1d8]">
           {securityDimensions.map((item) => {
             const isDone = item.status === "已上线";
             return (
               <div
                 key={item.code}
-                className={`py-4 grid grid-cols-1 lg:grid-cols-[176px_84px_minmax(0,1fr)_minmax(0,1.06fr)] gap-y-2 lg:gap-x-6 items-start ${
-                  isDone ? "bg-[#fcfcfb]" : "bg-[#f5f3ef]/70 px-3 lg:px-0"
+                className={`py-5 grid grid-cols-1 lg:grid-cols-[184px_88px_minmax(0,1fr)_minmax(0,1.06fr)] gap-y-2.5 lg:gap-x-6 items-start ${
+                  isDone ? "bg-[#fcfcfb]" : "bg-[#faf9f6] px-3 lg:px-0"
                 }`}
               >
                 {/* 治理维度 */}
-                <div className="flex items-baseline justify-between lg:grid lg:grid-cols-[20px_minmax(0,1fr)] lg:gap-x-1.5 lg:gap-y-1">
-                  <span className="hidden lg:inline text-[13px] font-semibold text-[#66635e] tabular-nums">
+                <div className="flex items-baseline justify-between lg:grid lg:grid-cols-[22px_minmax(0,1fr)] lg:gap-x-1.5 lg:gap-y-1">
+                  <span className="hidden lg:inline text-[14px] font-semibold text-[#66635e] tabular-nums">
                     {item.code}
                   </span>
-                  <div className="text-[15px] font-bold text-[#141413]">
-                    <span className="lg:hidden text-[13px] font-semibold text-[#66635e] mr-1.5 tabular-nums">
+                  <div className="text-[16px] font-bold text-[#141413]">
+                    <span className="lg:hidden text-[14px] font-semibold text-[#66635e] mr-1.5 tabular-nums">
                       {item.code}
                     </span>
                     {item.dimension}
                   </div>
-                  <span className="hidden lg:inline lg:col-start-2 text-[13px] font-medium text-[#66635e]">
+                  <span className="hidden lg:inline lg:col-start-2 text-[14px] font-medium text-[#66635e]">
                     {item.category}
                   </span>
                   <span
-                    className={`lg:hidden text-[13px] font-semibold whitespace-nowrap ${
+                    className={`lg:hidden text-[14px] font-semibold whitespace-nowrap ${
                       isDone ? "text-[#1a365d]" : "text-[#52504c]"
                     }`}
                   >
@@ -116,7 +116,7 @@ export const SecurityUpgradeSection: React.FC = () => {
                 {/* 状态 */}
                 <div className="hidden lg:flex justify-start pt-0.5">
                   <span
-                    className={`text-[13px] font-semibold whitespace-nowrap ${
+                    className={`text-[14px] font-semibold whitespace-nowrap ${
                       isDone ? "text-[#1a365d]" : "text-[#52504c]"
                     }`}
                   >
@@ -125,7 +125,7 @@ export const SecurityUpgradeSection: React.FC = () => {
                 </div>
 
                 {/* 原存风险 */}
-                <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.65]">
+                <p className="text-[15px] text-[#52504c] leading-[1.7]">
                   <span className="font-semibold text-[#66635e] lg:hidden mr-1">
                     原存风险：
                   </span>
@@ -133,7 +133,7 @@ export const SecurityUpgradeSection: React.FC = () => {
                 </p>
 
                 {/* 治理措施 */}
-                <p className="text-[14px] sm:text-[15px] text-[#262523] leading-[1.65]">
+                <p className="text-[15px] text-[#262523] leading-[1.7]">
                   <span className="font-semibold text-[#1a365d] lg:hidden mr-1">
                     治理措施：
                   </span>

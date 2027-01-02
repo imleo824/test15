@@ -106,31 +106,31 @@ export const TOC_CHAPTERS: TocChapter[] = [
 ];
 
 const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
-  <div className="py-3 first:pt-0 last:pb-0">
+  <div className="py-3.5 first:pt-0 last:pb-0">
     <a
       href={chapter.href}
-      className="group flex items-baseline gap-2 pb-1.5 border-b border-[#141413] hover:border-[#1a365d] no-underline"
+      className="group flex items-baseline gap-2.5 pb-2 border-b border-[#141413] hover:border-[#1a365d] no-underline"
     >
-      <span className="w-[2.4rem] text-[15px] sm:text-[16px] font-bold text-[#1a365d] tabular-nums shrink-0">
+      <span className="w-[2.6rem] text-[16px] sm:text-[17px] font-bold text-[#1a365d] tabular-nums shrink-0">
         {chapter.code}
       </span>
-      <span className="font-display text-[17px] sm:text-[18px] font-bold text-[#141413] group-hover:text-[#1a365d] tracking-[-0.012em] leading-snug">
+      <span className="font-display text-[18px] sm:text-[20px] font-bold text-[#141413] group-hover:text-[#1a365d] tracking-[-0.012em] leading-[1.4]">
         {chapter.title}
       </span>
     </a>
 
     {chapter.items.length > 0 && (
-      <ul className="mt-1.5 space-y-0.5">
+      <ul className="mt-2 space-y-0.5">
         {chapter.items.map((item) => (
           <li key={item.code}>
             <a
               href={item.href}
-              className="group flex items-baseline gap-2 py-[3px] text-[14px] text-[#262523] hover:text-[#1a365d] no-underline"
+              className="group flex items-baseline gap-2.5 py-[5px] text-[15px] sm:text-[16px] text-[#262523] hover:text-[#1a365d] no-underline"
             >
-              <span className="w-[2.4rem] text-[13px] font-semibold text-[#52504c] group-hover:text-[#1a365d] tabular-nums shrink-0">
+              <span className="w-[2.6rem] text-[14px] font-semibold text-[#52504c] group-hover:text-[#1a365d] tabular-nums shrink-0">
                 {item.code}
               </span>
-              <span className="min-w-0 leading-[1.38] group-hover:underline underline-offset-4 decoration-[#1a365d]/50">
+              <span className="min-w-0 leading-[1.55] group-hover:underline underline-offset-4 decoration-[#1a365d]/50">
                 {item.title}
               </span>
             </a>
@@ -141,12 +141,12 @@ const TocChapterBlock: React.FC<{ chapter: TocChapter }> = ({ chapter }) => (
                   <li key={sub.code}>
                     <a
                       href={sub.href}
-                      className="group flex items-baseline gap-2 py-[2.5px] text-[13px] text-[#52504c] hover:text-[#1a365d] no-underline"
+                      className="group flex items-baseline gap-2 py-[4px] text-[14px] text-[#52504c] hover:text-[#1a365d] no-underline"
                     >
-                      <span className="w-[2.9rem] text-[13px] font-medium text-[#66635e] group-hover:text-[#1a365d] tabular-nums shrink-0">
+                      <span className="w-[3.2rem] text-[13px] font-medium text-[#66635e] group-hover:text-[#1a365d] tabular-nums shrink-0">
                         {sub.code}
                       </span>
-                      <span className="min-w-0 leading-[1.35] group-hover:underline underline-offset-4 decoration-[#1a365d]/50">
+                      <span className="min-w-0 leading-[1.55] group-hover:underline underline-offset-4 decoration-[#1a365d]/50">
                         {sub.title}
                       </span>
                     </a>
@@ -169,12 +169,12 @@ export const ReportCover: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-x-10 gap-y-6">
           <div className="report-cover-title-block space-y-4">          
             <h1>{FA.reportTitle}</h1>
-            <p className="report-pull-quote text-[16px] sm:text-[18px] text-[#52504c] max-w-[38rem] pt-1">
+            <p className="report-pull-quote text-[17px] sm:text-[19px] text-[#52504c] max-w-[40rem] pt-1">
               围绕质效优先、系统主导、平台安全与资产沉淀，完整复盘全年治理成效与 27 年规划。
             </p>
           </div>
 
-          <dl className="flex flex-wrap items-end gap-x-10 gap-y-3 text-[13px] text-[#52504c] tabular-nums shrink-0 lg:text-right">
+          <dl className="flex flex-wrap items-end gap-x-10 gap-y-3 text-[14px] text-[#52504c] tabular-nums shrink-0 lg:text-right">
             <div>
               <dt className="text-[13px] tracking-[0.06em] text-[#66635e] mb-1">统计周期</dt>
               <dd className="font-semibold text-[#141413]">{FA.navTitle}</dd>

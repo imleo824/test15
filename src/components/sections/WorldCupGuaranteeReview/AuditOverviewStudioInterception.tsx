@@ -337,7 +337,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
                           y={Number(y) - 8}
                           textAnchor="middle"
                           fill={isMax ? "#141413" : isQ4 ? "#1a365d" : chartColors.ink}
-                          fontSize={isMax || isQ4 ? 13 : 12.5}
+                          fontSize={isMax || isQ4 ? 14 : 13}
                           fontWeight={isMax || isQ4 ? 700 : 600}
                           fontFamily="var(--font-sans, sans-serif)"
                         >
@@ -356,7 +356,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
         <div className="min-w-0 py-5 lg:pl-8 flex flex-col gap-4">
           <div className="min-h-[30px] pb-2.5 border-b border-[#ebe8e1] flex flex-wrap items-baseline justify-between gap-2">
             <h5 className="report-exhibit-title">类型构成</h5>
-            <span className="text-[13px] text-[#52504c] tabular-nums">
+            <span className="text-[14px] text-[#66635e] tabular-nums">
               体育批量 {fmtPct(annualSummary.catTotals[0], annualSummary.grandTotal)} · 真人批量 {fmtPct(annualSummary.catTotals[1], annualSummary.grandTotal)} · 其余 {otherCategoriesPct}
             </span>
           </div>
@@ -519,7 +519,7 @@ export const AuditOverviewStudioInterception: React.FC = () => {
         {/* 附表 2：分站点 × 分类明细（支持 Q1–Q4 累计及单季切换） */}
         <div className="space-y-3 pt-2">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <span className="text-[15px] font-bold text-[#141413] tabular-nums">
+            <span className="report-exhibit-title tabular-nums">
               分站点 × 分类拦截明细
             </span>
             <InterceptionPeriodTabs

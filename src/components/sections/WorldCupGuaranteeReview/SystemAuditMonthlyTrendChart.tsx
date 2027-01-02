@@ -218,7 +218,7 @@ const renderBarLabel = ({ x, y, width, value, index }: RechartsLabelProps) => {
       y={y - 12}
       textAnchor="middle"
       fill={isPlanOrLate ? "#1a365d" : "#141413"}
-      fontSize={entry?.tone === "latest" || entry?.tone === "plan" ? 13 : 12.5}
+      fontSize={entry?.tone === "latest" || entry?.tone === "plan" ? 14 : 13}
       fontFamily="var(--font-sans, sans-serif)"
       fontWeight={700}
       paintOrder="stroke fill"
@@ -301,7 +301,7 @@ const renderActualLineLabel = ({ x, y, value, index }: RechartsLabelProps) => {
       y={y - 12}
       textAnchor="middle"
       fill="#141413"
-      fontSize={isFirst || isLatest ? 13 : 12}
+      fontSize={isFirst || isLatest ? 14 : 13}
       fontFamily="var(--font-sans, sans-serif)"
       fontWeight={isFirst || isLatest ? 700 : 600}
       paintOrder="stroke fill"
@@ -473,7 +473,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                       `27 Q1–Q3 直出目标按 **${SYSTEM_RELEASE.q1TargetPct} → ${SYSTEM_RELEASE.q2TargetPct} → ${SYSTEM_RELEASE.q3TargetPct}**（较近期再增 +13.0% / +19.4%）推进（27 Q4 转入巩固），差错率每季再降 10% 至 [[${SYSTEM_RELEASE.q3SysErrPct}]]（较近期 -0.017% / -26.6%）。后续增量（按理想上限估算）主要来自三项：`
                     )}
                   </p>
-                  <div className="border border-[#ebe8e1] bg-[#f9f8f5] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
+                  <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] bg-[#faf9f6] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
                     {[
                       {
                         code: "01",
@@ -497,20 +497,22 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                         desc: "清理跨站多账号冗余关联链路，释放可直出单量。",
                       },
                     ].map((item) => (
-                      <div key={item.code} className="px-3.5 py-2.5 space-y-1">
-                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                          <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums leading-none">
-                            {item.code}
-                          </span>
-                          <span className="text-[14px] font-semibold text-[#141413] tracking-tight leading-snug">
-                            {item.title}
-                          </span>
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#f6f8fb] text-[13px] text-[#1a365d] tabular-nums leading-none whitespace-nowrap">
-                            <span className="font-normal text-[#45648e]">{item.limitPrefix}</span>
+                      <div key={item.code} className="px-4 py-4 space-y-2">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                          <div className="flex items-baseline gap-1.5">
+                            <span className="text-[14px] font-semibold text-[#1a365d] tabular-nums leading-none">
+                              {item.code}
+                            </span>
+                            <span className="text-[15px] font-semibold text-[#141413] tracking-tight leading-[1.45]">
+                              {item.title}
+                            </span>
+                          </div>
+                          <span className="text-[14px] text-[#1a365d] tabular-nums leading-none whitespace-nowrap">
+                            <span className="font-normal text-[#45648e]">{item.limitPrefix}</span>{" "}
                             <span className="font-semibold">{item.limitValue}</span>
                           </span>
                         </div>
-                        <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.56]">
+                        <p className="text-[15px] text-[#52504c] leading-[1.66]">
                           {item.desc}
                         </p>
                       </div>
@@ -524,7 +526,7 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
               label: "面临挑战",
               tone: "neutral",
               content: (
-                <div className="border border-[#ebe8e1] bg-[#f9f8f5] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
+                <div className="border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] bg-[#faf9f6] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#ebe8e1]">
                   {[
                     {
                       code: "01",
@@ -541,16 +543,16 @@ export const SystemAuditMonthlyTrendChart: React.FC = () => {
                       ),
                     },
                   ].map((item) => (
-                    <div key={item.code} className="px-3.5 py-2.5 space-y-1">
+                    <div key={item.code} className="px-4 py-4 space-y-1.5">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <span className="text-[13px] font-semibold text-[#52504c] tabular-nums leading-none">
+                        <span className="text-[14px] font-semibold text-[#52504c] tabular-nums leading-none">
                           {item.code}
                         </span>
-                        <span className="text-[14px] font-semibold text-[#141413] tracking-tight leading-snug">
+                        <span className="text-[15px] font-semibold text-[#141413] tracking-tight leading-[1.45]">
                           {item.title}
                         </span>
                       </div>
-                      <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.56]">
+                      <p className="text-[15px] text-[#52504c] leading-[1.68]">
                         {item.desc}
                       </p>
                     </div>

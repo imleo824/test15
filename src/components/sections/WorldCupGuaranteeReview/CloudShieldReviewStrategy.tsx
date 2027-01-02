@@ -73,7 +73,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
               <span className="text-[15px] sm:text-[16px] font-bold text-[#1a365d]" aria-hidden="true">
                 →
               </span>
-              <strong className="text-[18px] sm:text-[20px] font-bold text-[#1a365d] tracking-tight leading-snug">
+              <strong className="text-[18px] sm:text-[20px] font-bold text-[#1a365d] tracking-tight leading-[1.45]">
                 放款前直接减少损失
               </strong>
             </div>
@@ -94,26 +94,26 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-transparent border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-10 divide-[#ebe8e1]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-9 items-stretch">
             {triggerTracks.map((track) => (
               <div
                 key={track.index}
-                className="py-5 sm:py-6 flex flex-col gap-3.5"
+                className="px-5 py-6 sm:px-6 sm:py-7 bg-[#faf9f6] border-t-[2px] border-t-[#141413] border-b border-b-[#e5e1d8] flex flex-col gap-4"
               >
-                <div className="flex flex-wrap items-baseline gap-2">
-                  <span className="text-[13px] font-semibold text-[#1a365d] tabular-nums">{track.index}</span>
-                  <span className="text-[17px] font-bold text-[#141413]">{track.title}</span>
-                  <span className="text-[14px] text-[#52504c]">· {track.subtitle}</span>
+                <div className="flex flex-wrap items-baseline gap-2 pb-3 border-b border-[#e5e1d8]">
+                  <span className="text-[14px] font-semibold tracking-[0.04em] tabular-nums text-[#66635e]">{track.index}</span>
+                  <span className="text-[18px] sm:text-[19px] font-bold tracking-[-0.01em] text-[#141413]">{track.title}</span>
+                  <span className="text-[14px] font-medium text-[#66635e]">· {track.subtitle}</span>
                 </div>
 
-                <div className="space-y-2.5 text-[15px] leading-[1.68]">
-                  <div className="grid grid-cols-[68px_minmax(0,1fr)] gap-2 items-baseline">
+                <div className="space-y-3.5 text-[15px] sm:text-[16px] leading-[1.72]">
+                  <div className="grid grid-cols-[74px_minmax(0,1fr)] gap-2.5 items-baseline">
                     <span className="text-[14px] font-semibold text-[#52504c]">触发依据</span>
-                    <p className="text-[#262523]">{highlightNumbers(track.basis)}</p>
+                    <p className="text-[#2b2a27]">{highlightNumbers(track.basis)}</p>
                   </div>
-                  <div className="grid grid-cols-[68px_minmax(0,1fr)] gap-2 items-baseline">
-                    <span className="text-[14px] font-semibold text-[#1a365d]">拦截去向</span>
-                    <p className="text-[#262523] font-normal">{highlightNumbers(track.goal)}</p>
+                  <div className="grid grid-cols-[74px_minmax(0,1fr)] gap-2.5 items-baseline">
+                    <span className="text-[14px] font-semibold text-[#141413]">拦截去向</span>
+                    <p className="text-[#2b2a27] font-normal">{highlightNumbers(track.goal)}</p>
                   </div>
                 </div>
               </div>
@@ -128,12 +128,12 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             <span className="text-[14px] font-semibold text-[#1a365d] tabular-nums">03</span>
             <h4>复审核心流程</h4>
           </div>
-          <span className="text-[13px] sm:text-[14px] text-[#52504c]">
+          <span className="text-[14px] font-medium text-[#66635e]">
             承接 03 初审通过 → 复审策略 → 双人核验
           </span>
         </div>
 
-        <div className="bg-transparent border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-5">
+        <div className="bg-transparent border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] py-6">
           {/* 桌面端流程图（参照会员审核流程：复审仅通过或挂起，挂起后再判定通过或拒绝） */}
           <div className="hidden lg:block">
             <svg
@@ -291,23 +291,23 @@ export const CloudShieldReviewStrategy: React.FC = () => {
           </div>
 
         <div className="space-y-4">
-        <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] pt-7 pb-0">
+        <div className="border-b-[1.5px] border-b-[#141413] pt-4 pb-0">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)_168px_minmax(0,1fr)] items-end gap-0">
             {/* 柱 01：事后质检（最矮 · 过去） */}
-            <div className="lg:min-h-[178px] bg-[#f5f3ef]/70 border-t border-t-[#78736a] border-x border-x-[#ebe8e1] p-5 flex flex-col justify-between gap-4">
+            <div className="lg:min-h-[178px] bg-[#faf9f6] border-t-[2px] border-t-[#8c877d] p-5 sm:p-6 flex flex-col justify-between gap-4">
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-[#52504c]">
+                <div className="flex items-center justify-between gap-2 text-[14px] font-semibold text-[#52504c]">
                   <span>阶段 01 · 过去</span>
                   <span>已经损失</span>
                 </div>
-                <div className="text-[20px] xl:text-[22px] font-bold text-[#52504c] tracking-tight leading-tight pt-0.5">
+                <div className="text-[20px] xl:text-[22px] font-bold text-[#52504c] tracking-tight leading-[1.4] pt-0.5">
                   单一事后质检
                 </div>
-                <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.58]">
+                <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.68]">
                   放款后再追查异常
                 </p>
               </div>
-              <div className="pt-2.5 border-t border-[#d6d3cc] space-y-1.5 text-[13px]">
+              <div className="pt-2.5 border-t border-[#d6d3cc] space-y-2 text-[14px]">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[#66635e]">人力环节</span>
                   <span className="font-medium text-[#52504c]">事后抽查</span>
@@ -332,20 +332,20 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             </div>
 
             {/* 柱 02：事前复审 + 事后质检（居中 · 当前） */}
-            <div className="lg:min-h-[228px] bg-[#fcfcfb] border-t border-t-[#1a365d] border-x border-x-[#d6dde8] p-5 flex flex-col justify-between gap-4">
+            <div className="lg:min-h-[228px] bg-[#faf9f6] border-t-[2px] border-t-[#45648e] p-5 sm:p-6 flex flex-col justify-between gap-4">
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-[#1a365d]">
+                <div className="flex items-center justify-between gap-2 text-[14px] font-semibold text-[#1a365d]">
                   <span>阶段 02 · 当前</span>
                   <span>挽回损失</span>
                 </div>
-                <div className="text-[20px] xl:text-[22px] font-bold text-[#141413] tracking-tight leading-tight pt-0.5 xl:whitespace-nowrap">
+                <div className="text-[20px] xl:text-[22px] font-bold text-[#141413] tracking-tight leading-[1.4] pt-0.5 xl:whitespace-nowrap">
                   事前复审 + 事后质检
                 </div>
-                <p className="text-[14px] sm:text-[15px] text-[#262523] leading-[1.58]">
+                <p className="text-[14px] sm:text-[15px] text-[#262523] leading-[1.68]">
                   放款前二次复审拦截，放款后同步事后质检
                 </p>
               </div>
-              <div className="pt-2.5 border-t border-[#d6d3cc] space-y-1.5 text-[13px]">
+              <div className="pt-2.5 border-t border-[#d6d3cc] space-y-2 text-[14px]">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[#52504c]">核心机制</span>
                   <span className="font-bold text-[#141413]">风险拦截</span>
@@ -359,13 +359,13 @@ export const CloudShieldReviewStrategy: React.FC = () => {
 
             {/* 过渡 02 → 03（核心切换门槛：违规确认准确率 ≥ 70%） */}
             <div className="py-4 lg:py-0 lg:px-3 lg:pb-12 flex flex-col items-center justify-center text-center gap-1">
-              <span className="text-[13px] font-semibold tracking-[0.04em] text-[#1a365d]">
+              <span className="text-[14px] font-semibold tracking-[0.02em] text-[#1a365d]">
                 02 → 03 切换条件
               </span>
               <div className="text-[30px] sm:text-[32px] font-bold text-[#1a365d] leading-none tracking-tight pt-0.5">
                 ≥ 70%
               </div>
-              <div className="text-[13px] font-semibold text-[#141413] leading-snug">
+              <div className="text-[14px] font-semibold text-[#141413] leading-[1.45]">
                 风险识别准确率
               </div>
               <div className="hidden lg:flex items-center w-full pt-2" aria-hidden="true">
@@ -379,20 +379,20 @@ export const CloudShieldReviewStrategy: React.FC = () => {
             </div>
 
             {/* 柱 03：事前拦截（最高 · 长期目标） */}
-            <div className="lg:min-h-[282px] bg-[#f6f8fb]/80 border-t border-t-[#1a365d] border-x border-x-[#d6dde8] p-5 flex flex-col justify-between gap-4">
+            <div className="lg:min-h-[282px] bg-[#f4f7fa] border-t-[2px] border-t-[#1a365d] p-5 sm:p-6 flex flex-col justify-between gap-4">
               <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-[#1a365d]">
+                <div className="flex items-center justify-between gap-2 text-[14px] font-semibold text-[#1a365d]">
                   <span>阶段 03 · 长期目标</span>
                   <span>挽回损失 · 提升人效</span>
                 </div>
-                <div className="text-[20px] xl:text-[22px] font-bold text-[#1a365d] tracking-tight leading-tight pt-0.5">
+                <div className="text-[20px] xl:text-[22px] font-bold text-[#1a365d] tracking-tight leading-[1.4] pt-0.5">
                   事前拦截
                 </div>
-                <p className="text-[14px] sm:text-[15px] text-[#262523] leading-[1.58]">
+                <p className="text-[14px] sm:text-[15px] text-[#262523] leading-[1.68]">
                   系统<strong className="font-semibold text-[#141413]">强制挂起</strong>，转交<strong className="font-semibold text-[#141413]">高级别角色</strong>处理
                 </p>
               </div>
-              <div className="pt-2.5 border-t border-[#d6dde8] space-y-1.5 text-[13px]">
+              <div className="pt-2.5 border-t border-[#d4dde8] space-y-2 text-[14px]">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[#52504c]">减少投入</span>
                   <span className="font-semibold text-[#141413]">释放事后质检与人工复审</span>
@@ -411,12 +411,12 @@ export const CloudShieldReviewStrategy: React.FC = () => {
         </div>
 
         {/* 风险识别准确率 · 口径说明与公式 */}
-        <div className="space-y-2 tabular-nums">
-          <div className="text-[13px] font-semibold tracking-[0.04em] text-[#52504c]">
+        <div className="space-y-2.5 tabular-nums">
+          <div className="text-[14px] font-semibold tracking-[0.02em] text-[#52504c]">
             口径说明 · 风险识别准确率
           </div>
-          <dl className="border-t border-[#d6d3cc] border-b border-[#d6d3cc] divide-y divide-[#ebe8e1] text-[14px] sm:text-[15px] leading-[1.64]">
-            <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
+          <dl className="border-t-[1.5px] border-[#141413] border-b border-b-[#e5e1d8] divide-y divide-[#ebe8e1] text-[15px] leading-[1.72]">
+            <div className="py-3 grid grid-cols-1 sm:grid-cols-[92px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-semibold text-[#141413]">计算公式</dt>
               <dd className="text-[#262523]">
                 {highlightNumbers(
@@ -424,7 +424,7 @@ export const CloudShieldReviewStrategy: React.FC = () => {
                 )}
               </dd>
             </div>
-            <div className="py-2.5 grid grid-cols-1 sm:grid-cols-[88px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
+            <div className="py-3 grid grid-cols-1 sm:grid-cols-[92px_minmax(0,1fr)] gap-1 sm:gap-4 items-baseline">
               <dt className="font-semibold text-[#141413]">统计口径</dt>
               <dd className="text-[#52504c]">
                 {highlightNumbers(

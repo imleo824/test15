@@ -75,7 +75,7 @@ export const AgentCloudShieldSection: React.FC = () => {
 
         {/* 流程图画幅（参照 2.1 会员云盾流程图视觉语法） */}
         <div className="space-y-3">
-          <div className="w-full flex flex-col justify-between min-h-0 bg-transparent border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] py-4 lg:py-5 gap-3">
+          <div className="w-full flex flex-col justify-between min-h-0 bg-transparent border-t-[1.5px] border-t-[#141413] border-b border-b-[#e5e1d8] py-5 lg:py-6 gap-3">
 
           {/* 桌面端：1260x350 零交叉流程图 */}
           <div className="hidden lg:flex items-center justify-center min-h-0">
@@ -223,7 +223,7 @@ export const AgentCloudShieldSection: React.FC = () => {
 
               {/* 底部反馈闭环：校准 01 系统审核规则 */}
               <path d="M 982 196 V 230 H 110 V 202" fill="none" stroke="#c7c4bc" strokeWidth="1" strokeDasharray="4 3" />
-              <polygon points="107,203 110,196 113,203" fill="#78736a" />
+              <polygon points="107,203 110,196 113,203" fill="#66635e" />
               <g>
                 <rect x="16" y="256" width="1248" height="68" fill="#fcfcfb" stroke="#141413" strokeWidth="1" />
                 <text x="38" y="295" textAnchor="start" fill="#1a365d" fontSize="15" fontWeight="700" fontFamily="var(--font-sans, sans-serif)">
@@ -240,7 +240,7 @@ export const AgentCloudShieldSection: React.FC = () => {
           </div>
 
           {/* 移动端 / 平板端纵向流程图 */}
-          <div className="lg:hidden bg-[#fcfcfb] divide-y divide-[#ebe8e1] text-[14px]">
+          <div className="lg:hidden bg-[#fcfcfb] divide-y divide-[#ebe8e1] text-[15px]">
             {processRows.map((row) => {
               const st = STATUS_STYLE[row.status];
               return (
@@ -248,9 +248,9 @@ export const AgentCloudShieldSection: React.FC = () => {
                   <div>
                     <span className={`font-bold mr-2 tabular-nums ${st.text}`}>{row.step}</span>
                     <span className="font-bold text-[#141413]">{row.stage}</span>
-                    <span className="block text-[13px] text-[#52504c] mt-0.5">{row.shortNote}</span>
+                    <span className="block text-[14px] text-[#52504c] mt-0.5 leading-[1.55]">{row.shortNote}</span>
                   </div>
-                  <span className={`text-[13px] font-semibold whitespace-nowrap ${st.text}`}>
+                  <span className={`text-[14px] font-semibold whitespace-nowrap ${st.text}`}>
                     {row.status}
                   </span>
                 </div>
@@ -359,7 +359,7 @@ export const AgentCloudShieldSection: React.FC = () => {
               <h5 className="report-exhibit-title">
                 代理风控识别能力矩阵
               </h5>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-[#262523]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[14px] font-medium text-[#262523]">
                 <span className="inline-flex items-center gap-1.5 text-[#1a365d] font-semibold">
                   <span className="inline-flex h-[18px] w-[18px] items-center justify-center bg-[#1a365d] border border-[#1a365d] text-[#fcfcfb]">
                     <AgentHarveyBall status={2} size={13} />
@@ -378,11 +378,11 @@ export const AgentCloudShieldSection: React.FC = () => {
           </div>
 
           <div className="space-y-3">
-            <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_88px_minmax(0,1.08fr)] items-stretch">
+            <div className="border-t-[1.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413] grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_88px_minmax(0,1.08fr)] items-stretch">
               {/* 左栏：01–05 五项识别维度（共同作用于右侧两类场景） */}
               <div className="flex flex-col">
-                <div className="py-2.5 lg:pr-6 border-b border-[#141413] flex items-baseline justify-between gap-2">
-                  <span className="text-[13px] font-semibold text-[#141413] tracking-[0.04em]">
+                <div className="py-3 lg:pr-6 border-b-[1.5px] border-[#141413] flex items-baseline justify-between gap-2">
+                  <span className="text-[14px] font-bold text-[#141413] tracking-[0.04em]">
                     识别维度
                   </span>
                 </div>
@@ -398,17 +398,17 @@ export const AgentCloudShieldSection: React.FC = () => {
                         <div className="min-w-0 space-y-1">
                           <div className="flex items-baseline gap-2">
                             <span
-                              className={`text-[13px] font-semibold ${
+                              className={`text-[14px] font-semibold ${
                                 isSupported ? "text-[#1a365d]" : "text-[#52504c]"
                               }`}
                             >
                               {col.step}
                             </span>
-                            <span className="text-[16px] font-bold text-[#141413]">
+                            <span className="text-[17px] font-bold text-[#141413]">
                               {col.title}
                             </span>
                           </div>
-                          <p className="text-[14px] text-[#262523] leading-[1.6]">
+                          <p className="text-[15px] text-[#262523] leading-[1.66]">
                             {highlightNumbers(col.desc)}
                           </p>
                         </div>
@@ -432,8 +432,8 @@ export const AgentCloudShieldSection: React.FC = () => {
 
               {/* 中栏：桌面端 SVG 统一汇聚桥接（01–05 统一汇聚后支撑右侧 2 类场景） */}
               <div className="hidden lg:flex flex-col" aria-hidden="true">
-                <div className="py-2.5 border-b border-[#141413] text-center">
-                  <span className="text-[13px] font-semibold text-[#1a365d] whitespace-nowrap">
+                <div className="py-3 border-b-[1.5px] border-[#141413] text-center">
+                  <span className="text-[14px] font-bold text-[#1a365d] whitespace-nowrap">
                     综合支撑
                   </span>
                 </div>
@@ -465,17 +465,17 @@ export const AgentCloudShieldSection: React.FC = () => {
                   </svg>
 
                   {/* 精准落点箭头（不随容器高度拉伸变形） */}
-                  <span className="absolute right-0 top-[25%] -translate-y-1/2 text-[#1a365d] text-[13px] font-semibold leading-none">
+                  <span className="absolute right-0 top-[25%] -translate-y-1/2 text-[#1a365d] text-[14px] font-semibold leading-none">
                     ›
                   </span>
-                  <span className="absolute right-0 top-[75%] -translate-y-1/2 text-[#66635e] text-[13px] font-semibold leading-none">
+                  <span className="absolute right-0 top-[75%] -translate-y-1/2 text-[#66635e] text-[14px] font-semibold leading-none">
                     ›
                   </span>
                 </div>
               </div>
 
               {/* 移动端过渡提示 */}
-              <div className="lg:hidden border-t border-[#d6d3cc] bg-[#f5f3ef] px-3 py-2 flex items-center justify-center gap-2 text-[13px]">
+              <div className="lg:hidden border-t border-[#d6d3cc] bg-[#f5f3ef] px-3 py-2 flex items-center justify-center gap-2 text-[14px]">
                 <span className="font-bold text-[#1a365d]">01–05 维度共同支撑</span>
                 <span className="text-[#d6d3cc]" aria-hidden="true">→</span>
                 <span className="font-semibold text-[#141413]">以下两类识别场景</span>
@@ -483,8 +483,8 @@ export const AgentCloudShieldSection: React.FC = () => {
 
               {/* 右栏：两类识别场景及当前支持情况 */}
               <div className="flex flex-col border-t lg:border-t-0 border-[#ebe8e1]">
-                <div className="py-2.5 lg:pl-6 border-b border-[#141413] flex items-baseline justify-between gap-2">
-                  <span className="text-[13px] font-semibold text-[#1a365d] tracking-[0.04em]">
+                <div className="py-3 lg:pl-6 border-b-[1.5px] border-[#141413] flex items-baseline justify-between gap-2">
+                  <span className="text-[14px] font-bold text-[#1a365d] tracking-[0.04em]">
                     两类识别场景
                   </span>
                 </div>
@@ -500,25 +500,25 @@ export const AgentCloudShieldSection: React.FC = () => {
                         <div className="flex items-baseline justify-between gap-3">
                           <div className="flex items-baseline gap-2.5">
                             <span
-                              className={`text-[13px] font-semibold ${
+                              className={`text-[14px] font-semibold ${
                                 isActive ? "text-[#1a365d]" : "text-[#52504c]"
                               }`}
                             >
                               {item.step}
                             </span>
-                            <span className="text-[16px] font-bold text-[#141413]">
+                            <span className="text-[17px] font-bold text-[#141413]">
                               {item.label}
                             </span>
                           </div>
                           <span
-                            className={`text-[13px] font-semibold whitespace-nowrap ${
+                            className={`text-[14px] font-semibold whitespace-nowrap ${
                               isActive ? "text-[#1a365d]" : "text-[#52504c]"
                             }`}
                           >
                             {item.supportState}
                           </span>
                         </div>
-                        <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.64]">
+                        <p className="text-[15px] text-[#52504c] leading-[1.68]">
                           {highlightNumbers(item.desc)}
                         </p>
                       </div>
@@ -733,51 +733,46 @@ export const AgentCloudShieldSection: React.FC = () => {
 
             <div className="space-y-3">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="text-[15px] font-bold text-[#141413]">
+                <span className="report-exhibit-title">
                   三类重点研究场景
                 </span>
-                <span className="text-[13px] text-[#66635e]">
+                <span className="text-[14px] text-[#66635e]">
                   自上而下 · 内部数据可见性逐级提升 · 识别难度逐级降低
                 </span>
               </div>
-              <div className="border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] divide-y divide-[#ebe8e1] bg-[#fcfcfb]">
-                <div className="hidden lg:grid lg:grid-cols-[200px_minmax(0,1.2fr)_minmax(0,1fr)] gap-x-8 py-2.5 text-[13px] font-semibold text-[#66635e] border-b border-[#141413]">
+              <div className="border-t-[1.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413] divide-y divide-[#e5e1d8] bg-[#fcfcfb]">
+                <div className="hidden lg:grid lg:grid-cols-[200px_minmax(0,1.2fr)_minmax(0,1fr)] gap-x-8 py-3 text-[14px] font-bold text-[#52504c] border-b-[1.5px] border-[#141413]">
                   <div>场景与范围</div>
                   <div>对冲拓扑与系统边界</div>
                   <div>核心特征</div>
                 </div>
                 {negativePlayScenarios.map((sc) => {
-                  const diffBadgeClass =
+                  const diffToneClass =
                     sc.difficultyLevel === "very_hard"
-                      ? "border-[#141413] bg-[#f5f3ef] text-[#141413]"
+                      ? "text-[#141413]"
                       : sc.difficultyLevel === "medium_hard"
-                        ? "border-[#9cb0ca] bg-[#f6f8fb] text-[#1a365d]"
-                        : "border-[#d6d3cc] bg-[#fcfcfb] text-[#52504c]";
+                        ? "text-[#1a365d]"
+                        : "text-[#52504c]";
                   return (
                     <div
                       key={sc.id}
-                      className="py-5 grid grid-cols-1 lg:grid-cols-[200px_minmax(0,1.2fr)_minmax(0,1fr)] gap-x-8 gap-y-3 items-center"
+                      className="py-6 grid grid-cols-1 lg:grid-cols-[200px_minmax(0,1.2fr)_minmax(0,1fr)] gap-x-8 gap-y-3 items-center"
                     >
                       <div className="space-y-1.5">
                         <div className="flex items-baseline gap-2">
-                          <span className={`text-[13px] font-semibold ${sc.accent}`}>
+                          <span className={`text-[14px] font-semibold tracking-[0.04em] ${sc.accent}`}>
                             {sc.id}
                           </span>
-                          <span className="text-[13px] text-[#66635e]">
+                          <span className="text-[14px] text-[#66635e]">
                             · {sc.scopeLabel}
                           </span>
                         </div>
-                        <div className="text-[16px] font-bold text-[#141413]">
+                        <div className="text-[17px] font-bold text-[#141413]">
                           {sc.title}
                         </div>
-                        <div className="pt-0.5">
-                          <span
-                            className={`inline-flex items-center gap-1.5 border px-2 py-0.5 text-[13px] leading-tight whitespace-nowrap ${diffBadgeClass}`}
-                          >
-                            <span className="text-[#66635e] font-normal">难度</span>
-                            <span className="text-[#d6d3cc]" aria-hidden="true">|</span>
-                            <span className="font-semibold">{sc.difficultyLabel}</span>
-                          </span>
+                        <div className="pt-0.5 text-[14px] leading-[1.45] whitespace-nowrap">
+                          <span className="text-[#66635e] font-normal">难度 · </span>
+                          <span className={`font-semibold ${diffToneClass}`}>{sc.difficultyLabel}</span>
                         </div>
                       </div>
 
@@ -785,7 +780,7 @@ export const AgentCloudShieldSection: React.FC = () => {
                         <NegativePlayScenarioTopology scenarioKey={sc.key} />
                       </div>
 
-                      <p className="text-[14px] text-[#262523] leading-[1.64]">
+                      <p className="text-[15px] text-[#262523] leading-[1.68]">
                         {highlightNumbers(sc.desc)}
                       </p>
                     </div>
@@ -797,21 +792,21 @@ export const AgentCloudShieldSection: React.FC = () => {
             <div className="space-y-3 tabular-nums">
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-[15px] font-bold text-[#141413]">
+                  <span className="report-exhibit-title">
                     打负识别模型
                   </span>              
                 </div>
-                <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.64]">
+                <p className="text-[15px] text-[#52504c] leading-[1.68]">
                   {highlightNumbers(
                     "隐蔽打负难凭单一指标定性，需联动历史佣金、成员结构、成员关联、成员对打与代理成员关联[[五项指标交叉核对]]，避免误伤正常代理；高度可疑代理[[转入人工专查]]，按核查结果校准权重与阈值，达标后纳入日常预警。"
                   )}
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1.12fr)] items-stretch border-t border-t-[#d6d3cc] border-b border-b-[#d6d3cc] bg-[#fcfcfb]">
-                <div className="py-5 sm:py-6 lg:pr-6 flex flex-col justify-center gap-2 border-b lg:border-b-0 lg:border-r border-[#ebe8e1]">
+              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1.12fr)] items-stretch border-t-[1.5px] border-t-[#141413] border-b-[1.5px] border-b-[#141413] bg-[#fcfcfb]">
+                <div className="bg-[#faf9f6] p-5 sm:p-6 flex flex-col justify-center gap-2 border-b lg:border-b-0 lg:border-r border-[#e5e1d8]">
                   <NegativePlayPentagonChart />
-                  <p className="text-center text-[13px] text-[#66635e]">
+                  <p className="text-center text-[14px] text-[#66635e]">
                     五维联合判定结构示意 · 权重与阈值待建模阶段校准
                   </p>
                 </div>
@@ -824,17 +819,17 @@ export const AgentCloudShieldSection: React.FC = () => {
                         className="py-3.5 space-y-1"
                       >
                         <div className="flex items-baseline gap-2">
-                          <span className="text-[#1a365d] font-semibold text-[13px]">
+                          <span className="text-[#1a365d] font-semibold text-[14px]">
                             {dim.step}
                           </span>
-                          <span className="text-[15px] font-bold text-[#141413]">
+                          <span className="text-[16px] font-bold text-[#141413]">
                             {dim.title}
                           </span>
-                          <span className="text-[13px] text-[#66635e]">
+                          <span className="text-[14px] text-[#66635e]">
                             · {dim.role}
                           </span>
                         </div>
-                        <p className="text-[14px] sm:text-[15px] text-[#52504c] leading-[1.6]">
+                        <p className="text-[15px] text-[#52504c] leading-[1.66]">
                           {highlightNumbers(dim.desc)}
                         </p>
                       </div>
