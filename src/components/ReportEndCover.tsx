@@ -31,7 +31,7 @@ export const ReportEndCover: React.FC = () => {
           感谢各协同部门配合，以及<strong className="font-semibold text-[#141413]">技术团队</strong>的支持。
         </p>
         <p className="mt-4 text-[13px] tracking-[0.08em] text-[#66635e]">
-          质效优先 · 系统主导 · 平台安全 · 规则留存
+          质效优先 · 系统主导 · 平台安全 · 精细运营
         </p>
       </div>
 
